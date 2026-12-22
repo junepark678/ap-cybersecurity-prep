@@ -43,7 +43,7 @@ distractors:
   error: uses-one-ordinate
   note: 'Reads f(0) correctly but reports it without using f(5): f(0) = 11.'
 - value: '36'
-  error: omits-vertical-shift
+  error: omits-scale-and-vertical-shift
   note: Treats each squared horizontal distance as the function value, omitting the scale and minimum;
     2² × 3² = 36.
 skeleton: Read two values of a nonlinear function from its graph and multiply them.

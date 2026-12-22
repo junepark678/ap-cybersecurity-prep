@@ -116,6 +116,11 @@ def check_q07() -> dict:
         [F(32), F(11), F(36)] == [fleft + fright, fleft, (lx - vx) ** 2 * (rx - vx) ** 2],
         "distractors do not reproduce",
     )
+    c.need(
+        [d["error"] for d in i["distractors"]]
+        == ["adds-ordinates", "uses-one-ordinate", "omits-scale-and-vertical-shift"],
+        "distractor error codes differ",
+    )
     key = c.entry_checks(i, [product])
     return c.record(
         "exact", "evaluate marked graph values", ["marked ordinate reads", "curve evaluation"], key

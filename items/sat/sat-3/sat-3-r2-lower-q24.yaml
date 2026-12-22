@@ -32,47 +32,46 @@ passage:
   paragraphs:
   - A city planning team reviewed upgrades already in use to make an old rail depot easier to use
     for public programs. After reviewing them, the team reported that accessible hardware could help
-    volunteers move supplies through the building. ______ a broad lever already fitted to the storeroom
-    door let volunteers open it while carrying boxes. The report also noted that delivery carts still had to wait
-    at the narrow exterior entrance while workers moved supplies through. Widening that entrance
-    was scheduled for a later phase.
+    volunteers move supplies through the building. A broad lever already fitted to the storeroom
+    door let volunteers open it while carrying boxes. ______ delivery carts still had to wait at the
+    narrow exterior entrance while workers moved supplies through. Widening that entrance was
+    scheduled for a later phase.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: As a result,
+  A: Therefore,
   B: For example,
-  C: Similarly,
-  D: In contrast,
-key: B
+  C: Likewise,
+  D: Even so,
+key: D
 support:
   quotes:
-  - accessible hardware could help volunteers move supplies through the building.
-  - a broad lever already fitted to the storeroom door let volunteers open it while carrying boxes.
+  - A broad lever already fitted to the storeroom door let volunteers open it while carrying boxes.
+  - delivery carts still had to wait at the narrow exterior entrance while workers moved supplies through.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The report makes a general claim about accessible hardware helping
-    volunteers move supplies, and the broad lever already fitted to the storeroom door is a specific
-    example of that claim.
+  text: Choice D is correct. “Even so” correctly marks the entrance delay as a remaining obstacle
+    despite the benefit of the lever.
 - type: paragraph
-  text: Choice A is incorrect. “As a result” would make the lever's fitting a consequence of the
-    report's finding, but the passage says the lever was already fitted before the team reported it.
+  text: Choice A is incorrect. “Therefore” presents the cart delay as a consequence of the lever's
+    usefulness, but the passage gives no such causal link.
 - type: paragraph
-  text: Choice C is incorrect. “Similarly” signals a comparison with another case, but the lever
-    detail specifies the preceding general finding rather than offering a parallel case.
+  text: Choice B is incorrect. “For example” introduces an instance of a preceding claim, but the
+    sentence describes an unresolved problem rather than an example of the lever's benefit.
 - type: paragraph
-  text: Choice D is incorrect. “In contrast” signals opposition, while the lever installation illustrates
-    how accessible hardware helped volunteers.
+  text: Choice C is incorrect. “Likewise” would present the cart delay as another parallel benefit,
+    although it is a remaining obstacle.
 distractors:
 - option: A
   error: unsupported-result
-  note: “As a result” would make the lever's fitting a consequence of the report's finding, but the
-    passage says the lever was already fitted before the team reported it.
+  note: 'Choice A: “Therefore” presents the cart delay as a consequence of the lever''s usefulness, but the
+    passage gives no such causal link.'
+- option: B
+  error: wrong-example
+  note: 'Choice B: “For example” introduces an instance of a preceding claim, but the sentence
+    describes an unresolved problem rather than an example of the lever''s benefit.'
 - option: C
   error: false-parallel
-  note: “Similarly” signals a comparison with another case, but the lever detail specifies the preceding
-    general finding rather than offering a parallel case.
-- option: D
-  error: false-contrast
-  note: “In contrast” signals opposition, while the lever installation illustrates how accessible
-    hardware helped volunteers.
+  note: 'Choice C: “Likewise” would present the cart delay as another parallel benefit, although it is a remaining
+    obstacle.'
