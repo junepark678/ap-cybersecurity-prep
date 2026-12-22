@@ -14,33 +14,47 @@ from apcy.yamlio import load_yaml
 
 def check_q06() -> dict:
     i = c.load("sat-3-m2-upper-q06")
-    adult, student, count, revenue = c.inputs(
+    red_points, blue_points, difference, total_points = c.inputs(
         i,
-        "adult",
-        "student",
-        "count",
-        "revenue",
-        task="How many adult tickets were sold?",
+        "red_points",
+        "blue_points",
+        "difference",
+        "total_points",
+        task="How many red tokens does the player have?",
         bindings=[
             c.bound(
                 "stem",
-                r"At a school event, each adult ticket costs \(<<adult>>\) dollars "
-                r"and each student ticket costs \(<<student>>\) dollars. "
-                r"A total of \(<<count>>\) tickets are sold for \(<<revenue>>\) dollars.",
+                r"At a game, a player earns \(<<red_points>>\) points for each red token "
+                r"and \(<<blue_points>>\) points for each blue token. The player has "
+                r"\(<<difference>>\) more red tokens than blue tokens and earns "
+                r"\(<<total_points>>\) points in all.",
             )
         ],
     )
-    adults = F(revenue - student * count, adult - student)
-    students = F(count) - adults
-    c.need(adults == 8 and students == 9, "ticket counts differ")
-    c.need((F(revenue) - student * count) / (adult - student) == adults, "elimination differs")
-    c.need(student * students + adult * adults == revenue, "substitution check differs")
-    key = c.entry_checks(i, [adults])
+    red = F(total_points + blue_points * difference, red_points + blue_points)
+    blue = red - difference
+    c.need(red == 6 and blue == 3, "token counts differ")
     c.need(
-        [2 * adults, students, F((revenue - 3 * 15) / 2)] == [16, 9, 11],
+        (F(total_points) + blue_points * difference) / (red_points + blue_points) == red,
+        "elimination differs",
+    )
+    c.need(red_points * red + blue_points * blue == total_points, "weighted total differs")
+    key = c.entry_checks(i, [red])
+    c.need(
+        [
+            blue,
+            F((total_points - blue_points * difference) / (red_points - blue_points)),
+            F(total_points, red_points),
+        ]
+        == [3, 12, F(15, 2)],
         "distractors do not reproduce",
     )
-    return c.record("exact", "two-ticket system", ["elimination", "substitution"], key)
+    return c.record(
+        "exact",
+        "token-count difference and weighted score",
+        ["elimination", "substitution"],
+        key,
+    )
 
 
 def check_q07() -> dict:
@@ -221,7 +235,7 @@ def test_all_five_assigned_items_pass() -> None:
 @pytest.mark.parametrize(
     "item,old,new",
     [
-        ("sat-3-m2-upper-q06.yaml", "revenue: 67", "revenue: 68"),
+        ("sat-3-m2-upper-q06.yaml", "total_points: 30", "total_points: 31"),
         ("sat-3-m2-upper-q07.yaml", "shift: 1", "shift: 2"),
         ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
         ("sat-3-m2-upper-q09.yaml", "r2: 49", "r2: 50"),
@@ -238,7 +252,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
 @pytest.mark.parametrize(
     "item,old,new",
     [
-        ("sat-3-m2-upper-q06.yaml", "- '8'", "- '7'"),
+        ("sat-3-m2-upper-q06.yaml", "- '6'", "- '7'"),
         ("sat-3-m2-upper-q07.yaml", "- '0'", "- '1'"),
         ("sat-3-m2-upper-q08.yaml", "key: C", "key: B"),
         ("sat-3-m2-upper-q09.yaml", "key: C", "key: B"),
