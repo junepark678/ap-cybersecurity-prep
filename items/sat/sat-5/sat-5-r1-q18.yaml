@@ -24,53 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: display-tradeoff-contrast
+  concept: archive-format-tradeoff
   evidence_kind: contrast-in-passage
   direction: concession
 passage:
   kind: text
   paragraphs:
-  - 'A museum conservator tested two supports for displaying a delicate woven map. The first held
-    the map flat under a clear cover; the second suspended it on a padded frame. Both methods protected
-    the fibers during a month-long exhibition, though the suspended map was easier for visitors
-    to view from either side.
-
-    The padded frame made the map visible from more angles______, the clear cover offered stronger
-    protection from dust.'
+  - A city archive compared two ways of presenting a set of handwritten harbor logs. A searchable
+    transcript let readers locate names quickly; a facsimile displayed the original ink and marginal
+    notes. Visitors using the transcript found entries faster______, the facsimile preserved details
+    that the transcription could not show.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ', however'
-  B: ; however,
+  B: ; however
   C: ; therefore
-  D: ', and'
+  D: ; and
 key: B
 support:
   quotes:
-  - the suspended map was easier for visitors to view from either side
-  - the clear cover offered stronger protection from dust
+  - Visitors using the transcript found entries faster
+  - the facsimile preserved details that the transcription could not show
   convention: clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The clauses contrast viewing access with dust protection. A semicolon
-    joins the independent clauses, and however is followed by the passage’s comma.
+  text: Choice B is correct. The clauses contrast the transcript’s faster lookup with the facsimile’s
+    preservation of visual details. The semicolon joins the independent clauses, and however introduces
+    that contrast.
 - type: paragraph
-  text: Choice A is incorrect. The comma alone cannot join the two independent clauses before however.
+  text: Choice A is incorrect. However is a conjunctive adverb; a comma alone cannot join these
+    independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon is appropriate, but therefore signals a consequence rather
-    than the stated contrast.
+  text: Choice C is incorrect. Therefore signals a consequence, but the clauses compare distinct
+    advantages of the two formats.
 - type: paragraph
-  text: Choice D is incorrect. The comma plus and is grammatical, but it presents the properties
-    as additive rather than contrasting the tradeoff.
+  text: Choice D is incorrect. The scaffold comma remains after the insertion, leaving an extra
+    comma between and and the second independent clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone cannot join the two independent clauses before however.
+  error: comma-splice-conjunctive-adverb
+  note: However is a conjunctive adverb; a comma alone cannot join these independent clauses.
 - option: C
-  error: wrong-relation
-  note: A semicolon is appropriate, but therefore signals a consequence rather than the stated contrast.
+  error: result-for-contrast
+  note: Therefore signals a consequence, but the clauses compare distinct advantages of the two
+    formats.
 - option: D
-  error: punctuation-and-relation
-  note: The comma plus and is grammatical, but it presents the properties as additive rather than
-    contrasting the tradeoff.
+  error: extra-comma-after-coordinator
+  note: The scaffold comma remains after the insertion, leaving an extra comma between and and the
+    second independent clause.

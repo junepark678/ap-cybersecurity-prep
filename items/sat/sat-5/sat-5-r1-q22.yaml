@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: plural-subject-reported-result
+  concept: completed-pilot-methods
   evidence_kind: plural-head-subject
   direction: select-verb-form
 passage:
@@ -32,45 +32,45 @@ passage:
   paragraphs:
   - 'A city health department tested three ways to collect neighborhood noise reports: a phone line,
     a mailed form, and a short online survey. The phone line received the most reports from older
-    residents, while the online survey drew more responses from people under thirty. In its summary,
-    the department noted that the three methods ______ different groups of residents.'
+    residents, while the online survey drew more responses from people under thirty. During the
+    2018 pilot, the three methods ______ different groups of residents.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: reaches
+  A: reach
   B: was reaching
   C: has reached
   D: reached
 key: D
 support:
   quotes:
-  - The phone line received the most reports from older residents, while the online survey drew
-    more responses from people under thirty
-  convention: subject-verb-agreement
+  - During the 2018 pilot
+  - the three methods
+  - different groups of residents
+  convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. The subject methods is plural, and simple past reached describes the
-    completed survey results.
+  text: Choice D is correct. The 2018 pilot is a completed trial, so simple past reached fits. The
+    subject methods is plural; the other options either disagree with it or use present perfect
+    despite the closed time period.
 - type: paragraph
-  text: Choice A is incorrect. The plural subject methods does not take reaches, and the present
-    tense conflicts with the completed survey.
+  text: Choice A is incorrect. The plural subject methods takes the plural present form reach, but
+    the explicitly completed pilot calls for past tense.
 - type: paragraph
-  text: Choice B is incorrect. The plural subject requires were, and the progressive form is not
-    needed to report the survey outcome.
+  text: Choice B is incorrect. Was is singular, but methods is plural.
 - type: paragraph
-  text: Choice C is incorrect. The plural subject methods requires have, and present perfect does
-    not match the completed survey account.
+  text: Choice C is incorrect. The singular verb has disagrees with the plural subject methods;
+    the pilot’s closed time period also favors simple past.
 distractors:
 - option: A
-  error: agreement-and-tense
-  note: The plural subject methods does not take reaches, and the present tense conflicts with the
-    completed survey.
+  error: tense-period-mismatch
+  note: The plural subject methods takes the plural present form reach, but the explicitly completed
+    pilot calls for past tense.
 - option: B
-  error: agreement-and-aspect
-  note: The plural subject requires were, and the progressive form is not needed to report the survey
-    outcome.
+  error: subject-verb-agreement
+  note: Was is singular, but methods is plural.
 - option: C
-  error: auxiliary-number-and-tense
-  note: The plural subject methods requires have, and present perfect does not match the completed
-    survey account.
+  error: singular-verb-plural-subject
+  note: The singular verb has disagrees with the plural subject methods; the pilot’s closed time
+    period also favors simple past.

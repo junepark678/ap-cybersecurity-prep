@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense-sequence
-  concept: historical-event-sequence
+  concept: proposal-at-next-meeting
   evidence_kind: temporal-marker
-  direction: past-perfect
+  direction: simple-past
 passage:
   kind: text
   paragraphs:
@@ -46,27 +46,28 @@ key: C
 support:
   quotes:
   - At the next meeting
-  convention: verb-tense
+  - council members
+  convention: simple-past
 rationale:
 - type: paragraph
-  text: Choice C is correct. The proposal occurs at the next meeting in the past narrative, so simple
-    past gives the appropriate finite verb.
+  text: Choice C is correct. At the next meeting dates the proposal in the historical sequence,
+    so simple past is appropriate. The passage gives no later past viewpoint from which the proposal
+    would already have occurred; had proposed is therefore unsupported.
 - type: paragraph
-  text: Choice A is incorrect. The present tense breaks the passage’s past-time sequence.
+  text: Choice A is incorrect. The surrounding historical narrative and the dated next meeting call
+    for past tense.
 - type: paragraph
-  text: Choice B is incorrect. Past perfect would place the proposal before the next meeting, although
-    the sentence locates it at that meeting.
+  text: Choice B is incorrect. Past perfect requires a later past viewpoint, which the passage does
+    not supply.
 - type: paragraph
-  text: Choice D is incorrect. The future tense conflicts with the passage’s account of a subsequent
-    event in the 1930s.
+  text: Choice D is incorrect. The proposal occurs at the next meeting in a past historical account.
 distractors:
 - option: A
-  error: present-tense-shift
-  note: The present tense breaks the passage’s past-time sequence.
+  error: tense-sequence
+  note: The surrounding historical narrative and the dated next meeting call for past tense.
 - option: B
-  error: wrong-sequence
-  note: Past perfect would place the proposal before the next meeting, although the sentence locates
-    it at that meeting.
+  error: unsupported-prior-past
+  note: Past perfect requires a later past viewpoint, which the passage does not supply.
 - option: D
-  error: future-shift
-  note: The future tense conflicts with the passage’s account of a subsequent event in the 1930s.
+  error: future-tense-in-past-narrative
+  note: The proposal occurs at the next meeting in a past historical account.
