@@ -24,50 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: horizontal-distance-at-nonzero-output
-  concept: quadratic-level-set
+  task_shape: reflect-level-input-across-vertex-axis
+  concept: quadratic-symmetry
   evidence_kind: coordinate-graph
-  direction: distance-between-inputs
+  direction: infer-missing-input
 stem:
 - type: paragraph
   text: The graph shows the function g.
 - type: figure
 - type: paragraph
-  text: For what value of x is g(x)=−1? The two solutions are x₁ and x₂. What is the horizontal distance
-    |x₂−x₁|?
+  text: The graph shows one input where g(x)=−1 and the vertex of the parabola. What is the other input
+    where g(x)=−1?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The graph shows g(x)=−1 at x=0 and x=4. Their horizontal distance is |4−0|=4.
+  text: Choice B is correct. The vertex is at x=2, so the parabola is symmetric about x=2. The shown input 0 is 2 units left of that axis; the other input is 2 units right, at x=2+2=4.
 - type: paragraph
-  text: Choice A is incorrect. It reports the absolute value of the requested output, |−1|=1, instead
-    of the horizontal distance.
+  text: Choice A is incorrect. It counts the shown point as 1 unit from the axis, then reflects that incorrect offset to get 2+1=3.
 - type: paragraph
-  text: Choice C is incorrect. It adds the vertex output 7 to the horizontal offset 2 from the vertex
-    to either solution, giving 7+2=9.
+  text: Choice C is incorrect. It adds the full vertical difference 7−(−1)=8 to the vertex x-coordinate, giving 2+8=10, without taking the square root needed for a horizontal offset.
 - type: paragraph
-  text: Choice D is incorrect. It doubles the vertex output, 2(7)=14, instead of finding the separation
-    of the inputs.
+  text: Choice D is incorrect. It adds the squared horizontal offset, 4, to the vertex's y-coordinate, giving 7+4=11, mixing vertical and horizontal coordinates.
 distractors:
 - option: A
-  error: reports-target-output-magnitude
-  note: Reports |−1|=1, the magnitude of the target output.
+  error: halves-horizontal-offset
+  note: 'Treats the 2-unit offset as 1 unit and reflects it: 2+1=3.'
 - option: C
-  error: adds-vertex-output-and-offset
-  note: 'Adds the vertex output 7 and the offset 2: 7+2=9.'
+  error: adds-vertical-difference-to-vertex-x
+  note: 'Adds the vertical difference 8 to vertex x-coordinate 2: 2+8=10.'
 - option: D
-  error: doubles-vertex-output
-  note: 'Doubles the vertex output: 2(7)=14.'
-skeleton: Interpret graph intersections as roots, then use the quadratic coefficients to find their product.
+  error: adds-squared-offset-to-vertex-y
+  note: 'Adds squared horizontal offset 4 to vertex y-coordinate 7: 7+4=11.'
+skeleton: Locate the vertex's vertical axis, then reflect the known level input across it.
 params:
   a: 2
   h: 2
   k: 7
   level: -1
-task: What is the horizontal distance |x₂−x₁|?
+task: What is the other input where g(x)=−1?
 bindings:
 - in: stem
-  text: For what value of x is g(x)=<<level>>? The two solutions are x₁ and x₂. What is the horizontal
-    distance |x₂−x₁|?
+  text: The graph shows one input where g(x)=<<level>> and the vertex of the parabola. What is the other
+    input where g(x)=<<level>>?
 - in: figure
   at: curves.g.expr
   text: -<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>
@@ -75,10 +72,10 @@ bindings:
   at: curves.g.label
   text: g
 options:
-  A: '1'
+  A: '3'
   B: '4'
-  C: '9'
-  D: '14'
+  C: '10'
+  D: '11'
 key: B
 figure:
   spec: figures/sat-2-m2-upper-q10.fig.yaml
@@ -87,4 +84,4 @@ figure:
   long_description: Reading from left to right, the curve g starts at (−1, −11), rises to a high point
     at (2, 7) and falls to (5, −11). The curve g crosses the x-axis from below to above at x = about 0.13
     and crosses the x-axis from above to below at x = about 3.87. The curve g has the marked points (0,
-    −1) (labelled) and (4, −1) (labelled).
+    −1) (labelled) and (2, 7) (labelled).
