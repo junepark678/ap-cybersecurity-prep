@@ -56,7 +56,10 @@ def check_q15(item=None):
     )
     left = lm * (lc * x - ls) + la + surcharge * x
     right = rm * (rc * x + rk) + ra
-    need(left - right == gap, "q15 quotes do not have the requested difference")
+    need(
+        (left, right, left - right) == (Fraction(271, 2), Fraction(223, 2), gap),
+        "q15 individual quotes or their requested difference are wrong",
+    )
     need(
         ((slope_l + surcharge) * calibration + const_l) == (slope_r * calibration + const_r),
         "q15 inferred surcharge does not satisfy the calibration condition",
@@ -68,6 +71,16 @@ def check_q15(item=None):
     need(
         (calibration, calibration - gap / (calibrated_slope_l - slope_r), gap) == (10, 4, 24),
         "q15 reversed-gap distractor is wrong",
+    )
+    distractor = next(d for d in item["distractors"] if d["value"] == "6")
+    omitted_fixed_difference = slope_l + surcharge - slope_r
+    need(
+        omitted_fixed_difference == 4
+        and const_l - const_r == -40
+        and (gap / omitted_fixed_difference) == 6
+        and "omits the $40 fixed-price difference" in distractor["note"]
+        and "4x=24" in distractor["note"],
+        "q15 value-6 distractor does not recompute its omitted-constant error",
     )
     key = entry_checks(item, [x])
     return record(

@@ -33,7 +33,7 @@ stem:
   text: A charges \(1.5(4x-6)+0.5+Fx\), with per-unit surcharge \(F\); B charges \(1.25(4x+8)+21.5\). Prices match at 10 units. Find \(x\) when A exceeds B by 24 dollars.
 rationale:
 - type: paragraph
-  text: 'A simplifies to \((6+F)x-\frac{17}{2}\), and B to \(5x+\frac{63}{2}\). Equality at \(x=10\) gives \((6+F)10-\frac{17}{2}=50+\frac{63}{2}\), so \(F=3\). The difference A−B is then \(4x-40\). Requiring A to exceed B by 24 dollars gives \(4x-40=24\), so \(x=16\). At that order size the quotes are \(\frac{343}{2}\) and \(\frac{295}{2}\), a difference of 24. The exact response is 16.'
+  text: 'A simplifies to \((6+F)x-\frac{17}{2}\), and B to \(5x+\frac{63}{2}\). Equality at \(x=10\) gives \((6+F)10-\frac{17}{2}=50+\frac{63}{2}\), so \(F=3\). The difference A−B is then \(4x-40\). Requiring A to exceed B by 24 dollars gives \(4x-40=24\), so \(x=16\). At that order size A charges \(\frac{271}{2}\) dollars and B charges \(\frac{223}{2}\) dollars, and their difference is 24 dollars. The exact response is 16.'
 distractors:
   - value: '10'
     error: stops-at-calibration
@@ -43,7 +43,7 @@ distractors:
     note: Reverses which quote is higher and solves (4x-40=-24), giving (x=4).
   - value: '6'
     error: ignores-initial-price-difference
-    note: Treats the requested 24-dollar difference as the order size, without using the inferred surcharge to determine the 4-dollar-per-unit difference in rates.
+    note: Correctly finds a $4-per-unit difference in rates but omits the $40 fixed-price difference, then solves 4x=24.
 skeleton: Infer a per-unit surcharge from a known equality, then model and solve a second price-difference condition.
 params:
   leftmult: 1.5

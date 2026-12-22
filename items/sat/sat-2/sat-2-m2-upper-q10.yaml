@@ -30,7 +30,7 @@ fingerprint:
   direction: infer-missing-input
 stem:
 - type: paragraph
-  text: The graph shows the function g.
+  text: The graph shows the function g. The graph of g is a downward-opening parabola.
 - type: figure
 - type: paragraph
   text: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1? The graph

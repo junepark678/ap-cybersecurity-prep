@@ -43,6 +43,10 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     spec = figure(item)
     checks.need((a, h, k, level) == (1, -1, 8, -1), "quadratic parameters changed")
+    checks.need(
+        item["stem"][0]["text"].endswith("The graph of g is a downward-opening parabola."),
+        "student stem does not state the graph's quadratic shape",
+    )
     checks.need(spec["curves"][0]["expr"] == "-1*(x--1)*(x--1)+8", "graph expression differs")
     checks.need(
         [(point["x"], point["y"]) for point in spec["points"]] == [(-4, -1), (-1, 8)],
