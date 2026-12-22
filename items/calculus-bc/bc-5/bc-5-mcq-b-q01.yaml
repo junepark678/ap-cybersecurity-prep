@@ -7,8 +7,8 @@ stem:
 - type: paragraph
   text: >-
     Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\)
-    centered at \(x=0\). What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?
-options: {A: '\(1.056\)', B: '\(1.120\)', C: '\(1.376\)', D: '\(2.760\)'}
+    centered at \(x=0\). What is \(\int_0^{0.82} P(x)\,dx\), to the nearest thousandth?
+options: {A: '\(1.096\)', B: '\(1.156\)', C: '\(1.432\)', D: '\(2.829\)'}
 key: C
 solution:
 - type: paragraph
@@ -16,20 +16,21 @@ solution:
     Write \(e^{x+x^2}=e^x e^{x^2}\). Through degree two,
     \(e^x=1+x+x^2/2+\cdots\) and \(e^{x^2}=1+x^2+\cdots\),
     so their product gives \(P(x)=1+x+3x^2/2\). Therefore
-    \(\int_0^{0.8}P(x)\,dx=[x+x^2/2+x^3/2]_0^{0.8}=1.376\).
+    \(\int_0^{0.82}P(x)\,dx=[x+x^2/2+x^3/2]_0^{0.82}=1.431884\),
+    which rounds to \(1.432\).
 methods:
 - {name: series-composition, summary: 'Multiply the Taylor series for e^x and e^{x^2}, retaining terms through degree two.'}
 - {name: definite-integral-calculator, summary: Enter the resulting quadratic polynomial and bounds in the definite-integral command.}
 distractors:
-- {option: A, error: omit-linear-term, note: 'Omits the x term, giving [x+x^3/2]_0^0.8=1.056.'}
-- {option: B, error: omit-quadratic-term, note: 'Omits the 3x^2/2 term, giving [x+x^2/2]_0^0.8=1.120.'}
-- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(0.8)=1+0.8+3(0.8)^2/2=2.760 instead of integrating.'}
+- {option: A, error: omit-linear-term, note: 'Omits the x term, giving [x+x^3/2]_0^0.82=1.095684, which rounds to 1.096.'}
+- {option: B, error: omit-quadratic-term, note: 'Omits the 3x^2/2 term, giving [x+x^2/2]_0^0.82=1.1562, which rounds to 1.156.'}
+- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(0.82)=1+0.82+3(0.82)^2/2=2.8286, which rounds to 2.829, instead of integrating.'}
 calculator_path:
-- {op: integral, expr: '1+x+3*x^2/2', from: '0', to: '0.8', reads: 'The definite integral is approximately 1.376.'}
-- {op: evaluate, expr: '0.8+0.8^2/2+0.8^3/2', reads: 'The sum is 1.376.'}
+- {op: integral, expr: '1+x+3*x^2/2', from: '0', to: '0.82', reads: 'The definite integral is approximately 1.432.'}
+- {op: evaluate, expr: '0.82+0.82^2/2+0.82^3/2', reads: 'The sum is 1.432.'}
 skeleton: Compose the series for an exponential with a quadratic input, integrate its quadratic Taylor polynomial, and evaluate the result with a calculator.
-params: {center: 0, lower: 0, upper: 0.8}
+params: {center: 0, lower: 0, upper: 0.82}
 bindings:
   - {in: stem, at: '0', text: 'Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\) centered at \(x=<<center>>\). What is \(\int_<<lower>>^{<<upper>>} P(x)\,dx\), to the nearest thousandth?'}
   - {in: path, text: '1+x+3*x^2/2'}
-task: What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?
+task: What is \(\int_0^{0.82} P(x)\,dx\), to the nearest thousandth?
