@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: true
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-point-line-extrapolation
+  concept: linear-equation-two-variables
+  evidence_kind: two-coordinate-pairs
+  direction: infer-and-evaluate
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, a line passes through \((-2,13)\) and \((4,-5)\). Find the point’s y-coordinate
+    when x is 7.
+rationale:
+- type: paragraph
+  text: The slope is \((-5-13)/(4-(-2))=-18/6=-3\). Using \((-2,13)\), the line is \(y=-3x+7\). At \(x=7\),
+    \(y=-21+7=-14\). The same result follows by starting at \((4,-5)\) and moving 3 units right, which
+    decreases y by 9.
+distractors:
+- value: '-5'
+  error: reports-calibration-y
+  note: Reports the y-coordinate −5 from the calibration point at x=4 instead of extrapolating to x=7.
+- value: '-8'
+  error: uses-coordinate-as-intercept
+  note: Uses the correct slope but treats the y-coordinate 13 at x=−2 as the intercept, so −3(7)+13=−8.
+- value: '40'
+  error: reverses-slope-sign
+  note: Reverses the sign of the slope to 3; the line through (−2,13) is then incorrectly written as y=3x+19,
+    giving 40 at x=7.
+skeleton: Infer a line’s rate of change from two points, determine its intercept, and evaluate it at a
+  new input.
+params:
+  x_one: -2
+  y_one: 13
+  x_two: 4
+  y_two: -5
+  x_query: 7
+task: Find the point’s y-coordinate
+bindings:
+- in: stem
+  text: In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\).
+    Find the point’s y-coordinate when x is <<x_query>>.
+key:
+- '-14'
