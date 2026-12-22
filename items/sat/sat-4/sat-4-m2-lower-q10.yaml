@@ -48,7 +48,7 @@ rationale:
 distractors:
 - option: A
   error: uses-intercept-slope-ratio
-  note: Divides the slope 3 by an assumed adjustment to get a small coordinate; not supported.
+  note: Treats the intercept 40 as though it were 4 and then solves x²=4 by taking a square root, giving 2.
 - option: B
   error: omits-intercept
   note: Drops the line’s constant term and solves x²=3x, whose positive solution is 3.
