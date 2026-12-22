@@ -20,58 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: confounded-evidence-explanation
-  concept: confounded-before-after-inference
-  evidence_kind: paired-benefit-and-limit
-  direction: explain-confound
+  task_shape: qualified-inference-from-confounded-comparison
+  concept: causal-attribution-limit
+  evidence_kind: before-after-and-concurrent-change
+  direction: qualify-conclusion
 passage:
   kind: text
   paragraphs:
-  - A city historian compared two neighborhood surveys conducted before and after a bus route was
-    added. In the blocks nearest the route, reported visits to the weekly market rose from 28 percent
-    to 41 percent; in blocks farther away, the share stayed near 30 percent. The surveys also show
-    that the nearer blocks had more new housing during the same period. ______, the historian cannot
-    separate the route’s effect from the housing growth.
+  - A county library system extended evening hours at four branches in September. At those branches,
+    average monthly visits rose from 8,200 in the preceding six months to 9,600 in the following six
+    months. During the same period, all four branches also began a free tutoring program. At two
+    branches where hours did not change, visits averaged about 7,900 in both periods, and no tutoring
+    program was introduced. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Although the increase near the route proves that the route caused more visits
-  B: Because the farther blocks had no new housing
-  C: Since the surveys establish that housing had no effect
-  D: Because housing also increased near the route
-key: D
+  A: The comparison establishes that extended hours, rather than tutoring, caused the entire increase in visits.
+  B: The unchanged visits at the other branches show that the tutoring program had no effect on attendance.
+  C: The visits rose after the hours extension, but the comparison cannot isolate its effect from the tutoring program.
+  D: Because visits were stable at the other branches, extending hours had no effect at any branch.
+key: C
 support:
   quotes:
-  - reported visits to the weekly market rose from 28 percent to 41 percent
-  - the nearer blocks had more new housing during the same period
-  - the historian cannot separate the route’s effect from the housing growth
+  - average monthly visits rose from 8,200 in the preceding six months to 9,600 in the following six months.
+  - all four branches also began a free tutoring program.
+  - visits averaged about 7,900 in both periods, and no tutoring program was introduced.
 rationale:
 - type: paragraph
-  text: Choice D is correct. This reason clause directly explains why the surveys cannot separate
-    the route’s effect from the simultaneous housing growth; the comparison shows an association
-    but not which change produced it.
+  text: Choice C is correct. Visits increased at the branches that extended their hours, while those
+    branches also began tutoring. The unchanged comparison branches had neither change. The observed
+    difference is consistent with an effect of the extension, but the comparison cannot separate it
+    from the program introduced at the same branches.
 - type: paragraph
-  text: Choice A is incorrect. The surveys show that visits rose where the route was added, but
-    housing also increased there, so they do not prove the route caused the change.
+  text: Choice A is incorrect. Hours and tutoring changed together at the four branches, so the data
+    do not establish that hours alone caused the full increase.
 - type: paragraph
-  text: Choice B is incorrect. The text says the nearer blocks had more new housing; it does not
-    state that the farther blocks had none.
+  text: Choice B is incorrect. Stable visits at branches without tutoring do not show what the program
+    did at branches where it was introduced alongside extended hours.
 - type: paragraph
-  text: Choice C is incorrect. The surveys report concurrent housing growth and do not isolate or
-    rule out its effect.
+  text: Choice D is incorrect. Stable visits at branches without an hours extension do not rule out
+    an effect of extended hours at the four branches where visits increased.
 distractors:
 - option: A
-  error: unsupported-causal-conclusion
-  note: The surveys show that visits rose where the route was added, but housing also increased
-    there, so they do not prove the route caused the change.
+  error: attributes-confounded-increase-to-one-change
+  note: Hours and tutoring changed together at the four branches, so the data do not establish that hours alone caused the full increase.
 - option: B
-  error: unsupported-absence-claim
-  note: The text says the nearer blocks had more new housing; it does not state that the farther
-    blocks had none.
-- option: C
-  error: unsupported-exclusion
-  note: The surveys report concurrent housing growth and do not isolate or rule out its effect.
+  error: generalizes-from-no-program-sites
+  note: Stable visits at branches without tutoring do not show what the program did at branches where it was introduced alongside extended hours.
+- option: D
+  error: treats-comparison-as-disproof
+  note: Stable visits at branches without an hours extension do not rule out an effect of extended hours at the four branches where visits increased.
