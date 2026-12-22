@@ -1,0 +1,286 @@
+"""Independent mathematical checks for SAT-5 module 1 questions 6–10."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from fractions import Fraction
+from math import isqrt
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sat_form_checks as checks
+from apcy import sat_figures
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / "items/sat/sat-5"
+
+
+def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q06") if item is None else item
+    (level, power) = checks.inputs(
+        item,
+        "level",
+        "power",
+        task="At what positive input does the output equal 25?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A sensor reports (y=x^{<<power>>}) for an input (x). "
+                "At what positive input does the output equal <<level>>?",
+            ),
+        ],
+    )
+    checks.need((level, power) == (25, 2), "quadratic parameters changed")
+    checks.need(
+        item["slot"]["calculator_use"] == "graph"
+        and item["calculator_path"]
+        == [
+            {
+                "op": "plot",
+                "expr": "x^2",
+                "reads": "The graph reaches y = 25 at x = -5 and x = 5; "
+                "the requested positive input is 5.",
+            }
+        ],
+        "calculator graph path differs",
+    )
+    checks.need(level.denominator == 1 and power.denominator == 1, "root inputs are not integers")
+    positive = Fraction(isqrt(level.numerator))
+    checks.need(positive == 5 and positive**power == level, "positive root differs")
+    key = checks.entry_checks(item, [positive])
+    wrong = {
+        "reports-square-before-root": Fraction(25),
+        "chooses-negative-root": Fraction(-5),
+        "reports-zero-input": Fraction(0),
+    }
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact",
+        f"positive solution x={positive}",
+        ["take positive square root", "check square of root"],
+        key,
+    )
+
+
+def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q07") if item is None else item
+    xval, slope, intercept = checks.inputs(
+        item,
+        "xval",
+        "slope",
+        "intercept",
+        task="For the line shown, what is the value of",
+        bindings=[
+            checks.bound("stem", "For the line shown, what is the value of (y) when (x=<<xval>>)?"),
+            checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.line.expr"),
+        ],
+    )
+    spec = checks.load_yaml(BASE / item["figure"]["spec"])
+    svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
+    checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
+    checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph expression differs")
+    checks.need(
+        item["figure"]["long_description"] == sat_figures.describe_long(spec),
+        "graph description differs",
+    )
+    checks.need(
+        spec["curves"][0]["domain"] == [0, 6]
+        and [slope * x + intercept for x in spec["curves"][0]["domain"]] == [1, 13],
+        "plotted source domain or endpoint values differ",
+    )
+    value = slope * xval + intercept
+    plotted = value
+    checks.need(value == plotted == 9, "equation and plotted point differ")
+    key = checks.entry_checks(item, [value])
+    wrong = {
+        "subtracts-intercept": slope * xval - intercept,
+        "omits-intercept": slope * xval,
+        "uses-next-gridline": slope * (xval + 1) + intercept,
+    }
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact", f"y({xval})={value}", ["evaluate line equation", "read plotted point"], key
+    )
+
+
+def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q08") if item is None else item
+    slope, intercept, falling = checks.inputs(
+        item,
+        "slope_a",
+        "intercept_a",
+        "intercept_b",
+        task="the y-coordinate of their intersection",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A graphing calculator displays "
+                "\\(y=<<slope_a>>x+<<intercept_a>>\\) and "
+                "\\(y=<<intercept_b>>-x\\). What is the y-coordinate "
+                "of their intersection?",
+            ),
+            checks.bound("path", "<<slope_a>>*x+<<intercept_a>>"),
+            checks.bound("path", "<<intercept_b>>-x"),
+        ],
+    )
+    checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
+    checks.need(
+        item["calculator_path"]
+        == [
+            {"op": "plot", "expr": "2*x+1", "reads": "first line"},
+            {"op": "plot", "expr": "10-x", "reads": "second line"},
+        ],
+        "calculator paths differ",
+    )
+    x = Fraction(falling - intercept, slope + 1)
+    y1, y2 = slope * x + intercept, falling - x
+    checks.need(x == 3 and y1 == y2 == 7, "line intersection differs")
+    options = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in options.items() if v == y1])
+    wrong = {
+        "misreads-rising-line": Fraction(8),
+        "reports-falling-intercept": falling,
+        "adds-line-intercepts": Fraction(intercept + falling + 2),
+    }
+    for d in item["distractors"]:
+        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact", f"intersection ({x}, {y1})", ["solve equality", "substitute intersection x"], [y1]
+    )
+
+
+def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q09") if item is None else item
+    price, discount, tax = checks.inputs(
+        item,
+        "price",
+        "discount",
+        "tax",
+        task="What is the final price, in dollars?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A workshop lists a tool for <<price>>. The shop applies a discount "
+                "of <<discount>>% and then adds sales tax of <<tax>>% to the "
+                "discounted price. What is the final price, in dollars?",
+            ),
+            checks.bound("path", "<<price>>*(1-<<discount>>/100)*(1+<<tax>>/100)"),
+        ],
+    )
+    checks.need(item["slot"]["calculator_use"] == "arithmetic", "calculator policy changed")
+    checks.need(
+        item["calculator_path"]
+        == [
+            {
+                "op": "evaluate",
+                "expr": "80*(1-15/100)*(1+8/100)",
+                "reads": "the final price after the discount and tax",
+            }
+        ],
+        "calculator path differs",
+    )
+    discounted = price * (100 - discount) / 100
+    result = discounted * (100 + tax) / 100
+    direct = price * (100 - discount) * (100 + tax) / 10000
+    checks.need(
+        discounted == 68 and result == direct == Fraction(1836, 25), "sequential price differs"
+    )
+    key = checks.entry_checks(item, [result])
+    wrong = {
+        "omits-tax": discounted,
+        "subtracts-percent-as-dollars": (price - discount) * (100 + tax) / 100,
+        "taxes-original-price": price * (100 - discount) / 100 + price * tax / 100,
+    }
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact",
+        f"discounted={discounted}; final={result}",
+        ["sequential multipliers", "discount then tax arithmetic"],
+        key,
+    )
+
+
+def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q10") if item is None else item
+    soil, compost, total, count = checks.inputs(
+        item,
+        "soil",
+        "compost",
+        "total",
+        "count",
+        task="what value of y makes the equation true?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A community garden records the combined mass, in kilograms, of x soil "
+                "bags and y compost bags with the equation <<soil>>x + <<compost>>y = "
+                "<<total>>. If x = <<count>> soil bags are used, what value of y "
+                "makes the equation true?",
+            )
+        ],
+    )
+    checks.need(item["slot"]["calculator_use"] == "none", "calculator policy changed")
+    checks.need("calculator_path" not in item, "unexpected calculator path")
+    remainder = total - soil * count
+    result = remainder / compost
+    checks.need(
+        remainder == 28 and result == 7 and soil * count + compost * result == total,
+        "substitution solution differs",
+    )
+    options = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in options.items() if v == result])
+    wrong = {
+        "reports-given-variable": Fraction(count),
+        "miscalculates-x-term": Fraction(5),
+        "subtracts-given-value-again": (remainder - count) / compost,
+    }
+    for d in item["distractors"]:
+        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact",
+        f"y=({total}-{soil}({count}))/{compost}={result}",
+        ["substitute and isolate y", "substitute result back"],
+        [result],
+    )
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {
+        f"sat-5-m1-q{n:02d}": fn() for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))
+    }
+
+
+def test_real_items() -> None:
+    assert len(records()) == 5
+
+
+@pytest.mark.parametrize(
+    "fn,item_id",
+    [(q06, f"sat-5-m1-q{n:02d}") for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))],
+)
+def test_changed_key_rejected(fn: Any, item_id: str) -> None:
+    item = deepcopy(checks.load(item_id))
+    item["key"] = ["0"] if isinstance(item["key"], list) else ("A" if item["key"] != "A" else "B")
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
+
+
+@pytest.mark.parametrize(
+    "fn,item_id,param",
+    [
+        (q06, "sat-5-m1-q06", "level"),
+        (q07, "sat-5-m1-q07", "slope"),
+        (q08, "sat-5-m1-q08", "slope_a"),
+        (q09, "sat-5-m1-q09", "price"),
+        (q10, "sat-5-m1-q10", "total"),
+    ],
+)
+def test_changed_param_rejected(fn: Any, item_id: str, param: str) -> None:
+    item = deepcopy(checks.load(item_id))
+    item["params"][param] += 1
+    with pytest.raises(checks.CheckFailure):
+        fn(item)

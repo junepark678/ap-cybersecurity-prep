@@ -38,10 +38,10 @@ rationale:
     (y=1+2(4)=9). Reading the plotted line at (x=4) gives the same output.
 distractors:
 - value: '7'
-  error: uses-input-as-output
-  note: Reads the input value instead of the graph’s output.
-- value: '8'
   error: subtracts-intercept
+  note: Subtracts the intercept instead of adding it, giving 2(4) - 1 = 7.
+- value: '8'
+  error: omits-intercept
   note: Subtracts the starting value from the output calculation, giving (2(4)=8).
 - value: '11'
   error: uses-next-gridline
@@ -51,7 +51,7 @@ params:
   xval: 4
   slope: 2
   intercept: 1
-task: when
+task: For the line shown, what is the value of
 bindings:
 - in: stem
   text: For the line shown, what is the value of (y) when (x=<<xval>>)?

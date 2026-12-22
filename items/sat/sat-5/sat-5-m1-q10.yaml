@@ -40,8 +40,8 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Reports the given value x = 4 as the value of y without solving the equation.
 - type: paragraph
-  text: 'Choice B is incorrect. Subtracts the x-term to get 28, but then divides by the sum 3 + 4 rather
-    than by the y-coefficient: If the x-term is mistakenly calculated as 20 instead of 12, then (40 − 20)/4 = 5.'
+  text: 'Choice B is incorrect. Calculates the x-term as 4(5) = 20 instead of 3(4) = 12, then solves
+    (40 − 20)/4 = 5.'
 - type: paragraph
   text: 'Choice C is incorrect. After finding 4y = 28, subtracts the given x-value once more before dividing:
     (28 − 4)/4 = 6.'
@@ -50,9 +50,8 @@ distractors:
   error: reports-given-variable
   note: Reports the given value x = 4 as the value of y without solving the equation.
 - option: B
-  error: divides-by-sum-of-coefficients
-  note: 'Subtracts the x-term to get 28, but then divides by the sum 3 + 4 rather than by the y-coefficient:
-    If the x-term is mistakenly calculated as 20 instead of 12, then (40 − 20)/4 = 5.'
+  error: miscalculates-x-term
+  note: 'Calculates the x-term as 4(5) = 20 instead of 3(4) = 12, then solves (40 − 20)/4 = 5.'
 - option: C
   error: subtracts-given-value-again
   note: 'After finding 4y = 28, subtracts the given x-value once more before dividing: (28 − 4)/4 = 6.'
