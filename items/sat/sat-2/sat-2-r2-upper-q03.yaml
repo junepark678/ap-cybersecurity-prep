@@ -30,10 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A field team studying a desert moss exposed matched samples to dry air for 48 hours. In both
-    groups, the samples lost most of their water. Microscopy showed that most cells in one group
-    remained intact after drying; in that group, growth resumed in most samples when water was restored
-    gradually, whereas many cells ruptured after sudden soaking. The team called the moss ______.'
+  - 'A field team studying a desert moss assigned matched samples to two groups for different rewatering
+    treatments, then exposed them to dry air for 48 hours. In both groups, the samples lost most of
+    their water. After drying, microscopy showed that most cells in the gradual-rewatering group
+    remained intact; growth resumed in most samples in that group. Many cells ruptured in the group
+    assigned to sudden soaking. The team called the moss ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -46,15 +47,15 @@ key: A
 support:
   quotes:
   - 'In both groups, the samples lost most of their water.'
-  - 'Microscopy showed that most cells in one group remained intact after drying'
-  - 'growth resumed in most samples when water was restored gradually'
-  - 'many cells ruptured after sudden soaking.'
+  - 'After drying, microscopy showed that most cells in the gradual-rewatering group remained intact'
+  - 'growth resumed in most samples in that group.'
+  - 'Many cells ruptured in the group assigned to sudden soaking.'
 rationale:
 - type: paragraph
   text: Choice A is correct. The substantial water loss establishes exposure to desiccation rather than
-    avoidance. The cell observations show that most cells remained intact after drying, while the
-    separate sample-level result shows that growth resumed in most samples only under gradual
-    rewetting. Together these findings support tolerance of drying without implying tolerance of abrupt
+    avoidance. After drying, microscopy showed that most cells in the gradual-rewatering group remained
+    intact, and growth resumed in most samples in that group. Many cells in the sudden-soaking group
+    ruptured. Together these findings support tolerance of drying without implying tolerance of abrupt
     rehydration.
 - type: paragraph
   text: Choice B is incorrect. Many cells ruptured after sudden soaking, and the growth result was

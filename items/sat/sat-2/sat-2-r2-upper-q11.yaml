@@ -34,8 +34,7 @@ passage:
     were assigned to each schedule and received the same total water over 12 days; watering timing
     was the intended difference. The table reports survivors. Light and temperature were not separately
     controlled, so placement could affect survival as well as schedule. The assignment method was not
-    specified. Near the window, the counts were 20 daily and 18 every third day; away from the window,
-    they were 5 daily and 13 every third day.
+    specified.
   table:
     columns:
     - Placement
@@ -64,10 +63,8 @@ options:
 key: A
 support:
   quotes:
-  - 'At each placement, 20 seedlings were assigned to each schedule'
-  - 'Light and temperature were not separately controlled, so placement could affect survival as well as schedule.'
-  - 'Near the window, the counts were 20 daily and 18 every third day'
-  - 'away from the window, they were 5 daily and 13 every third day.'
+  - 'Placement Daily Every third day Near window 20 18 Away from window 5 13'
+  - 'The assignment method was not specified.'
 rationale:
 - type: paragraph
   text: Choice A is correct. The totals are 31 survivors with every-third-day watering (18 + 13) and 25
