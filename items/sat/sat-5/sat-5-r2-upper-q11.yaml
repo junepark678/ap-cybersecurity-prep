@@ -20,21 +20,22 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-two-measures
-  concept: shelter-and-seedlings
+  concept: seedling-shelter-two-outcomes
   evidence_kind: paired-table-measures
   direction: describe-with-causal-limit
 passage:
   kind: text
   paragraphs:
-  - A field team tested whether a low stone wall could reduce wind exposure for seedlings on a dry plateau.
-    They placed identical seedlings at equal distances on the wall's sheltered and exposed sides, then
-    counted broken stems after a week. The team also recorded soil moisture, since the sheltered side
-    might retain more water. The counts below summarize the trial. The team cautioned that the short trial
-    could not show whether any protection would persist through a full growing season.
+  - A field team tested whether a low stone wall could reduce wind exposure for seedlings on a dry
+    plateau. They placed identical seedlings at equal distances on the wall's sheltered and exposed
+    sides, then counted broken stems after a week. The team also recorded soil moisture, since the
+    sheltered side might retain more water. The counts below summarize the trial. The team cautioned
+    that the short trial could not show whether any protection would persist through a full growing
+    season.
   table:
     columns:
     - Side
@@ -53,36 +54,37 @@ stem:
 - type: paragraph
   text: Which choice best describes what the data support?
 options:
-  A: Exposed seedlings had fewer broken stems, while their soil moisture was lower; the stem counts are
-    8 exposed and 3 sheltered.
-  B: Both sides had equal soil moisture, making wind the only possible explanation; the recorded percentages
-    are 18% and 11%.
-  C: The wall will protect seedlings throughout the growing season; the team explicitly says its weeklong
-    trial cannot establish that.
-  D: The sheltered-side seedlings had fewer broken stems, while their soil moisture was also higher.
+  A: Exposed seedlings had fewer broken stems, and their soil moisture was higher.
+  B: The two sides had the same soil moisture, although the exposed side had more broken stems.
+  C: The weeklong counts establish that the wall will protect seedlings all season.
+  D: Sheltered seedlings had fewer broken stems and higher soil moisture than exposed seedlings.
 key: D
 support:
   quotes:
   - counted broken stems after a week
-  - could not show whether any protection would persist through a full growing season
+  - soil moisture
+  - short trial could not show whether any protection would persist through a full growing season
 rationale:
 - type: paragraph
-  text: Choice D is correct. The table shows 3 broken stems versus 8 and 18% versus 11% soil moisture;
-    both outcomes differ, so the trial supports an association but does not isolate wind as the cause.
+  text: Choice D is correct. The table reports 3 broken stems and 18% moisture on the sheltered
+    side, compared with 8 and 11% on the exposed side.
 - type: paragraph
-  text: Choice A is incorrect. The exposed group actually had 8 broken stems and the sheltered group 3.
+  text: Choice A is incorrect. The table gives the exposed side 8 broken stems and 11% moisture,
+    versus 3 and 18% sheltered.
 - type: paragraph
-  text: Choice B is incorrect. Moisture differs between groups, so the outcome cannot be attributed to
-    wind alone.
+  text: Choice B is incorrect. Soil moisture is 18% sheltered and 11% exposed, so the values are
+    not equal.
 - type: paragraph
-  text: Choice C is incorrect. A one-week trial does not establish a full-season effect.
+  text: Choice C is incorrect. The team says the short trial cannot show whether protection persists
+    through a full growing season.
 distractors:
 - option: A
-  error: reverses-side-counts
-  note: The exposed group actually had 8 broken stems and the sheltered group 3.
+  error: reverses-comparisons
+  note: The table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
 - option: B
-  error: ignores-moisture-difference
-  note: Moisture differs between groups, so the outcome cannot be attributed to wind alone.
+  error: misreads-moisture
+  note: Soil moisture is 18% sheltered and 11% exposed, so the values are not equal.
 - option: C
-  error: extrapolates-season
-  note: A one-week trial does not establish a full-season effect.
+  error: overgeneralizes-duration
+  note: The team says the short trial cannot show whether protection persists through a full growing
+    season.

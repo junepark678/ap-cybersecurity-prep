@@ -20,29 +20,29 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-study-outcome
-  concept: museum-label-design
+  concept: label-correct-identification-count
   evidence_kind: measured-identification
   direction: state-association-with-limit
 passage:
   kind: text
   paragraphs:
-  - A museum tested two labels beside a fragile ceramic bowl. The first label used a long paragraph; the
-    second used three short sentences and a small diagram. During a brief visitor study, more people who
-    read the second label correctly identified the bowl's repaired handle. The museum's educator cautioned
-    that the study tracked identification, not how long visitors looked at either label or what they remembered
-    a week later.
+  - A museum tested two labels beside a fragile ceramic bowl. The first label used a long paragraph;
+    the second used three short sentences and a small diagram. During a brief visitor study, more
+    people who read the second label correctly identified the bowl's repaired handle. The museum's
+    educator cautioned that the study tracked identification, not how long visitors looked at either
+    label or what they remembered a week later.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the study?
 options:
-  A: Readers spent longer looking at the second label during the visit.
-  B: Readers remembered the repaired handle a week after seeing the label.
-  C: The diagram, rather than the wording, improved readers’ identification.
-  D: Readers of the second label more often identified the repaired handle correctly.
+  A: Visitors spent more time studying the second label during the visit.
+  B: Readers remembered the repaired handle one week after the visit.
+  C: The diagram alone caused a higher rate of correct identification.
+  D: More readers of the second label correctly identified the repaired handle.
 key: D
 support:
   quotes:
@@ -50,22 +50,24 @@ support:
   - not how long visitors looked at either label or what they remembered a week later
 rationale:
 - type: paragraph
-  text: Choice D is correct. The observed outcome was correct identification, which occurred more often
-    among readers of the second label; the study did not measure attention duration or later memory.
+  text: Choice D is correct. The report says more readers of that label correctly identified the
+    handle; it gives a count comparison without group sizes.
 - type: paragraph
-  text: Choice A is incorrect. The study did not track how long anyone looked.
+  text: Choice A is incorrect. The study did not record how long visitors looked at either label.
 - type: paragraph
-  text: Choice B is incorrect. The educator says later memory was not measured.
+  text: Choice B is incorrect. The educator says the study did not track what visitors remembered
+    a week later.
 - type: paragraph
-  text: Choice C is incorrect. The labels also differed in sentence structure, so the diagram’s separate
-    effect is unknown.
+  text: Choice C is incorrect. The labels also differed in sentence structure, so the study cannot
+    isolate the diagram's contribution.
 distractors:
 - option: A
-  error: measures-attention
-  note: The study did not track how long anyone looked.
+  error: unmeasured-duration
+  note: The study did not record how long visitors looked at either label.
 - option: B
-  error: proves-retention
-  note: The educator says later memory was not measured.
+  error: unmeasured-memory
+  note: The educator says the study did not track what visitors remembered a week later.
 - option: C
   error: isolates-diagram
-  note: The labels also differed in sentence structure, so the diagram’s separate effect is unknown.
+  note: The labels also differed in sentence structure, so the study cannot isolate the diagram's
+    contribution.

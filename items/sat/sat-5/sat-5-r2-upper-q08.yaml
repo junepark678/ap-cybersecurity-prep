@@ -20,57 +20,59 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: decision-inference
-  concept: vent-as-moisture-route
+  concept: doorway-draft-seedlings
   evidence_kind: sequence-of-observations
   direction: test-for-airflow
 passage:
   kind: text
   paragraphs:
-  - At the conservatory, Mara had been told to keep a rare fern's leaves dry. After the morning misting,
-    she found droplets on the leaves nearest the open vent, while leaves on the far side stayed dry. The
-    vent's metal frame was cool, and the fern's potting mix was still damp from the previous day's watering.
-    Mara shut the vent before the afternoon misting, then placed a paper strip beside the fern to see
-    whether air from the corridor continued to reach it.
+  - At a greenhouse, Inez noticed that a row of seedlings beside a service door had curled leaves
+    each morning, while a row farther inside looked normal. The irrigation log showed the same schedule
+    for both rows, and the soil in each tray felt moist. She moved a lightweight ribbon to several
+    points along the doorway and watched it during the next delivery. It lifted toward the seedlings
+    whenever the door stood open, then hung still after the door closed. Inez asked the staff to
+    keep the door shut during deliveries for a week and record whether the morning curling changed.
 stem:
 - type: paragraph
-  text: Which inference about Mara's decision is best supported by the passage?
+  text: Which inference about Inez’s decision is best supported by the passage?
 options:
-  A: She suspects the potting mix has dried and needs another watering.
-  B: She thinks the cool frame may have chilled the leaves near the vent.
-  C: She wonders whether another plant species would tolerate the vent better.
-  D: She is testing whether the vent carries moisture-bearing air toward the fern.
+  A: She thinks both rows need more water and plans to change their irrigation schedule.
+  B: She suspects delivery workers may be brushing against leaves near the doorway.
+  C: She wonders whether the inner row needs to be moved closer to the greenhouse windows.
+  D: She suspects doorway drafts may be linked to the curled leaves and plans to test that link.
 key: D
 support:
   quotes:
-  - placed a paper strip beside the fern to see whether air from the corridor continued to reach it
+  - It lifted toward the seedlings whenever the door stood open, then hung still after the door
+    closed
+  - record whether the morning curling changed
 rationale:
 - type: paragraph
-  text: Choice D is correct. Droplets appeared near the vent, so Mara checks for continued air movement
-    after closing it; the paper strip can help her determine whether the corridor remains a route for
-    moisture.
+  text: Choice D is correct. The ribbon moved toward the seedlings only while the door was open,
+    and her proposed weeklong change targets that exposure while tracking the same symptom.
 - type: paragraph
-  text: Choice A is incorrect. She is trying to determine whether the potting mix needs another watering;
-    the passage says it was still damp.
+  text: Choice A is incorrect. The log shows the same schedule and both trays were moist; her proposed
+    change concerns the doorway.
 - type: paragraph
-  text: Choice B is incorrect. She is measuring whether the cool metal frame lowered the leaf temperature;
-    no temperature measurement is described.
+  text: Choice B is incorrect. No contact with the seedlings is described; her ribbon test tracks
+    air movement at the open door.
 - type: paragraph
-  text: Choice C is incorrect. She is comparing the fern with another plant to identify a more suitable
-    species; no second plant is mentioned.
+  text: Choice C is incorrect. The observed difference is near the doorway, and the planned door
+    closure addresses drafts rather than light.
 distractors:
 - option: A
-  error: tests-pot-moisture
-  note: She is trying to determine whether the potting mix needs another watering; the passage says it
-    was still damp.
+  error: assumes-underwatering
+  note: The log shows the same schedule and both trays were moist; her proposed change concerns
+    the doorway.
 - option: B
-  error: isolates-temperature
-  note: She is measuring whether the cool metal frame lowered the leaf temperature; no temperature measurement
-    is described.
+  error: blames-handling
+  note: No contact with the seedlings is described; her ribbon test tracks air movement at the open
+    door.
 - option: C
-  error: compares-fern-varieties
-  note: She is comparing the fern with another plant to identify a more suitable species; no second plant
-    is mentioned.
+  error: changes-light
+  note: The observed difference is near the doorway, and the planned door closure addresses drafts
+    rather than light.

@@ -20,60 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-symbolic-motive
-  concept: cartographic-memory
-  evidence_kind: repeated-location-and-dialogue
-  direction: preserve-social-history
+  concept: watch-first-customer-memory
+  evidence_kind: object-history-and-dialogue
+  direction: preserve-personal-history
 passage:
   kind: text
   paragraphs:
-  - In a novella, a retired cartographer keeps a blank square on the wall map where a demolished footbridge
-    once stood. Her grandson offers to draw the new road that replaced it, but she asks him to leave the
-    square untouched until the next spring. On their walks, she still turns toward the river at the old
-    crossing, even though the path now ends at a locked gate. When the grandson asks whether she wants
-    the bridge rebuilt, she says only that the map should remember where people used to meet.
+  - In a novella, a retired clockmaker keeps a stopped pocket watch in the window of her shop. Her
+    apprentice offers to replace its worn spring, but she asks him to wait until the shop's final
+    day. Each evening she winds the watch once, though its hands never move. When he asks why she
+    continues, she replies that the watch belonged to the first customer who trusted her with a
+    repair, and that she wants it present when the shop closes. The apprentice sets a small cushion
+    beside it.
 stem:
 - type: paragraph
-  text: What does the cartographer's response most strongly suggest about why she keeps the square blank?
+  text: What does the clockmaker’s explanation suggest about the watch’s importance to her?
 options:
-  A: She is secretly preparing a plan to rebuild the bridge; she never proposes rebuilding and redirects
-    the question to memory.
-  B: She values the map's record of the community's former gathering place, even though the bridge is
-    gone.
-  C: She is unable to understand the new road's route; no difficulty reading or interpreting the map is
-    described.
-  D: She wants to keep her grandson from contributing to the map; she asks only that one square remain
-    blank for a stated reason.
+  A: She plans to reopen the shop after the announced closing.
+  B: The watch recalls the trust that began her work; she wants it there at closing.
+  C: She hopes the apprentice will discover how to repair the stopped watch.
+  D: She believes the stopped watch still keeps accurate time for customers.
 key: B
 support:
   quotes:
-  - the map should remember where people used to meet
+  - belonged to the first customer who trusted her with a repair
+  - wants it present when the shop closes
 rationale:
 - type: paragraph
-  text: Choice B is correct. Her words link the location to past meetings, and preserving the blank space
-    avoids replacing that memory with a road that serves a different purpose.
+  text: Choice B is correct. She identifies it as belonging to her first trusting customer and says
+    she wants it present on the shop's final day.
 - type: paragraph
-  text: Choice A is incorrect. She is secretly preparing a plan to rebuild the bridge; she never proposes
-    rebuilding and redirects the question to memory.
+  text: Choice A is incorrect. She says she wants the watch present when the shop closes, not that
+    she plans to reopen.
 - type: paragraph
-  text: Choice C is incorrect. She is unable to understand the new road's route; no difficulty reading
-    or interpreting the map is described.
+  text: Choice C is incorrect. She declines the repair until the final day and explains the watch's
+    personal significance.
 - type: paragraph
-  text: Choice D is incorrect. She wants to keep her grandson from contributing to the map; she asks only
-    that one square remain blank for a stated reason.
+  text: Choice D is incorrect. The passage says its hands never move; her explanation concerns its
+    history and the shop's closing.
 distractors:
 - option: A
-  error: plans-reconstruction
-  note: She is secretly preparing a plan to rebuild the bridge; she never proposes rebuilding and redirects
-    the question to memory.
+  error: expects-reopening
+  note: She says she wants the watch present when the shop closes, not that she plans to reopen.
 - option: C
-  error: cannot-read-new-map
-  note: She is unable to understand the new road's route; no difficulty reading or interpreting the map
-    is described.
+  error: tests-apprentice
+  note: She declines the repair until the final day and explains the watch's personal significance.
 - option: D
-  error: rejects-grandson
-  note: She wants to keep her grandson from contributing to the map; she asks only that one square remain
-    blank for a stated reason.
+  error: mistakes-function
+  note: The passage says its hands never move; her explanation concerns its history and the shop's
+    closing.

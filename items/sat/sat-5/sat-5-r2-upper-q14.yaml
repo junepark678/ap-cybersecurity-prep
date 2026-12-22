@@ -20,62 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-evidence-standard
-  concept: archive-repair-logs
+  concept: unsigned-sketch-attribution
   evidence_kind: provenance-and-analogy
   direction: limit-claims-to-source
 passage:
   kind: text
   paragraphs:
-  - A neighborhood archive received a box of handwritten repair logs from a former theater. The archivist
-    arranged the pages by date, but noticed that several months were missing. One volunteer proposed filling
-    the gaps by copying entries from a nearby theater's logs, whose building had the same heating system.
-    The archivist instead cataloged the surviving pages as fragments and added a note that the other theater's
-    records might help researchers frame questions, not supply missing entries. She then recorded the
-    box's original order in a separate index.
+  - A community arts center received a set of unsigned stage sketches attributed by one donor to
+    a well-known designer. The paper and ink matched materials used during the designer's career,
+    but the center's catalog showed that the sketches had entered the collection decades later with
+    no maker recorded. A curator displayed them under the title 'Workshop drawings, maker unknown'
+    and added the donor's attribution to the research file. She noted that the resemblance could
+    guide future examination, while the current records could not establish who drew them.
 stem:
 - type: paragraph
   text: Which inference about the archivist's approach is best supported?
 options:
-  A: She considers the other theater's logs useless for any purpose; she explicitly says they may help
-    researchers frame questions.
-  B: She believes matching heating systems make the theaters' repair histories interchangeable; her refusal
-    to fill gaps rejects that inference.
-  C: She distinguishes evidence that can guide interpretation from evidence that can establish what happened
-    at the theater.
-  D: She values a complete chronological account above the reliability of entries; she keeps gaps visible
-    and documents original order.
+  A: She rules out the donor’s attribution because the drawings are unsigned.
+  B: She accepts the attribution because the materials match the designer’s period.
+  C: She keeps the attribution as a lead but leaves authorship unconfirmed.
+  D: She treats the late catalog entry as proof another artist made the sketches.
 key: C
 support:
   quotes:
-  - might help researchers frame questions, not supply missing entries
-  - recorded the box's original order in a separate index
+  - paper and ink matched materials used during the designer's career
+  - entered the collection decades later with no maker recorded
+  - could not establish who drew them
 rationale:
 - type: paragraph
-  text: Choice C is correct. She allows the other logs to suggest questions but refuses to treat them
-    as this theater's events; recording the box's original order also preserves provenance for later interpretation.
+  text: Choice C is correct. She preserves the donor's claim for research but labels the maker unknown
+    because resemblance and collection records do not identify the artist.
 - type: paragraph
-  text: Choice A is incorrect. She considers the other theater's logs useless for any purpose; she explicitly
-    says they may help researchers frame questions.
+  text: Choice A is incorrect. She keeps the attribution in the research file, so she has not ruled
+    it out.
 - type: paragraph
-  text: Choice B is incorrect. She believes matching heating systems make the theaters' repair histories
-    interchangeable; her refusal to fill gaps rejects that inference.
+  text: Choice B is incorrect. The passage says material resemblance can guide examination but cannot
+    establish who drew the sketches.
 - type: paragraph
-  text: Choice D is incorrect. She values a complete chronological account above the reliability of entries;
-    she keeps gaps visible and documents original order.
+  text: Choice D is incorrect. The missing maker record leaves authorship unsettled; it does not
+    identify a different artist.
 distractors:
 - option: A
-  error: rejects-comparison-entirely
-  note: She considers the other theater's logs useless for any purpose; she explicitly says they may help
-    researchers frame questions.
+  error: dismisses-anonymous-work
+  note: She keeps the attribution in the research file, so she has not ruled it out.
 - option: B
-  error: assumes-identical-buildings
-  note: She believes matching heating systems make the theaters' repair histories interchangeable; her
-    refusal to fill gaps rejects that inference.
+  error: treats-match-as-proof
+  note: The passage says material resemblance can guide examination but cannot establish who drew
+    the sketches.
 - option: D
-  error: prioritizes-clean-timeline
-  note: She values a complete chronological account above the reliability of entries; she keeps gaps visible
-    and documents original order.
+  error: misreads-catalog-gap
+  note: The missing maker record leaves authorship unsettled; it does not identify a different artist.
