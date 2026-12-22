@@ -13,6 +13,28 @@ grid:
   step: 1
 label_every: 1
 scale: 35
+points:
+- x: 0
+  y: 11
+  curve: f
+- x: 1
+  y: 6
+  curve: f
+- x: 2
+  y: 3
+  curve: f
+- x: 3
+  y: 2
+  curve: f
+- x: 4
+  y: 3
+  curve: f
+- x: 5
+  y: 6
+  curve: f
+- x: 6
+  y: 11
+  curve: f
 curves:
 - id: f
   expr: (x-3)*(x-3)+2

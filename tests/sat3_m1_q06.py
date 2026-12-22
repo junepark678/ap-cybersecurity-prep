@@ -17,31 +17,34 @@ BASE = ROOT / "items/sat/sat-3"
 
 def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q06") if item is None else item
-    x, a = checks.inputs(
+    x, a, b = checks.inputs(
         item,
         "xval",
         "a",
-        task="what is the value",
+        "b",
+        task="What value does the model get?",
         bindings=[
             checks.bound(
-                "stem", r"For x = <<xval>>, what is the value of \((x+<<a>>)^{2}-(x-<<a>>)^{2}\)?"
+                "stem",
+                r"A model evaluates the expression \((x+<<a>>)^{2}-(x-<<b>>)^{2}\) at x = "
+                r"<<xval>>. What value does the model get?",
             )
         ],
     )
-    expanded = (x + a) ** 2 - (x - a) ** 2
-    identity = (2 * a) * (2 * x)
-    checks.need(expanded == identity == 32, "expansion and difference-of-squares disagree")
-    key = checks.entry_checks(item, [identity])
+    expanded = (x + a) ** 2 - (x - b) ** 2
+    factored = (a + b) * (2 * x + a - b)
+    checks.need(expanded == factored == 35, "expansion and difference-of-squares disagree")
+    key = checks.entry_checks(item, [expanded])
     wrong = {
-        "omits-one-cross-term": 2 * a * x,
-        "adds-squared-values": (x + a) ** 2 + (x - a) ** 2,
-        "squares-constant-difference": (2 * a) ** 2,
+        "omits-square-on-second-binomial": (x + a) ** 2 - (x - b),
+        "reverses-subtraction-order": -expanded,
+        "squares-difference-of-values": ((x + a) - (x - b)) ** 2,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"difference is {identity}",
+        f"difference is {expanded}",
         ["expand both squares", "factor as a difference of squares"],
         key,
     )
@@ -111,19 +114,29 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
     checks.need(spec["curves"][0]["expr"] == f"(x-{axis})*(x-{axis})+2", "graph expression changed")
+    description = item["figure"]["long_description"]
+    checks.need(
+        description == sat_figures.describe_long(spec),
+        "long description differs from the plot specification",
+    )
+    for x in range(7):
+        y = (x - axis) ** 2 + 2
+        checks.need(f"({x}, {y})" in description, f"description omits plotted point ({x}, {y})")
     fl, fr = (left - axis) ** 2 + 2, (right - axis) ** 2 + 2
     difference = fl - fr
     checks.need((fl, fr, difference) == (3, 6, -3), "graph evaluations or difference disagree")
     opts = item["options"]
     checks.keyed(item, [k for k, v in opts.items() if Fraction(v.replace("−", "-")) == difference])
+    opts = checks.numeric_options(item)
+    checks.need(list(opts.values()) == sorted(opts.values()), "numeric choices are not increasing")
     wrong = {
         "reverses-output-order": fr - fl,
-        "adds-one-to-difference": 7,
+        "adds-instead-of-subtracting": fl + fr,
         "reports-y-intercept": axis**2 + 2,
     }
     for d in item["distractors"]:
         checks.need(
-            Fraction(opts[d["option"]].replace("−", "-")) == wrong[d["error"]],
+            opts[d["option"]] == wrong[d["error"]],
             f"unreproduced {d['error']}",
         )
     return checks.record(
@@ -138,36 +151,35 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     (weeks,) = checks.inputs(
         item,
         "weeks",
-        task="Which conclusion is best supported by this study?",
+        task=(
+            "Which change to its study design would best support a causal conclusion about the app?"
+        ),
         bindings=[
             checks.bound(
                 "stem",
-                "A district invited families to try a new reading app. Families chose whether to "
-                "use it. After <<weeks>> weeks, students in families that used the app had higher"
-                " average reading scores than students in families that did not. Which conclusion"
-                " is best supported by this study?",
+                "A district plans to study a new reading app for <<weeks>> weeks and determine "
+                "whether it improves students' reading scores. Which change to its study design "
+                "would best support a causal conclusion about the app?",
             )
         ],
     )
+    checks.need(weeks == 6, "study duration changed")
+    checks.need(item["key"] == "D", "causal design key changed")
     checks.need(
-        weeks == 5 and "Families chose" in item["stem"][0]["text"], "self-selection is missing"
-    )
-    checks.need(item["key"] == "D", "self-selected observational data supports association only")
-    checks.need(
-        "association" in item["options"]["D"] and "caused" in item["options"]["D"],
-        "key does not state causal limit",
+        "Randomly assign" in item["options"]["D"] and "compare" in item["options"]["D"],
+        "key does not specify random assignment and comparison",
     )
     expected = {
-        "association-proves-causation": "A",
-        "design-limit-means-no-effect": "B",
-        "group-average-universalizes": "C",
+        "larger-self-selected-sample": "A",
+        "longer-observation-only": "B",
+        "matches-only-one-factor": "C",
     }
     for d in item["distractors"]:
         checks.need(d["option"] == expected[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "structural",
-        "self-selection permits association, not causal attribution",
-        ["identify observational design", "consider confounding and assignment"],
+        "random assignment supports causal attribution",
+        ["identify random assignment", "compare outcomes between assigned groups"],
     )
 
 
@@ -293,6 +305,13 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
         item["key"] = "A" if item["key"] != "A" else "B"
     with pytest.raises(checks.CheckFailure):
         fn(item)
+
+
+def test_q09_changed_study_design_prompt_rejected() -> None:
+    item = deepcopy(checks.load("sat-3-m1-q09"))
+    item["stem"][0]["text"] = "Which change would help?"
+    with pytest.raises(checks.CheckFailure):
+        q09(item)
 
 
 @pytest.mark.parametrize(

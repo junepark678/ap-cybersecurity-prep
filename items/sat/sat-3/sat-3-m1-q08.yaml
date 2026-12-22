@@ -39,8 +39,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Subtracts f(2) from f(5), giving 6 − 3 = 3.
 - type: paragraph
-  text: Choice C is incorrect. Adds 1 to the correct difference of 3 − 6 = −3, then reports the absolute
-    difference plus 1.
+  text: Choice C is incorrect. Adds the two outputs instead of subtracting them, giving 3 + 6 = 9.
 - type: paragraph
   text: Choice D is incorrect. Evaluates the graph at x = 0, where the y-intercept is 11.
 distractors:
@@ -48,8 +47,8 @@ distractors:
   error: reverses-output-order
   note: Subtracts f(2) from f(5), giving 6 − 3 = 3.
 - option: C
-  error: adds-one-to-difference
-  note: Adds 1 to the correct difference of 3 − 6 = −3, then reports the absolute difference plus 1.
+  error: adds-instead-of-subtracting
+  note: Adds f(2) and f(5), giving 3 + 6 = 9.
 - option: D
   error: reports-y-intercept
   note: Evaluates the graph at x = 0, where the y-intercept is 11.
@@ -72,12 +71,13 @@ bindings:
 options:
   A: −3
   B: '3'
-  C: '7'
+  C: '9'
   D: '11'
 key: A
 figure:
   spec: figures/sat-3-m1-q08.fig.yaml
   svg: figures/sat-3-m1-q08.svg
-  alt: Graph of the curve f on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at
-    (3, 2) and rises to (6, 11).
+  alt: Graph of the curve f on the interval from x = 0 to 6, with 7 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point
+    at (3, 2) and rises to (6, 11). The curve f has the marked points (0, 11), (1, 6), (2, 3),
+    (3, 2), (4, 3), (5, 6) and (6, 11).
