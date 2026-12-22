@@ -132,39 +132,58 @@ def q21(item=None):
     )
     need(
         (t_first, f_at_1, t_second, f_at_3, g_scale, g_base)
-        == (1, 6, 3, 24, 9, Fraction(3, 2)),
+        == (1, 6, 3, 54, 9, Fraction(3, 2)),
         "q21 model data changed",
     )
-    growth_squared = Fraction(f_at_3, f_at_1) ** Fraction(2, t_second - t_first)
-    need(growth_squared == 4, "f growth factor squared does not follow from its two values")
-    f_base = Fraction(2)
-    f_scale = Fraction(f_at_1, 1) / f_base
-    need(f_scale == 3 and f_scale * f_base == f_at_1 and f_scale * f_base**3 == f_at_3,
-         "reconstructed f model does not match both given values")
-    ratio_at_3 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 3
-    ratio_at_4 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 4
-    need(ratio_at_3 == Fraction(64, 81) < 1, "f is not below g at t=3")
-    need(ratio_at_4 == Fraction(256, 243) > 1, "f does not exceed g at t=4")
-    need(Fraction(f_base, g_base) > 1, "ratio does not increase with integer t")
-    opts = numeric_options(item)
-    answer = 4
-    keyed(item, [k for k, v in opts.items() if v == answer])
-    need(opts == {"A": 0, "B": 4, "C": 5, "D": 11}, "q21 crossover options changed")
+    gap = t_second - t_first
+    f_base_to_gap = Fraction(f_at_3, f_at_1)
     need(
-        Fraction(f_scale * f_base**3) == 24
-        and Fraction(g_scale) * Fraction(g_base) ** 3 == Fraction(243, 8),
+        gap == 2 and f_base_to_gap == 9,
+        "f growth factor does not follow from its two given values",
+    )
+    # The positive exponential base whose square is 9 is 3.
+    f_base = Fraction(3)
+    f_scale = Fraction(f_at_1, 1) / f_base**t_first
+    need(
+        f_scale == 2
+        and f_scale * f_base**t_first == f_at_1
+        and f_scale * f_base**t_second == f_at_3,
+        "reconstructed f model does not match both given values",
+    )
+    ratio_base = f_base / g_base
+    ratio_at_2 = Fraction(f_scale, g_scale) * ratio_base**2
+    ratio_at_3 = Fraction(f_scale, g_scale) * ratio_base**3
+    need(ratio_at_2 == Fraction(8, 9) < 1, "f is not below g at t=2")
+    need(ratio_at_3 == Fraction(16, 9) > 1, "f does not exceed g at t=3")
+    need(ratio_base == 2 > 1, "ratio does not increase with integer t")
+    opts = numeric_options(item)
+    answer = 3
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    need(opts == {"A": 0, "B": 3, "C": 4, "D": 11}, "q21 crossover options changed")
+    # Independently compare the model values at adjacent integers.
+    need(
+        Fraction(f_scale * f_base**2) == 18
+        and Fraction(g_scale) * Fraction(g_base) ** 2 == Fraction(81, 4),
         "model values at the last failing input do not reproduce",
     )
     need(
-        Fraction(f_scale * f_base**4) == 48
-        and Fraction(g_scale) * Fraction(g_base) ** 4 == Fraction(729, 16),
+        Fraction(f_scale * f_base**3) == 54
+        and Fraction(g_scale) * Fraction(g_base) ** 3 == Fraction(243, 8),
         "model values at the first successful input do not reproduce",
+    )
+    # Each distractor is checked against its stated selection error.
+    need(Fraction(f_scale) == 2 < Fraction(g_scale), "A does not select a failing initial input")
+    need(ratio_at_3 > 1 and opts["C"] == answer + 1, "C is not one integer after crossover")
+    ratio_at_11 = Fraction(f_scale, g_scale) * ratio_base**opts["D"]
+    need(
+        ratio_at_11 == Fraction(4096, 9) > 1 and opts["D"] == 11 > answer,
+        "D does not reproduce a late qualifying input",
     )
     return record(
         "exact",
-        f"f(t)=3·2^t; ratios at 3 and 4 are {ratio_at_3} and {ratio_at_4}; first integer={answer}",
+        f"f(t)=2·3^t; ratios at 2 and 3 are {ratio_at_2} and {ratio_at_3}; first integer={answer}",
         ["reconstruct the exponential rule from two values, then compare ratios",
-         "derive the growth factor from f(3)/f(1), then test the adjacent integers"],
+         "derive the base from the two given outputs, then test adjacent integers"],
     )
 
 
