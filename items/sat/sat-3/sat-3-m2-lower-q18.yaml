@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q18
+slot:
+  number: 18
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-roots
+  concept: factoring
+  evidence_kind: symbolic
+  direction: select-greater-root
+stem:
+- type: paragraph
+  text: What is the greater solution to (x^2-7x+12=0)?
+rationale:
+- type: paragraph
+  text: The numbers 3 and 4 multiply to 12 and add to 7, so x² − 7x + 12 = (x − 3)(x − 4) = 0. The solutions
+    are 3 and 4, and the greater is 4. As a second derivation, the quadratic formula gives x = (7 ± √(49
+    − 48))/2 = (7 ± 1)/2, so the roots are 3 and 4; the greater is 4.
+distractors:
+- value: '3'
+  error: selects-smaller-root
+  note: Factoring gives roots 3 and 4, but this reports the smaller root.
+- value: '12'
+  error: reports-product
+  note: Reports the product of the two roots, 12, instead of either solution.
+- value: '7'
+  error: reports-root-sum
+  note: Reports the sum of the roots, 7, rather than the greater root.
+skeleton: Solve a quadratic equation by factoring and identify the greater root.
+params:
+  power: 2
+  sum: 7
+  product: 12
+  zero: 0
+task: What is the greater solution to
+bindings:
+- in: stem
+  text: What is the greater solution to (x^<<power>>-<<sum>>x+<<product>>=<<zero>>)?
+key:
+- '4'
