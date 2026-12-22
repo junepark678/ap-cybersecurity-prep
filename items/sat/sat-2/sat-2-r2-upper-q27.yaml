@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: notes-synthesis
   concept: moth-survey-comparison-and-causal-limits
@@ -29,30 +29,27 @@ fingerprint:
   direction: report-pattern-without-causal-claim
 passage:
   kind: notes
-  lead: 'A student is writing about an invented field project on nocturnal moths and has taken these
-    notes:'
+  lead: 'A student is writing about an invented field project on nocturnal moths and has taken these notes:'
   notes:
-  - At the reserve, volunteers surveyed moths on 12 nights in early summer and 12 nights in late
-    summer.
+  - At the reserve, volunteers surveyed moths on 12 nights in early summer and 12 nights in late summer.
   - They used the same lamp model and ran each survey for two hours after sunset.
-  - The late-summer surveys recorded 18% fewer moths overall.
-  - 'The mix of species also shifted: three species were more frequent late in summer, while two
-    were less frequent.'
+  - Late-summer surveys recorded 18% fewer moths overall.
+  - 'The species mix shifted: three species were more frequent late in summer, while two were less frequent.'
   - Rain fell during four early-summer surveys and one late-summer survey.
-  - The project did not test whether weather or seasonal timing caused the changes.
+  - The project did not test whether weather or seasonal timing caused either pattern.
 stem:
 - type: paragraph
   text: Which choice best synthesizes the notes to compare the survey results while accurately representing
     what the project did and did not establish?
 options:
-  A: The same lamp and schedule were used in both periods, and seasonal timing rather than weather
-    caused the decline.
-  B: Late summer brought 18% fewer moths; three species rose and two fell in frequency, so the species
-    mix stayed unchanged.
-  C: Late summer brought 18% fewer moths; three species were more frequent and two less frequent.
-    The project did not determine the cause.
-  D: Volunteers surveyed on 12 nights in each period; rain fell on four late-summer nights and one
-    early-summer night.
+  A: Using the same equipment and duration, volunteers found 18% fewer moths late in summer; because rain
+    was less common then, seasonal timing must have caused the decline.
+  B: Late summer had 18% fewer moths, although the species mix shifted; the five species changes show
+    that total abundance stayed constant.
+  C: With the lamp and survey duration held constant, late-summer counts were 18% lower and the species
+    mix shifted, but the project did not establish why either pattern occurred.
+  D: The two periods had the same number of survey nights, and rain occurred on four late-summer nights
+    but one early-summer night, leaving the abundance comparison uncertain.
 key: C
 support:
   notes:
@@ -62,27 +59,31 @@ support:
   - 4
   - 6
   quotes:
-  - The late-summer surveys recorded 18% fewer moths overall
+  - Late-summer surveys recorded 18% fewer moths overall
   - three species were more frequent late in summer, while two were less frequent
+  - did not test whether weather or seasonal timing caused either pattern
 rationale:
 - type: paragraph
-  text: Choice C is correct. It reports both observed changes and preserves uncertainty about their
-    cause.
+  text: 'Choice C is correct. It combines the controlled survey setup with both observed differences and
+    respects the explicit limit: neither weather nor seasonal timing was tested as a cause.'
 - type: paragraph
-  text: Choice A is incorrect. The project did not determine whether seasonal timing or weather
-    caused the changes.
+  text: Choice A is incorrect. The counts and setup are reported accurately, but fewer rainy nights late
+    in summer do not establish seasonal timing as the cause.
 - type: paragraph
-  text: Choice B is incorrect. The frequency changes among five species mean the mix shifted.
+  text: Choice B is incorrect. A change in the relative frequency of five species does not show that total
+    abundance stayed constant, and the notes report a lower total count.
 - type: paragraph
-  text: Choice D is incorrect. The notes report four rainy early-summer surveys and one rainy late-summer
-    survey.
+  text: Choice D is incorrect. It reverses the rain counts and omits the species-mix result; the project’s
+    causal limit does not erase the observed count difference.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: The project did not determine whether seasonal timing or weather caused the changes.
+  error: unsupported-causal-inference
+  note: Fewer rainy nights late in summer do not establish seasonal timing as the cause.
 - option: B
-  error: contradicted-summary
-  note: The frequency changes among five species mean the mix shifted.
+  error: relative-frequency-for-total-count
+  note: A change in the relative frequency of five species does not show that total abundance stayed constant,
+    and the notes report a lower total count.
 - option: D
-  error: reversed-rain-counts
-  note: The notes report four rainy early-summer surveys and one rainy late-summer survey.
+  error: reversed-rain-counts-and-omission
+  note: It reverses the rain counts and omits the species-mix result; the project’s causal limit does
+    not erase the observed count difference.
