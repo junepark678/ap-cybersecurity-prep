@@ -42,14 +42,14 @@ rationale:
   text: Choice D is incorrect. Adds the coordinate magnitudes, |−2|+|−3|=5, instead of their signed values.
 distractors:
 - option: B
-  error: adds-instead-of-substituting
-  note: "Reports the first coordinate, x=−2, without adding y."
+  error: reports-x-only
+  note: Reports x=−2 without adding y.
 - option: C
-  error: reports-equation-total
-  note: Reports the magnitude of x−y but overlooks the negative signs while solving, yielding 1.
+  error: reports-x-minus-y
+  note: Reports x−y=1 instead of adding the coordinates.
 - option: D
-  error: adds-right-side-and-difference
-  note: Reports x=-3 alone instead of x+y.
+  error: adds-coordinate-magnitudes
+  note: Adds |−2|+|−3|=5 instead of the signed coordinates.
 skeleton: Solve a two-equation linear system and add its two coordinates.
 params:
   a: 2
