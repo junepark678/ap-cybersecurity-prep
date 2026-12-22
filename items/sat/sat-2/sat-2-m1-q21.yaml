@@ -28,32 +28,32 @@ fingerprint:
   direction: compare-growth-rates-at-integer-inputs
 stem:
 - type: paragraph
-  text: For integer values of t, the exponential model f satisfies f(1)=6 and f(3)=24. Another exponential model is g(t)=9·1.5ᵗ. What is the least integer t for which f(t)>g(t)?
+  text: For integer values of t, the exponential model f satisfies f(1)=6 and f(3)=54. Another exponential model is g(t)=9·1.5ᵗ. What is the least integer t for which f(t)>g(t)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Write f(t)=a·rᵗ. From f(3)/f(1)=r²=24/6=4, so the positive growth factor is r=2 and a=6/2=3. Thus f(t)=3·2ᵗ. Dividing by g(t) gives f(t)/g(t)=(1/3)(4/3)ᵗ. At t=3 this is 64/81<1, while at t=4 it is 256/243>1. Since 4/3>1, the ratio increases with integer t, so 4 is the first integer that works.
+  text: Choice B is correct. Write f(t)=a·rᵗ. From f(3)/f(1)=r²=54/6=9, the positive growth factor is r=3, and a=6/3=2. Thus f(t)=2·3ᵗ. Dividing by g(t) gives f(t)/g(t)=(2/9)·2ᵗ. At t=2 this is 8/9<1, while at t=3 it is 16/9>1. Since the ratio doubles at each integer step, it is increasing, so 3 is the first integer that works.
 - type: paragraph
-  text: Choice A is incorrect. At t=3, the ratio is 64/81<1, so f(5) is still less than g(5); this is the last integer before the crossover, not a value satisfying the inequality.
+  text: Choice A is incorrect. At t=0, f(0)=2 while g(0)=9, so f(0)>g(0) is false.
 - type: paragraph
-  text: Choice C is incorrect. This is one integer later than needed. The ratio is already 256/243>1 at t=4, so t=5 cannot be the least integer.
+  text: Choice C is incorrect. This is one integer later than needed. The ratio is already 16/9>1 at t=3, so t=4 is later than the first qualifying integer.
 - type: paragraph
-  text: Choice D is incorrect. This is a late input; the ratio already exceeds 1 at t=4, so t=11 is not least.
+  text: Choice D is incorrect. This is a late input; the ratio at t=11 is (2/9)·2¹¹=4096/9>1, but t=3 already qualifies, so 11 is not least.
 distractors:
 - option: A
   error: tests-initial-input-instead-of-first-crossover
-  note: At t=0, f(0)=3 while g(0)=9, so this input does not satisfy f(t)>g(t).
+  note: At t=0, f(0)=2 while g(0)=9, so this input does not satisfy f(t)>g(t).
 - option: C
   error: waits-one-integer-after-crossover
-  note: At t=4 the ratio already exceeds 1, so 5 is not the least qualifying integer.
+  note: At t=3 the ratio is already 16/9>1, so 4 is not the least qualifying integer.
 - option: D
   error: selects-late-input-instead-of-first-crossover
-  note: At t=4 the ratio already exceeds 1, so 11 is not the least qualifying integer.
+  note: At t=3 the ratio is already 16/9>1, so 11 is not the least qualifying integer.
 skeleton: Compare two exponential models and identify their first integer crossover.
 params:
   t_first: 1
   f_at_1: 6
   t_second: 3
-  f_at_3: 24
+  f_at_3: 54
   g_scale: 9
   g_base: 1.5
 task: What is the least integer t for which f(t)>g(t)?
@@ -62,7 +62,7 @@ bindings:
   text: For integer values of t, the exponential model f satisfies f(<<t_first>>)=<<f_at_1>> and f(<<t_second>>)=<<f_at_3>>. Another exponential model is g(t)=<<g_scale>>·<<g_base>>ᵗ. What is the least integer t for which f(t)>g(t)?
 options:
   A: '0'
-  B: '4'
-  C: '5'
+  B: '3'
+  C: '4'
   D: '11'
 key: B
