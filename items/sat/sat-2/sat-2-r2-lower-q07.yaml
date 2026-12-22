@@ -39,38 +39,40 @@ passage:
       whether this changes survival rates.
   - label: Text 2
     paragraphs:
-    - A second team tracked fish in a larger marsh and also found juveniles moving through open channels.
-      Its observations therefore match the first team's finding about how young fish move through the marsh.
+    - A second team tracked fish in a larger marsh and found that juveniles reached cover through clear
+      gaps between reed patches. It also noted that adult fish were most often seen near the marsh edge.
 stem:
 - type: paragraph
-  text: Which finding from the second team is most directly consistent with the first team's conclusion?
+  text: Which finding from the second team is most directly consistent with the first team's conclusion about channel conditions and juvenile movement?
 options:
-  A: Juveniles in the larger marsh also moved through open channels.
-  B: Juveniles in the larger marsh avoided all areas with dense reeds.
+  A: Juveniles in the larger marsh reached cover through clear gaps between reed patches.
+  B: Adult fish in the larger marsh were most often seen near the marsh edge.
   C: Open channels caused juveniles in the larger marsh to survive longer.
   D: Juveniles in the larger marsh used channels only to escape predators.
 key: A
 support:
   quotes:
-  - also found juveniles moving through open channels
+  - juveniles reached cover through clear gaps between reed patches
 rationale:
 - type: paragraph
-  text: Choice A is correct. Like the first team, the second team observed juveniles moving through open
-    channels.
+  text: Choice A is correct. The first team found juveniles reached shelter more quickly when channels
+    were clear; the second found juveniles reaching cover through clear gaps between reed patches. Both
+    observations connect clear passages with juvenile movement without claiming a survival effect.
 - type: paragraph
-  text: Choice B is incorrect. The second team reports channel use, not avoidance of dense reeds.
+  text: Choice B is incorrect. Adult fish near the marsh edge does not address channel conditions or
+    juvenile movement.
 - type: paragraph
-  text: Choice C is incorrect. The second team's observation of channel use does not establish a survival
-    effect.
+  text: Choice C is incorrect. Neither team's observations establish that clear channels caused juveniles
+    to survive longer.
 - type: paragraph
   text: Choice D is incorrect. The passage does not limit channel use to escaping predators.
 distractors:
 - option: B
-  error: movement-reversal
-  note: The second team reports channel use, not avoidance of dense reeds.
+  error: irrelevant-observation
+  note: Adult fish near the marsh edge does not address channel conditions or juvenile movement.
 - option: C
   error: causal-overreach
-  note: The second team's observation of channel use does not establish a survival effect.
+  note: Neither team's observations establish that clear channels caused juveniles to survive longer.
 - option: D
   error: claim-misattribution
   note: The passage does not limit channel use to escaping predators.

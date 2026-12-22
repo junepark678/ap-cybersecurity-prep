@@ -47,9 +47,8 @@ options:
 key: D
 support:
   quotes:
-  - An urban planning class compared two proposed designs for a small plaza. One design
-    reserved the central space for a weekly market; the other placed benches and shade
-    trees there. The class concluded that the second design would be more use
+  - An urban planning class compared two proposed designs for a small plaza. One design reserved the central space for a weekly market; the other placed benches and shade trees there. The class concluded that the second design would be more useful on ordinary weekdays, when few vendors were expected.
+  - the market could still be accommodated on Saturdays by closing the surrounding street to traffic.
 rationale:
 - type: paragraph
   text: Choice D is correct. Even so signals that the Saturday market remains possible despite the
