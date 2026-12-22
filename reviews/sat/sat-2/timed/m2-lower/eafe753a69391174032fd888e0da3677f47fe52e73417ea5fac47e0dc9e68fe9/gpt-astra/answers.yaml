@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: ec5cd753e277aa2e4a1f12122283c7a145ad831f72597fcb5153d53a2d22daad
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Factoring gives (x-1)(x-4)=0. The larger root is 4."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The initial volume is 5 liters and the rate is (23-5)/6=3 liters per minute. Thus W=3t+5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles, 23+34=57 degrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The means are 2.5 and 9. The regression slope is 14/5=2.8, so the day 5 prediction is 9+2.8(5-2.5)=16."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "Cancel the equal linear charges to get n^2=89-8=81. Nine posters cost 89+2(9)=107 dollars."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "7"
+  reasoning: "Subtract the mileage cost from the total to get 31-3(8)=7 dollars."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "20"
+  reasoning: "By the difference of squares the expression is 10(2x)=20x, so a=20."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Equating the expressions gives 2x+1=-x+10, so 3x=9 and x=3."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The Pythagorean theorem gives a hypotenuse of sqrt(81+144)=15."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The x-intercepts are 8 and 15, making 8 the smaller zero."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Comparing similarly scoring volunteers within pairs reduces the influence of initial score differences on treatment comparisons."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The total is 18+6n and the spending cap means it must be at most 78."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The expression is (x-7/2)^2, which vanishes only at x=3.5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "7"
+  reasoning: "External tangency means the radii sum to 10, so QP=10-3=7."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "19"
+  reasoning: "Multiplying by 4 gives 3x-5=2x+14, so x=19."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Collecting terms gives (10-6+4)x-6-12-7=8x-25."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The intercept is 17-3(6)=-1. With slope 3 this gives f(x)=3x-1."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "9"
+  reasoning: "Complete the square to get y=(x+4)^2-9. Raising the minimum from -9 to 0 requires 9 units."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The customer pays 75% of 3 times 4 dollars, which is 0.75(12)=9 dollars."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The width is 30/2-9=6 and height is 810/(9 times 6)=15. Two bases and four walls have area 2(54)+30(15)=558."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "A feasible y requires k-x>3x+8, so k>4x+8>=16. With k=17, x=2 and y=15 work."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Substitute (2,-6) into y=a(x-4)^2-10 to get a=1. At y=-3 the x-values are 4 plus or minus sqrt(7), separated by 2sqrt(7), about 5.3."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
