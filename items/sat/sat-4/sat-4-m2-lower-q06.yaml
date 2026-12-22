@@ -31,41 +31,41 @@ fingerprint:
 stem:
 - type: paragraph
   text: A machine has 12 pages queued and adds 6 pages for each batch. The number x of batches is a nonnegative
-    integer. Which inequality describes exactly the batch counts that keep the total below 60 pages?
+    integer. Which inequality describes exactly the batch counts that keep the total below 72 pages?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The total is 6x + 12, so 6x + 12 < 60. Subtracting 12 gives 6x < 48, and
-    dividing by 6 gives x < 8. Since x is a nonnegative integer, this describes exactly 0 through 7 batches.
+  text: Choice B is correct. The total is 6x + 12, so 6x + 12 < 72. Subtracting 12 gives 6x < 60, and
+    dividing by 6 gives x < 10. Since x is a nonnegative integer, this describes exactly 0 through 9 batches.
 - type: paragraph
-  text: Choice A is incorrect. Subtracting 18 instead of 12 gives 6x < 42, so x < 7.
+  text: Choice A is incorrect. Subtracting 18 instead of 12 gives 6x < 54, so x < 9.
 - type: paragraph
-  text: Choice C is incorrect. Subtracting only 6 from 60 gives 6x < 54, so x < 9.
+  text: Choice C is incorrect. Subtracting only 6 from 72 gives 6x < 66, so x < 11.
 - type: paragraph
-  text: Choice D is incorrect. Ignoring the 12 pages gives 6x < 60, so x < 10.
+  text: Choice D is incorrect. Ignoring the 12 pages gives 6x < 72, so x < 12.
 distractors:
 - option: A
   error: wrong-subtraction
-  note: Subtracting 18 instead of 12 gives 6x < 42, so x < 7.
+  note: Subtracting 18 instead of 12 gives 6x < 54, so x < 9.
 - option: C
   error: subtracts-one-term
-  note: Subtracting only 6 from 60 gives 6x < 54, so x < 9.
+  note: Subtracting only 6 from 72 gives 6x < 66, so x < 11.
 - option: D
   error: omits-fixed-amount
-  note: Ignoring the 12 pages gives 6x < 60, so x < 10.
+  note: Ignoring the 12 pages gives 6x < 72, so x < 12.
 skeleton: Translate a contextual upper bound into a linear inequality and solve it for the number of batches.
 params:
   start: 12
   rate: 6
-  limit: 60
-task: Which inequality describes exactly the batch counts that keep the total below 60 pages?
+  limit: 72
+task: Which inequality describes exactly the batch counts that keep the total below 72 pages?
 bindings:
 - in: stem
   text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. The number x of batches
     is a nonnegative integer. Which inequality describes exactly the batch counts that keep the total below
     <<limit>> pages?
 options:
-  A: x < 7
-  B: x < 8
-  C: x < 9
-  D: x < 10
+  A: x < 9
+  B: x < 10
+  C: x < 11
+  D: x < 12
 key: B

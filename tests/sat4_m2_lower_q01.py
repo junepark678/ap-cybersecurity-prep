@@ -87,7 +87,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
         "sign-error-after-elimination": -x,
-        "wrong-coefficient-after-elimination": Fraction(round(Fraction(15, 4))),
+        "wrong-coefficient-after-elimination": Fraction(15, 4),
         "reports-other-variable": y,
     }
     for d in item["distractors"]:
