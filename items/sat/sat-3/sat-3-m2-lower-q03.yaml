@@ -35,35 +35,35 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice B is correct. Relative to angle A, the opposite side is BC = 12 and the hypotenuse is AB
-    = 13. Thus sin A = 12/13 ≈ 0.923, which rounds to 0.92. The legs also confirm AB = √(5² + 12²) = √169
-    = 13.
+  text: Choice B is correct. Relative to angle A, BC=8 is opposite and AB=17 is the hypotenuse, so sin
+    A=8/17≈0.47. The other leg is AC=15, and 8²+15²=64+225=289=17², confirming the side lengths.
 - type: paragraph
-  text: 'Choice A is incorrect. Uses the adjacent side AC instead of the opposite side: 5/13 ≈ 0.38.'
+  text: 'Choice A is incorrect. It subtracts the adjacent side from the hypotenuse before dividing by
+    the hypotenuse: (17−15)/17≈0.12.'
 - type: paragraph
-  text: 'Choice C is incorrect. Reverses the sine ratio: 13/12 ≈ 1.08.'
+  text: Choice C is incorrect. It uses opposite over adjacent, 8/15≈0.53, the tangent ratio.
 - type: paragraph
-  text: Choice D is incorrect. Uses the tangent ratio 12/5 = 2.40 instead of sine.
+  text: 'Choice D is incorrect. It uses the adjacent leg over the hypotenuse: 15/17≈0.88.'
 distractors:
 - option: A
-  error: adjacent-over-hypotenuse
-  note: 'Uses the adjacent side AC instead of the opposite side: 5/13 ≈ 0.38.'
+  error: subtracts-adjacent-from-hypotenuse
+  note: 'It subtracts the adjacent side from the hypotenuse before dividing by the hypotenuse: (17−15)/17≈0.12.'
 - option: C
-  error: hypotenuse-over-opposite
-  note: 'Reverses the sine ratio: 13/12 ≈ 1.08.'
-- option: D
   error: opposite-over-adjacent
-  note: Uses the tangent ratio 12/5 = 2.40 instead of sine.
+  note: It uses opposite over adjacent, 8/15≈0.53, the tangent ratio.
+- option: D
+  error: adjacent-over-hypotenuse
+  note: 'It uses the adjacent leg over the hypotenuse: 15/17≈0.88.'
 skeleton: Identify the opposite leg and hypotenuse for the marked angle, then calculate the sine ratio.
 params:
-  hyp: 13
-  opp: 12
-  adj: 5
+  hyp: 17
+  opp: 8
+  adj: 15
 task: What is \(\sin A\) to the nearest hundredth?
 bindings:
 - in: figure
   at: title
-  text: Right triangle and angle A
+  text: Right triangle
 - in: figure
   at: segments.ab.label
   text: <<hyp>>
@@ -74,15 +74,15 @@ bindings:
   at: segments.ac.label
   text: <<adj>>
 options:
-  A: '0.38'
-  B: '0.92'
-  C: '1.08'
-  D: '2.40'
+  A: '0.12'
+  B: '0.47'
+  C: '0.53'
+  D: '0.88'
 key: B
 figure:
   spec: figures/sat-3-m2-lower-q03.fig.yaml
   svg: figures/sat-3-m2-lower-q03.svg
-  alt: 'Diagram: Right triangle and angle A. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 13. Segment BC is labelled 12. Segment AC is labelled 5. Angle ACB is marked as a right
+    AB is labelled 17. Segment BC is labelled 8. Segment AC is labelled 15. Angle ACB is marked as a right
     angle.

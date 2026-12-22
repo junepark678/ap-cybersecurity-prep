@@ -24,57 +24,56 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: line-system-intersection-x
-  concept: two-linear-functions
+  task_shape: line-parabola-intersections
+  concept: nonlinear-system-solutions
   evidence_kind: calculator-graph
-  direction: find-coordinate
+  direction: find-smaller-x-coordinate
 stem:
 - type: paragraph
-  text: The system is \(y = 2x + 1\) and \(y = -1x + 13\). What is the x-coordinate of the intersection?
+  text: The graphs of \(y=x^2\) and \(y=11x-24\) intersect at two points. What is the smaller x-coordinate
+    of the intersections?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The intersection occurs where 2x + 1 = −x + 13. Adding x and subtracting
-    1 gives 3x = 12, so x = 4. Substitution gives y = 9 in both equations, confirming (4, 9); a graph
-    of both lines shows the same point.
+  text: Choice A is correct. At an intersection, x²=11x−24, so x²−11x+24=0 and (x−3)(x−8)=0. The two x-coordinates
+    are 3 and 8, so the smaller is 3. On the graph, the curves cross at (3,9) and (8,64), confirming the
+    result.
 - type: paragraph
-  text: Choice B is incorrect. Reports y = 9 at the intersection rather than its x-coordinate.
+  text: Choice B is incorrect. It is the larger x-coordinate of the two intersections.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the intercepts to get 12, then treats that difference as the
-    x-coordinate without dividing by 3.
+  text: Choice C is incorrect. It uses the line value at x=3, y=9, as an x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. Adds the two y-intercepts, 1 + 13, instead of finding the intersection.
+  text: Choice D is incorrect. It adds the line slope and the absolute value of its intercept, 11+3.
 distractors:
 - option: B
-  error: reports-y-coordinate
-  note: Reports y = 9 at the intersection rather than its x-coordinate.
+  error: chooses-larger-intersection
+  note: It is the larger x-coordinate of the two intersections.
 - option: C
-  error: omits-slope-combination
-  note: Subtracts the intercepts to get 12, then treats that difference as the x-coordinate without dividing
-    by 3.
+  error: reports-y-coordinate
+  note: It uses the line value at x=3, y=9, as an x-coordinate.
 - option: D
-  error: adds-intercepts
-  note: Adds the two y-intercepts, 1 + 13, instead of finding the intersection.
-skeleton: Graph two linear equations and identify the coordinate of their intersection.
+  error: adds-slope-and-root
+  note: It adds the line slope and the smaller root, 11+3.
+skeleton: Set a quadratic function equal to a line, solve for both intersection inputs, then select the
+  smaller.
 params:
-  m_a: 2
-  b_a: 1
-  m_b: -1
-  b_b: 13
-task: What is the x-coordinate of the intersection?
+  m: 11
+  c: -24
+  power: 2
+task: What is the smaller x-coordinate of the intersections?
 bindings:
 - in: stem
-  text: The system is \(y = <<m_a>>x + <<b_a>>\) and \(y = <<m_b>>x + <<b_b>>\). What is the x-coordinate
-    of the intersection?
+  text: The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. What is the smaller
+    x-coordinate of the intersections?
 options:
-  A: '4'
-  B: '9'
-  C: '12'
+  A: '3'
+  B: '8'
+  C: '9'
   D: '14'
 key: A
 calculator_path:
 - op: plot
-  expr: 2*x+1
-  reads: line y = 2x + 1
+  expr: x^2
+  reads: parabola y = x squared
 - op: plot
-  expr: -x+13
-  reads: line y = negative x + 13
+  expr: 11*x-24
+  reads: line y = 11x minus 24
