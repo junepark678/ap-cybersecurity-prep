@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-variable-relation-in-linear-equation
+  concept: linear-equation-two-variables
+  evidence_kind: coordinate-constraint
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: For a point \((x,y)\), \(4x+7y=65\), and \(y\) is 3 greater than \(x\). What is the value of \(y\)?
+rationale:
+- type: paragraph
+  text: Because y is 3 greater than x, y=x+3. Substitution gives 4x+7(x+3)=65, so 11x+21=65 and x=4; therefore
+    y=7. Equivalently, x=y−3 gives 4(y−3)+7y=65, so 11y=77 and y=7.
+distractors:
+- value: '4'
+  error: reports-x-instead-of-y
+  note: Solving gives x=4, but this reports x instead of the requested y.
+- value: '5'
+  error: misdivides-linear-equation
+  note: After substitution, 11x=44; incorrectly calculating 44 divided by 11 as 2 gives x=2 and then y=5.
+- value: '8'
+  error: misadds-gap
+  note: Finds x=4 but adds 4 rather than the stated gap of 3, giving 8.
+skeleton: Substitute a stated linear relation into a linear equation in two variables, then recover the
+  requested coordinate.
+params:
+  a: 4
+  b: 7
+  total: 65
+  gap: 3
+task: What is the value of \(y\)?
+bindings:
+- in: stem
+  text: For a point \((x,y)\), \(<<a>>x+<<b>>y=<<total>>\), and \(y\) is <<gap>> greater than \(x\). What
+    is the value of \(y\)?
+key:
+- '7'
