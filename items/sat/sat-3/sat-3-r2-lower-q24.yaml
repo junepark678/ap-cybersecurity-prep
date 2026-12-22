@@ -23,52 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: choose-transition
-  concept: general-finding-followed-by-specific-instance
-  evidence_kind: finding-followed-by-instance
-  direction: mark-example
+  task_shape: transition-selection
+  concept: general-finding-and-concrete-instance
+  evidence_kind: generalization-followed-by-instance
+  direction: illustrate
 passage:
   kind: text
   paragraphs:
   - A city planning team cataloged small changes that made an old rail depot easier to adapt for
     public use. The report found that improvements to interior doors made carrying supplies easier.
-    At the storeroom, crews installed a broad lever that volunteers could press with an elbow while
-    holding boxes. ______, volunteers testing the workshop found the storeroom door easier to open
-    with full hands.
+    ______, after crews installed a broad lever at the storeroom, volunteers could open the door
+    while carrying boxes.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Even so
+  A: By contrast
   B: For example
-  C: As a result
-  D: At the same time
+  C: In sequence
+  D: In conclusion
 key: B
 support:
   quotes:
   - The report found that improvements to interior doors made carrying supplies easier.
-  - At the storeroom, crews installed a broad lever that volunteers could press with an elbow while
-    holding boxes.
+  - after crews installed a broad lever at the storeroom, volunteers could open the door while carrying
+    boxes.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The report gives a general finding about interior-door improvements,
-    and the storeroom lever and its practical use provide a specific example of that finding.
+  text: 'Choice B is correct. The sentence gives a specific instance of the report’s general finding:
+    the storeroom lever made a door easier to use while carrying supplies.'
 - type: paragraph
-  text: Choice A is incorrect. The storeroom test supports the report’s finding; it does not qualify
-    or contradict it.
+  text: Choice A is incorrect. The storeroom case supports rather than contrasts with the report’s
+    finding.
 - type: paragraph
-  text: Choice C is incorrect. The text does not say the volunteers’ test result was caused by the
-    lever installation.
+  text: Choice C is incorrect. The sentence describes a particular case, not multiple events arranged
+    in time.
 - type: paragraph
-  text: Choice D is incorrect. The text gives no timing that makes the installation and the volunteers’
-    test simultaneous.
+  text: Choice D is incorrect. The passage continues with a specific instance instead of summing
+    up the report.
 distractors:
 - option: A
-  error: unsupported-concession
-  note: The storeroom test supports the report’s finding; it does not qualify or contradict it.
+  error: unsupported-contrast
+  note: The storeroom case supports rather than contrasts with the report’s finding.
 - option: C
-  error: unsupported-causation
-  note: The text does not say the volunteers’ test result was caused by the lever installation.
+  error: sequence-mismatch
+  note: The sentence describes a particular case, not multiple events arranged in time.
 - option: D
-  error: unsupported-simultaneity
-  note: The text gives no timing that makes the installation and the volunteers’ test simultaneous.
+  error: conclusion-mismatch
+  note: The passage continues with a specific instance instead of summing up the report.

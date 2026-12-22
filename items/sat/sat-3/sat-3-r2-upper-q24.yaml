@@ -23,61 +23,59 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: joint-decoding-and-sequence-evidence
-  evidence_kind: cross-record-sequence-and-date-limit
-  direction: infers-use-and-limit-of-records
+  task_shape: transition-selection
+  concept: complementary-source-functions-and-date-limit
+  evidence_kind: distinct-record-roles-and-limit
+  direction: combine-evidence
 passage:
   kind: text
   paragraphs:
-  - A regional rail museum holds timetable cards from a line that closed before today’s station
-    names were adopted. Volunteers used a later directory to match the cards’ abbreviations to locations,
-    and the cards list several stops in sequence. A catalog note confirms that none of the cards
-    bears a date. The directory alone does not show how the cards ordered stops, and the cards alone
-    do not identify what their abbreviations mean. ______ the records establish the route’s stop
-    order, though they do not show when its service changed.
+  - A regional rail museum holds undated timetable cards from a line that closed before today’s
+    station names were adopted. Volunteers used a later directory to match the cards’ abbreviations
+    to locations; the cards list several stops in sequence. The directory decodes the abbreviations
+    but does not establish their order, while the cards give the sequence but not the locations.
+    ______ the records establish the route’s stop order, though they cannot show when its service
+    changed.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Independently,
-  B: Meanwhile,
-  C: Taken together,
-  D: For example,
+  A: In parallel,
+  B: Afterward,
+  C: In combination,
+  D: By comparison,
 key: C
 support:
   convention: transition-logic
   quotes:
-  - Volunteers used a later directory to match the cards’ abbreviations to locations, and the cards
+  - Volunteers used a later directory to match the cards’ abbreviations to locations; the cards
     list several stops in sequence.
-  - The directory alone does not show how the cards ordered stops, and the cards alone do not identify
-    what their abbreviations mean.
-  - A catalog note confirms that none of the cards bears a date.
+  - The directory decodes the abbreviations but does not establish their order, while the cards
+    give the sequence but not the locations.
+  - the records establish the route’s stop order, though they cannot show when its service changed.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The directory decodes the abbreviations and the cards provide the sequence;
-    neither source alone supports the stop-order conclusion, while the cards’ lack of dates limits
+  text: Choice C is correct. The directory supplies the locations and the cards supply their sequence,
+    so both records are needed to establish the stop order; the cards’ missing dates still limit
     claims about service changes.
 - type: paragraph
-  text: Choice A is incorrect. “Independently” suggests that the records establish the stop order
-    separately, but the directory supplies locations and the cards supply sequence; neither source
-    supports that conclusion alone.
+  text: Choice A is incorrect. This suggests separate or parallel evidence streams, but neither
+    record alone establishes a sequence of identified locations.
 - type: paragraph
-  text: Choice B is incorrect. The sentence combines evidence from two sources; it does not describe
-    events occurring at the same time.
+  text: Choice B is incorrect. The sentence draws a conclusion from the records rather than describing
+    a later event.
 - type: paragraph
-  text: Choice D is incorrect. The sentence draws a conclusion from both records rather than illustrating
-    a preceding general statement.
+  text: Choice D is incorrect. The records play complementary roles in a shared inference; the sentence
+    does not compare their similarities or differences.
 distractors:
 - option: A
-  error: independent-source-overclaim
-  note: “Independently” suggests that the records establish the stop order separately, but the directory
-    supplies locations and the cards supply sequence; neither source supports that conclusion alone.
+  error: independent-evidence-claim
+  note: This suggests separate or parallel evidence streams, but neither record alone establishes
+    a sequence of identified locations.
 - option: B
-  error: simultaneity-mismatch
-  note: The sentence combines evidence from two sources; it does not describe events occurring at
-    the same time.
+  error: unsupported-sequence
+  note: The sentence draws a conclusion from the records rather than describing a later event.
 - option: D
-  error: example-mismatch
-  note: The sentence draws a conclusion from both records rather than illustrating a preceding general
-    statement.
+  error: comparison-without-contrast
+  note: The records play complementary roles in a shared inference; the sentence does not compare
+    their similarities or differences.

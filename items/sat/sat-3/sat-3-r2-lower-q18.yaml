@@ -23,53 +23,49 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
-  concept: comma-after-complete-clause-before-concessive-clause
-  evidence_kind: independent-and-dependent-clauses
-  direction: join-contrast
+  task_shape: embedded-dependent-clause
+  concept: embedded-concession-boundaries
+  evidence_kind: interrupted-main-clause
+  direction: close-concession
 passage:
   kind: text
   paragraphs:
-  - Listeners on the eastern ridge heard the conservator’s recovered signal bell ______ although
-    visitors beside the lower courtyard wall often missed its notes. In repeated trials, a stone
-    passage muffled the sound near the courtyard, while open ground carried it beyond the fort’s
-    outer wall. The conservator recorded each position and compared the results to map how the structure
-    shaped the bell’s reach.
+  - The conservator compared recordings from several positions around the old fort. The ridge listeners,
+    ______ still heard the recovered signal bell clearly. Visitors beside the lower courtyard wall
+    often missed its notes because a stone passage muffled the sound there. Open ground carried
+    the bell beyond the outer wall.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: clearly.
-  B: clearly,
-  C: clearly;
-  D: 'clearly:'
+  A: although they stood farther from the bell than the courtyard visitors
+  B: although they stood farther from the bell than the courtyard visitors,
+  C: although; they stood farther from the bell than the courtyard visitors,
+  D: although they stood farther from the bell than the courtyard visitors.
 key: B
 support:
   quotes:
-  - Listeners on the eastern ridge heard the conservator’s recovered signal bell clearly ______
-    although visitors beside the lower courtyard wall often missed its notes.
+  - The ridge listeners, ______ still heard the recovered signal bell clearly.
   convention: dependent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The independent clause “Listeners on the eastern ridge heard the conservator’s
-    recovered signal bell clearly” is followed by a contrasting dependent although-clause, so a
-    comma separates them.
+  text: Choice B is correct. The opening comma and comma after the concessive although-clause enclose
+    it within the subject and predicate; the main clause then continues with “still heard.”
 - type: paragraph
-  text: Choice A is incorrect. A period leaves the following although-clause without an independent
-    clause.
+  text: Choice A is incorrect. Without a comma after the dependent although-clause, it runs into
+    the main predicate.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot join an independent clause to the dependent although-clause.
+  text: Choice C is incorrect. A semicolon cannot follow although to separate it from the clause
+    it introduces.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot introduce the dependent although-clause as though
-    it were an independent explanation.
+  text: Choice D is incorrect. The period ends the sentence before its main predicate “still heard.”
 distractors:
 - option: A
-  error: period-before-subordinator
-  note: A period leaves the following although-clause without an independent clause.
+  error: missing-closing-comma
+  note: Without a comma after the dependent although-clause, it runs into the main predicate.
 - option: C
-  error: semicolon-before-dependent-clause
-  note: A semicolon cannot join an independent clause to the dependent although-clause.
+  error: semicolon-after-subordinator
+  note: A semicolon cannot follow although to separate it from the clause it introduces.
 - option: D
-  error: colon-before-dependent-clause
-  note: A colon cannot introduce the dependent although-clause as though it were an independent
-    explanation.
+  error: period-breaks-main-clause
+  note: The period ends the sentence before its main predicate “still heard.”
