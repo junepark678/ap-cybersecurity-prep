@@ -30,56 +30,56 @@ fingerprint:
   direction: predict-output
 stem:
 - type: paragraph
-  text: A technician tracks the depth of a reservoir, in meters, at the end of several
-    days. The scatterplot shows the measurements.
+  text: A field team records the water depth, in meters, in a monitoring well at the end
+    of several days. The scatterplot shows the measurements.
 - type: figure
 - type: paragraph
-  text: The least-squares line is y = 2.8x + 2. What depth does the model predict for day 5?
+  text: Fit a least-squares line to the plotted data. What depth does the model predict
+    for day 5?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Substituting day 5 into the given model gives 2.8(5) + 2 = 16
-    meters. Choice A uses day 4, choice B omits the intercept, and choice D extends
-    only the last observed rise.
+  text: Choice C is correct. From the plotted pairs, the least-squares slope is 3.3
+    and the intercept is 1.5, so the model predicts 3.3(5) + 1.5 = 18 meters. Choice
+    A evaluates the fitted model at day 4, choice B omits the intercept, and choice
+    D extends only the last observed rise.
 - type: paragraph
   text: Choice A is incorrect. Evaluating the fitted line at day 4 instead of day
-    5 gives 2.8(4) + 2 = 13.2 meters.
+    5 gives 3.3(4) + 1.5 = 14.7 meters.
 - type: paragraph
-  text: Choice B is incorrect. Using only the slope term gives \(2.8(5)=14\), omitting
-    the intercept.
+  text: Choice B is incorrect. Using only the slope term gives 3.3(5) = 16.5 meters,
+    omitting the fitted intercept.
 - type: paragraph
   text: Choice D is incorrect. Extending only the last observed interval adds its
-    5-meter rise from day 3 to day 4 once more, giving 14 + (14 − 9) = 19 meters.
+    4-meter rise from day 3 to day 4 once more, giving 15 + (15 − 11) = 19 meters.
 distractors:
 - option: A
-  error: uses-week-four-input
-  note: 'Evaluates the fitted line at day 4: 2.8(4) + 2 = 13.2.'
+  error: uses-day-four-input
+  note: 'Evaluates the fitted line at day 4: 3.3(4) + 1.5 = 14.7.'
 - option: B
   error: omits-intercept
-  note: 'Uses only the slope term: 2.8(5) = 14, omitting the intercept.'
+  note: 'Uses only the slope term: 3.3(5) = 16.5, omitting the intercept.'
 - option: D
   error: projects-last-rise
-  note: 'Extends only the last observed rise: 14 + (14 − 9) = 19.'
+  note: 'Extends only the last observed rise: 15 + (15 − 11) = 19.'
 skeleton: Fit a least-squares line to paired measurements and evaluate it at a later
   input.
 params:
-  week: 5
-  slope: 2.8
-  intercept: 2
+  day: 5
   x1: 1
   x2: 2
   x3: 3
   x4: 4
   y1: 5
   y2: 8
-  y3: 9
-  y4: 14
+  y3: 11
+  y4: 15
 task: What depth does the model predict for day 5?
 bindings:
 - in: stem
-  text: The least-squares line is y = <<slope>>x + <<intercept>>. What depth does the model predict for day <<week>>?
+  text: Fit a least-squares line to the plotted data. What depth does the model predict for day <<day>>?
 - in: figure
   at: title
-  text: Reservoir depth by day
+  text: Monitoring well depth by day
 - in: figure
   at: x_label
   text: Day
@@ -93,18 +93,21 @@ bindings:
   at: points.y
   text: <<y1>>, <<y2>>, <<y3>>, <<y4>>
 options:
-  A: '13.2'
-  B: '14.0'
-  C: '16.0'
+  A: '14.7'
+  B: '16.5'
+  C: '18.0'
   D: '19.0'
 key: C
 calculator_path:
+- op: plot
+  expr: 3.3*x+1.5
+  reads: least-squares regression line from the plotted points
 - op: evaluate
-  expr: 2.8*5+2
-  reads: '16'
+  expr: 3.3*5+1.5
+  reads: '18'
 figure:
   spec: figures/sat-2-m2-lower-q04.fig.yaml
   svg: figures/sat-2-m2-lower-q04.svg
-  alt: 'Scatterplot: Reservoir depth by day. The horizontal axis shows Day from 0
+  alt: 'Scatterplot: Monitoring well depth by day. The horizontal axis shows Day from 0
     to 5; the vertical axis shows Depth (m) from 0 to 20; 4 points are plotted.'
-  long_description: The points are (1, 5), (2, 8), (3, 9) and (4, 14).
+  long_description: The points are (1, 5), (2, 8), (3, 11) and (4, 15).

@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-2-m2-lower-q04
 kind: scatterplot
-title: Reservoir depth by day
+title: Monitoring well depth by day
 x_label: Day
 y_label: Depth (m)
 x:
@@ -21,6 +21,6 @@ points:
 - x: 2
   y: 8
 - x: 3
-  y: 9
+  y: 11
 - x: 4
-  y: 14
+  y: 15
