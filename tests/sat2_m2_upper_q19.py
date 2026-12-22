@@ -53,6 +53,11 @@ def q19():
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
+    need(
+        {d["option"]: d["error"] for d in item["distractors"]}["B"]
+        == "subtracts-drained-fraction-as-fixed-volume",
+        "q19 B error tag does not match its calculation",
+    )
     need(answer < opts["B"] < opts["C"] < opts["D"], "q19 options are not strictly ascending")
     return record(
         "exact",

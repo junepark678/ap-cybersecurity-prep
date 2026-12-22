@@ -223,6 +223,14 @@ def check_q10(item: dict) -> None:
         ] == list(range(3, 9)),
         "each wrong double inequality has not been shown to fail on the stated range",
     )
+    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
+    need(
+        "incorrectly uses 12 liters as the amount added per batch and 8 liters "
+        "as the starting volume" in rationale
+        and "when b = 6 it gives 80" in rationale
+        and "actual total is 60 and is allowed" in rationale,
+        "D rationale does not identify the swapped roles and b=6 counterexample",
+    )
 
 
 def check_q11(item: dict) -> None:
