@@ -24,64 +24,56 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: linear-graph-intersection
-  concept: two-variable-system
+  task_shape: nonlinear-system-selected-intersection
+  concept: nonlinear-system-two-variable
   evidence_kind: calculator-plots
-  direction: find-y-coordinate
+  direction: select-positive-intersection-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=2x+1\) and \(y=-1x+7\) intersect at one point. What is the \(y\)-coordinate
-    of that point?
+  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the positive \(x\)-coordinate of an intersection?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The lines meet where 2x + 1 = −x + 7, so 3x = 6 and x = 2. Substituting gives
-    y = 2(2) + 1 = 5. The different slopes ensure there is exactly one intersection. Plotting both lines
-    confirms the point (2, 5).
+  text: Choice B is correct. At an intersection, x² = 2x + 3, so (x − 3)(x + 1) = 0. The intersections have x-coordinates 3 and −1; the positive one is 3. Substitution gives y = 9 at x = 3, and y = 1 at x = −1, confirming both points.
 - type: paragraph
-  text: Choice A is incorrect. Reports the first line’s y-intercept, 1, instead of evaluating the line at the intersection.
+  text: Choice A is incorrect. Uses the line's y-intercept, 3, as the positive x-coordinate's value but reduces it to 1 by subtracting the unit root magnitude.
 - type: paragraph
-  text: Choice C is incorrect. Uses the second line’s intercept and adds the intersection’s x-coordinate, 7 + 2 = 9, without evaluating the slope term.
+  text: Choice C is incorrect. Reports the line's y-intercept, 3, plus the positive intersection's x-coordinate, 3, minus 1, giving 5.
 - type: paragraph
-  text: Choice D is incorrect. Doubles the correct y-coordinate and then adds the x-coordinate, 2(5) + 2 = 12, confusing a scaled output with the requested coordinate.
+  text: Choice D is incorrect. Reports the output y = 9 at the positive intersection instead of its x-coordinate.
 distractors:
 - option: A
-  error: subtracts-intercepts
-  note: Subtracts the first line’s intercept from the second, 7 − 1 = 6, then reports the complementary
-    difference 7 − 6 = 1 as the coordinate.
+  error: subtracts-root-magnitude-from-intercept
+  note: Uses 3 − |−1| − 1 = 1 rather than selecting the positive root.
 - option: C
-  error: adds-intercepts
-  note: Adds the intercepts 1 and 7 to get 8, then adds the unit x-value found from the slope difference,
-    reporting 9.
+  error: mixes-intercept-and-root
+  note: "Adds the line intercept and positive root, then subtracts 1: 3 + 3 − 1 = 5."
 - option: D
-  error: doubles-y-and-adds-x
-  note: 'Doubles the correct y-coordinate and then adds the intersection x-coordinate: 2(5) + 2 = 12.'
-skeleton: Graph two linear equations, locate their unique intersection, and report its y-coordinate.
+  error: doubles-intercept-root-sum
+  note: "Doubles the intercept plus positive root and subtracts 5: y = 9 at x = 3."
+skeleton: Compare a quadratic graph with a line, solve for both intersections, and select the positive input.
 params:
   m: 2
-  b: 1
-  n: -1
-  c: 7
-task: What is the \(y\)-coordinate of that point?
+  b: 3
+task: What is the positive \(x\)-coordinate of an intersection?
 bindings:
 - in: stem
-  text: The graphs of \(y=<<m>>x+<<b>>\) and \(y=<<n>>x+<<c>>\) intersect at one point. What is the \(y\)-coordinate
-    of that point?
+  text: The graphs of \(y=x^2\) and \(y=<<m>>x+<<b>>\) intersect at two points. What is the positive \(x\)-coordinate of an intersection?
 options:
-  A: '1'
-  B: '5'
-  C: '9'
-  D: '12'
+  A: −1
+  B: '3'
+  C: '5'
+  D: '9'
 key: B
 calculator_path:
 - op: plot
-  expr: 2*x+1
-  reads: line y = 2x + 1
+  expr: x^2
+  reads: parabola y = x squared
 - op: plot
-  expr: -x+7
-  reads: line y = −x + 7
+  expr: 2*x+3
+  reads: line y = 2x + 3
 - op: evaluate
-  expr: (7-1)/(2-(-1))
-  reads: '2'
+  expr: (2+sqrt(4+12))/2
+  reads: '3'
 - op: evaluate
-  expr: 2*2+1
-  reads: '5'
+  expr: 3^2
+  reads: '9'
