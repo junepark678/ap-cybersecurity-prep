@@ -23,50 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introduce-dependent-clause
-  concept: causal-subordinator
-  evidence_kind: sentence-logic
-  direction: state-reason
+  task_shape: introduce-explanatory-list
+  concept: colon-boundary
+  evidence_kind: clause-and-list-structure
+  direction: introduce-details
 passage:
   kind: text
   paragraphs:
-  - During a town council hearing on a proposed night bus, transit planner Luis Ortega summarized the
-    pilot program. The route ran for six months and served three neighborhoods. ______ the ridership data
-    were incomplete, the council postponed its decision until the agency could collect another season
-    of records.
+  - In 1912, the town council approved a levy to repair the old canal bridge. The levy covered
+    three repairs ______ replacing the deck, reinforcing two stone supports, and widening the
+    eastern approach.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Despite
-  B: However
-  C: Because
-  D: Although
+  A: ","
+  B: ";"
+  C: ":"
+  D: "."
 key: C
 support:
-  convention: causal-subordinator
+  convention: colon-introducing-list
+  quotes:
+  - The levy covered three repairs
+  - replacing the deck, reinforcing two stone supports, and widening the eastern approach.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The dependent clause states the reason for the council's postponement, and
-    Because correctly introduces it before the independent clause.
+  text: Choice C is correct. The words before the blank form an independent clause, and the words
+    after it are the items in a list of those repairs. A colon introduces the list after the
+    complete clause.
 - type: paragraph
-  text: Choice A is incorrect. Despite must introduce a noun phrase or gerund, not the clause 'the ridership
-    data were incomplete.'
+  text: Choice A is incorrect. A comma cannot introduce the list after the complete clause.
 - type: paragraph
-  text: Choice B is incorrect. However is a conjunctive adverb and cannot subordinate the clause to the
-    following independent clause.
+  text: Choice B is incorrect. A semicolon joins independent clauses, but the words after the blank
+    are a list, not an independent clause.
 - type: paragraph
-  text: Choice D is incorrect. Although would frame incomplete data as a concession, while the sentence
-    gives that incompleteness as the reason for postponement.
+  text: Choice D is incorrect. A period would leave “The levy covered three repairs” as a complete
+    sentence and leave the list without an introductory clause.
 distractors:
 - option: A
-  error: preposition-needs-noun
-  note: Despite must introduce a noun phrase or gerund, not the clause 'the ridership data were incomplete.'
+  error: comma-splice
+  note: A comma cannot introduce the list after the complete clause.
 - option: B
-  error: adverb-cannot-introduce-dependent-clause
-  note: However is a conjunctive adverb and cannot subordinate the clause to the following independent
-    clause.
+  error: misses-explanatory-boundary
+  note: A semicolon joins independent clauses, but the words after the blank are a list, not an independent clause.
 - option: D
-  error: concession-conflicts-with-reason
-  note: Although would frame incomplete data as a concession, while the sentence gives that incompleteness
-    as the reason for postponement.
+  error: wrong-sentence-boundary
+  note: A period would leave the list without an introductory clause.
