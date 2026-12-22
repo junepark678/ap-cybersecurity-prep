@@ -45,7 +45,8 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need(
-        (inner, constant, amplitude, frequency, lower, upper_den) == (4, 16, 18, 3, 0, 3),
+        (inner, constant, amplitude, frequency, lower, upper_den)
+        == (4, 16, 18, 3, 0, 3),
         "frozen polar radii and angular interval",
     )
     # The half-difference of squared radii is 9 sin(3 theta).
@@ -61,10 +62,8 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         "frozen slot identity",
     )
     rationale = item["solution"][0]["text"]
-    need(
-        "9\\int_0^{\\pi/3}\\sin(3\\theta)d\\theta" in rationale and "=6" in rationale,
-        "rationale shows the chain factor and both endpoint evaluations",
-    )
+    need("9\\int_0^{\\pi/3}\\sin(3\\theta)d\\theta" in rationale and "=6" in rationale,
+         "rationale shows the chain factor and both endpoint evaluations")
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
@@ -79,17 +78,16 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         r"\sin(3\theta)/3" in notes["A"] and "=0" in notes["A"],
         "A shows the incorrect antiderivative and endpoint calculation",
     )
-    need(
-        r"[-9\cos(3\theta)]_0^{\pi/3}=18" in notes["C"],
-        "C shows the missing chain divisor calculation",
-    )
+    need(r"[-9\cos(3\theta)]_0^{\pi/3}=18" in notes["C"],
+         "C shows the missing chain divisor calculation")
     need(
         "frequency instead of dividing" in notes["D"] and "=54" in notes["D"],
         "D shows multiplication by frequency",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record("exact", "6", ["polar-area-between-curves", "exact-trigonometric-integral"])
-
+    return record(
+        "exact", "6", ["polar-area-between-curves", "exact-trigonometric-integral"]
+    )
 
 def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q23, "q23 full item ID")
