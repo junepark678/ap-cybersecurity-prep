@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: measured-retention-gap-shrinks
+  concept: partial-loss-of-retention-advantage
   evidence_kind: comparison-across-conditions
   direction: smaller-positive-difference
 passage:
@@ -33,45 +33,45 @@ passage:
   - At a restored marsh, ecologists planted salt-tolerant grass along one strip and left an equally
     exposed neighboring strip bare. Stakes marked the sediment boundary before several weeks of
     tides. After ordinary tides, the planted strip retained 30 kilograms per meter and the bare
-    strip 18. Following a storm, the respective amounts were 22 and 14 kilograms per meter. Thus,
-    although both strips lost sediment, the storm ______.
+    strip 18, giving the planted strip a 12-kilogram-per-meter advantage. Following a storm, the
+    respective amounts were 22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter advantage.
+    The storm ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: reversed the planted strip’s advantage, giving the bare strip the lead
-  B: preserved the planted strip’s advantage at its earlier size
-  C: narrowed the planted strip’s advantage without erasing it
-  D: obscured the planted strip’s advantage, making it impossible to measure
+  A: eliminated the planted strip’s retention advantage
+  B: reversed the planted strip’s retention advantage
+  C: diminished the planted strip’s retention advantage
+  D: concealed the planted strip’s retention advantage
 key: C
 support:
   quotes:
-  - After ordinary tides, the planted strip retained 30 kilograms per meter and the bare strip 18.
-    Following a storm, the respective amounts were 22 and 14 kilograms per meter.
+  - After ordinary tides, the planted strip retained 30 kilograms per meter and the bare strip 18,
+    giving the planted strip a 12-kilogram-per-meter advantage. Following a storm, the respective
+    amounts were 22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter advantage.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The advantage decreased from 12 kilograms per meter (30 − 18) to 8
-    kilograms per meter (22 − 14), while staying positive.
+  text: Choice C is correct. The stated advantage fell from 12 kilograms per meter after ordinary
+    tides to 8 after the storm, so it diminished but persisted.
 - type: paragraph
-  text: Choice A is incorrect. After the storm, 22 kilograms per meter remained in the planted strip
-    versus 14 in the bare strip, so the planted strip still led by 8 kilograms per meter.
+  text: Choice A is incorrect. An 8-kilogram-per-meter advantage remained after the storm, so it
+    was not eliminated.
 - type: paragraph
-  text: Choice B is incorrect. The planted strip’s advantage was 12 kilograms per meter after ordinary
-    tides (30 − 18) and 8 kilograms per meter after the storm (22 − 14), so it did not remain the
-    same size.
+  text: Choice B is incorrect. After the storm the planted strip retained 22 kilograms per meter,
+    compared with 14 for the bare strip, so its advantage did not reverse.
 - type: paragraph
-  text: 'Choice D is incorrect. The measured amounts give a clear difference after the storm: 22
-    − 14 = 8 kilograms per meter, with the planted strip retaining more.'
+  text: Choice D is incorrect. The passage explicitly reports an 8-kilogram-per-meter advantage
+    after the storm, so it was not concealed.
 distractors:
 - option: A
-  error: direction-reversed
-  note: After the storm, 22 kilograms per meter remained in the planted strip versus 14 in the bare
-    strip, so the planted strip still led by 8 kilograms per meter.
+  error: advantage-eliminated
+  note: An 8-kilogram-per-meter advantage remained after the storm, so it was not eliminated.
 - option: B
-  error: gap-unchanged
-  note: The planted strip’s advantage was 12 kilograms per meter after ordinary tides (30 − 18)
-    and 8 kilograms per meter after the storm (22 − 14), so it did not remain the same size.
+  error: direction-reversed
+  note: After the storm the planted strip retained 22 kilograms per meter, compared with 14 for
+    the bare strip, so its advantage did not reverse.
 - option: D
-  error: evidence-clear
-  note: 'The measured amounts give a clear difference after the storm: 22 − 14 = 8 kilograms per
-    meter, with the planted strip retaining more.'
+  error: advantage-concealed
+  note: The passage explicitly reports an 8-kilogram-per-meter advantage after the storm, so it
+    was not concealed.
