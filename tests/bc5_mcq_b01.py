@@ -13,7 +13,7 @@ from bc_machine_bc1_n import compiled
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
 
 Q01, Q02, Q03 = (f"bc-5-mcq-b-q{i:02}" for i in range(1, 4))
-TASK01 = r"What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?"
+TASK01 = r"What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?"
 TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
@@ -30,26 +30,24 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                r"Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero "
-                r"on \([<<lower>>,<<upper>>]\).",
+                r"Let \(P(x)\) be the quadratic Taylor polynomial for "
+                r"\(<<scale>>e^{x-<<center>>}\) "
+                r"centered at \(x=<<center>>\). What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), "
+                "to the nearest thousandth?",
                 "0",
             ),
-            bound(
-                "stem",
-                r"What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?",
-                "0",
-            ),
-            bound("path", "1+x+x^2/2+x^3/6"),
+            bound("path", "2*(1+(x-1)+(x-1)^2/2)"),
         ],
     )
-    need((lower, upper) == (0, 1), "frozen integral bounds")
+    need((lower, upper) == (1, 2), "frozen integral bounds")
     # Exact term-by-term integral and independent composite Simpson calculation.
-    exact = sum(1 / ((k + 1) * math.factorial(k)) for k in range(4))
+    exact = 2 * sum(1 / ((k + 1) * math.factorial(k)) for k in range(3))
     n = 100
     h = (upper - lower) / n
 
     def polynomial(x: float) -> float:
-        return sum(x**k / math.factorial(k) for k in range(4))
+        u = x - 1
+        return 2 * sum(u**k / math.factorial(k) for k in range(3))
 
     simpson = (
         h
@@ -66,25 +64,29 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     need(
         options
         == {
-            "A": Fraction(1542, 1000),
-            "B": Fraction(1667, 1000),
-            "C": Fraction(1708, 1000),
-            "D": Fraction(2667, 1000),
+            "A": Fraction(2333, 1000),
+            "B": Fraction(3000, 1000),
+            "C": Fraction(3333, 1000),
+            "D": Fraction(5000, 1000),
         },
-        "omit quadratic term, omit cubic term, keyed integral, and upper-bound polynomial value",
+        "omit linear term, omit quadratic term, keyed integral, and upper-bound polynomial value",
     )
     keyed(item, [letter for letter, value in options.items() if abs(float(value) - exact) < 0.0005])
     need(item["key"] == item["slot"]["planned_key"] == "C", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
     (poly,) = [step for step in item["calculator_path"] if step["op"] == "evaluate"]
-    polynomial_value = sum(Fraction(1, (k + 1) * math.factorial(k)) for k in range(4))
-    need(poly["expr"] == "1+1/2+1/6+1/24", "integrated cubic Taylor polynomial")
-    need(abs(float(polynomial_value) - 1.7083333333333333) < 1e-12, "cubic integral readout")
+    polynomial_value = 2 * sum(Fraction(1, (k + 1) * math.factorial(k)) for k in range(3))
+    need(poly["expr"] == "2*(1+1/2+1/6)", "integrated shifted quadratic Taylor polynomial")
+    need(
+        polynomial_value == Fraction(10, 3)
+        and poly["reads"] == "The sum is approximately 3.333333.",
+        "quadratic integral readout",
+    )
     need(
         {entry["option"]: entry["error"] for entry in item["distractors"]}
         == {
-            "A": "omit-quadratic-term",
-            "B": "omit-cubic-term",
+            "A": "omit-linear-term",
+            "B": "omit-quadratic-term",
             "D": "evaluate-polynomial-at-upper-bound",
         },
         "q01 distractors name their checked calculations",
@@ -335,7 +337,7 @@ CHECKS = {Q01: _check_q01, Q02: _check_q02, Q03: _check_q03}
 
 def mutation_checks() -> None:
     for item_id, check, field, value in (
-        (Q01, _check_q01, "upper", 2),
+        (Q01, _check_q01, "upper", 3),
         (Q02, _check_q02, "time_end", 3),
         (Q03, _check_q03, "cosine_coefficient", 13),
     ):
