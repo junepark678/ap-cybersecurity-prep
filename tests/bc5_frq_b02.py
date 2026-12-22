@@ -36,8 +36,8 @@ TASKS = {
     ),
     "b": (
         "Use the exponential model implied by the observations to find the instantaneous rate "
-        "of change of the pigment mass at twice the observed time. Give an exact expression "
-        "with units."
+        "of change of the pigment mass at twice the time of the later observation. Show how "
+        "you set up the instantaneous rate, and give an exact expression with units."
     ),
     "c": (
         "Using the exponential model determined by the observations, find when the pigment mass "
@@ -130,8 +130,9 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     b1, b2 = b["rubric"]
     need(
         b1["kind"] == "setup"
-        and "Differentiates" in b1["earns"]
-        and "twice the observed time" in b1["earns"]
+        and "Sets up the instantaneous rate" in b1["earns"]
+        and "twice the time of the later observation" in b1["earns"]
+        and "proportional-rate equation" in b1["earns"]
         and b2["kind"] == "answer"
         and expected_rate in b2["earns"]
         and "units" in b2["earns"]
@@ -140,7 +141,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     need(
         "exponential model implied by the observations" in b["task"]
-        and "twice the observed time" in b["task"]
+        and "twice the time of the later observation" in b["task"]
+        and "Show how you set up the instantaneous rate" in b["task"]
         and "average rate" not in b["task"],
         "b: prompt must use the fitted exponential model at a new time",
     )
