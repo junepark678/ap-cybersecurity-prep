@@ -30,7 +30,7 @@ fingerprint:
   direction: find-upper-endpoint
 stem:
 - type: paragraph
-  text: A survey of \(625\) randomly selected residents estimates that \(43\) percent support a proposal.
+  text: In a random survey of \(600\) residents, \(258\) support a proposal.
 - type: paragraph
   text: The estimate has a margin of error of \(6\) percentage points.
 - type: paragraph
@@ -62,18 +62,19 @@ distractors:
   note: Adds half of the 6-point margin, rather than the full margin, to the 43 percent estimate.
 skeleton: Interpret a sample estimate with a stated margin of error and calculate the upper endpoint.
 params:
-  sample_size: 625
-  estimate: 43
+  sample_size: 600
+  supporters: 258
   margin: 6
 task: what is the upper endpoint of the interval
 bindings:
 - in: stem
-  text: A survey of \(<<sample_size>>\) randomly selected residents estimates that \(<<estimate>>\) percent
-    support a proposal.
+  text: In a random survey of \(<<sample_size>>\) residents, \(<<supporters>>\) support a proposal.
 - in: stem
   text: The estimate has a margin of error of \(<<margin>>\) percentage points.
 - in: path
-  text: <<estimate>>+<<margin>>
+  text: (<<supporters>>/<<sample_size>>)*100
+- in: path
+  text: (<<supporters>>/<<sample_size>>)*100+<<margin>>
 options:
   A: '37'
   B: '43'
@@ -82,5 +83,8 @@ options:
 key: D
 calculator_path:
 - op: evaluate
-  expr: 43+6
-  reads: Add the margin of error in percentage points to the sample estimate to find the upper endpoint.
+  expr: (258/600)*100
+  reads: Divide the number of supporters by the sample size and convert the proportion to a percent.
+- op: evaluate
+  expr: (258/600)*100+6
+  reads: Add the 6-point margin to the inferred 43 percent sample estimate to find the upper endpoint.

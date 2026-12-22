@@ -30,18 +30,19 @@ fingerprint:
   direction: represent-relationship
 stem:
 - type: paragraph
-  text: A print shop completes \(8\) standard posters and \(5\) oversized posters in one batch.
+  text: A print shop purchases \(68\) sheets for a batch. Before printing begins, \(9\) sheets are
+    ruined.
 - type: paragraph
-  text: Each standard poster uses \(3\) sheets, and each oversized poster uses \(7\) sheets. The batch
-    uses \(59\) sheets altogether.
+  text: Each standard poster uses \(3\) sheets, and each oversized poster uses \(7\) sheets. The
+    remaining sheets are all used for posters.
 - type: paragraph
   text: If \(x\) is the number of standard posters and \(y\) is the number of oversized posters, which
     equation represents this information?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The standard posters use 3x sheets and the oversized posters use 7y sheets,
-    so their combined use is 3x + 7y = 59. Substituting the stated counts gives 3(8) + 7(5) = 24 + 35
-    = 59.
+  text: Choice A is correct. First subtract the 9 ruined sheets from the 68 purchased, leaving 59 sheets
+    for posters. If x standard posters use 3x sheets and y oversized posters use 7y sheets, their total
+    use is 3x + 7y = 59.
 - type: paragraph
   text: Choice B is incorrect. Assigns the 7-sheet rate to standard posters and the 3-sheet rate to oversized
     posters.
@@ -49,8 +50,8 @@ rationale:
   text: Choice C is incorrect. Subtracts the oversized posters' sheet use from the standard posters' sheet
     use, although the batch total includes both.
 - type: paragraph
-  text: Choice D is incorrect. Uses the total number of posters, 8 + 5, as the sheet total instead of
-    the given 59.
+  text: Choice D is incorrect. Uses all 68 purchased sheets as the poster-sheet total without removing
+    the 9 ruined sheets.
 distractors:
 - option: B
   error: swaps-unit-rates
@@ -60,26 +61,25 @@ distractors:
   note: Subtracts the oversized posters' sheet use from the standard posters' sheet use, although the
     batch total includes both.
 - option: D
-  error: uses-poster-count-total
-  note: Uses the total number of posters, 8 + 5, as the sheet total instead of the given 59.
+  error: ignores-ruined-sheets
+  note: Uses all purchased sheets as the poster-sheet total without removing the ruined sheets.
 skeleton: Translate two per-unit quantities and their total into one linear equation in two variables.
 params:
-  small: 8
-  large: 5
+  purchased: 68
+  ruined: 9
   sheets_small: 3
   sheets_large: 7
-  total: 59
 task: which equation represents this information
 bindings:
 - in: stem
-  text: A print shop completes \(<<small>>\) standard posters and \(<<large>>\) oversized posters in one
-    batch.
+  text: A print shop purchases \(<<purchased>>\) sheets for a batch. Before printing begins, \(<<ruined>>\)
+    sheets are ruined.
 - in: stem
   text: Each standard poster uses \(<<sheets_small>>\) sheets, and each oversized poster uses \(<<sheets_large>>\)
-    sheets. The batch uses \(<<total>>\) sheets altogether.
+    sheets. The remaining sheets are all used for posters.
 options:
   A: 3x + 7y = 59
   B: 7x + 3y = 59
   C: 3x − 7y = 59
-  D: 3x + 7y = 13
+  D: 3x + 7y = 68
 key: A
