@@ -184,37 +184,38 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    hyp = Fraction(leg * leg, projection)
-    other2 = hyp * hyp - leg * leg
-    other = Fraction(609, 20)
+    other_squared = leg * leg - projection * projection
+    other = isqrt(int(other_squared))
+    value = Fraction(other, leg)
     checks.need(
-        hyp == Fraction(841, 20) and other * other == other2,
-        "linked-triangle lengths changed",
+        other * other == other_squared and (other, leg, projection) == (21, 29, 20),
+        "small right-triangle lengths changed",
     )
-    value = Fraction(other, hyp)
-    small_other = isqrt(int(leg * leg - projection * projection))
-    similar_other = Fraction(leg * small_other, projection)
+    hyp = Fraction(leg * leg, projection)
+    large_other = Fraction(leg * other, projection)
     checks.need(
-        similar_other == other and Fraction(projection, leg) == Fraction(20, 29),
-        "similarity check failed",
+        hyp == Fraction(841, 20)
+        and large_other == Fraction(609, 20)
+        and Fraction(large_other, hyp) == value,
+        "similar-triangle method disagrees",
     )
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == Fraction(724, 1000)])
     wrong = {
         "uses-adjacent-over-hypotenuse": Fraction(round(1000 * float(leg / hyp)), 1000),
         "assumes-isosceles-triangle": Fraction(707, 1000),
-        "wrong-hypotenuse-substitution": Fraction(
-            round(1000 * sqrt(Fraction(6561, 4) - leg * leg) / Fraction(81, 2)), 1000
+        "premature-cosine-rounding": Fraction(
+            round(1000 * sqrt(1 - Fraction(7, 10) ** 2)), 1000
         ),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "29²=20·AC gives AC=841/20; then BC=609/20 and sin A=609/841≈0.724",
+        "29²−20²=21², so sin A=21/29≈0.724",
         [
-            "altitude projection theorem then Pythagorean theorem",
-            "similarity then Pythagorean theorem",
+            "Pythagorean theorem in triangle ADB then sine ratio",
+            "similar right triangles then corresponding side ratios",
         ],
         [value],
     )
