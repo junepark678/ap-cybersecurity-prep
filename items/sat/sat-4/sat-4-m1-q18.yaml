@@ -58,7 +58,7 @@ distractors:
     integer allowed by the first inequality.
 - option: D
   error: ignores-strict-upper-bound
-  note: Uses the lower bound and overlooks \(x<12\), misadds 5+7 as 18 when solving the first inequality, concludes x<18, and reports 17.
+  note: Uses the lower bound and overlooks \(x<12\), incorrectly computes \(5+7\) as 18 when solving the first inequality, concludes \(x<18\), and reports 17.
 skeleton: Solve each linear inequality, intersect the resulting bounds, and choose the greatest integer
   in the interval.
 params:

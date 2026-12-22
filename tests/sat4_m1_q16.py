@@ -1,0 +1,261 @@
+"""Independent mathematical checks for SAT-4 module 1 questions 16–19."""
+
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sat_form_checks as checks
+from apcy import sat_figures
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m1-q16") if item is None else item
+    a, b, c, d, e = checks.inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        task=r"What is the value of \(2x-y\)?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"Solve the system \(<<a>>x+<<b>>y=<<c>>\) and "
+                r"\(x-y=<<d>>\). What is the value of \(<<e>>x-y\)?",
+            )
+        ],
+    )
+    y = (c - a * d) / (a + b)
+    x = y + d
+    answer = e * x - y
+    determinant = -a - b
+    y2 = (d * a - c) / determinant
+    x2 = (c - b * y2) / a
+    checks.need(
+        (x, y) == (x2, y2) and (a * x + b * y, x - y) == (c, d),
+        "substitution and elimination disagree",
+    )
+    checks.need(answer == e * x2 - y2 == 7, "requested expression differs")
+    checks.need(item["key"] == [str(answer)], "SPR key differs")
+    wrong = {"reports-x-only": x, "uses-sum-in-expression": x + y, "omits-subtracted-y": e * x}
+    for distractor in item["distractors"]:
+        checks.need(
+            Fraction(distractor["value"]) == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
+    return checks.record(
+        "exact",
+        f"solution ({x},{y}); requested value {answer}",
+        ["substitution into the first equation", "determinant elimination and back substitution"],
+        [answer],
+    )
+
+
+def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m1-q17") if item is None else item
+    a, b, c, d, zero = checks.inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "zero",
+        task=r"What is the value of \(f(t-2)\)?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"The function \(f\) is defined by \(f(x)=x^2-<<a>>x+<<b>>\). "
+                r"A number \(t\) greater than \(<<c>>\) satisfies \(f(t)=<<zero>>\). "
+                r"What is the value of \(f(t-<<d>>)\)?",
+            )
+        ],
+    )
+    disc = a * a - 4 * b
+    # With the frozen square discriminant, integer square root is exact.
+    from math import isqrt
+
+    checks.need(
+        isqrt(disc.numerator) ** 2 == disc.numerator and disc.denominator == 1,
+        "discriminant is not a square",
+    )
+    root_hi = (a + isqrt(disc.numerator)) / 2
+    root_lo = (a - isqrt(disc.numerator)) / 2
+    checks.need(root_hi > c and root_lo <= c, "condition does not select exactly one root")
+    shifted = root_hi - d
+    answer = shifted**2 - a * shifted + b
+    # Vertex form gives an independent evaluation at the same selected root.
+    vertex_form = (shifted - a / 2) ** 2 + b - a * a / 4
+    checks.need(answer == vertex_form == -8, "factored and vertex-form evaluation disagree")
+    checks.need(item["key"] == [str(answer)], "SPR key differs")
+    wrong = {
+        "evaluates-at-original-root": zero,
+        "reports-root": root_hi,
+        "chooses-disallowed-root": (root_lo - d) ** 2 - a * (root_lo - d) + b,
+    }
+    for distractor in item["distractors"]:
+        checks.need(
+            Fraction(distractor["value"]) == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
+    return checks.record(
+        "exact",
+        f"selected root t={root_hi}; f(t−{d})={answer}",
+        ["factor and evaluate shifted input", "complete the square and evaluate"],
+        [answer],
+    )
+
+
+def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m1-q18") if item is None else item
+    a, b, c, d, e, f, g = checks.inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        task=r"What is the greatest integer value of \(x\)?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and "
+                r"\(<<e>>x+<<f>>\geq <<g>>\). What is the greatest integer value of \(x\)?",
+            )
+        ],
+    )
+    upper = (b + d) / (a - c)
+    lower = (g - f) / e
+    answer = (
+        (upper.numerator - 1) // upper.denominator
+        if upper.denominator == 1
+        else upper.numerator // upper.denominator
+    )
+    opts = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.need(
+        lower <= answer < upper and answer + 1 >= upper,
+        "integer boundary does not satisfy both inequalities maximally",
+    )
+    checks.need(
+        (a * answer - b < c * answer + d) and (e * answer + f >= g),
+        "boundary integer fails original inequalities",
+    )
+    wrong = {
+        "chooses-lower-nearby-value": Fraction(5),
+        "stops-before-upper-bound": Fraction(9),
+        "ignores-strict-upper-bound": Fraction(17),
+    }
+    for distractor in item["distractors"]:
+        checks.need(
+            opts[distractor["option"]] == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
+    return checks.record(
+        "exact",
+        f"{lower} ≤ x < {upper}; greatest integer {answer}",
+        ["solve and intersect the bounds", "verify consecutive integers in both inequalities"],
+    )
+
+
+def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-4-m1-q19") if item is None else item
+    chord, distance = checks.inputs(
+        item,
+        "chord",
+        "distance",
+        task=r"What is the circumference of the circle?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular "
+                r"to chord \(AC\). The chord has length <<chord>>, and "
+                r"\(OD\) has length <<distance>>.",
+            ),
+            checks.bound("figure", "Circle with chord AC and center O", "title"),
+            checks.bound("figure", "12", "segments.ac.label"),
+            checks.bound("figure", "8", "segments.od.label"),
+        ],
+    )
+    base = ROOT / "items/sat/sat-4"
+    spec = checks.load_yaml(base / item["figure"]["spec"])
+    svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
+    checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure specification")
+    points = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
+    ox, oy = points["O"]
+    ax, ay = points["A"]
+    cx, cy = points["C"]
+    dx, dy = points["D"]
+    checks.need(
+        (cx - ax) ** 2 + (cy - ay) ** 2 == chord**2 and dx == ox and (dy - oy) ** 2 == distance**2,
+        "figure coordinates disagree with bound lengths",
+    )
+    checks.need(ay == cy == dy and ax < dx < cx, "D is not the midpoint of horizontal chord AC")
+    radius2 = (chord / 2) ** 2 + distance**2
+    from math import isqrt
+
+    checks.need(
+        radius2.denominator == 1 and isqrt(radius2.numerator) ** 2 == radius2.numerator,
+        "radius is not integral",
+    )
+    radius = Fraction(isqrt(radius2.numerator))
+    checks.need(
+        radius * radius == radius2 and spec["circles"][0]["radius"] == radius,
+        "radius data disagree",
+    )
+    answer = 2 * radius
+    via_diameter = chord**2 + 4 * distance**2
+    checks.need(
+        via_diameter == (2 * radius) ** 2 and answer == 20,
+        "half-chord and diameter calculations disagree",
+    )
+    opts = {
+        k: Fraction(v.replace(r"\(", "").replace(r"\)", "").replace(r"\pi", ""))
+        for k, v in item["options"].items()
+    }
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "full-chord-as-radius": 2 * chord,
+        "adds-perpendicular-lengths": 2 * (chord / 2 + distance),
+        "doubles-circumference": 2 * answer,
+    }
+    for distractor in item["distractors"]:
+        checks.need(
+            opts[distractor["option"]] == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
+    return checks.record(
+        "exact",
+        f"radius {radius}; circumference {answer}π",
+        [
+            "right triangle with half the chord",
+            "radius squared from chord and perpendicular distance",
+        ],
+    )
+
+
+def records():
+    return {f"sat-4-m1-q{i:02d}": fn() for i, fn in zip(range(16, 20), (q16, q17, q18, q19))}
+
+
+def test_real_items():
+    assert len(records()) == 4
+
+
+def test_changed_key_is_rejected():
+    item = checks.load("sat-4-m1-q18")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_changed_parameter_is_rejected():
+    item = checks.load("sat-4-m1-q16")
+    item["params"]["c"] += 1
+    with pytest.raises(checks.CheckFailure):
+        q16(item)
