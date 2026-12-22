@@ -20,51 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: causal-qualification
-  evidence_kind: passage-detail
-  direction: logical-fit
+  task_shape: conjunctive-adverb-punctuation
+  concept: comma-after-conjunctive-adverb
+  evidence_kind: transition-punctuation
+  direction: comma-after-transition
 passage:
   kind: text
   paragraphs:
-  - A field team compared two wetlands after a dry summer. At Site A, a shallow pool vanished by August,
-    leaving cracked sediment; at Site B, a deeper basin retained water into September. The sites had similar
-    vegetation and rainfall, but the team did not measure groundwater flow. Its report therefore treats
-    basin depth as a plausible factor in water retention and recommends monitoring both sites through
-    another season.
+  - A coastal observatory measured wave height at two buoys during the same storm. Buoy East registered
+    higher waves; however______ the sensors were mounted at different depths.
 stem:
 - type: paragraph
-  text: The report describes basin depth as a ______ factor in the difference between the wetlands.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: proven
-  B: irrelevant
-  C: sole
-  D: possible
+  A: ;
+  B: ':'
+  C: .
+  D: ','
 key: D
 support:
   quotes:
-  - Depth is plausible but not established as the sole cause.
-  convention: adjective-complement
+  - Buoy East registered higher waves; however
+  - the sensors were mounted at different depths.
+  convention: comma-after-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice D is correct. Depth is proposed as plausible, but missing groundwater data and a single
-    season prevent certainty.
+  text: Choice D is correct. The comma correctly follows the conjunctive adverb however before the
+    independent clause that qualifies the observation.
 - type: paragraph
-  text: Choice A is incorrect. The team lacks groundwater measurements and longer-term observations.
+  text: Choice A is incorrect. A semicolon does not follow the conjunctive adverb however to connect
+    the clause; a comma is needed after the transition.
 - type: paragraph
-  text: Choice B is incorrect. The report explicitly proposes depth as a factor.
+  text: Choice B is incorrect. A colon after however does not correctly punctuate the transition
+    before the independent clause.
 - type: paragraph
-  text: Choice C is incorrect. Similar rainfall and vegetation do not establish depth as the only cause.
+  text: Choice C is incorrect. A period would end the sentence after however, leaving the lower-case
+    continuation without a grammatical connection.
 distractors:
 - option: A
-  error: overclaim
-  note: The team lacks groundwater measurements and longer-term observations.
+  error: comma-splice
+  note: A semicolon does not follow the conjunctive adverb however to connect the clause; a comma
+    is needed after the transition.
 - option: B
-  error: wrong-scope
-  note: The report explicitly proposes depth as a factor.
+  error: colon-misuse
+  note: A colon after however does not correctly punctuate the transition before the independent
+    clause.
 - option: C
-  error: exclusivity
-  note: Similar rainfall and vegetation do not establish depth as the only cause.
+  error: missing-comma-after-transition
+  note: A period would end the sentence after however, leaving the lower-case continuation without
+    a grammatical connection.

@@ -20,50 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: agreement
-  evidence_kind: passage-detail
-  direction: logical-fit
+  task_shape: complete-clause-colon
+  concept: colon-introduces-explanation
+  evidence_kind: clause-boundary
+  direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - At a tidal-marsh station, the probe was fixed above the waterline, so it recorded air temperature
-    rather than water temperature. The team lowered it into the channel before dawn. After calibration,
-    the probe's readings matched a handheld instrument within 0.2°C. The team now uses it to track daily
-    changes in the creek.
+  - In a greenhouse trial, botanist Neri varied the duration of a seedling's exposure to a low-intensity
+    lamp. The seedlings in each group received the same water and soil mixture. At the end of the
+    week, the team recorded a clear pattern______ plants under the longest exposure had produced
+    the most new leaves.
 stem:
 - type: paragraph
-  text: The probe's readings were ______ with those of the handheld instrument.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: consistent
-  B: identical
-  C: infrequent
-  D: independent
+  A: ':'
+  B: ','
+  C: ' and'
+  D: .
 key: A
 support:
   quotes:
-  - The probe was calibrated to agree with handheld measurements.
-  convention: past-participle-adjective
+  - At the end of the week, the team recorded a clear pattern
+  - plants under the longest exposure had produced the most new leaves.
+  convention: colon-between-independent-clause-and-explanation
 rationale:
 - type: paragraph
-  text: Choice A is correct. Because the readings matched within a narrow tolerance, they agreed reliably.
+  text: Choice A is correct. The clause after the blank explains the pattern named before it, so
+    the colon properly introduces that explanation.
 - type: paragraph
-  text: Choice B is incorrect. The measurements differed by as much as 0.2°C, so they were not identical.
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. This describes how often readings occur, not how closely they match.
+  text: Choice C is incorrect. The conjunction and joins the clauses, but the comma required before
+    it is absent.
 - type: paragraph
-  text: Choice D is incorrect. The comparison indicates agreement, not that either instrument operates
-    independently.
+  text: Choice D is incorrect. A period would leave the lower-case continuation “plants under...”
+    without a complete sentence.
 distractors:
 - option: B
-  error: overstatement
-  note: The measurements differed by as much as 0.2°C, so they were not identical.
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: wrong-dimension
-  note: This describes how often readings occur, not how closely they match.
+  error: missing-comma
+  note: The conjunction and joins the clauses, but the comma required before it is absent.
 - option: D
-  error: unsupported
-  note: The comparison indicates agreement, not that either instrument operates independently.
+  error: sentence-fragment
+  note: A period would leave the lower-case continuation “plants under...” without a complete sentence.

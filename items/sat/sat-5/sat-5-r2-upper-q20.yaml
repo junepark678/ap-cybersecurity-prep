@@ -20,56 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuate-independent-clauses
-  concept: conjunctive-adverb
-  evidence_kind: clause-boundary
-  direction: join-with-semicolon
+  task_shape: sentence-completion
+  concept: past-perfect-earlier-completed-action
+  evidence_kind: clause-sequence
+  direction: earlier-past-action
 passage:
   kind: text
   paragraphs:
-  - A team studying tidal marshes compared two restoration plots over four growing seasons. Plot North
-    received sediment additions in the first year; Plot South did not. By year four, both plots had similar
-    plant cover, but North had gained more elevation and South had more open water. The researchers cautioned
-    that storms and the plots’ different starting elevations could also affect the results. ______
+  - A printmaker prepared two versions of a woodblock before exhibiting the final design. By the
+    time she used a finer tool to sharpen the second proof's border, she ______ the first proof
+    in charcoal.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'The plots began at different elevations: therefore, the team avoided attributing every later change
-    to sediment additions.'
-  B: The plots began at different elevations; therefore, the team avoided attributing every later change
-    to sediment additions.
-  C: The plots began at different elevations, the team avoided attributing every later change to sediment
-    additions.
-  D: The plots began at different elevations; therefore the team avoided attributing every later change
-    to sediment additions.
+  A: marks
+  B: had marked
+  C: was marking
+  D: would mark
 key: B
 support:
   quotes:
-  - Plot North received sediment additions in the first year; Plot South did not.
-  convention: conjunctive-adverb-between-independent-clauses
+  - By the time she used a finer tool
+  - she had marked the first proof in charcoal.
+  convention: past-perfect-sequence
 rationale:
 - type: paragraph
-  text: Choice B is correct. The choice directly fulfills the stated goal or completes the sentence using
-    the evidence and convention described.
+  text: Choice B is correct. Had marked places the charcoal work before the later past action, used,
+    and makes the sequence explicit.
 - type: paragraph
-  text: Choice A is incorrect. A colon cannot join these two independent clauses when the second begins
-    with the conjunctive adverb therefore.
+  text: Choice A is incorrect. The present tense does not fit the surrounding past-tense account.
 - type: paragraph
-  text: Choice C is incorrect. The comma alone cannot join the two independent clauses.
+  text: Choice C is incorrect. The progressive form presents marking as ongoing at the time of the
+    later action rather than as the earlier completed step.
 - type: paragraph
-  text: Choice D is incorrect. A comma is required after the introductory conjunctive adverb therefore.
+  text: Choice D is incorrect. Would mark suggests a hypothetical or habitual action, but the passage
+    reports a specific completed preparation.
 distractors:
 - option: A
-  error: colon-before-conjunctive
-  note: A colon cannot join these two independent clauses when the second begins with the conjunctive
-    adverb therefore.
+  error: tense-shift
+  note: The present tense does not fit the surrounding past-tense account.
 - option: C
-  error: comma-splice
-  note: The comma alone cannot join the two independent clauses.
+  error: sequence-mismatch
+  note: The progressive form presents marking as ongoing at the time of the later action rather
+    than as the earlier completed step.
 - option: D
-  error: missing-comma-after-transition
-  note: A comma is required after the introductory conjunctive adverb therefore.
+  error: conditional-mood
+  note: Would mark suggests a hypothetical or habitual action, but the passage reports a specific
+    completed preparation.

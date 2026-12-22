@@ -20,51 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: evidence-value
-  evidence_kind: passage-detail
-  direction: logical-fit
+  concept: singular-subject-present-verb
+  evidence_kind: subject-verb-agreement
+  direction: singular-subject
 passage:
   kind: text
   paragraphs:
-  - 'During a study of neighborhood councils, historian Leena compared meeting records from three districts.
-    The newest records are especially ______: they include attendance lists and verbatim votes, while
-    earlier minutes often summarize debate in a few lines. Leena uses the detailed records to trace how
-    residents revised a proposal before the council adopted it.'
+  - A historian compares two transcriptions of a 19th-century town ordinance. The later transcript,
+    along with two handwritten annotations, ______ a clause about market hours that the earlier
+    copy omits.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: informative
-  B: recent
-  C: official
-  D: lengthy
+  A: contains
+  B: contain
+  C: are containing
+  D: have contained
 key: A
 support:
   quotes:
-  - Lists and verbatim votes enable a trace of proposal changes.
-  convention: semantic-precision
+  - The later transcript, along with two handwritten annotations,
+  - a clause about market hours
+  convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. Attendance and exact votes provide useful detail for tracing the proposal's
-    revision.
+  text: Choice A is correct. The subject is the singular noun transcript; the phrase along with
+    two handwritten annotations does not change the verb’s number.
 - type: paragraph
-  text: Choice B is incorrect. The records are newest, but the sentence explains their value through their
-    contents.
+  text: Choice B is incorrect. Contain is plural and does not agree with the singular subject transcript.
 - type: paragraph
-  text: Choice C is incorrect. Nothing contrasts their formal status with that of earlier minutes.
+  text: Choice C is incorrect. The plural auxiliary are disagrees with transcript, and this progressive
+    form is awkward for the cataloged contents.
 - type: paragraph
-  text: Choice D is incorrect. Length alone does not convey why the detailed records help the historian.
+  text: Choice D is incorrect. Have is plural and does not agree with the singular subject transcript.
 distractors:
 - option: B
-  error: wrong-focus
-  note: The records are newest, but the sentence explains their value through their contents.
+  error: subject-verb-agreement
+  note: Contain is plural and does not agree with the singular subject transcript.
 - option: C
-  error: unsupported
-  note: Nothing contrasts their formal status with that of earlier minutes.
+  error: subject-verb-and-form
+  note: The plural auxiliary are disagrees with transcript, and this progressive form is awkward
+    for the cataloged contents.
 - option: D
-  error: insufficient
-  note: Length alone does not convey why the detailed records help the historian.
+  error: plural-auxiliary
+  note: Have is plural and does not agree with the singular subject transcript.
