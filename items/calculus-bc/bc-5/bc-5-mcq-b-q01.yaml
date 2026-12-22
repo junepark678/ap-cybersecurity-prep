@@ -6,29 +6,30 @@ slot: {number: 30, module: mcq-b, unit: 10, strand: u10-taylor-series, skill_gro
 stem:
 - type: paragraph
   text: >-
-    Let \(P(x)\) be the quadratic Taylor polynomial for \(2e^{x-1}\)
-    centered at \(x=1\). What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?
-options: {A: '\(2.333\)', B: '\(3.000\)', C: '\(3.333\)', D: '\(5.000\)'}
+    Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\)
+    centered at \(x=0\). What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?
+options: {A: '\(1.120\)', B: '\(1.256\)', C: '\(1.376\)', D: '\(2.760\)'}
 key: C
 solution:
 - type: paragraph
   text: >-
-    With \(u=x-1\), the polynomial is \(P(x)=2(1+u+u^2/2)\).
-    Integrating term by term gives
-    \(2[u+u^2/2+u^3/6]_0^1=2(1+1/2+1/6)=10/3\approx3.333\).
+    Write \(e^{x+x^2}=e^x e^{x^2}\). Through degree two,
+    \(e^x=1+x+x^2/2+\cdots\) and \(e^{x^2}=1+x^2+\cdots\),
+    so their product gives \(P(x)=1+x+3x^2/2\). Therefore
+    \(\int_0^{0.8}P(x)\,dx=[x+x^2/2+x^3/2]_0^{0.8}=1.376\).
 methods:
-- {name: definite-integral-calculator, summary: Enter the specified quadratic polynomial and bounds in the definite-integral command.}
-- {name: term-by-term-integration, summary: Integrate each polynomial term and evaluate the antiderivative at both bounds.}
+- {name: series-composition, summary: 'Multiply the Taylor series for e^x and e^{x^2}, retaining terms through degree two.'}
+- {name: definite-integral-calculator, summary: Enter the resulting quadratic polynomial and bounds in the definite-integral command.}
 distractors:
-- {option: A, error: omit-linear-term, note: 'Omits the u term, giving 2(1+1/6)=2.333.'}
-- {option: B, error: omit-quadratic-term, note: 'Omits the u^2/2 term, giving 2(1+1/2)=3.000.'}
-- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(2)=2(1+1+1/2)=5.000 instead of integrating.'}
+- {option: A, error: omit-quadratic-term, note: 'Omits the 3x^2/2 term, giving [x+x^2/2]_0^0.8=1.120.'}
+- {option: B, error: omit-linear-term, note: 'Omits the x term, giving [x+x^3/2]_0^0.8=1.256.'}
+- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(0.8)=1+0.8+3(0.8)^2/2=2.760 instead of integrating.'}
 calculator_path:
-- {op: integral, expr: '2*(1+(x-1)+(x-1)^2/2)', from: '1', to: '2', reads: 'The definite integral is approximately 3.333333.'}
-- {op: evaluate, expr: '2*(1+1/2+1/6)', reads: 'The sum is approximately 3.333333.'}
-skeleton: Integrate a specified Taylor polynomial term by term and evaluate the resulting sum with a calculator.
-params: {scale: 2, center: 1, lower: 1, upper: 2}
+- {op: integral, expr: '1+x+3*x^2/2', from: '0', to: '0.8', reads: 'The definite integral is approximately 1.376.'}
+- {op: evaluate, expr: '0.8+0.8^2/2+0.8^3/2', reads: 'The sum is 1.376.'}
+skeleton: Compose the series for an exponential with a quadratic input, integrate its quadratic Taylor polynomial, and evaluate the result with a calculator.
+params: {center: 0, lower: 0, upper: 0.8}
 bindings:
-  - {in: stem, at: '0', text: 'Let \(P(x)\) be the quadratic Taylor polynomial for \(<<scale>>e^{x-<<center>>}\) centered at \(x=<<center>>\). What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?'}
-  - {in: path, text: '2*(1+(x-1)+(x-1)^2/2)'}
-task: What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?
+  - {in: stem, at: '0', text: 'Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\) centered at \(x=<<center>>\). What is \(\int_<<lower>>^{<<upper>>} P(x)\,dx\), to the nearest thousandth?'}
+  - {in: path, text: '1+x+3*x^2/2'}
+task: What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?
