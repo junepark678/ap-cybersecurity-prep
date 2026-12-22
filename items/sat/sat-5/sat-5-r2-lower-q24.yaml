@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: unexpected-outcome-despite-measured-benefit
+  concept: moisture-and-survival-contrast
   evidence_kind: restoration-plot-measurements
   direction: unexpected-result
 passage:
@@ -32,46 +32,45 @@ passage:
   paragraphs:
   - An ecology team compared two restoration plots planted with the same native grass. One plot
     received a thin layer of locally collected leaf litter; the other did not. After a dry month,
-    soil beneath the litter retained more moisture. Plant survival, however, was nearly the same
-    in both plots. The team notes that a short trial may not capture effects that emerge over several
-    growing seasons.
+    soil beneath the litter retained more moisture. Given that result, the team expected the litter
+    plot to show greater plant survival. At the end of the short trial, survival was nearly the
+    same in both plots. The team notes that effects may emerge over several growing seasons.
 stem:
 - type: paragraph
-  text: Soil beneath the litter retained more moisture after a dry month; ______, the two plots
-    had nearly equal plant survival.
+  text: Because soil beneath the litter retained more moisture after a dry month, the team expected
+    greater survival in that plot; ______, the two plots had nearly equal survival at the end of
+    the trial.
 options:
   A: consequently
   B: for example
   C: nevertheless
-  D: meanwhile
+  D: in other words
 key: C
 support:
   quotes:
-  - soil beneath the litter retained more moisture
-  - Plant survival, however, was nearly the same in both plots
-  - a short trial may not capture effects that emerge over several growing seasons
+  - After a dry month, soil beneath the litter retained more moisture.
+  - At the end of the short trial, survival was nearly the same in both plots.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The similar survival is unexpected alongside the moisture difference,
-    so this transition marks a finding that holds despite the first observation.
+  text: Choice C is correct. The better moisture retention supported an expectation of greater survival,
+    but the trial found nearly equal survival; nevertheless marks that unexpected contrast.
 - type: paragraph
-  text: Choice A is incorrect. The observations occurred together, but the trial does not show that
-    greater soil moisture caused the survival result.
+  text: Choice A is incorrect. This claims the moisture finding led to nearly equal survival, a
+    causal link the trial does not establish.
 - type: paragraph
-  text: Choice B is incorrect. Similar survival is a second measured outcome, not an example of
-    the soil holding moisture.
+  text: Choice B is incorrect. The survival outcome is not an example of the soil’s moisture retention.
 - type: paragraph
-  text: Choice D is incorrect. The clauses compare outcomes from the same trial; simultaneity alone
-    misses that survival remained similar despite the moisture difference.
+  text: Choice D is incorrect. Nearly equal survival does not restate the finding that soil under
+    litter retained more moisture.
 distractors:
 - option: A
-  error: unsupported-causation
-  note: The observations occurred together, but the trial does not show that greater soil moisture
-    caused the survival result.
+  error: cause-result
+  note: This claims the moisture finding caused nearly equal survival, a causal link the trial does
+    not establish.
 - option: B
-  error: example-mismatch
-  note: Similar survival is a second measured outcome, not an example of the soil holding moisture.
+  error: example
+  note: The survival outcome is not an example of the soil’s moisture retention.
 - option: D
-  error: time-only-relation
-  note: The clauses compare outcomes from the same trial; simultaneity alone misses that survival
-    remained similar despite the moisture difference.
+  error: restatement
+  note: Nearly equal survival does not restate the finding that soil under litter retained more
+    moisture.

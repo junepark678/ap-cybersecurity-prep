@@ -24,52 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: independent-clause-join
+  concept: archive-parallel-actions
   evidence_kind: editing-policy
   direction: parallel-actions
 passage:
   kind: text
   paragraphs:
-  - A county archive stores maps drawn by surveyors during several decades of road construction.
-    Staff members compare the map symbols with dated work logs before adding labels to the digital
-    copies. The labels identify roads whose names changed, while faint pencil marks remain visible
-    in the scanned originals. This method lets researchers distinguish later annotations from the
-    marks made by the surveyors.
+  - The county archive preserves surveyors’ pencil marks on scanned road maps______staff members
+    add current road names as digital labels. Researchers can compare the old annotations with the
+    names used today.
 stem:
 - type: paragraph
-  text: The archive preserves the original marks______staff add road names to the digital copies.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: '; meanwhile, '
   B: ' while; '
   C: ', meanwhile, '
-  D: '; meanwhile '
+  D: ': meanwhile, '
 key: A
 support:
   quotes:
-  - The labels identify roads whose names changed, while faint pencil marks remain visible in the
-    scanned originals.
-  convention: clause-boundaries
+  - The county archive preserves surveyors’ pencil marks on scanned road maps.
+  convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph
-  text: Choice A is correct. The semicolon joins two independent clauses, and meanwhile signals
-    that preserving the marks occurs alongside the separate labeling work.
+  text: Choice A is correct. Each side is an independent clause, and the semicolon correctly joins
+    them; the comma marks meanwhile as a conjunctive adverb between the clauses.
 - type: paragraph
-  text: Choice B is incorrect. While introduces a dependent clause, and the semicolon cannot join
-    it to the preceding independent clause.
+  text: Choice B is incorrect. While introduces a dependent clause, so the semicolon after it cannot
+    separate the two clauses.
 - type: paragraph
-  text: Choice C is incorrect. The comma alone cannot join the two independent clauses.
+  text: Choice C is incorrect. The comma after the first independent clause creates a comma splice
+    before meanwhile.
 - type: paragraph
-  text: Choice D is incorrect. Meanwhile needs a comma after it when it interrupts the clause; without
-    that comma, this choice is punctuated incorrectly.
+  text: Choice D is incorrect. The second clause is a parallel action, not an explanation or elaboration
+    introduced by a colon.
 distractors:
 - option: B
-  error: subordinate-clause-fragment
-  note: While introduces a dependent clause, and the semicolon cannot join it to the preceding independent
-    clause.
+  error: misplaced-semicolon
+  note: While introduces a dependent clause, so the semicolon after it cannot separate the two clauses.
 - option: C
   error: comma-splice
-  note: The comma alone cannot join the two independent clauses.
+  note: The comma after the first independent clause creates a comma splice before meanwhile.
 - option: D
-  error: colon-mismatch
-  note: Meanwhile needs a comma after it when it interrupts the clause; without that comma, this
-    choice is punctuated incorrectly.
+  error: misused-colon
+  note: The second clause is a parallel action, not an explanation or elaboration introduced by
+    a colon.
