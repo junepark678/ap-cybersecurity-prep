@@ -40,30 +40,30 @@ stem:
   text: Which conclusion is best supported?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Each group has (120/2=60) volunteers. Completion was (39/60=65\%) in the
-    new-reminder group and (30/60=50\%) in the usual-reminder group, a difference of 15 percentage points. Random assignment supports a causal interpretation for these
-    volunteers, but the observed difference may include chance variation and volunteering does not make
-    the sample representative of all adults.
+  text: Choice B is correct. Each group has 60 volunteers. Completion was 39/60=65% in the new-reminder
+    group and 30/60=50% in the usual-reminder group, a difference of 15 percentage points. Random assignment
+    supports a causal interpretation for these volunteers, but chance variation remains and volunteer
+    recruitment limits generalization to all adults.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the counts (39-30=9) and treats volunteer participation as representative
-    sampling.
+  text: Choice A is incorrect. The rates and 15-point gap are correct, but volunteering does not make
+    the participants representative of all adults, so the population claim is unsupported.
 - type: paragraph
-  text: Choice C is incorrect. Finds the correct difference but confuses random assignment with random
-    sampling, so it overgeneralizes.
+  text: Choice C is incorrect. The rates and gap are correct, but random assignment does not establish
+    that the reminder caused the full observed difference rather than chance variation.
 - type: paragraph
-  text: Choice D is incorrect. Ignores that random assignment can support a causal comparison within the
-    study even though it limits generalization.
+  text: Choice D is incorrect. Volunteer recruitment limits generalization, but 39/60=65%, not 60%; random
+    assignment supports a possible causal comparison among these volunteers.
 distractors:
 - option: A
-  error: raw-count-gap-and-overgeneralize
-  note: Subtracts the counts (39-30=9) and treats volunteer participation as representative sampling.
+  error: volunteers-treated-as-representative
+  note: Keeps the observed rates but treats volunteer recruitment as representative sampling.
 - option: C
-  error: randomization-guarantees-generalization
-  note: Finds the correct difference but confuses random assignment with random sampling, so it overgeneralizes.
+  error: randomization-treated-as-proof
+  note: Keeps the observed rates but treats random assignment as proof that chance variation is absent.
 - option: D
-  error: volunteer-status-erases-randomization
-  note: Ignores that random assignment can support a causal comparison within the study even though it
-    limits generalization.
+  error: incorrect-treatment-rate
+  note: Changes 39/60=65% to 60%; the scope statement otherwise appropriately limits the possible causal
+    comparison to these volunteers.
 skeleton: Compare the completion proportions in the randomly assigned groups, then distinguish a causal
   conclusion for these volunteers from a claim about a broader population.
 params:
@@ -80,9 +80,14 @@ bindings:
   text: After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of
     those assigned the usual reminder completed all scheduled shifts.
 options:
-  A: The reminder increased completion by 9 percentage points among these volunteers, and the result applies
-    to all adults because they volunteered.
-  B: "65% vs 50%: a 15-point gap. Random assignment supports causation among volunteers; chance remains, and results don't generalize to all adults."
-  C: Completion was 15 points higher in the study groups, so random assignment proves a 15-point increase for all adults.
-  D: Because participants volunteered, the study cannot support a causal comparison between the reminders.
+  A: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group; the
+    15-point gap applies to all adults because participants volunteered.
+  B: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group. The
+    15-point gap may reflect a causal effect among these volunteers, but chance remains and results may
+    not generalize to all adults.
+  C: The new-reminder group completed 65% of shifts, compared with 50% for the usual-reminder group. The
+    15-point gap may show that the reminder caused higher completion among these volunteers, despite chance
+    variation.
+  D: The new-reminder group completed 60% of shifts, compared with 50% for the usual-reminder group; the
+    10-point gap supports a possible causal effect among these volunteers, but chance remains.
 key: B

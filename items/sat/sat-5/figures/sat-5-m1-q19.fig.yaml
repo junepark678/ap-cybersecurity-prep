@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-m1-q19
 kind: geometry
-title: "L-shaped panel: width 16 cm, total height 12 cm, lower height 7 cm"
+title: L-shaped panel with upper-left notch
 scale: 20
 points:
 - id: A
@@ -16,10 +16,6 @@ points:
   x: 16
   y: 12
   label: C
-- id: D
-  x: 0
-  y: 12
-  label: D
 - id: E
   x: 10
   y: 12
