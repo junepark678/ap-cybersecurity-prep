@@ -40,7 +40,7 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. Reports the y-intercept, 3, as the change over the interval.
 - type: paragraph
-  text: Choice D is incorrect. Reverses the rise-over-run subtraction, giving slope 1/2 and change (1/2)(10−2)=4.
+  text: Choice D is incorrect. Reverses only the rise subtraction while preserving the run, giving (3−1)/(4−0)=1/2 and change (1/2)(10−2)=4.
 distractors:
 - option: B
   error: uses-slope-as-interval-change
@@ -50,7 +50,7 @@ distractors:
   note: Reports the y-intercept 3 as the change over the interval.
 - option: D
   error: reverses-rise-over-run
-  note: Reverses the subtraction in the rise-over-run calculation, giving slope 1/2 and change 4.
+  note: "Reverses only the rise subtraction while preserving the run: (3−1)/(4−0)=1/2, so the change is (1/2)(10−2)=4."
 skeleton: Infer the slope from two marked points, then multiply it by the length of the specified input interval to find the change.
 params:
   start_x: 2

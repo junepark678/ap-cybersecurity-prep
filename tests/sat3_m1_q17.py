@@ -245,73 +245,87 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quadratic_linear",
         "quadratic_constant",
         "line_slope",
-        task="What is the larger x-coordinate of the intersections, to the nearest tenth?",
+        task=(
+            "For which x-interval is the quadratic graph below the line? "
+            "Give the interval boundaries to the nearest tenth."
+        ),
         bindings=[
             checks.bound(
                 "stem",
-                r"The graphs of (y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>) and "
-                r"(y=<<line_slope>>x) intersect at two points. What is the larger "
-                r"x-coordinate of the intersections, to the nearest tenth?",
+                r"The graphs of \(y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>\) and "
+                r"\(y=<<line_slope>>x\) intersect at two points. "
+                r"For which x-interval is the quadratic "
+                r"graph below the line? Give the interval boundaries to the nearest tenth.",
             )
         ],
     )
-    # Equate the graph outputs, then solve the resulting quadratic.
     A = Fraction(1)
     B = -(linear + slope)
     C = constant
     discriminant = B * B - 4 * A * C
-    checks.need(discriminant > 0, "the plotted graphs must have two intersections")
+    checks.need(discriminant > 0 and discriminant.denominator == 1, "two real crossings required")
     from decimal import Decimal, localcontext
 
-    checks.need(discriminant.denominator == 1, "expected integral discriminant")
     with localcontext() as ctx:
         ctx.prec = 40
         root_disc = Decimal(discriminant.numerator).sqrt()
-        denominator = Decimal(2 * A.numerator) * Decimal(A.denominator)
-        low = (Decimal(-B.numerator) - root_disc) / denominator
-        high = (Decimal(-B.numerator) + root_disc) / denominator
+        low = (Decimal(-B.numerator) - root_disc) / 2
+        high = (Decimal(-B.numerator) + root_disc) / 2
         rounded_low = (low * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
         rounded_high = (high * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
-        high_y = Decimal(slope.numerator) * high / Decimal(slope.denominator)
-        rounded_y = (high_y * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
     checks.need(
         (A, B, C, discriminant) == (1, -11, 2, 113)
-        and rounded_low == Decimal("0.2")
-        and rounded_high == Decimal("10.8")
-        and rounded_y == Decimal("32.4"),
-        "graph intersections or rounded values differ from the item",
+        and (rounded_low, rounded_high) == (Decimal("0.2"), Decimal("10.8")),
+        "crossings or nearest-tenth boundaries differ",
     )
-    opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, val in opts.items() if val == Fraction(108, 10)])
-    bad_discriminant = Decimal(12**2 - 4 * constant.numerator)
-    bad_larger_root = (Decimal(12) + bad_discriminant.sqrt()) / 2
-    bad_rounded = (bad_larger_root * 10 + Decimal("0.5")).to_integral_value(
-        rounding="ROUND_FLOOR"
-    ) / 10
+    opts = item["options"]
+    expected = {
+        "A": "x ≤ 0.2 or x ≥ 10.8",
+        "B": "0.2 < x < 10.8",
+        "C": "0.3 < x < 7.7",
+        "D": "0.2 ≤ x ≤ 10.8",
+    }
+    checks.need(opts == expected, "interval choices changed")
+    checks.keyed(item, [letter for letter, value in opts.items() if value == expected["B"]])
+    with localcontext() as ctx:
+        ctx.prec = 40
+        omitted_disc = Decimal(8**2 - 4 * 2).sqrt()
+        omitted_low = (Decimal(8) - omitted_disc) / 2
+        omitted_high = (Decimal(8) + omitted_disc) / 2
+        omitted_rounded = tuple(
+            (root * 10 + Decimal("0.5")).to_integral_value(rounding="ROUND_FLOOR") / 10
+            for root in (omitted_low, omitted_high)
+        )
+    checks.need(
+        omitted_rounded == (Decimal("0.3"), Decimal("7.7")),
+        "omitting the line does not produce the listed distractor boundaries",
+    )
     wrong = {
-        "selects-smaller-intersection": rounded_low,
-        "subtracts-linear-coefficients": bad_rounded,
-        "reports-larger-intersection-y": rounded_y,
+        "selects-smaller-intersection": "x ≤ 0.2 or x ≥ 10.8",
+        "omits-line-expression": f"{omitted_rounded[0]} < x < {omitted_rounded[1]}",
+        "includes-intersection-endpoints": f"{rounded_low} ≤ x ≤ {rounded_high}",
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == Fraction(wrong[d["error"]]), f"unreproduced {d['error']}")
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
         [step["expr"] for step in item["calculator_path"]] == ["x^2-8*x+2", "3*x"],
-        "calculator plots must match the two bound graph expressions",
+        "calculator plots differ from the stem equations",
     )
     checks.need(
         (high - Decimal(11) / 2) ** 2 == Decimal(113) / 4
         and (low - Decimal(11) / 2) ** 2 == Decimal(113) / 4
-        and high + low == Decimal(11),
-        "quadratic formula and completing-square/Vieta checks disagree",
+        and high + low == Decimal(11)
+        and (low < Decimal(5) < high)
+        and Decimal(5) ** 2 - Decimal(11) * Decimal(5) + 2 < 0,
+        "quadratic roots and between-roots sign check disagree",
     )
     return checks.record(
         "exact",
-        f"intersections x={low} and {high}; larger x rounds to {rounded_high}",
-        [
-            "equate plotted functions and use quadratic formula",
-            "complete the square and check root sum",
-        ],
+        (
+            f"crossings {low}, {high}; below the line between them, "
+            f"rounded boundaries {rounded_low}, {rounded_high}"
+        ),
+        ["equate graphs and solve quadratic", "complete square and test sign between roots"],
     )
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:

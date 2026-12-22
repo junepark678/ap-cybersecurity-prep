@@ -27,51 +27,43 @@ fingerprint:
   task_shape: shifted-quadratic-line-intersection
   concept: nonlinear-equation
   evidence_kind: graph-intersection
-  direction: larger-x-to-tenth
+  direction: interval-between-crossings-to-tenth
 stem:
 - type: paragraph
-  text: The graphs of (y=x^{2}−8x+2) and (y=3x) intersect at two points. What is the larger
-    x-coordinate of the intersections, to the nearest tenth?
+  text: The graphs of \(y=x^{2}−8x+2\) and \(y=3x\) intersect at two points. For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
 rationale:
 - type: paragraph
-  text: Choice B is correct. At an intersection, x²−8x+2=3x, so x²−11x+2=0. The quadratic formula
-    gives x=(11±√113)/2. The larger value is approximately 10.815, which rounds to 10.8. A graph
-    of the two functions shows the same larger intersection.
+  text: Choice B is correct. At each crossing, x²−8x+2=3x, so x²−11x+2=0 and x=(11±√113)/2. The roots are approximately 0.1849 and 10.8151, which round to 0.2 and 10.8 to the nearest tenth. Since x²−11x+2 opens upward, it is negative between its two roots; therefore the quadratic graph is below the line for 0.2 < x < 10.8, using the rounded boundaries requested.
 - type: paragraph
-  text: Choice A is incorrect. It is the smaller intersection's x-coordinate, (11−√113)/2≈0.185,
-    rounded to 0.2.
+  text: Choice A is incorrect. It gives only the smaller crossing, approximately 0.2, as the interval instead of including both crossings.
 - type: paragraph
-  text: Choice C is incorrect. Combining −8x and 3x as −12x instead of −11x gives the incorrect
-    equation x²−12x+2=0, whose larger root rounds to 11.8.
+  text: Choice C is incorrect. Forgets to subtract the line expression and solves x²−8x+2=0 instead. Its roots are 4±√14, approximately 0.258 and 7.742, which round to 0.3 and 7.7.
 - type: paragraph
-  text: Choice D is incorrect. It gives the y-coordinate of the larger intersection, approximately
-    3(10.815)=32.445, rounded to 32.4, instead of its x-coordinate.
+  text: Choice D is incorrect. It includes the rounded crossing values as endpoints, even though the graphs are equal at each crossing and the quadratic is strictly below the line only between them.
 distractors:
 - option: A
   error: selects-smaller-intersection
-  note: Rounds the smaller root, (11−√113)/2≈0.185, to 0.2 rather than selecting the larger x-coordinate.
+  note: Gives only the smaller crossing, approximately 0.2, as the interval instead of including both crossings.
 - option: C
-  error: subtracts-linear-coefficients
-  note: Incorrectly combines −8x and 3x as −12x, giving a larger root of about 11.8.
+  error: omits-line-expression
+  note: Omits the line expression when setting the graphs equal, solving x²−8x+2=0 and getting boundaries 0.3 and 7.7.
 - option: D
-  error: reports-larger-intersection-y
-  note: Evaluates y=3x at the larger intersection and reports its y-coordinate, about 32.4.
-skeleton: Find the larger x-coordinate where a shifted quadratic and a line intersect, rounding to a tenth.
+  error: includes-intersection-endpoints
+  note: Includes the crossing values as endpoints, although the graphs are equal there and the requested relation is strictly below.
+skeleton: Find where an upward-opening quadratic is below a line by using both rounded intersection boundaries.
 params:
   quadratic_linear: 8
   quadratic_constant: 2
   line_slope: 3
-task: What is the larger x-coordinate of the intersections, to the nearest tenth?
+task: For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
 bindings:
 - in: stem
-  text: The graphs of (y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>) and
-    (y=<<line_slope>>x) intersect at two points. What is the larger x-coordinate of the intersections,
-    to the nearest tenth?
+  text: The graphs of \(y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>\) and \(y=<<line_slope>>x\) intersect at two points. For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
 options:
-  A: 0.2
-  B: 10.8
-  C: 11.8
-  D: 32.4
+  A: x ≤ 0.2 or x ≥ 10.8
+  B: 0.2 < x < 10.8
+  C: 0.3 < x < 7.7
+  D: 0.2 ≤ x ≤ 10.8
 key: B
 calculator_path:
 - op: plot
@@ -79,4 +71,4 @@ calculator_path:
   reads: Plot the quadratic function.
 - op: plot
   expr: 3*x
-  reads: Plot the line and read the larger intersection x-coordinate, about 10.8.
+  reads: Plot the line, locate both crossings, and determine the interval between them.
