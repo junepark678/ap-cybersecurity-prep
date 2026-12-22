@@ -72,8 +72,8 @@ rationale:
 distractors:
 - option: A
   error: uses-expanded-denominator
-  note: Uses the joint count 18 over the 45 participants who completed or passed, 18/45 = 0.40, rather
-    than conditioning on workshop completion.
+  note: Adds the 30 completed participants to the 40 participants who passed without removing the 25 counted
+    in both groups, then uses 18/45 = 0.40 rather than conditioning on workshop completion.
 - option: B
   error: uses-complement-within-condition
   note: 'Reverses the condition and divides the 18 who passed and completed by the 40 total who passed:

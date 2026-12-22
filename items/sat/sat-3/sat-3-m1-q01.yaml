@@ -41,7 +41,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Reports the given x-coordinate as y.
 - type: paragraph
-  text: Choice D is incorrect. An arithmetic slip changes 31 − 16 to 33; dividing 33 by 3 gives 11.
+  text: "Choice D is incorrect. An arithmetic slip adds 8 to 31 instead of subtracting 16, then divides 39 by 3 to get 13."
 distractors:
 - option: A
   error: uses-misread-coefficient-sum
@@ -52,7 +52,7 @@ distractors:
   note: Reports the given x-coordinate as y.
 - option: D
   error: uses-wrong-coefficient
-  note: An arithmetic slip changes 31 − 16 to 33; dividing 33 by 3 gives 11.
+  note: "An arithmetic slip adds 8 to 31 instead of subtracting 16, then divides 39 by 3 to get 13."
 skeleton: Substitute a specified coordinate into a linear equation in two variables and isolate the other
   variable.
 params:
@@ -68,5 +68,5 @@ options:
   A: '3'
   B: '4'
   C: '5'
-  D: '11'
+  D: '13'
 key: C
