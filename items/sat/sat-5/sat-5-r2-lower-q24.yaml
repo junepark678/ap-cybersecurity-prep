@@ -24,14 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: plot-results-as-examples
+  concept: plot-moisture-examples
   evidence_kind: plot-specific-moisture-duration
   direction: introduce-specific-examples
 passage:
   kind: text
   paragraphs:
   - An ecology team found that leaf litter improved water retention in two restoration plots, though
-    the amount varied with soil texture. In the clay-rich plot, soil stayed moist for four days after rain. In the sandy plot, it stayed moist for only one day.
+    the amount varied with soil texture. In the clay-rich plot, soil stayed moist for four days
+    after rain. In the sandy plot, it stayed moist for only one day.
 stem:
 - type: paragraph
   text: The team observed different moisture-retention periods across the plots. ______ the clay-rich
@@ -40,7 +41,7 @@ options:
   A: As a result,
   B: In contrast,
   C: For example,
-  D: In particular,
+  D: In the meantime,
 key: C
 support:
   quotes:
@@ -50,27 +51,27 @@ support:
   - In the sandy plot, it stayed moist for only one day.
 rationale:
 - type: paragraph
-  text: Choice C is correct. For example introduces the two measured plot durations as specific
-    instances of the stated variation in moisture-retention periods.
+  text: Choice C is correct. For example introduces the clay-rich and sandy plots as instances of
+    the different moisture-retention periods stated in the preceding sentence.
 - type: paragraph
-  text: Choice A is incorrect. As a result presents the plot measurements as consequences of the
-    team observing variation, rather than examples of it.
+  text: Choice A is incorrect. As a result signals a causal consequence, but the sentence reports
+    the two observed plot results as examples.
 - type: paragraph
-  text: Choice B is incorrect. In contrast emphasizes opposition between the plots instead of identifying
-    their durations as instances of the stated pattern.
+  text: Choice B is incorrect. In contrast signals opposition to the preceding claim, but the two
+    measurements illustrate it.
 - type: paragraph
-  text: Choice D is incorrect. In particular narrows or specifies the general observation, but does
-    not clearly introduce the two plot results as examples.
+  text: Choice D is incorrect. In the meantime requires another event occurring during the plot
+    measurements; no such event is mentioned.
 distractors:
 - option: A
   error: unsupported-cause
-  note: As a result presents the plot measurements as consequences of the team observing variation,
-    rather than examples of it.
+  note: As a result signals a causal consequence, but the sentence reports the two observed plot
+    results as examples.
 - option: B
-  error: contrast-relation
-  note: In contrast emphasizes opposition between the plots instead of identifying their durations
-    as instances of the stated pattern.
+  error: false-contrast
+  note: In contrast signals opposition to the preceding claim, but the two measurements illustrate
+    it.
 - option: D
-  error: specification-relation
-  note: In particular narrows or specifies the general observation, but does not clearly introduce
-    the two plot results as examples.
+  error: unrelated-concurrent-event
+  note: In the meantime requires another event occurring during the plot measurements; no such event
+    is mentioned.
