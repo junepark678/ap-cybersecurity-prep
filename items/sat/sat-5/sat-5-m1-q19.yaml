@@ -92,7 +92,7 @@ bindings:
   text: <<cut_width>>
 - in: figure
   at: title
-  text: L-shaped panel with a rectangular cutout
+  text: L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub
 options:
   A: 1,136
   B: '976'
@@ -109,7 +109,7 @@ calculator_path:
 figure:
   spec: figures/sat-5-m1-q19.fig.yaml
   svg: figures/sat-5-m1-q19.svg
-  alt: 'Diagram: L-shaped panel with a rectangular cutout. It shows 7 labelled points and 7 segments.'
+  alt: 'Diagram: L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub. It shows 7 labelled points and 7 segments.'
   long_description: The labelled points are A, B, C, D, E, F and G. Segment AB is labelled 16. Segment
     BC has no label. Segment CE is labelled 6. Segment EF is labelled 5. Segment FG is labelled 10. Segment
     GA has no label. Segment AD is labelled 12.

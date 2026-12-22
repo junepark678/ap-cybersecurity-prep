@@ -66,7 +66,7 @@ key:
 calculator_path:
 - op: plot
   expr: 18+7*x
-  reads: the cost line for Plan A
+  reads: At x = 12, Plan A costs 102 dollars.
 - op: plot
   expr: 54+4*x
-  reads: the lines intersect at x = 12
+  reads: At x = 12, Plan B costs 102 dollars, so the intersection is (12, 102).

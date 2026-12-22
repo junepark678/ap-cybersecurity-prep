@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="328" viewBox="0 0 408 328" role="img" font-family="sans-serif" font-size="14">
-<title>L-shaped panel with a rectangular cutout</title>
+<title>L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub</title>
 <rect width="408" height="328" fill="#ffffff"/>
 <g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="20" data-xmin="0" data-ymax="12">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">L-shaped panel with a rectangular cutout</text>
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">L-shaped panel, 16 cm by 12 cm, with a 10 cm by 5 cm cutout and 6 cm top stub</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <line class="segment" data-from="A" data-to="B" x1="44" y1="288" x2="364" y2="288"/>
 <line class="segment" data-from="B" data-to="C" x1="364" y1="288" x2="364" y2="48"/>
