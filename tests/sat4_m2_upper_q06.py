@@ -62,36 +62,42 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q07") if item is None else item
-    power, a, b, c = checks.inputs(
+    power, a, b = checks.inputs(
         item,
         "power",
         "a",
         "b",
-        "c",
         task="positive real number",
         bindings=[
             checks.bound(
                 "stem",
                 r"A positive real number \(x\) satisfies "
-                r"\(x^{<<power>>} + <<a>>x - <<b>> = <<c>>\). "
+                r"\(x^{<<power>>} = <<a>>x + <<b>>\). "
                 r"What is the value of \(x\)?",
             ),
         ],
     )
-    disc = a * a + 4 * (b + c)
+    disc = a * a + 4 * b
     root = isqrt(disc.numerator)
     checks.need(
-        root * root == disc and (-a + root) / 2 == 4 and (-a - root) / 2 == -7,
+        root * root == disc and (a + root) / 2 == 5 and (a - root) / 2 == -3,
         "quadratic roots differ",
     )
-    x = (-a + root) / 2
-    checks.need((x + 7) * (x - 4) == 0 and x > 0, "factor/root verification failed")
+    x = (a + root) / 2
+    excluded = (a - root) / 2
+    checks.need(x * x == a * x + b and excluded * excluded == a * excluded + b and x > 0 > excluded,
+                "rearranged model/domain verification failed")
     key = checks.entry_checks(item, [x])
-    wrong = {"selects-negative-root": -7, "reports-square-of-root": x * x, "reports-constant": b}
+    wrong = {
+        "selects-negative-root": excluded,
+        "reports-square-of-root": x * x,
+        "reports-constant": b,
+    }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", f"roots 4,-7; positive root={x}", ["factor", "quadratic formula"], key
+        "exact", f"x²−{a}x−{b}=0 has roots {x},{excluded}; positive root={x}",
+        ["rearrange model and solve quadratic", "filter roots by positive domain"], key
     )
 
 

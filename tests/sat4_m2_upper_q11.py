@@ -94,55 +94,65 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q12") if item is None else item
-    prior, increase = checks.inputs(
+    current, increase, decrease = checks.inputs(
         item,
-        "prior",
+        "current",
         "increase",
-        task="What is the projected number of visitors this year?",
+        "decrease",
+        task="By what percent is next year's projected count higher than last year's count?",
         bindings=[
             checks.bound(
                 "stem",
-                "A wildlife reserve recorded <<prior>> visitors last year. This year, the count "
-                "is projected to be <<increase>>% higher. What is the projected number of visitors "
-                "this year?",
+                "A wildlife reserve's visitor count this year is <<current>>, which is "
+                "<<increase>>% higher than last year's count. Next year's count is projected "
+                "to be <<decrease>>% lower than this year's. By what percent is next year's "
+                "projected count higher than last year's count?",
             )
         ],
     )
+    prior = current / (1 + increase / 100)
+    next_year = current * (1 - decrease / 100)
+    gain = next_year - prior
+    answer = gain / prior * 100
     checks.need(
         item["slot"]["calculator_use"] == "arithmetic"
         and item["calculator_path"]
         == [
             {
                 "op": "evaluate",
-                "expr": f"{prior}*{increase}/100",
-                "reads": str(prior * increase / 100),
+                "expr": f"{current}/1.2",
+                "reads": "45000",
             },
             {
                 "op": "evaluate",
-                "expr": f"{prior}+{prior * increase / 100}",
-                "reads": str(prior + prior * increase / 100),
+                "expr": f"{current}*0.9",
+                "reads": "48600",
             },
+            {"op": "evaluate", "expr": "(48600-45000)/45000*100", "reads": "8"},
         ],
         "calculator path differs",
     )
-    gain = prior * increase / 100
-    answer = prior + gain
     checks.need(
-        (gain, answer) == (8424, 55224) and answer == prior * (100 + increase) / 100,
-        "percentage methods disagree",
+        (current, increase, decrease, prior, next_year, gain, answer)
+        == (54000, 20, 10, 45000, 48600, 3600, 8)
+        and current == prior * Fraction(100 + increase, 100)
+        and next_year == current * Fraction(100 - decrease, 100),
+        "reverse/second-change calculations disagree",
     )
-    numeric_item = {**item, "options": {k: v.replace(",", "") for k, v in item["options"].items()}}
-    opts = checks.numeric_options(numeric_item)
+    opts = {k: Fraction(v.strip("%")) for k, v in item["options"].items()}
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "omits-percentage-change": prior,
-        "uses-nineteen-percent": prior * Fraction(119, 100),
-        "uses-twenty-percent": prior * Fraction(120, 100),
+        "reports-next-year-change-from-current": decrease,
+        "reports-first-increase": increase,
+        "divides-by-projected-count": Fraction(
+            str(round(float(Fraction(gain, next_year) * 100), 1))
+        ),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "46,800×1.18=55,224", ["add 18% of baseline", "multiply by growth factor"]
+        "exact", "54,000/1.20=45,000; 54,000×0.90=48,600; relative gain=8%",
+        ["reverse percentage to recover baseline", "apply second change and compare to baseline"],
     )
 
 
