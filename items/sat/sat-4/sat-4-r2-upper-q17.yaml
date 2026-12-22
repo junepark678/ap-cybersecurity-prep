@@ -24,46 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: pronoun-antecedent-agreement
-  concept: each-singular-possessive-archive
+  concept: singular-institution-possessor-amid-plural-curators
   evidence_kind: singular-each-with-plural-context
   direction: select-singular-possessive
 passage:
   kind: text
   paragraphs:
-  - In a survey of two neighborhood archives, volunteers compare the condition of a map in each
-    collection. The East Archive has a climate-controlled cabinet, while the West Archive stores
-    maps in an open reading room. Each archive logs ______ conservation needs before the annual
-    review.
+  - A regional archive is preparing two collections for a joint exhibit. Curators review each collection
+    in turn, comparing its registrar’s inventory with a checklist of ______ conservation needs.
+    The checklist is filed under the collection number, and the review form names one collection
+    at a time.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: their
   B: its
-  C: his
-  D: her
+  C: it's
+  D: there
 key: B
 support:
   quotes:
-  - Each archive logs
+  - comparing its registrar’s inventory with a checklist of
+  - The checklist is filed under the collection number
+  - the review form names one collection at a time
   convention: pronoun-antecedent-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Each archive” is singular, so the singular possessive “its” refers
-    to each archive in turn.
+  text: Choice B is correct. “Each collection” is the singular possessor, so “its conservation needs”
+    refers to the storage needs of each collection in turn. The nearby plural “curators” does not
+    possess those needs.
 - type: paragraph
-  text: Choice A is incorrect. “Their” requires a plural antecedent, but “each archive” is singular.
+  text: Choice A is incorrect. “Their” would refer to the curators, but the checklist is filed under
+    a single collection number and the form names one collection at a time.
 - type: paragraph
-  text: Choice C is incorrect. “His” assigns a human masculine referent to an archive.
+  text: Choice C is incorrect. “It’s” means “it is” or “it has”; neither expansion can modify “conservation
+    needs.”
 - type: paragraph
-  text: Choice D is incorrect. “Her” assigns a human feminine referent to an archive.
+  text: Choice D is incorrect. “There” is a place adverb, not a possessive determiner for “conservation
+    needs.”
 distractors:
 - option: A
   error: plural-antecedent
-  note: “Their” requires a plural antecedent, but “each archive” is singular.
+  note: “Their” would refer to the curators, but the checklist is filed under a single collection
+    number and the form names one collection at a time.
 - option: C
-  error: human-masculine-reference
-  note: “His” assigns a human masculine referent to an archive.
+  error: possessive-apostrophe
+  note: “It’s” means “it is” or “it has”; neither expansion can modify “conservation needs.”
 - option: D
-  error: human-feminine-reference
-  note: “Her” assigns a human feminine referent to an archive.
+  error: adverb-for-possessive
+  note: “There” is a place adverb, not a possessive determiner for “conservation needs.”

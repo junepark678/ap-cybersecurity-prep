@@ -23,51 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evidence-synthesis
-  concept: two-temperature-observations-joint-inference
-  evidence_kind: two-recorded-temperature-findings
-  direction: infer-shared-implication
+  task_shape: evidence-based-recommendation
+  concept: generalization-across-designs-and-thicknesses
+  evidence_kind: controlled-temperature-comparison-and-planned-follow-up
+  direction: identify-evidence-needed-before-broad-application
 passage:
   kind: text
   paragraphs:
-  - A materials lab wrapped identical metal cups in either a new thin film or the standard sleeve,
-    then added equal amounts of warm water. Technicians recorded water temperatures at the start
-    and twenty minutes later. The film-wrapped cups showed a smaller temperature drop, and their
-    recorded final water temperatures were higher. ______
+  - A materials lab tested identical metal cups wrapped in a new thin film or a standard sleeve.
+    Each cup began with water at 60°C; after twenty minutes, the film group averaged 52°C and the
+    sleeve group 45°C. The team plans to test several film thicknesses next. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example, the two temperature readings indicate that the new coating slowed heat loss.
-  B: Taken together, the two temperature readings indicate that the new coating slowed heat loss.
-  C: Instead, the two temperature readings indicate that the new coating slowed heat loss.
-  D: Meanwhile, the two temperature readings indicate that the new coating slowed heat loss.
+  A: The film will therefore retain more heat at every thickness and on every cup shape, although
+    only one thickness was tested.
+  B: The researchers should compare the film and sleeve on other cup shapes before recommending
+    the film for those designs.
+  C: The readings show that the sleeve retained more heat than the film, which ended at the higher
+    temperature.
+  D: Because both groups cooled, the film had no effect on heat loss, even though the film group
+    cooled less.
 key: B
 support:
   quotes:
-  - The film-wrapped cups showed a smaller temperature drop
-  - their recorded final water temperatures were higher
+  - Each cup began with water at 60°C
+  - the film group averaged 52°C and the sleeve group 45°C
+  - plans to test several film thicknesses next
 rationale:
 - type: paragraph
-  text: Choice B is correct. The smaller drop and higher final water temperature are two recorded
-    observations that jointly support slower heat loss.
+  text: Choice B is correct. The measured comparison supports better heat retention for the tested
+    cups, while the planned next step varies film thickness. A broader recommendation also needs
+    evidence that the advantage holds across cup designs.
 - type: paragraph
-  text: Choice A is incorrect. The sentence draws a conclusion from the pair of readings rather
-    than giving an example of a previous claim.
+  text: Choice A is incorrect. The single tested film and identical cup design do not establish
+    results for every thickness or shape.
 - type: paragraph
-  text: Choice C is incorrect. No earlier result is replaced; both recorded observations point in
-    the same direction.
+  text: Choice C is incorrect. The film cups ended warmer (52°C versus 45°C), so this reverses the
+    reported comparison.
 - type: paragraph
-  text: Choice D is incorrect. The second sentence does not introduce a separate event happening
-    alongside the observations.
+  text: Choice D is incorrect. Both groups cooled, but the film group cooled less; the difference
+    is relevant evidence of an effect.
 distractors:
 - option: A
-  error: example-marker
-  note: The sentence draws a conclusion from the pair of readings rather than giving an example
-    of a previous claim.
+  error: overgeneralizes-range
+  note: The single tested film and identical cup design do not establish results for every thickness
+    or shape.
 - option: C
-  error: replacement-marker
-  note: No earlier result is replaced; both recorded observations point in the same direction.
+  error: reverses-comparison
+  note: The film cups ended warmer (52°C versus 45°C), so this reverses the reported comparison.
 - option: D
-  error: simultaneous-event-marker
-  note: The second sentence does not introduce a separate event happening alongside the observations.
+  error: ignores-between-group-difference
+  note: Both groups cooled, but the film group cooled less; the difference is relevant evidence
+    of an effect.

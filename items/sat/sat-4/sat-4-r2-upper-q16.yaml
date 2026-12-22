@@ -24,48 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: singular-collective-with-plural-intervening-modifier
+  concept: singular-team-with-intervening-plural-and-shared-object
   evidence_kind: intervening-modifier
   direction: singular-subject-with-plural-nearby-noun
 passage:
   kind: text
   paragraphs:
-  - In a coastal ecology lab, researchers tracked a population of marsh snails at three sampling
-    sites. A field log lists the snails collected at each site; another table records salinity there.
-    The study team, including technicians who catalog dozens of snails each week, ______ useful
-    for comparing the population counts across the marsh.
+  - In a coastal ecology lab, researchers compare snail counts recorded at several marsh sites.
+    Today, the study team, including technicians who catalog dozens of specimens each week, ______
+    the field log useful for checking whether site counts changed after a high tide.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: finds the field log
+  A: finds
   B: find
   C: found
   D: have found
 key: A
 support:
   quotes:
-  - The study team, including technicians who catalog dozens of snails each week
+  - Today, the study team, including technicians who catalog dozens of specimens each week
+  - the field log useful
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular subject “study team” takes “finds”; the plural “technicians”
-    is inside an intervening modifier and does not control the verb.
+  text: Choice A is correct. “Team” is the singular subject; the plural “technicians” sits inside
+    an intervening modifier. The present marker “Today” supports the simple present, and every choice
+    shares the object “the field log.”
 - type: paragraph
-  text: Choice B is incorrect. “Find” is plural and does not agree with the singular subject “team.”
+  text: Choice B is incorrect. The plural verb does not agree with singular “team,” even though
+    plural “technicians” intervenes.
 - type: paragraph
-  text: Choice C is incorrect. “Found” shifts the present description into past tense.
+  text: Choice C is incorrect. The past verb conflicts with the explicit present-time marker “Today.”
 - type: paragraph
-  text: Choice D is incorrect. “Have found” is plural and present perfect, while “team” is singular
-    and the sentence describes a current comparison.
+  text: Choice D is incorrect. The plural auxiliary “have” disagrees with singular “team,” and the
+    present-perfect form does not match the simple present time frame.
 distractors:
 - option: B
   error: number-disagreement
-  note: “Find” is plural and does not agree with the singular subject “team.”
+  note: The plural verb does not agree with singular “team,” even though plural “technicians” intervenes.
 - option: C
-  error: tense-shift
-  note: “Found” shifts the present description into past tense.
+  error: tense-disagreement
+  note: The past verb conflicts with the explicit present-time marker “Today.”
 - option: D
   error: number-and-tense
-  note: “Have found” is plural and present perfect, while “team” is singular and the sentence describes
-    a current comparison.
+  note: The plural auxiliary “have” disagrees with singular “team,” and the present-perfect form
+    does not match the simple present time frame.
