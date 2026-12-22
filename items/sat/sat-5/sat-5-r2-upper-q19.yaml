@@ -30,9 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A historian compares two versions of a town ordinance. After the archivist checked the 1912
-    register against the later transcript, on the shelf beside two annotations ______ the only
-    copy containing a clause omitted from the earlier version.
+  - In a 1996 account, an archivist checked the 1912 register against a later transcript. During
+    that inspection, on the shelf beside nearby labeled boxes ______ the only copy containing a
+    clause omitted from the earlier version; it was moved into storage afterward.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,20 +44,21 @@ options:
 key: A
 support:
   quotes:
-  - After the archivist checked the 1912 register against the later transcript, on the shelf beside
-    two annotations
+  - In a 1996 account, an archivist checked the 1912 register against a later transcript. During
+    that inspection, on the shelf beside nearby labeled boxes
   - the only copy containing a clause omitted from the earlier version.
   convention: subject-verb-agreement-and-tense
 rationale:
 - type: paragraph
   text: Choice A is correct. The sentence places its subject after the locative phrase “on the shelf
-    beside two annotations.” Copy is singular, so was agrees with it; the completed check calls for
-    the simple past.
+    beside nearby labeled boxes.” Copy is singular, so was agrees with it. The 1996 account and the
+    statement that the copy was later moved into storage bound its location to that past inspection.
 - type: paragraph
   text: Choice B is incorrect. Were is plural and does not agree with the singular subject copy.
 - type: paragraph
-  text: Choice C is incorrect. Is has the right singular agreement, but the archivist's check is a
-    completed past event, so the present tense is not appropriate.
+  text: Choice C is incorrect. Is has the right singular agreement, but the account limits the copy's
+    presence on the shelf to the 1996 inspection and says it was later moved into storage, so the
+    present tense is not appropriate.
 - type: paragraph
   text: Choice D is incorrect. Are is plural and does not agree with the singular subject copy.
 distractors:
@@ -66,8 +67,9 @@ distractors:
   note: Were is plural and does not agree with the singular subject copy.
 - option: C
   error: tense-mismatch
-  note: Is has the right singular agreement, but the archivist's check is a completed past event, so
-    the present tense is not appropriate.
+  note: Is has the right singular agreement, but the account limits the copy's presence on the shelf
+    to the 1996 inspection and says it was later moved into storage, so the present tense is not
+    appropriate.
 - option: D
   error: plural-subject-misidentification
   note: Are is plural and does not agree with the singular subject copy.
