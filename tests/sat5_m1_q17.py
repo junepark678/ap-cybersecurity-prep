@@ -182,12 +182,12 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q20") if item is None else item
-    n, t, c = checks.inputs(
+    n, t, c, sample_n, sample_t, sample_c, sample_usual_n = checks.inputs(
         item,
         "n",
         "success_t",
-        "success_c",
-        task="Which conclusion is best supported?",
+        "success_c", "sample_n", "sample_t", "sample_c", "sample_usual_n",
+        task="Which conclusion about the two studies is best supported?",
         bindings=[
             checks.bound(
                 "stem",
@@ -196,6 +196,12 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 "After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of those assigned the usual reminder completed all scheduled shifts.",  # noqa: E501
+            ),
+            checks.bound(
+                "stem",
+                "A separate random sample included <<sample_n>> adults: <<sample_t>> using the new "
+                "reminder completed all shifts; <<sample_c>> of <<sample_usual_n>> using the usual "
+                "reminder did so. Researchers assigned no reminders.",
             ),
         ],
     )
@@ -219,27 +225,28 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     checks.need(
         all(
-            "group completed" in text and "compared with" in text and "gap" in text
+            "volunteers" in text
+            and ("completed all scheduled shifts" in text or "completed all shifts" in text)
+            and ("compared with" in text or "and 50%" in text)
             for text in item["options"].values()
         )
         and "65%" in item["options"]["A"]
         and "50%" in item["options"]["A"]
         and "all adults" in item["options"]["A"]
-        and "65%" in item["options"]["B"]
-        and "50%" in item["options"]["B"]
+        and "65%" in item["options"]["B"] and "50%" in item["options"]["B"]
         and "chance remains" in item["options"]["B"]
-        and "all adults" in item["options"]["B"]
-        and "65%" in item["options"]["C"]
-        and "50%" in item["options"]["C"]
-        and "may show" in item["options"]["C"]
-        and "60%" in item["options"]["D"]
-        and "50%" in item["options"]["D"]
+        and "supports a generalizable association" in item["options"]["B"]
+        and "not causation" in item["options"]["B"]
+        and "65%" in item["options"]["C"] and "50%" in item["options"]["C"]
+        and "proves the full 15-point gap" in item["options"]["C"]
+        and "eliminates chance" in item["options"]["C"]
+        and "60%" in item["options"]["D"] and "50%" in item["options"]["D"]
         and "among these volunteers" in item["options"]["D"],
         "parallel choices or stated errors do not match",
     )
     return checks.record(
         "structural",
-        "65%−50%=15 pp; random assignment supports a causal reading; volunteers limit scope",
+        "Volunteer experiment: 65%−50%=15 pp; sample association generalizes, not causation",
         ["compare group proportions", "separate assignment from sampling"],
     )
 
