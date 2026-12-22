@@ -131,14 +131,14 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "quadratic_constant",
         "line_intercept",
-        task="the y-coordinate of the left intersection",
+        task="Which open interval contains the x-coordinates of both intersections?",
         bindings=[
             checks.bound(
                 "stem",
                 "A graphing calculator displays the graphs of "
                 "\\(y=x*x-<<quadratic_constant>>\\) and "
                 "\\(y=x+<<line_intercept>>\\). "
-                "What is the y-coordinate of the left intersection?",
+                "Which open interval contains the x-coordinates of both intersections?",
             ),
             checks.bound("path", "x*x-<<quadratic_constant>>"),
             checks.bound("path", "x+<<line_intercept>>"),
@@ -150,97 +150,94 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == [
             {
                 "op": "plot",
-                "expr": "x*x-2",
-                "reads": "quadratic graph; intersections are (-3, 7) and (4, 14)",
+                "expr": "x*x-4",
+                "reads": "quadratic graph; intersections are (-4, 12) and (5, 21)",
             },
             {
                 "op": "plot",
-                "expr": "x+10",
-                "reads": "line graph; select the left intersection (-3, 7)",
+                "expr": "x+16",
+                "reads": "line graph; both intersections are (-4, 12) and (5, 21)",
             },
         ],
         "calculator paths differ",
     )
-    checks.need((constant, intercept) == (2, 10), "system parameters changed")
-    # Equating the curves gives x*x - x - 12 = (x + 3)(x - 4).
-    left_x, right_x = Fraction(-3), Fraction(4)
+    checks.need((constant, intercept) == (4, 16), "system parameters changed")
+    # Equating the curves gives x*x - x - 20 = (x + 4)(x - 5).
+    left_x, right_x = Fraction(-4), Fraction(5)
     left_curve = left_x**2 - constant
     left_line = left_x + intercept
     right_curve = right_x**2 - constant
     right_line = right_x + intercept
     checks.need(
-        left_curve == left_line == 7 and right_curve == right_line == 14, "intersections differ"
+        left_curve == left_line == 12 and right_curve == right_line == 21, "intersections differ"
     )
     # The smaller of the two roots is the left crossing.
     checks.need((left_x + right_x) / 2 == Fraction(1, 2), "root ordering differs")
-    options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == left_curve])
-    wrong = {
-        "reports-line-intercept": Fraction(intercept),
-        "adds-quadratic-constant": left_x**2 + constant,
-        "uses-x-six-gridline": Fraction(16),
-    }
+    options = item["options"]
+    checks.need(item["key"] == "A" and options["A"] == "(-5, 6)", "interval key differs")
+    checks.need(set(options) == {"A", "B", "C", "D"}, "choice set differs")
+    checks.need(Fraction(-5) < left_x < right_x < Fraction(6), "key interval misses a root")
     for d in item["distractors"]:
-        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+        lo, hi = (Fraction(v) for v in options[d["option"]].strip("()").split(", "))
+        checks.need(not (lo < left_x and right_x < hi), f"{d['error']} contains both roots")
     return checks.record(
         "exact",
-        f"intersections (-3, 7) and (4, 14); left y={left_curve}",
-        ["factor equality of curves", "evaluate both plotted functions at each crossing"],
-        [left_curve],
+        "intersections (-4, 12) and (5, 21); both x-values lie in (-5, 6)",
+        ["factor equality of curves", "check both roots against interval endpoints"],
+        None,
     )
 
 
 def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q09") if item is None else item
-    final, discount, tax = checks.inputs(
+    original, discount, final = checks.inputs(
         item,
-        "final",
+        "original",
         "discount",
-        "tax",
-        task="What was its price before the discount, in dollars?",
+        "final",
+        task="What is the sales tax rate, in percent?",
         bindings=[
             checks.bound(
                 "stem",
-                "After a <<discount>>% discount and then <<tax>>% sales tax on the discounted "
-                "price, a jacket costs <<final>> dollars. What was its price before the discount, "
-                "in dollars?",
+                "A jacket originally costs <<original>> dollars. After a <<discount>>% discount, "
+                "sales tax is added to the discounted price, and the final cost is <<final>> "
+                "dollars. What is the sales tax rate, in percent?",
             ),
-            checks.bound("path", "<<final>>/(1+<<tax>>/100)/(1-<<discount>>/100)"),
+            checks.bound(
+                "path",
+                "((<<final>>-<<original>>*(1-<<discount>>/100))/"
+                "(<<original>>*(1-<<discount>>/100)))*100",
+            ),
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "arithmetic", "calculator policy changed")
-    checks.need(
-        item["calculator_path"]
-        == [
-            {
-                "op": "evaluate",
-                "expr": "126/(1+5/100)/(1-20/100)",
-                "reads": "the original price before the discount",
-            }
-        ],
-        "calculator path differs",
-    )
-    discounted = final / (100 + tax) * 100
-    result = discounted / (100 - discount) * 100
-    direct = final * 10000 / ((100 + tax) * (100 - discount))
-    checks.need(
-        discounted == 120 and result == direct == 150, "sequential price differs"
-    )
-    key = checks.entry_checks(item, [result])
+    expected_path = [
+        {
+            "op": "evaluate",
+            "expr": "((126-150*(1-20/100))/(150*(1-20/100)))*100",
+            "reads": "the tax rate on the discounted price, in percent",
+        }
+    ]
+    checks.need(item["calculator_path"] == expected_path, "calculator path differs")
+    discounted = original * (100 - discount) / 100
+    tax_amount = final - discounted
+    rate = tax_amount * 100 / discounted
+    actual = (original, discount, final, discounted, tax_amount, rate)
+    checks.need(actual == (150, 20, 126, 120, 6, 5), "tax calculation differs")
+    key = checks.entry_checks(item, [rate])
     wrong = {
-        "omits-tax-in-reversal": final * 100 / (100 - discount),
-        "adds-percentage-changes": final * 100 / (100 - discount + tax),
-        "reverses-tax-as-decrease": final * 10000 / ((100 - tax) * (100 - discount)),
+        "doubles-tax-amount": Fraction(10),
+        "uses-original-price-base": Fraction(4),
+        "reports-tax-amount": Fraction(6),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"pre-tax discounted={discounted}; original={result}",
-        ["undo tax then discount", "reverse sequential multipliers"],
+        f"discounted price={discounted}; tax={tax_amount}; rate={rate}%",
+        ["apply discount", "divide tax by discounted price"],
         key,
     )
-
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q10") if item is None else item
