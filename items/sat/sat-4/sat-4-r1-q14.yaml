@@ -60,8 +60,10 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. The empty platform gives no reply, and no teasing exchange occurs.
 - type: paragraph
-  text: Choice D is incorrect. He continues holding the letter and asks about its wording just before
-    boarding.
+  text: Choice D is incorrect. The passage never states exactly what the letter says, but Ivo reopens
+    it, questions “Which tomorrow?” and still holds it as he boards. Those linked actions make the
+    letter relevant to his departure, so calling the farewell routine and the letter immaterial
+    is unsupported.
 distractors:
 - option: A
   error: opposite-inference
@@ -72,4 +74,6 @@ distractors:
   note: The empty platform gives no reply, and no teasing exchange occurs.
 - option: D
   error: ignores-letter
-  note: He continues holding the letter and asks about its wording just before boarding.
+  note: The passage never states exactly what the letter says, but Ivo reopens it, questions “Which
+    tomorrow?” and still holds it as he boards. Those linked actions make the letter relevant to
+    his departure, so calling the farewell routine and the letter immaterial is unsupported.
