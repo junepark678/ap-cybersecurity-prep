@@ -33,18 +33,18 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     checks.need(item["slot"]["calculator_use"] == "none", "calculator policy changed")
     rows = (total - extra) / perrow
-    checks.need(rows == 11 and perrow * rows + extra == total, "row equation differs")
-    checks.need(total == perrow * 11 + extra, "forward bed count differs")
+    checks.need(rows == 36 and perrow * rows + extra == total, "row equation differs")
+    checks.need(total - extra == 108 and 108 / perrow == rows, "inverse-operation check differs")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == rows])
     wrong = {
-        "subtracts-excess-amount-23": (total - 23) / perrow,
-        "subtracts-excess-amount-17": (total - 17) / perrow,
-        "subtracts-excess-amount-11": (total - 11) / perrow,
+        "reports-reserved-beds": Fraction(extra),
+        "uses-triple-row-size": (total - extra) / (3 * perrow),
+        "removes-extra-row-group": (total - extra - 3 * perrow) / perrow,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", "3r+5=38 gives r=11", ["isolate rows", "verify total beds"])
+    return checks.record("exact", "3r+5=113 gives r=36", ["isolate rows", "verify total beds"])
 
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
