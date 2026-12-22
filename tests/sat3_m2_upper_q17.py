@@ -249,57 +249,58 @@ def q20(item):
 
 
 def q21(item):
-    a, b, c, d, e, f, g, h, j, k, m = inputs(
+    a, b, c, d, e, g, h, j, k, m, n, o = inputs(
         item,
-        "a", "b", "c", "d", "e", "f", "g", "h", "j", "k", "m",
-        task="Find r and then evaluate the expression.",
+        "a", "b", "c", "d", "e", "g", "h", "j", "k", "m", "n", "o",
+        task="Find r such that",
         bindings=[
             bound(
                 "stem",
-                "Find r and then evaluate the expression. Find r such that "
-                "\\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\\) "
-                "has no solution. Then, when r is 2/3 greater than that value (so "
-                "\\(r=<<f>>\\)), what is the value of "
-                "\\(<<k>>x+<<m>>\\)?",
+                "Find r such that \\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\\) "
+                "has no solution, and call this value t. When \\(r=t+<<n>>/<<o>>\\), "
+                "what is the value of \\(<<k>>x+<<m>>\\) at the solution?",
             )
         ],
     )
-    expected_params = (3, 2, 5, 4, 1, 4, 3, 2, 14, 4, 9)
-    need((a, b, c, d, e, f, g, h, j, k, m) == expected_params, "q21 parameters differ")
+    expected_params = (3, 2, 5, 4, 1, 3, 2, 14, 4, 9, 2, 3)
+    need((a, b, c, d, e, g, h, j, k, m, n, o) == expected_params, "q21 parameters differ")
     lhs_x = a * b + d
-    calibrated_r = lhs_x / g
+    calibrated_r = Fraction(lhs_x, 3)
     lhs_constant = -a * c + d * e
     rhs_constant = calibrated_r * h + j
     need(lhs_x == calibrated_r * g, "calibration does not equate coefficients")
     need(lhs_constant != rhs_constant, "calibrated equation does not have unequal constants")
     need(calibrated_r == Fraction(10, 3), "calibrated multiplier differs")
-    evaluation_r = calibrated_r + Fraction(2, 3)
-    need(evaluation_r == f == 4, "evaluation value is not 2/3 greater than no-solution value")
-    coeff = lhs_x - f * g
-    rhs = f * h + j - lhs_constant
+    evaluation_r = calibrated_r + Fraction(n, o)
+    need(evaluation_r == 4, "evaluation value is not 2/3 greater than no-solution value")
+    coeff = lhs_x - evaluation_r * g
+    rhs = evaluation_r * h + j - lhs_constant
     x = rhs / coeff
-    need(a * (b * x - c) + d * (x + e) == f * (g * x + h) + j, "solution fails specified equation")
+    need(
+        a * (b * x - c) + d * (x + e) == evaluation_r * (g * x + h) + j,
+        "solution fails specified equation",
+    )
     answer = k * x + m
     need(answer == ((k * rhs) + m * coeff) / coeff, "direct expression computation disagrees")
     need((x, answer) == (Fraction(-33, 2), Fraction(-57)), "q21 solved instance differs")
+    x_omitting_2r = Fraction(j - lhs_constant, coeff)
+    x_omitting_14 = (evaluation_r * h - lhs_constant) / coeff
     independent_values = {
         "A": k * x,
-        "B": k * Fraction(25 - lhs_constant, coeff) + m,
-        "C": k * x + 6,
-        "D": k * x + m,
+        "B": k * x + m,
+        "C": k * x_omitting_2r + m,
+        "D": k * x_omitting_14 + m,
     }
     need(
-        independent_values == {"A": -66, "B": -63, "C": -60, "D": -57},
+        independent_values == {"A": -66, "B": -57, "C": -41, "D": -29},
         "q21 independently evaluated options differ",
     )
-    arithmetic_error_x = (25 - lhs_constant) / (lhs_x - f * g)
-    need(arithmetic_error_x == -18, "q21 constant-arithmetic distractor differs")
     opts = numeric_options(item)
     keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
         "omits-target-constant": k * x,
-        "right-constant-arithmetic-error": k * arithmetic_error_x + m,
-        "misreads-target-constant": k * x + 6,
+        "omits-2r": k * x_omitting_2r + m,
+        "omits-outer-constant": k * x_omitting_14 + m,
     }
     for d0 in item["distractors"]:
         need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
