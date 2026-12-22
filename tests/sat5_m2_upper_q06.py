@@ -26,11 +26,12 @@ def check_q06():
         "q",
         "r",
         "s",
-        task="what is the value of",
+        task="sensor's calculated reading and its target reading are equal",
         bindings=[
             bound(
                 "stem",
-                r"If \(<<m>>(<<n>>x−<<p>>) + <<q>> = <<r>>x + <<s>>\), what is the value of \(x\)?",
+                r"A sensor's calculated reading and its target reading are equal when "
+                r"\(<<m>>(<<n>>x−<<p>>) + <<q>> = <<r>>x + <<s>>\). What is the value of \(x\)?",
             )
         ],
     )
@@ -52,11 +53,16 @@ def check_q06():
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == value])
     need(
-        opts["A"] == (s - q) / coef
-        and opts["C"] == Fraction(34, 5)
-        and opts["D"] == Fraction(81, 10),
+        opts
+        == {
+            "A": Fraction(3),
+            "B": Fraction(18, 5),
+            "C": Fraction(27, 5),
+            "D": Fraction(32, 5),
+        },
         "listed equation-error distractors do not reproduce",
     )
+    need("sensor's calculated reading" in item["stem"][0]["text"], "context missing")
     return record(
         "exact",
         "linear equation: expansion and substitution",
@@ -292,7 +298,7 @@ def test_real_items_pass():
 @pytest.mark.parametrize(
     ("number", "old", "new"),
     [
-        (6, "key: B", "key: A"),
+        (6, "key: C", "key: A"),
         (7, "- '4'", "- '5'"),
         (8, "- '5'", "- '6'"),
         (9, "key: D", "key: A"),
