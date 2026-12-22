@@ -1,0 +1,148 @@
+[
+  {
+    "item": "sat-2-r1-q05",
+    "item_hash": "6e52a1dc2f022527d33cd98eee7f65d0098a1a005f85593c63d07278c898ba07",
+    "slot_hash": "af8fa47ece5ca9d6fbc367c024ccf55897798621bb7cf1b2ac58b570365b3b24",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "B fits a tentative attribution, but D also fits the literal subject “authorship”; the text never says the museum publishes a working attribution. The D note misdefines “indeterminate,” and the closing wording supplies Form 4’s vocabulary blank.",
+    "findings": [
+      "Change the blank to describe a working attribution and state that the museum keeps the named artist on the label as a qualified identification. Replace D with a choice incompatible with an explicitly retained attribution, then explain its actual meaning in the rationale and distractor note.",
+      "Replace both references to the signature being above varnish with one clear explanation of how the restoration dates the varnish beneath it. Reword the close to avoid supplying “cannot establish who made” for sat-4-r2-lower-q03."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q07",
+    "item_hash": "a7d602c947f427c1c45c6a66ec0b77dd2557359e6596a174c88fa09cddcd250b",
+    "slot_hash": "14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "B maps the labels, trays, and catalog correctly. A’s second museum, C’s release, and D’s list of catalog features are absent, leaving B as the only option with a recognizable account of the passage in a hard slot.",
+    "findings": [
+      "Keep B and replace the off-topic options with competing accounts of the actual sequence. Have alternatives swap what the labels and trays solve, assign comparison to the catalog, or misstate whether the second change replaces the first. Add the catalog’s explicit provenance function to the support."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q07",
+    "item_hash": "3432f40cd87c8e69cbc1a7ce406793b2a89d0694dfd5e1cb56be9c28dd3342c1",
+    "slot_hash": "b586e350ab42a486848f763b1c9780750a5a1d0b01b96b107097c763ff1f1057",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "A nearly repeats Text 2’s only finding, and Text 2 explicitly says it matches Text 1. Students can select A without reading Text 1 or comparing the findings.",
+    "findings": [
+      "Remove the explicit match sentence. Give Text 2 a finding about juveniles reaching cover through clear gaps and a simple unrelated finding. Use both in choices so students must read Text 1 to decide which observation bears on movement."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q10",
+    "item_hash": "41afb169500c4da852fee99d9870101837a7ce5bb7b5ae1a29df482f4b4baaea",
+    "slot_hash": "878d88d88a1a084f683eeb8dc41c478bd8226c738e331f2f39b07ee6ed84b4d4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "A gives lower salt residue for rinsed fragments than matched dry controls at the third-cycle endpoint. B and C address earlier observations, and D changes the measurement conditions.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q13",
+    "item_hash": "7b39a9df56ce115bef14618d0d3f598898583ba0ae962777d2e5e3c47bdef7a8",
+    "slot_hash": "5294855a02ae1bae358b83545beefe0c2c129e88eb002c6cd16c16bcd36cd602",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "C follows from learning and practicing the changed family tune. Three fingerprint fields instead describe replication, cross-batch evidence, and causal inference. The story contains none of those.",
+    "findings": [
+      "Keep the student item and key C. Update the fingerprint to describe an inference about a character’s relationship to family tradition from her decision to learn and practice a modified tune."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "4e1e64f44072a31f18ea3644f863f753e423a62eb0cf5241d26ea616b4f7ec6c",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "A best describes enduring dryness. B can still describe recovery under favorable rehydration, and its rationale treats unrestricted recovery as a condition of resilience despite resumed growth in the gradual trial.",
+    "findings": [
+      "Replace B with a close stress-response term whose distinguishing condition the evidence actually excludes, such as “drought-acclimated,” which would need evidence of an acquired response. Explain that the trial does not compare the moss’s response before and after exposure. Phrase the closing clause as survival through dehydration."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q04",
+    "item_hash": "7dc0d6121d56d6d85ce58cb5923e2833c56181dedf6a29103b0423fd3386d01c",
+    "slot_hash": "85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "D names the defining difference, reconstruction of a documented lost balcony. A describes a broader preservation motive, B contradicts the documentation, and C misses the recovery of the earlier design.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q05",
+    "item_hash": "eea542349d18e07843e69746bdbe1bf1fbe390e8fbaba57dacc2e77633c95e36",
+    "slot_hash": "b0e2e4961769836e4e700556ae039dcd3bd39c606acb77febe05774142b04bad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "B describes the alternate route resolving the blocked trail after an overnight delay. The final section neither erases prior progress nor supplies the cause of the rockfall or the pass’s history.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "7a54906e222382598b426549ac3dec78e04e919e37a2639d02ed12351680043e",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "A correctly reads 31 versus 25, but it and B’s rationale assert different temperature exposure. The warm afternoon establishes no group difference. One table lookup and the only restrained reading also undercut the hard placement.",
+    "findings": [
+      "Ground A and both affected rationales in the different window placement and remove the unsupported temperature contrast, or explicitly state and document a group-specific temperature difference.",
+      "Keep the hard slot by making competing options use the correct counts while differing in what equal water and the room placement can establish. Require students to resolve both the observed comparison and the limit on attributing it to timing."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q14",
+    "item_hash": "1716b102adfb54b3fa226882dd0e521f95dee4ba3ee9f74605d80fe68b9130d4",
+    "slot_hash": "e4f6614b97c75ea7d3a79eb981ac570679845e4f2a19b6e8382e4fa0394385ad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "D covers both goals, but B is independently supported by the final sentence and the unrestricted stem. The rationale for rejecting B describes the same provisional status that B correctly states.",
+    "findings": [
+      "Ask which inference connects both the targeted review and the decision to retain contributions. Make B misstate a specific relationship, such as claiming that unchecked wording remained in the records but disappeared from search. Update the B rationale and distractor note to cite the explicit continued searchability."
+    ]
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "item": "sat-2-r1-q07",
+    "item_hash": "f37c232e5de76a582a262e662f6744de6ccbe1fbb04fa96afd91cecb654045be",
+    "slot_hash": "14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f598c8a53be7d1991021baca48b457c30bf7c327",
+    "verdict": "pass",
+    "note": "B tracks the two changes and the curator’s example. Labels aid retrieval, trays enable comparison, and the catalog establishes origin. A and C overstate the catalog’s role. D invents missing origins.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "1a74f6b9065d3597a2d10f97eda500dc3875d8c38e127ab31f6cbdd733505e7e",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f598c8a53be7d1991021baca48b457c30bf7c327",
+    "verdict": "revise",
+    "note": "A is the best fit, but similar water loss does not establish substantial drying or rule out water conservation. “One group” has no clear referent, and the key omits resumed growth from its cited evidence.",
+    "findings": [
+      "Specify that matched groups lost most of their water after 48 hours and then distinguish slow from rapid rewetting. State which samples had intact cells and which resumed growth.",
+      "Ground A and the rejection of C in survival and recovery after documented substantial drying. Cite the sentence on resumed growth. Explain B using rupture after rapid soaking and D using the absence of evidence that drying was necessary."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "d0405f024f1db07ac7ab7aa56922e991034f9fb26e69b0568c62b574a55aeb4a",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f598c8a53be7d1991021baca48b457c30bf7c327",
+    "verdict": "revise",
+    "note": "A correctly gives 31 vs. 25 and the reversal by placement. Equal allocation makes placement balanced across schedules. The rationales incorrectly claim uncontrolled placement and a reversal rule out a causal schedule effect.",
+    "findings": [
+      "Keep A and its descriptive 31–25 result. Explain that the +2 daily margin near the window and +8 every-third-day margin away are compatible with a schedule effect that differs by placement. Uncontrolled lighting and temperature limit explanations for the reversal.",
+      "Reject C because one observed within-placement difference cannot establish causation for the pooled result, and the item leaves the assignment method unspecified. Update the distractor annotation and add the placement sentence and decisive table cells to the evidence record."
+    ]
+  }
+]

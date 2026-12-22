@@ -1,0 +1,30 @@
+[
+ {
+  "item": "sat-2-m2-upper-q12",
+  "item_hash": "9cf61a70696a5dd22153a0ac2c2ab79c49fd9f0f6e9991dbf8a1b4176dffaf3f",
+  "slot_hash": "d8875338289f96ce96146e3a497be983a383c812ce5d1abc5bce6402f4f099ad",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "revise",
+  "note": "A = 5. sat-4-m2-upper-q06 repeats the two-product labor budget and the same subtract, divide, and round-down solution. The fixed hours are added here and multiplied in the peer.",
+  "findings": [
+   "sat-4-m2-upper-q06 transfers the full solution: subtract time committed to the other product and divide by the requested product's time, then floor. The context and goal closely match. Keep the M-A-05 labor context and ask which proposed production plan meets both the remaining time limit and a minimum order. Rebuild distractors around violating one of those bounds."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q20",
+  "item_hash": "873a58aa8356424c553c996fb30afa9e867a09e498be8158741415b95313fafb",
+  "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "B = 93. Both edge clearances yield diameter 10. The arithmetic path gives 93, and the stated errors produce 81, 120 and 138. Peers share area subtraction or perimeter use with different dimension reasoning.",
+  "findings": []
+ }
+]

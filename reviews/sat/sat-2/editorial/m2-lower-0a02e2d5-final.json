@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-2-m2-lower-q02",
+    "item_hash": "b849dbf1fe87c51bb3ef5c8058b91aadb298c86378b4fc1a94fb741405fee7fb",
+    "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0a02e2d5075e3ed0bc993b15e54b0adfb43c2652",
+    "verdict": "pass",
+    "note": "C follows from (21 − 1)/8 = 2.5 L/min. A gives 8/20, B uses the initial liter, and D gives 21/8. Rendered labels and the long description provide both points. Peers ask for other outputs or use different rates.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q10",
+    "item_hash": "2e69507da48d1393c33413dbd321817543c302744f61e14c8283e2f61dbd287e",
+    "slot_hash": "0026f6508d58233f686dc432762f520600635f34cf4f8e22322e8c3ff8dbedd2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0a02e2d5075e3ed0bc993b15e54b0adfb43c2652",
+    "verdict": "pass",
+    "note": "C is the smaller root of (x − 8)(x − 15). Each rendered label and the long description match its intercept. A gives the ordinate, B the left window edge, and D the larger root. Peers supply no transferable answer.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q14",
+    "item_hash": "6d1703d0d0027ecb35f874d40377afe317b77cb572416b4000337548b21f0ed7",
+    "slot_hash": "3c596630611748076d31aeeecbc548858ea498e29f43348f4bd31f299037cb87",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0a02e2d5075e3ed0bc993b15e54b0adfb43c2652",
+    "verdict": "pass",
+    "note": "External tangency gives 10 − 3 = 7. The render centers OQ = 10 over the full segment. The centers are 240 px apart, with 72 px and 168 px radii. Wrong entries 10, 13 and 5 match their stated errors.",
+    "findings": []
+  }
+]

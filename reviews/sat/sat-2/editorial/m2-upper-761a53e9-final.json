@@ -1,0 +1,133 @@
+[
+ {
+  "item": "sat-2-m2-upper-q07",
+  "item_hash": "4156ca9a49c775a10097e62290d604d276e7995d38dacaaba13abfdbdebd716b",
+  "slot_hash": "98e6679a8ecda49e0f3211a4c154abedd2c037953fc23be478ce61bd2882e01e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "The product contributes 5x, so 5+k=2 and the submitted value is −3. The three recorded error values follow the stated coefficient omissions or sign mistakes. Same-skill peers use different products or identities.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q09",
+  "item_hash": "e5a7c55dc7151c9ed23139c0bd0b9aa92d47ed2395210b4968abf049083126e4",
+  "slot_hash": "37d23a497123b05c5be60c104e09b6cdf184f81e1afcdb723cbbb6a9ad3b885e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "C follows from 9:40:41 scaled by 3. A reports the scale, B the unscaled opposite leg, and D the scaled adjacent leg. Related hypotenuse and ratio items use different triples or give sine directly.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q10",
+  "item_hash": "1c98aef66ef02b0f30a0209f4c68a0d164ea367fceea3074104e054c1665c39a",
+  "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "B is −3. Choice A’s explanation gives no operation yielding −6, which falls outside the plotted x-range. Use an explicit coordinate-reading error. Both level crossings are visible, and the sum can be read as three times the axis.",
+  "findings": [
+   "Option A and its notes describe an unspecified reflection error. The implied input −6 is off the displayed graph. Replace A with 6 from using the vertex’s y-coordinate 8 in the sum, 8+(−4)+2=6, and update its error label and both explanations.",
+   "The prompt says the graph shows one input, but the right crossing is also readable and the sum is 3 times the vertex x-coordinate by symmetry. If inferring the second input is the intended task, ask for the larger input itself, end the displayed curve at x=1, and update options and the text alternative to match. If retaining the sum, say that one crossing is marked and teach the 3h shortcut."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q11",
+  "item_hash": "fbe2f394dfefe9465da1fefabe1552f55daabac1e79edb4e8c16e633f0deb12e",
+  "slot_hash": "d557afe33aec81f907b518b5b402d8d4cab535aa626f5be81f366e173dd70683",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "A makes the strongest warranted claim. Outdoor time and stress are associated, sleep is a possible competing explanation, and D lacks a sampling basis. The teacher-app peer tests generalization after random selection.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q15",
+  "item_hash": "ae8f9704625339ec5b6559a2222eac867b17cbad942d5eea2b79593d43a9797b",
+  "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "The answer is 16, but the frozen hard task collapses to 10+6 once slopes 6 and 5 are read. All fee and intercept terms cancel from that approach. Make the unknown charge affect the slope so the calibration matters.",
+  "findings": [
+   "The stem supplies the zero of the price difference and makes its slope exactly 1. This bypasses the intended fee inference in the hard slot. For example, replace +F with +Fx, identify F as a per-unit surcharge, and ask when A exceeds B by $24. Equality at 10 then gives F=3 and 4x−40=24 still gives x=16. Update the rationale and error notes."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q16",
+  "item_hash": "f059e05c715e33e5404fc0e6abbbc74d459a683764b828ec62d2a2f92cd1ae76",
+  "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "B is x²−15 after finding k=2. Each A/C/D explanation names the wrong shifted term. A comes from −2x→−2x², C from 4x²→4x³, and D from 2x³→2x², all in the subtracted product.",
+  "findings": [
+   "For A, move the subtracted product’s −2x to −2x². Subtracting 2x³+2x² gives 3x²−2x−15. Correct the rationale, error label, and distractor note.",
+   "For C, move the subtracted product’s 4x² to 4x³. Subtracting 6x³−2x gives −4x³+5x²−15. Correct the rationale, error label, and distractor note.",
+   "For D, move the subtracted product’s 2x³ to 2x². Subtracting 6x²−2x gives 2x³−x²−15. Correct the rationale, error label, and distractor note."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q19",
+  "item_hash": "16287b2fe80591c890446188d05950ff035512bc6c6ee46a90ed28f5a5254fb3",
+  "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "A gives (30+56)(2/5)/4=8.6 gallons. The supplied arithmetic and three error results check. The 26 L difference fixes the combined-time reading. Single-pump and unit-conversion peers omit the two-duration inference.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q20",
+  "item_hash": "3d467593403a67cc5a5c1aca8a044e46cb7fa7c73c8c299cd69997d3610e7f99",
+  "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "B gives 14×12−3×5²=93. C needs an explicit computation of radius 4. Use the 12-inch height with the wrong pair of 2-inch clearances, giving diameter 8. Identify the circle as a cutout and use π≈3 for the arithmetic.",
+  "findings": [
+   "The C rationale and distractor note leave the claimed 2-inch diameter reduction unexplained. Use the 12-inch height and misapply the 2-inch vertical-side clearance to both ends, producing diameter 12−2−2=8 and remaining area 120. Update the error label and both explanations.",
+   "State that the rectangle is a panel with a centered circular cutout, that the given distances are measured from the cutout’s edge, and say “Use 3 for π.” This makes the removed region and the approximation explicit."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q22",
+  "item_hash": "86ec6cec1cd16f434938270704f512af703714159a513b61fc3208fd501a1f62",
+  "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "C is −9 since s=4 and the zeros are −10 and 1. Choice D is 4, but the rationale gives −9+10=1. Align the rationale and error label with the distractor note that reports s=4.",
+  "findings": [
+   "The D rationale computes 1, which is absent from the choices, and the claimed shift of 10 is unsupported. Retain D=4 and describe stopping after solving s=4. Rename the error label accordingly."
+  ]
+ }
+]

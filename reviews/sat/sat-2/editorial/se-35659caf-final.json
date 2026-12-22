@@ -1,0 +1,45 @@
+[
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "e0d944777b5d6357a865af13980c9ac7086b9f8f983d161f6bd65f63055b1731",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "revise",
+    "note": "D is uniquely logical. Every insertion leaves “With” incorrectly capitalized after a comma, and the stem names a link already stated before the blank. Lowercase “with” and ask about the link from new stops to advance deposits.",
+    "findings": [
+      "All four choices end in a comma. With D the sentence begins “Consequently, With the additional stops booked”. Change the printed “With” to lowercase “with”.",
+      "The stem names portability and the new venues, but the last sentence connects the new stops to advance ticket deposits. Use the standard logical-transition stem or explicitly ask how the new stops enable deposits.",
+      "The fingerprint says “generalize-from-example”, while D introduces a concrete downstream consequence. Describe the direction as expanded reach leading to an advance financial benefit."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "b9ea337e51847e8e4dc2b2bad6c53d5303d6b4a23c86aaa3f585179f6de0c8cf",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "pass",
+    "note": "A introduces a 34-meter recovery as an example of a recovery beyond 30 meters. The repeated caveat about untested mammal movement leaves that relationship intact.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q25",
+    "item_hash": "be03dd289a6e38bb40a0831191ac50313c021a41aac5625559108d0c9a647e3e",
+    "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "pass",
+    "note": "D synthesizes differences in sustain at equal widths and similar sustain at different widths. The caveat about observational records keeps the alloy and thickness claims within the evidence.",
+    "findings": []
+  }
+]

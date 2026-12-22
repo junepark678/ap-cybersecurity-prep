@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "aeab38a7b5ce990289985167d744092c2c56a3e70b64efaf9ab6d3110c432cd7",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b82e00685907f1a28e19f8e18ce8cf3cf468e733",
+    "verdict": "revise",
+    "note": "A is intended. The 1941 record establishes historical conversion, while the rationale claims documented present use. The completed sentence leaves “this year” and “in progress” poorly anchored. Establish a current scene and clarify the ongoing result.",
+    "findings": [
+      "The key rationale cites documented present use, but the supplied log dates the conversion to 1941 and supplies no later evidence. The explanations for A and B should use the explicitly established reference time and the conditional mood. Establish that the hall currently serves as a clinic, or explicitly set the entire hypothetical in 1941 and adjust the tense options accordingly.",
+      "In the literal A completion, “in progress this year” modifies “the season’s opening lecture,” while “at this moment” is in the if-clause. Put the immediate time cue in the result clause and make the ongoing action explicit, for example “If the hall were still a lecture venue, its organizers ______ the season’s opening lecture right now, midway through the scheduled talk.” Recheck D against the new ongoing cue."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "f5cf24d8d3d28cfad38927b4c97d150335382f2fc9f87aec64195e21ace34507",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b82e00685907f1a28e19f8e18ce8cf3cf468e733",
+    "verdict": "pass",
+    "note": "D alone matches both nearer subjects. Singular label takes records and plural eastern plots take show. A misses both agreements, B misses the second, and C misses the first.",
+    "findings": []
+  }
+]

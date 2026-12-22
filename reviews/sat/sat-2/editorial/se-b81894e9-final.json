@@ -1,0 +1,76 @@
+[
+  {
+    "item": "sat-2-r2-upper-q18",
+    "item_hash": "922c0e2f5116ad3aea3b47c509a1575f2ffeaacdc990f46aff971c3367849929",
+    "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "pass",
+    "note": "D's colon follows a complete clause and introduces three parallel nonfinite actions. A lacks a finite relative predicate, and B and C strand the action list as a fragment.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "4119f6a7beca3396a354864b58346e9f0ec9ccc5a9112f58ef6f53870ce81db7",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "pass",
+    "note": "A pairs the ongoing present counterfactual indicated by “right now, midway” with plural agreement for the nearer conjunct “the two nurses.” B, C and D each fail one or both checks.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "a6bb7a5aea8651a1adfc72e6c98fef9165e30eebe12cfaa7d1869672b18536ea",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "revise",
+    "note": "D correctly marks the scheduling consequence. The B rationale and note attribute the added towns to the transport constraint, while A's rationale calls the specific scheduling result a generalization.",
+    "findings": [
+      "Rewrite B's rationale and distractor note to identify the compact set as enabling wider travel and more stops within the one-wagon limit. Explain that the final sentence continues that causal chain and gives no reversal.",
+      "Rewrite A's rationale to say that the final sentence states a route-wide scheduling consequence and gives no specific town or stop as an example."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "bb187c516a49228192bdc6100cc3f7a84ff2fdcc83bc3635fdd85b45bbbef734",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "revise",
+    "note": "A illustrates the 30-meter rule, and B can introduce the same 34-meter recovery as a specific detail. D can also sound causal about classification because the sentence says the recovery met the rule.",
+    "findings": [
+      "Replace B (“Specifically”) with a restatement marker such as “In other words” and explain that a single 34-meter observation gives an instance without rephrasing the definition.",
+      "Replace D (“As a result”) with a marker that requires a prior parallel instance, such as “By the same token,” and explain that the preceding sentence supplies a rule before the first instance. The current D explanation addresses what caused the recovery, although the sentence predicates meeting a rule."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q25",
+    "item_hash": "f331258e63090ba2c1c3f4abfae89f0c189cb36dbd0d51e9b3601faaaa078404",
+    "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "revise",
+    "note": "D is “Accordingly,” but its rationale calls it “Similarly,” the text of C. Every option puts a comma before capitalized “Taken together,” and that phrase already marks the intended synthesis.",
+    "findings": [
+      "Remove “Taken together,” after the blank so D forms “Accordingly, the records show ...,” with a single transition and normal sentence capitalization.",
+      "Rewrite the D rationale around “Accordingly” introducing the combined inference from the two width observations. Retain C's rejection of a parallel relation and align A's distractor label with the synthesis tested at the blank."
+    ]
+  }
+]

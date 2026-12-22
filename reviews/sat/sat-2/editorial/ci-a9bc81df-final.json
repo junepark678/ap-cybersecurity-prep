@@ -1,0 +1,99 @@
+[
+  {
+    "item": "sat-2-r1-q05",
+    "item_hash": "fde6d55d28331fcb87ad69a75d5baf8012dff18079da48852e5f8fee5dbb5014",
+    "slot_hash": "af8fa47ece5ca9d6fbc367c024ccf55897798621bb7cf1b2ac58b570365b3b24",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "B. Matching materials support retaining the artist’s name, but a signature on the much later varnish cannot authenticate the painting. No competing attribution is given.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r1-q07",
+    "item_hash": "44c976412dfaafe47457fc0222cb2599839ce7a1cd3c1dc999cd54379a3f499c",
+    "slot_hash": "14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "B accurately maps the three roles. It is the sole option framed as an account of structure, while all three distractors recycle a comparison-role error and C and D both assign it to the catalog.",
+    "findings": [
+      "Put all four choices in parallel structural language. Keep one plausible role swap, then give C and D different structural errors, such as reversing the order of interventions or making recordkeeping the original problem."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q07",
+    "item_hash": "6681c1817eb7b07b5de390ef94e30ca3ae781208a7613db6f42ccd8c68cca460",
+    "slot_hash": "b586e350ab42a486848f763b1c9780750a5a1d0b01b96b107097c763ff1f1057",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "A. Reaching cover through clear gaps is consistent with easier juvenile movement. The other options change the life stage, assert survival, or add an exclusive motive.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q13",
+    "item_hash": "7b39a9df56ce115bef14618d0d3f598898583ba0ae962777d2e5e3c47bdef7a8",
+    "slot_hash": "5294855a02ae1bae358b83545beefe0c2c129e88eb002c6cd16c16bcd36cd602",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "C. Refusing the expected performance, then learning and practicing a variant, supports continuing the family melody on her own terms. The family’s response remains unknown.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "bbc200b400d06d4fee5cc907205ceabc2002453402f18945d6ebb99ccbb1d15b",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "A is correct. B imports the acclimation concept tested by sat-4-r1-q05, and the explicit lack of a prior-drying comparison tells readers to reject that same defining mechanism.",
+    "findings": [
+      "Replace B with a plausible distractor about withstanding rehydration shock and remove the prior-exposure exclusion. Rework the rationale around the dry survival and the slow-versus-sudden rehydration results."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "7303da05fb451d28f127575ceb890269835abeca0eaa1b79f829381d560184a0",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "A correctly reads 31 versus 25 and accounts for window placement. The B rationale identifies the difference as six people even though the table counts seedlings.",
+    "findings": [
+      "Change “six-person difference” in the explanation for B to “difference of six surviving seedlings.” Keep the explanation of the placement confound."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q14",
+    "item_hash": "4e4e807473724a12a4b280cf0fb74ec8f19c3b9fb0ce09aa21003abf97a71e81",
+    "slot_hash": "e4f6614b97c75ea7d3a79eb981ac570679845e4f2a19b6e8382e4fa0394385ad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "D. The specialist review addresses topic-level gaps, while volunteer wording stays searchable and unchecked descriptions are marked. The three alternatives contradict explicit actions.",
+    "findings": []
+  }
+]

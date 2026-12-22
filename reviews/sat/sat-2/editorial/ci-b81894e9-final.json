@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-2-r2-upper-q06",
+    "item_hash": "5742ab6c733cebbdd8652c1ca85845e26caba87d85608b0482262b871f018593",
+    "slot_hash": "7448011c0645c4b7dcb93f57d364a801a0c4c9772d99692f92e8fbecc41c9d12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "pass",
+    "note": "C tracks crowding, the staff's differing views, the row-display trial, and weekend adoption. The result measures orientation and leaves the question about noticing map changes open.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "210b39bf00e3a966e2ba9ce5970107067e02fe3324fb6bd0e95476af13674f6a",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "pass",
+    "note": "A is supported by 20–18 near the window and 31–25 pooled for every-third-day watering. The opposite signed margins yield +6. The table alternative preserves all four counts and both schedule labels.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q14",
+    "item_hash": "d758ae1f90a6932fd868237a64332e6db4c694b19b35671bcfd9a4d1408a8902",
+    "slot_hash": "e4f6614b97c75ea7d3a79eb981ac570679845e4f2a19b6e8382e4fa0394385ad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b81894e9c61b70d570f273b4e10cb2207cad37eb",
+    "verdict": "pass",
+    "note": "D accounts for the topic-label coverage gap, retention of volunteer wording in search, and badges on unchecked entries. B accounts for the display practice alone.",
+    "findings": []
+  }
+]

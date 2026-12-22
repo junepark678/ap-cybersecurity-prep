@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "8978ccb2f29cb89a7b160b2992cb1bdd9acbd31e0bacfd9ff0b7971e77fb33be",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "B is −3 and all distractor arithmetic checks. The SVG exposes (2, −1) at an exact grid crossing; the long description omits that readable intersection, requiring a separate symmetry inference.",
+    "findings": [
+      "To preserve the missing-input inference, end the graph before the right branch reaches y=−1, ask the student to determine the other input from the parabola, and update the long description to mirror that truncated graph. If direct lookup is intended, explicitly describe the right branch crossing the y=−1 gridline at x=2."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q15",
+    "item_hash": "bd860963bc75eda727fab3aca2fec22f64c587024f2d8893fddc65b6e8faa7c5",
+    "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "pass",
+    "note": "16. Matching prices at 10 gives F=3 and A−B=4x−40. At x=16 the quoted charges differ by 24. The distractor values 10, 4 and 6 match stopping, reversal and omission respectively.",
+    "findings": []
+  }
+]

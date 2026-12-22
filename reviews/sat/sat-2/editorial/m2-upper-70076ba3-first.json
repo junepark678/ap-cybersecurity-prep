@@ -1,0 +1,8 @@
+{
+  "sat-2-m2-upper-q10": {
+    "observation": "B. The parabola's axis is x=−1, so x=−4 and x=2 have the same height −1. The sum is −1−4+2=−3. The SVG puts the right intersection at the (2,−1) grid crossing. The text alternative gives both exact labeled points and the parabola is named in the stem, so the missing input is recoverable by symmetry."
+  },
+  "sat-2-m2-upper-q15": {
+    "observation": "16. A simplifies to (6+F)x−8.5 and B to 5x+31.5, so their difference is (1+F)x−40. Matching at x=10 gives F=3. The 24-dollar difference gives 4x=64. The unmarked entry is an exact positive integer."
+  }
+}

@@ -1,0 +1,105 @@
+[
+ {
+  "item": "sat-2-r2-upper-q16",
+  "item_hash": "680621d8d4d641b9f59b362c535a3fb7d4d48131848786fed35d3804a68355ae",
+  "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "pass",
+  "note": "C identifies the one Alder Bay council and uses the singular possessive before “own copy.” A supplies a plural owner and B and D omit possession.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q17",
+  "item_hash": "9f4175bf9421f61f5aea4ba7af141dc56f3c590d0e9231b3e606053f85027d43",
+  "slot_hash": "1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "pass",
+  "note": "C supplies the subject “who” and closes the inserted examination phrase. A uses object case, B leaves the inner comma unpaired, and D assigns “traced” to the underlayer.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q18",
+  "item_hash": "126a69653d2ef9df1a558a1f7ffa230a0e55bd5ee890aabf39ece7c7f7d26abe",
+  "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "D introduces the protocol list after a complete clause. B’s explanation states an unrestricted independent-clause rule for semicolons, even though the rule applies here to punctuation at a clause boundary.",
+  "findings": [
+   "Replace the absolute rule with “A semicolon cannot join this complete clause to the following list of phrases, which lacks a finite main verb.” Apply the correction to the rationale while preserving the choice set.",
+   "The fragment checks carry most of the solution. If the frozen hard target requires more discrimination, use a more plausible clause-boundary distractor with a finite verb and a specific parallelism error."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q20",
+  "item_hash": "2aaa1f344a3cc780a167fa22a149754813267cb85dc70dfc86b494956cd65bd5",
+  "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "A has the ongoing conditional and agrees with “two nurses.” The student choices say “seeing patients.” All four keyed rationale entries instead quote “reviewing,” and A describes a clinic-records clause.",
+  "findings": [
+   "Update all four explanations to quote “are seeing patients” or “is seeing patients” consistently with the corresponding choices, and refer to the second clause as the staff-meeting clause. Preserve the present-progressive conditional and nearest-subject reasoning."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q23",
+  "item_hash": "431dc8789a6c4cd7be3fd12cb5c2f9aa22144595d1060e3a9c30e9f5ed2e01e2",
+  "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "D is intended, but C can paraphrase the immediately preceding point: adding performances with one wagon is scheduling more stops within that wagon allowance. The C rationale instead compares it with the earlier design description.",
+  "findings": [
+   "End the preceding sentence after the one-wagon transport fact and reserve the additional stops for the sentence after the blank. Ground the C explanation in the actual adjacent sentences so the increased route is clearly new information."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q24",
+  "item_hash": "95f4e7158a842daa9d83c1987b11fb325e5e404d3094300ef462737b24cb3edf",
+  "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "A introduces the 30-meter definition. Sat-5-r2-lower-q24 supplies the same tagged-ecology definition move and connector. Sat-2-r2-upper-q22 reuses the adjacent “Specifically” versus “For example” decision.",
+  "findings": [
+   "Change the sentence relationship and alternatives together. For example, state the 30-meter rule before the blank and have the blank introduce a qualifying 34-meter wind recovery as an example. Rework the follow-up so the example is stated once and update the key and support."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q25",
+  "item_hash": "8d7efc6a5e6fa5ab5940cd2fbc3fa85c4bf083850e1b67ece16141868efb8833",
+  "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "D correctly recommends caution, but sat-3-r2-upper-q23 uses the same unresolved-mechanism-to-multi-factor recommendation and keys “Accordingly,” with “For example” as the parallel close distractor.",
+  "findings": [
+   "Keep the account books and make the final transition combine complementary observations about equal-width and different-width bells. Place the causal limitation after that synthesis, and rebuild the choices and rationale around the new sentence relationship.",
+   "Explain why C fails by comparing the recommendation with the immediately preceding evidentiary limitation. The two findings can both support caution about width."
+  ]
+ }
+]

@@ -1,0 +1,49 @@
+[
+ {
+  "item": "sat-2-r2-upper-q06",
+  "item_hash": "ee71564d5b9fa19f43885d989ac0bc941fc75ae6f569ffc76e90a8ad3f242076",
+  "slot_hash": "7448011c0645c4b7dcb93f57d364a801a0c4c9772d99692f92e8fbecc41c9d12",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "C is strongest. The last sentence blurs an unmeasured outcome with a zero result. Same-form sat-2-r1-q07 cues the same partial-resolution distinction in a crowded collection, weakening B.",
+  "findings": [
+   "Replace the last sentence with an explicit measurement limit, such as “Staff did not track whether visitors noticed changes across the map set.” Update the support quote to match.",
+   "Rework the central choice distinction so it does not repeat sat-2-r1-q07’s partial-resolution trap. For example, have B describe two proposed changes leading to the choice of a trial, while C correctly describes two views followed by a trial and its outcome."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q11",
+  "item_hash": "210b39bf00e3a966e2ba9ce5970107067e02fe3324fb6bd0e95476af13674f6a",
+  "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "A is correct: daily leads 20–18 near the window and every-third-day leads 31–25 pooled. B reverses the near-window winner and inflates the pooled margin, while its error tag says both comparisons reverse.",
+  "findings": [
+   "Change B’s error label to describe both the reversed near-window winner and the unsigned-margin sum. In the note, give −2 and +8 as the signed every-third-day differences, yielding +6 instead of +10.",
+   "Align the fingerprint and support with the tested pooled-versus-stratified comparison. Keep the causal caveats as context or assess them explicitly if they are intended to carry difficulty."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q14",
+  "item_hash": "b677758efe8f8abec9dcc97d6584e019f191398c64981a42116e616fd7239eda",
+  "slot_hash": "e4f6614b97c75ea7d3a79eb981ac570679845e4f2a19b6e8382e4fa0394385ad",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "revise",
+  "note": "D accounts for the topic-label gap and catalog policy. B also directly follows from the side-by-side text, search access and badges under the broad request for an inference about the coordinator’s response.",
+  "findings": [
+   "Narrow the stem to ask which inference explains both hiring specialist reviewers and how the catalog presents their work. Retain D and explain that B addresses only the display and search decisions. Add the searchable side-by-side line to D’s support."
+  ]
+ }
+]
