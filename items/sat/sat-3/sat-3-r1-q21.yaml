@@ -39,7 +39,7 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: identifying
-  B: identification of
+  B: the identification
   C: that they identify
   D: identify
 key: D
@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. The gerund does not parallel the base-form verb “enter.”
 - type: paragraph
-  text: Choice B is incorrect. The noun phrase does not parallel the verb “enter.”
+  text: Choice B is incorrect. It produces “enter each sensor’s serial number and the identification the marsh station,” leaving “the marsh station” without a grammatical connection to the noun phrase.
 - type: paragraph
   text: Choice C is incorrect. The clause does not fit the coordinated verb construction after “to
     enter.”
@@ -65,7 +65,7 @@ distractors:
   note: The gerund does not parallel the base-form verb “enter.”
 - option: B
   error: noun-phrase
-  note: The noun phrase does not parallel the verb “enter.”
+  note: It produces “enter each sensor’s serial number and the identification the marsh station,” leaving “the marsh station” without a grammatical connection to the noun phrase.
 - option: C
   error: finite-clause
   note: The clause does not fit the coordinated verb construction after “to enter.”
