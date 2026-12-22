@@ -37,9 +37,8 @@ passage:
   - A neighborhood archive displays a hand-drawn map showing the old and new market locations.
 stem:
 - type: paragraph
-  text: The student wants to explain why the market was moved and how the new location changed access
-    for residents. Which choice most effectively uses relevant information from the notes to accomplish
-    this goal?
+  text: The student wants to explain why the market moved and how the new location improved residents’
+    access. Which choice best uses the notes to meet this goal?
 options:
   A: When redirected cart traffic made the landing harder to reach, the town moved its market in 1938
     to a paved square with awnings and a nearby bus stop.
@@ -59,28 +58,26 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice A is correct. This choice connects the reason for the move—the landing became difficult
-    to reach after traffic shifted—with practical features of the square that made the market easier to
-    use.
+  text: Choice A is correct. It gives the reason for the move and names the bus stop that improved
+    access at the new site.
 - type: paragraph
-  text: Choice B is incorrect. The map is relevant to the archive display, but the choice does not explain
-    the access problem that prompted the move or how the new site improved access.
+  text: Choice B is incorrect. The map does not explain why the market moved or how the new site improved
+    access.
 - type: paragraph
-  text: Choice C is incorrect. It gives the move and one feature of the new location, but omits both the
-    landing’s access problem and the nearby bus stop that changed buyers’ access.
+  text: Choice C is incorrect. Awnings help sellers set up, but this choice omits why the market moved
+    and the bus stop that improved buyers’ access.
 - type: paragraph
-  text: Choice D is incorrect. It mentions the cause of the landing’s difficulty and the old location,
-    but does not say the market moved or describe the new site’s benefits.
+  text: Choice D is incorrect. It gives the cause of the landing’s access problem but does not say the
+    market moved or how the new site improved access.
 distractors:
 - option: B
   error: map-not-purpose
-  note: The map is relevant to the archive display, but the choice does not explain the access problem
-    that prompted the move or how the new site improved access.
+  note: The map does not explain why the market moved or how the new site improved access.
 - option: C
   error: reason-omitted
-  note: It gives the move and one feature of the new location, but omits both the landing’s access problem
-    and the nearby bus stop that changed buyers’ access.
+  note: Awnings help sellers set up, but this choice omits why the market moved and the bus stop that
+    improved buyers’ access.
 - option: D
   error: change-unexplained
-  note: It mentions the cause of the landing’s difficulty and the old location, but does not say the market
-    moved or describe the new site’s benefits.
+  note: It gives the cause of the landing’s access problem but does not say the market moved or how the
+    new site improved access.

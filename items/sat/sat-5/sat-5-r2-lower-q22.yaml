@@ -36,8 +36,8 @@ passage:
     a broader claim: the pilot did not test whether congestion fell across the entire region.'
 stem:
 - type: paragraph
-  text: The pilot improved bus travel along one corridor; ______, it provides no evidence of a regionwide
-    decline in congestion.
+  text: The pilot improved bus travel along one corridor; ______, the trial did not measure congestion
+    across the region.
 options:
   A: therefore
   B: for example
@@ -51,25 +51,25 @@ support:
   - the pilot did not test whether congestion fell across the entire region
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The semicolon and comma frame two independent clauses, and the second
-    limits the scope of the first: a local bus improvement does not show a regional congestion decline.'
+  text: 'Choice D is correct. The second clause limits the first claim: a corridor improvement does
+    not establish what happened to congestion across the region.'
 - type: paragraph
-  text: Choice A is incorrect. This signals a consequence, but the local bus result cannot establish
-    what happened to regionwide congestion.
+  text: Choice A is incorrect. Therefore signals a result, but the trial did not measure regional
+    congestion, so that result is not established.
 - type: paragraph
-  text: Choice B is incorrect. The second clause is a limitation on the first claim, not an instance
-    of improved bus travel.
+  text: Choice B is incorrect. The second clause is a measurement limit, not an example of improved
+    bus travel.
 - type: paragraph
-  text: Choice C is incorrect. The clauses do not report comparable outcomes; the second marks a
-    limit on the first.
+  text: Choice C is incorrect. The clauses do not report similar outcomes; the second states what
+    the trial did not measure.
 distractors:
 - option: A
   error: unsupported-inference
-  note: This signals a consequence, but the local bus result cannot establish what happened to regionwide
-    congestion.
+  note: Therefore signals a result, but the trial did not measure regional congestion, so that result
+    is not established.
 - option: B
   error: example-mismatch
-  note: The second clause is a limitation on the first claim, not an instance of improved bus travel.
+  note: The second clause is a measurement limit, not an example of improved bus travel.
 - option: C
   error: false-parallel
-  note: The clauses do not report comparable outcomes; the second marks a limit on the first.
+  note: The clauses do not report similar outcomes; the second states what the trial did not measure.
