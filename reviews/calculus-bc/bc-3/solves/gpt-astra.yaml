@@ -1,0 +1,387 @@
+form: bc-3
+solver: gpt-astra
+answers:
+- item: bc-3-mcq-a-q01
+  item_hash: 8dba626156707e42c583df1405f59c166cad98d9de4f22cfd416109342767d73
+  answer: C
+  value: null
+  method: By the product rule, h′(2)=f′(2)g(2)+f(2)g′(2)=1·3+2·4=11.
+  seconds: 4
+- item: bc-3-mcq-a-q02
+  item_hash: b01134e689f31c0c2e2862e8aff248a21db4131f08e3df8c83de8cac4195cc23
+  answer: D
+  value: null
+  method: The extreme value theorem guarantees attainment of both extrema for a continuous function on the entire closed, bounded interval [1,5].
+  seconds: 4
+- item: bc-3-mcq-a-q03
+  item_hash: b82d4ae9d261b2e9000a204887365df23b26055eb4f9ef9669e276ea59f5e326
+  answer: D
+  value: null
+  method: Disk radius is 2y+1, so k=∫₀³(2y+1)²dy=[(2y+1)³/6]₀³=(343−1)/6=57.
+  seconds: 4
+- item: bc-3-mcq-a-q04
+  item_hash: 40a7263f4a9a973e90aefe01567ca93480a68721a9738af1684e013a9f5f57ff
+  answer: B
+  value: null
+  method: The geometric ratio is 12/30=2/5, less than 1 in magnitude. The sum is 30/(1−2/5)=50 grams.
+  seconds: 3
+- item: bc-3-mcq-a-q05
+  item_hash: 9126fa2ca56d269f0129f24dae8cd59afb605fafce279f4f7cdc18bcde08c998
+  answer: A
+  value: null
+  method: Width is 6/3=2 and midpoints are 1,3,5. Thus M₃=2(f(1)+f(3)+f(5))=2(1+3+0)=8.
+  seconds: 4
+- item: bc-3-mcq-a-q06
+  item_hash: 8ca941eb821e8b58e50c6855f2b5026943876efa3b5ea1bf87e2a36224196906
+  answer: C
+  value: null
+  method: y′=(π/12)cos(π(t−5)/12)=0 at t=11+12k, giving only 11 in (4,16). There x′=(π/30)cos(11π/30)≠0, so velocity is horizontal and nonzero.
+  seconds: 4
+- item: bc-3-mcq-a-q07
+  item_hash: 32ef7240041c7736be4217b99f2085c9f6c0b1cb729822631ea20038b0f6d982
+  answer: D
+  value: null
+  method: Since f(3)=7, g(7)=3. The inverse derivative formula gives g′(7)=1/f′(3)=1/0.2=5.
+  seconds: 4
+- item: bc-3-mcq-a-q08
+  item_hash: 8df95683863830a169f5732aa239d85d7593cf39f5ab73d828cc92fff41e9c22
+  answer: B
+  value: null
+  method: With u=9(x−2), the left limit is 3 lim(sin u/u)=3. The right limit is 7−4cos(0)=3. Both agree, so the limit is 3 regardless of f(2).
+  seconds: 4
+- item: bc-3-mcq-a-q09
+  item_hash: 89e2c5581d4542b61ad604b63147ac2e719387f992cb09bc84fb61a963a8b89d
+  answer: D
+  value: null
+  method: The derivative is the tangent slope. Using (1,2) and (3,6) on the tangent gives (6−2)/(3−1)=2.00.
+  seconds: 3
+- item: bc-3-mcq-a-q10
+  item_hash: fb06cf85228c060fb1292c23113a8f33fb93b7e77a78c68c7425d6fc830077a5
+  answer: B
+  value: null
+  method: Clearing denominators gives 4x+7=A(x+2)+B(x+1). Setting x=−1 in this polynomial identity gives 3=A.
+  seconds: 4
+- item: bc-3-mcq-a-q11
+  item_hash: 29b896446049e9700c9ef773903dd6dd9d08ca3364281675781968230b0cf796
+  answer: C
+  value: null
+  method: Separate to get (1+y²)dy=(1+cos x)dx. Integrating both sides yields y+y³/3=x+sin x+C.
+  seconds: 3
+- item: bc-3-mcq-a-q12
+  item_hash: 9079aa4a3f3d67962b2f0341973d3ec5506ca6934bc998aa42bdd7ee75866fb2
+  answer: B
+  value: null
+  method: For the secant from 3 to 3+h the change in x is h. Taking its limiting slope gives f′(3)=lim_{h→0}[f(3+h)−f(3)]/h.
+  seconds: 4
+- item: bc-3-mcq-a-q13
+  item_hash: 7b50745bab6610006d0de93101a4825e00e195a0fb207274d9e6a9ec8095d2e2
+  answer: A
+  value: null
+  method: Since −5<2<7 and g is continuous on [0,8], the IVT ensures g(x)=2 somewhere in (0,8). No interior values are given to narrow the interval.
+  seconds: 3
+- item: bc-3-mcq-a-q14
+  item_hash: 3842441e1b455b9afe99e6cf73232163ed5d6c0b743547d2cb10ff11fcab2d5c
+  answer: B
+  value: null
+  method: Logistic growth starting at 0<300<1200 approaches the stable equilibrium at the carrying capacity, so lim_{t→∞}P(t)=1200 ferns.
+  seconds: 4
+- item: bc-3-mcq-a-q15
+  item_hash: 439428cde511e51de01338c1b1cba2d2b9a7bf55157b44faaa4967c762e87085
+  answer: C
+  value: null
+  method: Since f⁽ⁿ⁾(0)=2ⁿ, the polynomial is Σ_{n=0}³ 2ⁿxⁿ/n!=1+2x+4x²/2+8x³/6=1+2x+2x²+4x³/3.
+  seconds: 4
+- item: bc-3-mcq-a-q16
+  item_hash: f422870c1a431d2ad41a656f265e6ad62c480a372883a0955204909489852f59
+  answer: A
+  value: null
+  method: The secant slope is (43−31)/(6−2)=12/4=3 centimeters per day.
+  seconds: 3
+- item: bc-3-mcq-a-q17
+  item_hash: c7dfafff5be42aeadcfde5b92749f6d23777969f76254ace84930f94f29af144
+  answer: A
+  value: null
+  method: f′ switches from decreasing to increasing at −1 and 2, and from increasing to decreasing at 1. These are the only changes in concavity of f, giving 3 inflection points.
+  seconds: 4
+- item: bc-3-mcq-a-q18
+  item_hash: efb71d22ba2f7ce1247d66e80bcb3fc610b82e090b741372522bed014d8c7c26
+  answer: C
+  value: null
+  method: The distance between endpoints equals 2R, independent of their inclusion. R=(11−(−7))/2=9.0.
+  seconds: 3
+- item: bc-3-mcq-a-q19
+  item_hash: 4f0144f400e0b8672bb0b5860801f961d73867c9a1f42a20c83f91368719641d
+  answer: B
+  value: null
+  method: Product and chain rules give f′=2xe^{2x}+(x²+4)2e^{2x}=e^{2x}(2x²+2x+8).
+  seconds: 5
+- item: bc-3-mcq-a-q20
+  item_hash: 6d87eecf9f83903472d09d1a47cc9b25a3e142e8d4540e4b1fd1ad21fcd5266d
+  answer: C
+  value: null
+  method: Divide both g(x) and h(x) by x−2. As both vanish at 2, the new quotient tends to g′(2)/h′(2)=6/2=3, with nonzero denominator limit.
+  seconds: 4
+- item: bc-3-mcq-a-q21
+  item_hash: 180fb5ffca06dd293e0397cdaeb659c3d7dd1b5317688d502087487cee577432
+  answer: D
+  value: null
+  method: The factors give signs +,−,+ across 1 and 3. Thus f rises to a maximum at 1, falls to a minimum at 3, then rises, and must pass through (0,1). Only graph D fits.
+  seconds: 4
+- item: bc-3-mcq-a-q22
+  item_hash: d89d7dbc03562a06b3a48b8f27dde2d595c0010fba5a565125774af0ce4ae626
+  answer: B
+  value: null
+  method: The magnitudes 1+1/ln n decrease to 1 as n→∞. The alternating series test requires a limit of zero, so its limit condition fails.
+  seconds: 4
+- item: bc-3-mcq-a-q23
+  item_hash: 0d0cff19480a8939fef0d00d2ef3b1f0a61b88c0bb7b41ff50b502ff041c8244
+  answer: C
+  value: null
+  method: Split at the vertex x=1. The two triangles have areas (3·3)/2 and (1·1)/2, totaling 5.0.
+  seconds: 4
+- item: bc-3-mcq-a-q24
+  item_hash: ca8c8b3dcacb9e412102cd122cf74ccd20a5595a927420f89639e18bfc8f21fa
+  answer: D
+  value: null
+  method: dy/dt=4t(t²−1)=0 gives t=1 for t>0, and dx/dt=3t²+2=5 there. The horizontal tangent occurs at x=1+2+6=9.
+  seconds: 4
+- item: bc-3-mcq-a-q25
+  item_hash: 97edc1aecf012724052675436a5a1f108cbc12351758fb6c24309347fb209317
+  answer: A
+  value: null
+  method: Integrate by parts with u=x, dv=f″(x)dx. The integral equals [xf′(x)−f(x)]₁⁴=(28−8)−(5−2)=17.
+  seconds: 4
+- item: bc-3-mcq-a-q26
+  item_hash: 74f80b92473e0f26e39eac843a6d6ba65308ccdf7da6c8aab5df6443a17e776c
+  answer: D
+  value: null
+  method: Expand the numerator to 6n²+12n+8. Then n²aₙ→6/2=3, finite and positive. By limit comparison with the convergent p=2 series, the given positive series converges.
+  seconds: 4
+- item: bc-3-mcq-a-q27
+  item_hash: ef4b333eafcb0690c31b308338420b64eb00a6c93ee7626ea46bd4328e5606d1
+  answer: A
+  value: null
+  method: Polynomial division gives 2x+1+7/(x−2). Termwise integration gives x²+x+7ln|x−2|+C on either side of 2.
+  seconds: 4
+- item: bc-3-mcq-a-q28
+  item_hash: 416958a98748d434631b4af9f8a97286d25b271421793352f80d4d026cf149c1
+  answer: A
+  value: null
+  method: The x³ coefficient in g is 4(1/4)−9(1/3)=−2. It equals g⁽³⁾(0)/3!, so g⁽³⁾(0)=−12.
+  seconds: 5
+- item: bc-3-mcq-a-q29
+  item_hash: 3b95584c9efa295afd9d752e9a58c5143cfb9837adf67511820382e6108f9edb
+  answer: C
+  value: null
+  method: At 2π/3, r=1+4cos(2π/3)=−1 and r′=−4sin(2π/3)=−2√3<0. Locally distance is −r, so it increases while r decreases.
+  seconds: 4
+- item: bc-3-mcq-b-q01
+  item_hash: f164b2758352a515bbba020ec5784973866d60cb63cefb055b6ead253c3d3c6f
+  answer: C
+  value: null
+  method: In radians at x=±0.01, ±0.001, ±0.0001 the ratios are 0.713988, 0.714283, 0.714286 respectively. Both sides approach about 0.714 to the nearest thousandth.
+  seconds: 7
+- item: bc-3-mcq-b-q02
+  item_hash: eb3d491402ced834dfbf9b967c769a133be4cffe03b19a58d878378db004766f
+  answer: B
+  value: null
+  method: Net heat removed is ∫₀²(R−S)dt=[−45e^(−0.4t)−3t−t²]₀²=45(1−e^(−0.8))−10≈14.780 kJ.
+  seconds: 7
+- item: bc-3-mcq-b-q03
+  item_hash: 072d2016e00c7fa50d39c8498c36fb935e82890fbbf78695c6014d3cd3714e57
+  answer: A
+  value: null
+  method: Since −12≤f″≤5 by monotonicity, max|f″|=12. The degree-one Lagrange bound is 12(5−1)²/2!=96.
+  seconds: 4
+- item: bc-3-mcq-b-q04
+  item_hash: 5d7329c044d745b2dec5510269d10921951905dec2cc7d6028cb92a51e323e2b
+  answer: D
+  value: null
+  method: Composite Simpson integration of ln(1+x)/(1+x²) on [0,2.1] with 10000 subintervals gives 0.5763325744, rounding to 0.576.
+  seconds: 13
+- item: bc-3-mcq-b-q05
+  item_hash: 93314d399d025f173b38db85824fa821a84489f4e605543164ecac4496ecc7b0
+  answer: C
+  value: null
+  method: Integrate the x-velocity and add the initial x-coordinate. x(1)=2+∫₀¹eᵗdt=2+e−1=3.7182818…≈3.718.
+  seconds: 4
+- item: bc-3-mcq-b-q06
+  item_hash: 2eea6dc3e03c6e6a53b9635673e99b4b5c72e5c3d54dcaf3ef910ec75cea5386
+  answer: D
+  value: null
+  method: By the FTC, F′=f has signs +,−,+ on the intervals split at −1 and 1. Thus F decreases between zeros, with a local maximum at −1 and local minimum at 1.
+  seconds: 4
+- item: bc-3-mcq-b-q07
+  item_hash: 90dd567f84d6e2a482f7581a2b3b9378e14dfd0276299577505cbdc55d727257
+  answer: A
+  value: null
+  method: The curves cross at π/4. By reflection the area is 2∫₀^{π/4}(cos x−sin x)dx=2[sin x+cos x]₀^{π/4}=2(√2−1)≈0.828 square units.
+  seconds: 5
+- item: bc-3-mcq-b-q08
+  item_hash: 958aaec8893bc3f95976b26ffecbc99bd32ac0eaff784b297f7969742f8f72ab
+  answer: B
+  value: null
+  method: Velocity is s′(t)=2.52t²−11.44t+8.91. At 1.34 s this gives −1.894688 m/s, so speed is its magnitude, 1.895 m/s rounded.
+  seconds: 7
+- item: bc-3-mcq-b-q09
+  item_hash: 9337ea8c27e01c72a9bd0096c4dbd6f8d24a8605b25794860c210530c4be16c6
+  answer: C
+  value: null
+  method: R=pq has R′=800e^(−.043p)(1−.043p)+260e^(−.024p)(1−.024p). R′ decreases through p=1/.024 (both terms decrease) and stays negative thereafter. Bisection gives its + to − zero at 27.572761, maximizing revenue at $27.573 per component.
+  seconds: 8
+- item: bc-3-mcq-b-q10
+  item_hash: f7977874d97fdb16cd676f50b71f4baf4589aad0b03137aff58bd160f6b62f56
+  answer: A
+  value: null
+  method: Solving 2eʸ+3y=10−1.63² gives y≈0.86475325. Implicit differentiation gives 2x+(2eʸ+3)y′=0, so y′=−3.26/(2eʸ+3)≈−0.420708≈−0.421.
+  seconds: 8
+- item: bc-3-mcq-b-q11
+  item_hash: 4273055691a4c208cb11009518d861ce40326fca3693d6f505836007e4f53c04
+  answer: B
+  value: null
+  method: Use y_next=y+0.2(y−2.1t). Starting with 1 gives 1.2, then 1.2+0.2(0.78)=1.356, then 1.356+0.2(0.516)=1.4592≈1.459 at t=0.6.
+  seconds: 4
+- item: bc-3-mcq-b-q12
+  item_hash: fa3776ebcdfb9fd74c929048b1aad9b081bddb052453aed0f95dde016dc256b7
+  answer: D
+  value: null
+  method: The secant slope is ln 2−ln 1=ln 2. Solve 1/(1+c)=ln 2 to get c=1/ln 2−1=0.442695…≈0.443.
+  seconds: 4
+- item: bc-3-mcq-b-q13
+  item_hash: 0bd666c7f93afb0cf2612d2b6496c0cafef57ac724a32aa92bf21a2db3467a0a
+  answer: A
+  value: null
+  method: Both radii are positive. On each ray the overlap extends from 0 to min(2+sinθ,2−sinθ)=2−|sinθ|, so the area is ½∫₀^{2π}(2−|sinθ|)²dθ.
+  seconds: 5
+- item: bc-3-frq-a-q01
+  part: a
+  item_hash: 8429195156c5a128332bb2e0da98ad5e10ea99909fe0f59076dfb2549cd7ba3c
+  answer: 1.125 seconds
+  solution: At rest, v(t)=0. Factoring gives (t−1.1252)(t−3)=0, so the two times in [0,4] are 1.1252 s and 3 s. The earlier time rounds to 1.125 s.
+  seconds: 7
+- item: bc-3-frq-a-q01
+  part: b
+  item_hash: 096a5b3f0a9ee6638048f2fb8f3849db66590850c8eca3daeffffd78e27452ca
+  answer: 1.834 m
+  solution: Displacement is the signed integral ∫₀⁴v(t)dt=[t³/3−2.0626t²+3.3756t]₀⁴=64/3−33.0016+13.5024=1.834133… m. Thus the displacement is 1.834 m.
+  seconds: 8
+- item: bc-3-frq-a-q01
+  part: c
+  item_hash: edb239813dcc1f97fa28c7128da44fcc99b526253d430180fee2f398a12212aa
+  answer: Positive on (0,1.1252) and (3,4), negative on (1.1252,3). Direction changes at 1.1252 s and 3 s. All times in seconds.
+  solution: Since v(t)=(t−1.1252)(t−3), the factors are both negative for 0<t<1.1252 and both positive for 3<t<4. Thus v>0 on both intervals. Between the roots the factors have opposite signs, so v<0 for 1.1252<t<3. Velocity changes sign at both zeros, so the cart reverses at 1.1252 s and 3 s.
+  seconds: 5
+- item: bc-3-frq-a-q01
+  part: d
+  item_hash: c27a2fd3015dfe282abd2caf67eabda7813364ec8cbd232f31b90c07ce231b5f
+  answer: −0.125 m/s²
+  solution: Differentiate velocity to obtain a(t)=v′(t)=2t−4.1252. At t=2 s, a(2)=4−4.1252=−0.1252 m/s², which rounds to −0.125 m/s².
+  seconds: 5
+- item: bc-3-frq-a-q02
+  part: a
+  item_hash: eef9ff5fee3142f0279e6e4520d2a8eb6651be06a536ef7bce2058be2d0bbb54
+  answer: 2.236 m/s
+  solution: Differentiate the position to get velocity ⟨1,2t⟩ m/s. At t=1 s the speed is the norm of ⟨1,2⟩, equal to √(1²+2²)=√5≈2.236 m/s.
+  seconds: 4
+- item: bc-3-frq-a-q02
+  part: b
+  item_hash: e0b8ab48ddb43267e0700152db97a43ed016622a2ccd68dc2a32ed0610cdbbdc
+  answer: 4.647 m
+  solution: Distance is the integral of speed. With x′=1 and y′=2t, this is ∫₀²√(1+4t²)dt=[(t/2)√(1+4t²)+(1/4)ln(2t+√(1+4t²))]₀²=√17+ln(4+√17)/4=4.64678376… m, or 4.647 m.
+  seconds: 355
+- item: bc-3-frq-a-q02
+  part: c
+  item_hash: 938df57eccb49519827b4a06791ef7328ad39bc18c9d2752bcf60fe67a6a6e21
+  answer: No. Horizontal velocity is always 1 m/s on (0,2).
+  solution: The horizontal coordinate is x(t)=t meters, so dx/dt=1 m/s for every 0<t<2. This constant positive component never vanishes.
+  seconds: 5
+- item: bc-3-frq-a-q02
+  part: d
+  item_hash: eef1dd858ffe16e059b10a3e53bffda2998f3abd24d83d6352ae3804ec6757af
+  answer: Speeding up at 4/√5 m/s² (about 1.789 m/s²).
+  solution: Speed is s(t)=√(1+4t²) m/s. By the chain rule s′(t)=4t/√(1+4t²), giving s′(1)=4/√5≈1.789 m/s². Since this rate is positive, the particle is speeding up at 1 s.
+  seconds: 4
+- item: bc-3-frq-b-q01
+  part: a
+  item_hash: b421a5ed840cfd5aacba1bd7a4fa32caa6aa8012bef62a7db9f7854edad43eef
+  answer: Continuity and 7<8<10 guarantee P(c)=8 L/min for some c in (3,7) minutes by the IVT.
+  solution: P is continuous on [3,7], and P(7)=7<8<10=P(3) in liters per minute. The Intermediate Value Theorem therefore gives a c in [3,7] with P(c)=8 L/min. Both endpoint values differ from 8, so 3<c<7 minutes.
+  seconds: 5
+- item: bc-3-frq-b-q01
+  part: b
+  item_hash: c49598e4d8ecd7b23ebf1b4b54b546332450bb3ac537a18cf9603cfa283e02d8
+  answer: The Mean Value Theorem gives P′(d)=1/2 L/min² for some 0<d<10 minutes.
+  solution: P is continuous on [0,10] and differentiable on (0,10). By the Mean Value Theorem there is d strictly between 0 and 10 minutes with P′(d)=(P(10)−P(0))/(10−0)=(11−6)/10=1/2 L/min².
+  seconds: 4
+- item: bc-3-frq-b-q01
+  part: c
+  item_hash: 046e6d16aafffee6e8b60c697bf08215c8e3facb83f0a473003e493b45bfe966
+  answer: An increase of 85 liters (24 L + 34 L + 27 L).
+  solution: The volume change is ∫₀¹⁰P(t)dt. Linear interpolation makes each contribution a trapezoid of width Δt times the mean endpoint rate. On [0,3] it is 3(6+10)/2=24 L, on [3,7] it is 4(10+7)/2=34 L, and on [7,10] it is 3(7+11)/2=27 L. The estimated increase is 24+34+27=85 L.
+  seconds: 6
+- item: bc-3-frq-b-q01
+  part: d
+  item_hash: 778354a0abae22840ff0de43bbeed15e6a4f130443cedf846cbc04f9e49e16c7
+  answer: Three minutes after timing begins, the volume is increasing at 10 liters per minute.
+  solution: Writing V for volume, V′(t)=P(t). Hence V′(3)=10 L/min. The positive sign means the volume is increasing at that instant.
+  seconds: 4
+- item: bc-3-frq-b-q02
+  part: a
+  item_hash: 958fd8fe15427854f3ac410a556777e368591d1e9e38b5028724143f59d84fe9
+  answer: dy/dt = −3/2 ft/s
+  solution: By the Pythagorean theorem x²+y²=15², so at x=9 ft the positive height is √(225−81)=12 ft. Differentiating in time gives 2x dx/dt+2y dy/dt=0. Thus dy/dt=−(x/y)dx/dt=−(9/12)·2=−3/2 ft/s. The top moves downward.
+  seconds: 6
+- item: bc-3-frq-b-q02
+  part: b
+  item_hash: 7be82f0d5f4f43e8c70a3b4cfc98c31936e1401334626d5c8a83fbaf5fc2bd5e
+  answer: The height changes by approximately −0.15 ft, a drop of 0.15 ft.
+  solution: From x²+y²=225, dy/dx=−x/y. At (9,12) this is −3/4, so the tangent approximation is L(x)=12−(3/4)(x−9). Thus Δy≈L(9.2)−L(9)=−(3/4)(0.2)=−0.15 ft.
+  seconds: 5
+- item: bc-3-frq-b-q02
+  part: c
+  item_hash: b732aa0415a6b3fdd1bfd8a15c0a9eb2551202b2464ecb70dbdbd6c6f54943c9
+  answer: Concave down on (0,15) because d²y/dx²=−225/(225−x²)^(3/2)<0.
+  solution: For 0<x<15, y=√(225−x²)>0. Differentiating x²+y²=225 twice with respect to x gives x+yy′=0 and 1+(y′)²+yy″=0. Hence y″=−(1+(y′)²)/y=−225/(225−x²)^(3/2)<0 throughout the interval, so height is concave down.
+  seconds: 5
+- item: bc-3-frq-b-q02
+  part: d
+  item_hash: 13b0b6264ca5583b848e617e69053ca2fefa12411af7288ee9a3eeb24c157d30
+  answer: The route length is increasing at 1/2 ft/s.
+  solution: At x=9 ft, y=√(225−81)=12 ft. Differentiating x²+y²=225 gives y′=−xx′/y=−9(2)/12=−3/2 ft/s. The floor segment grows at 2 ft/s while the wall segment shrinks at 3/2 ft/s, so d(x+y)/dt=2−3/2=1/2 ft/s>0.
+  seconds: 6
+- item: bc-3-frq-b-q03
+  part: a
+  item_hash: a6db8ab0ba4df99e959f95297c7f51c0a748b260ec91dd5e93309a8e3152b112
+  answer: 14/3 units
+  solution: The derivative is y′=(2/3)(3/2)x^(1/2)=√x. Thus arc length is ∫₀³√(1+(y′)²)dx=∫₀³√(1+x)dx=[(2/3)(1+x)^(3/2)]₀³=(2/3)(8−1)=14/3 units.
+  seconds: 5
+- item: bc-3-frq-b-q03
+  part: b
+  item_hash: d4e76b6ca46a47fed5763956cde0b705cceacc347237d4a87da0403544948767
+  answer: Converges to 1/2.
+  solution: By definition ∫₂^∞ x^(−2)dx=lim_{b→∞}[−1/x]₂ᵇ=lim_{b→∞}(1/2−1/b)=1/2. This limit is finite, so the integral converges.
+  seconds: 4
+- item: bc-3-frq-b-q03
+  part: c
+  item_hash: 8445ab57554f54f5ce6e39faf06c81e0acdd39da1a654283fc842152b202342b
+  answer: Diverges to +∞.
+  solution: The integrand is unbounded at 0. Taking the right-hand limit gives ∫₀¹x^(−3/2)dx=lim_{a→0⁺}[−2/√x]ₐ¹=lim_{a→0⁺}(2/√a−2)=+∞. Since this limit is infinite, the integral diverges.
+  seconds: 5
+- item: bc-3-frq-b-q04
+  part: a
+  item_hash: f49c869fd65ea11a48962105ceda09215d48bb311c80e1e943ba09b1183f7fae
+  answer: Σ_{k=0}^∞ [(k+1)(2k+3)/3^(k+1)](x−1)^k for |x−1|<3.
+  solution: The absolute term ratio for x≠1 tends to |x−1|/3 as (2n+3)/(2n+1)→1. The radius is 3, and termwise differentiation is valid for |x−1|<3. Differentiating gives Σ_{n=1}^∞ n(2n+1)(x−1)^(n−1)/3^n. With k=n−1 this is Σ_{k=0}^∞ (k+1)(2k+3)(x−1)^k/3^(k+1).
+  seconds: 6
+- item: bc-3-frq-b-q04
+  part: b
+  item_hash: aa04d5921da4a61a00ec800ba42e5d504622bed1652829dc3097724e1abe0f2b
+  answer: R=3. Interval (−2,4), with divergence at both endpoints.
+  solution: For x≠1, the absolute ratio of successive terms is [(2n+3)/(2n+1)]·|x−1|/3→|x−1|/3. By the ratio test the series converges absolutely for |x−1|<3 (also trivially at x=1, where all terms vanish) and diverges for |x−1|>3. Thus R=3. At x=−2 the terms are (2n+1)(−1)^n, and at x=4 they are 2n+1. Neither tends to zero, so both endpoint series diverge by the term test. The interval is (−2,4).
+  seconds: 7
+- item: bc-3-frq-b-q04
+  part: c
+  item_hash: e9cf776cb50efa2b70bce1908765aed4c4bab121ff8a3f6da6b8c8ffb955ae7a
+  answer: The series converges absolutely and sums to 2.
+  solution: At x=2 set r=(2−1)/3=1/3. The ratio of successive terms tends to 1/3<1, so the series converges absolutely. For |r|<1, Σ_{n=1}^∞ r^n=r/(1−r). Differentiating inside the radius and multiplying by r gives Σ_{n=1}^∞ n r^n=r/(1−r)². Thus Σ_{n=1}^∞ (2n+1)r^n=2r/(1−r)²+r/(1−r). At r=1/3 this equals (2/3)/(4/9)+(1/3)/(2/3)=3/2+1/2=2.
+  seconds: 7
