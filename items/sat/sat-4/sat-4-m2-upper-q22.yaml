@@ -24,51 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: common-factor-polynomial-simplification
+  task_shape: coefficient-condition-polynomial-subtraction
   concept: equivalent-expressions
   evidence_kind: symbolic
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \((2x-5)^2-(2x+5)(2x-5)\)?
+  text: The coefficient of x in \(P(x)=(2x-3)^2+cx+5\) is zero. Which expression is equivalent to \(P(x)-(2x+c)(2x-3)\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Let the common factor be (2x − 5). Factoring gives (2x − 5)[(2x − 5) − (2x
-    + 5)] = (2x − 5)(−10) = −20x + 50. By expansion, the first square is 4x² − 20x + 25 and the product
-    is 4x² − 25; subtracting also gives −20x + 50.
+  text: Choice C is correct. The coefficient of x in P(x) is −12+c, so c=12 and P(x)=4x²+14. Also, (2x+12)(2x−3)=4x²+18x−36. Subtracting gives −18x+50.
 - type: paragraph
-  text: 'Choice A is incorrect. Reverses the order inside the bracket: (2x − 5)[(2x + 5) − (2x − 5)] =
-    (2x − 5)(10) = 20x − 50.'
+  text: Choice A is incorrect. Reversing the subtraction gives (2x+c)(2x−3)−P(x)=18x−50.
 - type: paragraph
-  text: Choice B is incorrect. Finds the correct coefficient from multiplying by −10 but changes (−10)(−5)
-    to −50, giving −20x − 50.
+  text: Choice B is incorrect. It gets the linear term right but subtracts 36 from 14 without changing the sign of the product's constant, giving 14−36=−22 and hence −18x−22.
 - type: paragraph
-  text: Choice D is incorrect. After factoring to (2x − 5)(−10), multiplies −10 by the constant correctly
-    but multiplies the x term by −2 instead, giving −4x + 50.
+  text: Choice D is incorrect. It computes 2x·12 as 12x instead of 24x, so the product's linear term is incorrectly 6x; subtracting then gives −6x+50.
 distractors:
 - option: A
   error: reverses-subtraction-order
-  note: 'Reverses the order inside the bracket: (2x − 5)[(2x + 5) − (2x − 5)] = (2x − 5)(10) = 20x − 50.'
+  note: Reversing the subtraction gives (2x+c)(2x−3)−P(x)=18x−50.
 - option: B
-  error: sign-error-constant
-  note: Finds the correct coefficient from multiplying by −10 but changes (−10)(−5) to −50, giving −20x
-    − 50.
+  error: fails-to-negate-subtrahend-constant
+  note: It gets the linear term right but subtracts 36 from 14 without changing the sign of the product's constant, giving 14−36=−22 and hence −18x−22.
 - option: D
-  error: fails-to-multiply-leading-term
-  note: After factoring to (2x − 5)(−10), multiplies −10 by the constant correctly but multiplies the
-    x term by −2 instead, giving −4x + 50.
-skeleton: Recognize a common factor, use a difference of squares or distribute, and simplify the resulting
-  polynomial.
+  error: multiplication-error-linear-term
+  note: It computes 2x·12 as 12x instead of 24x, so the product's linear term is incorrectly 6x; subtracting then gives −6x+50.
+skeleton: Use the zero-coefficient condition to determine c, then expand and subtract the two polynomials.
 params:
   a: 2
-  b: 5
-task: Which expression is equivalent to
+  b: 3
+  p: 2
+  d: 5
+task: The coefficient of x in
 bindings:
 - in: stem
-  text: Which expression is equivalent to \((<<a>>x-<<b>>)^2-(<<a>>x+<<b>>)(<<a>>x-<<b>>)\)?
+  text: The coefficient of x in \(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero. Which expression is equivalent to \(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?
 options:
-  A: \(20x-50\)
-  B: \(-20x-50\)
-  C: \(-20x+50\)
-  D: \(-4x+50\)
+  A: \(18x-50\)
+  B: \(-18x-22\)
+  C: \(-18x+50\)
+  D: \(-6x+50\)
 key: C
