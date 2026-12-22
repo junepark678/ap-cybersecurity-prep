@@ -122,7 +122,13 @@ For a smooth graph \(y=f(x)\), its length from \(a\) to \(b\) is \(\int_a^b\sqrt
 
 ### Worked example
 
-Find the length of \(y=\frac23x^{3/2}\) for \(0\le x\le3\). Its derivative is \(\sqrt{x}\), so \(L=\int_0^3\sqrt{1+x}\,dx=\frac23[(1+x)^{3/2}]_0^3=\frac{14}{3}\).
+Find the length of \(y=-\ln(\cos x)\) for \(0\le x\le\pi/4\). Since \(y'=\tan x\),
+\[
+L=\int_0^{\pi/4}\sqrt{1+\tan^2x}\,dx
+=\int_0^{\pi/4}\sec x\,dx
+=\left[\ln(\sec x+\tan x)\right]_0^{\pi/4}
+=\ln(1+\sqrt2).
+\]
 
 ### Why it works
 
@@ -130,6 +136,6 @@ A small horizontal change \(dx\) and vertical change \(dy=f'(x)\,dx\) form a seg
 
 ### Error check
 
-The length \(14/3\approx4.67\) exceeds the endpoint chord length \(\sqrt{3^2+(2\sqrt{3})^2}=\sqrt{21}\approx4.58\), as it should.
+The endpoint chord has length \(\sqrt{(\pi/4)^2+(\ln\sqrt2)^2}\), about \(0.86\), which is less than \(L=\ln(1+\sqrt2)\), about \(0.88\), as it should. (More precisely, squaring gives chord squared about \(0.737\) and arc length squared about \(0.777\).)
 
 [Practice arc length of a smooth planar curve](../practice/unit-8.md#arc-length-of-a-smooth-planar-curve)

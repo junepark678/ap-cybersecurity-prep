@@ -141,22 +141,24 @@ For a power series centered at \(c\), find the radius \(R\) using a ratio or roo
 
 ### Worked example
 
-Find the interval of convergence of \(\sum_{n=1}^\infty (x+5)^n/(2n)!\).
-At the center \(x=-5\) every term is zero. Elsewhere the ratio of successive
-absolute terms is \(|x+5|/[(2n+2)(2n+1)]\), which tends to zero for each
-fixed \(x\). The radius is infinite and the interval is \((-\infty,\infty)\).
+Find the radius of convergence of \(\sum_{n=1}^\infty n!(x-6)^n\).
+At the center \(x=6\), every term is zero, so the series converges there. For
+any fixed \(x\ne6\), its terms have magnitude \(n!|x-6|^n\), and the ratio
+of consecutive magnitudes is \((n+1)|x-6|\to\infty\). In particular, the
+terms do not tend to zero, so the series diverges by the term test. It
+converges only at its center and has radius of convergence \(R=0\).
 
 ### Why it works
 
-For any fixed input the factorial in the denominator eventually grows faster
-than the numerator. The ratio test gives absolute convergence even far from
-the center.
+The divergence term test applies at every noncenter input because the term
+magnitudes grow without bound. A power series always converges at its center,
+where all positive-degree terms vanish; here that is its only convergence
+point, so no positive-radius interval or finite endpoint tests arise.
 
 ### Error check
 
-There are no finite endpoints to test here. If the radius is finite and
-positive, substitute both endpoints into the original series. A ratio limit
-of one leaves convergence undecided.
+At \(x=6\), check the terms directly: every \(n!(6-6)^n=0\). For every
+other \(x\), the terms fail the necessary condition that they tend to zero.
 
 [Practice radius and interval of convergence](../practice/unit-10.md#radius-and-interval-of-convergence)
 
