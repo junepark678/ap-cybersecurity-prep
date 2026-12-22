@@ -24,23 +24,23 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: purpose-structure
-  concept: partial-civic-agreement
+  concept: attendance-and-open-agenda
   evidence_kind: supporting-detail
   direction: recommendation
 passage:
   kind: text
   paragraphs:
   - A city-history report describes negotiations over the restoration of an old theater. Delegates
-    agreed on the exterior repairs and a shared schedule for public events, but the report notes
-    that two neighborhood groups, each with proposals for future theater use, missed the final meeting.
+    agreed on exterior repairs and a shared schedule for public events, but the report notes that
+    two neighborhood groups, each with proposals for future theater use, missed the final meeting.
     The signed plan assigns responsibility for the agreed work; it leaves the theater’s future use
-    for another session. The attendance detail matters because the report treats the plan as a partial
-    settlement, not as the last word on every question.
+    for another session. The report records the delegates’ signatures on the repair and event provisions.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the middle detail in the report?
+  text: Which choice best describes the function of the detail that the two neighborhood groups
+    missed the final meeting?
 options:
-  A: It notes the absence of groups whose proposals were left unresolved in the final plan.
+  A: It identifies groups with proposals who were absent when the plan was finalized.
   B: It establishes that the delegates had already reached agreement before the meeting began.
   C: It shifts attention from the negotiations to the biographies of the delegates.
   D: It demonstrates that the final agreement was rejected by every group represented.
@@ -48,28 +48,31 @@ key: A
 support:
   quotes:
   - two neighborhood groups, each with proposals for future theater use, missed the final meeting
-  - leaves the theater’s future use for another session
+  - it leaves the theater’s future use for another session
 rationale:
 - type: paragraph
-  text: Choice A is correct. Because the groups with proposals for future use were absent, their
-    views were not part of the agreement, which explains why that issue remained open.
+  text: Choice A is correct. The detail names two groups with proposals about future use and says
+    they missed the final meeting; the plan leaves that question for another session. Together,
+    these facts show why the report mentions their attendance without establishing that their absence
+    caused the open issue or that their views were never considered.
 - type: paragraph
-  text: Choice B is incorrect. The report does not say that agreement preceded the meeting; the
-    plan was signed after the negotiations.
+  text: Choice B is incorrect. The report gives no timing for when agreement was reached; it says
+    only that delegates agreed on the listed provisions and signed a plan.
 - type: paragraph
-  text: Choice C is incorrect. The detail concerns attendance, not personal histories.
+  text: Choice C is incorrect. The detail concerns two groups’ attendance and proposals, not the
+    delegates’ personal histories.
 - type: paragraph
-  text: Choice D is incorrect. The report says delegates reached agreement on repairs and events,
-    even though the future-use question remained open.
+  text: Choice D is incorrect. The report says the delegates signed provisions on repairs and events;
+    it does not say any group rejected them.
 distractors:
 - option: B
   error: false-timing
-  note: The report does not say that agreement preceded the meeting; the plan was signed after the
-    negotiations.
+  note: The report gives no timing for when agreement was reached; it says only that delegates agreed
+    on the listed provisions and signed a plan.
 - option: C
   error: wrong-topic
-  note: The detail concerns attendance, not personal histories.
+  note: The detail concerns two groups’ attendance and proposals, not the delegates’ personal histories.
 - option: D
-  error: unsupported-outcome
-  note: The report says delegates reached agreement on repairs and events, even though the future-use
-    question remained open.
+  error: unsupported-rejection
+  note: The report says the delegates signed provisions on repairs and events; it does not say any
+    group rejected them.

@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: heterogeneous-effects
+  concept: grouped-savings-contrast
   evidence_kind: qualified-comparison
   direction: precision
 passage:
@@ -41,7 +41,7 @@ stem:
 options:
   A: nuanced
   B: conclusive
-  C: representative
+  C: uniform
   D: predictive
 key: A
 support:
@@ -51,23 +51,26 @@ support:
   - it concealed this contrast between groups
 rationale:
 - type: paragraph
-  text: Choice A is correct. Separating the groups shows that the broad average concealed differing
-    effects, so the revised comparison preserves meaningful distinctions within the overall result.
+  text: Choice A is correct. Retaining the distinct savings patterns for older and newer homes preserves
+    meaningful differences that the single overall average concealed.
 - type: paragraph
-  text: Choice B is incorrect. The split results identify variation but do not establish a single
-    cause or final verdict.
+  text: Choice B is incorrect. The age-group breakdown describes different observed patterns, but
+    it does not establish a definitive cause or conclusion.
 - type: paragraph
-  text: Choice C is incorrect. The passage does not say whether the surveyed homes represent the
-    wider population.
+  text: Choice C is incorrect. The comparison retains the contrast between larger savings in older
+    homes and little change in newer homes; it does not make those results uniform.
 - type: paragraph
-  text: Choice D is incorrect. The reanalysis describes observed differences and makes no forecast.
+  text: Choice D is incorrect. The revised comparison describes observed savings patterns and makes
+    no prediction.
 distractors:
 - option: B
-  error: certainty
-  note: The split results identify variation but do not establish a single cause or final verdict.
+  error: overstated-certainty
+  note: The age-group breakdown describes different observed patterns, but it does not establish
+    a definitive cause or conclusion.
 - option: C
-  error: sampling
-  note: The passage does not say whether the surveyed homes represent the wider population.
+  error: erases-contrast
+  note: The comparison retains the contrast between larger savings in older homes and little change
+    in newer homes; it does not make those results uniform.
 - option: D
-  error: forecast
-  note: The reanalysis describes observed differences and makes no forecast.
+  error: unsupported-forecast
+  note: The revised comparison describes observed savings patterns and makes no prediction.
