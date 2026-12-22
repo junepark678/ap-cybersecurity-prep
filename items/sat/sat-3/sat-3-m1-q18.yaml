@@ -42,7 +42,7 @@ distractors:
   note: Solves the system to get \((4,2)\) but computes \(4x- y=14\), omitting the stated coefficients.
 - value: '20'
   error: coefficient-slip
-  note: Solves \((4,2)\) but calculates \(4(4)+3(2)=20\), multiplying the second term incorrectly.
+  note: Solves \((4,2)\) but uses coefficient 2 instead of 3 on the second term, calculating \(4(4)+2(2)=20\).
 - value: '26'
   error: adds-y-term-twice
   note: Solves \((4,2)\), computes \(4x+3y=22\), then adds the y contribution 4 a second time.

@@ -37,23 +37,21 @@ rationale:
     larger solution is 5. Algebraically, moving the right side to the left gives \(x^2-8x+15=0=(x-3)(x-5)\);
     its roots are 3 and 5, and the larger is 5.
 - type: paragraph
-  text: Choice A is incorrect. This selects a value below the two intersections instead of the larger
-    one.
+  text: Choice A is incorrect. It subtracts the visible constants 4−3 and mistakes that difference for a root.
 - type: paragraph
-  text: Choice C is incorrect. This confuses the larger intersection with an x-value beyond both graph
-    intersections.
+  text: Choice C is incorrect. It adds the left-side constants 5+4 and mistakes that sum for a root.
 - type: paragraph
-  text: Choice D is incorrect. This takes a distant x-value instead of reading either graph intersection.
+  text: Choice D is incorrect. It squares the constant 4 to get 16 instead of solving the equation.
 distractors:
 - option: A
-  error: smaller-intersection
-  note: This selects a value below the two intersections instead of the larger one.
+  error: subtracts-visible-constants
+  note: Subtracts the visible constants 4−3 and mistakes that difference for a root.
 - option: C
-  error: sum-of-roots
-  note: This confuses the larger intersection with an x-value beyond both graph intersections.
+  error: adds-left-side-constants
+  note: Adds the left-side constants 5+4 and mistakes that sum for a root.
 - option: D
-  error: product-of-roots
-  note: This takes a distant x-value instead of reading either graph intersection.
+  error: squares-visible-constant
+  note: Squares the constant 4 to get 16 instead of solving the equation.
 skeleton: Find the larger intersection of a quadratic graph and a linear graph.
 params:
   power: 2
