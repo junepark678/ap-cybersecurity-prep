@@ -30,38 +30,36 @@ fingerprint:
   direction: find-output
 stem:
 - type: paragraph
-  text: For the line shown, what is the value of \(y\) when \(x=4\)?
+  text: What is the slope of the line through the two labeled points?
 - type: figure
 rationale:
 - type: paragraph
-  text: The graph passes through ((0,1)) and rises 2 units for each 1-unit increase in (x). At (x=4),
-    (y=1+2(4)=9). Reading the plotted line at (x=4) gives the same output.
+  text: The labeled points are (1, 1) and (5, 13). The slope is (13 − 1)/(5 − 1) = 12/4 = 3.
 distractors:
-- value: '14'
-  error: subtracts-intercept
-  note: Subtracts the intercept instead of adding it, giving 3(4) - (-2) = 14.
+- value: '-3'
+  error: reverses-coordinate-differences
+  note: Reverses the vertical difference but not the horizontal difference, giving (1 - 13)/(5 - 1) = -3.
 - value: '12'
-  error: omits-intercept
-  note: Uses the slope times the input but omits the y-intercept, giving 3(4) = 12.
-- value: '13'
-  error: uses-next-gridline
-  note: Reads the line one gridline to the right of the requested input, where the output is 13.
-skeleton: Use the graph of a linear function to evaluate it at a specified input.
+  error: reports-rise-only
+  note: Reports the vertical change, 13 - 1 = 12, without dividing by the horizontal change of 4.
+- value: '4'
+  error: uses-one-unit-run
+  note: Uses 3 instead of the horizontal change 4, giving 12/3 = 4.
+skeleton: Find the slope of a graphed linear function from two labeled points.
 params:
-  xval: 4
   slope: 3
   intercept: -2
-task: For the line shown, what is the value of \(y\) when \(x=4\)?
+task: What is the slope of the line through the two labeled points?
 bindings:
 - in: stem
-  text: For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?
+  text: What is the slope of the line through the two labeled points?
 - in: figure
   at: curves.line.expr
   text: <<slope>>*x+(<<intercept>>)
 key:
-- '10'
+- '3'
 figure:
   spec: figures/sat-5-m1-q07.fig.yaml
   svg: figures/sat-5-m1-q07.svg
-  alt: Graph of the curve line on the interval from x = 0 to 6, with 1 marked point.
-  long_description: Reading from left to right, the curve line starts at (0, −2), rises to (6, 16). The curve line crosses the x-axis from below to above at x = about 0.67. The curve line has the marked points (4, 10) (labelled).
+  alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, −2), rises to (6, 16). The curve line crosses the x-axis from below to above at x = about 0.67. The curve line has the marked points (1, 1) (labelled) and (5, 13) (labelled).

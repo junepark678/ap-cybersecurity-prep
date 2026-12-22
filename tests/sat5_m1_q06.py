@@ -71,16 +71,13 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q07") if item is None else item
-    xval, slope, intercept = checks.inputs(
+    (slope, intercept) = checks.inputs(
         item,
-        "xval",
         "slope",
         "intercept",
-        task=r"For the line shown, what is the value of \(y\) when \(x=4\)?",
+        task="What is the slope of the line through the two labeled points?",
         bindings=[
-            checks.bound(
-                "stem", r"For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?"
-            ),
+            checks.bound("stem", "What is the slope of the line through the two labeled points?"),
             checks.bound("figure", "<<slope>>*x+(<<intercept>>)", "curves.line.expr"),
         ],
     )
@@ -92,37 +89,20 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "graph description differs",
     )
-    checks.need(
-        spec["curves"][0]["domain"] == [0, 6]
-        and [slope * x + intercept for x in spec["curves"][0]["domain"]] == [-2, 16],
-        "plotted source domain or endpoint values differ",
-    )
-    value = slope * xval + intercept
-    checks.need(
-        len(spec.get("points", [])) == 1
-        and spec["points"][0]["curve"] == "line"
-        and spec["points"][0]["x"] == xval
-        and spec["points"][0]["y"] == value
-        and spec["points"][0]["mark"] == "filled"
-        and spec["points"][0]["label"]["text"] == f"({xval}, {value})",
-        "requested point is not visibly marked and labeled",
-    )
-    checks.need(value == 10, "line output differs")
-    key = checks.entry_checks(item, [value])
+    pts = spec["points"]
+    checks.need([(p["x"], p["y"]) for p in pts] == [(1, 1), (5, 13)], "two labeled points differ")
+    rise, run = pts[1]["y"] - pts[0]["y"], pts[1]["x"] - pts[0]["x"]
+    result = Fraction(rise, run)
+    checks.need(result == slope == 3, "slope differs")
+    key = checks.entry_checks(item, [result])
     wrong = {
-        "subtracts-intercept": slope * xval - intercept,
-        "omits-intercept": slope * xval,
-        "uses-next-gridline": slope * (xval + 1) + intercept,
+        "reverses-coordinate-differences": Fraction(-3),
+        "reports-rise-only": Fraction(12),
+        "uses-one-unit-run": Fraction(4),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-        if d["error"] == "omits-intercept":
-            checks.need(
-                "omits the y-intercept" in d["note"], "missing-intercept explanation is unclear"
-            )
-    return checks.record(
-        "exact", f"y({xval})={value}", ["evaluate line equation", "read marked coordinate"], key
-    )
+    return checks.record("exact", "(13-1)/(5-1)=3", ["find rise", "divide by run"], key)
 
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -223,9 +203,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     discounted = final / (100 + tax) * 100
     result = discounted / (100 - discount) * 100
     direct = final * 10000 / ((100 + tax) * (100 - discount))
-    checks.need(
-        discounted == 120 and result == direct == 150, "sequential price differs"
-    )
+    checks.need(discounted == 120 and result == direct == 150, "sequential price differs")
     key = checks.entry_checks(item, [result])
     wrong = {
         "omits-tax-in-reversal": final * 100 / (100 - discount),

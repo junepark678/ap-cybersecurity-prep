@@ -19,6 +19,12 @@ curves:
   - 3
 points:
 - curve: parabola
+  x: 1
+  y: 3
+  mark: filled
+  label:
+    text: (1, 3)
+- curve: parabola
   x: 2
   y: 6
   mark: filled
