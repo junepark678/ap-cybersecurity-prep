@@ -24,51 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: infer-linear-function-from-output-difference
+  task_shape: infer-linear-function-from-separated-output-difference
   concept: linear-functions
   evidence_kind: symbolic
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A linear function \(f\) has the values \(f(-3)=-8\) and \(f(2)=17\). What is the value of \(f(5)\)?
+  text: A linear function \(f\) has \(f(-1)=4\) and \(f(2)-f(-1)=15\). What is the value of \(f(4)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The output rises by \(17-(-8)=25\) while the input rises by \(2-(-3)=5\),
-    so the constant rate is \(25/5=5\). From \(x=2\) to \(x=5\) is 3 units, giving
-    \(f(5)=17+3(5)=32\). Independently, the line has form \(f(x)=5x+b\); using \(f(2)=17\)
-    gives \(b=17-10=7\), hence \(f(5)=25+7=32\). Checking the other point gives \(5(-3)+7=-8\).
+  text: Choice A is correct. The output difference is 15 across the inputs −1 and 2, a 3-unit interval, so the slope is \(15/(2-(-1))=5\). Since \(f(-1)=4\), the intercept is 9 and \(f(4)=5(4)+9=29\). Another route advances five input units from −1 to 4, giving \(4+5(5)=29\). The stated output difference is confirmed because three input units at slope 5 produce 15.
 - type: paragraph
-  text: Choice B is incorrect. Counting 4 units from 2 to 5 instead of the actual 3 gives \(17+5(4)=37\).
+  text: Choice B is incorrect. Counting six input units from −1 to 4 instead of five gives \(4+5(6)=34\).
 - type: paragraph
-  text: Choice C is incorrect. Applying the rate to target input 5 instead of the change \(5-2=3\) gives \(17+5(5)=42\).
+  text: Choice C is incorrect. Counting the five steps to 4 and then adding the two-step known interval again gives \(4+5(5+3)=44\).
 - type: paragraph
-  text: Choice D is incorrect. It adds the known input's rate contribution to the known output, then adds the target contribution too, calculating \(17+5(2)+5(5)=52\). The first contribution is already included in \(f(2)=17\), so it must not be counted again.
+  text: Choice D is incorrect. Counting nine steps from −1 to 4 rather than five gives \(4+5(9)=49\).
 distractors:
 - option: B
   error: counts-extra-interval
-  note: Counts 4 units from 2 to 5 instead of 3, calculating 17+5(4)=37.
+  note: Counts six input units from −1 to 4 instead of five, calculating 4+5(6)=34.
 - option: C
-  error: uses-target-instead-of-change
-  note: Uses target input 5 rather than change 5-2, calculating 17+5(5)=42.
+  error: double-counts-known-interval
+  note: Adds the two-step known interval to the five-step target interval, calculating 4+5(5+3)=44.
 - option: D
-  error: double-counts-known-input-contribution
-  note: Adds the contribution at x=2 again to f(2), then adds the contribution at x=5, giving 17+5(2)+5(5)=52.
-skeleton: Infer the constant rate of change from two input-output pairs, then extend the linear function to a
-  separate input.
+  error: counts-four-extra-steps
+  note: Counts nine input units rather than five, calculating 4+5(9)=49.
+skeleton: Infer a linear function rate from a difference of outputs, then evaluate it at another input.
 params:
-  xone: -3
-  yone: -8
+  xone: -1
+  yone: 4
   xtwo: 2
-  ytwo: 17
-  xquery: 5
-task: What is the value of \(f(5)\)?
+  ytwo: 15
+  xquery: 4
+task: What is the value of \(f(4)\)?
 bindings:
 - in: stem
-  text: A linear function \(f\) has the values \(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)=<<ytwo>>\).
+  text: A linear function \(f\) has \(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)-f(<<xone>>)=<<ytwo>>\).
     What is the value of \(f(<<xquery>>)\)?
 options:
-  A: '32'
-  B: '37'
-  C: '42'
-  D: '52'
+  A: '29'
+  B: '34'
+  C: '44'
+  D: '49'
 key: A

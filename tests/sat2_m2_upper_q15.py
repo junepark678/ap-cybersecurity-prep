@@ -117,87 +117,97 @@ def check_q16(item=None):
 
 def check_q17(item=None):
     item = load("sat-2-m2-upper-q17") if item is None else item
-    x1, y1, x2, y2, xq = inputs(
+    x1, y1, x2, difference, xq = inputs(
         item,
         "xone",
         "yone",
         "xtwo",
         "ytwo",
         "xquery",
-        task=r"What is the value of \(f(5)\)?",
+        task=r"What is the value of \(f(4)\)?",
         bindings=[
             bound(
                 "stem",
-                r"A linear function \(f\) has the values "
-                r"\(f(<<xone>>)=<<yone>>\) and \(f(<<xtwo>>)=<<ytwo>>\). "
-                r"What is the value of \(f(<<xquery>>)\)?",
+                r"A linear function \(f\) has \(f(<<xone>>)=<<yone>>\) and "
+                r"\(f(<<xtwo>>)-f(<<xone>>)=<<ytwo>>\). What is the value of \(f(<<xquery>>)\)?",
             )
         ],
     )
-    slope = (y2 - y1) / (x2 - x1)
-    answer = y2 + slope * (xq - x2)
-    need((slope, answer) == (5, 32), "q17 rate-of-change inference is wrong")
-    need(y1 + slope * (x2 - x1) == y2, "q17 output difference does not confirm slope")
+    slope = difference / (x2 - x1)
+    answer = y1 + slope * (xq - x1)
+    need((slope, answer) == (5, 29), "q17 rate or target evaluation is wrong")
+    intercept = y1 - slope * x1
+    need(
+        slope * x2 + intercept - (slope * x1 + intercept) == difference,
+        "q17 printed difference does not match the inferred line",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, value in opts.items() if value == answer])
     need(
-        opts == {"A": Fraction(32), "B": Fraction(37), "C": Fraction(42), "D": Fraction(52)},
+        opts == {"A": Fraction(29), "B": Fraction(34), "C": Fraction(44), "D": Fraction(49)},
         "q17 options changed",
     )
     need(
-        y2 + slope * (xq - x2 + 1) == 37
-        and y2 + slope * xq == 42
-        and y2 + slope * x2 + slope * xq == 52,
-        "q17 distractors do not reproduce stated errors",
+        y1 + slope * (xq - x1 + 1) == 34
+        and y1 + slope * (xq - x1 + (x2 - x1)) == 44
+        and y1 + slope * 9 == 49,
+        "q17 distractors fail their stated interval-count errors",
     )
     return record(
         "exact",
-        "Infer the rate of change from both outputs, then extend from the second input to x=5.",
-        ["output difference", "linear extension"],
+        "Infer slope from the output difference, then extend from f(−1); "
+        "confirm using slope-intercept form.",
+        ["difference quotient and extension", "slope-intercept evaluation"],
     )
 
 
 def check_q18(item=None):
     item = load("sat-2-m2-upper-q18") if item is None else item
-    shift, power, known_input, known_output, x = inputs(
+    shift, power, known_input, difference, other_input, x = inputs(
         item,
         "shift",
         "power",
         "knowninput",
         "knownoutput",
+        "otherinput",
         "input",
-        task=r"What is the value of \(g(4)\)?",
+        task=r"what is the value of \(g(3)\)?",
         bindings=[
             bound(
                 "stem",
-                r"A function is defined by \(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\), "
-                r"where \(g(<<knowninput>>)=<<knownoutput>>\). "
-                r"What is the value of \(g(<<input>>)\)?",
+                r"A function is defined by \(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\). "
+                r"If \(g(<<knowninput>>)-g(<<otherinput>>)=<<knownoutput>>\), "
+                r"what is the value of \(g(<<input>>)\)?",
             )
         ],
     )
-    u_known, u_target = known_input + shift, x + shift
-    factor = (u_known**power - known_output) / u_known
-    direct = u_target**power - factor * u_target
-    expanded = (x + shift) ** power - factor * (x + shift)
+    uk, uo, ut = known_input + shift, other_input + shift, x + shift
+    coefficient = (uk**power - uo**power - difference) / (uk - uo)
+    direct = ut**power - coefficient * ut
+    expanded = x**power + (2 * shift - coefficient) * x + shift**2 - coefficient * shift
     need(
-        (factor, direct, expanded) == (1, 42, 42), "q18 inferred coefficient or evaluation is wrong"
+        (coefficient, direct, expanded) == (1, 20, 20),
+        "q18 inferred coefficient or target evaluation is wrong",
+    )
+    need(
+        (uk**power - coefficient * uk) - (uo**power - coefficient * uo) == difference,
+        "q18 output relation is not satisfied",
     )
     key = entry_checks(item, [direct])
     need(
-        [Fraction(d["value"]) for d in item["distractors"]] == [49, 45, 12],
-        "q18 distractors changed",
+        [Fraction(d["value"]) for d in item["distractors"]] == [25, 22, 18],
+        "q18 wrong entries changed",
     )
     need(
-        u_target**power == 49
-        and u_target**power - factor * x == 45
-        and x**power + shift - factor * u_target == 12,
-        "q18 distractor calculations do not reproduce stated errors",
+        ut**power == 25
+        and ut**power - coefficient * x == 22
+        and ut**power - coefficient * ut - shift == 18,
+        "q18 distractors do not follow their stated errors",
     )
     return record(
         "exact",
-        "Infer the unknown coefficient from g(1)=12, then evaluate g(4) directly and by expansion.",
-        ["parameter inference", "quadratic evaluation"],
+        "Infer k from the two shifted outputs, then evaluate directly and after expansion.",
+        ["difference of function outputs", "expanded polynomial evaluation"],
         key,
     )
 
