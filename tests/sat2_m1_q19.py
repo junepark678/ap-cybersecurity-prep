@@ -124,16 +124,17 @@ def q21(item=None):
         task="What is the least integer t for which f(t)>g(t)?",
         bindings=[bound(
             "stem",
-            "For integer values of t, the exponential model f satisfies "
+            "For integer values of t, the exponential model f has a positive "
+            "growth factor and satisfies "
             "f(<<t_first>>)=<<f_at_1>> and f(<<t_second>>)=<<f_at_3>>. "
             "Another exponential model is "
-            "g(t)=<<g_scale>>·<<g_base>>ᵗ, where the growth factor is positive. "
+            "g(t)=<<g_scale>>·<<g_base>>ᵗ. "
             "What is the least integer t for which f(t)>g(t)?",
         )],
     )
     need(
         (t_first, f_at_1, t_second, f_at_3, g_scale, g_base)
-        == (0, 5, 2, 45, 64, Fraction(3, 2)),
+        == (0, 9, 2, 81, 64, Fraction(3, 2)),
         "q21 model data changed",
     )
     gap = t_second - t_first
@@ -145,49 +146,46 @@ def q21(item=None):
     f_base = Fraction(3)
     f_scale = Fraction(f_at_1, 1) / f_base**t_first
     need(
-        f_scale == 5
+        f_scale == 9
         and f_scale * f_base**t_first == f_at_1
         and f_scale * f_base**t_second == f_at_3,
         "reconstructed f model does not match both given values",
     )
     ratio_base = f_base / g_base
+    ratio_at_2 = Fraction(f_scale, g_scale) * ratio_base**2
     ratio_at_3 = Fraction(f_scale, g_scale) * ratio_base**3
-    ratio_at_4 = Fraction(f_scale, g_scale) * ratio_base**4
-    need(ratio_at_3 == Fraction(5, 8) < 1, "f is not below g at t=3")
-    need(ratio_at_4 == Fraction(5, 4) > 1, "f does not exceed g at t=4")
+    need(ratio_at_2 == Fraction(9, 16) < 1, "f is not below g at t=2")
+    need(ratio_at_3 == Fraction(9, 8) > 1, "f does not exceed g at t=3")
     need(ratio_base == 2 > 1, "ratio does not increase with integer t")
     opts = numeric_options(item)
-    answer = 4
+    answer = 3
     keyed(item, [k for k, v in opts.items() if v == answer])
-    need(opts == {"A": 3, "B": 4, "C": 7, "D": 14}, "q21 crossover options changed")
+    need(opts == {"A": 2, "B": 3, "C": 7, "D": 11}, "q21 crossover options changed")
     need(
-        f_scale * f_base**3 == 135
+        f_scale * f_base**2 == 81
+        and Fraction(g_scale) * Fraction(g_base) ** 2 == 144
+        and f_scale * f_base**3 == 243
         and Fraction(g_scale) * Fraction(g_base) ** 3 == 216,
-        "model values at the last failing input do not reproduce",
+        "model values at the adjacent comparison inputs do not reproduce",
     )
-    need(
-        f_scale * f_base**4 == 405
-        and Fraction(g_scale) * Fraction(g_base) ** 4 == 324,
-        "model values at the first successful input do not reproduce",
-    )
-    need(ratio_at_3 < 1 and opts["A"] == answer - 1, "A is not one integer before crossover")
-    # Omitting f(0)=5 leaves the mistaken ratio 2^t/64.
+    need(ratio_at_2 < 1 and opts["A"] == answer - 1, "A is not one integer before crossover")
+    # Omitting f(0)=9 leaves the mistaken ratio 2^t/64.
     need(
         Fraction(2**6, g_scale) == 1
         and Fraction(2**7, g_scale) > 1
         and opts["C"] == 7,
         "C does not reproduce omitting the initial value from the ratio",
     )
-    # Misreading factor 1.5 as a 150% increase gives g's mistaken base 2.5.
-    mistaken_ratio_13 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 13
-    mistaken_ratio_14 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 14
+    # Misreading g's factor 1.5 as a 150% increase gives its mistaken base 2.5.
+    mistaken_ratio_10 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 10
+    mistaken_ratio_11 = Fraction(f_scale, g_scale) * (f_base / Fraction(5, 2)) ** 11
     need(
-        mistaken_ratio_13 < 1 and mistaken_ratio_14 > 1 and opts["D"] == 14,
+        mistaken_ratio_10 < 1 and mistaken_ratio_11 > 1 and opts["D"] == 11,
         "D does not reproduce the factor-versus-percent error",
     )
     return record(
         "exact",
-        f"f(t)=5·3^t; ratios at 3 and 4 are {ratio_at_3} and {ratio_at_4}; first integer={answer}",
+        f"f(t)=9·3^t; ratios at 2 and 3 are {ratio_at_2} and {ratio_at_3}; first integer={answer}",
         ["reconstruct the exponential rule from two values, then compare ratios",
          "derive the positive base from the two given outputs, then test adjacent integers"],
     )
