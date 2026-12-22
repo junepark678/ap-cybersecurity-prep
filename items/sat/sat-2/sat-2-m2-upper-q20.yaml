@@ -30,7 +30,9 @@ fingerprint:
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: Panel perimeter is 52 inches; it is 2 inches wider than tall. Centered circular cutout edge is 2 inches from each vertical side and 1 inch from each horizontal side. Use 3 for π. Find remaining area.
+  text: Rectangular panel perimeter is 52 inches; width exceeds height by 2 inches. Centered circular
+    cutout is 2 inches from each vertical side and 1 inch from each horizontal side. Use π=3. Find
+    remaining area in square inches.
 rationale:
 - type: paragraph
   text: Choice B is correct. If the height is h, the width is h+2; the perimeter gives 2(h+h+2)=52,
@@ -63,10 +65,13 @@ params:
   vertical_clearance: 2
   horizontal_clearance: 1
   pi: 3
-task: Find remaining area.
+task: Find remaining area in square inches.
 bindings:
 - in: stem
-  text: Panel perimeter is <<perimeter>> inches; it is <<width_difference>> inches wider than tall. Centered circular cutout edge is <<vertical_clearance>> inches from each vertical side and <<horizontal_clearance>> inch from each horizontal side. Use <<pi>> for π. Find remaining area.
+  text: Rectangular panel perimeter is <<perimeter>> inches; width exceeds height by <<width_difference>>
+    inches. Centered circular cutout is <<vertical_clearance>> inches from each vertical side and
+    <<horizontal_clearance>> inch from each horizontal side. Use π=<<pi>>. Find remaining area in
+    square inches.
 - in: path
   text: ((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2
 options:
