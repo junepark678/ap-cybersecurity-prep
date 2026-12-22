@@ -113,47 +113,42 @@ def q20(item=None):
 
 def q21(item=None):
     item = load("sat-2-m1-q21") if item is None else item
-    input0, output0, input1, output1, target = inputs(
+    f_scale, f_base, g_scale, g_base = inputs(
         item,
-        "input0",
-        "output0",
-        "input1",
-        "output1",
-        "target",
-        task="what is",
+        "f_scale",
+        "f_base",
+        "g_scale",
+        "g_base",
+        task="What is the least integer t for which f(t)>g(t)?",
         bindings=[
             bound(
                 "stem",
-                r"An exponential function has the form \(f(t)=a\cdot r^t\), "
-                r"where \(a\) and \(r\) are positive constants. "
-                r"If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), "
-                r"what is \(f(<<target>>)\)?",
+                "For integer values of t, two models are defined by "
+                "f(t)=<<f_scale>>·<<f_base>>ᵗ and g(t)=<<g_scale>>·<<g_base>>ᵗ. "
+                "What is the least integer t for which f(t)>g(t)?",
             )
         ],
     )
-    need((input0, input1, target) == (0, 3, 5), "q21 input values changed")
-    ratio = output1 / output0
-    base = ratio ** (1 / (input1 - input0))
-    value = output0 * base**target
-    interval_value = output1 * ratio ** ((target - input1) / (input1 - input0))
-    need(
-        round(base) == 3 and round(value) == round(interval_value) == 972,
-        "q21 exponential methods disagree",
-    )
+    need((f_scale, f_base, g_scale, g_base) == (2, 2, 9, Fraction(3, 2)), "q21 models changed")
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == value])
+    ratio_at_5 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 5
+    ratio_at_6 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 6
+    need(ratio_at_5 == Fraction(2048, 2187) < 1, "q21 model f is not below g at t=5")
+    need(ratio_at_6 == Fraction(8192, 6561) > 1, "q21 model f does not exceed g at t=6")
+    need(Fraction(f_base, g_base) > 1, "q21 ratio does not increase with integer t")
+    answer = 6
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    need(opts == {"A": 5, "B": 6, "C": 7, "D": 8}, "q21 ordered crossover options changed")
     need(
-        opts["A"] == output1
-        and opts["C"] == output1 * ratio
-        and opts["D"] == output1 * base**target,
-        "q21 distractors do not reproduce",
+        opts["A"] == 6 - 1 and opts["C"] == 6 + 1 and opts["D"] == 6 + 2,
+        "q21 distractors are not the stated adjacent integer errors",
     )
     return record(
         "exact",
-        f"r^3={ratio}, r={base}; f({target})={value}",
+        f"f/g at 5={ratio_at_5}; f/g at 6={ratio_at_6}; first integer={answer}",
         [
-            "derive the per-unit base, then evaluate",
-            "extend the three-unit multiplier over the remaining two units",
+            "divide the models and compare consecutive integer ratios",
+            "use increasing ratio and verify the last failing and first succeeding inputs",
         ],
     )
 

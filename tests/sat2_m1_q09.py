@@ -209,6 +209,7 @@ def check_q10(item: dict) -> None:
         lower - base == 24
         and upper - base == 64
         and base + per_batch * 2 == 28 < lower
+        and lower - base <= base + per_batch * 2 <= upper
         and base + per_batch * 8 == upper > upper - base,
         "numeric distractor calculations do not follow from the stated tank values",
     )

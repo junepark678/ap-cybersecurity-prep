@@ -35,7 +35,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. It reverses the order of the limits, requiring the total volume to be at least 76 liters and at most 36 liters. No volume can meet both conditions.
 - type: paragraph
-  text: Choice C is incorrect. It subtracts the starting 12 liters from the required lower total and then compares that reduced value with the total volume. At b = 0, the total is 12 liters, below the stated 36-liter minimum.
+  text: Choice C is incorrect. It subtracts the starting 12 liters from the required lower total and then compares that reduced value with the total volume. At b = 2, the total is 12 + 8(2) = 28 liters. Choice C accepts 28 because it is at least 24 and at most 76, while the stated 36-liter minimum excludes it.
 - type: paragraph
   text: Choice D is incorrect. It subtracts the starting 12 liters from the allowed upper total but still compares that reduced value with the total volume. At the maximum allowed total, 76 liters, D would reject the tank even though that endpoint is allowed.
 distractors:
