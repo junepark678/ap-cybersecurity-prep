@@ -24,56 +24,53 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: shifted-parabola-line-intersection
+  task_shape: radical-line-intersection
   concept: nonlinear-system
   evidence_kind: graphical-and-algebraic
-  direction: positive-x-coordinate
+  direction: reject-extraneous-intersection-root
 stem:
 - type: paragraph
-  text: A graphing calculator displays (y=x^2+2) and (y=3x+12). What is the positive x-coordinate of an intersection
-    of the graphs?
+  text: A graphing calculator displays \(y=\sqrt{x+2}\) and \(y=x-4\). What is the x-coordinate of their intersection?
 rationale:
 - type: paragraph
-  text: Choice C is correct. At an intersection, x² + 2 = 3x + 12, so x² − 3x − 10 = 0 = (x + 2)(x − 5). The intersections have x-coordinates −2 and 5; the positive one is 5. Substitution gives y = 6 at x = −2 and y = 27 at x = 5.
+  text: Choice C is correct. The radical requires x ≥ −2, and equality with x−4 also requires x ≥ 4. Squaring gives x+2=(x−4)², or x²−9x+14=0=(x−2)(x−7). The candidates are 2 and 7, but 2 is outside x ≥ 4. At x=7 both expressions equal 3, so the intersection has x-coordinate 7.
 - type: paragraph
-  text: Choice A is incorrect. Chooses the negative x-coordinate, −2, of the other intersection.
+  text: Choice A is incorrect. Chooses x=2 from the squared equation without checking the original equation; it is extraneous because √(2+2)=2 while 2−4=−2.
 - type: paragraph
-  text: Choice B is incorrect. Reports the parabola vertex’s x-coordinate, 0, as the requested intersection.
+  text: Choice B is incorrect. Reports 3, the shared y-coordinate at the actual intersection, instead of its x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. Reports 27, the y-coordinate of the positive intersection, instead of its x-coordinate.
+  text: Choice D is incorrect. Uses the discriminant 25 in place of its square root 5 in the quadratic formula, giving (9+25)/2 = 17.
 distractors:
 - option: A
-  error: chooses-negative-intersection
-  note: Chooses the negative x-coordinate, −2, of the other intersection.
+  error: uses-extraneous-squared-root
+  note: Chooses x=2 from the squared equation without checking the original equation; it is extraneous because √(2+2)=2 while 2−4=−2.
 - option: B
-  error: uses-vertex-coordinate
-  note: Reports the parabola vertex’s x-coordinate, 0, as the requested intersection.
-- option: D
   error: reports-ordinate
-  note: Reports 27, the y-coordinate of the positive intersection, instead of its x-coordinate.
-skeleton: Find the positive intersection of a shifted parabola and a line using a graph or by solving their equality.
+  note: Reports 3, the shared y-coordinate at the actual intersection, instead of its x-coordinate.
+- option: D
+  error: uses-discriminant-instead-of-square-root
+  note: Uses the discriminant 25 in place of its square root 5 in the quadratic formula, giving (9+25)/2 = 17.
+skeleton: Find where a radical curve and line meet, then verify the candidate against the original graphs.
 params:
-  shift: 2
-  slope: 3
-  intercept: 12
-task: What is the positive x-coordinate of an intersection of the graphs?
+  radicand_shift: 2
+  line_shift: 4
+task: What is the x-coordinate of their intersection?
 bindings:
 - in: stem
-  text: A graphing calculator displays (y=x^2+<<shift>>) and (y=<<slope>>x+<<intercept>>). What is the positive
-    x-coordinate of an intersection of the graphs?
+  text: A graphing calculator displays \(y=\sqrt{x+<<radicand_shift>>}\) and \(y=x-<<line_shift>>\). What is the x-coordinate of their intersection?
 options:
-  A: '-2'
-  B: '0'
-  C: '5'
-  D: '27'
+  A: '2'
+  B: '3'
+  C: '7'
+  D: '17'
 key: C
 calculator_path:
 - op: plot
-  expr: x^2+2
-  reads: The parabola y=x²+2.
+  expr: sqrt(x+2)
+  reads: The radical graph has domain x≥−2.
 - op: plot
-  expr: 3*x+12
-  reads: The line y=3x+12.
+  expr: x-4
+  reads: The line y=x−3.
 - op: plot
-  expr: x^2+2-(3*x+12)
-  reads: The zeros are x=−2 and x=5; select the positive intersection. Its ordinate is 27.
+  expr: sqrt(x+2)-(x-4)
+  reads: The graphs meet at x=7; check the intersection on both original graphs.

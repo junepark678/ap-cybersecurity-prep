@@ -54,7 +54,7 @@ distractors:
   note: Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
 - option: D
   error: reports-second-marked-output
-  note: Reports the output 11 at the marked setting x = 4 instead of finding the output when x is zero.
+  note: Reports the plotted output 13 at the marked setting x = 4 instead of finding the output when x is zero.
 skeleton: Use two marked points to determine the linear rate of change and then find the output when the
   input is zero.
 params:
