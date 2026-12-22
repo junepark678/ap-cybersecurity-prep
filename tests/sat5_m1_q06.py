@@ -193,20 +193,20 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q09") if item is None else item
-    price, discount, tax = checks.inputs(
+    final, discount, tax = checks.inputs(
         item,
-        "price",
+        "final",
         "discount",
         "tax",
-        task="What is the final price, in dollars?",
+        task="What was its price before the discount, in dollars?",
         bindings=[
             checks.bound(
                 "stem",
-                "A workshop lists a tool for <<price>> dollars. The shop applies a discount "
-                "of <<discount>>% and then adds sales tax of <<tax>>% to the "
-                "discounted price. What is the final price, in dollars?",
+                "After a <<discount>>% discount and then <<tax>>% sales tax on the discounted "
+                "price, a jacket costs <<final>> dollars. What was its price before the discount, "
+                "in dollars?",
             ),
-            checks.bound("path", "<<price>>*(1-<<discount>>/100)*(1+<<tax>>/100)"),
+            checks.bound("path", "<<final>>/(1+<<tax>>/100)/(1-<<discount>>/100)"),
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "arithmetic", "calculator policy changed")
@@ -215,30 +215,30 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         == [
             {
                 "op": "evaluate",
-                "expr": "125*(1-12/100)*(1+6/100)",
-                "reads": "the final price after the discount and tax",
+                "expr": "126/(1+5/100)/(1-20/100)",
+                "reads": "the original price before the discount",
             }
         ],
         "calculator path differs",
     )
-    discounted = price * (100 - discount) / 100
-    result = discounted * (100 + tax) / 100
-    direct = price * (100 - discount) * (100 + tax) / 10000
+    discounted = final / (100 + tax) * 100
+    result = discounted / (100 - discount) * 100
+    direct = final * 10000 / ((100 + tax) * (100 - discount))
     checks.need(
-        discounted == 110 and result == direct == Fraction(583, 5), "sequential price differs"
+        discounted == 120 and result == direct == 150, "sequential price differs"
     )
     key = checks.entry_checks(item, [result])
     wrong = {
-        "omits-tax": discounted,
-        "subtracts-percent-as-dollars": (price - discount) * (100 + tax) / 100,
-        "taxes-original-price": price * (100 - discount) / 100 + price * tax / 100,
+        "omits-tax-in-reversal": final * 100 / (100 - discount),
+        "adds-percentage-changes": final * 100 / (100 - discount + tax),
+        "reverses-tax-as-decrease": final * 10000 / ((100 - tax) * (100 - discount)),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"discounted={discounted}; final={result}",
-        ["sequential multipliers", "discount then tax arithmetic"],
+        f"pre-tax discounted={discounted}; original={result}",
+        ["undo tax then discount", "reverse sequential multipliers"],
         key,
     )
 
@@ -314,7 +314,7 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
         (q06, "sat-5-m1-q06", "level"),
         (q07, "sat-5-m1-q07", "slope"),
         (q08, "sat-5-m1-q08", "line_slope"),
-        (q09, "sat-5-m1-q09", "price"),
+        (q09, "sat-5-m1-q09", "final"),
         (q10, "sat-5-m1-q10", "total"),
     ],
 )
