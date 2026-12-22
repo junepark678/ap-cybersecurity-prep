@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-m2-lower-q14
 kind: geometry
-title: Right triangle ABC with side lengths in units
+title: Right triangle ABC
 scale: 18
 points:
 - id: C
@@ -9,20 +9,20 @@ points:
   y: 0
   label: C
 - id: A
-  x: 12
+  x: 35
   y: 0
   label: A
 - id: B
   x: 0
-  y: 5
+  y: 12
   label: B
 segments:
 - from: C
   to: A
-  label: '12'
+  label: '35'
 - from: C
   to: B
-  label: '5'
+  label: '12'
 - from: A
   to: B
 angles:

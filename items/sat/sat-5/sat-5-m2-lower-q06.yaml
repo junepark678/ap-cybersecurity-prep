@@ -34,24 +34,24 @@ stem:
     are arranged in rows of 3 beds each, how many rows are there?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The equation is 3r + 5 = 113. Subtract 5 to get 3r = 108, then divide by 3
+  text: Choice C is correct. The equation is 3r + 5 = 113. Subtract 5 to get 3r = 108, then divide by 3
     to get 36 rows. Checking, 3(36) + 5 = 113.
 - type: paragraph
   text: 'Choice A is incorrect. Reports the 5 beds set aside as the number of rows, without converting beds to rows.'
 - type: paragraph
-  text: 'Choice B is incorrect. Uses 9 beds per row instead of 3: (113 − 5) ÷ 9 = 12.'
+  text: 'Choice B is incorrect. Divides the remaining beds by 3 twice: (113 − 5) ÷ 3 ÷ 3 = 12 rows.'
 - type: paragraph
-  text: 'Choice C is incorrect. Subtracts the reserve to find 108 beds, then mistakenly removes three additional rows’ worth of beds, 9 beds, and divides the 99 remaining beds by 3: (108 − 9) ÷ 3 = 33 rows.'
+  text: 'Choice D is incorrect. Ignores the 5 beds set aside and counts complete rows from all 113 beds: 113 ÷ 3 = 37 remainder 2, so 37 rows.'
 distractors:
 - option: A
   error: reports-reserved-beds
   note: Reports the 5 beds set aside as rows without converting units.
 - option: B
-  error: uses-triple-row-size
-  note: 'Uses 9 beds per row instead of 3: (113 − 5) ÷ 9 = 12.'
-- option: C
-  error: removes-extra-row-group
-  note: 'Subtracts the reserve, then wrongly removes 9 more beds: (108 − 9) ÷ 3 = 33.'
+  error: divides-by-row-size-twice
+  note: 'Divides the remaining beds by 3 twice: (113 − 5) ÷ 3 ÷ 3 = 12 rows.'
+- option: D
+  error: ignores-seedling-reserve
+  note: 'Ignores the seedling reserve and counts complete rows from all 113 beds: 113 ÷ 3 = 37 remainder 2.'
 skeleton: Solve a one-variable linear equation by removing a constant term and dividing by the variable
   coefficient.
 params:
@@ -66,6 +66,6 @@ bindings:
 options:
   A: '5'
   B: '12'
-  C: '33'
-  D: '36'
-key: D
+  C: '36'
+  D: '37'
+key: C
