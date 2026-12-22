@@ -30,47 +30,52 @@ fingerprint:
   direction: find-nonnegative-intersection
 stem:
 - type: paragraph
-  text: Plan A costs 13 dollars plus 5 dollars per poster and a 1-dollar charge times
-    the square of the poster count. Plan B costs 113 dollars plus 5 dollars per poster.
-    How many posters can be purchased so that the plans cost the same?
+  text: The costs, in dollars, of two poster plans for n posters are A(n) = n² + 2n + 13
+    and B(n) = 15n + 181. Using a graphing calculator, determine the nonnegative poster
+    count at which the plans have equal costs.
 rationale:
 - type: paragraph
-  text: Choice D is correct. At the same poster count n, the plans satisfy 13 + 5n
-    + n² = 113 + 5n. Subtracting the shared 5n term gives n² = 100, so the nonnegative
-    count is n = 10. Choices A, B, and C come from treating the fixed-cost difference
-    as 16, 49, and 81 before taking the nonnegative square root.
+  text: Choice D is correct. Graph y = A(n) and y = B(n); their nonnegative intersection
+    is n = 21. Independently, equating the formulas gives n² − 13n − 168 = 0, which
+    factors as (n − 21)(n + 8) = 0; the nonnegative solution is 21. Choice A results
+    from combining the linear coefficients as 2 + 15 and solving n² + 17n = 168
+    (n = 7). Choice B results from reversing the linear difference, giving n² + 13n
+    = 168 (n = 8). Choice C results from omitting B's variable cost, giving n² + 2n
+    = 168 (n = 12).
 distractors:
 - option: A
-  error: subtracts-fixed-costs-as-16
-  note: Subtracts the fixed charges incorrectly as 113 − 97 = 16, then takes its square root to get 4.
+  error: adds-linear-coefficients
+  note: Combining the linear coefficients as 2 + 15 gives n² + 17n = 168, whose nonnegative solution is 7.
 - option: B
-  error: subtracts-fixed-costs-as-49
-  note: Subtracts the fixed charges incorrectly as 113 − 64 = 49, then takes its square root to get 7.
+  error: reverses-linear-difference
+  note: Reversing the linear difference gives n² + 13n = 168, whose nonnegative solution is 8.
 - option: C
-  error: subtracts-fixed-costs-as-81
-  note: Subtracts the fixed charges incorrectly as 113 − 32 = 81, then takes its square root to get 9.
+  error: omits-plan-b-variable-cost
+  note: Omitting B's variable cost gives n² + 2n = 168, whose nonnegative solution is 12.
 skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
   count.
 params:
-  fixed_a: 13
-  linear_a: 5
-  quadratic_a: 1
-  fixed_b: 113
-  linear_b: 5
-task: How many posters can be purchased so that the plans cost the same?
+  a_linear: 2
+  a_fixed: 13
+  b_linear: 15
+  b_fixed: 181
+task: Using a graphing calculator, determine the nonnegative poster count at which the plans have equal costs.
 bindings:
 - in: stem
-  text: Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and
-    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs
-    <<fixed_b>> dollars plus <<linear_b>> dollars per poster. How many posters can
-    be purchased so that the plans cost the same?
+  text: The costs, in dollars, of two poster plans for n posters are A(n) = n² + <<a_linear>>n + <<a_fixed>> and B(n) = <<b_linear>>n + <<b_fixed>>. Using a graphing calculator, determine the nonnegative poster count at which the plans have equal costs.
 options:
-  A: '4'
-  B: '7'
-  C: '9'
-  D: '10'
+  A: '7'
+  B: '8'
+  C: '12'
+  D: '21'
 key: D
 calculator_path:
 - op: plot
-  expr: x^2-100
-  reads: the positive x-intercept of y = x² − 100 is x = 10
+  expr: x^2+2*x+13
+  reads: the graph of A(n) = n² + 2n + 13
+- op: plot
+  expr: 15*x+181
+  reads: the graph of B(n) = 15n + 181
+- op: plot
+  expr: x^2-13*x-168
+  reads: the positive x-intercept is x = 21
