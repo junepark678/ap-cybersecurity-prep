@@ -24,50 +24,50 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: assess-study-design-causal-claim
-  concept: observational-study
-  evidence_kind: self-selected-groups
-  direction: evaluate-causation
+  task_shape: choose-design-change-for-causal-inference
+  concept: random-assignment
+  evidence_kind: proposed-experiment
+  direction: identify-causal-design
 stem:
 - type: paragraph
-  text: A district invited families to try a new reading app. Families chose whether to use it. After
-    5 weeks, students in families that used the app had higher average reading scores than students in
-    families that did not. Which conclusion is best supported by this study?
+  text: A district plans to study a new reading app for 6 weeks and determine whether it improves
+    students' reading scores. Which change to its study design would best support a causal conclusion
+    about the app?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Families chose whether to use the app, so the groups were not randomly assigned.
-    Other differences between the families could explain the score gap; the study supports an association
-    but not a causal conclusion.
+  text: Choice D is correct. Randomly assigning students to use the app or a comparison condition helps
+    make the groups comparable, so a later score difference can be attributed to the app more credibly.
 - type: paragraph
-  text: Choice A is incorrect. Treats a difference between self-selected groups as proof that the app
-    caused the difference.
+  text: Choice A is incorrect. A larger self-selected sample may improve precision but does not remove
+    confounding between students who choose different conditions.
 - type: paragraph
-  text: Choice B is incorrect. Confuses inability to establish causation with evidence that the app had
-    no effect.
+  text: Choice B is incorrect. Measuring scores for longer does not prevent preexisting differences
+    between students from explaining a score gap.
 - type: paragraph
-  text: Choice C is incorrect. Treats a group average as a guaranteed outcome for every individual student.
+  text: Choice C is incorrect. Matching students on initial scores can address that measured factor but
+    leaves other factors uncontrolled if students choose their condition.
 distractors:
 - option: A
-  error: association-proves-causation
-  note: Treats a difference between self-selected groups as proof that the app caused the difference.
+  error: larger-self-selected-sample
+  note: A larger self-selected sample may improve precision but does not remove confounding between groups.
 - option: B
-  error: design-limit-means-no-effect
-  note: Confuses inability to establish causation with evidence that the app had no effect.
+  error: longer-observation-only
+  note: Longer observation does not prevent preexisting differences from explaining a score gap.
 - option: C
-  error: group-average-universalizes
-  note: Treats a group average as a guaranteed outcome for every individual student.
-skeleton: Evaluate whether a self-selected observational comparison supports a causal claim about an intervention.
+  error: matches-only-one-factor
+  note: Matching initial scores leaves other factors uncontrolled when students choose their condition.
+skeleton: Select an experimental design change that supports a causal conclusion about an intervention.
 params:
-  weeks: 5
-task: Which conclusion is best supported by this study?
+  weeks: 6
+task: Which change to its study design would best support a causal conclusion about the app?
 bindings:
 - in: stem
-  text: A district invited families to try a new reading app. Families chose whether to use it. After
-    <<weeks>> weeks, students in families that used the app had higher average reading scores than students
-    in families that did not. Which conclusion is best supported by this study?
+  text: A district plans to study a new reading app for <<weeks>> weeks and determine whether it improves
+    students' reading scores. Which change to its study design would best support a causal conclusion
+    about the app?
 options:
-  A: Using the app caused the higher scores because the app group scored higher.
-  B: The app had no effect because the study did not randomly assign families.
-  C: The app would raise scores for every student because the app group had a higher average.
-  D: The study shows an association but does not establish that the app caused higher scores.
+  A: Recruit more students and let each student choose whether to use the app.
+  B: Keep the groups as they are and measure their scores for a longer period.
+  C: Match app users and nonusers by initial score, then let students choose their group.
+  D: Randomly assign students to use the app or a comparison condition, then compare scores.
 key: D
