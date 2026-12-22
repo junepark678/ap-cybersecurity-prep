@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: triangle-exterior-angle-subtraction
+  concept: exterior-angle-theorem
+  evidence_kind: labelled-angle-measures
+  direction: find-interior-angle
+stem:
+- type: paragraph
+  text: In the figure, segment \(QS\) extends side \(PQ\) of triangle \(PQR\). The exterior angle at \(Q\)
+    measures 125 degrees, and angle \(PRQ\) measures 40 degrees.
+- type: figure
+- type: paragraph
+  text: What is the measure, in degrees, of angle \(QPR\)?
+rationale:
+- type: paragraph
+  text: The exterior angle at Q is 125°. By the triangle exterior-angle theorem it equals the sum of the
+    two remote interior angles, angle QPR and angle PRQ. Thus angle QPR = 125°−40°=85°. Equivalently,
+    the linear pair at Q makes the interior angle PQR 55°; the triangle angle sum then gives angle QPR=180°−55°−40°=85°.
+distractors:
+- value: '75'
+  error: subtraction-place-value-error
+  note: Uses the correct subtraction 125−40 but subtracts the tens digits as 2−4=−2 and the ones as 5−0=5,
+    obtaining 75°.
+- value: '95'
+  error: addition-carry-error
+  note: In 125−40, incorrectly changes the tens digit 2 to 3 while subtracting 4 tens, giving 95°.
+- value: '105'
+  error: miscomputes-linear-pair-angle
+  note: Uses 45° for the interior angle at Q instead of 180°−125°=55°, then obtains 180°−45°−30°=105°
+    after also misreading the remote angle as 30°.
+skeleton: Use the exterior-angle relationship in a triangle, then interpret the requested angle from the
+  diagram.
+params:
+  ext: 125
+  remote: 40
+task: What is the measure, in degrees, of angle \(QPR\)?
+bindings:
+- in: stem
+  text: In the figure, segment \(QS\) extends side \(PQ\) of triangle \(PQR\). The exterior angle at \(Q\)
+    measures <<ext>> degrees, and angle \(PRQ\) measures <<remote>> degrees.
+- in: figure
+  at: title
+  text: Triangle with an extended side
+- in: figure
+  at: angles.rqs.label
+  text: 125°
+- in: figure
+  at: angles.qrp.label
+  text: 40°
+key:
+- '85'
+figure:
+  spec: figures/sat-4-m2-lower-q14.fig.yaml
+  svg: figures/sat-4-m2-lower-q14.svg
+  alt: 'Diagram: Triangle with an extended side. It shows 4 labelled points, 4 segments and 2 marked angles.
+    It is not drawn to scale.'
+  long_description: The labelled points are P, Q, R and S. Segment PQ has no label. Segment PR has no
+    label. Segment QR has no label. Segment QS has no label. Angle RQS is labelled 125°. Angle QRP is
+    labelled 40°. The figure is not drawn to scale.
