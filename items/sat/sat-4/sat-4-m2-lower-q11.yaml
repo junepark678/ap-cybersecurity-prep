@@ -30,7 +30,7 @@ fingerprint:
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A hopper gains material at a constant rate. The graph shows y, the mass in kilograms, after x minutes.
+  text: A hopper gains material at a constant rate. The graph shows the mass y, in kilograms, over time x, in minutes.
 - type: figure
 - type: paragraph
   text: At x = 9 minutes, what is y, the mass in kilograms, in the hopper?
@@ -77,5 +77,5 @@ key: B
 figure:
   spec: figures/sat-4-m2-lower-q11.fig.yaml
   svg: figures/sat-4-m2-lower-q11.svg
-  alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 4), rises to (6, 46). The curve line has the marked points (2, 18) (labelled) and (5, 39) (labelled).
+  alt: Graph of the curve line on the interval from x = 0 to 10, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 4), rises to (10, 74). The curve line has the marked points (2, 18) (labelled) and (5, 39) (labelled).
