@@ -24,53 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: past-perfect-progressive-duration
-  evidence_kind: start-time-and-interruption
-  direction: duration-up-to-past-interruption
+  concept: past-perfect-event-order
+  evidence_kind: contextual-sequence-of-past-events
+  direction: earlier-event-before-past-discovery
 passage:
   kind: text
   paragraphs:
-  - A printmaker began carving a block’s border at 1:50 p.m. At 2:10, a clamp slipped and shifted
-    the wood. By then, she ______ the border since 1:50; a photograph at 2:25 shows it unfinished.
+  - A printmaker found a double line on a block’s border during inspection. Its pins were still
+    seated, but an earlier proof showed the same shift. The clamp ______ before inspection began.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: carved
-  B: had been carving
-  C: had carved
-  D: would carve
+  A: slipped
+  B: had slipped
+  C: had been slipping
+  D: would slip
 key: B
 support:
   quotes:
-  - A printmaker began carving a block’s border at 1:50 p.m. At 2:10, a clamp slipped and shifted
-    the wood. By then, she
-  - the border since 1:50; a photograph at 2:25 shows it unfinished.
-  convention: past-perfect-progressive-for-duration-before-past-event
+  - A printmaker found a double line on a block’s border during inspection. Its pins were still
+    seated, but an earlier proof showed the same shift. The clamp
+  - before inspection began.
+  convention: past-perfect-for-earlier-past-event
 rationale:
 - type: paragraph
-  text: Choice B is correct. Since 1:50 marks an action continuing up to the past 2:10 reference
-    point, the past perfect progressive is required; the later photograph confirms the border was
-    still unfinished.
+  text: Choice B is correct. The earlier proof already shows the shifted line, while the later
+    inspection finds the pins seated. Had slipped places the clamp movement before inspection.
 - type: paragraph
-  text: Choice A is incorrect. The simple past does not express the action continuing from 1:50 up
-    to the 2:10 reference point, as since requires here.
+  text: Choice A is incorrect. Slipped does not mark that the clamp movement preceded the later
+    inspection; the earlier proof establishes that sequence.
 - type: paragraph
-  text: Choice C is incorrect. Had carved presents the carving as completed before the clamp slipped;
-    it does not express the continuing action marked by since.
+  text: Choice C is incorrect. Had been slipping presents a continuing or repeated movement, but the
+    evidence points to a completed clamp movement before the inspection.
 - type: paragraph
-  text: Choice D is incorrect. Would carve places the action after the past reference point, but the
-    text says carving began at 1:50 and was ongoing at 2:10.
+  text: Choice D is incorrect. Would slip suggests a conditional or future-in-the-past event, not the
+    completed earlier movement evidenced by the proof.
 distractors:
 - option: A
-  error: aspect-mismatch
-  note: The simple past does not express the action continuing from 1:50 up to the 2:10 reference
-    point, as since requires here.
-- option: C
   error: sequence-mismatch
-  note: Had carved presents the carving as completed before the clamp slipped; it does not express
-    the continuing action marked by since.
+  note: Slipped does not mark that the clamp movement preceded the later inspection; the earlier
+    proof establishes the sequence.
+- option: C
+  error: progressive-aspect-mismatch
+  note: Had been slipping presents a continuing or repeated movement, but the evidence points to a
+    completed clamp movement before the inspection.
 - option: D
-  error: future-in-past-mismatch
-  note: Would carve places the action after the past reference point, but the text says carving began
-    at 1:50 and was ongoing at 2:10.
+  error: conditional-form-mismatch
+  note: Would slip suggests a conditional or future-in-the-past event, not the completed earlier
+    movement evidenced by the proof.
