@@ -20,63 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evaluate-causal-record
-  concept: market-posting-policy
+  concept: ferry-schedule-ticket-comparison
   evidence_kind: comparison-and-coverage
   direction: reject-unisolated-cause
 passage:
   kind: text
   paragraphs:
-  - In a port town, a council considered requiring merchants to post prices before the annual market opened.
-    A surviving ledger from one earlier season lists each stall's posted price and the number of units
-    sold, but it records no prices from the weeks before posting began. In a later season, the council
-    postponed the requirement; the ledger for that season records fewer stalls and a wider range of posted
-    prices. A clerk argued that the first season proved advance posting increased sales. Another cautioned
-    that the two ledgers differed in what they recorded and that neither tracked shoppers' reasons for
-    choosing a stall.
+  - 'A coastal town''s ferry office began displaying the next day''s departure times at each landing.
+    The office later compared two monthly summaries: during the first month, 412 tickets were sold
+    across the route; during the second, 438 were sold. The second month also included an extra
+    holiday sailing, and the summaries count tickets rather than distinct passengers. A council
+    member said the display caused ridership to rise. The office manager replied that the totals
+    alone cannot show why ticket sales changed.'
 stem:
 - type: paragraph
   text: Which conclusion about the clerk's claim is best supported by the passage?
 options:
-  A: The ledgers cannot establish that advance posting increased sales, because the first lacks a before-posting
-    comparison and the second differs in stall coverage.
-  B: The first ledger cannot say anything about sales because it contains no unit counts; it explicitly
-    lists units sold.
-  C: The later ledger shows that postponing the requirement reduced sales, because fewer stalls and wider
-    prices are recorded; neither is a sales count.
-  D: The missing shopper explanations alone prove posting had no effect; their absence limits causal interpretation
-    but does not establish zero effect.
+  A: Sales rose, but the display cannot be credited with causing the increase.
+  B: Sales fell after the office began posting departure times.
+  C: The holiday sailing proves the display had no effect on ticket sales.
+  D: The records show that 26 more individual passengers rode the ferry.
 key: A
 support:
   quotes:
-  - it records no prices from the weeks before posting began
-  - the two ledgers differed in what they recorded
+  - during the first month, 412 tickets were sold across the route; during the second, 438 were
+    sold
+  - included an extra holiday sailing
+  - count tickets rather than distinct passengers
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first ledger has no earlier prices against which to compare sales, and
-    the later ledger covers fewer stalls; the records therefore do not isolate the effect of posting.
+  text: Choice A is correct. Sales rose from 412 to 438, yet the second month included an extra
+    sailing, and the summaries do not identify reasons for purchases.
 - type: paragraph
-  text: Choice B is incorrect. The first ledger cannot say anything about sales because it contains no
-    unit counts; it explicitly lists units sold.
+  text: Choice B is incorrect. The second total is 438, which exceeds the first month's 412.
 - type: paragraph
-  text: Choice C is incorrect. The later ledger shows that postponing the requirement reduced sales, because
-    fewer stalls and wider prices are recorded; neither is a sales count.
+  text: Choice C is incorrect. The extra sailing complicates the comparison but does not show that
+    the display had zero effect.
 - type: paragraph
-  text: Choice D is incorrect. The missing shopper explanations alone prove posting had no effect; their
-    absence limits causal interpretation but does not establish zero effect.
+  text: Choice D is incorrect. The records count tickets, not distinct passengers, so ticket totals
+    do not give a passenger count.
 distractors:
 - option: B
-  error: claims-no-sales-data
-  note: The first ledger cannot say anything about sales because it contains no unit counts; it explicitly
-    lists units sold.
+  error: reverses-total
+  note: The second total is 438, which exceeds the first month's 412.
 - option: C
-  error: later-season-proves-effect
-  note: The later ledger shows that postponing the requirement reduced sales, because fewer stalls and
-    wider prices are recorded; neither is a sales count.
+  error: overstates-confound
+  note: The extra sailing complicates the comparison but does not show that the display had zero
+    effect.
 - option: D
-  error: shopper-reasons-sufficient
-  note: The missing shopper explanations alone prove posting had no effect; their absence limits causal
-    interpretation but does not establish zero effect.
+  error: confuses-tickets-people
+  note: The records count tickets, not distinct passengers, so ticket totals do not give a passenger
+    count.
