@@ -198,44 +198,54 @@ def check_q20(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q21(item: dict[str, Any]) -> dict[str, Any]:
-    b, c, d, x0, t = inputs(
+    b, c, rc, rt, x0, sx, so, sc, xc, xt = inputs(
         item,
         "factor_b",
         "constant",
+        "coefficient_rhs",
         "target_a",
         "known_solution",
+        "second_xfactor",
+        "second_offset",
+        "second_constant",
+        "second_xcoef",
         "second_target",
         task=TASKS[21],
         bindings=[
             bound(
                 "stem",
-                r"The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) "
-                r"has solution \(x=<<known_solution>>\), where \(p\) is a constant. "
+                r"The equation \(p(x-<<factor_b>>)+<<constant>>="
+                r"<<coefficient_rhs>>p+<<target_a>>\) has solution "
+                r"\(x=<<known_solution>>\), where \(p\) is a constant. "
                 r"Using that value of \(p\), what is the solution of "
-                r"\(2x+p=<<second_target>>\)?",
+                r"\(p(<<second_xfactor>>x-<<second_offset>>)+"
+                r"<<second_constant>>=<<second_xcoef>>x+<<second_target>>\)?",
             )
         ],
     )
-    p = (d - c) / (x0 - b)
-    x = (t - p) / 2
-    need(p * (x0 - b) + c == d, "inferred coefficient fails first constraint")
-    need(2 * x + p == t, "solution fails second equation")
-    need((d - c) / (x0 - b) == p and (t - p) / 2 == x, "independent reductions disagree")
+    p = Fraction(rt - c, x0 - b - rc)
+    x = (xt + p * so - sc) / (sx * p - xc)
+    need(p * (x0 - b) + c == rc * p + rt, "inferred coefficient fails first constraint")
+    need(p * (sx * x - so) + sc == xc * x + xt, "solution fails second equation")
+    need(Fraction(rt - c, x0 - b - rc) == p, "inferred coefficient reduction disagrees")
+    need((xt + p * so - sc) / (sx * p - xc) == x, "second equation reduction disagrees")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == x])
-    errors = {
-        "divides-by-known-solution": (t - (d - c) / x0) / 2,
-        "omits-coefficient-in-second-equation": t / 2,
-        "reverses-subtraction": (t - (c - d) / (x0 - b)) / 2,
+    wrong = {
+        "omits-second-constant": (xt + p * so) / (sx * p - xc),
+        "miscombines-constant-terms": (xt + p * so + sc) / (sx * p - xc),
+        "divides-inferred-coefficient-by-four": (
+            xt + Fraction(rt - c, 4) * so - sc
+        ) / (sx * Fraction(rt - c, 4) - xc),
     }
     for q in item["distractors"]:
-        need(opts[q["option"]] == errors[q["error"]], f"{q['error']} does not reproduce")
+        need(opts[q["option"]] == wrong[q["error"]], f"{q['error']} does not reproduce")
     return record(
         "exact",
-        "coefficient constraint and scaled linear equation",
+        "coefficient constraint and distributive linear equation",
         [
             "substitute-known-solution-and-isolate-coefficient",
-            "substitute-coefficient-and-isolate-variable",
+            "distribute-parameter-and-collect-variable-terms",
         ],
     )
 
