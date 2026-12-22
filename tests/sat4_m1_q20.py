@@ -24,7 +24,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A random sample of <<sample_size>> residents from a population of <<population>> residents found that <<yes_count>> supported a proposal. A margin of error of <<margin>> percentage points applies to the sample proportion.",  # noqa: E501
+                "A random sample of <<sample_size>> library members from a membership of <<population>> found that <<yes_count>> supported a proposal. A margin of error of <<margin>> percentage points applies to the sample proportion.",  # noqa: E501
             ),
             checks.bound("path", "<<yes_count>>/<<sample_size>>"),
             checks.bound("path", "<<yes_count>>/<<sample_size>>-<<margin>>/100"),
@@ -40,7 +40,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     result = lower * population
     alternate = yes * population / sample - margin * population / 100
     checks.need(
-        0 <= lower <= 1 and result == alternate == 972, "lower-bound count calculations disagree"
+        0 <= lower <= 1 and result == alternate == 1160, "lower-bound count calculations disagree"
     )
     options = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in options.items() if value == result])
@@ -63,47 +63,55 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q21") if item is None else item
-    a, b, c = checks.inputs(
+    a, b, zero, power = checks.inputs(
         item,
         "quad_coefficient",
         "quad_constant",
-        "line_constant",
-        task="What is the y-coordinate of the leftmost intersection, to the nearest tenth?",
+        "zero",
+        "power",
+        task=r"What is the smaller solution of \(x^{2}-3x-2=0\), to the nearest tenth?",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graphs of \(y=x^{2}-<<quad_coefficient>>x-<<quad_constant>>\) and \(y=x+<<line_constant>>\) intersect at two points. What is the y-coordinate of the leftmost intersection, to the nearest tenth?",  # noqa: E501
-            )
+                (
+                    r"What is the smaller solution of "
+                    r"\(x^{<<power>>}-<<quad_coefficient>>x-<<quad_constant>>=<<zero>>\), "
+                    "to the nearest tenth?"
+                ),
+            ),
+            checks.bound("path", "x^2-3*x-2"),
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "x^2-5*x-4", "reads": "Plot the quadratic function."},
             {
                 "op": "plot",
-                "expr": "x+2",
-                "reads": "Plot the line; identify the leftmost crossing and read its y-coordinate.",
-            },
+                "expr": "x^2-3*x-2",
+                "reads": (
+                    "Plot the quadratic expression; locate both zeros and identify the "
+                    "smaller one to the nearest tenth."
+                ),
+            }
         ],
-        "calculator evidence does not show both graph inputs and requested read",
+        "graph evidence mismatch",
     )
-    disc = (a + 1) ** 2 + 4 * (b + c)
+    checks.need(zero == 0 and power == 2 and a > 0, "equation form changed")
     import math
 
-    root = (a + 1 - math.sqrt(float(disc))) / 2
-    y = root + c
-    checks.need(disc == 60 and 1.1 <= y < 1.15, "intersection or rounding is incorrect")
-    y_quad = root**2 - a * root - b
-    checks.need(abs(y - y_quad) < 1e-12, "line and quadratic give different ordinates")
-    rounded = Fraction(11, 10)
+    disc = a * a + 4 * b
+    smaller = (a - math.sqrt(disc)) / 2
+    larger = (a + math.sqrt(disc)) / 2
+    checks.need(round(smaller, 1) == -0.6 and round(larger, 1) == 3.6, "quadratic roots incorrect")
     options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in options.items() if value == rounded])
+    checks.keyed(item, [letter for letter, value in options.items() if value == Fraction(-6, 10)])
     wrong = {
-        "reports-leftmost-abscissa": Fraction(-9, 10),
-        "reports-rightmost-abscissa": Fraction(69, 10),
-        "uses-right-intersection-ordinate": Fraction(89, 10),
+        "omits-linear-term-in-numerator": Fraction(str(round(-math.sqrt(disc) / 2, 1))),
+        "subtracts-positive-constant-in-discriminant": Fraction(
+            str(round((a - math.sqrt(a * a - 4 * b)) / 2, 1))
+        ),
+        "selects-larger-root": Fraction(str(round(larger, 1))),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -112,8 +120,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"left root={root}; ordinate={y}, rounded={rounded}",
-        ["quadratic formula and line", "substitute into quadratic and line"],
+        f"roots={smaller}, {larger}",
+        ["quadratic formula", "graph the expression and select smaller zero"],
     )
 
 
@@ -143,8 +151,8 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, answer in options.items() if answer == value])
     wrong = {
-        "uses-unit-slope": target - 2,
-        "copies-offset-as-intercept": target + 3,
+        "stops-before-scaling": target - shift,
+        "swaps-offsets": slope * ((target - offset) / scale) + offset,
         "miscomputes-intercept": 2 * target - 1,
     }
     for distractor in item["distractors"]:
