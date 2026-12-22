@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: calculate-paired-differences
-  concept: calculate-treatment-gaps-from-bar-graph
+  task_shape: apply-threshold-then-compare-paired-differences
+  concept: threshold-and-compare-cover-reductions
   evidence_kind: bar-graph
-  direction: cover-reduction-larger-in-dry
+  direction: dry-meets-half-threshold-cover-gap-is-sixteen
 passage:
   kind: text
   paragraphs:
@@ -36,45 +36,45 @@ passage:
     evaporation, especially where soil was dry.
 stem:
 - type: paragraph
-  text: According to the graph, by how much does covering a tray reduce water loss in each plot
-    condition?
+  text: Which plot condition shows a reduction of at least 50% in water loss when covered, and by
+    how many more milliliters does covering reduce water loss there than in the other condition?
 options:
-  A: 8 mL in dry plots and 24 mL in moist plots, so the larger reduction is in moist plots.
-  B: 24 mL in dry plots and 8 mL in moist plots, so the larger reduction is in dry plots.
-  C: The cover increases loss by 24 mL in dry plots and 8 mL in moist plots.
-  D: Cover reduces loss 6 mL more in dry plots and 22 mL more in moist plots.
+  A: Dry plots; 4 mL
+  B: Dry plots; 16 mL
+  C: Moist plots; 16 mL
+  D: Dry plots; 12 mL
 key: B
 support:
   quotes:
-  - The graph shows water lost from each tray
-  - especially where soil was dry
+  - At dry and moist plots, it placed one covered tray and one uncovered tray beside seedlings for
+    the same interval.
+  - The graph shows water lost from each tray.
 rationale:
 - type: paragraph
-  text: Choice B is correct. In dry plots, uncovered trays lose 42 mL and covered trays 18 mL, a
-    24 mL reduction. In moist plots, 20 minus 12 is an 8 mL reduction; the larger effect is in dry
-    plots.
+  text: Choice B is correct. The dry reduction is 42 − 18 = 24 mL, at least half of the uncovered
+    loss of 42 mL. The moist reduction is 20 − 12 = 8 mL, so the dry reduction is 24 − 8 = 16 mL
+    greater.
 - type: paragraph
-  text: Choice A is incorrect. The graph gives dry losses of 42 and 18 mL (difference 24), and moist
-    losses of 20 and 12 mL (difference 8).
+  text: Choice A is incorrect. The dry reduction is 24 mL, not 4 mL; the 50% threshold is based
+    on uncovered loss, 42 mL.
 - type: paragraph
-  text: 'Choice C is incorrect. For both conditions, the covered bar is lower: 18 versus 42 mL when
-    dry, and 12 versus 20 mL when moist.'
+  text: Choice C is incorrect. The moist reduction is 8 mL, which is 40% of its uncovered loss of
+    20 mL and does not meet 50%.
 - type: paragraph
-  text: Choice D is incorrect. Those are dry-to-moist differences within each series; the cover
-    effects compare bars within each condition and are 24 mL dry versus 8 mL moist.
+  text: Choice D is incorrect. The required difference is between the cover reductions, 24 and 8
+    mL; 12 mL subtracts the covered losses across conditions.
 distractors:
 - option: A
-  error: swaps-differences
-  note: The graph gives dry losses of 42 and 18 mL (difference 24), and moist losses of 20 and 12
-    mL (difference 8).
+  error: uses-covered-denominator
+  note: The dry reduction is 24 mL, not 4 mL; the 50% threshold is based on uncovered loss, 42 mL.
 - option: C
-  error: reverses-treatment-direction
-  note: 'For both conditions, the covered bar is lower: 18 versus 42 mL when dry, and 12 versus
-    20 mL when moist.'
+  error: switches-conditions
+  note: The moist reduction is 8 mL, which is 40% of its uncovered loss of 20 mL and does not meet
+    50%.
 - option: D
-  error: compares-wrong-pairs
-  note: Those are dry-to-moist differences within each series; the cover effects compare bars within
-    each condition and are 24 mL dry versus 8 mL moist.
+  error: within-series-subtraction
+  note: The required difference is between the cover reductions, 24 and 8 mL; 12 mL subtracts the
+    covered losses across conditions.
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
