@@ -42,7 +42,7 @@ rationale:
   text: Choice B is incorrect. Uses the distance 2 instead of its square and computes \(2(2)+5=9\).
 - type: paragraph
   text: 'Choice D is incorrect. Incorrectly adds the coefficient to the squared distance before multiplying:
-    \( (2+4)\cdot 2+8=20\), mixing the function''s terms.'
+    \( [2(1-3)]^2+5=21\), mixing the function''s terms.'
 distractors:
 - option: A
   error: omits-quadratic-term
@@ -51,8 +51,8 @@ distractors:
   error: uses-distance-linearly
   note: Uses the distance 2 instead of its square and computes \(2(2)+5=9\).
 - option: D
-  error: squares-after-adding
-  note: 'Incorrectly adds the coefficient to the squared distance before multiplying: \( (2+4)\cdot 2+8=20\),
+  error: moves-coefficient-inside-square
+  note: 'Incorrectly adds the coefficient to the squared distance before multiplying: \( [2(1-3)]^2+5=21\),
     mixing the function''s terms.'
 skeleton: Evaluate a quadratic function in vertex form at an input different from its vertex.
 params:
@@ -68,5 +68,5 @@ options:
   A: '5'
   B: '9'
   C: '13'
-  D: '20'
+  D: '21'
 key: C

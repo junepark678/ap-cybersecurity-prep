@@ -198,39 +198,34 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q15") if item is None else item
-    a, b, total, gap = checks.inputs(
-        item,
-        "a",
-        "b",
-        "total",
-        "gap",
-        task="What is the value of \\(y\\)?",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"For a point \((x,y)\), \(<<a>>x+<<b>>y=<<total>>\), and \(y\) is "
-                r"<<gap>> greater than \(x\). What is the value of \(y\)?",
-            )
-        ],
+    a, b, total, p_y, dx = checks.inputs(
+        item, "a", "b", "total", "p_y", "dx",
+        task="What is the y-coordinate of \\(Q\\)?",
+        bindings=[checks.bound(
+            "stem",
+            r"Points \(P\) and \(Q\) lie on the line \(<<a>>x+<<b>>y=<<total>>\). "
+            r"The y-coordinate of \(P\) is <<p_y>>, and the x-coordinate of \(Q\) is "
+            r"<<dx>> greater than the x-coordinate of \(P\). What is the y-coordinate of \(Q\)?",
+        )],
     )
-    x = (total - b * gap) / (a + b)
-    y = x + gap
-    alternate = (total + a * gap) / (a + b)
-    checks.need(
-        x == 4 and y == alternate == 7 and a * x + b * y == total, "coordinate solution differs"
-    )
+    p_x = Fraction(total - b * p_y, a)
+    q_x = p_x + dx
+    y = Fraction(total - a * q_x, b)
+    alternate = p_y - Fraction(a * dx, b)
+    checks.need(p_x == -3 and q_x == 4 and y == alternate == 7 and a*q_x+b*y == total,
+                "coordinate solution differs")
     key = checks.entry_checks(item, [y])
     wrong = {
-        "reports-x-instead-of-y": x,
-        "misdivides-linear-equation": Fraction(5),
-        "misadds-gap": x + 4,
+        "reports-q-x-instead-of-y": q_x,
+        "subtracts-line-constant-incorrectly": Fraction(5),
+        "uses-wrong-line-constant": Fraction(8),
     }
     for dis in item["distractors"]:
         checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "substitute y=x+3 to get x=4, y=7",
-        ["substitute y relation", "eliminate x using x=y−gap"],
+        "P=(-3,11), Q has x=4, then the line gives y=7",
+        ["solve for P x then apply horizontal difference", "use line slope to update y"],
         key,
     )
 
@@ -263,7 +258,7 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "omits-quadratic-term": k,
         "uses-distance-linearly": a * abs(distance) + k,
-        "squares-after-adding": (a + distance**2) * 2 + 8,
+        "moves-coefficient-inside-square": (a * distance) ** 2 + k,
     }
     for dis in item["distractors"]:
         checks.need(opts[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
