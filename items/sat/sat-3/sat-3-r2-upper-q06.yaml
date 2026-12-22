@@ -33,16 +33,16 @@ passage:
   - A sound engineer restoring an old concert recording found that some instruments were hard to hear
     when the ensemble played together. Raising the whole track made already-loud passages harsh, so she
     separated it into frequency bands. The quiet woodwinds were clearer in a higher band, while bass
-    and percussion dominated the low range. She adjusted the bands independently. Thus, both details
-    support targeted changes, since boosting every band would worsen the already-loud passages.
+    and percussion dominated the low range. She adjusted the bands independently. The woodwinds
+    became easier to hear without making the already-loud passages harsh.
 stem:
 - type: paragraph
   text: What is the function of the final sentence in the text?
 options:
-  A: It concludes that targeted changes address the masking while avoiding harsher loud passages.
-  B: It introduces the engineer’s first attempt and reports what happened when she raised the whole track.
-  C: It concludes that the higher band is the only one that should receive an adjustment.
-  D: It attributes the choice of bands solely to which instruments dominate each range.
+  A: It reports the result of adjusting the bands separately to address the masking and harshness.
+  B: It explains why separating the recording into frequency bands was necessary.
+  C: It suggests that the woodwinds’ band was the main reason for choosing separate adjustments.
+  D: It brings together the instruments’ frequency locations to explain the adjustment method.
 key: A
 support:
   quotes:
@@ -50,24 +50,26 @@ support:
   - The quiet woodwinds were clearer in a higher band, while bass and percussion dominated the low range.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The final sentence draws a conclusion from both details. The instruments
-    to reveal are concentrated in a band, and raising the entire track would make loud passages harsh.
+  text: >-
+    Choice A is correct. The final sentence reports what the independent adjustments achieved:
+    the woodwinds became easier to hear, while already-loud passages did not become harsh. This
+    outcome addresses both the masking problem and the limitation of raising the whole track.
 - type: paragraph
-  text: Choice B is incorrect. The second sentence introduces the whole-track approach and reports its harsh effect;
-    the final sentence instead draws a conclusion about targeted changes from both details.
+  text: Choice B is incorrect. The final sentence gives the result of adjusting the bands independently;
+    the second sentence explains why separating the recording into bands was necessary.
 - type: paragraph
-  text: Choice C is incorrect. The low range’s relevance does not establish that it should be adjusted, and the
-    final sentence endorses selective changes without naming the higher band as the only band to adjust.
+  text: Choice C is incorrect. The final sentence reports the result for the woodwinds but does not
+    say that their band was the main reason for selecting independent adjustments.
 - type: paragraph
-  text: Choice D is incorrect. The conclusion also depends on the harsh effect of raising the whole
-    track, not only on which instruments dominate each range.
+  text: Choice D is incorrect. The final sentence reports an outcome, rather than drawing together
+    the instruments’ frequency locations to explain why the bands were adjusted independently.
 distractors:
 - option: B
-  error: incomplete-function
-  note: The second sentence introduces the whole-track approach and reports its harsh effect; the final sentence instead draws a conclusion about targeted changes from both details.
+  error: confuses-outcome-with-setup
+  note: The final sentence reports the result of adjusting the bands independently; it does not explain why separating the recording into bands was necessary.
 - option: C
-  error: ignores-qualifier
-  note: The low range’s relevance does not establish that it should be adjusted, and the final sentence does not name the higher band as the only band to adjust.
+  error: overstates-reason
+  note: The final sentence reports that the woodwinds became easier to hear, but does not identify their band as the main reason for choosing independent adjustments.
 - option: D
-  error: ignores-constraint
-  note: The conclusion also depends on the harsh effect of raising the whole track, not only on which instruments dominate each range.
+  error: confuses-outcome-with-explanation
+  note: The final sentence reports the outcome of the adjustments rather than explaining their method through the instruments’ frequency locations.
