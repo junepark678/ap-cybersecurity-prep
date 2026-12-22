@@ -78,7 +78,7 @@
 <text class="curve-label" x="142" y="126" text-anchor="start" fill="#111111" font-style="italic">g</text>
 <circle class="mark" data-curve="g" data-x="0.0" data-y="-1.0" cx="70" cy="270" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="point-label" x="78" y="262" fill="#111111">(0, −1)</text>
-<circle class="mark" data-curve="g" data-x="4.0" data-y="-1.0" cx="166" cy="270" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="point-label" x="174" y="262" fill="#111111">(4, −1)</text>
+<circle class="mark" data-curve="g" data-x="2.0" data-y="7.0" cx="118" cy="78" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="point-label" x="126" y="70" fill="#111111">(2, 7)</text>
 </g>
 </svg>

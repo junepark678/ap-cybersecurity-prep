@@ -29,14 +29,12 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "h",
         "k",
         "level",
-        task="What is the horizontal distance |x₂−x₁|?",
+        task="What is the other input where g(x)=−1?",
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "For what value of x is g(x)=<<level>>? The two solutions are x₁ and x₂. "
-                    "What is the horizontal distance |x₂−x₁|?"
-                ),
+                "The graph shows one input where g(x)=<<level>> and the vertex of the parabola. "
+                "What is the other input where g(x)=<<level>>?",
             ),
             checks.bound("figure", "-<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
@@ -46,34 +44,37 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need((a, h, k, level) == (2, 2, 7, -1), "quadratic parameters changed")
     checks.need(spec["curves"][0]["expr"] == "-2*(x-2)*(x-2)+7", "graph expression differs")
     checks.need(
-        [(point["x"], point["y"]) for point in spec["points"]] == [(0, -1), (4, -1)],
-        "marked level crossings changed",
+        [(point["x"], point["y"]) for point in spec["points"]] == [(0, -1), (2, 7)],
+        "graph must mark the known level input and off-origin vertex",
     )
     checks.need(
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "generated marked-point description differs",
     )
-    checks.need(
-        (k - level) / a == 4 and h - 2 == 0 and h + 2 == 4, "level-set inputs are not 0 and 4"
-    )
-    answer = abs((h + 2) - (h - 2))
+    # Method 1: reflect x=0 across the vertex axis x=h.
+    reflected = 2 * h - 0
+    # Method 2: solve -a(x-h)^2+k=level and take the right-hand input.
+    offset_squared = (k - level) / a
+    checks.need(offset_squared == 4, "level offset calculation changed")
+    solved = h + 2
+    checks.need(reflected == solved == 4, "graph symmetry and equation disagree")
     options = checks.numeric_options(item)
     checks.need(
-        options == {"A": Fraction(1), "B": Fraction(4), "C": Fraction(9), "D": Fraction(14)},
+        options == {"A": Fraction(3), "B": Fraction(4), "C": Fraction(10), "D": Fraction(11)},
         "options changed",
     )
-    checks.keyed(item, [key for key, value in options.items() if value == answer])
+    checks.keyed(item, [key for key, value in options.items() if value == solved])
     wrong = {
-        "reports-target-output-magnitude": Fraction(1),
-        "adds-vertex-output-and-offset": Fraction(9),
-        "doubles-vertex-output": Fraction(14),
+        "halves-horizontal-offset": Fraction(3),
+        "adds-vertical-difference-to-vertex-x": Fraction(10),
+        "adds-squared-offset-to-vertex-y": Fraction(11),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "level equation gives x=0 and x=4, separated by 4",
-        ["solve the shifted-square equation", "read the symmetric grid crossings and subtract"],
+        "reflect input 0 across vertex axis x=2 to get 4",
+        ["reflect across the vertex axis", "solve the level equation using the vertex form"],
     )
 
 
