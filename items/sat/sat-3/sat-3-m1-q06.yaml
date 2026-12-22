@@ -24,37 +24,40 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: difference-squared-binomial-pairs
-  concept: conjugate-products
-  evidence_kind: symbolic-expansion
-  direction: evaluate-expression
+  task_shape: difference-of-products-coefficient
+  concept: expand-and-collect-like-terms
+  evidence_kind: symbolic-equivalence
+  direction: find-linear-coefficient
 stem:
 - type: paragraph
-  text: A model evaluates the expression \((x+4)^{2}-(x-3)^{2}\) at x = 2. What value does
-    the model get?
+  text: After expanding and combining like terms, what is the coefficient of \(x\) in
+    \((x+3)(x-2)-(2x+1)(x-4)\)?
 rationale:
 - type: paragraph
-  text: At x = 2, the expression is 6² − (−1)² = 36 − 1 = 35. Factoring gives
-    ((x+4)−(x−3))((x+4)+(x−3)) = 7(2x+1); at x = 2 this is 7·5 = 35.
+  text: Expanding gives \(x^2+x-6-(2x^2-7x-4)=-x^2+8x-2\), so the coefficient of
+    \(x\) is 8. Equivalently, the first product contributes 1 to the linear coefficient,
+    and subtracting the second product's coefficient of −7 contributes 7 more.
 distractors:
-- value: '37'
-  error: omits-square-on-second-binomial
-  note: Evaluates 6² − (−1) instead of squaring the second binomial, giving 36 + 1 = 37.
-- value: '-35'
-  error: reverses-subtraction-order
-  note: Reverses the order and computes (−1)² − 6² = 1 − 36 = −35.
-- value: '49'
-  error: squares-difference-of-values
-  note: 'Finds the two binomial values, 6 and −1, then squares their difference: (6 − (−1))² = 49.'
-skeleton: Evaluate a difference of squared binomials using expansion or the difference-of-squares identity.
+- value: '1'
+  error: uses-only-first-product
+  note: Expands the first product and reports its linear coefficient, 1, without including the second product.
+- value: '-6'
+  error: adds-linear-coefficients-across-subtraction
+  note: Adds the products' linear coefficients, 1 + (−7), instead of subtracting the second coefficient.
+- value: '-2'
+  error: reports-constant-term-difference
+  note: Subtracts the constant terms, −6 − (−4) = −2, instead of finding the coefficient of x.
+skeleton: Find a linear coefficient by expanding products and combining like terms.
 params:
-  xval: 2
-  a: 4
-  b: 3
-task: What value does the model get?
+  a: 3
+  b: 2
+  c: 2
+  d: 1
+  e: 4
+task: coefficient of
 bindings:
 - in: stem
-  text: A model evaluates the expression \((x+<<a>>)^{2}-(x-<<b>>)^{2}\) at x = <<xval>>. What
-    value does the model get?
+  text: After expanding and combining like terms, what is the coefficient of \(x\) in
+    \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\)?
 key:
-- '35'
+- '8'

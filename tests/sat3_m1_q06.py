@@ -17,35 +17,47 @@ BASE = ROOT / "items/sat/sat-3"
 
 def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q06") if item is None else item
-    x, a, b = checks.inputs(
+    a, b, c, d, e = checks.inputs(
         item,
-        "xval",
         "a",
         "b",
-        task="What value does the model get?",
+        "c",
+        "d",
+        "e",
+        task="coefficient of",
         bindings=[
             checks.bound(
                 "stem",
-                r"A model evaluates the expression \((x+<<a>>)^{2}-(x-<<b>>)^{2}\) at x = "
-                r"<<xval>>. What value does the model get?",
+                r"After expanding and combining like terms, what is the coefficient of \(x\) in "
+                r"\((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\)?",
             )
         ],
     )
-    expanded = (x + a) ** 2 - (x - b) ** 2
-    factored = (a + b) * (2 * x + a - b)
-    checks.need(expanded == factored == 35, "expansion and difference-of-squares disagree")
-    key = checks.entry_checks(item, [expanded])
+    first_linear = a - b
+    second_linear = d - c * e
+    expanded_coefficient = first_linear - second_linear
+    at_one = (1 + a) * (1 - b) - (c + d) * (1 - e)
+    at_negative_one = (-1 + a) * (-1 - b) - (-c + d) * (-1 - e)
+    symmetric_difference_coefficient = (at_one - at_negative_one) / 2
+    checks.need(
+        expanded_coefficient == symmetric_difference_coefficient == 8,
+        "expansion and symmetric evaluations disagree",
+    )
+    key = checks.entry_checks(item, [expanded_coefficient])
     wrong = {
-        "omits-square-on-second-binomial": (x + a) ** 2 - (x - b),
-        "reverses-subtraction-order": -expanded,
-        "squares-difference-of-values": ((x + a) - (x - b)) ** 2,
+        "uses-only-first-product": first_linear,
+        "adds-linear-coefficients-across-subtraction": first_linear + second_linear,
+        "reports-constant-term-difference": -a * b + d * e,
     }
-    for d in item["distractors"]:
-        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    for distractor in item["distractors"]:
+        checks.need(
+            Fraction(distractor["value"]) == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
     return checks.record(
         "exact",
-        f"difference is {expanded}",
-        ["expand both squares", "factor as a difference of squares"],
+        f"linear coefficient is {expanded_coefficient}",
+        ["expand and collect like terms", "use symmetric polynomial evaluations"],
         key,
     )
 
@@ -317,7 +329,7 @@ def test_q09_changed_study_design_prompt_rejected() -> None:
 @pytest.mark.parametrize(
     "fn,item_id,param",
     [
-        (q06, "sat-3-m1-q06", "xval"),
+        (q06, "sat-3-m1-q06", "a"),
         (q07, "sat-3-m1-q07", "coef"),
         (q08, "sat-3-m1-q08", "axis"),
         (q09, "sat-3-m1-q09", "weeks"),
