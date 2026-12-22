@@ -35,8 +35,9 @@ TASKS = {
         "observations, and verify that your solution satisfies both observations."
     ),
     "b": (
-        "Find the average rate of change of the pigment mass over the three-hour observation "
-        "interval. Give the rate with units."
+        "Use the exponential model implied by the observations to find the instantaneous rate "
+        "of change of the pigment mass at twice the observed time. Give an exact expression "
+        "with units."
     ),
     "c": (
         "Using the exponential model determined by the observations, find when the pigment mass "
@@ -109,26 +110,33 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "without substituting into both observations" in a3["not_earned"],
         "a3: carried k earns follow-through only when both observations are substituted",
     )
-    need(b["answer"]["text"] == r"\(-8\) milligrams per hour.", "b: average-rate key changed")
+    need(
+        b["answer"]["text"] == r"\(-\frac{16\ln(5/4)}{15}\) milligrams per hour.",
+        "b: exponential-rate key changed",
+    )
     btext = " ".join(x["text"] for x in b["solution"])
     need(
-        r"\frac{A(3)-A(0)}{3-0}=\frac{96-120}{3}=-8" in btext,
-        "b: difference-quotient calculation changed",
+        r"A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}" in btext
+        and r"t=6" in btext
+        and r"-\frac{16\ln(5/4)}{15}" in btext,
+        "b: exponential derivative calculation changed",
     )
     b1, b2 = b["rubric"]
     need(
         b1["kind"] == "setup"
-        and "average rate" in b1["earns"]
-        and "elapsed time" in b1["earns"]
+        and "Differentiates" in b1["earns"]
+        and "twice the observed time" in b1["earns"]
         and b2["kind"] == "answer"
-        and r"\(-8\)" in b2["earns"]
+        and r"\(-\frac{16\ln(5/4)}{15}\)" in b2["earns"]
         and "units" in b2["earns"]
         and "depends" not in b2,
-        "b: setup and evaluated rate criteria must independently match the target",
+        "b: derivative setup and exact rate criteria must independently match the target",
     )
     need(
-        "-kA" not in b["task"] and "instantaneous" not in b["task"],
-        "b: prompt must ask for an average rate from the shared observations",
+        "exponential model implied by the observations" in b["task"]
+        and "twice the observed time" in b["task"]
+        and "average rate" not in b["task"],
+        "b: prompt must use the fitted exponential model at a new time",
     )
     need(
         c["answer"]
@@ -181,8 +189,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         ),
         f"{ID}/b": record(
             "structural",
-            "(96-120)/(3-0)=-8 mg/hour",
-            ["difference-quotient", "average-rate"],
+            "A'(6)=-16ln(5/4)/15 mg/hour",
+            ["exponential-model", "instantaneous-rate"],
             "0",
         ),
         f"{ID}/c": record(
@@ -218,8 +226,8 @@ def test_changed_key_is_rejected() -> None:
         check(item)
 
 
-def test_average_rate_criteria_are_independent() -> None:
+def test_exponential_rate_criteria_are_independent() -> None:
     item = load(ID)
     part_of(item, "b")["rubric"][1]["depends"] = {"rule": "follows", "point": "b1"}
-    with pytest.raises(CheckFailure, match="setup and evaluated rate criteria"):
+    with pytest.raises(CheckFailure, match="derivative setup and exact rate criteria"):
         check(item)

@@ -101,40 +101,42 @@ parts:
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
   stem:
   - type: paragraph
-    text: Find the average rate of change of the pigment mass over the three-hour observation interval. Give the rate with units.
-  task: Find the average rate of change of the pigment mass over the three-hour observation interval. Give the rate with units.
-  skeleton: Divide the change in pigment mass by the elapsed time over the stated interval.
+    text: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the observed time. Give an exact expression with units.
+  task: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the observed time. Give an exact expression with units.
+  skeleton: Differentiate the fitted exponential model and evaluate its derivative at twice the observation time.
   params: {}
   bindings: []
-  answer: {text: '\(-8\) milligrams per hour.'}
+  answer: {text: '\(-\frac{16\ln(5/4)}{15}\) milligrams per hour.'}
   solution:
   - type: paragraph
     text: >-
-      The average rate of change is \(\frac{A(3)-A(0)}{3-0}=\frac{96-120}{3}=-8\)
+      The model is \(A(t)=120e^{-t\ln(5/4)/3}\), so
+      \(A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\). At twice the observed time,
+      \(t=6\), this is \(-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{16\ln(5/4)}{15}\)
       milligrams per hour.
   methods:
-  - {name: average-rate-difference-quotient, summary: Divide the observed change in pigment mass by the elapsed time.}
-  space: {pages: 1, fits: A difference quotient and its evaluation fit in one line.}
+  - {name: exponential-instantaneous-rate, summary: Differentiate the fitted exponential model and evaluate at twice the observation time.}
+  space: {pages: 1, fits: The derivative and exact substitution fit in a short sequence of equations.}
   rubric:
   - id: b1
     skill_group: 1.C-1.D
     kind: setup
-    earns: Sets up the average rate as \(\frac{A(3)-A(0)}{3-0}\), or an equivalent change in pigment mass divided by elapsed time over the interval.
-    not_earned: Uses the wrong endpoints, reverses only the numerator or denominator so the quotient is inconsistent, or gives no average-rate setup.
-    methods: [average-rate-difference-quotient]
-    setup: Use the change in pigment mass divided by the change in time from 0 to 3 hours.
+    earns: Differentiates the exponential model determined by the observations and sets up its derivative evaluated at twice the observed time, or an equivalent expression using the model's decay constant and mass at that time.
+    not_earned: Uses an average-rate quotient, evaluates at the wrong time, or gives no derivative setup.
+    methods: [exponential-instantaneous-rate]
+    setup: Differentiate the fitted model and evaluate at twice the observed time.
     examples:
-      earning: {response: '\(\frac{96-120}{3-0}\)', verdict: 'Earned: this is the change in mass divided by elapsed time.'}
-      not_earning: {response: '\(\frac{120-96}{3-0}\)', verdict: 'Not earned: the numerator reverses the stated change from the initial to final mass.'}
+      earning: {response: "\\(A'(6)=-\\frac{\\ln(5/4)}{3}A(6)\\)", verdict: 'Earned: the derivative of the fitted model is evaluated at twice the observed time.'}
+      not_earning: {response: '\(\frac{96-120}{3}\)', verdict: 'Not earned: this is an average rate, not the requested instantaneous rate.'}
   - id: b2
     skill_group: 1.E-1.F
     kind: answer
-    earns: Evaluates the average rate as \(-8\) milligrams per hour or an equivalent signed rate with equivalent units.
-    not_earned: Gives an incorrect value, positive rate, or omits units.
-    methods: [average-rate-difference-quotient]
+    earns: Gives \(-\frac{16\ln(5/4)}{15}\) milligrams per hour or an equivalent exact expression with equivalent units.
+    not_earned: Gives an incorrect expression, a positive rate, or omits units.
+    methods: [exponential-instantaneous-rate]
     examples:
-      earning: {response: 'The average rate is \(-8\text{ mg/hour}\).', verdict: 'Earned: the signed rate and units are correct.'}
-      not_earning: {response: 'The average rate is \(8\) milligrams per hour.', verdict: 'Not earned: the pigment mass decreases, so the rate is negative.'}
+      earning: {response: '\(-\frac{16\ln(5/4)}{15}\text{ mg/hour}\)', verdict: 'Earned: the exact instantaneous rate and units are correct.'}
+      not_earning: {response: '\(\frac{16\ln(5/4)}{15}\) milligrams per hour.', verdict: 'Not earned: the pigment mass decreases, so the rate is negative.'}
 - part: c
   slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
   tags: {unit: 7, skill_groups: [1.E-1.F, 3.E-3.G, 3.B-3.D]}
