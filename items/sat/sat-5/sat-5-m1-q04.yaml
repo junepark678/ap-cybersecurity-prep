@@ -30,7 +30,7 @@ fingerprint:
   direction: find-angle
 stem:
 - type: paragraph
-  text: The figure marks angle ABC as a right angle. What is its measure in degrees? 90°.
+  text: A full turn is 4 right angles. The figure marks angle ABC as a right angle. What is its measure in degrees?
 - type: figure
 rationale:
 - type: paragraph
@@ -53,11 +53,11 @@ distractors:
   note: Adds an unrelated turn to the marked interior angle.
 skeleton: Read the marked right angle and state its measure in degrees.
 params:
-  measure: 90
+  quarter_count: 4
 task: What is its measure in degrees?
 bindings:
 - in: stem
-  text: The figure marks angle ABC as a right angle. What is its measure in degrees? <<measure>>°.
+  text: A full turn is <<quarter_count>> right angles. The figure marks angle ABC as a right angle. What is its measure in degrees?
 - in: figure
   at: title
   text: Right angle at B
