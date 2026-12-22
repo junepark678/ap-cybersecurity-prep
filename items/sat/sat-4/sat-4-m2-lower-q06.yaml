@@ -25,43 +25,44 @@ provenance:
     or adapted.
 fingerprint:
   task_shape: linear-inequality-context
-  concept: distribute-and-isolate
-  evidence_kind: quantity-bound
-  direction: solve-for-input
+  concept: translate-changing-quantities
+  evidence_kind: two-quantity-comparison
+  direction: model-context
 stem:
 - type: paragraph
-  text: A machine has 12 pages queued and adds 6 pages for each batch. Which inequality represents a total of fewer than 72 pages after x batches?
+  text: Tank A contains 87 liters and drains 5 liters per minute. Tank B contains 24 liters and gains 2 liters per minute. Which inequality represents the amount in Tank A being less than the amount in Tank B after x minutes?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The initial 12 pages and 6 additional pages per batch give a total of 12 + 6x. Fewer than 72 pages is represented by 12 + 6x < 72.
+  text: Choice B is correct. After x minutes, Tank A has 87 - 5x liters because it drains 5 liters each minute. Tank B has 24 + 2x liters because it gains 2 liters each minute. “Tank A being less than Tank B” translates to 87 - 5x < 24 + 2x.
 - type: paragraph
-  text: Choice A is incorrect. It omits the initial 12 pages, representing only the added pages with 6x < 72.
+  text: Choice A is incorrect. It treats Tank A as gaining 5 liters per minute, reversing the meaning of “drains.”
 - type: paragraph
-  text: Choice C is incorrect. It adds the queued pages to the limit, giving 12 + 6x < 84.
+  text: Choice C is incorrect. It uses ≤, which includes the time when the tank amounts are equal; the prompt says Tank A must be less than Tank B.
 - type: paragraph
-  text: Choice D is incorrect. It reverses the strict limit, using 12 + 6x > 72.
+  text: Choice D is incorrect. It reverses the comparison, modeling Tank A as having more liters than Tank B.
 distractors:
 - option: A
-  error: omits-fixed-amount
-  note: Omitting the initial 12 pages gives 6x < 72.
+  error: reverses-drain-rate
+  note: Treating the draining tank as gaining liters changes 87 - 5x to 87 + 5x.
 - option: C
-  error: adds-fixed-amount-to-limit
-  note: Adding 12 to 72 gives 12 + 6x < 84.
+  error: includes-equality
+  note: Using ≤ includes the equal-amount boundary despite the strict phrase “less than.”
 - option: D
   error: reverses-inequality
-  note: Reversing “fewer than” gives 12 + 6x > 72.
-skeleton: Translate a contextual upper bound into a linear inequality.
+  note: Reversing “less than” gives 87 - 5x > 24 + 2x.
+skeleton: Translate a comparison between two changing quantities into a linear inequality.
 params:
-  start: 12
-  rate: 6
-  limit: 72
-task: Which inequality represents a total of fewer than 72 pages after x batches?
+  amount_a: 87
+  drain_a: 5
+  amount_b: 24
+  gain_b: 2
+task: Which inequality represents the amount in Tank A being less than the amount in Tank B after x minutes?
 bindings:
 - in: stem
-  text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. Which inequality represents a total of fewer than <<limit>> pages after x batches?
+  text: Tank A contains <<amount_a>> liters and drains <<drain_a>> liters per minute. Tank B contains <<amount_b>> liters and gains <<gain_b>> liters per minute. Which inequality represents the amount in Tank A being less than the amount in Tank B after x minutes?
 options:
-  A: 6x < 72
-  B: 12 + 6x < 72
-  C: 12 + 6x < 84
-  D: 12 + 6x > 72
+  A: 87 + 5x < 24 + 2x
+  B: 87 - 5x < 24 + 2x
+  C: 87 - 5x ≤ 24 + 2x
+  D: 87 - 5x > 24 + 2x
 key: B
