@@ -172,8 +172,7 @@ def check_q14(item=None):
     )
     return record(
         "exact",
-        "External tangency makes the center distance the sum of radii; "
-        "the marked radius gives the known term.",
+        "Subtract the marked radius from the distance between centers.",
         ["tangency_radius_sum", "coordinate_distance_and_figure_radii"],
         key,
     )

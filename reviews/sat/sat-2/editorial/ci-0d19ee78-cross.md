@@ -1,0 +1,9 @@
+# Cross-form editorial screen
+
+OpenAI GPT-6.2 Sol, independent editor, 2026-12-22. Decision 0009 covers one Form 2 item, `sat-2-r2-lower-q04`, and 61 supplied RW-C-01 peers from Forms 1–5, including both adaptive branches where represented.
+
+- `sat-2-r2-lower-q04` has a unique D. The recorded vote adopts an approval that staff can implement following a passing inspection. The two evidence quotes are verbatim. A describes limited duration, B postpones the decision, and C omits the inspection requirement. The literal completions, Words in Context assignment, municipal subject, tool settings, and text-only presentation check out. The frozen hard rating is poorly supported by the combination of “only if,” the explicit lack of an expiration date, and the absence of another vote.
+- `sat-4-r2-upper-q01` asks for “defer” when a coastal council is urged to test additional ferry crossings before deciding on a second ferry. This supplies the concrete distinction needed to rule out B in the bridge item. Both coastal councils consider capital action pending a check. The ferry planner urges the council to wait before deciding, while the bridge council has already voted. The transfer affects B only. Replace B and rebuild the hard-slot evidence so readers infer the conditional status from the division of authority between the council and inspector.
+- `sat-4-r2-upper-q03` calls a treatment provisional after a limited trial. `sat-1-r1-q05` also uses an explicit condition before a concluding vocabulary blank. Its answer describes intermittent reception. Neither supplies a transferable answer or distractor elimination. The remaining peers show no material paraphrase or item-specific cue.
+
+Both first-pass files were sealed before keyed or peer access. Comparison covers the supplied item text, stems, and choices. The difficulty assessment is editorial. No learner timing or performance data were available.

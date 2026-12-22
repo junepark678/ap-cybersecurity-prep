@@ -186,8 +186,8 @@ def q21(item=None):
     return record(
         "exact",
         f"f(t)=9·3^t; ratios at 2 and 3 are {ratio_at_2} and {ratio_at_3}; first integer={answer}",
-        ["reconstruct the exponential rule from two values, then compare ratios",
-         "derive the positive base from the two given outputs, then test adjacent integers"],
+        ["derive the exponential rule and compare ratios",
+         "recover the positive base and test adjacent integers"],
     )
 
 def q22(item=None):

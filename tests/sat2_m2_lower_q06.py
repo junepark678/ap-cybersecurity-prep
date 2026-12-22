@@ -262,7 +262,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ),
         [
             "compare participants with similar initial scores",
-            "separate pairing from random sampling and win counts from mean changes",
+            "distinguish pairing, sampling, wins and mean change",
         ],
     )
 

@@ -216,7 +216,8 @@ def q22():
         need(opts[letter] == value, f"q22 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"u=x+{shift}; u-roots={u_roots}; x-roots={roots}; product={answer}",
+        f"u=x+{shift}, u roots {', '.join(map(str, u_roots))}, "
+        f"x roots {', '.join(map(str, roots))}, product {answer}",
         ["substitute then shift both roots", "expand and use constant-to-leading ratio"],
         [answer],
     )

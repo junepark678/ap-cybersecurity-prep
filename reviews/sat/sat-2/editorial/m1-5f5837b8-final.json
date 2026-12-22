@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "70525214903fbbc657ca0c36e17e106024ec8dc67fbda8ee3788a3696690b90c",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f5837b857e98560cf59bb21b9c03b929868ce3d",
+    "verdict": "pass",
+    "note": "B (3). The positive factor is 3 and f/g=(9/64)·2^t, which rises from 9/16 at t=2 to 9/8 at t=3. All three distractor calculations check out. No peer supplies the crossover model or answer.",
+    "findings": []
+  }
+]

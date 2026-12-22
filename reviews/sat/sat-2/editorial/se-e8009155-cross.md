@@ -1,0 +1,12 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol · 2026-12-22
+
+Reviewed sat-2-r2-lower-q25 against all 41 supplied RW-E-02 peers and sat-2-r2-upper-q17 against all 53 supplied RW-S-01 peers from forms 1–5, including alternative Module 2 branches. Checked all eight literal completions, both keyed rationales and all distractor notes, quoted support, and slot and tool metadata.
+
+- sat-2-r2-lower-q25 and sat-3-r2-upper-q22 both feature a tide gauge and evidence about installation. In the peer, the logs leave installation undated and the transition introduces the appropriate catalog conclusion. In the target, the anniversary supplies 2023 and the December 2022 storage entry distinguishes A from B, C, and D. The peer's missing-date conclusion, and its temporal distractor Thereafter, supply neither the year nor the needed relation. sat-4-r2-lower-q22 also uses a marsh and a chronological event, but its completion identifies a final visit without calculating an offset. sat-2-r2-upper-q25 tests a consequence on the alternative branch.
+- sat-2-r2-upper-q17 and sat-2-r1-q18 both place a nonessential relative clause between a main-clause subject and verb. The peer varies the outer commas, which the target prints around every choice. sat-1-r1-q18 likewise tests the outer closing boundary. sat-3-r2-upper-q15 tests a comma after an introductory after phrase, and sat-2-r2-lower-q18 tests the agent of an introductory modifier. These are recurring conventions. Applying them to the target requires parsing the nested clause: A has object form, B lacks the inner closing comma, and D makes the underlayer the subject and the apparent examiner. sat-2-r2-lower-q16 also mentions a conservator and pigment, but the options test punctuation between independent clauses. No supplied peer yields the full completion.
+
+Both target keys and their explanations follow from the printed text. The hard slots have distinct demands: resolving a date through a first-anniversary reference and parsing punctuation and subject structure within an embedded relative clause. The artifact chronology and conservation contexts fit the assigned subjects. The calculator and reference are off for both, and all information is in text.
+
+The review is limited to the supplied student-facing peers and target key metadata. It is offline editorial screening under decision 0009 and supplies no timing or blind solve evidence.

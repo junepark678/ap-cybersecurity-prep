@@ -321,10 +321,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact",
-        (
-            f"crossings {low}, {high}; below the line between them, "
-            f"rounded boundaries {rounded_low}, {rounded_high}"
-        ),
+        f"Below the line between crossings at approximately {rounded_low} and {rounded_high}.",
         ["equate graphs and solve quadratic", "complete square and test sign between roots"],
     )
 

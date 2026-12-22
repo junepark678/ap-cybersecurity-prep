@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "a1b81499caddb8add773c643bec4a15824624c0947c406e5d7a54e8c6460de45",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e9627cae4b2ab5c69045fc2dd276c4a5bd9ebd0c",
+    "verdict": "pass",
+    "note": "A is 33. The constraints yield f(-1)=8 and f(2)=23, so the slope is 5. The B, C and D error calculations yield 38, 48 and 83. The alternate route supplies neither the outputs nor the slope.",
+    "findings": []
+  }
+]

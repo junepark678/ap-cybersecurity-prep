@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "a3e4b784ab7fed1d124b015c58534a85d8f76c47b47158c04e244d65cf3c2f37",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "efff999306cc210501b4f4fda53875601a8acd5e",
+    "verdict": "pass",
+    "note": "D. The adopted vote authorizes reopening when a dated permit supplies the opening day. A failed inspection leaves the date blank. The decision is already made, which rules out B, and the permit governs when it takes effect, which rules out C.",
+    "findings": []
+  }
+]

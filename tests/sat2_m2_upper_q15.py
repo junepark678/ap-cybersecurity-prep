@@ -58,8 +58,7 @@ def check_q15(item=None):
     key = entry_checks(item, [x])
     return record(
         "exact",
-        "Distribute both fractional rates, equate slopes and constants, "
-        "then substitute x=40 into both models.",
+        "Equate the expanded prices and check x=40 in both models.",
         ["linear-model equality", "substitution into both models"],
         key,
     )
@@ -171,7 +170,7 @@ def check_q17(item=None):
         "exact",
         f"inferred f({x1})={y1} and f({x2})={y2}; slope={slope}; f({xq})={answer_from_anchor}",
         [
-            "solve the two anchor-output relations, then extend the inferred rate",
+            "solve the output system and extend the inferred rate",
             "recover the line's slope and intercept, then evaluate",
         ],
     )
