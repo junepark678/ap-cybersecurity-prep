@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q20
+slot:
+  number: 20
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: randomized-reminder-outcome-comparison
+  concept: proportions-and-causal-inference
+  evidence_kind: study-design-and-counts
+  direction: evaluate-supported-claim
+stem:
+- type: paragraph
+  text: A community center randomly assigns 120 adult volunteers, all of whom agreed to take part, to
+    one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the
+    usual reminder.
+- type: paragraph
+  text: After a month, 39 of the volunteers assigned the new reminder and 30 of those assigned the usual
+    reminder completed all scheduled shifts.
+- type: paragraph
+  text: Which conclusion is best supported?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Each group has (120/2=60) volunteers. Completion was (39/60=65\%) in the
+    new-reminder group and (30/60=50\%) in the usual-reminder group, a difference of 15 percentage points.
+    Random assignment supports attributing the observed difference among these volunteers to the reminder,
+    but volunteering to participate does not make the sample representative of all adults.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the counts (39-30=9) and treats volunteer participation as representative
+    sampling.
+- type: paragraph
+  text: Choice C is incorrect. Finds the correct difference but confuses random assignment with random
+    sampling, so it overgeneralizes.
+- type: paragraph
+  text: Choice D is incorrect. Ignores that random assignment can support a causal comparison within the
+    study even though it limits generalization.
+distractors:
+- option: A
+  error: raw-count-gap-and-overgeneralize
+  note: Subtracts the counts (39-30=9) and treats volunteer participation as representative sampling.
+- option: C
+  error: randomization-guarantees-generalization
+  note: Finds the correct difference but confuses random assignment with random sampling, so it overgeneralizes.
+- option: D
+  error: volunteer-status-erases-randomization
+  note: Ignores that random assignment can support a causal comparison within the study even though it
+    limits generalization.
+skeleton: Compare the completion proportions in the randomly assigned groups, then distinguish a causal
+  conclusion for these volunteers from a claim about a broader population.
+params:
+  n: 120
+  success_t: 39
+  success_c: 30
+task: Which conclusion is best supported?
+bindings:
+- in: stem
+  text: A community center randomly assigns <<n>> adult volunteers, all of whom agreed to take part, to
+    one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the
+    usual reminder.
+- in: stem
+  text: After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of
+    those assigned the usual reminder completed all scheduled shifts.
+options:
+  A: The reminder increased completion by 9 percentage points among these volunteers, and the result applies
+    to all adults because they volunteered.
+  B: The reminder increased completion by 15 percentage points among these volunteers; this result alone
+    does not establish the effect for all adults.
+  C: The reminder increased completion by 15 percentage points among all adults because the groups were
+    equal in size and randomly assigned.
+  D: The reminder had no effect because both groups were volunteers, so the study cannot support a comparison
+    of the reminder effects.
+key: B
