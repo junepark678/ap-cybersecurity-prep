@@ -31,46 +31,45 @@ passage:
   kind: text
   paragraphs:
   - 'To compare readings from three marsh stations, a survey crew entered each station’s location
-    and exposure in a field log. The entries read: North inlet, behind a reed bank______ East cut,
-    open to prevailing wind; and South pool, bordered by sedges. In later visits, crews used the
+    and exposure in a field log. The entries read: North inlet, behind a reed bank______ and South pool, bordered by sedges. In later visits, crews used the
     same fixed stakes to relocate all three stations.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ':'
-  C: .
-  D: ;
+  A: ', East cut, which faces the prevailing wind,'
+  B: '; East cut, which faces the prevailing wind,'
+  C: ', East cut, which faces the prevailing wind;'
+  D: '; East cut, which faces the prevailing wind;'
 key: D
 support:
   quotes:
   - 'The entries read: North inlet, behind a reed bank'
-  - East cut, open to prevailing wind; and South pool, bordered by sedges.
+  - and South pool, bordered by sedges.
   convention: semicolons-in-series-with-internal-commas
 rationale:
 - type: paragraph
-  text: Choice D is correct. Semicolons separate the three list entries because each entry already
-    contains an internal comma; the colon introduces the list, and and correctly precedes its final
-    item.
+  text: Choice D is correct. Semicolons separate all three entries because the entries contain internal
+    commas, including the boundary before and. The colon introduces the list; the clause “which
+    faces the prevailing wind” remains within East cut.
 - type: paragraph
-  text: Choice A is incorrect. Commas would not clearly separate the station entries from the commas
-    within their descriptions.
+  text: Choice A is incorrect. Commas do not clearly separate entries with internal commas, so neither
+    boundary is correctly marked.
 - type: paragraph
-  text: Choice B is incorrect. A colon cannot serve as the separator between these list entries
-    and would interrupt the series after its introduction.
+  text: Choice B is incorrect. The first semicolon correctly separates the first two entries, but a comma
+    cannot separate the last entry from the internal commas in the descriptions.
 - type: paragraph
-  text: Choice C is incorrect. A period would break the series and leave “East cut, open to prevailing
-    wind; and South pool, bordered by sedges” as a fragment.
+  text: Choice C is incorrect. The final semicolon is appropriate, but a comma cannot clearly separate
+    the first two entries because each includes an internal comma.
 distractors:
 - option: A
   error: comma-crowding
   note: Commas would not clearly separate the station entries from the commas within their descriptions.
 - option: B
-  error: colon-in-list-item
-  note: A colon cannot serve as the separator between these list entries and would interrupt the
-    series after its introduction.
+  error: wrong-boundary-punctuation
+  note: The first semicolon is correct, but a comma cannot separate the final entry from internal
+    commas in the descriptions.
 - option: C
-  error: inconsistent-series-separator
-  note: A period would break the series and leave “East cut, open to prevailing wind; and South
-    pool, bordered by sedges” as a fragment.
+  error: comma-before-final-item
+  note: The final semicolon is correct, but a comma cannot clearly separate the first two entries
+    because each includes an internal comma.
