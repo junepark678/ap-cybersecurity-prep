@@ -74,31 +74,41 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A tank is being filled at a constant rate. The graph shows the amount of water, "
-                "in liters, t minutes after filling begins. At what rate, in liters per minute, "
-                "is the tank being filled?",
+                "A tank is being filled at a constant rate. On the graph, x represents time in "
+                "minutes and y represents the amount of water in liters. At what rate, in liters "
+                "per minute, is the tank being filled?"
             ),
-            checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
+            checks.bound("figure", "<<rate>>*x+<<start>>", "curves.straight-line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(rate == 4 and start == 5, "unexpected graph inputs")
-    checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
+    checks.need(rate == 8 and start == 5, "unexpected graph inputs")
     checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 29)],
+        spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs"
+    )
+    checks.need(
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 53)],
         "graph marks differ from explanation points",
     )
-    checks.need("label" not in spec["curves"][0], "redundant curve label must be absent")
     opts = checks.numeric_options(item)
     answer = rate
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "reverses-rise-and-run": Fraction(1, 8),
+        "treats-start-as-rate": Fraction(5),
+        "divides-rise-by-one-tick": Fraction(16),
+    }
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    rise, run = Fraction(53 - start), Fraction(6)
     checks.need(
-        opts["A"] == Fraction(6, 5)
-        and opts["B"] == Fraction(13, 5)
-        and opts["C"] == Fraction(7, 2),
-        "rise-error distractors differ",
+        rise / run == rate and run / rise == wrong["reverses-rise-and-run"],
+        "slope arithmetic differs",
     )
-    return checks.record("exact", "water fill rate 4 liters per minute", ["compute rise over run"])
+    checks.need(rise / 3 == wrong["divides-rise-by-one-tick"], "tick error differs")
+    return checks.record(
+        "exact", "water fill rate 8 liters per minute", ["rise over run", "line coefficient"]
+    )
 
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:

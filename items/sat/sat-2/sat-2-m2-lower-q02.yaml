@@ -30,44 +30,44 @@ fingerprint:
   direction: select-model
 stem:
 - type: paragraph
-  text: A tank is being filled at a constant rate. The graph shows the amount of water, in liters, t minutes after filling begins. At what rate, in liters per minute, is the tank being filled?
+  text: A tank is being filled at a constant rate. On the graph, x represents time in minutes and y represents the amount of water in liters. At what rate, in liters per minute, is the tank being filled?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. The graph marks (0, 5) and (6, 29), so the amount rises
-    24 liters in 6 minutes. The rate is 24/6 = 4 liters per minute. Choice A uses
-    a rise of 7.2 liters, so A is incorrect. Choice B uses a rise of 15.6 liters
-    and Choice C uses 21 liters over the same interval, so neither gives the
-    graph's 24-liter rise.
+  text: Choice C is correct. The straight line passes through (0, 5) and (6, 29),
+    so its rate is (53 − 5)/6 = 8 liters per minute. Choice A reverses rise and
+    run, calculating 6/48 = 0.125. Choice B uses the starting amount, 5 liters,
+    as the rate. Choice D divides the full 48-liter rise by one 3-minute tick,
+    giving 16 liters per minute.
 distractors:
 - option: A
-  error: uses-partial-rise
-  note: Uses a rise of 7.2 liters over the 6-minute interval.
+  error: reverses-rise-and-run
+  note: Calculates 6 minutes divided by a 48-liter rise, giving 0.125.
 - option: B
-  error: uses-misread-rise
-  note: Uses a rise of 15.6 liters over the 6-minute interval.
-- option: C
-  error: uses-nearby-rise
-  note: Uses a rise of 21 liters over the 6-minute interval.
+  error: treats-start-as-rate
+  note: Uses the starting amount of 5 liters as liters per minute.
+- option: D
+  error: divides-rise-by-one-tick
+  note: Divides the 48-liter rise by one 3-minute tick, giving 16.
 skeleton: Find a constant rate from the rise and run on a line graph.
 params:
-  rate: 4
+  rate: 8
   start: 5
 task: At what rate, in liters per minute, is the tank being filled?
 bindings:
 - in: stem
-  text: A tank is being filled at a constant rate. The graph shows the amount of water, in liters, t minutes after filling begins. At what rate, in liters per minute, is the tank being filled?
+  text: A tank is being filled at a constant rate. On the graph, x represents time in minutes and y represents the amount of water in liters. At what rate, in liters per minute, is the tank being filled?
 - in: figure
-  at: curves.line.expr
+  at: curves.straight-line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: '1.2'
-  B: '2.6'
-  C: '3.5'
-  D: '4.0'
-key: D
+  A: '0.125'
+  B: '5.000'
+  C: '8.000'
+  D: '16.000'
+key: C
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
-  alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (6, 29). The curve line has the marked points (0, 5) (labelled) and (6, 29) (labelled).
+  alt: Graph of a straight line on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the straight line starts at (0, 5), rises to (6, 53). The straight line has the marked points (0, 5) (labelled) and (6, 53) (labelled).
