@@ -5,9 +5,9 @@ title: Participation and electricity-use decline
 x_label: District
 y_label: Percent
 categories:
-- Cedar
-- Birch
-- Elm
+- Alder
+- Juniper
+- Rowan
 series:
 - id: participation
   label: Eligible homes participating (%)

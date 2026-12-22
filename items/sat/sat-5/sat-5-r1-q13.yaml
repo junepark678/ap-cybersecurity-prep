@@ -24,62 +24,61 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-data-to-support-claim
-  concept: matched-extremes-in-graph
+  concept: equal-adjacent-changes-in-graph
   evidence_kind: bar-graph
-  direction: matched-extremes
+  direction: adjacent-change-pattern
 passage:
   kind: text
   paragraphs:
   - A regional council compared the share of eligible homes that joined an insulation-grant program
     with the percentage decline in average monthly electricity use in three districts. Each district
     had 100 eligible homes, so participation is reported as a percentage of that same-sized group.
-    The council’s graph displays participation and electricity-use decline for each district. The
-    districts differed in building age, so the council treated the graph as an initial comparison
-    rather than proof that the grants alone caused any change. It plans to examine household participation
-    and weather records before deciding whether to expand the program.
+    The council’s graph displays participation and electricity-use decline for Alder, Juniper, and
+    Rowan. The districts differed in building age, so the council treated the graph as an initial
+    comparison rather than proof that the grants alone caused any change. It plans to examine household
+    participation and weather records before deciding whether to expand the program.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the graph to support the claim that the districts with
-    more grant participation saw larger declines in electricity use?
+  text: Which choice most effectively uses the graph to describe how participation and electricity-use
+    decline change from Alder to Juniper and from Juniper to Rowan?
 options:
-  A: Cedar’s participation was 68% and its decline 18%; Elm’s participation was 20% and its decline
-    4%.
-  B: Cedar’s participation was 68% and decline 18%; Birch’s participation was 44% and decline 4%.
-  C: Cedar’s participation was 18% and decline 68%; Elm’s participation was 4% and decline 20%.
-  D: Cedar had 68% participation and an 18% decline in electricity use.
+  A: Each step shows a 24-point participation drop and a 7-point decline drop.
+  B: Participation drops 24 points each step; decline drops 7, then 3 points.
+  C: Both measures drop 24 and 7 points, respectively, then stay level.
+  D: The first drops are 24 and 7 points; the next are 20 and 4 points.
 key: A
 support:
   quotes:
-  - Each district had 100 eligible homes
-  - The districts differed in building age, so the council treated the graph as an initial comparison
-    rather than proof that the grants alone caused any change
+  - The council’s graph displays participation and electricity-use decline for Alder, Juniper, and
+    Rowan.
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The graph shows Cedar at the high end of both measures and Elm at
-    the low end: greater participation coincides with a larger decline at these two endpoints.'
+  text: Choice A is correct. The plotted pairs are Alder (68%, 18%), Juniper (44%, 11%), and Rowan
+    (20%, 4%). Both adjacent steps show drops of 24 points in participation and 7 points in decline.
 - type: paragraph
-  text: Choice B is incorrect. The graph assigns a 4% decline to Elm; Birch’s decline is 11%.
+  text: Choice B is incorrect. Rowan’s decline is 4%, seven points below Juniper’s 11%, not three.
 - type: paragraph
-  text: Choice C is incorrect. These values reverse the graph’s participation and decline series.
+  text: 'Choice C is incorrect. From Juniper to Rowan, both values fall again: participation by
+    24 points and decline by 7.'
 - type: paragraph
-  text: Choice D is incorrect. Cedar’s values are accurate, but one district alone cannot show that
-    districts with higher participation had larger declines.
+  text: Choice D is incorrect. Rowan’s values are 20% and 4%; compared with Juniper, the drops are
+    24 and 7 points.
 distractors:
 - option: B
-  error: cross-district-pairing
-  note: The graph assigns a 4% decline to Elm; Birch’s decline is 11%.
+  error: second-decline-difference
+  note: Rowan’s decline is 4%, seven points below Juniper’s 11%, not three.
 - option: C
-  error: series-swapped
-  note: These values reverse the graph’s participation and decline series.
+  error: ignores-second-step
+  note: 'From Juniper to Rowan, both values fall again: participation by 24 points and decline by
+    7.'
 - option: D
-  error: single-district-evidence
-  note: Cedar’s values are accurate, but one district alone cannot show that districts with higher
-    participation had larger declines.
+  error: uses-rowan-levels-as-changes
+  note: Rowan’s values are 20% and 4%; compared with Juniper, the drops are 24 and 7 points.
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
   alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District,
-    with the categories Cedar, Birch and Elm; the vertical axis shows Percent from 0 to 80. It shows
-    Eligible homes participating (%) and Electricity-use decline (%).'
-  long_description: 'Eligible homes participating (%) by district: Cedar: 68; Birch: 44; Elm: 20.
-    Electricity-use decline (%) by district: Cedar: 18; Birch: 11; Elm: 4.'
+    with the categories Alder, Juniper and Rowan; the vertical axis shows Percent from 0 to 80.
+    It shows Eligible homes participating (%) and Electricity-use decline (%).'
+  long_description: 'Eligible homes participating (%) by district: Alder: 68; Juniper: 44; Rowan:
+    20. Electricity-use decline (%) by district: Alder: 18; Juniper: 11; Rowan: 4.'

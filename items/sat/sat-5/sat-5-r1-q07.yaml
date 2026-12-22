@@ -40,7 +40,7 @@ stem:
   text: Which choice best describes the function of the detail that the two neighborhood groups
     missed the final meeting?
 options:
-  A: 'It marks a limit of the signed plan: absent groups had proposals on its unresolved use.'
+  A: It shows theater use stayed open while two groups with proposals were absent.
   B: It shows that repair and event provisions were settled before delegates gathered.
   C: It redirects the report from the plan to delegates’ personal histories.
   D: It indicates that every group represented at the meeting rejected the signed provisions.
@@ -51,15 +51,15 @@ support:
   - it leaves the theater’s future use for another session
 rationale:
 - type: paragraph
-  text: Choice A is correct. The report says the groups had proposals on future use and missed the
-    final meeting, while the signed plan leaves that question for another session. Their absence
-    marks a limit on the plan’s scope without showing that they had never participated.
+  text: Choice A is correct. The report says the groups had proposals about future use and missed
+    the final meeting, while the signed plan leaves that question open. Their absence marks a limit
+    of the plan without establishing why the issue was deferred.
 - type: paragraph
   text: Choice B is incorrect. The report says delegates agreed on those provisions; it does not
     say when the agreement was reached.
 - type: paragraph
-  text: Choice C is incorrect. The attendance detail concerns groups’ proposals and the plan’s unresolved
-    use, not delegates’ biographies.
+  text: Choice C is incorrect. The attendance detail concerns the theater’s unresolved future use,
+    not delegates’ biographies.
 - type: paragraph
   text: Choice D is incorrect. The report says two groups missed the final meeting and that delegates
     signed the agreed provisions.
@@ -70,8 +70,7 @@ distractors:
     was reached.
 - option: C
   error: topic-shift
-  note: The attendance detail concerns groups’ proposals and the plan’s unresolved use, not delegates’
-    biographies.
+  note: The attendance detail concerns the theater’s unresolved future use, not delegates’ biographies.
 - option: D
   error: rejection-inference
   note: The report says two groups missed the final meeting and that delegates signed the agreed
