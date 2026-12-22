@@ -1,0 +1,210 @@
+model: gpt-6.1-terra
+scores:
+- solver: gpt-astra
+  item: bc-3-frq-a-q01
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 8429195156c5a128332bb2e0da98ad5e10ea99909fe0f59076dfb2549cd7ba3c
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q01
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 096a5b3f0a9ee6638048f2fb8f3849db66590850c8eca3daeffffd78e27452ca
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q01
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: edb239813dcc1f97fa28c7128da44fcc99b526253d430180fee2f398a12212aa
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q01
+  part: d
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: c27a2fd3015dfe282abd2caf67eabda7813364ec8cbd232f31b90c07ce231b5f
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q02
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: eef9ff5fee3142f0279e6e4520d2a8eb6651be06a536ef7bce2058be2d0bbb54
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q02
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: e0b8ab48ddb43267e0700152db97a43ed016622a2ccd68dc2a32ed0610cdbbdc
+  agrees: true
+  points:
+    b1: true
+    b2: true
+    b3: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q02
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 938df57eccb49519827b4a06791ef7328ad39bc18c9d2752bcf60fe67a6a6e21
+  agrees: true
+  points:
+    c1: true
+    c2: true
+- solver: gpt-astra
+  item: bc-3-frq-a-q02
+  part: d
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: eef1dd858ffe16e059b10a3e53bffda2998f3abd24d83d6352ae3804ec6757af
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q01
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: b421a5ed840cfd5aacba1bd7a4fa32caa6aa8012bef62a7db9f7854edad43eef
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q01
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: c49598e4d8ecd7b23ebf1b4b54b546332450bb3ac537a18cf9603cfa283e02d8
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q01
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 046e6d16aafffee6e8b60c697bf08215c8e3facb83f0a473003e493b45bfe966
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q01
+  part: d
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 778354a0abae22840ff0de43bbeed15e6a4f130443cedf846cbc04f9e49e16c7
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q02
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 958fd8fe15427854f3ac410a556777e368591d1e9e38b5028724143f59d84fe9
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q02
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 7be82f0d5f4f43e8c70a3b4cfc98c31936e1401334626d5c8a83fbaf5fc2bd5e
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q02
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: b732aa0415a6b3fdd1bfd8a15c0a9eb2551202b2464ecb70dbdbd6c6f54943c9
+  agrees: true
+  points:
+    c1: true
+    c2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q02
+  part: d
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 13b0b6264ca5583b848e617e69053ca2fefa12411af7288ee9a3eeb24c157d30
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q03
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: a6db8ab0ba4df99e959f95297c7f51c0a748b260ec91dd5e93309a8e3152b112
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q03
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: d4e76b6ca46a47fed5763956cde0b705cceacc347237d4a87da0403544948767
+  agrees: true
+  points:
+    b1: true
+    b2: true
+    b3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q03
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: 8445ab57554f54f5ce6e39faf06c81e0acdd39da1a654283fc842152b202342b
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q04
+  part: a
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: f49c869fd65ea11a48962105ceda09215d48bb311c80e1e943ba09b1183f7fae
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q04
+  part: b
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: aa04d5921da4a61a00ec800ba42e5d504622bed1652829dc3097724e1abe0f2b
+  agrees: true
+  points:
+    b1: true
+    b2: true
+    b3: true
+- solver: gpt-astra
+  item: bc-3-frq-b-q04
+  part: c
+  sealed_sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
+  item_hash: e9cf776cb50efa2b70bce1908765aed4c4bab121ff8a3f6da6b8c8ffb955ae7a
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
