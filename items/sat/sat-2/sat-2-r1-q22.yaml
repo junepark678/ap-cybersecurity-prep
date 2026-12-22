@@ -24,50 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: comma-before-contrastive-subordinate-clause
-  evidence_kind: clause-relationship
-  direction: conventions
+  concept: verb-form-from-sequence-and-subject-number
+  evidence_kind: event-timing-plus-subject-agreement
+  direction: select-form-fitting-both-cues
 passage:
   kind: text
   paragraphs:
-  - Marine biologists mapped eelgrass in two shallow coves. In the cove where loose sediment often
-    covered the bottom after storms, seedlings were scarce; in the cove where the seafloor stayed firm,
-    adult plants persisted. Divers also measured light because floating algae can shade young shoots.
-    The team recorded both patterns, although the sediment measure varied sharply after storms______
+  - Marine biologists mapped eelgrass in two shallow coves, where loose sediment often covered
+    the bottom after storms and seedlings were scarce, while adult plants persisted where the seafloor
+    stayed firm. Before a second survey, technicians recalibrated every sensor. By the time analysts
+    compared the records, the measurements from the two coves ______ on a common scale, allowing the
+    team to separate changes in the readings from changes in the eelgrass.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the light readings remained stable.'
-  B: ' the light readings remained stable.'
-  C: '; the light readings remained stable.'
-  D: '; although the light readings remained stable.'
-key: C
+  A: had been converted
+  B: was converted
+  C: have been converted
+  D: were being converted
+key: A
 support:
   quotes:
-  - The team recorded both patterns
-  - although the sediment measure varied sharply after storms
-  convention: clause-boundaries-and-coordination
+  - Before a second survey, technicians recalibrated every sensor.
+  - By the time analysts compared the records
+  - the measurements from the two coves
+  convention: past-perfect-tense-and-subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Although” has already introduced a dependent clause within the sentence;
-    before the blank, “The team recorded both patterns” is a complete independent clause. A semicolon
-    correctly starts the second independent clause.
+  text: Choice A is correct. The plural subject “measurements” takes “had been converted,” and the conversion
+    happened before the later comparison, so the past perfect marks the earlier completed action. Both
+    the subject number and the event sequence matter.
 - type: paragraph
-  text: Choice A is incorrect. The text after the comma is an independent clause, so the comma alone
-    creates a comma splice.
+  text: Choice B is incorrect. “Was” is singular and does not agree with the plural subject “measurements,”
+    even though its simple past tense could describe the earlier conversion.
 - type: paragraph
-  text: Choice B is incorrect. The independent clauses run together without a joining mark or conjunction.
+  text: Choice C is incorrect. “Have been converted” is plural, but the present perfect does not fit an action
+    completed before the past comparison.
 - type: paragraph
-  text: Choice D is incorrect. The text after the semicolon is dependent, not an independent clause; a semicolon
-    cannot join it to the independent clause before it.
+  text: Choice D is incorrect. “Were being converted” agrees with “measurements” but describes a process under way, not the
+    completed conversion required before the analysts compared the records; the past perfect is needed for that sequence.
 distractors:
-- option: A
-  error: comma-splice
-  note: The text after the comma is an independent clause, so the comma alone creates a comma splice.
 - option: B
-  error: fused-sentence
-  note: The independent clauses run together without a joining mark or conjunction.
+  error: singular-verb-with-plural-subject
+  note: “Was” is singular, while the subject “measurements” is plural.
+- option: C
+  error: present-perfect-breaks-sequence
+  note: The comparison is in the past, so the earlier conversion requires past perfect rather than present perfect.
 - option: D
-  error: semicolon-before-subordinator
-  note: “Although” introduces a dependent clause, so it cannot follow a semicolon as though it were independent.
+  error: simple-past-misses-sequence
+  note: “Were being converted” has plural agreement but describes an ongoing process rather than the completed earlier conversion.

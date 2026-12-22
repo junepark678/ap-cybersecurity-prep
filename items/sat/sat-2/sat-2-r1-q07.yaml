@@ -39,33 +39,38 @@ stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
-  A: It contrasts two museums and argues for one collecting policy.
+  A: 'Labels solve comparison; trays make specimens easier to retrieve; the catalog retains provenance records.'
   B: It contrasts a retrieval fix with a comparison solution and a recordkeeping aid.
-  C: It follows a specimen from collection through its eventual release.
-  D: It lists catalog features without showing how they address a difficulty.
+  C: 'Trays replace the label system; the catalog groups specimens so researchers can compare wing patterns.'
+  D: 'Labels fall short; the catalog replaces trays as the tool for side-by-side comparison and recordkeeping.'
 key: B
 support:
   quotes:
   - left comparison dependent on opening separate cabinets
   - arranged selected specimens on sliding trays
+  - linked each tray to its records in a catalog
+  - catalog preserves provenance
 rationale:
 - type: paragraph
-  text: Choice B is correct. Labels ease retrieval but not comparison; trays enable comparison, while
-    the catalog preserves provenance.
+  text: Choice B is correct. Labels improve retrieval but leave comparisons split across cabinets.
+    Trays put selected specimens side by side, and the catalog linked to each tray preserves provenance
+    without doing the comparison itself.
 - type: paragraph
-  text: Choice A is incorrect. The passage discusses one museum and does not advocate a policy comparison.
+  text: Choice A is incorrect. It assigns comparison to labels, although they only make specimens
+    easier to find; trays, not labels, enable side-by-side study.
 - type: paragraph
-  text: Choice C is incorrect. No specimen is released; the sequence concerns storage and access.
+  text: Choice C is incorrect. The trays supplement the label change rather than replace it, and the
+    catalog preserves provenance rather than comparing wing patterns.
 - type: paragraph
-  text: Choice D is incorrect. The passage explains why the first change falls short and distinguishes
-      the trays' comparison function from the catalog's recordkeeping function.
+  text: "Choice D is incorrect. The catalog does not replace the trays as a comparison tool: it links
+    each tray to records and preserves provenance, while the trays enable side-by-side study."
 distractors:
 - option: A
-  error: invented-comparison
-  note: The passage discusses one museum and does not advocate a policy comparison.
+  error: swaps-function
+  note: Labels help locate specimens; they do not enable comparison across cabinets.
 - option: C
-  error: invented-sequence
-  note: No specimen is released; the sequence concerns storage and access.
+  error: misassigns-catalog-role
+  note: The trays, not the catalog, enable side-by-side comparison; the catalog preserves provenance.
 - option: D
-  error: ignores-causal-structure
-  note: It assigns separate functions to the trays and catalog and explains the label change's limit.
+  error: overstates-replacement
+  note: The catalog links records to trays but does not replace trays as the means of side-by-side study.

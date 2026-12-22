@@ -25,35 +25,36 @@ provenance:
 fingerprint:
   task_shape: contextual-word-choice
   concept: authorship-evidence-limits
-  evidence_kind: compatible-materials-and-ambiguous-signature-sequence
+  evidence_kind: compatible-materials-plus-restoration-chronology
   direction: withhold-attribution
 passage:
   kind: text
   paragraphs:
-  - A conservator examined a portrait whose signature had been added over a later layer of varnish.
-    The canvas and pigments match the artist's documented materials. Yet the signature lies above
-    a varnish layer applied after the pigments, and the catalog records that owners sometimes
-    renewed signatures during restoration. The museum therefore describes the portrait's authorship
-    as ______. The materials support the attribution, but the signature cannot establish who made it.
+  - A conservator examined a portrait whose canvas and pigments match an artist's documented materials.
+    Restoration records date a varnish layer to decades after the paint was applied; the signature
+    sits on top of that varnish. Because owners sometimes renewed signatures during restoration, the
+    museum keeps the artist's name on the label but describes the attribution as ______. The materials
+    support that identification, while the signature adds no reliable evidence about the painter.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
   A: authenticated
-  B: provisional
+  B: qualified
   C: contested
-  D: indeterminate
+  D: anonymous
 key: B
 support:
   quotes:
-  - canvas and pigments match the artist's documented materials
+  - canvas and pigments match an artist's documented materials
   - owners sometimes renewed signatures during restoration
-  - the signature cannot establish who made it
+  - Restoration records date a varnish layer to decades after the paint was applied; the signature sits on top of that varnish.
+  - the museum keeps the artist's name on the label
 rationale:
 - type: paragraph
-  text: Choice B is correct. The materials support the attribution, while the later varnish and
-      restoration practice prevent the signature from confirming it; the evidence favors but does
-      not settle the attribution.
+  text: Choice B is correct. The restoration chronology places the signature on varnish applied
+    decades after the paint, so it may have been renewed later. The museum retains the artist's name
+    because the materials support it, but qualifies the attribution because the signature cannot authenticate it.
 - type: paragraph
   text: Choice A is incorrect. Matching materials and a signature are not enough to authenticate
       the work when the signature may postdate the paint.
@@ -61,8 +62,9 @@ rationale:
   text: Choice C is incorrect. No competing experts or public disagreement are described; the
       uncertainty comes from the limits of the physical evidence.
 - type: paragraph
-  text: Choice D is incorrect. The museum still records an attribution, and the material evidence
-      bears on it even though it cannot decide it.
+  text: Choice D is incorrect. “Anonymous” says that no artist is identified; here the museum keeps
+    the artist's name as a qualified attribution, supported by the materials but not verified by
+    the later signature.
 distractors:
 - option: A
   error: overstates-evidence
@@ -71,5 +73,5 @@ distractors:
   error: adds-conflict
   note: The passage gives no dispute among researchers; the uncertainty is evidentiary.
 - option: D
-  error: misstates-significance
-  note: The museum records an attribution and supporting evidence, so authorship is not irrelevant.
+  error: contradicts-evidence
+  note: “Anonymous” would erase the named attribution the museum retains; the materials support that qualified identification.
