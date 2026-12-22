@@ -19,7 +19,7 @@ Q07, Q08, Q09 = (f"bc-5-mcq-b-q{n:02}" for n in (7, 8, 9))
 
 def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = item or load(Q07)
-    start, mid1, mid2, end, r0, r1, r2, r3 = inputs(
+    start, mid1, mid2, end, r0, r1, r2, r3, initial = inputs(
         item,
         "start",
         "mid1",
@@ -29,21 +29,21 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "r1",
         "r2",
         "r3",
+        "initial",
         task=item["task"],
         bindings=[
             bound(
                 "stem",
                 (
-                    "A sensor records the rate at which water enters a basin. "
-                    "The rate R(t), in liters per minute, "
-                    "is listed below. Use the trapezoidal rule to estimate "
-                    "the amount entering from "
-                    "t=<<start>> to t=<<end>> minutes."
+                    "A reservoir starts with 20 liters. Its signed rate R(t), in "
+                    "liters per minute, is listed at unequal intervals. Estimate the reservoir "
+                    "amount at t=<<end>> minutes using the trapezoidal rule."
                 ),
                 "0",
             ),
+            bound("stem", "A reservoir starts with <<initial>> liters.", "0"),
             bound("stem", "Time t (minutes)", "1.columns.0"),
-            bound("stem", "Rate R(t) (liters per minute)", "1.columns.1"),
+            bound("stem", "Signed rate R(t) (liters per minute)", "1.columns.1"),
             *[
                 bound("stem", f"<<{name}>>", f"1.rows.{row}.{col}")
                 for row, pair in enumerate(
@@ -54,29 +54,33 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     need(
-        (start, mid1, mid2, end, r0, r1, r2, r3) == (0, 2, 4, 6, 3, 5, 4, 2),
-        "frozen bound table values",
+        (start, mid1, mid2, end, r0, r1, r2, r3) == (0, 1, 3, 6, 4, -2, 3, -1),
+        "frozen bound inputs",
     )
+    need(initial == 20, "starting amount")
     table = item["stem"][1]
     need(
         table["type"] == "table" and table["alt"] == bc_items.table_alt(table),
         "actual table has matching accessible text",
     )
     widths = (mid1 - start, mid2 - mid1, end - mid2)
-    need(len(set(widths)) == 1, "table spacing is equal")
-    h = float(widths[0])
+    need(widths == (1, 2, 3), "table intervals are unequal")
     values = list(map(float, (r0, r1, r2, r3)))
-    trapezoids = sum(h * (a + b) / 2 for a, b in zip(values, values[1:]))
-    expanded = h / 2 * (values[0] + 2 * values[1] + 2 * values[2] + values[3])
-    need(trapezoids == expanded == 23, "interval trapezoids and expanded rule agree")
+    changes = [float(w) * (a + b) / 2 for w, a, b in zip(widths, values, values[1:])]
+    trapezoids = sum(changes)
+    final_amount = initial + trapezoids
+    need(
+        changes == [1, 1, 3] and trapezoids == 5 and final_amount == 25,
+        "signed interval changes and final amount",
+    )
     options = {k: float(bc_items.plain_option(v)) for k, v in item["options"].items()}
-    need(options == {"A": 15, "B": 17, "C": 23, "D": 24}, "all choices")
-    keyed(item, [letter for letter, value in options.items() if value == trapezoids])
+    need(options == {"A": 22, "B": 24, "C": 25, "D": 29}, "all choices")
+    keyed(item, [letter for letter, value in options.items() if value == final_amount])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key agrees with frozen plan")
     distractor_values = {
-        "A": h * ((values[1] + values[2]) / 2 + (values[2] + values[3]) / 2),
-        "B": h * ((values[0] + values[1]) / 2 + (values[1] + values[2]) / 2),
-        "D": h * (values[0] + values[1] + values[2]),
+        "A": initial + changes[0] + changes[1],
+        "B": initial + changes[1] + changes[2],
+        "D": initial + sum(float(w) * v for w, v in zip(widths, values[:-1])),
     }
     need(
         all(options[k] == v for k, v in distractor_values.items()),
@@ -85,12 +89,14 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     errors = {d["option"]: d["error"] for d in item["distractors"]}
     need(
         errors
-        == {"A": "omit-first-interval", "B": "omit-final-interval", "D": "left-endpoint-sum"},
+        == {"A": "omit-final-interval", "B": "omit-first-interval", "D": "left-endpoint-sum"},
         "distractor labels identify the computed errors",
     )
     need(item["slot"]["check"] == "exact", "frozen check type")
     return record(
-        "exact", "23", ["sum-of-interval-trapezoids", "expanded-composite-trapezoid-rule"]
+        "exact",
+        "25",
+        ["sum-of-unequal-interval-trapezoids", "add-signed-change-to-initial-amount"],
     )
 
 
