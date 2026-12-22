@@ -40,48 +40,43 @@ stem:
   - Did not complete
   rows:
   - - A
-    - '12'
-    - '18'
+    - '14'
+    - '16'
   - - B
-    - '20'
-    - '10'
+    - '26'
+    - '14'
   - - C
-    - '8'
-    - '32'
-  alt: Workshop A, Completed 12, Did not complete 18. Workshop B, Completed 20, Did not complete 10. Workshop
-    C, Completed 8, Did not complete 32.
+    - '10'
+    - '30'
+  alt: Workshop A, Completed 14, Did not complete 16. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
 rationale:
 - type: paragraph
-  text: Choice B is correct. Among certified participants in A or B there are 12+20=32. Of those, 12 attended
-    A, so the probability is 12/32=0.375. As an independent check, the restricted certified group splits
-    into 12 in A and 20 in B, and 12/32 is the A share.
+  text: "Choice B is correct. Restricting to completed participants in A or B gives 14+26=40 people; 14 attended A, so the probability is 14/40=0.350=7/20. The A-to-B count ratio is 14:26, giving the same share 14/(14+26)=7/20."
 - type: paragraph
-  text: Choice A is incorrect. Includes Workshop C in the conditional group, giving 12/(12+20+8)=0.300.
+  text: "Choice A is incorrect. Including completed participants from C gives 14/(14+26+10)=0.280."
 - type: paragraph
-  text: Choice C is incorrect. Uses the A-row completion rate, 12/(12+18)=0.400, instead of conditioning
-    on completion.
+  text: "Choice C is incorrect. The completion rate within A is 14/(14+16)≈0.467, but that is not the requested condition."
 - type: paragraph
-  text: 'Choice D is incorrect. Adds the A completed count to the B noncompletion count, then divides
-    by 40: (12+10)/40=0.550.'
+  text: "Choice D is incorrect. Reversing the condition within A/B gives 16/(16+14)≈0.533 among participants who did not complete."
 distractors:
 - option: A
   error: includes-workshop-c
-  note: Includes Workshop C in the conditional group, giving 12/(12+20+8)=0.300.
+  note: "Includes C among completed A/B/C participants: 14/(14+26+10)=0.280."
 - option: C
-  error: reverses-conditional-counts
-  note: Uses the A-row completion rate, 12/(12+18)=0.400, instead of conditioning on completion.
+  error: uses-a-row-rate
+  note: "Uses the A completion rate: 14/(14+16)≈0.467."
 - option: D
-  error: misreads-table-entry
-  note: 'Adds the A completed count to the B noncompletion count, then divides by 40: (12+10)/40=0.550.'
+  error: reverses-conditional-counts
+  note: "Conditions on noncompletion within A/B: 16/(16+14)≈0.533."
 skeleton: Restrict a two-way frequency table to specified groups and outcome, then form a conditional
   probability.
 params:
-  ac: 12
-  an: 18
-  bc: 20
-  bn: 10
-  cc: 8
-  cn: 32
+  ac: 14
+  an: 16
+  bc: 26
+  bn: 14
+  cc: 10
+  cn: 30
 task: what is the probability that the participant attended Workshop A?
 bindings:
 - in: stem
@@ -121,8 +116,8 @@ bindings:
   at: 1.rows.2.2
   text: <<cn>>
 options:
-  A: '0.300'
-  B: '0.375'
-  C: '0.400'
-  D: '0.550'
+  A: '0.280'
+  B: '0.350'
+  C: '0.467'
+  D: '0.533'
 key: B
