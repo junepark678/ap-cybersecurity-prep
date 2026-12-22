@@ -30,9 +30,9 @@ fingerprint:
   direction: translate-upper-bound
 stem:
 - type: paragraph
-  text: At a booth with at most 30 hours, bracelets take 2 hours each and necklaces take 3 each. Workers
-    used 6 hours for bracelets and plan 8 more. What is the greatest whole number of additional necklaces
-    within the limit?
+  text: At a booth with at most 30 hours, bracelets take 2 hours each and necklaces 3 hours each. Workers
+    used 6 hours making bracelets and will spend 8 more hours making bracelets. Find the greatest whole
+    number of additional necklaces.
 rationale:
 - type: paragraph
   text: Choice A is correct. The planned bracelet work uses 6+8=14 hours, leaving at most 30−14=16 hours
@@ -61,12 +61,12 @@ params:
   necklace_hours: 3
   spent_hours: 6
   planned_hours: 8
-task: What is the greatest whole number of additional necklaces within the limit?
+task: Find the greatest whole number of additional necklaces.
 bindings:
 - in: stem
   text: At a booth with at most <<hours>> hours, bracelets take <<bracelet_hours>> hours each and necklaces
-    take <<necklace_hours>> each. Workers used <<spent_hours>> hours for bracelets and plan <<planned_hours>>
-    more. What is the greatest whole number of additional necklaces within the limit?
+    <<necklace_hours>> hours each. Workers used <<spent_hours>> hours making bracelets and will spend
+    <<planned_hours>> more hours making bracelets. Find the greatest whole number of additional necklaces.
 options:
   A: '5'
   B: '6'

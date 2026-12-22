@@ -85,16 +85,15 @@ def q20():
         "vertical_clearance",
         "horizontal_clearance",
         "pi",
-        task="Find remaining area.",
+        task="Find remaining area in square inches.",
         bindings=[
             bound(
                 "stem",
-                "Panel perimeter is <<perimeter>> inches; it is "
-                "<<width_difference>> inches wider than tall. "
-                "Centered circular cutout edge is <<vertical_clearance>> inches from each "
-                "vertical side and <<horizontal_clearance>> inch from each horizontal side. "
-                "Use <<pi>> for π. "
-                "Find remaining area.",
+                "Rectangular panel perimeter is <<perimeter>> inches; width exceeds height by "
+                "<<width_difference>> inches. Centered circular cutout is "
+                "<<vertical_clearance>> "
+                "inches from each vertical side and <<horizontal_clearance>> inch from each "
+                "horizontal side. Use π=<<pi>>. Find remaining area in square inches.",
             ),
             bound(
                 "path",

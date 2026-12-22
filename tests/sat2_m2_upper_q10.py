@@ -139,16 +139,15 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "necklace_hours",
         "spent_hours",
         "planned_hours",
-        task="What is the greatest whole number of additional necklaces within the limit?",
+        task="Find the greatest whole number of additional necklaces.",
         bindings=[
             checks.bound(
                 "stem",
                 "At a booth with at most <<hours>> hours, bracelets take "
                 "<<bracelet_hours>> hours each "
-                "and necklaces take <<necklace_hours>> each. "
-                "Workers used <<spent_hours>> hours for "
-                "bracelets and plan <<planned_hours>> more. What is the greatest whole number of "
-                "additional necklaces within the limit?",
+                "and necklaces <<necklace_hours>> hours each. Workers used <<spent_hours>> hours "
+                "making bracelets and will spend <<planned_hours>> more hours making bracelets. "
+                "Find the greatest whole number of additional necklaces.",
             )
         ],
     )
