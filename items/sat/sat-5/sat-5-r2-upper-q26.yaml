@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: paired-archive-records-reveal-style-change
+  concept: paired-costume-records-style-shift
   evidence_kind: notes-measurement-and-result
   direction: explain-added-value
 passage:
@@ -45,8 +45,8 @@ stem:
     goal?
 options:
   A: The archive published a guide pairing diary entries with costume inventories.
-  B: At six productions, archivists recorded dates and descriptions of the costumes.
-  C: The dated diaries and costume inventories show when the theater shifted its production style.
+  B: Archivists recorded dates and costume descriptions from the diaries for six productions.
+  C: The paired records reveal a shift from elaborate period dress to simpler contemporary clothing.
   D: Stage managers kept diaries for six productions between 1910 and 1930.
 key: C
 support:
@@ -60,27 +60,25 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice C is correct. The dated entries and corresponding costume descriptions connect the
-    timing with the change in style.
+  text: Choice C is correct. The paired records show the documented shift from elaborate period
+    dress to simpler contemporary clothing.
 - type: paragraph
-  text: Choice A is incorrect. This identifies the guide but does not explain the historical pattern
-    the paired records revealed.
+  text: Choice A is incorrect. This names the archive’s guide but does not state the change in production
+    style it helps reveal.
 - type: paragraph
-  text: Choice B is incorrect. This describes what archivists recorded but omits the change in production
-    style those records show.
+  text: Choice B is incorrect. This accurately describes the records but does not explain the change
+    they reveal.
 - type: paragraph
-  text: Choice D is incorrect. This gives the records’ source and date range but does not explain
-    what pairing them with costume inventories revealed.
+  text: Choice D is incorrect. This gives the diaries’ source and date span but not the style change
+    revealed by comparison.
 distractors:
 - option: A
   error: artifact-without-finding
-  note: This identifies the guide but does not explain the historical pattern the paired records
-    revealed.
+  note: This names the archive’s guide but does not state the change in production style it helps
+    reveal.
 - option: B
   error: method-without-inference
-  note: This describes what archivists recorded but omits the change in production style those records
-    show.
+  note: This accurately describes the records but does not explain the change they reveal.
 - option: D
-  error: context-without-comparison
-  note: This gives the records’ source and date range but does not explain what pairing them with
-    costume inventories revealed.
+  error: context-without-inference
+  note: This gives the diaries’ source and date span but not the style change revealed by comparison.

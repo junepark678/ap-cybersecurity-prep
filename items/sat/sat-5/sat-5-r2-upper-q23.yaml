@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition
-  concept: altered-reprise-literary-inference
+  concept: recurring-melody-altered-reprise
   evidence_kind: temporal-sequence
   direction: state-result
 passage:
@@ -40,8 +40,8 @@ stem:
   text: Which choice most logically completes the text?
 options:
   A: For instance, a second character receives the melody unchanged in a later scene.
-  B: However, the melody separates the scenes and preserves the protagonist’s earlier outlook.
-  C: Thus, the melody links the scenes while signaling a shift in the protagonist’s outlook.
+  B: However, the melody separates the scenes even though its rhythm and ending change.
+  C: Thus, the melody links the scenes, and its altered rhythm and ending distinguish the reprise.
   D: Likewise, another adaptation repeats the melody with the same altered ending.
 key: C
 support:
@@ -50,23 +50,26 @@ support:
     and its final note is omitted.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The repeated melody ties the scenes together, and its changed rhythm
-    and ending support an inference that the protagonist’s outlook has shifted.
+  text: Choice C is correct. The melody’s return links the scenes, and its altered rhythm and ending
+    distinguish the reprise.
 - type: paragraph
-  text: Choice A is incorrect. The passage describes one melody’s altered reprise and gives no second
-    character or unchanged performance.
+  text: Choice A is incorrect. The passage describes one character’s melody and its altered reprise,
+    not an unchanged performance for a second character.
 - type: paragraph
-  text: Choice B is incorrect. The melody recurs across the scenes, and its rhythm and ending change.
+  text: Choice B is incorrect. The melody recurs in both scenes, so it links them; its slower rhythm
+    and missing final note mark a difference.
 - type: paragraph
-  text: Choice D is incorrect. No second adaptation is described for a parallel comparison.
+  text: Choice D is incorrect. The passage concerns one adaptation and does not compare another
+    adaptation’s musical choices.
 distractors:
 - option: A
   error: unsupported-example
-  note: The passage describes one melody’s altered reprise and gives no second character or unchanged
-    performance.
+  note: The passage describes one character’s melody and its altered reprise, not an unchanged performance
+    for a second character.
 - option: B
-  error: contradiction-to-evidence
-  note: The melody recurs across the scenes, and its rhythm and ending change.
+  error: contradicts-recurrence
+  note: The melody recurs in both scenes, so it links them; its slower rhythm and missing final
+    note mark a difference.
 - option: D
   error: unsupported-parallel
-  note: No second adaptation is described for a parallel comparison.
+  note: The passage concerns one adaptation and does not compare another adaptation’s musical choices.
