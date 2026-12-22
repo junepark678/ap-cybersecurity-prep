@@ -1,0 +1,217 @@
+model: gpt-6.1-terra
+scores:
+- solver: gpt-astra
+  item: bc-5-frq-a-q01
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q01
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q01
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: d723f3d0773a9bf1a0dabe81963e6c1ad3023bce7ceedfed5a988f989b0eef4f
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q01
+  part: d
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q02
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q02
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q02
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
+  agrees: true
+  points:
+    c1: true
+    c2: true
+- solver: gpt-astra
+  item: bc-5-frq-a-q02
+  part: d
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q01
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q01
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
+  agrees: true
+  points:
+    b1: true
+    b2: true
+    b3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q01
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
+  agrees: true
+  points:
+    c1: true
+    c2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q01
+  part: d
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q02
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q02
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: d40073e2bde93745c8448b9c4f80d7ef6b3d7c17a84be025078f11d2406060f9
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q02
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q02
+  part: d
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
+  agrees: true
+  points:
+    d1: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q03
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
+  agrees: true
+  points:
+    a1: true
+    a2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q03
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
+  agrees: true
+  points:
+    b1: true
+    b2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q03
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q03
+  part: d
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
+  agrees: true
+  points:
+    d1: true
+    d2: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q04
+  part: a
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
+  agrees: true
+  points:
+    a1: true
+    a2: true
+    a3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q04
+  part: b
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
+  agrees: true
+  points:
+    b1: true
+    b2: true
+    b3: true
+- solver: gpt-astra
+  item: bc-5-frq-b-q04
+  part: c
+  sealed_sha256: bda9adc8e4e78a7352d80b1695d40d6054519c40d6c700ce84ea88311fa5b982
+  item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
+  agrees: true
+  points:
+    c1: true
+    c2: true
+    c3: true
