@@ -17,19 +17,26 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "start",
         "rate",
         "limit",
-        task="which condition must the number x of batches satisfy?",
+        task=(
+            "Which inequality describes exactly the batch counts "
+            "that keep the total below 60 pages?"
+        ),
         bindings=[
             checks.bound(
                 "stem",
                 "A machine has <<start>> pages queued and adds <<rate>> pages for each batch. "
-                "To keep the total below <<limit>> pages, which condition must the number x "
-                "of batches satisfy?",
+                "The number x of batches is a nonnegative integer. "
+                "Which inequality describes exactly "
+                "the batch counts that keep the total below <<limit>> pages?",
             )
         ],
     )
     bound = (limit - start) / rate
     checks.need(start + rate * bound == limit and bound == 8, "inequality boundary differs")
     checks.need((limit - start) / rate == bound, "isolating x gives another boundary")
+    checks.need(
+        "nonnegative integer" in item["stem"][0]["text"], "integer restriction is missing"
+    )
     checks.keyed(
         item, [letter for letter, text in item["options"].items() if text == f"x < {bound}"]
     )
@@ -44,7 +51,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"{start}+{rate}x<{limit}; x<{bound}",
+        f"{start}+{rate}x<{limit}; integer batches are 0 through {bound - 1}",
         ["isolate x", "verify boundary in total"],
         [bound],
     )
@@ -147,6 +154,10 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
+        "8(11+1)=88+8=96" in item["rationale"][2]["text"],
+        "extra-column explanation does not compute the displayed distractor",
+    )
+    checks.need(
         item["calculator_path"][0]["expr"] == f"{length}*{width}", "calculator path differs"
     )
     return checks.record(
@@ -175,22 +186,23 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     disc = slope**2 + 4 * intercept
     positive = (slope + int(disc ** Fraction(1, 2))) / 2
     checks.need(
-        disc == 169 and positive == 8 and positive**power == slope * positive + intercept,
+        disc == 196 and positive == 9 and positive**power == slope * positive + intercept,
         "positive intersection differs",
     )
-    checks.need((positive - 8) * (positive + 5) == 0, "factored intersection equation differs")
+    checks.need((positive - 9) * (positive + 5) == 0, "factored intersection equation differs")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == positive])
     wrong = {
-        "uses-intercept-slope-ratio": 2,
-        "omits-intercept": slope,
-        "graph-reading-error": positive - 1,
+        "selects-negative-intersection": -5,
+        "ignores-slope": Fraction(67, 10),
+        "graph-reading-error": Fraction(68, 10),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        [p["expr"] for p in item["calculator_path"]] == ["x^2", "3*x+40"], "graph paths differ"
+        [p["expr"] for p in item["calculator_path"]] == ["x^2", "4*x+45"], "graph paths differ"
     )
+    checks.need(opts["A"] == -5, "A must be the negative intersection")
     return checks.record(
         "exact",
         f"x²={slope}x+{intercept}; x={positive}",
