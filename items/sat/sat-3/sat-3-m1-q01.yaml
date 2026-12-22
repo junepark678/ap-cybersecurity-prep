@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q01
+slot:
+  number: 1
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-and-isolate-coordinate
+  concept: linear-equation-two-variables
+  evidence_kind: symbolic
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: For 4x + 3y = 31, what is the value of y when x is 4?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Substitution gives 4(4) + 3y = 31, so 16 + 3y = 31 and y = 5. Checking (4,
+    5) gives 16 + 15 = 31; subtracting 16 and dividing by 3 confirms y = 5.
+- type: paragraph
+  text: Choice A is incorrect. After finding 31 − 4(4) = 15, misreads the x-coefficient 4 as 2, adds the
+    misread coefficients 2 + 3 = 5, and divides 15 by 5 to get 3.
+- type: paragraph
+  text: Choice B is incorrect. Reports the given x-coordinate as y.
+- type: paragraph
+  text: Choice D is incorrect. An arithmetic slip changes 31 − 16 to 33; dividing 33 by 3 gives 11.
+distractors:
+- option: A
+  error: uses-misread-coefficient-sum
+  note: After finding 31 − 4(4) = 15, misreads the x-coefficient 4 as 2, adds the misread coefficients
+    2 + 3 = 5, and divides 15 by 5 to get 3.
+- option: B
+  error: copies-input-coordinate
+  note: Reports the given x-coordinate as y.
+- option: D
+  error: uses-wrong-coefficient
+  note: An arithmetic slip changes 31 − 16 to 33; dividing 33 by 3 gives 11.
+skeleton: Substitute a specified coordinate into a linear equation in two variables and isolate the other
+  variable.
+params:
+  coef_x: 4
+  coef_y: 3
+  total: 31
+  xval: 4
+task: what is the value of y when x is 4?
+bindings:
+- in: stem
+  text: For <<coef_x>>x + <<coef_y>>y = <<total>>, what is the value of y when x is <<xval>>?
+options:
+  A: '3'
+  B: '4'
+  C: '5'
+  D: '11'
+key: C
