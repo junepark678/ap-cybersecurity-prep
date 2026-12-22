@@ -20,45 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: evidence-to-recommendation
+  concept: orientation-recording-navigation-evidence
   evidence_kind: test-results
   direction: policy-inference
 passage:
   kind: text
   paragraphs:
-  - A city orchestra compared two rehearsal schedules before planning its winter concert series. With one long weekly rehearsal, musicians missed more entrances near the end; two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series. ______
+  - A small history museum added a recorded orientation to its gallery about an old canal. During
+    a week without the recording, visitors often asked volunteers where the canal map was; during
+    the next week, most visitors who listened found the map without help. The museum kept the same
+    floor plan and volunteer schedule throughout both weeks. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Which choice most logically completes the text?
 options:
-  A: For instance, the orchestra has scheduled its first concert for December.
-  B: Given these results, the director will keep rehearsals short and hold them twice each week.
-  C: Nevertheless, the orchestra compared its timing during both schedules.
-  D: By contrast, the musicians also performed several pieces at the winter concert.
+  A: The museum should replace its floor plan because visitors could not locate the map before the
+    recording was added.
+  B: The orientation may help visitors locate the canal map, so the museum could continue offering
+    it.
+  C: The recording has made volunteers unnecessary throughout the museum.
+  D: The canal map should be moved closer to the gallery entrance to attract more visitors.
 key: B
 support:
   quotes:
-  - two shorter sessions produced steadier ensemble timing. The director plans to use the shorter sessions for the next series.
+  - During a week without the recording, visitors often asked volunteers where the canal map was;
+    during the next week, most visitors who listened found the map without help.
+  - The museum kept the same floor plan and volunteer schedule throughout both weeks.
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice B is correct. It connects the director’s plan to the steadier timing observed with two shorter sessions.
+  text: Choice B is correct. The comparison links use of the orientation with visitors finding the
+    map without help, while the floor plan and staffing stayed constant. Continuing to offer the
+    recording is therefore a measured inference from the evidence.
 - type: paragraph
-  text: Choice A is incorrect. A concert date is an example of scheduling, not a reason for the rehearsal decision.
+  text: Choice A is incorrect. The floor plan stayed the same; the comparison supports a possible
+    benefit from the recording, not replacing the layout.
 - type: paragraph
-  text: Choice C is incorrect. Comparing the schedules is not contrary to the result that supports the plan.
+  text: Choice C is incorrect. The evidence concerns one map and one gallery; it says nothing about
+    volunteer needs elsewhere.
 - type: paragraph
-  text: Choice D is incorrect. Concert repertoire contrasts with neither the rehearsal evidence nor the decision.
+  text: Choice D is incorrect. The comparison measures whether visitors locate the map, not whether
+    its position attracts visitors.
 distractors:
 - option: A
-  error: example-without-reason
-  note: A date does not connect the recommendation to the rehearsal result.
+  error: unsupported-cause
+  note: The floor plan stayed the same; the comparison supports a possible benefit from the recording,
+    not replacing the layout.
 - option: C
-  error: false-opposition
-  note: The comparison supplied evidence for the plan; it does not oppose it.
+  error: overgeneralization
+  note: The evidence concerns one map and one gallery; it says nothing about volunteer needs elsewhere.
 - option: D
-  error: irrelevant-contrast
-  note: Concert pieces do not contrast with the evidence or explain the choice.
+  error: unrelated-recommendation
+  note: The comparison measures whether visitors locate the map, not whether its position attracts
+    visitors.

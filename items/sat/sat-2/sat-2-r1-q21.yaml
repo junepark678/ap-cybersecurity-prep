@@ -20,56 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published,
-    practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: subject-verb-agreement-with-intervening-phrase
-  evidence_kind: singular-head-and-intervening-plural-noun
+  concept: plural-subject-singular-attractor
+  evidence_kind: plural-head-and-singular-attractor
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - The Harbor Sound Archive has digitized hundreds of field recordings made by local naturalists.
-    Each recording is cataloged with its date, location, and notes about weather. In a recent review,
-    a set of recordings from the northern marsh, despite gaps in the original field logs and later
-    changes to the shoreline, ______ useful evidence of how bird calls varied across seasons.
+  - The Harbor Sound Archive catalogs field recordings with dates, locations, and weather notes.
+    Its staff compare recordings from different marshes to study seasonal bird calls. The recordings
+    from the northern marsh, along with the surveyor’s field log, ______ a useful record of how
+    those calls change through the year.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: provides
-  B: provide
-  C: have provided
-  D: are providing
+  A: document
+  B: documents
+  C: has documented
+  D: documenting
 key: A
 support:
   quotes:
-  - a set of recordings from the northern marsh, despite gaps in the original field logs and later
-    changes to the shoreline, ______ useful evidence of how bird calls varied across seasons
+  - The recordings from the northern marsh, along with the surveyor’s field log, ______ a useful
+    record
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject is the singular head “set”; “of recordings” and the
-      intervening phrase do not change its number. The singular present-tense verb “provides” agrees
-      with “set” and fits the archive's current review.
+  text: Choice A is correct. The subject is the plural noun “recordings.” The singular noun “log”
+    follows “along with” and does not change the subject’s number, so the plural present-tense verb
+    “document” agrees.
 - type: paragraph
-  text: Choice B is incorrect. “Provide” is plural, but the subject's head is the singular noun
-      “set.” The plural noun “recordings” is inside an “of” phrase and is not the subject.
+  text: Choice B is incorrect. “Documents” is singular, but the subject “recordings” is plural;
+    the intervening “log” does not control agreement.
 - type: paragraph
-  text: Choice C is incorrect. “Have provided” is plural and therefore does not agree with the
-      singular subject “set”; the intervening plural “recordings” does not control the verb.
+  text: Choice C is incorrect. The auxiliary “has” is singular, so it does not agree with plural
+    “recordings”; “log” is part of an along-with phrase.
 - type: paragraph
-  text: Choice D is incorrect. “Are providing” is plural and does not agree with the singular
-      subject “set.” The present-progressive form also suggests an ongoing action, while the sentence
-      describes what the reviewed group of recordings offers as evidence.
+  text: Choice D is incorrect. “Documenting” is not a finite verb and cannot serve as the main verb
+    of this sentence.
 distractors:
 - option: B
-  error: plural-verb-after-singular-head
-  note: “Provide” is plural, while the subject head “set” is singular; “recordings” is the object of “of.”
+  error: singular-verb-after-plural-head
+  note: “Documents” is singular, but the subject “recordings” is plural; the intervening “log” does
+    not control agreement.
 - option: C
-  error: plural-perfect-after-singular-head
-  note: “Have provided” is plural, while the subject head “set” is singular; “recordings” is the object of “of.”
+  error: singular-perfect-after-plural-head
+  note: The auxiliary “has” is singular, so it does not agree with plural “recordings”; “log” is
+    part of an along-with phrase.
 - option: D
-  error: plural-progressive-after-singular-head
-  note: “Are providing” is plural, while the subject head “set” is singular.
+  error: nonfinite-main-clause
+  note: “Documenting” is not a finite verb and cannot serve as the main verb of this sentence.
