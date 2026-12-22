@@ -145,19 +145,19 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     area = length * width
     checks.need(
-        area == 11 and sum(length for _ in range(int(width))) == area, "area methods differ"
+        area == 33 and sum(length for _ in range(int(width))) == area, "area methods differ"
     )
     opts = checks.numeric_options(item)
     checks.need(list(opts.values()) == sorted(opts.values()), "numeric options are not increasing")
     checks.keyed(item, [k for k, v in opts.items() if v == area])
     wrong = {
-        "treats-side-as-zero-width": Fraction(0),
-        "adds-side-lengths": length + width,
-        "perimeter-extra-boundary-unit": 2 * (length + width) + 1,
+        "copies-width": Fraction(width),
+        "extra-width-unit": length * (width + 1),
+        "extra-length-unit": (length + 1) * (width + 1),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need("1(10)+1(1)=10+1=11" in item["rationale"][0]["text"], "width split is not shown")
+    checks.need("3(10)+3(1)=30+3=33" in item["rationale"][0]["text"], "width split is not shown")
     checks.need(
         item["calculator_path"][0]["expr"] == f"{length}*{width}", "calculator path differs"
     )
