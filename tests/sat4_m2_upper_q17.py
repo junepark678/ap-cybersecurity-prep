@@ -212,7 +212,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "29²−20²=21², so sin A=21/29≈0.724",
+        "29²−20²=21², so BD=21 and sin A=BD/AB=21/29≈0.724",
         [
             "Pythagorean theorem in triangle ADB then sine ratio",
             "similar right triangles then corresponding side ratios",

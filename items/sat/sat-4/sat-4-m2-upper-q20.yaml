@@ -31,7 +31,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Using AB/AC as the sine gives 29/(841/20)=580/841≈0.690, not the sine of A.
 - type: paragraph
-  text: Choice B is incorrect. Assuming an isosceles right triangle gives a 45° acute angle and sin A=√2/2≈0.707, but the given leg lengths are unequal.
+  text: Choice B is incorrect. A 45° angle in right triangle ADB would require its legs AD and DB to be equal. Here AD=20 and DB=21, so angle A is not 45° and its sine is not √2/2≈0.707.
 - type: paragraph
   text: Choice C is incorrect. The adjacent-to-hypotenuse ratio in triangle ADB is cos A=AD/AB=20/29≈0.690. Rounding this cosine prematurely to 0.7 and then using sin² A+cos² A=1 gives sin A≈√(1−0.7²)=√0.51≈0.714.
 distractors:
@@ -40,11 +40,11 @@ distractors:
   note: Computes cosine instead of sine, using AB divided by AC to get 29/(841/20)=580/841≈0.690.
 - option: B
   error: assumes-isosceles-triangle
-  note: Assumes a 45° acute angle, giving √2/2≈0.707.
+  note: Assumes angle A is 45° and gives √2/2≈0.707, although the legs of triangle ADB are AD=20 and DB=21, which are unequal.
 - option: C
   error: premature-cosine-rounding
   note: Rounds cos A=20/29≈0.690 to 0.7, then computes √(1−0.7²)≈0.714.
-skeleton: Infer the hypotenuse from a leg and its projection, then find the other leg and the requested trigonometric ratio.
+skeleton: Use the Pythagorean theorem in triangle ADB to find BD from AB and AD, then find sine A as BD/AB.
 params: {leg: 29, projection: 20}
 task: what is the sine of angle A to the nearest thousandth?
 bindings:
