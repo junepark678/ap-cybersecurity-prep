@@ -33,24 +33,26 @@ stem:
   text: A linear function \(f\) has the values \(f(-3)=-8\) and \(f(2)=17\). What is the value of \(f(5)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The slope is \((17-(-8))/(2-(-3))=25/5=5\). Starting from \(f(2)=17\),
-    \(f(5)=17+5(5-2)=32\). The function is \(f(x)=5x+7\), which verifies both given values and gives \(f(5)=32\).
+  text: Choice A is correct. The output rises by \(17-(-8)=25\) while the input rises by \(2-(-3)=5\),
+    so the constant rate is \(25/5=5\). From \(x=2\) to \(x=5\) is 3 units, giving
+    \(f(5)=17+3(5)=32\). Independently, the line has form \(f(x)=5x+b\); using \(f(2)=17\)
+    gives \(b=17-10=7\), hence \(f(5)=25+7=32\). Checking the other point gives \(5(-3)+7=-8\).
 - type: paragraph
-  text: Choice B is incorrect. Counting 4 input units instead of 3 from the second point gives 17+5(4)=37.
+  text: Choice B is incorrect. Counting 4 units from 2 to 5 instead of the actual 3 gives \(17+5(4)=37\).
 - type: paragraph
-  text: Choice C is incorrect. Adds 5 times the target input to the known output, 17+5(5)=42, instead of using the 3-unit change.
+  text: Choice C is incorrect. Applying the rate to target input 5 instead of the change \(5-2=3\) gives \(17+5(5)=42\).
 - type: paragraph
-  text: Choice D is incorrect. Uses 17+5(2)=27 as the intercept instead of subtracting 5(2), then gets 5(5)+27=52.
+  text: Choice D is incorrect. It adds the known input's rate contribution to the known output, then adds the target contribution too, calculating \(17+5(2)+5(5)=52\). The first contribution is already included in \(f(2)=17\), so it must not be counted again.
 distractors:
 - option: B
   error: counts-extra-interval
-  note: Counts 4 input units instead of 3 from the second point, calculating 17+5(4)=37.
+  note: Counts 4 units from 2 to 5 instead of 3, calculating 17+5(4)=37.
 - option: C
   error: uses-target-instead-of-change
-  note: Adds 5 times the target input to the known output, 17+5(5)=42, instead of using the 3-unit change.
+  note: Uses target input 5 rather than change 5-2, calculating 17+5(5)=42.
 - option: D
-  error: slope-intercept-confusion
-  note: Uses 17+5(2)=27 as the intercept instead of subtracting 5(2), then gets 5(5)+27=52.
+  error: double-counts-known-input-contribution
+  note: Adds the contribution at x=2 again to f(2), then adds the contribution at x=5, giving 17+5(2)+5(5)=52.
 skeleton: Infer the constant rate of change from two input-output pairs, then extend the linear function to a
   separate input.
 params:

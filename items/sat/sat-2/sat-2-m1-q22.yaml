@@ -38,20 +38,21 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. After finding \(k=3\), dropping the \(-1\) in the extra relation gives the mistaken value \(c=2k=6\), so the product is \(3\cdot6=18\).
 - type: paragraph
-  text: Choice C is incorrect. Multiplying the two coefficients in the first equation gives \(6\cdot4=24\),
-    but neither coefficient is the constant \(c\).
+  text: Choice C is incorrect. A sign error changes \(c=2k-1\) to the mistaken \(c=2k+1\).
+    With \(k=3\), this gives \(c=7\) and product \(3\cdot7=21\).
 - type: paragraph
-  text: Choice D is incorrect. Copying the first equation’s x-coefficient and constant gives \(6\cdot10=60\), without applying the scale required by the dependent equations.
+  text: Choice D is incorrect. Copying the unscaled x-coefficient gives \(k=6\), and also dropping
+    the offset gives \(c=2k=12\); the resulting mistaken product is \(6\cdot12=72\).
 distractors:
 - option: B
   error: drops-offset-in-added-relation
   note: After finding \(k=3\), drops the \(-1\) in \(c=2k-1\), uses \(c=2k=6\), then computes \(3\cdot6=18\).
 - option: C
-  error: multiplies-original-coefficients
-  note: Multiplies the first equation’s coefficients, \(6\cdot4=24\), instead of finding \(k\) and \(c\).
+  error: reverses-offset-sign
+  note: Changes c=2k-1 to c=2k+1, so k=3 gives c=7 and kc=21.
 - option: D
-  error: copies-both-original-values
-  note: Uses \(6\cdot10=60\) without applying the common scale to either value.
+  error: copies-coefficient-and-drops-offset
+  note: Copies k=6 and drops the offset to use c=2k=12, giving 6*12=72.
 skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
 params:
   a: 6
@@ -67,6 +68,6 @@ bindings:
 options:
   A: '15'
   B: '18'
-  C: '24'
-  D: '60'
+  C: '21'
+  D: '72'
 key: A
