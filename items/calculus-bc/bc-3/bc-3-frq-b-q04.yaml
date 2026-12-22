@@ -14,143 +14,144 @@ slot:
   practice_points: [3, 1, 4, 1]
 stem:
   - type: paragraph
-    text: 'Consider the power series \(\sum_{n=1}^{\infty} \frac{(x-2)^n}{n 4^n}\).'
-params: {center: 2, base: 4, start: 1}
+    text: 'Consider the power series \(\sum_{n=1}^{\infty} \frac{(2n+1)(x-1)^n}{3^n}\).'
+params: {center: 1, base: 3, start: 1, test_point: 2}
 bindings:
-  - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty} \frac{(x-<<center>>)^n}{n <<base>>^n}\).'}
+  - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty} \frac{(2n+1)(x-<<center>>)^n}{<<base>>^n}\).'}
 parts:
   - part: a
     slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['2.C-2.E', '1.E-1.F', '4.A-4.E']}
-    stem: [{type: paragraph, text: 'Differentiate the series term by term to obtain a power series for the derivative. Write the resulting series in powers of \(x-2\).'}]
+    stem: [{type: paragraph, text: 'Differentiate the series term by term to obtain a power series for the derivative. Write the resulting series in powers of \(x-1\).'}]
     task: 'Differentiate the series term by term to obtain a power series for the derivative'
-    skeleton: Differentiate a power series term by term and rewrite the resulting coefficients in a simpler geometric form.
+    skeleton: Differentiate each term by the power rule and simplify the resulting coefficient.
     bindings: [{in: stem, text: 'Differentiate the series term by term to obtain a power series for the derivative. Write the resulting series in powers of \(x-<<center>>\).'}]
-    answer: {text: 'For points inside the original radius of convergence, \(\frac{d}{dx}f(x)=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\).'}
+    answer: {text: 'For points inside the radius, the derivative series is \(\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^{n-1}}{3^n}\).'}
     solution:
-      - {type: math-display, tex: '\frac{d}{dx}\sum_{n=1}^{\infty}\frac{(x-2)^n}{n4^n}=\sum_{n=1}^{\infty}\frac{n(x-2)^{n-1}}{n4^n}=\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}'}
-      - {type: paragraph, text: 'Reindexing with \(k=n-1\) gives \(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\). Term-by-term differentiation is valid inside the original radius.'}
+      - {type: math-display, tex: '\frac{d}{dx}\sum_{n=1}^{\infty}\frac{(2n+1)(x-1)^n}{3^n}=\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^{n-1}}{3^n}'}
+      - {type: paragraph, text: 'The power rule multiplies each coefficient by n and lowers the exponent by one. Term-by-term differentiation is valid for \(|x-1|<3\).'}
     methods:
-      - {name: power-series-differentiation, summary: 'Differentiate each term inside the radius of convergence, cancel the factor n, and optionally reindex.'}
-      - {name: geometric-series-reindexing, summary: 'Rewrite the original series with index starting at zero, then differentiate and reindex the result.'}
-    space: {pages: 1, fits: 'The differentiated terms and a reindexed form fit on two lines.'}
+      - {name: power-series-differentiation, summary: 'Differentiate each term inside the radius of convergence using the power rule.'}
+      - {name: geometric-series-reindexing, summary: 'Differentiate and reindex the resulting power series.'}
+    space: {pages: 1, fits: 'The differentiated series fits on two lines.'}
     rubric:
       - id: a1
         skill_group: '2.C-2.E'
         kind: procedure
-        earns: 'Differentiates each term using the power rule, producing a factor n and reducing the exponent of x-2 by one.'
-        not_earned: 'Does not differentiate term by term or leaves the exponent unchanged.'
+        earns: 'Applies the power rule term by term, multiplying by n and reducing the exponent by one.'
+        not_earned: 'Leaves the terms unchanged or fails to reduce the exponent.'
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
-          earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(x-2)^{n-1}}{n4^n}\)', verdict: 'Earned: each summand has been differentiated with the correct power rule.'}
-          not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{(x-2)^n}{n4^n}\)', verdict: 'Not earned: this repeats the original series without differentiating.'}
+          earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^{n-1}}{3^n}\)', verdict: 'Earned: the power rule is applied to every term.'}
+          not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{(2n+1)(x-1)^n}{3^n}\)', verdict: 'Not earned: this is the original series.'}
       - id: a2
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Cancels the n factors to obtain denominator \(4^n\) and exponent \(n-1\), or an equivalent correctly simplified coefficient.'
-        not_earned: 'Retains an extra factor n, cancels a factor that is not present, or changes the denominator power.'
+        earns: 'Includes derivative coefficient \(n(2n+1)/3^n\) and exponent \(n-1\).'
+        not_earned: 'Omits the factor n or changes the coefficient.'
         depends: {rule: follows, point: a1}
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
-          earning: {response: '\(\sum_{n=1}^{\infty}\frac{(x-2)^{n-1}}{4^n}\)', verdict: 'Earned: the factors of n cancel correctly.'}
-          not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(x-2)^{n-1}}{4^n}\)', verdict: 'Not earned: an extra factor n remains.'}
+          earning: {response: '\(n(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Earned: coefficient and exponent are both correct.'}
+          not_earning: {response: '\((2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Not earned: the derivative factor n is missing.'}
       - id: a3
         skill_group: '4.A-4.E'
         kind: notation
-        earns: 'Gives a valid power series for the derivative in powers of \(x-2\), including the equivalent reindexed series starting at \(k=0\).'
-        not_earned: 'Gives a series with incorrect coefficients, or does not identify a derivative power series.'
+        earns: 'Presents a valid derivative power series in powers of x-1.'
+        not_earned: 'Gives incorrect coefficients or no derivative power series.'
         depends: {rule: follows, point: a2}
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
-          earning: {response: '\(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^{k+1}}\)', verdict: 'Earned: the reindexed power series is equivalent to the differentiated series.'}
-          not_earning: {response: '\(\frac{d}{dx}f(x)=\sum_{k=0}^{\infty}\frac{(x-2)^k}{4^k}\)', verdict: 'Not earned: the coefficient is too large by a factor of four.'}
+          earning: {response: '\(f derivative=\sum_{n=1}^{\infty} n(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Earned: this is the differentiated power series.'}
+          not_earning: {response: '\(f derivative=\sum_{n=1}^{\infty}(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Not earned: the factor n is omitted.'}
   - part: b
     slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: interval, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D']}
     stem: [{type: paragraph, text: 'Determine the interval of convergence of the original series. Show the radius calculation and test both endpoints.'}]
     task: 'Determine the interval of convergence of the original series'
-    skeleton: Apply the Ratio Test to a shifted power series, solve for its open interval, and test each endpoint using the original terms.
+    skeleton: Find the radius and test each endpoint in the original series.
     bindings: [{in: stem, text: 'Determine the interval of convergence of the original series. Show the radius calculation and test both endpoints.'}]
-    answer: {text: 'The interval of convergence is \([-2,6)\).', interval: ['-2', '6']}
+    answer: {text: 'The interval of convergence is \((-2,4)\).', interval: ['-2', '4']}
     solution:
-      - {type: math-display, tex: '\lim_{n\to\infty}\left|\frac{(x-2)^{n+1}}{(n+1)4^{n+1}}\frac{n4^n}{(x-2)^n}\right|=\frac{|x-2|}{4},\quad \frac{|x-2|}{4}<1'}
-      - {type: paragraph, text: 'Thus the radius is 4 and the open interval is \(-2<x<6\). At \(x=-2\) the terms are \((-1)^n/n\), which converge by the Alternating Series Test. At \(x=6\) the terms are \(1/n\), which diverge by the harmonic series test.'}
-      - {type: paragraph, text: 'Therefore the interval is \([-2,6)\).'}
+      - {type: math-display, tex: '\lim_{n\to\infty}\left|\frac{(2n+3)(x-1)^{n+1}3^n}{(2n+1)(x-1)^n3^{n+1}}\right|=\frac{|x-1|}{3},\quad R=3'}
+      - {type: paragraph, text: 'The open interval is \(-2<x<4\). At \(x=-2\), terms are \((2n+1)(-1)^n\), and at x=4 they are \(2n+1\). In both cases term magnitudes do not tend to zero, so both series diverge by the nth-term test.'}
+      - {type: paragraph, text: 'Therefore the interval is \((-2,4)\).'}
     methods:
-      - {name: ratio-test-endpoints, summary: 'Use the Ratio Test for the radius, then separately test each endpoint in the original series.'}
-      - {name: root-test-endpoints, summary: 'Use the Root Test to find the radius, then separately test each endpoint in the original series.'}
-    space: {pages: 1, fits: 'The ratio limit, open interval, and two endpoint conclusions fit in three lines.'}
+      - {name: ratio-test-endpoints, summary: 'Use the Ratio Test for the radius, then test both endpoints in the original series.'}
+      - {name: root-test-endpoints, summary: 'Use the Root Test for the radius, then test both endpoints in the original series.'}
+    space: {pages: 1, fits: 'The radius and endpoint tests fit in three lines.'}
     rubric:
       - id: b1
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Obtains the limiting ratio |x-2|/4 (or an equivalent expression) and the radius 4; an equivalent Root Test derivation that gives the same radius also earns.'
-        not_earned: 'Uses an incorrect ratio, omits the denominator contribution, or reports a different radius.'
+        earns: 'Obtains ratio limit \(|x-1|/3\) and radius 3.'
+        not_earned: 'Uses an incorrect ratio or radius.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'The ratio limit is \(|x-2|/4\), so \(R=4\). Equivalently, the Root Test gives \(|x-2|/4\) and radius 4.', verdict: 'Earned: either equivalent test gives the correct radius.'}
-          not_earning: {response: 'The ratio limit is \(|x-2|\), so \(R=1\).', verdict: 'Not earned: the factor 4 in the denominator is omitted.'}
+          earning: {response: 'The ratio limit is \(|x-1|/3\), so \(R=3\).', verdict: 'Earned: the correct radius follows.'}
+          not_earning: {response: 'The ratio limit is \(|x-1|\), so \(R=1\).', verdict: 'Not earned: the base 3 is omitted.'}
       - id: b2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Uses the stated center and the radius found in b1 to obtain the corresponding open interval before endpoint testing; award by follow-through if the radius in b1 is wrong but is consistently used.'
-        not_earned: 'Does not use the center and a radius to obtain an open interval, or includes endpoints based on the Ratio Test alone.'
+        earns: 'Uses the center and radius to obtain the open interval before testing endpoints; allow consistent follow-through.'
+        not_earned: 'Includes endpoints from the Ratio Test alone.'
         depends: {rule: follows, point: b1}
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: '\(2-4<x<2+4\), so \(-2<x<6\). If a student had found radius 3 in b1, \( -1<x<5\) earns by follow-through.', verdict: 'Earned: the stated radius is applied on both sides of the center, with a consistently carried radius also accepted.'}
-          not_earning: {response: '\(-2\leq x\leq 6\) because the ratio equals one at both endpoints.', verdict: 'Not earned: the Ratio Test is inconclusive at its boundary.'}
+          earning: {response: '\(1-3<x<1+3\), hence \(-2<x<4\).', verdict: 'Earned: center and radius give the open interval.'}
+          not_earning: {response: '\(-2≤x≤4\) since the ratio is at most one.', verdict: 'Not earned: the Ratio Test is inconclusive at endpoints.'}
       - id: b3
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Tests both endpoints of the open interval obtained in b2 in the original series and correctly classifies each, with suitable reasons, then states the assembled interval consistent with those tests; accept endpoints and interval obtained by consistently applying earlier work in part b.'
-        not_earned: 'Tests only one endpoint, substitutes into the derivative series, or gives an unsupported endpoint classification.'
+        earns: 'Tests both endpoint series by checking that terms fail to approach zero, then states the resulting interval; consistently carried endpoint choices are acceptable.'
+        not_earned: 'Tests only one endpoint or gives an unsupported classification.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'The alternating harmonic series converges at \(-2\); harmonic diverges at 6, giving \([-2,6)\). With radius 3 about center 2, endpoints are \(-1\) and 5, each three units from center. At both, ratio magnitude is \(3/4<1\), so both converge absolutely and the carried interval is \([-1,5]\).', verdict: 'Earned: both endpoints are tested in the original series and the interval is assembled consistently; consistently carried endpoints are accepted.'}
-          not_earning: {response: 'At \(-2\) it converges, so the interval is \([-2,6]\).', verdict: 'Not earned: the right endpoint has not been tested.'}
+          earning: {response: 'At \(x=-2\), \((2n+1)(-1)^n\) has magnitude not tending to zero; at \(x=4\), \(2n+1\) does not tend to zero. Both diverge, giving \((-2,4)\).', verdict: 'Earned: both endpoint tests and the assembled interval are correct.'}
+          not_earning: {response: 'At \(x=-2\) it diverges, so the interval is \((-2,4]\).', verdict: 'Not earned: the right endpoint is not tested.'}
   - part: c
     slot: {strand: u10-geometric, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'Determine whether the original series converges at its left endpoint. Justify your conclusion. If it converges, find its exact sum.'}]
-    task: 'Determine whether the original series converges at its left endpoint. Justify your conclusion. If it converges, find its exact sum.'
-    skeleton: Substitute a convergent endpoint into a logarithmic power series and evaluate its exact sum.
-    answer: {text: 'The sum at the left endpoint is \(-\ln 2\).', value: '-0.6931471805599453'}
+    stem: [{type: paragraph, text: 'Find the exact sum of the original series at x=2. Justify convergence and show your geometric series manipulation.'}]
+    task: 'Find the exact sum of the original series at x=2'
+    skeleton: Substitute the interior input and combine geometric series and their derivative.
+    bindings: [{in: stem, text: 'Find the exact sum of the original series at x=<<test_point>>. Justify convergence and show your geometric series manipulation.'}]
+    answer: {text: 'The sum at x=2 is 2.', value: '2'}
     solution:
-      - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-4)^n}{n4^n}=\sum_{n=1}^{\infty}\frac{(-1)^n}{n}'}
-      - {type: paragraph, text: 'This is an alternating series with terms \(1/n\) decreasing to zero, so it converges by the Alternating Series Test.'}
-      - {type: paragraph, text: 'For an integral derivation, integrate \(1/(1+t)=\sum_{k=0}^{N}(-t)^k+(-t)^{N+1}/(1+t)\) from 0 to 1. The absolute remainder integral is at most \(\int_0^1 t^{N+1}dt=1/(N+2)\), which tends to zero; hence \(\sum_{k=0}^{\infty}(-1)^k/(k+1)=\ln 2\).'}
-      - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{(-1)^n}{n}=-\ln(1+1)=-\ln 2'}
+      - {type: math-display, tex: '\sum_{n=1}^{\infty}\frac{2n+1}{3^n}=2\sum_{n=1}^{\infty}n(1/3)^n+\sum_{n=1}^{\infty}(1/3)^n'}
+      - {type: paragraph, text: 'Since |1/3|<1, both geometric series and the differentiated geometric series converge absolutely.'}
+      - {type: paragraph, text: 'From \(\sum_{n=0}^{\infty}r^n=1/(1-r)\), differentiation gives \(\sum_{n=1}^{\infty}nr^n=r/(1-r)^2\). Thus the sum is 2(3/4)+1/2=2.'}
     methods:
-      - {name: alternating-series-log-sum, summary: 'Recognize the endpoint as the alternating harmonic series and evaluate it with the logarithmic series identity.'}
-      - {name: integrate-geometric-series, summary: 'Integrate the geometric series on the interval to derive the logarithmic series identity, then substitute the endpoint.'}
-    space: {pages: 1, fits: 'The endpoint substitution, convergence argument, and exact sum fit on three lines.'}
+      - {name: alternating-series-log-sum, summary: 'Evaluate the interior series using geometric series identities.'}
+      - {name: integrate-geometric-series, summary: 'Manipulate the geometric series and its derivative to obtain the exact sum.'}
+    space: {pages: 1, fits: 'The substitution and geometric evaluation fit on three lines.'}
     rubric:
       - id: c1
         skill_group: '1.E-1.F'
         kind: answer
-        earns: 'Substitutes the actual left endpoint \(x=-2\) into the original series and simplifies its terms to \((-1)^n/n\); no follow-through credit applies to this point if an incorrect endpoint is carried from part b.'
-        not_earned: 'Substitutes into the derivative series or simplifies the endpoint terms incorrectly.'
+        earns: 'Substitutes \(x=2\) into the original series and obtains terms \((2n+1)/3^n\).'
+        not_earned: 'Substitutes into the derivative series or simplifies the terms incorrectly.'
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'At \(x=-2\), the terms are \((-1)^n/n\).', verdict: 'Earned: the original series is evaluated at the left endpoint.'}
-          not_earning: {response: 'At \(x=-2\), the terms are \((-1)^n\).', verdict: 'Not earned: the factor \(1/n\) is missing.'}
+          earning: {response: 'At \(x=2\), terms are \((2n+1)/3^n\).', verdict: 'Earned: the original series is evaluated at the requested input.'}
+          not_earning: {response: 'At \(x=2\), terms are \((2n+1)/3^{n-1}\).', verdict: 'Not earned: the base power is shifted incorrectly.'}
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Justifies convergence or divergence of the series obtained by the endpoint substitution using a valid argument; carry forward a consistently simplified endpoint expression from c1, including an incorrect endpoint carried from part b.'
-        not_earned: 'Claims convergence or divergence without a valid reason, or gives a conclusion inconsistent with the substituted series.'
+        earns: 'Justifies convergence using \(|1/3|<1\) for the geometric series and its differentiated series.'
+        not_earned: 'Claims convergence without a valid reason.'
         depends: {rule: follows, point: c1}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'The terms \(1/n\) decrease to zero, so the alternating series converges by the Alternating Series Test. If the carried endpoint is \(-1\), the terms \((-3/4)^n/n\) converge absolutely by comparison with a geometric series.', verdict: 'Earned: the actual or consistently carried substituted series has a valid convergence justification.'}
-          not_earning: {response: 'The terms approach zero, so the series converges.', verdict: 'Not earned: a zero term limit alone is insufficient.'}
+          earning: {response: 'Because \(|1/3|<1\), both the geometric series and its differentiated series converge absolutely.', verdict: 'Earned: the convergence condition is stated and applied.'}
+          not_earning: {response: 'The terms tend to zero, so it converges.', verdict: 'Not earned: a zero term limit alone is insufficient.'}
       - id: c3
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'For an actually converging series from the endpoint substitution, gives and justifies its consistent exact logarithmic sum. For the stated endpoint, accept \(-\ln 2\); an integrate-geometric derivation may use the finite expansion on [0,1], whose remainder integral tends to zero. A divergent carried series has no sum and earns no c3 evaluation credit; its correct justification may earn c2.'
-        not_earned: 'Gives an exact sum for a divergent carried series, an unsupported value, a decimal approximation only, or an incorrect logarithmic sum.'
+        earns: 'Uses the geometric sum and its derivative to evaluate the substituted series exactly as 2, with the manipulations shown.'
+        not_earned: 'Gives an unsupported sum or an incorrect value.'
+        depends: {rule: follows, point: c2}
         methods: [alternating-series-log-sum, integrate-geometric-series]
         examples:
-          earning: {response: 'Integrate the geometric expansion on [0,1]; the remainder integral tends to zero, giving negative log two, \(-\ln 2\). Carried endpoint \(-1\) is three units below center 2, giving \(\sum(-3/4)^n/n\). Since \(\sum r^n/n=-\ln(1-r)\) for \(|r|<1\), this is \(-\ln(1+3/4)=-\ln(7/4)\).', verdict: 'Earned: the stated or carried series converges and is evaluated with a valid logarithmic-series justification.'}
-          not_earning: {response: 'The sum is ln 2.', verdict: 'Not earned: the sign of the alternating logarithmic series is reversed.'}
+          earning: {response: 'Using \(\sum r^n=r/(1-r)\) and \(\sum nr^n=r/(1-r)^2\) at \(r=1/3\) gives \(2(3/4)+1/2=2\).', verdict: 'Earned: both identities are applied and the exact sum is obtained.'}
+          not_earning: {response: 'The sum is 1.', verdict: 'Not earned: the exact evaluation is incorrect.'}
