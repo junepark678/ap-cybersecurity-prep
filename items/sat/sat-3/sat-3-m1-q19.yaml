@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-leg-then-tangent
+  concept: pythagorean-and-trig-ratios
+  evidence_kind: geometry-figure
+  direction: find-ratio
+stem:
+- type: paragraph
+  text: In the figure, triangle \(ABC\) is right at \(C\). Find \(\tan A\).
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. The other leg has length \(\sqrt{25^2-7^2}=\sqrt{576}=24\). Relative to angle
+    A, that leg is opposite and the leg of length 7 is adjacent, so \(\tan A=24/7\).
+- type: paragraph
+  text: Choice A is incorrect. Finds both legs correctly but reverses adjacent and opposite when forming
+    tangent, giving 7/24.
+- type: paragraph
+  text: Choice B is incorrect. Uses the opposite leg over the hypotenuse, 24/25, which is the sine rather
+    than the tangent.
+- type: paragraph
+  text: Choice C is incorrect. Finds the missing leg as 25−7=18 instead of applying the Pythagorean theorem,
+    then divides by the adjacent leg 7.
+distractors:
+- option: A
+  error: reverse-opposite-adjacent
+  note: Finds both legs correctly but reverses adjacent and opposite when forming tangent, giving 7/24.
+- option: B
+  error: sine-for-tangent
+  note: Uses the opposite leg over the hypotenuse, 24/25, which is the sine rather than the tangent.
+- option: C
+  error: subtract-lengths-for-square
+  note: Finds the missing leg as 25−7=18 instead of applying the Pythagorean theorem, then divides by
+    the adjacent leg 7.
+skeleton: Use the Pythagorean theorem to recover a leg, then form the tangent ratio for the marked acute
+  angle.
+params:
+  hyp: 25
+  leg: 7
+task: Find \(\tan A\).
+bindings:
+- in: figure
+  at: title
+  text: Right triangle with a marked angle
+- in: figure
+  at: segments.ab.label
+  text: <<hyp>>
+- in: figure
+  at: segments.ac.label
+  text: <<leg>>
+options:
+  A: \(\frac{7}{24}\)
+  B: \(\frac{24}{25}\)
+  C: \(\frac{18}{7}\)
+  D: \(\frac{24}{7}\)
+key: D
+figure:
+  spec: figures/sat-3-m1-q19.fig.yaml
+  svg: figures/sat-3-m1-q19.svg
+  alt: 'Diagram: Right triangle with a marked angle. It shows 3 labelled points, 3 segments and 1 marked
+    angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 25. Segment AC is labelled 7. Segment BC has no label. Angle ACB is marked as a right
+    angle.
