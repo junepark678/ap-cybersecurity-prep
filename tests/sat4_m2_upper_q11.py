@@ -17,17 +17,25 @@ BASE = ROOT / "items/sat/sat-4"
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q11") if item is None else item
-    time, slope, intercept = checks.inputs(
+    time, slope, intercept, ymin, ymax, ystep = checks.inputs(
         item,
         "time",
         "slope",
         "intercept",
+        "ymin",
+        "ymax",
+        "ystep",
         task="What temperature does the model predict",
         bindings=[
             checks.bound(
                 "stem",
                 "After a greenhouse heater is switched off, the graph shows the air temperature "
-                "model through the second marked point. The same rate applies through minute 10. "
+                "model through the second marked point. The same rate applies through "
+                "minute <<time>>.",
+            ),
+            checks.bound(
+                "stem",
+                "The y-axis is marked from <<ymin>> to <<ymax>> °C in increments of <<ystep>> °C. "
                 "Here, x is minutes after shutoff and y is temperature in °C. What temperature "
                 "does the model predict at x = <<time>> minutes?",
             ),
@@ -42,6 +50,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         spec["curves"][0]["expr"] == f"{slope}*x+{intercept}"
         and spec["curves"][0]["domain"] == [0, 8]
         and spec["window"] == {"x": [0, 8], "y": [50, 80]}
+        and spec["grid"]["step"] == 5
+        and (ymin, ymax, ystep) == (50, 80, 5)
+        and spec["title"] == "Straight line"
         and spec["curves"][0]["label"]["text"] == "Model",
         "graph data differ",
     )
@@ -49,6 +60,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         [(point["x"], point["y"], point["label"]["text"]) for point in spec["points"]]
         == [(2, 71, "(2, 71)"), (8, 53, "(8, 53)")]
         and "2 marked points" in item["figure"]["alt"]
+        and "curve Model" in item["figure"]["long_description"]
         and "(2, 71)" in item["figure"]["long_description"]
         and "(8, 53)" in item["figure"]["long_description"],
         "marked graph anchors or descriptions differ",
