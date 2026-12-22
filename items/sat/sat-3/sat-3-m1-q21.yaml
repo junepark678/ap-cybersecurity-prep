@@ -33,13 +33,13 @@ stem:
   text: The graphs of \(y=x^{2}−8x+2\) and \(y=3x\) intersect at two points. For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
 rationale:
 - type: paragraph
-  text: Choice B is correct. At each crossing, x²−8x+2=3x, so x²−11x+2=0 and x=(11±√113)/2. The roots are approximately 0.1849 and 10.8151, which round to 0.2 and 10.8 to the nearest tenth. Since x²−11x+2 opens upward, it is negative between its two roots; therefore the quadratic graph is below the line for 0.2 < x < 10.8, using the rounded boundaries requested.
+  text: "Choice B is correct. Equating the graphs gives \\(x^2-11x+2=0\\), with exact roots \\( (11\\pm\\sqrt{113})/2\\approx0.1849,10.8151\\). These round to 0.2 and 10.8. Since the quadratic difference opens upward, it is negative strictly between the exact roots. Thus the interval has excluded exact crossings, displayed as rounded boundary approximations: \\(0.2<x<10.8\\)."
 - type: paragraph
-  text: Choice A is incorrect. It selects both exterior rays, \(x\leq(11-\sqrt{113})/2\) or \(x\geq(11+\sqrt{113})/2\), including both crossing points. These are the regions where the quadratic is above the line, not below it.
+  text: "Choice A is incorrect. It selects both exterior rays using the rounded cutoffs, \\(x\\leq0.2\\) or \\(x\\geq10.8\\). The exact crossings are about 0.1849 and 10.8151, so 0.2 and 10.8 are not equality points. The quadratic is below the line at both rounded values and above only outside the exact crossings."
 - type: paragraph
-  text: Choice C is incorrect. Forgets to subtract the line expression and solves x²−8x+2=0 instead. Its roots are 4±√14, approximately 0.258 and 7.742, which round to 0.3 and 7.7.
+  text: "Choice C is incorrect. Omitting the line term leads to \\(x^2-8x+2=0\\), whose roots \\(4\\pm\\sqrt{14}\\) are about 0.258 and 7.742, rounding to 0.3 and 7.7."
 - type: paragraph
-  text: Choice D is incorrect. It includes the rounded crossing values as endpoints, even though the graphs are equal at each crossing and the quadratic is strictly below the line only between them.
+  text: "Choice D is incorrect because it includes the displayed endpoint values. Equality occurs only at the exact crossings, about 0.1849 and 10.8151; the graph is strictly below at 0.2 and 10.8. Rounding approximates the boundary locations and does not turn the exact crossings into those decimal values."
 distractors:
 - option: A
   error: selects-exterior-rays
