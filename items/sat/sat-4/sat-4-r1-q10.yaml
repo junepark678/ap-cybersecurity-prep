@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: identify-central-result-in-hypothetical
-  concept: replicate-within-habitat-color-effect-under-reach-control
+  task_shape: interpret-result-and-limit
+  concept: violet-advantage-both-sites-reach-unmeasured
   evidence_kind: experimental-results
-  direction: violet-advantage-at-both-sites
+  direction: both-sites-advantage-cause-unresolved
 passage:
   kind: text
   paragraphs:
@@ -36,13 +36,16 @@ passage:
     the researchers could not tell whether wavelength or illuminated area explained the pattern.
 stem:
 - type: paragraph
-  text: Which hypothetical finding would best reproduce the study’s result while addressing its
-    main unresolved alternative explanation?
+  text: Which statement best captures the study’s result and the limit on what the researchers can
+    conclude?
 options:
-  A: The violet advantage appears in both habitat types even when reach and trap position are controlled.
-  B: When pooled, catches are higher at forest edges than clearings, regardless of lamp color.
-  C: Violet catches exceed white catches at forest edges, but are equal in clearings.
-  D: White catches exceed violet catches at both sites after reach is matched.
+  A: Violet traps caught more moths in both habitats, but unequal lamp reach leaves the cause of
+    that pattern unresolved.
+  B: Violet traps caught more moths in both habitats, and alternating positions shows that wavelength
+    caused the difference.
+  C: Forest edges produced more moths than clearings, while lamp color had no consistent relation
+    to catches.
+  D: White traps caught more moths at both habitats once position was switched between nights.
 key: A
 support:
   quotes:
@@ -50,27 +53,26 @@ support:
   - the lamps' reach was not measured
 rationale:
 - type: paragraph
-  text: Choice A is correct. The study’s pattern is a within-site comparison favoring violet at
-    both forest edges and clearings. Matching lamp reach addresses the unmeasured range difference;
-    rotating positions preserves the original positional control.
+  text: Choice A is correct. The passage reports a violet advantage at each habitat, while noting
+    that lamp reach was not measured; the position switching does not resolve that alternative.
 - type: paragraph
-  text: Choice B is incorrect. A habitat difference alone does not reproduce the violet-versus-white
-    result within both habitats.
+  text: Choice B is incorrect. Switching positions addresses a fixed location advantage, but the
+    passage says the lamps’ reach was not measured.
 - type: paragraph
-  text: Choice C is incorrect. The reported advantage also occurred in clearings, so equality there
-    fails to reproduce the full pattern.
+  text: Choice C is incorrect. The reported comparison is violet versus white within each habitat,
+    and violet caught more at both.
 - type: paragraph
-  text: Choice D is incorrect. This reverses the direction of the observed color comparison at both
-    site types.
+  text: Choice D is incorrect. The passage says violet traps caught more moths at each habitat,
+    not white traps.
 distractors:
 - option: B
-  error: pooled-site-effect
-  note: A habitat difference alone does not reproduce the violet-versus-white result within both
-    habitats.
+  error: overstates-control
+  note: Switching positions addresses a fixed location advantage, but the passage says the lamps’
+    reach was not measured.
 - option: C
-  error: one-site-only
-  note: The reported advantage also occurred in clearings, so equality there fails to reproduce
-    the full pattern.
+  error: substitutes-habitat
+  note: The reported comparison is violet versus white within each habitat, and violet caught more
+    at both.
 - option: D
-  error: reversed-color-effect
-  note: This reverses the direction of the observed color comparison at both site types.
+  error: reverses-result
+  note: The passage says violet traps caught more moths at each habitat, not white traps.
