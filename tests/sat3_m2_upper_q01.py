@@ -188,46 +188,76 @@ def check_q04(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q05(item: dict[str, Any]) -> dict[str, Any]:
-    n, power = inputs(
+    a, b, c, d = inputs(
         item,
-        "n",
-        "power",
+        "a",
+        "b",
+        "c",
+        "d",
         task="Which expression is equivalent?",
         bindings=[
             bound(
                 "stem",
-                r"A designer uses the expression \((x+<<n>>)^<<power>>-(x-<<n>>)^<<power>>\) "
-                r"for the difference between two squared measurements. "
+                r"A designer uses the expression \((x+<<a>>)(x+<<b>>)-(x+<<c>>)(x+<<d>>)\). "
                 r"Which expression is equivalent?",
             )
         ],
     )
-    need(power == 2, "the expression must be squared")
-    coefficient = 4 * n
-    need(coefficient == 20, "frozen expression changed")
-    # Expansion: (x+n)^2-(x-n)^2; difference of squares gives the same result.
-    options = item["options"]
-    keyed(
-        item,
-        [
-            letter
-            for letter, value in options.items()
-            if value.replace(" ", "") == f"{coefficient}x"
-        ],
+    need((a, b, c, d) == (2, 7, 3, 5), "expression parameters differ")
+    # Expand both products and subtract coefficients.
+    first_x, first_const = a + b, a * b
+    second_x, second_const = c + d, c * d
+    expanded_x = first_x - second_x
+    expanded_const = first_const - second_const
+    need(
+        (first_x, first_const, second_x, second_const) == (9, 14, 8, 15),
+        "product expansion differs",
     )
-    wrong = {"misses-doubled-cross-term": 2 * n, "reverses-subtraction-order": -coefficient}
-    for d in item["distractors"]:
-        text = options[d["option"]].replace(" ", "")
-        if d["error"] == "adds-subtracted-terms":
-            need(text == f"2x^2+{2 * n * n}", "adds-subtracted-terms does not reproduce")
-        else:
-            need(text == f"{wrong[d['error']]}x", f"{d['error']} does not reproduce")
+    need((expanded_x, expanded_const) == (1, -1), "expanded expression is not x-1")
+    # Independently collect the x and constant contributions using the parameters.
+    grouped_x = b + a - d - c
+    grouped_const = a * b - c * d
+    need((grouped_x, grouped_const) == (1, -1), "grouped coefficient method differs")
+    opts = item["options"]
+    need(opts == {"A": "x-1", "B": "x+1", "C": "-x+1", "D": "9x-1"}, "options differ")
+    answer = f"x{int(expanded_const):+d}".replace("+", "")
+    keyed(item, [letter for letter, value in opts.items() if value == answer])
+    # B reverses only the constant difference; C reverses both coefficient differences;
+    # D keeps the first product's x coefficient instead of subtracting the second.
+    wrong = {
+        "reverses-constant-difference": f"x+{abs(expanded_const)}",
+        "reverses-subtraction-order": f"-x+{abs(int(expanded_const))}",
+        "fails-to-subtract-x-coefficients": f"{first_x}x{expanded_const}",
+    }
+    for distractor in item["distractors"]:
+        need(
+            opts[distractor["option"]] == wrong[distractor["error"]],
+            f"{distractor['error']} does not reproduce",
+        )
+    need(
+        {d["error"]: d["note"] for d in item["distractors"]}
+        == {
+            "reverses-constant-difference": (
+                r"Reversing the constant difference while keeping the correctly computed x "
+                r"coefficient gives \(x+1\), since \(14-15\) is incorrectly treated as "
+                r"\(15-14\)."
+            ),
+            "reverses-subtraction-order": (
+                r"Reversing the subtraction order gives "
+                r"\((x+3)(x+5)-(x+2)(x+7)=1-x=-x+1\)."
+            ),
+            "fails-to-subtract-x-coefficients": (
+                r"Keeping the first product’s x coefficient, rather than subtracting the "
+                r"second product’s x coefficient, gives \(9x-1\)."
+            ),
+        },
+        "distractor notes differ",
+    )
     return record(
         "exact",
-        "expand both squares and use difference of squares",
-        ["binomial expansion", "(u-v)(u+v) factorization"],
+        "difference of expanded products and coefficient grouping",
+        ["expand and subtract corresponding terms", "group x coefficients and constants"],
     )
-
 
 CHECKS = {
     "sat-3-m2-upper-q01": check_q01,
@@ -260,3 +290,10 @@ def test_changed_param_fails(item_id: str) -> None:
     item["params"][next(iter(item["params"]))] += 1
     with pytest.raises(CheckFailure):
         CHECKS[item_id](item)
+
+
+def test_q05_changed_distractor_fails() -> None:
+    item = load("sat-3-m2-upper-q05")
+    item["options"]["B"] = "x+2"
+    with pytest.raises(CheckFailure):
+        check_q05(item)

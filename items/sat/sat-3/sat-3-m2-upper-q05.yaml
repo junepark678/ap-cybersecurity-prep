@@ -24,48 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: difference-of-squared-binomial-expressions
-  concept: binomial-expansion
+  task_shape: difference-of-products-with-canceling-quadratics
+  concept: equivalent-expression-by-expansion-and-cancellation
   evidence_kind: symbolic-expression
   direction: simplify-equivalent-expression
 stem:
 - type: paragraph
-  text: A designer uses the expression \((x+5)^2-(x-5)^2\) for the difference between two squared measurements.
-    Which expression is equivalent?
+  text: A designer uses the expression \((x+2)(x+7)-(x+3)(x+5)\). Which expression is equivalent?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Expanding gives \(x^2+10x+25-(x^2-10x+25)=20x\). By difference of squares,
-    the expression is \(((x+5)-(x-5))((x+5)+(x-5))=10(2x)=20x\).
+  text: >-
+    Choice A is correct. Expanding each product gives \(x^2+9x+14-(x^2+8x+15)=x-1\).
+    Alternatively, grouping the x coefficients and constants gives \(((a+b)-(c+d))x+(ab-cd)=x-1\).
 - type: paragraph
-  text: Choice B is incorrect. Expanding each square with the incorrect cross term 5x instead of 2(5)x = 10x produces (x² + 5x + 25) − (x² − 5x + 25) = 10x.
+  text: Choice B is incorrect. Reversing the constant difference while keeping the correctly computed x coefficient gives \(x+1\), since \(14-15\) is incorrectly treated as \(15-14\).
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
+  text: >-
+    Choice C is incorrect. Reversing the subtraction order changes the expression to
+    \((x+3)(x+5)-(x+2)(x+7)=1-x=-x+1\).
 - type: paragraph
-  text: Choice D is incorrect. After expanding, adds the x-squared terms and constants instead of subtracting
-    them, obtaining x²+x²+25+25=2x²+50 while the linear terms cancel.
+  text: >-
+    Choice D is incorrect. Keeping the first product’s x coefficient, rather than subtracting
+    the second product’s x coefficient, gives \(9x-1\).
 distractors:
 - option: B
-  error: misses-doubled-cross-term
-  note: Expands each square with the incorrect cross term 5x instead of 2(5)x = 10x, producing (x² + 5x + 25) − (x² − 5x + 25) = 10x.
+  error: reverses-constant-difference
+  note: Reversing the constant difference while keeping the correctly computed x coefficient gives \(x+1\), since \(14-15\) is incorrectly treated as \(15-14\).
 - option: C
   error: reverses-subtraction-order
-  note: Subtracts the first square from the second, giving (x−5)^2−(x+5)^2=−20x.
+  note: Reversing the subtraction order gives \((x+3)(x+5)-(x+2)(x+7)=1-x=-x+1\).
 - option: D
-  error: adds-subtracted-terms
-  note: After expanding, adds the x-squared terms and constants instead of subtracting them, obtaining
-    x²+x²+25+25=2x²+50 while the linear terms cancel.
-skeleton: Expand two squared binomials, subtract corresponding terms carefully, and combine like terms.
+  error: fails-to-subtract-x-coefficients
+  note: Keeping the first product’s x coefficient, rather than subtracting the second product’s x coefficient, gives \(9x-1\).
+skeleton: Expand two products, subtract corresponding terms, and combine like terms.
 params:
-  n: 5
-  power: 2
+  a: 2
+  b: 7
+  c: 3
+  d: 5
 task: Which expression is equivalent?
 bindings:
 - in: stem
-  text: A designer uses the expression \((x+<<n>>)^<<power>>-(x-<<n>>)^<<power>>\) for the difference
-    between two squared measurements. Which expression is equivalent?
+  text: A designer uses the expression \((x+<<a>>)(x+<<b>>)-(x+<<c>>)(x+<<d>>)\). Which expression is equivalent?
 options:
-  A: 20x
-  B: 10x
-  C: -20x
-  D: 2x^2+50
+  A: x-1
+  B: x+1
+  C: -x+1
+  D: 9x-1
 key: A
