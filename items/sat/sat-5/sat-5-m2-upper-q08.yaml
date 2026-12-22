@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-linear-function-from-graph
+  concept: linear-functions
+  evidence_kind: labeled-points
+  direction: find-output
+stem:
+- type: paragraph
+  text: The graph shows a straight line for the function \(f\). What is the value of \(f(2)\)?
+- type: figure
+rationale:
+- type: paragraph
+  text: The slope from the labeled points is (9−(−3))/(4−(−2))=2, so the line has rule f(x)=2x+1 and f(2)=5.
+    Also, 2 is two thirds of the way from −2 to 4, so the output is two thirds of the way from −3 to 9,
+    which is 5.
+distractors:
+- value: '2'
+  error: uses-input-as-output
+  note: Uses the input value as the function output.
+- value: '7'
+  error: adds-slope-twice
+  note: Uses x=3, one unit beyond the requested input, so the graph gives 7.
+- value: '9'
+  error: reads-labeled-point
+  note: Reports the output at x=4 instead of at the requested input.
+skeleton: Read the output of a linear function at a specified input from its graph.
+params:
+  input: 2
+  intercept: 1
+  slope: 2
+task: What is the value of
+bindings:
+- in: stem
+  text: The graph shows a straight line for the function \(f\). What is the value of \(f(<<input>>)\)?
+- in: figure
+  at: curves.f.expr
+  text: <<intercept>>+<<slope>>*x
+key:
+- '5'
+figure:
+  spec: figures/sat-5-m2-upper-q08.fig.yaml
+  svg: figures/sat-5-m2-upper-q08.svg
+  alt: Graph of the curve f on the interval from x = −3 to 4, with 2 marked points.
+  long_description: Reading from left to right, the curve f starts at (−3, −5), rises to (4, 9). The curve
+    f crosses the x-axis from below to above at x = −0.5. The curve f has the marked points (−2, −3) (labelled)
+    and (4, 9) (labelled).
