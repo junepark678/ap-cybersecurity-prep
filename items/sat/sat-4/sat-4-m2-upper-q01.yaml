@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: simplify-two-binomial-expression
+  concept: distribution-and-like-terms
+  evidence_kind: symbolic
+  direction: equivalent-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(5(2x+3)-2(3x-4)\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Distributing gives \(10x+15-6x+8\). Combining like terms gives \(4x+23\).
+    For a check, at \(x=1\) the original expression is \(27\), as is \(4(1)+23\).
+- type: paragraph
+  text: Choice A is incorrect. Distributes the x-term from the second binomial but omits its constant
+    contribution, leaving the first constant 15 unchanged.
+- type: paragraph
+  text: Choice B is incorrect. Adds the magnitudes \(10\) and \(6\) instead of subtracting the second
+    x-term, obtaining coefficient 16 and constant 23.
+- type: paragraph
+  text: Choice C is incorrect. Treats the distributed constant from the second binomial as negative 8,
+    so calculates \(15-8=7\) instead of \(15+8=23\).
+distractors:
+- option: A
+  error: omits-second-constant
+  note: Distributes the x-term from the second binomial but omits its constant contribution, leaving the
+    first constant 15 unchanged.
+- option: B
+  error: adds-x-coefficients
+  note: Adds the magnitudes \(10\) and \(6\) instead of subtracting the second x-term, obtaining coefficient
+    16 and constant 23.
+- option: C
+  error: subtracts-distributed-constant
+  note: Treats the distributed constant from the second binomial as negative 8, so calculates \(15-8=7\)
+    instead of \(15+8=23\).
+skeleton: Distribute two factors across binomials, then combine like terms.
+params:
+  outer: 5
+  coef1: 2
+  const1: 3
+  outer2: 2
+  coef2: 3
+  const2: 4
+task: Which expression
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<outer>>(<<coef1>>x+<<const1>>)-<<outer2>>(<<coef2>>x-<<const2>>)\)?
+options:
+  A: \(4x+15\)
+  B: \(16x+23\)
+  C: \(4x+7\)
+  D: \(4x+23\)
+key: D

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-then-sum-coordinates
+  concept: linear-system-elimination
+  evidence_kind: symbolic
+  direction: compute-requested-expression
+stem:
+- type: paragraph
+  text: The solution to the system \(2x+1y=10\) and \(x-y=-1\) is \((x,y)\). What is the value of \(x+y\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. From \(x-y=-1\), \(y=x+1\). Substitution into \(2x+y=10\) gives \(3x+1=10\),
+    so \(x=3\) and \(y=4\). Therefore \(x+y=7\). The pair checks in both equations: \(2(3)+4=10\) and
+    \(3-4=-1\).'
+- type: paragraph
+  text: Choice B is incorrect. Uses the first equation's right side 10 as x+y, then subtracts the required
+    difference 2 incorrectly to report 8.
+- type: paragraph
+  text: Choice C is incorrect. Reports the right side of the first equation as the requested sum.
+- type: paragraph
+  text: Choice D is incorrect. Adds 10 from the first equation to 3 from the second equation's right side
+    after mistakenly changing its sign, yielding 13.
+distractors:
+- option: B
+  error: adds-instead-of-substituting
+  note: Uses the first equation's right side 10 as x+y, then subtracts the required difference 2 incorrectly
+    to report 8.
+- option: C
+  error: reports-equation-total
+  note: Reports the right side of the first equation as the requested sum.
+- option: D
+  error: adds-right-side-and-difference
+  note: Adds 10 from the first equation to 3 from the second equation's right side after mistakenly changing
+    its sign, yielding 13.
+skeleton: Solve a two-equation linear system and add its two coordinates.
+params:
+  a: 2
+  b: 1
+  c: 10
+  d: -1
+task: What is the value of
+bindings:
+- in: stem
+  text: The solution to the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-y=<<d>>\) is \((x,y)\). What is the
+    value of \(x+y\)?
+options:
+  A: '7'
+  B: '8'
+  C: '10'
+  D: '13'
+key: A
