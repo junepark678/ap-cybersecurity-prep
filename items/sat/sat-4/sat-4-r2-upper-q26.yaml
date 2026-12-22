@@ -29,24 +29,25 @@ fingerprint:
   direction: explain-purpose-and-retention
 passage:
   kind: notes
-  lead: 'A neighborhood food festival is preparing a program note about street-food vendors adapting recipes.
-    Explain one adaptation and show how it lets a familiar dish serve a different audience:'
+  lead: 'A neighborhood food festival is preparing a program note about one vendor adapting a familiar dish.
+    Explain the change, whom it accommodates, and what the vendor retains:'
   notes:
   - One vendor sells a rice parcel traditionally wrapped in leaves.
-  - For the festival, the vendor offers the filling in a small bowl with a spoon.
-  - The bowl version is easier for visitors who want to sample several foods while walking.
-  - The leaf-wrapped parcel remains available for customers who prefer the customary form.
+  - The vendor offers its filling in a small bowl with a spoon, easier to manage while walking between stalls.
+  - The bowl also lets visitors sample a smaller portion before choosing.
+  - The leaf-wrapped parcel remains available for customers who want the customary, portable serving.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
 options:
-  A: A vendor at the festival sells a familiar rice parcel wrapped in leaves, and visitors can buy it.
-  B: The vendor serves rice filling in a bowl for walking festivalgoers and keeps the leaf-wrapped parcel
-    available.
-  C: The vendor serves the rice-parcel filling in a bowl because many customers prefer the customary leaf-wrapped
-    form.
-  D: Street-food vendors often adapt recipes to meet the needs of festival visitors.
-key: B
+  A: The vendor serves a sample-sized bowl for visitors moving between stalls and keeps the customary leaf-wrapped
+    parcel for customers who prefer that serving.
+  B: The vendor serves the filling in a bowl to make it easier to manage between stalls, replacing the leaf-wrapped
+    parcel for festival visitors.
+  C: The vendor keeps the familiar leaf-wrapped parcel for customers who want a portable meal, while offering
+    the filling in a bowl to visitors who prefer the customary form.
+  D: The vendor adapts a familiar rice parcel for the festival, where visitors can choose among several foods.
+key: A
 support:
   notes:
   - 2
@@ -54,25 +55,24 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice B is correct. This explains the specific recipe presentation adaptation, its benefit to
-    festival visitors, and the continuing traditional option.
+  text: Choice A is correct. It links the bowl to both sampling a smaller portion and moving between stalls,
+    while retaining the customary serving for other customers.
 - type: paragraph
-  text: Choice A is incorrect. This mentions the customary dish but not the change the program note is
-    meant to explain.
+  text: Choice B is incorrect. It links the bowl to walking between stalls but incorrectly says the vendor
+    replaces the customary parcel and omits the sampling benefit.
 - type: paragraph
-  text: Choice C is incorrect. The notes link the bowl to people sampling while walking; the customary
-    form remains available for a different preference.
+  text: Choice C is incorrect. It preserves the parcel for customers seeking portability, but assigns the
+    customary-form preference to bowl users and omits smaller-portion sampling.
 - type: paragraph
-  text: Choice D is incorrect. This broad claim does not identify the vendor's particular adaptation or
-    how it serves visitors.
+  text: Choice D is incorrect. It gives the festival context but not the vendor's specific serving change,
+    the needs it meets, or what remains available.
 distractors:
-- option: A
-  error: no-adaptation
-  note: This mentions the customary dish but not the change the program note is meant to explain.
+- option: B
+  error: customary-option-omitted
+  note: It links the bowl to walking between stalls but incorrectly says the vendor replaces the customary parcel and omits the sampling benefit.
 - option: C
   error: reversed-audience-reason
-  note: The notes link the bowl to people sampling while walking; the customary form remains available
-    for a different preference.
+  note: It assigns the customary-form preference to bowl users and omits smaller-portion sampling.
 - option: D
   error: generic-summary
-  note: This broad claim does not identify the vendor's particular adaptation or how it serves visitors.
+  note: It gives festival context but not the serving change, needs met, or what remains available.

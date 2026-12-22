@@ -29,22 +29,23 @@ fingerprint:
   direction: introduce-distinction-and-benefit
 passage:
   kind: notes
-  lead: 'A children''s publisher is drafting an introduction to a new illustrated book series. State what
-    makes the series distinctive and explain how its design supports young readers:'
+  lead: 'A children''s publisher is introducing a series. Explain its distinctive design and how it supports readers:'
   notes:
-  - Each volume tells a story about a different ecosystem.
-  - The illustrations include small diagrams of how water, nutrients, or energy move through that ecosystem.
-  - The diagrams appear beside the story scenes rather than in a separate reference section.
-  - Editors say this placement helps readers connect scientific processes with events in the narrative.
+  - Each volume follows a character in a different ecosystem.
+  - Diagrams show how water, nutrients, or energy move there.
+  - Each diagram sits beside the scene where its process matters, not in a separate section.
+  - Editors say placement helps readers connect processes with story events, while scenes give the diagrams context.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
 options:
-  A: The series places ecosystem diagrams beside stories, connecting science with narrative events.
-  B: Each volume in the series tells a story about a different ecosystem.
-  C: The series includes diagrams of water, nutrients, and energy in a separate reference section for
-    readers.
-  D: Editors believe the illustrated books will be popular with children who enjoy ecosystems.
+  A: The series places ecosystem diagrams beside relevant scenes, helping readers connect scientific processes
+    with events in each distinct habitat.
+  B: Each volume follows a character through a different ecosystem, whose local conditions shape the story's events.
+  C: The series explains how water, nutrients, and energy move through ecosystems, giving readers scientific
+    information alongside illustrated stories.
+  D: The diagrams appear beside story scenes so readers can connect ecosystem processes to events, and each
+    volume follows a character in a different habitat.
 key: A
 support:
   notes:
@@ -53,24 +54,24 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice A is correct. The sentence identifies the series' distinctive combination and explains
-    how the placement of diagrams supports its intended readers.
+  text: Choice A is correct. It combines the distinct habitats and scene-specific diagram placement with the two-way
+    link the editors describe, with scenes grounding the diagrams and processes clarifying events.
 - type: paragraph
-  text: Choice B is incorrect. This states the topic of the stories but omits the diagram feature that
-    distinguishes the series.
+  text: Choice B is incorrect. It captures the character and habitat stories but leaves out the diagrams and their
+    role in readers' understanding.
 - type: paragraph
-  text: Choice C is incorrect. The notes say the diagrams appear beside story scenes, not in a separate
-    section.
+  text: Choice C is incorrect. It mentions scientific information and stories but loses the defining placement
+    beside the relevant scenes and the stated learning link.
 - type: paragraph
-  text: Choice D is incorrect. The notes explain a learning benefit but do not make a prediction about
-    popularity or preference.
+  text: Choice D is incorrect. It includes the scene placement and varied habitats but says nothing about how the
+    diagrams help readers understand processes and events together.
 distractors:
 - option: B
   error: distinctive-design-omitted
-  note: This states the topic of the stories but omits the diagram feature that distinguishes the series.
+  note: It captures the character and habitat stories but leaves out the diagrams and their role in understanding.
 - option: C
   error: placement-reversed
-  note: The notes say the diagrams appear beside story scenes, not in a separate section.
+  note: It loses the defining placement beside relevant scenes and the stated learning link.
 - option: D
   error: unsupported-audience-claim
-  note: The notes explain a learning benefit but do not make a prediction about popularity or preference.
+  note: It includes scene placement and varied habitats but omits how diagrams connect processes with events.
