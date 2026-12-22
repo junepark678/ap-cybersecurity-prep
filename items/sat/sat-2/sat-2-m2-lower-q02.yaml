@@ -30,46 +30,44 @@ fingerprint:
   direction: select-model
 stem:
 - type: paragraph
-  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
+  text: A tank is being filled at a constant rate. The graph shows the amount of water, in liters, t minutes after filling begins. At what rate, in liters per minute, is the tank being filled?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. The graph marks (0, 5) and (6, 23), so the amount rises
-    18 liters in 6 minutes and the rate is 3 liters per
-    minute. Therefore W = 3t + 5. Choice A swaps the rate and starting amount. Choice
-    B uses the endpoint time 6 as the rate and omits the initial 5 liters. Choice C
-    copies the initial value 5 into the rate while retaining 5 as
-    the intercept.
+  text: Choice D is correct. The graph marks (0, 5) and (6, 29), so the amount rises
+    24 liters in 6 minutes. The rate is 24/6 = 4 liters per minute. Choice A uses
+    a rise of 7.2 liters, so A is incorrect. Choice B uses a rise of 15.6 liters
+    and Choice C uses 21 liters over the same interval, so neither gives the
+    graph's 24-liter rise.
 distractors:
 - option: A
-  error: swaps-rate-and-start
-  note: Swaps the graph’s vertical intercept and rate.
+  error: uses-partial-rise
+  note: Uses a rise of 7.2 liters over the 6-minute interval.
 - option: B
-  error: uses-endpoint-time-as-rate
-  note: Uses the endpoint time 6 as the rate and omits the initial amount.
+  error: uses-misread-rise
+  note: Uses a rise of 15.6 liters over the 6-minute interval.
 - option: C
-  error: uses-start-as-rate
-  note: Copies the initial value 5 into the rate while retaining it as the intercept.
-skeleton: Read the initial value and constant rate from a line graph to select a contextual
-  linear model.
+  error: uses-nearby-rise
+  note: Uses a rise of 21 liters over the 6-minute interval.
+skeleton: Find a constant rate from the rise and run on a line graph.
 params:
-  rate: 3
+  rate: 4
   start: 5
-task: Which equation gives the amount W, in liters, after t minutes?
+task: At what rate, in liters per minute, is the tank being filled?
 bindings:
 - in: stem
-  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
+  text: A tank is being filled at a constant rate. The graph shows the amount of water, in liters, t minutes after filling begins. At what rate, in liters per minute, is the tank being filled?
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: W = 5t + 3
-  B: W = 6t + 0
-  C: W = 5t + 5
-  D: W = 3t + 5
+  A: '1.2'
+  B: '2.6'
+  C: '3.5'
+  D: '4.0'
 key: D
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (6, 23). The curve line has the marked points (0, 5) (labelled) and (6, 23) (labelled).
+  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (6, 29). The curve line has the marked points (0, 5) (labelled) and (6, 29) (labelled).

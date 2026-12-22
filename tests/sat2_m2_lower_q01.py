@@ -70,35 +70,31 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "rate",
         "start",
-        task="Which equation gives the amount W, in liters, after t minutes?",
+        task="At what rate, in liters per minute, is the tank being filled?",
         bindings=[
             checks.bound(
                 "stem",
-                "A tank is being filled at a constant rate. In the graph, x represents time "
-                "in minutes and y represents the amount of water in liters. The graph shows "
-                "the amount of water, "
-                "in liters, t minutes after filling begins. Which equation gives the amount W, "
-                "in liters, after t minutes?",
+                "A tank is being filled at a constant rate. The graph shows the amount of water, "
+                "in liters, t minutes after filling begins. At what rate, in liters per minute, "
+                "is the tank being filled?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
     )
     spec = figure(item)
-    checks.need(rate == 3 and start == 5, "unexpected graph inputs")
+    checks.need(rate == 4 and start == 5, "unexpected graph inputs")
     checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
     checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 23)],
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 29)],
         "graph marks differ from explanation points",
     )
     checks.need("label" not in spec["curves"][0], "redundant curve label must be absent")
-    opts = item["options"]
-    answer = f"W = {rate}t + {start}"
+    opts = checks.numeric_options(item)
+    answer = rate
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    checks.need(opts["A"] == f"W = {start}t + {rate}", "swapped coefficients differ")
-    checks.need(opts["B"] == "W = 6t + 0", "endpoint-time rate and omitted start differ")
-    checks.need(opts["C"] == f"W = {start}t + {start}", "wrong rate with correct start differs")
+    checks.need(opts["A"] == Fraction(6, 5) and opts["B"] == Fraction(13, 5) and opts["C"] == Fraction(7, 2), "rise-error distractors differ")
     return checks.record(
-        "exact", "water model W = 3t + 5", ["read vertical intercept", "compute rise over run"]
+        "exact", "water fill rate 4 liters per minute", ["compute rise over run"]
     )
 
 

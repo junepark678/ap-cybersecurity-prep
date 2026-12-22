@@ -8,13 +8,13 @@ window:
   - 6
   y:
   - 0
-  - 24
+  - 36
 grid:
   step: 3
 scale: 16
 curves:
 - id: line
-  expr: 3*x+5
+  expr: 4*x+5
   domain:
   - 0
   - 6
@@ -29,9 +29,9 @@ points:
     dy: -8
 - curve: line
   x: 6
-  y: 23
+  y: 29
   mark: filled
   label:
-    text: (6, 23)
+    text: (6, 29)
     dx: -46
     dy: 14
