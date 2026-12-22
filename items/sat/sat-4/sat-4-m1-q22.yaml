@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-linear-rule-from-transformed-input
+  concept: linear-functions
+  evidence_kind: input-transformation
+  direction: evaluate-at-target
+stem:
+- type: paragraph
+  text: A linear function \(f\) satisfies \(f(4x+2)=8x+6\) for every real \(x\). What is \(f(9)\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Let \(t=4x+2\), so \(x=(t-2)/4\). Then \(f(t)=8(t-2)/4+6=2t+2\), and \(f(9)=2(9)+2=20\).
+    As a check, \(f(t)=2t+2\) gives \(f(4x+2)=2(4x+2)+2=8x+6\), exactly the stated identity.
+- type: paragraph
+  text: Choice A is incorrect. Mistakenly assumes the coefficient 8 on the right is the slope of the composite,
+    then divides by 4 incorrectly to use slope 1 and intercept −2; this gives \(9-2=7\).
+- type: paragraph
+  text: Choice B is incorrect. Treats the output offset 6 as the function's intercept while using slope
+    1, so the incorrect rule \(f(t)=t+3\) gives 12 at 9.
+- type: paragraph
+  text: Choice C is incorrect. Correctly finds slope 2 but miscomputes the intercept as −1, giving \(f(9)=2(9)-1=17\).
+distractors:
+- option: A
+  error: uses-unit-slope
+  note: Mistakenly assumes the coefficient 8 on the right is the slope of the composite, then divides
+    by 4 incorrectly to use slope 1 and intercept −2; this gives \(9-2=7\).
+- option: B
+  error: copies-offset-as-intercept
+  note: Treats the output offset 6 as the function's intercept while using slope 1, so the incorrect rule
+    \(f(t)=t+3\) gives 12 at 9.
+- option: C
+  error: miscomputes-intercept
+  note: Correctly finds slope 2 but miscomputes the intercept as −1, giving \(f(9)=2(9)-1=17\).
+skeleton: Rewrite the transformed input as a new variable, express the output in that variable, then evaluate.
+params:
+  scale: 4
+  shift: 2
+  slope: 8
+  offset: 6
+  target: 9
+task: What is \(f(9)\)?
+bindings:
+- in: stem
+  text: A linear function \(f\) satisfies \(f(<<scale>>x+<<shift>>)=<<slope>>x+<<offset>>\) for every
+    real \(x\). What is \(f(<<target>>)\)?
+options:
+  A: '7'
+  B: '12'
+  C: '17'
+  D: '20'
+key: D
