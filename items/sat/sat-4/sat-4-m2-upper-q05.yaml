@@ -24,10 +24,10 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: read-lower-horizontal-intersection
+  task_shape: infer-parabola-axis-from-equal-outputs
   concept: quadratic-function
   evidence_kind: coordinate-graph
-  direction: find-smaller-solution
+  direction: infer-axis-of-symmetry
 stem:
 - type: paragraph
   text: A trail marker divides a straight path. Signed position \(x\) measures distance
@@ -35,42 +35,40 @@ stem:
     on the other. The graph shows \(y=g(x)\) for positions along the path.
 - type: figure
 - type: paragraph
-  text: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?
+  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Reading the marked points where the graph has height 1 gives
-    signed positions \(x=-3\) and \(x=5\). Since \(-3<5\), the smaller x-coordinate
-    is \(-3\).
+  text: >-
+    Choice C is correct. The marked points \((-3,1)\) and \((5,1)\) have the same output,
+    so they are equally far from the parabola's axis. The axis is halfway between their
+    x-coordinates: \((-3+5)/2=1\). Equivalently, the displayed equation has vertex
+    \((1,-15)\), so its axis is \(x=1\).
 - type: paragraph
-  text: Choice B is incorrect. Reports the x-coordinate of the origin rather than a point where the curve
-    reaches the stated height.
+  text: Choice A is incorrect. Reports the vertex's y-coordinate instead of the axis's x-coordinate.
 - type: paragraph
-  text: Choice C is incorrect. Reports the 4-unit horizontal displacement from the axis of symmetry, not
-    the x-coordinate.
+  text: Choice B is incorrect. Reports the x-coordinate of the origin, not the axis of symmetry.
 - type: paragraph
-  text: Choice D is incorrect. Reports the greater x-coordinate, 5, rather than the smaller coordinate.
+  text: Choice D is incorrect. Reports a marked point's x-coordinate instead of the midpoint of the
+    two marked points.
 distractors:
+- option: A
+  error: reports-vertex-output
+  note: Reports the vertex's y-coordinate instead of the axis's x-coordinate.
 - option: B
   error: reports-axis-origin
-  note: Reports the x-coordinate of the origin rather than a point where the curve reaches the stated
-    height.
-- option: C
-  error: reports-horizontal-distance
-  note: Reports the 4-unit horizontal displacement from the axis of symmetry, not the x-coordinate.
+  note: Reports the x-coordinate of the origin, not the axis of symmetry.
 - option: D
-  error: selects-right-intersection
-  note: Reports the greater x-coordinate, 5.
-skeleton: Use a displayed nonlinear graph to locate intersections with a horizontal level and select the
-  smaller horizontal coordinate.
+  error: reports-marked-point
+  note: Reports a marked point's x-coordinate instead of the midpoint of the two marked points.
+skeleton: Infer a parabola's axis of symmetry from two marked points with equal outputs.
 params:
   h: 1
   k: 15
   power: 2
-  target: 1
-task: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?
+task: What is the \(x\)-coordinate of its axis of symmetry?
 bindings:
 - in: stem
-  text: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=<<target>>\)?
+  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
 - in: figure
   at: curves.g.expr
   text: (x-<<h>>)^<<power>>-<<k>>
@@ -78,11 +76,11 @@ bindings:
   at: curves.g.label
   text: y = g(x)
 options:
-  A: −3
+  A: '-15'
   B: '0'
-  C: '4'
+  C: '1'
   D: '5'
-key: A
+key: C
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
   svg: figures/sat-4-m2-upper-q05.svg

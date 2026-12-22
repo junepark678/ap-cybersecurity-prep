@@ -24,52 +24,55 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: scale-rate-to-time
+  task_shape: convert-time-and-scale-rate
   concept: constant-ratio
   evidence_kind: contextual-quantities
   direction: find-total-volume
 stem:
 - type: paragraph
   text: A dispenser fills a container at a constant rate of 42 liters every 6 minutes. At this rate, how
-    many liters does it dispense in 15 minutes?
+    many liters does it dispense in 1.5 hours?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The rate is 42 ÷ 6 = 7 liters per minute, so in 15 minutes the dispenser
-    releases 7 × 15 = 105 liters. Equivalently, 15 minutes is 15/6 of the measured interval, and 42 ×
-    15/6 = 105 liters.
+  text: Choice C is correct. Convert 1.5 hours to 90 minutes, then use the rate 42 ÷ 6 = 7 liters per
+    minute. The dispenser releases 7 × 90 = 630 liters. Equivalently, 90 minutes is 15 six-minute
+    intervals, and 15 × 42 = 630 liters.
 - type: paragraph
-  text: Choice A is incorrect. Uses 12 minutes rather than 15, giving 7 × 12 = 84 liters.
+  text: Choice A is incorrect. Uses 1.5 as minutes rather than converting hours to minutes, giving
+    7 × 1.5 = 10.5 liters.
 - type: paragraph
-  text: Choice B is incorrect. Uses 14 minutes rather than 15, giving 7 × 14 = 98 liters.
+  text: Choice B is incorrect. Converts the elapsed time correctly but reports the 90 minutes as if
+    they were 90 liters.
 - type: paragraph
-  text: Choice D is incorrect. Uses 16 minutes rather than 15, giving 7 × 16 = 112 liters.
+  text: Choice D is incorrect. Multiplies 42 liters by 90 minutes without dividing by the 6-minute
+    interval, giving 3,780.
 distractors:
 - option: A
-  error: uses-twelve-minute-interval
-  note: Uses 12 minutes rather than 15, giving 7 × 12 = 84 liters.
+  error: treats-hours-as-minutes
+  note: Uses 1.5 as minutes rather than converting hours to minutes, giving 7 × 1.5 = 10.5 liters.
 - option: B
-  error: uses-fourteen-minute-interval
-  note: Uses 14 minutes rather than 15, giving 7 × 14 = 98 liters.
+  error: reports-converted-time
+  note: Converts the elapsed time correctly but reports the 90 minutes as if they were 90 liters.
 - option: D
-  error: uses-sixteen-minute-interval
-  note: Uses 16 minutes rather than 15, giving 7 × 16 = 112 liters.
-skeleton: Use a constant rate to scale a measured amount to a different time interval.
+  error: omits-rate-division
+  note: Multiplies 42 liters by 90 minutes without dividing by the 6-minute interval, giving 3,780.
+skeleton: Convert an elapsed time to minutes and use a constant rate to find the total volume.
 params:
   rate: 42
   minutes: 6
-  elapsed: 15
-task: how many liters does it dispense in 15 minutes?
+  elapsed: 1.5
+task: how many liters does it dispense in 1.5 hours?
 bindings:
 - in: stem
   text: A dispenser fills a container at a constant rate of <<rate>> liters every <<minutes>> minutes.
-    At this rate, how many liters does it dispense in <<elapsed>> minutes?
+    At this rate, how many liters does it dispense in <<elapsed>> hours?
 options:
-  A: '84'
-  B: '98'
-  C: '105'
-  D: '112'
+  A: '10.5'
+  B: '90.0'
+  C: '630.0'
+  D: '3780.0'
 key: C
 calculator_path:
 - op: evaluate
-  expr: 42/6*15
-  reads: '105'
+  expr: 42/6*(1.5*60)
+  reads: '630'
