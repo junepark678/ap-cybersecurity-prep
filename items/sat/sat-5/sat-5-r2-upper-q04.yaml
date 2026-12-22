@@ -20,54 +20,60 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: function-of-conclusion
-  concept: material-record-as-evidence
-  evidence_kind: patterned-card-condition
+  concept: letters-as-sign-of-attachment
+  evidence_kind: retained-letters-and-response-to-absence
   direction: observations-to-interpretation
 passage:
   kind: text
   paragraphs:
-  - A curator describes a collection of handwritten recipe cards. She first notes that many cards contain
-    stains, crossed-out quantities, and substitutions in different inks. She then points out that these
-    marks accumulate around dishes served at family gatherings, while the neatest cards are for foods
-    rarely prepared. The contrast, she argues, makes the cards records of repeated use as well as repositories
-    of instructions.
+  - In a novella, Irene notices that Saira’s letters grow frequent whenever Saira feels excluded
+    from the social world she has entered. Saira’s accounts of gallery openings are vivid, but she
+    repeatedly asks whether Irene remembers their childhood neighborhood. By the final pages, Irene
+    has kept every letter, even those she once called trivial. When a letter went unanswered, Irene
+    found herself rereading the ordinary details she had once skimmed.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final sentence in the text as a whole?
 options:
-  A: It introduces a new claim that handwritten recipes are more reliable than printed ones.
-  B: It uses the cards’ contrasting condition to show that the collection records use as well as instructions.
-  C: It summarizes the different kinds of marks found on the cards without explaining their pattern.
-  D: It argues that family gatherings caused cooks to replace written recipes with memory.
+  A: It shifts attention to the novella’s historical setting by explaining how childhood neighborhoods
+    changed.
+  B: It shows that Irene’s interest in the letters deepens when Saira is absent, complicating her
+    earlier dismissal.
+  C: It concludes that Saira’s vivid gallery stories are more reliable than Irene’s recollections.
+  D: It summarizes the letters’ topics without connecting them to Irene’s behavior.
 key: B
 support:
   quotes:
-  - A curator describes a collection of handwritten recipe cards.
+  - By the final pages, Irene has kept every letter, even those she once called trivial.
+  - When a letter went unanswered, Irene found herself rereading the ordinary details she had once
+    skimmed.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The stains and revisions cluster on gathering dishes, while rarely made foods
-    have neat cards. The last sentence draws the broader interpretation that the cards record use, not
-    just instructions.
+  text: Choice B is correct. Irene keeps even letters she dismissed and rereads their ordinary details
+    when Saira does not write, suggesting that the correspondence matters beyond its topics.
 - type: paragraph
-  text: Choice A is incorrect. Printed recipes are never mentioned, and reliability is not the contrast
-    being drawn.
+  text: Choice A is incorrect. The passage gives no account of neighborhood change; its details
+    concern Irene and Saira’s letters and attachment.
 - type: paragraph
-  text: Choice C is incorrect. The sentence interprets the patterned marks by connecting them to repeated
-    use.
+  text: Choice C is incorrect. Nothing compares the accuracy of their accounts; the ending focuses
+    on Irene’s response when Saira does not write.
 - type: paragraph
-  text: Choice D is incorrect. The cards remain repositories of instructions; the curator does not say
-    gatherings displaced them.
+  text: Choice D is incorrect. The final sentence focuses on Irene’s response to a silence, not
+    on cataloging the letters’ topics.
 distractors:
 - option: A
-  error: unsupported-comparison
-  note: Printed recipes are never mentioned, and reliability is not the contrast being drawn.
+  error: unsupported-context
+  note: The passage gives no account of neighborhood change; its details concern the two women’s
+    letters and attachment.
 - option: C
-  error: misses-interpretive-function
-  note: The sentence interprets the patterned marks by connecting them to repeated use.
+  error: accuracy-comparison
+  note: Nothing compares the accuracy of their accounts; the ending focuses on Irene’s response
+    when Saira does not write.
 - option: D
-  error: reverses-documentary-claim
-  note: The cards remain repositories of instructions; the curator does not say gatherings displaced them.
+  error: missed-interpretation
+  note: The final sentence focuses on Irene’s response to a silence, not on cataloging the letters’
+    topics.

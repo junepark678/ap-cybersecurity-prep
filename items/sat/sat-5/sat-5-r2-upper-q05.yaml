@@ -20,56 +20,59 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
-  concept: survey-resolution-limitation
-  evidence_kind: aerial-and-transect-evidence
-  direction: coarse-view-to-significance
+  concept: map-coverage-and-daily-life
+  evidence_kind: map-and-record-comparison
+  direction: broad-plan-to-social-significance
 passage:
   kind: text
   paragraphs:
-  - An ecologist explains that a marsh was first mapped from a low aircraft, whose images showed broad
-    patches of reeds separated by open water. Later, researchers walked transects and found narrow channels
-    threading through those patches. The ecologist then compares the maps with the transect notes, observing
-    that the channels connected pools used by several fish species. The passage ends by cautioning that
-    aerial images may conceal precisely the small features that matter most to movement through a habitat.
+  - A historian compares two plans of a port district drawn forty years apart. Both mark the main
+    quay and customs house, but the later plan adds narrow lanes behind the warehouses. Tax rolls
+    show that these lanes housed many repair shops and boarding rooms used by dockworkers. The historian
+    uses the difference between the plans and the rolls to show how a map’s focus on major structures
+    can obscure the places where much of the district’s daily life took place.
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It weighs two explanations for the marsh’s formation and selects the one supported by field evidence.
-  B: It presents the transect findings as disproving the aerial map’s account of where reeds grow.
-  C: It gives an example of fish movement, then recommends aerial mapping as the best way to track it.
-  D: It contrasts broad aerial mapping with field observations, then explains why the missed channels
-    matter.
+  A: It compares two possible causes of the district’s growth and uses the tax rolls to select one.
+  B: It contrasts two plans, then treats the later plan as a complete account of life throughout
+    the district.
+  C: It begins with tax records and traces how harbor expansion produced the lanes behind the warehouses.
+  D: It compares two maps, then uses tax records to explain why features omitted from the earlier
+    plan matter.
 key: D
 support:
   quotes:
-  - An ecologist explains that a marsh was first mapped from a low aircraft, whose images showed broad
-    patches of reeds separated by open water.
+  - Both mark the main quay and customs house, but the later plan adds narrow lanes behind the warehouses.
+  - Tax rolls show that these lanes housed many repair shops and boarding rooms used by dockworkers.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The text moves from broad aerial mapping to finer transect evidence, then
-    shows that the newly revealed channels connect fish-used pools and explains why missing such features
-    matters.
+  text: Choice D is correct. The account moves from a comparison of the plans to records that establish
+    the social importance of the later plan’s small lanes.
 - type: paragraph
-  text: Choice A is incorrect. The aircraft map and transects are survey methods, and no formation explanations
-    are proposed.
+  text: Choice A is incorrect. The text offers no competing explanations for district growth; it
+    relates map coverage to tax-roll evidence.
 - type: paragraph
-  text: Choice B is incorrect. The transects reveal channels within reed patches; they do not invalidate
-    the broad reed pattern.
+  text: Choice B is incorrect. The rolls establish the importance of the lanes, not that the later
+    plan is complete throughout the district.
 - type: paragraph
-  text: Choice C is incorrect. The channels matter to movement, but the conclusion warns that aerial images
-    can miss them.
+  text: Choice C is incorrect. The plans are introduced first, and the text does not claim harbor
+    expansion produced the lanes.
 distractors:
 - option: A
-  error: mistakes-methods-for-theories
-  note: The aircraft map and transects are survey methods, and no formation explanations are proposed.
+  error: invented-explanations
+  note: The text offers no competing explanations for district growth; it relates map coverage to
+    tax-roll evidence.
 - option: B
-  error: overstates-conflict
-  note: The transects reveal channels within reed patches; they do not invalidate the broad reed pattern.
+  error: overstates-map-coverage
+  note: The rolls establish the importance of the lanes, not that the later plan is complete throughout
+    the district.
 - option: C
-  error: reverses-implication
-  note: The channels matter to movement, but the conclusion warns that aerial images can miss them.
+  error: reverses-sequence
+  note: The plans are introduced first, and the text does not claim harbor expansion produced the
+    lanes.
