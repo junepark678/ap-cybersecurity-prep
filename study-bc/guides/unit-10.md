@@ -186,15 +186,15 @@ A Taylor series centered at \(a\) uses derivatives at \(a\), with formula \(\sum
 
 ### Worked example
 
-For \(f(x)=e^x\) centered at zero, every derivative is \(e^x\), so every derivative at zero is \(1\). Its Maclaurin series is \(\sum_{n=0}^\infty x^n/n!\).
+For \(f(x)=1/(5+2x)\), the first derivatives are \(-2/(5+2x)^2\), \(2!2^2/(5+2x)^3\), and \(-3!2^3/(5+2x)^4\). This pattern gives \(f^{(n)}(0)=(-1)^n n!2^n/5^{n+1}\), so the Maclaurin series is \(\sum_{n=0}^\infty (-1)^n2^n x^n/5^{n+1}\).
 
 ### Why it works
 
-Taylor coefficients encode local derivative data. For the exponential, the ratio test gives \(|x|/(n+1)\to0\) for every fixed \(x\), and Taylor's theorem's remainder tends to zero.
+Each differentiation adds a factor \(-(n+1)2\) and increases the denominator's power by one, which yields the stated derivative pattern. Also, \(1/(5+2x)=(1/5)/(1+2x/5)\), so the geometric series gives the same coefficients when \(|2x/5|<1\).
 
 ### Error check
 
-The first terms are \(1+x+x^2/2\). At zero the series gives \(1=f(0)\), and its first derivative there is \(1=f'(0)\).
+The geometric-series condition gives the interval \(-5/2<x<5/2\). At \(x=0\), the series gives \(1/5=f(0)\); its first two terms \(1/5-2x/25\) also agree with the value and slope at zero.
 
 [Practice Taylor and Maclaurin series](../practice/unit-10.md#taylor-and-maclaurin-series)
 
