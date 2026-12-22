@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q13
+slot:
+  number: 13
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-after-equivalent-rewrite
+  concept: distributive-property-and-like-terms
+  evidence_kind: symbolic-expression
+  direction: find-expression-value
+stem:
+- type: paragraph
+  text: What is the value of the expression \(5(2x - 3) - 2(3x + 4) + 3(x - 1)\) when \(x = 8\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distributing gives 10x − 15 − 6x − 8 + 3x − 3, which combines to 7x − 26.
+    At x = 8, this is 56 − 26 = 30. As a second check, direct substitution gives 5(16 − 3) − 2(24 + 4)
+    + 3(8 − 1) = 65 − 56 + 21 = 30.
+- type: paragraph
+  text: Choice A is incorrect. Drops the final group and evaluates only 5(13) − 2(28) = 65 − 56 = 9.
+- type: paragraph
+  text: Choice B is incorrect. Expands correctly but combines 10 − 6 + 3 as 6, obtaining 6x − 26; at x
+    = 8 this gives 48 − 26 = 22.
+- type: paragraph
+  text: 'Choice D is incorrect. Distributes −2 across (3x + 4) as −6x + 8 rather than −6x − 8, increasing
+    the correct value by 16: 30 + 16 = 46.'
+distractors:
+- option: A
+  error: omits-final-group
+  note: Drops the final group and evaluates only 5(13) − 2(28) = 65 − 56 = 9.
+- option: B
+  error: coefficient-combination-error
+  note: Expands correctly but combines 10 − 6 + 3 as 6, obtaining 6x − 26; at x = 8 this gives 48 − 26
+    = 22.
+- option: D
+  error: reverses-inner-sign
+  note: 'Distributes −2 across (3x + 4) as −6x + 8 rather than −6x − 8, increasing the correct value by
+    16: 30 + 16 = 46.'
+skeleton: Expand several grouped linear terms, combine like terms, then evaluate at a given input.
+params:
+  a: 5
+  b: 2
+  c: 3
+  d: 2
+  e: 3
+  f: 4
+  g: 3
+  h: 1
+  xval: 8
+task: What is the value
+bindings:
+- in: stem
+  text: What is the value of the expression \(<<a>>(<<b>>x - <<c>>) - <<d>>(<<e>>x + <<f>>) + <<g>>(x
+    - <<h>>)\) when \(x = <<xval>>\)?
+options:
+  A: '9'
+  B: '22'
+  C: '30'
+  D: '46'
+key: C

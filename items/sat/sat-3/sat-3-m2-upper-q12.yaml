@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-contextual-linear-equation
+  concept: linear-equation-one-variable
+  evidence_kind: symbolic-and-numeric
+  direction: find-unknown-rate-count
+stem:
+- type: paragraph
+  text: A repair shop charges a fixed fee of 12 dollars plus 6 dollars per hour of labor. If a repair
+    costs 60 dollars, how many hours of labor were charged?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Let h be the number of labor hours. The total-charge equation is 12 + 6h
+    = 60, so 6h = 48 and h = 8. Checking gives 12 + 6(8) = 60.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts the fixed fee twice before dividing by the hourly rate: (60
+    − 12 − 12) ÷ 6 = 6.'
+- type: paragraph
+  text: 'Choice B is incorrect. Uses 18 instead of the stated fixed fee when isolating the hourly charge:
+    (60 − 18) ÷ 6 = 7.'
+- type: paragraph
+  text: 'Choice D is incorrect. Divides the full total by the hourly rate and does not remove the fixed
+    fee: 60 ÷ 6 = 10.'
+distractors:
+- option: A
+  error: subtract-rate-from-total
+  note: 'Subtracts the fixed fee twice before dividing by the hourly rate: (60 − 12 − 12) ÷ 6 = 6.'
+- option: B
+  error: subtract-wrong-fixed-fee
+  note: 'Uses 18 instead of the stated fixed fee when isolating the hourly charge: (60 − 18) ÷ 6 = 7.'
+- option: D
+  error: ignores-fixed-fee
+  note: 'Divides the full total by the hourly rate and does not remove the fixed fee: 60 ÷ 6 = 10.'
+skeleton: Subtract a fixed fee from a total charge, then divide the remainder by an hourly rate.
+params:
+  fee: 12
+  rate: 6
+  total: 60
+task: how many hours of labor were charged?
+bindings:
+- in: stem
+  text: A repair shop charges a fixed fee of <<fee>> dollars plus <<rate>> dollars per hour of labor.
+    If a repair costs <<total>> dollars, how many hours of labor were charged?
+options:
+  A: '6'
+  B: '7'
+  C: '8'
+  D: '10'
+key: C
