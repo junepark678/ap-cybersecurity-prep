@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: tense-and-aspect
-  concept: future-perfect-passive-before-deadline
+  concept: future-perfect-passive-at-shipping-deadline
   evidence_kind: future-deadline-and-completed-action
   direction: mark-prior-completion
 passage:
@@ -45,28 +45,32 @@ key: B
 support:
   quotes:
   - By the time the crates leave on October 1
+  - every costume
+  - assigned a padded case
   convention: tense-sequence
 rationale:
 - type: paragraph
-  text: Choice B is correct. The future-perfect passive shows that cataloging will be complete before
-    the later deadline, and it parallels “assigned a padded case.”
+  text: Choice B is correct. “By the time the crates leave on October 1” sets a future deadline.
+    The future-perfect passive marks cataloging as complete by then and parallels the passive phrase
+    “assigned a padded case.”
 - type: paragraph
-  text: Choice A is incorrect. This states a future cataloging event but does not mark it as completed
-    before the crates leave.
+  text: Choice A is incorrect. This is present-progressive passive and describes cataloging in progress,
+    not completion by the future October 1 deadline.
 - type: paragraph
-  text: Choice C is incorrect. This is active and leaves “every costume” as the cataloging agent.
+  text: Choice C is incorrect. This active form makes each costume the cataloging agent, although
+    staff perform the cataloging.
 - type: paragraph
-  text: Choice D is incorrect. This describes ongoing cataloging at the deadline instead of the
-    completed preparation the sentence pairs with “assigned.”
+  text: Choice D is incorrect. This says each costume will have been doing the cataloging; it incorrectly
+    makes the costume the agent and does not parallel the passive “assigned.”
 distractors:
 - option: A
-  error: future-simple
-  note: This states a future cataloging event but does not mark it as completed before the crates
-    leave.
+  error: present-progressive-passive
+  note: This is present-progressive passive and describes cataloging in progress, not completion
+    by the future October 1 deadline.
 - option: C
-  error: active-without-agent
-  note: This is active and leaves “every costume” as the cataloging agent.
+  error: active-agent-mismatch
+  note: This active form makes each costume the cataloging agent, although staff perform the cataloging.
 - option: D
-  error: progressive-incomplete
-  note: This describes ongoing cataloging at the deadline instead of the completed preparation the
-    sentence pairs with “assigned.”
+  error: future-perfect-progressive
+  note: This says each costume will have been doing the cataloging; it incorrectly makes the costume
+    the agent and does not parallel the passive “assigned.”

@@ -24,13 +24,13 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-boundary
-  concept: semicolon-between-independent-clauses-with-modifier
+  concept: semicolon-between-clauses-with-introductory-modifier
   evidence_kind: two-independent-clauses
   direction: join-related-claims
 passage:
   kind: text
   paragraphs:
-  - The museum curator keeps one card listing pigments and another describing fabric repairs. Each
+  - A museum curator keeps one card listing pigments and another describing fabric repairs. Each
     card answers a different storage question______read side by side, the cards reveal which materials
     need extra support.
 stem:
@@ -39,8 +39,8 @@ stem:
 options:
   A: '; '
   B: ', '
-  C: 'because '
-  D: 'which '
+  C: ' '
+  D: '; which '
 key: A
 support:
   quotes:
@@ -49,24 +49,28 @@ support:
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Each card answers a different storage question” and “read side by
-    side, the cards reveal which materials need extra support” are independent clauses, so a semicolon
-    joins them.
+  text: 'Choice A is correct. The completed sentence has two independent clauses: “Each card answers
+    a different storage question” and “read side by side, the cards reveal which materials need
+    extra support.” A semicolon correctly joins them.'
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice B is incorrect. The comma alone separates two independent clauses and creates a comma
+    splice.
 - type: paragraph
-  text: Choice C is incorrect. “Because read side by side” lacks a subject and finite verb to complete
-    the dependent clause.
+  text: Choice C is incorrect. With only a space, the second independent clause runs directly into
+    the first without a boundary.
 - type: paragraph
-  text: Choice D is incorrect. “Which read side by side” does not form a clause that can connect
-    the two statements.
+  text: Choice D is incorrect. This yields “question; which read side by side, the cards reveal…”;
+    the clause beginning “which” then incorrectly makes “the cards reveal” a second predicate after
+    a comma.
 distractors:
 - option: B
   error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  note: The comma alone separates two independent clauses and creates a comma splice.
 - option: C
-  error: subordinate-clause-fragment
-  note: “Because read side by side” lacks a subject and finite verb to complete the dependent clause.
+  error: fused-sentence
+  note: With only a space, the second independent clause runs directly into the first without a
+    boundary.
 - option: D
-  error: unattached-relative-pronoun
-  note: “Which read side by side” does not form a clause that can connect the two statements.
+  error: relative-clause-fragment
+  note: This yields “question; which read side by side, the cards reveal…”; the clause beginning
+    “which” then incorrectly makes “the cards reveal” a second predicate after a comma.
