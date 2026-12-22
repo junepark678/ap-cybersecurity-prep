@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: multi-step-linear-equation
+  concept: distributive-property
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: Solve \(4(3x+2)-5(x-1)=2x-13\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. First expand and collect terms: \(4(3x+2)-5(x-1)=2x-13\) becomes \(12x+8-5x+5=2x-13\),
+    so \(7x+13=2x-13\), then \(5x=-26\) and \(x=-26/5=-5.2\). As a second derivation, subtract \(2x\)
+    and \(13\) from \(7x+13=2x-13\) to get \(7x-2x=-13-13\), again giving \(5x=-26\). Substitution checks
+    the result: the left side is \(4(-15.6+2)-5(-6.2)=4(-13.6)+31=-23.4\), and the right side is \(2(-5.2)-13=-23.4\).'
+- type: paragraph
+  text: Choice B is incorrect. After expansion, incorrectly combines 8+5 as 7, giving 7x+7=2x−13, then
+    5x=−20 and x=−4.0.
+- type: paragraph
+  text: Choice C is incorrect. After expansion, drops the 2x on the right and solves 7x+13=−13, so 7x=−26
+    and x=−26/7, approximately −3.7.
+- type: paragraph
+  text: Choice D is incorrect. Uses −5(x−1)=−5x−5, so 7x+3=2x−13, then 5x=−16 and x=−3.2.
+distractors:
+- option: B
+  error: constant-combination-error
+  note: After expansion, incorrectly combines 8+5 as 7, giving 7x+7=2x−13, then 5x=−20 and x=−4.0.
+- option: C
+  error: drops-right-variable-term
+  note: After expansion, drops the 2x on the right and solves 7x+13=−13, so 7x=−26 and x=−26/7, approximately
+    −3.7.
+- option: D
+  error: distributes-negative-coefficient-error
+  note: Uses −5(x−1)=−5x−5, so 7x+3=2x−13, then 5x=−16 and x=−3.2.
+skeleton: Distribute two coefficients, combine like terms on both sides, and isolate the variable in a
+  linear equation.
+params:
+  a: 4
+  b: 3
+  c: 2
+  d: 5
+  e: 1
+  f: 2
+  g: 13
+task: What is the value of
+bindings:
+- in: stem
+  text: Solve \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)=<<f>>x-<<g>>\). What is the value of \(x\)?
+options:
+  A: '-5.2'
+  B: '-4.0'
+  C: '-3.7'
+  D: '-3.2'
+key: A
