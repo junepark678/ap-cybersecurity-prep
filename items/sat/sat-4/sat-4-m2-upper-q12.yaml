@@ -30,50 +30,51 @@ fingerprint:
   direction: reverse-and-compare
 stem:
 - type: paragraph
-  text: A wildlife reserve's visitor count this year is 54000, which is 20% higher than last year's
-    count. Next year's count is projected to be 10% lower than this year's. By what percent is next
-    year's projected count higher than last year's count?
+  text: A museum had 50000 visitors last year. This year's count of 60000 is 20% higher.
+    Next year's count is projected to be 5% higher than last year's count. By what percent is next year's
+    projected count lower than this year's count?
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Since 54,000 is 120% of last year’s count, last year’s count was 54,000 ÷ 1.20 = 45,000. Next year’s projection is 54,000 × 0.90 = 48,600. The increase over last year is 48,600 − 45,000 = 3,600, and 3,600 ÷ 45,000 = 0.08, or 8%.'
+  text: 'Choice B is correct. Since 60,000 is 20% higher than last year, last year’s count was 60,000 ÷ 1.20 = 50,000. Applying the projected 5% increase gives 50,000 × 1.05 = 52,500 visitors. The decrease from this year is 60,000 − 52,500 = 7,500, and 7,500 ÷ 60,000 = 0.125, or 12.5%.'
 - type: paragraph
-  text: 'Choice A is incorrect. It reports the 10% decrease from this year as the comparison with last year, without reversing this year’s increase.'
+  text: Choice A is incorrect. It reports the 5% increase from last year to next year as a decrease from this year.
 - type: paragraph
-  text: 'Choice C is incorrect. It reports the 20% increase from last year to this year without accounting for next year’s decrease.'
+  text: 'Choice C is incorrect. It divides the 7,500-visitor decrease by next year’s 52,500 visitors instead of this year’s 60,000: 7,500 ÷ 52,500 × 100 ≈ 14.3%.'
 - type: paragraph
-  text: 'Choice D is incorrect. It divides the 3,600-visitor increase by next year’s 48,600 visitors instead of last year’s 45,000: 3,600 ÷ 48,600 ≈ 7.4%.'
+  text: Choice D is incorrect. It subtracts the quoted rates, 20% − 5% = 15%, instead of comparing the projected count with this year's count.
 distractors:
 - option: A
-  error: reports-next-year-change-from-current
-  note: Reports the 10% decrease from this year as the comparison with last year, without reversing this year’s increase.
+  error: reports-projection-increase-as-decrease
+  note: Reports the 5% increase from last year to next year as a decrease from this year.
 - option: C
-  error: reports-first-increase
-  note: Reports the 20% increase from last year to this year without accounting for next year's decrease.
-- option: D
   error: divides-by-projected-count
-  note: 'Divides the 3,600-visitor increase by next year’s 48,600 visitors instead of last year’s 45,000: 3,600 ÷ 48,600 ≈ 7.4%.'
-skeleton: Reverse the first percentage change, apply the second change, and compare the result with the recovered baseline.
+  note: 'Divides the 7,500-visitor decrease by next year’s 52,500 visitors instead of this year’s 60,000: 7,500 ÷ 52,500 × 100 ≈ 14.3%.'
+- option: D
+  error: subtracts-rates
+  note: Subtracts the quoted rates, 20% − 5% = 15%, instead of comparing the projected count with this year's count.
+skeleton: Recover the prior-year count, project next year from it, and compare the projection with this year.
 params:
-  current: 54000
+  prior: 50000
+  current: 60000
   increase: 20
-  decrease: 10
-task: By what percent is next year's projected count higher than last year's count?
+  projection_increase: 5
+task: By what percent is next year's projected count lower than this year's count?
 bindings:
 - in: stem
-  text: A wildlife reserve's visitor count this year is <<current>>, which is <<increase>>% higher than last year's count. Next year's count is projected to be <<decrease>>% lower than this year's. By what percent is next year's projected count higher than last year's count?
+  text: A museum had <<prior>> visitors last year. This year's count of <<current>> is <<increase>>% higher. Next year's count is projected to be <<projection_increase>>% higher than last year's count. By what percent is next year's projected count lower than this year's count?
 options:
-  A: 10%
-  B: 8%
-  C: 20%
-  D: 7.4%
+  A: 5%
+  B: 12.5%
+  C: 14.3%
+  D: 15%
 key: B
 calculator_path:
   - op: evaluate
-    expr: 54000/1.2
-    reads: '45000'
+    expr: 60000/1.2
+    reads: '50000'
   - op: evaluate
-    expr: 54000*0.9
-    reads: '48600'
+    expr: 50000*1.05
+    reads: '52500'
   - op: evaluate
-    expr: (48600-45000)/45000*100
-    reads: '8'
+    expr: (60000-52500)/60000*100
+    reads: '12.5'

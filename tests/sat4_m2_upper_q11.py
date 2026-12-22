@@ -94,26 +94,27 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q12") if item is None else item
-    current, increase, decrease = checks.inputs(
+    prior_printed, current, increase, projection_increase = checks.inputs(
         item,
+        "prior",
         "current",
         "increase",
-        "decrease",
-        task="By what percent is next year's projected count higher than last year's count?",
+        "projection_increase",
+        task="By what percent is next year's projected count lower than this year's count?",
         bindings=[
             checks.bound(
                 "stem",
-                "A wildlife reserve's visitor count this year is <<current>>, which is "
-                "<<increase>>% higher than last year's count. Next year's count is projected "
-                "to be <<decrease>>% lower than this year's. By what percent is next year's "
-                "projected count higher than last year's count?",
+                "A museum had <<prior>> visitors last year. This year's count of <<current>> is "
+                "<<increase>>% higher. Next year's count is projected to be "
+                "<<projection_increase>>% higher than last year's count. By what percent is "
+                "next year's projected count lower than this year's count?",
             )
         ],
     )
     prior = current / (1 + increase / 100)
-    next_year = current * (1 - decrease / 100)
-    gain = next_year - prior
-    answer = gain / prior * 100
+    next_year = prior * (1 + projection_increase / 100)
+    decrease = current - next_year
+    answer = decrease / current * 100
     checks.need(
         item["slot"]["calculator_use"] == "arithmetic"
         and item["calculator_path"]
@@ -121,38 +122,41 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "evaluate",
                 "expr": f"{current}/1.2",
-                "reads": "45000",
+                "reads": "50000",
             },
             {
                 "op": "evaluate",
-                "expr": f"{current}*0.9",
-                "reads": "48600",
+                "expr": f"{prior}*1.05",
+                "reads": "52500",
             },
-            {"op": "evaluate", "expr": "(48600-45000)/45000*100", "reads": "8"},
+            {"op": "evaluate", "expr": "(60000-52500)/60000*100", "reads": "12.5"},
         ],
         "calculator path differs",
     )
     checks.need(
-        (current, increase, decrease, prior, next_year, gain, answer)
-        == (54000, 20, 10, 45000, 48600, 3600, 8)
+        (prior_printed, current, increase, projection_increase, prior, next_year, decrease, answer)
+        == (50000, 60000, 20, 5, 50000, 52500, 7500, Fraction(25, 2))
         and current == prior * Fraction(100 + increase, 100)
-        and next_year == current * Fraction(100 - decrease, 100),
+        and next_year == prior * Fraction(100 + projection_increase, 100),
         "reverse/second-change calculations disagree",
     )
     opts = {k: Fraction(v.strip("%")) for k, v in item["options"].items()}
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "reports-next-year-change-from-current": decrease,
-        "reports-first-increase": increase,
+        "reports-projection-increase-as-decrease": projection_increase,
+        "subtracts-rates": increase - projection_increase,
         "divides-by-projected-count": Fraction(
-            str(round(float(Fraction(gain, next_year) * 100), 1))
+            str(round(float(Fraction(100 * decrease, next_year)), 1))
         ),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "54,000/1.20=45,000; 54,000×0.90=48,600; relative gain=8%",
-        ["reverse percentage to recover baseline", "apply second change and compare to baseline"],
+        "exact", "60,000/1.20=50,000; 50,000×1.05=52,500; decrease/60,000=12.5%",
+        [
+            "reverse the first percentage change",
+            "project from prior year and compare with current year",
+        ],
     )
 
 

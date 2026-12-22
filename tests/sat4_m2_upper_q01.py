@@ -162,51 +162,52 @@ def q03(i: dict[str, Any]) -> dict[str, Any]:
 
 
 def q04(i: dict[str, Any]) -> dict[str, Any]:
-    rate, minutes, elapsed = inputs(
+    rate, minutes, start, target = inputs(
         i,
         "rate",
         "minutes",
-        "elapsed",
-        task="how many liters does it dispense in 1.5 hours?",
+        "start",
+        "target",
+        task="How many minutes will it take for the tank to contain 798 liters?",
         bindings=[
             bound(
                 "stem",
-                "A dispenser fills a container at a constant rate of <<rate>> liters every "
-                "<<minutes>> minutes. At this rate, how many liters does it dispense in "
-                "<<elapsed>> hours?",
+                "A tank contains <<start>> liters of water. A dispenser adds water at a constant "
+                "rate of <<rate>> liters every <<minutes>> minutes. How many minutes will it take "
+                "for the tank "
+                "to contain <<target>> liters?",
             )
         ],
     )
-    elapsed_minutes = Fraction(elapsed * 60)
-    ans = Fraction(rate * elapsed_minutes, minutes)
-    per_min = Fraction(rate, minutes)
+    added = target - start
+    batches = Fraction(added, rate)
+    ans = batches * minutes
     need(
-        (rate, minutes, elapsed, elapsed_minutes, ans) == (42, 6, Fraction(3, 2), 90, 630)
-        and per_min * minutes == rate,
+        (rate, minutes, start, target, added, batches, ans) == (42, 6, 168, 798, 630, 15, 90),
         "rate calculation differs",
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(21, 2), "B": Fraction(90), "C": Fraction(630), "D": Fraction(3780)},
+        opts == {"A": Fraction(15), "B": Fraction(19), "C": Fraction(90), "D": Fraction(108)},
         "options differ",
     )
     keyed(i, [k for k, v in opts.items() if v == ans])
     for z in i["distractors"]:
         error_value = {
-            "treats-hours-as-minutes": per_min * elapsed,
-            "reports-converted-time": elapsed_minutes,
-            "omits-rate-division": rate * elapsed_minutes,
+            "reports-batches-as-minutes": batches,
+            "ignores-starting-volume": Fraction(target, rate),
+            "scales-target-instead-of-increase": Fraction(target - rate, rate) * minutes,
         }[z["error"]]
         need(opts[z["option"]] == error_value, f"{z['error']} differs")
     need(
-        i["calculator_path"][0]["expr"] == "42/6*(1.5*60)"
+        i["calculator_path"][0]["expr"] == "(798-168)/(42/6)"
         and Fraction(i["calculator_path"][0]["reads"]) == ans,
         "calculator path differs",
     )
     return record(
         "exact",
-        "convert hours to minutes, then scale the constant rate",
-        ["liters per minute times 90 minutes", "15 six-minute intervals times 42 liters"],
+        "subtract starting volume and divide by the per-minute rate",
+        ["630 liters to add", "15 six-minute batches"],
     )
 
 
