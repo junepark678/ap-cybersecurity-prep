@@ -44,10 +44,10 @@ distractors:
 - value: '66'
   error: mixes-plan-components
   note: 'Finds 12 sessions but combines Plan A’s enrollment fee with Plan B’s rate: 18+4(12)=66.'
-- value: '126'
+- value: '150'
   error: adds-session-rates
-  note: 'Finds 12 sessions, adds the two per-session rates, and applies that combined rate to Plan A’s
-    fee: 18+(7+2)(12)=126.'
+  note: 'Finds 12 sessions, adds the two per-session rates, and applies the combined rate to Plan A’s
+    fee: 18+(7+4)(12)=150.'
 skeleton: Set two linear cost models equal to find their break-even input, then substitute that input
   into either model to obtain the shared cost.
 params:
