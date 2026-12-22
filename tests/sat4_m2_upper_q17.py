@@ -66,15 +66,16 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quad_const",
         "line_slope",
         "line_intercept",
-        task="What is the y-coordinate of the intersection with the greater x-coordinate?",
+        task="First form an equation whose solutions are the x-coordinates of the intersections.",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "A graphing calculator is used to find the intersection points of "
-                    "(y=x^2−<<quad_linear>>x+<<quad_const>>) and "
-                    "(y=<<line_slope>>x−<<line_intercept>>). What is the y-coordinate "
-                    "of the intersection with the greater x-coordinate?"
+                    r"The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and "
+                    r"\(y=<<line_slope>>x-<<line_intercept>>\) intersect. First form "
+                    "an equation whose solutions are the x-coordinates of the intersections. "
+                    "Then use a graphing calculator to identify the greater x-coordinate "
+                    "and find its y-coordinate."
                 ),
             )
         ],
@@ -83,12 +84,15 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "x^2-7*x+6", "reads": "The quadratic function."},
-            {"op": "plot", "expr": "2*x-2", "reads": "The line."},
+            {"op": "plot", "expr": "x^2-8*x+10", "reads": "The quadratic function."},
+            {"op": "plot", "expr": "2*x-6", "reads": "The line."},
             {
                 "op": "plot",
-                "expr": "x^2-7*x+6-(2*x-2)",
-                "reads": "The zeros are x=1 and x=8. The greater intersection has y=2(8)-2=14.",
+                "expr": "x^2-8*x+10-(2*x-6)",
+                "reads": (
+                    "Set the functions equal: x^2-10*x+16=0. The zeros are x=2 and x=8; "
+                    "at x=8, y=2(8)-6=10."
+                ),
             },
         ],
         "graph evidence mismatch",
@@ -98,33 +102,33 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     roots = ((a + m - root_disc) // 2, (a + m + root_disc) // 2)
     checks.need(
         root_disc * root_disc == disc
-        and a == 7
-        and b == 6
+        and a == 8
+        and b == 10
         and m == 2
-        and n == 2
-        and roots == (1, 8),
+        and n == 6
+        and roots == (2, 8),
         "intersection inputs changed",
     )
     y_line = m * roots[1] - n
     y_quad = roots[1] ** 2 - a * roots[1] + b
-    checks.need(y_line == y_quad == 14, "intersection y calculations disagree")
-    checks.need(item["key"] == ["14"], "SPR key changed")
+    checks.need(y_line == y_quad == 10, "intersection y calculations disagree")
+    checks.need(item["key"] == ["10"], "SPR key changed")
     checks.need(
-        all(checks.lib.parse(d["value"]) != 14 for d in item["distractors"]),
+        all(checks.lib.parse(d["value"]) != 10 for d in item["distractors"]),
         "distractor collides with key",
     )
     wrong = {
         "reports-x-coordinate": Fraction(8),
-        "uses-smaller-intersection": Fraction(0),
-        "misreads-line-intercept": Fraction(12),
+        "uses-smaller-intersection": Fraction(-2),
+        "misreads-line-intercept": Fraction(14),
     }
     for dis in item["distractors"]:
         checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "roots 1,8; both functions give y=14",
+        "equating functions gives x²−10x+16=0 with roots 2,8; both give y=10 at x=8",
         ["factor intersection equation", "evaluate both plotted functions"],
-        [Fraction(14)],
+        [Fraction(10)],
     )
 
 

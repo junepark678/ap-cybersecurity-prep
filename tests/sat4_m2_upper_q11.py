@@ -251,38 +251,42 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q15") if item is None else item
-    coefficient_x, x_known, y_known, total, x_new = checks.inputs(
+    coefficient_x, x_known, y_known, total = checks.inputs(
         item,
-        "coefficient_x", "x_known", "y_known", "total", "x_new",
-        task="What is the value of",
+        "coefficient_x", "x_known", "y_known", "total",
+        task="What is the y-coordinate of this solution?",
         bindings=[checks.bound(
             "stem",
             r"The equation \(<<coefficient_x>>x+cy=<<total>>\) has the "
-            r"solution \((<<x_known>>,<<y_known>>)\). "
-            r"What is the value of \(y\) in a solution for which \(x=<<x_new>>\)?",
+            r"solution \((<<x_known>>,<<y_known>>)\). In another solution, "
+            r"the x-coordinate is 3 greater than the y-coordinate. What is "
+            r"the y-coordinate of this solution?",
         )],
     )
     coefficient_y = Fraction(total - coefficient_x*x_known, y_known)
-    remaining = total - coefficient_x*x_new
-    answer = remaining / coefficient_y
-    answer_by_substitution = Fraction(total-coefficient_x*x_new, coefficient_y)
+    answer = Fraction(total - 3 * coefficient_x, coefficient_x + coefficient_y)
+    x_new = answer + 3
     checks.need(
-        (coefficient_y, remaining, answer, answer_by_substitution) == (4, 8, 2, 2),
+        (coefficient_y, x_new, answer) == (4, Fraction(16, 3), Fraction(7, 3))
+        and coefficient_x * x_new + coefficient_y * answer == total
+        and x_new - answer == 3,
         "coefficient inference or new-condition solution disagrees",
     )
     key = checks.entry_checks(item, [answer])
     wrong = {
-        "divides-remainder-by-two-variable-coefficient-twice": answer / 2,
-        "carries-indexed-y-to-new-condition": Fraction(y_known),
-        "reports-unscaled-remainder": remaining,
+        "omits-x-contribution-after-coordinate-substitution": Fraction(total, coefficient_y),
+        "treats-coordinates-as-equal": Fraction(total, coefficient_x + coefficient_y),
+        "reverses-coordinate-difference": Fraction(
+            total - 3 * coefficient_y, coefficient_x + coefficient_y
+        ),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "2(4)+3c=20 gives c=4; 2(6)+4y=20 then gives y=2",
+        "exact", "2(4)+3c=20 gives c=4; x=y+3 then gives 2(y+3)+4y=20 and y=7/3",
         [
-            "infer hidden coefficient then isolate y",
-            "compute remainder and divide by recovered coefficient",
+            "infer the hidden coefficient from the known solution",
+            "combine x=y+3 with the original equation to solve for y",
         ],
         key,
     )
