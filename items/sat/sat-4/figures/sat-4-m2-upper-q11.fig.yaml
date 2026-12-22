@@ -16,3 +16,20 @@ curves:
       text: Air temperature
       x: 8
       y: 50
+points:
+  - curve: f
+    x: 2
+    y: 71
+    mark: filled
+    label:
+      text: (2, 71)
+      dx: 8
+      dy: -8
+  - curve: f
+    x: 8
+    y: 53
+    mark: filled
+    label:
+      text: (8, 53)
+      dx: -50
+      dy: -8

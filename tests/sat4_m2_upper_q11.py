@@ -43,6 +43,14 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         and spec["window"] == {"x": [0, 12], "y": [40, 80]},
         "graph data differ",
     )
+    checks.need(
+        [(point["x"], point["y"], point["label"]["text"]) for point in spec["points"]]
+        == [(2, 71, "(2, 71)"), (8, 53, "(8, 53)")]
+        and "2 marked points" in item["figure"]["alt"]
+        and "(2, 71)" in item["figure"]["long_description"]
+        and "(8, 53)" in item["figure"]["long_description"],
+        "marked graph anchors or descriptions differ",
+    )
     # The two stated reference coordinates determine the slope and intercept independently.
     x1, y1, x2, y2 = 2, 71, 8, 53
     rate = Fraction(y2 - y1, x2 - x1)

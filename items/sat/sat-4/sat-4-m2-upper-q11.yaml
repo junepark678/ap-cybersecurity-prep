@@ -57,7 +57,7 @@ distractors:
 - option: D
   error: uses-decrease-two
   note: Uses a decrease of 2 °C per minute; 77−2(10)=57 °C.
-skeleton: Infer the linear rate of drainage and starting level from the contextual graph, then evaluate
+skeleton: Infer the linear rate of temperature change and starting temperature from the contextual graph, then evaluate
   the function at a later time.
 params:
   time: 10
@@ -84,6 +84,5 @@ key: A
 figure:
   spec: figures/sat-4-m2-upper-q11.fig.yaml
   svg: figures/sat-4-m2-upper-q11.svg
-  alt: Graph of the curve Air temperature on the interval from x = 0 to 12, with no marked points.
-  long_description: Reading from left to right, the curve Air temperature starts at (0, 77), falls to
-    (12, 41).
+  alt: Graph of the curve Air temperature on the interval from x = 0 to 12, with 2 marked points.
+  long_description: Reading from left to right, the curve Air temperature starts at (0, 77), falls to (12, 41). The curve Air temperature has the marked points (2, 71) (labelled) and (8, 53) (labelled).
