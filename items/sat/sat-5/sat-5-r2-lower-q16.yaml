@@ -31,8 +31,7 @@ passage:
   kind: text
   paragraphs:
   - The county archive preserves surveyors’ pencil marks on scanned road maps______staff members
-    add current road names as digital labels. Researchers can compare the old annotations with the
-    names used today.
+    add current road names as digital labels. The labels show today’s names.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -49,25 +48,25 @@ support:
   convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph
-  text: Choice A is correct. Each side is an independent clause, and the semicolon correctly joins
-    them; the comma marks meanwhile as a conjunctive adverb between the clauses.
+  text: Choice A is correct. Both sides are complete sentences. A semicolon joins them, and the
+    commas set off meanwhile.
 - type: paragraph
-  text: Choice B is incorrect. While introduces a dependent clause, so the semicolon after it cannot
-    separate the two clauses.
+  text: Choice B is incorrect. While makes the second clause dependent, so the semicolon cannot
+    separate it from the first clause.
 - type: paragraph
-  text: Choice C is incorrect. The comma after the first independent clause creates a comma splice
-    before meanwhile.
+  text: Choice C is incorrect. A comma alone cannot join these two complete sentences; meanwhile
+    does not fix that boundary.
 - type: paragraph
-  text: Choice D is incorrect. The second clause is a parallel action, not an explanation or elaboration
-    introduced by a colon.
+  text: Choice D is incorrect. The second sentence gives another action, not an explanation of the
+    first, so the colon is not appropriate.
 distractors:
 - option: B
   error: misplaced-semicolon
   note: While introduces a dependent clause, so the semicolon after it cannot separate the two clauses.
 - option: C
   error: comma-splice
-  note: The comma after the first independent clause creates a comma splice before meanwhile.
+  note: A comma alone cannot join these two complete sentences; meanwhile does not fix that boundary.
 - option: D
   error: misused-colon
-  note: The second clause is a parallel action, not an explanation or elaboration introduced by
-    a colon.
+  note: The second sentence gives another action, not an explanation of the first, so the colon is
+    not appropriate.

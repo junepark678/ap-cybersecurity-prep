@@ -30,10 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a university greenhouse, a brief power failure stopped the ventilation fans during a humid
-    afternoon. Staff closed the doors and moved trays away from the warm windows while a backup
-    unit started. Staff actions kept the air from becoming stagnant. The backup generator restarted______the
-    ventilation fans resumed within minutes.
+  - During a humid afternoon, a power failure stopped the ventilation fans in a university greenhouse.
+    A backup generator restarted______the fans resumed within minutes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,29 +43,28 @@ options:
 key: D
 support:
   quotes:
-  - Staff closed the doors and moved trays away from the warm windows while a backup unit started.
+  - A backup generator restarted______the fans resumed within minutes.
   convention: independent-clauses-semicolon-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice D is correct. The clauses on each side are independent, and the second gives the
-    result of the generator restarting.
+  text: Choice D is correct. Both sides are complete sentences, and the fans resuming is the result
+    of the generator restarting.
 - type: paragraph
   text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Because may follow without a comma, but it makes the fans resuming
-    the cause of the generator restarting, reversing the relationship established here.
+  text: Choice B is incorrect. Because makes the fans resuming the cause of the generator restarting,
+    reversing the stated order of events.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon detaches the dependent because clause; it cannot join
-    that clause to the preceding independent clause.
+  text: Choice C is incorrect. Because starts a dependent clause, so the semicolon cannot join it
+    to the first complete sentence.
 distractors:
 - option: A
   error: comma-splice
   note: A comma alone cannot join the two independent clauses.
 - option: B
   error: reversed-cause
-  note: Because may follow without a comma, but it makes the fans resuming the cause of the generator
-    restarting, reversing the relationship established here.
+  note: Because makes the fans resuming the cause of the generator restarting, reversing the stated
+    order of events.
 - option: C
   error: dependent-clause-boundary
-  note: The semicolon detaches the dependent because clause; it cannot join that clause to the preceding
-    independent clause.
+  note: Because starts a dependent clause, so the semicolon cannot join it to the first complete sentence.
