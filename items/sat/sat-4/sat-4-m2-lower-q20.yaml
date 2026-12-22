@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-triangle-height-and-cable
+  concept: right-triangle-trigonometry
+  evidence_kind: angle-and-lengths
+  direction: find-hypotenuse
+stem:
+- type: paragraph
+  text: From level ground, the angle of elevation to a mast top is 30°. The straight-line distance to
+    the top is 24 meters.
+- type: paragraph
+  text: A cable runs from the mast top to an anchor 16 meters from its base on the opposite side. What
+    is the cable length, in meters?
+rationale:
+- type: paragraph
+  text: Choice A is correct. In the observation triangle, the mast height is opposite the 30° angle, so
+    its height is 24 sin(30°)=12 meters. The anchor is 16 meters horizontally from the base, so the support
+    cable is the hypotenuse of a right triangle with legs 12 and 16. Its length is √(12²+16²)=√400=20
+    meters. Checking with the 3-4-5 right-triangle ratio scaled by 4 gives legs 12 and 16 and hypotenuse
+    20.
+- type: paragraph
+  text: 'Choice B is incorrect. Rounds the height 12 up to 13 before using the Pythagorean theorem: √(13²+16²)=√425,
+    which is about 20.6, rounded to 21.'
+- type: paragraph
+  text: Choice C is incorrect. Uses the 24-meter line-of-sight distance as the support cable length, ignoring
+    that the second triangle has a different horizontal leg.
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the second triangle''s perpendicular legs instead of finding its
+    hypotenuse: 12+16=28.'
+distractors:
+- option: B
+  error: rounded-height-before-pythagorean
+  note: 'Rounds the height 12 up to 13 before using the Pythagorean theorem: √(13²+16²)=√425, which is
+    about 20.6, rounded to 21.'
+- option: C
+  error: copies-line-of-sight-length
+  note: Uses the 24-meter line-of-sight distance as the support cable length, ignoring that the second
+    triangle has a different horizontal leg.
+- option: D
+  error: adds-perpendicular-legs
+  note: 'Adds the second triangle''s perpendicular legs instead of finding its hypotenuse: 12+16=28.'
+skeleton: Use trigonometry to find a vertical height, then use the Pythagorean theorem to find a second
+  triangle's hypotenuse.
+params:
+  angle: 30
+  sight: 24
+  offset: 16
+task: What is the cable length, in meters?
+bindings:
+- in: stem
+  text: From level ground, the angle of elevation to a mast top is <<angle>>°. The straight-line distance
+    to the top is <<sight>> meters.
+- in: stem
+  text: A cable runs from the mast top to an anchor <<offset>> meters from its base on the opposite side.
+    What is the cable length, in meters?
+options:
+  A: '20'
+  B: '21'
+  C: '24'
+  D: '28'
+key: A
