@@ -22,7 +22,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "target",
         "rate",
         "start",
-        task="at what time will the hopper contain 32 kilograms?",
+        task="at what time will the hopper contain 50 kilograms?",
         bindings=[
             checks.bound(
                 "stem",
@@ -59,7 +59,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     intercept = Fraction(11) - slope * 2
     answer = Fraction(target - intercept, slope)
     checks.need(
-        slope == rate and intercept == start and answer == 9
+        slope == rate and intercept == start and answer == 15
         and start + rate * answer == target,
         "graph calculations disagree",
     )
@@ -74,7 +74,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         value = wrong[d["error"]]
         checks.need(
             opts[d["option"]] == (
-                Fraction(107, 10)
+                Fraction(167, 10)
                 if d["error"] == "omits-intercept"
                 else value
             ),
@@ -82,7 +82,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "points give y=3x+5; solving 32=3x+5 yields x=9",
+        "points give y=3x+5; solving 50=3x+5 yields x=15",
         ["two-point slope and intercept", "solve the linear equation for the input"],
     )
 

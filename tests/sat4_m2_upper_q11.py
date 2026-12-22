@@ -308,13 +308,17 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
+    mistaken_axis = xleft + xright
+    mistaken_axis_value = (
+        ypair
+        if abs(query - mistaken_axis) == abs(xright - mistaken_axis)
+        else None
+    )
     wrong = {
         "mistakes-off-axis-point-for-vertex": (
             yref + Fraction(ypair-yref, (xright-xref)**2)*(query-xref)**2
         ),
-        "divides-rise-by-distance-not-square": (
-            vertex_value + Fraction(ypair-yref, abs(xleft-xref)) * (query-axis)**2
-        ),
+        "adds-equal-output-inputs-for-axis": mistaken_axis_value,
         "reports-vertex-value": vertex_value,
     }
     for d in item["distractors"]:
