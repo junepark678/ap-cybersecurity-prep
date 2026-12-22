@@ -106,13 +106,13 @@ parts:
   skeleton: Differentiate the fitted exponential model and evaluate its derivative at twice the observation time.
   params: {}
   bindings: []
-  answer: {text: '\(-\frac{16\ln(5/4)}{15}\) milligrams per hour.'}
+  answer: {text: '\(-\frac{128\ln(5/4)}{5}\) milligrams per hour.'}
   solution:
   - type: paragraph
     text: >-
       The model is \(A(t)=120e^{-t\ln(5/4)/3}\), so
       \(A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\). At twice the observed time,
-      \(t=6\), this is \(-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{16\ln(5/4)}{15}\)
+      \(t=6\), this is \(-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{128\ln(5/4)}{5}\)
       milligrams per hour.
   methods:
   - {name: exponential-instantaneous-rate, summary: Differentiate the fitted exponential model and evaluate at twice the observation time.}
@@ -131,11 +131,11 @@ parts:
   - id: b2
     skill_group: 1.E-1.F
     kind: answer
-    earns: Gives \(-\frac{16\ln(5/4)}{15}\) milligrams per hour or an equivalent exact expression with equivalent units.
+    earns: Gives \(-\frac{128\ln(5/4)}{5}\) milligrams per hour or an equivalent exact expression with equivalent units.
     not_earned: Gives an incorrect expression, a positive rate, or omits units.
     methods: [exponential-instantaneous-rate]
     examples:
-      earning: {response: '\(-\frac{16\ln(5/4)}{15}\text{ mg/hour}\)', verdict: 'Earned: the exact instantaneous rate and units are correct.'}
+      earning: {response: '\(-\frac{128\ln(5/4)}{5}\text{ mg/hour}\)', verdict: 'Earned: the exact instantaneous rate and units are correct.'}
       not_earning: {response: '\(\frac{16\ln(5/4)}{15}\) milligrams per hour.', verdict: 'Not earned: the pigment mass decreases, so the rate is negative.'}
 - part: c
   slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}

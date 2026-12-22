@@ -75,6 +75,8 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(target != observed, "c: target must not repeat the observed amount")
     ratio = observed / initial
     need(ratio == Fraction(4, 5), "the stable observed decay ratio changed")
+    target_time = 2 * elapsed
+    expected_rate_coefficient = initial * ratio**2 / elapsed
     initial_s, elapsed_s, observed_s = map(str, (initial, elapsed, observed))
     decay = rf"A(t)={initial_s}e^{{-t\ln(5/4)/{elapsed_s}}}"
     model = r"\frac{dA}{dt}=-kA"
@@ -110,15 +112,19 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "without substituting into both observations" in a3["not_earned"],
         "a3: carried k earns follow-through only when both observations are substituted",
     )
+    expected_rate = (
+        rf"-\frac{{{expected_rate_coefficient.numerator}\ln(5/4)}}"
+        rf"{{{expected_rate_coefficient.denominator}}}"
+    )
     need(
-        b["answer"]["text"] == r"\(-\frac{16\ln(5/4)}{15}\) milligrams per hour.",
-        "b: exponential-rate key changed",
+        b["answer"]["text"] == rf"\({expected_rate}\) milligrams per hour.",
+        "b: exponential-rate key changed or does not match the stem-derived exact value",
     )
     btext = " ".join(x["text"] for x in b["solution"])
     need(
         r"A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}" in btext
-        and r"t=6" in btext
-        and r"-\frac{16\ln(5/4)}{15}" in btext,
+        and rf"t={target_time}" in btext
+        and expected_rate in btext,
         "b: exponential derivative calculation changed",
     )
     b1, b2 = b["rubric"]
@@ -127,7 +133,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "Differentiates" in b1["earns"]
         and "twice the observed time" in b1["earns"]
         and b2["kind"] == "answer"
-        and r"\(-\frac{16\ln(5/4)}{15}\)" in b2["earns"]
+        and expected_rate in b2["earns"]
         and "units" in b2["earns"]
         and "depends" not in b2,
         "b: derivative setup and exact rate criteria must independently match the target",
@@ -189,7 +195,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         ),
         f"{ID}/b": record(
             "structural",
-            "A'(6)=-16ln(5/4)/15 mg/hour",
+            f"A'({target_time})={expected_rate} mg/hour",
             ["exponential-model", "instantaneous-rate"],
             "0",
         ),
@@ -230,4 +236,11 @@ def test_exponential_rate_criteria_are_independent() -> None:
     item = load(ID)
     part_of(item, "b")["rubric"][1]["depends"] = {"rule": "follows", "point": "b1"}
     with pytest.raises(CheckFailure, match="derivative setup and exact rate criteria"):
+        check(item)
+
+
+def test_former_incorrect_rate_coefficient_is_rejected() -> None:
+    item = load(ID)
+    part_of(item, "b")["answer"]["text"] = r"\(-\frac{16\ln(5/4)}{15}\) milligrams per hour."
+    with pytest.raises(CheckFailure, match="stem-derived exact value"):
         check(item)
