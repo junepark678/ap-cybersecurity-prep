@@ -30,48 +30,40 @@ fingerprint:
   direction: equivalent-expression
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \(5(2x+3)-2(3x-4)\)?
+  text: Which expression is equivalent to \(3(2x-5)+4(x+2)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Distributing gives \(10x+15-6x+8\). Combining like terms gives \(4x+23\).
-    For a check, at \(x=1\) the original expression is \(27\), as is \(4(1)+23\).
+  text: Choice D is correct. Distribute to get 6x−15+4x+8, then combine like terms to obtain 10x−7. Substitution of x=2 gives 13 in both the original and simplified expressions.
 - type: paragraph
-  text: Choice A is incorrect. Distributes the x-term from the second binomial but omits its constant
-    contribution, leaving the first constant 15 unchanged.
+  text: Choice A is incorrect. Omitting the +8 from 4(x+2) leaves 10x−15.
 - type: paragraph
-  text: Choice B is incorrect. Adds the magnitudes \(10\) and \(6\) instead of subtracting the second
-    x-term, obtaining coefficient 16 and constant 23.
+  text: Choice B is incorrect. Reversing the sign of −15 gives 10x+7.
 - type: paragraph
-  text: Choice C is incorrect. Treats the distributed constant from the second binomial as negative 8,
-    so calculates \(15-8=7\) instead of \(15+8=23\).
+  text: Choice C is incorrect. Reducing the x coefficient by 1 while keeping the constants gives 9x−7.
 distractors:
 - option: A
   error: omits-second-constant
-  note: Distributes the x-term from the second binomial but omits its constant contribution, leaving the
-    first constant 15 unchanged.
+  note: Omitting the +8 from 4(x+2) leaves 10x−15.
 - option: B
-  error: adds-x-coefficients
-  note: Adds the magnitudes \(10\) and \(6\) instead of subtracting the second x-term, obtaining coefficient
-    16 and constant 23.
+  error: constant-sign-error
+  note: Reversing the sign of −15 gives 10x+7.
 - option: C
-  error: subtracts-distributed-constant
-  note: Treats the distributed constant from the second binomial as negative 8, so calculates \(15-8=7\)
-    instead of \(15+8=23\).
+  error: coefficient-minus-one
+  note: Reducing the x coefficient by 1 while keeping the constants gives 9x−7.
 skeleton: Distribute two factors across binomials, then combine like terms.
 params:
-  outer: 5
+  outer: 3
   coef1: 2
-  const1: 3
-  outer2: 2
-  coef2: 3
-  const2: 4
+  const1: 5
+  outer2: 4
+  const2: 2
 task: Which expression
 bindings:
 - in: stem
-  text: Which expression is equivalent to \(<<outer>>(<<coef1>>x+<<const1>>)-<<outer2>>(<<coef2>>x-<<const2>>)\)?
+  text: Which expression is equivalent to \(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(x+<<const2>>)\)?
 options:
-  A: \(4x+15\)
-  B: \(16x+23\)
-  C: \(4x+7\)
-  D: \(4x+23\)
+  A: \(10x-15\)
+  B: \(10x+7\)
+  C: \(9x-7\)
+  D: \(10x-7\)
 key: D
