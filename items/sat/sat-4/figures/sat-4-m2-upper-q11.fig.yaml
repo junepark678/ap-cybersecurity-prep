@@ -1,24 +1,18 @@
 schema_version: 1
 id: sat-4-m2-upper-q11
 kind: function-graph
-title: Water level in a reserve tank
+title: Greenhouse cooling
 window:
-  x:
-  - 0
-  - 9
-  y:
-  - 0
-  - 55
+  x: [0, 12]
+  y: [40, 80]
 grid:
   step: 5
-scale: 26
+scale: 28
 curves:
-- id: f
-  expr: -4*x+50
-  domain:
-  - 0
-  - 9
-  label:
-    text: Level L(t)
-    x: '8.1'
-    y: '17.6'
+  - id: f
+    expr: -3*x+77
+    domain: [0, 12]
+    label:
+      text: Air temperature
+      x: 8
+      y: 50
