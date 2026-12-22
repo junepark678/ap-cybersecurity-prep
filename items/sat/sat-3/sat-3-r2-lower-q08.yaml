@@ -36,9 +36,9 @@ passage:
     wrapped in dry cloth; rain still stippled the square.
 stem:
 - type: paragraph
-  text: Which choice best states an inference supported by the text?
+  text: What happened on the final morning?
 options:
-  A: The keeper likely rang when the market goods were safe from the rain.
+  A: The keeper rang, and vendors came out with dry-wrapped bundles.
   B: The keeper wanted to prevent the villagers from shopping.
   C: The market master had ordered the keeper to ring every morning.
   D: The villagers had left the village before the rain began.
@@ -48,8 +48,8 @@ support:
   - vendors came out carrying bundles wrapped in dry cloth
 rationale:
 - type: paragraph
-  text: Choice A is correct. Vendors emerge with bundles wrapped in dry cloth while rain is still
-    falling, supporting the inference that the covered goods could now be brought out.
+  text: Choice A is correct. On the final morning, the keeper rang once and vendors came out carrying
+    bundles wrapped in dry cloth.
 - type: paragraph
   text: Choice B is incorrect. The vendors come out with goods after the bell rings, and nothing
     suggests the keeper meant to stop trade.

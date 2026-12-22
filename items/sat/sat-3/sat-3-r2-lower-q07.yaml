@@ -43,20 +43,20 @@ passage:
       but it did not remove that initial barrier.
 stem:
 - type: paragraph
-  text: Which choice best describes how Historian B's view relates to Historian A's?
+  text: What point does Historian B make about the lending circles?
 options:
   A: B argues the circles never provided small loans to their members.
   B: B says local trust prevented neighbors from managing repayments.
   C: B says banks created circles to replace ordinary large loans.
-  D: B accepts the small loans but questions how widely access expanded.
+  D: B accepts the small loans but says upfront contributions limited access.
 key: D
 support:
   quotes:
   - members had to contribute before borrowing
 rationale:
 - type: paragraph
-  text: Choice D is correct. B acknowledges the small loans, then argues that required contributions limited
-    who could benefit.
+  text: Choice D is correct. B says members could get small loans, but they first had to contribute,
+    which limited borrowing to people with spare income.
 - type: paragraph
   text: Choice A is incorrect. B explicitly agrees that the circles offered small loans.
 - type: paragraph
