@@ -35,28 +35,26 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. Let h be the missing leg. By the Pythagorean theorem, h² + 10² = 26², so
+  text: Choice B is correct. Let h be the missing leg. By the Pythagorean theorem, h² + 10² = 26², so
     h = √(676 − 100) = 24. The area is (10 × 24) ÷ 2 = 120 square units. As a check, the two perpendicular
     legs are 10 and 24, and the diagonal is √(10² + 24²) = 26, matching the labeled hypotenuse.
 - type: paragraph
-  text: 'Choice B is incorrect. Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
+  text: 'Choice A is incorrect. Subtracts the leg from the hypotenuse to estimate the other leg, 26 − 10 = 16, then finds (10 × 16) ÷ 2 = 80.'
 - type: paragraph
-  text: 'Choice C is incorrect. Adds the squares instead of subtracting them: √(26² + 10²) = √776 ≈ 27.9. Rounding the missing leg to 28 gives (10 × 28) ÷ 2 = 140.'
+  text: 'Choice C is incorrect. Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
 - type: paragraph
-  text: Choice D is incorrect. Adds the given leg and hypotenuse to estimate the missing leg, 10 + 26
-    = 36, then calculates (10 × 36) ÷ 2 = 180.
+  text: 'Choice D is incorrect. Adds the squares instead of subtracting them: √(26² + 10²) = √776 ≈ 27.9. Rounding the missing leg to 28 gives (10 × 28) ÷ 2 = 140.'
 distractors:
-- option: B
-  error: uses-hypotenuse-as-height
-  note: 'Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
-- option: C
+- option: A
+  error: subtracts-leg-from-hypotenuse
+  note: 'Subtracts the leg from the hypotenuse to estimate the other leg, 26 − 10 = 16, then finds (10 × 16) ÷ 2 = 80.'
+- option: D
   error: rounds-sqrt-of-sum-of-squares
   note: 'Adds the squares instead of subtracting: √(26² + 10²) ≈ 27.9, rounds to 28, and finds (10 × 28)
     ÷ 2 = 140.'
-- option: D
-  error: adds-leg-and-hypotenuse-for-missing-leg
-  note: Adds the given leg and hypotenuse to estimate the missing leg, 10 + 26 = 36, then calculates (10
-    × 36) ÷ 2 = 180.
+- option: C
+  error: uses-hypotenuse-as-height
+  note: 'Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
 skeleton: Use a right triangle leg and hypotenuse to find its other leg, then find the area.
 params:
   leg: 10
@@ -78,11 +76,11 @@ bindings:
   at: segments.bc.label
   text: <<hypotenuse>>
 options:
-  A: '120'
-  B: '130'
-  C: '140'
-  D: '180'
-key: A
+  A: '80'
+  B: '120'
+  C: '130'
+  D: '140'
+key: B
 figure:
   spec: figures/sat-3-m2-lower-q14.fig.yaml
   svg: figures/sat-3-m2-lower-q14.svg

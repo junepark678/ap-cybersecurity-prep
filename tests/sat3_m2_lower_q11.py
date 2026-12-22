@@ -173,11 +173,11 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
+        "subtracts-leg-from-hypotenuse": leg * (hypotenuse - leg) / 2,
         "uses-hypotenuse-as-height": leg * hypotenuse / 2,
         "rounds-sqrt-of-sum-of-squares": (
             leg * round((hypotenuse**2 + leg**2) ** Fraction(1, 2)) / 2
         ),
-        "adds-leg-and-hypotenuse-for-missing-leg": leg * (leg + hypotenuse) / 2,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
@@ -290,7 +290,7 @@ def test_changed_param_fails() -> None:
 
 def test_q14_changed_key_fails() -> None:
     item = load("sat-3-m2-lower-q14")
-    item["key"] = "B"
+    item["key"] = "A"
     with pytest.raises(CheckFailure):
         check_q14(item)
 

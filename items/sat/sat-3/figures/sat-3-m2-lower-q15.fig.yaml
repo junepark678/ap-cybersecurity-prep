@@ -5,23 +5,23 @@ title: Linear function
 window:
   x:
   - 0
-  - 4
+  - 3
   y:
   - 0
-  - 12
+  - 16
 grid:
   step: 1
 scale: 28
 curves:
 - id: g
-  expr: 2*x+3
+  expr: 3*x+2
   domain:
   - 0
-  - 4
+  - 3
 points:
 - curve: g
   x: 1
   y: 5
 - curve: g
-  x: 4
+  x: 3
   y: 11
