@@ -23,42 +23,57 @@ def figure(item: dict[str, Any]) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q10") if item is None else item
-    linear, power, depth = checks.inputs(
+    a, h, k, level = checks.inputs(
         item,
-        "linear",
-        "power",
-        "depth",
-        task="What is the product of the x-coordinates of the x-intercepts?",
+        "a",
+        "h",
+        "k",
+        "level",
+        task="What is the horizontal distance |x₂−x₁|?",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graph shows the function \(g(x)=x^{<<power>>}−<<linear>>x+<<depth>>\).",
+                (
+                    "For what value of x is g(x)=<<level>>? The two solutions are x₁ and x₂. "
+                    "What is the horizontal distance |x₂−x₁|?"
+                ),
             ),
-            checks.bound("figure", "x^<<power>>-<<linear>>*x+<<depth>>", "curves.g.expr"),
+            checks.bound("figure", "-<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
         ],
     )
     spec = figure(item)
-    checks.need(power == 2 and linear == 6 and depth == 4, "quadratic parameters differ")
-    checks.need(spec["curves"][0]["expr"] == "x^2-6*x+4", "graph expression differs")
-    # Vieta gives r1*r2=c/a; the quadratic formula independently gives the same product.
-    answer = depth / 1
-    disc = linear**2 - 4 * depth
-    roots = ((linear - disc**0.5) / 2, (linear + disc**0.5) / 2)
-    checks.need(disc > 0 and abs(roots[0] * roots[1] - answer) < 1e-9, "root methods disagree")
+    checks.need((a, h, k, level) == (2, 2, 7, -1), "quadratic parameters changed")
+    checks.need(spec["curves"][0]["expr"] == "-2*(x-2)*(x-2)+7", "graph expression differs")
+    checks.need(
+        [(point["x"], point["y"]) for point in spec["points"]] == [(0, -1), (4, -1)],
+        "marked level crossings changed",
+    )
+    checks.need(
+        item["figure"]["long_description"] == sat_figures.describe_long(spec),
+        "generated marked-point description differs",
+    )
+    checks.need(
+        (k - level) / a == 4 and h - 2 == 0 and h + 2 == 4, "level-set inputs are not 0 and 4"
+    )
+    answer = abs((h + 2) - (h - 2))
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == answer])
+    checks.need(
+        options == {"A": Fraction(1), "B": Fraction(4), "C": Fraction(9), "D": Fraction(14)},
+        "options changed",
+    )
+    checks.keyed(item, [key for key, value in options.items() if value == answer])
     wrong = {
-        "reverses-product-sign": -answer,
-        "reports-root-sum": linear,
-        "reports-discriminant": disc,
+        "reports-target-output-magnitude": Fraction(1),
+        "adds-vertex-output-and-offset": Fraction(9),
+        "doubles-vertex-output": Fraction(14),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Vieta product = c/a = 4",
-        ["Vieta product", "quadratic formula root product"],
+        "level equation gives x=0 and x=4, separated by 4",
+        ["solve the shifted-square equation", "read the symmetric grid crossings and subtract"],
     )
 
 
@@ -281,7 +296,7 @@ def test_q10_changed_key_fails():
 
 def test_q10_changed_parameter_fails():
     item = checks.load("sat-2-m2-upper-q10")
-    item["params"]["depth"] = 5
+    item["params"]["a"] = 3
     with pytest.raises(checks.CheckFailure):
         q10(item)
 
