@@ -125,36 +125,41 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "e",
         "f",
         "g",
-        task=r"What is the greatest integer value of \(x\)?",
+        task=r"How many integer values of \(x\) satisfy both inequalities?",
         bindings=[
             checks.bound(
                 "stem",
                 r"A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and "
-                r"\(<<e>>x+<<f>>\geq <<g>>\). What is the greatest integer value of \(x\)?",
+                r"\(<<e>>x+<<f>>\geq <<g>>\). How many integer values of \(x\) "
+                r"satisfy both inequalities?",
             )
         ],
     )
     upper = (b + d) / (a - c)
     lower = (g - f) / e
-    answer = (
-        (upper.numerator - 1) // upper.denominator
-        if upper.denominator == 1
-        else upper.numerator // upper.denominator
-    )
+    first_integer = -((-lower.numerator) // lower.denominator)
+    last_integer = (upper.numerator - 1) // upper.denominator
+    answer = max(0, last_integer - first_integer + 1)
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     checks.need(
-        lower <= answer < upper and answer + 1 >= upper,
-        "integer boundary does not satisfy both inequalities maximally",
+        lower <= first_integer <= last_integer < upper,
+        "count endpoints do not satisfy both inequalities",
     )
     checks.need(
-        (a * answer - b < c * answer + d) and (e * answer + f >= g),
-        "boundary integer fails original inequalities",
+        (a * first_integer - b < c * first_integer + d)
+        and (a * last_integer - b < c * last_integer + d)
+        and (e * first_integer + f >= g)
+        and (e * last_integer + f >= g),
+        "count endpoints fail original inequalities",
     )
+    checks.need(answer == 14 and lower == Fraction(-5, 2) and upper == 12, "count or bounds differ")
     wrong = {
-        "chooses-lower-nearby-value": Fraction(5),
-        "stops-before-upper-bound": Fraction(9),
-        "ignores-strict-upper-bound": Fraction(17),
+        "counts-nonnegative-only": max(0, (upper.numerator - 1) // upper.denominator + 1),
+        "omits-included-lower-endpoint": last_integer - first_integer,
+        "includes-excluded-upper-endpoint": (
+            upper.numerator // upper.denominator - first_integer + 1
+        ),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -163,8 +168,11 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"{lower} ≤ x < {upper}; greatest integer {answer}",
-        ["solve and intersect the bounds", "verify consecutive integers in both inequalities"],
+        f"{lower} ≤ x < {upper}; integers {first_integer} through {last_integer}, count {answer}",
+        [
+            "solve and intersect both bounds",
+            "count integers from ceil(lower) through ceil(upper)−1",
+        ],
     )
 
 
@@ -254,6 +262,13 @@ def test_real_items():
 def test_q16_changed_key_is_rejected():
     item = checks.load("sat-4-m1-q16")
     item["key"] = ["17"]
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_changed_q18_parameter_is_rejected():
+    item = checks.load("sat-4-m1-q18")
+    item["params"]["f"] += 1
     with pytest.raises(checks.CheckFailure):
         q18(item)
 

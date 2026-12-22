@@ -30,53 +30,50 @@ fingerprint:
   direction: combine-bounds
 stem:
 - type: paragraph
-  text: A number \(x\) satisfies both \(4x-7<3x+5\) and \(2x+1\geq 9\). What is the greatest integer value
-    of \(x\)?
+  text: A number \(x\) satisfies both \(4x-9<3x+3\) and \(2x+5\geq 0\). How many integer values of \(x\)
+    satisfy both inequalities?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first inequality gives \(4x-7<3x+5\), hence \(x<12\). The second gives
-    \(2x+1\geq9\), hence \(x\geq4\). Thus \(4\leq x<12\), whose greatest integer is 11. Checking the boundary
-    integers directly, 11 satisfies both inequalities while 12 fails the first; every larger integer also
-    fails it.
+  text: Choice C is correct. The first inequality gives \(x<12\), and the second gives \(x\geq-\frac52\).
+    Therefore the integers that satisfy both are \(-2,-1,0,1,2,3,4,5,6,7,8,9,10,11\), for a total of 14. Both bounds
+    are needed to identify the first and last integers in this list.
 - type: paragraph
-  text: Choice A is incorrect. Finds the interval \(4\leq x<12\) but selects 2, an impermissible value
-    that is not the greatest integer.
+  text: Choice A is incorrect. Counts only the nonnegative integers below 12, namely 0 through 11, and gets 12;
+    it misses the two negative integers that also satisfy the lower bound.
 - type: paragraph
-  text: Choice B is incorrect. Uses only the lower bound \(x\geq4\), picks 7 as a trial value, and fails
-    to determine the greatest integer allowed by the first inequality.
+  text: Choice B is incorrect. Uses the endpoint difference \(11-(-2)=13\) but omits the included endpoint
+    \(-2\), so the count is one too small.
 - type: paragraph
-  text: Choice D is incorrect. Uses the lower bound and overlooks \(x<12\), selecting 19 even though it
-    violates the first inequality.
+  text: Choice D is incorrect. Counts from \(-2\) through 12 inclusively, computing \(12-(-2)+1=15\), even
+    though 12 is excluded by the strict upper bound \(x<12\).
 distractors:
 - option: A
-  error: chooses-lower-nearby-value
-  note: Finds the interval \(4\leq x<12\) but selects 2, an impermissible value that is not the greatest
-    integer.
+  error: counts-nonnegative-only
+  note: Counts only 0 through 11, giving 12, and misses the two negative integers satisfying the lower bound.
 - option: B
-  error: stops-before-upper-bound
-  note: Uses only the lower bound \(x\geq4\), picks 7 as a trial value, and fails to determine the greatest
-    integer allowed by the first inequality.
+  error: omits-included-lower-endpoint
+  note: Computes the endpoint difference \(11-(-2)=13\) without adding one for the included integer \(-2\).
 - option: D
-  error: ignores-strict-upper-bound
-  note: Uses the lower bound and overlooks \(x<12\), incorrectly computes \(5+7\) as 18 when solving the first inequality, concludes \(x<18\), and reports 17.
+  error: includes-excluded-upper-endpoint
+  note: Counts both endpoints from \(-2\) through 12, using \(12-(-2)+1=15\), although 12 fails the strict inequality.
 skeleton: Solve each linear inequality, intersect the resulting bounds, and choose the greatest integer
-  in the interval.
+  count of integers in the interval.
 params:
   a: 4
-  b: 7
+  b: 9
   c: 3
-  d: 5
+  d: 3
   e: 2
-  f: 1
-  g: 9
-task: What is the greatest integer value of \(x\)?
+  f: 5
+  g: 0
+task: How many integer values of \(x\) satisfy both inequalities?
 bindings:
 - in: stem
-  text: A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and \(<<e>>x+<<f>>\geq <<g>>\). What
-    is the greatest integer value of \(x\)?
+  text: A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and \(<<e>>x+<<f>>\geq <<g>>\). How many
+    integer values of \(x\) satisfy both inequalities?
 options:
-  A: '5'
-  B: '9'
-  C: '11'
-  D: '17'
+  A: '12'
+  B: '13'
+  C: '14'
+  D: '15'
 key: C
