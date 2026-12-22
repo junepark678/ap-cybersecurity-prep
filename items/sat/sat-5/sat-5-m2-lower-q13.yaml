@@ -41,7 +41,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Subtracts 9 from the sum 17 and reports 8 instead of solving the quadratic.
 - type: paragraph
-  text: Choice D is incorrect. Uses an incorrect quadratic-formula simplification and reports 19.
+  text: Choice D is incorrect. Miscomputes the discriminant as 441, so √441=21 and (17+21)/2=19.
 distractors:
 - option: A
   error: selects-smaller-root
@@ -51,7 +51,7 @@ distractors:
   note: Subtracts 9 from the sum 17 and reports 8 instead of solving the quadratic.
 - option: D
   error: reports-miscomputed-discriminant
-  note: Uses an incorrect quadratic-formula simplification and reports 19.
+  note: Miscomputes the discriminant as 441, so √441=21 and (17+21)/2=19.
 skeleton: Factor a quadratic from its sum and product and select its greater root.
 params:
   sum: 17
