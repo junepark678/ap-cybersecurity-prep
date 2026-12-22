@@ -24,8 +24,8 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: relative-clause-completion
-  concept: relative-pronoun-antecedent-agreement
-  evidence_kind: noun-phrase-antecedent
+  concept: relative-clause-attachment-and-agreement
+  evidence_kind: numerical-antecedent-and-predicate
   direction: agree-with-antecedent
 passage:
   kind: text
@@ -40,39 +40,41 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: which are noted during the final inspection
-  B: that are noted during the final inspection
-  C: which is noted during the final inspection
-  D: which noting during the final inspection
+  A: which are rounded to the nearest tenth of a percentage point
+  B: that are rounded to the nearest tenth of a percentage point
+  C: which is rounded to the nearest tenth of a percentage point
+  D: which rounding to the nearest tenth of a percentage point
 key: C
 support:
   quotes:
   - 'researchers record three measures for each temperature group: the survival rate, calculated
     from tray counts; the mean root length, measured for five seedlings in each tray; and the proportion
     of seedlings with new leaves, ______.'
-  convention: items-in-series
+  convention: relative-clause-attachment-and-agreement
 rationale:
 - type: paragraph
-  text: Choice C is correct. Which refers to the proportion of seedlings with new leaves, and the
-    singular verb is agrees with that noun phrase; the relative clause supplies how the measure
-    is recorded.
+  text: Choice C is correct. Which refers to the proportion, the numerical measure in the list,
+    so the singular verb is agrees with that antecedent. A proportion can be rounded to the nearest
+    tenth of a percentage point.
 - type: paragraph
-  text: Choice A is incorrect. The antecedent proportion is singular, so the relative clause takes
-    is rather than are.
+  text: Choice A is incorrect. Which also refers to the proportion, but are is plural; leaves and
+    seedlings cannot be the antecedent because they are not rounded to a percentage point.
 - type: paragraph
-  text: Choice B is incorrect. The singular antecedent proportion requires a singular verb in the
-    clause introduced by that; are incorrectly treats the seedlings as the antecedent.
+  text: Choice B is incorrect. The comma introduces a supplementary relative clause, which cannot
+    begin with that here; the plural verb also fails to agree with proportion.
 - type: paragraph
-  text: Choice D is incorrect. Which must introduce a finite clause here; noting alone cannot complete
-    the relative clause.
+  text: Choice D is incorrect. Which introduces a supplementary relative clause, but rounding is
+    nonfinite and leaves it without a finite verb.
 distractors:
 - option: A
-  error: singular-antecedent-plural-verb
-  note: The antecedent proportion is singular, so the relative clause takes is rather than are.
+  error: plural-verb-for-proportion
+  note: Which also refers to the proportion, but are is plural; leaves and seedlings cannot be the
+    antecedent because they are not rounded to a percentage point.
 - option: B
-  error: that-clause-number-disagreement
-  note: The singular antecedent proportion requires a singular verb in the clause introduced by
-    that; are incorrectly treats the seedlings as the antecedent.
+  error: supplementary-that-and-agreement
+  note: The comma introduces a supplementary relative clause, which cannot begin with that here;
+    the plural verb also fails to agree with proportion.
 - option: D
   error: nonfinite-relative-clause
-  note: Which must introduce a finite clause here; noting alone cannot complete the relative clause.
+  note: Which introduces a supplementary relative clause, but rounding is nonfinite and leaves it
+    without a finite verb.
