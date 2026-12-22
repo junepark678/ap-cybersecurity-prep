@@ -27,46 +27,45 @@ fingerprint:
   task_shape: greatest-integer-in-linear-interval
   concept: solve-and-intersect-linear-inequalities
   evidence_kind: symbolic-inequalities
-  direction: find-greatest-integer
+  direction: count-integer-solutions
 stem:
 - type: paragraph
-  text: What is the greatest integer solution to the system \(2x+3<15\) and \(x-4\geq-9\)?
+  text: How many integers satisfy the system \(2x+1<9\) and \(x-3\geq-11\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first inequality gives 2x<12, so x<6. The second gives x≥−5. Thus the
-    greatest integer solution is 5; 6 fails the strict upper bound.
+  text: Choice C is correct. The inequalities give −8≤x<4, so the integer solutions are −8 through 3, or 12
+    integers. Each inequality alone leaves the interval unbounded in one direction.
 - type: paragraph
-  text: Choice B is incorrect. Treats 2x+3<15 as 2x+3≤15, incorrectly allowing x=6.
+  text: Choice B is incorrect. Excludes the valid endpoint −8, leaving 11 integers.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the coefficient 2 from 15 and reports 13 instead of solving the
-    inequality.
+  text: Choice D is incorrect. Treats x<4 as x≤4, incorrectly including 4 and counting 13 integers.
 - type: paragraph
-  text: Choice D is incorrect. Reports the right side 15 of the first inequality without solving.
+  text: Choice A is incorrect. Counts only the nonnegative integers 0 through 3, giving 4.
 distractors:
 - option: B
-  error: includes-strict-upper-bound
-  note: Treats 2x+3<15 as 2x+3≤15, incorrectly allowing x=6.
-- option: C
-  error: subtracts-coefficient-from-right-side
-  note: Subtracts the coefficient 2 from 15 and reports 13 instead of solving the inequality.
+  error: excludes-lower-endpoint
+  note: Excludes the valid endpoint −8, leaving 11 integers.
 - option: D
-  error: reports-right-side
-  note: Reports the right side 15 of the first inequality without solving.
-skeleton: Solve both linear inequalities, intersect their solution sets, and identify the greatest integer
-  in the interval.
+  error: includes-strict-upper-bound
+  note: Treats x<4 as x≤4, incorrectly including 4 and counting 13 integers.
+- option: A
+  error: counts-nonnegative-only
+  note: Counts only the nonnegative integers 0 through 3, giving 4.
+skeleton: Solve both linear inequalities, intersect their solution sets, and count the integers between
+  the inclusive lower and strict upper bounds.
 params:
   a: 2
-  b: 3
-  c: 15
-  d: 4
-  e: 9
-task: What is the greatest integer solution to the system
+  b: 1
+  c: 9
+  d: 3
+  e: 11
+task: How many integers satisfy the system
 bindings:
 - in: stem
-  text: What is the greatest integer solution to the system \(<<a>>x+<<b>><<<c>>\) and \(x-<<d>>\geq-<<e>>\)?
+  text: How many integers satisfy the system \(<<a>>x+<<b>><<<c>>\) and \(x-<<d>>\geq-<<e>>\)?
 options:
-  A: '5'
-  B: '6'
-  C: '13'
-  D: '15'
-key: A
+  A: '4'
+  B: '11'
+  C: '12'
+  D: '13'
+key: C

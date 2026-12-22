@@ -23,12 +23,12 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "c",
         "d",
         "e",
-        task="What is the greatest integer solution to the system",
+        task="How many integers satisfy the system",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    r"What is the greatest integer solution to the system "
+                    r"How many integers satisfy the system "
                     r"\(<<a>>x+<<b>><<<c>>\) and \(x-<<d>>\geq-<<e>>\)?"
                 ),
             )
@@ -37,14 +37,19 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(item["slot"]["calculator_use"] == "none", "calculator policy changed")
     upper = (c - b) / a
     lower = d - e
-    ans = upper.numerator // upper.denominator - 1
-    checks.need(upper == 6 and lower == -5 and ans == 5, "inequality bounds disagree")
+    first_integer = -((-lower.numerator) // lower.denominator)
+    last_integer = -((-upper.numerator) // upper.denominator) - 1
+    ans = last_integer - first_integer + 1
+    checks.need(
+        upper == 4 and lower == -8 and (first_integer, last_integer, ans) == (-8, 3, 12),
+        "inequality bounds disagree",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "includes-strict-upper-bound": 6,
-        "subtracts-coefficient-from-right-side": c - a,
-        "reports-right-side": c,
+        "excludes-lower-endpoint": ans - 1,
+        "includes-strict-upper-bound": ans + 1,
+        "counts-nonnegative-only": max(last_integer, 0) + 1,
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -52,8 +57,8 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "-5≤x<6; greatest integer=5",
-        ["solve both bounds", "test endpoint integers"],
+        "-8≤x<4; integers -8 through 3 give 12",
+        ["solve both bounds", "count inclusive integer endpoints"],
         [Fraction(ans)],
     )
 

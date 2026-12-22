@@ -255,17 +255,23 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": expr,
-                "reads": "The x-intercepts are −1 and 5; the smaller solution is −1.",
+                "reads": "The x-intercepts are −2 and 8; the smaller solution is −2.",
             }
         ],
         "graphing path differs",
     )
-    answer = Fraction(s - int((s * s + 4 * p) ** Fraction(1, 2)), 2)
+    discriminant = s * s + 4 * p
+    root_gap = int(discriminant ** Fraction(1, 2))
+    answer = Fraction(s - root_gap, 2)
+    larger = Fraction(s + root_gap, 2)
     checks.need(
-        answer == -1
-        and (answer - 5) * (answer + 1) == 0
-        and (-1) ** 2 - 4 * (-1) - 5 == 0
-        and 5**2 - 4 * 5 - 5 == 0,
+        discriminant == 100
+        and answer == -2
+        and larger == 8
+        and (answer + larger) == s
+        and answer * larger == -p
+        and answer**2 - s * answer - p == 0
+        and larger**2 - s * larger - p == 0,
         "roots fail factoring and substitution",
     )
     opts = checks.numeric_options(item)
@@ -273,13 +279,13 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "reports-negative-constant": -p,
         "drops-negative-root-sign": abs(answer),
-        "selects-larger-root": Fraction(5),
+        "selects-larger-root": larger,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "intercepts −1,5; factor or use quadratic formula",
+        "intercepts −2,8; factor or use quadratic formula",
         ["factor into roots", "quadratic formula and graph intercepts"],
     )
 
