@@ -31,10 +31,11 @@ passage:
   kind: text
   paragraphs:
   - At the Bellweather Sound Archive, conservators compared two playback filters while preparing
-    a fragile 1930s interview for a public exhibition. In the upper frequency band, the filter reduced
-    the hiss recorded on the archival copy by 18 units; in the lower band, it reduced hiss by 4
-    units. The transfer notes say some hiss remained in each band. In the conservators’ account
-    of the listening test, the filter ______ the upper-band hiss more strongly.
+    a fragile 1930s interview for a public exhibition. The first filter reduced upper-band hiss
+    by 18 units and lower-band hiss by 4 units; the second reduced upper-band hiss by 9 units
+    and lower-band hiss by 7 units. Some hiss remained in both bands after either treatment.
+    In the listening test, the first filter ______ the upper-band hiss more strongly than
+    the lower-band hiss.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
@@ -46,34 +47,28 @@ options:
 key: B
 support:
   quotes:
-  - reduced the hiss recorded on the archival copy by 18 units
-  - it reduced hiss by 4 units
-  - some hiss remained in each band
+  - The first filter reduced upper-band hiss by 18 units and lower-band hiss by 4 units
+  - the first filter ______ the upper-band hiss more strongly than the lower-band hiss
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Attenuated” means reduced in strength, matching the measured falls
-    in both bands and the larger fall in the upper band.
+  text: Choice B is correct. “Attenuated” means reduced in strength. The first filter reduced
+    hiss in both bands, with a larger measured reduction in the upper band (18 units versus 4).
 - type: paragraph
-  text: Choice A is incorrect. The transfer notes report that the filter reduced hiss in both frequency
-    bands, rather than increasing it.
+  text: Choice A is incorrect. The measurements show reductions in both bands; they do not show
+    that the first filter increased hiss.
 - type: paragraph
-  text: Choice C is incorrect. The unequal drops do not show whether the final hiss levels are equal,
-    because their starting levels are not given; the passage establishes only that the upper-band
-    reduction is larger. It shows less hiss within each band, not a transfer between bands.
+  text: Choice C is incorrect. The measurements describe a reduction within each frequency band,
+    not movement of hiss from one band to another.
 - type: paragraph
-  text: Choice D is incorrect. The listening test measures a reduction in hiss itself, not merely
-    a concealment of its effects.
+  text: Choice D is incorrect. The test reports measured reductions in hiss itself, not merely
+    that the hiss became harder to hear.
 distractors:
 - option: A
   error: reverses-effect
-  note: The transfer notes report that the filter reduced hiss in both frequency bands, rather than
-    increasing it.
+  note: The measurements show reductions in both bands; they do not show that the first filter increased hiss.
 - option: C
   error: changes-location
-  note: The unequal drops do not show whether the final hiss levels are equal, because their starting
-    levels are not given; the passage establishes only that the upper-band reduction is larger.
-    It shows less hiss within each band, not a transfer between bands.
+  note: The measurements describe a reduction within each frequency band, not movement of hiss from one band to another.
 - option: D
   error: substitutes-appearance
-  note: The listening test measures a reduction in hiss itself, not merely a concealment of its
-    effects.
+  note: The test reports measured reductions in hiss itself, not merely that the hiss became harder to hear.
