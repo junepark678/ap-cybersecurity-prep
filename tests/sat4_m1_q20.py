@@ -64,24 +64,65 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q21") if item is None else item
     a, b, zero, power = checks.inputs(
-        item, "quad_coefficient", "quad_constant", "zero", "power",
-        task=r"What is the smaller solution of \(x^{2}-6x-6=0\), to the nearest tenth?",
-        bindings=[checks.bound("stem", r"What is the smaller solution of \(x^{2}-<<quad_coefficient>>x-<<quad_constant>>=0\), to the nearest tenth?")],
+        item,
+        "quad_coefficient",
+        "quad_constant",
+        "zero",
+        "power",
+        task=r"What is the smaller solution of \(x^{2}-3x-2=0\), to the nearest tenth?",
+        bindings=[
+            checks.bound(
+                "stem",
+                (
+                    r"What is the smaller solution of "
+                    r"\(x^{<<power>>}-<<quad_coefficient>>x-<<quad_constant>>=<<zero>>\), "
+                    "to the nearest tenth?"
+                ),
+            ),
+            checks.bound("path", "x^2-3*x-2"),
+        ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
-    checks.need(item["calculator_path"] == [{"op": "plot", "expr": "x^2-6*x-6", "reads": "Plot the quadratic expression; identify its smaller zero."}], "graph evidence mismatch")
-    disc = a*a + 4*b
-    checks.need(zero == 0 and power == 2, "equation form changed")
+    checks.need(
+        item["calculator_path"]
+        == [
+            {
+                "op": "plot",
+                "expr": "x^2-3*x-2",
+                "reads": (
+                    "Plot the quadratic expression; locate both zeros and identify the "
+                    "smaller one to the nearest tenth."
+                ),
+            }
+        ],
+        "graph evidence mismatch",
+    )
+    checks.need(zero == 0 and power == 2 and a > 0, "equation form changed")
     import math
-    smaller = (a - math.sqrt(disc))/2
-    other = (a + math.sqrt(disc))/2
-    checks.need(round(smaller, 1) == -0.9 and round(other, 1) == 6.9, "quadratic roots incorrect")
+
+    disc = a * a + 4 * b
+    smaller = (a - math.sqrt(disc)) / 2
+    larger = (a + math.sqrt(disc)) / 2
+    checks.need(round(smaller, 1) == -0.6 and round(larger, 1) == 3.6, "quadratic roots incorrect")
     options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in options.items() if value == Fraction(-9, 10)])
-    wrong = {"sqrt-overestimate": Fraction(-11,10), "reverses-subtraction": Fraction(9,10), "selects-larger-root": Fraction(69,10)}
-    for d in item["distractors"]:
-        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", f"roots={(a-math.sqrt(disc))/2}, {(a+math.sqrt(disc))/2}", ["quadratic formula", "graph the expression and select smaller zero"])
+    checks.keyed(item, [letter for letter, value in options.items() if value == Fraction(-6, 10)])
+    wrong = {
+        "omits-linear-term-in-numerator": Fraction(str(round(-math.sqrt(disc) / 2, 1))),
+        "subtracts-positive-constant-in-discriminant": Fraction(
+            str(round((a - math.sqrt(a * a - 4 * b)) / 2, 1))
+        ),
+        "selects-larger-root": Fraction(str(round(larger, 1))),
+    }
+    for distractor in item["distractors"]:
+        checks.need(
+            options[distractor["option"]] == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
+    return checks.record(
+        "exact",
+        f"roots={smaller}, {larger}",
+        ["quadratic formula", "graph the expression and select smaller zero"],
+    )
 
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:

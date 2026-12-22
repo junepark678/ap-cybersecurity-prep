@@ -38,7 +38,7 @@ stem:
 rationale:
 - type: paragraph
   text: Choice A is correct. The sample proportion is 630/1000 = 0.63. Subtracting 0.05 gives a lower
-    bound of 0.58. Applying that proportion to 2,000 residents gives 0.54(2,000) = 1,160. Equivalently,
+    bound of 0.58. Applying that proportion to 2,000 residents gives 0.58(2,000) = 1,160. Equivalently,
     the count estimate at the sample proportion is 1,260, and the margin corresponds to 0.05(2,000) =
     100 residents, so the lower endpoint is 1,260 − 100 = 1,160.
 - type: paragraph
@@ -93,7 +93,7 @@ calculator_path:
   reads: '0.63'
 - op: evaluate
   expr: 630/1000-5/100
-  reads: '0.63'
+  reads: '0.58'
 - op: evaluate
   expr: (630/1000-5/100)*2000
   reads: '1160'

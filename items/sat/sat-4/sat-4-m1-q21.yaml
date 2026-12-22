@@ -24,27 +24,29 @@ fingerprint:
   direction: find-smaller-solution
 stem:
 - type: paragraph
-  text: What is the smaller solution of \(x^{<<power>>}-6x-6=<<zero>>\), to the nearest tenth?
+  text: What is the smaller solution of \(x^{2}-3x-2=0\), to the nearest tenth?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The quadratic formula gives \(x=(6\pm\sqrt{36+24})/2=3\pm\sqrt{15}\). Since \(\sqrt{15}\approx3.873\), the smaller solution is about −0.873, which rounds to −0.9. Graphing the single expression shows its smaller zero near −0.9.
+  text: Choice B is correct. The quadratic formula gives \(x=(3\pm\sqrt{9+8})/2=(3\pm\sqrt{17})/2\). Since \(\sqrt{17}\approx4.123\), the smaller solution is about −0.562, which rounds to −0.6. Graphing the single expression shows its smaller zero near −0.6. The equation has two roots, so selecting the smaller root is essential after locating both.
 - type: paragraph
-  text: Choice A is incorrect. Approximating \(\sqrt{15}\) as 4.1 instead of about 3.9 gives \(3-4.1=-1.1\).
+  text: Choice A is incorrect. Omitting the (−b=3) term in the quadratic formula gives \(-\sqrt{17}/2\approx-2.062\), which rounds to −2.1.
 - type: paragraph
-  text: Choice C is incorrect. Reversing the subtraction gives \(\sqrt{15}-3\approx0.9\).
+  text: Choice C is incorrect. Using \(3^{2}−4(2)=1\) for the discriminant instead of \(3^{2}+4(2)=17\) gives \((3−\sqrt{1})/2=1\).
 - type: paragraph
-  text: Choice D is incorrect. Selecting the larger solution gives \(3+\sqrt{15}\approx6.9\).
+  text: Choice D is incorrect. Selecting the larger solution gives \((3+\sqrt{17})/2\approx3.562\), which rounds to 3.6.
 distractors:
-- {option: A, error: sqrt-overestimate, note: 'Approximating \(\sqrt{15}\) as 4.1 gives \(3-4.1=-1.1\).'}
-- {option: C, error: reverses-subtraction, note: 'Reversing the subtraction gives \(\sqrt{15}-3\approx0.9\).'}
-- {option: D, error: selects-larger-root, note: 'Selecting the larger solution gives \(3+\sqrt{15}\approx6.9\).'}
+- {option: A, error: omits-linear-term-in-numerator, note: 'Omitting the (−b=3) term gives \(-\sqrt{17}/2\approx-2.062\), which rounds to −2.1.'}
+- {option: C, error: subtracts-positive-constant-in-discriminant, note: 'Using \(3^{2}−4(2)=1\) for the discriminant instead of \(3^{2}+4(2)=17\) gives \((3−\sqrt{1})/2=1\).'}
+- {option: D, error: selects-larger-root, note: 'Selecting the larger solution gives \((3+\sqrt{17})/2\approx3.562\), which rounds to 3.6.'}
 skeleton: Use the quadratic formula, then choose the smaller of the two real solutions.
-params: {quad_coefficient: 6, quad_constant: 6, zero: 0, power: 2}
-task: What is the smaller solution of \(x^{<<power>>}-6x-6=<<zero>>\), to the nearest tenth?
+params: {quad_coefficient: 3, quad_constant: 2, zero: 0, power: 2}
+task: What is the smaller solution of \(x^{2}-3x-2=0\), to the nearest tenth?
+options: {A: '-2.1', B: '-0.6', C: '1.0', D: '3.6'}
+key: B
 bindings:
 - in: stem
   text: What is the smaller solution of \(x^{<<power>>}-<<quad_coefficient>>x-<<quad_constant>>=<<zero>>\), to the nearest tenth?
-options: {A: '-1.1', B: '-0.9', C: '0.9', D: '6.9'}
-key: B
+- in: path
+  text: x^2-3*x-2
 calculator_path:
-- {op: plot, expr: x^2-6*x-6, reads: Plot the quadratic expression; identify its smaller zero.}
+- {op: plot, expr: x^2-3*x-2, reads: Plot the quadratic expression; locate both zeros and identify the smaller one to the nearest tenth.}
