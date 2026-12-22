@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A field team studying a desert moss found that matched samples exposed to dry air for 48 hours
-    each lost most of their water. In one group, most cells remained intact after drying. When water
-    was restored gradually to that group, growth resumed in most samples; after sudden soaking, many
-    cells ruptured. The team called the moss ______.'
+  - 'A field team studying a desert moss exposed matched samples to dry air for 48 hours. In both
+    groups, the samples lost most of their water. Microscopy showed that most cells in one group
+    remained intact after drying; in that group, growth resumed in most samples when water was restored
+    gradually, whereas many cells ruptured after sudden soaking. The team called the moss ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,34 +45,34 @@ options:
 key: A
 support:
   quotes:
-  - 'each lost most of their water'
-  - 'In one group, most cells remained intact after drying.'
-  - 'When water was restored gradually to that group, growth resumed in most samples'
-  - 'after sudden soaking, many cells ruptured.'
+  - 'In both groups, the samples lost most of their water.'
+  - 'Microscopy showed that most cells in one group remained intact after drying'
+  - 'growth resumed in most samples when water was restored gradually'
+  - 'many cells ruptured after sudden soaking.'
 rationale:
 - type: paragraph
-  text: Choice A is correct. The samples lost most of their water, yet most cells in the gradual-rewetting
-    group remained intact and most samples resumed growth. That survival and recovery after substantial
-    drying support desiccation tolerance. Rupture after sudden soaking shows that recovery depended on
-    how water was restored; it does not negate tolerance of drying.
+  text: Choice A is correct. The substantial water loss establishes exposure to desiccation rather than
+    avoidance. The cell observations show that most cells remained intact after drying, while the
+    separate sample-level result shows that growth resumed in most samples only under gradual
+    rewetting. Together these findings support tolerance of drying without implying tolerance of abrupt
+    rehydration.
 - type: paragraph
-  text: Choice B is incorrect. The moss did not withstand sudden rehydration well; many cells ruptured,
-    so the results do not support tolerance of rapid rewetting.
+  text: Choice B is incorrect. Many cells ruptured after sudden soaking, and the growth result was
+    reported for gradual restoration; neither finding supports robustness to abrupt rehydration.
 - type: paragraph
-  text: Choice C is incorrect. A drought-avoiding organism limits exposure to dry conditions, whereas
-    these samples lost most of their water and most cells in the gradual-rewetting group remained intact
-    and resumed growth.
+  text: Choice C is incorrect. The samples lost most of their water, so the moss did not avoid the dry
+    exposure. Cell integrity after drying and resumed growth in most gradually rehydrated samples
+    describe responses after exposure, not avoidance of it.
 - type: paragraph
   text: Choice D is incorrect. The passage does not show that dry conditions are necessary for the
     moss; it describes survival during them and careful recovery afterward.
 distractors:
 - option: B
   error: reverses-rehydration-result
-  note: Sudden soaking ruptured many cells, so the moss was not robust to rehydration shock.
+  note: Many cells ruptured after sudden soaking, while resumed growth was reported after gradual water restoration.
 - option: C
   error: exposure-strategy
-  note: A drought-avoiding organism limits exposure, but these samples lost most of their water; most cells
-    in the gradual-rewetting group remained intact and most samples resumed growth.
+  note: The samples lost most of their water; intact cells after drying and resumed growth in most gradually rehydrated samples are post-exposure responses.
 - option: D
   error: unsupported-dependence
   note: The passage does not show that dry conditions are necessary for the moss; it describes survival
