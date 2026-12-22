@@ -1,0 +1,94 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-cosine
+  concept: pythagorean-side-identification
+  evidence_kind: diagram-side-lengths
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In right triangle ABC, angle C is a right angle. The figure shows side lengths 8, 15, and 17 units.
+    What is the value of cosine A?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. For angle A, CA is adjacent and AB is the hypotenuse. The legs 8 and 15 give
+    hypotenuse sqrt(8²+15²)=17, so cos A=15/17. The ratio is less than 1, as cosine of an acute angle
+    must be.
+- type: paragraph
+  text: Choice A is incorrect. Uses the opposite leg CB instead of the adjacent leg CA, giving 8/17.
+- type: paragraph
+  text: Choice B is incorrect. Adds the two legs to get a supposed hypotenuse of 23, then computes 15/23.
+- type: paragraph
+  text: Choice D is incorrect. Divides the adjacent side by itself instead of by the hypotenuse, giving
+    1.
+distractors:
+- option: A
+  error: uses-opposite-leg
+  note: Uses the opposite leg CB instead of the adjacent leg CA, giving 8/17.
+- option: B
+  error: adds-legs-for-hypotenuse
+  note: Adds the two legs to get a supposed hypotenuse of 23, then computes 15/23.
+- option: D
+  error: uses-adjacent-twice
+  note: Divides the adjacent side by itself instead of by the hypotenuse, giving 1.
+skeleton: Identify the legs relative to an acute angle and use the Pythagorean theorem to find the hypotenuse
+  ratio.
+params:
+  height: 8
+  base: 15
+  hyp: 17
+task: What is the value of cosine A?
+bindings:
+- in: stem
+  text: In right triangle ABC, angle C is a right angle. The figure shows side lengths <<height>>, <<base>>,
+    and <<hyp>> units. What is the value of cosine A?
+- in: figure
+  at: title
+  text: Right triangle with side lengths in units
+- in: figure
+  at: segments.ca.label
+  text: '15'
+- in: figure
+  at: segments.cb.label
+  text: '8'
+- in: figure
+  at: segments.ab.label
+  text: '17'
+options:
+  A: 8/17
+  B: 15/23
+  C: 15/17
+  D: 15/15
+key: C
+figure:
+  spec: figures/sat-5-m2-upper-q14.fig.yaml
+  svg: figures/sat-5-m2-upper-q14.svg
+  alt: 'Diagram: Right triangle with side lengths in units. It shows 3 labelled points, 3 segments and
+    1 marked angle.'
+  long_description: The labelled points are C, A and B. The segments form the closed outline CAB. Segment
+    CA is labelled 15. Segment CB is labelled 8. Segment AB is labelled 17. Angle ACB is marked as a right
+    angle.
