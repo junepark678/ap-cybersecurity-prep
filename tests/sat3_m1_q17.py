@@ -333,10 +333,10 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         all(
             token in rationale
-            for token in ("0.1849", "10.8151", "strict", "rounded labels", "inside")
+            for token in ("0.1849", "10.8151", "strict", "actual crossings", "equal")
         )
         and "Choice A" in rationale and "Choice D" in rationale,
-        "worked solutions must distinguish excluded exact crossings from interior rounded labels",
+        "worked solutions must distinguish the strict interval from included equality points",
     )
     return checks.record(
         "exact",

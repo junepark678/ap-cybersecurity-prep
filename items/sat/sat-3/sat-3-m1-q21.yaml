@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: "Choice C is incorrect. Omitting the line term leads to \\(x^2-8x+2=0\\), whose roots \\(4\\pm\\sqrt{14}\\) are about 0.258 and 7.742, rounding to 0.3 and 7.7."
 - type: paragraph
-  text: "Choice D is incorrect because it stops at the rounded labels 0.2 and 10.8, leaving out parts of the solution interval between each label and the actual crossings. The strict inequality excludes the exact crossings, approximately 0.1849 and 10.8151; the rounded labels themselves are inside the interval where the quadratic is below the line."
+  text: "Choice D is incorrect because its ≤ signs include the actual crossings, where the graphs are equal. The quadratic must be strictly below the line, so neither crossing belongs in the interval."
 distractors:
 - option: A
   error: selects-exterior-rays
@@ -49,7 +49,7 @@ distractors:
   note: Omits the line expression when setting the graphs equal, solving x²−8x+2=0 and getting boundaries 0.3 and 7.7.
 - option: D
   error: includes-intersection-endpoints
-  note: Stops at the rounded labels, which lie inside the solution interval, and omits the short portions between those labels and the actual crossings.
+  note: Includes the actual crossings, where the graphs are equal, even though the quadratic must be strictly below the line.
 skeleton: Find where an upward-opening quadratic is below a line by using both rounded intersection boundaries.
 params:
   quadratic_linear: 8
