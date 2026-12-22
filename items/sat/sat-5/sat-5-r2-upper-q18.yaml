@@ -23,53 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuate-complex-series
-  concept: field-log-series-with-internal-commas
-  evidence_kind: station-descriptions-with-internal-commas
-  direction: separate-items-with-internal-commas
+  task_shape: clause-boundary-with-conjunctive-adverb
+  concept: independent-clause-boundary
+  evidence_kind: clause-boundary-with-interrupter
+  direction: punctuate-independent-clauses
 passage:
   kind: text
   paragraphs:
   - 'To compare readings from three marsh stations, a survey crew entered each station’s location
-    and exposure in a field log. The entries read: North inlet, behind a reed bank______ and South pool, bordered by sedges. In later visits, crews used the
-    same fixed stakes to relocate all three stations.'
+    and exposure in a field log. At North inlet, readings rose after dusk______ the East cut station,
+    however, showed little change. In later visits, crews used the same fixed stakes to relocate all
+    three stations.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', East cut, which faces the prevailing wind,'
-  B: '; East cut, which faces the prevailing wind,'
-  C: ', East cut, which faces the prevailing wind;'
-  D: '; East cut, which faces the prevailing wind;'
+  A: ', however,'
+  B: ': however,'
+  C: '. However,'
+  D: '; however,'
 key: D
 support:
   quotes:
-  - 'The entries read: North inlet, behind a reed bank'
-  - and South pool, bordered by sedges.
-  convention: semicolons-in-series-with-internal-commas
+  - 'At North inlet, readings rose after dusk'
+  - 'the East cut station, however, showed little change.'
+  convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. Semicolons separate all three entries because the entries contain internal
-    commas, including the boundary before and. The colon introduces the list; the clause “which
-    faces the prevailing wind” remains within East cut.
+  text: Choice D is correct. The text before the blank is an independent clause, and the text after it
+    is another independent clause. A semicolon can join them; however is an interrupter within the
+    second clause and is set off by commas.
 - type: paragraph
-  text: Choice A is incorrect. Commas do not clearly separate entries with internal commas, so neither
-    boundary is correctly marked.
+  text: Choice A is incorrect. The comma before however cannot join the two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. The first semicolon correctly separates the first two entries, but a comma
-    cannot separate the last entry from the internal commas in the descriptions.
+  text: Choice B is incorrect. A colon does not introduce an explanation or list here; the second clause
+    directly contrasts with the first.
 - type: paragraph
-  text: Choice C is incorrect. The final semicolon is appropriate, but a comma cannot clearly separate
-    the first two entries because each includes an internal comma.
+  text: Choice C is incorrect. A period would end the sentence, so the lowercase continuation “however”
+    would be incorrectly capitalized.
 distractors:
 - option: A
-  error: comma-crowding
-  note: Commas would not clearly separate the station entries from the commas within their descriptions.
+  error: comma-splice
+  note: The comma before however cannot join the two independent clauses.
 - option: B
-  error: wrong-boundary-punctuation
-  note: The first semicolon is correct, but a comma cannot separate the final entry from internal
-    commas in the descriptions.
+  error: wrong-clause-boundary
+  note: A colon does not introduce an explanation or list here; the second clause directly contrasts
+    with the first.
 - option: C
-  error: comma-before-final-item
-  note: The final semicolon is correct, but a comma cannot clearly separate the first two entries
-    because each includes an internal comma.
+  error: capitalization-after-period
+  note: A period would end the sentence, so the lowercase continuation “however” would be incorrectly
+    capitalized.
