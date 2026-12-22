@@ -30,46 +30,49 @@ fingerprint:
   direction: translate-upper-bound
 stem:
 - type: paragraph
-  text: At a booth with at most 30 hours, bracelets take 2 hours each and necklaces 3 hours each. Workers
-    used 6 hours making bracelets and will spend 8 more hours making bracelets. Find the greatest whole
-    number of additional necklaces.
+  text: A booth has 30 hours; 6 are used and 8 more go to bracelets, leaving 16. Each bracelet takes 2 hours and
+    each necklace 3 hours. At least 4 necklaces are required. Which plan meets both limits?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The planned bracelet work uses 6+8=14 hours, leaving at most 30−14=16 hours
-    for necklaces. Since each necklace takes 3 hours, n≤16/3, so the greatest whole number is 5.
+  text: Choice A is correct. Four necklaces take 4×3=12 hours, and one additional bracelet takes 2 hours,
+    for 14 hours total. This is within the 16 hours remaining, and 4 necklaces meets the minimum order.
 - type: paragraph
-  text: Choice B is incorrect. It rounds 16/3 up, which would require 18 hours for necklaces and exceed
-    the 16 hours remaining.
+  text: Choice B is incorrect. Five necklaces meet the minimum, but they take 15 hours; with one bracelet,
+    the plan needs 17 hours, exceeding the 16-hour limit.
 - type: paragraph
-  text: Choice C is incorrect. It subtracts only the 8 planned hours and ignores the 6 already spent.
+  text: Choice C is incorrect. Three necklaces and one bracelet take 11 hours, within the limit, but three
+    necklaces do not meet the minimum order of four.
 - type: paragraph
-  text: Choice D is incorrect. It subtracts only the 6 hours already spent and ignores the planned 8 hours.
+  text: Choice D is incorrect. Four necklaces and three bracelets take 18 hours, exceeding the 16-hour limit,
+    even though the plan meets the minimum necklace order.
 distractors:
 - option: B
-  error: rounds-fraction-up
-  note: Rounds 16/3 up, requiring 18 necklace hours when only 16 remain.
+  error: exceeds-time-limit
+  note: Five necklaces and one bracelet require 5×3+1×2=17 hours, above the 16-hour limit.
 - option: C
-  error: ignores-spent-bracelet-hours
-  note: Subtracts only the 8 planned hours and ignores 6 hours already spent.
+  error: below-minimum-order
+  note: Three necklaces are one fewer than the required minimum of four, though the plan uses only 11 hours.
 - option: D
-  error: ignores-planned-bracelet-hours
-  note: Subtracts only the 6 hours already spent and ignores 8 planned hours.
-skeleton: Subtract committed work from a capacity, then apply a whole-item constraint.
+  error: exceeds-time-limit-with-minimum-met
+  note: Four necklaces and three bracelets require 4×3+3×2=18 hours, above the 16-hour limit.
+skeleton: Evaluate proposed production plans against a remaining labor limit and a minimum order.
 params:
   hours: 30
   bracelet_hours: 2
   necklace_hours: 3
   spent_hours: 6
   planned_hours: 8
-task: Find the greatest whole number of additional necklaces.
+  remaining_hours: 16
+  minimum_necklaces: 4
+task: Which plan meets both limits?
 bindings:
 - in: stem
-  text: At a booth with at most <<hours>> hours, bracelets take <<bracelet_hours>> hours each and necklaces
-    <<necklace_hours>> hours each. Workers used <<spent_hours>> hours making bracelets and will spend
-    <<planned_hours>> more hours making bracelets. Find the greatest whole number of additional necklaces.
+  text: A booth has <<hours>> hours; <<spent_hours>> are used and <<planned_hours>> more go to bracelets,
+    leaving <<remaining_hours>>. Each bracelet takes <<bracelet_hours>> hours and each necklace
+    <<necklace_hours>> hours. At least <<minimum_necklaces>> necklaces are required. Which plan meets both limits?
 options:
-  A: '5'
-  B: '6'
-  C: '7'
-  D: '8'
+  A: '4 necklaces and 1 bracelet: 14 labor hours total'
+  B: '5 necklaces and 1 bracelet: 17 labor hours total'
+  C: '3 necklaces and 1 bracelet: 11 labor hours total'
+  D: '4 necklaces and 3 bracelets: 18 labor hours total'
 key: A

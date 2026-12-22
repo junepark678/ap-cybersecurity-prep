@@ -132,48 +132,85 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q12") if item is None else item
-    hours, bracelet, necklace, spent, planned = checks.inputs(
+    hours, bracelet, necklace, spent, planned, remaining_param, minimum = checks.inputs(
         item,
         "hours",
         "bracelet_hours",
         "necklace_hours",
         "spent_hours",
         "planned_hours",
-        task="Find the greatest whole number of additional necklaces.",
+        "remaining_hours",
+        "minimum_necklaces",
+        task="Which plan meets both limits?",
         bindings=[
             checks.bound(
                 "stem",
-                "At a booth with at most <<hours>> hours, bracelets take "
-                "<<bracelet_hours>> hours each "
-                "and necklaces <<necklace_hours>> hours each. Workers used <<spent_hours>> hours "
-                "making bracelets and will spend <<planned_hours>> more hours making bracelets. "
-                "Find the greatest whole number of additional necklaces.",
+                "A booth has <<hours>> hours; <<spent_hours>> are used and "
+                "<<planned_hours>> more go to bracelets, leaving <<remaining_hours>>. "
+                "Each bracelet takes <<bracelet_hours>> hours and each necklace "
+                "<<necklace_hours>> hours. At least <<minimum_necklaces>> "
+                "necklaces are required. "
+                "Which plan meets both limits?",
             )
         ],
     )
-    n_rate, limit = int(necklace), int(hours)
-    checks.need(bracelet > 0, "bracelet rate must be positive")
-    committed = spent + planned
-    remaining = limit - committed
-    answer = remaining // n_rate
-    checks.need(answer == 5 and committed == 14 and remaining == 16, "capacity arithmetic differs")
-    checks.need(item["options"][item["key"]] == str(answer), "greatest feasible count is incorrect")
-    wrong = {
-        "rounds-fraction-up": str(-(-remaining // n_rate)),
-        "ignores-spent-bracelet-hours": str((limit - planned) // n_rate),
-        "ignores-planned-bracelet-hours": str((limit - spent) // n_rate),
-    }
-    for d in item["distractors"]:
-        checks.need(item["options"][d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        committed + answer * necklace <= hours
-        and committed + (answer + 1) * necklace > hours,
-        "whole-item capacity boundary check failed",
+        (hours, bracelet, necklace, spent, planned, remaining_param, minimum)
+        == (30, 2, 3, 6, 8, 16, 4),
+        "q12 parameters changed",
     )
+    remaining = hours - spent - planned
+    checks.need(remaining == remaining_param == 16, "remaining labor calculation differs")
+    plans = {
+        "A": (4, 1),
+        "B": (5, 1),
+        "C": (3, 1),
+        "D": (4, 3),
+    }
+    expected = {}
+    eligible = []
+    for letter, (necklaces, bracelets) in plans.items():
+        total = necklaces * necklace + bracelets * bracelet
+        plural = "s" if bracelets != 1 else ""
+        expected[letter] = (
+            f"{necklaces} necklaces and {bracelets} bracelet{plural}: {total} labor hours total"
+        )
+        if total <= remaining and necklaces >= minimum:
+            eligible.append(letter)
+    checks.need(eligible == ["A"], "the two constraints do not select only plan A")
+    checks.need(item["options"] == expected, "q12 options or plan calculations changed")
+    checks.need(
+        item["distractors"]
+        == [
+            {
+                "option": "B",
+                "error": "exceeds-time-limit",
+                "note": "Five necklaces and one bracelet require 5×3+1×2=17 hours, "
+                "above the 16-hour limit.",
+            },
+            {
+                "option": "C",
+                "error": "below-minimum-order",
+                "note": "Three necklaces are one fewer than the required minimum of four, "
+                "though the plan uses only 11 hours.",
+            },
+            {
+                "option": "D",
+                "error": "exceeds-time-limit-with-minimum-met",
+                "note": "Four necklaces and three bracelets require 4×3+3×2=18 hours, "
+                "above the 16-hour limit.",
+            },
+        ],
+        "q12 distractors do not state the exact violated constraints",
+    )
+    checks.need(item["key"] == "A", "q12 key changed")
     return checks.record(
         "exact",
-        str(answer),
-        ["subtract committed bracelet hours", "divide remaining hours and enforce whole items"],
+        "A: 4×3+1×2=14≤16 hours and 4≥4 necklaces",
+        [
+            "compute remaining labor after committed bracelet work",
+            "check each plan against time and minimum order",
+        ],
     )
 
 
@@ -331,3 +368,26 @@ def test_q14_changed_parameter_fails():
     item["params"]["chord"] = 10
     with pytest.raises(checks.CheckFailure):
         q14(item)
+
+
+@pytest.mark.parametrize(
+    ("option", "replacement"),
+    [
+        ("A", "4 necklaces and 1 bracelet: 15 labor hours total"),
+        ("B", "5 necklaces and 1 bracelet: 16 labor hours total"),
+        ("C", "3 necklaces and 1 bracelet: 12 labor hours total"),
+        ("D", "4 necklaces and 3 bracelets: 16 labor hours total"),
+    ],
+)
+def test_q12_each_plan_total_is_checked(option: str, replacement: str) -> None:
+    item = checks.load("sat-2-m2-upper-q12")
+    item["options"][option] = replacement
+    with pytest.raises(checks.CheckFailure):
+        q12(item)
+
+
+def test_q12_key_is_checked() -> None:
+    item = checks.load("sat-2-m2-upper-q12")
+    item["key"] = "B"
+    with pytest.raises(checks.CheckFailure):
+        q12(item)
