@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: What is the function of the final sentence in the text?
 options:
-  A: It reports the result of adjusting the bands separately to address the masking and harshness.
-  B: It shows that using isolated frequency bands was the only effective way to make the woodwinds easier to hear.
-  C: It suggests that the woodwinds’ band was the main reason for choosing separate adjustments.
-  D: It shows that the adjustments made every instrument equally easy to hear without changing any loud passage.
+  A: It shows that the second approach met the original aim while avoiding the drawback of the first.
+  B: It credits the improvement to the initial adjustment and the control of its side effect to the later one.
+  C: It identifies a change in the balance of the lower instruments as the reason the later adjustment worked.
+  D: It indicates that the second approach improved audibility at the cost already observed with the first.
 key: A
 support:
   quotes:
@@ -51,23 +51,22 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The final sentence reports what the independent adjustments achieved:
-    the woodwinds became easier to hear, while already-loud passages did not become harsh. This
-    outcome addresses both the masking problem and the limitation of raising the whole track.
+    Choice A is correct. The final sentence reports that the second approach, adjusting the bands
+    independently, made the woodwinds easier to hear without making already-loud passages harsh.
+    It met the aim of improving audibility while avoiding the drawback of raising the whole track.
 - type: paragraph
-  text: Choice B is incorrect. The sentence reports that the woodwinds became easier to hear, but the passage does not establish that isolated frequency bands were the only effective method.
+  text: Choice B is incorrect. Raising the whole track caused the harshness, while the later independent band adjustments made the woodwinds easier to hear and avoided making already-loud passages harsh. The final sentence attributes both parts of the outcome to those later adjustments.
 - type: paragraph
-  text: Choice C is incorrect. The final sentence reports the result for the woodwinds but does not
-    say that their band was the main reason for selecting independent adjustments.
+  text: Choice C is incorrect. The passage says bass and percussion dominated the low range, but it does not identify a change in their balance as the reason the independent adjustments worked. The final sentence reports improved woodwind audibility without added harshness in already-loud passages.
 - type: paragraph
-  text: Choice D is incorrect. The sentence reports better audibility for the woodwinds and no added harshness in already-loud passages; it does not say every instrument became equally easy to hear or that no loud passage changed.
+  text: Choice D is incorrect. The final sentence says the woodwinds became easier to hear without making already-loud passages harsh. It therefore does not describe the earlier harshness trade-off as a cost of the second approach.
 distractors:
 - option: B
-  error: overstates-method-exclusivity
-  note: The result shows that independent band adjustments helped in this case, but the passage does not establish that isolated frequency bands were the only effective way to make the woodwinds easier to hear.
+  error: misattributes-outcome-to-earlier-method
+  note: Raising the whole track made already-loud passages harsh. The final sentence attributes improved woodwind audibility without added harshness to the independent band adjustments.
 - option: C
-  error: overstates-reason
-  note: The final sentence reports that the woodwinds became easier to hear, but does not identify their band as the main reason for choosing independent adjustments.
+  error: misattributes-cause-of-method-success
+  note: Although bass and percussion dominated the low range, the passage does not say that changing their balance made the later adjustment work. It reports improved woodwind audibility without added harshness.
 - option: D
-  error: overgeneralizes-outcome
-  note: The sentence says the woodwinds became easier to hear without making already-loud passages harsh; it does not claim equal audibility for every instrument or no change to any loud passage.
+  error: retains-earlier-tradeoff
+  note: The second approach made the woodwinds easier to hear without making already-loud passages harsh, so the sentence does not report the earlier harshness as its cost.
