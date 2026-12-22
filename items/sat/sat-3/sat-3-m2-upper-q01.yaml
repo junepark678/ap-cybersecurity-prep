@@ -53,9 +53,8 @@ distractors:
   note: Adds the intercepts 1 and 7 to get 8, then adds the unit x-value found from the slope difference,
     reporting 9.
 - option: D
-  error: squares-x-and-adds-intercept
-  note: 'Finds x = 2 but substitutes x² + 1, using a square instead of the first line’s linear term: 2²
-    + 1 = 5—then mistakenly adds the other intercept 11 to get 16.'
+  error: doubles-y-and-adds-x
+  note: 'Doubles the correct y-coordinate and then adds the intersection x-coordinate: 2(5) + 2 = 12.'
 skeleton: Graph two linear equations, locate their unique intersection, and report its y-coordinate.
 params:
   m: 2
