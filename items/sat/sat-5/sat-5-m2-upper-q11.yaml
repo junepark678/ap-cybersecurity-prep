@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: context-to-linear-equation
+  concept: linear-equations-two-variables
+  evidence_kind: unit-rates-and-total
+  direction: represent-relationship
+stem:
+- type: paragraph
+  text: A print shop completes \(8\) standard posters and \(5\) oversized posters in one batch.
+- type: paragraph
+  text: Each standard poster uses \(3\) sheets, and each oversized poster uses \(7\) sheets. The batch
+    uses \(59\) sheets altogether.
+- type: paragraph
+  text: If \(x\) is the number of standard posters and \(y\) is the number of oversized posters, which
+    equation represents this information?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The standard posters use 3x sheets and the oversized posters use 7y sheets,
+    so their combined use is 3x + 7y = 59. Substituting the stated counts gives 3(8) + 7(5) = 24 + 35
+    = 59.
+- type: paragraph
+  text: Choice B is incorrect. Assigns the 7-sheet rate to standard posters and the 3-sheet rate to oversized
+    posters.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the oversized posters' sheet use from the standard posters' sheet
+    use, although the batch total includes both.
+- type: paragraph
+  text: Choice D is incorrect. Uses the total number of posters, 8 + 5, as the sheet total instead of
+    the given 59.
+distractors:
+- option: B
+  error: swaps-unit-rates
+  note: Assigns the 7-sheet rate to standard posters and the 3-sheet rate to oversized posters.
+- option: C
+  error: subtracts-resource-uses
+  note: Subtracts the oversized posters' sheet use from the standard posters' sheet use, although the
+    batch total includes both.
+- option: D
+  error: uses-poster-count-total
+  note: Uses the total number of posters, 8 + 5, as the sheet total instead of the given 59.
+skeleton: Translate two per-unit quantities and their total into one linear equation in two variables.
+params:
+  small: 8
+  large: 5
+  sheets_small: 3
+  sheets_large: 7
+  total: 59
+task: which equation represents this information
+bindings:
+- in: stem
+  text: A print shop completes \(<<small>>\) standard posters and \(<<large>>\) oversized posters in one
+    batch.
+- in: stem
+  text: Each standard poster uses \(<<sheets_small>>\) sheets, and each oversized poster uses \(<<sheets_large>>\)
+    sheets. The batch uses \(<<total>>\) sheets altogether.
+options:
+  A: 3x + 7y = 59
+  B: 7x + 3y = 59
+  C: 3x − 7y = 59
+  D: 3x + 7y = 13
+key: A
