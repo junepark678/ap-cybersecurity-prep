@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-then-sum-coordinates
+  concept: linear-system-elimination
+  evidence_kind: symbolic
+  direction: compute-requested-expression
+stem:
+- type: paragraph
+  text: The solution to the system \(2x+1y=-7\) and \(x−y=1\) is \((x,y)\). What is the value of \(x+y\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. From x−y=1, y=x−1. Substituting into 2x+y=−7 gives 3x−1=−7, so x=−2 and y=−3. Their sum is −5, and both equations check.
+- type: paragraph
+  text: Choice B is incorrect. Reports x=−2 alone instead of adding the coordinates.
+- type: paragraph
+  text: Choice C is incorrect. Reports |x−y|=1 instead of the sum.
+- type: paragraph
+  text: Choice D is incorrect. Adds the coordinate magnitudes, |−2|+|−3|=5, instead of their signed values.
+distractors:
+- option: B
+  error: reports-x-only
+  note: Reports x=−2 without adding y.
+- option: C
+  error: reports-x-minus-y
+  note: Reports x−y=1 instead of adding the coordinates.
+- option: D
+  error: adds-coordinate-magnitudes
+  note: Adds |−2|+|−3|=5 instead of the signed coordinates.
+skeleton: Solve a two-equation linear system and add its two coordinates.
+params:
+  a: 2
+  b: 1
+  c: -7
+  d: 1
+task: What is the value of
+bindings:
+- in: stem
+  text: The solution to the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-y=<<d>>\) is \((x,y)\). What is the
+    value of \(x+y\)?
+options:
+  A: '-5'
+  B: '-2'
+  C: '1'
+  D: '5'
+key: A

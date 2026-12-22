@@ -1,0 +1,269 @@
+[
+  {
+    "item": "sat-3-r1-q01",
+    "item_hash": "41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe",
+    "slot_hash": "df9c893adc273233414bbc01cdb638d183ef1b18755a2185c3d14a6e3ba33ed4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "D. The extra interruptions and audience responses make the second copy more informative about reactions. They give no basis for certainty. The direct comparison suits the easy slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q07",
+    "item_hash": "e966add52b0c130465cd6b9eec959cdaca5ad4c873179d6bcd13cd1d9bfbd35f",
+    "slot_hash": "49d2c022d3ffd8dbab5048a146462c8b83286884cb5646a459ddc0c4752e7cd5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "D. The text moves from differing wind estimates to a possible sensor-placement error. The incomplete final clause competes with the organization stem, and the sequence is transparent for a hard slot.",
+    "findings": [
+      "The passage ends with “This arrangement mainly” even though the stem asks a separate question about organization and D describes a sequence of observations rather than what the catalog arrangement accomplishes.",
+      "The hard slot is underchallenged by one direct two-step summary against invented replacement, an invented preference for the original, and confusion between instruments and storm stages."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q10",
+    "item_hash": "d91df307cd44f51bb348f8ae204b76219e630c434a14498f3f5bff987caffc38",
+    "slot_hash": "26a80d50e339a292fc5ace5ae1a176004ae63eabde34b31acc248c7f1bf57cf2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "C. The read-through prompted phrase revisions, and the notes explain rhythm versus literal meaning. The explanation for B assigns the actors a role the passage leaves open.",
+    "findings": [
+      "The rationale and distractor note for B say the actors are described as listeners. The passage only says the translator read aloud with them. The translator’s stated agency and the absence of any actor choice are sufficient to reject B."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q12",
+    "item_hash": "1916c56dfe8350d5968161e623188c7e760e6ce9caab94462f2b2c219a15ac29",
+    "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "B. The camera stand rises from 38 to 50 between trials 3 and 4. The graph is readable, but the claim names the method and exact trials and only B reports both, bypassing the graphic.",
+    "findings": [
+      "Only B supplies the camera stand’s readings for both trials 3 and 4. All four options report accurate facts. Matching the series and pair named in the passage exposes B before any graph reading."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q15",
+    "item_hash": "12f94b4d2738865f980f4e486002be84ee211e29e2b6cf879415e048e9d8f7c7",
+    "slot_hash": "8c9b3e30592ef414b7c33c0555f7dd5f8961a1204af2927dbd383c30a5ae237f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "C. Drift against a stable calibrated reading supports caution, while B asserts a definite overestimate. The passage duplicates the stem, and the hard slot largely asks for a restatement.",
+    "findings": [
+      "The passage and stem repeat the identical inference question.",
+      "C largely repeats the observation and the scientist’s stated reason for using the other gauge. The observation is already explained in the passage, limiting the inferential demand of the hard slot."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q04",
+    "item_hash": "93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd",
+    "slot_hash": "2ef2c8aa5178044272f69e29b3201bd27b54354937303165c2484fdac7e7c09a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "C. Related shapes recurring across varied pieces make the sequence cohesive. B describes decoration generally. The direct context clue gives this hard slot modest vocabulary demand.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q08",
+    "item_hash": "a95a3d19271b6cc122ac828827c049645e6d1d3135e140f7e0fc3791fa725a40",
+    "slot_hash": "4ae0f20bb79cbdd6ea7d2afe1a8d2a462a35161a27884a9c17b30fc658cc1cde",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "A. Dry-wrapped goods appear when the bell finally rings in continuing rain. The timing supports a tentative inference about safety, and the passage never identifies who requested the ringing.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q11",
+    "item_hash": "e3c2816e87935a4652d6949a06c255a73d26e475f349f385c9d9de6ec907e648",
+    "slot_hash": "6da81d65f6503c27acee6b9e1383fd06fc6afe6112ec65922efb355ab3252e73",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "A. The labeled bars give 7.1 and 6.4 tens, or 71 and 64 residents. The seven-person difference is supported and the scheduling caveat leaves its cause open.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q12",
+    "item_hash": "9fdf575cba62318d7233c664d5878d672db6a7058e84475c42a56a9c523f534d",
+    "slot_hash": "24f81b52201aeef974cae89b96c3acf921258b827eabe175618e5dc2a212d225",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "B. The long-light group ends at 7 versus 5.4 cm and the experiment covers one indoor variety. The 3.5 label is obscured at day 6 and the 2.6 label crowds the day 4 marker.",
+    "findings": [
+      "The dashed series’ 3.5 label is printed over the solid series’ day 6 point. Its day 4 label, 2.6, crowds the solid point. The long description correctly gives both series.",
+      "The stem explicitly requires respecting scope and B is the only option that acknowledges it. D is an obvious universal overclaim, making the scope wording an answer cue."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q13",
+    "item_hash": "234ab53941fa2ae5ae07b672c7759f294a3ec33878ad49111d3c64e94ab2583a",
+    "slot_hash": "7d979591adca19549867f7ae490ee187b42f55bf5c5190e643c3479161c4b8de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "A. The draft pairs an ordinary radiator with the visitor’s pause, question and departure. The explanations treat the notebook’s irregular clicking as an explicit detail of the draft.",
+    "findings": [
+      "The keyed rationale says irregular clicking accompanies the visitor, and the rationale and note for D say the draft explicitly retains the clicking. Only the notebook specifies the sound. The draft specifies the radiator and the visitor’s actions."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q02",
+    "item_hash": "206b01e9c6dc8250220cc9e608782cf0a0ede3083241a9b6eb3aeb1384a289f3",
+    "slot_hash": "1af153cc1dd41684e769c96ba288a10eb906b10b2c095516cd1f35994a9f611d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "C. An early hinge entry pays off during the later scenery problem. The rationale misstates the repair timing, and two peers reuse the small preparation payoff or the theater ledger setup.",
+    "findings": [
+      "The D rationale and distractor note say the crew finished before the quick change. The passage locates the threat during the change and says it was fixed before the next scene.",
+      "sat-2-r1-q02 repeats the early preparation later payoff with a ‘seem’ blank and supplies the idea of anticipation. sat-3-r1-q09 reuses minor ledger maintenance followed by a later practical payoff, while sat-2-r2-upper-q08 reuses a stage-manager ledger and backstage disruption."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q03",
+    "item_hash": "9edc5e54944786305901a9b24783eba74fcb59ae755b4becad73065a86fab1dd",
+    "slot_hash": "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "B, provisional. Indirect, noncomparable records leave the severity comparison tentative. The C rationale justifies consulting the accounts. Two other forms already key ‘provisional’ on qualified evidence.",
+    "findings": [
+      "The supplied key C answers whether the sources can serve as clues. The blank instead asks what status the conclusion retains after checking incomparable proxies, so B is better supported.",
+      "The rationale for B dismisses the tentative reading despite missing gauge heights and different road networks. These limitations and the corroboration step support qualification.",
+      "sat-2-r2-upper-q02 and sat-4-r2-upper-q03 already reward ‘provisional’ for useful evidence pending further checks. A rekey alone leaves that lexical and reasoning overlap."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q04",
+    "item_hash": "96a3f1e31584bbe9b99c398974267e716ea1e4c380ff30e69dd9e8c27a23376c",
+    "slot_hash": "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "B. The day index adds an access route while artist pages remain. The operation, answer position, and keep-versus-replace frame recur in sat-2-r1-q03, and the hard slot states both facts directly.",
+    "findings": [
+      "sat-2-r1-q03 likewise adds a location index to an existing collection record while retaining the donor index, and its B is the corresponding extends/adds answer. The transferable keep-and-add inference narrows the target to B before processing the Saturday example.",
+      "A and D repeat the same replacement error and C introduces an unrelated translation. The two supporting facts and much of the keyed wording are already supplied immediately before the blank."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q05",
+    "item_hash": "a918b5e808744aeb7968c2d5a2832c735e141a6e9eb4287a78731bb1b46ee7e0",
+    "slot_hash": "655a97c264225fb516a00baf8b66c62f33fa83c03419c87da8185fb1560a31ea",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "C. The narrative introduces an inherited key, returns to it after the flood, and reveals that it opens the cabinet of original charts. The keyed rationale identifies that sequence.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q08",
+    "item_hash": "e08cc913df6e4d6c2a5b6411468a9972f57da43d8fbca7ddbceb078d0c72ad35",
+    "slot_hash": "0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "B. The text expressly says he turns the unfinished bird so its shadow stays off the smallest carving. The item and fingerprint signal an inference, but the answer repeats one sentence almost word for word.",
+    "findings": [
+      "The keyed answer is nearly verbatim from one sentence, and the closing dialogue independently repeats the same goal. A, C and D propose motives without meaningful competing support for this medium slot.",
+      "The fingerprint labels the task evidence-based inference and its evidence observed surface differences. The item asks readers to recognize an explicitly stated action and purpose involving a shadow."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "ce27e2876b46a2556fa18e4868723edac68bd7ac431de4f59d267e979c4b50eb",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "C. The published scene adds teaching while leaving future travel open. The second sentence contains both ideas, and the final sentence repeats them, bypassing the hard slot’s intended synthesis.",
+    "findings": [
+      "The second sentence gives the teaching scene and unnamed destination together. The last sentence restates both, so the notebook and editor evidence are dispensable despite the dual-purpose fingerprint and hard slot."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q11",
+    "item_hash": "68d056f32936d462cce1033b8d2e2959be8360e68b4a42faabbbef2cfd00257f",
+    "slot_hash": "ae4b54714151ab5bc4603d692cd3bfe103e1da1932a640a7b9ab3428a4858c64",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "pass",
+    "note": "B. The bars give 42, 55, 50 and 54, so attendance rises, dips and rises. D preserves the net increase of 12 but adds a causal claim. The labeled graph and long description agree.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q12",
+    "item_hash": "273ca955f762af5825edec76c8b09800237eacd48c05cacf9e52979b309bfcc0",
+    "slot_hash": "a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "45a359ffe2678d97e30e58ffdfb0eb268fb509ec",
+    "verdict": "revise",
+    "note": "D. The drops are 2, 5, 1 and 3 NTU. The prose lists all the graph values, and the options pair each interval with its true drop, so the reader can simply select the largest printed number.",
+    "findings": [
+      "The passage supplies all five plotted values, bypassing the visual evidence required by the stem.",
+      "Each choice gives the correct amount for its interval. Picking the largest number printed in the options answers the largest-decrease stem without calculating from either stimulus."
+    ]
+  }
+]

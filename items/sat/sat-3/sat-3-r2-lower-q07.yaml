@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-viewpoint
+  concept: credit-access
+  evidence_kind: qualification-of-claim
+  direction: limit
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'Historian A argues that neighborhood lending circles expanded access to credit because members
+      could borrow small amounts without a bank''s approval. In her view, their local character was a
+      strength: neighbors knew who needed help and could adjust repayment terms.'
+  - label: Text 2
+    paragraphs:
+    - Historian B agrees that lending circles offered small loans but doubts that they broadened access
+      as much as A suggests. Since members had to contribute before borrowing, B says, the circles mainly
+      served people who already had some spare income. Their local trust may have helped manage repayment,
+      but it did not remove that initial barrier.
+stem:
+- type: paragraph
+  text: Which conclusion about the lending circles is supported by both historians?
+options:
+  A: The circles gave loans only to people who had already borrowed from a bank, according to both historians.
+  B: Neighbors adjusted repayment terms only after borrowers had fallen behind on a loan.
+  C: Lending circles removed the need for members to contribute any money before borrowing.
+  D: Text 1 says bank approval was not needed; Text 2 says contributions limited access to members with spare income.
+key: D
+support:
+  quotes:
+  - could borrow small amounts without a bank's approval
+  - members had to contribute before borrowing
+rationale:
+- type: paragraph
+  text: Choice D is correct. Text 1 says members could borrow small amounts without bank approval; Text 2 qualifies that benefit by explaining that members first had to contribute, limiting access to people with spare income. Neither claim alone gives the full conclusion.
+- type: paragraph
+  text: Choice A is incorrect. Neither text says prior bank borrowing was required; Text 1 specifically says members could borrow without a bank's approval.
+- type: paragraph
+  text: Choice B is incorrect. Text 1 says neighbors could adjust repayment terms, but it does not say they did so only when borrowers fell behind.
+- type: paragraph
+  text: Choice C is incorrect. Text 2 says members had to contribute before borrowing, so the circles did not remove that requirement.
+distractors:
+- option: A
+  error: target-error-1
+  note: B explicitly agrees that the circles offered small loans.
+- option: B
+  error: target-error-2
+  note: B says local trust may have helped manage repayment, not prevented it.
+- option: C
+  error: target-error-3
+  note: Neither historian says banks created the circles or replaced larger loans.

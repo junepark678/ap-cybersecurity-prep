@@ -1,0 +1,28 @@
+# Math editorial review
+
+OpenAI GPT-6.2 Sol, 2026-12-22. Decision 0009 editorial screening of the 15 assigned items in 5f9d6110-2-m2-lower at revision 5f9d6110cdb7096e32e34aaf35b3f978f741999f. I saved and locked the student-only observations before opening the key and compared each item with its available same-skill peers across modules, forms, and alternatives. The packet contains 76 peer entries across 11 skills.
+
+## Worked solutions that transfer
+
+| Item | Matched peer | Evidence and remedy |
+|---|---|---|
+| sat-2-m2-lower-q02 | sat-1-m1-q05 | Both water-filling graphs give initial value 4 and slope 2. The model obtained to extrapolate the barrel reading is already the tank equation in D. A swaps those same coefficients. In the target, the intercept alone also rules out all distractors, and the SVG stores the equation. Replace the data and include a wrong rate paired with the correct intercept. Remove the equation from the student asset and align its axes and description with the stem. |
+| sat-2-m2-lower-q11 | sat-1-m2-lower-q19 | Both studies randomly assign volunteers and ask for the justified conclusion after a group-average difference. In each, B makes a causal claim scoped to the volunteers, A overgeneralizes, and D rejects causation based on how volunteers were recruited. The contrast between A, B and D carries over without considering the new design. Ask for an experimental-design judgment that depends on a different assignment structure and rebuild the options. |
+| sat-2-m2-lower-q22 | sat-1-m2-lower-q22 | Both give both zeros in factored form, use a single known point to solve for the multiplier, then evaluate the same expression. The peer adds work to find the vertex input, while the target simply supplies the requested input and also gives an unused vertex abscissa. The given output and unscaled value recur as numerical distractors, peer C/D and target D/C. Make the vertex data necessary, for example by supplying only one zero, and rebuild the options. |
+
+## Other close comparisons
+
+- sat-2-m2-lower-q04 and sat-1-m1-q20 use different measurements and ask for a day-5 prediction and a fitted equation, respectively. The alternative sat-2-m2-upper-q04 asks for a residual from a different table. Their common regression operation supplies no fitted coefficient or prediction for the reviewed data. Target D's slope of 3.2 has no derivation from a stated error.
+- sat-2-m2-lower-q05 and sat-2-m1-q06 both permit a positive square root. The target must first set up the two cost models and cancel the common per-poster term. The system in sat-2-m2-upper-q05 instead has two accepted settings and asks for the mean of the response scores. Target A–C need wrong calculations linked to the stated prices.
+- sat-2-m2-lower-q06 and sat-2-m2-lower-q17 both use the intercept relation with different values and representations. The close equation-selection peer sat-1-m1-q07 also uses point and slope with different givens and distractor mechanisms. The linear relation is a recurring skill.
+- sat-2-m2-lower-q07 and alternative sat-2-m2-upper-q07 share the difference-of-squares identity, applied to two square expressions in the target and a product plus a constant in the peer. sat-2-m2-lower-q16 shares distribution with sat-2-m1-q08, sat-2-m1-q17 and sat-2-m2-upper-q16. Their coefficients, sign patterns and requested outputs differ.
+- sat-2-m2-lower-q10 and sat-1-m2-upper-q01 both use zeros visible on graphs. The latter uses different intercepts and asks for their distance. sat-2-m2-lower-q13 has a repeated root, while sat-2-m1-q15 selects a positive intercept from two distinct roots. The shared quadratic methods do not carry over an answer.
+- sat-2-m2-lower-q14 and sat-2-m2-upper-q14 infer an unknown length in different circle configurations. The alternative uses a perpendicular chord and a right triangle. sat-2-m2-lower-q20 has a volume-to-height-to-surface-area chain. The area peers sat-1-m1-q04, sat-1-m2-lower-q03, sat-1-m2-upper-q03 and sat-2-m2-upper-q20 use planar figures.
+- sat-2-m2-lower-q18 can reuse the standard vertex method seen in sat-1-m1-q15, sat-2-m1-q11 and sat-2-m2-upper-q10. The target requires a different minimum and uses it to derive a tangent shift. Its error is the false claim about its original zeros.
+- sat-2-m2-lower-q21 and sat-1-m2-lower-q21 both start by comparing bounds on y. The peer's parallel bounds cancel x and give k > 3 directly. In the target x remains, so the imposed lower bound x ≥ 2 and the least-integer step are essential. The equality-boundary distractor recurs as a standard strict-inequality error.
+
+## Checks and limits
+
+All 15 supplied keys match the independently derived answers. The recorded graphing and arithmetic expressions give the stated results. The reservoir path computes the least-squares fit by formula. I assessed the supplied switchable calculator and reference configuration and the paths from their operations and expressions. The review did not involve a calculator UI or numerical-entry grader, so it establishes the intended numeric values and their mathematical equivalents.
+
+I checked the four student SVGs and their student.json descriptions. The reservoir plot and its text list the same four points. For the tangent circles the stem supplies the contact at P, and the figure and descriptions agree with the given center distance and known radius. The clipped right intercept in q10 was reproduced from the supplied SVG. The review concerns the supplied student assets and peers, and uses frozen skill and difficulty labels as editorial targets. It yields no timing, blind-solve, or empirical difficulty evidence.

@@ -1,0 +1,9 @@
+# Independent Math editorial screen
+
+OpenAI GPT-6.2 Sol, 2026-12-22. Decision 0009. Form 2, upper Module 2, sat-2-m2-upper-q17. Screened the student item and sealed the first pass before opening keyed or peer materials.
+
+- sat-2-m2-upper-q17. Adding the equations gives 3f(2)=69 and f(2)=23. The given rise of 15 takes three input units, so the slope is 5 and f(4)=33. The keyed derivation and all error calculations check out. Inclusive step counting yields B (38), repeating the known interval yields C (48), and using the rise as slope yields D (83). The two constraints followed by linear extrapolation fit the assigned linear-functions skill and hard slot. The item needs no calculator and has no graphic.
+- sat-2-m1-q16 also requires evaluating on a line, but gives both outputs directly and requires an input and output transformation. Its rise of 15 spans five input units. sat-2-m2-lower-q17, the alternate route item at the same position, gives slope 3 and one output and asks for the defining equation. sat-2-m2-upper-q02 uses graph interpolation. None supplies the target's linked output values or a shortcut to A.
+- sat-3-m1-q13 and sat-3-m2-lower-q15 also use slope beyond the given data. Their plotted points, task and result differ. sat-1-m1-q05, sat-1-m2-lower-q06, sat-1-m2-upper-q06 and sat-3-m2-upper-q15 use the same linear relationship with distinct inputs or unknowns. sat-1-m1-q16 and sat-3-m1-q22 use composition. sat-2-m1-q01 and sat-2-m2-lower-q02 use intercept or equation reading. No transfer of a solution or distractor cue surfaced across the supplied M-A-02 peers.
+
+The peer export supplies student-facing text, answer options and available figure descriptions. Difficulty judgments are editorial checks against the frozen slot. This screen provides no timing, blind solve, or calculator UI evidence.

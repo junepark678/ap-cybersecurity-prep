@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: translate-nonlinear-roots
+  concept: quadratic-function-zeros
+  evidence_kind: symbolic-numeric
+  direction: find-sum-of-zeros
+stem:
+- type: paragraph
+  text: A function is defined by f(x)=(x+s)^2+(x+s)−30, where s is positive. If f(0)=−10, what is the
+    sum of all values of x for which f(x)=0?
+rationale:
+- type: paragraph
+  text: Choice C is correct. From f(0)=s²+s−30=−10, we get s²+s−20=0, so (s+5)(s−4)=0; positivity gives s=4. Let u=x+s. Then u²+u−30=0, so u=5 or −6, and the zeros in x are 1 and −10, with sum −9. As a second method, substitute s=4 and expand to x²+9x−10=0; the sum of zeros is −9.
+- type: paragraph
+  text: Choice A is incorrect. Multiplies the shifted roots 5×(−6)=−30 without translating them back to x.
+- type: paragraph
+  text: Choice B is incorrect. Reports f(0)=−10 as the sum of the zeros, confusing the function value with the requested sum.
+- type: paragraph
+  text: Choice D is incorrect. Stops after finding the shift s=4 and reports that intermediate value instead of translating the shifted roots back to x and adding them.
+distractors:
+- option: A
+  error: uses-shifted-root-product
+  note: Multiplies the shifted roots 5×(−6)=−30 instead of translating and summing the x-roots.
+- option: B
+  error: confuses-function-value-with-sum
+  note: Reports the given f(0)=−10 as the sum of the zeros.
+- option: D
+  error: stops-at-shift
+  note: Stops after solving for s=4 and reports the shift instead of translating the shifted roots to x=1 and x=−10 and adding them.
+skeleton: Substitute a shifted variable, factor the resulting quadratic to find both values, translate each back
+  to x, then add the roots (or expand and use the negative linear-to-leading coefficient ratio).
+params:
+  power: 2
+  constant: 30
+  input: 0
+  function_value: -10
+  zero: 0
+task: the sum of all values of x for which f(x)=0?
+bindings:
+- in: stem
+  text: A function is defined by f(x)=(x+s)^<<power>>+(x+s)−<<constant>>, where s is positive. If f(<<input>>)=<<function_value>>, what is the sum of all values of x for which f(x)=<<zero>>?
+options:
+  A: '−30'
+  B: '−10'
+  C: '−9'
+  D: '4'
+key: C

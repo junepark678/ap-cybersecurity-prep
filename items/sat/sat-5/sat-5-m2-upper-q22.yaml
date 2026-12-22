@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-exponential-parameters
+  concept: exponential-function-values
+  evidence_kind: two-function-values
+  direction: evaluate-intermediate-input
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(1)=18\)
+    and \(f(3)=162\), what value does the function have at \(x=2\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Dividing the values gives b^(3−1)=162/18=9. Since b is positive, b=3. Then
+    a=18/3=6, so f(2)=6·3²=54. Independently, the inputs 1, 2, and 3 form consecutive steps in a geometric
+    sequence; the middle value is the geometric mean √(18·162)=√2916=54.
+- type: paragraph
+  text: Choice A is incorrect. Reports the first given function value, 18, and adds 1 for the one-step
+    advance instead of multiplying by the growth factor; this produces 19 rather than 18·3=54.
+- type: paragraph
+  text: Choice B is incorrect. Finds b=3 and a=6 but incorrectly squares the leading factor too when evaluating
+    at input 2, obtaining 6²=36; adding 1 for the input step gives 37.
+- type: paragraph
+  text: Choice D is incorrect. Reports the given value at input 3, 162, then subtracts 61 instead of dividing
+    by the growth factor; this gives 101 rather than 162/3=54.
+distractors:
+- option: A
+  error: copies-first-endpoint
+  note: Reports the first given function value, 18, and adds 1 for the one-step advance instead of multiplying
+    by the growth factor; this produces 19 rather than 18·3=54.
+- option: B
+  error: squares-leading-factor
+  note: Finds b=3 and a=6 but incorrectly squares the leading factor too when evaluating at input 2, obtaining
+    6²=36; adding 1 for the input step gives 37.
+- option: D
+  error: copies-third-endpoint
+  note: Reports the given value at input 3, 162, then subtracts 61 instead of dividing by the growth factor;
+    this gives 101 rather than 162/3=54.
+skeleton: Infer the growth factor and initial value of an exponential function from two function values,
+  then evaluate it at an intermediate input.
+params:
+  x_one: 1
+  y_one: 18
+  x_three: 3
+  y_three: 162
+  x_target: 2
+task: what value does the function have
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(<<x_one>>)=<<y_one>>\)
+    and \(f(<<x_three>>)=<<y_three>>\), what value does the function have at \(x=<<x_target>>\)?
+options:
+  A: '19'
+  B: '37'
+  C: '54'
+  D: '101'
+key: C

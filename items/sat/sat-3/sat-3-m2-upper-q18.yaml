@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: nested-square-equation-with-independent-domain-constraints
+  concept: difference-of-squares-and-square-roots
+  evidence_kind: equation-and-inequality
+  direction: model-and-select-root
+stem:
+- type: paragraph
+  text: Let \(u=x^2-5\). A real number \(x\) satisfies \(u^2=16\), \(x>0\), and \(x+u>0\). What is \(x\)?
+rationale:
+- type: paragraph
+  text: Since \(u^2=16\), the two possible values of \(u\) are 4 and −4. From \(u=x^2−5\), these give
+    \(x^2=9\) or \(x^2=1\), so the possible \(x\)-values are −3, −1, 1, and 3. The independent condition
+    \(x>0\) leaves 1 and 3. For these, \(u=-4\) and 4, respectively; only \(x=3\) also satisfies \(x+u>0\).
+    Thus the two constraints are both needed to select 3.
+distractors:
+- value: '1'
+  error: selects-inner-positive-root
+  note: Uses \(x>0\) to keep 1 but fails to check the separate condition \(x+u>0\), since \(1+(-4)=-3\).
+- value: '-3'
+  error: ignores-domain-restriction
+  note: Chooses a root with \(x+u>0\) but overlooks that \(-3\) violates the independent condition \(x>0\).
+- value: '9'
+  error: adds-square-root-to-constant
+  note: Finds the valid value \(x=3\) but reports its square, 9, instead of the requested value.
+skeleton: Model the two square-root branches, then apply two independent constraints to select the
+  unique solution.
+params:
+  a: 5
+  b: 16
+  c: 0
+  e: 2
+task: What is \(x\)?
+bindings:
+- in: stem
+  text: Let \(u=x^<<e>>-<<a>>\). A real number \(x\) satisfies \(u^2=<<b>>\), \(x><<c>>\), and \(x+u>0\). What is \(x\)?
+key:
+- '3'

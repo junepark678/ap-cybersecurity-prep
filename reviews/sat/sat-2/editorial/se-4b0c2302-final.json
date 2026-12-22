@@ -1,0 +1,93 @@
+[
+  {
+    "item": "sat-2-r1-q16",
+    "item_hash": "b0178416bba82b2fdec4423566031ca4b9a2187964bc85f276b94ae4d3c0ed10",
+    "slot_hash": "d88ac6db7ee8461d2987ec82058cf49b9ab287826ff157fd240d9b57d01d4cd7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "revise",
+    "note": "B is correct. D leaves a fragment before the period, but its rationale misidentifies the clause after it. Replace the passage’s opening comma model and explain both the fragment and lowercase “they.”",
+    "findings": [
+      "The D rationale calls the following sentence start incomplete. “They confirmed that the instrument settings had remained stable” has a subject and finite predicate. The period strands the introductory Before construction, and the next word would need capitalization.",
+      "The previous sentence demonstrates the opener-comma-main-clause pattern. sat-2-r2-upper-q17 applies that same punctuation decision to the exact four marks, using the same Although opener as this item’s worked example.",
+      "Use an opening sentence without a subordinate opener and explain why the period leaves a fragment before it."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q20",
+    "item_hash": "b94c8cd80cfe91314fa1c8a9d98f4c893f41fea009c83cbcc7b1bb41ce783f9f",
+    "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "revise",
+    "note": "A (“but”) and C (“and”) both form grammatical, coherent sentences. Put the comma in the option set and test clause-boundary syntax with one valid answer. Describe the remaining volumes as unscanned.",
+    "findings": [
+      "The conventions stem underdetermines the key. A marks contrast, and C can report both facts with a grammatically valid comma and coordinator. The C rationale supplies a preference for contrast and fails to establish a conventions error.",
+      "The A/B rationales refer to scanning as ongoing. The passage establishes only that the remaining volumes have yet to be scanned.",
+      "Build the distractors around punctuation or clause structure while retaining the conventions slot. Update the rationale to use what the passage establishes."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q25",
+    "item_hash": "ec3dd54a4da7873e2a1d053eb454f8c7c04f1779772998dbd0b0860e16fff50c",
+    "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "revise",
+    "note": "sat-2-r2-lower-q23 gives the same better-result-to-next-season decision and a synonym for A. Test a different transition relationship and change “rate” in the rationale to the observed number of on-time returns.",
+    "findings": [
+      "The same-module orchestra item uses two compared schedules, a better result, and adoption next season. Its “Given these results” maps directly to A (“On that evidence”), and its concession and example options map to B and C.",
+      "sat-2-r1-q24 gives the same selection-after-comparison pattern, with therefore keyed against concession and temporal distractors.",
+      "The passage says branches recorded more on-time returns. The rationale calls this a higher rate, but no denominators are given.",
+      "Keep the transition skill and use a different discourse relationship supported by the passage. Describe any retained outcome as a count, or supply denominators for a rate."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q27",
+    "item_hash": "7528f790f82211f7f8b201ef647a276c09821f482a21b58a33a7b173c1f4e508",
+    "slot_hash": "249f85144751b98ed2e296e2a1d86dc7b23036668cd0e94a3a1517c3dc440e90",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "D combines the schedule with participants’ self-reported motivation. B broadens the group and turns self-report into fact. Related synthesis peers require different evidence.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q18",
+    "item_hash": "270559569b249b84b27249f411c8cf29bc0f439e935ec7b4a214b1a753c13265",
+    "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "D introduces a parallel list after a complete clause. The other options lack a finite predicate where their syntax requires one. The form 1 colon peer tests placement and parallelism.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "2fa668616fac0c0815c35a2622aa55b1b9d7ef8aa01f8a2261d287fd4ca51644",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "A marks completion of the fifth season before the clinic opened. The past-perfect peers use other events and stronger explicit time cues, so the local chronology still determines the choice.",
+    "findings": []
+  }
+]

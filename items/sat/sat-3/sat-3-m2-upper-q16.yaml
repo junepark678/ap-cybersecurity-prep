@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-minimum-from-expanded-vertex-shift
+  concept: vertex-form-and-completing-square
+  evidence_kind: quadratic-function-rule
+  direction: find-minimum-value
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=(x-3)^{2}+k(x-3)+43\), where \(k\) is a constant. If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The two reported outputs give \(f(6)-f(4)=88-56=32\). The squared terms differ by \(3^2-1^2=8\), so \(2k=32-8=24\) and \(k=12\). Thus \(f(x)=(x-3)^2+12(x-3)+43=((x-3)+6)^2+7\), whose minimum is 7.
+- type: paragraph
+  text: Choice A is incorrect. Using 12²/2 = 72 instead of the square correction (12/2)² = 36 gives 43 − 72 = −29.
+- type: paragraph
+  text: Choice C is incorrect. The inferred coefficient is 12, but evaluating at \(x=3\) makes the shifted input zero and gives 43, not the minimum.
+- type: paragraph
+  text: Choice D is incorrect. The inferred coefficient is 12, so the square correction is \((12/2)^2=36\). Adding it to 43 gives 79 instead of subtracting it.
+distractors:
+- option: A
+  error: overstates-square-correction
+  note: Using 12²/2 = 72 instead of (12/2)² = 36 gives 43 − 72 = −29.
+- option: C
+  error: reports-shift-origin-value
+  note: After inferring k = 12, evaluating at x = 3 makes the shifted input zero and gives 43 rather than the minimum.
+- option: D
+  error: adds-square-correction
+  note: After inferring k = 12, adding the square correction instead of subtracting it gives 43 + 36 = 79.
+skeleton: Rewrite a quadratic function in vertex form and determine its minimum value.
+params:
+  h: 3
+  pow: 2
+  c: 43
+  x1: 4
+  x2: 6
+  y1: 56
+  y2: 88
+task: If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+<<c>>\), where \(k\) is a constant. If \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\), what is the minimum value of \(f(x)\)?
+options:
+  A: '-29'
+  B: '7'
+  C: '43'
+  D: '79'
+key: B

@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: exterior-angle-isosceles-triangle-base-angle
+  concept: linear-pair-and-equal-base-angles
+  evidence_kind: labeled-geometry-figure-and-side-equality
+  direction: find-base-angle
+stem:
+- type: paragraph
+  text: In the figure, side AC of triangle ABC is extended through A to D. The triangle is isosceles with AB = AC, and angle DAB measures 124°. What is the measure of angle ABC, in degrees?
+- type: figure
+rationale:
+- type: paragraph
+  text: Angles BAC and DAB form a linear pair, so angle BAC = 180° − 124° = 56°. Since AB = AC, triangle ABC is isosceles and its base angles ABC and BCA are equal. The triangle angle sum leaves 180° − 56° = 124° for those two equal angles, so angle ABC = 62°. Alternatively, the two remote interior angles sum to the exterior angle 124°; they are equal, so each is 62°. Enter 62.
+distractors:
+- value: '28'
+  error: halves-apex-angle
+  note: "Finds the apex angle 56° from the linear pair, then incorrectly halves it: 56 ÷ 2 = 28."
+- value: '56'
+  error: reports-adjacent-angle
+  note: Finds angle BAC from the linear pair, 180 − 124 = 56, and reports the apex angle instead of a base angle.
+- value: '124'
+  error: reports-exterior-angle
+  note: Reports angle DAB without converting it to the sum of the two equal base angles.
+skeleton: Use a linear pair to find the apex angle, then split the remaining triangle angle equally between the base angles.
+params:
+  ext_angle: 124
+task: What is the measure of angle ABC, in degrees?
+bindings:
+- in: stem
+  text: In the figure, side AC of triangle ABC is extended through A to D. The triangle is isosceles with AB = AC, and angle DAB measures <<ext_angle>>°. What is the measure of angle ABC, in degrees?
+- in: figure
+  at: title
+  text: Isosceles
+- in: figure
+  at: angles.dab.label
+  text: 124°
+key:
+- '62'
+figure:
+  spec: figures/sat-4-m2-upper-q14.fig.yaml
+  svg: figures/sat-4-m2-upper-q14.svg
+  alt: 'Diagram: Isosceles. It shows 4 labelled points, 4 segments and 1 marked angle.'
+  long_description: The labelled points are A, B, C and D. Segment DA has no label. Segment AB has no label. Segment BC has no label. Segment CA has no label. Angle DAB is labelled 124°.

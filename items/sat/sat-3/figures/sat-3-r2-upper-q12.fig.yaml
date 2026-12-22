@@ -1,0 +1,27 @@
+schema_version: 1
+id: sat-3-r2-upper-q12
+kind: line-graph
+title: Turbidity in shallow lake after rain
+x_label: Day
+y_label: Turbidity (NTU)
+categories:
+- Mon
+- Tue
+- Wed
+- Thu
+- Fri
+series:
+- id: turbidity
+  label: Turbidity
+  values:
+  - 18
+  - 16
+  - 11
+  - 10
+  - 7
+y:
+  min: 0
+  max: 20
+  step: 5
+scale: 15
+value_labels: true

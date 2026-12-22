@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: agreement
+  concept: compound-subject-passive-agreement
+  evidence_kind: monitoring-records
+  direction: compound-subject-plural
+passage:
+  kind: text
+  paragraphs:
+  - In a salt marsh, a monitoring network records salinity at several soil depths and logs moisture
+    after rainfall. Each probe stores a depth-specific reading; a nearby reference sensor records
+    surface conditions so researchers can compare the instruments’ records. At the end of each month,
+    technicians retrieve the files and check them against field notes. This routine helps distinguish
+    brief rain-related shifts from seasonal changes in the marsh.
+stem:
+- type: paragraph
+  text: For each sampling round, the field log and the probe files ______ in one archive for later
+    comparison.
+options:
+  A: is stored
+  B: are stored
+  C: stores
+  D: has stored
+key: B
+support:
+  quotes:
+  - At the end of each month, technicians retrieve the files and check them against field notes.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice B is correct. Are stored is the plural passive verb that agrees with the compound
+    subject; the sentence describes where both records are kept.
+- type: paragraph
+  text: Choice A is incorrect. Is stored is singular, but the compound subject field log and probe
+    files names two things.
+- type: paragraph
+  text: Choice C is incorrect. Stores is singular and active, so it neither agrees with the compound
+    subject nor fits the passive meaning that the records go into the archive.
+- type: paragraph
+  text: Choice D is incorrect. Has stored is singular and active; it does not agree with the compound
+    subject and reverses the intended relation.
+distractors:
+- option: A
+  error: singular-passive
+  note: Is stored is singular, but the compound subject field log and probe files names two things.
+- option: C
+  error: singular-active
+  note: Stores is singular and active, so it neither agrees with the compound subject nor fits the
+    passive meaning that the records go into the archive.
+- option: D
+  error: singular-active-perfect
+  note: Has stored is singular and active; it does not agree with the compound subject and reverses
+    the intended relation.

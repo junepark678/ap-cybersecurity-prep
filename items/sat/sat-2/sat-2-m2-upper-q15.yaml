@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: calibrate-and-compare-distributed-linear-models
+  concept: linear-equations
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: A charges \(1.5(4x-6)+0.5+Fx\), with per-unit surcharge \(F\); B charges \(1.25(4x+8)+21.5\). Prices match at 10 units. Find \(x\) when A exceeds B by 24 dollars.
+rationale:
+- type: paragraph
+  text: 'A simplifies to \((6+F)x-\frac{17}{2}\), and B to \(5x+\frac{63}{2}\). Equality at \(x=10\) gives \((6+F)10-\frac{17}{2}=50+\frac{63}{2}\), so \(F=3\). The difference A−B is then \(4x-40\). Requiring A to exceed B by 24 dollars gives \(4x-40=24\), so \(x=16\). At that order size A charges \(\frac{271}{2}\) dollars and B charges \(\frac{223}{2}\) dollars, and their difference is 24 dollars. The exact response is 16.'
+distractors:
+  - value: '10'
+    error: stops-at-calibration
+    note: Finds the order size at which the quotes are equal but does not impose the requested 24-dollar difference.
+  - value: '4'
+    error: reverses-price-gap
+    note: Reverses which quote is higher and solves (4x-40=-24), giving (x=4).
+  - value: '6'
+    error: ignores-initial-price-difference
+    note: Correctly finds a $4-per-unit difference in rates but omits the $40 fixed-price difference, then solves 4x=24.
+skeleton: Infer a per-unit surcharge from a known equality, then model and solve a second price-difference condition.
+params:
+  leftmult: 1.5
+  leftcoef: 4
+  leftsub: 6
+  leftadd: 0.5
+  calibration_order: 10
+  requested_gap: 24
+  rightmult: 1.25
+  rightcoef: 4
+  rightconst: 8
+  rightadd: 21.5
+task: Find \(x\) when A exceeds B by 24 dollars.
+bindings:
+- in: stem
+  text: A charges \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+Fx\), with per-unit surcharge \(F\); B charges \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\). Prices match at <<calibration_order>> units. Find \(x\) when A exceeds B by <<requested_gap>> dollars.
+key:
+- '16'

@@ -1,0 +1,90 @@
+{
+  "sat-2-m1-q01": {
+    "answer": "A",
+    "observation": "The line meets x=0 at y=3. The text alternative supplies exact endpoints rather than a direct axis read and calls the straight line a ‘curve line’."
+  },
+  "sat-2-m1-q02": {
+    "answer": "D",
+    "observation": "Combine 3x+2x and 4−1 to get 5x+3."
+  },
+  "sat-2-m1-q03": {
+    "answer": "C",
+    "observation": "The ordered five counts have 10 in the third position. The table alternative includes each count."
+  },
+  "sat-2-m1-q04": {
+    "answer": "B",
+    "observation": "BC=5 is opposite A and AC=13 is the hypotenuse. The text alternative supplies the lengths and right angle. q19 repeats the same triple and asks for sine at A."
+  },
+  "sat-2-m1-q05": {
+    "answer": 2,
+    "observation": "Substitute x=3 to get 12+3y=18, hence y=2. q18 uses the same equation coefficients and substitution procedure."
+  },
+  "sat-2-m1-q06": {
+    "answer": 4,
+    "observation": "At intersection x−4=0, so x=4."
+  },
+  "sat-2-m1-q07": {
+    "answer": "C",
+    "observation": "Adding the two equations gives 2x=38, so x=19."
+  },
+  "sat-2-m1-q08": {
+    "answer": "C",
+    "observation": "Distribution gives 6x−3−x−3=5x−6."
+  },
+  "sat-2-m1-q09": {
+    "answer": 24,
+    "observation": "The labeled bar values sum to 96. Dividing by four gives 24. The text alternative agrees."
+  },
+  "sat-2-m1-q10": {
+    "answer": "B",
+    "observation": "Subtract the fixed 28 from 108 and divide 80 by 16 to get five hours."
+  },
+  "sat-2-m1-q11": {
+    "answer": "A",
+    "observation": "From (−1,−1) to (5,11), rise 12 over run 6 gives 2. Graphic and description agree, although ‘curve line’ is awkward. q01's line has the same rise over run."
+  },
+  "sat-2-m1-q12": {
+    "answer": 54,
+    "observation": "The perpendicular sides form base and height, so 9×12÷2=54."
+  },
+  "sat-2-m1-q13": {
+    "answer": "D",
+    "observation": "Dividing by 4 gives x−3=7, so x=10."
+  },
+  "sat-2-m1-q14": {
+    "answer": "C",
+    "observation": "Subtract four percentage points from 58% to get 54%. The unit is inferable, although 58 percent is set in math mode and the options omit percent signs."
+  },
+  "sat-2-m1-q15": {
+    "answer": "B",
+    "observation": "At a zero of x²−49 the roots are ±7, of which 7 is positive. B is the positive counterpart of A, a cue."
+  },
+  "sat-2-m1-q16": {
+    "answer": "D",
+    "observation": "The slope is (19−7)/(8−2)=2. Five more x-units add 10 to 19."
+  },
+  "sat-2-m1-q17": {
+    "answer": 19,
+    "observation": "The x-terms combine to 2x and constants add to 15+4=19. Alternatively substitute x=0."
+  },
+  "sat-2-m1-q18": {
+    "answer": 5,
+    "observation": "Substitution gives 16+3y=31, so y=5. Same coefficients and isolation sequence as q05."
+  },
+  "sat-2-m1-q19": {
+    "answer": "B",
+    "observation": "For angle BAC, BC=12 is opposite and AB=13 is the hypotenuse. Figure title exceeds the viewport width. q04 uses the same 5–12–13 triple with both candidate sine ratios."
+  },
+  "sat-2-m1-q20": {
+    "answer": "C",
+    "observation": "Equal packing gives 176÷8=22; adding 4 gives 26."
+  },
+  "sat-2-m1-q21": {
+    "answer": "B",
+    "observation": "Cancel nonzero 3^x from all terms to obtain 2×3+5=11. The given 3^x=4 also permits direct substitution."
+  },
+  "sat-2-m1-q22": {
+    "answer": "A",
+    "observation": "The second equation is −3 times the first, so k=−21 and c=−36. Their sum is −57."
+  }
+}

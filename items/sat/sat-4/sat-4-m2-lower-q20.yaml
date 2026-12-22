@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-triangle-height-and-cable
+  concept: right-triangle-trigonometry
+  evidence_kind: angle-and-lengths
+  direction: find-hypotenuse
+stem:
+- type: paragraph
+  text: A vertical mast stands on level ground. An observer on the same level ground measures a 30° angle
+    of elevation to its top. The straight-line distance from the observer to the top is 24 meters.
+- type: paragraph
+  text: A cable runs from the mast top to an anchor 16 meters from its base on the opposite side of the
+    mast from the observer. What is the cable length, in meters, to the nearest meter?
+rationale:
+- type: paragraph
+  text: Choice A is correct. In the observation triangle, the mast height is opposite the 30° angle, so
+    its height is 24 sin(30°)=12 meters. The anchor is 16 meters horizontally from the base, so the support
+    cable is the hypotenuse of a right triangle with legs 12 and 16. Its length is √(12²+16²)=√400=20
+    meters. Checking with the 3-4-5 right-triangle ratio scaled by 4 gives legs 12 and 16 and hypotenuse
+    20.
+- type: paragraph
+  text: Choice B is incorrect. Uses the 24-meter line-of-sight length as the cable length, ignoring that
+    the cable forms a different triangle.
+- type: paragraph
+  text: 'Choice C is incorrect. Adds the second triangle’s perpendicular legs instead of finding its hypotenuse: 12+16=28.'
+- type: paragraph
+  text: 'Choice D is incorrect. Reverses sine and calculates the mast height as 24/sin(30°)=48, then finds
+    √(48²+16²)≈50.6, which rounds to 51.'
+distractors:
+- option: B
+  error: copies-line-of-sight-length
+  note: Uses the 24-meter line-of-sight length as the cable length, ignoring that the cable forms a different
+    triangle.
+- option: C
+  error: adds-perpendicular-legs
+  note: 'Adds the perpendicular legs: 12+16=28.'
+- option: D
+  error: reverses-sine-ratio
+  note: 'Reverses sine: 24/sin(30°)=48, then √(48²+16²)≈50.6, rounded to 51.'
+skeleton: Use trigonometry to find a vertical height, then use the Pythagorean theorem to find a second
+  triangle's hypotenuse.
+params:
+  angle: 30
+  sight: 24
+  offset: 16
+task: What is the cable length, in meters, to the nearest meter?
+bindings:
+- in: stem
+  text: A vertical mast stands on level ground. An observer on the same level ground measures a <<angle>>° angle of elevation to its top. The straight-line distance from the observer to the top is <<sight>> meters.
+- in: stem
+  text: A cable runs from the mast top to an anchor <<offset>> meters from its base on the opposite side of the mast from the observer. What is the cable length, in meters, to the nearest meter?
+options:
+  A: '20'
+  B: '24'
+  C: '28'
+  D: '51'
+key: A

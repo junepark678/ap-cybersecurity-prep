@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: confounded-evidence-explanation
+  concept: confounded-before-after-inference
+  evidence_kind: paired-benefit-and-limit
+  direction: explain-confound
+passage:
+  kind: text
+  paragraphs:
+  - A city historian compared two neighborhood surveys conducted before and after a bus route was
+    added. In the blocks nearest the route, reported visits to the weekly market rose from 28 percent
+    to 41 percent; in blocks farther away, the share stayed near 30 percent. The surveys also show
+    that the nearer blocks had more new housing during the same period. ______, the historian cannot
+    separate the route’s effect from the housing growth.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Although the increase near the route proves that the route caused more visits
+  B: Because the farther blocks had no new housing
+  C: Since the surveys establish that housing had no effect
+  D: Because housing also increased near the route
+key: D
+support:
+  quotes:
+  - reported visits to the weekly market rose from 28 percent to 41 percent
+  - the nearer blocks had more new housing during the same period
+  - the historian cannot separate the route’s effect from the housing growth
+rationale:
+- type: paragraph
+  text: Choice D is correct. This reason clause directly explains why the surveys cannot separate
+    the route’s effect from the simultaneous housing growth; the comparison shows an association
+    but not which change produced it.
+- type: paragraph
+  text: Choice A is incorrect. The surveys show that visits rose where the route was added, but
+    housing also increased there, so they do not prove the route caused the change.
+- type: paragraph
+  text: Choice B is incorrect. The text says the nearer blocks had more new housing; it does not
+    state that the farther blocks had none.
+- type: paragraph
+  text: Choice C is incorrect. The surveys report concurrent housing growth and do not isolate or
+    rule out its effect.
+distractors:
+- option: A
+  error: unsupported-causal-conclusion
+  note: The surveys show that visits rose where the route was added, but housing also increased
+    there, so they do not prove the route caused the change.
+- option: B
+  error: unsupported-absence-claim
+  note: The text says the nearer blocks had more new housing; it does not state that the farther
+    blocks had none.
+- option: C
+  error: unsupported-exclusion
+  note: The surveys report concurrent housing growth and do not isolate or rule out its effect.

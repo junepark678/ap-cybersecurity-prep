@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q12
+slot:
+  number: 12
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: translate-linear-cost-bound
+  concept: linear-inequality
+  evidence_kind: context-symbolic
+  direction: model-constraint
+stem:
+- type: paragraph
+  text: A workshop charges a fixed setup fee of 18 dollars plus 6 dollars for each item assembled. A customer
+    can spend at most 78 dollars. Which inequality describes the possible numbers of items?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The total charge is 18 + 6n dollars. Since it can be at most 78 dollars,
+    the model is 6n + 18 ≤ 78.
+- type: paragraph
+  text: Choice A is incorrect. Uses a total of at least the budget instead of at most the budget.
+- type: paragraph
+  text: Choice B is incorrect. Treats the setup fee as a per-item amount and the per-item rate as fixed.
+- type: paragraph
+  text: Choice C is incorrect. Leaves the setup fee out of the total charge.
+distractors:
+- option: A
+  error: reverses-at-most
+  note: Uses a total of at least the budget instead of at most the budget.
+- option: B
+  error: swaps-fixed-and-unit-cost
+  note: Treats the setup fee as a per-item amount and the per-item rate as fixed.
+- option: C
+  error: omits-fixed-fee
+  note: Leaves the setup fee out of the total charge.
+skeleton: Translate a fixed fee and a per-item charge with a maximum budget into a linear inequality.
+params:
+  fee: 18
+  rate: 6
+  budget: 78
+task: Which inequality describes the possible numbers of items?
+bindings:
+- in: stem
+  text: A workshop charges a fixed setup fee of <<fee>> dollars plus <<rate>> dollars for each item assembled.
+    A customer can spend at most <<budget>> dollars. Which inequality describes the possible numbers of
+    items?
+options:
+  A: \(6n + 18 \ge 78\)
+  B: \(18n + 6 \le 78\)
+  C: \(6n \le 78\)
+  D: \(6n + 18 \le 78\)
+key: D

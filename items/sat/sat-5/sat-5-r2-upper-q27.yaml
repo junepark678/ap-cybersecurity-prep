@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: invite-stream-monitoring-database-contribution
+  evidence_kind: notes-actions-and-purpose
+  direction: call-to-participate
+passage:
+  kind: notes
+  lead: 'A student is writing an announcement for a science club and wants to invite members to
+    join a monitoring project while explaining what members will contribute:'
+  notes:
+  - The club invites students to join a yearlong stream-monitoring project.
+  - Members measure water temperature and turbidity at three marked sites once each month.
+  - They upload the readings to a state watershed database.
+  - A university lab compares the records to assess how runoff after storms affects stream conditions.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this
+    goal?
+options:
+  A: Join the project and record rainfall at three marked stream sites each month to help researchers
+    study runoff after storms.
+  B: 'Join the stream project: measure temperature and turbidity monthly at three sites, then submit
+    readings to the state database.'
+  C: Join the yearlong project and help the university lab assess how runoff after storms affects
+    stream conditions.
+  D: The state watershed database will receive monthly temperature and turbidity readings from the
+    three marked sites.
+key: B
+support:
+  quotes:
+  - The club invites students to join a yearlong stream-monitoring project.
+  - Members measure water temperature and turbidity at three marked sites once each month.
+  - They upload the readings to a state watershed database.
+  - A university lab compares the records to assess how runoff after storms affects stream conditions.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. It invites members, names their monthly measurements, and says they
+    submit readings to the state database, as note 3 specifies. Note 4 gives the runoff study purpose.
+- type: paragraph
+  text: Choice A is incorrect. This invites members but assigns rainfall recording; note 2 specifies
+    water temperature and turbidity.
+- type: paragraph
+  text: Choice C is incorrect. This gives the invitation and purpose from notes 1 and 4 but leaves
+    out the measurements members will contribute.
+- type: paragraph
+  text: Choice D is incorrect. This combines details from notes 2 and 3 but does not invite members
+    to participate.
+distractors:
+- option: A
+  error: wrong-measurement
+  note: This invites members but assigns rainfall recording; note 2 specifies water temperature
+    and turbidity.
+- option: C
+  error: contribution-unspecified
+  note: This gives the invitation and purpose from notes 1 and 4 but leaves out the measurements
+    members will contribute.
+- option: D
+  error: invitation-omitted
+  note: This combines details from notes 2 and 3 but does not invite members to participate.

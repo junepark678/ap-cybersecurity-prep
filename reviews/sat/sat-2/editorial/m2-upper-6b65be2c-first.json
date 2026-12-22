@@ -1,0 +1,90 @@
+{
+  "sat-2-m2-upper-q01": {
+    "answer": "A",
+    "note": "Square roots give x+3=±4, hence −7 and 1. The smaller root is −7. No ambiguity."
+  },
+  "sat-2-m2-upper-q02": {
+    "answer": "D",
+    "note": "The line crosses the horizontal axis halfway between x=2 and x=4, so f(3)=0. The long description gives the same crossing. The sole plotted curve is not visibly labelled f."
+  },
+  "sat-2-m2-upper-q03": {
+    "answer": "D",
+    "note": "The two base angles are equal and sum to 180−44=136, so each is 68°. The stem supplies the equal sides. The SVG heading extends beyond the viewport."
+  },
+  "sat-2-m2-upper-q04": {
+    "answer": "C",
+    "note": "Mean x is 3 and mean y is 14, so the least-squares line predicts 14 at 3. The defined residual is 18−14=4. Table alternative gives all five pairs."
+  },
+  "sat-2-m2-upper-q05": {
+    "answer": "B",
+    "note": "Equating models gives x²−7x+10=(x−2)(x−5)=0. Intersections are (2,4) and (5,13), so the second x is 5."
+  },
+  "sat-2-m2-upper-q06": {
+    "answer": 20,
+    "note": "All student tickets would raise 42×3=126. Each adult ticket adds 2, so (166−126)/2=20."
+  },
+  "sat-2-m2-upper-q07": {
+    "answer": 8,
+    "note": "The numbers are roots of t²−13t+40=(t−5)(t−8); 8 is the larger root."
+  },
+  "sat-2-m2-upper-q08": {
+    "answer": "D",
+    "note": "Distribution yields 12x−6, and adding 5x gives 17x−6. One equivalent option."
+  },
+  "sat-2-m2-upper-q09": {
+    "answer": "C",
+    "note": "Opposite divided by 20 is 3/4, so opposite =15. The side roles are stated."
+  },
+  "sat-2-m2-upper-q10": {
+    "answer": "B",
+    "note": "The square is nonnegative and vanishes at x=2, so the minimum is −5. The plotted and described vertex are both (2,−5)."
+  },
+  "sat-2-m2-upper-q11": {
+    "answer": "A",
+    "note": "The one-time survey shows an association. No intervention or assignment supports a causal conclusion, and sampling representativeness is unspecified."
+  },
+  "sat-2-m2-upper-q12": {
+    "answer": "B",
+    "note": "Time is 2b+3n, and at most 30 includes equality and values below it."
+  },
+  "sat-2-m2-upper-q13": {
+    "answer": "D",
+    "note": "Equating graphs gives x²−6x+5=(x−1)(x−5)=0, so distinct x-values sum to 6.0."
+  },
+  "sat-2-m2-upper-q14": {
+    "answer": 12,
+    "note": "The center perpendicular bisects AB, making AM=5. The right triangle gives OM=√(13²−5²)=12. The SVG omits visible O/M labels and the alternative uses lowercase o/m despite the stem."
+  },
+  "sat-2-m2-upper-q15": {
+    "answer": 40,
+    "note": "The charges are 10x−8 and 9x+32. Equating them gives x=40."
+  },
+  "sat-2-m2-upper-q16": {
+    "answer": "B",
+    "note": "Expansion gives 12x−8−3x−15+7=9x−16. One equivalent option."
+  },
+  "sat-2-m2-upper-q17": {
+    "answer": "A",
+    "note": "1 is midway between −2 and 4. Linearity gives (−11+1)/2=−5."
+  },
+  "sat-2-m2-upper-q18": {
+    "answer": 18,
+    "note": "At x=4, x+2=6, and 6²−3(6)=18."
+  },
+  "sat-2-m2-upper-q19": {
+    "answer": "A",
+    "note": "The volume is 3×8=24 liters, or 24/4=6 gallons at the stipulated conversion."
+  },
+  "sat-2-m2-upper-q20": {
+    "answer": "B",
+    "note": "Rectangle area is 198 and hole area is 3×3²=27, leaving 171. The circular opening fits the panel."
+  },
+  "sat-2-m2-upper-q21": {
+    "answer": "B",
+    "note": "The first inequality gives x≤6 and the second gives x>3, so the greatest feasible integer is 6."
+  },
+  "sat-2-m2-upper-q22": {
+    "answer": "C",
+    "note": "The factors vanish at 4 and −2, whose product is −8. Both factors are visible and have distinct roots."
+  }
+}

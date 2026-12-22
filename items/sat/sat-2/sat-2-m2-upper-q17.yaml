@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-linear-function-from-separated-output-difference
+  concept: linear-functions
+  evidence_kind: symbolic
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A linear function \(f\) has \(f(-1)+2f(2)=54\) and \(f(2)-f(-1)=15\). What is the value of \(f(4)\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Let \(u=f(-1)\) and \(v=f(2)\). The relations give \(u+2v=54\) and \(v-u=15\), so \(3u+30=54\), \(u=8\), and \(v=23\). The slope is \((23-8)/(2-(-1))=5\), so advancing five input units gives \(f(4)=8+5(5)=33\). As a check, the line is \(f(x)=5x+13\), which satisfies both given output relations and gives \(f(4)=33\).
+- type: paragraph
+  text: Choice B is incorrect. After recovering \(f(-1)=8\) and slope 5, counting both endpoints as steps gives six instead of five input units, so \(8+5(6)=38\).
+- type: paragraph
+  text: Choice C is incorrect. The target is five input units after −1. Adding the already-used three-unit interval from −1 to 2 again gives \(8+5(5+3)=48\).
+- type: paragraph
+  text: Choice D is incorrect. Treating the output difference 15 across the known interval as the slope itself gives \(f(4)=f(-1)+15(4-(-1))=8+15(5)=83\).
+distractors:
+- option: B
+  error: counts-extra-interval
+  note: Counts six input units from −1 to 4 instead of five, and computes 8+5(6)=38.
+- option: C
+  error: double-counts-known-interval
+  note: Adds the three-unit known interval from −1 to 2 to the five-unit target interval from −1 to 4, and computes 8+5(5+3)=48.
+- option: D
+  error: uses-output-difference-as-slope
+  note: Uses the known output difference 15 as the slope, and computes 8+15(4-(-1))=83.
+skeleton: Infer a linear function rate from a difference of outputs, then evaluate it at another input.
+params:
+  xone: -1
+  weight: 2
+  weighted_sum: 54
+  xtwo: 2
+  ytwo: 15
+  xquery: 4
+task: What is the value of \(f(4)\)?
+bindings:
+- in: stem
+  text: A linear function \(f\) has \(f(<<xone>>)+<<weight>>f(<<xtwo>>)=<<weighted_sum>>\) and \(f(<<xtwo>>)-f(<<xone>>)=<<ytwo>>\).
+    What is the value of \(f(<<xquery>>)\)?
+options:
+  A: '33'
+  B: '38'
+  C: '48'
+  D: '83'
+key: A

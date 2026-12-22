@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q06
+slot:
+  number: 6
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-text-agreement
+  concept: greenhouse-plant-selection
+  evidence_kind: shared-explicit-claim
+  direction: native-insect-support
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A city greenhouse should prioritize native plants, horticulturist Leena Park argues. Species adapted
+      to local rainfall need less supplemental watering, and their flowers support insects already living
+      in the region. Park acknowledges that some native plants bloom for shorter periods than popular
+      imports, but says careful selection can extend seasonal color without sacrificing ecological fit.
+  - label: Text 2
+    paragraphs:
+    - Garden designer Tomas Bell favors a mixed collection. He agrees that native plants can support local
+      insects, yet notes that greenhouse visitors expect flowers across many months. A blend of native
+      species and carefully chosen imports can meet that expectation; staff can group plants by water
+      needs so the imports do not raise irrigation use across the whole greenhouse.
+stem:
+- type: paragraph
+  text: Which choice best describes a point of agreement between the two authors?
+options:
+  A: Imported plants are necessary to reduce watering throughout a greenhouse.
+  B: Visitors should value ecological fit more than flowers that bloom for many months.
+  C: A greenhouse can include native plants in a way that supports local insects.
+  D: Native plants provide flowers for a longer period than imported plants.
+key: C
+support:
+  quotes:
+  - Species adapted to local rainfall need less supplemental watering
+  - He agrees that native plants can support local insects
+rationale:
+- type: paragraph
+  text: Choice C is correct. Park recommends natives for local insect support, and Bell explicitly agrees
+    that native plants can support those insects.
+- type: paragraph
+  text: Choice A is incorrect. Bell says grouping by water needs can keep imports from raising overall
+    irrigation; Park does not endorse imports.
+- type: paragraph
+  text: Choice B is incorrect. Park emphasizes ecological fit and Bell emphasizes long flowering, so this
+    ranking is not shared.
+- type: paragraph
+  text: Choice D is incorrect. Park says some natives bloom for shorter periods; neither author claims
+    natives generally bloom longer.
+distractors:
+- option: A
+  error: reverses-water-claim
+  note: Bell says grouping by water needs can keep imports from raising overall irrigation; Park does
+    not endorse imports.
+- option: B
+  error: invented-priority
+  note: Park emphasizes ecological fit and Bell emphasizes long flowering, so this ranking is not shared.
+- option: D
+  error: reversed-duration
+  note: Park says some natives bloom for shorter periods; neither author claims natives generally bloom
+    longer.

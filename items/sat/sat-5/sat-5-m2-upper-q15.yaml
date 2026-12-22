@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-equation-elimination
+  concept: linear-system
+  evidence_kind: paired-equations
+  direction: solve-for-coordinate
+stem:
+- type: paragraph
+  text: A pair of values x and y satisfies both equations below.
+- type: paragraph
+  text: \(3x+2y=20\)
+- type: paragraph
+  text: \(2x−y=11\)
+- type: paragraph
+  text: What is the value of x?
+rationale:
+- type: paragraph
+  text: From 2x − y = 11, y = 2x − 11. Substituting into 3x + 2y = 20 gives 3x + 4x − 22 = 20, so 7x =
+    42 and x = 6. Then y = 1, and substitution checks 3(6)+2(1)=20 and 2(6)−1=11. Independently, double
+    the second equation and add it to the first equation, giving 7x = 42, so x = 6; substituting x = 6
+    into 2x − y = 11 again gives y = 1 and verifies both equations.
+distractors:
+- value: '2'
+  error: reverses-isolated-variable-sign
+  note: From 2x − y = 11, incorrectly rearranges to y = 11 − 2x. Substitution gives 3x + 22 − 4x = 20,
+    so x = 2.
+- value: '7'
+  error: division-arithmetic-slip
+  note: Elimination correctly gives 7x = 42, but dividing 42 by 7 incorrectly as 7 produces this response.
+- value: '9'
+  error: drops-remaining-variable
+  note: Subtracting the equations gives x + 3y = 9, then incorrectly treats the right side 9 as x while
+    ignoring the 3y term.
+skeleton: Eliminate one variable from a linear system, then verify the ordered pair in both equations.
+params:
+  ax: 3
+  ay: 2
+  r1: 20
+  bx: 2
+  r2: 11
+task: What is the value of x?
+bindings:
+- in: stem
+  text: \(<<ax>>x+<<ay>>y=<<r1>>\)
+- in: stem
+  text: \(<<bx>>x−y=<<r2>>\)
+key:
+- '6'

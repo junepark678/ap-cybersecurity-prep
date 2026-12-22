@@ -1,0 +1,58 @@
+{
+  "sat-3-m1-q02": {
+    "selected": "C",
+    "observation": "Set the equations equal to get (x−3)(x+1)=0. The rightmost intersection is (3, 9), so the x-coordinate is 3."
+  },
+  "sat-3-m1-q03": {
+    "selected": "D",
+    "observation": "Among the 35 workshop completers, 21 passed, so 21/35=0.60. The table totals reconcile and its text alternative gives all cells. The requested fraction is expressed as an exact decimal in the options."
+  },
+  "sat-3-m1-q04": {
+    "selected": "A",
+    "observation": "C=2πr=6π. The stem, SVG radius label and text alternative agree. Both the stem and figure communicate the radius."
+  },
+  "sat-3-m1-q05": {
+    "selected": 8,
+    "observation": "Five times the first equation minus twice the second gives 11L=88, so L=8. Then S=5 and both totals check."
+  },
+  "sat-3-m1-q06": {
+    "selected": 35,
+    "observation": "At x=2, the terms are 6² and (−1)², so the difference is 36−1=35. Parentheses make the signs clear."
+  },
+  "sat-3-m1-q08": {
+    "selected": "A",
+    "observation": "The graph marks (2,3) and (5,6), and the text alternative agrees. The difference is −3. The SVG anchors its f label at the (5,6) dot, which can crowd the glyph at the requested point. The dot and grid still identify the value."
+  },
+  "sat-3-m1-q09": {
+    "selected": "D",
+    "observation": "Random assignment to the app or a comparison condition addresses confounding from self-selection. Larger samples, more time and matching one measured characteristic do not supply that design feature."
+  },
+  "sat-3-m1-q12": {
+    "selected": "C",
+    "observation": "Taking both square roots gives x−2=±7, so the two solutions are −5 and 9. The question clearly asks for the greater one."
+  },
+  "sat-3-m1-q13": {
+    "selected": "A",
+    "observation": "At x=4 the marked point has y=−2 in both the SVG and long description. The wording identifies the lone plotted line, despite the generic label in the text alternative."
+  },
+  "sat-3-m1-q16": {
+    "selected": "A",
+    "observation": "The given slope is −2/3, so the perpendicular slope is 3/2. Substitution gives b=17−(3/2)·9=3.5."
+  },
+  "sat-3-m1-q17": {
+    "selected": 23,
+    "observation": "Equal outputs at 0 and 4, with a distinct output at 2, fix the axis x=2. With k=−4, 8=4a−4 gives a=3. Then g(−1)=27−4=23."
+  },
+  "sat-3-m1-q18": {
+    "selected": 22,
+    "observation": "Adding twice 2x−y=6 to the first equation gives 7x=28. Then x=4, y=2, and 4x+3y=22."
+  },
+  "sat-3-m1-q19": {
+    "selected": "D",
+    "observation": "The SVG and long description agree that AB=25 is the hypotenuse and AC=7 borders angle A. Pythagoras gives BC=24. Opposite over adjacent is 24/7."
+  },
+  "sat-3-m1-q21": {
+    "selected": "B",
+    "observation": "Move the right side to the left to get x²−8x+15=(x−3)(x−5). The larger root is 5."
+  }
+}

@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 1966a84bb8d094fcb3d468c44547e562e2e6ab6eb7b6336b345648c02de4a0fe
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "x+3=±4, so the smaller solution is -7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "A straight line halfway between (8,15) and (10,19) has value 17 at x=9."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The two equal base angles sum to 180-44=136 degrees, so each is 68."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares line passes through the means (3,14), so the residual is 18-14=4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The graphed curves intersect at (1,1) and (7,13); the mean of the response scores is 7."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "The rate is (55-31)/6=4 liters per minute; after six more minutes the volume is 79."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "-3"
+  reasoning: "Expanding gives 6x²+(5+k)x-4, so 5+k=2 and k=-3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Setting 2x+3=-x+36 gives x=11 and y=25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The 9-40-41 right triangle is scaled by 123/41=3, giving opposite side 27."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Reflecting x=-4 across the vertex axis x=-1 gives x=2; the requested sum is -1-4+2=-3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "An observational association does not establish causation; sleep is a possible confounding factor."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Bracelets use 6+8=14 hours, leaving 16 hours; at 3 hours each, at most 5 necklaces fit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The intersection x-values satisfy x²-7x-1=0, so their sum is 7 and product -1. The y-product is 9(-1)+15(7)+25=121."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "A perpendicular from the center bisects the chord, so AM=6. Pythagoras gives OM=sqrt(100-36)=8."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "16"
+  reasoning: "A-B=(1+F)x-40. Equality at x=10 gives 1+F=4; solving 4x-40=24 gives x=16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "At x=1 the expression is -10-2k=-14, so k=2; expansion and collection yield x²-15."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Solving for f(-1) and f(2) gives 8 and 23. The slope is 5, so f(4)=23+10=33."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "g(-2)=0 and g(0)=4-2k=2, so k=1 and g(3)=25-5=20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "If the first pump runs t minutes, 14(10-t)-5t=26, so t=6. They deliver 86 L; 2/5 remains, or 8.6 gallons."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The panel is 14 by 12. The cutout diameter is 10, so remaining area is 168-3(5²)=93."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The inequalities give -2.5≤x<5, so the integers -2 through 4 give seven solutions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "s²+s=20 and s>0 imply s=4. The x² coefficient is 1 and x coefficient is 9, so the root sum is -9."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

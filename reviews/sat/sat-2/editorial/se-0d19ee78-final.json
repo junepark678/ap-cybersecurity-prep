@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-r1-q20",
+    "item_hash": "18b6d1d0b7df7e229a7952001ea443cd6b32a6f757dad8383078cd2795e58ace",
+    "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0d19ee78b96baa655b5eedcfdadd826358be4c19",
+    "verdict": "pass",
+    "note": "A correctly separates the introductory although-clause from the main clause. B and C require an independent clause before the boundary. D coordinates the clauses and leaves the although construction incomplete. No transferable peer completion.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q25",
+    "item_hash": "b7474955d68d78955dbfce790187645defcb81e54b25e634828ab06bc9152417",
+    "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0d19ee78b96baa655b5eedcfdadd826358be4c19",
+    "verdict": "revise",
+    "note": "A is unique. The label gives 2023, fabrication is dated 2022, and “after ... through the winter” supplies the sequence again. D repeats the date check. No transferable peer completion.",
+    "findings": [
+      "Remove the label’s explicit installation year and replace the pre-supplied “after the sealant had cured through the winter” cue. For example, date fabrication to late 2022, place the exhibition in summer 2024, and report that the gauge was already recording during the autumn before that exhibition.",
+      "Add that the volunteers could access the installation site only after the thaw following fabrication. The two clues place installation between spring and autumn 2023. Replace the outlying date in D with a closer alternative such as “Later that year,” so the reader must link the site-access and exhibition clues to distinguish 2022 from 2023."
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+# Editorial review of sat-2-m1-q21
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol), 2026-12-22. Form 2, Math Module 1. The independent student pass was sealed before review of the key and the 21 supplied M-AM-01 peers across Forms 1–3 and both Module 2 routes.
+
+- **Key and rationale.** The interval from 0 to 2 gives a squared growth factor of 9, so the positive factor is 3. The increasing ratio is (9/64)·2ᵗ, with successive values 9/16 and 9/8 at t=2 and t=3. B (3) is the first strict crossing, including when negative integers are considered.
+- **Distractors.** A (2) stops below the threshold. C (7) omits the initial factor 9, putting equality at 6 and the first strict crossing at 7. D (11) models 1.5 as a 150% increase, giving the ratio (9/64)·(6/5)ᵗ. Its values are about 0.871 at 10 and 1.045 at 11.
+- **Peer comparison.** sat-1-m2-upper-q22 also recovers a positive factor from outputs two inputs apart, with the reciprocal factor 1/3. It extrapolates one exponential model and supplies neither the ratio between the two models nor the integer crossing in q21. sat-1-m2-lower-q01 identifies an exponential equation from a graph with adjacent marked outputs. sat-1-m2-lower-q13 interprets a decay factor as a percentage. These overlaps reflect exponential-function skills. No supplied peer gives the crossing or a distractor-specific shortcut.
+- **Slot and support.** The nonlinear model inference and strict integer comparison fit M-AM-01 in M-AM and support the frozen hard classification on editorial grounds. Integer comparisons suffice with calculator use classified as none. The switchable calculator and reference are consistent with the keyed support configuration. No alternate calculator method is stated. The four distinct options require no numeric-entry equivalence checks. The item has no figure and supplies the growth factors, values, and inequality conditions in its text.
+
+Scope is limited to the supplied student, key, verdict metadata, and same-skill peer materials. Difficulty was assessed editorially. No timing, blind-solve, or calculator UI evidence was collected.

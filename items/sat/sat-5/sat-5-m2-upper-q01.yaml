@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-quadratic-at-coordinate
+  concept: quadratic-function-values
+  evidence_kind: coordinate-graph
+  direction: find-vertical-coordinate
+stem:
+- type: paragraph
+  text: The displayed graph is of \(p(x)=(x-1)^2-16\).
+- type: figure
+- type: paragraph
+  text: What is the y-coordinate of the point on the graph whose x-coordinate is 2?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. At x = 2, the graph has y-coordinate −15. Substitution confirms this: \(p(2)=(2-1)^2-16=1-16=-15\).'
+- type: paragraph
+  text: 'Choice B is incorrect. Evaluates the curve at x = 3 instead of the specified x = 2: \(p(3)=(3-1)^2-16=-12\).'
+- type: paragraph
+  text: 'Choice C is incorrect. Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
+- type: paragraph
+  text: Choice D is incorrect. Reports the given horizontal coordinate x = 2 as the y-coordinate, rather
+    than reading the vertical coordinate of the point.
+distractors:
+- option: B
+  error: uses-neighboring-coordinate
+  note: 'Evaluates the curve at x = 3 instead of the specified x = 2: \(p(3)=(3-1)^2-16=-12\).'
+- option: C
+  error: uses-different-horizontal-coordinate
+  note: 'Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
+- option: D
+  error: reports-horizontal-coordinate
+  note: Reports the given horizontal coordinate x = 2 as the y-coordinate, rather than reading the vertical
+    coordinate of the point.
+skeleton: Locate the point on the curve at the specified horizontal coordinate, then substitute that coordinate
+  into the quadratic expression to verify its vertical coordinate.
+params:
+  h: 1
+  power: 2
+  k: 16
+  xval: 2
+task: What is the y-coordinate of the point on the graph whose x-coordinate is 2?
+bindings:
+- in: stem
+  text: The displayed graph is of \(p(x)=(x-<<h>>)^<<power>>-<<k>>\).
+- in: stem
+  text: What is the y-coordinate of the point on the graph whose x-coordinate is <<xval>>?
+- in: figure
+  at: curves.p.expr
+  text: (x-<<h>>)^<<power>>-<<k>>
+- in: figure
+  at: curves.p.label
+  text: y = p(x)
+options:
+  A: \(-15\)
+  B: \(-12\)
+  C: \(-7\)
+  D: \(0\)
+key: A
+figure:
+  spec: figures/sat-5-m2-upper-q01.fig.yaml
+  svg: figures/sat-5-m2-upper-q01.svg
+  alt: Graph of the curve y = p(x) on the interval from x = −4 to 6, with no marked points.
+  long_description: Reading from left to right, the curve y = p(x) starts at (−4, 9), falls to a low point
+    at (1, −16) and rises to (6, 9). The curve y = p(x) crosses the x-axis from above to below at x =
+    −3 and crosses the x-axis from below to above at x = 5.

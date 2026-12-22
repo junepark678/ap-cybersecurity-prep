@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-synthesis
+  concept: match-confounds-to-two-observed-outcomes
+  evidence_kind: two-observations-from-display-trial
+  direction: infer-cautious-implication
+passage:
+  kind: text
+  paragraphs:
+  - A museum compared maps kept flat in drawers with maps displayed upright in fitted frames. Staff
+    photographed each map at the start and, six months later, counted new edge bends for both groups
+    in one end-point assessment using those baseline photos as the reference. Framed maps had fewer
+    new bends, but they had started in better condition. Staff logged adjustments only during scheduled
+    inspections; framed maps were inspected monthly, whereas drawer maps were inspected weekly.
+    Staff logged fewer adjustments for framed maps than for drawer maps. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Although the lower bend count is consistent with a frame benefit, monthly inspections gave
+    framed maps fewer opportunities to have new bends counted; the lower adjustment count may partly
+    reflect their better initial condition.
+  B: The lower bend count proves that frames prevented damage despite the groups’ different starting
+    condition; the lower adjustment count may partly reflect the less frequent inspections.
+  C: The framed maps’ better initial condition limits the bend comparison, while the lower adjustment
+    count establishes that frames reduced the need for staff intervention.
+  D: Because the framed maps began in better condition, their lower bend count cannot isolate a
+    frame effect. Their lower adjustment total may also reflect fewer inspections.
+key: D
+support:
+  quotes:
+  - counted new edge bends for both groups in one end-point assessment using those baseline photos
+    as the reference
+  - Framed maps had fewer new bends, but they had started in better condition
+  - Staff logged fewer adjustments for framed maps than for drawer maps
+  - Staff logged adjustments only during scheduled inspections; framed maps were inspected monthly,
+    whereas drawer maps were inspected weekly
+rationale:
+- type: paragraph
+  text: Choice D is correct. The better starting condition limits the bend comparison, and less
+    frequent inspections may partly explain the lower adjustment count.
+- type: paragraph
+  text: Choice A is incorrect. Both groups’ new bends were counted in one shared end-point assessment,
+    so monthly inspections did not give framed maps fewer opportunities to have bends counted. The
+    better starting condition could affect adjustment needs, while the inspection schedule directly
+    affects logged adjustments.
+- type: paragraph
+  text: Choice B is incorrect. Different starting conditions limit what the bend comparison can
+    establish; the passage does not prove that frames prevented damage.
+- type: paragraph
+  text: Choice C is incorrect. Monthly inspections may produce fewer adjustment records than weekly
+    inspections, so those logs do not establish that frames reduced the need for intervention.
+distractors:
+- option: A
+  error: contradicted-counting-opportunity
+  note: Both groups’ new bends were counted in one shared end-point assessment, so monthly inspections
+    did not give framed maps fewer opportunities to have bends counted. The better starting condition
+    could affect adjustment needs, while the inspection schedule directly affects logged adjustments.
+- option: B
+  error: unsupported-causal-claim
+  note: Different starting conditions limit what the bend comparison can establish; the passage
+    does not prove that frames prevented damage.
+- option: C
+  error: ignores-inspection-confound
+  note: Monthly inspections may produce fewer adjustment records than weekly inspections, so those
+    logs do not establish that frames reduced the need for intervention.

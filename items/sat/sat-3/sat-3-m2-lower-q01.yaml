@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q01
+slot:
+  number: 1
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: square-root-line-intersection
+  concept: nonlinear-system-solutions
+  evidence_kind: calculator-graph
+  direction: find-common-y-coordinate
+stem:
+- type: paragraph
+  text: The graphs of \(y=\sqrt{x+11}\) and \(y=9-x\) intersect at one point. What is the y-coordinate
+    of that point?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graphs cross at (5,4), so the y-coordinate of their intersection is 4.
+- type: paragraph
+  text: Choice B is incorrect. It is the x-coordinate of the intersection, not its y-coordinate.
+- type: paragraph
+  text: Choice C is incorrect. It reports the 11 inside the square-root expression instead of the graph's output.
+- type: paragraph
+  text: Choice D is incorrect. It is the line's output at x=−4, not at the x-coordinate of the intersection.
+distractors:
+- option: B
+  error: reports-x-coordinate
+  note: It is the x-coordinate of the intersection, not its y-coordinate.
+- option: C
+  error: reports-radicand-offset
+  note: It reports the 11 inside the square-root expression instead of the graph's output.
+- option: D
+  error: evaluates-line-at-negative-four
+  note: It is the line's output at x=−4, not at the x-coordinate of the intersection.
+skeleton: Read the common y-coordinate where a square-root graph and a line cross on a graphing calculator.
+params:
+  line_intercept: 9
+  radicand_offset: 11
+task: What is the y-coordinate of that point?
+bindings:
+- in: stem
+  text: The graphs of \(y=\sqrt{x+<<radicand_offset>>}\) and \(y=<<line_intercept>>-x\) intersect at one point. What is the y-coordinate of that point?
+options:
+  A: '4'
+  B: '5'
+  C: '11'
+  D: '13'
+key: A
+calculator_path:
+- op: plot
+  expr: sqrt(x+11)
+  reads: square-root graph y = square root of x plus 11
+- op: plot
+  expr: 9-x
+  reads: line y = 9 minus x

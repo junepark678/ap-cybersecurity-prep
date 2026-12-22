@@ -1,0 +1,5 @@
+{
+  "sat-3-m2-upper-q12": "C. The tank loses (60−40)/5 = 4 liters per minute. Losing 48 liters takes 12 minutes from the start. B uses the 28-liter drop from minute 5 and reports only the remaining time.",
+  "sat-3-m2-upper-q13": "No valid option. Expansion gives (10−2k)x + 8k−4. With x-coefficient 8, k = 1 and the equivalent expression is 8x + 4. Every choice has implied coefficient 1.",
+  "sat-3-m2-upper-q22": "D. Equating the first line and parabola gives x²+3x−10=0; the left root is −5 and y=41. The shifted intersection has x=(−3−√57)/2≈−5.2749 and y≈44.3746, so the increase is 3.37. Using the right root instead gives about 0.63."
+}

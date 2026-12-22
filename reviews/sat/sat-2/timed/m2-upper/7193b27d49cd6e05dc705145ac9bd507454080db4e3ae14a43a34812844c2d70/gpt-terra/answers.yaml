@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 7d3483c27b3fb3a05d67dfedcf4436a455cb08be1896e6cec978042ad583c99b
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking square roots gives x + 3 = ±4, so the smaller solution is -7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The line rises 4 over 2 units, so from (8,15) it rises 2 to f(9)=17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The equal base angles sum to 180 - 44 = 136 degrees, so each is 68."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares line passes through the means (3,14), so the residual is 18 - 14 = 4."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Equating the models gives x² - 8x + 7 = 0, with x = 1 and 7; the response scores 1 and 13 average 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "The volume gains 24 liters in six minutes; another six minutes adds 24 to 55."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "The product is x² - 9, so -9 + k = -2 and k = 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Equating the expressions gives 3x = 33 and x = 11; then y = 25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Opposite divided by adjacent is 3/4, so the opposite side is 20(3/4) = 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The axis of symmetry is x = 2; reflecting x = 0 across it gives x = 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "This observational association could have other explanations and does not establish causation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Total time is 2b + 3n and at most 30 means it is no greater than 30."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The intersection x-values have sum 7 and product -1. Thus (3x₁+5)(3x₂+5) = 9(-1)+15(7)+25 = 121."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM = 6 and OM = √(10² - 6²) = 8."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "40"
+  reasoning: "The charges simplify to 6x - 8.5 and 5x + 31.5, giving x = 40."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Expanding gives (2x³ + 5x² - 2x - 15) - (2x³ + 4x² - 2x) = x² - 15."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Solving the two equations gives f(-1)=8 and f(2)=23. The slope is 5, so f(4)=33."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "Since g(-2)=0 and g(0)=4-2k=2, k=1. Then g(3)=25-5=20."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The tank receives 25 + 70 = 95 liters; 2/5 remains, or 38 liters = 9.5 gallons."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The opening diameter is 14 - 4 = 10, so its area is 3(5²)=75. The remaining area is 168 - 75 = 93."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The inequalities give x ≥ -2.5 and x < 5, so the integers -2 through 4 give seven values."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Expanding yields x² + 3x - 28 = 0; the product of its roots is -28."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,18 @@
+# Standard English Conventions editorial review
+
+OpenAI GPT-6.2 Sol, 2026-12-22. Decision 0009 editorial screening of sat-2-r1-q21 at d3652547537bdced1b37be7b6738c47796cd33c9. Both independent first passes were sealed before keyed or peer access. Compared 50 RW-S-02 peers across Forms 1–5, including upper and lower second-module alternatives.
+
+## Item finding
+
+A is the only option that agrees with singular set. B is a plural present form, C has the plural present-perfect auxiliary have, and D has the plural progressive auxiliary are. The support quote captures the subject and the intervening plurals. The key rationale calls the review current, although the passage describes a recent review. That phrase can frame a finished event, making the present-tense sentence harder to read. The progressive is eliminated by agreement. The idea of offering evidence can accommodate an ongoing action.
+
+The item tests subject–verb agreement within Form, Structure, and Sense. The delayed blank and plural attractors are consistent with the frozen medium assignment in isolation. Archival cataloging and interpretation support the humanities classification even though the recordings capture a natural-history subject. The text supplies all necessary information and needs neither calculator nor reference material. No graphic is specified or supplied.
+
+## Closest matches
+
+- **sat-5-r2-upper-q19** duplicates the choice design almost exactly. Its singular transcript remains the subject across plural annotations in a comma-delimited interruption. Its choices are contains, contain, are containing, and have contained. The target has provides, provide, have provided, and are providing. The keyed present singular stays at A and the same three distractor forms recur, with C and D swapping position. Identifying the singular head eliminates the same inventory of wrong forms without using either passage's substantive details.
+- **sat-3-r2-lower-q19** likewise uses a singular head and a comma-delimited plural attractor in an archive setting. B is nonfinite and differs from this item's perfect distractor. **sat-4-r2-lower-q19** reuses provides, provide and are providing, but there is no intervening noun and provided makes the time context relevant. **sat-5-r1-q19** repeats set of plus a plural noun and an intervening prepositional phrase, but a completed time frame controls the choice of changed. These comparisons show how the agreement skill can recur with a different completion decision.
+- **sat-3-r2-upper-q20** reverses the number pattern with plural readings and singular analysis, and includes a nonfinite distractor. **sat-4-r2-upper-q20** uses an interview archive context and singular agreement with a clause as subject. **sat-2-r2-lower-q19** pairs an archive scene with three plural verb forms, but uses each to establish number and a past pilot to establish tense.
+- **sat-2-r1-q03** shares the sound-archive setting. Its measured playback results support a vocabulary choice and supply no help with agreement here.
+
+Revise the subject and distractors together. For example, use “The recordings from the northern marsh, along with the surveyor’s field log, ______ seasonal changes in bird calls” with document, documents, has documented and documenting. This tests a plural subject against a singular attractor and gives the nonfinite option a separate error. Drop “In a recent review,” cite the actual subject and interruption, and explain the agreement or finite-verb error in each option. The review used the supplied student copy, keyed material, verdict metadata and peer copies. Difficulty is an editorial judgment against the frozen assignment. No timing result, blind solve claim or test delivery behavior was evaluated.

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: independent-clauses-and-unsupported-causal-link
+  evidence_kind: archival-records
+  direction: clause-joining
+passage:
+  kind: text
+  paragraphs:
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
+    report separates observations from interpretations______ it also lists the samples by room.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ','
+  B: ':'
+  C: ;
+  D: .
+key: C
+support:
+  quotes:
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
+  - The conservator’s report separates observations from interpretations
+  - it also lists the samples by room.
+  convention: independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice C is correct. Both sides are independent clauses, so a semicolon joins the two statements.
+- type: paragraph
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+- type: paragraph
+  text: Choice B is incorrect. The second clause adds a related statement rather than explaining or
+    enumerating the first, so a colon does not fit.
+- type: paragraph
+  text: Choice D is incorrect. The period ends the first sentence, but the lowercase “it” cannot begin
+    a new sentence.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
+- option: B
+  error: unsupported-explanation-colon
+  note: The second clause adds a related statement rather than explaining or enumerating the first,
+    so a colon does not fit.
+- option: D
+  error: capitalization-after-period
+  note: The period ends the first sentence, but the lowercase “it” cannot begin a new sentence.

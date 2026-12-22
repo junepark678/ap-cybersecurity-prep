@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: logical-completion
+  concept: cradle-support-protects-and-aligns
+  evidence_kind: physical-process-and-outcome
+  direction: two-purpose-bridge
+passage:
+  kind: text
+  paragraphs:
+  - A regional history center is digitizing a collection of handwritten field diaries. Before scanning,
+    staff place each open volume in a cradle that supports its spine at a gentle angle. ______ The
+    position reduces strain on the binding while keeping both pages flat enough for clear images.
+    After each session, the diaries return to their protective boxes.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Staff record the diary’s date and location in the collection catalog.
+  B: Some diaries describe seasonal work, while others record journeys between towns.
+  C: A scanner converts each page into a digital image for researchers.
+  D: The cradle holds the book open without requiring staff to press on its pages.
+key: D
+support:
+  quotes:
+  - The position reduces strain on the binding while keeping both pages flat enough for clear images.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The cradle’s support both avoids pressure on the fragile pages and
+    keeps them positioned for clear scanning, which explains the next sentence’s two effects.
+- type: paragraph
+  text: Choice A is incorrect. Catalog information helps identify a diary but does not explain the
+    physical effects described next.
+- type: paragraph
+  text: Choice B is incorrect. The subject matter of the diaries does not explain how the cradle
+    affects handling or image quality.
+- type: paragraph
+  text: Choice C is incorrect. Scanning explains the broad project, but it does not account for
+    the stated benefits of the cradle’s position.
+distractors:
+- option: A
+  error: cataloging-not-positioning
+  note: Catalog information helps identify a diary but does not explain the physical effects described
+    next.
+- option: B
+  error: content-summary
+  note: The subject matter of the diaries does not explain how the cradle affects handling or image
+    quality.
+- option: C
+  error: general-process
+  note: Scanning explains the broad project, but it does not account for the stated benefits of
+    the cradle’s position.

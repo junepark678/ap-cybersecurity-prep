@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-combine-monomials
+  concept: equivalent-expressions
+  evidence_kind: symbolic-coefficients
+  direction: simplify-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(3x^{1}(4x-2) + 5x^{1}\)?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Distributing gives 12x² − 6x + 5x, which combines to 12x² − x. Substitution
+    checks: at x=1 both the original and simplified expressions equal 11; at x=2 both equal 46.'
+- type: paragraph
+  text: Choice A is incorrect. Distributes correctly but treats the −6x term as +6x before adding 5x.
+- type: paragraph
+  text: Choice C is incorrect. Adds 3 and 4 instead of multiplying them for the x-squared coefficient,
+    and omits the separate +5x term.
+- type: paragraph
+  text: Choice D is incorrect. Distributes the product but omits the separate +5x term.
+distractors:
+- option: A
+  error: adds-linear-terms
+  note: Distributes correctly but treats the −6x term as +6x before adding 5x.
+- option: C
+  error: adds-coefficients-omits-term
+  note: Adds 3 and 4 instead of multiplying them for the x-squared coefficient, and omits the separate
+    +5x term.
+- option: D
+  error: omits-final-term
+  note: Distributes the product but omits the separate +5x term.
+skeleton: Distribute a monomial across a binomial, then combine like terms.
+params:
+  outer: 3
+  power: 1
+  inner: 4
+  constant: 2
+  linear: 5
+task: Which expression is equivalent
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<outer>>x^{<<power>>}(<<inner>>x-<<constant>>) + <<linear>>x^{<<power>>}\)?
+options:
+  A: 12x² + 11x
+  B: 12x² − x
+  C: 7x² − 6x
+  D: 12x² − 6x
+key: B

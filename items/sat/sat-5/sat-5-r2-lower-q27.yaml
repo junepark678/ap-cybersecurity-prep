@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q27
+slot:
+  number: 27
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: mulch-water-retention-test
+  evidence_kind: controlled-observation-notes
+  direction: explain-comparison-across-conditions
+passage:
+  kind: notes
+  lead: 'While researching a school garden, a student has taken the following notes:'
+  notes:
+  - 'The garden has two planting beds: one is exposed to afternoon sun, and one is shaded by a wall.'
+  - Soil in the sunny bed dries faster on warm days than soil in the shaded bed.
+  - A layer of leaf mulch slows water loss from the soil surface.
+  - Gardeners plan to compare mulched and unmulched sections in both beds, watering each section with
+    the same amount of water.
+  - They will record soil moisture at the same time each afternoon for three weeks.
+stem:
+- type: paragraph
+  text: The student wants to explain how the gardeners’ comparison can help them determine whether mulch
+    reduces water loss under different light conditions. Which choice most effectively uses relevant information
+    from the notes to accomplish this goal?
+options:
+  A: Leaf mulch slows water loss, and gardeners will record soil moisture each afternoon for three weeks
+    in the sunny and shaded beds.
+  B: To test mulch in sun and shade, gardeners will compare mulched and unmulched sections in both beds,
+    give each equal water, and measure soil moisture daily at the same time.
+  C: The sunny bed dries faster than the shaded bed, so gardeners will give the sunny bed more water and
+    record moisture each afternoon.
+  D: Gardeners will compare mulched and unmulched sections for three weeks, using equal amounts of water
+    and recording soil moisture at the same time each afternoon.
+key: B
+support:
+  quotes:
+  - Soil in the sunny bed dries faster on warm days than soil in the shaded bed.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. This choice links the beds’ different drying conditions to a controlled
+    comparison: equal water and consistent measurement time let gardeners assess mulch in both sun and
+    shade.'
+- type: paragraph
+  text: Choice A is incorrect. It states the expected effect and the measurement period, but does not
+    describe the mulched-versus-unmulched comparison or equal watering needed to evaluate that effect.
+- type: paragraph
+  text: Choice C is incorrect. It recognizes different drying rates but introduces unequal watering and
+    omits the comparison of mulched and unmulched sections, preventing a clear test of mulch.
+- type: paragraph
+  text: Choice D is incorrect. It describes a controlled comparison but does not say that it will be conducted
+    in both beds, whose different light conditions are central to the goal.
+distractors:
+- option: A
+  error: claim-without-comparison
+  note: It states the expected effect and the measurement period, but does not describe the mulched-versus-unmulched
+    comparison or equal watering needed to evaluate that effect.
+- option: C
+  error: unequal-watering
+  note: It recognizes different drying rates but introduces unequal watering and omits the comparison
+    of mulched and unmulched sections, preventing a clear test of mulch.
+- option: D
+  error: light-conditions-omitted
+  note: It describes a controlled comparison but does not say that it will be conducted in both beds,
+    whose different light conditions are central to the goal.

@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: past-perfect-before-past-reference
+  concept: inverted-past-counterfactual-with-would-have
+  evidence_kind: past-event-sequence
+  direction: predicate
+passage:
+  kind: text
+  paragraphs:
+  - A map lab began a trial on Monday, placing a removable mesh under a brittle chart to keep its
+    curled edge from snagging. During the handling, the conservator recorded that the chart stayed
+    aligned while staff turned the support sheet. ______ the mesh kept the chart in position throughout
+    Monday’s handling, the team would have recommended it for future trials. A Wednesday review
+    of photos taken during Monday’s handling showed that the chart had shifted before that handling
+    ended. The team logged the pressure and mesh dimensions for later comparisons.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Has
+  B: Did
+  C: Had
+  D: Was
+key: C
+support:
+  quotes:
+  - throughout Monday’s handling
+  - the team would have recommended it
+  - the chart had shifted before that handling ended
+  convention: inverted-past-counterfactual
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. “Had the mesh kept” is an inverted past counterfactual: it describes
+    a condition that did not hold, and “would have recommended” gives its hypothetical result. Wednesday’s
+    review of Monday’s photos showed the chart had shifted before the handling ended.'
+- type: paragraph
+  text: Choice A is incorrect. “Has the mesh kept” uses present perfect and cannot form the past
+    counterfactual completed by “would have recommended.”
+- type: paragraph
+  text: Choice B is incorrect. “Did the mesh kept” uses the wrong verb form after “did”; “did” would
+    require “keep.” This simple-past question form also does not express the required counterfactual.
+- type: paragraph
+  text: 'Choice D is incorrect. “Was the mesh kept the chart in position” cannot form the required
+    active inverted counterfactual: after “was,” “kept” reads as a passive participle, leaving “the
+    chart” without a grammatical role. The construction needs “had” before the active participle
+    “kept.”'
+distractors:
+- option: A
+  error: present-perfect-inverted-condition
+  note: “Has the mesh kept” uses present perfect and cannot form the past counterfactual completed
+    by “would have recommended.”
+- option: B
+  error: simple-past-inverted-condition
+  note: “Did the mesh kept” uses the wrong verb form after “did”; “did” would require “keep.” This
+    simple-past question form also does not express the required counterfactual.
+- option: D
+  error: incorrect-auxiliary-for-active-counterfactual
+  note: '“Was the mesh kept the chart in position” cannot form the required active inverted counterfactual:
+    after “was,” “kept” reads as a passive participle, leaving “the chart” without a grammatical
+    role. The construction needs “had” before the active participle “kept.”'
