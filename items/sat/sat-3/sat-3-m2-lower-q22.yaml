@@ -24,54 +24,58 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: squared-linear-equation
-  concept: square-root-and-factorization
-  evidence_kind: symbolic
-  direction: solve-variable
+  task_shape: cubic-root-interval-selection
+  concept: nonlinear-equation-roots-and-constraints
+  evidence_kind: calculator-graph
+  direction: greatest-intersection-coordinate-in-interval
 stem:
 - type: paragraph
-  text: A positive number \(x\) satisfies \((2x+1)^2=1681\). What is the value of \(x\)?
+  text: >-
+    The graphs of \(y=(x+2)(x-1)(x-7)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(0 < x < 8\)?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Taking square roots gives \(2x+1=41\) or \(2x+1=-41\). Since \(x\) is positive,
-    only the first equation applies; it gives \(2x=40\), so \(x=20\). Independently, factor \((2x+1)^2-1681=(2x-40)(2x+42)=0\),
-    giving \(x=20\) or \(x=-21\); the positive-number condition leaves \(x=20\). Substitution verifies
-    it: \((2(20)+1)^2=41^2=1681\).'
+  text: >-
+    Choice D is correct. Graphing the two expressions shows intersections at x = −2, 1, and 7. Factoring the equation gives (x + 2)(x − 1)(x − 7) = 0, confirming all three x-coordinates. The interval 0 < x < 8 excludes −2 and keeps 1 and 7; the greater qualifying coordinate is 7.
 - type: paragraph
-  text: Choice A is incorrect. Incorrectly takes the positive square root of 1681 to be 7; then (7−1)/2=3.
+  text: >-
+    Choice A is incorrect. It is the intersection at x = −2, which is outside the stated interval.
 - type: paragraph
-  text: Choice B is incorrect. Incorrectly takes the positive square root of 1681 to be 15; then (15−1)/2=7.
+  text: >-
+    Choice B is incorrect. It is a qualifying intersection, but it is the lesser of the two in the interval.
 - type: paragraph
-  text: Choice C is incorrect. Incorrectly takes the positive square root of 1681 to be 25; then (25−1)/2=12.
+  text: >-
+    Choice C is incorrect. It is the average of the two qualifying coordinates, (1 + 7)/2 = 4, rather than the greatest one.
 distractors:
 - option: A
-  error: square-root-arithmetic-error-seven
-  note: Incorrectly takes the positive square root of 1681 to be 7; then (7−1)/2=3.
+  error: selects-outside-interval-root
+  note: Selects the root −2 even though it is below the lower endpoint 0.
 - option: B
-  error: square-root-arithmetic-error-fifteen
-  note: Incorrectly takes the positive square root of 1681 to be 15; then (15−1)/2=7.
+  error: selects-lesser-qualifying-root
+  note: Selects 1, the lesser of the roots 1 and 7 inside the interval.
 - option: C
-  error: square-root-arithmetic-error-twenty-five
-  note: Incorrectly takes the positive square root of 1681 to be 25; then (25−1)/2=12.
-skeleton: Solve a squared linear expression by considering its square roots and applying the stated domain
-  restriction.
+  error: averages-qualifying-roots
+  note: Averages the two qualifying roots, so (1+7)/2=4.
+skeleton: Graph a cubic and zero, then select an intersection using an interval and an extremum.
 params:
-  a: 2
-  b: 1
-  c: 1681
-task: What is the value of
+  negative_root_magnitude: 2
+  positive_root_low: 1
+  positive_root_high: 7
+  lower: 0
+  upper: 8
+task: What is the greatest x-coordinate of an intersection that satisfies
 bindings:
 - in: stem
-  text: A positive number \(x\) satisfies \((<<a>>x+<<b>>)^2=<<c>>\). What is the value of \(x\)?
-- in: path
-  text: (sqrt(<<c>>)-<<b>>)/<<a>>
+  text: The graphs of \(y=(x+<<negative_root_magnitude>>)(x-<<positive_root_low>>)(x-<<positive_root_high>>)\) and \(y=0\) intersect. What is the greatest x-coordinate of an intersection that satisfies \(<<lower>> < x < <<upper>>\)?
 options:
-  A: '3'
-  B: '7'
-  C: '12'
-  D: '20'
+  A: '-2'
+  B: '1'
+  C: '4'
+  D: '7'
 key: D
 calculator_path:
-- op: evaluate
-  expr: (sqrt(1681)-1)/2
-  reads: '20'
+- op: plot
+  expr: (x+2)*(x-1)*(x-7)
+  reads: cubic graph and its x-intercepts
+- op: plot
+  expr: '0'
+  reads: horizontal axis and intersections
