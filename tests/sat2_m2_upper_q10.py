@@ -29,12 +29,13 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "h",
         "k",
         "level",
-        task="What is the other input where g(x)=−1?",
+        task="What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1?",
         bindings=[
             checks.bound(
                 "stem",
                 "The graph shows one input where g(x)=<<level>> and the vertex of the parabola. "
-                "What is the other input where g(x)=<<level>>?",
+                "What is the sum of the x-coordinate of the vertex and the two inputs "
+                "where g(x)=<<level>>?",
             ),
             checks.bound("figure", "-<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>", "curves.g.expr"),
             checks.bound("figure", "g", "curves.g.label"),
@@ -58,23 +59,24 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(offset_squared == 4, "level offset calculation changed")
     solved = h + 2
     checks.need(reflected == solved == 4, "graph symmetry and equation disagree")
+    answer = h + 0 + solved
     options = checks.numeric_options(item)
     checks.need(
-        options == {"A": Fraction(3), "B": Fraction(4), "C": Fraction(9, 2), "D": Fraction(5)},
+        options == {"A": Fraction(4), "B": Fraction(6), "C": Fraction(13, 2), "D": Fraction(7)},
         "options changed",
     )
-    checks.keyed(item, [key for key, value in options.items() if value == solved])
+    checks.keyed(item, [key for key, value in options.items() if value == answer])
     wrong = {
-        "halves-horizontal-offset": Fraction(3),
-        "reads-halfway-between-ticks": Fraction(9, 2),
-        "reads-one-tick-too-far-right": Fraction(5),
+        "omits-vertex-coordinate": Fraction(4),
+        "reads-halfway-between-ticks": Fraction(13, 2),
+        "reads-one-tick-too-far-right": Fraction(7),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "reflect input 0 across vertex axis x=2 to get 4",
-        ["reflect across the vertex axis", "solve the level equation using the vertex form"],
+        "reflect input 0 across vertex axis x=2 to get 4, then sum 2+0+4=6",
+        ["reflect across the vertex axis", "include both level inputs and the vertex coordinate"],
     )
 
 
@@ -87,16 +89,24 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A researcher surveys <<students>> students once and finds that those who report "
-                "spending more time outdoors also report lower stress. The study does not assign "
-                "students to spend time outdoors. Which conclusion is best supported?",
+                "A researcher surveys <<students>> students once and finds that students who "
+                "report spending more time outdoors also report lower stress. Those students also "
+                "report "
+                "sleeping more hours, and the researcher neither assigns outdoor time nor "
+                "controls sleep. "
+                "Which conclusion is best supported?",
             )
         ],
     )
-    checks.need(students > 0 and "once" in item["stem"][0]["text"], "study description differs")
+    checks.need(
+        students > 0
+        and "once" in item["stem"][0]["text"]
+        and "sleep" in item["stem"][0]["text"],
+        "study description differs",
+    )
     checks.need(
         item["options"][item["key"]]
-        == "The association does not establish a cause-and-effect link.",
+        == "The survey cannot show that outdoor time caused lower stress; sleep may also matter.",
         "key overstates observational evidence",
     )
     for d in item["distractors"]:
@@ -107,49 +117,56 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "structural",
-        "observational survey supports association, not causation",
-        ["identify absence of assignment", "consider confounding explanations"],
+        "observational association with uncontrolled sleep cannot establish causation",
+        ["identify absence of assignment", "recognize sleep as a competing explanation"],
     )
 
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q12") if item is None else item
-    hours, bracelet, necklace = checks.inputs(
+    hours, bracelet, necklace, spent, planned = checks.inputs(
         item,
         "hours",
         "bracelet_hours",
         "necklace_hours",
-        task="which inequality represents the time limit?",
+        "spent_hours",
+        "planned_hours",
+        task="What is the greatest whole number of additional necklaces within the limit?",
         bindings=[
             checks.bound(
                 "stem",
-                "A craft booth has at most <<hours>> hours available. Making each bracelet takes "
-                "<<bracelet_hours>> hours, and making each necklace takes <<necklace_hours>> "
-                "hours. If b is the number of bracelets and n is the number of necklaces, which "
-                "inequality represents the time limit?",
+                "At a booth with at most <<hours>> hours, bracelets take "
+                "<<bracelet_hours>> hours each "
+                "and necklaces take <<necklace_hours>> each. "
+                "Workers used <<spent_hours>> hours for "
+                "bracelets and plan <<planned_hours>> more. What is the greatest whole number of "
+                "additional necklaces within the limit?",
             )
         ],
     )
-    b_rate, n_rate, limit = int(bracelet), int(necklace), int(hours)
-    correct = f"{b_rate}b + {n_rate}n \\le {limit}"
-    checks.need(
-        item["options"][item["key"]] == rf"\({correct}\)", "capacity inequality is incorrect"
-    )
+    n_rate, limit = int(necklace), int(hours)
+    checks.need(bracelet > 0, "bracelet rate must be positive")
+    committed = spent + planned
+    remaining = limit - committed
+    answer = remaining // n_rate
+    checks.need(answer == 5 and committed == 14 and remaining == 16, "capacity arithmetic differs")
+    checks.need(item["options"][item["key"]] == str(answer), "greatest feasible count is incorrect")
     wrong = {
-        "reverses-capacity-bound": rf"\({b_rate}b + {n_rate}n \ge {limit}\)",
-        "swaps-resource-rates": rf"\({n_rate}b + {b_rate}n \le {limit}\)",
-        "forces-capacity-equality": rf"\({b_rate}b + {n_rate}n = {limit}\)",
+        "rounds-fraction-up": str(-(-remaining // n_rate)),
+        "ignores-spent-bracelet-hours": str((limit - planned) // n_rate),
+        "ignores-planned-bracelet-hours": str((limit - spent) // n_rate),
     }
     for d in item["distractors"]:
         checks.need(item["options"][d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        5 * bracelet + 5 * necklace <= hours and 10 * bracelet + 10 * necklace > hours,
-        "≤ boundary check failed",
+        committed + answer * necklace <= hours
+        and committed + (answer + 1) * necklace > hours,
+        "whole-item capacity boundary check failed",
     )
     return checks.record(
         "exact",
-        correct,
-        ["sum per-item resource use", "test feasible boundary and an over-capacity pair"],
+        str(answer),
+        ["subtract committed bracelet hours", "divide remaining hours and enforce whole items"],
     )
 
 

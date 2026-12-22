@@ -30,14 +30,15 @@ fingerprint:
   direction: limit-causal-claim
 stem:
 - type: paragraph
-  text: A researcher surveys 60 students once and finds that those who report spending more time outdoors
-    also report lower stress. The study does not assign students to spend time outdoors. Which conclusion
-    is best supported?
+  text: A researcher surveys 60 students once and finds that students who report spending more time outdoors
+    also report lower stress. Those students also report sleeping more hours, and the researcher neither
+    assigns outdoor time nor controls sleep. Which conclusion is best supported?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The researcher observed existing behavior and stress reports without assigning
-    an exposure. The association is compatible with a causal effect, but it could also reflect other differences,
-    such as health or schedule, so it does not establish causation.
+  text: Choice A is correct. The survey finds an association, but it does not establish that outdoor time
+    caused lower stress. Sleep could help explain the pattern, and the researcher did not assign outdoor
+    time or control sleep. The data therefore cannot distinguish a causal effect from a difference associated
+    with sleep.
 - type: paragraph
   text: Choice B is incorrect. Treats an observed association as a demonstrated causal effect.
 - type: paragraph
@@ -61,12 +62,13 @@ params:
 task: Which conclusion is best supported?
 bindings:
 - in: stem
-  text: A researcher surveys <<students>> students once and finds that those who report spending more
-    time outdoors also report lower stress. The study does not assign students to spend time outdoors.
+  text: A researcher surveys <<students>> students once and finds that students who report spending more
+    time outdoors also report lower stress. Those students also report sleeping more hours, and the researcher
+    neither assigns outdoor time nor controls sleep.
     Which conclusion is best supported?
 options:
-  A: The association does not establish a cause-and-effect link.
-  B: Spending more time outdoors caused lower stress for the students surveyed.
-  C: Spending time outdoors has no relationship to stress.
-  D: The finding applies to all students because the survey included students.
+  A: The survey cannot show that outdoor time caused lower stress; sleep may also matter.
+  B: Outdoor time may have caused lower stress because the two measures vary together.
+  C: Sleep may explain the pattern, leaving no relationship between outdoor time and stress.
+  D: The result may apply to all students because 60 students were surveyed.
 key: A
