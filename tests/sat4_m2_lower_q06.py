@@ -197,35 +197,43 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound("path", "<<slope>>*x+<<intercept>>"),
         ],
     )
-    # Read both crossing inputs from the graph, then check plotted y-values.
-    roots = (Fraction(7), Fraction(0))
+    # Solve the plotted equality, then verify both intersections by substitution.
+    # x^2 - 4x - 2.25 = 0, so the roots are -0.5 and 4.5.
+    roots = (Fraction(-1, 2), Fraction(9, 2))
     checks.need(
-        (roots[0] - shift) ** power == slope * roots[0] + intercept,
-        "positive intersection fails substitution",
+        all((x - shift) ** power == slope * x + intercept for x in roots),
+        "intersection substitution differs",
     )
-    checks.need(
-        (roots[1] - shift) ** power == slope * roots[1] + intercept,
-        "negative intersection fails substitution",
-    )
+    checks.need(roots[0] < 0 < roots[1], "intersection signs differ")
     opts = checks.numeric_options(item)
     checks.need(list(opts.values()) == sorted(opts.values()), "numeric options are not increasing")
-    checks.keyed(item, [k for k, v in opts.items() if v == roots[0]])
+    checks.keyed(item, [k for k, v in opts.items() if v == roots[1]])
     wrong = {
-        "selects-negative-intersection": roots[1],
-        "selects-nonintersection": Fraction(3),
-        "graph-reading-error": Fraction(5),
+        "selects-negative-intersection": roots[0],
+        "selects-nonintersection": Fraction(1),
+        "graph-reading-error": Fraction(13, 4),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2", "3*x+4"], "graph paths differ"
+        [p["expr"] for p in item["calculator_path"]] == ["(x-1)^2", "2*x+3.25"],
+        "graph paths differ",
     )
-    checks.need((5 - shift) ** power == 9 and slope * 5 + intercept == 19, "x=5 mismatch differs")
+    checks.need("include y=13" in item["calculator_path"][1]["reads"], "view expansion missing")
+    checks.need(
+        (1 - shift) ** power == 0 and slope + intercept == Fraction(21, 4),
+        "vertex distractor differs",
+    )
+    checks.need(
+        (Fraction(13, 4) - shift) ** power == Fraction(81, 16)
+        and slope * Fraction(13, 4) + intercept == Fraction(39, 4),
+        "y-intercept distractor differs",
+    )
     return checks.record(
         "exact",
-        f"graph crossing x-values {roots}; positive crossing {roots[0]}",
-        ["read crossing from plotted curves", "check both y-values at readout"],
-        [roots[0]],
+        f"graph crossing x-values {roots}; positive crossing {roots[1]}",
+        ["solve equal plotted expressions", "verify both intersections", "expand view to y=13"],
+        [roots[1]],
     )
 
 
