@@ -1,0 +1,95 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: trapezoid-area-from-dimensions
+  concept: average-parallel-sides
+  evidence_kind: labeled-figure
+  direction: find-area
+stem:
+- type: paragraph
+  text: A panel is shaped like the trapezoid shown. What is its area in square centimeters?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice B is correct. The parallel sides are 12 cm and 4 cm, and the perpendicular height is 6
+    cm. The area is ((12 + 4) ÷ 2) × 6 = 48 square centimeters.
+- type: paragraph
+  text: Choice A is incorrect. Adds the three labeled lengths rather than calculating area.
+- type: paragraph
+  text: 'Choice C is incorrect. Multiplies the sum of the parallel sides by the shorter base: (12 + 4)
+    × 4 = 64.'
+- type: paragraph
+  text: 'Choice D is incorrect. Treats the panel as a rectangle with the longer base and height: 12 ×
+    6 = 72.'
+distractors:
+- option: A
+  error: adds-lengths
+  note: Adds the three labeled lengths rather than calculating area.
+- option: C
+  error: multiplies-sum-by-base
+  note: 'Multiplies the sum of the parallel sides by the shorter base: (12 + 4) × 4 = 64.'
+- option: D
+  error: long-base-rectangle
+  note: 'Treats the panel as a rectangle with the longer base and height: 12 × 6 = 72.'
+skeleton: Average the parallel sides and multiply by the perpendicular height.
+params:
+  longbase: 12
+  shortbase: 4
+  height: 6
+task: What is its area in square centimeters?
+bindings:
+- in: path
+  text: ((<<longbase>>+<<shortbase>>)/2)*<<height>>
+- in: figure
+  at: title
+  text: Trapezoid with parallel bases and perpendicular height
+- in: figure
+  at: segments.ab.label
+  text: <<longbase>>
+- in: figure
+  at: segments.dc.label
+  text: <<shortbase>>
+- in: figure
+  at: segments.de.label
+  text: <<height>>
+options:
+  A: '20'
+  B: '48'
+  C: '64'
+  D: '72'
+key: B
+figure:
+  spec: figures/sat-5-m2-lower-q03.fig.yaml
+  svg: figures/sat-5-m2-lower-q03.svg
+  alt: 'Diagram: Trapezoid with parallel bases and perpendicular height. It shows 5 labelled points, 5
+    segments and 1 marked angle.'
+  long_description: The labelled points are A, B, C, D and E. Segment AB is labelled 12. Segment DC is
+    labelled 4. Segment DE is labelled 6. Segment BC has no label. Segment AD has no label. Angle DEA
+    is marked as a right angle.
+calculator_path:
+- op: evaluate
+  expr: ((12+4)/2)*6
+  reads: '48'
