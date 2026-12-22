@@ -1,0 +1,31 @@
+schema_version: 1
+id: sat-3-m2-upper-q07
+kind: function-graph
+title: Function f
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - 5
+grid:
+  step: 1
+scale: 35
+curves:
+- id: f
+  expr: abs(x-3)+1
+  domain:
+  - 0
+  - 6
+  label:
+    text: f
+    x: 5
+    y: 3
+points:
+- curve: f
+  x: 1
+  y: 3
+- curve: f
+  x: 4
+  y: 2
