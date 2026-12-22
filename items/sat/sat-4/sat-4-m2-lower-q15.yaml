@@ -24,38 +24,36 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: substitute-variable-relation-in-linear-equation
+  task_shape: recover-coordinate-from-two-points-on-line
   concept: linear-equation-two-variables
   evidence_kind: coordinate-constraint
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: For a point \((x,y)\), \(4x+7y=65\), and \(y\) is 3 greater than \(x\). What is the value of \(y\)?
+  text: Points \(P\) and \(Q\) lie on the line \(4x+7y=65\). The y-coordinate of \(P\) is 11, and the x-coordinate of \(Q\) is 7 greater than the x-coordinate of \(P\). What is the y-coordinate of \(Q\)?
 rationale:
 - type: paragraph
-  text: Because y is 3 greater than x, y=x+3. Substitution gives 4x+7(x+3)=65, so 11x+21=65 and x=4; therefore
-    y=7. Equivalently, x=y−3 gives 4(y−3)+7y=65, so 11y=77 and y=7.
+  text: At P, \(4x+7(11)=65\), so \(4x=-12\) and \(x=-3\). Q therefore has x-coordinate \(-3+7=4\). Since Q is also on the line, \(4(4)+7y=65\), so \(7y=49\) and \(y=7\). Alternatively, each 7-unit increase in x changes y by \(-4\), so Q's y-coordinate is \(11-4=7\).
 distractors:
 - value: '4'
-  error: reports-x-instead-of-y
-  note: Solving gives x=4, but this reports x instead of the requested y.
+  error: reports-q-x-instead-of-y
+  note: Finds Q's x-coordinate, 4, but reports it instead of the requested y-coordinate.
 - value: '5'
-  error: misdivides-linear-equation
-  note: After substitution, 11x=44; incorrectly calculating 44 divided by 11 as 2 gives x=2 and then y=5.
+  error: subtracts-line-constant-incorrectly
+  note: With Q's x-coordinate 4, incorrectly calculates \(65-4(4)=35\), then gets \(y=35/7=5\).
 - value: '8'
-  error: misadds-gap
-  note: Finds x=4 but adds 4 rather than the stated gap of 3, giving 8.
-skeleton: Substitute a stated linear relation into a linear equation in two variables, then recover the
-  requested coordinate.
+  error: uses-wrong-line-constant
+  note: Uses \(4(4)=9\) instead of 16, then calculates \(y=(65-9)/7=8\).
+skeleton: Use a horizontal coordinate difference and a line equation to recover a point coordinate.
 params:
   a: 4
   b: 7
   total: 65
-  gap: 3
-task: What is the value of \(y\)?
+  p_y: 11
+  dx: 7
+task: What is the y-coordinate of \(Q\)?
 bindings:
 - in: stem
-  text: For a point \((x,y)\), \(<<a>>x+<<b>>y=<<total>>\), and \(y\) is <<gap>> greater than \(x\). What
-    is the value of \(y\)?
+  text: Points \(P\) and \(Q\) lie on the line \(<<a>>x+<<b>>y=<<total>>\). The y-coordinate of \(P\) is <<p_y>>, and the x-coordinate of \(Q\) is <<dx>> greater than the x-coordinate of \(P\). What is the y-coordinate of \(Q\)?
 key:
 - '7'
