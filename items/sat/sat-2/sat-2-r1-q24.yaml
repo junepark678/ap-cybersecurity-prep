@@ -32,42 +32,43 @@ passage:
   paragraphs:
   - A conservation team tested two removable adhesives on fragments of a painted theater backdrop.
     Under the same humidity and temperature, the first adhesive left a faint residue after removal,
-    while the second lifted cleanly. Because the backdrop's pigment is unusually sensitive to solvents,
-    conservators need a method that can be reversed without leaving material behind. ______
+    while the second lifted cleanly. A separate test found that the second adhesive held less firmly,
+    though still within the team's minimum for a small trial. Because the pigment is solvent-sensitive,
+    the next test must assess clean removal without yet committing the full backdrop. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Nevertheless, the team selected the second adhesive for its next small trial.
-  B: Previously, the team selected the second adhesive for its next small trial.
-  C: Therefore, the team selected the second adhesive for its next small trial.
-  D: Similarly, the team selected the second adhesive for its next small trial.
+  A: Conversely, the team selected the second adhesive for its next small trial.
+  B: Meanwhile, the team selected the first adhesive for its next small trial.
+  C: Accordingly, the team selected the second adhesive for its next small trial.
+  D: Instead, the team selected the first adhesive for its next small trial.
 key: C
 support:
   quotes:
   - the second lifted cleanly
-  - conservators need a method that can be reversed without leaving material behind
-  convention: result-explanation-transition
+  - while the second lifted cleanly
+  - still within the team's minimum for a small trial
+  convention: constraint-and-consequence-transition
 rationale:
 - type: paragraph
-  text: Choice C is correct. The clean removal described for the second adhesive matches the conservators'
-    stated need and supports the resulting choice.
+  text: Choice C is correct. Despite weaker bonding, the second adhesive meets the minimum for a small trial and
+    uniquely meets the clean-removal requirement, so advancing it to a limited test follows from both constraints.
 - type: paragraph
-  text: Choice A is incorrect. The selection follows from the second adhesive's clean removal rather
-    than conflicting with it.
+  text: Choice A is incorrect. “Conversely” signals a reversal in the comparison, while the choice follows from the two stated constraints.
 - type: paragraph
-  text: Choice B is incorrect. The selection is presented as the team's next step, not as an earlier
-    action.
+  text: Choice B is incorrect. The first adhesive left residue, so selecting it conflicts with the clean-removal
+    requirement.
 - type: paragraph
-  text: Choice D is incorrect. No earlier selection is given for the choice to parallel.
+  text: Choice D is incorrect. The passage does not reject the second adhesive; its reduced bond strength is still
+    above the stated minimum for a small trial.
 distractors:
 - option: A
   error: contrast-mismatch
-  note: The selection follows from the second adhesive's clean removal rather than conflicting with
-    it.
+  note: A limited trial is supported by meeting the minimum bond and clean-removal requirements.
 - option: B
-  error: sequence-mismatch
-  note: The selection is presented as the team's next step, not as an earlier action.
+  error: violates-removal-constraint
+  note: The first adhesive left residue, contrary to the stated clean-removal requirement.
 - option: D
-  error: comparison-mismatch
-  note: No earlier selection is given for the choice to parallel.
+  error: ignores-trial-threshold
+  note: The second adhesive meets the minimum bond strength for a limited trial.

@@ -31,42 +31,45 @@ passage:
   kind: text
   paragraphs:
   - A conservator examined a portrait whose signature had been added over a later layer of varnish.
-    The canvas and pigments match the artist's documented materials, but the signature's position
-    and the varnish sequence leave open whether it was added by the artist or by a later owner.
-    The museum's catalog therefore describes the portrait's authorship as ______, while recording
-    the physical findings separately.
+    The canvas and pigments match the artist's documented materials. Yet the signature lies above
+    a varnish layer applied after the pigments, and the catalog records that owners sometimes
+    renewed signatures during restoration. The museum therefore describes the portrait's authorship
+    as ______. The materials support the attribution, but the signature cannot establish who made it.
 stem:
 - type: paragraph
   text: Which choice best completes the text?
 options:
-  A: verified
-  B: uncertain
-  C: disputed
-  D: irrelevant
+  A: authenticated
+  B: provisional
+  C: contested
+  D: indeterminate
 key: B
 support:
   quotes:
-  - match the artist's documented materials
-  - leave open whether it was added by the artist or by a later owner
-  - recording the physical findings separately
+  - canvas and pigments match the artist's documented materials
+  - owners sometimes renewed signatures during restoration
+  - the signature cannot establish who made it
 rationale:
 - type: paragraph
-  text: Choice B is correct. The material evidence is compatible with the artist, but the signature
-    and varnish sequence leave authorship unresolved.
+  text: Choice B is correct. The materials support the attribution, while the later varnish and
+      restoration practice prevent the signature from confirming it; the evidence favors but does
+      not settle the attribution.
 - type: paragraph
-  text: Choice A is incorrect. The findings do not establish who made the portrait.
+  text: Choice A is incorrect. Matching materials and a signature are not enough to authenticate
+      the work when the signature may postdate the paint.
 - type: paragraph
-  text: Choice C is incorrect. The passage reports unresolved evidence, not disagreement among researchers.
+  text: Choice C is incorrect. No competing experts or public disagreement are described; the
+      uncertainty comes from the limits of the physical evidence.
 - type: paragraph
-  text: Choice D is incorrect. The authorship question remains relevant enough to be recorded in
-    the catalog.
+  text: Choice D is incorrect. The museum still records an attribution, and the material evidence
+      bears on it even though it cannot decide it.
 distractors:
 - option: A
   error: overstates-evidence
-  note: The findings do not establish who made the portrait.
+  note: Matching materials do not authenticate a work when its signature may have been added later.
 - option: C
   error: adds-conflict
-  note: The passage reports unresolved evidence, not disagreement among researchers.
+  note: The passage gives no dispute among researchers; the uncertainty is evidentiary.
 - option: D
   error: misstates-significance
-  note: The authorship question remains relevant enough to be recorded in the catalog.
+  note: The museum records an attribution and supporting evidence, so authorship is not irrelevant.

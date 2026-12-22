@@ -30,36 +30,37 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Marine biologists mapped eelgrass in two shallow coves. Loose sediment often covered the bottom
-    of one cove after storms, while the other cove’s seafloor stayed firm. Divers also measured
-    light because floating algae can shade young shoots. Seedlings were scarce where sediment accumulated
-    ______
+  - Marine biologists mapped eelgrass in two shallow coves. In the cove where loose sediment often
+    covered the bottom after storms, seedlings were scarce; in the cove where the seafloor stayed firm,
+    adult plants persisted. Divers also measured light because floating algae can shade young shoots.
+    The team recorded both patterns, although the sediment measure varied sharply after storms______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', adult plants persisted on the firmer bottom.'
-  B: ' adult plants persisted on the firmer bottom.'
-  C: ', whereas adult plants persisted on the firmer bottom.'
-  D: ; whereas adult plants persisted on the firmer bottom.
+  A: ', the light readings remained stable.'
+  B: ' the light readings remained stable.'
+  C: '; the light readings remained stable.'
+  D: '; although the light readings remained stable.'
 key: C
 support:
   quotes:
-  - Seedlings were scarce where sediment accumulated
-  convention: comma-subordinating-conjunction
+  - The team recorded both patterns
+  - although the sediment measure varied sharply after storms
+  convention: clause-boundaries-and-coordination
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Whereas” introduces a dependent clause that contrasts with the independent
-    clause before the blank. The comma correctly separates the clauses, and the period ends the
-    sentence.
+  text: Choice C is correct. “Although” has already introduced a dependent clause within the sentence;
+    before the blank, “The team recorded both patterns” is a complete independent clause. A semicolon
+    correctly starts the second independent clause.
 - type: paragraph
   text: Choice A is incorrect. The text after the comma is an independent clause, so the comma alone
     creates a comma splice.
 - type: paragraph
   text: Choice B is incorrect. The independent clauses run together without a joining mark or conjunction.
 - type: paragraph
-  text: Choice D is incorrect. “Whereas” makes the second clause dependent; a semicolon cannot join
-    an independent clause directly to a subordinate clause.
+  text: Choice D is incorrect. The text after the semicolon is dependent, not an independent clause; a semicolon
+    cannot join it to the independent clause before it.
 distractors:
 - option: A
   error: comma-splice
@@ -69,5 +70,4 @@ distractors:
   note: The independent clauses run together without a joining mark or conjunction.
 - option: D
   error: semicolon-before-subordinator
-  note: “Whereas” makes the second clause dependent; a semicolon cannot join an independent clause
-    directly to a subordinate clause.
+  note: “Although” introduces a dependent clause, so it cannot follow a semicolon as though it were independent.

@@ -32,32 +32,33 @@ passage:
   paragraphs:
   - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
     compare wing patterns across related species. Staff first reorganized labels, which made specimens
-    easier to find but left the comparison problem unresolved. They then arranged selected specimens on
-    sliding trays by family and added a catalog linking each tray to its records. The new system preserves
-    documentation while making side-by-side study possible.
+    easier to find but left comparison dependent on opening separate cabinets. They then arranged selected
+    specimens on sliding trays by family and linked each tray to its records in a catalog. The trays enable
+    side-by-side study; the catalog preserves provenance, though it does not itself make comparison easier.
 stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
   A: It contrasts two museums and argues for one collecting policy.
-  B: It presents an access problem, a limited fix, then a broader redesign.
+  B: It contrasts a retrieval fix with a comparison solution and a recordkeeping aid.
   C: It follows a specimen from collection through its eventual release.
   D: It lists catalog features without showing how they address a difficulty.
 key: B
 support:
   quotes:
-  - left the comparison problem unresolved
+  - left comparison dependent on opening separate cabinets
   - arranged selected specimens on sliding trays
 rationale:
 - type: paragraph
-  text: Choice B is correct. The label change improves retrieval but not comparison; the trays and linked
-    catalog address both.
+  text: Choice B is correct. Labels ease retrieval but not comparison; trays enable comparison, while
+    the catalog preserves provenance.
 - type: paragraph
   text: Choice A is incorrect. The passage discusses one museum and does not advocate a policy comparison.
 - type: paragraph
   text: Choice C is incorrect. No specimen is released; the sequence concerns storage and access.
 - type: paragraph
-  text: Choice D is incorrect. The passage explicitly connects each change to the comparison problem.
+  text: Choice D is incorrect. The passage explains why the first change falls short and distinguishes
+      the trays' comparison function from the catalog's recordkeeping function.
 distractors:
 - option: A
   error: invented-comparison
@@ -67,4 +68,4 @@ distractors:
   note: No specimen is released; the sequence concerns storage and access.
 - option: D
   error: ignores-causal-structure
-  note: The passage explicitly connects each change to the comparison problem.
+  note: It assigns separate functions to the trays and catalog and explains the label change's limit.

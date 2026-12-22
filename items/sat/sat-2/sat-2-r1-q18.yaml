@@ -32,41 +32,41 @@ passage:
   paragraphs:
   - In a sequence of lyric poems, rain and a ticking clock recur as the speaker moves from a closed
     room to an open window. The change in setting shifts the speaker’s attention. In one poem, the
-    window______ gives the final image its quiet focus, while the clock’s tick fades from the scene.
+    window______ frames the courtyard and its distant fountain.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', which overlooks a narrow courtyard,'
-  B: ' which overlooks a narrow courtyard,'
-  C: ', which overlooks a narrow courtyard'
-  D: ; which overlooks a narrow courtyard;
+  A: ', which the speaker has left ajar,'
+  B: ' which the speaker has left ajar,'
+  C: ', which the speaker has left ajar'
+  D: ' that the speaker has left ajar,'
 key: A
 support:
   quotes:
   - In one poem, the window
-  - gives the final image its quiet focus
+  - which the speaker has left ajar
+  - frames the courtyard
   convention: nonessential-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause “which overlooks a narrow courtyard” adds nonessential information
-    about the window, so commas mark both its beginning and end within the sentence.
+  text: Choice A is correct. “Which the speaker has left ajar” adds supplementary information between
+      the subject “the window” and its verb “frames,” so it needs commas at both boundaries.
 - type: paragraph
   text: Choice B is incorrect. The nonessential clause begins after “window” and needs an opening
     comma.
 - type: paragraph
-  text: Choice C is incorrect. The nonessential clause must close with a comma before “gives.”
+  text: Choice C is incorrect. The nonessential clause must close with a comma before “frames.”
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate a subject from its verb; “the window”
-    must connect directly to “gives.”
+  text: Choice D is incorrect. “That” introduces an integrated relative clause, but the following comma
+      incorrectly separates that clause from its head noun before the main verb.
 distractors:
 - option: B
   error: missing-opening-comma
   note: The nonessential clause begins after “window” and needs an opening comma.
 - option: C
   error: missing-closing-comma
-  note: The nonessential clause must close with a comma before “gives.”
+  note: The nonessential clause must close with a comma before “frames.”
 - option: D
-  error: misused-semicolon
-  note: A semicolon cannot separate a subject from its verb; “the window” must connect directly
-    to “gives.”
+  error: comma-after-integrated-relative
+  note: “That” introduces an integrated relative clause, but the comma wrongly separates it from the main verb.
