@@ -34,19 +34,18 @@ passage:
     closed. One remembered the last crossing as occurring before the autumn festival; the other
     recalled ferries still running after it. The historian then examined dated notices posted at
     the landing. One notice scheduled the final crossing for October 18; another, dated October 19,
-    announced that service had ended the previous evening. The historian uses the notices to assess
-    the disagreement between the workers' later recollections.
+    announced that service had ended the previous evening.
 
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It introduces two recollections, then uses a later interview to show that both workers confused
-    the ferry closure with the festival date.
-  B: It presents conflicting recollections, then treats the notices as proof that the worker who
-    remembered a post-festival crossing deliberately misled the historian.
-  C: It describes two workers' accounts, then uses the notices to argue that the festival caused
-    the ferry service to close.
+  A: It introduces conflicting recollections, then treats the October 18 schedule alone as proof
+    that the last crossing occurred that day.
+  B: It presents differing accounts, then reads the October 19 notice as the date of the final
+    crossing itself.
+  C: It describes the workers' disagreement, then treats the notices as establishing why the
+    ferry service closed.
   D: It presents conflicting recollections, then consults dated notices to establish when the
     service ended and evaluate the accounts.
 
@@ -59,25 +58,26 @@ support:
     that service had ended the previous evening.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage first presents the workers' conflicting memories, then
-    gives dated notices that identify October 18 as the final service date. The historian uses this
-    contemporaneous evidence to evaluate the later recollections.
+  text: "Choice D is correct. The passage first presents the workers' conflicting memories, then gives two
+    dated notices: one schedules the final crossing for October 18, and the October 19 notice confirms
+    service ended the previous evening. Together, the notices establish the date and provide
+    contemporaneous evidence for evaluating the later recollections."
 - type: paragraph
-  text: Choice A is incorrect. The historian consults dated notices, not a later interview, and the
-    passage does not say both workers confused the closure with the festival.
+  text: "Choice A is incorrect. The October 18 notice schedules a crossing; on its own, a schedule does not
+    confirm that the crossing occurred. The next day's notice supplies that confirmation."
 - type: paragraph
-  text: Choice B is incorrect. The notices provide evidence about the closing date, but they do not
-    establish that either worker deliberately misled the historian.
+  text: "Choice B is incorrect. The October 19 notice says service had ended the previous evening, so it
+    reports the confirmation date, not a final crossing on October 19."
 - type: paragraph
-  text: Choice C is incorrect. The notices establish a date; the passage does not claim the festival
-    caused the closure.
+  text: Choice C is incorrect. The notices give the final crossing date but do not explain why the
+    service closed.
 distractors:
 - option: A
-  error: invents-later-interview-and-shared-confusion
-  note: The follow-up evidence consists of dated notices; no later interview or shared confusion is reported.
+  error: treats-schedule-as-confirmed-event
+  note: The October 18 notice schedules the final crossing; the October 19 notice confirms it ended the previous evening.
 - option: B
-  error: infers-intent-from-date-conflict
-  note: A discrepancy between recollection and notice does not show deliberate deception.
+  error: mistakes-confirmation-date-for-event-date
+  note: The October 19 notice says service ended the previous evening, October 18.
 - option: C
-  error: invents-causal-link
-  note: The notices establish the final-service date without linking the closure causally to the festival.
+  error: infers-unsupported-cause
+  note: The notices establish when service ended, not why it closed.
