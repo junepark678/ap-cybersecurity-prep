@@ -34,7 +34,7 @@ stem:
 rationale:
 - type: paragraph
   text: >-
-    The graph of the two sides has a positive intersection at about \(x=5.6\), so the requested positive
+    Plotting the difference \(y=x^2-4x-9\), its positive x-intercept is about \(x=5.6\), so the requested positive
     solution to the nearest tenth is 5.6. Algebra checks the reading: \(x^2-4x-9=0\) has roots
     \(2\pm\sqrt{13}\), and \(2+\sqrt{13}\approx5.6055\). The negative intersection is about \(−1.6055\).
 distractors:
@@ -43,7 +43,7 @@ distractors:
   note: Reports the negative intersection rounded to the nearest tenth instead of the positive one.
 - value: '2.0'
   error: reports-axis-of-symmetry
-  note: Reports the parabola's axis-of-symmetry x-coordinate, \(4/2=2\), instead of an intersection.
+  note: Reports the x-coordinate of the axis of symmetry of the difference parabola \(y=x^2-4x-9\), \(4/2=2\), instead of its positive x-intercept.
 - value: '9.0'
   error: reports-constant-term
   note: Reports the constant term 9 as the solution.
@@ -63,7 +63,7 @@ key:
 calculator_path:
 - op: plot
   expr: x^2-4*x-9
-  reads: The graph of y=x^2 and y=4x+9 intersects at positive x about 5.6.
+  reads: The difference curve y=x^2-4x-9 crosses the x-axis at a positive x-value about 5.6055, which rounds to 5.6.
 - op: evaluate
   expr: (2+sqrt(13))^2-(4*(2+sqrt(13))+9)
   reads: At the unrounded positive root, the difference of the two sides is 0.
