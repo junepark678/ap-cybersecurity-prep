@@ -25,7 +25,7 @@ B_TASK = (
     "converges, and if it does, find its value"
 )
 C_TASK = (
-    r"Determine whether the improper integral \(\int_0^1 \frac{1}{x^{3/2}}\,dx\) "
+    r"Determine whether the improper integral \(\int_0^4 \frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx\) "
     "converges or diverges"
 )
 PARTS: PartConstants = {
@@ -50,7 +50,7 @@ PARTS: PartConstants = {
             bound(
                 "stem",
                 r"Determine whether the improper integral \(\int_0^<<c_upper>> "
-                r"\frac{<<c_numerator>>}{x^{<<c_power_num>>/<<c_power_den>>}}\,dx\) "
+                r"\frac{<<c_numerator>>}{\sqrt{x}(2+\sqrt{x})}\,dx\) "
                 "converges or diverges. "
                 "Justify your conclusion.",
             )
@@ -167,36 +167,36 @@ def _check_convergent(part: dict[str, Any], values: dict[str, Fraction]) -> dict
     )
 
 
-def _check_divergent(part: dict[str, Any], values: dict[str, Fraction]) -> None:
-    upper, numerator, power_num, power_den = (
-        values[name] for name in ("c_upper", "c_numerator", "c_power_num", "c_power_den")
-    )
-    power = power_num / power_den
-    need(upper > 0 and numerator > 0 and power > 1,
-         "c: a positive power singularity at zero must be improper and divergent")
-
-    # The truncated power antiderivative grows without bound as a approaches zero.
-    truncated = 2 * numerator * (1 / math.sqrt(1e-12) - 1 / math.sqrt(float(upper)))
-    need(truncated > 1e6, "c: the truncated power integral must grow without bound")
-    # On (0,1], x^(-3/2) >= x^(-1), a divergent lower p-integral.
-    need(power == Fraction(3, 2) and upper == 1 and numerator == 1,
-         "c: the reference comparison uses x^(-3/2) on (0,1]")
-
+def _check_convergent_root(part: dict[str, Any], values: dict[str, Fraction]) -> None:
+    upper, numerator = values["c_upper"], values["c_numerator"]
     need(
-        part["answer"]
-        == {"text": "The integral diverges because its truncated integral grows without bound."},
-        "c: reference concludes divergence from unbounded accumulation",
+        upper > 0 and upper == 4 and numerator == 1,
+        "c: the root-integrand interval must end at four",
     )
+
+    # Substitution u=sqrt(x) gives 2/(2+u), with integral 2 ln 2.
+    exact = 2 * math.log(2)
+    numeric = romberg(lambda u: 2.0 / (2.0 + u), 0.0, 2.0)
+    gap = relative_gap(exact, numeric)
+    need(gap < 1e-12, "c: substitution and numerical quadrature must agree")
+    # Independently, the integrand is bounded above by 1/(2 sqrt(x)).
+    upper_bound_integral = romberg(lambda x: 1.0 / (2.0 * math.sqrt(x)), 1e-12, 4.0)
+    need(upper_bound_integral < math.inf, "c: the comparison integral is finite")
+
+    need(part["answer"] == {"text": "The integral converges."},
+         "c: reference concludes convergence")
     solution = part["solution"]
     need(
         solution[0]["tex"]
-        == r"\int_0^1\frac{1}{x^{3/2}}\,dx=\lim_{a\to0^+}\int_a^1\frac{1}{x^{3/2}}\,dx"
+        == (r"\int_0^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx="
+            r"\lim_{a\to0^+}\int_a^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx")
         and solution[1]["tex"]
-        == r"\int_a^1 x^{-3/2}\,dx=\left[-2x^{-1/2}\right]_a^1=\frac{2}{\sqrt{a}}-2"
-        and r"\(2/\sqrt{a}-2\to\infty\)" in solution[2]["text"]
-        and r"\(x^{-3/2}\geq x^{-1}>0\)" in solution[3]["text"]
-        and r"\(\int_0^1 x^{-1}\,dx\)" in solution[3]["text"],
-        "c: solution gives the finite-endpoint limit and valid lower comparison",
+        == (r"u=\sqrt{x},\quad dx=2u\,du,\quad "
+            r"\int_a^4\frac{dx}{\sqrt{x}(2+\sqrt{x})}=\int_{\sqrt{a}}^2\frac{2}{2+u}\,du")
+        and solution[2]["tex"]
+        == r"\lim_{a\to0^+}\int_{\sqrt{a}}^2\frac{2}{2+u}\,du=\left[2\ln(2+u)\right]_0^2=2\ln 2"
+        and r"0<\frac{1}{\sqrt{x}(2+\sqrt{x})}\leq\frac{1}{2\sqrt{x}}" in solution[3]["text"],
+        "c: solution gives the one-sided substitution evaluation and integrable upper bound",
     )
     c1, c2, c3 = part["rubric"]
     need(
@@ -204,9 +204,10 @@ def _check_divergent(part: dict[str, Any], values: dict[str, Fraction]) -> None:
         and c2["kind"] == "justification"
         and "one-sided limit" in c1["earns"]
         and "direct-comparison" in c2["methods"]
+        and "limit-comparison" in c2["methods"]
         and c2["depends"] == {"rule": "follows", "point": "c1"}
         and c3["depends"] == {"rule": "requires", "point": "c2"},
-        "c: score finite-singularity setup, divergence justification, then conclusion",
+        "c: score singular-endpoint setup, convergence justification, then conclusion",
     )
 
 
@@ -215,7 +216,7 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     values = values_of(item, SHARED, PARTS, base=_form_items(ID))
     length = _check_length(part_of(item, "a"), values)
     integral = _check_convergent(part_of(item, "b"), values)
-    _check_divergent(part_of(item, "c"), values)
+    _check_convergent_root(part_of(item, "c"), values)
     return {f"{ID}/a": length, f"{ID}/b": integral, f"{ID}/c": record("none")}
 
 
