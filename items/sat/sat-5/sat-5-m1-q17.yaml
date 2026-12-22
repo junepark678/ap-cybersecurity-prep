@@ -24,49 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: linear-plan-break-even-cost
-  concept: system-of-linear-models
-  evidence_kind: two-contextual-cost-rules
-  direction: intersect-and-evaluate
+  task_shape: nonlinear-linear-plan-intersection-selection
+  concept: nonlinear-system-intersection
+  evidence_kind: two-contextual-cost-rules-and-constraint
+  direction: select-valid-intersection-and-evaluate
 stem:
 - type: paragraph
-  text: Two service plans charge a fixed enrollment fee plus a constant amount per session. Plan A costs
-    \(18+7x\) dollars for \(x\) sessions, and Plan B costs \(54+4x\) dollars. At the session count where
-    the plans cost the same, how many dollars does either plan charge?
+  text: Plan A costs \(50+2x^2\) dollars and Plan B costs \(30+14x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?
+
 rationale:
 - type: paragraph
-  text: Equality gives \(18+7x=54+4x\), so \(3x=36\) and \(x=12\). Substituting into either rule gives
-    \(18+7(12)=102\) and \(54+4(12)=102\). Thus the shared charge is 102 dollars.
+  text: 'Set the costs equal: \(50+2x^2=30+14x\), so \(2x^2-14x+20=0\), or \((x-2)(x-5)=0\). Both intersections have positive whole-number session counts, and the smaller is \(x=2\). At that input, Plan A costs \(50+2(2^2)=58\) dollars; Plan B gives \(30+14(2)=58\) dollars as well.'
 distractors:
-- value: '84'
-  error: omits-enrollment-fee
-  note: 'Finds the break-even count 12 but reports only the session charge for Plan A: 7(12)=84.'
-- value: '66'
-  error: mixes-plan-components
-  note: 'Finds 12 sessions but combines Plan A’s enrollment fee with Plan B’s rate: 18+4(12)=66.'
-- value: '150'
-  error: adds-session-rates
-  note: 'Finds 12 sessions, adds the two per-session rates, and applies the combined rate to Plan A’s
-    fee: 18+(7+4)(12)=150.'
-skeleton: Set two linear cost models equal to find their break-even input, then substitute that input
-  into either model to obtain the shared cost.
+- value: '54'
+  error: treats-squared-input-as-linear
+  note: Substitutes x=2 into Plan A as 50+2(2), omitting the square on the input.
+- value: '100'
+  error: selects-larger-intersection
+  note: Uses the other valid intersection x=5 and reports the shared charge 30+14(5)=100 dollars.
+- value: '28'
+  error: drops-linear-plan-fee
+  note: At x=2, reports only Plan B's session charge, 14(2), omitting its 30-dollar fixed fee.
+skeleton: Solve a nonlinear and linear cost equality, select a valid intersection using a stated constraint, then evaluate the shared cost.
 params:
-  a_fixed: 18
-  a_rate: 7
-  b_fixed: 54
-  b_rate: 4
-task: At the session count where the plans cost the same, how many dollars does either plan charge?
+  a_fixed: 50
+  a_quadratic: 2
+  b_fixed: 30
+  b_rate: 14
+task: what is either plan’s cost?
 bindings:
 - in: stem
-  text: Two service plans charge a fixed enrollment fee plus a constant amount per session. Plan A costs
-    \(<<a_fixed>>+<<a_rate>>x\) dollars for \(x\) sessions, and Plan B costs \(<<b_fixed>>+<<b_rate>>x\)
-    dollars. At the session count where the plans cost the same, how many dollars does either plan charge?
+  text: Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?
 key:
-- '102'
+- '58'
 calculator_path:
 - op: plot
-  expr: 18+7*x
-  reads: At x = 12, Plan A costs 102 dollars.
+  expr: 50+2*x^2
+  reads: This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2.
 - op: plot
-  expr: 54+4*x
-  reads: At x = 12, Plan B costs 102 dollars, so the intersection is (12, 102).
+  expr: 30+14*x
+  reads: At the selected intersection x = 2, both plans cost 58 dollars.
