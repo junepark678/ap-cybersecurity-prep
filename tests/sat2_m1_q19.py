@@ -113,87 +113,49 @@ def q20(item=None):
     )
 
 
-def q21():
-    item = load("sat-2-m1-q21")
+def q21(item=None):
+    item = load("sat-2-m1-q21") if item is None else item
     input0, output0, input1, output1, target = inputs(
         item, "input0", "output0", "input1", "output1", "target",
         task="what is",
-        bindings=[bound(
-            "stem",
-            r"An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) "
-            r"are positive constants. If \(f(<<input0>>)=<<output0>>\) and "
-            r"\(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?",
-        )],
+        bindings=[bound("stem", r"An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?")],
     )
-    need(input0 == 0 and input1 == 2 and target == 4, "q21 input values changed")
-    scale = output0
-    squared_growth = output1 / output0
-    growth = squared_growth**0.5
-    value = scale * growth**target
-    by_interval_growth = output1 * squared_growth ** ((target - input1) / (input1 - input0))
-    need(
-        squared_growth == 9 and value == by_interval_growth == 405,
-        "q21 exponential methods disagree",
-    )
-    options = numeric_options(item)
-    keyed(item, [k for k, v in options.items() if v == value])
-    need(
-        options["A"] == output1
-        and options["C"] == output1 * growth**3
-        and options["D"] == output1 * growth**4,
-        "q21 distractors do not reproduce",
-    )
-    return record(
-        "exact", f"a={scale}; r^2={squared_growth}, r={growth}; f({target})={value}",
-        [
-            "derive a and r from the two outputs, then evaluate",
-            "extend the output multiplier over equal input intervals",
-        ],
-        None,
-    )
+    need((input0, input1, target) == (0, 3, 5), "q21 input values changed")
+    ratio = output1 / output0
+    base = ratio ** (1 / (input1 - input0))
+    value = output0 * base ** target
+    interval_value = output1 * ratio ** ((target - input1) / (input1 - input0))
+    need(round(base) == 3 and round(value) == round(interval_value) == 972, "q21 exponential methods disagree")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == value])
+    need(opts["A"] == output1 and opts["C"] == output1 * ratio and opts["D"] == output1 * base**target,
+         "q21 distractors do not reproduce")
+    return record("exact", f"r^3={ratio}, r={base}; f({target})={value}",
+                  ["derive the per-unit base, then evaluate", "extend the three-unit multiplier over the remaining two units"], None)
 
 
 def q22(item=None):
     item = load("sat-2-m1-q22") if item is None else item
     a, b, rhs, ycoef = inputs(
-        item,
-        "a",
-        "b",
-        "rhs",
-        "ycoef",
-        task=r"What is the value of \(kc\)?",
-        bindings=[
-            bound(
-                "stem",
-                r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and "
-                r"\(kx+<<ycoef>>y=c\) has infinitely many solutions, where "
-                r"\(k\) and \(c\) are constants. What is the value of \(kc\)?",
-            )
-        ],
+        item, "a", "b", "rhs", "ycoef", task=r"What is the value of \(kc\)?",
+        bindings=[bound("stem", r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+<<ycoef>>y=c\) has infinitely many solutions, where \(k\) and \(c\) are constants. Also, \(c=2k-1\). What is the value of \(kc\)?")],
     )
-    scale = ycoef / b
-    k, c = scale * a, scale * rhs
-    val = k * c
-    c_alt = ycoef * (rhs / b)
-    k_alt = c_alt / (rhs / a)
-    need(val == k_alt * c_alt, "q22 intercept method disagrees")
+    scale_from_relation = 1 / (2 * a - rhs)
+    scale_from_y = ycoef / b
+    k, c = a * scale_from_relation, rhs * scale_from_relation
+    value = k * c
+    need(scale_from_relation == scale_from_y == 0.5, "q22 relation and coefficient scale disagree")
+    need(c == 2 * k - 1 and value == 15, "q22 additional relation does not solve")
+    intercept_c = ycoef * (rhs / b)
+    intercept_k = (intercept_c + 1) / 2
+    need(intercept_k == k and intercept_c == c and intercept_k * intercept_c == value,
+         "q22 relation and coefficient method disagree")
     options = numeric_options(item)
-    keyed(item, [k for k, v in options.items() if v == val])
-    wrong_c = rhs - b
-    need(
-        options["B"] == k * wrong_c and options["C"] == a * b and options["D"] == a * rhs,
-        "q22 distractors do not reproduce",
-    )
-    return record(
-        "exact",
-        f"scale={scale}; k={k}, c={c}; kc={val}",
-        [
-            "compare y-coefficients then multiply constants",
-            "substitute both original intercepts into the second equation",
-        ],
-        None,
-    )
-
+    keyed(item, [key for key, val in options.items() if val == value])
+    need(options["B"] == 18 and options["C"] == a * b and options["D"] == a * rhs,
+         "q22 distractors do not reproduce")
+    return record("exact", f"scale={scale_from_relation}; k={k}, c={c}; kc={value}",
+                  ["solve the added relation for the scale", "compare coefficients and verify the added relation"], None)
 
 def records():
     return {f"sat-2-m1-q{i:02d}": fn() for i, fn in zip(range(19, 23), (q19, q20, q21, q22))}

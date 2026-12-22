@@ -31,13 +31,10 @@ fingerprint:
 stem:
 - type: paragraph
   text: The system \(6x+4y=10\) and \(kx+2y=c\) has infinitely many solutions, where \(k\) and \(c\) are
-    constants. What is the value of \(kc\)?
+    constants. Also, \(c=2k-1\). What is the value of \(kc\)?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. For infinitely many solutions, the second equation must be half the first:
-    \(k=3\) and \(c=5\). Their product is \(kc=3\cdot5=15\). Alternatively, the intercepts of the first
-    line are \(5/3\) and \(5/2\). Substituting the y-intercept in the second equation gives \(c=5\), and
-    the x-intercept then gives \(5k/3=5\), so \(k=3\).'
+  text: 'Choice A is correct. Let the second equation be \(\lambda\) times the first. Then \(k=6\lambda\) and \(c=10\lambda\). The extra condition \(c=2k−1\) gives \(10\lambda=12\lambda−1\), so \(\lambda=1/2\). Thus \(k=3\), \(c=5\), and \(kc=15\). Alternatively, the coefficient ratios from the dependent equations require \(k/6=c/10=2/4=1/2\); these values satisfy the added relation and their product is 15.'
 - type: paragraph
   text: Choice B is incorrect. If the constant is mistakenly found by subtracting the y-coefficient from
     the right side, then \(c=10-4=6\), and the product is \(3\cdot6=18\).
@@ -67,7 +64,7 @@ task: What is the value of \(kc\)?
 bindings:
 - in: stem
   text: The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+<<ycoef>>y=c\) has infinitely many solutions, where
-    \(k\) and \(c\) are constants. What is the value of \(kc\)?
+    \(k\) and \(c\) are constants. Also, \(c=2k-1\). What is the value of \(kc\)?
 options:
   A: '15'
   B: '18'

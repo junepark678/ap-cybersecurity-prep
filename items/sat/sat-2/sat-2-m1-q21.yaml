@@ -22,46 +22,46 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-exponential-scale-and-growth-from-two-values
+  task_shape: infer-exponential-base-from-three-unit-growth-then-extrapolate-two-units
   concept: exponential-functions
   evidence_kind: paired-function-values
   direction: evaluate-at-new-input
 stem:
 - type: paragraph
-  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(0)=5\) and \(f(2)=45\), what is \(f(4)\)?
+  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(0)=4\) and \(f(3)=108\), what is \(f(5)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Since \(f(0)=a=5\), the second output gives \(5r^2=45\), so \(r^2=9\) and, because \(r>0\), \(r=3\). Thus \(f(4)=5\cdot3^4=405\). Alternatively, each increase of 2 in the input multiplies the output by \(45/5=9\), so \(f(4)=45\cdot9=405\).
+  text: Choice B is correct. Since \(f(0)=a=4\), the second output gives \(4r^3=108\), so \(r^3=27\) and, because \(r>0\), \(r=3\). Thus \(f(5)=4\cdot3^5=972\). Alternatively, the factor over 3 input units is \(108/4=27\); the remaining 2 units multiply the output by \(27^{2/3}=9\), so \(f(5)=108\cdot9=972\).
 - type: paragraph
-  text: 'Choice A is incorrect. The output multiplies by 9 over each 2-unit interval; using that interval multiplier only once gives \(45\), which is the output at 2, not at 4.'
+  text: 'Choice A is incorrect. The output at input 3 is 108; stopping at the known input instead of extending 2 more units gives 108.'
 - type: paragraph
-  text: 'Choice C is incorrect. Starting from the output 45 at input 2, using an exponent of 3 instead of the two remaining input units gives \(45\times3^3=1215\).'
+  text: 'Choice C is incorrect. Uses the three-unit factor 27 for the two-unit remaining gap: \(108\times27=2916\).'
 - type: paragraph
-  text: 'Choice D is incorrect. Using 45 as the scale instead of 5 and then applying the growth factor for the four-unit input gives \(45\times3^4=3645\).'
+  text: 'Choice D is incorrect. Uses the known output 108 as the scale at input 0, then applies the five-unit growth: \(108\times3^5=26244\).'
 distractors:
 - option: A
-  error: applies-two-step-growth-once
-  note: \(45\) is the output at 2; the factor 9 over a 2-unit interval must be applied once more to reach 4.
+  error: stops-at-known-input
+  note: \(108\) is the output at 3; the two additional input units still need to be accounted for.
 - option: C
-  error: uses-too-large-input-exponent
-  note: 'Starting at input 2, uses an exponent of 3 instead of 2: \(45\times3^3=1215\).'
+  error: uses-three-unit-factor-for-two-units
+  note: 'Applies the 3-unit growth factor as though the 2-unit gap were 3 units: \(108\times27=2916\).'
 - option: D
-  error: substitutes-output-for-scale
-  note: 'Uses 45 as the scale instead of 5, then computes \(45\times3^4=3645\).'
+  error: uses-output-as-scale-at-zero
+  note: 'Uses 108 as the scale at input 0 instead of 4, then computes \(108\times3^5=26244\).'
 skeleton: Infer the scale and growth factor of an exponential function from two outputs, then evaluate it at a new input.
 params:
   input0: 0
-  output0: 5
-  input1: 2
-  output1: 45
-  target: 4
+  output0: 4
+  input1: 3
+  output1: 108
+  target: 5
 task: what is
 bindings:
 - in: stem
   text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?
 options:
-  A: '45'
-  B: '405'
-  C: '1215'
-  D: '3645'
+  A: '108'
+  B: '972'
+  C: '2916'
+  D: '26244'
 key: B
