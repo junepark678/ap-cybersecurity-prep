@@ -44,8 +44,7 @@ rationale:
   text: Choice B is incorrect. Setting y=0 in the line gives x=−1, the line’s x-intercept; it is not the
     intersection coordinate.
 - type: paragraph
-  text: Choice C is incorrect. The roots −3 and 9 have midpoint (−3 + 9)/2 = 3, the axis-of-symmetry coordinate,
-    not an intersection x-coordinate.
+  text: Choice C is incorrect. The roots −3 and 9 have midpoint (−3 + 9)/2 = 3, the axis of symmetry of the difference quadratic y=x²−6x−27, not an intersection x-coordinate.
 distractors:
 - option: A
   error: selects-negative-root

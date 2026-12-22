@@ -1,21 +1,21 @@
 schema_version: 1
 id: sat-4-m2-upper-q11
 kind: function-graph
-title: Greenhouse cooling
+title: Cooling model
 window:
-  x: [0, 12]
-  y: [40, 80]
+  x: [0, 8]
+  y: [50, 80]
 grid:
   step: 5
-scale: 28
+scale: 14
 curves:
   - id: f
     expr: -3*x+77
-    domain: [0, 12]
+    domain: [0, 8]
     label:
-      text: Air temperature
-      x: 8
-      y: 50
+      text: Model
+      x: 1
+      y: 78
 points:
   - curve: f
     x: 2
