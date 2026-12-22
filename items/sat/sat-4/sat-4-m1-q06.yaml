@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: true
+  format: spr
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-plotted-quadratic
+  concept: vertex-form-function
+  evidence_kind: graph-coordinate
+  direction: find-output
+stem:
+- type: paragraph
+  text: A sensor records water depth d, in meters, at distance x, in meters, from a shoreline. The graph
+    shows the relationship.
+- type: figure
+- type: paragraph
+  text: What depth does the model give at a distance of 4 meters?
+rationale:
+- type: paragraph
+  text: At x = 4, the plotted point has y-coordinate 5. Independently, the curve has minimum (2, 1) and
+    rises by the square of the horizontal distance, so d = (4 − 2)² + 1 = 5.
+distractors:
+- value: '4'
+  error: confuses-input-output
+  note: Reports the given horizontal distance instead of the graph's depth.
+- value: '3'
+  error: subtracts-vertex-height
+  note: Finds the squared distance 4 from the vertex but subtracts the minimum depth 1.
+- value: '9'
+  error: uses-distance-from-origin
+  note: Squares the input 4 and adds the minimum depth 1, without measuring from the vertex.
+skeleton: Read a function value from a plotted nonlinear model and verify it from its vertex form.
+params:
+  dist: 4
+  vertex: 2
+  min: 1
+task: What depth does the model give at a distance of 4 meters?
+bindings:
+- in: stem
+  text: What depth does the model give at a distance of <<dist>> meters?
+- in: figure
+  at: curves.d.expr
+  text: (x-<<vertex>>)^2+<<min>>
+- in: figure
+  at: curves.d.label
+  text: d
+key:
+- '5'
+figure:
+  spec: figures/sat-4-m1-q06.fig.yaml
+  svg: figures/sat-4-m1-q06.svg
+  alt: Graph of the curve d on the interval from x = 0 to 5, with 6 marked points.
+  long_description: Reading from left to right, the curve d starts at (0, 5), falls to a low point at
+    (2, 1) and rises to (5, 10). The curve d has the marked points (0, 5), (1, 2), (2, 1), (3, 2), (4,
+    5) and (5, 10).
