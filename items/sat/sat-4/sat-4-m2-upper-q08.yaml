@@ -37,18 +37,17 @@ rationale:
     combining the left fractions gives (7x + 8)/12 = (x + 8)/3; multiplying by 12 yields 7x + 8 = 4x +
     32, again giving x = 8.
 distractors:
-- value: '3'
-  error: reports-coefficient
-  note: This reports the coefficient remaining after collecting x-terms instead of dividing the constant
-    by that coefficient.
+- value: '5'
+  error: subtracts-coefficient-from-constant
+  note: This subtracts the coefficient 3 from the parameter 8 and reports 5 without solving the equation.
 - value: '6'
-  error: subtracts-constant-terms
-  note: After clearing denominators, incorrectly subtracting 4 from 28 gives 24, and dividing by 4 gives
-    6.
-- value: '20'
-  error: drops-denominator-factor
-  note: This comes from treating the cleared equation as 3x = 24 and then using the original left-side
-    constant 20 as the solution.
+  error: divides-by-wrong-coefficient
+  note: After collecting terms, 3x = 24; dividing by the right-side coefficient 4 instead of the collected
+    coefficient 3 gives 6.
+- value: 28/3
+  error: distributes-negative-incorrectly
+  note: If −2(x − 1) is incorrectly expanded as −2x − 2, the cleared equation becomes 7x + 4 = 4x + 32,
+    so x = 28/3.
 skeleton: Clear distinct denominators in a linear equation and solve for the unknown.
 params:
   a: 3

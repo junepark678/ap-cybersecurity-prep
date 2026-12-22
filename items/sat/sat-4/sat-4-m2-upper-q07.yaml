@@ -41,9 +41,9 @@ distractors:
   error: selects-negative-root
   note: The factorization gives roots −7 and 4; this value comes from choosing the negative root despite
     the prompt requiring a positive number.
-- value: '7'
-  error: drops-root-sign
-  note: The negative root is −7; dropping its sign produces 7, which does not satisfy the equation.
+- value: '16'
+  error: reports-square-of-root
+  note: After correctly finding x = 4, this reports x² = 16 instead of the requested value of x.
 - value: '28'
   error: reports-constant
   note: This reports the magnitude of the constant term as x without solving the quadratic.
