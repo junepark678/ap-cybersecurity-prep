@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 from fractions import Fraction as F
 from pathlib import Path
@@ -62,15 +63,6 @@ def check_q07() -> dict:
                 ),
             ),
             c.bound(
-                "stem",
-                (
-                    "At consecutive integer x-values from the left edge of the "
-                    "graph to the right edge, "
-                    "f has values eleven, five, three, five, eleven, twenty-one, and thirty-five, "
-                    "respectively."
-                ),
-            ),
-            c.bound(
                 "figure",
                 "<<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>",
                 "curves.f.expr",
@@ -83,6 +75,20 @@ def check_q07() -> dict:
     c.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from source graphic")
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
     fleft, fright = expr(F(lx)), expr(F(rx))
+    expected_points = [
+        {"curve": "f", "x": lx, "y": 11},
+        {"curve": "f", "x": rx, "y": 21},
+    ]
+    c.need(spec["points"] == expected_points, "marked readings differ")
+    c.need(
+        fleft == spec["points"][0]["y"] and fright == spec["points"][1]["y"],
+        "markers disagree with curve",
+    )
+    dimensions = re.search(r'<svg[^>]*width="(\d+)"[^>]*height="(\d+)"', svg)
+    c.need(
+        dimensions is not None and max(map(int, dimensions.groups())) <= 520,
+        "SVG exceeds 520px",
+    )
     product = fleft * fright
     c.need(
         (F(minimum) + scale * (lx - vx) ** 2) * (F(minimum) + scale * (rx - vx) ** 2) == product,
@@ -94,7 +100,9 @@ def check_q07() -> dict:
         "distractors do not reproduce",
     )
     key = c.entry_checks(i, [product])
-    return c.record("exact", "evaluate source curve", ["curve evaluation", "vertex symmetry"], key)
+    return c.record(
+        "exact", "evaluate marked graph values", ["marked ordinate reads", "curve evaluation"], key
+    )
 
 
 def check_q08() -> dict:
