@@ -7,23 +7,23 @@ window:
   - 0
   - 6
   y:
-  - 0
-  - 16
+  - -4
+  - 18
 grid:
   step: 1
 scale: 30
 curves:
 - id: line
-  expr: 2*x+1
+  expr: 3*x+(-2)
   domain:
   - 0
   - 6
 points:
 - curve: line
   x: 4
-  y: 9
+  y: 10
   mark: filled
   label:
-    text: "(4, 9)"
+    text: "(4, 10)"
     dx: 8
     dy: -8

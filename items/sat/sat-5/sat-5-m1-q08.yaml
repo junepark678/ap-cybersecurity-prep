@@ -30,49 +30,48 @@ fingerprint:
   direction: find-y-coordinate-left-crossing
 stem:
 - type: paragraph
-  text: A graphing calculator displays the graphs of \(y=x*x-5\) and \(y=3x+5\). What is the y-coordinate of the left intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-2\) and \(y=x+10\). What is the y-coordinate of the left intersection?
 rationale:
 - type: paragraph
-  text: Choice A is correct. At an intersection, \(x*x-5=3x+5\), so \(x*x-3x-10=0\), or \( (x+2)(x-5)=0\). The left intersection has \(x=-2\), and \(y=(-2)^2-5=-1\). The graphs cross at \((-2,-1)\) and \((5,20)\), confirming the requested point.
+  text: Choice A is correct. At an intersection, \(x*x-2=x+10\), so \(x*x-x-12=0\), or \( (x+3)(x-4)=0\). The left intersection has \(x=-3\), and \(y=(-3)^2-2=7\). The graphs cross at \((-3,7)\) and \((4,14)\), confirming the requested point.
 - type: paragraph
-  text: Choice B is incorrect. This reports the line's y-intercept, 5, instead of the y-coordinate at the left intersection.
+  text: Choice B is incorrect. This reports the line's y-intercept, 10, instead of the y-coordinate at the left intersection.
 - type: paragraph
-  text: Choice C is incorrect. At the left intersection, adding 5 to \((-2)^2=4\) gives 9; the constant in the quadratic should be subtracted.
+  text: Choice C is incorrect. At the left intersection, adding 2 to \((-3)^2=9\) gives 11; the constant in the quadratic should be subtracted.
 - type: paragraph
-  text: Choice D is incorrect. This is the y-coordinate of the right intersection, \(3(5)+5=20\), rather than the left one.
+  text: Choice D is incorrect. Reads the line at x = 6, giving 16, instead of selecting the left intersection.
 distractors:
 - option: B
   error: reports-line-intercept
-  note: Reports the line's y-intercept 5 instead of the output at the left intersection.
+  note: Reports the line's y-intercept 10 instead of the output at the left intersection.
 - option: C
   error: adds-quadratic-constant
-  note: Adds 5 to \((-2)^2=4\), obtaining 9, instead of subtracting 5.
+  note: Adds 5 to \((-3)^2=9\), obtaining 11, instead of subtracting 2.
 - option: D
-  error: uses-right-intersection
-  note: Uses the right intersection x=5 and evaluates \(3(5)+5=20\).
+  error: uses-x-six-gridline
+  note: Reads the line at x = 6, where y = 16, instead of selecting the left intersection.
 skeleton: Graph a quadratic and a line, then find the vertical coordinate at the left of two intersections.
 params:
-  quadratic_constant: 5
-  line_slope: 3
-  line_intercept: 5
+  quadratic_constant: 2
+  line_intercept: 10
 task: the y-coordinate of the left intersection
 bindings:
 - in: stem
-  text: A graphing calculator displays the graphs of \(y=x*x-<<quadratic_constant>>\) and \(y=<<line_slope>>x+<<line_intercept>>\). What is the y-coordinate of the left intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-<<quadratic_constant>>\) and \(y=x+<<line_intercept>>\). What is the y-coordinate of the left intersection?
 - in: path
   text: x*x-<<quadratic_constant>>
 - in: path
-  text: <<line_slope>>*x+<<line_intercept>>
+  text: x+<<line_intercept>>
 options:
-  A: '-1'
-  B: '5'
-  C: '9'
-  D: '20'
+  A: '7'
+  B: '10'
+  C: '11'
+  D: '16'
 key: A
 calculator_path:
 - op: plot
-  expr: x*x-5
-  reads: quadratic graph; intersections are (-2, -1) and (5, 20)
+  expr: x*x-2
+  reads: quadratic graph; intersections are (-3, 7) and (4, 14)
 - op: plot
-  expr: 3*x+5
-  reads: line graph; select the left intersection (-2, -1)
+  expr: x+10
+  reads: line graph; select the left intersection (-3, 7)

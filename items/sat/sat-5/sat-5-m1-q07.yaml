@@ -37,31 +37,31 @@ rationale:
   text: The graph passes through ((0,1)) and rises 2 units for each 1-unit increase in (x). At (x=4),
     (y=1+2(4)=9). Reading the plotted line at (x=4) gives the same output.
 distractors:
-- value: '7'
+- value: '14'
   error: subtracts-intercept
-  note: Subtracts the intercept instead of adding it, giving 2(4) - 1 = 7.
-- value: '8'
+  note: Subtracts the intercept instead of adding it, giving 3(4) - (-2) = 14.
+- value: '12'
   error: omits-intercept
-  note: Uses the slope times the input but omits the y-intercept, giving 2(4) = 8.
-- value: '11'
+  note: Uses the slope times the input but omits the y-intercept, giving 3(4) = 12.
+- value: '13'
   error: uses-next-gridline
-  note: Reads the line one gridline to the right of the requested input, where the output is 11.
+  note: Reads the line one gridline to the right of the requested input, where the output is 13.
 skeleton: Use the graph of a linear function to evaluate it at a specified input.
 params:
   xval: 4
-  slope: 2
-  intercept: 1
+  slope: 3
+  intercept: -2
 task: For the line shown, what is the value of \(y\) when \(x=4\)?
 bindings:
 - in: stem
   text: For the line shown, what is the value of \(y\) when \(x=<<xval>>\)?
 - in: figure
   at: curves.line.expr
-  text: <<slope>>*x+<<intercept>>
+  text: <<slope>>*x+(<<intercept>>)
 key:
-- '9'
+- '10'
 figure:
   spec: figures/sat-5-m1-q07.fig.yaml
   svg: figures/sat-5-m1-q07.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with 1 marked point.
-  long_description: Reading from left to right, the curve line starts at (0, 1), rises to (6, 13). The curve line has the marked points (4, 9) (labelled).
+  long_description: Reading from left to right, the curve line starts at (0, −2), rises to (6, 16). The curve line crosses the x-axis from below to above at x = about 0.67. The curve line has the marked points (4, 10) (labelled).
