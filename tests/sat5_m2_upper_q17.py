@@ -188,9 +188,8 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(21) if item is None else item
-    k, a, b, d, m, g, old, new = checks.inputs(
+    a, b, d, m, g, old, new = checks.inputs(
         item,
-        "k",
         "a",
         "b",
         "d",
@@ -202,14 +201,14 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"For the equation \(<<k>>(<<a>>x−<<b>>)+<<d>>=<<m>>x+c\), the solution is \(x=<<given>>\) when \(c=<<old_c>>\). If \(c=<<new_c>>\), what is the solution to the equation?",  # noqa: E501
+                r"For the equation \(k(<<a>>x−<<b>>)+<<d>>=<<m>>x+c\), where \(k\) is a constant, the solution is \(x=<<given>>\) when \(c=<<old_c>>\). If \(c=<<new_c>>\), what is the solution to the equation?",  # noqa: E501
             )
         ],
     )
-    inferred = (m * g + old - d) / (a * g - b)
+    k = Fraction(m * g + old - d, a * g - b)
     ans = (k * b - d + new) / (k * a - m)
     checks.need(
-        (inferred, ans, (k * a * ans - k * b + d), (m * ans + new)) == (5, -2, -42, -42),
+        (k, ans, (k * a * ans - k * b + d), (m * ans + new)) == (5, -2, -42, -42),
         "hidden multiplier or new solution disagrees",
     )
     checks.need(

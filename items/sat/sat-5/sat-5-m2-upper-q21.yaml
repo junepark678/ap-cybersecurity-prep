@@ -30,7 +30,7 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: For the equation \(5(2x−5)+3=4x+c\), the solution is \(x=4\) when \(c=2\). If \(c=-34\), what
+  text: For the equation \(k(2x−5)+3=4x+c\), where \(k\) is a constant, the solution is \(x=4\) when \(c=2\). If \(c=-34\), what
     is the solution to the equation?
 rationale:
 - type: paragraph
@@ -38,28 +38,25 @@ rationale:
     and \(k=5\). With \(c=−34\), the equation becomes \(5(2x−5)+3=4x−34\), hence \(10x−22=4x−34\), \(6x=−12\),
     and \(x=−2\).
 - type: paragraph
-  text: Choice B is incorrect. After expanding, omits the +3 and solves 10x−25=4x−34, obtaining x=−3/2.
+  text: Choice B is incorrect. After inferring \(k=5\), omits the +3 and solves \(10x−25=4x−34\), obtaining \(x=−3/2\).
 - type: paragraph
-  text: Choice C is incorrect. Uses the solution from the equation with the old value of c without solving
-    the changed equation.
+  text: Choice C is incorrect. Reuses the old solution \(x=4\) without solving the changed equation.
 - type: paragraph
-  text: Choice D is incorrect. After expansion, incorrectly changes −34 to +34 when moving the constant,
-    obtaining 6x=56 and x=28/3.
+  text: Choice D is incorrect. After inferring \(k=5\) and expanding, incorrectly changes \(-34\) to \(+34\) when moving the constant, obtaining \(6x=56\) and \(x=28/3\).
 distractors:
 - option: B
   error: omits-added-constant
-  note: After expanding, omits the +3 and solves 10x−25=4x−34, obtaining x=−3/2.
+  note: After inferring k=5, omits the +3 and solves 10x−25=4x−34, obtaining x=−3/2.
 - option: C
   error: reuses-old-solution
-  note: Uses the solution from the equation with the old value of c without solving the changed equation.
+  note: Reuses the old solution x=4 without solving the changed equation.
 - option: D
   error: reverses-constant-sign
-  note: After expansion, incorrectly changes −34 to +34 when moving the constant, obtaining 6x=56 and
+  note: After inferring k=5 and expanding, incorrectly changes −34 to +34 when moving the constant, obtaining 6x=56 and
     x=28/3.
 skeleton: Infer a hidden multiplier from a known solution, then solve the resulting linear equation after
   a constant changes.
 params:
-  k: 5
   a: 2
   b: 5
   d: 3
@@ -70,7 +67,7 @@ params:
 task: what is the solution to the equation?
 bindings:
 - in: stem
-  text: For the equation \(<<k>>(<<a>>x−<<b>>)+<<d>>=<<m>>x+c\), the solution is \(x=<<given>>\) when
+  text: For the equation \(k(<<a>>x−<<b>>)+<<d>>=<<m>>x+c\), where \(k\) is a constant, the solution is \(x=<<given>>\) when
     \(c=<<old_c>>\). If \(c=<<new_c>>\), what is the solution to the equation?
 options:
   A: −2
