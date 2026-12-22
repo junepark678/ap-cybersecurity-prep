@@ -94,9 +94,8 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q12") if item is None else item
-    prior_printed, current, increase, projection_increase = checks.inputs(
+    current, increase, projection_increase = checks.inputs(
         item,
-        "prior",
         "current",
         "increase",
         "projection_increase",
@@ -104,8 +103,8 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A museum had <<prior>> visitors last year. This year's count of <<current>> is "
-                "<<increase>>% higher. Next year's count is projected to be "
+                "This year, a museum had <<current>> visitors, <<increase>>% more than last year. "
+                "Next year's count is projected to be "
                 "<<projection_increase>>% higher than last year's count. By what percent is "
                 "next year's projected count lower than this year's count?",
             )
@@ -134,8 +133,8 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "calculator path differs",
     )
     checks.need(
-        (prior_printed, current, increase, projection_increase, prior, next_year, decrease, answer)
-        == (50000, 60000, 20, 5, 50000, 52500, 7500, Fraction(25, 2))
+        (current, increase, projection_increase, prior, next_year, decrease, answer)
+        == (60000, 20, 5, 50000, 52500, 7500, Fraction(25, 2))
         and current == prior * Fraction(100 + increase, 100)
         and next_year == prior * Fraction(100 + projection_increase, 100),
         "reverse/second-change calculations disagree",
