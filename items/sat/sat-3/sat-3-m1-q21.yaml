@@ -30,35 +30,35 @@ fingerprint:
   direction: interval-between-crossings-to-tenth
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^{2}−8x+2\) and \(y=3x\) intersect at two points. For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
+  text: The graphs of \(y=x^{2}−8x+2\) and \(y=3x\) intersect at two points. For which x-interval is the quadratic graph below the line? Use the signs to show whether the actual crossings are included; give boundaries to the nearest tenth.
 rationale:
 - type: paragraph
   text: "Choice B is correct. Equating the graphs gives \\(x^2-11x+2=0\\), with exact roots \\( (11\\pm\\sqrt{113})/2\\approx0.1849,10.8151\\). These round to 0.2 and 10.8. Since the quadratic difference opens upward, it is negative strictly between the exact roots. Thus the interval has excluded exact crossings, displayed as rounded boundary approximations: \\(0.2<x<10.8\\)."
 - type: paragraph
-  text: "Choice A is incorrect. It selects both exterior rays using the rounded cutoffs, \\(x\\leq0.2\\) or \\(x\\geq10.8\\). The exact crossings are about 0.1849 and 10.8151, so 0.2 and 10.8 are not equality points. The quadratic is below the line at both rounded values and above only outside the exact crossings."
+  text: "Choice A is incorrect. It selects the exterior rays, where the quadratic is above the line, and includes the actual crossings at approximately 0.1849 and 10.8151. The inequality is strict, so neither exact crossing belongs in the solution. The rounded labels 0.2 and 10.8 lie between the crossings, where the quadratic is below the line."
 - type: paragraph
   text: "Choice C is incorrect. Omitting the line term leads to \\(x^2-8x+2=0\\), whose roots \\(4\\pm\\sqrt{14}\\) are about 0.258 and 7.742, rounding to 0.3 and 7.7."
 - type: paragraph
-  text: "Choice D is incorrect because it includes the displayed endpoint values. Equality occurs only at the exact crossings, about 0.1849 and 10.8151; the graph is strictly below at 0.2 and 10.8. Rounding approximates the boundary locations and does not turn the exact crossings into those decimal values."
+  text: "Choice D is incorrect because it stops at the rounded labels 0.2 and 10.8, leaving out parts of the solution interval between each label and the actual crossings. The strict inequality excludes the exact crossings, approximately 0.1849 and 10.8151; the rounded labels themselves are inside the interval where the quadratic is below the line."
 distractors:
 - option: A
   error: selects-exterior-rays
-  note: 'Selects both exterior rays, including the exact crossing points: \(x\leq(11-\sqrt{113})/2\) or \(x\geq(11+\sqrt{113})/2\).'
+  note: 'Selects exterior rays where the quadratic is above the line and includes both actual crossings, even though the strict inequality excludes those equality points.'
 - option: C
   error: omits-line-expression
   note: Omits the line expression when setting the graphs equal, solving x²−8x+2=0 and getting boundaries 0.3 and 7.7.
 - option: D
   error: includes-intersection-endpoints
-  note: Includes the crossing values as endpoints, although the graphs are equal there and the requested relation is strictly below.
+  note: Stops at the rounded labels, which lie inside the solution interval, and omits the short portions between those labels and the actual crossings.
 skeleton: Find where an upward-opening quadratic is below a line by using both rounded intersection boundaries.
 params:
   quadratic_linear: 8
   quadratic_constant: 2
   line_slope: 3
-task: For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
+task: For which x-interval is the quadratic graph below the line? Use the signs to show whether the actual crossings are included; give boundaries to the nearest tenth.
 bindings:
 - in: stem
-  text: The graphs of \(y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>\) and \(y=<<line_slope>>x\) intersect at two points. For which x-interval is the quadratic graph below the line? Give the interval boundaries to the nearest tenth.
+  text: The graphs of \(y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>\) and \(y=<<line_slope>>x\) intersect at two points. For which x-interval is the quadratic graph below the line? Use the signs to show whether the actual crossings are included; give boundaries to the nearest tenth.
 options:
   A: x ≤ 0.2 or x ≥ 10.8
   B: 0.2 < x < 10.8
