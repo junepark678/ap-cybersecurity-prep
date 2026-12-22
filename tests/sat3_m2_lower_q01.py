@@ -22,12 +22,12 @@ from sat_form_checks import (
 
 ITEMS = Path("items/sat/sat-3")
 
-Q01_TASK = "What is the smaller x-coordinate of the intersections?"
+Q01_TASK = "What is the y-coordinate of that point?"
 Q01_BINDINGS = [
     bound(
         "stem",
-        r"The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. "
-        "What is the smaller x-coordinate of the intersections?",
+        r"The graphs of \(y=\sqrt{x+<<radicand_offset>>}\) and \(y=<<line_intercept>>-x\) "
+        "intersect at one point. What is the y-coordinate of that point?",
     )
 ]
 
@@ -60,36 +60,32 @@ Q05_BINDINGS = [
 
 
 def check_q01(item: dict[str, Any]) -> dict[str, Any]:
-    m, c, power = inputs(item, "m", "c", "power", task=Q01_TASK, bindings=Q01_BINDINGS)
-    # Check that both plotted crossings match the supplied equations.
-    need(power == 2, "the first graph must be quadratic")
-    discriminant = m * m + 4 * c
-    need(discriminant > 0, "the graphs must have two intersections")
-    root = int(discriminant**0.5)
-    need(root * root == discriminant, "the intersection roots must be integral")
-    roots = sorted(((m - root) / 2, (m + root) / 2))
-    need(all(x * x == m * x + c for x in roots), "intersection substitution fails")
-    need(roots == [1, 5], "graph crossings are not the intended direct readings")
+    intercept, offset = inputs(
+        item, "line_intercept", "radicand_offset", task=Q01_TASK, bindings=Q01_BINDINGS
+    )
+    x, y = 5, 4
+    need(intercept == 9 and offset == 11, "graph parameters differ from the intended direct reading")
+    need(y * y == x + offset and y == intercept - x, "intersection substitution fails")
     options = numeric_options(item)
-    keyed(item, [letter for letter, value in options.items() if value == roots[0]])
+    keyed(item, [letter for letter, value in options.items() if value == y])
     wrong = {
-        "chooses-larger-intersection": roots[1],
-        "reports-y-coordinate": roots[1] ** 2,
-        "adds-slope-and-root": m + roots[0],
+        "reports-x-coordinate": x,
+        "reports-radicand-offset": offset,
+        "evaluates-line-at-negative-four": intercept + 4,
     }
     for d in item["distractors"]:
         need(options[d["option"]] == wrong[d["error"]], f"{d['error']} does not produce its option")
     path = item["calculator_path"]
     need(
         len(path) == 2
-        and path[0]["expr"] == "x^2"
-        and path[1]["expr"] == f"{m}*x{c}",
+        and path[0]["expr"] == "sqrt(x+11)"
+        and path[1]["expr"] == f"{intercept}-x",
         "calculator plots disagree with source equations",
     )
     return record(
         "structural",
-        "direct graph reading of the smaller intersection",
-        ["read-crossing-input", "confirm-calculator-plots"],
+        "direct graph reading of the shared y-coordinate",
+        ["read-intersection-ordinate", "confirm-calculator-plots"],
     )
 
 

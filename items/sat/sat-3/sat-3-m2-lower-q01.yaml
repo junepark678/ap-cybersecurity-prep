@@ -24,54 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: line-parabola-intersections
+  task_shape: square-root-line-intersection
   concept: nonlinear-system-solutions
   evidence_kind: calculator-graph
-  direction: find-smaller-x-coordinate
+  direction: find-common-y-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2\) and \(y=6x-5\) intersect at two points. What is the smaller x-coordinate
-    of the intersections?
+  text: The graphs of \(y=\sqrt{x+11}\) and \(y=9-x\) intersect at one point. What is the y-coordinate
+    of that point?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graphing calculator shows the curves crossing at (1,1) and (5,25), so the smaller
-    x-coordinate is 1.
+  text: Choice A is correct. The graphs cross at (5,4), so the y-coordinate of their intersection is 4.
 - type: paragraph
-  text: Choice B is incorrect. It is the larger x-coordinate of the two intersections, 5.
+  text: Choice B is incorrect. It is the x-coordinate of the intersection, not its y-coordinate.
 - type: paragraph
-  text: Choice C is incorrect. It reports the y-coordinate at the larger intersection, 25, instead of an x-coordinate.
+  text: Choice C is incorrect. It reports the 11 inside the square-root expression instead of the graph's output.
 - type: paragraph
-  text: Choice D is incorrect. It adds the line's slope and the smaller x-coordinate, 6+1=7.
+  text: Choice D is incorrect. It is the line's output at x=−4, not at the x-coordinate of the intersection.
 distractors:
 - option: B
-  error: chooses-larger-intersection
-  note: It is the larger x-coordinate of the two intersections, 5.
-- option: D
-  error: reports-y-coordinate
-  note: It reports the y-coordinate at the larger intersection, 25, instead of an x-coordinate.
+  error: reports-x-coordinate
+  note: It is the x-coordinate of the intersection, not its y-coordinate.
 - option: C
-  error: adds-slope-and-root
-  note: It adds the line's slope and the smaller x-coordinate, 6+1=7.
-skeleton: Read the smaller x-coordinate where a quadratic and a line cross on a graphing calculator.
+  error: reports-radicand-offset
+  note: It reports the 11 inside the square-root expression instead of the graph's output.
+- option: D
+  error: evaluates-line-at-negative-four
+  note: It is the line's output at x=−4, not at the x-coordinate of the intersection.
+skeleton: Read the common y-coordinate where a square-root graph and a line cross on a graphing calculator.
 params:
-  m: 6
-  c: -5
-  power: 2
-task: What is the smaller x-coordinate of the intersections?
+  line_intercept: 9
+  radicand_offset: 11
+task: What is the y-coordinate of that point?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. What is the smaller
-    x-coordinate of the intersections?
+  text: The graphs of \(y=\sqrt{x+<<radicand_offset>>}\) and \(y=<<line_intercept>>-x\) intersect at one point. What is the y-coordinate of that point?
 options:
-  A: '1'
+  A: '4'
   B: '5'
-  C: '7'
-  D: '25'
+  C: '11'
+  D: '13'
 key: A
 calculator_path:
 - op: plot
-  expr: x^2
-  reads: parabola y = x squared
+  expr: sqrt(x+11)
+  reads: square-root graph y = square root of x plus 11
 - op: plot
-  expr: 6*x-5
-  reads: line y = 6x minus 5
+  expr: 9-x
+  reads: line y = 9 minus x
