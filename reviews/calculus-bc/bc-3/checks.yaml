@@ -1052,7 +1052,7 @@ rows:
     solvers: []
 - item: bc-3-frq-b-q03
   response_format: paper
-  item_hash: 8445ab57554f54f5ce6e39faf06c81e0acdd39da1a654283fc842152b202342b
+  item_hash: 5adb99c9eca112bf06487639b1a1f44ce36f2b7f8347c543c20fc5a048b6499c
   author:
     model: gpt-6-luna
     family: openai
@@ -1086,8 +1086,7 @@ rows:
   status: agree
   adjudication: null
   part: c
-  reference_answer: The integral diverges because its truncated integral grows without
-    bound.
+  reference_answer: The integral converges.
   points:
   - id: c1
     reference: true
