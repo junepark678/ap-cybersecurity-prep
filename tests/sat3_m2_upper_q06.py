@@ -187,35 +187,38 @@ def check_q09() -> dict:
 
 def check_q10() -> dict:
     i = c.load("sat-3-m2-upper-q10")
-    power, total, product, zero = c.inputs(
+    power, total, product, zero, shift = c.inputs(
         i,
         "power",
         "sum",
         "product",
         "zero",
+        "shift",
         task="What is the greater solution?",
         bindings=[
             c.bound(
                 "stem",
-                r"The equation \(x^{<<power>>} - <<sum>>x + <<product>> = "
-                r"<<zero>>\) has two real solutions. What is the greater solution?",
+                r"The equation \((x - <<shift>>)^<<power>> - <<sum>>(x - <<shift>>) + "
+                r"<<product>> = <<zero>>\) has two real solutions. What is the greater solution?",
             )
         ],
     )
-    c.need(power == 2 and zero == 0, "quadratic form differs")
+    c.need(power == 2 and zero == 0 and shift == 5, "quadratic form differs")
     disc = total * total - 4 * product
     roots = (F(total) - F(disc) ** F(1, 2)) / 2, (F(total) + F(disc) ** F(1, 2)) / 2
+    solutions = tuple(root + shift for root in roots)
     c.need(disc == 64 and roots == (9, 17), "quadratic formula differs")
     c.need((F(9 * 17), F(9 + 17)) == (product, total), "factored roots differ")
+    c.need(solutions == (14, 22), "shifted solutions differ")
     opts = c.numeric_options(i)
-    c.keyed(i, [letter for letter, value in opts.items() if value == roots[1]])
-    c.need(opts == {"A": F(9), "B": F(13), "C": F(15), "D": F(17)}, "options differ")
+    c.keyed(i, [letter for letter, value in opts.items() if value == solutions[1]])
+    c.need(opts == {"A": F(14), "B": F(17), "C": F(18), "D": F(22)}, "options differ")
     c.need(
-        (roots[0], (roots[0] + roots[1]) / 2, total / 2 + (roots[1] - roots[0]) / 4)
+        (roots[0] + shift, roots[1], (solutions[0] + solutions[1]) / 2)
         == (opts["A"], opts["B"], opts["C"]),
         "distractor errors do not reproduce",
     )
-    return c.record("exact", "quadratic roots", ["factorization", "quadratic formula"])
+    return c.record("exact", "shifted quadratic roots", ["factorization", "variable shift"])
 
 
 def records() -> dict[str, dict]:
@@ -251,6 +254,7 @@ def test_all_five_assigned_items_pass() -> None:
         ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
         ("sat-3-m2-upper-q09.yaml", "px: 5", "px: 6"),
         ("sat-3-m2-upper-q10.yaml", "product: 153", "product: 154"),
+        ("sat-3-m2-upper-q10.yaml", "shift: 5", "shift: 6"),
     ],
 )
 def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) -> None:
