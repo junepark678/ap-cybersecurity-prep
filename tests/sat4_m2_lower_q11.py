@@ -66,7 +66,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "confuses-rise-with-run": Fraction(target - start, 4),
+        "reports-elapsed-time-from-marked-point": Fraction(target - 11, rate),
         "uses-x-coordinate-as-intercept": Fraction(target - 2, rate),
         "omits-intercept": Fraction(target, rate),
     }
@@ -76,8 +76,6 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
             opts[d["option"]] == (
                 Fraction(107, 10)
                 if d["error"] == "omits-intercept"
-                else Fraction(68, 10)
-                if d["error"] == "confuses-rise-with-run"
                 else value
             ),
             f"unreproduced {d['error']}",
