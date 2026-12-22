@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: graph-linear-quadratic-system
+  concept: positive-intersection
+  evidence_kind: two-function-plots
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: The graphs of \(y=x^{2}\) and \(y=3x+40\) intersect at two points. What is the positive x-coordinate
+    of an intersection?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The intersections satisfy x²=3x+40, so x²−3x−40=0=(x−8)(x+5). Thus the x-coordinates
+    are 8 and −5, and the positive one is 8. Substitution checks: at x=8 both y-values are 64.'
+- type: paragraph
+  text: Choice A is incorrect. Divides the slope 3 by an assumed adjustment to get a small coordinate;
+    not supported.
+- type: paragraph
+  text: Choice B is incorrect. Drops the line’s constant term and solves x²=3x, whose positive solution
+    is 3.
+- type: paragraph
+  text: Choice C is incorrect. Reads the positive crossing one unit to the left of its actual location
+    at 8.
+distractors:
+- option: A
+  error: uses-intercept-slope-ratio
+  note: Divides the slope 3 by an assumed adjustment to get a small coordinate; not supported.
+- option: B
+  error: omits-intercept
+  note: Drops the line’s constant term and solves x²=3x, whose positive solution is 3.
+- option: C
+  error: graph-reading-error
+  note: Reads the positive crossing one unit to the left of its actual location at 8.
+skeleton: Graph a quadratic and a line, then identify the positive x-coordinate where their y-values agree.
+params:
+  power: 2
+  slope: 3
+  intercept: 40
+task: What is the positive x-coordinate of an intersection?
+bindings:
+- in: stem
+  text: The graphs of \(y=x^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) intersect at two points.
+    What is the positive x-coordinate of an intersection?
+- in: path
+  text: x^<<power>>
+- in: path
+  text: <<slope>>*x+<<intercept>>
+options:
+  A: '2'
+  B: '3'
+  C: '7'
+  D: '8'
+key: D
+calculator_path:
+- op: plot
+  expr: x^2
+  reads: Plot the quadratic function.
+- op: plot
+  expr: 3*x+40
+  reads: Plot the linear function and locate the positive intersection.
