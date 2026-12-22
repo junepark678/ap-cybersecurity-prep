@@ -24,54 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: controlled-materials-test
-  concept: repeated-corrosion-measurements
+  concept: sound-and-herb-germination
   evidence_kind: comparative-measurement
   direction: support-specific-treatment
 passage:
   kind: text
   paragraphs:
-  - A materials scientist compared two coatings intended to slow corrosion on steel clips. The clips
-    were divided between the coatings, submerged in the same salt solution, and examined after equal
-    intervals. Investigators recorded the number of new rust spots on each clip. The coating labeled
-    K had a lower average spot count than coating L after each of the three inspections. The team
-    cautioned that the clips were small and uniformly cut, so the experiment did not establish how
-    either coating would perform on larger structures with joints or scratches.
+  - A greenhouse team tested whether a brief sound affected the germination of herb seeds. It placed
+    equal numbers of seeds from one packet on identical trays, played a low tone near half the trays
+    each morning, and kept the others in the same room without the tone. After ten days, a larger
+    share of seeds on the sound-exposed trays had sprouted. The team noted that it had tested only
+    one seed variety and one sound level, so the result did not show whether other varieties would
+    respond similarly.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses evidence from the passage to support the claim that coating
-    K slowed corrosion more than coating L?
+  text: Which choice most effectively uses evidence from the passage to support the claim that the
+    brief tone was associated with greater seed germination in this trial?
 options:
-  A: At all three inspections, clips with coating K had a lower average number of new rust spots
-    than clips with coating L.
-  B: Both groups of clips were submerged in the same salt solution and checked at equal intervals.
-  C: The experiment did not establish how the coatings would perform on large structures with joints
-    or scratches.
-  D: The investigators used small, uniformly cut clips so the two coating groups could be compared.
+  A: More seeds sprouted on tone-exposed trays than on comparison trays after ten days.
+  B: The trays were identical and held equal numbers of seeds from one packet.
+  C: The team tested only one variety of herb seed and one sound level.
+  D: The tone-exposed trays had a smaller share of seeds sprout after ten days.
 key: A
 support:
   quotes:
-  - lower average spot count than coating L after each of the three inspections
+  - a larger share of seeds on the sound-exposed trays had sprouted
 rationale:
 - type: paragraph
-  text: Choice A is correct. The repeated rust-spot comparison directly measures corrosion and consistently
-    favors coating K.
+  text: Choice A is correct. The greater share sprouting on tone-exposed trays is the measured outcome
+    supporting an effect on germination.
 - type: paragraph
-  text: Choice B is incorrect. These controls make the comparison fair but do not report which coating
-    slowed corrosion.
+  text: Choice B is incorrect. This describes how the trays were set up, but gives no germination
+    outcome.
 - type: paragraph
-  text: Choice C is incorrect. This qualification concerns generalizing beyond the tested clips,
-    not the observed difference between coatings.
+  text: Choice C is incorrect. This limits how broadly the finding can be applied; it does not report
+    the result for the tested seeds.
 - type: paragraph
-  text: Choice D is incorrect. The sample description explains the setup but provides no outcome
-    supporting K over L.
+  text: Choice D is incorrect. The passage reports a larger share sprouting on tone-exposed trays.
 distractors:
 - option: B
   error: method-not-result
-  note: These controls make the comparison fair but do not report which coating slowed corrosion.
+  note: This describes how the trays were set up, but gives no germination outcome.
 - option: C
   error: scope-limit
-  note: This qualification concerns generalizing beyond the tested clips, not the observed difference
-    between coatings.
+  note: This limits how broadly the finding can be applied; it does not report the result for the
+    tested seeds.
 - option: D
-  error: sample-description
-  note: The sample description explains the setup but provides no outcome supporting K over L.
+  error: reversed-result
+  note: The passage reports a larger share sprouting on tone-exposed trays.
