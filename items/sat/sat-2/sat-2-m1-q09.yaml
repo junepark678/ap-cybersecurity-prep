@@ -1,5 +1,5 @@
 schema_version: 1
-revision: 1
+revision: 2
 form: sat-2
 id: sat-2-m1-q09
 slot:
@@ -20,68 +20,126 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: probability-union-from-four-counts
+  task_shape: overlapping-two-way-union-probability
   concept: probability-union
-  evidence_kind: data-display
-  direction: favorable-count-over-total-count
+  evidence_kind: two-way-table
+  direction: add-overlap-subtract-once
 stem:
 - type: paragraph
-  text: A tray is selected at random from all trays sold in the four weeks shown. What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
-- type: figure
+  text: A club surveyed members about whether they attended a workshop and whether
+    they borrowed a book. One member is selected at random. What is the probability
+    that the member attended the workshop or borrowed a book? Give your answer as
+    a fraction.
+- type: table
+  columns:
+  - Group
+  - Borrowed a book
+  - Did not borrow a book
+  - Total
+  rows:
+  - - Attended workshop
+    - <<both>>
+    - <<attended_only>>
+    - <<attended_total>>
+  - - Did not attend workshop
+    - <<borrowed_only>>
+    - <<neither>>
+    - <<not_attended>>
+  - - Total
+    - <<borrowed_total>>
+    - <<not_borrowed>>
+    - <<all>>
+  alt: Two-way table. Attended workshop and borrowed a book, 18; attended and did
+    not borrow, 12; attended total, 30. Did not attend and borrowed, 10; did not attend
+    and did not borrow, 20; row total, 30. Column totals are 28 and 32, with 60 members
+    overall.
 rationale:
 - type: paragraph
-  text: The favorable counts are 25 + 32 = 57, and the total number of trays is 18 + 25 + 21 + 32 = 96. Thus the probability is 57/96 = 19/32. Equivalently, 57 of every 96 equally likely trays came from weeks 2 or 4, giving 57/96 before simplifying.
+  text: The union includes everyone who attended (30) and everyone who borrowed (28),
+    but the 18 members in both groups are counted twice, so the favorable count is
+    30 + 28 − 18 = 40. There are 60 members total, giving 40/60 = 2/3. Alternatively,
+    the union is everyone except the 20 who neither attended nor borrowed, so (60
+    − 20)/60 = 2/3.
 distractors:
-- value: '1/2'
-  error: counts-weeks-instead-of-trays
-  note: Counts the two selected weeks out of the four weeks, treating weeks rather than trays as equally likely.
-- value: '1/3'
-  error: uses-week-4-only
-  note: Uses only the 32 trays from week 4 and divides by the 96 trays overall.
-- value: '13/32'
-  error: takes-complement
-  note: Counts weeks 1 and 3, 18 + 21 = 39, then divides by 96 instead of selecting weeks 2 and 4.
-skeleton: Add the counts in the selected weeks, divide by the total count, and simplify.
+- value: 29/30
+  error: double-counts-intersection
+  note: 'Adds the row and column totals without removing their overlap: (30 + 28)/60
+    = 29/30.'
+- value: 3/10
+  error: counts-intersection-only
+  note: 'Counts only members who did both activities: 18/60 = 3/10.'
+- value: 1/3
+  error: takes-neither-complement-as-union
+  note: 'Counts the 20 members who did neither: 20/60 = 1/3.'
+skeleton: Combine two event totals and remove the shared group once, then divide by
+  the full population.
 params:
-  w1: 18
-  w2: 25
-  w3: 21
-  w4: 32
-  w1no: 1
-  w2no: 2
-  w3no: 3
-  w4no: 4
-task: What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
+  both: 18
+  attended_only: 12
+  borrowed_only: 10
+  neither: 20
+  attended_total: 30
+  borrowed_total: 28
+  not_borrowed: 32
+  not_attended: 30
+  all: 60
+task: What is the probability that the member attended the workshop or borrowed a
+  book? Give your answer as a fraction.
 bindings:
 - in: stem
-  text: A tray is selected at random from all trays sold in the four weeks shown. What is the probability that it was sold in week 2 or week 4? Give your answer as a fraction.
-- in: figure
-  at: title
-  text: Seedling trays sold by week
-- in: figure
-  at: x_label
-  text: Week
-- in: figure
-  at: y_label
-  text: Trays sold
-- in: figure
-  at: categories
-  text: <<w1no>>, <<w2no>>, <<w3no>>, <<w4no>>
-- in: figure
-  at: series.trays.label
-  text: Trays
-- in: figure
-  at: series.trays.values
-  text: <<w1>>, <<w2>>, <<w3>>, <<w4>>
+  text: What is the probability that the member attended the workshop or borrowed
+    a book? Give your answer as a fraction.
+- in: stem
+  at: 1.rows.0.0
+  text: Attended workshop
+- in: stem
+  at: 1.rows.0.1
+  text: <<both>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<attended_only>>
+- in: stem
+  at: 1.rows.0.3
+  text: <<attended_total>>
+- in: stem
+  at: 1.rows.1.0
+  text: Did not attend workshop
+- in: stem
+  at: 1.rows.1.1
+  text: <<borrowed_only>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<neither>>
+- in: stem
+  at: 1.rows.1.3
+  text: <<not_attended>>
+- in: stem
+  at: 1.rows.2.0
+  text: Total
+- in: stem
+  at: 1.rows.2.1
+  text: <<borrowed_total>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<not_borrowed>>
+- in: stem
+  at: 1.rows.2.3
+  text: <<all>>
+- in: stem
+  at: 1.columns.0
+  text: Group
+- in: stem
+  at: 1.columns.1
+  text: Borrowed a book
+- in: stem
+  at: 1.columns.2
+  text: Did not borrow a book
+- in: stem
+  at: 1.columns.3
+  text: Total
 key:
-- '19/32'
-figure:
-  spec: figures/sat-2-m1-q09.fig.yaml
-  svg: figures/sat-2-m1-q09.svg
-  alt: 'Bar graph: Seedling trays sold by week. The horizontal axis shows Week, with the categories 1,
-    2, 3 and 4; the vertical axis shows Trays sold from 0 to 35. It shows Trays.'
-  long_description: 'Trays by week: 1: 18; 2: 25; 3: 21; 4: 32.'
+- 2/3

@@ -23,124 +23,36 @@ from sat_form_checks import (
 
 
 def check_q09(item: dict) -> None:
-    w1, w2, w3, w4 = inputs(
-        item,
-        "w1",
-        "w2",
-        "w3",
-        "w4",
-        task=(
-            "What is the probability that it was sold in week 2 or week 4? "
-            "Give your answer as a fraction."
-        ),
-        bindings=[
-            bound(
-                "stem",
-                (
-                    "A tray is selected at random from all trays sold in the four weeks shown. "
-                    "What is the probability that it was sold in week 2 or week 4? "
-                    "Give your answer as a fraction."
-                ),
-            ),
-            bound("figure", "Seedling trays sold by week", "title"),
-            bound("figure", "Week", "x_label"),
-            bound("figure", "Trays sold", "y_label"),
-            bound("figure", "<<w1no>>, <<w2no>>, <<w3no>>, <<w4no>>", "categories"),
-            bound("figure", "Trays", "series.trays.label"),
-            bound("figure", "<<w1>>, <<w2>>, <<w3>>, <<w4>>", "series.trays.values"),
-        ],
+    both, attended_only, borrowed_only, neither = inputs(
+        item, "both", "attended_only", "borrowed_only", "neither",
+        task="What is the probability that the member attended the workshop or borrowed a book? Give your answer as a fraction.",
+        bindings=[bound("stem", "What is the probability that the member attended the workshop or borrowed a book? Give your answer as a fraction.")] + [bound("stem", value, f"1.rows.{ri}.{ci}") for ri, row in enumerate([["Attended workshop", "<<both>>", "<<attended_only>>", "<<attended_total>>"], ["Did not attend workshop", "<<borrowed_only>>", "<<neither>>", "<<not_attended>>"], ["Total", "<<borrowed_total>>", "<<not_borrowed>>", "<<all>>"]]) for ci, value in enumerate(row)] + [bound("stem", value, f"1.columns.{ci}") for ci, value in enumerate(["Group", "Borrowed a book", "Did not borrow a book", "Total"])],
     )
-    total = w1 + w2 + w3 + w4
-    favorable = w2 + w4
-    probability = Fraction(favorable, total)
-    need(probability == Fraction(19, 32), "week-2-or-week-4 probability is not 19/32")
-    need(Fraction(w2 + w4, total) == 1 - Fraction(w1 + w3, total), "complement calculation failed")
-    need(favorable == 57 and total == 96, "figure values do not produce 57 of 96")
-    need(item["key"] == ["19/32"], "SPR key changed")
-    # The SAT numeric parser accepts this equivalent fraction.
-    need(
-        numeric_key_value("57/96") == numeric_key_value(item["key"][0]) == probability,
-        "57/96 is not accepted as equivalent to the key",
-    )
-    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
-    need(
-        "25 + 32 = 57" in rationale and "18 + 25 + 21 + 32 = 96" in rationale,
-        "rationale does not calculate from the display",
-    )
-    errors = {d["error"]: d["value"] for d in item["distractors"]}
-    need(
-        errors
-        == {
-            "counts-weeks-instead-of-trays": "1/2",
-            "uses-week-4-only": "1/3",
-            "takes-complement": "13/32",
-        },
-        "probability distractor calculations changed",
-    )
-    need(
-        Fraction(2, 4) == Fraction(1, 2)
-        and Fraction(w4, total) == Fraction(1, 3)
-        and Fraction(w1 + w3, total) == Fraction(13, 32),
-        "wrong-answer calculations do not match source values",
-    )
+    attended = both + attended_only
+    borrowed = both + borrowed_only
+    total = both + attended_only + borrowed_only + neither
+    union = attended + borrowed - both
+    need((attended, borrowed, total, union) == (30, 28, 60, 40), "table totals changed")
+    need(Fraction(union, total) == Fraction(total - neither, total) == Fraction(2, 3), "union methods disagree")
+    need(item["key"] == ["2/3"], "SPR key changed")
+    need(numeric_key_value("40/60") == numeric_key_value(item["key"][0]) == Fraction(2, 3), "equivalent fraction not accepted")
+    wrong = {d["error"]: d["value"] for d in item["distractors"]}
+    need(wrong == {"double-counts-intersection": "29/30", "counts-intersection-only": "3/10", "takes-neither-complement-as-union": "1/3"}, "distractors changed")
+    need(Fraction(attended + borrowed, total) == Fraction(29, 30) and Fraction(both, total) == Fraction(3, 10) and Fraction(neither, total) == Fraction(1, 3), "wrong answers do not follow from table")
 
 
 def check_q10(item: dict) -> None:
-    fee, rate, total, minimum = inputs(
-        item,
-        "fee",
-        "rate",
-        "total",
-        "minimum",
-        task="Which pair of inequalities gives the possible number n of posters?",
-        bindings=[
-            bound(
-                "stem",
-                (
-                    "A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars "
-                    "for each poster. An order must include at least <<minimum>> posters, "
-                    "and the customer has a budget of <<total>> dollars. Which pair of "
-                    "inequalities gives the possible number n of posters?"
-                ),
-            )
-        ],
+    minimum, maximum, low_wrong, high_wrong, sample = inputs(
+        item, "minimum", "maximum", "low_wrong", "high_wrong", "sample",
+        task="Which pair of inequalities gives the possible total number of seats n reserved?",
+        bindings=[bound("stem", "A school is reserving seats in an auditorium for a student event. It must reserve seats for at least 125 attendees, and the auditorium has 190 seats. Which pair of inequalities gives the possible total number of seats n reserved?")],
     )
-    options = item.get("options", {})
-    need(
-        options
-        == {
-            "A": f"{fee} + {rate}n = {total}",
-            "B": f"n ≥ {minimum} and {fee} + {rate}n ≤ {total}",
-            "C": f"n ≥ {minimum} and {fee} + {rate}n ≥ {total}",
-            "D": f"{fee} + {rate}n ≤ {total}",
-        },
-        "inequality options changed",
-    )
-    maximum = Fraction(total - fee, rate)
-    need((fee, rate, total, minimum, maximum) == (7, 9, 52, 2, 5), "budget boundary changed")
-    need(
-        fee + rate * maximum == total and minimum <= maximum,
-        "bounds do not produce feasible quantities",
-    )
-    feasible = [n for n in range(0, int(total) + 1) if n >= minimum and fee + rate * n <= total]
-    need(feasible == [2, 3, 4, 5], "combined constraints do not allow exactly 2 through 5 posters")
-    need(item.get("key") == "B", "key must express both constraints")
-    wrong = {d.get("option"): d for d in item.get("distractors", [])}
-    need(set(wrong) == {"A", "C", "D"}, "distractor metadata changed")
-    need(wrong["A"]["error"] == "equality-instead-of-bound", "A error metadata changed")
-    need(
-        wrong["C"]["error"] == "reverses-budget-bound"
-        and wrong["D"]["error"] == "omits-minimum-order",
-        "C/D error metadata changed",
-    )
-    need(
-        fee + rate * 2 == 25 < total and fee + rate * 6 == 61 > total,
-        "budget-bound examples do not reproduce",
-    )
-    need(
-        not (fee + rate * 0 >= total) and fee + rate * 0 <= total,
-        "reversed-bound or omitted-minimum error not demonstrated",
-    )
+    need((minimum, maximum, low_wrong, high_wrong, sample) == (125, 190, 100, 240, 150), "bounds changed")
+    need(item["options"] == {"A": "n ≤ 125 and n ≥ 190", "B": "n ≥ 100 and n ≤ 125", "C": "n ≥ 125 and n ≤ 190", "D": "n ≥ 190 and n ≤ 240"}, "inequality option pairs changed")
+    need(minimum <= sample <= maximum and not (low_wrong <= sample <= minimum) and not (maximum <= sample <= high_wrong), "sample does not distinguish the bounds")
+    need(item.get("key") == "C", "key must express both constraints")
+    wrong = {d["option"]: d["error"] for d in item["distractors"]}
+    need(wrong == {"A": "reverses-bound-directions", "B": "both-bounds-too-low", "D": "both-bounds-too-high"}, "distractor metadata changed")
 
 
 def check_q11(item: dict) -> None:
@@ -278,14 +190,14 @@ def records() -> dict[str, dict]:
     descriptions = {
         "sat-2-m1-q09": (
             "exact",
-            "probability from favorable weekly counts over all displayed trays",
-            ["favorable-count over total-count", "complement of the other weeks"],
-            [Fraction(19, 32)],
+            "overlapping union probability from a two-way table",
+            ["add marginals and subtract intersection", "subtract neither from total"],
+            [Fraction(2, 3)],
         ),
         "sat-2-m1-q10": (
             "exact",
-            "combined minimum-order and maximum-budget constraints on poster count",
-            ["isolate the cost upper bound", "intersect the lower and upper quantity bounds"],
+            "intersect minimum reservation and maximum capacity bounds",
+            ["translate minimum quantity", "apply maximum capacity"],
             None,
         ),
         "sat-2-m1-q11": (
@@ -307,7 +219,7 @@ def records() -> dict[str, dict]:
         kind, ref, methods, key = descriptions[name]
         found[name] = record(kind, ref, methods, key)
         if name == "sat-2-m1-q09":
-            found[name]["accepted_forms"].append("57/96")
+            found[name]["accepted_forms"].append("40/60")
     return found
 
 

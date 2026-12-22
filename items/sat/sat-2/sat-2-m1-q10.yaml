@@ -1,5 +1,5 @@
 schema_version: 1
-revision: 1
+revision: 2
 form: sat-2
 id: sat-2-m1-q10
 slot:
@@ -10,59 +10,49 @@ slot:
   difficulty: medium
   pretest: false
   format: choice-4
-  stimulus:
-    kind: context
-    graphic: none
+  stimulus: {kind: context, graphic: none}
   seconds: 90
   calculator_use: none
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: combine-minimum-order-and-budget-bounds
+  task_shape: combine-reservation-and-capacity-bounds
   concept: inclusive-linear-inequality
   evidence_kind: contextual-quantities
-  direction: translate-lower-and-upper-bounds
+  direction: translate-and-intersect-two-bounds
 stem:
 - type: paragraph
-  text: A print shop charges a setup fee of 7 dollars plus 9 dollars for each poster. An order must include at least 2 posters, and the customer has a budget of 52 dollars. Which pair of inequalities gives the possible number n of posters?
+  text: A school is reserving seats in an auditorium for a student event. It must reserve seats for at least 125 attendees, and the auditorium has 190 seats. Which pair of inequalities gives the possible total number of seats n reserved?
 rationale:
 - type: paragraph
-  text: "Choice B is correct. The order must have at least 2 posters, and its total cost must not exceed 52 dollars. Thus n ≥ 2 and 7 + 9n ≤ 52. Subtracting 7 gives 9n ≤ 45, so n ≤ 5; the possible whole-number orders contain 2, 3, 4, or 5 posters."
+  text: Choice C is correct. The reservation must cover at least 125 students, so n ≥ 125, and it cannot exceed 190 seats, so n ≤ 190. Together these bounds allow 125 through 190 seats.
 - type: paragraph
-  text: "Choice A is incorrect. It makes the budget equation exact: 7 + 9n = 52 gives n = 5, excluding the also affordable orders with 2, 3, or 4 posters."
+  text: Choice A reverses the minimum and maximum, allowing values from 190 upward while also requiring at most 125.
 - type: paragraph
-  text: "Choice C is incorrect. The inequality 7 + 9n ≥ 52 requires spending at least 52 dollars. At n = 2, the order costs 25 dollars, so this reversed bound rejects affordable orders."
+  text: Choice B places both bounds below the required interval, excluding valid reservations such as 150.
 - type: paragraph
-  text: "Choice D is incorrect. It enforces the budget but omits the required minimum of 2 posters, so it allows n = 0 or n = 1."
+  text: Choice D places both bounds above the required interval, excluding 150 and permitting values beyond the 190-seat limit.
 distractors:
 - option: A
-  error: equality-instead-of-bound
-  note: Solves 7 + 9n = 52 to get n = 5, but the budget allows orders with 2 through 5 posters.
-- option: C
-  error: reverses-budget-bound
-  note: Uses 7 + 9n ≥ 52, requiring the order to spend at least the budget.
+  error: reverses-bound-directions
+  note: Reverses the endpoints and directions: n ≤ 125 and n ≥ 190.
+- option: B
+  error: both-bounds-too-low
+  note: Uses n ≥ 100 and n ≤ 125, although a reservation of 150 is valid.
 - option: D
-  error: omits-minimum-order
-  note: Keeps 7 + 9n ≤ 52 but omits n ≥ 2, allowing orders below the required quantity.
-skeleton: Translate the minimum order and maximum spending as separate bounds on the quantity.
-params:
-  fee: 7
-  rate: 9
-  total: 52
-  minimum: 2
-task: Which pair of inequalities gives the possible number n of posters?
+  error: both-bounds-too-high
+  note: Uses n ≥ 190 and n ≤ 240, although it excludes valid reservations and admits values above capacity.
+skeleton: Translate the minimum required quantity and maximum allowed quantity as an intersecting pair of bounds.
+params: {minimum: 125, maximum: 190, low_wrong: 100, high_wrong: 240, sample: 150}
+task: Which pair of inequalities gives the possible total number of seats n reserved?
 bindings:
 - in: stem
-  text: A print shop charges a setup fee of <<fee>> dollars plus <<rate>> dollars for each poster. An order must include at least <<minimum>> posters, and the customer has a budget of <<total>> dollars. Which pair of inequalities gives the possible number n of posters?
+  text: A school is reserving seats in an auditorium for a student event. It must reserve seats for at least 125 attendees, and the auditorium has 190 seats. Which pair of inequalities gives the possible total number of seats n reserved?
 options:
-  A: 7 + 9n = 52
-  B: n ≥ 2 and 7 + 9n ≤ 52
-  C: n ≥ 2 and 7 + 9n ≥ 52
-  D: 7 + 9n ≤ 52
-key: B
+  A: n ≤ 125 and n ≥ 190
+  B: n ≥ 100 and n ≤ 125
+  C: n ≥ 125 and n ≤ 190
+  D: n ≥ 190 and n ≤ 240
+key: C
