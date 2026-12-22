@@ -39,21 +39,19 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Omits one valid integer from the intersection, giving 6.
 - type: paragraph
-  text: Choice C is incorrect. Reports the upper endpoint 5 as the count rather than listing the integers
-    below it.
+  text: Choice C is incorrect. Includes the excluded endpoint 5, counting −2 through 5 for 8 integers.
 - type: paragraph
-  text: Choice D is incorrect. Counts one extra integer below the lower endpoint as well as including 5,
-    giving 9 instead of respecting both bounds.
+  text: Choice D is incorrect. Includes both excluded endpoints, counting −3 through 5 for 9 integers.
 distractors:
 - option: A
   error: stops-count-early
   note: Omits one valid integer from the intersection, giving 6.
 - option: C
-  error: reports-upper-endpoint
-  note: Reports the upper endpoint 5 as the count rather than listing the integers below it.
-- option: D
   error: includes-strict-upper-endpoint
-  note: Counts one extra integer below the lower endpoint as well as including 5, giving 9 instead of respecting both bounds.
+  note: Includes the excluded endpoint 5, counting −2 through 5 for 8 integers.
+- option: D
+  error: includes-both-excluded-endpoints
+  note: Includes both excluded endpoints, counting −3 through 5 for 9 integers.
 skeleton: Divide both inequalities by negative coefficients and reverse each inequality sign. Intersect the
   resulting bounds, then count the integers in that interval while applying each endpoint's strictness.
 params:

@@ -30,7 +30,7 @@ fingerprint:
   direction: find-volume-after-drain
 stem:
 - type: paragraph
-  text: A dispenser fills a tank at 5 liters per minute for 7 minutes. One quarter of the liquid is then
+  text: A tank starts empty. A dispenser fills it at 5 liters per minute for 7 minutes. One quarter of the liquid is then
     drained. If 4 liters make one gallon, how many gallons remain?
 rationale:
 - type: paragraph
@@ -40,7 +40,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
 - type: paragraph
-  text: Choice C is incorrect. Reports the drained 26.25 liters as gallons without converting the units.
+  text: Choice C is incorrect. Reports the 26.25 liters remaining as gallons without converting the units.
 - type: paragraph
   text: Choice D is incorrect. After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
 distractors:
@@ -48,8 +48,8 @@ distractors:
   error: skips-drain
   note: Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
 - option: C
-  error: multiplies-by-conversion-factor
-  note: Reports the drained 26.25 liters as gallons without converting the units.
+  error: skips-conversion
+  note: Reports the 26.25 liters remaining as gallons without converting the units.
 - option: D
   error: reverses-conversion-after-drain
   note: After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
@@ -62,7 +62,7 @@ params:
 task: how many gallons remain?
 bindings:
 - in: stem
-  text: A dispenser fills a tank at <<rate>> liters per minute for <<mins>> minutes. One quarter of the
+  text: A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the
     liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?
 - in: path
   text: <<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>
