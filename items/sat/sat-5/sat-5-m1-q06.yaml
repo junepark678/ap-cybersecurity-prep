@@ -30,11 +30,10 @@ fingerprint:
   direction: find-positive-input
 stem:
 - type: paragraph
-  text: A sensor reports (y=x^{2}) for an input (x). At what positive input does the output equal 25?
+  text: A sensor reports \(y=x^2\) for an input \(x\). At what positive input does the output equal 25?
 rationale:
 - type: paragraph
-  text: Set x² equal to 25. The solutions are −5 and 5, and the requested positive input is 5. The graph
-    of y = x² meets the horizontal level y = 25 at those two inputs.
+  text: Graph \(y=x^{2}\) and the horizontal line \(y=25\). They intersect at \((-5,25)\) and \((5,25)\); since the question asks for the positive input, the answer is \(5\).
 distractors:
 - value: '25'
   error: reports-square-before-root
@@ -53,11 +52,14 @@ params:
 task: At what positive input does the output equal 25?
 bindings:
 - in: stem
-  text: A sensor reports (y=x^{<<power>>}) for an input (x). At what positive input does the output equal
+  text: A sensor reports \(y=x^<<power>>\) for an input \(x\). At what positive input does the output equal
     <<level>>?
 key:
 - '5'
 calculator_path:
 - op: plot
   expr: x^2
-  reads: The graph reaches y = 25 at x = -5 and x = 5; the requested positive input is 5.
+  reads: The positive intersection with y = 25 is (5, 25).
+- op: plot
+  expr: "25"
+  reads: The horizontal line y = 25 meets y = x^2 at x = -5 and x = 5; choose x = 5.

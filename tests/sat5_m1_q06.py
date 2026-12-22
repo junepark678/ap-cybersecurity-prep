@@ -26,7 +26,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A sensor reports (y=x^{<<power>>}) for an input (x). "
+                r"A sensor reports \(y=x^<<power>>\) for an input \(x\). "
                 "At what positive input does the output equal <<level>>?",
             ),
         ],
@@ -39,9 +39,14 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2",
-                "reads": "The graph reaches y = 25 at x = -5 and x = 5; "
-                "the requested positive input is 5.",
-            }
+                "reads": "The positive intersection with y = 25 is (5, 25).",
+            },
+            {
+                "op": "plot",
+                "expr": "25",
+                "reads": "The horizontal line y = 25 meets y = x^2 at x = -5 and x = 5; "
+                "choose x = 5.",
+            },
         ],
         "calculator graph path differs",
     )
