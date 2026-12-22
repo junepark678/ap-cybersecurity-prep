@@ -33,7 +33,10 @@ stem:
   text: Use a graphing tool to find the positive solution of the nonlinear equation \(x^2=4x+9\), to the nearest tenth.
 rationale:
 - type: paragraph
-  text: Letting the two sides be equal gives \(x^2-4x-9=0\), whose roots are \(2\pm\sqrt{13}\). The positive root is \(2+\sqrt{13}\approx5.6055\), so to the nearest tenth the solution is 5.6. The negative root is about \(−1.6055\).
+  text: >-
+    The graph of the two sides has a positive intersection at about \(x=5.6\), so the requested positive
+    solution to the nearest tenth is 5.6. Algebra checks the reading: \(x^2-4x-9=0\) has roots
+    \(2\pm\sqrt{13}\), and \(2+\sqrt{13}\approx5.6055\). The negative intersection is about \(−1.6055\).
 distractors:
 - value: '-1.6'
   error: selects-negative-root
@@ -60,7 +63,7 @@ key:
 calculator_path:
 - op: plot
   expr: x^2-4*x-9
-  reads: The positive zero is about 5.6.
+  reads: The graph of y=x^2 and y=4x+9 intersects at positive x about 5.6.
 - op: evaluate
   expr: (2+sqrt(13))^2-(4*(2+sqrt(13))+9)
   reads: At the unrounded positive root, the difference of the two sides is 0.

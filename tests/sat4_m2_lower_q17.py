@@ -32,7 +32,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     # Expand, then check the adjacent integers directly in the original inequality.
     boundary = Fraction(a * c + e, a * b - d)
-    checks.need((a, b, c, d, e) == (3, 2, 5, 2, 25), "inequality parameters changed")
+    checks.need((a, b, c, d, e) == (4, 2, 3, 3, 23), "inequality parameters changed")
     checks.need(a * b > d and boundary.denominator == 1, "inequality boundary changed")
     answer = boundary.numerator - 1
 
@@ -42,10 +42,11 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(holds(answer) and not holds(answer + 1), "greatest integer check failed")
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
+    checks.need(boundary == 7 and answer == 6, "strict integer boundary changed")
     wrong = {
-        "incomplete-distribution": Fraction(7),
+        "incomplete-distribution": Fraction(5),
         "includes-strict-boundary": boundary,
-        "divides-by-half-coefficient": Fraction(13),
+        "divides-by-wrong-coefficient": Fraction(17),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -54,7 +55,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"boundary={boundary}; greatest integer={answer}",
-        ["solve expanded inequality", "test adjacent integers in original inequality"],
+        ["expand and isolate x", "test adjacent integers in original inequality"],
     )
 
 
@@ -79,7 +80,11 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "x^2-4*x-9", "reads": "The positive zero is about 5.6."},
+            {
+                "op": "plot",
+                "expr": "x^2-4*x-9",
+                "reads": "The graph of y=x^2 and y=4x+9 intersects at positive x about 5.6.",
+            },
             {
                 "op": "evaluate",
                 "expr": "(2+sqrt(13))^2-(4*(2+sqrt(13))+9)",
@@ -88,13 +93,13 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
         "graph evidence mismatch",
     )
-    # Completing the square and the quadratic formula independently identify both roots.
+    # Read the positive graph intersection, then confirm it by exact algebra.
     checks.need((power, two, three) == (2, 4, 9), "equation parameters changed")
     disc = two * two + 4 * three
     checks.need(disc == 52, "discriminant changed")
-    # Completing the square gives (x-2)^2=13; check the radical without float rounding.
+    # Completing the square gives (x-2)^2=13; bracket the positive root for its tenth.
     checks.need(Fraction(36, 10) ** 2 < 13 < Fraction(361, 100) ** 2, "root bounds changed")
-    # Both roots satisfy the original equation because (2±√13)^2 = 17±4√13.
+    # The graph reads 5.6; the quadratic formula independently confirms that root.
     checks.need(two + three == 13, "quadratic structure changed")
     rounded = Fraction(56, 10)
     checks.need(Fraction(11, 2) < rounded < Fraction(57, 10), "nearest tenth changed")
@@ -111,7 +116,10 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         f"roots=2±sqrt(13); positive x≈{key[0]}",
-        ["complete the square", "quadratic formula and substitute in original equation"],
+        [
+            "read the positive graph intersection",
+            "quadratic formula and substitute in original equation",
+        ],
         key,
     )
 
@@ -177,20 +185,24 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "angle",
         "sight",
         "offset",
-        task="What is the cable length, in meters?",
+        task="What is the cable length, in meters, to the nearest meter?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "From level ground, the angle of elevation to a mast top is <<angle>>°. "
-                    "The straight-line distance to the top is <<sight>> meters."
+                    "A vertical mast stands on level ground. An observer on the same level ground "
+                    "measures a <<angle>>° angle of elevation to its top. The straight-line "
+                    "distance "
+                    "from the observer to the top is <<sight>> meters."
                 ),
             ),
             checks.bound(
                 "stem",
                 (
                     "A cable runs from the mast top to an anchor <<offset>> meters from its base "
-                    "on the opposite side. What is the cable length, in meters?"
+                    "on "
+                    "the opposite side of the mast from the observer. What is the cable length, in "
+                    "meters, to the nearest meter?"
                 ),
             ),
         ],
