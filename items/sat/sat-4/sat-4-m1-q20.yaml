@@ -33,16 +33,16 @@ stem:
   text: A random sample of 1000 library members from a membership of 2000 found that 630 supported
     a proposal. A margin of error of 5 percentage points applies to the sample proportion.
 - type: paragraph
-  text: Using the lower endpoint of the resulting interval, what is the estimated minimum number of residents
-    in the population who support the proposal?
+  text: Using the lower endpoint of the resulting interval, what is the estimated minimum number of library members
+    who support the proposal?
 rationale:
 - type: paragraph
   text: Choice A is correct. The sample proportion is 630/1000 = 0.63. Subtracting 0.05 gives a lower
-    bound of 0.58. Applying that proportion to 2,000 residents gives 0.58(2,000) = 1,160. Equivalently,
+    bound of 0.58. Applying that proportion to 2,000 library members gives 0.58(2,000) = 1,160. Equivalently,
     the count estimate at the sample proportion is 1,260, and the margin corresponds to 0.05(2,000) =
-    100 residents, so the lower endpoint is 1,260 − 100 = 1,160.
+    100 library members, so the lower endpoint is 1,260 − 100 = 1,160.
 - type: paragraph
-  text: 'Choice B is incorrect. Treats the five percentage-point margin as a relative 4% decrease from
+  text: 'Choice B is incorrect. Treats the five percentage-point margin as a relative 5% decrease from
     0.63: 0.63(0.95)(2,000) = 1,197.'
 - type: paragraph
   text: 'Choice C is incorrect. Uses only the sample proportion: 0.63(2,000) = 1,260, without taking the
@@ -52,7 +52,7 @@ rationale:
 distractors:
 - option: B
   error: relative-percent-margin
-  note: 'Treats the five percentage-point margin as a relative 4% decrease from 0.63: 0.63(0.95)(2,000)
+  note: 'Treats the five percentage-point margin as a relative 5% decrease from 0.63: 0.63(0.95)(2,000)
     = 1,197.'
 - option: C
   error: omits-margin
@@ -67,7 +67,7 @@ params:
   population: 2000
   yes_count: 630
   margin: 5
-task: what is the estimated minimum number of residents in the population who support the proposal?
+task: what is the estimated minimum number of library members who support the proposal?
 bindings:
 - in: stem
   text: A random sample of <<sample_size>> library members from a membership of <<population>> found that

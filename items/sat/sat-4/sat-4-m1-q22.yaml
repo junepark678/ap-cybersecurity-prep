@@ -41,7 +41,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Swaps the input and output offsets and solves \(4x+6=9\), giving \(x=3/4\). Substitution into \(8x+6\) gives 12.
 - type: paragraph
-  text: Choice C is incorrect. Correctly finds slope 2 but miscomputes the intercept as −1, giving \(f(9)=2(9)-1=17\).
+  text: Choice C is incorrect. Drops the recovered intercept after finding slope 2, using \(f(t)=2t\) and obtaining \(f(9)=18\).
 distractors:
 - option: A
   error: stops-before-scaling
@@ -52,8 +52,8 @@ distractors:
   note: Treats the output offset 6 as the function's intercept while using slope 1, so the incorrect rule
     \(f(t)=t+3\) gives 12 at 9.
 - option: C
-  error: miscomputes-intercept
-  note: Correctly finds slope 2 but miscomputes the intercept as −1, giving \(f(9)=2(9)-1=17\).
+  error: drops-intercept
+  note: Drops the recovered intercept after finding slope 2, using \(f(t)=2t\) and obtaining \(f(9)=18\).
 skeleton: Rewrite the transformed input as a new variable, express the output in that variable, then evaluate.
 params:
   scale: 4
@@ -69,6 +69,6 @@ bindings:
 options:
   A: '7'
   B: '12'
-  C: '17'
+  C: '18'
   D: '20'
 key: D

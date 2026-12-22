@@ -207,7 +207,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         (cx - ax) ** 2 + (cy - ay) ** 2 == chord**2 and dx == ox and (dy - oy) ** 2 == distance**2,
         "figure coordinates disagree with bound lengths",
     )
-    checks.need(ay == cy == dy and ax < dx < cx, "D is not the midpoint of horizontal chord AC")
+    checks.need(ay == cy == dy and ax < dx < cx, "D is not where OD meets chord AC")
     radius2 = (chord / 2) ** 2 + distance**2
     from math import isqrt
 
@@ -232,7 +232,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-distance-as-diameter": 4 * distance,
+        "uses-distance-as-diameter": distance,
         "adds-chord-and-distance": 2 * (chord + distance),
         "doubles-circumference": 2 * answer,
     }

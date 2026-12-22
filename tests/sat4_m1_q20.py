@@ -20,7 +20,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "population",
         "yes_count",
         "margin",
-        task="what is the estimated minimum number of residents in the population who support the proposal?",  # noqa: E501
+        task="what is the estimated minimum number of library members who support the proposal?",  # noqa: E501
         bindings=[
             checks.bound(
                 "stem",
@@ -153,7 +153,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "stops-before-scaling": target - shift,
         "swaps-offsets": slope * ((target - offset) / scale) + offset,
-        "miscomputes-intercept": 2 * target - 1,
+        "drops-intercept": (slope / scale) * target,
     }
     for distractor in item["distractors"]:
         checks.need(
