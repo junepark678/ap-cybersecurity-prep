@@ -37,23 +37,27 @@ rationale:
   text: Choice C is correct. Adding the equations gives 3x=15, so x=5. Substitution gives y=11 from x+y=16,
     and 2(5)−11=−1 verifies the second equation.
 - type: paragraph
-  text: Choice A is incorrect. Adds the equations correctly to get 3x=15, then reverses the sign of 15
-    and then divides by 5, producing −3.
+  text: >-
+    Choice A is incorrect. Adds the equations to get 3x=15 but reverses the sign before dividing: x=−15/3=−5.
 - type: paragraph
-  text: Choice B is incorrect. Reports twice the coefficient 2 from the second equation as x.
+  text: >-
+    Choice B is incorrect. After adding the equations to get 3x=15, divides by 4 instead of the combined coefficient 3 and rounds 15/4=3.75 to 4.
 - type: paragraph
-  text: Choice D is incorrect. Solves the pair correctly but reports y=11 instead of x=5.
+  text: >-
+    Choice D is incorrect. Solves the pair correctly but reports y=11 instead of x=5.
 distractors:
 - option: A
-  error: reverses-sign-and-divides
-  note: Adds the equations correctly to get 3x=15, then reverses the sign of 15 and then divides by 5,
-    producing −3.
+  error: sign-error-after-elimination
+  note: >-
+    Adds the equations to get 3x=15 but reverses the sign before dividing: x=−15/3=−5.
 - option: B
-  error: reports-coefficient
-  note: Reports twice the coefficient 2 from the second equation as x.
+  error: wrong-coefficient-after-elimination
+  note: >-
+    After adding the equations to get 3x=15, divides by 4 instead of 3 and rounds 15/4=3.75 to 4.
 - option: D
   error: reports-other-variable
-  note: Solves the pair correctly but reports y=11 instead of x=5.
+  note: >-
+    Solves the pair correctly but reports y=11 instead of x=5.
 skeleton: Combine two linear equations to eliminate one variable, then solve for the requested variable.
 params:
   a_x: 1
@@ -68,7 +72,7 @@ bindings:
   text: Two linear equations are \(<<a_x>>x+<<a_y>>y=<<sum>>\), and \(<<b_x>>x−<<b_y>>y=<<difference>>\).
     What is the value of x in the solution to the system?
 options:
-  A: '-3'
+  A: '-5'
   B: '4'
   C: '5'
   D: '11'

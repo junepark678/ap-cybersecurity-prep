@@ -1,20 +1,24 @@
 schema_version: 1
 id: sat-4-m2-lower-q03
 kind: geometry
-title: Circular flower bed with center O
+title: Circular bed, diameter 22 m
 scale: 28
 points:
+- id: P
+  x: -11
+  y: 0
+  label: P
 - id: O
   x: 0
   y: 0
   label: O
-- id: P
-  x: 3
+- id: Q
+  x: 11
   y: 0
-  label: P
+  label: Q
 circles:
 - center: O
-  radius: 3
+  radius: 11
 segments:
-- from: O
-  to: P
+- from: P
+  to: Q

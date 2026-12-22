@@ -36,8 +36,8 @@ rationale:
   text: Choice B is correct. Distributing 4 gives 8x+12; subtracting 2x leaves 6x+12. Checking by factoring
     gives 2(3x+6), which expands to the same expression.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts 2x from the inner 2x first, then multiplies the remaining 2x+3
-    by 4 to get 12x+12; this does not yield this option.
+  text: >-
+    Choice A is incorrect. After distributing, subtracts the 2x term twice: 8x+12−2x−2x=4x+12.
 - type: paragraph
   text: Choice C is incorrect. Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead
     of multiplying them.
@@ -46,9 +46,9 @@ rationale:
     the subtraction of 2x.
 distractors:
 - option: A
-  error: subtracts-before-distribution
-  note: Subtracts 2x from the inner 2x first, then multiplies the remaining 2x+3 by 4 to get 12x+12; this
-    does not yield this option.
+  error: subtracts-term-twice
+  note: >-
+    After distributing, subtracts the 2x term twice: 8x+12−2x−2x=4x+12.
 - option: C
   error: adds-constant-to-coefficient
   note: Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead of multiplying them.

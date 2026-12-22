@@ -40,7 +40,7 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "equivalent-expression substitution failed",
         )
     wrong = {
-        "subtracts-before-distribution": f"{outer * inner - outer}x + {term}",
+        "subtracts-term-twice": f"{outer * inner - 2 * subtract}x + {term}",
         "adds-constant-to-coefficient": f"{coefficient}x + {outer + constant}",
         "omits-subtracted-term": f"{outer * inner}x + {term}",
     }
@@ -86,8 +86,8 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
-        "reverses-sign-and-divides": Fraction(-3),
-        "reports-coefficient": Fraction(2 * bx),
+        "sign-error-after-elimination": -x,
+        "wrong-coefficient-after-elimination": Fraction(round(Fraction(15, 4))),
         "reports-other-variable": y,
     }
     for d in item["distractors"]:
@@ -101,17 +101,15 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q03") if item is None else item
-    (radius,) = checks.inputs(
-        item,
-        "radius",
-        task="What is the length, in meters, of the bed’s circular boundary?",
+    (diameter,) = checks.inputs(
+        item, "diameter", task="What is the length, in meters, of the bed’s circular boundary?",
         bindings=[
             checks.bound(
                 "stem",
-                "A circular flower bed has center O. In the figure, OP is a radius of the bed "
-                "with length <<radius>> meters.",
+                "A circular flower bed has center O. In the figure, PQ is a diameter "
+                "of the bed with length <<diameter>> meters.",
             ),
-            checks.bound("figure", "Circular flower bed with center O", "title"),
+            checks.bound("figure", "Circular bed, diameter 22 m", "title"),
         ],
     )
     base = ROOT / "items/sat/sat-4"
@@ -119,32 +117,27 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with circle spec")
     checks.need(
-        spec["circles"][0]["radius"] == radius
-        and spec["points"][1]["x"] - spec["points"][0]["x"] == radius,
-        "diagram radius/segment differs from prompt",
+        spec["circles"][0]["radius"] * 2 == diameter,
+        "diagram diameter differs from prompt",
     )
-    circumference = 2 * Fraction(22, 7) * radius
-    checks.need(
-        circumference == 2 * Fraction(22, 7) * radius
-        and Fraction(22, 7) * 2 * radius == circumference,
-        "circumference methods disagree",
-    )
+    circumference = Fraction(22, 7) * diameter
+    radius_method = 2 * Fraction(22, 7) * Fraction(diameter, 2)
+    checks.need(circumference == radius_method, "diameter and radius methods disagree")
     opts = {
         k: v.replace("\\", "").replace("(", "").replace(")", "").replace("pi", "π")
         for k, v in item["options"].items()
     }
-    checks.keyed(item, [k for k, v in opts.items() if v == f"{2 * radius}π"])
+    checks.keyed(item, [k for k, v in opts.items() if v == f"{diameter}π"])
     wrong = {
-        "uses-radius-as-diameter": "2π",
-        "squares-radius-for-area": f"{radius**2}π",
-        "doubles-circumference": "13π",
+        "multiplies-pi-by-radius": f"{diameter // 2}π",
+        "doubles-given-diameter": f"{2 * diameter}π",
+        "uses-area-formula": f"{(diameter // 2) ** 2}π",
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact",
-        f"r={radius}; C=2πr={2 * radius}π",
-        ["circumference formula", "π times diagram diameter"],
+        "exact", f"d={diameter}; C=πd={diameter}π",
+        ["π times diameter", "2π times radius"],
     )
 
 
@@ -260,7 +253,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     [
         (q01, "sat-4-m2-lower-q01", "outer"),
         (q02, "sat-4-m2-lower-q02", "a_x"),
-        (q03, "sat-4-m2-lower-q03", "radius"),
+        (q03, "sat-4-m2-lower-q03", "diameter"),
         (q04, "sat-4-m2-lower-q04", "length"),
         (q05, "sat-4-m2-lower-q05", "xq"),
     ],
