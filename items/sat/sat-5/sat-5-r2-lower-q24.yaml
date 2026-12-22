@@ -24,54 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: limit-of-early-treatment-evidence
-  evidence_kind: staged-ecology-trial
-  direction: scope-limitation
+  concept: plot-results-as-examples
+  evidence_kind: plot-specific-moisture-duration
+  direction: introduce-specific-examples
 passage:
   kind: text
   paragraphs:
-  - An ecology team added leaf litter to one of two matched restoration plots and left the other
-    bare. During the first dry month, the treated soil retained more moisture. The plants were too
-    young for a meaningful survival comparison, and the team therefore plans to follow both plots
-    through several growing seasons before judging whether the treatment helps establish native
-    grass.
+  - An ecology team found that leaf litter improved water retention in two restoration plots, though
+    the amount varied with soil texture. In the clay-rich plot, soil stayed moist for four days after rain. In the sandy plot, it stayed moist for only one day.
 stem:
 - type: paragraph
-  text: The early moisture reading favors the treated plot; ______, the trial has not yet measured
-    whether that advantage helps the young grass survive.
+  text: The team observed different moisture-retention periods across the plots. ______ the clay-rich
+    plot remained moist for four days, whereas the sandy plot remained moist for one day.
 options:
-  A: as a result
-  B: for instance
-  C: even so
-  D: in particular
+  A: As a result,
+  B: In contrast,
+  C: For example,
+  D: In particular,
 key: C
 support:
   quotes:
-  - During the first dry month, the treated soil retained more moisture.
-  - The plants were too young for a meaningful survival comparison
+  - leaf litter improved water retention in two restoration plots, though the amount varied with
+    soil texture.
+  - In the clay-rich plot, soil stayed moist for four days after rain
+  - In the sandy plot, it stayed moist for only one day.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Even so marks the boundary of the favorable early evidence: moisture
-    improved, while survival remains untested.'
+  text: Choice C is correct. For example introduces the two measured plot durations as specific
+    instances of the stated variation in moisture-retention periods.
 - type: paragraph
-  text: Choice A is incorrect. As a result would make the unmeasured survival outcome a consequence
-    of the moisture reading, although the trial has not established that link.
+  text: Choice A is incorrect. As a result presents the plot measurements as consequences of the
+    team observing variation, rather than examples of it.
 - type: paragraph
-  text: Choice B is incorrect. For instance signals an example of the moisture reading, but the
-    second clause identifies an outcome not yet measured.
+  text: Choice B is incorrect. In contrast emphasizes opposition between the plots instead of identifying
+    their durations as instances of the stated pattern.
 - type: paragraph
-  text: Choice D is incorrect. In particular would specify an instance of the first claim, but survival
-    is a distinct later outcome rather than a detail of moisture retention.
+  text: Choice D is incorrect. In particular narrows or specifies the general observation, but does
+    not clearly introduce the two plot results as examples.
 distractors:
 - option: A
-  error: unsupported-consequence
-  note: As a result would make the unmeasured survival outcome a consequence of the moisture reading,
-    although the trial has not established that link.
+  error: unsupported-cause
+  note: As a result presents the plot measurements as consequences of the team observing variation,
+    rather than examples of it.
 - option: B
-  error: example-relation
-  note: For instance signals an example of the moisture reading, but the second clause identifies
-    an outcome not yet measured.
+  error: contrast-relation
+  note: In contrast emphasizes opposition between the plots instead of identifying their durations
+    as instances of the stated pattern.
 - option: D
-  error: specification-mismatch
-  note: In particular would specify an instance of the first claim, but survival is a distinct later
-    outcome rather than a detail of moisture retention.
+  error: specification-relation
+  note: In particular narrows or specifies the general observation, but does not clearly introduce
+    the two plot results as examples.

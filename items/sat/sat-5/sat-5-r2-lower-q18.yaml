@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: required-follow-up-after-successful-range
+  concept: semicolon-connective-boundary
   evidence_kind: preplanned-test-protocol
   direction: qualification
 passage:
@@ -33,46 +33,43 @@ passage:
   - 'A coastal engineering team sets a pass criterion before testing a porous breakwater: it must
     reduce wave force by a specified margin at every tested setting before the design can be recommended.
     In the completed flume trials, force fell by that margin at each setting, and sediment continued
-    to pass through the structure______the protocol nevertheless requires a separate series with stronger
-    waves before any recommendation. The team has scheduled those tests for winter.'
+    to pass through the structure______the protocol requires a separate series with stronger waves
+    before any recommendation. The team has scheduled those tests for winter.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', and, '
-  B: '; accordingly, '
-  C: '; for instance, '
-  D: '; still, '
+  A: ', however, '
+  B: '; however '
+  C: ', however; '
+  D: '; however, '
 key: D
 support:
   quotes:
   - In the completed flume trials, force fell by that margin at each setting
-  - the protocol nevertheless requires a separate series with stronger waves before any recommendation.
+  - the protocol requires a separate series with stronger waves before any recommendation.
   convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: Choice D is correct. Still marks that the recommendation remains pending despite meeting
-    the criterion within the completed range; the semicolon joins the clauses and the comma follows
-    the conjunctive adverb.
+  text: Choice D is correct. However marks the contrast between meeting the criterion at tested
+    settings and the protocol’s requirement for stronger-wave tests; the semicolon joins the independent
+    clauses and the comma follows the connective.
 - type: paragraph
-  text: Choice A is incorrect. The two independent clauses need a conjunction after a comma; this
-    choice puts a comma before and instead.
+  text: Choice A is incorrect. A places only a comma between two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Accordingly suggests the successful results prompted the additional
-    tests, but the passage says those tests were required in advance by protocol.
+  text: Choice B is incorrect. B has the correct semicolon boundary but omits the comma after the
+    conjunctive adverb.
 - type: paragraph
-  text: Choice C is incorrect. For instance introduces an example, whereas the second clause states
-    a required next step after the completed tests.
+  text: Choice C is incorrect. C puts a comma rather than a semicolon between the independent clauses
+    and places the semicolon after the connective.
 distractors:
 - option: A
-  error: misplaced-coordination-comma
-  note: The two independent clauses need a conjunction after a comma; this choice puts a comma before
-    and instead.
+  error: comma-splice
+  note: A places only a comma between two independent clauses.
 - option: B
-  error: unsupported-cause
-  note: Accordingly suggests the successful results prompted the additional tests, but the passage
-    says those tests were required in advance by protocol.
+  error: missing-comma
+  note: B has the correct semicolon boundary but omits the comma after the conjunctive adverb.
 - option: C
-  error: example-relation
-  note: For instance introduces an example, whereas the second clause states a required next step
-    after the completed tests.
+  error: invalid-boundary-order
+  note: C puts a comma rather than a semicolon between the independent clauses and places the semicolon
+    after the connective.
