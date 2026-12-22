@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-2-m2-lower-q04
 kind: scatterplot
-title: Monitoring well depth by day
+title: Monitoring well depth
 x_label: Day
 y_label: Depth (m)
 x:

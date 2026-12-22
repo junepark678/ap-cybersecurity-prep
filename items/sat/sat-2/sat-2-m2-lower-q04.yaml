@@ -38,8 +38,10 @@ stem:
     for day 5?
 rationale:
 - type: paragraph
-  text: Choice C is correct. From the plotted pairs, the least-squares slope is 3.3
-    and the intercept is 1.5, so the model predicts 3.3(5) + 1.5 = 18 meters. Choice
+  text: Choice C is correct. In the calculator's paired-data table, enter (1, 5),
+    (2, 8), (3, 11), and (4, 15), then choose a linear fit. The fitted slope is
+    3.3 and the intercept is 1.5, so the model predicts 3.3(5) + 1.5 = 18 meters.
+    Choice
     A evaluates the fitted model at day 4, choice B omits the intercept, and choice
     D extends only the last observed rise.
 - type: paragraph
@@ -79,7 +81,7 @@ bindings:
   text: Fit a least-squares line to the plotted data. What depth does the model predict for day <<day>>?
 - in: figure
   at: title
-  text: Monitoring well depth by day
+  text: Monitoring well depth
 - in: figure
   at: x_label
   text: Day
@@ -101,13 +103,13 @@ key: C
 calculator_path:
 - op: plot
   expr: 3.3*x+1.5
-  reads: least-squares regression line from the plotted points
+  reads: after entering the four paired observations in the calculator data table and selecting a linear fit, graph its fitted line
 - op: evaluate
   expr: 3.3*5+1.5
-  reads: '18'
+  reads: substitute day 5 into the fitted line to predict 18 meters
 figure:
   spec: figures/sat-2-m2-lower-q04.fig.yaml
   svg: figures/sat-2-m2-lower-q04.svg
-  alt: 'Scatterplot: Monitoring well depth by day. The horizontal axis shows Day from 0
+  alt: 'Scatterplot: Monitoring well depth. The horizontal axis shows Day from 0
     to 5; the vertical axis shows Depth (m) from 0 to 20; 4 points are plotted.'
   long_description: The points are (1, 5), (2, 8), (3, 11) and (4, 15).
