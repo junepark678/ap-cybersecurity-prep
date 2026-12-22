@@ -30,41 +30,37 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The council has approved a footbridge repair after engineers checked its supports. At its next meeting,
-    members will ______ The work must begin before winter, before heavy rain returns.
+  - The harbor archive holds two copies of a 1912 toll schedule, but one lists a fee that the other omits. The council will review the discrepancy at its next meeting. The clerk has compared the copies with the original ledger. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: decide, can the bridge reopen before winter?
-  B: decide; whether can the bridge reopen before winter?
-  C: decide whether can the bridge reopen before winter?
-  D: 'decide: can the bridge reopen before winter?'
-key: D
+  A: 'The chair asked: Did the clerk, who checked the original ledger, copy the fee correctly?'
+  B: 'The chair asked, Did the clerk, who checked the original ledger copy the fee correctly?'
+  C: 'The chair asked: Did the clerk who checked the original ledger, copy the fee correctly?'
+  D: 'The chair asked; Did the clerk, who checked the original ledger, copy the fee correctly?'
+key: A
 support:
   quotes:
-  - At its next meeting, members will ______ The work must begin before winter, before heavy rain returns.
-  convention: colon-introducing-question
+  - The clerk has compared the copies with the original ledger.
+  - 'The chair asked: Did the clerk, who checked the original ledger, copy the fee correctly?'
+  convention: direct-question-lead-in-and-interruption-commas
 rationale:
 - type: paragraph
-  text: Choice D is correct. The complete clause “members will decide” introduces a direct question, so
-    a colon separates the clause from the question that follows.
+  text: Choice A is correct. “The chair asked” is a complete lead-in to the direct question, so a colon introduces it. The clause “who checked the original ledger” is supplementary and needs commas on both sides.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot attach a direct question to the complete clause “members
-    will decide.”
+  text: Choice B is incorrect. The direct question needs a colon after the complete lead-in, and the supplementary clause needs a closing comma before “copy.”
 - type: paragraph
-  text: Choice B is incorrect. The indirect question uses statement order but cannot follow “decide” with
-    a semicolon.
+  text: Choice C is incorrect. The colon correctly introduces a direct question, but the nonessential clause “who checked the original ledger” lacks its closing comma before “copy.”
 - type: paragraph
-  text: 'Choice C is incorrect. An embedded question after “whether” uses statement order: “whether the
-    bridge can reopen.”'
+  text: Choice D is incorrect. A semicolon cannot separate the complete lead-in from the direct question, even though the supplementary clause is correctly set off by commas.
 distractors:
-- option: A
-  error: comma-before-direct-question
-  note: A comma cannot attach a direct question to the complete clause “members will decide.”
 - option: B
-  error: semicolon-before-dependent-clause
-  note: The indirect question uses statement order but cannot follow “decide” with a semicolon.
+  error: comma-before-direct-question-and-unclosed-interruption
+  note: The direct question needs a colon after the complete lead-in, and the supplementary clause needs a closing comma.
 - option: C
-  error: inverted-indirect-question
-  note: 'An embedded question after “whether” uses statement order: “whether the bridge can reopen.”'
+  error: missing-closing-comma
+  note: The supplementary clause needs a comma after “ledger” to close it before the main verb “copy.”
+- option: D
+  error: semicolon-before-direct-question
+  note: The semicolon cannot separate the lead-in from its direct question.
