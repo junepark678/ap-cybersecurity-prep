@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q01
+slot:
+  number: 1
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-two-equation-system
+  concept: linear-system
+  evidence_kind: ordered-pair
+  direction: find-solution
+stem:
+- type: paragraph
+  text: A solution to the system \(2x+y=11\) and \(x-y=1\) is the ordered pair \((x,y)\). What is this
+    ordered pair?
+rationale:
+- type: paragraph
+  text: Choice B is correct. From \(x-y=1\), \(y=x-1\). Substituting into \(2x+y=11\) gives \(3x-1=11\),
+    so \(x=4\) and \(y=3\). Checking, \(2(4)+3=11\) and \(4-3=1\), so the ordered pair is \((4,3)\).
+- type: paragraph
+  text: Choice A is incorrect. The correct values are 4 for \(x\) and 3 for \(y\), but placing them in
+    the opposite coordinate order gives \((3,4)\).
+- type: paragraph
+  text: Choice C is incorrect. Adding the equations gives \(3x=12\). An arithmetic error in dividing gives
+    \(x=5\); using \(x-y=1\) then gives \(y=2\), producing \((5,2)\).
+- type: paragraph
+  text: Choice D is incorrect. If the coefficient 2 in \(2x+y=11\) is mistakenly treated as 1, the equations
+    become \(x+y=11\) and \(x-y=1\). Adding them gives \(2x=12\), so \(x=6\) and \(y=5\), producing \((6,5)\).
+distractors:
+- option: A
+  error: coordinates-reversed
+  note: The correct values are 4 for \(x\) and 3 for \(y\), but placing them in the opposite coordinate
+    order gives \((3,4)\).
+- option: C
+  error: division-arithmetic-slip
+  note: Adding the equations gives \(3x=12\). An arithmetic error in dividing gives \(x=5\); using \(x-y=1\)
+    then gives \(y=2\), producing \((5,2)\).
+- option: D
+  error: coefficient-read-as-one
+  note: If the coefficient 2 in \(2x+y=11\) is mistakenly treated as 1, the equations become \(x+y=11\)
+    and \(x-y=1\). Adding them gives \(2x=12\), so \(x=6\) and \(y=5\), producing \((6,5)\).
+skeleton: Solve two linear equations together to identify the ordered pair that satisfies both equations.
+params:
+  a: 2
+  b: 11
+  c: 1
+task: What is this ordered pair?
+bindings:
+- in: stem
+  text: A solution to the system \(<<a>>x+y=<<b>>\) and \(x-y=<<c>>\) is the ordered pair \((x,y)\). What
+    is this ordered pair?
+options:
+  A: \((3,4)\)
+  B: \((4,3)\)
+  C: \((5,2)\)
+  D: \((6,5)\)
+key: B
