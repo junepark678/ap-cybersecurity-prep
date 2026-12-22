@@ -16,44 +16,47 @@ ITEMS = Path("items/sat/sat-3")
 
 
 def check_q01(i: dict[str, Any]) -> dict[str, Any]:
-    m, b = inputs(
+    h, k = inputs(
         i,
-        "m",
-        "b",
-        task=r"What is the positive \(x\)-coordinate of an intersection?",
+        "h",
+        "k",
+        task=r"What is the sum of their \(x\)-coordinates?",
         bindings=[
             bound(
                 "stem",
-                r"The graphs of \(y=x^2\) and \(y=<<m>>x+<<b>>\) intersect at two points. "
-                r"What is the positive \(x\)-coordinate of an intersection?",
+                r"The graphs of \(y=|x-<<h>>|\) and \(y=<<k>>\) intersect at two points. "
+                r"What is the sum of their \(x\)-coordinates?",
             )
         ],
     )
-    need((m, b) == (2, 3), "nonlinear system parameters differ")
-    # Solve x²=mx+b by factoring and by the quadratic formula.
-    disc = m * m + 4 * b
-    root_disc = isqrt(int(disc))
-    roots = (Fraction(m - root_disc, 2), Fraction(m + root_disc, 2))
-    need(disc == root_disc * root_disc and roots == (-1, 3), "intersection inputs differ")
-    need((roots[0] + roots[1] == m) and roots[0] * roots[1] == -b, "factored roots differ")
-    outputs = (roots[0] ** 2, m * roots[1] + b)
-    need(outputs == (1, 9), "intersection outputs differ")
+    need((h, k) == (2, 3) and k > 0, "absolute-value system parameters differ")
+    # Algebra gives two distinct inputs; the plotted V has one crossing on each arm.
+    roots = (h - k, h + k)
+    need(roots == (-1, 5) and roots[0] < h < roots[1], "intersection inputs differ")
+    need(abs(roots[0] - h) == k and abs(roots[1] - h) == k, "intersection equations fail")
+    total = sum(roots)
+    need(total == 4 and total == 2 * h, "intersection-input sum differs")
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(-1), "B": Fraction(3), "C": Fraction(5), "D": Fraction(9)},
+        opts == {"A": Fraction(1), "B": Fraction(4), "C": Fraction(9), "D": Fraction(14)},
         "options differ",
     )
-    keyed(i, [k for k, v in opts.items() if v == roots[1]])
+    keyed(i, [letter for letter, value in opts.items() if value == total])
     need(
-        (roots[0], roots[1] + b - 1, outputs[1]) == (opts["A"], opts["C"], opts["D"]),
+        (Fraction(h - 1), Fraction(k**2), Fraction(2 * roots[1] + 2 * h))
+        == (opts["A"], opts["C"], opts["D"]),
         "wrong answers differ",
     )
+    path = i["calculator_path"]
     need(
-        ("x^2", "2*x+3") == tuple(x["expr"] for x in i["calculator_path"][:2]),
-        "calculator plots differ",
+        [step["expr"] for step in path]
+        == ["abs(x-2)", "3", "(2-3)+(2+3)"],
+        "calculator path differs",
     )
     return record(
-        "exact", "quadratic-line intersection", ["factored system", "quadratic formula"], [roots[1]]
+        "exact",
+        "sum of absolute-value system intersection inputs",
+        ["solve |x-h|=k", "use symmetry about x=h"],
     )
 
 
