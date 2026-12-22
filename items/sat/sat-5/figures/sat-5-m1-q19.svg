@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="408" height="328" viewBox="0 0 408 328" role="img" font-family="sans-serif" font-size="14">
-<title>L-shaped panel: width 16 cm, total height 12 cm, lower height 7 cm</title>
+<title>L-shaped panel with upper-left notch</title>
 <rect width="408" height="328" fill="#ffffff"/>
 <g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="20" data-xmin="0" data-ymax="12">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">L-shaped panel: width 16 cm, total height 12 cm, lower height 7 cm</text>
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">L-shaped panel with upper-left notch</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <line class="segment" data-from="A" data-to="B" x1="44" y1="288" x2="364" y2="288"/>
 <line class="segment" data-from="B" data-to="C" x1="364" y1="288" x2="364" y2="48"/>
@@ -15,20 +15,18 @@
 <circle class="vertex" data-id="A" cx="44" cy="288" r="3"/>
 <circle class="vertex" data-id="B" cx="364" cy="288" r="3"/>
 <circle class="vertex" data-id="C" cx="364" cy="48" r="3"/>
-<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
 <circle class="vertex" data-id="E" cx="244" cy="48" r="3"/>
 <circle class="vertex" data-id="F" cx="244" cy="148" r="3"/>
 <circle class="vertex" data-id="G" cx="44" cy="148" r="3"/>
-<text class="point-label" data-id="A" x="33.91" y="302.7">A</text>
-<text class="point-label" data-id="B" x="374.76" y="301.96">B</text>
-<text class="point-label" data-id="C" x="376.18" y="46.1">C</text>
-<text class="point-label" data-id="D" x="32.28" y="45.34">D</text>
-<text class="point-label" data-id="E" x="245.32" y="39.06">E</text>
-<text class="point-label" data-id="F" x="257.98" y="153.78">F</text>
-<text class="point-label" data-id="G" x="30" y="153.27">G</text>
+<text class="point-label" data-id="A" x="32.7" y="301.26">A</text>
+<text class="point-label" data-id="B" x="374.6" y="302.15">B</text>
+<text class="point-label" data-id="C" x="375.08" y="44.44">C</text>
+<text class="point-label" data-id="E" x="247.21" y="39.37">E</text>
+<text class="point-label" data-id="F" x="256.52" y="146.74">F</text>
+<text class="point-label" data-id="G" x="30.04" y="151.93">G</text>
 <text class="segment-label" data-from="A" data-to="B" x="204" y="306">16</text>
 <text class="segment-label" data-from="C" data-to="E" x="304" y="38">6</text>
-<text class="segment-label" data-from="F" data-to="G" x="144" y="166">10</text>
+<text class="segment-label" data-from="F" data-to="G" x="144" y="138">10</text>
 <text class="segment-label" data-from="G" data-to="A" x="30" y="222">7</text>
 </g>
 </g>

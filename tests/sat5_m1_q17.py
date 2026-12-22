@@ -80,7 +80,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. Its total height is 12 centimeters, and the labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>> milliliters of coating.",  # noqa: E501
+                "The panel has an upper-left rectangular notch. Its bottom edge is <<width>> cm, full right edge <<height>> cm, top edge <<top_stub>> cm, inward edge <<cut_width>> cm, and lower left edge <<lower_height>> cm. Coating requires <<rate>> ml per square centimeter.",  # noqa: E501
             ),
             checks.bound("figure", "<<width>>", "segments.ab.label"),
             checks.bound("figure", "<<top_stub>>", "segments.ce.label"),
@@ -88,8 +88,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound("figure", "<<cut_width>>", "segments.fg.label"),
             checks.bound(
                 "figure",
-                "L-shaped panel: width 16 cm, total height <<height>> cm, "
-                "lower height <<lower_height>> cm",
+                "L-shaped panel with upper-left notch",
                 "title",
             ),
         ],
@@ -126,8 +125,12 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     desc = item["figure"]["alt"] + " " + item["figure"]["long_description"]
-    for phrase in ("16 cm", "12 cm", "7 cm", "6 cm", "labelled 10"):
-        checks.need(phrase in desc, f"accessible description omits {phrase}")
+    stem_text = item["stem"][0]["text"]
+    checks.need(
+        "upper-left" in desc
+        and all(value in stem_text for value in ("16 cm", "12 cm", "7 cm", "6 cm", "10 cm")),
+        "accessible text omits notch orientation or dimensions",
+    )
     return checks.record(
         "exact",
         f"area={area} cm2; coating={answer} ml",
@@ -163,23 +166,29 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "study proportions disagree",
     )
     checks.keyed(item, [k for k, v in item["options"].items() if k == "B"])
-    wrong = {
-        "raw-count-gap-and-overgeneralize": (t - c, "overgeneralizes"),
-        "randomization-guarantees-generalization": (diff, "overgeneralizes"),
-        "volunteer-status-erases-randomization": (
-            "causal comparison rejected",
-            "no within-study comparison",
-        ),
+    expected_errors = {
+        "volunteers-treated-as-representative",
+        "randomization-treated-as-proof",
+        "incorrect-treatment-rate",
     }
-    for d in item["distractors"]:
-        checks.need(d["error"] in wrong, f"unknown distractor {d['error']}")
     checks.need(
-        "9 percentage points" in item["options"]["A"]
-        and "all adults" in item["options"]["C"]
-        and "cannot support a causal comparison" in item["options"]["D"]
-        and "chance remains" in item["options"]["B"]
-        and "all adults" in item["options"]["B"],
-        "distractors do not express their stated errors",
+        {d["error"] for d in item["distractors"]} == expected_errors,
+        "distractor errors changed",
+    )
+    checks.need(
+        all(
+            "group completed" in text and "compared with" in text and "gap" in text
+            for text in item["options"].values()
+        )
+        and "65%" in item["options"]["A"] and "50%" in item["options"]["A"]
+        and "all adults" in item["options"]["A"]
+        and "65%" in item["options"]["B"] and "50%" in item["options"]["B"]
+        and "chance remains" in item["options"]["B"] and "all adults" in item["options"]["B"]
+        and "65%" in item["options"]["C"] and "50%" in item["options"]["C"]
+        and "may show" in item["options"]["C"]
+        and "60%" in item["options"]["D"] and "50%" in item["options"]["D"]
+        and "among these volunteers" in item["options"]["D"],
+        "parallel choices or stated errors do not match",
     )
     return checks.record(
         "structural",
