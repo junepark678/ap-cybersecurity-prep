@@ -40,16 +40,15 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The lower bend count is consistent with a frame benefit, though the monthly inspections may
-    have reduced the bends recorded; the lower adjustment count may partly reflect the framed maps’
-    better initial condition.
+  A: Although a frame benefit is consistent with the lower bend count, equal end-point counting
+    opportunities cannot show whether monthly inspections affected bends as they formed; the lower
+    adjustment count may partly reflect the framed maps’ better initial condition.
   B: The lower bend count proves that frames prevented damage despite the groups’ different starting
     condition; the lower adjustment count may partly reflect the less frequent inspections.
   C: The framed maps’ better initial condition limits the bend comparison, while the lower adjustment
     count establishes that frames reduced the need for staff intervention.
-  D: The lower bend count is consistent with a frame benefit, though the framed maps’ better initial
-    condition limits that inference; the lower adjustment count may partly reflect their less frequent
-    inspections.
+  D: Because the framed maps began in better condition, their lower bend count cannot isolate a
+    frame effect. Their lower adjustment total may also reflect fewer inspections.
 key: D
 support:
   quotes:
@@ -64,9 +63,10 @@ rationale:
   text: Choice D is correct. The better starting condition limits the bend comparison, and less
     frequent inspections may partly explain the lower adjustment count.
 - type: paragraph
-  text: Choice A is incorrect. The shared six-month assessment gave both groups the same opportunity
-    to have new bends counted, so inspection frequency does not explain the recorded bend difference.
-    Better starting condition limits that comparison. Less frequent inspections may partly explain
+  text: Choice A is incorrect. The shared end-point assessment gave both groups the same opportunity
+    to have new bends counted, even though the inspection schedules differed. That equal count opportunity
+    does not show whether monthly versus weekly inspections affected how many bends formed. Better
+    starting condition limits the bend comparison, and less frequent inspections may partly explain
     fewer logged adjustments.
 - type: paragraph
   text: Choice B is incorrect. Different starting conditions limit what the bend comparison can
@@ -77,10 +77,11 @@ rationale:
 distractors:
 - option: A
   error: misassigned-confounds
-  note: The shared six-month assessment gave both groups the same opportunity to have new bends
-    counted, so inspection frequency does not explain the recorded bend difference. Better starting
-    condition limits that comparison. Less frequent inspections may partly explain fewer logged
-    adjustments.
+  note: The shared end-point assessment gave both groups the same opportunity to have new bends
+    counted, even though the inspection schedules differed. That equal count opportunity does not
+    show whether monthly versus weekly inspections affected how many bends formed. Better starting
+    condition limits the bend comparison, and less frequent inspections may partly explain fewer
+    logged adjustments.
 - option: B
   error: unsupported-causal-claim
   note: Different starting conditions limit what the bend comparison can establish; the passage
