@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="184" height="184" viewBox="0 0 184 184" role="img" font-family="sans-serif" font-size="14">
+<title>Right angle at B</title>
+<rect width="184" height="184" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="32" data-xmin="-3" data-ymax="3">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right angle at B</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="144" x2="140" y2="144"/>
+<line class="segment" data-from="B" data-to="C" x1="140" y1="144" x2="140" y2="48"/>
+<polyline class="right-angle" data-at="B" data-from="A" data-to="C" points="129,144 129,133 140,133"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="144" r="3"/>
+<circle class="vertex" data-id="B" cx="140" cy="144" r="3"/>
+<circle class="vertex" data-id="C" cx="140" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="31.48" y="155.26">A</text>
+<text class="point-label" data-id="B" x="149.9" y="158.9">B</text>
+<text class="point-label" data-id="C" x="150.58" y="43.83">C</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,28 @@
+schema_version: 1
+id: sat-5-m1-q04
+kind: geometry
+title: Right angle at B
+scale: 32
+points:
+- id: A
+  x: -3
+  y: 0
+  label: A
+- id: B
+  x: 0
+  y: 0
+  label: B
+- id: C
+  x: 0
+  y: 3
+  label: C
+segments:
+- from: A
+  to: B
+- from: B
+  to: C
+angles:
+- from: A
+  at: B
+  to: C
+  right: true
