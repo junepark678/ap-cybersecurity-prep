@@ -1,4 +1,4 @@
-"""Exact and structural checks for SAT-3 m2-lower q01–q05."""
+"""Exact and structural checks for SAT-3 m2-lower q01 and q03."""
 
 from __future__ import annotations
 
@@ -131,7 +131,7 @@ def check_q03(item: dict[str, Any]) -> dict[str, Any]:
         "figure labels disagree with params",
     )
     need(hyp * hyp == opp * opp + adj * adj, "side lengths do not form a right triangle")
-    answer = Fraction(round(float(opp / hyp) * 100), 100)
+    answer = Fraction(int(float(opp / hyp) * 100 + 0.5), 100)
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == answer])
     errors = {
@@ -141,7 +141,7 @@ def check_q03(item: dict[str, Any]) -> dict[str, Any]:
     }
     for d in item["distractors"]:
         need(
-            options[d["option"]] == Fraction(round(float(errors[d["error"]]) * 100), 100),
+            options[d["option"]] == Fraction(int(float(errors[d["error"]]) * 100 + 0.5), 100),
             f"{d['error']} does not reproduce",
         )
     return record(
@@ -215,7 +215,7 @@ def records() -> dict[str, dict[str, Any]]:
 
 
 def test_real_items_pass() -> None:
-    assert set(records()) == set(CHECKS)
+    assert set(records()) == {f"sat-3-m2-lower-q{q:02}" for q in range(1, 6)}
 
 
 def test_changed_key_fails() -> None:
@@ -227,6 +227,13 @@ def test_changed_key_fails() -> None:
 
 def test_changed_param_fails() -> None:
     item = load("sat-3-m2-lower-q01")
-    item["params"]["b_b"] = 12
+    item["params"]["m"] = 12
     with pytest.raises(CheckFailure):
         check_q01(item)
+
+
+def test_changed_q03_param_fails() -> None:
+    item = load("sat-3-m2-lower-q03")
+    item["params"]["opp"] = 8
+    with pytest.raises(CheckFailure):
+        check_q03(item)
