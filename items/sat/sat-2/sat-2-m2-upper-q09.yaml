@@ -26,44 +26,44 @@ provenance:
 fingerprint:
   task_shape: scale-tangent-side-ratio
   concept: right-triangle-trigonometry
-  evidence_kind: given-tangent-and-adjacent-side
+  evidence_kind: given-tangent-and-hypotenuse
   direction: find-opposite-side
 stem:
 - type: paragraph
-  text: In a right triangle, an acute angle θ has tan θ = 5/12. If the hypotenuse is 39 units long,
+  text: In a right triangle, an acute angle θ has tan θ = 9/40. If the hypotenuse is 123 units long,
     how long is the side opposite θ?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The tangent ratio gives opposite/adjacent = 5/12, so the legs have lengths 5s and 12s for some scale s. By the Pythagorean theorem, the hypotenuse is 13s; 13s=39 gives s=3. Thus the opposite side is 5s=15 units. The adjacent length 12s=36 is an implicit intermediate quantity. Choice C is correct.
+  text: Choice C is correct. The tangent ratio gives opposite/adjacent = 9/40, so the legs have lengths 9s and 40s for some scale s. By the Pythagorean theorem, the hypotenuse is 41s; 41s=123 gives s=3. Thus the opposite side is 9s=27 units. The adjacent length 40s=120 is an implicit intermediate quantity. Choice C is correct.
 - type: paragraph
-  text: Choice A is incorrect. Reports the 5-part opposite leg from the ratio while overlooking that the scale factor is 3.
+  text: Choice A is incorrect. Reports the scale factor 3 itself as a side length, without multiplying by either ratio part.
 - type: paragraph
-  text: Choice B is incorrect. Reports the 12-part adjacent leg from the ratio while overlooking that the scale factor is 3.
+  text: Choice B is incorrect. Reports the unscaled 9-part opposite leg from the ratio, without multiplying by the scale factor 3.
 - type: paragraph
-  text: Choice D is incorrect. Reports the hypotenuse, 39, rather than the requested opposite leg.
+  text: Choice D is incorrect. Reports the scaled adjacent leg, 40·3=120, rather than the opposite leg.
 distractors:
 - option: A
-  error: reports-unscaled-opposite
-  note: Uses the 5-part opposite leg without applying the scale factor determined by the hypotenuse.
+  error: reports-scale-alone
+  note: Finds scale 3 from the hypotenuse but reports it as the side length without multiplying by a ratio part.
 - option: B
-  error: reports-adjacent
-  note: Uses the 12-part adjacent leg without applying the scale factor determined by the hypotenuse.
+  error: reports-unscaled-opposite
+  note: Reports the 9-part opposite leg without applying the scale factor determined by the hypotenuse.
 - option: D
-  error: reports-hypotenuse
-  note: Uses the stated hypotenuse as the requested opposite side.
+  error: reports-adjacent
+  note: Computes the scaled adjacent leg 40·3=120 instead of the requested opposite leg.
 skeleton: Use a tangent ratio and the Pythagorean theorem to find an implicit leg length and then the requested side.
 params:
-  opp_ratio: 5
-  adj_ratio: 12
-  hypotenuse: 39
+  opp_ratio: 9
+  adj_ratio: 40
+  hypotenuse: 123
 task: how long is the side opposite θ?
 bindings:
 - in: stem
   text: In a right triangle, an acute angle θ has tan θ = <<opp_ratio>>/<<adj_ratio>>. If the hypotenuse
     is <<hypotenuse>> units long, how long is the side opposite θ?
 options:
-  A: '5'
-  B: '12'
-  C: '15'
-  D: '39'
+  A: '3'
+  B: '9'
+  C: '27'
+  D: '120'
 key: C

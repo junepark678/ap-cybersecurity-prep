@@ -163,9 +163,9 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "ratio does not define an integer right triangle",
     )
     wrong = {
+        "reports-scale-alone": scale,
         "reports-unscaled-opposite": numerator,
-        "reports-adjacent": denominator,
-        "reports-hypotenuse": hypotenuse,
+        "reports-adjacent": denominator * scale,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -196,3 +196,17 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["m1"] = 3
     with pytest.raises(checks.CheckFailure):
         q08(item)
+
+
+def test_q09_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-upper-q09")
+    item["key"] = "B"
+    with pytest.raises(checks.CheckFailure):
+        q09(item)
+
+
+def test_q09_changed_param_is_rejected() -> None:
+    item = checks.load("sat-2-m2-upper-q09")
+    item["params"]["hypotenuse"] = 124
+    with pytest.raises(checks.CheckFailure):
+        q09(item)
