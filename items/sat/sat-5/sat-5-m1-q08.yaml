@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersection-of-two-lines
+  concept: linear-system
+  evidence_kind: graphing-calculator
+  direction: find-y-coordinate
+stem:
+- type: paragraph
+  text: A graphing calculator displays \(y=2x+1\) and \(y=10-x\). What is the y-coordinate of their intersection?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The lines intersect where \(2x+1=10-x\). Thus \(3x=9\), so \(x=3\); substituting
+    gives \(y=2(3)+1=7\). A graph of both equations shows the same intersection \((3,7)\).
+- type: paragraph
+  text: Choice B is incorrect. Uses a y-intercept of 2 instead of 1 for the rising line, which gives an
+    intersection y-coordinate of 8.
+- type: paragraph
+  text: Choice C is incorrect. Reports the y-intercept of the decreasing line rather than the coordinate
+    where the lines cross.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two y-intercepts, 1 and 10, then adds 2 more from a mistaken slope
+    count.
+distractors:
+- option: B
+  error: misreads-rising-line
+  note: Uses a y-intercept of 2 instead of 1 for the rising line, which gives an intersection y-coordinate
+    of 8.
+- option: C
+  error: reports-falling-intercept
+  note: Reports the y-intercept of the decreasing line rather than the coordinate where the lines cross.
+- option: D
+  error: adds-line-intercepts
+  note: Adds the two y-intercepts, 1 and 10, then adds 2 more from a mistaken slope count.
+skeleton: Graph two linear equations and identify the vertical coordinate of their common point.
+params:
+  slope_a: 2
+  intercept_a: 1
+  intercept_b: 10
+task: the y-coordinate of their intersection
+bindings:
+- in: stem
+  text: A graphing calculator displays \(y=<<slope_a>>x+<<intercept_a>>\) and \(y=<<intercept_b>>-x\).
+    What is the y-coordinate of their intersection?
+- in: path
+  text: <<slope_a>>*x+<<intercept_a>>
+- in: path
+  text: <<intercept_b>>-x
+options:
+  A: '7'
+  B: '8'
+  C: '10'
+  D: '13'
+key: A
+calculator_path:
+- op: plot
+  expr: 2*x+1
+  reads: first line
+- op: plot
+  expr: 10-x
+  reads: second line
