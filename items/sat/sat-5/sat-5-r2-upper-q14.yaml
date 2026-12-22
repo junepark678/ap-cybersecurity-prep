@@ -24,55 +24,63 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-evidence-standard
-  concept: uncertain-plan-provenance
-  evidence_kind: matching-cues-and-incomplete-custody
-  direction: limit-claims-to-source
+  concept: conflicting-recording-attribution
+  evidence_kind: retrospective-account-and-dated-log
+  direction: qualify-attribution-through-reconciliation
 passage:
   kind: text
   paragraphs:
-  - A regional archive received set plans that a retired stage manager said were used for a touring
-    production. Their penciled cues match a scene in its surviving prompt book, but when the notes
-    were added is unknown. A ledger shows the plans arrived from a theater warehouse years after the
-    tour; it names neither the packer nor the draftsman. The curator catalogs them as “production
-    plans, source uncertain,” records the manager’s account separately, and says the cue match
-    warrants comparison with other records while authorship remains open.
+  - A city archive received a reel that a retired council clerk identified as the mayor’s address
+    after the 1968 river flood. The reel’s box carries a station label dated October 3, but its
+    handwritten “mayor” note has no date or named writer. The station’s broadcast log for October 3
+    lists a river warning at that hour and places the mayor’s address two days later. The archivist
+    catalogs the reel by its dated station label, keeps the clerk’s attribution with the intake
+    notes. The archivist makes a digital copy, records the two-day discrepancy in the catalog, and
+    requests the station’s transcript before revising the entry.
 stem:
 - type: paragraph
-  text: Which conclusion best accounts for both the cue match and the gaps in the plans’ history?
+  text: Which conclusion best accounts for the clerk’s attribution and the station records?
 options:
-  A: She rejects the stage manager’s account because the archive cannot identify who packed the
-    bundle.
-  B: She confirms the stage manager’s account because the penciled cues match the prompt book.
-  C: She treats the account and cue match as leads for comparison, while leaving authorship
-    unsettled.
-  D: She concludes that the warehouse staff drew the plans before shipping them.
+  A: She identifies the recording as the river warning because the dated station label outweighs
+    the clerk’s recollection.
+  B: She identifies it as the mayor’s address because the clerk’s familiarity with council records
+    makes the undated note reliable.
+  C: She leaves the speaker unassigned while comparing the audio with the transcript and retaining
+    both the dated log and the clerk’s account.
+  D: She concludes that the station mislabeled the reel because the clerk names the mayor but the
+    log places the address later.
 key: C
 support:
   quotes:
-  - Their penciled cues match a scene in its surviving prompt book
-  - it names neither the packer nor the draftsman
-  - the cue match warrants comparison with other records
+  - its handwritten “mayor” note has no date or named writer
+  - The station’s broadcast log for October 3 lists a river warning at that hour and places the
+    mayor’s address two days later
+  - records the two-day discrepancy in the catalog
+  - requests the station’s transcript before revising the entry
 rationale:
 - type: paragraph
-  text: Choice C is correct. The cue sequence warrants further comparison and the account is recorded,
-    while the catalog label and uncertain chain of custody leave authorship unresolved.
+  text: Choice C is correct. The undated note does not resolve the conflict between the clerk’s
+    attribution and the dated log. By recording the discrepancy and requesting the station transcript
+    before changing the entry, the archivist treats both accounts as evidence to reconcile.
 - type: paragraph
-  text: Choice A is incorrect. The curator records the account and treats the cue match as a reason
-    for further comparison.
+  text: Choice A is incorrect. The dated label and log support the warning’s broadcast time, but the
+    archivist records the conflict and requests the station transcript before revising the entry.
 - type: paragraph
-  text: Choice B is incorrect. The passage says the annotations’ timing is uncertain and the match
-    supports examination, not confirmation.
+  text: Choice B is incorrect. The clerk’s experience does not date the handwritten note or resolve
+    its conflict with the dated log; the archivist requests another record before revising the entry.
 - type: paragraph
-  text: Choice D is incorrect. The ledger records arrival from the warehouse but does not say who
-    drew or packed the plans.
+  text: Choice D is incorrect. A later-listed address does not establish that the station mislabeled
+    the reel; the archivist records the discrepancy and requests a transcript first.
 distractors:
 - option: A
-  error: rejects-incomplete-custody
-  note: The curator records the account and treats the cue match as a reason for further comparison.
+  error: overweights-dated-label
+  note: The dated label and log support the warning’s time, but the clerk’s attribution remains in
+    the record and a transcript is requested before revision.
 - option: B
-  error: treats-match-as-proof
-  note: The passage says the annotations’ timing is uncertain and the match supports examination,
-    not confirmation.
+  error: treats-credential-as-proof
+  note: The clerk’s experience does not date the handwritten note or resolve its conflict with the
+    station log; the archivist requests the transcript before revising the catalog.
 - option: D
-  error: infers-maker-from-route
-  note: The ledger records arrival from the warehouse but does not say who drew or packed the plans.
+  error: infers-mislabel-from-conflict
+  note: The later address listing does not show that the station mislabeled the reel; the archivist
+    has not yet seen the requested transcript.
