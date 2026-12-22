@@ -43,7 +43,7 @@ parts:
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
           earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^{n-1}}{3^n}\)', verdict: 'Earned: the power rule is applied to every term.'}
-          not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{(2n+1)(x-1)^n}{3^n}\)', verdict: 'Not earned: this is the original series.'}
+          not_earning: {response: '\(\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^n}{3^n}\)', verdict: 'Not earned: the coefficient is multiplied by n, but the exponent is not reduced.'}
       - id: a2
         skill_group: '1.E-1.F'
         kind: procedure
