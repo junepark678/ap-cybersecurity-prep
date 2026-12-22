@@ -36,21 +36,21 @@ rationale:
 - type: paragraph
   text: Choice C is correct. A right-angle mark indicates a measure of 90 degrees.
 - type: paragraph
-  text: Choice A is incorrect. Treats the right angle as two equal angles even though no bisector is shown.
+  text: Choice A is incorrect. Divides 360° by 6, incorrectly counting six equal angles in a full turn, to get 60°.
 - type: paragraph
-  text: Choice B is incorrect. Reads the marked angle as 71 degrees instead of using the right-angle symbol.
+  text: Choice B is incorrect. Divides 360° by 5, incorrectly counting five equal angles in a full turn, to get 72°.
 - type: paragraph
-  text: Choice D is incorrect. Adds an unrelated turn to the marked interior angle.
+  text: Choice D is incorrect. Reports the reflex angle around the vertex, 360° − 90° = 270°, instead of the marked interior angle.
 distractors:
 - option: A
-  error: bisects-unmarked-angle
-  note: Treats the right angle as two equal angles even though no bisector is shown.
+  error: counts-six-quarters
+  note: Divides 360° by 6, incorrectly counting six equal angles in a full turn, to get 60°.
 - option: B
-  error: misreads-mark
-  note: Reads the marked angle as 71 degrees instead of using the right-angle symbol.
+  error: counts-five-quarters
+  note: Divides 360° by 5, incorrectly counting five equal angles in a full turn, to get 72°.
 - option: D
-  error: adds-exterior-turn
-  note: Adds an unrelated turn to the marked interior angle.
+  error: reports-reflex-angle
+  note: Reports the reflex angle around the vertex, 360° − 90° = 270°, instead of the marked interior angle.
 skeleton: Read the marked right angle and state its measure in degrees.
 params:
   quarter_count: 4
@@ -62,10 +62,10 @@ bindings:
   at: title
   text: Right angle at B
 options:
-  A: '38'
-  B: '71'
+  A: '60'
+  B: '72'
   C: '90'
-  D: '146'
+  D: '270'
 key: C
 figure:
   spec: figures/sat-5-m1-q04.fig.yaml

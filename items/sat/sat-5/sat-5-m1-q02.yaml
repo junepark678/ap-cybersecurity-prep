@@ -43,7 +43,7 @@ rationale:
   text: Choice D is incorrect. Reads the output at x = 3 instead of the specified input.
 distractors:
 - option: A
-  error: uses-left-bound
+  error: uses-lower-window-bound
   note: Reads the lower edge of the displayed window as the function value.
 - option: B
   error: omits-constant
@@ -70,6 +70,6 @@ key: C
 figure:
   spec: figures/sat-5-m1-q02.fig.yaml
   svg: figures/sat-5-m1-q02.svg
-  alt: Graph of the curve parabola on the interval from x = −3 to 3, with no marked points.
-  long_description: Reading from left to right, the curve parabola starts at (−3, 11), falls to a low
-    point at (0, 2) and rises to (3, 11).
+  alt: Graph of the curve parabola on the interval from x = −3 to 3, with 1 marked point.
+  long_description: Reading from left to right, the curve parabola starts at (−3, 11), falls to a low point
+    at (0, 2) and rises to (3, 11). The curve parabola has the marked points (2, 6) (labelled).

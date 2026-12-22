@@ -17,4 +17,11 @@ curves:
   domain:
   - -3
   - 3
+points:
+- curve: parabola
+  x: 2
+  y: 6
+  mark: filled
+  label:
+    text: (2, 6)
 scale: 24
