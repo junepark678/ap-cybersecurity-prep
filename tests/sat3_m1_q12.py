@@ -229,44 +229,56 @@ def check_q15(item=None):
 
 def check_q16(item=None):
     item = load("sat-3-m1-q16") if item is None else item
-    u, anchor, w, delta, target = inputs(
+    a, c, d, x, y = inputs(
         item,
-        "u",
-        "v",
-        "w",
-        "delta",
-        "target",
-        task="What is \\(f(−8)\\)?",
-        bindings=[
-            bound(
-                "stem",
-                r"A linear function \(f\) satisfies \(f(<<u>>)=<<v>>\) and "
-                r"\(f(<<w>>)-f(<<u>>)=<<delta>>\). What is \(f(<<target>>)\)?",
-            )
-        ],
+        "a", "c", "d", "x", "y",
+        task=r"what is the value of \(b\)?",
+        bindings=[bound(
+            "stem",
+            r"A line has equation \(<<a>>x+<<c>>y=<<d>>\). A second line is "
+            r"perpendicular to this line and passes through \((<<x>>,<<y>>)\). "
+            r"If its equation is \(y=mx+b\), what is the value of \(b\)?",
+        )],
     )
-    need(item["slot"]["skill"] == "M-A-02", "q16 is a linear-function task")
-    slope = delta / (w - u)
-    result = anchor + slope * (target - u)
-    # Route 1: rate of change from the output difference. Route 2: recover y=mx+b and substitute.
-    intercept = anchor - slope * u
-    equation_result = slope * target + intercept
-    need(result == equation_result == -5, "q16 rate and equation methods disagree")
+    need(item["slot"]["skill"] == "M-A-03", "q16 is a linear equation in two variables")
+    known_slope = -a / c
+    perpendicular_slope = -1 / known_slope
+    result = y - perpendicular_slope * x
+    # Independently build the perpendicular line in standard form and rewrite it.
+    normal_x, normal_y = perpendicular_slope.numerator, -perpendicular_slope.denominator
+    normal_constant = normal_x * x + normal_y * y
+    equation_intercept = Fraction(normal_constant, normal_y)
+    need(
+        known_slope == Fraction(-2, 3)
+        and perpendicular_slope == Fraction(3, 2)
+        and result == equation_intercept == Fraction(7, 2),
+        "q16 slope and standard-form methods disagree",
+    )
     options = numeric_options(item)
     keyed(item, [k for k, value in options.items() if value == result])
     need(
-        options["B"] == (anchor + 4) + slope * (target - u) and options["C"] == anchor + slope,
-        "q16 B/C errors are not reproduced",
+        options
+        == {"A": Fraction(7, 2), "B": Fraction(11), "C": Fraction(17), "D": Fraction(61, 2)},
+        "q16 options changed",
     )
     need(
-        options["D"] == anchor + 3 * (u - target),
-        "q16 slope/input-direction error is not reproduced",
+        options["B"] == y - Fraction(2, 3) * x
+        and options["C"] == y
+        and options["D"] == y + Fraction(3, 2) * x,
+        "q16 distractors do not follow their stated errors",
     )
     return record(
         "exact",
-        "The slope is 2; the line through (−3,5) gives f(−8)=−5.",
-        ["difference_rate_from_anchor", "slope_intercept_substitution"],
+        "A perpendicular slope of 3/2 through (9,17) gives intercept 7/2.",
+        ["negative_reciprocal_then_point_substitution", "standard_form_normal_coefficients"],
     )
+
+
+def test_q16_changed_parameter_is_rejected():
+    item = deepcopy(load("sat-3-m1-q16"))
+    item["params"]["x"] = 4
+    with pytest.raises(CheckFailure):
+        check_q16(item)
 
 
 def records():
