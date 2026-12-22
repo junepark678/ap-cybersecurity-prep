@@ -120,19 +120,19 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
     q = ((1 + b) - c * (coefficient - a * b)) / det
     answer_coefficient = p + g * q
     constant = -c * p + e * q
-    reversed_first_constant = c * p + e * q
-    reversed_second_constant = -c * p - e * q
-    unweighted_constant = -c + e
+    wrong_two_q_coefficient = p + 2 * q
+    doubled_p_coefficient = 2 * p + g * q
+    omitted_q_multiplier = p + q
     opts = item["options"]
     need(
         det != 0 and p == 2 and q == 2 and answer_coefficient == 8 and constant == -2
-        and reversed_first_constant == 6 and reversed_second_constant == -6
-        and unweighted_constant == -1
+        and wrong_two_q_coefficient == 6 and doubled_p_coefficient == 10
+        and omitted_q_multiplier == 4
         and opts == {
-            "A": "8x + 6",
-            "B": "8x - 6",
+            "A": "6x - 2",
+            "B": "10x - 2",
             "C": "8x - 2",
-            "D": "8x - 1",
+            "D": "4x - 2",
         },
         "two-parameter inference or related equivalent-expression choices are incorrect",
     )
@@ -150,9 +150,9 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         return f"{coefficient}x {sign} {abs(value):g}"
 
     wrong = {
-        "reverses-first-binomial-constant": expression(reversed_first_constant),
-        "reverses-second-binomial-constant": expression(reversed_second_constant),
-        "omits-parameter-factors-in-constant": expression(unweighted_constant),
+        "uses-two-for-q-x-coefficient": f"{wrong_two_q_coefficient}x - 2",
+        "doubles-p-x-contribution": f"{doubled_p_coefficient}x - 2",
+        "omits-q-x-multiplier": f"{omitted_q_multiplier}x - 2",
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
@@ -238,7 +238,8 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                "The graph shows linear f. Let g(x) = f(<<horizontal_scale>>x) + k. If "
+                "The function f is defined for all real numbers, and the graph shows only part of its line. "
+                "Let g(x) = f(<<horizontal_scale>>x) + k. If "
                 "g(<<calibration_input>>) is <<calibration_delta>> greater than "
                 "f(<<reference_input>>), at what input is g(x) "
                 "<<output_change>> greater than f(−<<input>>)?",
@@ -269,7 +270,7 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
         "omits-vertical-shift": (target_y - b) / (m * scale),
-        "underestimates-calibration": (target_y - b - (k + 2)) / (m * scale),
+        "overestimates-calibration-by-halving-delta": (target_y - b - (k + 2)) / (m * scale),
         "doubles-calibration": (target_y - b - 2 * k) / (m * scale),
     }
     for d in item["distractors"]:
