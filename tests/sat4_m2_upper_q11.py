@@ -277,7 +277,7 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "omits-x-contribution-after-coordinate-substitution": Fraction(total, coefficient_y),
         "treats-coordinates-as-equal": Fraction(total, coefficient_x + coefficient_y),
         "reverses-coordinate-difference": Fraction(
-            total - 3 * coefficient_y, coefficient_x + coefficient_y
+            total + 3 * coefficient_x, coefficient_x + coefficient_y
         ),
     }
     for d in item["distractors"]:

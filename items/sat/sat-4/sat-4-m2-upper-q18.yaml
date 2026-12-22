@@ -30,7 +30,7 @@ fingerprint:
   direction: larger-input-output
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2-8x+10\) and \(y=2x-6\) intersect. First form an equation whose solutions are the x-coordinates of the intersections. Then use a graphing calculator to identify the greater x-coordinate and find its y-coordinate.
+  text: The graphs of \(y=x^2-8x+10\) and \(y=2x-6\) intersect. Form an equation for the intersection x-coordinates, then graph to identify the greater one. What y-coordinate should be entered for that intersection?
 rationale:
 - type: paragraph
   text: At an intersection the expressions for y are equal, so \(x^2-8x+10=2x-6\), or \(x^2-10x+16=0\). Its roots are 2 and 8. The graph identifies 8 as the greater x-coordinate. Substituting into the line gives \(y=2(8)-6=10\); the quadratic also gives \(64-64+10=10\), confirming the coordinate. The answer is 10.
@@ -51,10 +51,10 @@ params:
   quad_const: 10
   line_slope: 2
   line_intercept: 6
-task: First form an equation whose solutions are the x-coordinates of the intersections.
+task: What y-coordinate should be entered for that intersection?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and \(y=<<line_slope>>x-<<line_intercept>>\) intersect. First form an equation whose solutions are the x-coordinates of the intersections. Then use a graphing calculator to identify the greater x-coordinate and find its y-coordinate.
+  text: The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and \(y=<<line_slope>>x-<<line_intercept>>\) intersect. Form an equation for the intersection x-coordinates, then graph to identify the greater one. What y-coordinate should be entered for that intersection?
 key:
 - '10'
 calculator_path:
@@ -66,4 +66,7 @@ calculator_path:
   reads: The line.
 - op: plot
   expr: x^2-8*x+10-(2*x-6)
-  reads: 'Set the functions equal: x^2-10*x+16=0. The zeros are x=2 and x=8; at x=8, y=2(8)-6=10.'
+  reads: 'Set the functions equal: x^2-10*x+16=0. The zeros are (2,0) and (8,0).'
+- op: evaluate
+  expr: 2*8-6
+  reads: At the greater intersection input x=8, the line gives y=2(8)-6=10.

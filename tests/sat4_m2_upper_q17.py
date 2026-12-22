@@ -66,16 +66,15 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quad_const",
         "line_slope",
         "line_intercept",
-        task="First form an equation whose solutions are the x-coordinates of the intersections.",
+        task="What y-coordinate should be entered for that intersection?",
         bindings=[
             checks.bound(
                 "stem",
                 (
                     r"The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and "
-                    r"\(y=<<line_slope>>x-<<line_intercept>>\) intersect. First form "
-                    "an equation whose solutions are the x-coordinates of the intersections. "
-                    "Then use a graphing calculator to identify the greater x-coordinate "
-                    "and find its y-coordinate."
+                    r"\(y=<<line_slope>>x-<<line_intercept>>\) intersect. Form an equation "
+                    "for the intersection x-coordinates, then graph to identify the greater "
+                    "one. What y-coordinate should be entered for that intersection?"
                 ),
             )
         ],
@@ -89,10 +88,12 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2-8*x+10-(2*x-6)",
-                "reads": (
-                    "Set the functions equal: x^2-10*x+16=0. The zeros are x=2 and x=8; "
-                    "at x=8, y=2(8)-6=10."
-                ),
+                "reads": "Set the functions equal: x^2-10*x+16=0. The zeros are (2,0) and (8,0).",
+            },
+            {
+                "op": "evaluate",
+                "expr": "2*8-6",
+                "reads": "At the greater intersection input x=8, the line gives y=2(8)-6=10.",
             },
         ],
         "graph evidence mismatch",
@@ -126,7 +127,10 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "equating functions gives x²−10x+16=0 with roots 2,8; both give y=10 at x=8",
+        (
+            "equating functions gives x²−10x+16=0 with zero points (2,0),(8,0); "
+            "evaluating 2(8)−6 gives y=10"
+        ),
         ["factor intersection equation", "evaluate both plotted functions"],
         [Fraction(10)],
     )

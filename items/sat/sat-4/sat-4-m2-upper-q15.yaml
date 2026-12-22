@@ -35,9 +35,9 @@ distractors:
   - value: '10/3'
     error: treats-coordinates-as-equal
     note: Substitutes x=y into the equation and ignores the stated difference.
-  - value: '4/3'
+  - value: '13/3'
     error: reverses-coordinate-difference
-    note: Uses y=x+3 instead of x=y+3 before solving.
+    note: Reverses the coordinate relation to x=y−3, giving 2(y−3)+4y=20 and y=13/3.
 skeleton: Use one indexed solution to infer a hidden coefficient in a two-variable linear equation, then solve under a new condition.
 params:
   coefficient_x: 2
