@@ -26,12 +26,13 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "After a small greenhouse heater is switched off, the air temperature follows the "
-                "linear model shown. Here, x is minutes after shutoff and y is temperature in °C. "
-                "What temperature does the model predict at x = <<time>> minutes?",
+                "After a greenhouse heater is switched off, the graph shows the air temperature "
+                "model through the second marked point. The same rate applies through minute 10. "
+                "Here, x is minutes after shutoff and y is temperature in °C. What temperature "
+                "does the model predict at x = <<time>> minutes?",
             ),
             checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
-            checks.bound("figure", "Air temperature", "curves.f.label"),
+            checks.bound("figure", "Model", "curves.f.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
@@ -39,8 +40,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     checks.need(
         spec["curves"][0]["expr"] == f"{slope}*x+{intercept}"
-        and spec["curves"][0]["domain"] == [0, 12]
-        and spec["window"] == {"x": [0, 12], "y": [40, 80]},
+        and spec["curves"][0]["domain"] == [0, 8]
+        and spec["window"] == {"x": [0, 8], "y": [50, 80]}
+        and spec["curves"][0]["label"]["text"] == "Model",
         "graph data differ",
     )
     checks.need(
@@ -55,7 +57,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     x1, y1, x2, y2 = 2, 71, 8, 53
     rate = Fraction(y2 - y1, x2 - x1)
     start = y1 - rate * x1
-    answer_from_points = start + rate * time
+    answer_from_points = y2 + rate * (time - x2)
     answer_from_model = slope * time + intercept
     checks.need(
         (rate, start, answer_from_points, answer_from_model) == (-3, 77, 47, 47)
@@ -73,7 +75,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "(2,71) and (8,53) give rate −3 and intercept 77; at x=10, y=47",
+        "(2,71),(8,53) give rate −3; extrapolate from x=8 to 10 to get 47",
         ["derive slope and intercept from coordinates", "extend the rate from the second point"],
     )
 

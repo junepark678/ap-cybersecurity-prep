@@ -212,7 +212,8 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     other = (m - p - root) / 2
     y = x * x + p * x
     checks.need(
-        root * root == disc and x == 9 and other == -3 and y == 270 and y == m * x + b,
+        root * root == disc and x == 9 and other == -3 and y == 270 and y == m * x + b
+        and m * other + b == -54,
         "nonlinear intersection differs",
     )
     opts = checks.numeric_options(item)
@@ -239,7 +240,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(item["calculator_path"] == expected, "graph calculator path differs")
     return checks.record(
         "exact",
-        f"positive intersection ({x},{y})",
+        f"intersections ({other},{m * other+b}) and ({x},{y})",
         ["solve equal outputs", "substitute in both graphs"],
         [x],
     )

@@ -30,23 +30,18 @@ fingerprint:
   direction: predict-output
 stem:
 - type: paragraph
-  text: After a small greenhouse heater is switched off, the air temperature follows the linear model
-    shown. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model
-    predict at x = 10 minutes?
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = 10 minutes?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph shows (2 min, 71 °C) and (8 min, 53 °C), so the temperature changes
-    by (53−71)/(8−2)=−3 °C per minute. Extrapolating to x=0 gives 77 °C, and at 10 minutes the model predicts
-    77−3(10)=47 °C.
+  text: Choice A is correct. The marked points (2, 71) and (8, 53) give a rate of (53−71)/(8−2)=−3 °C per minute. Extrapolating from (8, 53) to minute 10 gives 53−3(10−8)=47 °C. Equivalently, the intercept is 71−(−3)(2)=77, so 77−3(10)=47 °C.
 - type: paragraph
-  text: Choice B is incorrect. Using 80 °C as the extrapolated starting temperature gives 80−3(10)=50
-    °C.
+  text: Choice B is incorrect. Using the graph’s top tick, 80 °C, as the starting temperature gives 80−3(10)=50 °C.
 - type: paragraph
   text: Choice C is incorrect. Reporting the temperature at the second reference point, x=8, gives 53
     °C instead of evaluating at x=10.
 - type: paragraph
-  text: Choice D is incorrect. Using a decrease of 2 °C per minute instead of 3 gives 77−2(10)=57 °C.
+  text: Choice D is incorrect. Using a decrease of 2 °C per minute instead gives 77−2(10)=57 °C.
 distractors:
 - option: B
   error: misreads-intercept
@@ -66,15 +61,13 @@ params:
 task: What temperature does the model predict
 bindings:
 - in: stem
-  text: After a small greenhouse heater is switched off, the air temperature follows the linear model
-    shown. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model
-    predict at x = <<time>> minutes?
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = <<time>> minutes?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>
 - in: figure
   at: curves.f.label
-  text: Air temperature
+  text: Model
 options:
   A: '47'
   B: '50'
@@ -84,5 +77,5 @@ key: A
 figure:
   spec: figures/sat-4-m2-upper-q11.fig.yaml
   svg: figures/sat-4-m2-upper-q11.svg
-  alt: Graph of the curve Air temperature on the interval from x = 0 to 12, with 2 marked points.
-  long_description: Reading from left to right, the curve Air temperature starts at (0, 77), falls to (12, 41). The curve Air temperature has the marked points (2, 71) (labelled) and (8, 53) (labelled).
+  alt: Graph of the curve Model on the interval from x = 0 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve Model starts at (0, 77), falls to (8, 53). The curve Model has the marked points (2, 71) (labelled) and (8, 53) (labelled).
