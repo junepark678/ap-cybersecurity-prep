@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: triangle-exterior-angle-linear-equation
+  concept: exterior-angle-theorem
+  evidence_kind: angle-expressions
+  direction: solve-parameter
+stem:
+- type: paragraph
+  text: In triangle ABC, side BC is extended past C to point D. The measure of exterior angle ACD is 4x+8
+    degrees. The measures of the two remote interior angles, A and B, are 2x+10 degrees and x+22 degrees,
+    respectively. What is the value of x?
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. By the exterior-angle theorem, the exterior angle equals the sum of the
+    two remote interior angles: 4x+8=(2x+10)+(x+22). Combining terms gives 4x+8=3x+32, so x=24. As a second
+    route, the interior angle at C is 180−(2x+10)−(x+22)=148−3x. Since it and the exterior angle form
+    a linear pair, (148−3x)+(4x+8)=180, which also gives x=24.'
+- type: paragraph
+  text: Choice A is incorrect. Omits the constant 10 from angle A and solves 4x+8=2x+(x+22), giving x=14.
+- type: paragraph
+  text: 'Choice B is incorrect. Treats the exterior angle as 180 degrees minus the sum of the remote angles:
+    4x+8=180−(3x+32), giving x=20.'
+- type: paragraph
+  text: Choice D is incorrect. From 4x+8=3x+32, subtracts 8 from 32 incorrectly as 26, so reports x=26.
+distractors:
+- option: A
+  error: drops-first-remote-angle-constant
+  note: Omits the constant 10 from angle A and solves 4x+8=2x+(x+22), giving x=14.
+- option: B
+  error: uses-complement-of-remote-angle-sum
+  note: 'Treats the exterior angle as 180 degrees minus the sum of the remote angles: 4x+8=180−(3x+32),
+    giving x=20.'
+- option: D
+  error: subtracts-constants-incorrectly
+  note: From 4x+8=3x+32, subtracts 8 from 32 incorrectly as 26, so reports x=26.
+skeleton: Apply the exterior-angle theorem to two angle expressions and solve the resulting linear equation.
+params:
+  ext_coef: 4
+  ext_const: 8
+  a_coef: 2
+  a_const: 10
+  b_const: 22
+task: What is the value of x?
+bindings:
+- in: stem
+  text: In triangle ABC, side BC is extended past C to point D. The measure of exterior angle ACD is <<ext_coef>>x+<<ext_const>>
+    degrees. The measures of the two remote interior angles, A and B, are <<a_coef>>x+<<a_const>> degrees
+    and x+<<b_const>> degrees, respectively. What is the value of x?
+options:
+  A: '14'
+  B: '20'
+  C: '24'
+  D: '26'
+key: C

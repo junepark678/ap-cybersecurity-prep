@@ -1,0 +1,14 @@
+{
+  "sat-2-m2-lower-q02": {
+    "selected": "D",
+    "observation": "Both the SVG and long description give (0, 5) and (6, 23), so the initial amount is 5 L and the rate is (23−5)/6 = 3 L/min. The points and their labels are distinguishable. The SVG uses x and y rather than t and W, and the W (liters) label starts on the plotted line. The short alternative calls the horizontal variable x, while the long alternative supplies both coordinates. The SVG source includes the equation as curve metadata."
+  },
+  "sat-2-m2-lower-q18": {
+    "submitted": "9",
+    "observation": "Completing the square gives y = (x + 4)² − 9. Its minimum is −9, so shifting upward 9 units makes it touch the x-axis at x = −4. The direction and tangency identify a unique shift."
+  },
+  "sat-2-m2-lower-q22": {
+    "selected": "B",
+    "observation": "Writing y = a(x − 4)² − 10 and substituting (2, −6) gives a = 1. At y = −3 the two x-coordinates are 4 ± √7, so the distance is 2√7 ≈ 5.2915. B is unique to the nearest tenth, but no option gives the exact answer and the question does not state a rounding rule."
+  }
+}

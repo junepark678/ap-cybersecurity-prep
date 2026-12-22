@@ -1,0 +1,42 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: figure}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: gpt-6-luna, family: openai}
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint: {task_shape: parallel-lines-triangle-angle, concept: corresponding-and-triangle-sum, evidence_kind: geometry-figure, direction: infer-remote-interior-angle}
+stem:
+- {type: paragraph, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle ADE measures 68° and angle BAC measures 42°.'}
+- {type: figure}
+- {type: paragraph, text: 'What is the measure, in degrees, of angle ACB?'}
+rationale:
+- {type: paragraph, text: 'Choice B is correct. Since DE is parallel to BC, corresponding angles ADE and ABC are equal, so angle ABC is 68 degrees. The triangle angle sum gives angle ACB as \(180-42-68=70\) degrees.'}
+- {type: paragraph, text: 'Choice A is incorrect. It reports angle ABC, 68 degrees, which corresponds to angle ADE, instead of finding angle ACB.'}
+- {type: paragraph, text: 'Choice C is incorrect. It assumes angle ABC equals angle BAC and calculates \(180-2(42)=96\) degrees.'}
+- {type: paragraph, text: 'Choice D is incorrect. It adds the two given angle measures, \(68+42=110\), instead of subtracting both from 180.'}
+distractors:
+- {option: A, error: reports-corresponding-angle, note: 'Reports angle ABC, which equals angle ADE.'}
+- {option: C, error: assumes-equal-apex-and-base, note: 'Assumes angle ABC equals angle BAC and computes 180−2(42).'}
+- {option: D, error: adds-known-angles, note: 'Adds the two given angle measures rather than finding the remaining angle.'}
+skeleton: Use parallel-line angle equality, then the triangle angle sum.
+params: {corresponding: 68, apex: 42}
+task: What is the measure, in degrees, of angle ACB?
+bindings:
+- {in: stem, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle ADE measures <<corresponding>>° and angle BAC measures <<apex>>°.'}
+- {in: figure, at: title, text: Triangle ABC with DE parallel to BC}
+options: {A: '68', B: '70', C: '96', D: '110'}
+key: B
+figure: {spec: figures/sat-2-m1-q19.fig.yaml, svg: figures/sat-2-m1-q19.svg, alt: 'Diagram: Triangle ABC with DE parallel to BC. It shows 5 labelled points and 4 segments. It is not drawn to scale.', long_description: 'The labelled points are A, B, C, D and E. Segment AB has no label. Segment BC has no label. Segment CA has no label. Segment DE has no label. The figure is not drawn to scale.'}

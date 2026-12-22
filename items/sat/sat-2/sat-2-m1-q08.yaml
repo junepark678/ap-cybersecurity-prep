@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: simplify-distributed-linear-expression
+  concept: equivalent-expressions
+  evidence_kind: symbolic
+  direction: identify-equivalent-form
+stem:
+- type: paragraph
+  text: Which expression is equivalent to (3(2x - 1) - x - 3)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distributing gives 6x − 3 − x − 3. Combining like terms gives 5x − 6. For
+    example, at x = 2 both forms equal 4, and at x = 0 both equal −6.
+- type: paragraph
+  text: Choice A is incorrect. Combines the variable terms but omits both constant terms.
+- type: paragraph
+  text: Choice B is incorrect. Adds the separate −x as +x when combining variable terms.
+- type: paragraph
+  text: Choice D is incorrect. Distributes the factor but omits the separate −x term.
+distractors:
+- option: A
+  error: drops-constants
+  note: Combines the variable terms but omits both constant terms.
+- option: B
+  error: does-not-distribute-negative-x
+  note: Adds the separate −x as +x when combining variable terms.
+- option: D
+  error: omits-subtracted-variable
+  note: Distributes the factor but omits the separate −x term.
+skeleton: Distribute a factor across a binomial and combine like terms while preserving the signs.
+params:
+  outer: 3
+  inner: 2
+  offset: 1
+  tail: 3
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to (<<outer>>(<<inner>>x - <<offset>>) - x - <<tail>>)?
+options:
+  A: (5x)
+  B: (7x - 6)
+  C: (5x - 6)
+  D: (6x - 6)
+key: C

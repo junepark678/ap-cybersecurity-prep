@@ -1,0 +1,7 @@
+{
+  "sat-2-m1-q09": "2/3. Of 60 members, 20 did neither, so 40 qualify. The table totals and text alternative agree and the fraction instruction is clear.",
+  "sat-2-m1-q10": "B. The volume 12 + 8b must be between 36 and 76 inclusive, which allows integer batches 3 through 8. The limits are unambiguous.",
+  "sat-2-m1-q11": "A (−13). The grid and long description agree on the vertex (4, −5). The positive multiplier preserves the minimizer, and 2(−5) − 3 = −13. The short alt identifies the graph and the long description gives the readable coordinates.",
+  "sat-2-m1-q21": "B (972). The initial value is 4 and r^3 = 108/4 = 27, so r = 3 and f(5) = 4(243) = 972. The given values determine one answer.",
+  "sat-2-m1-q22": "A (15). Coincident lines have proportional coefficients, so c = 10k/6. Equating this with 2k − 1 gives k = 3 and c = 5. The extra equation determines a unique product."
+}

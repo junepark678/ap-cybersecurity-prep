@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 6a2cc598d6a0d2904f478c7b72dae12f5cd3a3b395a2a0d685f6a8d85c1ce884
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking square roots gives x+3 = ±4. The smaller solution is -4-3 = -7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Since 9 is halfway between 8 and 10 on a straight segment, f(9) = (15+19)/2 = 17."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The two equal base angles share 180-44 = 136 degrees, so each measures 68 degrees."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares line passes through the means (3,14), so the residual at x = 3 is 18-14 = 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Graphing both equations gives intersections (1,1) and (7,13). The mean response is (1+13)/2 = 7."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "The tank gains 55-31 = 24 liters every 6 minutes. At 16 minutes it contains 55+24 = 79 liters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "-3"
+  reasoning: "The product has linear coefficient 8-3 = 5. Matching coefficients gives 5+k = 2, so k = -3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Setting 2x+3 = -x+36 gives 3x = 33 and x = 11. Then y = 2(11)+3 = 25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "A triangle with legs 9 and 40 has hypotenuse 41. The scale factor is 123/41 = 3, so the opposite side is 9(3) = 27."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The vertex has x = -1. Reflecting -4 across -1 gives 2. The sum is -1-4+2 = -3."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The survey establishes an association only. Sleeping more could help explain the lower reported stress."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Reading 8 more as 8 more hours leaves 30-6-8 = 16 hours. Five necklaces take 15 hours and six take 18."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "The phrase “plan 8 more” could mean 8 more bracelets, leaving time for 2 necklaces, or 8 more hours. Specify hours explicitly."}]
+- number: 13
+  answer: "D"
+  reasoning: "The intersections satisfy x²-7x-1 = 0, so their x-values sum to 7 and multiply to -1. Multiplying the y-values gives 9(-1)+15(7)+25 = 121."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM = 6. Right triangle OMA gives OM = √(100-36) = 8."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "16"
+  reasoning: "A-B = (1+F)x-40. Matching at 10 gives 1+F = 4, so A exceeds B by 24 when 4x-40 = 24, or x = 16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "At x = 1, -10-2k = -14 gives k = 2. Subtracting 2x³+4x²-2x from 2x³+5x²-2x-15 leaves x²-15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Adding the equations gives 3f(2) = 69, so f(2) = 23. The slope is 15/3 = 5, giving f(4) = 23+10 = 33."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "Since g(-2) = 0, the condition gives 4-2k = 2, so k = 1. Then g(3) = 25-5 = 20."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Let t be the second pump time in minutes. Then 14t-5(10-t) = 26 gives t = 4. Total liquid is 56+30 = 86 L. The remainder is 86(2/5)/4 = 8.6 gallons."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "For a rectangular panel, width plus height is 26 and their difference is 2, giving 14 by 12. The diameter is 14-4 = 10. Remaining area is 168-3(5²) = 93 square inches."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "The wording suggests a rectangle but never explicitly identifies the shape of the panel."}]
+- number: 21
+  answer: "B"
+  reasoning: "Dividing by the negative coefficients reverses both inequalities, giving x ≥ -2.5 and x < 5. The integers from -2 through 4 total 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The condition gives (s+5)(s-4) = 0, so positivity selects s = 4. Then f(x) = (x+10)(x-1), whose roots sum to -9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

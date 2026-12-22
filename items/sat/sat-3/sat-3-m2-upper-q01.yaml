@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: absolute-value-horizontal-line-intersections
+  concept: nonlinear-system-two-variable
+  evidence_kind: calculator-plots
+  direction: sum-intersection-inputs
+stem:
+- type: paragraph
+  text: The graphs of \(y=|x-5|\) and \(y=2\) intersect at two points. What is the sum of their \(x\)-coordinates?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The horizontal line y = 2 meets the graph of y = |x − 5| where |x − 5| = 2, at x = 3 and x = 7. Their sum is 3 + 7 = 10. The symmetry about x = 5 also gives the sum as 2 × 5 = 10.
+- type: paragraph
+  text: Choice A is incorrect. Reports only the larger intersection input, 7, instead of adding both intersection inputs.
+- type: paragraph
+  text: "Choice C is incorrect. Adds both y-coordinates to the larger intersection input: 7 + 2 + 2 = 11."
+- type: paragraph
+  text: Choice D is incorrect. Adds the line height, 2, to the correct input sum, 10.
+distractors:
+- option: A
+  error: reports-right-intersection-only
+  note: "Reports only the larger intersection input: 7."
+- option: C
+  error: adds-line-height-twice-to-right-input
+  note: "Adds both y-coordinates to the larger intersection input: 7 + 2 + 2 = 11."
+- option: D
+  error: adds-line-height-to-input-sum
+  note: "Adds the line height to the input sum: 10 + 2 = 12."
+skeleton: Graph an absolute-value function and a horizontal line, then add the inputs of the two intersections.
+params:
+  h: 5
+  k: 2
+task: What is the sum of their \(x\)-coordinates?
+bindings:
+- in: stem
+  text: The graphs of \(y=|x-<<h>>|\) and \(y=<<k>>\) intersect at two points. What is the sum of their \(x\)-coordinates?
+options:
+  A: '7'
+  B: '10'
+  C: '11'
+  D: '12'
+key: B
+calculator_path:
+- op: plot
+  expr: abs(x-5)
+  reads: absolute-value graph y = |x − 5|
+- op: plot
+  expr: '2'
+  reads: horizontal line y = 2
+- op: evaluate
+  expr: 5-2
+  reads: the plots intersect at x = 3 on the left, since |3 − 5| = 2
+- op: evaluate
+  expr: 5+2
+  reads: the plots intersect at x = 7 on the right, since |7 − 5| = 2
+- op: evaluate
+  expr: 3+7
+  reads: 'add the two intersection inputs: 3 + 7 = 10'

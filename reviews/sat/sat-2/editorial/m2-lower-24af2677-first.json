@@ -1,0 +1,14 @@
+{
+  "sat-2-m2-lower-q02": {
+    "selected": "D",
+    "observation": "The marked points (0, 5) and (6, 23) give initial volume 5 L and slope (23 − 5)/6 = 3 L/min. D is unique. The SVG's long curve label starts at x=54 on a 162-pixel canvas and appears to run past its right edge. Both point labels fit. The text alternative gives both coordinates."
+  },
+  "sat-2-m2-lower-q10": {
+    "selected": "C",
+    "observation": "Factoring gives (x − 8)(x − 15), so 8 is the smaller zero. Both roots are directly labelled in the SVG and stated in its long description. Both representations support reading a zero as an x-coordinate, with no ambiguity."
+  },
+  "sat-2-m2-lower-q22": {
+    "selected": "B",
+    "observation": "In a(x − 4)^2 − 10, substituting (2, −6) gives a=1. Setting the function equal to −3 gives x=4 ± √7. Both points have y=−3, so their distance is 2√7 ≈ 5.3. The rounding instruction and options give a unique answer."
+  }
+}

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: singular-subject-present-verb
+  evidence_kind: subject-verb-agreement
+  direction: singular-subject
+passage:
+  kind: text
+  paragraphs:
+  - A historian compares two transcriptions of a 19th-century town ordinance. The later transcript,
+    along with two handwritten annotations, ______ a clause about market hours that the earlier
+    copy omits.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: contains
+  B: contain
+  C: are containing
+  D: have contained
+key: A
+support:
+  quotes:
+  - The later transcript, along with two handwritten annotations,
+  - a clause about market hours
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The subject is the singular noun transcript; the phrase along with
+    two handwritten annotations does not change the verb’s number.
+- type: paragraph
+  text: Choice B is incorrect. Contain is plural and does not agree with the singular subject transcript.
+- type: paragraph
+  text: Choice C is incorrect. The plural auxiliary are disagrees with transcript, and this progressive
+    form is awkward for the cataloged contents.
+- type: paragraph
+  text: Choice D is incorrect. Have is plural and does not agree with the singular subject transcript.
+distractors:
+- option: B
+  error: subject-verb-agreement
+  note: Contain is plural and does not agree with the singular subject transcript.
+- option: C
+  error: subject-verb-and-form
+  note: The plural auxiliary are disagrees with transcript, and this progressive form is awkward
+    for the cataloged contents.
+- option: D
+  error: plural-auxiliary
+  note: Have is plural and does not agree with the singular subject transcript.

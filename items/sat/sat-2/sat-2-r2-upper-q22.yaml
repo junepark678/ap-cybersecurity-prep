@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: qualified-map-inference
+  evidence_kind: map-comparison
+  direction: draw-qualified-inference
+passage:
+  kind: text
+  paragraphs:
+  - A historian comparing two municipal maps found that both show the canal ending at the same stone
+    basin. One map labels a narrow channel continuing beyond the basin, whereas the other stops
+    its inked line at the basin wall. The maps therefore leave the channel’s later status unsettled,
+    though their shared endpoint is clear. ______ both maps place the basin at the same location,
+    but neither establishes whether the channel beyond it remained navigable.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Specifically,
+  B: For example,
+  C: By contrast,
+  D: Meanwhile,
+key: A
+support:
+  quotes:
+  - both maps place the basin at the same location
+  - neither establishes whether the channel beyond it remained navigable
+rationale:
+- type: paragraph
+  text: Choice A is correct. The final sentence specifies the maps’ shared finding and the limit
+    of what their differing channel marks establish.
+- type: paragraph
+  text: Choice B is incorrect. The sentence does not give an instance of a broader claim; it specifies
+    the maps’ shared finding and evidentiary limit.
+- type: paragraph
+  text: Choice C is incorrect. The sentence does not set the maps’ agreement against a conflicting
+    conclusion; it specifies what the evidence establishes.
+- type: paragraph
+  text: Choice D is incorrect. The sentence does not introduce an event occurring at the same time;
+    it specifies what the maps show.
+distractors:
+- option: B
+  error: example-for-conclusion
+  note: The sentence does not give an instance of a broader claim; it specifies the maps’ shared
+    finding and evidentiary limit.
+- option: C
+  error: contrast-for-inference
+  note: The sentence does not set the maps’ agreement against a conflicting conclusion; it specifies
+    what the evidence establishes.
+- option: D
+  error: parallelism-without-comparison
+  note: The sentence does not introduce an event occurring at the same time; it specifies what the
+    maps show.

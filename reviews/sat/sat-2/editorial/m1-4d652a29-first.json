@@ -1,0 +1,6 @@
+{
+  "sat-2-m1-q01": "A (3). At x = 0 the plotted line and long description both give y = 3. The SVG places the intercept at the lower-left frame corner, with y = 0 outside the window. The y-tick identifies 3, but the frame carrying the x-tick labels can be mistaken for the x-axis.",
+  "sat-2-m1-q10": "B. The tank holds 12 + 8b liters, and the two inclusive limits are 36 and 76. Substitution of the endpoint batch counts 3 and 8 checks the inequalities. The context makes b a count.",
+  "sat-2-m1-q11": "A (−13). The SVG vertex lies on y = −5 at x = 4, matching the long description. Multiplication by positive 2 preserves the minimizing input, and 2(−5)−3 = −13. The SVG shows the minimum against a labeled gridline.",
+  "sat-2-m1-q21": "B (6). The ratio f/g = (2/9)(4/3)^t strictly increases for all integer t. At 5 the values are 64 and 68.34375, and at 6 they are 128 and 102.515625, so 6 is the first integer with f > g."
+}

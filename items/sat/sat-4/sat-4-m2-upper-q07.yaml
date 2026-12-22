@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: model-quadratic-domain-filter
+  concept: nonlinear-equation
+  evidence_kind: symbolic-equation
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: A positive real number \(x\) satisfies \(x^{2} = 2x + 15\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Move all terms to one side to get x² − 2x − 15 = 0, which factors as (x − 5)(x + 3) = 0. The
+    roots are 5 and −3; the condition that x is positive excludes −3, so x = 5. Substitution gives 25
+    = 10 + 15, confirming the value.
+distractors:
+- value: '-3'
+  error: selects-negative-root
+  note: The factorization gives roots −3 and 5; this value comes from choosing the negative root despite
+    the prompt requiring a positive number.
+- value: '25'
+  error: reports-square-of-root
+  note: After correctly finding x = 5, this reports x² = 25 instead of the requested value of x.
+- value: '15'
+  error: reports-constant
+  note: This reports the constant on the right side of the original equation without solving for x.
+skeleton: Rearrange a quadratic model, solve for both roots, and apply the stated positive domain.
+params:
+  power: 2
+  a: 2
+  b: 15
+task: positive real number
+bindings:
+- in: stem
+  text: A positive real number \(x\) satisfies \(x^{<<power>>} = <<a>>x + <<b>>\). What is the
+    value of \(x\)?
+key:
+- '5'

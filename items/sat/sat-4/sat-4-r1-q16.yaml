@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose-clause-completion
+  concept: finite-purpose-clause
+  evidence_kind: cause-and-result
+  direction: select-purpose
+passage:
+  kind: text
+  paragraphs:
+  - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with the
+    brass gauge that produced its measurements. The display label identifies each object’s role;
+    the two objects are placed side by side ______ visitors can compare the record with its instrument.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: so that
+  B: in order for
+  C: in order to
+  D: for comparing
+key: A
+support:
+  convention: subordinating-conjunction
+  quotes:
+  - the two objects are placed side by side
+  - visitors can compare the record with its instrument
+rationale:
+- type: paragraph
+  text: Choice A is correct. “So that” introduces the finite clause “visitors can compare” and expresses
+    the purpose of placing the objects side by side.
+- type: paragraph
+  text: Choice B is incorrect. “In order for” requires a noun phrase and an infinitive, as in “in
+    order for visitors to compare”; the supplied clause “visitors can compare” cannot follow it.
+- type: paragraph
+  text: Choice C is incorrect. “In order to” must be followed by a verb in its base form; the supplied
+    subject “visitors” begins a finite clause.
+- type: paragraph
+  text: Choice D is incorrect. “For comparing visitors can compare” puts a gerund phrase directly
+    before a second finite clause without a connector.
+distractors:
+- option: B
+  error: incomplete-infinitive-purpose
+  note: “In order for” requires a noun phrase and an infinitive, as in “in order for visitors to
+    compare”; the supplied clause “visitors can compare” cannot follow it.
+- option: C
+  error: infinitive-before-finite-clause
+  note: “In order to” must be followed by a verb in its base form; the supplied subject “visitors”
+    begins a finite clause.
+- option: D
+  error: gerund-purpose-fragment
+  note: “For comparing visitors can compare” puts a gerund phrase directly before a second finite
+    clause without a connector.

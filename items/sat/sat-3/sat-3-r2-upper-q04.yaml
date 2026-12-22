@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: made-for-specific-productions
+  evidence_kind: paired-commission-details
+  direction: characterize-artifacts
+passage:
+  kind: text
+  paragraphs:
+  - A small theater company commissioned two stage pieces from a metalworker. The comedy’s train-station
+    set needed a rack of luggage tags that could be rearranged between scenes; the lighthouse play
+    needed a fixed brass dial worn smooth around one mark. The objects were ______ for their productions,
+    although their shared maker and material alone would not establish that relationship.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: standardized
+  B: bespoke
+  C: adaptable
+  D: improvised
+key: B
+support:
+  quotes:
+  - The comedy’s train-station set needed a rack of luggage tags that could be rearranged between scenes
+  - the lighthouse play needed a fixed brass dial worn smooth around one mark
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Each commission responds to a distinct production need: movable tags for changing station scenes and a fixed, marked dial for the lighthouse play. That evidence supports objects made specifically for those productions.'
+- type: paragraph
+  text: Choice A is incorrect. A shared maker and metal could suggest a common production method, but the two distinct commissions and their production-specific functions do not show a standard design.
+- type: paragraph
+  text: Choice C is incorrect. The rack is rearrangeable, but the dial is fixed; the flexibility of one object does not characterize both.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes what was made, not whether the worker created
+    it spontaneously or without preparation.
+distractors:
+- option: A
+  error: assumes-common-design
+  note: A shared maker and metal could suggest a common method, but the distinct commissions and production-specific functions do not show a standard design.
+- option: C
+  error: generalizes-one-feature
+  note: The rack is rearrangeable, but the dial is fixed; the flexibility of one object does not characterize both.
+- option: D
+  error: unsupported-process
+  note: The passage describes what was made, not whether the worker created it spontaneously or
+    without preparation.

@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-coordinate-from-two-points-on-line
+  concept: linear-equation-two-variables
+  evidence_kind: coordinate-constraint
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: Points \(P\) and \(Q\) lie on the line \(4x+7y=65\). The y-coordinate of \(P\) is 11, and the x-coordinate of \(Q\) is 7 greater than the x-coordinate of \(P\). What is the y-coordinate of \(Q\)?
+rationale:
+- type: paragraph
+  text: At P, \(4x+7(11)=65\), so \(4x=-12\) and \(x=-3\). Q therefore has x-coordinate \(-3+7=4\). Since Q is also on the line, \(4(4)+7y=65\), so \(7y=49\) and \(y=7\). Alternatively, each 7-unit increase in x changes y by \(-4\), so Q's y-coordinate is \(11-4=7\).
+distractors:
+- value: '4'
+  error: reports-q-x-instead-of-y
+  note: Finds Q's x-coordinate, 4, but reports it instead of the requested y-coordinate.
+- value: '15'
+  error: adds-y-change
+  note: Adds 4 instead of subtracting the 4-unit y change, giving 11 + 4 = 15.
+- value: '11'
+  error: reports-p-y
+  note: Reports P's y-coordinate without applying the change in y.
+skeleton: Use a horizontal coordinate difference and a line equation to recover a point coordinate.
+params:
+  a: 4
+  b: 7
+  total: 65
+  p_y: 11
+  dx: 7
+task: What is the y-coordinate of \(Q\)?
+bindings:
+- in: stem
+  text: Points \(P\) and \(Q\) lie on the line \(<<a>>x+<<b>>y=<<total>>\). The y-coordinate of \(P\) is <<p_y>>, and the x-coordinate of \(Q\) is <<dx>> greater than the x-coordinate of \(P\). What is the y-coordinate of \(Q\)?
+key:
+- '7'

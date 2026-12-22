@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: combined-margin-lower-endpoint
+  concept: independent-margin-of-error
+  evidence_kind: verbal-numerical-data
+  direction: subtract-combined-margin
+stem:
+- type: paragraph
+  text: A study estimates a difference of 30 percentage points between two groups. The margins of error
+    are 5 and 12 percentage points.
+- type: paragraph
+  text: Use the square root of the sum of the squared margins as the margin of error for the difference.
+    What is the lower endpoint?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The combined margin is sqrt(5^2 + 12^2) = 13. The lower endpoint is 30 −
+    13 = 17. By the 5-12-13 right triangle relationship, the combined margin is also 13, giving 30 − 13
+    = 17.
+- type: paragraph
+  text: 'Choice B is incorrect. Subtracts only the larger individual margin: 30 − 12 = 18.'
+- type: paragraph
+  text: 'Choice C is incorrect. Subtracts only the smaller individual margin: 30 − 5 = 25.'
+- type: paragraph
+  text: Choice D is incorrect. Reports the estimated difference, 30, without subtracting any margin of
+    error.
+distractors:
+- option: B
+  error: subtracts-larger-margin
+  note: 'Subtracts only the larger individual margin: 30 − 12 = 18.'
+- option: C
+  error: subtracts-smaller-margin
+  note: 'Subtracts only the smaller individual margin: 30 − 5 = 25.'
+- option: D
+  error: reports-estimate
+  note: Reports the estimated difference, 30, without subtracting any margin of error.
+skeleton: Combine two independent margins of error by the square root of the sum of their squares, then
+  subtract that combined margin from the estimated difference.
+params:
+  diff: 30
+  moe_a: 5
+  moe_b: 12
+task: What is the lower endpoint?
+bindings:
+- in: stem
+  text: A study estimates a difference of <<diff>> percentage points between two groups. The margins of
+    error are <<moe_a>> and <<moe_b>> percentage points.
+- in: path
+  text: sqrt(<<moe_a>>^2+<<moe_b>>^2)
+- in: path
+  text: <<diff>>-sqrt(<<moe_a>>^2+<<moe_b>>^2)
+options:
+  A: '17'
+  B: '18'
+  C: '25'
+  D: '30'
+key: A
+calculator_path:
+- op: evaluate
+  expr: sqrt(5^2+12^2)
+  reads: '13'
+- op: evaluate
+  expr: 30-sqrt(5^2+12^2)
+  reads: '17'

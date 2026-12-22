@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: transcript-detail
+  evidence_kind: record-completeness
+  direction: more-detail
+passage:
+  kind: text
+  paragraphs:
+  - A city historian compares two transcriptions of a 1912 council hearing about a proposed public
+    market. One copy records only speakers’ names and motions; the other also preserves interruptions
+    and audience responses. Because the second transcript captures exchanges omitted from the first,
+    the historian treats it as ______ evidence of how residents reacted to the proposal.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: conclusive
+  B: routine
+  C: misleading
+  D: more informative
+key: D
+support:
+  quotes:
+  - also preserves interruptions and audience responses
+rationale:
+- type: paragraph
+  text: Choice D is correct. The added interruptions and audience responses provide more detail
+    about residents’ reactions than the first copy preserves.
+- type: paragraph
+  text: Choice A is incorrect. The additional details do not establish that the transcript captures
+    every reaction.
+- type: paragraph
+  text: Choice B is incorrect. The comparison concerns what the copy records, not how customary
+    the transcript is.
+- type: paragraph
+  text: Choice C is incorrect. The added exchanges make the second copy more useful for studying
+    reactions, not deceptive.
+distractors:
+- option: A
+  error: overstates-record
+  note: The additional details do not establish that the transcript captures every reaction.
+- option: B
+  error: wrong-sense
+  note: The comparison concerns what the copy records, not how customary the transcript is.
+- option: C
+  error: reverses-implication
+  note: The added exchanges make the second copy more useful for studying reactions, not deceptive.

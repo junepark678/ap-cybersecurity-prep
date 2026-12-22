@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-circle-radius-from-chord
+  concept: right-triangle-and-area
+  evidence_kind: chord-and-center-distance
+  direction: find-area
+stem:
+- type: paragraph
+  text: A chord of a circle has length 12. The perpendicular distance from the circle’s center to the
+    chord is 8. What is the area of the circle?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The perpendicular from the center to a chord bisects the chord, so half the
+    chord is 12/2=6. This forms a right triangle with legs 6 and 8 and hypotenuse equal to the radius.
+    By the Pythagorean theorem, r=√(6²+8²)=√100=10. Therefore the area is πr²=100π. The radius also checks
+    because a radius of 10 with a perpendicular offset of 8 gives a half-chord of √(10²−8²)=6, so the
+    full chord is 12.
+- type: paragraph
+  text: Choice A is incorrect. Treats half the chord, 6, as the radius and calculates π(6²)=36π.
+- type: paragraph
+  text: Choice C is incorrect. Treats the full chord length, 12, as the radius and calculates π(12²)=144π.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two legs, 6+8=14, and uses 14 as the radius, giving π(14²)=196π.
+distractors:
+- option: A
+  error: uses-half-chord-as-radius
+  note: Treats half the chord, 6, as the radius and calculates π(6²)=36π.
+- option: C
+  error: uses-full-chord-as-radius
+  note: Treats the full chord length, 12, as the radius and calculates π(12²)=144π.
+- option: D
+  error: adds-right-triangle-legs
+  note: Adds the two legs, 6+8=14, and uses 14 as the radius, giving π(14²)=196π.
+skeleton: Use the perpendicular from the center to a chord to form a right triangle, infer the radius
+  from half the chord and the center-to-chord distance, then find the circle’s area.
+params:
+  chord: 12
+  distance: 8
+task: What is the area of the circle?
+bindings:
+- in: stem
+  text: A chord of a circle has length <<chord>>. The perpendicular distance from the circle’s center
+    to the chord is <<distance>>. What is the area of the circle?
+options:
+  A: \(36\pi\)
+  B: \(100\pi\)
+  C: \(144\pi\)
+  D: \(196\pi\)
+key: B

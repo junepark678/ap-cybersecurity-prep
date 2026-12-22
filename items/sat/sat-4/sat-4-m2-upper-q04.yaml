@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: convert-time-and-scale-rate
+  concept: constant-ratio
+  evidence_kind: contextual-quantities
+  direction: find-total-volume
+stem:
+- type: paragraph
+  text: A dispenser fills a container at a constant rate of 42 liters every 6 minutes. At this rate, how
+    many liters does it dispense in 1.5 hours?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Convert 1.5 hours to 90 minutes, then use the rate 42 ÷ 6 = 7 liters per
+    minute. The dispenser releases 7 × 90 = 630 liters. Equivalently, 90 minutes is 15 six-minute
+    intervals, and 15 × 42 = 630 liters.
+- type: paragraph
+  text: Choice A is incorrect. Uses 1.5 as minutes rather than converting hours to minutes, giving
+    7 × 1.5 = 10.5 liters.
+- type: paragraph
+  text: Choice B is incorrect. Converts the elapsed time correctly but reports the 90 minutes as if
+    they were 90 liters.
+- type: paragraph
+  text: Choice D is incorrect. Multiplies 42 liters by 90 minutes without dividing by the 6-minute
+    interval, giving 3,780.
+distractors:
+- option: A
+  error: treats-hours-as-minutes
+  note: Uses 1.5 as minutes rather than converting hours to minutes, giving 7 × 1.5 = 10.5 liters.
+- option: B
+  error: reports-converted-time
+  note: Converts the elapsed time correctly but reports the 90 minutes as if they were 90 liters.
+- option: D
+  error: omits-rate-division
+  note: Multiplies 42 liters by 90 minutes without dividing by the 6-minute interval, giving 3,780.
+skeleton: Convert an elapsed time to minutes and use a constant rate to find the total volume.
+params:
+  rate: 42
+  minutes: 6
+  elapsed: 1.5
+task: how many liters does it dispense in 1.5 hours?
+bindings:
+- in: stem
+  text: A dispenser fills a container at a constant rate of <<rate>> liters every <<minutes>> minutes.
+    At this rate, how many liters does it dispense in <<elapsed>> hours?
+options:
+  A: '10.5'
+  B: '90.0'
+  C: '630.0'
+  D: '3780.0'
+key: C
+calculator_path:
+- op: evaluate
+  expr: 42/6*(1.5*60)
+  reads: '630'

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-outcome-inference
+  concept: access-and-handling
+  evidence_kind: observed-monthly-results
+  direction: joint-improvement-with-causal-limit
+passage:
+  kind: text
+  paragraphs:
+  - For years, the town’s small observatory lent telescopes to residents who signed them out at the front
+    desk. The director recently moved the sign-out table beside the entrance and added a short card showing
+    how to focus each model. In the first month, more visitors borrowed telescopes, and fewer returned
+    them with focus rings forced out of place. The director says the new arrangement took little staff
+    time. She has not yet compared borrowing across seasons, when evening events draw different crowds.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage about the observatory’s changes?
+options:
+  A: The first month proves that the changes work equally well in every season.
+  B: The added focus card alone caused both reported changes.
+  C: The change coincided with more borrowing and fewer damaged returns.
+  D: More telescopes came back with their focus rings forced out of place.
+key: C
+support:
+  quotes:
+  - moved the sign-out table beside the entrance and added a short card
+  - more visitors borrowed telescopes, and fewer returned them with focus rings forced out of place
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage reports the linked outcomes but leaves their cause uncertain.
+- type: paragraph
+  text: Choice A is incorrect. The director has not compared seasons, so the first month does not establish
+    that the change works equally well year-round.
+- type: paragraph
+  text: Choice B is incorrect. The results followed both moving the table and adding the card; the passage
+    does not identify either as the sole cause.
+- type: paragraph
+  text: Choice D is incorrect. The passage reports that fewer telescopes came back with forced focus rings,
+    not more.
+distractors:
+- option: A
+  error: claims-seasonal-proof
+  note: The director has not compared seasons, so the first month does not establish that the change works
+    equally well year-round.
+- option: B
+  error: attributes-one-feature
+  note: The results followed both moving the table and adding the card; the passage does not identify
+    either as the sole cause.
+- option: D
+  error: reverses-result
+  note: The passage reports that fewer telescopes came back with forced focus rings, not more.

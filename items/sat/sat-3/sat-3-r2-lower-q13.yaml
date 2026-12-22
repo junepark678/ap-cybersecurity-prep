@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-technique
+  concept: ordinary-detail-implied-unease
+  evidence_kind: juxtaposed-detail
+  direction: imply-mood
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
+    a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
+    In the draft, a visitor enters, pauses beside the radiator, keeps one hand on the doorknob, and asks whether anyone else is
+    home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
+stem:
+- type: paragraph
+  text: Which detail best supports the inference that the visitor felt uneasy?
+options:
+  A: While asking if anyone else is home, the visitor keeps a hand on the doorknob.
+  B: The blue curtain lifts whenever a cart passes below the rented room.
+  C: The hallway in the rented room smells faintly of oranges.
+  D: The visitor leaves the rented room before dusk, according to the next line.
+key: A
+support:
+  quotes:
+  - keeps one hand on the doorknob
+  - asks whether anyone else is home
+  - the visitor leaves before dusk
+rationale:
+- type: paragraph
+  text: Choice A is correct. Keeping a hand on the doorknob while asking whether anyone else is home is an observable sign of apprehension; the passage does not confirm a threat.
+- type: paragraph
+  text: Choice B is incorrect. The curtain moves when a cart passes; this room detail gives no evidence about the visitor's feelings.
+- type: paragraph
+  text: Choice C is incorrect. The hallway smell is noted, but the passage does not connect it to unease.
+- type: paragraph
+  text: Choice D is incorrect. Leaving before dusk is an action, but without the hand on the doorknob or another cue it does not directly establish unease.
+distractors:
+- option: B
+  error: irrelevant-setting-detail
+  note: The curtain moves when a cart passes; this room detail gives no evidence about the visitor's feelings.
+- option: C
+  error: irrelevant-sensory-detail
+  note: The hallway smell is noted, but the passage does not connect it to unease.
+- option: D
+  error: insufficient-inference
+  note: Leaving before dusk is an action, but without the hand on the doorknob or another cue it does not directly establish unease.

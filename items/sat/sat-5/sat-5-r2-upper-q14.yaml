@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-evidence-standard
+  concept: uncertain-plan-provenance
+  evidence_kind: matching-cues-and-incomplete-custody
+  direction: limit-claims-to-source
+passage:
+  kind: text
+  paragraphs:
+  - A regional archive received a bundle of set plans that a retired stage manager said had been
+    used for a celebrated touring production. The sheets include penciled cues for a scene that
+    appears in the production’s surviving prompt book, but the archive cannot determine when those
+    annotations were added. A shipping ledger records the bundle’s arrival from a theater warehouse
+    several years after the tour ended; it does not identify who packed it or who drew the plans.
+    The curator catalogs the sheets as “production plans, source uncertain” and records the stage
+    manager’s account in a separate note. She says the matching cue sequence gives researchers a
+    reason to compare the bundle with other records, while its route into the archive leaves the
+    plans’ authorship open.
+stem:
+- type: paragraph
+  text: Which inference about the curator’s approach is best supported?
+options:
+  A: She rejects the stage manager’s account because the archive cannot identify who packed the
+    bundle.
+  B: She confirms the stage manager’s account because the penciled cues match the prompt book.
+  C: She preserves the stage manager’s account as a research lead but leaves the plans’ authorship
+    unsettled.
+  D: She concludes that the warehouse staff drew the plans before shipping them.
+key: C
+support:
+  quotes:
+  - The sheets include penciled cues for a scene that appears in the production’s surviving prompt
+    book
+  - does not identify who packed it or who drew the plans
+  - the matching cue sequence gives researchers a reason to compare the bundle with other records
+rationale:
+- type: paragraph
+  text: Choice C is correct. The cue sequence warrants further comparison and the account is recorded,
+    while the catalog label and uncertain chain of custody leave authorship unresolved.
+- type: paragraph
+  text: Choice A is incorrect. The curator records the account and treats the cue match as a reason
+    for further comparison.
+- type: paragraph
+  text: Choice B is incorrect. The passage says the annotations’ timing is uncertain and the match
+    supports examination, not confirmation.
+- type: paragraph
+  text: Choice D is incorrect. The ledger records arrival from the warehouse but does not say who
+    drew or packed the plans.
+distractors:
+- option: A
+  error: rejects-incomplete-custody
+  note: The curator records the account and treats the cue match as a reason for further comparison.
+- option: B
+  error: treats-match-as-proof
+  note: The passage says the annotations’ timing is uncertain and the match supports examination,
+    not confirmation.
+- option: D
+  error: infers-maker-from-route
+  note: The ledger records arrival from the warehouse but does not say who drew or packed the plans.

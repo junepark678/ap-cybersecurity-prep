@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: follow-up-measurements-from-causal-limit
+  evidence_kind: measured-difference-with-confounds
+  direction: recommends-follow-up-measurement
+passage:
+  kind: text
+  paragraphs:
+  - During one week, acoustic sensors recorded more calls from one frog species at a forest edge
+    than at a nearby clearing. Because warmer nights can increase calling, the clearing’s warmer
+    nights might seem to predict more calls there; insect abundance and frog movement went
+    unmeasured, leaving that prediction untested. ______ the edge had the higher count.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: Therefore,
+  C: Even so,
+  D: Meanwhile,
+key: C
+support:
+  convention: transition-logic
+  quotes:
+  - warmer nights can increase calling
+  - insect abundance and frog movement went unmeasured
+rationale:
+- type: paragraph
+  text: Choice C is correct. The warmer clearing creates an expectation of more calls there, but
+    the observed count was higher at the edge. “Even so” marks that counter-expectation; the
+    unmeasured insect abundance and frog movement also prevent assigning a cause to the difference.
+- type: paragraph
+  text: Choice A is incorrect. The higher edge count is an observed result, not an illustration of
+    an earlier general claim.
+- type: paragraph
+  text: Choice B is incorrect. “Therefore” would present the clearing’s lower count as a consequence
+    of the expectation just stated, but the passage gives no causal link that explains that result.
+- type: paragraph
+  text: Choice D is incorrect. The simultaneous timing of the sensor readings does not establish a
+    relation between the preceding expectation and the higher edge count.
+distractors:
+- option: A
+  error: example-mismatch
+  note: The higher edge count is an observed result, not an example illustrating a general claim.
+- option: B
+  error: unsupported-causation
+  note: “Therefore” asserts that the clearing’s lower count follows from the expectation that warmer
+    nights increase calling; the passage does not establish that causal link.
+- option: D
+  error: simultaneity-mismatch
+  note: The simultaneous sensor readings do not establish a relation between the expectation and
+    the higher edge count.

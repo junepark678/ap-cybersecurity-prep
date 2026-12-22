@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-one-variable-inequalities
+  concept: strict-and-inclusive-bounds
+  evidence_kind: symbolic-interval
+  direction: greatest-integer
+stem:
+- type: paragraph
+  text: Which value is the greatest integer x that satisfies both x + 3 ≥ 6 and x < 5?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first inequality gives x ≥ 3 and the second gives x < 5, so 3 ≤ x < 5.
+    The greatest integer is 4; it satisfies both original inequalities, and the next integer 5 fails the
+    strict upper bound.
+- type: paragraph
+  text: Choice A is incorrect. Reverses the order when comparing the lower endpoint 3 with the upper bound
+    5 and calculates 3 − 5 = −2.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts the offset twice from the minimum, calculating 6 − 3 − 3 = 0,
+    and reports this false lower bound.
+- type: paragraph
+  text: Choice C is incorrect. Selects the least feasible integer, 3, rather than the greatest one.
+distractors:
+- option: A
+  error: reverses-endpoint-order
+  note: Reverses the order when comparing the endpoints and calculates 3 − 5 = −2.
+- option: B
+  error: subtracts-offset-twice
+  note: Subtracts the offset twice from the minimum, calculating 6 − 3 − 3 = 0.
+- option: C
+  error: chooses-least-integer
+  note: Chooses the least integer satisfying x ≥ 3 and x < 5, which is 3.
+skeleton: Find the greatest integer in the overlap of two linear inequalities.
+params:
+  offset: 3
+  minimum: 6
+  upper: 5
+task: Which value is the greatest integer x that satisfies both x + 3 ≥ 6 and x < 5?
+bindings:
+- in: stem
+  text: Which value is the greatest integer x that satisfies both x + <<offset>> ≥ <<minimum>> and x <
+    <<upper>>?
+options:
+  A: −2
+  B: '0'
+  C: '3'
+  D: '4'
+key: D

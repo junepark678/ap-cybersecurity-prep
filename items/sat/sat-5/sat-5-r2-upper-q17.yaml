@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: relative-clause-completion
+  concept: nonessential-relative-clause-boundaries
+  evidence_kind: clause-boundary
+  direction: conventions-correctness
+passage:
+  kind: text
+  paragraphs:
+  - A mural-restoration team tested three cleaning solutions on small samples. The mildest solution,
+    ______, removed surface dust without changing the underlying paint. The team selected it for
+    the larger trial.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: that the team tested first
+  B: which the team tested first
+  C: the team tested first
+  D: testing first by the team
+key: B
+support:
+  quotes:
+  - The mildest solution,
+  - removed surface dust without changing the underlying paint.
+  convention: commas-around-nonessential-relative-clause
+rationale:
+- type: paragraph
+  text: Choice B is correct. The nonessential relative clause adds information about the mildest
+    solution and is correctly enclosed by the commas already printed around the blank.
+- type: paragraph
+  text: Choice A is incorrect. A restrictive that-clause should not be enclosed by commas.
+- type: paragraph
+  text: Choice C is incorrect. This finite clause cannot be inserted between the subject and the
+    verb removed.
+- type: paragraph
+  text: Choice D is incorrect. This participial phrase does not form a grammatical modifier for
+    the subject solution in the printed sentence.
+distractors:
+- option: A
+  error: restrictive-clause-punctuation
+  note: A restrictive that-clause should not be enclosed by commas.
+- option: C
+  error: independent-clause-fragment
+  note: This finite clause cannot be inserted between the subject and the verb removed.
+- option: D
+  error: misplaced-participial-phrase
+  note: This participial phrase does not form a grammatical modifier for the subject solution in
+    the printed sentence.

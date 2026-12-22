@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q04
+slot:
+  number: 4
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: metric-unit-scale
+  concept: length-conversion
+  evidence_kind: contextual-measurement
+  direction: convert-to-larger-unit
+stem:
+- type: paragraph
+  text: A workshop uses 3500 millimeters of wire. How many meters of wire is that?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Since 1 meter equals 1,000 millimeters, divide 3,500 by 1,000. The wire is
+    3.5 meters long.
+- type: paragraph
+  text: Choice B is incorrect. Dividing 3,500 by 100 instead of 1,000 gives 35 meters.
+- type: paragraph
+  text: Choice C is incorrect. Dividing 3,500 by 10 instead of 1,000 gives 350 meters.
+- type: paragraph
+  text: Choice D is incorrect. Treating the millimeter measurement as if it were already meters gives
+    3,500 meters.
+distractors:
+- option: B
+  error: one-place-decimal
+  note: Dividing 3,500 by 100 instead of 1,000 gives 35 meters.
+- option: C
+  error: two-place-decimal
+  note: Dividing 3,500 by 10 instead of 1,000 gives 350 meters.
+- option: D
+  error: no-conversion
+  note: Treating the millimeter measurement as if it were already meters gives 3,500 meters.
+skeleton: Convert a length from millimeters to meters using the metric scale.
+params:
+  length: 3500
+task: How many meters of wire is that?
+bindings:
+- in: stem
+  text: A workshop uses <<length>> millimeters of wire. How many meters of wire is that?
+- in: path
+  text: <<length>>/1000
+options:
+  A: 3.5 meters
+  B: 35 meters
+  C: 350 meters
+  D: 3,500 meters
+key: A
+calculator_path:
+- op: evaluate
+  expr: 3500/1000
+  reads: '3.5'

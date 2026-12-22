@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: synthesis-of-observations
+  evidence_kind: repeated-pattern
+  direction: social-interpretation
+passage:
+  kind: text
+  paragraphs:
+  - A linguist studying handwritten letters found that writers often shortened a particular phrase when writing to close friends. In formal letters, the same writers usually spelled it out. The pattern appeared across several decades of correspondence. ______ these contrasts led the linguist to argue that the shortened form signaled familiarity rather than simply reflecting a change in spelling habits.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: On the contrary,
+  C: Taken together,
+  D: At first,
+key: C
+support:
+  quotes:
+  - In formal letters, the same writers usually spelled it out. The pattern appeared across several decades of correspondence. ______ these contrasts led the linguist to argue
+  convention: logical-transition
+rationale:
+- type: paragraph
+  text: Choice C is correct. Taken together refers to the contrasts and repeated pattern just described, which support the linguist’s interpretation.
+- type: paragraph
+  text: Choice A is incorrect. The interpretation synthesizes the pattern instead of offering one particular instance.
+- type: paragraph
+  text: Choice B is incorrect. The final claim is supported by the preceding pattern, not contrary to it.
+- type: paragraph
+  text: Choice D is incorrect. The sentence presents a conclusion from multiple observations, not an initial stage in a sequence.
+distractors:
+- option: A
+  error: example-for-synthesis
+  note: The interpretation synthesizes the pattern instead of offering one particular instance.
+- option: B
+  error: reversal-of-support
+  note: The final claim is supported by the preceding pattern, not contrary to it.
+- option: D
+  error: false-time-sequence
+  note: The sentence presents a conclusion from multiple observations, not an initial stage in a sequence.

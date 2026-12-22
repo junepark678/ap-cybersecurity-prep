@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: restoration-evidence
+  evidence_kind: operation-and-use
+  direction: explain-change
+passage:
+  kind: notes
+  lead: 'A local history teacher is creating a caption for a photograph of a restored canal lock. The
+    caption should explain the lock''s operation and include evidence that restoration changed how the
+    site is used:'
+  notes:
+  - A lock raises or lowers boats between sections of water at different levels.
+  - The lock's gates and chamber were repaired over two summers.
+  - Before restoration, the site was closed to boat traffic.
+  - After reopening, the lock recorded 146 recreational boat passages in its first season.
+  - A walking path runs beside the canal.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the teacher's
+    goal?
+options:
+  A: A walking path beside the restored canal lock lets visitors see its gates and chamber, which crews
+    repaired over two summers.
+  B: A canal lock moves boats between water levels; this restored lock, once closed to traffic, recorded
+    146 recreational passages in its first reopened season.
+  C: Crews repaired the lock's gates and chamber over two summers; the structure moves boats between sections
+    of water at different levels.
+  D: Once restoration was complete, the lock recorded 146 recreational boat passages in its first season
+    back in service.
+key: B
+support:
+  notes:
+  - 1
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice B is correct. This explains the lock's function and gives before-and-after evidence that
+    restoration enabled renewed recreational use.
+- type: paragraph
+  text: Choice A is incorrect. The path and repairs are noted, but the caption's goal asks how the lock
+    operates and how restoration changed use.
+- type: paragraph
+  text: Choice C is incorrect. This explains the restoration work and lock operation but gives no evidence
+    about a change in site use.
+- type: paragraph
+  text: Choice D is incorrect. This gives evidence of changed use but does not explain how the lock functions.
+distractors:
+- option: A
+  error: irrelevant-feature
+  note: The path and repairs are noted, but the caption's goal asks how the lock operates and how restoration
+    changed use.
+- option: C
+  error: no-use-evidence
+  note: This explains the restoration work and lock operation but gives no evidence about a change in
+    site use.
+- option: D
+  error: missing-operation
+  note: This gives evidence of changed use but does not explain how the lock functions.

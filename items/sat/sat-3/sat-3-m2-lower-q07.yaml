@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-two-parabola-ordinates-product
+  concept: scaled-quadratic-values
+  evidence_kind: coordinate-graph
+  direction: find-product
+stem:
+- type: paragraph
+  text: The graph shows the function f. What is the value of f(0) × f(5)?
+- type: figure
+rationale:
+- type: paragraph
+  text: 'The marked points show f(0) = 11 and f(5) = 21. Therefore, f(0) × f(5) = 11 × 21 = 231.'
+distractors:
+- value: '32'
+  error: adds-ordinates
+  note: 'Adds the two correctly read ordinates instead of multiplying them: 11 + 21 = 32.'
+- value: '11'
+  error: uses-one-ordinate
+  note: 'Reads f(0) correctly but reports it without using f(5): f(0) = 11.'
+- value: '36'
+  error: omits-vertical-shift
+  note: Treats each squared horizontal distance as the function value, omitting the scale and minimum;
+    2² × 3² = 36.
+skeleton: Read two values of a nonlinear function from its graph and multiply them.
+params:
+  left_x: 0
+  right_x: 5
+  vertex_x: 2
+  minimum: 3
+  scale: 2
+task: What is the value of f(0) × f(5)?
+bindings:
+- in: stem
+  text: The graph shows the function f. What is the value of f(<<left_x>>) × f(<<right_x>>)?
+- in: figure
+  at: curves.f.expr
+  text: <<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>
+- in: figure
+  at: curves.f.label
+  text: f
+key:
+- '231'
+figure:
+  alt: Graph of the curve f on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at (2, 3) and rises to (6, 35). The curve f has the marked points (0, 11) and (5, 21).
+  spec: figures/sat-3-m2-lower-q07.fig.yaml
+  svg: figures/sat-3-m2-lower-q07.svg

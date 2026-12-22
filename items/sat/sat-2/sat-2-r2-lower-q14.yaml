@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: inference-from-process
+  concept: residual-uncertainty-after-training
+  evidence_kind: training-and-review
+  direction: infer-qualified-improvement
+passage:
+  kind: text
+  paragraphs:
+  - A neighborhood archive digitized a collection of handwritten shop ledgers, hoping researchers
+    could search them by product name. Its first transcription software performed well on clean
+    pages but often misread faded ink and crowded columns. Volunteers corrected the errors, and
+    the corrections were added to a second training set. On later pages with similar damage, the
+    revised software made fewer mistakes. The archive still asks a person to review uncertain entries,
+    since a legible transcription is useful only if it preserves what the merchant actually wrote.
+stem:
+- type: paragraph
+  text: What does the archive’s decision to retain human review most reasonably suggest about the
+    revised software?
+options:
+  A: Its improved accuracy applies only to clean pages.
+  B: The volunteers’ corrections reduced accuracy on clean pages.
+  C: It continues to produce entries whose accuracy needs review.
+  D: The archive values speed more than preserving the merchants’ wording.
+key: C
+support:
+  quotes:
+  - On later pages with similar damage, the revised software made fewer mistakes
+  - The archive still asks a person to review uncertain entries
+rationale:
+- type: paragraph
+  text: Choice C is correct. The revised software made fewer mistakes on later pages with similar
+    damage, yet the archive continues to send uncertain entries to a person. The software therefore
+    still produces entries that require an accuracy check.
+- type: paragraph
+  text: Choice A is incorrect. The passage reports fewer errors on later pages with damage similar
+    to the training examples, not a clean-pages-only improvement.
+- type: paragraph
+  text: Choice B is incorrect. The passage reports no decline on clean pages; it says only that
+    the revised software made fewer mistakes on similarly damaged pages.
+- type: paragraph
+  text: Choice D is incorrect. The archive says a transcription is useful only if it preserves what
+    the merchant wrote, which makes fidelity essential.
+distractors:
+- option: A
+  error: unsupported-scope-limit
+  note: The passage reports fewer errors on later pages with damage similar to the training examples,
+    not a clean-pages-only improvement.
+- option: B
+  error: unsupported-regression
+  note: The passage reports no decline on clean pages; it says only that the revised software made
+    fewer mistakes on similarly damaged pages.
+- option: D
+  error: priority-reversal
+  note: The archive says a transcription is useful only if it preserves what the merchant wrote,
+    which makes fidelity essential.

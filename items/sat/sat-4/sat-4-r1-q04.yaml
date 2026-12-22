@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: chronology-in-context
+  concept: material-stratigraphy
+  evidence_kind: layering-and-records
+  direction: later
+passage:
+  kind: text
+  paragraphs:
+  - A conservator examining a painted theater curtain found that its bright border had been added decades
+    after the central scene. Earlier descriptions of the curtain mention a plain edge, and the later border's
+    pigment sits atop a layer of dust. The conservator therefore treated the border as ______ to the original
+    design, documenting it separately rather than removing it.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: integral
+  B: identical
+  C: subsequent
+  D: detrimental
+key: C
+support:
+  quotes:
+  - pigment sits atop a layer of dust
+rationale:
+- type: paragraph
+  text: Choice C is correct. Earlier descriptions omit the border, and its pigment lies over accumulated
+    dust, indicating that it was added later. “Subsequent to the original design” expresses that chronology
+    without claiming the border is inauthentic or unimportant.
+- type: paragraph
+  text: Choice A is incorrect. The evidence places the border after the original design rather than within
+    it.
+- type: paragraph
+  text: Choice B is incorrect. The passage distinguishes the plain original edge from a later bright border.
+- type: paragraph
+  text: Choice D is incorrect. Nothing says the border caused damage; the conservator documents it separately
+    based on its date.
+distractors:
+- option: A
+  error: chronology-reversal
+  note: The evidence places the border after the original design rather than within it.
+- option: B
+  error: false-equivalence
+  note: The passage distinguishes the plain original edge from a later bright border.
+- option: D
+  error: unsupported-judgment
+  note: Nothing says the border caused damage; the conservator documents it separately based on its date.

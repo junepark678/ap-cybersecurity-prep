@@ -1,0 +1,220 @@
+[
+  {
+    "item": "sat-3-r1-q19",
+    "item_hash": "645d1dd3a4cba19dba1175a6a343696fb5f1b94ef313ef602418922d83e8d59a",
+    "slot_hash": "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "D joins two independent clauses. A splices them, B introduces a dependent because-clause, and C leaves a participial fragment. The ledger context fits the assigned subject.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q21",
+    "item_hash": "320bdf48251cd5117d2e4953682d466489bd45b8ba50530229eb69e15506354d",
+    "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "D is correct, but sat-1-r2-lower-q21 repeats the correlative infinitive cue, A gerund distractor, and lone D infinitive. The earlier item's solution directly identifies D here.",
+    "findings": [
+      "Replace the ‘not only to [verb] … but also’ scaffold with a different parallel construction, such as coordinating finite action verbs with a shared subject in the checklist. Give each form a plausible distractor and explain the new pattern."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q22",
+    "item_hash": "c087602c372a1e6216a80c01e6890694dd12ab3be15064e1665b25946758406b",
+    "slot_hash": "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "A attaches both modifiers as intended. C is grammatical if the location index lists alternate spellings, which the passage allows. Its rationale assumes exclusive facts introduced only by A.",
+    "findings": [
+      "State that the index listed stall locations and dates and contained no vendor names. Update C’s rationale to show that its relative clause attaches to the index and conflicts with that fact.",
+      "Make D's introductory modifier require an actor or experiencer that the main clause cannot supply, such as ‘Intent on locating two permit files, the location index was available to the archivists.’ Do not rely on a blanket ban on purpose adjuncts with passives."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q24",
+    "item_hash": "a51faae538e50466fb6785f13fe600f4c2c74cf899111b985a35c4dd15cfc1a4",
+    "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "C marks the observed colony-count difference as the reason for repeating the trial. The stated purpose is confirmation, and no concurrent event or reversal is supplied.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "e3c853283a08a1c102367e16ad624f47613982af3cf07323f251bd6708aaac10",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B is the grammatical causal attachment. The D rationale treats the connectors as redundant and misses the broken conjunction boundary and opposite discourse direction of therefore.",
+    "findings": [
+      "Explain that the comma in D separates because from its clause and that therefore presents the clause as a consequence even though slowed moisture loss explains the retention. Add to B’s rationale that because directly introduces the dependent clause."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "487d8790e623a8f00aaae33e424b58c339447f6d2af6d9c87410593ed949c46a",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B is the valid boundary before the contrasting although-clause, but literal insertion gives ‘clearly , although.’ The visible keyed completion needs an attached comma.",
+    "findings": [
+      "Move ‘clearly’ into each choice and retain one ordinary space before the blank. Give B as ‘clearly,’ so the source reconstructs ‘clearly, although’ without relying on whitespace normalization."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q19",
+    "item_hash": "d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d",
+    "slot_hash": "3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "D agrees with singular index. The nonfinite and plural forms fail even with the intervening plural lists. Related agreement peers do not share this singular-head and plural-attractor pattern with the same options.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q21",
+    "item_hash": "e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f",
+    "slot_hash": "d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "C follows the second by and matches by checking. A, B and D give a bare verb, infinitive, and finite verb where this preposition takes a gerund.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "2e50928f7dc320b8745178d2475cc7b1741b38cff5f1ebe7d5be59416227bc11",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B can introduce another example, but ‘one entrance’ can refer to the storeroom door. Under that ordinary reading, C directly connects the new handle to the volunteers’ result.",
+    "findings": [
+      "Preserve B by putting a general finding immediately before the blank, such as ‘The report found that changes to interior doors made carrying supplies easier.’ Then describe a new storeroom lever and its use in the example. Delete the earlier elbow-handle example so it cannot be inferred as the direct antecedent."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "83296c0912b5954e1b2d240928b251e9f3dc4b7494e48529f76682da19a0ec9f",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B and C both separate all three measures with semicolons. Standard English permits the three-part list without final and. Literal insertion also writes ‘tray ;’ for both.",
+    "findings": [
+      "Replace B with a competing punctuation error, such as an extra semicolon between ‘new leaves’ and ‘recorded at the final inspection,’ and revise its rationale. Preserve the valid semicolon-delimited list with and in C.",
+      "Move ‘tray’ into every option so punctuation follows the word immediately. Verify the completed list as well as the keyed support quote."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "7e77f015ffb4c4881ad00f03a9057d89f051efa3c44bdef089cd2e1db7f92d31",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "D can introduce a direct question after a complete clause, but the raw keyed completion gives ‘decide : can’. The other question forms fail on punctuation or word order.",
+    "findings": [
+      "Move ‘decide’ into all four options and make D ‘decide:’ so literal insertion attaches the colon. Explain the subject–auxiliary order difference explicitly for both whether distractors."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "ebdf92f2c400ecb6999b43a9ff964e6beeef5727a25fbea734135dcece3e50cb",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B captures the catalog’s evidentiary basis. C also coherently concedes that the logs omit installation details before asserting the gauge can still be linked to pier upkeep.",
+    "findings": [
+      "Replace C ‘Even so,’ with a distinct relationship such as ‘Similarly,’ which has no earlier catalog judgment for comparison. Update the distractor rationale to address that relationship and keep B’s two-part evidence explanation."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q23",
+    "item_hash": "e2a758030cc6c8c0bb49d9450312aa0d971a59cba4b93c1f945b77ebeaa7bebc",
+    "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "C makes the additional measurements a response to the inability to isolate a cause. The key refers directly to the two unmeasured factors. The options test implication against illustration, contrast, and simultaneity.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "04f4ffa911106966596b162690fcb2ad2e0b79381ed106b1a4d472fe84a48714",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "C explicitly combines the records. A also coherently concedes their stated individual limitations before giving the joint result. Its rationale overlooks this scope of concession.",
+    "findings": [
+      "Replace A ‘Even so,’ with ‘Independently,’ which directly tests the false reading that each record supplies stop order by itself. Update the distractor rationale to explain the two records’ distinct roles."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "1beba767376c5f45d7fc3ab76cae2892bfed091abbfb2699014f940f86d8ac4c",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "C is the only complete pairing. D is self-disqualifying because it says a drainage channel stands upright. Its implausibility weakens the distractor in the frozen hard slot.",
+    "findings": [
+      "Replace D with a fluent, complete-looking caption that adds a plausible unsupported outcome. For example, retain both repairs and the upright marker, but claim that the channel now carries water year-round. Explain that the notes observed water flowing after storms.",
+      "In C, name ‘the drainage channel’ so the caption can be read independently and matches the notes."
+    ]
+  }
+]

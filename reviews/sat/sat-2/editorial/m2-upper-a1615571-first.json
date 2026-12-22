@@ -1,0 +1,12 @@
+{
+  "sat-2-m2-upper-q08": "D (25). Equating the line equations gives 3x=33, so x=11 and y=25. A is the x-coordinate.",
+  "sat-2-m2-upper-q09": "C (15). The opposite leg is (3/4)×20=15. D is the hypotenuse.",
+  "sat-2-m2-upper-q10": "B (4). The zeros are 3±√5, with product 9−5=4. The SVG plots the specified curve without intercept callouts. The long description gives 0.76 and 5.24, enough to pick B by multiplying.",
+  "sat-2-m2-upper-q13": "D (121). The intersection x-values satisfy x²−7x−1=0, so their sum is 7 and product is −1. Multiplying the y-values gives 9(−1)+15(7)+25=121.",
+  "sat-2-m2-upper-q14": "8. The perpendicular from the center bisects the chord, so AM=6 and OM=√(100−36)=8. The SVG puts the 12 label over OM and against the right-angle marker. The long description supplies the labels and right angle clearly.",
+  "sat-2-m2-upper-q16": "B (x²−15). The two products are 2x³+5x²−2x−15 and 2x³+4x²−2x, so the cubic and linear terms cancel.",
+  "sat-2-m2-upper-q19": "A (6.5625). The dispenser adds 35 liters and 3/4 of that amount is 26.25 liters. At the specified conversion the remainder is 26.25/4 gallons. The usual empty-tank reading is implicit.",
+  "sat-2-m2-upper-q20": "B (180). The 4-inch chord gives a half-chord of 2 and a squared radius of 4²+2²=20. Subtract 3×20 from 20×12. Q14 rehearses the same half-chord and right-triangle setup with the unknown reversed.",
+  "sat-2-m2-upper-q21": "B (7). Dividing each inequality by its negative coefficient and reversing its sign gives x≥−2.5 and x<5. The integers run from −2 through 4.",
+  "sat-2-m2-upper-q22": "C (−28). Let u=x+1. Then (u+6)(u−5)=0, so x=−7 or 4, giving −28."
+}

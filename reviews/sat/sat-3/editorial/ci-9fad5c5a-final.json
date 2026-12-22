@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-r1-q06",
+  "item_hash": "bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8",
+  "slot_hash": "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "9fad5c5a0fd9269da71abd47b5a5af70ccd88c13",
+  "verdict": "pass",
+  "note": "A connects both examples to the claim that quiet streets can be occupied. D describes the closing comparison with traffic and leaves out the examples’ role in supporting the opening claim.",
+  "findings": []
+ }
+]

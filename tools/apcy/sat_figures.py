@@ -115,6 +115,11 @@ def spec_problems(spec: dict[str, Any]) -> list[str]:
     found: list[str] = []
     y = spec["y"]
     low, high, step = _number(y["min"]), _number(y["max"]), _number(y["step"])
+    scale = spec.get("scale", 32)
+    if not isinstance(scale, int) or isinstance(scale, bool) or not 1 <= scale <= 60:
+        found.append("scale: needs an integer from 1 to 60")
+    elif scale < 16 and step * scale < 16:
+        found.append("scale: y step times scale must be at least 16 pixels")
     if not low < high or step <= 0 or (high - low) / step > 40 or (high - low) % step:
         # nothing below can be read against an axis that is not one (a step of 0 or less would
         # divide by it and loop over it)
@@ -841,6 +846,9 @@ def geometry_problems(spec: dict[str, Any]) -> list[str]:
     sign) that is not the measure it sits on in a to-scale figure, two labels bound to one address
     and two labels that overprint."""
     found: list[str] = []
+    scale = spec.get("scale", 32)
+    if not isinstance(scale, int) or isinstance(scale, bool) or not 16 <= scale <= 60:
+        found.append("scale: geometry needs an integer from 16 to 60")
     ids = [p["id"] for p in spec["points"]]
     if len(set(ids)) != len(ids):
         return ["points: a repeated id"]  # nothing below can name a point

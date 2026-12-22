@@ -1,0 +1,34 @@
+[
+ {
+  "item": "sat-2-r2-lower-q04",
+  "item_hash": "01eff0b9245fe0f0af7a7bc4c64ba00629f106a6b847b676c01c030c4f45f5ed",
+  "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fa9bb50b2d24c0804a3c0e28200ac024905273c7",
+  "verdict": "revise",
+  "note": "D fits the two unmet prerequisites. At the frozen hard level, the explicit requirements and conditional/unconditional pair reduce the choice to a direct definition match. C’s explanation discusses the model, though C describes the approval.",
+  "findings": [
+   "Sharpen the approval status and test a distinction between contingent approval and a decision postponed pending evidence. Give the distractors plausible approval statuses and use the passage to rule each out.",
+   "Explain C at the literal blank. Comprehensive describes scope, while the evidence establishes what the approval depends on."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q02",
+  "item_hash": "7f9f627bd5a16aa3819c0519619548995b0068e89591fa3847aa144b6237f389",
+  "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fa9bb50b2d24c0804a3c0e28200ac024905273c7",
+  "verdict": "revise",
+  "note": "D is the most precise choice. A’s rationale wrongly treats supplementary evidence as necessarily adding new facts. The shared names establish agreement about the coves directly, and the passage leaves the records’ independence unstated.",
+  "findings": [
+   "Explain that supplementary can cover additional supporting material, while corroborative specifically describes confirming the same detail.",
+   "Narrow the completion and key rationale to agreement about the cove names. Avoid claiming independent provenance unless the text establishes it."
+  ]
+ }
+]

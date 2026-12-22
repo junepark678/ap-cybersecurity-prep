@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: documentary-account-vs-interpretation
+  evidence_kind: stated-limitations
+  direction: qualified-utility
+passage:
+  kind: text
+  paragraphs:
+  - A local history society is preparing a timeline of a courthouse renovation. Its archive contains
+    dated invoices, meeting minutes, and photographs, but no record explaining why the council chose
+    the building's new entrance design. The editor wants the timeline to report what the documents
+    establish without assigning motives to the council. She therefore describes the entry as ______,
+    noting the construction dates and materials while leaving the decision's rationale open.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: documentary
+  B: speculative
+  C: celebratory
+  D: fictional
+key: A
+support:
+  quotes:
+  - dated invoices, meeting minutes, and photographs
+  - without assigning motives to the council
+rationale:
+- type: paragraph
+  text: Choice A is correct. The entry reports details supported by dated records and does not claim
+    to know the council’s motives.
+- type: paragraph
+  text: Choice B is incorrect. The editor deliberately leaves the council’s reasons open instead
+    of proposing them.
+- type: paragraph
+  text: Choice C is incorrect. The passage gives no indication that the entry praises the renovation.
+- type: paragraph
+  text: Choice D is incorrect. The timeline is drawn from invoices, minutes, and photographs rather
+    than invented events.
+distractors:
+- option: B
+  error: unsupported-inference
+  note: The editor deliberately leaves the council’s reasons open instead of proposing them.
+- option: C
+  error: tone-invention
+  note: The passage gives no indication that the entry praises the renovation.
+- option: D
+  error: record-contradiction
+  note: The timeline is drawn from invoices, minutes, and photographs rather than invented events.

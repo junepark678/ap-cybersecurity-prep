@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-parabola-axis-from-equal-outputs
+  concept: quadratic-function
+  evidence_kind: coordinate-graph
+  direction: infer-axis-of-symmetry
+stem:
+- type: paragraph
+  text: A trail marker divides a straight path. Signed position \(x\) measures distance
+    from the marker in meters, with negative values on one side and positive values
+    on the other. The graph shows \(y=g(x)\) for positions along the path.
+- type: figure
+- type: paragraph
+  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
+rationale:
+- type: paragraph
+  text: >-
+    Choice C is correct. The marked points \((-3,1)\) and \((5,1)\) have the same output,
+    so they are equally far from the parabola's axis. The axis is halfway between their
+    x-coordinates: \((-3+5)/2=1\). Equivalently, the displayed equation has vertex
+    \((1,-15)\), so its axis is \(x=1\).
+- type: paragraph
+  text: Choice A is incorrect. Reports the vertex's y-coordinate instead of the axis's x-coordinate.
+- type: paragraph
+  text: Choice B is incorrect. Reports the x-coordinate of the origin, not the axis of symmetry.
+- type: paragraph
+  text: Choice D is incorrect. Reports a marked point's x-coordinate instead of the midpoint of the
+    two marked points.
+distractors:
+- option: A
+  error: reports-vertex-output
+  note: Reports the vertex's y-coordinate instead of the axis's x-coordinate.
+- option: B
+  error: reports-axis-origin
+  note: Reports the x-coordinate of the origin, not the axis of symmetry.
+- option: D
+  error: reports-marked-point
+  note: Reports a marked point's x-coordinate instead of the midpoint of the two marked points.
+skeleton: Infer a parabola's axis of symmetry from two marked points with equal outputs.
+params:
+  h: 1
+  k: 15
+  power: 2
+task: What is the \(x\)-coordinate of its axis of symmetry?
+bindings:
+- in: stem
+  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
+- in: figure
+  at: curves.g.expr
+  text: (x-<<h>>)^<<power>>-<<k>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+options:
+  A: '-15'
+  B: '0'
+  C: '1'
+  D: '5'
+key: C
+figure:
+  spec: figures/sat-4-m2-upper-q05.fig.yaml
+  svg: figures/sat-4-m2-upper-q05.svg
+  alt: Graph of the curve y = g(x) on the interval from x = −4 to 5, with 2 marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−4, 10), falls to a low
+    point at (1, −15) and rises to (5, 1). The curve y = g(x) crosses the x-axis from above to below at
+    x = about −2.87 and crosses the x-axis from below to above at x = about 4.87. The curve y = g(x) has
+    the marked points (−3, 1) and (5, 1).

@@ -1,0 +1,377 @@
+[
+  {
+    "item": "sat-3-r1-q16",
+    "item_hash": "c22a1586b402217ba9126cb0e0622381a3565c27865b59fe004d5ee55f365007",
+    "slot_hash": "68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "D uniquely joins the two independent clauses. The earlier description uses while, and the options all repeat the same two facts. Keep this as the easy coordination item and vary the upper-module repeats.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q19",
+    "item_hash": "01b6f3fada6d95cd1653a8c61f269f8e742aee1e95ed1b9df6da47fd2a42cc7e",
+    "slot_hash": "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "D is keyed correctly, but upper q18 repeats the A/B/D decision pattern. The hard slot has immediately recognizable clauses and its fingerprint calls the task agreement.",
+    "findings": [
+      "Keep the hard boundaries slot. Put the boundary after an embedded or intervening modifier, and replace the fused and semicolon-before-because alternatives with distinct plausible boundary errors. Use a different answer position and option pattern from upper q18.",
+      "Change the task shape from subject-verb agreement to sentence boundaries. Cite the independent clauses from the keyed completion as the evidence for the semicolon."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q20",
+    "item_hash": "9c243ee53bee1e7c7779b533008ea57d0fcb6afb09519f5109672980f9873fea",
+    "slot_hash": "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "B integrates the reason clause. A and D leave two independent clauses unjoined, and C strands a because-clause after a semicolon. The single direct decision fits the easy slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q21",
+    "item_hash": "0e2abbe028565a8b1abe0bce6aa22896c0719d74168cb90a18e2f17df7fd3e76",
+    "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "D follows the usual introductory-clause convention. A differs only by omitting a comma after a short, clear opener. The rationale treats the past-tense checked as an agreement marker.",
+    "findings": [
+      "Lengthen the introductory clause so the comma is needed for clarity, or replace A with an unequivocal boundary error. Preserve a single convention as the deciding difference.",
+      "Explain that checked works for either subject number and fits the past-tense context, while checks conflicts with plural assistants. Align the S-02 slot to a form-and-structure decision, or move this punctuation decision to a boundaries slot while preserving frozen difficulty."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q22",
+    "item_hash": "e23cb3785b5f776d2dcf0eca255717d9d93d85af214cf5469fcc4412707b8ed2",
+    "slot_hash": "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "A correctly joins the clauses. The support quotation is absent, the fingerprint calls the task agreement, and the option pattern closely matches sat-2-r1-q20 A–C despite this hard slot.",
+    "findings": [
+      "Replace the nonexistent quote about missing permit years with the two complete clauses in A and, if useful, the actual sentence reporting the comparison of recordings and permits.",
+      "Keep the frozen hard slot and rebuild around a form-and-structure choice suitable for S-02, with distinct plausible distractors. If this remains a clause-boundary question, place it in a matching hard slot and update the fingerprint."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q23",
+    "item_hash": "e2f5a4c43a2e4c96a48f82515aac476b5c8d9fc515d2d976ca8a3c0354b417ab",
+    "slot_hash": "9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "C gives the effect of the added train on the sequence’s close. A is weaker because the last sentence traces what this one revision produces. The immediate cause and effect fit easy.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q24",
+    "item_hash": "6452fdd21e9f2813f4dabe8799e3d66d8d521cce2dee7fa696163e302f4acf14",
+    "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C best conveys success despite the harder route. The rationale for D assumes that a later event could occur only after the challenge ended. Afterward can instead refer to the preceding recording action.",
+    "findings": [
+      "Replace Afterward with an incompatible relationship such as Likewise, or establish that travel time was recorded after the counts and explain the actual chronology in the rationale.",
+      "Explain A using the stated route obstacles and completed counts. Avoid attributing completion to an adaptation when the text only says the team logged the delay and kept the protocol."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q27",
+    "item_hash": "20d68cc59fcc8d2ed9be6a4e61961d54ab2837751422790717470ca0378584c3",
+    "slot_hash": "7f0211e1910cb4777a83502eab0aae588d95b87ede8815d7ced8e38963bdc708",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "C reports both 18-meter movements in order and gives the two annual measurements. A and D omit movements, and B miscomputes the net change and loses the exact measures.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "7cda1a322ee19bb291eaf087b48393ee803b14ea6a651004785184607cd02e24",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "B is correct, but A/C/D are the identical preposition distractors in lower q18 and recur in q21. One part-of-speech elimination sequence answers three items.",
+    "findings": [
+      "Retain the reason-clause boundary at medium difficulty. Replace the three prepositions with varied finite-clause completions that make distinct boundary errors around because and keep only one grammatical complete sentence."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "ecbc60ba699cb8b53af9783ad8f788f07378d5ee34f590992dcdd5e69f0a7c0a",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "B is intended. A/C/D repeat lower q17 verbatim, which makes this hard slot a one-step elimination. And appears without a comma between independently worded clauses, unlike the upper-module rule.",
+    "findings": [
+      "Redesign the hard item around a more complex clause boundary with a distinct option set. Use keyed punctuation that clearly joins the two clauses and reserve the no-comma contrast for a construction where the boundary is unequivocal.",
+      "Quote the complete left clause through on a cool morning when explaining the boundary."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q19",
+    "item_hash": "356753132c1fcde5f77c938e2f11b2dbd29941a6b452deb59239d872e29fd692",
+    "slot_hash": "3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "B although can grammatically subordinate a clause after a main clause, so the grammar stem cannot rule it out. A says because of, while its rationale analyzes because.",
+    "findings": [
+      "Replace B with a clearly ill-formed full completion. Keep the main and subordinate clauses in their natural order when explaining why the new distractor fails.",
+      "Rewrite A’s rationale and distractor note around the actual preposition because of and its inability to take the supplied finite clause directly. If the item stays in humanities, use archival evidence leading to a clearly humanities-focused comparison."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q21",
+    "item_hash": "34fa59e87df8d08db80a051e6ede1abffd01eac4af73a866792858d46a08b91d",
+    "slot_hash": "d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C is intended. A/B/D reuse the because of, despite, and owing to errors from q17 and q18. The unpunctuated coordination is especially long here, making the cross-module comma treatment inconsistent.",
+    "findings": [
+      "Keep the frozen medium slot and convert the map descriptions to a form-and-structure decision with plausible parallel or nonparallel completions. If retaining two independent clauses, punctuate the keyed joint explicitly and build a different distractor set."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q22",
+    "item_hash": "b20f2cd6ec0796cbd7b369b579cf572a796fafd8e1813c68ba13e2ff354eee1b",
+    "slot_hash": "5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C correctly signals the search outcome. The item repeats r1 q23’s A and C verbatim and reuses Meanwhile. The B and D error labels are swapped, and the fingerprint describes a trade-off and policy.",
+    "findings": [
+      "Keep the easy result relationship but replace at least two of the repeated transition alternatives and move the key to a different position from r1 q23.",
+      "Label Meanwhile as simultaneity and Even so as concession. Set the evidence and direction to indexing and its search consequence."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q23",
+    "item_hash": "43103c1e907d54bc78a4a9f1f98a0d8ec2aeb507f965835a6670e1702d6aad4f",
+    "slot_hash": "153ad44ea03c90d2a084b06d72a083b37969b556389ed1c28b44a6e0d8d46ba9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "A is keyed, but D likewise naturally connects the plot result to the across-site pattern. The intervening procedure makes the result an especially poor direct example of the preceding sentence.",
+    "findings": [
+      "For A, state immediately before the blank that multiple controlled plots showed the same growth pattern. Then present one clearly identified instance and remove Likewise as a competing parallel relation. Align the evidence and distractor explanations to the resulting paragraph."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "61916d8fea05d72c8b75644b37e1845c4f60acba354f3fd029338e3edc51ecc9",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "B and C both work. The vote proceeds despite the access and budget obstacles, and the stated community benefit and budget jointly explain funding now and postponing upgrades.",
+    "findings": [
+      "To retain Even so, put the access and budget obstacles immediately before the blank and remove or relocate the positive justification so As a result cannot attach directly to it.",
+      "Then explain C using the causal link that the revised sentences actually establish, and replace the wrong-example error label for C with a causal mismatch."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q27",
+    "item_hash": "dfacdd0b706dacd7233069aaf897f0997f90acdaa49f7c53093d4524be07c8af",
+    "slot_hash": "08ede90d4dd993269a3f57eb87c41fd9b142eae0bfcaa620cd8a76695a594511",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "D alone specifies the ridge east of town and the uphill route from river to reservoir by steam pump. A and B omit steam, B also omits the ridge, and C omits the location.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q15",
+    "item_hash": "ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f",
+    "slot_hash": "9fa40de21a28de9631362acd49f108939524a24c6c5d3c06ac426862ab7d2e93",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "pass",
+    "note": "A closes the opening reviewing phrase and keeps visitors distinct as the subject. B risks reading ledger visitors together, C moves the boundary before the object, and D splits a nonfinite opener with a semicolon.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "55fa2a9184e2bc05fda4ccbbfa336c201cca96ff1ff70c1504dd4880f33f2a61",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "D is correct. A/B repeat the same semicolon-plus-and and comma splice in upper q17, and D reuses r1 q16’s D decision. These give away much of the medium item once the earlier pattern is learned.",
+    "findings": [
+      "Rebuild this medium boundaries item around a different punctuation decision, such as paired delimiters around nonessential seating-plan information, with four locally motivated completions. This leaves the easy r1 coordination item as the example of that boundary."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "b4cce8fc2e57644392470ca7903ed7a384c59a6cd5460824920711a932651311",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C follows the usual comma convention, but D reads naturally for tightly linked actions by the same botanists. A/B duplicate upper q16’s option errors, and D has a distinct leading space.",
+    "findings": [
+      "Keep the hard boundaries slot, use structurally distinct clauses and a boundary where the competing completion is plainly defective, and vary the distractor types from upper q16.",
+      "Trim the leading space on D and verify that each option attaches to tank with standard punctuation spacing. Showing the completed clause in each option would make the punctuation differences explicit."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "a3c0aac3abbd5b45611b64a8845e453458d5ac8bedf812df5ed7cf7417faf2d9",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "D is correct. An earlier sentence in the passage models the same semicolon, and A/B/D repeat r1 q19’s pattern and positions. The C rationale misstates where its comma falls.",
+    "findings": [
+      "Remove the earlier two-clause semicolon model and rebuild the hard choice with two more plausible errors and a distinct answer position from r1 q19.",
+      "Explain that C sets therefore before the semicolon with a comma, putting it on the inspection side of the boundary rather than using it to signal the council’s response."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "7e87a4a0fefab31ae5d50be424d24be59e3e4db192481507f2710d3cdba427ac",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "B gives the label that follows from the evidence. The passage states almost the full label immediately before the blank, and all three wrong transitions recur in upper q24.",
+    "findings": [
+      "Keep the medium qualified-conclusion task. Go directly from the maintenance evidence to the proposed label and use a varied set of transition distractors that includes only one contrast marker. Set the A error label to false contrast."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q23",
+    "item_hash": "3ec3e427b56ff20ef09a956bf0323cb355aae2bcefa90492fdc478405f48fc44",
+    "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C is best offered, but the two closing sentences repeat the same report plan. By comparison, Conversely and Similarly supply no plausible second report or finding. The hard slot reduces to repeated wording.",
+    "findings": [
+      "Remove the sentence previewing what the report will say. Have the conclusion apply the evidence limit while keeping the measured result, then use credible alternative relationships with one uniquely supported by the evidence.",
+      "Label A as an unsupported comparison and B as a false reversal, consistent with their explanations."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "0b0c6e6dfe258df9a7c13cb004357038679b07d26c60e2b3bc8a3eb365f321f5",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C correctly signals restatement, but the final sentence directly paraphrases its neighbor and the three distractors recur verbatim in upper q22. The rationale labels describe different relations from the options.",
+    "findings": [
+      "Maintain the hard slot by requiring a substantive inference about route order versus dating across multiple notes in the passage. Vary the alternatives and use only one contrast marker.",
+      "Update the distractor labels for By contrast, Meanwhile, and Conversely to reflect contrast, simultaneity, and reversal."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q25",
+    "item_hash": "6c8f68b213ab3368bd95723d57e81c26803d498b14daca8bb3eabaf62cba957e",
+    "slot_hash": "63e47b508caa45a3022c6655441c2da4330982aab6ed2c6cc5076b0b112a94c1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "A is the only plausible option, but it reports a count of storefronts where the notes specify occupied storefronts. That loses the measured variable in an item explicitly about occupancy.",
+    "findings": [
+      "Change A to counted occupied storefronts each May, and retain occupied counts in the result if needed for clarity. A plausible medium-level near miss can preserve the facts but omit the fixed-block method or the comparison."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "2e4eacc317ae84fd8ee4e038c1ee731549af1a22e45776110a8a946b561950b1",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+    "verdict": "revise",
+    "note": "C is accurate, but A and D require unsupported history and B directly contradicts the notes. Only C describes the observed repairs and outcomes, so the hard slot has no credible near miss.",
+    "findings": [
+      "Specify that the caption should state both repairs and their observed outcomes. Replace at least two distractors with accurate but incomplete or subtly mismatched summaries, including one that swaps actions and outcomes for the channel and marker."
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-linear-system-intersection-output-mean
+  concept: quadratic-linear-system
+  evidence_kind: graph-intersections
+  direction: average-intersection-y-values
+stem:
+- type: paragraph
+  text: 'A prototype''s performance must satisfy two models, where x is a nonnegative control setting
+    and y is a response score:'
+- type: paragraph
+  text: \[y=(x-3)^{2}-3\qquad\text{and}\qquad y=2x-1.\]
+- type: paragraph
+  text: The acceptable settings occur where the graphs intersect. What is the mean of the response scores
+    at the two intersections? Use a graphing calculator to graph both equations.
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. The graphs cross at (1,1) and (7,13): the first model gives those points,
+    and the line gives the same response scores. Their mean response score is (1+13)/2=7.'
+- type: paragraph
+  text: Choice A is incorrect. Averages the x-coordinates, (1+7)/2=4, instead of averaging the response
+    scores.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the response scores, 13−1=12, instead of finding their mean.
+- type: paragraph
+  text: Choice D is incorrect. Reports the response score at only the right-hand intersection, 13.
+distractors:
+- option: A
+  error: averages-x-values
+  note: Averages the x-coordinates instead of averaging the response scores.
+- option: C
+  error: subtracts-y-values
+  note: Subtracts the two response scores instead of finding their mean.
+- option: D
+  error: reports-right-y
+  note: Reports the response score at only the right-hand intersection.
+skeleton: Graph a quadratic and a line, find both intersection points, and average their response values.
+params:
+  shift: 3
+  offset: -3
+  slope: 2
+  intercept: 1
+task: What is the mean of the response scores at the two intersections?
+bindings:
+- in: stem
+  text: \[y=(x-<<shift>>)^{2}<<offset>>\qquad\text{and}\qquad y=<<slope>>x-<<intercept>>.\]
+options:
+  A: '4'
+  B: '7'
+  C: '12'
+  D: '13'
+key: B
+calculator_path:
+- op: plot
+  expr: (x-3)^2-3
+  reads: The upward-opening parabola.
+- op: plot
+  expr: 2*x-1
+  reads: The line; the graphs cross at (1,1) and (7,13), whose response-score mean is 7.

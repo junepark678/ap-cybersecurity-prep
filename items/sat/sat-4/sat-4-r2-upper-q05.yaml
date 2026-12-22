@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: track-repeated-object-development
+  concept: timetable-progresses-from-withholding-to-public-sharing
+  evidence_kind: repeated-object-changing-treatment
+  direction: reluctance-then-teaching-then-public-memory
+passage:
+  kind: text
+  paragraphs:
+  - In a story about a retired stationmaster, a faded timetable from a discontinued rail line appears
+    in three scenes. At first, he folds it away when a visitor asks about the line. Later, he uses
+    its printed stops to help a child trace a route on a map. Near the end, he pins the timetable
+    in the station’s public waiting room beside photographs of the town.
+stem:
+- type: paragraph
+  text: What does the timetable’s changing role suggest about the stationmaster’s relationship to the
+    rail line’s history?
+options:
+  A: At first he avoids the subject, later teaches a child the route, then displays the timetable for
+    station visitors.
+  B: He gradually sets aside the route information as photographs take over its role in recalling the
+    town’s past.
+  C: He shares the timetable with a child, then keeps its later use limited to that child’s lessons.
+  D: He displays the timetable mainly as a record that the discontinued line once served the town.
+key: A
+support:
+  quotes:
+  - he folds it away when a visitor asks about the line
+  - he uses its printed stops to help a child trace a route on a map
+  - he pins the timetable in the station’s public waiting room beside photographs of the town
+rationale:
+- type: paragraph
+  text: Choice A is correct. Folding the timetable away signals reluctance to discuss the line; using
+    its stops with a child turns it into a teaching aid; placing it in the waiting room makes it
+    available to station visitors. The sequence broadens both its audience and its role.
+- type: paragraph
+  text: Choice B is incorrect. The photographs accompany the timetable; the passage never says they
+    replace its route information or explain the town’s past.
+- type: paragraph
+  text: Choice C is incorrect. The final scene places the timetable in a public waiting room beside
+    the photographs, extending its audience beyond the child.
+- type: paragraph
+  text: Choice D is incorrect. The final display may preserve evidence of the line, but the passage
+    also shows the timetable being used to trace a route with the child; it does not establish
+    documentation as the main purpose.
+distractors:
+- option: B
+  error: invents-replacement
+  note: The photographs accompany the timetable; the passage never says they replace its route
+    information or explain the town’s past.
+- option: C
+  error: misses-public-final-scene
+  note: The final scene places the timetable in a public waiting room beside the photographs,
+    extending its audience beyond the child.
+- option: D
+  error: overstates-purpose
+  note: The final display may preserve evidence of the line, but the passage also shows the timetable
+    being used to trace a route with the child; it does not establish documentation as the main purpose.

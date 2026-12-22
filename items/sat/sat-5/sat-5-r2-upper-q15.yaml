@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-introduces-explanation
+  evidence_kind: clause-boundary
+  direction: conventions-correctness
+passage:
+  kind: text
+  paragraphs:
+  - In a greenhouse trial, botanist Neri varied the duration of a seedling's exposure to a low-intensity
+    lamp. The seedlings in each group received the same water and soil mixture. At the end of the
+    week, the team recorded a clear pattern______ plants under the longest exposure had produced
+    the most new leaves.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ':'
+  B: ','
+  C: ' which'
+  D: .
+key: A
+support:
+  quotes:
+  - the team recorded a clear pattern
+  - plants under the longest exposure had produced the most new leaves.
+  convention: colon-between-independent-clause-and-explanation
+rationale:
+- type: paragraph
+  text: Choice A is correct. The clause after the blank explains the pattern named in the complete
+    clause before it, so a colon properly introduces the explanation.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. Which would introduce a dependent relative clause, but the words
+    after the blank form an independent clause.
+- type: paragraph
+  text: Choice D is incorrect. A period would end the sentence before the lowercase word plants,
+    which cannot begin the next sentence as printed.
+distractors:
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
+- option: C
+  error: relative-clause-fragment
+  note: Which would introduce a dependent relative clause, but the words after the blank form an
+    independent clause.
+- option: D
+  error: lowercase-after-period
+  note: A period would end the sentence before the lowercase word plants, which cannot begin the
+    next sentence as printed.

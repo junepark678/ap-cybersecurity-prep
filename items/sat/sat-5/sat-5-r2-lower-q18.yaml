@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: breakwater-pass-versus-required-test
+  evidence_kind: preplanned-test-protocol
+  direction: contrast
+passage:
+  kind: text
+  paragraphs:
+  - 'A coastal engineering team tests a porous breakwater in a flume, measuring wave force at several
+    heights and periods. Before testing, the team sets a pass criterion: the structure must reduce
+    force by a specified margin at every setting. It met that criterion in the completed trials______
+    the protocol still calls for a separate series with stronger waves before the team recommends
+    the design. Those trials are scheduled for winter.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', because'
+  B: ', so'
+  C: ', however,'
+  D: ', but'
+key: D
+support:
+  quotes:
+  - It met that criterion in the completed trials
+  - the protocol still calls for a separate series with stronger waves before the team recommends
+    the design.
+  convention: comma-before-coordinating-conjunction
+rationale:
+- type: paragraph
+  text: Choice D is correct. The comma and coordinating conjunction but correctly join the independent
+    clauses and mark the contrast between passing the tested settings and the protocol’s remaining
+    requirement.
+- type: paragraph
+  text: Choice A is incorrect. Because wrongly makes the future stronger-wave series the reason
+    the breakwater met the criterion in the completed trials.
+- type: paragraph
+  text: Choice B is incorrect. So wrongly presents the protocol’s remaining test requirement as
+    a consequence of passing the completed trials.
+- type: paragraph
+  text: Choice C is incorrect. However is a conjunctive adverb, not a coordinating conjunction;
+    a comma alone cannot join these independent clauses.
+distractors:
+- option: A
+  error: unsupported-cause
+  note: Because wrongly makes the future stronger-wave series the reason the breakwater met the
+    criterion in the completed trials.
+- option: B
+  error: unsupported-consequence
+  note: So wrongly presents the protocol’s remaining test requirement as a consequence of passing
+    the completed trials.
+- option: C
+  error: comma-splice
+  note: However is a conjunctive adverb, not a coordinating conjunction; a comma alone cannot join
+    these independent clauses.

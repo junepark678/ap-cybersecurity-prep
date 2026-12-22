@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: distributive-subject-agreement
+  evidence_kind: syntax-and-punctuation
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - 'In the early republic, county officials kept tax rolls to track property assessments. A clerk
+    copied each entry into a bound volume so that later assessors could consult earlier valuations.
+    The surviving books are uneven: some years are complete, while others have missing pages. In
+    the best-preserved volume, each of the twelve township schedules ______ a separate index.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: have
+  B: are having
+  C: were
+  D: has
+key: D
+support:
+  quotes:
+  - each of the twelve township schedules
+  - a separate index
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The subject “each” is singular, so it takes the singular verb “has”;
+    the intervening plural phrase does not control agreement.
+- type: paragraph
+  text: Choice A is incorrect. “Each” is singular and cannot take the plural verb.
+- type: paragraph
+  text: Choice B is incorrect. The progressive plural construction disagrees with singular “each”
+    and does not fit the stated record.
+- type: paragraph
+  text: Choice C is incorrect. The plural past verb disagrees with singular “each” and shifts away
+    from the present description.
+distractors:
+- option: A
+  error: agreement
+  note: “Each” is singular and cannot take the plural verb.
+- option: B
+  error: tense-and-agreement
+  note: The progressive plural construction disagrees with singular “each” and does not fit the
+    stated record.
+- option: C
+  error: agreement-and-tense
+  note: The plural past verb disagrees with singular “each” and shifts away from the present description.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q02
+slot:
+  number: 2
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-to-contextual-model
+  concept: linear-function-rate-and-start
+  evidence_kind: coordinate-graph
+  direction: select-model
+stem:
+- type: paragraph
+  text: The graph shows the amount of water y, in liters, in a tank x minutes after filling begins. The amount increases along a straight line. At what rate, in liters per minute, is the tank being filled?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. From (0, 1) to (8, 21), the amount increases by 21 − 1 = 20 liters over 8 minutes. The rate is 20/8 = 2.5 liters per minute.
+- type: paragraph
+  text: Choice A reverses rise and run, calculating 8/20 = 0.4 minute per liter rather than liters per minute.
+- type: paragraph
+  text: Choice B uses the starting amount, 1 liter, as though it were the rate in liters per minute.
+- type: paragraph
+  text: Choice D divides the final amount by the elapsed time, calculating 21/8 = 2.625 liters per minute, without subtracting the 1-liter starting amount.
+distractors:
+- option: A
+  error: reverses-rise-and-run
+  note: "Reverses the 20-liter rise and 8-minute run: 8/20 = 0.4."
+- option: B
+  error: uses-start-amount-as-rate
+  note: "Uses the 1-liter starting amount as a rate: 1.0."
+- option: D
+  error: omits-start-amount-from-rise
+  note: "Divides the final 21 liters by 8 minutes without subtracting the starting liter: 21/8 = 2.625."
+skeleton: Find a constant rate from the change in water amount and elapsed time on a straight-line graph.
+params:
+  rate: "2.5"
+  start: 1
+task: At what rate, in liters per minute, is the tank being filled?
+bindings:
+- in: stem
+  text: The graph shows the amount of water y, in liters, in a tank x minutes after filling begins. The amount increases along a straight line. At what rate, in liters per minute, is the tank being filled?
+- in: figure
+  at: curves.line.expr
+  text: <<rate>>*x+<<start>>
+options:
+  A: '0.400'
+  B: '1.000'
+  C: '2.500'
+  D: '2.625'
+key: C
+figure:
+  spec: figures/sat-2-m2-lower-q02.fig.yaml
+  svg: figures/sat-2-m2-lower-q02.svg
+  alt: Graph of the curve line on the interval from x = 0 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 1), rises to (8, 21). The curve line has the marked points (0, 1) (labelled) and (8, 21) (labelled).

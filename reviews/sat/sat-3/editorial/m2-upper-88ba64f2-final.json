@@ -1,0 +1,148 @@
+[
+ {
+  "item": "sat-3-m2-upper-q01",
+  "item_hash": "95862e3f35918e17228396c1b62f2132351e6f4f200d57d2966562c21e48035b",
+  "slot_hash": "831612456a5ee6cfbc11a6f94df38ad440fc7dc504542b452e2c79c9dbbb1429",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "B = 10. Both x = 3 and x = 7 are positive. A and C misidentify 7 as “the positive intersection input.”",
+  "findings": [
+   "In the A and C rationales and distractor notes, call 7 the larger intersection input. C can be described as adding both y-coordinates to that one x-coordinate, yielding 7 + 2 + 2 = 11.",
+   "For the graph calculator path, state that the two plots intersect at x = 3 and x = 7 before evaluating their sum."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q02",
+  "item_hash": "11e5ffd271494ac15ed9fc046ea0b4c21445ed38075b945f6c3ca269d1ef238a",
+  "slot_hash": "71cb064b23e661e795d34c32e80d123a5db5e728b20a83a0e31503b6a8b3038a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "pass",
+  "note": "D = 9 follows from 5x = 51 − 3(2) = 45. A reverses the subtraction, B copies the given y, and C copies the x coefficient.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q07",
+  "item_hash": "35990f8a17cc45afdf2fa20a2048062b8ee7c738e061ab57f049cafd9bf5b673",
+  "slot_hash": "c5ecc56c27761b16ac9930a014615ad70ca59408cff2df29aee23deb5c0d2dda",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "The graph gives absolute changes 2 and 4. The key takes the positive gap, while subtracting in the listed order gives −2.",
+  "findings": [
+   "Ask “How much greater is the absolute change in f from x = 2 to x = 6 than the absolute change from x = 0 to x = 2?” Keep the key 2 and show 4 − 2 in the rationale."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q12",
+  "item_hash": "5dfb38178232c997757bff0d3e659d2a2ca16cc1be163353f135c5f7ded343d5",
+  "slot_hash": "390a11e4180520eb5c514d7c6efd6f5660d144beb94ad33e3728202ea0c6eead",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "C = 6. A copies the supplied drain rate of 4. Its explanation invents a 6 L/min rate from the correct elapsed time. The direct subtraction and division offer limited demand for the medium slot.",
+  "findings": [
+   "Explain A as reporting the 4-liters-per-minute rate as a number of minutes, and update the distractor error label.",
+   "Strengthen the medium task in its frozen slot by giving a second timed reading instead of the rate. For instance, use 44 L initially and 32 L after 3 minutes, then ask when 16 L remain. The answer is 7 minutes. Regenerate the options and rationales for that version."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q13",
+  "item_hash": "0f5fbc1f488a1b15bee220d6aad2711c89f96385da3187be2363a97e94e4f26f",
+  "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "C = 5x − 32 and all three error calculations are correct. Routine scalar distribution and collection drive this hard item. A single substitution at x = 1 also distinguishes all four choices.",
+  "findings": [
+   "Increase the algebraic demand for the frozen hard slot. For example, replace the middle multiplier −2 with −k and state that the resulting coefficient of x is 1. Ask for the equivalent expression and use choices sharing coefficient 1. Then k = 3 and the expression is x − 39."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q14",
+  "item_hash": "31b27225856352484deeaa484b5210afa7e836e39afa219880a3c1f98511d095",
+  "slot_hash": "f6b7a6da0e1187331349eb4ac81a70f0a21af802d28884391631e52c959a1b93",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "pass",
+  "note": "A = 240. The diagram and text alternative give legs 8 and 6. The derived hypotenuse, base perimeter and base area are 10, 24 and 24. The total area gives prism length 10.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q15",
+  "item_hash": "489b6b3e4c8a01248d2b161c03ac30775cd998fce7f084dd797683b921bde420",
+  "slot_hash": "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "C = 3.00. Alternate sat-3-m2-lower-q15 gives exactly y = 3x + 2. Its slope carries over directly, turning the required output gain of 21 into an input gain of 7.",
+  "findings": [
+   "Use a distinct function in the upper graph. For example, show y = 4x + 1 over x = −4 to 0 and ask for an output 32 greater than f(−4), yielding x = 4. Update the plot scale, descriptions, answer choices and supporting calculations together."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q16",
+  "item_hash": "7dd29fab9843395508e8e17233009c7135fcfebbc9bfd3ec466c1f4af6e99d4d",
+  "slot_hash": "e810f5730205de33f96264962f67922d21ddcf801734ea05bf36fc925f16d29f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "pass",
+  "note": "B = 7. Completing the square gives (x + 3)² + 7. The respective stated error calculations give −29, 43 and 79 as printed.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q19",
+  "item_hash": "3be58f5680537420e7d5effad9cdf6e71df70644eb1aa97c7cf76ba055b12f98",
+  "slot_hash": "434e6124d117628c5c7abb4b89d00eecb6a75f45cf632c5141b0a524c812bd56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "The weighted mean is 4.5 and the MAD is 5/3. Wrong-response values 2.1667 and 1.5000 each exceed the stated five-character entry limit.",
+  "findings": [
+   "Record the unweighted result 13/6 as an enterable wrong response such as 2.167, with 2.166 as the truncated form if tracked. Record the median-center error as 1.5. Keep 5/3 as the exact key and 1.666 and 1.667 as the stated decimal equivalents under the entry limit."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q22",
+  "item_hash": "557cbffff81232a8821fc1f22d18666f67c7d8ba0a2f5108318b4b9ae79c7c50",
+  "slot_hash": "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "88ba64f21daaf25a2a5f1faf04b77a69332d99e7",
+  "verdict": "revise",
+  "note": "D = 41. sat-4-m1-q21 asks for the same left ordinate of a parabola–line crossing, with matching left-x and right-y distractor mechanisms. The graphing window covers both crossings.",
+  "findings": [
+   "Keep graphing a nonlinear system and add a comparison absent from the peer. For instance, ask how much the left intersection’s ordinate changes when the line moves up 2 units. With these equations it increases from 41 to about 44.4. Specify rounding and update the graph window, options and rationale for both systems."
+  ]
+ }
+]

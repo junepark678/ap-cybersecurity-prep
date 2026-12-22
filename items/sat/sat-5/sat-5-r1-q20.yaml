@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense-sequence
+  concept: proposal-at-next-meeting
+  evidence_kind: temporal-marker
+  direction: simple-past
+passage:
+  kind: text
+  paragraphs:
+  - A municipal council in the 1930s considered whether to replace a wooden footbridge across a
+    canal. The public works report described the bridge as narrow and noted that carts sometimes
+    blocked pedestrians. At the next meeting, council members ______ a wider span that would keep
+    a walking path clear.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: propose
+  B: had proposed
+  C: proposed
+  D: will propose
+key: C
+support:
+  quotes:
+  - At the next meeting
+  - council members
+  convention: simple-past
+rationale:
+- type: paragraph
+  text: Choice C is correct. At the next meeting dates the proposal in the historical sequence,
+    so simple past is appropriate. The passage gives no later past viewpoint from which the proposal
+    would already have occurred; had proposed is therefore unsupported.
+- type: paragraph
+  text: Choice A is incorrect. The surrounding historical narrative and the dated next meeting call
+    for past tense.
+- type: paragraph
+  text: Choice B is incorrect. Past perfect requires a later past viewpoint, which the passage does
+    not supply.
+- type: paragraph
+  text: Choice D is incorrect. The proposal occurs at the next meeting in a past historical account.
+distractors:
+- option: A
+  error: tense-sequence
+  note: The surrounding historical narrative and the dated next meeting call for past tense.
+- option: B
+  error: unsupported-prior-past
+  note: Past perfect requires a later past viewpoint, which the passage does not supply.
+- option: D
+  error: future-tense-in-past-narrative
+  note: The proposal occurs at the next meeting in a past historical account.

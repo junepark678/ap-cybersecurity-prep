@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-linear-inequality-bounds
+  concept: compound-linear-inequality
+  evidence_kind: symbolic
+  direction: combine-bounds
+stem:
+- type: paragraph
+  text: A number \(x\) satisfies both \(4x-9<3x+3\) and \(2x+5\geq 0\). How many integer values of \(x\)
+    satisfy both inequalities?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The first inequality gives \(x<12\), and the second gives \(x\geq-\frac52\).
+    Therefore the integers that satisfy both are \(-2,-1,0,1,2,3,4,5,6,7,8,9,10,11\), for a total of 14. Both bounds
+    are needed to identify the first and last integers in this list.
+- type: paragraph
+  text: Choice A is incorrect. Counts only the nonnegative integers below 12, namely 0 through 11, and gets 12;
+    it misses the two negative integers that also satisfy the lower bound.
+- type: paragraph
+  text: Choice B is incorrect. Uses the endpoint difference \(11-(-2)=13\) but omits the included endpoint
+    \(-2\), so the count is one too small.
+- type: paragraph
+  text: Choice D is incorrect. Counts from \(-2\) through 12 inclusively, computing \(12-(-2)+1=15\), even
+    though 12 is excluded by the strict upper bound \(x<12\).
+distractors:
+- option: A
+  error: counts-nonnegative-only
+  note: Counts only 0 through 11, giving 12, and misses the two negative integers satisfying the lower bound.
+- option: B
+  error: omits-included-lower-endpoint
+  note: Computes the endpoint difference \(11-(-2)=13\) without adding one for the included integer \(-2\).
+- option: D
+  error: includes-excluded-upper-endpoint
+  note: Counts both endpoints from \(-2\) through 12, using \(12-(-2)+1=15\), although 12 fails the strict inequality.
+skeleton: Solve each linear inequality, intersect the resulting bounds, and choose the greatest integer
+  count of integers in the interval.
+params:
+  a: 4
+  b: 9
+  c: 3
+  d: 3
+  e: 2
+  f: 5
+  g: 0
+task: How many integer values of \(x\) satisfy both inequalities?
+bindings:
+- in: stem
+  text: A number \(x\) satisfies both \(<<a>>x-<<b>><<<c>>x+<<d>>\) and \(<<e>>x+<<f>>\geq <<g>>\). How many
+    integer values of \(x\) satisfy both inequalities?
+options:
+  A: '12'
+  B: '13'
+  C: '14'
+  D: '15'
+key: C

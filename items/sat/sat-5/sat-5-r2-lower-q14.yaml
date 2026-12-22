@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q14
+slot:
+  number: 14
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-cautiously-from-comparison
+  concept: backdrop-support-short-trial
+  evidence_kind: comparison-with-condition-difference
+  direction: possible-movement-reduction-with-confound
+passage:
+  kind: text
+  paragraphs:
+  - A theater group tested two ways to hang a painted backdrop during a week of rehearsals. One
+    arrangement added a lower support rail; the other used the usual top ties. With the rail, the
+    bottom edge moved less when doors opened at the side of the stage. The group’s notes also mention
+    that the rehearsal room was calmer on the rail-test days, and the test lasted only three evenings.
+    The crew plans to compare both arrangements during the next production.
+stem:
+- type: paragraph
+  text: Which inference about the lower support rail is best supported by the passage?
+options:
+  A: The rail may have increased movement at the backdrop’s lower edge.
+  B: The rail may explain the difference without other factors.
+  C: Three evenings may show the rail works in every production.
+  D: The rail may have reduced movement, though room conditions also differed.
+key: D
+support:
+  quotes:
+  - the bottom edge moved less when doors opened
+  - the rehearsal room was calmer on the rail-test days
+  - lasted only three evenings
+rationale:
+- type: paragraph
+  text: Choice D is correct. The backdrop moved less with the rail, but the notes identify a difference
+    in room conditions and only a short trial.
+- type: paragraph
+  text: Choice A is incorrect. The notes say the bottom edge moved less with the rail.
+- type: paragraph
+  text: Choice B is incorrect. The rehearsal room was calmer on the rail-test days, which could
+    also affect movement.
+- type: paragraph
+  text: Choice C is incorrect. The group plans another comparison, so this short test does not establish
+    a universal result.
+distractors:
+- option: A
+  error: reverses-observation
+  note: The notes say the bottom edge moved less with the rail.
+- option: B
+  error: ignores-confound
+  note: The rehearsal room was calmer on the rail-test days, which could also affect movement.
+- option: C
+  error: overstates-repetition
+  note: The group plans another comparison, so this short test does not establish a universal result.

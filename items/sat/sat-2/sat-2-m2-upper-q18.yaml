@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-coefficient-from-shifted-output-difference
+  concept: nonlinear-functions
+  evidence_kind: symbolic
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A function is defined by \(g(x)=(x+2)^{2}-k(x+2)\). If \(g(0)-g(-2)=2\), what is the value of \(g(3)\)?
+rationale:
+- type: paragraph
+  text: The relation compares shifted inputs 2 and 0. Thus \(g(0)-g(-2)=(4-2k)-0=2\), so \(k=1\). At input 3 the shifted input is 5, giving \(g(3)=25-5=20\). Expanding with k=1 gives \(g(x)=x^2+3x+2\), and substitution at 3 also gives 20. Substitution at 0 and −2 gives 2 and 0, confirming the printed relation.
+distractors:
+- value: '25'
+  error: omits-linear-term
+  note: Squares the shifted target, 5^2=25, but omits the subtraction k(5).
+- value: '22'
+  error: subtracts-unshifted-input
+  note: Uses k=1 but subtracts the unshifted input 3 from 25, giving 22.
+- value: '18'
+  error: subtracts-shift-twice
+  note: Erroneously subtracts k(2+3) and the shift 2 again from 25, giving 18.
+skeleton: Infer a coefficient from a difference of shifted quadratic outputs, then evaluate the function.
+params:
+  shift: 2
+  power: 2
+  knowninput: 0
+  knownoutput: 2
+  otherinput: -2
+  input: 3
+task: what is the value of \(g(3)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(g(x)=(x+<<shift>>)^{<<power>>}-k(x+<<shift>>)\). If \(g(<<knowninput>>)-g(<<otherinput>>)=<<knownoutput>>\), what is the value of \(g(<<input>>)\)?
+key:
+- '20'

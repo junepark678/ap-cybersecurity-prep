@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-linear-model-from-two-observations
+  concept: linear-equations-two-variables
+  evidence_kind: contextual-two-point-data
+  direction: evaluate-linear-model
+stem:
+- type: paragraph
+  text: A water tank's volume increases at a constant rate. At 4 minutes it contains 31 liters, and at 10 minutes it contains 55 liters. How many liters does it contain at 16 minutes?
+rationale:
+- type: paragraph
+  text: The rate is (55−31)/(10−4)=24/6=4 liters per minute. From 10 to 16 minutes is 6 minutes, so the volume rises by 6·4=24 liters to 55+24=79 liters. Alternatively, a linear model V=4t+b gives b=31−4·4=15; thus V(16)=4·16+15=79. Enter 79.
+distractors:
+- value: '31'
+  error: reports-first-observation
+  note: Reports the volume at the first observation without extending the linear model to the target.
+- value: '103'
+  error: doubles-rate
+  note: Doubles the observed rate to 8 liters per minute, then computes 55+6·8=103.
+- value: '64'
+  error: multiplies-time-by-rate-only
+  note: Calculates 4·16 but omits the model's 15-liter starting amount.
+skeleton: Infer a linear relationship from two observations and evaluate it at a new input.
+params:
+  t1: 4
+  v1: 31
+  t2: 10
+  v2: 55
+  target: 16
+task: How many liters does it contain at 16 minutes?
+bindings:
+- in: stem
+  text: A water tank's volume increases at a constant rate. At <<t1>> minutes it contains <<v1>> liters, and at <<t2>> minutes it contains <<v2>> liters. How many liters does it contain at <<target>> minutes?
+key:
+- '79'

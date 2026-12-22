@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: record-keeping
+  evidence_kind: purpose-cue
+  direction: neutral
+passage:
+  kind: text
+  paragraphs:
+  - During a debate over a proposed harbor fee, council members heard from shipping firms that opposed
+    the charge and from residents who favored it to fund shoreline repairs. A clerk's minutes recorded
+    both groups' claims but omitted the clerk's own judgment. Because the document's purpose was to preserve
+    what each side said, its account was ______ rather than an argument for either position.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: impartial
+  B: conclusive
+  C: selective
+  D: speculative
+key: A
+support:
+  quotes:
+  - recorded both groups' claims but omitted the clerk's own judgment
+rationale:
+- type: paragraph
+  text: Choice A is correct. The minutes preserve both sides' claims and omit the clerk's judgment, indicating
+    that the account does not favor either position.
+- type: paragraph
+  text: Choice B is incorrect. The minutes record claims; they do not establish that the dispute has been
+    settled.
+- type: paragraph
+  text: Choice C is incorrect. The text says both groups' claims were recorded, not that one side was
+    excluded.
+- type: paragraph
+  text: Choice D is incorrect. The account reports what speakers said rather than guessing about events.
+distractors:
+- option: B
+  error: target-error-1
+  note: The minutes record claims; they do not establish that the dispute has been settled.
+- option: C
+  error: target-error-2
+  note: The text says both groups' claims were recorded, not that one side was excluded.
+- option: D
+  error: target-error-3
+  note: The account reports what speakers said rather than guessing about events.

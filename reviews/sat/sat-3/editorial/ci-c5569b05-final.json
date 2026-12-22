@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-3-r1-q12",
+    "item_hash": "41bcdae55d597a976efcc2a67d5d29e30cca68be61c116816aa01ba940df4600",
+    "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c5569b05e20d2f377058cf808cfb5157de3801d0",
+    "verdict": "revise",
+    "note": "B’s 25- and 13-point declines are correct and the text equivalent matches the plot. The claim alone singles out B, and the month-four North marker overlaps South’s 27 label.",
+    "findings": [
+      "A and C name different intervals. D reverses the claim’s direction. B therefore wins without the graph. Use months two to four and a larger North decline in every option, with plausible pairs such as 25/15, 25/13, 28/13 and 28/15. Update the rationales to explain the competing endpoint and series reads.",
+      "On the rendered SVG, the North marker at month four obscures the top of South’s 27 label. Place 27 below and to the right of its hollow marker, with a small leader if needed. Check the rendered result at item width and retain both equivalent values in student.json."
+    ]
+  }
+]
