@@ -20,57 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense-sequence
-  concept: earlier-past-action
+  concept: historical-event-sequence
   evidence_kind: temporal-marker
   direction: past-perfect
 passage:
   kind: text
   paragraphs:
-  - 'A coastal science program lends waterproof cameras to volunteers who record fish near marked reef
-    plots. Each volunteer notes the time, depth, and visibility during a short dive. The data are not
-    used to estimate every species on the coast; instead, repeated visits to the same plots help the research
-    team detect local changes that a single survey might miss.
-
-    Before the program compared the latest observations with earlier records, volunteers ______ the depth
-    and visibility for each dive.'
+  - A municipal council in the 1930s considered whether to replace a wooden footbridge across a
+    canal. The public works report described the bridge as narrow and noted that carts sometimes
+    blocked pedestrians. At the next meeting, council members ______ a wider span that would keep
+    a walking path clear.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: note
-  B: were noting
-  C: had noted
-  D: will note
+  A: propose
+  B: had proposed
+  C: proposed
+  D: will propose
 key: C
 support:
   quotes:
-  - Before the program compared the latest observations with earlier records, volunteers ______ the depth
-    and visibility for each dive.
-  convention: clause-boundary
+  - At the next meeting
+  convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. The noting occurred before the program's past comparison, so the past perfect
-    had noted marks the earlier action clearly.
+  text: Choice C is correct. The proposal occurs at the next meeting in the past narrative, so simple
+    past gives the appropriate finite verb.
 - type: paragraph
-  text: Choice A is incorrect. Note shifts to present even though the sentence locates the observation
-    before a past comparison.
+  text: Choice A is incorrect. The present tense breaks the passage’s past-time sequence.
 - type: paragraph
-  text: Choice B is incorrect. Were noting presents the activity as ongoing at the time of comparison,
-    not completed before it.
+  text: Choice B is incorrect. Past perfect would place the proposal before the next meeting, although
+    the sentence locates it at that meeting.
 - type: paragraph
-  text: Choice D is incorrect. Will note places the observations after the comparison, contrary to before
-    and the described sequence.
+  text: Choice D is incorrect. The future tense conflicts with the passage’s account of a subsequent
+    event in the 1930s.
 distractors:
 - option: A
   error: present-tense-shift
-  note: Note shifts to present even though the sentence locates the observation before a past comparison.
+  note: The present tense breaks the passage’s past-time sequence.
 - option: B
-  error: ongoing-action
-  note: Were noting presents the activity as ongoing at the time of comparison, not completed before it.
+  error: wrong-sequence
+  note: Past perfect would place the proposal before the next meeting, although the sentence locates
+    it at that meeting.
 - option: D
   error: future-shift
-  note: Will note places the observations after the comparison, contrary to before and the described sequence.
+  note: The future tense conflicts with the passage’s account of a subsequent event in the 1930s.

@@ -20,56 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: emphatic-interruption
-  evidence_kind: singular-human-agent
+  concept: plural-subject-reported-result
+  evidence_kind: plural-head-subject
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - 'At a high-altitude observatory, technicians photograph the same section of sky at set intervals.
-    Thin cloud can soften the image, so a software tool estimates sharpness and flags frames for a second
-    review. The tool does not decide whether a faint mark is a distant object; a researcher compares flagged
-    frames with nearby images and checks for repeated motion.
-
-    The software flags frames for review, but a researcher, not the software, ______ whether a faint mark
-    is a distant object.'
+  - 'A city health department tested three ways to collect neighborhood noise reports: a phone line,
+    a mailed form, and a short online survey. The phone line received the most reports from older
+    residents, while the online survey drew more responses from people under thirty. In its summary,
+    the department noted that the three methods ______ different groups of residents.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: decide
-  B: deciding
-  C: have decided
-  D: decides
+  A: reaches
+  B: was reaching
+  C: has reached
+  D: reached
 key: D
 support:
   quotes:
-  - The software flags frames for review, but a researcher, not the software, ______ whether a faint mark
-    is a distant object.
-  convention: clause-boundary
+  - The phone line received the most reports from older residents, while the online survey drew
+    more responses from people under thirty
+  convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice D is correct. The singular subject researcher takes the singular present-tense verb decides.
-    The not-the-software phrase emphasizes the subject but does not alter agreement.
+  text: Choice D is correct. The subject methods is plural, and simple past reached describes the
+    completed survey results.
 - type: paragraph
-  text: Choice A is incorrect. Decide is plural and does not agree with the singular subject researcher.
+  text: Choice A is incorrect. The plural subject methods does not take reaches, and the present
+    tense conflicts with the completed survey.
 - type: paragraph
-  text: Choice B is incorrect. Deciding is not a finite verb and cannot complete the clause by itself.
+  text: Choice B is incorrect. The plural subject requires were, and the progressive form is not
+    needed to report the survey outcome.
 - type: paragraph
-  text: Choice C is incorrect. Have decided is plural and describes a completed decision, unlike the present
-    general responsibility stated here.
+  text: Choice C is incorrect. The plural subject methods requires have, and present perfect does
+    not match the completed survey account.
 distractors:
 - option: A
-  error: plural-verb
-  note: Decide is plural and does not agree with the singular subject researcher.
+  error: agreement-and-tense
+  note: The plural subject methods does not take reaches, and the present tense conflicts with the
+    completed survey.
 - option: B
-  error: missing-finite-verb
-  note: Deciding is not a finite verb and cannot complete the clause by itself.
+  error: agreement-and-aspect
+  note: The plural subject requires were, and the progressive form is not needed to report the survey
+    outcome.
 - option: C
-  error: plural-and-tense
-  note: Have decided is plural and describes a completed decision, unlike the present general responsibility
-    stated here.
+  error: auxiliary-number-and-tense
+  note: The plural subject methods requires have, and present perfect does not match the completed
+    survey account.

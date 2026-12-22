@@ -20,59 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-related-clauses
-  concept: coordinating-conjunction
+  concept: matched-observation-comparison
   evidence_kind: measurement-procedure
   direction: result
 passage:
   kind: text
   paragraphs:
-  - 'At a small agricultural station, researchers compared two irrigation schedules for young bean plants.
-    One group received water before sunrise, and another received the same amount after sunset. By the
-    end of the trial, the morning-watered plants had produced more leaves. The researchers cautioned that
-    the result might not apply to mature crops, whose roots reach deeper soil and face different daily
-    temperature changes.
+  - 'In a dryland ecology study, technicians measured soil moisture in two neighboring plots every
+    morning for six weeks. One plot had a shallow layer of gravel; the other had bare soil. After
+    a brief rain, moisture declined more slowly in the gravel-covered plot. The team plans to repeat
+    the measurements in another season, when rainfall patterns differ.
 
-    The researchers recorded leaf counts at the same interval for both groups______, the comparison did
-    not favor one schedule simply because it lasted longer.'
+    Both plots were checked at the same time each day______ the researchers could compare their
+    moisture readings without a timing difference.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ; so
-  B: so
+  B: ; therefore,
   C: ', because'
-  D: ; therefore
+  D: ; however,
 key: B
 support:
   quotes:
-  - The researchers recorded leaf counts at the same interval for both groups______, the comparison did
-    not favor one schedule simply because it lasted longer.
+  - Both plots were checked at the same time each day
   convention: clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The comma before the blank introduces a comma splice if followed by a full
-    clause; the conjunction so correctly joins the two related clauses.
+  text: Choice B is correct. Therefore introduces the consequence that matched observation times
+    make the comparison fair, and the semicolon joins the two independent clauses.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon before the coordinating conjunction is not used to join these
-    clauses.
+  text: Choice A is incorrect. So is a coordinating conjunction and cannot follow a semicolon in
+    this construction.
 - type: paragraph
-  text: Choice C is incorrect. Because would make the second clause a reason for equal measurement, reversing
-    the stated logic.
+  text: Choice C is incorrect. Because makes the researchers’ ability to compare sound like the
+    cause of checking at the same time, reversing the relationship.
 - type: paragraph
-  text: Choice D is incorrect. Therefore is a conjunctive adverb and needs a semicolon before it and a
-    comma after it; the printed comma cannot do that work.
+  text: Choice D is incorrect. However signals contrast, but the second clause states a consequence
+    of matching the observation times.
 distractors:
 - option: A
-  error: extra-semicolon
-  note: A semicolon before the coordinating conjunction is not used to join these clauses.
+  error: semicolon-before-coordinator
+  note: So is a coordinating conjunction and cannot follow a semicolon in this construction.
 - option: C
-  error: cause-not-result
-  note: Because would make the second clause a reason for equal measurement, reversing the stated logic.
+  error: causal-reversal
+  note: Because makes the researchers’ ability to compare sound like the cause of checking at the
+    same time, reversing the relationship.
 - option: D
-  error: adverb-boundary
-  note: Therefore is a conjunctive adverb and needs a semicolon before it and a comma after it; the printed
-    comma cannot do that work.
+  error: contrast-for-result
+  note: However signals contrast, but the second clause states a consequence of matching the observation
+    times.

@@ -20,59 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: join-independent-clauses
-  concept: conjunctive-adverb
+  concept: display-tradeoff-contrast
   evidence_kind: contrast-in-passage
   direction: concession
 passage:
   kind: text
   paragraphs:
-  - 'A community photography lab once required members to reserve a darkroom for every print. After the
-    lab added a shared scanner, members could digitize negatives during open hours and reserve the darkroom
-    only for chemical printing. The change shortened the waiting list, but it did not make darkroom work
-    obsolete: some members still chose it for the tonal effects that a scanner could not reproduce.
+  - 'A museum conservator tested two supports for displaying a delicate woven map. The first held
+    the map flat under a clear cover; the second suspended it on a padded frame. Both methods protected
+    the fibers during a month-long exhibition, though the suspended map was easier for visitors
+    to view from either side.
 
-    The shared scanner reduced pressure on the darkroom______, some members continued to reserve it for
-    work that depended on chemical printing.'
+    The padded frame made the map visible from more angles______, the clear cover offered stronger
+    protection from dust.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ', however'
-  B: however,
-  C: ; however
-  D: ', therefore'
+  B: ; however,
+  C: ; therefore
+  D: ', and'
 key: B
 support:
   quotes:
-  - The shared scanner reduced pressure on the darkroom______, some members continued to reserve it for
-    work that depended on chemical printing.
+  - the suspended map was easier for visitors to view from either side
+  - the clear cover offered stronger protection from dust
   convention: clause-boundary
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The two clauses contrast: scanner access reduced demand, yet chemical printing
-    remained necessary for some work. A semicolon before however and comma after it correctly connect
-    the clauses.'
+  text: Choice B is correct. The clauses contrast viewing access with dust protection. A semicolon
+    joins the independent clauses, and however is followed by the passage’s comma.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join two independent clauses around the conjunctive
-    adverb however.
+  text: Choice A is incorrect. The comma alone cannot join the two independent clauses before however.
 - type: paragraph
-  text: Choice C is incorrect. A conjunctive adverb introducing the second clause needs a comma after
-    however.
+  text: Choice C is incorrect. A semicolon is appropriate, but therefore signals a consequence rather
+    than the stated contrast.
 - type: paragraph
-  text: Choice D is incorrect. Therefore implies the reduced pressure caused continued reservations, whereas
-    the passage presents continued reservations as an exception based on printing needs.
+  text: Choice D is incorrect. The comma plus and is grammatical, but it presents the properties
+    as additive rather than contrasting the tradeoff.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join two independent clauses around the conjunctive adverb however.
+  note: The comma alone cannot join the two independent clauses before however.
 - option: C
-  error: missing-adverb-comma
-  note: A conjunctive adverb introducing the second clause needs a comma after however.
+  error: wrong-relation
+  note: A semicolon is appropriate, but therefore signals a consequence rather than the stated contrast.
 - option: D
-  error: cause-effect-conflict
-  note: Therefore implies the reduced pressure caused continued reservations, whereas the passage presents
-    continued reservations as an exception based on printing needs.
+  error: punctuation-and-relation
+  note: The comma plus and is grammatical, but it presents the properties as additive rather than
+    contrasting the tradeoff.
