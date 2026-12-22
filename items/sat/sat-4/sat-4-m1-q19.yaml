@@ -31,38 +31,34 @@ fingerprint:
 stem:
 - type: paragraph
   text: In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular to chord \(AC\).
-    The chord has length 12, and \(OD\) has length 8.
+    The chord has length 16, and \(OD\) has length 15.
 - type: figure
 - type: paragraph
   text: What is the circumference of the circle?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(12/2=6\).
-    The right triangle with legs \(6\) and \(8\) has radius \(r=\sqrt{6^2+8^2}=10\). Thus the circumference
-    is \(2\pi r=20\pi\). As a check, the radius and chord geometry gives \(r^2=(12/2)^2+8^2=100\), so
-    \(r=10\).
+  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(16/2=8\). The right triangle with legs 8 and 15 has radius \(r=\sqrt{8^2+15^2}=17\). Thus the circumference is \(2\pi r=34\pi\). As an independent check, the diameter is the hypotenuse of a right triangle with legs 16 and 30, so it is \(\sqrt{16^2+30^2}=34\), giving circumference \(34\pi\).
 - type: paragraph
-  text: Choice B is incorrect. Treats the full chord length, 12, as the radius, giving \(2\pi(12)=24\pi\).
+  text: Choice B is incorrect. Treats the center-to-chord distance 15 as a diameter, giving \(2\pi(30)=60\pi\).
 - type: paragraph
-  text: Choice C is incorrect. Adds the half-chord and perpendicular lengths to get radius 14, then \(2\pi(14)=28\pi\).
+  text: Choice C is incorrect. Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
 - type: paragraph
-  text: Choice D is incorrect. Finds the correct radius 10 and circumference \(20\pi\), then doubles the
-    circumference once more.
+  text: Choice D is incorrect. Finds the correct circumference \(34\pi\), then doubles it to get \(68\pi\).
 distractors:
 - option: B
-  error: full-chord-as-radius
-  note: Treats the full chord length, 12, as the radius, giving \(2\pi(12)=24\pi\).
+  error: uses-distance-as-diameter
+  note: Treats the center-to-chord distance 15 as a diameter, giving \(2\pi(30)=60\pi\).
 - option: C
-  error: adds-perpendicular-lengths
-  note: Adds the half-chord and perpendicular lengths to get radius 14, then \(2\pi(14)=28\pi\).
+  error: adds-chord-and-distance
+  note: Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
 - option: D
   error: doubles-circumference
-  note: Finds the correct radius 10 and circumference \(20\pi\), then doubles the circumference once more.
+  note: Finds the correct circumference \(34\pi\), then doubles it to get \(68\pi\).
 skeleton: Use the perpendicular from the center to bisect a chord, then use the resulting right triangle
   to find the radius and circumference.
 params:
-  chord: 12
-  distance: 8
+  chord: 16
+  distance: 15
 task: What is the circumference of the circle?
 bindings:
 - in: stem
@@ -72,22 +68,18 @@ bindings:
   at: title
   text: Circle with chord AC and center O
 - in: figure
-  at: segments.ac.label
-  text: '12'
-- in: figure
   at: segments.od.label
-  text: '8'
+  text: '15'
 options:
-  A: \(20\pi\)
-  B: \(24\pi\)
-  C: \(28\pi\)
-  D: \(40\pi\)
+  A: \(34\pi\)
+  B: \(60\pi\)
+  C: \(62\pi\)
+  D: \(68\pi\)
 key: A
 figure:
   spec: figures/sat-4-m1-q19.fig.yaml
   svg: figures/sat-4-m1-q19.svg
-  alt: 'Diagram: Circle with chord AC and center O. It shows 3 labelled points, 4 segments, 1 marked angle
+  alt: 'Diagram: Circle with chord AC and center O. It shows 4 labelled points, 4 segments, 1 marked angle
     and 1 circle.'
-  long_description: The labelled points are O, A and C. Segment AC is labelled 12. Segment OD is labelled
-    8. Segment OA has no label. Segment OC has no label. Angle ODA is marked as a right angle. A circle
+  long_description: The labelled points are O, A, C and D. Segment AC has no label. Segment OD is labelled 15. Segment OA has no label. Segment OC has no label. Angle ODA is marked as a right angle. A circle
     has its center at O.
