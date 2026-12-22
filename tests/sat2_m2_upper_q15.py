@@ -72,35 +72,43 @@ def check_q15(item=None):
 
 def check_q16(item=None):
     item = load("sat-2-m2-upper-q16") if item is None else item
-    a, b, c, d, e, f, g = inputs(
+    a, b, c, d, f, g, power, known_input, known_value = inputs(
         item,
         "a",
         "b",
         "c",
         "d",
-        "e",
         "f",
         "g",
-        task="is equivalent to which expression?",
+        "power",
+        "known_input",
+        "known_value",
+        task=r"For every value of \(x\), it is equivalent to which expression?",
         bindings=[
             bound(
                 "stem",
-                "For every value of \\(x\\), the expression "
-                "\\((<<a>>x-<<b>>)(x^2+<<c>>x+<<d>>)"
-                "-<<e>>x(x^2+<<f>>x-<<g>>)\\) is equivalent to which expression?",
+                "In \\((<<a>>x-<<b>>)(x^{<<power>>}+<<c>>x+<<d>>)"
+                "-kx(x^{<<power>>}+<<f>>x-<<g>>)\\), \\(k\\) is constant. "
+                "The expression equals \\(<<known_value>>\\) when \\(x=<<known_input>>\\). "
+                "For every value of \\(x\\), it is equivalent to which expression?",
             )
         ],
     )
     # Coefficients are stored in descending powers: x^3, x^2, x, constant.
     first = (a, a * c - b, a * d - b * c, -b * d)
-    second = (e, e * f, -e * g, 0)
+    need((power, known_input, known_value) == (2, 1, -14), "q16 condition changed")
+    at_input = (a * known_input - b) * (known_input**power + c * known_input + d)
+    second_value = known_input * (known_input**power + f * known_input - g)
+    multiplier = (at_input - known_value) / second_value
+    second = (multiplier, multiplier * f, -multiplier * g, 0)
     difference = tuple(left - right for left, right in zip(first, second))
     need(first == (2, 5, -2, -15), "q16 first product expansion is wrong")
+    need(multiplier == 2, "q16 constrained multiplier is wrong")
     need(second == (2, 4, -2, 0), "q16 second product expansion is wrong")
     need(difference == (0, 1, 0, -15), "q16 coefficient subtraction is wrong")
 
     def expr(x):
-        return (a * x - b) * (x * x + c * x + d) - e * x * (x * x + f * x - g)
+        return (a * x - b) * (x**power + c * x + d) - multiplier * x * (x**power + f * x - g)
 
     need(expr(0) == -15 and expr(1) == -14, "q16 direct substitution disagrees with expansion")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
@@ -115,7 +123,7 @@ def check_q16(item=None):
     )
     return record(
         "exact",
-        "Expand and subtract coefficients; verify by substitution at x=0 and x=1.",
+        "Infer k from the constrained value, then expand and verify by substitution.",
         ["polynomial coefficient collection", "direct substitution at two inputs"],
     )
 
