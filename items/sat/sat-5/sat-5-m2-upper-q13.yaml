@@ -20,56 +20,48 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: shifted-quadratic-inversion
-  concept: vertex-form
+  task_shape: shifted-nonvertex-quadratic-inversion
+  concept: quadratic-equation-roots
   evidence_kind: function-values
-  direction: solve-for-input
+  direction: solve-for-greater-input
 stem:
 - type: paragraph
-  text: The function is defined by \(f(x)=(x-3)^2+2\). If \(f(x)=102\), which input is greater?
+  text: The function is defined by \(f(x)=2(x-4)^2+4(x-4)+7\). If \(f(x)=37\), which input is greater?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Subtracting the vertical shift gives (x − 3)^2 = 100, so x − 3 = ±10 and
-    x is −7 or 13. The greater input is 13; substituting it gives f(13) = 102. Expanding gives x² − 6x
-    − 91 = 0 = (x − 13)(x + 7), confirming both inputs.
+  text: Choice D is correct. Let \(t=x-4\). The target condition gives \(2t^2+4t-30=0\), or \((t+5)(t-3)=0\). Thus \(t=-5\) or \(t=3\), so the inputs are \(-1\) and \(7\); the greater input is 7. Substitution confirms both give 37.
 - type: paragraph
-  text: Choice A is incorrect. The negative square-root branch gives x − 3 = −10, hence x = −7, but the
-    question asks for the greater input.
+  text: Choice A is incorrect. It is the smaller input, found from the root \(t=-5\).
 - type: paragraph
-  text: Choice B is incorrect. Uses the positive distance 10 but subtracts the horizontal shift, giving
-    10 − 3 = 7; this does not identify the greater input.
+  text: Choice B is incorrect. It reports the positive displacement \(t=3\) as the input and omits adding the shift 4.
 - type: paragraph
-  text: Choice C is incorrect. Taking the square root gives a distance of 10 from the vertex; reporting
-    that distance as x omits the horizontal shift.
+  text: Choice C is incorrect. It reports the magnitude 5 of the negative displacement as an input, omitting both its negative sign and the shift 4.
 distractors:
 - option: A
   error: selects-smaller-preimage
-  note: The negative square-root branch gives x − 3 = −10, hence x = −7, but the question asks for the
-    greater input.
+  note: It is the smaller input, found from the root t=−5.
 - option: B
-  error: subtracts-shift-instead-of-adding
-  note: Uses the positive distance 10 but subtracts the horizontal shift, giving 10 − 3 = 7; this does
-    not identify the greater input.
+  error: omits-horizontal-shift
+  note: It reports the positive displacement t=3 as the input and omits adding the shift 4.
 - option: C
-  error: reports-distance-from-vertex
-  note: Taking the square root gives a distance of 10 from the vertex; reporting that distance as x omits
-    the horizontal shift.
-skeleton: Evaluate an inverse quadratic relation and select the larger preimage.
+  error: reports-negative-displacement-magnitude
+  note: It reports the magnitude 5 of the negative displacement as an input, omitting both its negative sign and the shift 4.
+skeleton: Invert a shifted quadratic by deriving and solving a quadratic equation.
 params:
-  h: 3
-  k: 2
-  v: 102
+  h: 4
+  a: 2
+  b: 4
+  k: 7
+  v: 37
 task: which input is greater?
 bindings:
 - in: stem
-  text: The function is defined by \(f(x)=(x-<<h>>)^2+<<k>>\). If \(f(x)=<<v>>\), which input is greater?
+  text: The function is defined by \(f(x)=<<a>>(x-<<h>>)^2+<<b>>(x-<<h>>)+<<k>>\). If \(f(x)=<<v>>\), which input is greater?
 options:
-  A: −7
-  B: '7'
-  C: '10'
-  D: '13'
+  A: −1
+  B: '3'
+  C: '5'
+  D: '7'
 key: D

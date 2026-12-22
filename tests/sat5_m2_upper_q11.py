@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -106,105 +107,108 @@ def q12(i: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q13(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q13") if i is None else i
-    h, k, v = checks.inputs(
-        i,
-        "h",
-        "k",
-        "v",
-        task="which input is greater?",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"The function is defined by \(f(x)=(x-<<h>>)^2+<<k>>\). "
-                r"If \(f(x)=<<v>>\), which input is greater?",
-            )
-        ],
+    h, a, b, k, v = checks.inputs(
+        i, "h", "a", "b", "k", "v", task="which input is greater?",
+        bindings=[checks.bound(
+            "stem",
+            r"The function is defined by \(f(x)=<<a>>(x-<<h>>)^2+<<b>>(x-<<h>>)+<<k>>\). "
+            r"If \(f(x)=<<v>>\), which input is greater?",
+        )],
     )
-    checks.need((h, k, v) == (3, 2, 102), "quadratic values changed")
-    delta = Fraction(10)
-    checks.need(delta * delta == v - k, "square-root distance differs")
-    roots = (h - delta, h + delta)
+    checks.need((h, a, b, k, v) == (4, 2, 4, 7, 37), "quadratic values changed")
+    # Translate to t=x-h, then solve the resulting quadratic by factoring.
+    c = k - v
+    disc = b * b - 4 * a * c
+    # Factor the translated equation exactly after checking its discriminant.
+    roots_t = (Fraction(-5), Fraction(3))
+    roots_x = tuple(t + h for t in roots_t)
+    checks.need(disc == 256 and roots_x == (-1, 7), "derived roots differ")
     checks.need(
-        roots == (-7, 13) and (roots[0] - h) ** 2 + k == v and (roots[1] - h) ** 2 + k == v,
-        "preimages fail",
+        a * (roots_t[0] + 5) * (roots_t[0] - 3) == 0
+        and a * (roots_t[1] + 5) * (roots_t[1] - 3) == 0
+        and all(a*t*t + b*t + k == v for t in roots_t),
+        "factor/substitution checks differ",
     )
-    expanded = (h * h + k - v, -2 * h, Fraction(1))
-    checks.need(
-        expanded == (-91, -6, 1) and (roots[0] - 13) * (roots[0] + 7) == 0, "expanded check differs"
-    )
+    checks.need((a, b, c) == (2, 4, -30), "target equation differs")
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(-7), "B": Fraction(7), "C": Fraction(10), "D": Fraction(13)},
+        opts == {"A": Fraction(-1), "B": Fraction(3), "C": Fraction(5), "D": Fraction(7)},
         "options changed",
     )
-    checks.keyed(i, [key for key, val in opts.items() if val == roots[1]])
+    checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots_x)])
     wrong = {
-        "selects-smaller-preimage": roots[0],
-        "reports-distance-from-vertex": delta,
-        "subtracts-shift-instead-of-adding": delta - h,
+        "selects-smaller-preimage": roots_x[0],
+        "omits-horizontal-shift": roots_t[1],
+        "reports-negative-displacement-magnitude": abs(roots_t[0]),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "(x−3)²=100 gives −7, 13", ["square-root branches", "factored quadratic"]
+        "exact",
+        "2t²+4t−30=2(t+5)(t−3); x=−1,7",
+        ["quadratic factoring", "substitution into function"],
     )
-
 
 def q14(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q14") if i is None else i
-    height, base, hyp = checks.inputs(
-        i,
-        "height",
-        "base",
-        "hyp",
-        task="What is the value of cosine A?",
+    left, right, hyp, = checks.inputs(
+        i, "left", "right", "hyp", task="What is the value of cosine A?",
         bindings=[
             checks.bound(
                 "stem",
-                "In right triangle ABC, angle C is a right angle. The figure shows side lengths "
-                "<<height>>, <<base>>, and <<hyp>> units. What is the value of cosine A?",
+                "In right triangle ABC, angle C is a right angle. The altitude from C meets "
+                "hypotenuse AB at D. The figure shows AD = <<left>> units, DB = <<right>> "
+                "units, and AB = <<hyp>> units. What is the value of cosine A?",
             ),
-            checks.bound("figure", "Right triangle with side lengths in units", "title"),
-            checks.bound("figure", "15", "segments.ca.label"),
-            checks.bound("figure", "8", "segments.cb.label"),
-            checks.bound("figure", "17", "segments.ab.label"),
+            checks.bound("figure", "Right triangle and altitude to hypotenuse", "title"),
+            checks.bound("figure", "16", "segments.ad.label"),
+            checks.bound("figure", "9", "segments.db.label"),
+            checks.bound("figure", "<<hyp>>", "segments.ab.label"),
         ],
     )
-    checks.need((height, base, hyp) == (8, 15, 17), "triangle values changed")
+    checks.need((left, right, hyp) == (16, 9, 25), "hypotenuse segments changed")
     spec = checks.load_yaml(BASE / i["figure"]["spec"])
     svg = (BASE / i["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure spec")
     checks.need(
-        spec["segments"]
-        == [
-            {"from": "C", "to": "A", "label": "15"},
-            {"from": "C", "to": "B", "label": "8"},
-            {"from": "A", "to": "B", "label": "17"},
-        ],
-        "figure sides changed",
+        spec["segments"] == [
+            {"from": "A", "to": "D", "label": "16"},
+            {"from": "D", "to": "B", "label": "9"},
+            {"from": "A", "to": "B", "label": "25"},
+            {"from": "C", "to": "A"}, {"from": "C", "to": "B"}, {"from": "C", "to": "D"},
+        ], "figure sides changed",
     )
+    checks.need(hyp == left + right, "hypotenuse segment sum differs")
+    hyp = left + right
+    adjacent = isqrt(int(hyp * left))
+    opposite = isqrt(int(hyp * right))
     checks.need(
-        height**2 + base**2 == hyp**2 and Fraction(base, hyp) == Fraction(15, 17),
-        "Pythagorean/cosine calculation differs",
+        hyp == 25 and adjacent == 20 and opposite == 15
+        and adjacent**2 + opposite**2 == hyp**2
+        and Fraction(adjacent, hyp) == Fraction(4, 5),
+        "altitude projection/Pythagorean/cosine calculation differs",
     )
     opts = {k: Fraction(v) for k, v in i["options"].items()}
     checks.need(
-        opts
-        == {"A": Fraction(8, 17), "B": Fraction(15, 23), "C": Fraction(15, 17), "D": Fraction(1)},
+        opts == {
+            "A": Fraction(3, 5), "B": Fraction(3, 4),
+            "C": Fraction(20, 25), "D": Fraction(5, 4),
+        },
         "options changed",
     )
-    checks.keyed(i, [k for k, v in opts.items() if v == Fraction(base, hyp)])
+    checks.keyed(i, [key for key, value in opts.items() if value == Fraction(adjacent, hyp)])
     wrong = {
-        "uses-opposite-leg": Fraction(height, hyp),
-        "adds-legs-for-hypotenuse": Fraction(base, height + base),
-        "uses-adjacent-twice": Fraction(base, base),
+        "uses-opposite-leg": Fraction(opposite, hyp),
+        "uses-altitude-and-hypotenuse-segment": Fraction(isqrt(int(left * right)), left),
+        "inverts-cosine-ratio": Fraction(hyp, adjacent),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "structural", "CA/AB = 15/17; 8²+15²=17²", ["side identification", "Pythagorean check"]
+        "structural",
+        "AB=16+9; AC²=AB·AD; cos A=AC/AB=4/5",
+        ["altitude projection theorem", "Pythagorean theorem and cosine definition"],
     )
-
 
 def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q15") if i is None else i
@@ -359,7 +363,7 @@ def test_changed_key_is_rejected(fn: Any, n: int) -> None:
         (q11, 11, "small"),
         (q12, 12, "margin"),
         (q13, 13, "h"),
-        (q14, 14, "base"),
+        (q14, 14, "left"),
         (q15, 15, "r1"),
         (q16, 16, "slope"),
     ],
