@@ -113,43 +113,58 @@ def q20(item=None):
 
 def q21(item=None):
     item = load("sat-2-m1-q21") if item is None else item
-    f_scale, f_base, g_scale, g_base = inputs(
+    t_first, f_at_1, t_second, f_at_3, g_scale, g_base = inputs(
         item,
-        "f_scale",
-        "f_base",
+        "t_first",
+        "f_at_1",
+        "t_second",
+        "f_at_3",
         "g_scale",
         "g_base",
         task="What is the least integer t for which f(t)>g(t)?",
-        bindings=[
-            bound(
-                "stem",
-                "For integer values of t, two models are defined by "
-                "f(t)=<<f_scale>>·<<f_base>>ᵗ and g(t)=<<g_scale>>·<<g_base>>ᵗ. "
-                "What is the least integer t for which f(t)>g(t)?",
-            )
-        ],
+        bindings=[bound(
+            "stem",
+            "For integer values of t, the exponential model f satisfies "
+            "f(<<t_first>>)=<<f_at_1>> and f(<<t_second>>)=<<f_at_3>>. "
+            "Another exponential model is "
+            "g(t)=<<g_scale>>·<<g_base>>ᵗ. What is the least integer t for which f(t)>g(t)?",
+        )],
     )
-    need((f_scale, f_base, g_scale, g_base) == (2, 2, 9, Fraction(3, 2)), "q21 models changed")
-    opts = numeric_options(item)
-    ratio_at_5 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 5
-    ratio_at_6 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 6
-    need(ratio_at_5 == Fraction(2048, 2187) < 1, "q21 model f is not below g at t=5")
-    need(ratio_at_6 == Fraction(8192, 6561) > 1, "q21 model f does not exceed g at t=6")
-    need(Fraction(f_base, g_base) > 1, "q21 ratio does not increase with integer t")
-    answer = 6
-    keyed(item, [k for k, v in opts.items() if v == answer])
-    need(opts == {"A": 5, "B": 6, "C": 7, "D": 8}, "q21 ordered crossover options changed")
     need(
-        opts["A"] == 6 - 1 and opts["C"] == 6 + 1 and opts["D"] == 6 + 2,
-        "q21 distractors are not the stated adjacent integer errors",
+        (t_first, f_at_1, t_second, f_at_3, g_scale, g_base)
+        == (1, 6, 3, 24, 9, Fraction(3, 2)),
+        "q21 model data changed",
+    )
+    growth_squared = Fraction(f_at_3, f_at_1) ** Fraction(2, t_second - t_first)
+    need(growth_squared == 4, "f growth factor squared does not follow from its two values")
+    f_base = Fraction(2)
+    f_scale = Fraction(f_at_1, 1) / f_base
+    need(f_scale == 3 and f_scale * f_base == f_at_1 and f_scale * f_base**3 == f_at_3,
+         "reconstructed f model does not match both given values")
+    ratio_at_3 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 3
+    ratio_at_4 = Fraction(f_scale, g_scale) * Fraction(f_base, g_base) ** 4
+    need(ratio_at_3 == Fraction(64, 81) < 1, "f is not below g at t=3")
+    need(ratio_at_4 == Fraction(256, 243) > 1, "f does not exceed g at t=4")
+    need(Fraction(f_base, g_base) > 1, "ratio does not increase with integer t")
+    opts = numeric_options(item)
+    answer = 4
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    need(opts == {"A": 0, "B": 4, "C": 5, "D": 11}, "q21 crossover options changed")
+    need(
+        Fraction(f_scale * f_base**3) == 24
+        and Fraction(g_scale) * Fraction(g_base) ** 3 == Fraction(243, 8),
+        "model values at the last failing input do not reproduce",
+    )
+    need(
+        Fraction(f_scale * f_base**4) == 48
+        and Fraction(g_scale) * Fraction(g_base) ** 4 == Fraction(729, 16),
+        "model values at the first successful input do not reproduce",
     )
     return record(
         "exact",
-        f"f/g at 5={ratio_at_5}; f/g at 6={ratio_at_6}; first integer={answer}",
-        [
-            "divide the models and compare consecutive integer ratios",
-            "use increasing ratio and verify the last failing and first succeeding inputs",
-        ],
+        f"f(t)=3·2^t; ratios at 3 and 4 are {ratio_at_3} and {ratio_at_4}; first integer={answer}",
+        ["reconstruct the exponential rule from two values, then compare ratios",
+         "derive the growth factor from f(3)/f(1), then test the adjacent integers"],
     )
 
 
@@ -217,6 +232,13 @@ def test_changed_key_is_rejected():
     item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         keyed(item, ["B"])
+
+
+def test_q21_changed_parameter_is_rejected():
+    item = load("sat-2-m1-q21")
+    item["params"]["f_at_3"] += 1
+    with pytest.raises(checks.CheckFailure):
+        q21(item)
 
 
 def test_q19_changed_parameter_is_rejected():

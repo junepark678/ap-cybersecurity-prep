@@ -173,7 +173,7 @@ def check_q10(item: dict) -> None:
             "A": f"{upper} ≤ {base} + {per_batch}b ≤ {lower}",
             "B": f"{lower} ≤ {base} + {per_batch}b ≤ {upper}",
             "C": f"{lower - base} ≤ {base} + {per_batch}b ≤ {upper}",
-            "D": f"{lower} ≤ {base} + {per_batch}b ≤ {upper - base}",
+            "D": f"{lower} ≤ {base}b + {per_batch} ≤ {upper}",
         },
         "double-inequality options changed",
     )
@@ -198,7 +198,7 @@ def check_q10(item: dict) -> None:
     need(wrong["A"]["error"] == "reverses-order-of-volume-limits", "A error metadata changed")
     need(
         wrong["C"]["error"] == "subtracts-starting-volume-from-lower-total"
-        and wrong["D"]["error"] == "subtracts-starting-volume-from-upper-total",
+        and wrong["D"]["error"] == "swaps-starting-volume-and-batch-increase",
         "C/D error metadata changed",
     )
     need(
@@ -216,7 +216,11 @@ def check_q10(item: dict) -> None:
     need(
         not (upper <= base + per_batch * 3 <= lower)
         and lower - base <= base + per_batch * 2 <= upper
-        and not (lower <= base + per_batch * 8 <= upper - base),
+        and base * 3 + per_batch == 44 and base * 6 + per_batch == 80
+        and [b for b in range(0, 20) if lower <= base * b + per_batch <= upper] == [3, 4, 5]
+        and [
+            b for b in range(0, 20) if lower <= base + per_batch * b <= upper
+        ] == list(range(3, 9)),
         "each wrong double inequality has not been shown to fail on the stated range",
     )
 

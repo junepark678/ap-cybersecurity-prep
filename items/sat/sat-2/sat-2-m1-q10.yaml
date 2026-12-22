@@ -37,7 +37,7 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. It subtracts the starting 12 liters from the required lower total and then compares that reduced value with the total volume. At b = 2, the total is 12 + 8(2) = 28 liters. Choice C accepts 28 because it is at least 24 and at most 76, while the stated 36-liter minimum excludes it.
 - type: paragraph
-  text: Choice D is incorrect. It subtracts the starting 12 liters from the allowed upper total but still compares that reduced value with the total volume. At the maximum allowed total, 76 liters, D would reject the tank even though that endpoint is allowed.
+  text: Choice D is incorrect. It treats 12 liters as a fixed addition and 8 liters as the starting amount, reversing the roles of the starting volume and per-batch increase. Its expression is 12b + 8, not the total volume 12 + 8b. For example, when b = 3 it gives 44, which is within the printed limits, but when b = 6 it gives 80, even though the actual total is 60 and is allowed.
 distractors:
 - option: A
   error: reverses-order-of-volume-limits
@@ -46,8 +46,8 @@ distractors:
   error: subtracts-starting-volume-from-lower-total
   note: Subtracts the starting volume from the stated minimum but compares the result with total volume.
 - option: D
-  error: subtracts-starting-volume-from-upper-total
-  note: Subtracts the starting volume from the stated maximum but compares the result with total volume.
+  error: swaps-starting-volume-and-batch-increase
+  note: Uses 12b + 8, treating the starting amount as the per-batch amount and the per-batch amount as the start.
 skeleton: Express the starting amount plus a fixed amount per batch between two inclusive operating limits.
 params:
   base: 12
@@ -62,5 +62,5 @@ options:
   A: 76 ≤ 12 + 8b ≤ 36
   B: 36 ≤ 12 + 8b ≤ 76
   C: 24 ≤ 12 + 8b ≤ 76
-  D: 36 ≤ 12 + 8b ≤ 64
+  D: 36 ≤ 12b + 8 ≤ 76
 key: B
