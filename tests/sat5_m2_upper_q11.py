@@ -16,75 +16,73 @@ BASE = Path("items/sat/sat-5")
 
 def q11(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q11") if i is None else i
-    small, large, rs, rl, total = checks.inputs(
+    purchased, ruined, rs, rl = checks.inputs(
         i,
-        "small",
-        "large",
+        "purchased",
+        "ruined",
         "sheets_small",
         "sheets_large",
-        "total",
         task="which equation represents this information",
         bindings=[
             checks.bound(
                 "stem",
-                r"A print shop completes \(<<small>>\) standard posters and "
-                r"\(<<large>>\) oversized posters in one batch.",
+                r"A print shop purchases \(<<purchased>>\) sheets for a batch. "
+                r"Before printing begins, "
+                r"\(<<ruined>>\) sheets are ruined.",
             ),
             checks.bound(
                 "stem",
                 r"Each standard poster uses \(<<sheets_small>>\) sheets, and each oversized "
-                r"poster uses \(<<sheets_large>>\) sheets. The batch uses \(<<total>>\) "
-                r"sheets altogether.",
+                r"poster uses \(<<sheets_large>>\) sheets. "
+                r"The remaining sheets are all used for posters.",
             ),
         ],
     )
-    need = checks.need
-    need((small, large, rs, rl, total) == (8, 5, 3, 7, 59), "poster values changed")
-    need(
-        rs * small + rl * large == total and (rs + rl) * (small + large) == 130 != total,
-        "two total checks differ",
-    )
+    checks.need((purchased, ruined, rs, rl) == (68, 9, 3, 7), "poster values changed")
+    checks.need(purchased - ruined == 59, "remaining-sheet total differs")
     opts = {k: v.replace(" ", "") for k, v in i["options"].items()}
-    expected = {"A": "3x+7y=59", "B": "7x+3y=59", "C": "3x−7y=59", "D": "3x+7y=13"}
-    need(opts == expected, "equation options changed")
+    expected = {"A": "3x+7y=59", "B": "7x+3y=59", "C": "3x−7y=59", "D": "3x+7y=68"}
+    checks.need(opts == expected, "equation options changed")
     checks.keyed(i, [k for k, v in opts.items() if v == expected["A"]])
     wrong = {
         "swaps-unit-rates": expected["B"],
         "subtracts-resource-uses": expected["C"],
-        "uses-poster-count-total": "3x+7y=13",
+        "ignores-ruined-sheets": expected["D"],
     }
     for d in i["distractors"]:
-        need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "3 sheets×8 + 7×5 = 59", ["unit-rate equation", "substitute counts"]
+        "exact", "68−9=59; then 3x+7y=59", ["remaining-sheet subtraction", "unit-rate equation"]
     )
 
 
 def q12(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q12") if i is None else i
-    n, estimate, margin = checks.inputs(
+    n, supporters, margin = checks.inputs(
         i,
         "sample_size",
-        "estimate",
+        "supporters",
         "margin",
         task="what is the upper endpoint of the interval",
         bindings=[
             checks.bound(
                 "stem",
-                r"A survey of \(<<sample_size>>\) randomly selected residents estimates that "
-                r"\(<<estimate>>\) percent support a proposal.",
+                r"In a random survey of \(<<sample_size>>\) residents, \(<<supporters>>\) "
+                r"support a proposal.",
             ),
             checks.bound(
                 "stem", r"The estimate has a margin of error of \(<<margin>>\) percentage points."
             ),
-            checks.bound("path", "<<estimate>>+<<margin>>"),
+            checks.bound("path", "(<<supporters>>/<<sample_size>>)*100"),
+            checks.bound("path", "(<<supporters>>/<<sample_size>>)*100+<<margin>>"),
         ],
     )
-    checks.need((n, estimate, margin) == (625, 43, 6), "survey values changed")
+    checks.need((n, supporters, margin) == (600, 258, 6), "survey values changed")
+    estimate = Fraction(100 * supporters, n)
     upper = estimate + margin
     checks.need(
-        upper == 49 and estimate - margin == 37 and (37 + 49) / 2 == estimate,
-        "interval calculations differ",
+        estimate == 43 and upper == 49 and estimate - margin == 37 and (37 + 49) / 2 == estimate,
+        "survey interval calculations differ",
     )
     opts = checks.numeric_options(i)
     checks.need(
@@ -99,9 +97,13 @@ def q12(i: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(i["calculator_path"][0]["expr"] == "43+6", "calculator path changed")
+    path = i["calculator_path"]
+    checks.need(
+        path[0]["expr"] == "(258/600)*100" and path[1]["expr"] == "(258/600)*100+6",
+        "calculator path changed",
+    )
     return checks.record(
-        "exact", "43±6 gives upper endpoint 49", ["endpoint addition", "interval symmetry"]
+        "exact", "258/600=43%; 43+6=49%", ["sample proportion", "interval midpoint symmetry"]
     )
 
 
@@ -360,8 +362,8 @@ def test_changed_key_is_rejected(fn: Any, n: int) -> None:
 @pytest.mark.parametrize(
     "fn,n,param",
     [
-        (q11, 11, "small"),
-        (q12, 12, "margin"),
+        (q11, 11, "purchased"),
+        (q12, 12, "supporters"),
         (q13, 13, "h"),
         (q14, 14, "left"),
         (q15, 15, "r1"),
