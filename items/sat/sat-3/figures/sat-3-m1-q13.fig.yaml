@@ -3,40 +3,19 @@ id: sat-3-m1-q13
 kind: function-graph
 title: Linear function
 window:
-  x:
-  - -1
-  - 5
-  y:
-  - -4
-  - 8
+  x: [0, 6]
+  y: [-1, 5]
 grid:
   step: 1
 scale: 28
 curves:
 - id: line
-  expr: 2-1*x
-  domain:
-  - -1
-  - 5
+  expr: 3-0.5*x
+  domain: [0, 6]
 points:
 - curve: line
-  x: -1
+  x: 0
   y: 3
 - curve: line
-  x: 0
-  y: 2
-- curve: line
-  x: 1
-  y: 1
-- curve: line
-  x: 2
-  y: 0
-- curve: line
-  x: 3
-  y: -1
-- curve: line
   x: 4
-  y: -2
-- curve: line
-  x: 5
-  y: -3
+  y: 1

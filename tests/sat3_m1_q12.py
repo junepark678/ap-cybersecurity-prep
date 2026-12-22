@@ -75,54 +75,70 @@ def check_q13(item=None):
         "input_x",
         "intercept",
         "slope",
-        task="What is f(4)?",
+        task="What is f(10)?",
         bindings=[
-            bound("stem", "The graph shows the linear function f. What is f(<<input_x>>)?"),
+            bound(
+                "stem",
+                "The graph shows f, defined for all real x. What is f(<<input_x>>)?",
+            ),
             bound("figure", "<<intercept>><<slope>>*x", "curves.line.expr"),
         ],
     )
     need(item["slot"]["skill"] == "M-A-02", "q13 is a linear-function interpretation task")
     spec = load_yaml(ITEMS / item["figure"]["spec"])
     svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
-    need(
-        spec["curves"][0]["expr"] == f"{intercept}{slope}*x", "q13 figure curve differs from params"
-    )
+    need(spec["curves"][0]["expr"] == "3-0.5*x", "q13 figure curve differs from params")
     need(sat_figures.check_svg(spec, svg) == [], "q13 SVG differs from its figure spec")
-    value = intercept + slope * x
-    # Method 1 uses the intercept and slope; method 2 evaluates the figure expression.
+    points = spec["points"]
+    need(
+        [(Fraction(str(p["x"])), Fraction(str(p["y"]))) for p in points] == [(0, 3), (4, 1)],
+        "q13 marked source points changed",
+    )
+    x0, y0 = (Fraction(str(v)) for v in (points[0]["x"], points[0]["y"]))
+    x1, y1 = (Fraction(str(v)) for v in (points[1]["x"], points[1]["y"]))
+    inferred_slope = (y1 - y0) / (x1 - x0)
+    graph_intercept = y0 - inferred_slope * x0
+    value = graph_intercept + inferred_slope * x
+    # Independently evaluate the parameterized expression using the graph calculator.
     calc = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
     graph_value = Fraction(str(calc(float(x))))
-    need(value == graph_value == -2, "q13 slope/intercept and graph expression disagree")
+    need(
+        inferred_slope == slope == Fraction(-1, 2) and graph_intercept == intercept == 3,
+        "q13 inferred line changed",
+    )
+    need(value == graph_value == -2, "q13 point method and expression disagree")
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == value])
     need(
-        options["B"] == intercept + slope * Fraction(7, 2)
-        and options["C"] == intercept + slope * -2,
-        "q13 in-window distractors are not reproduced",
-    )
-    need(options["D"] == intercept + slope * -3, "q13 extrapolation distractor is not reproduced")
-    need(
-        options == {"A": Fraction(-2), "B": Fraction(-3, 2), "C": Fraction(4), "D": Fraction(5)},
+        options == {"A": Fraction(-2), "B": Fraction(1, 2), "C": Fraction(2), "D": Fraction(3)},
         "q13 options changed",
     )
     need(
-        "(3, −1)" in item["figure"]["long_description"]
-        and "(4, −2)" in item["figure"]["long_description"],
-        "q13 long description omits plotted integer coordinates",
+        options["B"] == intercept + Fraction(-1, 4) * x,
+        "q13 reversed-rate distractor not reproduced",
+    )
+    need(
+        options["C"] == intercept + inferred_slope * 2 and options["D"] == graph_intercept,
+        "q13 other distractors not reproduced",
+    )
+    need(
+        "(0, 3)" in item["figure"]["long_description"]
+        and "(4, 1)" in item["figure"]["long_description"],
+        "q13 description omits plotted points",
     )
     need(
         {d["error"]: d["option"] for d in item["distractors"]}
         == {
-            "reads-f-at-3-and-half": "B",
-            "reads-f-at-minus-2": "C",
-            "extrapolates-outside-window": "D",
+            "rounds-slope-incorrectly": "B",
+            "reports-y-intercept": "C",
+            "substitutes-marked-endpoint": "D",
         },
-        "q13 distractor labels or options changed",
+        "q13 distractor labels changed",
     )
     return record(
         "structural",
-        "Read f(x)=2−x on its graph at x=4.",
-        ["intercept_and_slope", "figure_expression_evaluation"],
+        "Infer the slope from the two marked points and extend the line to x=10.",
+        ["two_point_slope_and_intercept", "figure_expression_evaluation"],
     )
 
 
@@ -241,14 +257,20 @@ def check_q16(item=None):
     item = load("sat-3-m1-q16") if item is None else item
     a, c, d, x, y = inputs(
         item,
-        "a", "c", "d", "x", "y",
+        "a",
+        "c",
+        "d",
+        "x",
+        "y",
         task=r"what is the value of \(b\)?",
-        bindings=[bound(
-            "stem",
-            r"A line has equation \(<<a>>x+<<c>>y=<<d>>\). A second line is "
-            r"perpendicular to this line and passes through \((<<x>>,<<y>>)\). "
-            r"If its equation is \(y=mx+b\), what is the value of \(b\)?",
-        )],
+        bindings=[
+            bound(
+                "stem",
+                r"A line has equation \(<<a>>x+<<c>>y=<<d>>\). A second line is "
+                r"perpendicular to this line and passes through \((<<x>>,<<y>>)\). "
+                r"If its equation is \(y=mx+b\), what is the value of \(b\)?",
+            )
+        ],
     )
     need(item["slot"]["skill"] == "M-A-03", "q16 is a linear equation in two variables")
     known_slope = -a / c
@@ -278,9 +300,7 @@ def check_q16(item=None):
         "q16 distractors do not follow their stated errors",
     )
     need(
-        {d["error"]: d["option"] for d in item["distractors"]}[
-            "changes-sign-without-reciprocal"
-        ]
+        {d["error"]: d["option"] for d in item["distractors"]}["changes-sign-without-reciprocal"]
         == "B",
         "q16 wrong slope error label changed",
     )
