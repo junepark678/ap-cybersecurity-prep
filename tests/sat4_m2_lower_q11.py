@@ -22,10 +22,10 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "time",
         "rate",
         "start",
-        task="what is the mass, in kilograms, in the hopper?",
+        task="what is y, the mass in kilograms, in the hopper?",
         bindings=[
             checks.bound(
-                "stem", "At t = <<time>> minutes, what is the mass, in kilograms, in the hopper?"
+                "stem", "At x = <<time>> minutes, what is y, the mass in kilograms, in the hopper?"
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
@@ -35,20 +35,18 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     points = {(p["x"], p["y"]) for p in spec["points"]}
     checks.need(
-        points == {(2, 13), (5, 28)}
+        points == {(2, 18), (5, 39)}
         and spec["curves"][0]["expr"] == f"{rate}*x+{start}"
         and spec["window"]["x"] == [0, 6]
-        and spec["title"] == "Hopper mass W (kilograms) by time t (minutes)",
+        and spec["window"]["y"] == [0, 48]
+        and spec["title"] == "Hopper mass y (kg) by time x (min)",
         "plotted data differ",
     )
-    slope = Fraction(28 - 13, 5 - 2)
-    intercept = Fraction(13) - slope * 2
+    slope = Fraction(39 - 18, 5 - 2)
+    intercept = Fraction(18) - slope * 2
     answer = rate * time + start
     checks.need(
-        slope == rate
-        and intercept == start
-        and answer == slope * time + intercept == 48
-        and Fraction(28 - 13, 5 - 2) == 5,
+        slope == rate and intercept == start and answer == slope * time + intercept == 67,
         "graph calculations disagree",
     )
     opts = checks.numeric_options(item)
@@ -56,13 +54,14 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "omits-start": rate * time,
         "extends-to-ten-minutes": rate * 10 + start,
-        "uses-first-time-instead-of-elapsed-time": intercept + Fraction(28 - 13, 2) * time,
+        "uses-first-time-instead-of-elapsed-time": Fraction(18) - Fraction(39 - 18, 2) * 2
+        + Fraction(39 - 18, 2) * time,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "graph points give W=5t+3; W(9)=48",
+        "graph points give y=7x+4; y(9)=67",
         ["two-point slope and intercept", "read intercept then extend rate"],
     )
 

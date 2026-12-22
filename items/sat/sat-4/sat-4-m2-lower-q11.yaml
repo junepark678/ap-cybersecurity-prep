@@ -30,52 +30,52 @@ fingerprint:
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A hopper gains material at a constant rate. The graph shows its mass W, in kilograms, after t minutes.
+  text: A hopper gains material at a constant rate. The graph shows y, the mass in kilograms, after x minutes.
 - type: figure
 - type: paragraph
-  text: At t = 9 minutes, what is the mass, in kilograms, in the hopper?
+  text: At x = 9 minutes, what is y, the mass in kilograms, in the hopper?
 rationale:
 - type: paragraph
-  text: Choice B is correct. From (2, 13) and (5, 28), the mass rises 15 kilograms in 3 minutes, so
-    the rate is 5 kilograms per minute. The mass at time 0 is 13 − 2·5 = 3 kilograms. At 9 minutes,
-    the mass is 3 + 9·5 = 48 kilograms.
+  text: Choice B is correct. From (2, 18) and (5, 39), y rises 21 kilograms in 3 minutes, so
+    the rate is 7 kilograms per minute. At x = 0, y is 18 − 2·7 = 4 kilograms. At x = 9,
+    y is 4 + 9·7 = 67 kilograms.
 - type: paragraph
-  text: Choice A is incorrect. Uses the correct rate but omits the initial 3 kilograms, giving 5·9 = 45.
+  text: Choice A is incorrect. Uses the correct rate but omits the initial 4 kilograms, giving 7·9 = 63.
 - type: paragraph
-  text: Choice C is incorrect. Uses 10 instead of 9 minutes, giving 3 + 5·10 = 53.
+  text: Choice C is incorrect. Uses 10 instead of 9 minutes, giving 4 + 7·10 = 74.
 - type: paragraph
-  text: "Choice D is incorrect. Divides the 15-kilogram rise by the first time coordinate, 2, instead of the 3-minute run, obtaining 7.5 kilograms per minute; then 3 + 7.5·9 = 70.5."
+  text: "Choice D is incorrect. Divides the 21-kilogram rise by the first time coordinate, 2, instead of the 3-minute run, obtaining 10.5 kilograms per minute. This gives an intercept of 18 − 2·10.5 = −3 and predicts −3 + 10.5·9 = 91.5 kilograms."
 distractors:
 - option: A
   error: omits-start
-  note: Omits the initial 3 kilograms and calculates 5·9 = 45.
+  note: Omits the initial 4 kilograms and calculates 7·9 = 63.
 - option: C
   error: extends-to-ten-minutes
-  note: Uses 10 instead of 9 minutes, giving 3 + 5·10 = 53.
+  note: Uses 10 instead of 9 minutes, giving 4 + 7·10 = 74.
 - option: D
   error: uses-first-time-instead-of-elapsed-time
-  note: Divides the rise by the first time coordinate, 2, obtaining 7.5 kilograms per minute; 3 + 7.5·9 = 70.5.
+  note: Divides the rise by the first time coordinate, 2, obtaining 10.5 kilograms per minute and intercept −3; −3 + 10.5·9 = 91.5.
 skeleton: Read two plotted values to determine the constant rate and starting amount, then extend the
   linear relationship to a specified time.
 params:
   time: 9
-  rate: 5
-  start: 3
-task: what is the mass, in kilograms, in the hopper?
+  rate: 7
+  start: 4
+task: what is y, the mass in kilograms, in the hopper?
 bindings:
 - in: stem
-  text: At t = <<time>> minutes, what is the mass, in kilograms, in the hopper?
+  text: At x = <<time>> minutes, what is y, the mass in kilograms, in the hopper?
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: '45.0'
-  B: '48.0'
-  C: '53.0'
-  D: '70.5'
+  A: '63.0'
+  B: '67.0'
+  C: '74.0'
+  D: '91.5'
 key: B
 figure:
   spec: figures/sat-4-m2-lower-q11.fig.yaml
   svg: figures/sat-4-m2-lower-q11.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 3), rises to (6, 33). The curve line has the marked points (2, 13) (labelled) and (5, 28) (labelled).
+  long_description: Reading from left to right, the curve line starts at (0, 4), rises to (6, 46). The curve line has the marked points (2, 18) (labelled) and (5, 39) (labelled).
