@@ -130,7 +130,7 @@ export const expected: Record<string, number> = {
   'bc-4-mcq-b-q10.1': 9.316243311068016, 'bc-4-mcq-b-q10.2': (dr * Math.sin(angle) + r * Math.cos(angle)) / (dr * Math.cos(angle) - r * Math.sin(angle)),
   'bc-4-mcq-b-q12.1': 10.741587115077477, 'bc-4-mcq-b-q12.2': 10.7415871151 * 3 / 56,
   'bc-4-mcq-b-q13.1': 3.356693980033321, 'bc-4-mcq-b-q13.2': 1.1942858431775514,
-  'bc-5-mcq-b-q01.1': 1.376, 'bc-5-mcq-b-q01.2': 1.376,
+  'bc-5-mcq-b-q01.1': 1.431884, 'bc-5-mcq-b-q01.2': 1.431884,
   'bc-5-mcq-b-q02.1': Math.exp(0.5) / 2, 'bc-5-mcq-b-q02.2': 2 * Math.log(Math.E - 1),
   'bc-5-mcq-b-q03.1': 1.01291748856536, 'bc-5-mcq-b-q04.1': 8 / 11,
   'bc-5-mcq-b-q05.1': Math.exp(0.2), 'bc-5-mcq-b-q08.1': Math.PI / 2 - Math.acos(0.8),
