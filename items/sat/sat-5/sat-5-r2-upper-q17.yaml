@@ -23,46 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: relative-clause-structure-and-boundaries
-  concept: restrictive-versus-nonrestrictive-relative-clause
-  evidence_kind: clause-boundary
+  task_shape: nested-parenthetical-punctuation
+  concept: paired-em-dash-boundaries-with-internal-comma
+  evidence_kind: nested-modifier-boundaries
   direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - A mural team tested three cleaning solutions on small samples. Only one removed dust without
-    changing paint. The solution ______ was selected for the larger trial.
+  - A mural team compared three cleaning solutions on test panels, then checked each panel for
+    color changes under neutral light. Only one sample met both requirements. ______ was used for
+    the larger trial after conservators reviewed the results and recorded the test conditions.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', that removed dust without changing paint,'
-  B: ', which removed dust without changing paint,'
-  C: 'which removed dust without changing paint,'
-  D: 'that removed dust without changing paint,'
-key: B
+  A: 'That solvent—after a second test, which confirmed its safety—'
+  B: 'That solvent, after a second test, which confirmed its safety—'
+  C: 'That solvent—after a second test, which confirmed its safety, '
+  D: 'That solvent—after a second test which confirmed its safety—'
+key: A
 support:
   quotes:
-  - Only one removed dust without changing paint.
-  - The solution
-  - was selected for the larger trial.
-  convention: supplementary-relative-clause-and-comma-pair
+  - That solvent—after a second test, which confirmed its safety—was used for the larger trial
+  convention: paired-em-dash-boundaries-around-interruption
 rationale:
 - type: paragraph
-  text: Choice B is correct. Only one solution met both conditions, so the relative clause adds detail to an already identified solution. Which introduces that supplementary clause, and paired commas set it off.
+  text: Choice A is correct. The interruption begins with an em dash and ends with a matching em
+    dash before the main verb was used. The comma inside the interruption separates the relative
+    clause which confirmed its safety from the preceding phrase.
 - type: paragraph
-  text: Choice A is incorrect. The commas mark a supplementary clause, but that is not used to introduce this clause about a thing.
+  text: Choice B is incorrect. A comma opens the interruption, but the em dash closes it; paired
+    boundaries must match.
 - type: paragraph
-  text: Choice C is incorrect. It has no opening comma to pair with the comma before was selected.
+  text: Choice C is incorrect. The comma closes the interruption even though it begins with an em
+    dash; paired boundaries must match.
 - type: paragraph
-  text: Choice D is incorrect. That can introduce a restrictive clause, but the closing comma wrongly separates it from the main clause.
+  text: Choice D is incorrect. The relative clause which confirmed its safety is supplementary and
+    needs a comma before which.
 distractors:
-- option: A
-  error: nonrestrictive-that-clause
-  note: The commas mark a supplementary clause, but that is not used to introduce this clause about a thing.
+- option: B
+  error: comma-dash-boundary-mismatch
+  note: A comma opens the interruption, but the em dash closes it; paired boundaries must match.
 - option: C
-  error: missing-relative-pronoun
-  note: It has no opening comma to pair with the comma before was selected.
+  error: dash-comma-boundary-mismatch
+  note: The comma closes the interruption even though it begins with an em dash; paired boundaries must match.
 - option: D
-  error: restrictive-clause-comma
-  note: That can introduce a restrictive clause, but the closing comma wrongly separates it from the main clause.
+  error: missing-relative-clause-comma
+  note: The relative clause which confirmed its safety is supplementary and needs a comma before which.
