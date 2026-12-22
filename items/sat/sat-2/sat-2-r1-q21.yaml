@@ -24,53 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: plural-subject-singular-attractor
-  evidence_kind: plural-head-and-singular-attractor
+  concept: postverbal-plural-subject
+  evidence_kind: postverbal-plural-subject
   direction: conventions
 passage:
   kind: text
   paragraphs:
-  - The Harbor Sound Archive catalogs field recordings with dates, locations, and weather notes.
-    Its staff compare recordings from different marshes to study seasonal bird calls. The recordings
-    from the northern marsh, along with the surveyor’s field log, ______ a useful record of how
-    those calls change through the year.
+  - At the River District Oral History Archive, catalogers preserve interviews with former canal
+    workers. Each recording documents routines such as opening locks, repairing towpaths, and moving
+    freight by barge. Among the archive’s newly cataloged materials ______ two interviews in which
+    workers describe how seasonal floods changed their daily routes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: document
-  B: documents
-  C: has documented
-  D: documenting
+  A: are
+  B: is
+  C: has been
+  D: being
 key: A
 support:
   quotes:
-  - The recordings from the northern marsh, along with the surveyor’s field log, ______ a useful
-    record
+  - Among the archive’s newly cataloged materials ______ two interviews
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject is the plural noun “recordings.” The singular noun “log”
-    follows “along with” and does not change the subject’s number, so the plural present-tense verb
-    “document” agrees.
+  text: Choice A is correct. The subject, “two interviews,” follows the verb. “Among the archive’s
+    newly cataloged materials” is an introductory prepositional phrase, so the plural subject requires
+    “are.”
 - type: paragraph
-  text: Choice B is incorrect. “Documents” is singular, but the subject “recordings” is plural;
-    the intervening “log” does not control agreement.
+  text: Choice B is incorrect. “Is” is singular, but the postverbal subject “two interviews” is
+    plural.
 - type: paragraph
-  text: Choice C is incorrect. The auxiliary “has” is singular, so it does not agree with plural
-    “recordings”; “log” is part of an along-with phrase.
+  text: Choice C is incorrect. “Has” is singular and does not agree with the plural subject “two
+    interviews.”
 - type: paragraph
-  text: Choice D is incorrect. “Documenting” is not a finite verb and cannot serve as the main verb
-    of this sentence.
+  text: Choice D is incorrect. “Being” is nonfinite and cannot serve as the sentence’s main verb.
 distractors:
 - option: B
-  error: singular-verb-after-plural-head
-  note: “Documents” is singular, but the subject “recordings” is plural; the intervening “log” does
-    not control agreement.
+  error: singular-agreement
+  note: “Is” is singular, but the postverbal subject “two interviews” is plural.
 - option: C
-  error: singular-perfect-after-plural-head
-  note: The auxiliary “has” is singular, so it does not agree with plural “recordings”; “log” is
-    part of an along-with phrase.
+  error: singular-auxiliary
+  note: “Has” is singular and does not agree with the plural subject “two interviews.”
 - option: D
-  error: nonfinite-main-clause
-  note: “Documenting” is not a finite verb and cannot serve as the main verb of this sentence.
+  error: nonfinite-predicate
+  note: “Being” is nonfinite and cannot serve as the sentence’s main verb.
