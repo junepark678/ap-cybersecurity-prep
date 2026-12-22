@@ -31,9 +31,10 @@ passage:
   kind: text
   paragraphs:
   - A local-history researcher compared a hall’s programs with a clinic intake log filed in 1941,
-    the year the building began serving patients. The last surviving program, dated 1940, calls
-    that season the organizers’ fifth and final one. When the clinic opened in 1941, the researcher
-    notes, the organizers ______ five seasons of talks at the hall.
+    the year the building began serving patients. Although that log lists a 1941 event in the building,
+    a program dated 1940 identifies that season as the organizers’ fifth and final one; the event in
+    the log was the clinic’s intake day, not another talk. Thus, by the time the clinic opened in 1941,
+    the organizers ______ five seasons of talks at the hall.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -51,14 +52,12 @@ support:
   convention: past-perfect-for-earlier-completion
 rationale:
 - type: paragraph
-  text: Choice A is correct. The final season is dated 1940, before the clinic opened in 1941; past
-    perfect marks the earlier completed series from that later past point.
+  text: Choice A is correct. The 1941 log could suggest activity continued, but it records a clinic intake day. The 1940 program says the fifth season was final, so the five seasons were already complete by the clinic’s opening; past perfect marks that earlier completion.
 - type: paragraph
   text: Choice B is incorrect. Will complete places the series after the 1941 opening, although
     the final season was in 1940.
 - type: paragraph
-  text: Choice C is incorrect. Were completing describes an ongoing series at the 1941 opening,
-    but the 1940 program identifies its fifth season as final.
+  text: Choice C is incorrect. Were completing suggests the series was still in progress at the opening, despite the program’s identification of the fifth season as final.
 - type: paragraph
   text: Choice D is incorrect. Would complete places completion after the 1941 opening, contrary
     to the final season documented in 1940.
@@ -73,5 +72,4 @@ distractors:
     its fifth season as final.
 - option: D
   error: future-in-past-for-prior-completion
-  note: Would complete places completion after the 1941 opening, contrary to the final season documented
-    in 1940.
+  note: Would complete makes the talks a future-in-the-past event after the opening, although the final season had already occurred.

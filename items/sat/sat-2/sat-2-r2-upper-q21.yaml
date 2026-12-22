@@ -32,8 +32,9 @@ passage:
   paragraphs:
   - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
     map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
-    unchanged. Neither the survey notes nor the map label ______ when the expansion began. The team
-    will publish both maps with their survey dates for later comparison.
+    unchanged. Neither the survey notes—which include estimates from several observers—nor the map’s
+    brief label ______ when the expansion began, although both documents remain part of the current
+    archive. The team will publish them with their survey dates for later comparison.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,13 +46,12 @@ options:
 key: D
 support:
   quotes:
-  - Neither the survey notes nor the map label
+  - Neither the survey notes—which include estimates from several observers—nor the map’s brief label
   - when the expansion began
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice D is correct. With “neither … nor,” the verb agrees with the nearer subject, singular
-    “map label”; “shows” is singular.
+  text: Choice D is correct. Although the intervening relative clause mentions plural “observers” and “notes,” neither…nor agreement follows the nearer coordinated subject, the singular “map’s brief label.” The present-tense “shows” also fits what the archived documents indicate now.
 - type: paragraph
   text: Choice A is incorrect. The nearer subject, “map label,” is singular, so the plural verb
     does not agree.
@@ -64,10 +64,10 @@ rationale:
 distractors:
 - option: A
   error: plural-verb-with-nearest-singular
-  note: The nearer subject, “map label,” is singular, so the plural verb does not agree.
+  note: The plural form “show” agrees with the more distant “survey notes,” but not with the nearer singular subject “map’s brief label.”
 - option: B
   error: plural-auxiliary-with-nearest-singular
-  note: The nearer subject is singular “map label,” which requires “has,” not “have.”
+  note: “Have shown” matches “survey notes” in number, but the nearer subject is singular and requires “has”; moreover, the sentence describes what the documents indicate, not a completed act of showing.
 - option: C
   error: plural-verb-and-aspect-mismatch
   note: The nearer subject is singular “map label,” and the sentence states what the label indicates
