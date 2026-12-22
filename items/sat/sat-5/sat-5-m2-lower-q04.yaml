@@ -129,9 +129,9 @@ options:
   D: '24.5'
 key: D
 calculator_path:
-- op: plot
-  expr: 2.5*x+9.5
-  reads: Enter x₁ = [1, 2, 4, 5] and y₁ = [12, 15, 18, 23] in the calculator data table, then fit y₁ ~ mx₁ + b by linear regression. The fitted line is y = 2.5x + 9.5.
 - op: evaluate
-  expr: 2.5*6+9.5
-  reads: Evaluate 6m + b using the fitted coefficients to predict 24.5 grams.
+  expr: 2.5*x+9.5
+  reads: Enter x₁ = [1, 2, 4, 5] and y₁ = [12, 15, 18, 23]. Fit y₁ ~ mx₁ + b before plotting; the fitted values are m = 2.5, b = 9.5. This is the resulting model.
+- op: evaluate
+  expr: 6*2.5+9.5
+  reads: After fitting, evaluate 6m + b using m = 2.5 and b = 9.5 to predict 24.5 grams.
