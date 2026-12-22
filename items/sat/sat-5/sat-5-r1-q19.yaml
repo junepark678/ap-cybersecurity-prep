@@ -23,9 +23,9 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: singular-set-past-measurement
-  evidence_kind: singular-head-subject
+  task_shape: verb-tense
+  concept: past-tense-completed-study
+  evidence_kind: completed-time-period
   direction: select-verb-form
 passage:
   kind: text
@@ -50,26 +50,27 @@ support:
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. Changed fits the completed six-week study. In A, the singular head
-    of the subject is set, so the present-tense verb would be changes. B’s present perfect progressive
-    and D’s future perfect do not fit the explicitly completed measurement period.
+  text: Choice C is correct. The study is explicitly completed, so the simple past reports what
+    the readings did during that period.
 - type: paragraph
-  text: Choice A is incorrect. The subject’s head is singular set, which requires changes in the
-    present tense.
+  text: Choice A is incorrect. Change is a valid present-tense form for the plural noun readings,
+    but the sentence describes a completed study.
 - type: paragraph
-  text: Choice B is incorrect. The singular subject can take has been changing, but that ongoing
-    form does not fit the explicitly completed six-week study.
+  text: Choice B is incorrect. This present perfect progressive suggests a process continuing toward
+    the present, unlike the completed six-week study.
 - type: paragraph
-  text: Choice D is incorrect. The future perfect will have changed places the readings after the
-    completed six-week study.
+  text: Choice D is incorrect. Future perfect needs a future reference point by which the change
+    will be complete; the sentence gives none.
 distractors:
 - option: A
-  error: subject-verb-agreement
-  note: The subject’s head is singular set, which requires changes in the present tense.
+  error: present-tense
+  note: Change is a valid present-tense form for the plural noun readings, but the sentence describes
+    a completed study.
 - option: B
-  error: tense-period-mismatch
-  note: The singular subject can take has been changing, but that ongoing form does not fit the
-    explicitly completed six-week study.
+  error: present-perfect
+  note: This present perfect progressive suggests a process continuing toward the present, unlike
+    the completed six-week study.
 - option: D
-  error: future-perfect-time-shift
-  note: The future perfect will have changed places the readings after the completed six-week study.
+  error: future-perfect
+  note: Future perfect needs a future reference point by which the change will be complete; the
+    sentence gives none.

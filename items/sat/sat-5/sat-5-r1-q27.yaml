@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-advice
-  concept: responsible-dive-preparation-and-conduct
+  concept: dive-plan-inwater-and-debrief
   evidence_kind: preparation-and-inwater-practices
   direction: advise-before-and-during
 passage:
@@ -40,8 +40,8 @@ stem:
   text: Which choice most effectively uses relevant information from the notes to advise beginners
     about preparation and conduct during a dive?
 options:
-  A: Join the survey and record rainfall beside each reef observation so the club can compare weather
-    conditions across sites.
+  A: Compare observations after surfacing and note plan changes, then keep clear of wildlife during
+    the dive.
   B: Plan the route, depth limit, and expected return time before descent; keep clear of wildlife
     and check a buddy’s air during the dive.
   C: Prepare a route and depth limit, then maintain distance from animals while allowing brief contact
@@ -60,31 +60,27 @@ support:
   - A buddy team checks each other's air supply during the dive.
 rationale:
 - type: paragraph
-  text: Choice B is correct. This gives the plan’s route, depth limit, and expected return time
-    for preparation, then combines the notes’ wildlife-distance and buddy air-check practices for
-    the dive.
+  text: Choice B is correct. This combines the complete pre-dive plan with both specified in-water
+    practices.
 - type: paragraph
-  text: Choice A is incorrect. This invites participation and gives a plausible recording task,
-    but rainfall is not among the notes’ observation or planning details; it also omits the specified
-    dive plan and in-water practices.
+  text: Choice A is incorrect. Both actions appear in the notes, but this leaves out the required
+    pre-dive plan and buddy air check.
 - type: paragraph
-  text: Choice C is incorrect. This covers preparation and an air check, but it directly contradicts
-    the note to avoid touching reef surfaces.
+  text: Choice C is incorrect. This includes preparation and an air check, but allowing contact
+    directly contradicts the instruction to avoid touching reef surfaces.
 - type: paragraph
-  text: Choice D is incorrect. This gives in-water conduct and mentions route and depth, but omits
-    the expected return time required in the plan; it does not clearly advise preparing the complete
-    plan before descent.
+  text: Choice D is incorrect. This covers in-water conduct but omits the expected return time and
+    does not advise beginners to make the complete plan before descent.
 distractors:
 - option: A
-  error: invitation-off-note
-  note: This invites participation and gives a plausible recording task, but rainfall is not among
-    the notes’ observation or planning details; it also omits the specified dive plan and in-water
-    practices.
+  error: post-dive-omission
+  note: Both actions appear in the notes, but this leaves out the required pre-dive plan and buddy
+    air check.
 - option: C
-  error: contradicts-safety-note
-  note: This covers preparation and an air check, but it directly contradicts the note to avoid
-    touching reef surfaces.
+  error: contradicts-no-touch
+  note: This includes preparation and an air check, but allowing contact directly contradicts the
+    instruction to avoid touching reef surfaces.
 - option: D
-  error: incomplete-plan
-  note: This gives in-water conduct and mentions route and depth, but omits the expected return
-    time required in the plan; it does not clearly advise preparing the complete plan before descent.
+  error: incomplete-preparation
+  note: This covers in-water conduct but omits the expected return time and does not advise beginners
+    to make the complete plan before descent.
