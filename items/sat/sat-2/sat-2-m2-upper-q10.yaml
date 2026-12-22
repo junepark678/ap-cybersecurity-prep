@@ -24,7 +24,7 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: reflect-level-input-across-vertex-axis
+  task_shape: reflect-level-input-across-shifted-vertex-axis
   concept: quadratic-symmetry
   evidence_kind: coordinate-graph
   direction: infer-missing-input
@@ -37,31 +37,28 @@ stem:
     x-coordinate of the vertex and the two inputs where g(x)=−1?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The vertex gives the symmetry axis x=2. Since the shown input 0 is 2 units left
-    of the axis, the other input is 2 units right, at x=4. The requested sum is 2+0+4=6.
+  text: Choice B is correct. The vertex gives the symmetry axis x=−1. The shown input −4 is 3 units left of this axis, so the other input is 3 units right, at x=2. The requested sum is −1+(−4)+2=−3.
 - type: paragraph
-  text: Choice A is incorrect. It finds the other input, 4, but omits the vertex's x-coordinate from the sum.
+  text: Choice A is incorrect. An arithmetic error in reflecting −4 across −1 can give −6 for the second input; then −1+(−4)+(−6)=−11.
 - type: paragraph
-  text: Choice C is incorrect. It estimates the second input as 4.5 from the graph, then adds the first input
-    and vertex coordinate.
+  text: Choice C is incorrect. It finds the other input, 2, but omits the known input, giving −1+2=1.
 - type: paragraph
-  text: Choice D is incorrect. It reads the second input as 5, one grid interval to the right of x=4, then
-    adds the first input and vertex coordinate.
+  text: Choice D is incorrect. It adds the magnitudes of the three x-coordinates, 1+4+2=7.
 distractors:
 - option: A
-  error: omits-vertex-coordinate
-  note: Finds the other input, 4, but omits the vertex x-coordinate from the sum.
+  error: reflection-arithmetic-error
+  note: An arithmetic error gives −6 as the reflected input, then −1+(−4)+(−6)=−11.
 - option: C
-  error: reads-halfway-between-ticks
-  note: Estimates the second input as 4.5, then adds the first input and vertex coordinate.
+  error: omits-known-input
+  note: Finds the other input, 2, but omits the known input, giving −1+2=1.
 - option: D
-  error: reads-one-tick-too-far-right
-  note: Reads the second input as 5, then adds the first input and vertex coordinate.
+  error: adds-coordinate-magnitudes
+  note: Adds the magnitudes of the three x-coordinates, 1+4+2=7.
 skeleton: Reflect the known level input across the vertex axis, then combine both inputs with the vertex coordinate.
 params:
-  a: 2
-  h: 2
-  k: 7
+  a: 1
+  h: -1
+  k: 8
   level: -1
 task: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1?
 bindings:
@@ -75,16 +72,13 @@ bindings:
   at: curves.g.label
   text: g
 options:
-  A: '4.0000'
-  B: '6.0000'
-  C: '6.5000'
+  A: '-11.0000'
+  B: '-3.0000'
+  C: '1.0000'
   D: '7.0000'
 key: B
 figure:
   spec: figures/sat-2-m2-upper-q10.fig.yaml
   svg: figures/sat-2-m2-upper-q10.svg
-  alt: Graph of the curve g on the interval from x = −1 to 5, with 2 marked points.
-  long_description: Reading from left to right, the curve g starts at (−1, −11), rises to a high point
-    at (2, 7) and falls to (5, −11). The curve g crosses the x-axis from below to above at x = about 0.13
-    and crosses the x-axis from above to below at x = about 3.87. The curve g has the marked points (0,
-    −1) (labelled) and (2, 7) (labelled).
+  alt: Graph of the curve g on the interval from x = −5 to 3, with 2 marked points.
+  long_description: Reading from left to right, the curve g starts at (−5, −8), rises to a high point at (−1, 8) and falls to (3, −8). The curve g crosses the x-axis from below to above at x = about −3.83 and crosses the x-axis from above to below at x = about 1.83. The curve g has the marked points (−4, −1) (labelled) and (−1, 8) (labelled).

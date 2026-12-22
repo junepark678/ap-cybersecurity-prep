@@ -40,19 +40,19 @@ rationale:
     time or control sleep. The data therefore cannot distinguish a causal effect from a difference associated
     with sleep.
 - type: paragraph
-  text: Choice B is incorrect. Treats an observed association as a demonstrated causal effect.
+  text: Choice B is incorrect. The two measures vary together, but that covariation alone cannot show that outdoor time caused the lower stress; sleep and other differences could also be related to both.
 - type: paragraph
-  text: Choice C is incorrect. Rejects the reported association even though the survey found one.
+  text: Choice C is incorrect. The survey does not establish that accounting for sleep would remove the association. Sleep is a possible competing explanation, but these data do not measure what the association would be after sleep was accounted for.
 - type: paragraph
   text: Choice D is incorrect. Claims broad generalizability without evidence that the surveyed students
     represent all students.
 distractors:
 - option: B
   error: causal-claim-from-observation
-  note: Treats an observed association as a demonstrated causal effect.
+  note: The two measures vary together, but that covariation alone cannot show that outdoor time caused the lower stress; sleep and other differences could also be related to both.
 - option: C
   error: claims-no-association
-  note: Rejects the reported association even though the survey found one.
+  note: The survey does not establish that accounting for sleep would remove the association. Sleep is a possible competing explanation, but these data do not measure what the association would be after sleep was accounted for.
 - option: D
   error: generalizes-without-sampling-evidence
   note: Claims broad generalizability without evidence that the surveyed students represent all students.

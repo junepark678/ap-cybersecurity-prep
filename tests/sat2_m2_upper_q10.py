@@ -42,41 +42,41 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     spec = figure(item)
-    checks.need((a, h, k, level) == (2, 2, 7, -1), "quadratic parameters changed")
-    checks.need(spec["curves"][0]["expr"] == "-2*(x-2)*(x-2)+7", "graph expression differs")
+    checks.need((a, h, k, level) == (1, -1, 8, -1), "quadratic parameters changed")
+    checks.need(spec["curves"][0]["expr"] == "-1*(x--1)*(x--1)+8", "graph expression differs")
     checks.need(
-        [(point["x"], point["y"]) for point in spec["points"]] == [(0, -1), (2, 7)],
-        "graph must mark the known level input and off-origin vertex",
+        [(point["x"], point["y"]) for point in spec["points"]] == [(-4, -1), (-1, 8)],
+        "graph marked points differ",
     )
     checks.need(
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "generated marked-point description differs",
     )
-    # Method 1: reflect x=0 across the vertex axis x=h.
-    reflected = 2 * h - 0
-    # Method 2: solve -a(x-h)^2+k=level and take the right-hand input.
-    offset_squared = (k - level) / a
-    checks.need(offset_squared == 4, "level offset calculation changed")
-    solved = h + 2
-    checks.need(reflected == solved == 4, "graph symmetry and equation disagree")
-    answer = h + 0 + solved
+    # Reflect -4 across x=-1; independently solve the level equation.
+    reflected = 2 * h - (-4)
+    offset_squared = k - level
+    checks.need(offset_squared == 9, "level offset calculation changed")
+    solved = h + 3
+    checks.need(reflected == solved == 2, "symmetry and equation disagree")
+    answer = h + (-4) + solved
     options = checks.numeric_options(item)
     checks.need(
-        options == {"A": Fraction(4), "B": Fraction(6), "C": Fraction(13, 2), "D": Fraction(7)},
+        options
+        == {"A": Fraction(-11), "B": Fraction(-3), "C": Fraction(1), "D": Fraction(7)},
         "options changed",
     )
     checks.keyed(item, [key for key, value in options.items() if value == answer])
     wrong = {
-        "omits-vertex-coordinate": Fraction(4),
-        "reads-halfway-between-ticks": Fraction(13, 2),
-        "reads-one-tick-too-far-right": Fraction(7),
+        "reflection-arithmetic-error": Fraction(-11),
+        "omits-known-input": Fraction(1),
+        "adds-coordinate-magnitudes": Fraction(7),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "reflect input 0 across vertex axis x=2 to get 4, then sum 2+0+4=6",
-        ["reflect across the vertex axis", "include both level inputs and the vertex coordinate"],
+        "reflect -4 across x=-1 to get 2; sum -1-4+2=-3",
+        ["reflect across vertex axis", "solve the level equation and sum the inputs"],
     )
 
 
@@ -314,7 +314,7 @@ def test_q10_changed_key_fails():
 
 def test_q10_changed_parameter_fails():
     item = checks.load("sat-2-m2-upper-q10")
-    item["params"]["a"] = 3
+    item["params"]["a"] = 2
     with pytest.raises(checks.CheckFailure):
         q10(item)
 
