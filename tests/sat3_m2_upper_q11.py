@@ -117,6 +117,7 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         direct = a * (b * x - c) - d * (e * x + f) + g * (x - h)
         need(direct == coefficient * x + constant, "expression identity fails")
     keyed(item, [k for k, v in opts.items() if v == "5x - 32"])
+
     def expression(coef: int, const: int) -> str:
         sign = "+" if const >= 0 else "-"
         return f"{coef}x {sign} {abs(const)}"
@@ -201,7 +202,7 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         "output_change",
         "slope",
         "intercept",
-        task="At what input is its output 21 greater than f(−4)?",
+        task="At what input is its output 32 greater than f(−4)?",
         bindings=[
             bound(
                 "stem",
@@ -218,12 +219,12 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         sat_figures.check_svg(spec, svg) == [] and spec["curves"][0]["expr"] == f"{m}*x+{b}",
         "graph source differs from bound rule",
     )
-    y0, y1 = m * (-x) + b, m * 0 + b
+    y0, y1 = m * (-x) + b, b
     rate = (y1 - y0) / x
     target_y = y0 + change
     answer = (target_y - b) / m
     need(
-        (y0, y1, rate, target_y, answer) == (-10, 2, 3, 11, 3)
+        (y0, y1, rate, target_y, answer) == (-15, 1, 4, 17, 4)
         and -x + change / rate == answer
         and m * answer + b == target_y,
         "graph rate and output-change inference disagree",
@@ -342,7 +343,7 @@ def test_q14_changed_key_fails() -> None:
 
 def test_q15_changed_param_fails() -> None:
     item = load("sat-3-m2-upper-q15")
-    item["params"]["slope"] = 4
+    item["params"]["slope"] = 5
     with pytest.raises(CheckFailure):
         check_q15(item)
 
