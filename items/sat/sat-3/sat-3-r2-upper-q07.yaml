@@ -45,18 +45,18 @@ stem:
     Both proposals protect the originals and give visitors access in different ways. Which choice captures
     the trade-off each proposal makes between what visitors see and how they examine it?
 options:
-  A: Whether visitors should study handwriting on originals or compare and handle facsimiles
+  A: Whether visitors should handle original records or see facsimiles only
   B: Whether visitors should study handwriting on facsimiles or compare and handle originals
   C: Whether visitors should compare originals in person or study facsimiles without handling them
-  D: Whether visitors should handle original records or see facsimiles only
-key: A
+  D: Whether visitors should study handwriting on originals or compare and handle facsimiles
+key: D
 support:
   quotes:
   - seeing the handwriting would help visitors understand how sailors recorded daily work
   - store originals and show high-resolution facsimiles
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first values seeing the originals’ handwriting, with supervision to protect
+  text: Choice D is correct. The first values seeing the originals’ handwriting, with supervision to protect
     the pages; the second keeps originals stored while allowing visitors to handle and compare copies.
 - type: paragraph
   text: Choice B is incorrect. The first displays originals and the second offers facsimiles; this choice reverses
@@ -65,7 +65,7 @@ rationale:
   text: Choice C is incorrect. The second lets visitors handle copies, but the first offers the originals for
     viewing under supervision; neither proposal bars handling all displayed materials.
 - type: paragraph
-  text: Choice D is incorrect. It captures the difference in format but misses that the second proposal also
+  text: Choice A is incorrect. It captures the difference in format but misses that the second proposal also
     allows handling and comparison while the first emphasizes seeing handwriting.
 distractors:
 - option: B
@@ -74,7 +74,7 @@ distractors:
 - option: C
   error: misstates-access
   note: The first offers originals for viewing under supervision, and the second permits handling copies.
-- option: D
+- option: A
   error: incomplete-tradeoff
   note: >-
     Format alone omits the contrasting reasons: handwriting access versus handling and comparison.

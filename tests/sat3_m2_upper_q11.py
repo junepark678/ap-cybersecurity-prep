@@ -238,7 +238,8 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                "The function f is defined for all real numbers, and the graph shows only part of its line. "
+                "The function f is defined for all real numbers, "
+                "and the graph shows only part of its line. "
                 "Let g(x) = f(<<horizontal_scale>>x) + k. If "
                 "g(<<calibration_input>>) is <<calibration_delta>> greater than "
                 "f(<<reference_input>>), at what input is g(x) "
@@ -283,56 +284,58 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q16(item: dict[str, Any]) -> dict[str, Any]:
-    h, c, x1, x2, y1, y2, power = inputs(
+    h, power, x1, x2, y1, y2 = inputs(
         item,
         "h",
-        "c",
+        "pow",
         "x1",
         "x2",
         "y1",
         "y2",
-        "pow",
-        task=r"If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?",
+        task="If \\(f(4)=56\\) and \\(f(6)=88\\), what is the minimum value of \\(f(x)\\)?",
         bindings=[
             bound(
                 "stem",
-                r"A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+<<c>>\), "
-                r"where \(k\) is a constant. If \(f(<<x1>>)=<<y1>>\) and "
-                r"\(f(<<x2>>)=<<y2>>\), what is the minimum value of \(f(x)\)?",
+                "A function is defined by \\(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+c\\), "
+                "where \\(k\\) and \\(c\\) are constants. If \\(f(<<x1>>)=<<y1>>\\) "
+                "and \\(f(<<x2>>)=<<y2>>\\), what is the minimum value of \\(f(x)\\)?",
             )
         ],
     )
-    need(power == 2, "minimum requires the quadratic rule")
+    need((h, power, x1, x2, y1, y2) == (3, 2, 4, 6, 56, 88), "q16 readings differ")
+    t1, t2 = x1 - h, x2 - h
+    k = ((y2 - y1) - (t2**power - t1**power)) / (t2 - t1)
+    c = y1 - t1**power - k * t1
+    minimum = c - k * k / 4
+    need((k, c, minimum) == (12, 43, 7), "q16 inferred coefficients or minimum differ")
     need(
-        x1 != x2 and x1 != h and x2 != h,
-        "function readings must be distinct and away from shift origin",
+        t1**power + k * t1 + c == y1 and t2**power + k * t2 + c == y2,
+        "readings fail reconstruction",
     )
-    delta_square = (x2 - h) ** 2 - (x1 - h) ** 2
-    delta_linear = (x2 - h) - (x1 - h)
-    need(delta_linear != 0, "distinct inputs must give a nonzero linear-term difference")
-    k = (y2 - y1 - delta_square) / delta_linear
-    vertex_x = h - k / 2
-    need(x1 != vertex_x and x2 != vertex_x, "function readings must not be at the minimum")
-    answer = c - k * k / 4
     need(
-        (k, delta_square, delta_linear, answer) == (12, 8, 2, 7)
-        and y2 - y1 == delta_square + k * delta_linear
-        and answer == (vertex_x - h) ** 2 + k * (vertex_x - h) + c,
-        "difference-derived coefficient and vertex minimum disagree",
+        all((t + k / 2) ** 2 + minimum == t**2 + k * t + c for t in (t1, t2)),
+        "completed square differs",
     )
-    opts = numeric_options(item)
-    keyed(item, [letter for letter, value in opts.items() if value == answer])
-    wrong = {
+    options = numeric_options(item)
+    keyed(item, [letter for letter, value in options.items() if value == minimum])
+    errors = {
         "overstates-square-correction": c - k * k / 2,
         "reports-shift-origin-value": c,
         "adds-square-correction": c + k * k / 4,
     }
-    for d in item["distractors"]:
-        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    need({d["error"] for d in item["distractors"]} == set(errors), "q16 distractor routes differ")
+    for distractor in item["distractors"]:
+        need(
+            options[distractor["option"]] == errors[distractor["error"]],
+            f"{distractor['error']} does not reproduce",
+        )
     return record(
         "exact",
-        "infer the shifted linear coefficient from two function readings, then complete the square",
-        ["difference-of-function-values", "solve-for-coefficient", "minimum-by-completing-square"],
+        f"subtract readings: k={k}; substitute: c={c}; minimum={minimum}",
+        [
+            "both readings determine k by subtraction",
+            "use a reading to determine c, then complete the square",
+        ],
     )
 
 
