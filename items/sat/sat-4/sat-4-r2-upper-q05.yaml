@@ -24,53 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: track-detail-development
-  concept: baker-visible-repair-acceptance
+  concept: stationmaster-shares-discontinued-line-history
   evidence_kind: repeated-object-changing-treatment
   direction: concealment-to-public-display
 passage:
   kind: text
   paragraphs:
-  - In a story about a night-shift baker, a cracked blue mixing bowl appears in three scenes. Early
-    on, the baker hides the crack beneath a towel before the inspector arrives. Later, she uses
-    the bowl to teach an apprentice how to fold dough without spilling it. Near closing, she sets
-    the bowl on the front counter, where customers can see the repair stitched with copper wire.
-    The sequence most strongly suggests that the baker has begun to ______.
+  - In a story about a retired stationmaster, a faded timetable from a discontinued rail line appears
+    in three scenes. At first, he folds it away when a visitor asks about the line. Later, he uses
+    its printed stops to help a child trace a route on a map. Near the end, he pins the timetable
+    in the station’s public waiting room beside photographs of the town.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice best describes the stationmaster’s changing attitude toward the discontinued
+    line?
 options:
-  A: replace the bowl because she considers it unusable
-  B: blame the apprentice for causing the bowl’s damage
-  C: accept the visible repair as part of her craft
-  D: promote copper wire as a baking ingredient
+  A: He sees little value in preserving objects from the closed line.
+  B: He wants to use the timetable to teach children about maps.
+  C: He is becoming willing to share the line’s history with the town.
+  D: He considers the line’s closure too painful to discuss publicly.
 key: C
 support:
   quotes:
-  - hides the crack beneath a towel
-  - uses the bowl to teach an apprentice
-  - sets the bowl on the front counter
+  - he folds it away when a visitor asks about the line
+  - he uses its printed stops to help a child trace a route on a map
+  - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice C is correct. She first conceals the cracked bowl, then teaches with it, and finally
-    displays its repair; the changing use shows growing acceptance of the visible flaw as part of
-    her work.
+  text: Choice C is correct. He first hides the timetable, then uses it to help someone, and finally
+    displays it beside town photographs. This progression shows a shift from avoiding the line’s
+    history to sharing it publicly.
 - type: paragraph
-  text: Choice A is incorrect. She uses the bowl to teach and later puts it on display, actions
-    inconsistent with replacing it as unusable.
+  text: Choice A is incorrect. He ends by pinning the timetable in a public room beside town photographs,
+    which shows that he values sharing it rather than discarding its history.
 - type: paragraph
-  text: Choice B is incorrect. Nothing links the apprentice to the crack; the apprentice appears
-    only when being taught.
+  text: Choice B is incorrect. The timetable does help a child trace a route, but the stationmaster
+    first hides it and later displays it for the town, so its role extends beyond instruction.
 - type: paragraph
-  text: Choice D is incorrect. The copper wire stitches the bowl’s crack and is not presented as
-    an ingredient.
+  text: Choice D is incorrect. The final scene shows him displaying the timetable in a public room,
+    which contradicts the claim that he considers the closure too painful to discuss publicly.
 distractors:
 - option: A
-  error: ignores-continued-use
-  note: She uses the bowl to teach and later puts it on display, actions inconsistent with replacing
-    it as unusable.
+  error: ignores-final-display
+  note: He ends by pinning the timetable in a public room beside town photographs, which shows that
+    he values sharing it rather than discarding its history.
 - option: B
-  error: unsupported-blame
-  note: Nothing links the apprentice to the crack; the apprentice appears only when being taught.
+  error: partial-reading-of-sequence
+  note: The timetable does help a child trace a route, but the stationmaster first hides it and
+    later displays it for the town, so its role extends beyond instruction.
 - option: D
-  error: misreads-repair-detail
-  note: The copper wire stitches the bowl’s crack and is not presented as an ingredient.
+  error: contradicted-by-public-display
+  note: The final scene shows him displaying the timetable in a public room, which contradicts the
+    claim that he considers the closure too painful to discuss publicly.

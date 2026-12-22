@@ -24,53 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-precision
-  concept: greenhouse-threshold-repeatability
+  concept: repeatable-trigger-unverified-calibration
   evidence_kind: repeated-trigger-under-variable-conditions
   direction: dependable-trigger-not-fixed-output
 passage:
   kind: text
   paragraphs:
-  - At a university greenhouse, a controller opens a roof vent whenever a heat sensor crosses a
-    set point. On six sunny days the mechanism opened near the same temperature, although wind pushed
-    the door to different widths. During two cloudy trials, the sensor never reached its threshold
-    and the vent stayed shut. The technician calls the temperature trigger ______, while noting
+  - At a university greenhouse, a controller opens a roof vent when a heat sensor crosses a set
+    point. On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees.
+    The technician has not compared the sensor with a reference thermometer, and wind pushed the
+    door to different widths. The technician calls the temperature trigger ______, while noting
     that the opening’s size depends on other conditions.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: sporadic
-  B: conclusive
-  C: independent
-  D: reliable
+  A: erratic
+  B: well-calibrated
+  C: sensor-independent
+  D: dependable
 key: D
 support:
   quotes:
-  - On six sunny days the mechanism opened near the same temperature
-  - wind pushed the door to different widths
+  - On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees
+  - has not compared the sensor with a reference thermometer
 rationale:
 - type: paragraph
-  text: Choice D is correct. Across six sunny trials the vent opened at nearly the same sensor reading;
-    the changing wind affected how far it opened, not whether the trigger worked.
+  text: Choice D is correct. Across six sunny trials, the vent opened within a narrow temperature
+    range, which supports a dependable, repeatable trigger. The changing wind affected the opening
+    width, not whether the vent responded.
 - type: paragraph
-  text: Choice A is incorrect. The vent responded on each of the six days when the sensor crossed
-    the threshold, so the observed trigger was not occasional or erratic.
+  text: Choice A is incorrect. The vent opened within nearly the same temperature range on all six
+    sunny days, so the observed response was not occasional or erratic.
 - type: paragraph
-  text: Choice B is incorrect. The trials support repeatability of the trigger, but they do not
-    establish how the mechanism will behave in every weather condition.
+  text: Choice B is incorrect. A narrow range of readings shows consistency, but without comparison
+    to a reference thermometer the passage cannot establish that the sensor is calibrated accurately.
 - type: paragraph
-  text: Choice C is incorrect. The vent’s opening is tied to the sensor crossing a threshold, so
-    its trigger is not independent of the measured temperature.
+  text: Choice C is incorrect. The controller opens the vent when the heat sensor crosses its set
+    point, so the trigger is explicitly dependent on that sensor.
 distractors:
 - option: A
-  error: confuses-frequency-with-dependability
-  note: The vent responded on each of the six days when the sensor crossed the threshold, so the
-    observed trigger was not occasional or erratic.
+  error: confuses-repeatability-with-frequency
+  note: The vent opened within nearly the same temperature range on all six sunny days, so the observed
+    response was not occasional or erratic.
 - option: B
-  error: overstates-scope
-  note: The trials support repeatability of the trigger, but they do not establish how the mechanism
-    will behave in every weather condition.
+  error: confuses-repeatability-with-accuracy
+  note: A narrow range of readings shows consistency, but without comparison to a reference thermometer
+    the passage cannot establish that the sensor is calibrated accurately.
 - option: C
-  error: misstates-causation
-  note: The vent’s opening is tied to the sensor crossing a threshold, so its trigger is not independent
-    of the measured temperature.
+  error: contradicts-stated-trigger
+  note: The controller opens the vent when the heat sensor crosses its set point, so the trigger
+    is explicitly dependent on that sensor.

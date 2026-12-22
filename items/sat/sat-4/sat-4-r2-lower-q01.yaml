@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-sentence-word-choice
-  concept: overlapping-record-methods
+  concept: parallel-records-before-replacement
   evidence_kind: coexisting-methods
   direction: delayed-replacement
 passage:
@@ -49,28 +49,29 @@ support:
   - Only after the new columns proved reliable did the archive stop making duplicates.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The handwritten copies continued alongside the printed ledger for several
-    years, so the new ledger did not immediately replace the older method.
+  text: Choice D is correct. The handwritten copies continued for several years, so the printed
+    ledger did not immediately replace the older method; only later did the archive stop making
+    duplicates.
 - type: paragraph
-  text: Choice A is incorrect. Because the sentence says the change did not immediately preserve
-    the older method, A would mean that hand copying stopped at once; the following years of parallel
-    checks show the opposite.
+  text: Choice A is incorrect. “Did not immediately preserve” would mean the change failed to maintain
+    the old method at first. The passage instead says both methods continued before hand copying
+    ended.
 - type: paragraph
-  text: Choice B is incorrect. Clerks checked printed totals against handwritten copies; the passage
-    does not say that copying became faster.
+  text: Choice B is incorrect. The passage reports parallel checking and later discontinuation,
+    but gives no evidence that the new ledger sped up copying.
 - type: paragraph
-  text: Choice C is incorrect. A ledger records tax information, while the blank concerns whether
-    the new method replaced the old one.
+  text: Choice C is incorrect. The blank concerns whether the new ledger replaced the handwritten
+    method; describing the older method would not fit the later contrast with duplicate copies.
 distractors:
 - option: A
-  error: opposite-effect
-  note: Because the sentence says the change did not immediately preserve the older method, A would
-    mean that hand copying stopped at once; the following years of parallel checks show the opposite.
+  error: negation-reverses-action
+  note: “Did not immediately preserve” would mean the change failed to maintain the old method at
+    first. The passage instead says both methods continued before hand copying ended.
 - option: B
-  error: wrong-effect
-  note: Clerks checked printed totals against handwritten copies; the passage does not say that
-    copying became faster.
+  error: unsupported-speed-change
+  note: The passage reports parallel checking and later discontinuation, but gives no evidence that
+    the new ledger sped up copying.
 - option: C
   error: wrong-function
-  note: A ledger records tax information, while the blank concerns whether the new method replaced
-    the old one.
+  note: The blank concerns whether the new ledger replaced the handwritten method; describing the
+    older method would not fit the later contrast with duplicate copies.
