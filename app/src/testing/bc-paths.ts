@@ -34,11 +34,11 @@ export function limitTable(reads: string) {
   return { start: Number(settings[1]), step: Number(settings[2]) };
 }
 
-// Independently normalize by x before measuring the distances in BC-5 B03.
+// Subtract the limiting line algebraically before measuring each BC-5 B03 distance.
 export function tableSamples(form: string, limit: number) {
   if (form === 'bc-5') {
-    return [1, 2, 3, 4, 5].map((x, row) => ({
-      row, x, value: Math.abs((3 + Math.sin(x) / x) / Math.sqrt(7 + 4 / x ** 2) - 3 / Math.sqrt(7)),
+    return [0, 1, 2, 3, 4].map((x, row) => ({
+      row, x, value: Math.abs(12 * Math.cos(x) - 10) / (x ** 2 + 5),
     }));
   }
   return [-0.001, 0.001].map((x, index) => ({ row: index + 1, x, value: limit }));
@@ -132,7 +132,7 @@ export const expected: Record<string, number> = {
   'bc-4-mcq-b-q13.1': 3.356693980033321, 'bc-4-mcq-b-q13.2': 1.1942858431775514,
   'bc-5-mcq-b-q01.1': 41 / 24, 'bc-5-mcq-b-q01.2': 41 / 24,
   'bc-5-mcq-b-q02.1': Math.exp(0.5) / 2, 'bc-5-mcq-b-q02.2': 2 * Math.log(Math.E - 1),
-  'bc-5-mcq-b-q03.1': 0.060678751889479535, 'bc-5-mcq-b-q04.1': 8 / 11,
+  'bc-5-mcq-b-q03.1': 1.01291748856536, 'bc-5-mcq-b-q04.1': 8 / 11,
   'bc-5-mcq-b-q05.1': Math.exp(0.2), 'bc-5-mcq-b-q08.1': Math.PI / 2 - Math.acos(0.8),
   'bc-5-mcq-b-q08.2': 2 * Math.asin(0.8) + 1 - Math.cos(Math.asin(0.8)),
   'bc-5-mcq-b-q09.1': 2 * Math.PI ** 3 / 3,

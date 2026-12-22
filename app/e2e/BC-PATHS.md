@@ -34,12 +34,11 @@ interval. Both suites read the vertical bounds from the instructions for BC-3
 B09 (0 to 12,000) and B10 (−8 to 65). The inventory covers 78 steps across four forms.
 Form 2 has 17, Form 3 has 19, Form 4 has 23 and Form 5 has 19.
 
-For BC-5 B03, the table starts at 1 and advances by 1. It gives the
-absolute vertical distances to the positive-end horizontal asymptote for
-the first five positive integers. The engine checks those samples against
-a second expression obtained by dividing through by the positive input.
-The browser reads the five displayed cells and checks that their mean
-rounds to 0.061. B08 checks the first speed root and distance integral
+For BC-5 B03, the table starts at 0 and advances by 1 through 4.
+The engine subtracts the limiting value of 2 algebraically and checks
+each distance against the absolute value of 12 cos(x) minus 10 divided
+by x² + 5. The browser reads the five displayed cells and checks that
+their mean rounds to 1.013. B08 checks the first speed root and distance integral
 using the authored bounds. B13 evaluates both one-sided error bounds.
 The written paths cover the kiln's two rate zeros, signed changes in
 temperature and rate values, and the polar position and motion.
