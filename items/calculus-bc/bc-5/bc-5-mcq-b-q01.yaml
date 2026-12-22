@@ -6,32 +6,29 @@ slot: {number: 30, module: mcq-b, unit: 10, strand: u10-taylor-series, skill_gro
 stem:
 - type: paragraph
   text: >-
-    Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero
-    on \([0,1]\). What is \(\int_0^1 P(x)\,dx\),
-    to the nearest thousandth?
-options: {A: '\(1.542\)', B: '\(1.667\)', C: '\(1.708\)', D: '\(2.667\)'}
+    Let \(P(x)\) be the quadratic Taylor polynomial for \(2e^{x-1}\)
+    centered at \(x=1\). What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?
+options: {A: '\(2.333\)', B: '\(3.000\)', C: '\(3.333\)', D: '\(5.000\)'}
 key: C
 solution:
 - type: paragraph
   text: >-
-    Integrate the specified polynomial term by term:
-    \(\int_0^1P_3(x)\,dx=[x+\frac{x^2}{2}+\frac{x^3}{6}+\frac{x^4}{24}]_0^1
-    =1+\frac12+\frac16+\frac1{24}=\frac{41}{24}\approx1.708333\),
-    which rounds to 1.708.
+    With \(u=x-1\), the polynomial is \(P(x)=2(1+u+u^2/2)\).
+    Integrating term by term gives
+    \(2[u+u^2/2+u^3/6]_0^1=2(1+1/2+1/6)=10/3\approx3.333\).
 methods:
-- {name: definite-integral-calculator, summary: Enter the specified cubic polynomial and bounds in the definite-integral command.}
+- {name: definite-integral-calculator, summary: Enter the specified quadratic polynomial and bounds in the definite-integral command.}
 - {name: term-by-term-integration, summary: Integrate each polynomial term and evaluate the antiderivative at both bounds.}
 distractors:
-- {option: A, error: omit-quadratic-term, note: 'Omits x^2/2 before integrating, giving 1+1/2+1/24=1.542.'}
-- {option: B, error: omit-cubic-term, note: 'Omits x^3/6 before integrating, giving 1+1/2+1/6=1.667.'}
-- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P_3(1)=1+1+1/2+1/6=2.667 instead of integrating.'}
+- {option: A, error: omit-linear-term, note: 'Omits the u term, giving 2(1+1/6)=2.333.'}
+- {option: B, error: omit-quadratic-term, note: 'Omits the u^2/2 term, giving 2(1+1/2)=3.000.'}
+- {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(2)=2(1+1+1/2)=5.000 instead of integrating.'}
 calculator_path:
-- {op: integral, expr: '1+x+x^2/2+x^3/6', from: '0', to: '1', reads: 'The definite integral is approximately 1.708333.'}
-- {op: evaluate, expr: '1+1/2+1/6+1/24', reads: 'The sum is approximately 1.708333.'}
+- {op: integral, expr: '2*(1+(x-1)+(x-1)^2/2)', from: '1', to: '2', reads: 'The definite integral is approximately 3.333333.'}
+- {op: evaluate, expr: '2*(1+1/2+1/6)', reads: 'The sum is approximately 3.333333.'}
 skeleton: Integrate a specified Taylor polynomial term by term and evaluate the resulting sum with a calculator.
-params: {lower: 0, upper: 1}
+params: {scale: 2, center: 1, lower: 1, upper: 2}
 bindings:
-  - {in: stem, at: '0', text: 'Use the cubic Taylor polynomial \(P(x)\) for \(e^x\) centered at zero on \([<<lower>>,<<upper>>]\).'}
-  - {in: stem, at: '0', text: 'What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?'}
-  - {in: path, text: '1+x+x^2/2+x^3/6'}
-task: What is \(\int_0^1 P(x)\,dx\), to the nearest thousandth?
+  - {in: stem, at: '0', text: 'Let \(P(x)\) be the quadratic Taylor polynomial for \(<<scale>>e^{x-<<center>>}\) centered at \(x=<<center>>\). What is \(\int_<<lower>>^<<upper>> P(x)\,dx\), to the nearest thousandth?'}
+  - {in: path, text: '2*(1+(x-1)+(x-1)^2/2)'}
+task: What is \(\int_1^2 P(x)\,dx\), to the nearest thousandth?
