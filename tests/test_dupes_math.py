@@ -380,14 +380,18 @@ def test_a_duplicate_with_a_tight_log_base_and_mixed_fractions_is_found(tmp_path
     assert finding.score == 1.0
 
 
-def test_form_three_decimal_key_matches_only_unrelated_coordinates() -> None:
+def test_form_three_reviewed_coordinate_and_summation_matches() -> None:
     # 5.0 for the absolute value integral matches a midpoint graph's (5, 0)
     # and the digits across (0.5, 0.25) on the shared particle path.
     hits = find_leaks(bc_bank(BC_ITEMS.parent / "bc-3"))
-    assert {(hit.source, hit.target, hit.where, hit.phrase) for hit in hits} == {
+    expected = {
         ("bc-3-mcq-a-q23", target, "stimulus", "5 0")
         for target in ["bc-3-mcq-a-q05", *(f"bc-3-frq-a-q02/{part}" for part in "abcd")]
     }
+    # Summation notation shared with a p-series gives neither A26's
+    # comparison exponent nor its limiting ratio.
+    expected.add(("bc-3-frq-b-q04/c", "bc-3-mcq-a-q26", "stem", "sum_ n 1 infty 1 <div>"))
+    assert {(hit.source, hit.target, hit.where, hit.phrase) for hit in hits} == expected
 
 
 def test_form_four_reviewed_coordinate_and_derivative_matches() -> None:
@@ -406,7 +410,7 @@ def test_form_five_reviewed_interval_and_decimal_matches() -> None:
     targets = {
         ("a-q02", "3 5"): {"option B": ["mcq-a-q21"]},
         ("a-q10", "1 2"): {
-            "stem": ["mcq-a-q06", "mcq-a-q19", "mcq-a-q24", "mcq-b-q03", "mcq-b-q11"],
+            "stem": ["mcq-a-q06", "mcq-a-q19", "mcq-a-q24", "mcq-b-q03", "mcq-b-q07", "mcq-b-q11"],
             "stimulus": ["mcq-a-q08", "mcq-a-q25"],
             "option B": ["mcq-a-q18"],
             "option D": ["mcq-a-q18"],
@@ -419,7 +423,7 @@ def test_form_five_reviewed_interval_and_decimal_matches() -> None:
                 "mcq-b-q06",
                 "mcq-b-q10",
             ],
-            "stem": ["mcq-a-q08", "mcq-a-q09", "mcq-b-q03", "mcq-b-q06", "mcq-b-q07"],
+            "stem": ["mcq-a-q08", "mcq-b-q03", "mcq-b-q06"],
             "option B": ["mcq-a-q10"],
             "option C": ["mcq-a-q10"],
         },
