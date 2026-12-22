@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: explain-detail-function
-  concept: weekend-use-contextualizes-road-rule
+  concept: weekend-hiker-detail-identifies-affected-users
   evidence_kind: usage-detail-and-split-schedule
   direction: connect-user-pattern-to-access-rule
 passage:
@@ -39,37 +39,39 @@ stem:
 - type: paragraph
   text: What is the main function of the detail about weekend hikers?
 options:
-  A: It identifies hikers as the source of the rockfalls.
-  B: It connects drivers’ requests to the proposed barrier.
-  C: It shows that the board expected a permanent closure.
-  D: It identifies who was affected by weekend closures.
+  A: It explains why the board chose weekends for the closure.
+  B: It shows that the board adopted the trail stewards’ requested schedule.
+  C: It suggests that hikers caused the spring rockfalls.
+  D: It identifies the recreational users most affected by the weekend closure.
 key: D
 support:
   quotes:
-  - kept the road open on weekdays, when crews could inspect it
+  - trail stewards urged a closure until a new barrier could be installed
   - closed it on weekends, when inspection staff were unavailable
   - weekend hikers make up most of the road’s recreational traffic
 rationale:
 - type: paragraph
-  text: Choice D is correct. The detail identifies weekend hikers as the road’s main recreational
-    users, showing which users the closure affected while inspections were unavailable.
+  text: Choice D is correct. The detail says hikers account for most recreational traffic, identifying
+    the main recreational group affected when the board closes the road on weekends.
 - type: paragraph
-  text: Choice A is incorrect. The minutes report hikers’ traffic pattern, not that hikers caused
-    rockfalls.
+  text: 'Choice A is incorrect. Hikers’ traffic pattern could seem relevant to the schedule, but
+    the passage gives the stated reason: inspection staff are unavailable on weekends.'
 - type: paragraph
-  text: Choice B is incorrect. The passage says drivers wanted the road open and trail stewards
-    wanted a temporary closure; it gives no driver view about the barrier.
+  text: Choice B is incorrect. The stewards urged closing the road until a barrier could be installed.
+    The detail identifies weekend users; it does not show that the board adopted that broader, temporary
+    request.
 - type: paragraph
-  text: Choice C is incorrect. The board set different weekday and weekend rules; no permanent closure
-    is stated.
+  text: Choice C is incorrect. The detail describes hikers’ recreational use of the road, not the
+    cause of the rockfalls.
 distractors:
 - option: A
-  error: assigns-unsupported-cause
-  note: The minutes report hikers’ traffic pattern, not that hikers caused rockfalls.
+  error: mistakes-impact-for-decision-reason
+  note: 'Hikers’ traffic pattern could seem relevant to the schedule, but the passage gives the
+    stated reason: inspection staff are unavailable on weekends.'
 - option: B
-  error: misattributes-position
-  note: The passage says drivers wanted the road open and trail stewards wanted a temporary closure;
-    it gives no driver view about the barrier.
+  error: confuses-overlap-with-adoption
+  note: The stewards urged closing the road until a barrier could be installed. The detail identifies
+    weekend users; it does not show that the board adopted that broader, temporary request.
 - option: C
-  error: overstates-decision
-  note: The board set different weekday and weekend rules; no permanent closure is stated.
+  error: assigns-unsupported-cause
+  note: The detail describes hikers’ recreational use of the road, not the cause of the rockfalls.

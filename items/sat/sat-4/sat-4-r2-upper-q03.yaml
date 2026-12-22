@@ -24,52 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-qualified-evaluation
-  concept: library-locker-sample-limits
-  evidence_kind: successful-pilot-with-unrepresented-users
-  direction: positive-result-limited-generalization
+  concept: interpretive-label-precision-readability
+  evidence_kind: specific-content-with-specialist-language
+  direction: precise-yet-hard-to-understand
 passage:
   kind: text
   paragraphs:
-  - A city pilots a curbside library locker at two branches. During the first month, nearly every
-    reserved book was collected, and staff spent less time sorting holds. Yet both branches serve
-    neighborhoods where most residents already use the library app; neither trial included a branch
-    with limited internet access. The library director calls the result encouraging but ______.
+  - A museum director asks a writer to prepare a short label for a newly attributed mural. The label
+    names the painter and gives the exact year established by pigment analysis, but it uses specialist
+    terms that several visitors have asked staff to explain. The director says the label is precise
+    but ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: unrelated to the pilot’s measured outcomes
-  B: not yet generalizable across user groups
-  C: conclusive for every neighborhood tested
-  D: proof that demand has fallen
+  A: unsupported by the evidence
+  B: opaque to many visitors
+  C: too broad in its coverage
+  D: irrelevant to the mural
 key: B
 support:
   quotes:
-  - nearly every reserved book was collected
-  - both branches serve neighborhoods where most residents already use the library app
-  - neither trial included a branch with limited internet access
+  - names the painter and gives the exact year established by pigment analysis
+  - uses specialist terms that several visitors have asked staff to explain
 rationale:
 - type: paragraph
-  text: Choice B is correct. The successful collections and reduced sorting support the pilot, but
-    the two app-using branches do not show whether the locker would work equally well where internet
-    access is limited.
+  text: Choice B is correct. The label gives specific, evidence-based details, but visitors need
+    staff to explain its specialist terms. It is precise in content yet difficult for many readers
+    to understand.
 - type: paragraph
-  text: Choice A is incorrect. Collection rates and staff sorting directly measure outcomes of the
-    locker pilot.
+  text: Choice A is incorrect. The painter attribution and year are presented as established by
+    pigment analysis; the concern described is visitors’ difficulty with the terminology.
 - type: paragraph
-  text: Choice C is incorrect. Both branches serve residents who mostly use the app, leaving the
-    different access conditions untested.
+  text: Choice C is incorrect. The passage says the label is short and identifies a particular painter
+    and year; its problem is the specialist language, not excessive coverage.
 - type: paragraph
-  text: Choice D is incorrect. Nearly every reserved book was collected, which indicates use rather
-    than reduced demand.
+  text: Choice D is incorrect. The label identifies the mural’s painter and date, details directly
+    about the work; visitors’ requests concern understanding its terms.
 distractors:
 - option: A
-  error: confuses-limitation-with-relevance
-  note: Collection rates and staff sorting directly measure outcomes of the locker pilot.
+  error: confuses-precision-with-support
+  note: The painter attribution and year are presented as established by pigment analysis; the concern
+    described is visitors’ difficulty with the terminology.
 - option: C
-  error: overgeneralizes-sample
-  note: Both branches serve residents who mostly use the app, leaving the different access conditions
-    untested.
+  error: confuses-readability-with-scope
+  note: The passage says the label is short and identifies a particular painter and year; its problem
+    is the specialist language, not excessive coverage.
 - option: D
-  error: reverses-observed-outcome
-  note: Nearly every reserved book was collected, which indicates use rather than reduced demand.
+  error: contradicts-topic-relevance
+  note: The label identifies the mural’s painter and date, details directly about the work; visitors’
+    requests concern understanding its terms.
