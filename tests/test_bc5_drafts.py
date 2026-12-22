@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import hashlib
 import re
 
 import assemble_bc5_checks as checks
 import pytest
 import yaml
 from apcy.yamlio import load_yaml
-from bc_draft_checks import draft_snapshot
+from bc_draft_checks import check_draft_reviews, draft_snapshot
 
 
 def test_bc5_all_answers_and_original_authors_reproduce(tmp_path, monkeypatch) -> None:
@@ -130,7 +129,7 @@ def _current_reviews() -> dict[str, tuple[str, str]]:
     return decisions
 
 
-def test_bc5_current_reviews_cover_each_part_and_the_same_inventory() -> None:
+def test_bc5_reviews_cover_each_part_at_the_reviewed_revision() -> None:
     ledger = load_yaml(checks.LEDGER)
     hashes = {
         row["item"] + ("/" + row["part"] if "part" in row else ""): row["item_hash"]
@@ -151,8 +150,9 @@ def test_bc5_current_reviews_cover_each_part_and_the_same_inventory() -> None:
         "gpt-6.2-sol",
         "gpt-6.3-astra",
     }
-    assert {event["source_sha256"] for event in events} == {
-        hashlib.sha256(yaml.safe_dump(hashes).encode()).hexdigest()
+    check_draft_reviews(ledger, hashes)
+    assert {event["source_sha256"] for event in events[:4]} == {
+        "ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc"
     }
     ledger = draft_snapshot(ledger)
     assert set(checks.draft_screens(ledger, hashes)) == set(hashes)

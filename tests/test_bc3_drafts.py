@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import hashlib
-
 import assemble_bc3_checks as checks
 import pytest
 import yaml
 from apcy.yamlio import load_yaml
-from bc_draft_checks import draft_snapshot
+from bc_draft_checks import check_draft_reviews, draft_snapshot
 
 
 def test_bc3_all_answers_and_original_authors_reproduce(tmp_path, monkeypatch) -> None:
@@ -42,7 +40,7 @@ def test_bc3_all_current_responses_and_calculator_paths_are_checked() -> None:
         assert all(point["solvers"] == [True, True] for point in row.get("points", []))
 
 
-def test_bc3_current_reviews_cover_each_part_and_the_same_inventory() -> None:
+def test_bc3_reviews_cover_each_part_at_the_reviewed_revision() -> None:
     ledger = load_yaml(checks.LEDGER)
     hashes = {
         row["item"] + ("/" + row["part"] if "part" in row else ""): row["item_hash"]
@@ -59,8 +57,9 @@ def test_bc3_current_reviews_cover_each_part_and_the_same_inventory() -> None:
         "gpt-6.1-terra",
         "gpt-6.3-astra",
     }
-    assert {event["source_sha256"] for event in events} == {
-        hashlib.sha256(yaml.safe_dump(hashes).encode()).hexdigest()
+    check_draft_reviews(ledger, hashes)
+    assert {event["source_sha256"] for event in events[:2]} == {
+        "3646b02a89b5981e8b61b6a0cecd77118c3bc7cc3b14246095e41da715b1c71f"
     }
     ledger = draft_snapshot(ledger)
     assert set(checks.draft_screens(ledger, hashes)) == set(hashes)

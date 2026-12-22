@@ -47,8 +47,11 @@ The [first screen](comparison/sol-collisions.md) and
 prior involvement and examples that prompted changes. Those comparisons used
 keys. They do not contribute independent student attempts. The five-form
 rerun at `b7d7064b` found zero pairs at or above the 0.50 reporting floor,
-zero failures and zero waivers. The 51 same-form phrase candidates were
-unchanged. The short numeric fragments, indices and common explanatory phrases
+zero failures and zero waivers. Both screens returned 51 same-form phrase candidates.
+Two left the set (BC-5 A26 to A09 and B07) and two entered it (BC-3
+FRQ B04(c) to A26 and BC-5 A10 to B07). The additions match summation
+notation and the numbers 1 and 2 respectively. The short numeric
+fragments, indices and common explanatory phrases
 do not identify a correct choice in context. The continuity cue below required
 a separate reading of the math.
 
@@ -87,13 +90,24 @@ mathematical review, with automated enumeration of the pairs.
   must use different derivative bounds, deriving one of them. BC-3 B03(c)
   now requires a comparison or substitution for a finite endpoint. Its
   integral is twice the natural logarithm of 2. This removes the direct
-  specialization of the power integral on BC-4.
-- **Tables and rates.** BC-5 B07 uses unequal widths with signed net rates.
-  The final amount is 28 L. Incorrectly using three equal widths gives the
-  checked 27 L alternative. Retain the two equal-width trapezoidal sums in
-  BC-1 B02 and BC-3 B01(c). They require fresh data and different totals,
-  and the latter requires the individual contributions and units. BC-5 B11
-  and A01(a) share a number as an output and a time input. Their accumulation
+  specialization of the power integral on BC-4. The existing c2 comparison
+  rule also covers a justified continuity argument after substitution.
+  With the one-sided setup for c1, substituting `u = √x` gives `2/(2+u)`,
+  continuous through zero and bounded above by 1 on [0, 2]. This proves
+  finiteness for c2 without numerical evaluation. Explicitly concluding
+  convergence from that argument earns c3.
+- **Tables and rates.** All three tables have unequal interval widths.
+  BC-1 B02 uses widths 4, 2, 3 and contributions 62, 24, 25.5 L. The
+  111.5 L result differs from the equal-width distractor of 108 L.
+  BC-3 B01(c) uses widths 3, 4, 3 and contributions 24, 34, 27 L.
+  Average widths happen to reproduce 85 L, so the required contributions
+  and units matter. BC-5 B07 uses widths 1, 2, 3 with signed net rates.
+  Contributions of 1, 1, 6 L add to an initial 20 L for a final 28 L.
+  Three equal widths give the checked 27 L alternative. Retain all three
+  for internal practice. The averaging method transfers, but each table
+  requires its own calculations and only BC-5 requires combining signed
+  flows with an initial amount. BC-5 B11 and A01(a) share a number as
+  an output and a time input. Their accumulation
   tasks differ. The shared 9–12–15 geometry in BC-1 A23 and BC-3 B02(a)
   also supplies no unknown rate. The ladder result −1.5 is a given cable
   rate on a different triangle. The two-constraint calculation remains.
@@ -119,17 +133,29 @@ matches. Repeated basic values, standard terminology and general formulas
 remain. Reading the actual solution paths exposed transfers the text screen
 missed, particularly under changes of scale or coordinates.
 
-The revised examples separate the Unit 3 coefficient check, Unit 6 integrals,
-Unit 8 arc length, Unit 9 parametric and polar tasks and Unit 10 series
-from the worked exam results. The new Unit 10 guide develops coefficients
+Revisions addressed the Unit 3 coefficient check, Unit 6 integrals,
+Unit 8 arc length, Unit 9 parametric and polar tasks and selected Unit 10
+series. The new Unit 10 guide develops coefficients
 from a rational function and tests a factorial series away from and at
 its center. Unit 9 practice now uses an astroid and changes the polar ratio.
 The [spiral review](comparison/sol-study-spiral.md) identified a replacement
 that still supplied both derivatives for BC-4 B10. The [final recheck](comparison/sol-study-cycloid.md)
 confirms that the cycloid instead has speed twice the sine of the half-angle
 and length 4 on the stated interval. The last five screen differences were
-line references. These checks leave ordinary overlap in the techniques
-students are expected to learn.
+line references.
+
+Some Unit 10 examples still supply creditable intermediate work. The
+[arctangent series](../../../study-bc/guides/unit-10.md#L171) gives BC-5
+FRQ B04(a)'s a1 criterion directly. Students must still integrate it and
+justify the new series. Scaling to `arctan(3x)/3` also supplies BC-1
+B04(a)'s general term. The cosine example gives the quadratic used in
+BC-4 B11, leaving the graph selection. Reflecting the logarithmic series
+and changing its sign gives the BC-4 B04 coefficients. Students must
+connect the derivative to the geometric series and identify the endpoints
+before applying the guide's harmonic tests. The convergence proof for
+`n/3^n` supplies one component of BC-3 B04(c), leaving the exact sum.
+We accept these canonical examples for internal study and practice.
+Scores after study can reflect exposure to those particular results.
 
 ## Review and retest history
 
@@ -137,18 +163,24 @@ The original [BC-3](../bc-3/revision.md) and [BC-5](../bc-5/revision.md)
 reports apply at the baseline. Relative links in those reports resolve to
 the latest files on the current branch. Use `git show 740f86ab:<path>` to
 read a pre-comparison ledger or return. No item changed on BC-1, BC-2 or
-BC-4. On BC-3 and BC-5 the draft event inventory hash is SHA-256 of the
-sorted YAML dump of the current ID-to-content-hash mapping. This binds
-the composite record to its inventory. The earlier reports apply only to
-unchanged content. Each changed record has an explicit ruling, its previous
-digest and an independent keyed review on the replacement. Earlier versions
-and any intermediate digests remain in Git.
+BC-4. BC-3 E003–E004 and BC-5 E003–E006 retain their original event
+records and inventory digests at `740f86ab`. Their approvals carry over
+only for unchanged answers. The [replacement map](replacements.yaml)
+lists each new event's scope and the affected baseline hashes. Substitute
+these into the current inventory to reproduce the original inventory.
+The event digest uses SHA-256 of the sorted YAML mapping of IDs to hashes,
+for the whole baseline on earlier events and only the approved current
+IDs on each new event. The manifest verifies the original event lists,
+each replacement digest and the current PASS section in its cited report.
+The earlier hash in a row's adjudication can refer to a later intermediate
+version. Earlier versions and intermediate digests remain in Git.
 
 - BC-3 has five changed part hashes. E005, E006 and E007 link Terra's
   [series](../bc-3/editorial/terra-bank3-credit.md),
   [endpoint integral](../bc-3/editorial/terra-bank3-root.md) and
   [derivative example](../bc-3/editorial/terra-bank3-derivative.md) reviews.
-  They cover B03(c) and B04(a–c), A001 through A004. E008 links
+  E005 covers B04(c), E006 covers B03(c) and B04(b), and E007 covers
+  B04(a). Together these cover A001 through A004. E008 links
   [Astra's A005 review](../bc-3/editorial/astra-bank3-displacement.md).
   At `6ff2bb28` Terra's A01(b) result of 1.832 m earned b1 alone.
   The displayed products actually give 64/3 − 19.4992 = 3439/1875,
@@ -159,7 +191,7 @@ and any intermediate digests remain in Git.
 - BC-5 has five changed MCQs. E007 and E008 link Sol's
   [five-item review](../bc-5/editorial/sol-bank5-final.md) and the
   [final prescribed-bound check](../bc-5/editorial/sol-bank5-bound.md).
-  The later A23 review controls. The prior A05 ruling remains visible
+  E007 covers A05, A09, B01 and B07. E008 covers A23. The prior A05 ruling remains visible
   at the baseline. For unchanged written work the coauthorship exclusions
   and E005/E006 rulings still apply. The Terra omission of the right-hand
   limit in B01(a) at `702ec21d` cost a2 even with a correct final answer.

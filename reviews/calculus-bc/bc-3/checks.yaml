@@ -187,7 +187,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: 3646b02a89b5981e8b61b6a0cecd77118c3bc7cc3b14246095e41da715b1c71f
   verdict: pass
   report: reviews/calculus-bc/bc-3/drafts.md
   findings: []
@@ -201,7 +201,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: 3646b02a89b5981e8b61b6a0cecd77118c3bc7cc3b14246095e41da715b1c71f
   verdict: pass
   report: reviews/calculus-bc/bc-3/drafts.md
   findings: []
@@ -215,7 +215,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: 788fcb1b0d55ba30e2699252d4a76f1960f461ad79e64347317905248bebce61
   verdict: pass
   report: reviews/calculus-bc/bc-3/editorial/terra-bank3-credit.md
   findings: []
@@ -229,7 +229,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: 2ea2e34bbccd4222440f8a0feae3b65e5d2a9add42ba63f6c6b4e7e239b367fc
   verdict: pass
   report: reviews/calculus-bc/bc-3/editorial/terra-bank3-root.md
   findings: []
@@ -243,7 +243,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: 7f355637082e85ed3019d6fda00533f7e0e6cb1f8e91c2c2d77faa619da88b9f
   verdict: pass
   report: reviews/calculus-bc/bc-3/editorial/terra-bank3-derivative.md
   findings: []
@@ -257,7 +257,7 @@ events:
   reviewer:
     model: gpt-6.3-astra
     family: openai
-  source_sha256: 8daefed5d34671f7c7c788a4837f5b693a7ee74fc8c3a98c317297f3ad34f483
+  source_sha256: e4c32ee394e8677a37d0c6b866094f45f93bdfa1dcbb443bffc957e8e6455e30
   verdict: pass
   report: reviews/calculus-bc/bc-3/editorial/astra-bank3-displacement.md
   findings: []

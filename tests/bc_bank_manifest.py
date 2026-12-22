@@ -13,7 +13,9 @@ from typing import Any
 from apcy import bc_blueprint, bc_frq, bc_items, bc_ledger, bc_study, versioned
 from apcy.bc_blueprint import FORM_NAMES
 from apcy.bc_blueprint_constants import MCQ_COUNT
+from apcy.yamlio import load_yaml
 from bc_bank_study import study_map
+from bc_draft_checks import check_draft_reviews
 
 ROOT = Path(__file__).resolve().parents[1]
 BATCH = Path("reviews/calculus-bc/batch")
@@ -141,6 +143,8 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         )
         if ledger_problems:
             raise ValueError(f"{name} ledger validation failed: " + "; ".join(ledger_problems))
+        if name in {"bc-3", "bc-5"}:
+            check_draft_reviews(load_yaml(ledger_path), digests, root)
         slots = {slot["id"]: slot for slot in form["slots"] + form["frq"]}
         plan_hash, files = package_inventory(form, items, base)
         packages.update(files)
@@ -216,6 +220,7 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         "forms": forms,
         "study": study,
         "strand_links": study_map(root),
+        "review_scopes": entry(root / BATCH / "replacements.yaml", root),
         "proof": entry(proof, root),
         "reproducible_derived_files": inventory,
     }

@@ -187,7 +187,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
   verdict: pass
   report: reviews/calculus-bc/bc-5/drafts.md
   findings: []
@@ -201,7 +201,7 @@ events:
   reviewer:
     model: gpt-6.2-sol
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
   verdict: pass
   report: reviews/calculus-bc/bc-5/revision.md
   findings: []
@@ -215,7 +215,7 @@ events:
   reviewer:
     model: gpt-6.3-astra
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
   verdict: pass
   report: reviews/calculus-bc/bc-5/editorial/astra-adjudication24.md
   findings: []
@@ -229,7 +229,7 @@ events:
   reviewer:
     model: gpt-6.1-terra
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
   verdict: pass
   report: reviews/calculus-bc/bc-5/editorial/terra-adjudication24.md
   findings: []
@@ -243,7 +243,7 @@ events:
   reviewer:
     model: gpt-6.2-sol
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: 70f8425dada1325058f174141d76be5d7b6186f40eb446fe1941853ac75263df
   verdict: pass
   report: reviews/calculus-bc/bc-5/editorial/sol-bank5-final.md
   findings: []
@@ -257,7 +257,7 @@ events:
   reviewer:
     model: gpt-6.2-sol
     family: openai
-  source_sha256: 640e2d2886f3483ec2413a790ca8982d61d64ffc27fd12425b73c0a07137a2a5
+  source_sha256: 0fbffc295c952dd3fb93f611cf7d9b8f82caae00191f737c9fe5679c5a76a0cc
   verdict: pass
   report: reviews/calculus-bc/bc-5/editorial/sol-bank5-bound.md
   findings: []
@@ -4953,7 +4953,7 @@ findings:
   kind: ambiguity
   status: fixed
   summary: Removed wording that could suggest a second application was invalid. See
-    A001.
+    bc-5-A001 at 740f86ab for that version of A05.
 - id: bc-5-F002
   item: bc-5-mcq-b-q03
   kind: clue

@@ -8,6 +8,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from apcy.yamlio import load_yaml
 from bc_bank_manifest import (
     BATCH,
     ROOT,
@@ -18,6 +19,7 @@ from bc_bank_manifest import (
     read_proof,
     sha256,
 )
+from bc_draft_checks import check_draft_reviews, review_digest
 
 
 def test_manifest_pins_bank_counts_and_representative_slot() -> None:
@@ -113,3 +115,39 @@ def test_proof_rejects_changed_bytes_or_failed_reports(tmp_path: Path) -> None:
         check_artifacts(tmp_path, expected)
     with pytest.raises(ValueError, match="failed render"):
         check_artifacts(tmp_path, {key: sha256(report)})
+
+
+@pytest.mark.parametrize("form", ["bc-3", "bc-5"])
+def test_scoped_reviews_reject_rebinding_missing_passes_and_stale_sources(form: str) -> None:
+    ledger = load_yaml(ROOT / "reviews/calculus-bc" / form / "checks.yaml")
+    hashes = {
+        r["item"] + ("/" + r["part"] if "part" in r else ""): r["item_hash"]
+        for r in ledger["rows"]
+    }
+    check_draft_reviews(ledger, hashes)
+    drafts = [event for event in ledger["events"] if event["phase"] == "draft"]
+    before = drafts[0]["source_sha256"]
+    drafts[0]["source_sha256"] = review_digest(hashes)
+    with pytest.raises(ValueError, match="historical draft events"):
+        check_draft_reviews(ledger, hashes)
+    drafts[0]["source_sha256"] = before
+    final = ledger["events"].pop()
+    with pytest.raises(ValueError, match="missing, repeated or out-of-order"):
+        check_draft_reviews(ledger, hashes)
+    ledger["events"].append(final)
+    scopes = load_yaml(ROOT / BATCH / "replacements.yaml")[form]["replacements"]
+    changed = {key for scope in scopes.values() for key in scope}
+    assert len(changed) == 5
+    for key in changed:
+        with pytest.raises(ValueError, match="no current pass"):
+            check_draft_reviews(ledger, {**hashes, key: "0" * 64})
+    unchanged = min(hashes.keys() - changed)
+    with pytest.raises(ValueError, match="baseline inventory"):
+        check_draft_reviews(ledger, {**hashes, unchanged: "0" * 64})
+    final["source_sha256"] = review_digest(hashes)
+    with pytest.raises(ValueError, match="stale replacement review"):
+        check_draft_reviews(ledger, hashes)
+    final["source_sha256"] = review_digest({k: hashes[k] for k in scopes[final["id"]]})
+    final["report"] = drafts[-2]["report"]
+    with pytest.raises(ValueError, match="no current pass"):
+        check_draft_reviews(ledger, hashes)
