@@ -217,14 +217,14 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quadratic_a",
         "fixed_b",
         "linear_b",
-        task="What is the common total cost when the plans cost the same?",
+        task="How many posters can be purchased so that the plans cost the same?",
         bindings=[
             checks.bound(
                 "stem",
                 "Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and "
                 "a <<quadratic_a>>-dollar charge times the square of the poster count. "
                 "Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. "
-                "What is the common total cost when the plans cost the same?",
+                "How many posters can be purchased so that the plans cost the same?",
             )
         ],
     )
@@ -235,22 +235,19 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "advanced nonlinear system slot changed",
     )
     checks.need(
-        quadratic_a > 0 and linear_a == linear_b,
-        "expected positive quadratic and matching linear terms",
+        quadratic_a == 1 and linear_a == linear_b,
+        "expected unit quadratic coefficient and matching linear terms",
     )
     gap = fixed_b - fixed_a
     count = isqrt(int(gap))
     checks.need(count * count == gap, "fixed-cost gap is not a square")
-    cost_a = fixed_a + linear_a * count + quadratic_a * count * count
-    cost_b = fixed_b + linear_b * count
-    checks.need(cost_a == cost_b, "plan costs do not agree")
-    checks.need(count == 9 and cost_a == 107, "unexpected count or common total")
+    checks.need(count == 9, "unexpected nonnegative intersection count")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == cost_a])
+    checks.keyed(item, [k for k, v in opts.items() if v == count])
     wrong = {
-        "reports-count-as-cost": count,
-        "stops-at-squared-count": count * count,
-        "reports-fixed-charge": fixed_b,
+        "underestimates-square-root-as-5": Fraction(5),
+        "underestimates-square-root-as-7": Fraction(7),
+        "underestimates-square-root-as-8": Fraction(8),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -258,14 +255,11 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         path[0]["op"] == "plot" and path[0]["expr"] == "x^2-81", "cost difference graph differs"
     )
-    checks.need(
-        path[1]["op"] == "evaluate" and path[1]["expr"] == "8+2*9+9^2",
-        "total-cost calculator step differs",
-    )
+    checks.need(len(path) == 1, "calculator path should contain only the intersection step")
     return checks.record(
         "exact",
-        f"equal costs at {count} posters are ${cost_a}",
-        ["equate cost models", "substitute into both totals"],
+        f"equal costs at {count} posters",
+        ["cancel the shared linear term", "take the nonnegative square root"],
     )
 
 
@@ -286,6 +280,6 @@ def test_changed_key_is_rejected() -> None:
 
 def test_changed_param_is_rejected() -> None:
     item = checks.load("sat-2-m2-lower-q05")
-    item["params"]["rate_a"] = 6
+    item["params"]["fixed_b"] = 90
     with pytest.raises(checks.CheckFailure):
         q05(item)
