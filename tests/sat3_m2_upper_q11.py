@@ -124,8 +124,14 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
     need(
         multiplier == 1 and constant == 4 and omitted_multiplier == -2
         and omitted_constant == -20 and reversed_sign_constant == -12
-        and dropped_last_constant == 5 and opts["C"] == "x + 4",
-        "coefficient inference or collected constant is incorrect",
+        and dropped_last_constant == 5
+        and opts == {
+            "A": "8x - 20",
+            "B": "8x - 12",
+            "C": "8x + 4",
+            "D": "8x + 5",
+        },
+        "coefficient inference or full equivalent-expression choices are incorrect",
     )
     for x in (0, 2):
         direct = a * (b * x - c) - multiplier * (d * x - e) + g * (x - h)
@@ -135,11 +141,11 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         and a * (b * 0 - c) - multiplier * (d * 0 - e) + g * (0 - h) == constant,
         "coefficient equation or independently collected constant disagrees",
     )
-    keyed(item, [k for k, v in opts.items() if v == "x + 4"])
+    keyed(item, [k for k, v in opts.items() if v == f"{coefficient}x + 4"])
 
     def expression(value: float) -> str:
         sign = "+" if value >= 0 else "-"
-        return f"x {sign} {abs(value):g}"
+        return f"{coefficient}x {sign} {abs(value):g}"
 
     wrong = {
         "first-product-arithmetic-slip": expression(omitted_constant),
@@ -379,3 +385,12 @@ def test_q16_changed_key_fails() -> None:
     item["key"] = "D"
     with pytest.raises(CheckFailure):
         check_q16(item)
+
+
+def test_q13_missing_coefficient_in_all_options_fails() -> None:
+    item = load("sat-3-m2-upper-q13")
+    item["options"] = {
+        letter: option.replace("8x", "x") for letter, option in item["options"].items()
+    }
+    with pytest.raises(CheckFailure):
+        check_q13(item)
