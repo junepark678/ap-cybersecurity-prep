@@ -24,58 +24,60 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-synthesis
-  concept: qualified-causal-inference-from-confounded-map-display-trial
+  concept: qualified-two-outcome-inference-with-different-confounds
   evidence_kind: two-observations-from-display-trial
   direction: infer-cautious-implication
 passage:
   kind: text
   paragraphs:
-  - A city museum compared fragile maps stored flat in drawers with maps displayed upright in fitted
-    frames. The framed maps had fewer new edge bends after six months, but they began in better
-    condition; inspectors also adjusted framed maps less often, though those maps were checked monthly
-    while drawer maps were checked weekly. ______
+  - A museum compared maps kept flat in drawers with maps displayed upright in fitted frames. After
+    six months, framed maps had fewer new edge bends, but they had also started in better condition.
+    Staff recorded fewer adjustments for framed maps; those maps were inspected monthly, whereas
+    drawer maps were inspected weekly. The comparison suggests a possible frame benefit, although
+    the initial condition and inspection schedule complicate both counts. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The lower bend count proves the frames prevent map damage, regardless of the maps’ better starting
-    condition.
-  B: The lower adjustment count proves flat drawers are easier to maintain, since their maps were
-    inspected more often.
-  C: The inspection schedule explains fewer bends, while starting condition explains fewer adjustments;
-    each cause is established.
-  D: The counts suggest a possible frame benefit, but starting condition and inspection frequency
-    limit a causal conclusion.
+  A: The lower bend count is consistent with a frame benefit, though the maps’ better initial condition
+    limits that inference; because framed maps were checked less often, their lower adjustment count
+    is also less informative.
+  B: The lower bend count is consistent with a frame benefit, while the adjustment counts are comparable
+    because staff used the same six-month observation period for both groups.
+  C: The lower bend count is consistent with a frame benefit despite the groups’ different starting
+    condition, and fewer adjustments may partly reflect the framed maps’ monthly checks.
+  D: The lower bend count is consistent with a benefit from framing, but the unequal starting condition
+    limits that inference, and fewer inspections may partly account for the lower adjustment count.
 key: D
 support:
   quotes:
-  - framed maps had fewer new edge bends after six months, but they began in better condition
-  - adjusted framed maps less often, though those maps were checked monthly while drawer maps were
-    checked weekly
+  - framed maps had fewer new edge bends, but they had also started in better condition
+  - those maps were inspected monthly, whereas drawer maps were inspected weekly
 rationale:
 - type: paragraph
-  text: Choice D is correct. The lower bend count and fewer adjustments point toward a possible
-    frame benefit. Yet the groups differed at the outset and were inspected at different intervals,
-    so the evidence supports a cautious association rather than a causal conclusion.
+  text: Choice D is correct. The fewer bends are compatible with a frame benefit, but better initial
+    condition could affect that result. The monthly checks also gave staff fewer opportunities to
+    record and make adjustments than the weekly checks.
 - type: paragraph
-  text: Choice A is incorrect. The groups began in unequal condition, so the bend comparison alone
-    cannot prove the frames caused the difference.
+  text: 'Choice A is incorrect. The stated counts are qualified, but this reverses the schedule:
+    framed maps were inspected monthly and drawer maps weekly, so fewer inspections apply to the
+    framed maps.'
 - type: paragraph
-  text: Choice B is incorrect. The framed maps had fewer adjustments, and differing inspection frequency
-    makes that raw count hard to compare.
+  text: Choice B is incorrect. The bend inference is cautiously phrased, but a shared six-month
+    period does not make adjustment counts comparable when inspection frequency differed.
 - type: paragraph
-  text: Choice C is incorrect. The passage does not establish that either qualification explains
-    a particular outcome; assigning each confound a cause goes beyond the data.
+  text: Choice C is incorrect. The schedule caveat is relevant, but the framed maps started in better
+    condition, which limits the causal inference from their lower bend count.
 distractors:
 - option: A
-  error: overstates-causality
-  note: The groups began in unequal condition, so the bend comparison alone cannot prove the frames
-    caused the difference.
+  error: misreads-inspection-direction
+  note: 'The stated counts are qualified, but this reverses the schedule: framed maps were inspected
+    monthly and drawer maps weekly, so fewer inspections apply to the framed maps.'
 - option: B
-  error: reverses-evidence-and-cause
-  note: The framed maps had fewer adjustments, and differing inspection frequency makes that raw
-    count hard to compare.
+  error: ignores-unequal-inspection-opportunities
+  note: The bend inference is cautiously phrased, but a shared six-month period does not make adjustment
+    counts comparable when inspection frequency differed.
 - option: C
-  error: unsupported-allocation-of-confounds
-  note: The passage does not establish that either qualification explains a particular outcome;
-    assigning each confound a cause goes beyond the data.
+  error: reverses-starting-condition-limitation
+  note: The schedule caveat is relevant, but the framed maps started in better condition, which
+    limits the causal inference from their lower bend count.

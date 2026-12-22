@@ -24,56 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-based-recommendation
-  concept: generalization-across-designs-and-thicknesses
+  concept: connect-observed-advantage-to-planned-thickness-test
   evidence_kind: controlled-temperature-comparison-and-planned-follow-up
   direction: identify-evidence-needed-before-broad-application
 passage:
   kind: text
   paragraphs:
-  - A materials lab tested identical metal cups wrapped in a new thin film or a standard sleeve.
-    Each cup began with water at 60°C; after twenty minutes, the film group averaged 52°C and the
-    sleeve group 45°C. The team plans to test several film thicknesses next. ______
+  - A materials lab tested one thin film and a standard sleeve on identical metal cups. Each cup
+    held water at 60°C at the start; after twenty minutes, film-wrapped cups averaged 52°C and sleeved
+    cups averaged 45°C. ______ The team’s next test will compare several film thicknesses on the
+    same cup design.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The film will therefore retain more heat at every thickness and on every cup shape, although
-    only one thickness was tested.
-  B: The researchers should compare the film and sleeve on other cup shapes before recommending
-    the film for those designs.
-  C: The readings show that the sleeve retained more heat than the film, which ended at the higher
-    temperature.
-  D: Because both groups cooled, the film had no effect on heat loss, even though the film group
-    cooled less.
+  A: 'The observed difference raises a focused question: would the same film advantage appear if
+    researchers switched to a different cup design?'
+  B: 'The observed advantage raises a focused question: does each film thickness leave the water
+    warmer than the standard sleeve does?'
+  C: A repeat of the original thin-film trial could establish whether the observed temperature difference
+    is reproducible.
+  D: Because both sets of cups cooled, the team could next compare how long each one takes to reach
+    room temperature.
 key: B
 support:
   quotes:
-  - Each cup began with water at 60°C
-  - the film group averaged 52°C and the sleeve group 45°C
-  - plans to test several film thicknesses next
+  - film-wrapped cups averaged 52°C and sleeved cups averaged 45°C
+  - compare several film thicknesses on the same cup design
 rationale:
 - type: paragraph
-  text: Choice B is correct. The measured comparison supports better heat retention for the tested
-    cups, while the planned next step varies film thickness. A broader recommendation also needs
-    evidence that the advantage holds across cup designs.
+  text: Choice B is correct. This draws a precise question from the warmer film-group reading and
+    connects directly to the announced comparison among thicknesses on the same cup design.
 - type: paragraph
-  text: Choice A is incorrect. The single tested film and identical cup design do not establish
-    results for every thickness or shape.
+  text: Choice A is incorrect. This is a reasonable question about generalization, but the next
+    test keeps the cup design constant and varies film thickness.
 - type: paragraph
-  text: Choice C is incorrect. The film cups ended warmer (52°C versus 45°C), so this reverses the
-    reported comparison.
+  text: Choice C is incorrect. Replication could check the initial result, but it does not connect
+    the observed difference to the stated next step of comparing film thicknesses.
 - type: paragraph
-  text: Choice D is incorrect. Both groups cooled, but the film group cooled less; the difference
-    is relevant evidence of an effect.
+  text: Choice D is incorrect. Cooling time is a plausible follow-up, but the announced next test
+    compares thicknesses and reports temperatures after the same interval.
 distractors:
 - option: A
-  error: overgeneralizes-range
-  note: The single tested film and identical cup design do not establish results for every thickness
-    or shape.
+  error: changes-design-variable
+  note: This is a reasonable question about generalization, but the next test keeps the cup design
+    constant and varies film thickness.
 - option: C
-  error: reverses-comparison
-  note: The film cups ended warmer (52°C versus 45°C), so this reverses the reported comparison.
+  error: replication-instead-of-next-step
+  note: Replication could check the initial result, but it does not connect the observed difference
+    to the stated next step of comparing film thicknesses.
 - option: D
-  error: ignores-between-group-difference
-  note: Both groups cooled, but the film group cooled less; the difference is relevant evidence
-    of an effect.
+  error: changes-outcome-variable
+  note: Cooling time is a plausible follow-up, but the announced next test compares thicknesses
+    and reports temperatures after the same interval.

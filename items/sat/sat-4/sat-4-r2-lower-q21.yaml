@@ -23,57 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: past-perfect-before-past-follow-up
+  task_shape: past-perfect-before-past-reference
+  concept: completed-action-before-dated-past-inspection
   evidence_kind: past-event-sequence
   direction: predicate
 passage:
   kind: text
   paragraphs:
-  - A conservation team compared two methods for stabilizing fragile maps. In a handling test completed
-    the previous week, the archivist noted that loose fibers near a map’s fold could catch on the
-    support sheet. The team then tested a thin, removable mesh beneath the sheet. By the time the
-    archivist began the follow-up inspection, the mesh ______ the map from shifting during that
-    handling test, while leaving its surface visible. The team recorded the procedure so later staff
-    could use the same materials and pressure.
+  - A map lab began a trial on Monday, placing a removable mesh under a brittle chart to keep its
+    curled edge from snagging. During that same trial, the conservator recorded that the chart stayed
+    aligned while staff turned the support sheet. The trial ended Tuesday; in Wednesday’s inspection,
+    the conservator confirmed that the mesh ______ the chart in position throughout the handling
+    period. The team logged the pressure and mesh dimensions for later comparisons.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: has kept
-  B: were keeping
+  A: kept
+  B: was keeping
   C: had kept
-  D: will keep
+  D: has kept
 key: C
 support:
   quotes:
-  - In a handling test completed the previous week
-  - By the time the archivist began the follow-up inspection
-  - the mesh had kept the map from shifting during that handling test
+  - The trial ended Tuesday
+  - in Wednesday’s inspection
+  - the chart stayed aligned while staff turned the support sheet
   convention: past-perfect
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Had kept” places the completed test result before the later past event,
-    when the archivist began the follow-up inspection.
+  text: Choice C is correct. The Wednesday inspection is a past reference point, and the mesh’s
+    keeping the chart aligned was already complete during Monday’s trial.
 - type: paragraph
-  text: Choice A is incorrect. “Has kept” is present perfect, which does not fit the explicitly
-    past reference point “By the time the archivist began.”
+  text: Choice A is incorrect. “Kept” reports a past event but does not mark that completed trial
+    result as earlier than the Wednesday inspection.
 - type: paragraph
-  text: Choice B is incorrect. The singular subject “mesh” requires “was,” not “were”; the test
-    result is also explicitly completed before the follow-up.
+  text: Choice B is incorrect. “Was keeping” presents the mesh’s action as ongoing at the inspection,
+    although the passage says the handling period ended Tuesday.
 - type: paragraph
-  text: Choice D is incorrect. “Will keep” places the mesh’s action in the future, although the
-    completed handling test occurred the previous week and the follow-up began in the past.
+  text: Choice D is incorrect. “Has kept” anchors the result to the present rather than the Wednesday
+    past inspection.
 distractors:
 - option: A
-  error: present-perfect-with-past-anchor
-  note: “Has kept” is present perfect, which does not fit the explicitly past reference point “By
-    the time the archivist began.”
+  error: simple-past-with-later-reference
+  note: “Kept” reports a past event but does not mark that completed trial result as earlier than
+    the Wednesday inspection.
 - option: B
-  error: subject-verb-disagreement
-  note: The singular subject “mesh” requires “was,” not “were”; the test result is also explicitly
-    completed before the follow-up.
+  error: ongoing-action-at-reference
+  note: “Was keeping” presents the mesh’s action as ongoing at the inspection, although the passage
+    says the handling period ended Tuesday.
 - option: D
-  error: future-tense-after-past-anchor
-  note: “Will keep” places the mesh’s action in the future, although the completed handling test
-    occurred the previous week and the follow-up began in the past.
+  error: present-perfect-at-past-reference
+  note: “Has kept” anchors the result to the present rather than the Wednesday past inspection.
