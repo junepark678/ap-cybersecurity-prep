@@ -24,44 +24,42 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: convert-circumference-to-area
-  concept: circle-radius-and-area
-  evidence_kind: given-circumference
+  task_shape: calculate-circle-area-from-radius
+  concept: circle-area-formula
+  evidence_kind: given-radius
   direction: find-area
 stem:
 - type: paragraph
-  text: A circle has circumference 10π. What is its area?
+  text: A circle has radius 5. What is the circle's area?
 rationale:
 - type: paragraph
-  text: Choice C is correct. From C = 2πr, 10π = 2πr gives r = 5. Thus A = πr² = 25π. Independently, eliminating
-    r gives A = C²/(4π) = (10π)²/(4π) = 25π.
+  text: Choice C is correct. The area is πr², so with r = 5 the area is π(5)² = 25π.
 - type: paragraph
-  text: Choice A is incorrect. Finds r = 5 but uses πr instead of the area formula πr², obtaining 5π.
+  text: Choice A is incorrect. Uses πr instead of the area formula πr², obtaining 5π.
 - type: paragraph
-  text: Choice B is incorrect. Reports the given circumference instead of calculating area.
+  text: Choice B is incorrect. Doubles the radius and multiplies by π, giving 10π, instead of squaring the radius.
 - type: paragraph
-  text: Choice D is incorrect. Treats the coefficient 10 in the circumference 10π as the radius, then
-    calculates π(10)² = 100π.
+  text: Choice D is incorrect. Squares the area coefficient 25, obtaining 625π, instead of using r² = 25.
 distractors:
 - option: A
   error: uses-linear-radius
-  note: Finds r = 5 but uses πr instead of the area formula πr², obtaining 5π.
+  note: Uses πr instead of the area formula πr², obtaining 5π.
 - option: B
-  error: copies-circumference
-  note: Reports the given circumference instead of calculating area.
+  error: doubles-radius
+  note: Doubles the radius and multiplies by π, giving 10π, instead of squaring the radius.
 - option: D
-  error: uses-diameter-in-radius-step
-  note: Treats the coefficient 10 in the circumference 10π as the radius, then calculates π(10)² = 100π.
-skeleton: Use circumference to determine a circle's radius, then calculate its area.
+  error: squares-area-coefficient
+  note: Squares the area coefficient 25, obtaining 625π, instead of using r² = 25.
+skeleton: Apply the circle area formula to a given radius.
 params:
-  circumference: 10
-task: What is its area?
+  radius: 5
+task: What is the circle's area?
 bindings:
 - in: stem
-  text: A circle has circumference <<circumference>>π. What is its area?
+  text: A circle has radius <<radius>>. What is the circle's area?
 options:
   A: 5π
   B: 10π
   C: 25π
-  D: 100π
+  D: 625π
 key: C

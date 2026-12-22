@@ -135,63 +135,57 @@ def check_q08() -> dict:
 
 def check_q09() -> dict:
     i = c.load("sat-3-m2-lower-q09")
-    (circumference,) = c.inputs(
+    (radius,) = c.inputs(
         i,
-        "circumference",
-        task="What is its area?",
+        "radius",
+        task="What is the circle's area?",
         bindings=[
-            c.bound("stem", "A circle has circumference <<circumference>>π. What is its area?")
+            c.bound("stem", "A circle has radius <<radius>>. What is the circle's area?")
         ],
     )
-    radius = F(circumference, 2)
-    area = radius**2
-    c.need(F(circumference**2, 4) == area == 25, "area derivations differ")
+    area = F(radius**2)
+    c.need(area == 25, "area differs")
     opts = {k: bc_items.plain_option(v) for k, v in i["options"].items()}
-    c.need(opts == {"A": "5π", "B": "10π", "C": "25π", "D": "100π"}, "options differ")
+    c.need(opts == {"A": "5π", "B": "10π", "C": "25π", "D": "625π"}, "options differ")
     c.keyed(i, [k for k, v in opts.items() if v == f"{area}π"])
     c.need(
-        [f"{radius}π", f"{circumference}π", f"{circumference**2}π"]
+        [f"{radius}π", f"{2 * radius}π", f"{area**2}π"]
         == [opts["A"], opts["B"], opts["D"]],
         "distractors do not reproduce",
     )
-    return c.record("exact", "circumference to area", ["solve radius", "eliminate radius"])
+    return c.record("exact", "apply area formula", ["square radius"])
 
 
 def check_q10() -> dict:
     i = c.load("sat-3-m2-lower-q10")
-    h, p, r, zero = c.inputs(
+    b_abs, constant, factor, zero = c.inputs(
         i,
-        "h",
-        "p",
-        "r",
+        "b",
+        "c",
+        "factor",
         "zero",
-        task="What is the discriminant b² − 4c of this normalized equation?",
+        task="What is the discriminant b² − 4c?",
         bindings=[
             c.bound(
                 "stem",
-                (
-                    r"Write \((x-<<h>>)^<<p>>=<<r>>\) in the form x² + bx + c = <<zero>>. "
-                    "What is the discriminant b² − 4c of this normalized equation?"
-                ),
+                "The equation x² − <<b>>x + <<c>> = <<zero>> has the form x² + bx + c = 0. "
+                "What is the discriminant b² − <<factor>>c?",
             )
         ],
     )
-    c.need(p == 2 and zero == 0, "normalization form differs")
-    # p=2; expand to x²-2hx+h²-r.
-    a, b, d = F(1), F(-2 * h), F(h * h - r)
-    disc = b * b - 4 * a * d
-    roots = F(h) - F(r) ** FractionHalf, F(h) + F(r) ** FractionHalf
-    c.need(disc == (roots[1] - roots[0]) ** 2 == 16, "discriminant derivations differ")
+    c.need(zero == 0, "normalized equation differs")
+    b = -b_abs
+    disc = F(b * b - factor * constant)
+    c.need(disc == 17, "discriminant differs")
     opts = c.numeric_options(i)
     c.keyed(i, [letter for letter, value in opts.items() if value == disc])
     c.need(
-        opts["A"] == abs(b) and opts["B"] == b * b - 5 * a * d and opts["D"] == d * d,
+        opts["A"] == abs(b)
+        and opts["B"] == b * b - 5 * constant
+        and opts["D"] == constant * constant,
         "distractors do not reproduce",
     )
-    return c.record("exact", "expand quadratic", ["coefficient formula", "root difference"])
-
-
-FractionHalf = F(1, 2)
+    return c.record("exact", "evaluate discriminant", ["coefficient formula"])
 
 
 def records() -> dict[str, dict]:
@@ -225,8 +219,8 @@ def test_all_five_assigned_items_pass() -> None:
         ("sat-3-m2-lower-q06.yaml", "revenue: 22", "revenue: 23"),
         ("sat-3-m2-lower-q07.yaml", "minimum: 3", "minimum: 4"),
         ("sat-3-m2-lower-q08.yaml", "upper: 5", "upper: 6"),
-        ("sat-3-m2-lower-q09.yaml", "circumference: 10", "circumference: 11"),
-        ("sat-3-m2-lower-q10.yaml", "h: 3", "h: 4"),
+        ("sat-3-m2-lower-q09.yaml", "radius: 5", "radius: 6"),
+        ("sat-3-m2-lower-q10.yaml", "b: 7", "b: 8"),
     ],
 )
 def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) -> None:

@@ -24,49 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: calculate-quadratic-discriminant
+  task_shape: evaluate-discriminant-from-coefficients
   concept: quadratic-discriminant
-  evidence_kind: symbolic-coefficients
+  evidence_kind: given-normalized-equation
   direction: find-discriminant
 stem:
 - type: paragraph
-  text: Write \((x-3)^2=4\) in the form x² + bx + c = 0. What is the discriminant b² − 4c of this normalized equation?
+  text: The equation x² − 7x + 8 = 0 has the form x² + bx + c = 0. What is the discriminant b² − 4c?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Expanding and moving 4 to the left gives x² − 6x + 5 = 0, so b = −6 and c = 5.
-    The requested discriminant is b² − 4c = 36 − 20 = 16. As a check, the roots are 1 and 5, whose difference
-    squared is (5 − 1)² = 16.
+  text: Choice C is correct. Here b = −7 and c = 8, so b² − 4c = (−7)² − 4(8) = 49 − 32 = 17.
 - type: paragraph
-  text: Choice A is incorrect. Reports the magnitude of the linear coefficient, |−6|, instead of evaluating
-    the discriminant.
+  text: Choice A is incorrect. Reports the magnitude of the linear coefficient, 7, instead of evaluating the discriminant.
 - type: paragraph
-  text: Choice B is incorrect. Uses 5 instead of 4 in the product term, calculating 36 − 5(1)(5) = 11.
+  text: Choice B is incorrect. Uses 5 instead of 4 in the product term, calculating 49 − 5(8) = 9.
 - type: paragraph
-  text: Choice D is incorrect. Squares the constant term, calculating 5² = 25, instead of using the discriminant
-    formula.
+  text: Choice D is incorrect. Squares the constant term, calculating 8² = 64, instead of using the discriminant formula.
 distractors:
 - option: A
   error: reports-linear-coefficient
-  note: Reports the magnitude of the linear coefficient, |−6|, instead of evaluating the discriminant.
+  note: Reports the magnitude of the linear coefficient, 7, instead of evaluating the discriminant.
 - option: B
   error: uses-five-factor
-  note: Uses 5 instead of 4 in the product term, calculating 36 − 5(1)(5) = 11.
+  note: Uses 5 instead of 4 in the product term, calculating 49 − 5(8) = 9.
 - option: D
   error: squares-constant-term
-  note: Squares the constant term, calculating 5² = 25, instead of using the discriminant formula.
-skeleton: Expand a squared linear expression and calculate the discriminant of the resulting quadratic.
+  note: Squares the constant term, calculating 8² = 64, instead of using the discriminant formula.
+skeleton: Substitute the coefficients of a normalized quadratic into the discriminant formula.
 params:
-  h: 3
-  p: 2
-  r: 4
+  b: 7
+  c: 8
+  factor: 4
   zero: 0
-task: What is the discriminant b² − 4c of this normalized equation?
+task: What is the discriminant b² − 4c?
 bindings:
 - in: stem
-  text: Write \((x-<<h>>)^<<p>>=<<r>>\) in the form x² + bx + c = <<zero>>. What is the discriminant b² − 4c of this normalized equation?
+  text: The equation x² − <<b>>x + <<c>> = <<zero>> has the form x² + bx + c = 0. What is the discriminant b² − <<factor>>c?
 options:
-  A: '6'
-  B: '11'
-  C: '16'
-  D: '25'
+  A: '7'
+  B: '9'
+  C: '17'
+  D: '64'
 key: C
