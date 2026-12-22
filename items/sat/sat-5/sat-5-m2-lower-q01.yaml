@@ -34,29 +34,28 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice B is correct. The parabola opens upward, and its marked vertex is (2, −4). The smallest
-    output of f is therefore −4.
+  text: Choice B is correct. The parabola opens upward, and its marked vertex is (3, −2). The smallest
+    output of f is therefore −2.
 - type: paragraph
-  text: Choice A is incorrect. It chooses the grid tick immediately below the vertex rather than the vertex
-    height.
+  text: Choice A is incorrect. It mistakes the bottom y-axis label, −6, for the minimum.
 - type: paragraph
-  text: Choice C is incorrect. It reports the x-intercept 0 as the minimum output. The minimum is the vertex height, −4.
+  text: Choice C is incorrect. It mistakes the output 2 at x = 1 for the minimum.
 - type: paragraph
-  text: Choice D is incorrect. It reports the x-coordinate 2 of the vertex instead of its y-coordinate −4.
+  text: Choice D is incorrect. It reports the x-coordinate 3 of the vertex instead of its y-coordinate −2.
 distractors:
 - option: A
   error: confuses-axis-tick
-  note: Chooses the grid tick immediately below the vertex rather than its y-coordinate.
+  note: Mistakes the bottom y-axis label, −6, for the minimum.
 - option: C
   error: confuses-zero-with-minimum
-  note: Reports the x-intercept 0 instead of the vertex height −4.
+  note: Reports the starting output 2 instead of the minimum −2.
 - option: D
   error: reports-vertex-input
   note: Reports the x-coordinate of the vertex rather than its y-coordinate.
 skeleton: Read the lowest point of a graphed nonlinear function.
 params:
-  h: 2
-  k: 4
+  h: 3
+  k: 2
   p: 2
 task: minimum value of
 bindings:
@@ -67,15 +66,13 @@ bindings:
   at: curves.f.label
   text: y = f(x)
 options:
-  A: −5
-  B: −4
-  C: '0'
-  D: '2'
+  A: −6
+  B: −2
+  C: '2'
+  D: '3'
 key: B
 figure:
   spec: figures/sat-5-m2-lower-q01.fig.yaml
   svg: figures/sat-5-m2-lower-q01.svg
-  alt: Graph of the curve y = f(x) on the interval from x = −1 to 4, with 1 marked point.
-  long_description: Reading from left to right, the curve y = f(x) starts at (−1, 5), falls to a low point
-    at (2, −4) and rises to (4, 0). The curve y = f(x) crosses the x-axis from above to below at x = 0.
-    The curve y = f(x) has the marked points (2, −4) (labelled).
+  alt: Graph of the curve y = f(x) on the interval from x = 1 to 4, with 1 marked point.
+  long_description: Reading from left to right, the curve y = f(x) starts at (1, 2), falls to a low point at (3, −2) and rises to (4, −1). The curve y = f(x) crosses the x-axis from above to below at x = about 1.59. The curve y = f(x) has the marked points (3, −2) (labelled).

@@ -15,9 +15,9 @@ label_every: 1
 scale: 26
 curves:
 - id: f
-  expr: (x-2)^2-4
+  expr: (x-3)^2-2
   domain:
-  - -1
+  - 1
   - 4
   label:
     text: y = f(x)
@@ -25,9 +25,9 @@ curves:
     y: '2.2'
 points:
 - curve: f
-  x: 2
-  y: -4
+  x: 3
+  y: -2
   mark: filled
   label:
-    text: (2, −4)
+    text: (3, −2)
     dy: 30
