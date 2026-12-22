@@ -45,16 +45,14 @@ rationale:
 distractors:
 - option: A
   error: reverses-subtraction
-  note: 'Subtracts 49 from 9 instead of subtracting 9 from 49, then divides: (9 − 49)/5 = −8, but drops
-    a factor and reports −1.'
+  note: 'Subtracts 49 from 9 instead of subtracting 9 from 49, then divides: (9 − 49)/5 = −8.'
 - option: B
   error: divides-by-total
   note: Subtracts correctly to get 5x = 40 but divides by 20, the product 5·4, instead of the coefficient
     5, giving 2.
 - option: C
   error: uses-y-as-x
-  note: Treats the known y-value 3 as x and rounds the coefficient-weighted expression 5(3)+9=24 down
-    by the common factor, reporting the coefficient 5 as x.
+  note: Reports the coefficient of x, 5, as the value of x without solving the equation.
 skeleton: Substitute the specified y-value into a linear equation in two variables, then isolate x.
 params:
   y: 3
