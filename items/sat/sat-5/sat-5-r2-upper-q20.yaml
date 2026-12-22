@@ -24,56 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: printmaker-interrupted-carving
-  evidence_kind: dated-sequence
-  direction: ongoing-action-interrupted-by-past-event
+  concept: past-perfect-progressive-duration
+  evidence_kind: start-time-and-interruption
+  direction: duration-up-to-past-interruption
 passage:
   kind: text
   paragraphs:
-  - A printmaker was preparing two woodblocks for an exhibition. Her studio log records that at
-    2:10 p.m., a clamp slipped while she worked on the second block’s border, shifting the wood.
-    A photograph taken at 2:25 shows the border unfinished and the clamp reset beside it. When the
-    clamp slipped, she ______ the border.
+  - A printmaker began carving a block’s border at 1:50 p.m. At 2:10, a clamp slipped and shifted
+    the wood. By then, she ______ the border since 1:50; a photograph at 2:25 shows it unfinished.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: carved
-  B: was carving
+  B: had been carving
   C: had carved
   D: would carve
 key: B
 support:
   quotes:
-  - Her studio log records that at 2:10 p.m., a clamp slipped while she worked on the second block’s
-    border, shifting the wood.
-  - A photograph taken at 2:25 shows the border unfinished
-  convention: past-progressive-for-action-interrupted-by-past-event
+  - A printmaker began carving a block’s border at 1:50 p.m. At 2:10, a clamp slipped and shifted
+    the wood. By then, she
+  - the border since 1:50; a photograph at 2:25 shows it unfinished.
+  convention: past-perfect-progressive-for-duration-before-past-event
 rationale:
 - type: paragraph
-  text: Choice B is correct. The log places the clamp slip during the ongoing carving, and the 2:25
-    photograph shows the border still unfinished. The past progressive presents the action underway
-    when it was interrupted.
+  text: Choice B is correct. Since 1:50 marks an action continuing up to the past 2:10 reference
+    point, the past perfect progressive is required; the later photograph confirms the border was
+    still unfinished.
 - type: paragraph
-  text: Choice A is incorrect. The simple past presents the border work as a completed event; the
-    log says the clamp slipped during the work and the later photograph shows the border remained
-    unfinished.
+  text: Choice A is incorrect. The simple past does not express the action continuing from 1:50 up
+    to the 2:10 reference point, as since requires here.
 - type: paragraph
-  text: Choice C is incorrect. The past perfect would place the carving before the clamp slipped,
-    but the log places the slip during the work and the later photograph shows an unfinished border.
+  text: Choice C is incorrect. Had carved presents the carving as completed before the clamp slipped;
+    it does not express the continuing action marked by since.
 - type: paragraph
-  text: Choice D is incorrect. Would carve would place the carving later than the past reference
-    point, while the log says the carving was underway at 2:10.
+  text: Choice D is incorrect. Would carve places the action after the past reference point, but the
+    text says carving began at 1:50 and was ongoing at 2:10.
 distractors:
 - option: A
   error: aspect-mismatch
-  note: The simple past presents the border work as a completed event; the log says the clamp slipped
-    during the work and the later photograph shows the border remained unfinished.
+  note: The simple past does not express the action continuing from 1:50 up to the 2:10 reference
+    point, as since requires here.
 - option: C
   error: sequence-mismatch
-  note: The past perfect would place the carving before the clamp slipped, but the log places the
-    slip during the work and the later photograph shows an unfinished border.
+  note: Had carved presents the carving as completed before the clamp slipped; it does not express
+    the continuing action marked by since.
 - option: D
   error: future-in-past-mismatch
-  note: Would carve would place the carving later than the past reference point, while the log says
-    the carving was underway at 2:10.
+  note: Would carve places the action after the past reference point, but the text says carving began
+    at 1:50 and was ongoing at 2:10.
