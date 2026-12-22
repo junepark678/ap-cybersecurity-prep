@@ -222,8 +222,8 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == separation])
     wrong = {
-        "reports-parabola-y-intercept": -c,
-        "reports-lower-intersection-height": other_y,
+        "subtracts-height-magnitudes": abs(y) - abs(other_y),
+        "reports-upper-intersection-height": y,
         "reports-x-coordinate-gap": x - other,
     }
     for d in item["distractors"]:
@@ -235,8 +235,8 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "op": "plot",
             "expr": f"x^2-{p}*x-{c}-({m}*x+{b})",
             "reads": (
-                "zeros at x=−2 and x=7; intersection heights are −5 and 22, "
-                "so vertical distance is 27"
+                "zeros at x=−2 and x=7; read the original graphs at each zero "
+                "to get intersection heights −5 and 22, then compute |22−(−5)|=27"
             ),
         },
     ]

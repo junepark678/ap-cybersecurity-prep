@@ -35,21 +35,21 @@ rationale:
 - type: paragraph
   text: Choice D is correct. Equating the expressions gives x² − 5x − 14 = 0, so (x − 7)(x + 2) = 0 and the intersections have x-coordinates 7 and −2. Substitution gives heights 22 and −5, so the vertical distance is |22 − (−5)| = 27.
 - type: paragraph
-  text: Choice A is incorrect. Reporting the parabola’s y-intercept, −13, does not give the distance between the intersection heights.
+  text: Choice A is incorrect. The x-coordinates differ by 7 − (−2) = 9; that horizontal distance is not the requested vertical distance.
 - type: paragraph
-  text: Choice B is incorrect. Reporting the lower intersection height, −5, gives one y-coordinate rather than the vertical distance.
+  text: Choice B is incorrect. Subtracting the magnitudes of the intersection heights gives |22| − |−5| = 17, but the vertical distance must account for the heights being on opposite sides of zero.
 - type: paragraph
-  text: Choice C is incorrect. The x-coordinates differ by 7 − (−2) = 9; that horizontal distance is not the requested vertical distance.
+  text: Choice C is incorrect. Reporting the upper intersection height, 22, gives one y-coordinate rather than the vertical distance.
 distractors:
 - option: A
-  error: reports-parabola-y-intercept
-  note: Reports the parabola’s constant term −13, its y-intercept.
-- option: B
-  error: reports-lower-intersection-height
-  note: Reports the lower intersection height −5 instead of the vertical distance.
-- option: C
   error: reports-x-coordinate-gap
   note: Reports 7 − (−2) = 9, the horizontal coordinate gap.
+- option: B
+  error: subtracts-height-magnitudes
+  note: Subtracts |−5| from |22|, omitting that the heights are on opposite sides of zero.
+- option: C
+  error: reports-upper-intersection-height
+  note: Reports the upper intersection height 22 instead of the vertical distance.
 skeleton: Find the vertical distance between the intersection points of a line and a parabola.
 params:
   a: 2
@@ -66,9 +66,9 @@ bindings:
 - in: path
   text: <<m>>*x+<<b>>
 options:
-  A: '-13'
-  B: '-5'
-  C: '9'
+  A: '9'
+  B: '17'
+  C: '22'
   D: '27'
 key: D
 calculator_path:
@@ -80,4 +80,4 @@ calculator_path:
   reads: line y = 3x + 1
 - op: plot
   expr: x^2-2*x-13-(3*x+1)
-  reads: zeros at x=−2 and x=7; intersection heights are −5 and 22, so vertical distance is 27
+  reads: zeros at x=−2 and x=7; read the original graphs at each zero to get intersection heights −5 and 22, then compute |22−(−5)|=27
