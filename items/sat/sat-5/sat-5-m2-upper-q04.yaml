@@ -131,8 +131,11 @@ options:
 key: A
 calculator_path:
 - op: evaluate
-  expr: 13/5
-  reads: '2.6'
+  expr: ((1-2.5)*(5-9)+(2-2.5)*(8-9)+(3-2.5)*(10-9)+(4-2.5)*(13-9))/((1-2.5)^2+(2-2.5)^2+(3-2.5)^2+(4-2.5)^2)
+  reads: 'Fit the least-squares line to the raw input/output pairs (1, 5), (2, 8), (3, 10), (4, 13); slope 2.6'
+- op: evaluate
+  expr: 9-2.6*2.5
+  reads: 'Intercept 2.5'
 - op: evaluate
   expr: 2.6*6+2.5
   reads: '18.1'
