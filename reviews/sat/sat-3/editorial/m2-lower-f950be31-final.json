@@ -1,0 +1,178 @@
+[
+ {
+  "item": "sat-3-m2-lower-q01",
+  "item_hash": "f68db1320dc5b80350e8b0b77a8daf6fb33faac9ff8f978e4c5e0c47da71e55e",
+  "slot_hash": "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "A=3. The rationale for D=14 misstates the intercept as magnitude 3. Form 3 M1 q02 shares the intersection (3,9), supplying the keyed value and explaining distractor C.",
+  "findings": [
+   "Correct D’s rationale to add the slope 11 and smaller root 3. The absolute value of the actual intercept is 24, so the rationale as written would produce 35.",
+   "Replace the line so neither intersection point or coordinate pair repeats sat-3-m1-q02. Recompute the options, rationale, and calculator expressions with the new roots."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q03",
+  "item_hash": "3b9255927a52eebb7d1cae548271fcadf2f6cd25713a9173d5541043b9b2cf03",
+  "slot_hash": "624200045688b42ed334c0f0d1cf8ca76ecc1dfc7b30877286dc09253dc92b7f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "B=0.47. Form 2 M1 q04 gives the identical 8/17 answer and the exact ratios behind C=0.53 and D=0.88. Moving the right-angle label does not change the solution.",
+  "findings": [
+   "Use a different triangle whose sine and distractor ratios differ from sat-2-m1-q04. Regenerate the SVG, both text alternatives, options, and rationale for the new side lengths."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q07",
+  "item_hash": "945567018975192a161a87f13b07c28ad462751b7108e98f289b6f8b2acff8ab",
+  "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "231. The visible list makes the graph optional, and the 276×1470 SVG labels 41 y-ticks. The long description omits f(5). The secondary explanation assumes a quadratic rule.",
+  "findings": [
+   "Move the full set of integer coordinate pairs into the figure long description, with x-values explicit. Remove the visible seven-value list to make the graph the source for sighted students.",
+   "Replot with separate horizontal and vertical scales, fewer major y-labels, and legible integer gridlines or plotted markers. Preserve exact readings of f(0)=11 and f(5)=21.",
+   "Use the direct graph read in the rationale. Remove the secondary derivation that infers a quadratic rule from the vertex and one point, since the prompt does not stipulate a quadratic."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q08",
+  "item_hash": "bb0ec45413873896ecd45b1840792f0c15754e680843e3e7508424ffff465586",
+  "slot_hash": "3a1adae064a180b5e8419692d5fcd1ee784c17783fa72fcf44d8dd8dd3097786",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "pass",
+  "note": "D=4 from 3≤x<5. A is 3−5, B is 6−3−3, and C is the least feasible integer. Form 3 M1 q07 shares the greatest-integer routine with different bounds and results.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q10",
+  "item_hash": "7057f7fcda1004c5bd6752fbd316a5b3d6c51ab2b1630682d2b2c91b3d26d791",
+  "slot_hash": "77d2788a6dbf12c1f565b76259631ef1970826d1597a50f5481a12bf7e00b49c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "pass",
+  "note": "C=16 from x²−6x+5=0. A reports |b|, B evaluates 36−5·5, and D reports c². The other squared equations and quadratic peers require different outputs.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q11",
+  "item_hash": "dc90f1c1a88fd0cffe54ae1bbea0a5c3a5e4643caa16a2936cd874709268f83f",
+  "slot_hash": "f46af6ca0089c79a4f98f837082a47b84e916b14dff264e09ba24aaaaff124b8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "pass",
+  "note": "B=2500. The calculator reverses both rates. A and D undo one rate each, and C reports the endpoint. Form 1 M1 q09 shares the inverse-change pattern and 20% increase, with different intermediate and final values.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q14",
+  "item_hash": "c94e2cc4ff3ef31efcfbd46bcc93e4423c38ec89d92d8cd777fc599011b3a437",
+  "slot_hash": "e908206c8fb003edaee38cd63032d708d2431b3d5dfe9c751b080b32189158db",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "A=120. The C rationale describes reversing a subtraction but calculates √(26²+10²). The distractor note correctly describes adding the squares and rounding the computed leg to 28.",
+  "findings": [
+   "Change the C rationale to say that the student adds the squares, rounds √776≈27.9 to 28, then calculates 10·28/2=140. Match the existing distractor note."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q15",
+  "item_hash": "45c4ad48045214fce1fbb76eced4883cfd41b671a325bc660989d7ba2e28788e",
+  "slot_hash": "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "D=16. Form 2 M1 q16 supplies the same line, 3x+1, including the common anchor (1,4). Its intermediate rule reduces this item to substituting x=5.",
+  "findings": [
+   "Change both slope and intercept, and choose marked points that do not repeat sat-2-m1-q16. Update and verify the plot, text alternatives, options and rationale while keeping the request outside the displayed window."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q18",
+  "item_hash": "5534d0ffd73c5f51e739c418366a326afbdd0e61370604741aea9e10cff1ef4c",
+  "slot_hash": "68e2728043fe7e6488664c26e079ba7b68beef510ed83d97096e2ac2d99d8870",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "2 is the greater root. The distractor value 8 does not follow the stated normalized numerator 1+3 with division omitted.",
+  "findings": [
+   "Keep 8 and rewrite its error as omitting the denominator 4 from the unnormalized calculation (2+√36)/4. Alternatively use 4 with the existing normalized calculation."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q19",
+  "item_hash": "820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5",
+  "slot_hash": "ceb6712ac3b380b1ee914260c475b0337317677fbef711a3bacf53b439d8ffdd",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "pass",
+  "note": "20.25=81/4 from 243/12. The calculator expression and all three distractor calculations check. The table text preserves each measurement–frequency pair.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q21",
+  "item_hash": "0ae0e02189a8da39f576097538cf22c7c0aff74051ca4f9d6b43540095d5107d",
+  "slot_hash": "380bf62198acec2ac566d73cfaa522f9b83a5332c8288667cd6d74c05b97f652",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "A=15. Using the given x=5 directly as p yields the key. The intended solve reduces to 3p=15 and x+5=20, with too little demand for the frozen hard slot.",
+  "findings": [
+   "Choose data with p distinct from the given solution x and require an additional meaningful linear inference. For example put p on both sides of the first equation after substitution and use p in a non-unit coefficient in the second.",
+   "Rebuild distractors from the revised equations. Include direct reuse of the given x as p as an incorrect result if it produces a distinct, plausible option."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q22",
+  "item_hash": "7ef8f663cc3506a8f7565ca56d1136b41855bb7088874472778297f509ca05cf",
+  "slot_hash": "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f950be31a824c324c71e54ee30bff1ad055be09e",
+  "verdict": "revise",
+  "note": "D=7. The printed factor x−7 identifies the largest listed option as an allowed root, and the interval removes only the negative root. This bypasses graphing and undershoots the frozen hard slot.",
+  "findings": [
+   "Supply an expanded nonlinear expression and a comparison line that require finding the intersections. Choose an interval excluding the rightmost intersection while retaining two others, and rebuild the choices and graphing support."
+  ]
+ }
+]

@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: oral-history-tagging-comparative-use
+  evidence_kind: notes-method-and-purpose
+  direction: connect-contribution-to-use
+passage:
+  kind: notes
+  lead: 'A student is writing a short historical profile of a community archive and wants to show
+    how volunteers’ work helps historians study hiring practices:'
+  notes:
+  - The project began in 2019 to preserve accounts of work at a decommissioned harbor.
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  - Historians compare those tagged passages to study how hiring practices differed across occupations.
+  - The archive has collected 86 interviews from three waterfront neighborhoods.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish this
+    goal?
+options:
+  A: Volunteers’ interview transcripts and job tags let historians compare hiring across occupations.
+  B: The harbor archive holds 86 interviews gathered from three waterfront neighborhoods.
+  C: Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  D: Since 2019, volunteers have helped preserve accounts of work at the decommissioned harbor.
+key: A
+support:
+  quotes:
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  notes:
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice A is correct. This combines the volunteers’ specific work with the historians’ use
+    of the tagged passages to compare hiring practices.
+- type: paragraph
+  text: Choice B is incorrect. This gives the collection’s size and reach but omits what volunteers
+    do and how historians use the material.
+- type: paragraph
+  text: Choice C is incorrect. This states the volunteer procedure but omits the comparison historians
+    make with the tagged passages.
+- type: paragraph
+  text: Choice D is incorrect. This gives the project’s general purpose and duration but not the
+    transcription and tagging work or its research use.
+distractors:
+- option: B
+  error: scale-without-method-or-use
+  note: This gives the collection’s size and reach but omits what volunteers do and how historians
+    use the material.
+- option: C
+  error: method-without-research-use
+  note: This states the volunteer procedure but omits the comparison historians make with the tagged
+    passages.
+- option: D
+  error: background-without-specific-contribution
+  note: This gives the project’s general purpose and duration but not the transcription and tagging
+    work or its research use.

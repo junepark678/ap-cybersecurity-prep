@@ -1,0 +1,282 @@
+[
+ {
+  "item": "sat-2-r1-q16",
+  "item_hash": "9dcb19c24787d54adaa1f23db33ab4ffd5b506b2e6b0eefd27129247263eeff6",
+  "slot_hash": "d88ac6db7ee8461d2987ec82058cf49b9ab287826ff157fd240d9b57d01d4cd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "B joins the two complete clauses. D’s rationale wrongly requires an independent clause after a colon, which can also introduce an explanatory phrase or list.",
+  "findings": [
+   "D is poorly rejected by a false colon rule. Explain why the colon is unwarranted in this sentence, or replace D with a semicolon before the because-clause and explain why it strands that clause."
+  ]
+ },
+ {
+  "item": "sat-2-r1-q18",
+  "item_hash": "a2876e212c0c0e8be97d3dda19460cd7897bf4ddd50c2675d9a591e99031bacd",
+  "slot_hash": "919a5acb300c8a2e627696129b60d5a55da422fa80bbcee58f540bcdb82c8501",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "A repeats Q16’s semicolon over splice and fusion two slots later. D then reduces the hard item to recognizing singular window frames after the correct mark is known.",
+  "findings": [
+   "Q16’s calibration answer transfers directly to the punctuation decision in A versus B and C. Rework this hard slot around an internal nonessential modifier with plausible choices for both of its boundaries."
+  ]
+ },
+ {
+  "item": "sat-2-r1-q19",
+  "item_hash": "9d55d4480cde54ee6b26da098c6618552a0de96451ffcad4b385aecf184dbf75",
+  "slot_hash": "3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "C coordinates two independently stated field measures. D leaves which without a grammatical role because logged already has an object. The similar peer frame changes the activity and final distractor.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q20",
+  "item_hash": "0712da93100b0c2f7320ed07a11d8b99ce43cc008146d0920b09da9a473c7341",
+  "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "A uses the conventional comma. D also reads as acceptable coordination of two short, closely related clauses. The rationale treats the comma as mandatory in that context.",
+  "findings": [
+   "D can omit the comma in a compact contrast without losing clarity. Move the comma after but in D so it clearly separates the conjunction from the unmodified subject, and explain that error."
+  ]
+ },
+ {
+  "item": "sat-2-r1-q22",
+  "item_hash": "1d598d3a8817f0bc740f8ca640b84acf5eda6366bb30c2c7a32d6e2cd1913685",
+  "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "C attaches a dependent contrast to the main clause. D strands it after a semicolon. Lower Q15 repeats that solution and is the stronger candidate for replacement.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q23",
+  "item_hash": "905b49aec7bc8d4a0b68e2141d853834ab8742b3b01c65d8f0364a010c8554ce",
+  "slot_hash": "5832737ada959d62a1d2341d26fffd848bccd9fff5d9ae4dbd7250948b0696df",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "D draws a qualified inference from the post-opening rail arrivals. A is true background and fails to illustrate the pattern, B contradicts later visits, and C invents a route motive.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q25",
+  "item_hash": "c73cc28d3e25686f6c5f69e5f4c0f726b4df970e7ca534152ce6cada8876ebab",
+  "slot_hash": "20d64366e8fa0b7a8f8b2c75e26c6f0c3d75ceef884796b659cb545506b28ec3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "D explicitly connects scan-based study to storage and limited handling of the brittle map. B and C each supply one side of the requested explanation.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q27",
+  "item_hash": "b0253eaab94b14d664da3280de94ca50ca7a22a275055af01af8ce943b7358fc",
+  "slot_hash": "82f77ab07f506dbd0c786ac50236c229eccfa133b4cc174481b4525ed503bc3b",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "D joins newly visible symbols and dates to the limit guides explain on tours. C supplies the uncertainty alone and B describes the procedure without stating the discovery.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q15",
+  "item_hash": "1cac751578272ad311feb1dc70f8c3ddbb7e8de6a7e07e278cc62b1f463c86f6",
+  "slot_hash": "b53c3e8e1225c073c0acc48afbb7a4a16ed4a8defa98c58455c6fa1e639ecdf8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "B repeats Q22’s comma-plus-whereas versus semicolon-plus-whereas comparison on coastal seedlings. A and D differ from B chiefly in whether their cause or condition fits.",
+  "findings": [
+   "The same coastal seedling contrast and punctuation contrast reapply the earlier module’s solution. Replace the item with an easy punctuation task using a different construction, such as separating three parallel items in a sampling inventory."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q16",
+  "item_hash": "423f339b027e329ff889db0167656ad00cf98f8db969a36ca15e37a77c3e8807",
+  "slot_hash": "524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "C joins two statements about a report. Page-number ink neither explains nor expands the separation of observations and interpretations in context, eliminating B and D on their stated relations.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q18",
+  "item_hash": "0140d902d0d59ebe3de95e0669e3d88bce572749597b97fc52c8206033d12bf9",
+  "slot_hash": "a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "B clearly identifies the samples. D is also grammatical and can describe comparing the readings with one another before comparing each with a collection-site measure.",
+  "findings": [
+   "The rationale rejects D only by conflating two possible comparisons. Replace D with an opening such as 'Once equilibrated overnight,' which attaches to the team in the completed sentence."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q25",
+  "item_hash": "7a441ba7c7d54d59a1b5d4b0af42bb3059841b6a5ae76c90966a91850a29b073",
+  "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "A gives the intended concession. All four options already end in a comma, so insertion before the passage’s comma yields two commas in every completion.",
+  "findings": [
+   "Remove the trailing comma from A–D and retain the passage’s comma. Explain that C could describe a method but fails to connect the surviving use to the preceding limitation."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q26",
+  "item_hash": "ac1983fc272694c23bcc701b0deabe9aecff51b7d475b05c35e5c4d6ea2446b4",
+  "slot_hash": "339379c7e3c206de22525509db7de6dcdd379202d97e1f49b26577245af212b1",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "B identifies and locates the lighthouse and explains its clear-night signal to approaching ships. A and C omit that role, and D claims safety in poor visibility without support.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q27",
+  "item_hash": "028efdbdc5a27e8ad3412e9ead36da48686fcf6f24ef5535db15f0950b6f9bb6",
+  "slot_hash": "249f85144751b98ed2e296e2a1d86dc7b23036668cd0e94a3a1517c3dc440e90",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "D fits the intended synthesis, but the stated goal asks what residents say the project helps identify. The survey reports why participating residents said they joined.",
+  "findings": [
+   "Ask what surveyed participants said they joined to identify, and identify the 81 percent in D as surveyed participants. The revised question and answer then report motivation and the stated denominator directly."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q15",
+  "item_hash": "33ed63473fde9e6b82208519dc525a558768dfccf9ffae111257f443b2d03a1d",
+  "slot_hash": "2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "B marks the reversal of the forecast. C could occupy the punctuation frame but would assert a consequence. A and D make the clause dependent inside a fixed independent-clause boundary.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q16",
+  "item_hash": "b38f0a0b64eef62616a62b2d0edb1bc41dc286ac9fcee719dc37132a61419513",
+  "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "C is the singular possessive. The previous sentence already prints council’s copy, giving away the apostrophe placement in council’s own copy.",
+  "findings": [
+   "Refer to 'the dated copy' or use 'the clerk had dated one copy' in the previous sentence. Retain the earlier one-council context so singular possession must be inferred at the blank."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q18",
+  "item_hash": "4878fd2bd3167f478542ad3a849008637f587f6cf8b181ade7e7908bc56ab084",
+  "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "D introduces the list. A actually reads 'which cooling each solution …' and lacks a finite relative-clause predicate. The rationale cites wording absent from the item.",
+  "findings": [
+   "Correct A’s rationale, distractor note, and error label to identify the missing finite predicate after which. Put the list’s first word in each option so the period distractor starts with capitalized Cooling and tests the fragment itself."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q20",
+  "item_hash": "e75a5dc07198ff8553aef892170b3d4321a3b0839b2ba492a39712f1f332f244",
+  "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "revise",
+  "note": "A repeats the earlier-event past perfect from Forms 1, 3 and 5. The explicit 1940 ending and 1941 conversion narrow this hard slot to one local tense distinction.",
+  "findings": [
+   "Replace the simple date-order completion with a harder past-tense task requiring readers to infer event order across sentences, and use options that all agree with the subject so agreement alone cannot eliminate C."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q21",
+  "item_hash": "94f6e4cbd840dce705aba050784619eecc0076c123c14179ea69c0ce3f010045",
+  "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "D follows proximity agreement with singular map label. Peers with along with or unlike test identification of the head subject, a different agreement decision.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q26",
+  "item_hash": "9fb34fa26d1a22bd1beaeee5ddf97c3a6d978599b1f1feeccdacc9c64268a714",
+  "slot_hash": "8467017d228fff4f2d1f3e5b21bb7fda7bee773d136f6270e68438a7e005d6b2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+  "verdict": "pass",
+  "note": "B preserves the predominant hole count, the possible lower second tone, and the limit on the maker’s intent. C asserts intent and D adds a firing mechanism absent from the notes.",
+  "findings": []
+ }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-r2-lower-q04",
+  "item_hash": "4eb44c27047206d30427a965feb0363c66a3feb4db41a6e63a28c725e7e2ec42",
+  "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "08f63d3656939fd6478bf2087afde7020c537b28",
+  "verdict": "pass",
+  "note": "D describes an authorization already granted whose effect depends on a dated permit. A misses the binding vote, B confuses the pending reopening with the granted authorization, and C ignores the permit condition.",
+  "findings": []
+ }
+]

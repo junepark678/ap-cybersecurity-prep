@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-squared-binomial-conjugates-new-shift
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expansion
+  direction: find-linear-coefficient
+stem:
+- type: paragraph
+  text: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Expanding gives (x² + 14x + 49) − (x² − 14x + 49) = 28x. Factoring independently
+    gives 14·2x = 28x.
+- type: paragraph
+  text: Choice A is incorrect. Incorrectly combines the two linear contributions as three times the shift,
+    giving 3(7)x = 21x.
+- type: paragraph
+  text: Choice C is incorrect. Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
+- type: paragraph
+  text: Choice D is incorrect. Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
+distractors:
+- option: A
+  error: combines-linear-terms-incorrectly
+  note: Incorrectly combines the two linear contributions as three times the shift, giving 3(7)x = 21x.
+- option: C
+  error: adds-shift-magnitudes
+  note: Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
+- option: D
+  error: doubles-one-linear-contribution
+  note: Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
+skeleton: Expand the two squared binomials, combine like terms, and verify the resulting coefficient by
+  factoring the difference of squares.
+params:
+  shift: 7
+task: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
+bindings:
+- in: stem
+  text: Which expression is equivalent to (x + <<shift>>)² − (x − <<shift>>)² for all values of x?
+options:
+  A: 21x
+  B: 28x
+  C: 35x
+  D: 42x
+key: B

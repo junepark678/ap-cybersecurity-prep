@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claims
+  concept: originals-versus-facsimiles
+  evidence_kind: contrasting-design-rationales
+  direction: cultivation-versus-flexible-access
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A town council is planning a harbor-history exhibit. One proposal would display original logbooks
+      and letters in a climate-controlled room. Its authors say seeing the handwriting would help
+      visitors understand how sailors recorded daily work, though the fragile pages need supervision.
+  - label: Text 2
+    paragraphs:
+    - A second proposal would store originals and show high-resolution facsimiles. Visitors could handle
+      copies and compare pages without risking damage; more people could examine them at once.
+stem:
+- type: paragraph
+  text: >-
+    The proposals value both access and preservation, but assign them different weight. Which choice
+    best describes their disagreement?
+options:
+  A: Whether the exhibit should include letters as well as logbooks
+  B: Whether copies would let more visitors examine and compare the records
+  C: Whether visitors should be able to handle the records during the exhibit
+  D: Whether visitors should see original records or facsimiles
+key: D
+support:
+  quotes:
+  - seeing the handwriting would help visitors understand how sailors recorded daily work
+  - store originals and show high-resolution facsimiles
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first accepts supervision so visitors can encounter originals; the second
+    protects them by keeping them stored and offering copies for handling and comparison.
+- type: paragraph
+  text: Choice A is incorrect. Neither proposal excludes letters or argues about which record types to include; both discuss how the records should be displayed.
+- type: paragraph
+  text: Choice C is incorrect. The second lets visitors handle copies, but the first does not say visitors
+    should handle the original records.
+- type: paragraph
+  text: Choice B is incorrect. Both proposals address the same records, but the second says more people
+    could examine them; that access benefit is not the core trade-off between the proposals.
+distractors:
+- option: A
+  error: unsupported
+  note: Neither proposal excludes letters or argues about which record types the exhibit should include.
+- option: C
+  error: not-disputed
+  note: The second lets visitors handle copies, but the first does not say visitors should handle
+    the original records.
+- option: B
+  error: design-option
+  note: The second does offer wider access, but that alone omits the first proposal’s reason for displaying originals.

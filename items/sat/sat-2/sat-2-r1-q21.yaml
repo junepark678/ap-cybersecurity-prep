@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: postverbal-plural-subject
+  evidence_kind: postverbal-plural-subject
+  direction: conventions
+passage:
+  kind: text
+  paragraphs:
+  - At the River District Oral History Archive, catalogers preserve interviews with former canal
+    workers. Each recording documents routines such as opening locks, repairing towpaths, and moving
+    freight by barge. Among the archive’s newly cataloged materials ______ two interviews in which
+    workers describe how seasonal floods changed their daily routes.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: are
+  B: is
+  C: has been
+  D: being
+key: A
+support:
+  quotes:
+  - Among the archive’s newly cataloged materials ______ two interviews
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. The subject, “two interviews,” follows the verb. “Among the archive’s
+    newly cataloged materials” is an introductory prepositional phrase, so the plural subject requires
+    “are.”
+- type: paragraph
+  text: Choice B is incorrect. “Is” is singular, but the postverbal subject “two interviews” is
+    plural.
+- type: paragraph
+  text: Choice C is incorrect. “Has” is singular and does not agree with the plural subject “two
+    interviews.”
+- type: paragraph
+  text: Choice D is incorrect. “Being” is nonfinite and cannot serve as the sentence’s main verb.
+distractors:
+- option: B
+  error: singular-agreement
+  note: “Is” is singular, but the postverbal subject “two interviews” is plural.
+- option: C
+  error: singular-auxiliary
+  note: “Has” is singular and does not agree with the plural subject “two interviews.”
+- option: D
+  error: nonfinite-predicate
+  note: “Being” is nonfinite and cannot serve as the sentence’s main verb.

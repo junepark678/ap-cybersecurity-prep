@@ -1,0 +1,20 @@
+schema_version: 1
+id: sat-5-m1-q07
+kind: function-graph
+title: A linear function
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - 16
+grid:
+  step: 1
+scale: 30
+curves:
+- id: line
+  expr: 2*x+1
+  domain:
+  - 0
+  - 6

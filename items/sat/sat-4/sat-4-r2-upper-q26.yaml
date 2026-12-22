@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q26
+slot:
+  number: 26
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: portable-rice-parcel-presentation
+  evidence_kind: vendor-adaptation-and-audience
+  direction: explain-purpose-and-retention
+passage:
+  kind: notes
+  lead: 'A neighborhood food festival is preparing a program note about one vendor adapting a familiar dish.
+    Explain the change, whom it accommodates, and what the vendor retains:'
+  notes:
+  - One vendor sells a rice parcel traditionally wrapped in leaves.
+  - The vendor offers its filling in a small bowl with a spoon, easier to manage while walking between stalls.
+  - The bowl also lets visitors sample a smaller portion before choosing.
+  - The leaf-wrapped parcel remains available for customers who want the customary, portable serving.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
+options:
+  A: The vendor serves a sample-sized bowl for visitors moving between stalls and keeps the customary leaf-wrapped
+    parcel for customers who prefer that serving.
+  B: The vendor serves the filling in a bowl to make it easier to manage between stalls, replacing the leaf-wrapped
+    parcel for festival visitors.
+  C: The vendor keeps the familiar leaf-wrapped parcel for customers who want a portable meal, while offering
+    the filling in a bowl to visitors who prefer the customary form.
+  D: The vendor adapts a familiar rice parcel for the festival, where visitors can choose among several foods.
+key: A
+support:
+  notes:
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice A is correct. It links the bowl to both sampling a smaller portion and moving between stalls,
+    while retaining the customary serving for other customers.
+- type: paragraph
+  text: Choice B is incorrect. It links the bowl to walking between stalls but incorrectly says the vendor
+    replaces the customary parcel and omits the sampling benefit.
+- type: paragraph
+  text: Choice C is incorrect. It preserves the parcel for customers seeking portability, but assigns the
+    customary-form preference to bowl users and omits smaller-portion sampling.
+- type: paragraph
+  text: Choice D is incorrect. It gives the festival context but not the vendor's specific serving change,
+    the needs it meets, or what remains available.
+distractors:
+- option: B
+  error: customary-option-omitted
+  note: It links the bowl to walking between stalls but incorrectly says the vendor replaces the customary parcel and omits the sampling benefit.
+- option: C
+  error: reversed-audience-reason
+  note: It assigns the customary-form preference to bowl users and omits smaller-portion sampling.
+- option: D
+  error: generic-summary
+  note: It gives festival context but not the serving change, needs met, or what remains available.

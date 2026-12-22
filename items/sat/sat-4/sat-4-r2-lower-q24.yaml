@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: contrast-response
+  evidence_kind: design-limitation
+  direction: prototype-test
+passage:
+  kind: text
+  paragraphs:
+  - A theater workshop is building a lightweight set that can be reused for several productions. The design
+    team has measured the stage door and marked panels that fit through it. They plan to use hinged frames
+    so the walls can fold flat between shows. ______ The workshop therefore tested a cardboard corner
+    first, checking whether it stayed upright when a performer leaned against it. If the test holds, the
+    crew can build the full frames with less material waste.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: As a result, the crew canceled the next three productions.
+  B: However, the sketch left the hinged corner’s strength untested.
+  C: For example, the stage door is painted dark green.
+  D: Similarly, other theaters often build temporary walls.
+key: B
+support:
+  quotes:
+  - A theater workshop is building a lightweight set that can be reused for several productions.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The sentence introduces a limitation in the initial design, and the next
+    sentence responds with a test of that specific concern. ‘However’ signals a contrast with the earlier
+    plan.
+- type: paragraph
+  text: Choice A is incorrect. Nothing indicates that the reusable-set plan caused canceled shows.
+- type: paragraph
+  text: Choice C is incorrect. The door's color does not illustrate a design problem or motivate the corner
+    test.
+- type: paragraph
+  text: Choice D is incorrect. A general comparison does not identify the unresolved issue that the test
+    addresses.
+distractors:
+- option: A
+  error: unsupported-consequence
+  note: Nothing indicates that the reusable-set plan caused canceled shows.
+- option: C
+  error: irrelevant-example
+  note: The door's color does not illustrate a design problem or motivate the corner test.
+- option: D
+  error: weak-comparison
+  note: A general comparison does not identify the unresolved issue that the test addresses.

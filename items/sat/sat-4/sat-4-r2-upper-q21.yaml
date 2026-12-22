@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: tense-and-aspect
+  concept: future-perfect-passive-at-shipping-deadline
+  evidence_kind: future-deadline-and-completed-action
+  direction: mark-prior-completion
+passage:
+  kind: text
+  paragraphs:
+  - A theater archive is preparing a set of costumes for a loan exhibition opening on October 3.
+    Staff are photographing each garment and entering its repairs in the catalog. By the time the
+    crates leave on October 1, every costume ______ and assigned a padded case.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: is being cataloged
+  B: will have been cataloged
+  C: will have cataloged
+  D: will have been cataloging
+key: B
+support:
+  quotes:
+  - By the time the crates leave on October 1
+  - every costume
+  - assigned a padded case
+  convention: tense-sequence
+rationale:
+- type: paragraph
+  text: Choice B is correct. “By the time the crates leave on October 1” sets a future deadline.
+    The future-perfect passive marks cataloging as complete by then and parallels the passive phrase
+    “assigned a padded case.”
+- type: paragraph
+  text: Choice A is incorrect. This is present-progressive passive and describes cataloging in progress,
+    not completion by the future October 1 deadline.
+- type: paragraph
+  text: Choice C is incorrect. This active form makes each costume the cataloging agent, although
+    staff perform the cataloging.
+- type: paragraph
+  text: Choice D is incorrect. This says each costume will have been doing the cataloging; it incorrectly
+    makes the costume the agent and does not parallel the passive “assigned.”
+distractors:
+- option: A
+  error: present-progressive-passive
+  note: This is present-progressive passive and describes cataloging in progress, not completion
+    by the future October 1 deadline.
+- option: C
+  error: active-agent-mismatch
+  note: This active form makes each costume the cataloging agent, although staff perform the cataloging.
+- option: D
+  error: future-perfect-progressive
+  note: This says each costume will have been doing the cataloging; it incorrectly makes the costume
+    the agent and does not parallel the passive “assigned.”

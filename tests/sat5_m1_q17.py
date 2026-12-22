@@ -1,0 +1,315 @@
+"""Independent mathematical checks for SAT-5 module 1 questions 17–22."""
+
+from __future__ import annotations
+
+from copy import deepcopy
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sat_form_checks as checks
+from apcy import sat_figures
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q17") if item is None else item
+    af, aq, bf, br = checks.inputs(
+        item,
+        "a_fixed", "a_quadratic", "b_fixed", "b_rate",
+        task="what is either plan’s cost?",
+        bindings=[checks.bound(
+            "stem",
+            r"Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?",  # noqa: E501
+        )],
+    )
+    checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
+    checks.need((af, aq, bf, br) == (50, 2, 30, 14), "frozen plan parameters changed")
+    checks.need(item["calculator_path"] == [
+        {"op": "plot", "expr": "50+2*x^2", "reads": "This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2."},  # noqa: E501
+        {"op": "plot", "expr": "30+14*x", "reads": "At the selected intersection x = 2, both plans cost 58 dollars."},  # noqa: E501
+    ], "graph evidence does not identify the selected crossing and cost")
+    # Factor the equality after moving all terms to one side; independently verify both model values.  # noqa: E501
+    disc = (br / aq) ** 2 - 4 * (af - bf) / aq
+    roots = ((br / aq - disc**0.5) / 2, (br / aq + disc**0.5) / 2)
+    checks.need(roots == (2, 5), "intersection roots disagree")
+    lo, hi = roots
+    target = af + aq * lo**2
+    checks.need((target, bf + br * lo) == (58, 58), "selected shared cost disagrees")
+    key = checks.entry_checks(item, [target])
+    wrong = {"treats-squared-input-as-linear": af + aq * lo, "selects-larger-intersection": bf + br * hi, "drops-linear-plan-fee": br * lo}  # noqa: E501
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record("exact", "intersections x=2,5; smaller gives shared cost 58", ["solve quadratic equality", "evaluate both costs"], key)  # noqa: E501
+
+
+def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q18") if item is None else item
+    x1, y1, x2, y2, total = checks.inputs(
+        item, "x_one", "y_one", "x_two", "y_two", "coordinate_sum",
+        task="What is the point’s x-coordinate?",
+        bindings=[checks.bound("stem", r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has \(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?")],  # noqa: E501
+    )
+    m = Fraction(y2-y1, x2-x1)
+    intercept = y1 - m*x1
+    x = Fraction(total-intercept, 1+m)
+    y = m*x+intercept
+    # Starting at the first point, use the slope to track how the coordinate sum changes.
+    step = Fraction(total - (x1 + y1), 1 + m)
+    x_from_step = x1 + step
+    checks.need((m, intercept, x, y, step, x_from_step) == (Fraction(-2), 3, -6, 15, -5, -6), "line and coordinate-sum solution disagree")  # noqa: E501
+    key = checks.entry_checks(item, [x])
+    wrong = {"treats-calibration-y-as-intercept": Fraction(total-(y1), 1+m), "reverses-slope-sign": Fraction(total-(y1+m*x1), 1-m), "sets-y-equal-coordinate-sum": Fraction(total-intercept, m)}  # noqa: E501
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record("exact", f"line y={m}x+{intercept}; constrained point=({x},{y})", ["infer slope and intercept then solve sum", "track coordinate-sum change from a known point"], key)  # noqa: E501
+
+def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q19") if item is None else item
+    w, h, cw, lower, stub, rate = checks.inputs(
+        item,
+        "width",
+        "height",
+        "cut_width",
+        "lower_height",
+        "top_stub",
+        "rate",
+        task="How many milliliters of coating are needed for the entire remaining panel?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. Its total height is 12 centimeters, and the labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>> milliliters of coating.",  # noqa: E501
+            ),
+            checks.bound("figure", "<<width>>", "segments.ab.label"),
+            checks.bound("figure", "<<top_stub>>", "segments.ce.label"),
+            checks.bound("figure", "<<lower_height>>", "segments.ga.label"),
+            checks.bound("figure", "<<cut_width>>", "segments.fg.label"),
+            checks.bound(
+                "figure",
+                "L-shaped panel: width 16 cm, total height <<height>> cm, "
+                "lower height <<lower_height>> cm",
+                "title",
+            ),
+        ],
+    )
+    nh = h - lower
+    base = ROOT / "items/sat/sat-5"
+    spec = checks.load_yaml(base / item["figure"]["spec"])
+    svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
+    checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure specification")
+    pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
+    checks.need(
+        pts["B"][0] - pts["A"][0] == w
+        and pts["C"][1] - pts["A"][1] == h
+        and pts["C"][0] - pts["E"][0] == stub
+        and pts["G"][1] - pts["A"][1] == lower
+        and pts["C"][1] - pts["F"][1] == nh
+        and pts["F"][0] - pts["G"][0] == cw,
+        "figure geometry and labels disagree",
+    )
+    area = w * h - cw * nh
+    answer = area * rate
+    alt_form = (w - cw) * h + cw * (h - nh)
+    checks.need(area == alt_form == 142 and answer == 1136, "area/coating calculations disagree")
+    opts = {
+        k: Fraction(checks.bc_items.plain_option(v).replace(",", ""))
+        for k, v in item["options"].items()
+    }
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "lower-height-as-notch-height": (w * h - cw * lower) * rate,
+        "adds-cutout-to-lower-rectangle": (w * (h - nh) + cw * nh) * rate,
+        "coats-full-bounding-rectangle": w * h * rate,
+    }
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    desc = item["figure"]["alt"] + " " + item["figure"]["long_description"]
+    for phrase in ("16 cm", "12 cm", "7 cm", "6 cm", "labelled 10"):
+        checks.need(phrase in desc, f"accessible description omits {phrase}")
+    return checks.record(
+        "exact",
+        f"area={area} cm2; coating={answer} ml",
+        ["infer notch height then subtract cutout", "sum two remaining rectangles"],
+    )
+
+
+def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q20") if item is None else item
+    n, t, c = checks.inputs(
+        item,
+        "n",
+        "success_t",
+        "success_c",
+        task="Which conclusion is best supported?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "A community center randomly assigns <<n>> adult volunteers, all of whom agreed to take part, to one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the usual reminder.",  # noqa: E501
+            ),
+            checks.bound(
+                "stem",
+                "After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of those assigned the usual reminder completed all scheduled shifts.",  # noqa: E501
+            ),
+        ],
+    )
+    size = n / 2
+    pt = t / size
+    pc = c / size
+    diff = pt - pc
+    checks.need(
+        size == 60 and pt == Fraction(13, 20) and pc == Fraction(1, 2) and diff == Fraction(3, 20),
+        "study proportions disagree",
+    )
+    checks.keyed(item, [k for k, v in item["options"].items() if k == "B"])
+    wrong = {
+        "raw-count-gap-and-overgeneralize": (t - c, "overgeneralizes"),
+        "randomization-guarantees-generalization": (diff, "overgeneralizes"),
+        "volunteer-status-erases-randomization": (
+            "causal comparison rejected",
+            "no within-study comparison",
+        ),
+    }
+    for d in item["distractors"]:
+        checks.need(d["error"] in wrong, f"unknown distractor {d['error']}")
+    checks.need(
+        "9 percentage points" in item["options"]["A"]
+        and "all adults" in item["options"]["C"]
+        and "cannot support a causal comparison" in item["options"]["D"]
+        and "chance remains" in item["options"]["B"]
+        and "all adults" in item["options"]["B"],
+        "distractors do not express their stated errors",
+    )
+    return checks.record(
+        "structural",
+        "65%−50%=15 pp; random assignment supports a causal reading; volunteers limit scope",
+        ["compare group proportions", "separate assignment from sampling"],
+    )
+
+
+def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q21") if item is None else item
+    s, p, power = checks.inputs(
+        item,
+        "total",
+        "product",
+        "power",
+        task="What is the value of",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"For real numbers (p) and (q), \(p+q=<<total>>\) and \(pq=<<product>>\). What is the value of \((p-q)^{<<power>>}\)?",  # noqa: E501
+            )
+        ],
+    )
+    checks.need(power == 2, "requested power changed")
+    ans = s * s - 4 * p
+    via_roots = (9 - 5) ** 2
+    checks.need(ans == via_roots == 16, "symmetric identity and roots disagree")
+    opts = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in opts.items() if v == ans])
+    wrong = {
+        "reports-unsquared-difference": 4,
+        "reports-product": p,
+        "stops-at-sum-squares": s * s - 2 * p,
+    }
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact",
+        f"(p−q)^2={s * s}−4({p})={ans}",
+        ["difference-square identity", "recover roots from sum and product"],
+    )
+
+
+def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q22") if item is None else item
+    a, b, c, d, e, f = checks.inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        task="What is the value",
+        bindings=[
+            checks.bound(
+                "stem",
+                "The solution ((x,y)) to the system (<<a>>x+<<b>>y=<<c>>) and (<<d>>x-<<e>>y=<<f>>) is shown by these equations. What is the value of (x+y)?",  # noqa: E501
+            )
+        ],
+    )
+    det = -a * e - b * d
+    x = (c * e + b * f) / (-det)
+    y = (d * c - a * f) / (-det)
+    ans = x + y
+    y2 = (d * c - a * f) / (d * b + a * e)
+    x2 = (c - b * y2) / a
+    checks.need(
+        (x, y) == (x2, y2) == (12, 17) and ans == 29, "elimination and substitution disagree"
+    )
+    opts = checks.numeric_options(item)
+    checks.keyed(item, [k for k, v in opts.items() if v == ans])
+    wrong = {
+        "reports-coordinate-difference": abs(x - y),
+        "reports-x-coordinate": x,
+        "subtraction-arithmetic-error": x + 13,
+    }
+    for dstr in item["distractors"]:
+        checks.need(opts[dstr["option"]] == wrong[dstr["error"]], f"unreproduced {dstr['error']}")
+    return checks.record(
+        "exact",
+        f"solution=({x},{y}); x+y={ans}",
+        ["eliminate y then back substitute", "solve by substitution"],
+    )
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {
+        f"sat-5-m1-q{n}": fn()
+        for n, fn in [(17, q17), (18, q18), (19, q19), (20, q20), (21, q21), (22, q22)]
+    }
+
+
+def test_changed_key_is_rejected() -> None:
+    item = checks.load("sat-5-m1-q17")
+    item["key"] = ["103"]
+    with pytest.raises(checks.CheckFailure):
+        q17(item)
+
+
+def test_changed_param_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q17"))
+    item["params"]["a_fixed"] = 19
+    with pytest.raises(checks.CheckFailure):
+        q17(item)
+
+
+def test_q18_changed_key_is_rejected() -> None:
+    item = checks.load("sat-5-m1-q18")
+    item["key"] = ["-5"]
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_q18_changed_param_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q18"))
+    item["params"]["coordinate_sum"] = 10
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_changed_q19_parameter_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q19"))
+    item["params"]["lower_height"] = 8
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
+
+
+def test_changed_q21_key_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q21"))
+    item["key"] = "C"
+    with pytest.raises(checks.CheckFailure):
+        q21(item)

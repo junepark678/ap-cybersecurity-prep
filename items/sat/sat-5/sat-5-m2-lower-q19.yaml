@@ -1,0 +1,115 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q19
+slot:
+  number: 19
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: median-from-frequency-table
+  concept: ordered-distribution
+  evidence_kind: frequency-table
+  direction: find-center
+stem:
+- type: paragraph
+  text: A lab recorded the number of seedlings that emerged in each of several trays. The frequency table
+    summarizes the data.
+- type: table
+  columns:
+  - Seedlings emerged
+  - Number of trays
+  rows:
+  - - '2'
+    - '2'
+  - - '5'
+    - '3'
+  - - '9'
+    - '4'
+  - - '14'
+    - '1'
+  alt: Seedlings emerged 2, Number of trays 2. Seedlings emerged 5, Number of trays 3. Seedlings emerged
+    9, Number of trays 4. Seedlings emerged 14, Number of trays 1.
+- type: paragraph
+  text: What was the median number of seedlings that emerged per tray?
+rationale:
+- type: paragraph
+  text: There are 2+3+4+1=10 trays, so the median is the mean of the 5th and 6th values in order. The
+    5th value is 5 and the 6th is 9, giving (5+9)/2=7. As a check, positions 1–2 are 2, positions 3–5
+    are 5, and positions 6–9 are 9, confirming the two middle values.
+distractors:
+- value: '5'
+  error: uses-lower-middle
+  note: Uses only the 5th observation, 5, rather than averaging the two middle observations.
+- value: '9'
+  error: uses-upper-middle
+  note: Uses only the 6th observation, 9, rather than averaging the two middle observations.
+- value: '6.9'
+  error: reports-mean-instead-of-median
+  note: Computes the weighted mean, (2×2+5×3+9×4+14×1)/10=6.9, instead of the median.
+skeleton: Expand a frequency table conceptually, identify the two central observations, and average them
+  when they differ.
+params:
+  f2: 2
+  f5: 3
+  f9: 4
+  f14: 1
+  v2: 2
+  v5: 5
+  v9: 9
+  v14: 14
+task: What was the median number of seedlings that emerged per tray?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Seedlings emerged
+- in: stem
+  at: 1.columns.1
+  text: Number of trays
+- in: stem
+  at: 1.rows.0.0
+  text: <<v2>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<f2>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<v5>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<f5>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<v9>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<f9>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<v14>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<f14>>
+key:
+- '7'
+calculator_path:
+- op: evaluate
+  expr: (5+9)/2
+  reads: the average of the 5th and 6th ordered observations

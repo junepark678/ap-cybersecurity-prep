@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-data-with-limit
+  concept: materials-testing
+  evidence_kind: table-counts
+  direction: lowest-observed-count-not-general-proof
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab compared three coatings on identical steel panels. Each panel received the same salt
+    spray, then dried indoors. Technicians counted visible rust after the same number of days. The lab
+    used one panel per coating, so the results describe these trials but do not establish how consistently
+    each coating performs across batches.
+  table:
+    columns:
+    - Coating
+    - Rust spots
+    rows:
+    - - A
+      - '18'
+    - - B
+      - '7'
+    - - C
+      - '11'
+    alt: 'Table with the columns Coating and then Rust spots. A: 18; B: 7; C: 11.'
+stem:
+- type: paragraph
+  text: Based on the table and the test description, which conclusion is best supported?
+options:
+  A: Coating A had the fewest visible rust spots in this trial.
+  B: Coating C had fewer visible rust spots than coating B.
+  C: Coating B will consistently outperform the others in every production batch.
+  D: Coating B had the fewest visible rust spots in this trial.
+key: D
+support:
+  quotes:
+  - one panel per coating
+rationale:
+- type: paragraph
+  text: Choice D is correct. The table’s count for B is lower than the counts for A and C; the single-panel
+    setup limits broader claims.
+- type: paragraph
+  text: Choice A is incorrect. Coating A had the highest count, not the lowest.
+- type: paragraph
+  text: Choice B is incorrect. Coating C’s 11 spots exceed B’s 7, so C did not have the fewest.
+- type: paragraph
+  text: Choice C is incorrect. One panel per coating cannot establish that B will outperform the others
+    across production batches.
+distractors:
+- option: A
+  error: wrong-coating
+  note: Coating A had the highest count, not the lowest.
+- option: B
+  error: misreads-ranking
+  note: Coating C’s 11 spots exceed B’s 7, so C did not have the fewest.
+- option: C
+  error: overgeneralizes-trial
+  note: One panel per coating cannot establish that B will outperform the others across production batches.

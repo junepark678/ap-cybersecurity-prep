@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 105
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-claims
+  concept: gravel-cooling-and-water-retention
+  evidence_kind: two-condition-test-results
+  direction: preliminary-support-with-limits
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'A plant physiologist proposes that a shallow layer of pale gravel could help seedlings survive
+      dry spells: its color may reflect afternoon heat, while spaces between stones may slow evaporation
+      from the soil. The researcher recommends separating these possible effects in trials before
+      advising growers. The proposal treats both mechanisms as plausible but leaves their relative
+      contribution open.'
+  - label: Text 2
+    paragraphs:
+    - A horticultural team tested seedlings in identical trays, some covered with pale gravel and
+      some left bare. On hot afternoons, covered trays had cooler surface readings; after four dry
+      days, they also retained more water. The team notes that the trays were sheltered from wind
+      and that only one seedling variety was tested, so it remains unclear whether the gravel would
+      help in exposed gardens or other plants.
+stem:
+- type: paragraph
+  text: Which choice best describes the relationship between the two texts?
+options:
+  A: The second text shows that lower surface temperatures alone explain the water difference and
+    rules out reduced evaporation.
+  B: The second text supports both proposed effects, while noting limits that leave the gravel’s
+    wider usefulness unresolved.
+  C: The first text reports a completed field trial, and the second disputes it with a different
+    plant variety.
+  D: The second text confirms that gravel works in windy gardens for many kinds of plants.
+key: B
+support:
+  quotes:
+  - its color may reflect afternoon heat, while spaces between stones may slow evaporation from
+    the soil.
+  - On hot afternoons, covered trays had cooler surface readings; after four dry days, they also
+    retained more water.
+  - the trays were sheltered from wind and that only one seedling variety was tested
+rationale:
+- type: paragraph
+  text: Choice B is correct. Cooler surfaces and greater water retention fit the two proposed effects,
+    but the sheltered trays and single variety limit the conclusion.
+- type: paragraph
+  text: Choice A is incorrect. The test reports cooler surfaces and greater water retention but
+    does not isolate one cause.
+- type: paragraph
+  text: Choice C is incorrect. Text 1 proposes mechanisms; Text 2 reports a tray trial using one
+    variety.
+- type: paragraph
+  text: Choice D is incorrect. The trays were sheltered from wind and the team tested only one variety.
+distractors:
+- option: A
+  error: single-mechanism-claim
+  note: The test reports cooler surfaces and greater water retention but does not isolate one cause.
+- option: C
+  error: proposal-result-confusion
+  note: Text 1 proposes mechanisms; Text 2 reports a tray trial using one variety.
+- option: D
+  error: scope-overreach
+  note: The trays were sheltered from wind and the team tested only one variety.

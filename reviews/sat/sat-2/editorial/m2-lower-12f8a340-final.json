@@ -1,0 +1,126 @@
+[
+  {
+    "item": "sat-2-m2-lower-q02",
+    "item_hash": "3f587dd3398381d617d0fba7601f54d3472d8753892a21b37055f88d896eaf5e",
+    "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "revise",
+    "note": "D is correct. The graph gives no exact points, while the text does and the rationale cites an unmarked point. Choice C uses the starting value twice, but its error label describes a different mistake.",
+    "findings": [
+      "Label the axes t (minutes) and W (liters), mark (0, 5) and (6, 23), and use those same points in the description and rationale. This puts the exact values used to compute the rate in both presentations.",
+      "For C, replace the later-amount-as-start label and the explanation about a misread rise with one consistent error: copying the initial value 5 into the rate while retaining it as the intercept."
+    ]
+  },
+  {
+    "item": "sat-2-m2-lower-q04",
+    "item_hash": "9c0597f30816dcab3c804e995ecfb1c8743f8238c82495164803386a3a777554",
+    "slot_hash": "4ef496265c81c66c378b74ee4f22ccfcd1c2ff907f0c4b24e82c3436f03ff826",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "C. The four plotted points and their description match. The arithmetic fit yields slope 2.8, intercept 2 and day-5 depth 16. The stated errors give 13.2, 14 and 19.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q05",
+    "item_hash": "4890307970e177592716d267f5b7d434047c9c2a3f22ee27904484ccc2ad0bb8",
+    "slot_hash": "87918ab2af12f233e204722da2aaed54c69a41942d8d82851735380667828209",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "D. The nonnegative zero of the cost difference x²−81 is 9, and either plan gives $107. The other choices return the count, its square or Plan B’s fixed charge.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q07",
+    "item_hash": "034772a583cb94d0cba190e24bd33c3a1070a8e3445587c15f6b4a8eb7ff6674",
+    "slot_hash": "92092b10a0fd4151e665e6378964ae96808f4509f062290a3644c28e7a1d6636",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "20. The square difference is 10·2x, so the coefficient is 20. The stated dropped-factor, sign and squared-factor errors lead to 10, 0 and 100.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q10",
+    "item_hash": "59df4eef1b079d66881554694d5af1fe9826b49c513be1124c8d122db58cb6c3",
+    "slot_hash": "0026f6508d58233f686dc432762f520600635f34cf4f8e22322e8c3ff8dbedd2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "C. The graph and long description both identify the labelled crossings at 8 and 15, matching the factors. The other options are the intercept height, plot boundary and larger zero.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q11",
+    "item_hash": "9a46a8ef3c750914fb5b2baeb0950345ef4e891d700941107ae144d993d03674",
+    "slot_hash": "00973a1769a7f4de382effc1952c3135a4985034fc024bad93d6d4a45c9388fb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "B. Matching baseline scores improves comparability within each pair. The 10/6/8 tallies total 24 pairs and give no change magnitudes. The sampling and other-differences claims are false.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q18",
+    "item_hash": "777a518d5926d4e7caa0df96291a7f1ec4c81ff5bf8fd68cc0ce56cb86a6dbd4",
+    "slot_hash": "176812111a36c1100ee87c7a6fdfc4cd2ee87688edfdec0e0d777202c92ffced",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "revise",
+    "note": "9 is correct. The worked explanation falsely says the original parabola has no real zeros. It crosses at −7 and −1 before its minimum moves from −9 to 0.",
+    "findings": [
+      "Remove the no-real-zeros claim. Explain that the original vertex is 9 units below the axis and the shifted parabola (x+4)² has one double zero at x=−4."
+    ]
+  },
+  {
+    "item": "sat-2-m2-lower-q20",
+    "item_hash": "465a6d6c6ed892886ba47e2e844d005e91daaa887eee938bc7a29d0f6f637195",
+    "slot_hash": "d3ddb51a6a2f4fcfaee0a9a79f7070494e78bd241e66fbd93268db9bf17e05ef",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "pass",
+    "note": "B. Width 6 and height 15 give 558 square centimeters. The three alternatives follow from omitting a face pair, taking width as 30 and dividing volume by length alone.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-lower-q22",
+    "item_hash": "06142cd77cb74f0d44e59c224261f9eddc78f1379c5d376c23679772ecd4349c",
+    "slot_hash": "313d1bc7fc8545b39472cb9db49e2c6b7d7fad4edff01f7cc3e94dfc5c78fa6b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "12f8a340bd0497f63e08d5112d10d93f00a8f814",
+    "verdict": "revise",
+    "note": "B is correct. The hard Form 1 lower q22 also solves a scale from one point in factored form, then evaluates. Both offer the given output and the unit-scale output as distractors.",
+    "findings": [
+      "Change the solving route and regenerate the choices. For example, give vertex (4, −10) and point (2, −6) and ask for the distance between intersections with y=−3. This uses vertex form and level intersections and gives 2√7."
+    ]
+  }
+]

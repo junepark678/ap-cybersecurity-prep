@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    the item was revised after review, and no published, practice or public-domain material was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: council-authorization-staff-signoff
+  evidence_kind: council-authorization-and-staff-permit-date
+  direction: inspection-controls-permit-date-and-opening
+passage:
+  kind: text
+  paragraphs:
+  - At a harbor council meeting, members considered reopening a storm-damaged footbridge. They rejected
+    a motion to open it on July 1, then approved a motion authorizing it to open on the date printed
+    on a staff permit, with no further council vote. Staff review inspection reports before dating a
+    permit and leave its date blank when an inspection fails. In effect, the council’s authorization
+    is ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: advisory
+  B: pending
+  C: immediate
+  D: conditional
+key: D
+support:
+  quotes:
+  - They rejected a motion to open it on July 1, then approved a motion authorizing it to open on the date printed on a staff permit, with no further council vote.
+  - Staff review inspection reports before dating a permit and leave its date blank when an inspection fails.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The council’s vote settles the policy question: no second vote is needed.
+    It does not itself set a day for reopening. Staff can enter a day only after a successful inspection,
+    so the vote authorizes reopening subject to that administrative step.'
+- type: paragraph
+  text: Choice A is incorrect. An advisory vote would merely recommend an action. Here, the council has
+    approved reopening and expressly removed the need for another council vote.
+- type: paragraph
+  text: Choice B is incorrect. The bridge’s reopening may await inspection, but the council’s decision
+    is already made. The blank characterizes that decision, not the remaining work before reopening.
+- type: paragraph
+  text: Choice C is incorrect. The rejected motion proposed a fixed July 1 opening. The adopted vote
+    ties reopening to a date staff can enter only after reviewing inspection reports; it does not make
+    the bridge open immediately.
+distractors:
+- option: A
+  error: nonbinding-guidance
+  note: An advisory vote would recommend an action. The council’s adopted motion authorizes reopening
+    without another council vote.
+- option: B
+  error: second-approval-misreading
+  note: Inspection review may still be outstanding, but the council has already voted. The blank describes
+    its decision, not the bridge’s current readiness.
+- option: C
+  error: premature-effect
+  note: The adopted vote did not set July 1 as the opening day. Staff enter a permit date only after
+    reviewing inspection reports, and a failed inspection leaves that date blank.

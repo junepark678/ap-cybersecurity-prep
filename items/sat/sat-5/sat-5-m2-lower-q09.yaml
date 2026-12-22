@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-third-triangle-angle
+  concept: triangle-angle-sum
+  evidence_kind: numeric-geometry
+  direction: find-missing-angle
+stem:
+- type: paragraph
+  text: A triangle has angle measures 41°, 62°, and x°. What is x?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The interior angles of a triangle total 180°, so x=180−41−62=77°. The exterior
+    angle adjacent to x is 103°; it equals 41°+62°, and the adjacent interior angle is 180°−103°=77°.
+- type: paragraph
+  text: Choice B is incorrect. Subtracts 40° and 62° from 180° after misreading 41° by one degree.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts 41° and 60° from 180° after misreading 62° by two degrees.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two remote interior angles and reports the exterior angle instead
+    of its supplementary interior angle.
+distractors:
+- option: B
+  error: subtracts-one-degree-too-few
+  note: Subtracts 40° and 62° from 180° after misreading 41° by one degree.
+- option: C
+  error: subtracts-one-degree-too-many
+  note: Subtracts 41° and 60° from 180° after misreading 62° by two degrees.
+- option: D
+  error: reports-exterior-angle
+  note: Adds the two remote interior angles and reports the exterior angle instead of its supplementary
+    interior angle.
+skeleton: Subtract the two known interior angles from the triangle angle sum.
+params:
+  angle_a: 41
+  angle_b: 62
+task: What is x?
+bindings:
+- in: stem
+  text: A triangle has angle measures <<angle_a>>°, <<angle_b>>°, and x°. What is x?
+options:
+  A: '77'
+  B: '78'
+  C: '79'
+  D: '103'
+key: A

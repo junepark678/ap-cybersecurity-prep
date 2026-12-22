@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 9fbaf2b6fb86e57a54baebbd480b1d641f22e93be9e09be47b124850dd5a6596
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "The entry records established facts and avoids guessing at motives, making it documentary."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The station is nearly empty and the author supplies few details, so sparse fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Missing blooms between visits could make the observed start appear later than the true start."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The council has approved reopening, but it depends on staff dating the permit after a successful inspection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The narrator explains what the change reveals about her preference for accuracy over polish."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The educator asks why the doors were wide, cites plans and council records, and explains the two uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Both teams observed juveniles moving through open gaps to shelter. Neither measured a survival benefit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The windows, maps, and visitors illustrate how the harbor contributes to the reading room's appeal."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The passage explicitly reports an association and identifies possible preexisting differences between the groups. A grant effect remains an open question."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Less salt in the rinsed group after three cycles would show the predicted delayed difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same eight-day mark, slices with C retained 91% and those with A retained 84%, a seven-point advantage for C."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Center rides rose by 2/12, about 17%, while the outlying count grew from 4 to 12 tens, three times its starting value."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Her willingness to learn a changed version after declining the expected one suggests she wants a say in how the tradition continues."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The archive still checks uncertain entries because the software can make mistakes even after improving."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Commas separate the three simple items in the series."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A semicolon joins the two related independent clauses. The second adds a separate feature of the report and begins with lowercase it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The clause beginning with that identifies which tiles were grouped separately, so it takes no comma."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The introductory clause needs its own subject because the samples equilibrated and the team compared the readings."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular and the surrounding account is in the past, so was agrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The introductory infinitive expresses the historian's purpose in consulting diaries to fill the information gap."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "ambiguity", "detail": "C is a grammatically valid absolute phrase, though it implies the gap had already been filled and fits the context less well."}]
+- number: 21
+  answer: "C"
+  reasoning: "Recorded matches checked as a second past-tense action by the team."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so introduces the concession that a Saturday market remains possible despite reserving the plaza for weekday uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Most listeners found the map unaided, supporting a tentative benefit for this particular task."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together signals that the linguist drew one conclusion from the combined observations."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The spring after winter storage following November 2022 was in 2023, the year before the exhibition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B gives the signal's maximum visible distance of 27 kilometers and specifies clear nights."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D gives the schedule and correctly attributes the stated motive to 81 percent of participating residents. B broadens the population and loses the self-report qualification."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

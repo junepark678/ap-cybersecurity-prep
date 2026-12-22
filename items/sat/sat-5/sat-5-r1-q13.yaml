@@ -1,0 +1,95 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-data-to-support-claim
+  concept: endpoint-and-relative-change-comparison
+  evidence_kind: bar-graph
+  direction: compare-endpoint-and-relative-decreases
+passage:
+  kind: text
+  paragraphs:
+  - A regional council tracked enrollment in an insulation-grant program and changes in household
+    electricity use in three districts. Each district had 100 eligible homes, and the council recorded
+    the share that joined the program. Separately, it estimated the percentage decline in average
+    monthly electricity use after insulation work. Alder, Juniper, and Rowan differed in building
+    age and winter exposure, so the council describes the figures as a comparison rather than proof
+    that the grants caused the changes. The bars report both measures for each district. Council
+    members want to summarize how the two measures changed from the first district to the last and
+    compare each change with its own starting value. They plan to examine weather records and building
+    ages in a later analysis before drawing conclusions about the program.
+stem:
+- type: paragraph
+  text: Which choice correctly gives the two end-to-end decreases and identifies which measure had
+    the larger relative decrease from Alder to Rowan?
+options:
+  A: Participation fell 48 percentage points and electricity-use decline fell 14 percentage points;
+    electricity-use decline fell by the larger share of its Alder value.
+  B: Participation fell 48 percentage points and electricity-use decline fell 14 percentage points;
+    participation fell by the larger share of its Alder value.
+  C: Participation fell 24 percentage points and electricity-use decline fell 7 percentage points;
+    electricity-use decline fell by the larger share of its Alder value.
+  D: Participation fell 24 percentage points and electricity-use decline fell 7 percentage points;
+    participation fell by the larger share of its Alder value.
+key: A
+support:
+  quotes:
+  - The bars report both measures for each district.
+rationale:
+- type: paragraph
+  text: Choice A is correct. From Alder to Rowan, participation decreases from 68% to 20% (48 points)
+    and electricity-use decline from 18% to 4% (14 points). Relative to Alder, the decreases are
+    48/68, about 71%, and 14/18, about 78%; electricity-use decline has the larger relative decrease.
+- type: paragraph
+  text: Choice B is incorrect. The point changes are correct, but the relative decreases are about
+    71% for participation and 78% for electricity-use decline.
+- type: paragraph
+  text: Choice C is incorrect. Both single adjacent steps have changes of 24 participation points
+    and 7 electricity-use-decline points; the requested Alder-to-Rowan changes are 48 and 14.
+- type: paragraph
+  text: Choice D is incorrect. Both single adjacent steps have changes of 24 and 7 points, while
+    the full Alder-to-Rowan changes are 48 and 14. The relative decrease is also larger for electricity-use
+    decline (about 78%) than for participation (about 71%).
+distractors:
+- option: B
+  error: reversed-relative-ranking
+  note: The point changes are correct, but the relative decreases are about 71% for participation
+    and 78% for electricity-use decline.
+- option: C
+  error: adjacent-step-values
+  note: Both single adjacent steps have changes of 24 participation points and 7 electricity-use-decline
+    points; the requested Alder-to-Rowan changes are 48 and 14.
+- option: D
+  error: adjacent-step-and-ranking
+  note: Both single adjacent steps have changes of 24 and 7 points, while the full Alder-to-Rowan
+    changes are 48 and 14. The relative decrease is also larger for electricity-use decline (about
+    78%) than for participation (about 71%).
+figure:
+  spec: figures/sat-5-r1-q13.fig.yaml
+  svg: figures/sat-5-r1-q13.svg
+  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District,
+    with the categories Alder, Juniper and Rowan; the vertical axis shows Percent from 0 to 80.
+    It shows Eligible homes participating (%) and Electricity-use decline (%).'
+  long_description: 'Eligible homes participating (%) by district: Alder: 68; Juniper: 44; Rowan:
+    20. Electricity-use decline (%) by district: Alder: 18; Juniper: 11; Rowan: 4.'

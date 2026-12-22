@@ -1,0 +1,8 @@
+# Cross-form review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol), 2026-12-22. Decision 0009 editorial screening for sat-2-r2-lower-q04. Compared all 61 supplied RW-C-01 peers over five forms and the supplied module routes, including lower and upper Module 2 alternatives. Checked all four literal insertions, the key, support, rationales, distractor notes, and frozen slot metadata.
+
+- Sat-4-r2-upper-q01 keys deferring a ferry proposal while collecting evidence before deciding. In the assigned item the harbor council has already voted and attached a condition to opening. The different decision stage prevents the ferry item’s answer from resolving D or any distractor.
+- Sat-4-r2-lower-q04 also has a trigger and a mechanism that stays shut. Its options ask whether the temperature trigger acts reliably across trials. Sat-3-r2-lower-q03 shares harbor council records and keys impartiality about opposing views. Neither supplies the key or eliminates a distractor in the bridge item.
+- D follows from the recorded requirement that the anchor bolts pass inspection. A confuses authorization with guidance, B introduces unsupported withdrawal, and C overlooks the inspection condition. The rationale for D instead relies on the chief’s separate permit sign-off. Rewrite D, A, and C around the vote’s actual terms and explain B in terms of withdrawing the authorization.
+- The item fits contextual word choice in history/social studies. It is readable as text and uses consistent calculator and reference settings, with no graphic. In the hard slot, the vote itself resolves the key before the permit detail. The packet supports editorial review of the supplied comparisons and provides no empirical difficulty, timing, or blind-solve evidence.

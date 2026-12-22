@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-and-test-proportional-solution
+  concept: linear-systems-and-proportionality
+  evidence_kind: determined-and-underdetermined-linear-systems
+  direction: find-signed-scale-factor
+stem:
+- type: paragraph
+  text: The system \(2x+5y=−7\) and \(3x−2y=18\) has solution \((x,y)\). The equation \(7u+4v=−5\) has infinitely many solutions. For the solution \((u,v)\) that satisfies \((u,v)=k(x,y)\), what is the value of \(k\)?
+rationale:
+- type: paragraph
+  text: 'Eliminate \(x\) from the first system: multiply its first equation by 3 and its second by −2, then add to get \(19y=−57\), so \(y=−3\). Substitution gives \(x=4\). Thus \((u,v)=k(4,−3)\). In \(7u+4v=−5\), substitute \(u=4k\) and \(v=−3k\): \(28k−12k=−5\), so \(16k=−5\) and \(k=−5/16\). The first system determines the direction vector; the second equation fixes its signed scale.'
+distractors:
+- value: '-1/8'
+  error: drops-negative-coordinate-sign
+  note: Uses \(7(4)+4(3)=40\) as the scale denominator, dropping the negative sign of \(y=−3\), then calculates \(−5/40=−1/8\).
+- value: '-16/5'
+  error: reverses-scale-division
+  note: From \(16k=−5\), divides in the wrong order and reports \(−16/5\) instead of \(−5/16\).
+- value: '-5/28'
+  error: omits-v-contribution
+  note: Uses only \(7u=28k\) and omits \(4v=−12k\), giving \(28k=−5\) and \(k=−5/28\).
+skeleton: Solve a determined system for a direction vector, then use an underdetermined system constraint to find its signed scale.
+params:
+  a: 2
+  b: 5
+  c: -7
+  d: 3
+  e: -2
+  f: 18
+  g: 7
+  h: 4
+  i: -5
+task: For the solution \((u,v)\) that satisfies \((u,v)=k(x,y)\), what is the value of \(k\)?
+bindings:
+- in: stem
+  text: The system \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x<<e>>y=<<f>>\) has solution \((x,y)\). The equation \(<<g>>u+<<h>>v=<<i>>\) has infinitely many solutions. For the solution \((u,v)\) that satisfies \((u,v)=k(x,y)\), what is the value of \(k\)?
+key:
+- '-5/16'

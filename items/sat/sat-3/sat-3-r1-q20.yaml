@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: dependent-clause-connector
+  evidence_kind: syntax
+  direction: sentence-boundary
+passage:
+  kind: text
+  paragraphs:
+  - A stage designer planned a set with a working drawbridge for a historical play. During rehearsals,
+    the mechanism jammed whenever actors crossed in a group. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The designer removed the mechanism, it could endanger the actors.
+  B: The designer removed the mechanism because it could endanger the actors.
+  C: The designer removed the mechanism; because it could endanger the actors.
+  D: The designer removed the mechanism it could endanger the actors.
+key: B
+support:
+  convention: sentence-boundary
+  quotes:
+  - the mechanism jammed whenever actors crossed in a group
+rationale:
+- type: paragraph
+  text: Choice B is correct. Because properly makes the reason a dependent clause joined to the
+    main clause.
+- type: paragraph
+  text: Choice A is incorrect. The comma alone joins two independent clauses.
+- type: paragraph
+  text: Choice C is incorrect. Because introduces a dependent clause, not an independent clause
+    that can follow a semicolon.
+- type: paragraph
+  text: Choice D is incorrect. Two independent clauses run together without punctuation or a conjunction.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma alone joins two independent clauses.
+- option: C
+  error: semicolon-before-dependent-clause
+  note: Because introduces a dependent clause, not an independent clause that can follow a semicolon.
+- option: D
+  error: fused-sentence
+  note: Two independent clauses run together without punctuation or a conjunction.

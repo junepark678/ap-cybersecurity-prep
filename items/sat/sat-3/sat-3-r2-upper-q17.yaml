@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: supplementary-modifier-punctuation
+  concept: paired-comma-modifier-and-unit-attachment
+  evidence_kind: mixed-measure-list
+  direction: punctuate-modifier-for-proportion
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal station, botanists compare eelgrass trays at different temperatures, holding light and
+    salinity constant. They record survival rate, the proportion of seedlings with new leaves______ and
+    mean root length. The team will repeat the trial.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', a measure reported in millimeters,'
+  B: ' a measure reported in percentage points,'
+  C: ', a measure reported in percentage points,'
+  D: ', measures reported in percentage points,'
+key: C
+support:
+  quotes:
+  - They record survival rate, the proportion of seedlings with new leaves______ and mean root length.
+  convention: supplementary-modifier-punctuation-and-attachment
+rationale:
+- type: paragraph
+  text: Choice C is correct. “A measure reported in percentage points” is supplementary information about
+    the singular proportion, and paired commas set it off before the list continues to mean root length.
+- type: paragraph
+  text: Choice A is incorrect. Millimeters measure root length; the modifier follows the proportion of
+    seedlings with new leaves.
+- type: paragraph
+  text: Choice B is incorrect. The supplementary modifier has a closing comma but no opening comma after
+    “leaves.”
+- type: paragraph
+  text: Choice D is incorrect. “Measures” is plural, but the modifier renames the singular “proportion.”
+distractors:
+- option: B
+  error: missing-opening-comma
+  note: The modifier needs an opening comma after “leaves” as well as its closing comma.
+- option: A
+  error: wrong-unit-for-proportion
+  note: Millimeters describe root length, not the proportion of seedlings with new leaves.
+- option: D
+  error: plural-renaming-phrase
+  note: A plural “measures” cannot rename the singular “proportion.”

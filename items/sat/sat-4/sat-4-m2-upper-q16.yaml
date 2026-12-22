@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: none}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: gpt-6-luna, family: openai}
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-axis-then-jointly-fit-quadratic-from-off-axis-value
+  concept: nonlinear-functions-and-symmetry
+  evidence_kind: equal-output-pair-and-off-axis-reference-value
+  direction: infer-axis-scale-offset-and-evaluate
+stem:
+- type: paragraph
+  text: A quadratic function satisfies \(f(-11)=61\), \(f(-1)=61\), and \(f(-8)=-2\). What is \(f(-3)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Since \(f(-11)=f(-1)\), the axis is halfway between −11 and −1, at \(x=-6\). Write \(f(x)=a(x+6)^2+k\). The off-axis value \(f(-8)=-2\) gives \(4a+k=-2\), while \(f(-11)=61\) gives \(25a+k=61\). Subtracting gives \(21a=63\), so \(a=3\) and then \(k=-14\). Therefore \(f(-3)=3(3)^2-14=13\). Expanding gives \(f(x)=3x^2+36x+94\), and substitution also gives 13.
+- type: paragraph
+  text: Choice A is incorrect. Reporting the fitted vertex value \(k=-14\) instead of evaluating at the query gives −14.
+- type: paragraph
+  text: Choice C is incorrect. Using a distance of 4 from the axis instead of the query’s actual distance of 3 gives \(3(4)^2-14=34\).
+- type: paragraph
+  text: Choice D is incorrect. Reporting the shared endpoint output instead of evaluating at the query gives 61.
+distractors:
+- option: A
+  error: reports-vertex-value
+  note: Reports the fitted vertex value \(-14\) rather than evaluating at the query.
+- option: C
+  error: uses-query-distance-one-greater
+  note: Uses a distance of 4 instead of the query’s actual distance of 3, giving \(3(4)^2-14=34\).
+- option: D
+  error: reports-equal-output-value
+  note: Reports the shared endpoint output 61 instead of evaluating at the query.
+skeleton: Infer a quadratic's axis from equal outputs, then determine its scale and vertical offset from an off-axis value before evaluating at another input.
+params:
+  xleft: -11
+  ypair: 61
+  xright: -1
+  xref: -8
+  yaxis: -2
+  xquery: -3
+task: What is
+bindings:
+- in: stem
+  text: A quadratic function satisfies \(f(<<xleft>>)=<<ypair>>\), \(f(<<xright>>)=<<ypair>>\), and \(f(<<xref>>)=<<yaxis>>\). What is \(f(<<xquery>>)\)?
+options:
+  A: '-14'
+  B: '13'
+  C: '34'
+  D: '61'
+key: B

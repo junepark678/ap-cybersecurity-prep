@@ -1,0 +1,100 @@
+[
+ {
+  "item": "sat-3-m2-upper-q01",
+  "item_hash": "a21b91d728150f25dbc67a5b6f3704206405f58289911da0b4c16c97d48413c6",
+  "slot_hash": "831612456a5ee6cfbc11a6f94df38ad440fc7dc504542b452e2c79c9dbbb1429",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "pass",
+  "note": "B. The inputs are 3 and 7, and their sum is 10. The listed plotting and evaluation steps yield both roots, and all three distractor calculations match.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q07",
+  "item_hash": "8ff99d95fc0f66fa77861d9545df8faba8871a5c259af33459fe44eb7bd2bd3b",
+  "slot_hash": "c5ecc56c27761b16ac9930a014615ad70ca59408cff2df29aee23deb5c0d2dda",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "pass",
+  "note": "The SVG marks (0,3), (2,1), and (6,5), also given in the text alternative. The absolute changes are 2 and 4 with difference 2. All three modeled wrong entries match their descriptions.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q12",
+  "item_hash": "c12d22deccbe6eea64a40916782766e28c11b5c08ee6fc9bbc35adf68b7903a1",
+  "slot_hash": "390a11e4180520eb5c514d7c6efd6f5660d144beb94ad33e3728202ea0c6eead",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "revise",
+  "note": "C is correct. B's explanation invents a rate of 6 L/min and reuses the initial 12 L loss for the later interval. A single time-origin error gives a cleaner distractor.",
+  "findings": [
+   "Replace B (5) with 4, the time from the 32 L reading to the 16 L target, (32−16)/4. Update the distractor record and rationale to explain why that interval omits the first 3 minutes."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q13",
+  "item_hash": "443df549d9032df2abbbd3759d5e2e1364317b9ece4868019cade4fe6addeb4a",
+  "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "revise",
+  "note": "C is correct, with k=3. A and D assign arbitrary wrong values to the same product and B assigns another arbitrary product error. The distractors leave the coefficient setup and distribution largely untested.",
+  "findings": [
+   "Replace A with x−25, from solving 2−4k+3=1 after omitting the factor 5 on 2x and then evaluating the constants with k=1. Replace B with x+3, from using +21 instead of −21, and D with x−36, from dropping the last constant −3. Update all three rationale entries and error tags."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q15",
+  "item_hash": "4c11b550cbbe6a94c0bdcc568826c28749505dfb5407f31ded0767f3d6fe7b2a",
+  "slot_hash": "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "pass",
+  "note": "C. The plotted segment and description both give slope 4. An output increase of 32 requires an input increase of 8 from −4. The real-domain statement supports extrapolation to 4, and all distractor calculations agree.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q19",
+  "item_hash": "3be58f5680537420e7d5effad9cdf6e71df70644eb1aa97c7cf76ba055b12f98",
+  "slot_hash": "434e6124d117628c5c7abb4b89d00eecb6a75f45cf632c5141b0a524c812bd56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "pass",
+  "note": "The graph and description agree on frequencies 2, 3, 1. The weighted mean is 4.5 and the weighted absolute deviations total 10, so 5/3 is exact. Both five-character decimal alternatives are mathematically correct.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q22",
+  "item_hash": "69b276723efeb4daff23f0048c96fcc9265ebf3ebf732766de750c04f61647a5",
+  "slot_hash": "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "fe4d837ab98a2221858de81896a7126ebd35c0d3",
+  "verdict": "revise",
+  "note": "D is correct at full precision. The rationale and calculator path round the shifted ordinate to 44.375 before subtracting, which would round the shown difference to 3.38. A also shows a premature rounding step.",
+  "findings": [
+   "Use 44.374586… for the shifted left ordinate in the rationale and calculator path. Subtract 41 using unrounded values, then show 3.374586… rounding to 3.37.",
+   "For A, compute the horizontal distance as 0.274917… and round to 0.27. For B, use 6.625414…−6=0.625414… to show 0.63 directly. Update both the rationale and distractor records."
+  ]
+ }
+]

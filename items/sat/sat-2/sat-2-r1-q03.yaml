@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: archival-playback-hiss-reduction
+  evidence_kind: measured-band-specific-signal-loss
+  direction: identify-uneven-attenuation
+passage:
+  kind: text
+  paragraphs:
+  - At the Bellweather Sound Archive, conservators compared two playback filters while preparing
+    a fragile 1930s interview for a public exhibition. The first filter reduced upper-band hiss
+    by 18 units and lower-band hiss by 4 units; the second reduced upper-band hiss by 9 units
+    and lower-band hiss by 7 units. Some hiss remained in both bands after either treatment.
+    In the listening test, the first filter ______ the upper-band hiss more strongly than
+    the lower-band hiss.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: amplified
+  B: attenuated
+  C: redistributed
+  D: concealed
+key: B
+support:
+  quotes:
+  - The first filter reduced upper-band hiss by 18 units and lower-band hiss by 4 units
+  - the first filter ______ the upper-band hiss more strongly than the lower-band hiss
+rationale:
+- type: paragraph
+  text: Choice B is correct. “Attenuated” means reduced in strength. The first filter reduced
+    hiss in both bands, with a larger measured reduction in the upper band (18 units versus 4).
+- type: paragraph
+  text: Choice A is incorrect. The measurements show reductions in both bands; they do not show
+    that the first filter increased hiss.
+- type: paragraph
+  text: Choice C is incorrect. The measurements describe a reduction within each frequency band,
+    not movement of hiss from one band to another.
+- type: paragraph
+  text: Choice D is incorrect. The test reports measured reductions in hiss itself, not merely
+    that the hiss became harder to hear.
+distractors:
+- option: A
+  error: reverses-effect
+  note: The measurements show reductions in both bands; they do not show that the first filter increased hiss.
+- option: C
+  error: changes-location
+  note: The measurements describe a reduction within each frequency band, not movement of hiss from one band to another.
+- option: D
+  error: substitutes-appearance
+  note: The test reports measured reductions in hiss itself, not merely that the hiss became harder to hear.

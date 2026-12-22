@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-revision-effect
+  concept: orchard-poem-drafts
+  evidence_kind: word-choice-and-letter
+  direction: interpret-final-adjective
+passage:
+  kind: text
+  paragraphs:
+  - A poet’s notebooks contain three drafts of a short poem about a winter orchard. In the earliest draft,
+    each tree is described as silent. The next version replaces that adjective with “waiting,” and the
+    final version calls the branches “patient.” The poet’s letters from the same period mention that she
+    was revising the poem to make the landscape seem less empty. The notebooks provide no account of why
+    she chose the final word.
+stem:
+- type: paragraph
+  text: What is most reasonably inferred about the final revision?
+options:
+  A: The poet wanted the branches to remain simply silent.
+  B: The poet intended the branches to act as people and speak to one another.
+  C: The poet wanted the branches to seem expectant rather than merely quiet.
+  D: The poet wanted the orchard to feel more empty and abandoned.
+key: C
+support:
+  quotes:
+  - The next version replaces that adjective with “waiting,” and the final version calls the branches
+    “patient.”
+  - revising the poem to make the landscape seem less empty
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Patient” suggests quiet expectation, fitting the poet’s stated aim of making
+    the landscape seem less empty.
+- type: paragraph
+  text: Choice A is incorrect. The final draft replaces “silent” with a word that adds a sense of expectation.
+- type: paragraph
+  text: Choice B is incorrect. The passage does not suggest the branches literally speak or interact.
+- type: paragraph
+  text: Choice D is incorrect. The poet was revising toward a less empty landscape, not a more abandoned
+    one.
+distractors:
+- option: A
+  error: literal-repetition
+  note: The final draft replaces “silent” with a word that adds a sense of expectation.
+- option: B
+  error: unsupported-personification
+  note: The passage does not suggest the branches literally speak or interact.
+- option: D
+  error: opposite-purpose
+  note: The poet was revising toward a less empty landscape, not a more abandoned one.

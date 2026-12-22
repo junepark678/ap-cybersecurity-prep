@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: historical-evidence-to-practical-conclusion
+  evidence_kind: interaction-of-variables
+  direction: apply-qualified-finding
+passage:
+  kind: text
+  paragraphs:
+  - A historian studied two eighteenth-century bellmakers’ account books. In one, equal-width bells
+    with different alloys and wall thicknesses had different sustain. Across both, width did not
+    consistently predict sustain; some different-width bells had similar sustain. ______ Taken
+    together, the records show that neither equal width nor width differences alone consistently
+    account for sustain. The books list finished bells, not trials, so cannot show changing alloy or
+    thickness causes longer sustain; a maker should compare features without treating one as a proven
+    way to change sustain.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For instance,
+  B: Granted,
+  C: Similarly,
+  D: Accordingly,
+key: D
+support:
+  quotes:
+  - equal-width bells with different alloys and wall thicknesses had different sustain
+  - width did not consistently predict sustain; some different-width bells had similar sustain
+  - neither equal width nor width differences alone consistently account for sustain
+  - finished bells, not trials, so cannot show changing alloy or thickness causes longer sustain
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. “Similarly” links the two observations: equal-width bells differed in sustain, and width did not consistently predict sustain across the books. The next sentence synthesizes those patterns before stating the limitation that finished-bell accounts cannot establish what changing a feature would cause.'
+- type: paragraph
+  text: Choice A is incorrect. The next sentence combines the two observed patterns; it does not supply another bell as an instance.
+- type: paragraph
+  text: Choice B is incorrect. The two observations reinforce the need to consider the patterns together; the sentence does not concede a counterpoint before continuing despite it.
+- type: paragraph
+  text: 'Choice C is incorrect. The equal-width comparison shows variation, while the across-book width pattern is inconsistent; the next sentence draws a combined inference from those different observations rather than merely presenting a parallel result.'
+distractors:
+- option: A
+  error: recommendation-for-example
+  note: The sentence after the blank synthesizes the two recorded patterns; it does not give a particular bell as an instance of either.
+- option: B
+  error: concession-without-opposition
+  note: The two observations do not present an opposing claim for the next sentence to concede; the next sentence combines their implications.
+- option: C
+  error: similarity-for-synthesis
+  note: The two record patterns differ in what they establish, and the next sentence combines them; it does not simply add a similar finding. The causal limitation follows afterward.

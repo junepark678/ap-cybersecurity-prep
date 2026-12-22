@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-and-isolate
+  concept: linear-equation-two-variables
+  evidence_kind: symbolic-coefficients
+  direction: find-x
+stem:
+- type: paragraph
+  text: A value \(x\) and the known value \(y=2\) satisfy \(5x+3y=51\). What is \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Substitute y = 2: 5x + 3(2) = 51, so 5x + 6 = 51. Subtracting 6 gives 5x = 45, and dividing by 5 gives x = 9. Checking, 5(9) + 3(2) = 45 + 6 = 51.'
+- type: paragraph
+  text: 'Choice A is incorrect. Reverses the subtraction after combining the known term: (6 − 51)/5 = −9.'
+- type: paragraph
+  text: Choice B is incorrect. Reports the given y-coordinate, 2, as x instead of solving.
+- type: paragraph
+  text: Choice C is incorrect. Reports the coefficient of x, 5, as the value of x.
+distractors:
+- option: A
+  error: reverses-subtraction
+  note: 'Subtracts 51 from 6 instead of subtracting 6 from 51, then divides: (6 − 51)/5 = −9.'
+- option: B
+  error: uses-y-as-x
+  note: Reports the given y-coordinate, 2, as the value of x instead of solving for x.
+- option: C
+  error: uses-coefficient-as-x
+  note: Reports the coefficient of x, 5, as the value of x without solving the equation.
+skeleton: Substitute the specified y-value into a linear equation in two variables, then isolate x.
+params:
+  y: 2
+  a: 5
+  b: 3
+  total: 51
+task: What is \(x\)?
+bindings:
+- in: stem
+  text: A value \(x\) and the known value \(y=<<y>>\) satisfy \(<<a>>x+<<b>>y=<<total>>\). What is \(x\)?
+options:
+  A: −9
+  B: '2'
+  C: '5'
+  D: '9'
+key: D

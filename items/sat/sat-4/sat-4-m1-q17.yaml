@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q17
+slot:
+  number: 17
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: select-root-evaluate-shifted-function
+  concept: quadratic-factor-and-root-condition
+  evidence_kind: symbolic
+  direction: choose-root-then-substitute
+stem:
+- type: paragraph
+  text: The function \(f\) is defined by \(f(x)=x^2-8x+7\). A number \(t\) greater than \(4\) satisfies
+    \(f(t)=0\). What is the value of \(f(t-2)\)?
+rationale:
+- type: paragraph
+  text: Factor \(f(x)=(x-1)(x-7)\). Since \(t>4\) and \(f(t)=0\), the only possible root is \(t=7\), so
+    \(t-2=5\) and \(f(5)=25-40+7=-8\). Alternatively, \(f(x)=(x-4)^2-9\); the condition \(t>4\) selects
+    \(t-4=3\), so \(t=7\), and evaluating at 5 again gives \(−8\).
+distractors:
+- value: '0'
+  error: evaluates-at-original-root
+  note: Uses \(f(t)=0\) as the requested value and fails to evaluate the function at the shifted input.
+- value: '7'
+  error: reports-root
+  note: Correctly identifies \(t=7\) but reports the root instead of calculating \(f(t-2)\).
+- value: '16'
+  error: chooses-disallowed-root
+  note: Chooses the other root \(t=1\), ignoring \(t>4\); this gives \(f(-1)=1+8+7=16\).
+skeleton: Factor the quadratic to identify the root satisfying the stated condition, then evaluate the
+  function at the shifted input.
+params:
+  a: 8
+  b: 7
+  c: 4
+  d: 2
+  zero: 0
+task: What is the value of \(f(t-2)\)?
+bindings:
+- in: stem
+  text: The function \(f\) is defined by \(f(x)=x^2-<<a>>x+<<b>>\). A number \(t\) greater than \(<<c>>\)
+    satisfies \(f(t)=<<zero>>\). What is the value of \(f(t-<<d>>)\)?
+key:
+- '-8'

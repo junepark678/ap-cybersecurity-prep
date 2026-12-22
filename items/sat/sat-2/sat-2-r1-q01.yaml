@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q01
+slot:
+  number: 1
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: market-stall-rotation
+  evidence_kind: policy-effect
+  direction: fair-access
+passage:
+  kind: text
+  paragraphs:
+  - A cooperative running a crowded city market replaced dawn-first stall assignments with numbered zones.
+    Each vendor received a different zone every week, including sellers who lived far away or transported
+    bulky goods. The council said the rotation would prevent a small group from keeping the most accessible
+    spaces year after year. Although vendors could not predict their next location, each had the same
+    chance of receiving a prime stall over time. The rotation was intended to make access to prime stalls
+    ______.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: predictable
+  B: equitable
+  C: profitable
+  D: permanent
+key: B
+support:
+  quotes:
+  - different zone every week
+  - same chance of receiving a prime stall over time
+rationale:
+- type: paragraph
+  text: Choice B is correct. Rotation spreads prime stalls among vendors over time.
+- type: paragraph
+  text: Choice A is incorrect. Vendors cannot predict their next zone.
+- type: paragraph
+  text: Choice C is incorrect. No sales or income effect is reported.
+- type: paragraph
+  text: Choice D is incorrect. Weekly changes prevent permanent assignments.
+distractors:
+- option: A
+  error: wrong-sense
+  note: Vendors cannot predict their next zone.
+- option: C
+  error: unsupported-benefit
+  note: No sales or income effect is reported.
+- option: D
+  error: opposite-effect
+  note: Weekly changes prevent permanent assignments.

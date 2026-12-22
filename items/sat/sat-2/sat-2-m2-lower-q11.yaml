@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: paired-random-assignment-design-purpose
+  concept: experimental-design
+  evidence_kind: study-description
+  direction: evaluate-claim
+stem:
+- type: paragraph
+  text: A center pairs 48 adult volunteers by initial balance scores and randomly assigns one in each pair to coaching. After 5 weeks, coaching wins ten pairs, self-guided wins six, and eight tie. What is the value of pairing?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Pairing volunteers with similar initial scores makes each pair a comparison with a similar starting point. Randomly assigning within each pair then helps separate the class effect from baseline differences between participants. The paired outcomes show 10 wins for the coached class, 6 for self-guided, and 8 ties; this descriptive result does not by itself establish that coaching improves scores overall, since it does not compare the sizes of the score changes.
+- type: paragraph
+  text: Choice A is incorrect. Pairing does not make participants identical; it matches only their initial test scores.
+- type: paragraph
+  text: Choice C is incorrect. More coached wins than self-guided wins does not establish a higher average score change, because the sizes of changes are not given.
+- type: paragraph
+  text: Choice D is incorrect. Random sampling affects how broadly results may generalize; it is not required to use pairing in a volunteer experiment.
+distractors:
+- option: A
+  error: pairing-eliminates-all-differences
+  note: Treats matching initial scores as making participants identical, although other characteristics can differ.
+- option: C
+  error: counts-ignore-magnitudes
+  note: Treats the 10-to-6 win count as proof of a larger average change without comparing score-change magnitudes.
+- option: D
+  error: pairing-requires-random-sampling
+  note: Confuses random sampling, which affects generalization, with pairing, which can improve comparisons in a volunteer sample.
+skeleton: Evaluate the purpose of pairing before random treatment assignment in a volunteer experiment.
+params:
+  students: 48
+  weeks: 5
+task: What is the value of pairing?
+bindings:
+- in: stem
+  text: A center pairs <<students>> adult volunteers by initial balance scores and randomly assigns one in each pair to coaching. After <<weeks>> weeks, coaching wins ten pairs, self-guided wins six, and eight tie. What is the value of pairing?
+options:
+  A: Matching initial scores makes every other difference between people in a pair irrelevant.
+  B: Matching similar starting scores makes treatment comparisons less affected by baseline score differences.
+  C: More coached wins than self-guided wins proves coaching produced a larger average score increase.
+  D: Pairing can improve a comparison only if volunteers were randomly sampled from all center members.
+key: B

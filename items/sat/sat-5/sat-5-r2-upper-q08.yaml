@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sequence-of-investigation
+  concept: fictional-greenhouse-door-investigation
+  evidence_kind: checks-observation-proposed-test
+  direction: compare-and-test-airflow
+passage:
+  kind: text
+  paragraphs:
+  - 'In a story set at a neighborhood greenhouse, Inez noticed that seedlings beside the service
+    door curled each morning, while a row farther inside looked healthy. She checked the irrigation
+    log: both rows received the same schedule. The soil in every tray felt moist, too, so she could
+    not explain the contrast by watering. Near the end of the day, a delivery worker propped the
+    door open. Inez tied a lightweight ribbon at several points along the doorway and watched it
+    during the next delivery. Each time the door stood open, the ribbon lifted toward the curled
+    seedlings; after the door closed, it hung still. She asked the staff to keep the door shut during
+    deliveries for a week and record whether the morning curling changed.'
+stem:
+- type: paragraph
+  text: Which statement best describes how Inez investigated the difference between the two rows?
+options:
+  A: She changed the door-side row’s watering and compared its soil with the inner row.
+  B: She moved the curled seedlings to a window and checked whether they recovered.
+  C: She asked workers to leave the door open and checked the seedlings once afterward.
+  D: She compared watering and soil, observed air movement by the door, and proposed a weeklong
+    test.
+key: D
+support:
+  quotes:
+  - both rows received the same schedule
+  - the ribbon lifted toward the curled seedlings
+  - keep the door shut during deliveries for a week
+rationale:
+- type: paragraph
+  text: Choice D is correct. In the story, Inez checks the matching irrigation schedule and moist
+    soil, uses a ribbon to observe airflow when the door is open, then proposes keeping the door
+    shut and recording the seedlings for a week.
+- type: paragraph
+  text: Choice A is incorrect. Inez finds the schedules match and the soil moist; she does not alter
+    watering.
+- type: paragraph
+  text: Choice B is incorrect. No seedlings are moved; the observed difference is near the service
+    door.
+- type: paragraph
+  text: Choice C is incorrect. She proposes keeping the door shut during deliveries and recording
+    results for a week.
+distractors:
+- option: A
+  error: invented-watering-change
+  note: Inez finds the schedules match and the soil moist; she does not alter watering.
+- option: B
+  error: invented-relocation
+  note: No seedlings are moved; the observed difference is near the service door.
+- option: C
+  error: reversed-proposed-test
+  note: She proposes keeping the door shut during deliveries and recording results for a week.

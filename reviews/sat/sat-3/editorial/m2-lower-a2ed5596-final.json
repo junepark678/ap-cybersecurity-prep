@@ -1,0 +1,58 @@
+[
+ {
+  "item": "sat-3-m2-lower-q14",
+  "item_hash": "145272955dfa3a9f3c0408e84be7bc86bb9e48a10869a577963fa31a4dde199f",
+  "slot_hash": "e908206c8fb003edaee38cd63032d708d2431b3d5dfe9c751b080b32189158db",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a2ed5596b9a8fe457b82e2c0048e0ab8b9fb4e94",
+  "verdict": "pass",
+  "note": "B = 120. The 10–24–26 triangle, choice calculations, calculator expression and accessible figure agree. The prism alternative asks for volume and uses a different triple.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q15",
+  "item_hash": "567743ffe7e2fd5cfb48fe2aa5a98f06c98cae65423d3bda521443e2d23bb281",
+  "slot_hash": "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a2ed5596b9a8fe457b82e2c0048e0ab8b9fb4e94",
+  "verdict": "revise",
+  "note": "D = 20. sat-3-m2-upper-q15 gives the same rule, y = 3x + 2, and its target point (3, 11) is a marked point here. The upper rule gives the lower answer directly.",
+  "findings": [
+   "Change the lower rule and regenerate the stem, SVG, text alternative, options and support. For example, use g(x) = 4x + 3, mark (1, 7) and (3, 15), and keep x = 6. Choices 11, 15, 24 and 27 preserve the existing error calculations and key letter."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q21",
+  "item_hash": "61afd2720c423068a6c30c1d739ba6b1833fb6bce8856ec95b36cd3ea8710e1e",
+  "slot_hash": "380bf62198acec2ac566d73cfaa522f9b83a5332c8288667cd6d74c05b97f652",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a2ed5596b9a8fe457b82e2c0048e0ab8b9fb4e94",
+  "verdict": "pass",
+  "note": "A = 35/8. The first equation gives p = 7/2. Omitting +4, subtracting it, or using p = 7/4 yields B, C or D respectively. The upper alternative has no inferred coefficient.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q22",
+  "item_hash": "8da19a5137ee81c219d1a40d2314d32fad9fc5c3ca87f40ec5e325c0dada7d79",
+  "slot_hash": "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a2ed5596b9a8fe457b82e2c0048e0ab8b9fb4e94",
+  "verdict": "revise",
+  "note": "D = 21. A = 3 and C = 7 visibly supply its two factors, and B = 5 is their midpoint. That option pattern cues the product without solving the cubic.",
+  "findings": [
+   "Replace C = 7 with C = 10, the sum of the two eligible roots, and update its rationale and distractor note. This removes the visible factor pair while keeping a plausible operation error."
+  ]
+ }
+]

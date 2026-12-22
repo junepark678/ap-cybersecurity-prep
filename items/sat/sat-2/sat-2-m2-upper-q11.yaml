@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: observational-association-confounding
+  concept: causal-inference
+  evidence_kind: study-description
+  direction: limit-causal-claim
+stem:
+- type: paragraph
+  text: A researcher surveys 60 students once and finds that students who report spending more time outdoors
+    also report lower stress. Those students also report sleeping more hours, and the researcher neither
+    assigns outdoor time nor controls sleep. Which conclusion is best supported?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The survey finds an association, but it does not establish that outdoor time
+    caused lower stress. Sleep could help explain the pattern, and the researcher did not assign outdoor
+    time or control sleep. The data therefore cannot distinguish a causal effect from a difference associated
+    with sleep.
+- type: paragraph
+  text: Choice B is incorrect. The two measures vary together, but that covariation alone cannot show that outdoor time caused the lower stress; sleep and other differences could also be related to both.
+- type: paragraph
+  text: Choice C is incorrect. The survey does not establish that accounting for sleep would remove the association. Sleep is a possible competing explanation, but these data do not measure what the association would be after sleep was accounted for.
+- type: paragraph
+  text: Choice D is incorrect. Claims broad generalizability without evidence that the surveyed students
+    represent all students.
+distractors:
+- option: B
+  error: causal-claim-from-observation
+  note: The two measures vary together, but that covariation alone cannot show that outdoor time caused the lower stress; sleep and other differences could also be related to both.
+- option: C
+  error: claims-no-association
+  note: The survey does not establish that accounting for sleep would remove the association. Sleep is a possible competing explanation, but these data do not measure what the association would be after sleep was accounted for.
+- option: D
+  error: generalizes-without-sampling-evidence
+  note: Claims broad generalizability without evidence that the surveyed students represent all students.
+skeleton: Evaluate whether an association in an observational study establishes causation.
+params:
+  students: 60
+task: Which conclusion is best supported?
+bindings:
+- in: stem
+  text: A researcher surveys <<students>> students once and finds that students who report spending more
+    time outdoors also report lower stress. Those students also report sleeping more hours, and the researcher
+    neither assigns outdoor time nor controls sleep.
+    Which conclusion is best supported?
+options:
+  A: The survey cannot show that outdoor time caused lower stress; sleep may also matter.
+  B: Outdoor time may have caused lower stress because the two measures vary together.
+  C: Sleep may explain the pattern, leaving no relationship between outdoor time and stress.
+  D: The result may apply to all students because 60 students were surveyed.
+key: A

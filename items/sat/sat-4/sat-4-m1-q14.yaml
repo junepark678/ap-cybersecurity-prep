@@ -1,0 +1,140 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q14
+slot:
+  number: 14
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 90
+  calculator_use: fit
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: least-squares-prediction-from-paired-data
+  concept: linear-regression
+  evidence_kind: two-variable-data-display
+  direction: evaluate-fitted-response
+stem:
+- type: paragraph
+  text: A field team recorded the number of calls made by a test signal at the end of each listed day.
+    The table gives the day number and call count. A least-squares line is used to model call count y
+    from day x.
+- type: table
+  columns:
+  - Day, x
+  - Calls, y
+  rows:
+  - - '1'
+    - '4'
+  - - '2'
+    - '6'
+  - - '3'
+    - '9'
+  - - '4'
+    - '10'
+  - - '5'
+    - '16'
+  alt: Day, x 1, Calls, y 4. Day, x 2, Calls, y 6. Day, x 3, Calls, y 9. Day, x 4, Calls, y 10. Day, x
+    5, Calls, y 16.
+- type: paragraph
+  text: According to the least-squares line, what is the predicted number of calls on day 6?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The means are x̄ = 3 and ȳ = 9. The sum of (x − 3)(y − 9) is 28 and the sum
+    of (x − 3)² is 10, so the least-squares slope is 28/10 = 2.8. Its intercept is 9 − 2.8(3) = 0.6. Thus
+    the fitted value at day 6 is 2.8(6) + 0.6 = 17.4 calls. Independently, using raw sums gives Σx = 15,
+    Σy = 45, Σxy = 163, and Σx² = 55; slope = (5·163 − 15·45)/(5·55 − 15²) = 2.8 and intercept = (45 −
+    2.8·15)/5 = 0.6, yielding the same prediction.
+- type: paragraph
+  text: Choice A is incorrect. Uses the correct least-squares slope 2.8 but treats the intercept as zero,
+    giving 2.8(6) = 16.8.
+- type: paragraph
+  text: Choice C is incorrect. Uses the rise from the first to last observation, (16 − 4)/(5 − 1) = 3,
+    as the slope and omits the intercept, giving 3(6) = 18.
+- type: paragraph
+  text: Choice D is incorrect. Fits the line through only the first and last observations; that line has
+    slope 3 and intercept 1, so its day-6 value is 3(6) + 1 = 19.
+distractors:
+- option: A
+  error: drops-regression-intercept
+  note: Uses the correct least-squares slope 2.8 but treats the intercept as zero, giving 2.8(6) = 16.8.
+- option: C
+  error: uses-endpoint-rise-as-slope
+  note: Uses the rise from the first to last observation, (16 − 4)/(5 − 1) = 3, as the slope and omits
+    the intercept, giving 3(6) = 18.
+- option: D
+  error: extrapolates-endpoint-line
+  note: Fits the line through only the first and last observations; that line has slope 3 and intercept
+    1, so its day-6 value is 3(6) + 1 = 19.
+skeleton: Compute a least-squares regression from paired observations, then evaluate its fitted line at
+  a new input.
+params:
+  d1: 1
+  c1: 4
+  d2: 2
+  c2: 6
+  d3: 3
+  c3: 9
+  d4: 4
+  c4: 10
+  d5: 5
+  c5: 16
+  target: 6
+task: what is the predicted number of calls on day 6?
+bindings:
+- in: stem
+  text: Day, x
+- in: stem
+  text: Calls, y
+- in: stem
+  text: <<d1>>
+- in: stem
+  text: <<c1>>
+- in: stem
+  text: <<d2>>
+- in: stem
+  text: <<c2>>
+- in: stem
+  text: <<d3>>
+- in: stem
+  text: <<c3>>
+- in: stem
+  text: <<d4>>
+- in: stem
+  text: <<c4>>
+- in: stem
+  text: <<d5>>
+- in: stem
+  text: <<c5>>
+- in: stem
+  text: <<target>>
+options:
+  A: '16.8'
+  B: '17.4'
+  C: '18.0'
+  D: '19.0'
+key: B
+calculator_path:
+- op: evaluate
+  expr: (5*163-15*45)/(5*55-15^2)
+  reads: '2.8'
+- op: evaluate
+  expr: (45-2.8*15)/5
+  reads: '0.6'
+- op: evaluate
+  expr: 2.8*6+0.6
+  reads: '17.4'

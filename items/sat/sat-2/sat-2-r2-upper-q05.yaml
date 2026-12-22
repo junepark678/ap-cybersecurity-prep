@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structural-function
+  concept: alternate-route-after-delay
+  evidence_kind: obstacle-and-later-resolution
+  direction: delayed-completion
+passage:
+  kind: text
+  paragraphs:
+  - In a poem, a courier crosses a mountain pass carrying a letter from a village to a town beyond
+    it. The opening lines dwell on the courier’s measured pace and the familiar milestones. Midway,
+    falling rock blocks the usual trail, and the courier spends the night in a shepherd’s shelter.
+    The letter is meant to arrive before a town meeting, but the poem never says whether the meeting
+    waits. In the final section, a second route appears on an old boundary stone, and the courier reaches
+    the town after sunrise.
+stem:
+- type: paragraph
+  text: Which choice best describes how the final section develops the journey and its purpose?
+options:
+  A: It makes the overnight delay seem to erase the steady progress established at the start.
+  B: It resolves the blockage by a detour, though the delay may defeat the letter’s purpose.
+  C: It reveals that the boundary stone caused the obstruction that halted the courier.
+  D: It replaces the courier’s immediate problem with an explanation of the pass’s history.
+key: B
+support:
+  quotes:
+  - falling rock blocks the usual trail
+  - a second route appears on an old boundary stone
+  - the courier reaches the town after sunrise
+  - The letter is meant to arrive before a town meeting
+rationale:
+- type: paragraph
+  text: Choice B is correct. The opening establishes steady travel, the rockslide interrupts it, and
+    the alternate route permits arrival, but the after-sunrise timing may defeat the letter’s purpose;
+    the poem does not say whether the meeting waits.
+- type: paragraph
+  text: Choice A is incorrect. Although the delay interrupts the courier’s pace, arrival shows that
+    the journey did advance beyond its opening stage.
+- type: paragraph
+  text: Choice C is incorrect. The rockslide blocks the trail; the stone supplies a route around that
+    obstacle rather than explaining its cause.
+- type: paragraph
+  text: Choice D is incorrect. The ending remains with the courier and the route choice; no history
+    of the pass is supplied.
+distractors:
+- option: A
+  error: reverses-event
+  note: The new route shows continued progress after the blockage, rather than undoing the earlier journey.
+- option: C
+  error: invented-causation
+  note: The stone provides a second route; the text attributes the blockage to falling rock.
+- option: D
+  error: invented-subject
+  note: No account of the pass’s construction appears; the ending follows the courier’s route.

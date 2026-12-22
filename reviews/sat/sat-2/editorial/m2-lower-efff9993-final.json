@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m2-lower-q02",
+    "item_hash": "d77e5db991021829f24485a9d5891e6d17defa177d3e05e9ae0a8dfeacceb6cd",
+    "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "efff999306cc210501b4f4fda53875601a8acd5e",
+    "verdict": "pass",
+    "note": "D. The rendered points (0, 5) and (6, 23) give an intercept of 5 and a rate of 3 liters per minute. The long description supplies both points. Distractors respectively swap rate and start, use 6 and 0, or use 5 for both values.",
+    "findings": []
+  }
+]

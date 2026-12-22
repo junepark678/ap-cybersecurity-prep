@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q09
+slot:
+  number: 9
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: triangle-angle-sum-linear-expressions
+  concept: triangle-angle-sum
+  evidence_kind: three-angle-expressions
+  direction: find-third-angle
+stem:
+- type: paragraph
+  text: A triangle has angle measures \((x+15)°\), \((2x+6)°\), and \((3x+3)°\). What is the measure of
+    the third angle?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The angles sum to 180°, so (x+15)+(2x+6)+(3x+3)=180, giving 6x+24=180 and
+    x=26. The third angle is 3(26)+3=81°. As a check, the first two angles are 41° and 58°, and 180−41−58=81°.
+- type: paragraph
+  text: 'Choice A is incorrect. Substitutes x=26 into the second expression: 2(26)+6=58°.'
+- type: paragraph
+  text: Choice B is incorrect. Uses 2x+15 in place of 3x+3 for the third angle, giving 2(26)+15=67°.
+- type: paragraph
+  text: Choice C is incorrect. Finds x=26 but omits the +3 in the third angle, giving 3(26)=78°.
+distractors:
+- option: A
+  error: reports-second-angle
+  note: 'Substitutes x=26 into the second expression: 2(26)+6=58°.'
+- option: B
+  error: misreads-third-expression
+  note: Uses 2x+15 in place of 3x+3 for the third angle, giving 2(26)+15=67°.
+- option: C
+  error: omits-third-constant
+  note: Finds x=26 but omits the +3 in the third angle, giving 3(26)=78°.
+skeleton: Use the triangle angle sum to find the variable, then evaluate the requested angle expression.
+params:
+  a: 15
+  b: 2
+  c: 6
+  d: 3
+  e: 3
+task: What is the measure of the third angle?
+bindings:
+- in: stem
+  text: A triangle has angle measures \((x+<<a>>)°\), \((<<b>>x+<<c>>)°\), and \((<<d>>x+<<e>>)°\). What
+    is the measure of the third angle?
+options:
+  A: '58'
+  B: '67'
+  C: '78'
+  D: '81'
+key: D

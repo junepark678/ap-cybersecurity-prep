@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: matching-cove-names-confirm-same-detail
+  evidence_kind: matching-details-across-records
+  direction: agreement-supports-account
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a coastal town, Inez compares a faded harbor mural with a shipping ledger kept
+    by the town’s former chandlery. The mural preserves the names of three coves, and the ledger
+    lists those same three names among places where boats collected supplies. Because the two records
+    agree on which coves were named, Inez calls the mural a ______ source for that detail in the
+    ledger.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: supplementary
+  B: contradictory
+  C: contemporary
+  D: corroborative
+key: D
+support:
+  quotes:
+  - The mural preserves the names of three coves
+  - the ledger lists those same three names
+  - the two records agree on which coves were named
+rationale:
+- type: paragraph
+  text: Choice D is correct. The mural corroborates the ledger on the specific detail that both
+    records name the same three coves.
+- type: paragraph
+  text: Choice A is incorrect. Supplementary material can add supporting information, but the sentence
+    focuses on the mural and ledger matching on the same three cove names.
+- type: paragraph
+  text: Choice B is incorrect. The records match on the three cove names; they do not give conflicting
+    names.
+- type: paragraph
+  text: Choice C is incorrect. The passage provides no dates showing that the mural and ledger were
+    made during the same period.
+distractors:
+- option: A
+  error: adds-detail
+  note: Supplementary material can add supporting information, but the sentence focuses on the mural
+    and ledger matching on the same three cove names.
+- option: B
+  error: reverses-agreement
+  note: The records match on the three cove names; they do not give conflicting names.
+- option: C
+  error: misstates-period
+  note: The passage provides no dates showing that the mural and ledger were made during the same
+    period.
