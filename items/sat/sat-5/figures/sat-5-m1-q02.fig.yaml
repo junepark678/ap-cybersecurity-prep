@@ -1,0 +1,20 @@
+schema_version: 1
+id: sat-5-m1-q02
+kind: function-graph
+title: A quadratic function
+window:
+  x:
+  - -3
+  - 3
+  y:
+  - 1
+  - 11
+grid:
+  step: 1
+curves:
+- id: parabola
+  expr: x^2+2
+  domain:
+  - -3
+  - 3
+scale: 24
