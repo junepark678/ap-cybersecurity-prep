@@ -31,11 +31,10 @@ passage:
   kind: text
   paragraphs:
   - A museum tested a vented case after paper maps curled during humid weeks. During a month-long
-    trial, its sensor logged 6 humidity spikes and the vent opened for all 6. The case's maps stayed
-    flat. A nearby room had 5 humid weeks, but no maps were displayed there. Staff reported that the
-    case responded to spikes and kept its maps flat, while reserving judgment about prevention.
-    Their log showed the nearby room was humid nearly as often, but without maps there it supplied
-    no untreated outcome. Staff plan to compare matched maps next season, when humidity usually rises.
+    trial, its sensor logged 6 humidity spikes and the vent opened for all 6. The maps stayed flat.
+    A nearby room was also humid during the trial, but no maps were displayed there. Staff reported
+    that the case responded to spikes and the maps stayed flat, while reserving judgment about
+    prevention. Staff plan to compare matched maps next season, when humidity usually rises.
 stem:
 - type: paragraph
   text: Which finding best supports the team’s decision to reserve judgment about whether the case
@@ -48,18 +47,18 @@ options:
 key: D
 support:
   quotes:
-  - A nearby room had 5 humid weeks, but no maps were displayed there.
+  - A nearby room was also humid during the trial, but no maps were displayed there.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The nearby room's five humid weeks make it a tempting comparison, but with
-    no maps there, its log cannot show whether untreated maps would have curled. The trial therefore
-    cannot establish prevention.
+  text: Choice D is correct. The nearby room was humid during the same trial, but it had no maps on
+    display. Without an untreated set of maps to compare with those in the vented case, the trial
+    cannot establish whether the case prevented curling.
 - type: paragraph
   text: Choice A is incorrect. This confirms the system responded, but does not address whether
     it prevented curling.
 - type: paragraph
-  text: Choice B is incorrect. Flat maps in the case are an observed outcome, but the humid-week count
-    is only a room log; it supplies no untreated-map outcome for comparison.
+  text: Choice B is incorrect. The maps staying flat is an observed outcome in the vented case, but
+    by itself it does not show what would have happened to untreated maps.
 - type: paragraph
   text: Choice C is incorrect. This identifies system parts but gives no reason to reserve judgment
     about prevention.
@@ -69,7 +68,7 @@ distractors:
   note: This confirms the system responded, but does not address whether it prevented curling.
 - option: B
   error: outcome-without-comparison
-  note: This records the outcome, but without untreated maps it does not establish what caused it.
+  note: This records the outcome in the vented case, but does not show what would have happened to untreated maps.
 - option: C
   error: component-detail
   note: This identifies system parts but gives no reason to reserve judgment about prevention.

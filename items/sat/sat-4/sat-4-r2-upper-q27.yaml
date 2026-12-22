@@ -44,8 +44,8 @@ options:
   B: Each volume follows a character through a different ecosystem, whose local conditions shape the story's events.
   C: The series explains how water, nutrients, and energy move through ecosystems, giving readers scientific
     information alongside illustrated stories.
-  D: The diagrams appear beside story scenes so readers can connect ecosystem processes to events, and each
-    volume follows a character in a different habitat.
+  D: Each volume follows a character in a different habitat, with diagrams beside the scenes where ecosystem
+    processes matter.
 key: A
 support:
   notes:
@@ -54,8 +54,8 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice A is correct. It combines the distinct habitats and scene-specific diagram placement with the two-way
-    link the editors describe, with scenes grounding the diagrams and processes clarifying events.
+  text: Choice A is correct. It combines the distinct habitats and scene-specific diagram placement with the
+    benefit the editors describe, namely that readers can connect scientific processes with events in the story.
 - type: paragraph
   text: Choice B is incorrect. It captures the character and habitat stories but leaves out the diagrams and their
     role in readers' understanding.
@@ -63,8 +63,8 @@ rationale:
   text: Choice C is incorrect. It mentions scientific information and stories but loses the defining placement
     beside the relevant scenes and the stated learning link.
 - type: paragraph
-  text: Choice D is incorrect. It includes the scene placement and varied habitats but says nothing about how the
-    diagrams help readers understand processes and events together.
+  text: Choice D is incorrect. It includes the scene-specific placement and varied habitats, but does not explain
+    how that design helps readers connect scientific processes with story events.
 distractors:
 - option: B
   error: distinctive-design-omitted
@@ -74,4 +74,4 @@ distractors:
   note: It loses the defining placement beside relevant scenes and the stated learning link.
 - option: D
   error: unsupported-audience-claim
-  note: It includes scene placement and varied habitats but omits how diagrams connect processes with events.
+  note: It includes scene-specific placement and varied habitats but omits the stated learning benefit.
