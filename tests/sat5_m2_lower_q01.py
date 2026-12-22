@@ -222,23 +222,23 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     while root * root < square:
         root += 1
     checks.need(
-        root * root == square and root == 7 and root > 0, "positive square root is not exact"
+        root * root == square and root == 13 and root > 0, "positive square root is not exact"
     )
     checks.need(
-        (root - 1) ** 2 < square < (root + 1) ** 2 and (root * root == square),
-        "adjacent-square and factorization methods disagree",
+        (root - 1) ** 2 < square < (root + 1) ** 2, "adjacent squares do not bound radicand"
     )
+    checks.need((root - 13) * (root + 13) == square - 169, "difference of squares check failed")
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == root])
     wrong = {
-        "uses-nearby-square": Fraction(8),
-        "uses-next-square": Fraction(9),
-        "rounds-root-up": Fraction(10),
+        "rounds-root-up": Fraction(root + 1),
+        "uses-adjacent-square": Fraction((root - 2) ** 2),
+        "reports-radicand": Fraction(square),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "x²=49 and x>0 gives x=7", ["positive square root", "factor x²−49"]
+        "exact", "x²=169 and x>0 gives x=13", ["positive square root", "factor x²−169"]
     )
 
 

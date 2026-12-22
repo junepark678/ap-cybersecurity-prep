@@ -30,40 +30,38 @@ fingerprint:
   direction: find-variable
 stem:
 - type: paragraph
-  text: A positive number x satisfies x² = 49. What is the value of x?
+  text: A positive number x satisfies x² = 169. What is the value of x?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Taking square roots gives x = 7 or x = −7, and the condition that x is positive
-    selects 7. Also, x² − 49 = (x − 7)(x + 7), whose roots are 7 and −7; only 7 meets the condition.
+  text: Choice A is correct. Taking square roots gives x = 13 or x = −13, and the condition that x is positive
+    selects 13. Also, x² − 169 = (x − 13)(x + 13), whose roots are 13 and −13; only 13 meets the condition.
 - type: paragraph
-  text: Choice B is incorrect. Treats 49 as if its positive square root were 8; since 8² = 64, this does
-    not satisfy the equation.
+  text: Choice B is incorrect. Rounds the root up to 14, but 14² = 196, not 169.
 - type: paragraph
-  text: Choice C is incorrect. Uses the next whole-number candidate, 9, whose square is 81 rather than
-    49.
+  text: Choice C is incorrect. Uses the adjacent lower perfect square, 11² = 121, instead of taking the square root of 169.
 - type: paragraph
-  text: Choice D is incorrect. Rounds the positive root up to 10, although 10² = 100.
+  text: Choice D is incorrect. Reports the radicand 169 rather than its positive square root.
 distractors:
 - option: B
-  error: uses-nearby-square
-  note: Treats 49 as if its positive square root were 8; since 8² = 64, this does not satisfy the equation.
-- option: C
-  error: uses-next-square
-  note: Uses the next whole-number candidate, 9, whose square is 81 rather than 49.
-- option: D
   error: rounds-root-up
-  note: Rounds the positive root up to 10, although 10² = 100.
+  note: Rounds the root up to 14, but 14² = 196, not 169.
+- option: C
+  error: uses-adjacent-square
+  note: Uses the adjacent lower perfect square, 11² = 121, instead of taking the square root of 169.
+- option: D
+  error: reports-radicand
+  note: Reports the radicand 169 rather than its positive square root.
 skeleton: Solve a one-variable nonlinear equation and apply the stated positive-value condition.
 params:
-  square: 49
+  square: 169
 task: What is the value of x?
 bindings:
 - in: stem
   at: '0'
   text: A positive number x satisfies x² = <<square>>. What is the value of x?
 options:
-  A: '7'
-  B: '8'
-  C: '9'
-  D: '10'
+  A: '13'
+  B: '14'
+  C: '121'
+  D: '169'
 key: A
