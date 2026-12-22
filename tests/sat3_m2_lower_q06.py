@@ -40,9 +40,9 @@ def check_q06() -> dict:
     c.need(F(revenue) - cx * total == (cy - cx) * y, "one subtraction does not isolate y")
     key = c.entry_checks(i, [y])
     wrong = {
-        "reports-second-variable": x,
-        "distributes-negative-incorrectly": F(-6),
-        "fails-to-scale-elimination-equation": F(7),
+        "reports-first-variable": x,
+        "reverses-right-subtraction-only": F(16 - 22),
+        "divides-by-x-price": F(revenue - cx * total, cx),
     }
     c.need(
         all(F(d["value"]) == wrong[d["error"]] for d in i["distractors"]),
