@@ -38,12 +38,12 @@ distractors:
 - value: '4'
   error: reports-q-x-instead-of-y
   note: Finds Q's x-coordinate, 4, but reports it instead of the requested y-coordinate.
-- value: '5'
-  error: subtracts-line-constant-incorrectly
-  note: With Q's x-coordinate 4, incorrectly calculates \(65-4(4)=35\), then gets \(y=35/7=5\).
-- value: '8'
-  error: uses-wrong-line-constant
-  note: Uses \(4(4)=9\) instead of 16, then calculates \(y=(65-9)/7=8\).
+- value: '15'
+  error: adds-y-change
+  note: Adds 4 instead of subtracting the 4-unit y change, giving 11 + 4 = 15.
+- value: '11'
+  error: reports-p-y
+  note: Reports P's y-coordinate without applying the change in y.
 skeleton: Use a horizontal coordinate difference and a line equation to recover a point coordinate.
 params:
   a: 4
