@@ -40,8 +40,7 @@ rationale:
   text: Choice A is incorrect. Takes the positive square root of 49 but reports 7 without adding the shift
     of 2.
 - type: paragraph
-  text: Choice B is incorrect. Incorrectly reduces 49 to 36 before taking the positive square root, then
-    adds 2 to get 8.
+  text: Choice B is incorrect. Takes the negative square-root branch, (x-2=-7), giving (x=-5).
 - type: paragraph
   text: Choice D is incorrect. Takes the positive square root as 7, then adds the shift of 2 twice to
     get 11.
@@ -50,8 +49,8 @@ distractors:
   error: omits-shift
   note: Takes the positive square root of 49 but reports 7 without adding the shift of 2.
 - option: B
-  error: reduces-radicand
-  note: Incorrectly reduces 49 to 36 before taking the positive square root, then adds 2 to get 8.
+  error: takes-negative-square-root-branch
+  note: Uses (x-2=-7), so (x=2-7=-5), instead of selecting the greater solution.
 - option: D
   error: adds-shift-twice
   note: Takes the positive square root as 7, then adds the shift of 2 twice to get 11.
@@ -66,7 +65,7 @@ bindings:
   text: The greater solution of \((x-<<shift>>)^{2}=<<square>>\) is what value of \(x\)?
 options:
   A: '7'
-  B: '8'
+  B: −5
   C: '9'
   D: '11'
 key: C

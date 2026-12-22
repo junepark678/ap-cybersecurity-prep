@@ -53,12 +53,12 @@ def check_q12(item=None):
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == positive])
     need(
-        options == {"A": Fraction(7), "B": Fraction(8), "C": Fraction(9), "D": Fraction(11)},
+        options == {"A": Fraction(7), "B": Fraction(-5), "C": Fraction(9), "D": Fraction(11)},
         "q12 options changed",
     )
     need(options["A"] == Fraction(7), "q12 omitted-shift distractor changed")
     need(
-        options["B"] == shift + 6 and options["D"] == positive + shift,
+        options["B"] == shift - r and options["D"] == positive + shift,
         "q12 distractors do not follow their stated errors",
     )
     return record(
@@ -96,15 +96,24 @@ def check_q13(item=None):
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == value])
     need(
-        options["B"] == intercept + slope * 2 and options["C"] == intercept + slope,
+        options["B"] == intercept + slope * Fraction(7, 2) and options["C"] == intercept + slope * -2,
         "q13 in-window distractors are not reproduced",
     )
     need(options["D"] == intercept + slope * -2, "q13 extrapolation distractor is not reproduced")
     need(
+        options == {"A": Fraction(-2), "B": Fraction(-3, 2), "C": Fraction(4), "D": Fraction(5)},
+        "q13 options changed",
+    )
+    need(
+        "(3, −1)" in item["figure"]["long_description"]
+        and "(4, −2)" in item["figure"]["long_description"],
+        "q13 long description omits plotted integer coordinates",
+    )
+    need(
         {d["error"]: d["option"] for d in item["distractors"]}
         == {
-            "reads-x-intercept": "B",
-            "reads-different-input": "C",
+            "reads-f-at-3.5": "B",
+            "reads-f-at-minus-2": "C",
             "extrapolates-outside-window": "D",
         },
         "q13 distractor labels or options changed",
@@ -266,6 +275,13 @@ def check_q16(item=None):
         and options["C"] == y
         and options["D"] == y + Fraction(3, 2) * x,
         "q16 distractors do not follow their stated errors",
+    )
+    need(
+        {d["error"]: d["option"] for d in item["distractors"]}[
+            "changes-sign-without-reciprocal"
+        ]
+        == "B",
+        "q16 wrong slope error label changed",
     )
     return record(
         "exact",

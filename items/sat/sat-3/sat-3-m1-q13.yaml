@@ -38,21 +38,21 @@ rationale:
     line passes through (0, 2) and (4, −2), so its rate of change is (−2−2)/(4−0)=−1 and the output is
     −2.
 - type: paragraph
-  text: Choice B is incorrect. Reads the x-intercept at x=2, where f(2)=0, instead of evaluating at x=4.
+  text: Choice B is incorrect. Reads the output at x=3.5, giving (f(3.5)=2-3.5=-1.5), instead of at x=4.
 - type: paragraph
-  text: Choice C is incorrect. Reads f(1)=1 at a different input instead of reading the graph at the requested input.
+  text: Choice C is incorrect. Reads the output at x=−2, giving f(−2)=2−(−2)=4, instead of at x=4.
 - type: paragraph
-  text: Choice D is incorrect. Extends the line beyond the displayed interval to x=−2 and reports f(−2)=4.
+  text: Choice D is incorrect. Extends the line beyond the displayed interval to x=−3 and reports f(−3)=5.
 distractors:
 - option: B
-  error: reads-x-intercept
-  note: Reads f(2)=0 instead of reading the graph at the requested input.
+  error: reads-f-at-3
+  note: Reads (f(3.5)=2-3.5=-1.5) instead of the output at the requested input.
 - option: C
-  error: reads-different-input
-  note: Reads f(1)=1 at a different input instead of reading the graph at the requested input.
+  error: reads-f-at-minus-2
+  note: Reads f(−2)=2−(−2)=4 instead of the requested output.
 - option: D
   error: extrapolates-outside-window
-  note: Extends the line beyond its displayed interval to x=−2 and reports f(−2)=4 instead of reading the requested input.
+  note: Extends the line beyond its displayed interval to x=−3 and reports f(−3)=5 instead of reading the requested input.
 skeleton: Read the line’s intercept and rate of change, then evaluate the linear function at the requested
   input.
 params:
@@ -68,13 +68,14 @@ bindings:
   text: <<intercept>><<slope>>*x
 options:
   A: −2
-  B: '0'
-  C: '1'
-  D: '4'
+  B: −1.5
+  C: '4'
+  D: '5'
 key: A
 figure:
   spec: figures/sat-3-m1-q13.fig.yaml
   svg: figures/sat-3-m1-q13.svg
   alt: Graph of the curve line on the interval from x = −1 to 5, with no marked points.
   long_description: Reading from left to right, the curve line starts at (−1, 3), falls to (5, −3). The
-    curve line crosses the x-axis from above to below at x = 2.
+    curve line crosses the x-axis from above to below at x = 2. At integer x-values −1 through 5, the
+    plotted outputs are 3, 2, 1, 0, −1, −2, and −3, respectively.
