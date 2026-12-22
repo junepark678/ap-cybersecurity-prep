@@ -24,51 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition
-  concept: mixed-guide-outcomes-qualification
+  concept: guide-trial-mixed-measures
   evidence_kind: trial-result
-  direction: qualify-claim
+  direction: summarize-mixed-results
 passage:
   kind: text
   paragraphs:
   - A usability team tested a redesigned emergency guide. Participants located evacuation instructions
     sooner in the redesigned guide, yet they recalled no more warnings the next day than participants
-    who saw the old version. The team had predicted improvement on both measures. Its first trial
-    therefore supports a faster search, but it does not support the team’s prediction about recall.
-    ______
+    who saw the old version. The team had predicted improvement on both measures. ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Likewise, the team recommends the redesigned guide for every type of notice.
-  B: Therefore, the team recommends the redesigned guide for every type of notice.
-  C: Still, the team avoids claiming that the redesign improves every reading outcome.
-  D: Specifically, the team recommends the redesigned guide for every type of notice.
+  A: Likewise, the redesign improved search speed and warning recall in the first trial.
+  B: Therefore, the trial confirms the team’s prediction on both measures.
+  C: Taken together, the results show faster lookup but no improvement in next-day warning recall.
+  D: Specifically, the trial found no difference in how quickly participants located the instructions.
 key: C
 support:
   quotes:
   - Participants located evacuation instructions sooner in the redesigned guide, yet they recalled
-    no more warnings the next day
+    no more warnings the next day than participants who saw the old version.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The results show faster searching but unchanged recall, so the team
-    explicitly withholds a broad claim despite the favorable search result.
+  text: Choice C is correct. This conclusion accurately combines the faster lookup with unchanged
+    next-day recall.
 - type: paragraph
-  text: Choice A is incorrect. Only one comparison is reported, and its unchanged recall does not
-    support a universal recommendation.
+  text: Choice A is incorrect. “Likewise” calls for a second comparable case, but the passage reports
+    one trial and says recall did not improve.
 - type: paragraph
-  text: Choice B is incorrect. The mixed findings do not support a recommendation for every type
-    of notice.
+  text: Choice B is incorrect. The prediction covered both measures, while the trial found improvement
+    only in search speed.
 - type: paragraph
-  text: Choice D is incorrect. No prior broad recommendation is being narrowed to a specific instance;
-    the findings instead qualify the team’s claim.
+  text: Choice D is incorrect. The passage reports that participants located the instructions sooner
+    with the redesigned guide, so this claim reverses the search result.
 distractors:
 - option: A
   error: parallel-without-second-case
-  note: Only one comparison is reported, and its unchanged recall does not support a universal recommendation.
+  note: “Likewise” calls for a second comparable case, but the passage reports one trial and says
+    recall did not improve.
 - option: B
-  error: overgeneralization-from-mixed-result
-  note: The mixed findings do not support a recommendation for every type of notice.
+  error: contradicts-mixed-results
+  note: The prediction covered both measures, while the trial found improvement only in search speed.
 - option: D
-  error: specificity-without-general-claim
-  note: No prior broad recommendation is being narrowed to a specific instance; the findings instead
-    qualify the team’s claim.
+  error: contradicts-search-result
+  note: The passage reports that participants located the instructions sooner with the redesigned
+    guide, so this claim reverses the search result.

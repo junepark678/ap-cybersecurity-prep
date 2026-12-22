@@ -41,7 +41,7 @@ stem:
   text: Which choice most effectively uses relevant information from the notes to accomplish this
     goal?
 options:
-  A: Members will measure temperature and turbidity at three stream sites each month.
+  A: Join the project and record rainfall at three marked stream sites each month for runoff research.
   B: Join the stream study and submit monthly temperature and turbidity readings for runoff research.
   C: A university lab will use the records to assess how runoff affects stream conditions.
   D: The watershed database will receive readings gathered at three marked sites.
@@ -59,23 +59,22 @@ rationale:
   text: Choice B is correct. This invites students, identifies their measurement contribution, and
     connects it to the stated research purpose.
 - type: paragraph
-  text: Choice A is incorrect. This describes the monitoring task but does not invite students or
-    say where the readings go.
+  text: Choice A is incorrect. This is an invitation, but it substitutes rainfall for the specified
+    water-temperature and turbidity measurements.
 - type: paragraph
   text: Choice C is incorrect. This gives the lab’s research purpose but omits the invitation and
     what members will contribute.
 - type: paragraph
-  text: Choice D is incorrect. This states where records go and their collection locations but omits
-    the invitation and what members measure.
+  text: Choice D is incorrect. This describes the records and sites but omits an invitation and
+    the members’ specific contribution.
 distractors:
 - option: A
-  error: task-without-invitation-or-submission
-  note: This describes the monitoring task but does not invite students or say where the readings
-    go.
+  error: wrong-measurement
+  note: This is an invitation, but it substitutes rainfall for the specified water-temperature and
+    turbidity measurements.
 - option: C
   error: purpose-without-participant-role
   note: This gives the lab’s research purpose but omits the invitation and what members will contribute.
 - option: D
-  error: destination-without-specific-measures
-  note: This states where records go and their collection locations but omits the invitation and
-    what members measure.
+  error: records-without-invitation
+  note: This describes the records and sites but omits an invitation and the members’ specific contribution.
