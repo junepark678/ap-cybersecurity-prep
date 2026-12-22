@@ -6,148 +6,148 @@ blueprint_sha256: 16815b19b8db29b779ae784f238a3a9574b1710d0b5137d55a7639a4041a54
 inventory:
 - id: bc-5-mcq-a-q01
   slot_sha256: bb85fe72a01663080e9df2ece85256cf15f8dcdee5a5e8e533a4a27a3e9cdfdf
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q02
   slot_sha256: 0f89e3dcb3beb1d88a99b99b51ac298d1e084c17300cd4a6c533ebdc50e97a75
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q03
   slot_sha256: dc797d5e7a303a710a1d445eebd02b7aa9e1f5cf1dd95241c05ba8589bcf6ed9
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q04
   slot_sha256: 4d338930fff0fccdb854083fa793d43d3c445543adb13c9327d8e10db9ec9d58
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q05
   slot_sha256: 09f1065f9952375d4ba18a5bb5d717159ea33e7d700974b4477841ec3c0c7ee6
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q06
   slot_sha256: 370515b70bf708f1a962812ad122386cf4d82986165f60857274e59125b4e0ff
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q07
   slot_sha256: a6ec3083116f09a10d961e709db3edca66d4a6a83c46509c700206145cb0db5b
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q08
   slot_sha256: 956c788bb7ed633abcbe48ba709756c10606322dd6210bdc3f4aa65200e5a0b9
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q09
   slot_sha256: 48b6789cecf7ce0deb969bd39b2f7475ba8e87c1ecf96856ac1210cc718e8241
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q10
   slot_sha256: 6771e1ca1dda4ffe5c4188a7f126a7bad4a4d8c1d22a6e686b24294eaa191b56
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q11
   slot_sha256: a04985e297358883ff2234b27f9edc1d388f8c4109f7218b16d90fb0fe0a71c4
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q12
   slot_sha256: 0ad79807e32d22c71e84001e0a0fb02384d0997ebaef595d88dfdcdb3da5da76
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q13
   slot_sha256: 7ec60f9465955dab8a9bf36225f56ebefe317fc482236261a7fda6fb501295cb
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q14
   slot_sha256: a25dfdfadb2db0ba1b0b79da541dfb2e0b990185ea95ae7fdec00d6fd298d7cb
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q15
   slot_sha256: 94f485ac45b174bc02825af010d47284da10b2a18e7547f077143243f0dcfaa3
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q16
   slot_sha256: c82153c268db35e6c9f3a4cabb6855a65c62dec0586858aafa72e0583abdffe4
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q17
   slot_sha256: ee1ede2523cc4538aeff8f406c8924e341d11c728f3a05f40b997f5038ce1454
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q18
   slot_sha256: 861e37ee38ac70ebabf0937283a01a594031c52eb827edafd127b5390fdaf387
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q19
   slot_sha256: b0708d3166185f60d631bd22dd2ba50098bbeea3b28e67de6fea1df86fb70d8e
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q20
   slot_sha256: c0b3fe12ac8b5d0e59631b3ce3538fe22c5d45fe28f97d8624386bec9797f45c
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q21
   slot_sha256: 6091dbe8beb2a456b4a845408e03e89359355043911ccf6ce99fd0f965231ab8
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q22
   slot_sha256: 94034fb2945c0cc7d5054cf650c53fe101a0e84fa9971037e4764eaa48e52dcf
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q23
   slot_sha256: e2773d6e145566e9ec94741e80fe3357c4b0992dcab9b2f3bb6124d6419ae338
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q24
   slot_sha256: 2496d02a2fbf8618bee7afd705239836cd288d525ab76acab49b7dba2d93c92d
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q25
   slot_sha256: fcf92c04d4b9565ccc9d9cf91d3da326b03009c20d82befb174391d68fc42349
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q26
   slot_sha256: 5052476a7bc5234bd9e7be646642c6dbfebb9cada7205b4486efaaa3f0c5160a
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q27
   slot_sha256: 880be72cb305ebd2f057de7b616464e72709d9c41e866e26747e52acc7a1ebdc
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q28
   slot_sha256: 43f2fcb0241f926229e57265baf5e4e2c5c32c671dde661f6431c7353f70fa5c
-  state: checked
+  state: drafted
 - id: bc-5-mcq-a-q29
   slot_sha256: 89be9613b478313f0b87dea2beeb800a7cef9e6e452671ffe3a6a4974c7b8017
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q01
   slot_sha256: 31cb817162f816b2f04e7b7e995b4fdd26dea5a83d15141277850f5d1660f719
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q02
   slot_sha256: d9f6afd8d689ff2c1fd3ac16367516b609a8bd8dc73ba8386ac5497e4ea0208d
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q03
   slot_sha256: c5337c732acfefb713843cf55d0b3b5c65788dad656f1e77e53bfc1c5aef1020
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q04
   slot_sha256: c99bf4c39d121202a0f29880200cf0b41a69b583eb575762461a9794c0953322
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q05
   slot_sha256: 34ae1dcd67f201075ef977d8d58d8a097347a7b7f527822ad5acc34906aeaf62
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q06
   slot_sha256: 9a41ea0e0536f863071ec43fbd9134a3c473e61d4699e9d792adf0b6501d815d
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q07
   slot_sha256: a39399068ffece0a7ace05ba027b96d1fc3f5e5ea3c8d56401bc8faa01c16d0b
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q08
   slot_sha256: ce9f842845a941c22542f25a2009561117a64417a5d8fdbd6893f475b1fd3f1f
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q09
   slot_sha256: aa4af05908840d97e9a73403c2c742a2913a38a4779e884da72d574ea3a3c9bf
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q10
   slot_sha256: b0ecb0e7131361b587a517d8d82f6f9bbde7dcc01baa0f9b7714f0b0e561904b
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q11
   slot_sha256: f18030e138f14317429e6d75b4591bbf3dc369ada2f45ab8d89bf2c74b61a64a
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q12
   slot_sha256: 87ac3038267506543703bf0ac870521d369e154ff57f8a7a386f7f497d62f229
-  state: checked
+  state: drafted
 - id: bc-5-mcq-b-q13
   slot_sha256: f554ee9c024c60b14070bf6068494311c09dea7a8010fcd76a216e0ae77ca3f7
-  state: checked
+  state: drafted
 - id: bc-5-frq-a-q01
   slot_sha256: 232c3e0ff3b3dd783108d9339bd3265248e421c72ba8005bb3e8e7db8dee952e
-  state: checked
+  state: drafted
 - id: bc-5-frq-a-q02
   slot_sha256: 2869045c5883035b121274606efd1b8fbb6bd562f1830556d2ffcf5e25f355d9
-  state: checked
+  state: drafted
 - id: bc-5-frq-b-q01
   slot_sha256: aade764bba2043689d85b9fb0a4c6ebe6509d273528fc160afa2cd25a197a2b7
-  state: checked
+  state: drafted
 - id: bc-5-frq-b-q02
   slot_sha256: 0de99b0a16bf0884bfd41f2c95eeaa00d1e25747018fb77b230438caf0d461c9
-  state: checked
+  state: drafted
 - id: bc-5-frq-b-q03
   slot_sha256: 6c05bb196c60f5de3c4b7c9430509c264594de39afb32e7a2b535e4a66e8761a
-  state: checked
+  state: drafted
 - id: bc-5-frq-b-q04
   slot_sha256: b7abefe8fce3670ea9d80d07c65acf560644df2f58f558a07ff325b95e4d96b9
-  state: checked
+  state: drafted
 events:
 - id: bc-5-E001
   phase: plan
@@ -177,34 +177,6 @@ events:
   verdict: pass
   report: reviews/calculus-bc/batch/plan-review-r1.md
   findings: []
-- id: bc-5-E003
-  phase: draft
-  kind: editorial
-  date: '2026-12-22'
-  author:
-    model: gpt-6-luna
-    family: openai
-  reviewer:
-    model: gpt-6.1-terra
-    family: openai
-  source_sha256: 65716e62032c15a2b0c9afaee1fe036c6b2d2fb51a58a9c10e55b10fe2a4cd11
-  verdict: pass
-  report: reviews/calculus-bc/bc-5/drafts.md
-  findings: []
-- id: bc-5-E004
-  phase: draft
-  kind: editorial
-  date: '2026-12-22'
-  author:
-    model: gpt-6-luna
-    family: openai
-  reviewer:
-    model: gpt-6.2-sol
-    family: openai
-  source_sha256: 65716e62032c15a2b0c9afaee1fe036c6b2d2fb51a58a9c10e55b10fe2a4cd11
-  verdict: pass
-  report: reviews/calculus-bc/bc-5/revision.md
-  findings: []
 rows:
 - item: bc-5-frq-a-q01
   response_format: paper
@@ -212,35 +184,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
-    answer: 53.4 °C
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
-    answer: 53.4 °C
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: '53.4'
@@ -269,8 +213,8 @@ rows:
       result: clear
       detail: 'AB-common: endpoint Riemann sums.'
     time:
-      result: clear
-      detail: Astra 8 s, Terra 6 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -279,49 +223,17 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q01
   response_format: paper
   item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
-    answer: 729.881 °C
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
-    answer: 729.881 °C
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
     reference: '729.8814136509'
@@ -332,7 +244,7 @@ rows:
     rounded: '729.881'
     truncated: '729.881'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -350,8 +262,8 @@ rows:
       result: clear
       detail: 'AB-common: FTC and accumulation are AB.'
     time:
-      result: clear
-      detail: Astra 8 s, Terra 7 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
@@ -359,65 +271,33 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q01
   response_format: paper
-  item_hash: 623edfe33268ce2252cc3b61cbad0f7ee4e4c987a5c7121dab0a7771e715694d
+  item_hash: 728796fff301245a814090c0185a1a699fbb933c67a3da2859fe395daf8330d9
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 623edfe33268ce2252cc3b61cbad0f7ee4e4c987a5c7121dab0a7771e715694d
-    answer: 29.652 °C at t=14.000 min
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 13
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 623edfe33268ce2252cc3b61cbad0f7ee4e4c987a5c7121dab0a7771e715694d
-    answer: 29.652 °C at 14.000 min
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 16
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
-    reference: '29.65242834652'
+    reference: '738.4662421029'
     methods:
-    - critical-points-and-endpoints
-    - absolute-integral-deviation
+    - newton-and-antiderivative
+    - bisection-and-romberg
     agreement: '0'
-    rounded: '29.652'
-    truncated: '29.652'
+    rounded: '738.466'
+    truncated: '738.466'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
     claim:
       kind: threshold
       direction: above
-      value: '18.466242102855972'
+      value: '720.0'
   screens:
     duplicate:
       result: clear
@@ -434,64 +314,30 @@ rows:
       detail: AB-common extrema and accumulation; root and integral active; 270 seconds
         plausible, untimed.
     time:
-      result: clear
-      detail: Astra 13 s, Terra 16 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
-  reference_answer: The greatest absolute deviation is \(29.652\) degrees Celsius
-    at \(t=14\) minutes.
+  reference_answer: The global maximum is \(738.466\) degrees Celsius at \(t=7.435\)
+    minutes; the global minimum is \(690.348\) degrees Celsius at \(t=14.000\) minutes.
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - false
+    solvers: []
   - id: c3
     reference: true
-    solvers:
-    - true
-    - false
+    solvers: []
 - item: bc-5-frq-a-q01
   response_format: paper
   item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
-    answer: -0.724 °C/min²
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
-    answer: -0.724 °C/min²
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
     reference: '-0.7241608833119'
@@ -502,7 +348,7 @@ rows:
     rounded: '-0.724'
     truncated: '-0.724'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -520,8 +366,8 @@ rows:
       result: clear
       detail: 'AB-common: derivatives and average rates are AB.'
     time:
-      result: clear
-      detail: Astra 10 s, Terra 8 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: d
@@ -529,49 +375,17 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: d2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
-    answer: 2.173 m
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
-    answer: 2.173 m
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
     reference: '2.173109109096'
@@ -582,7 +396,7 @@ rows:
     rounded: '2.173'
     truncated: '2.173'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -601,8 +415,8 @@ rows:
       result: clear
       detail: 'BC: polar differentiation.'
     time:
-      result: clear
-      detail: Astra 10 s, Terra 10 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -610,54 +424,20 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
-    answer: 3.758 m²
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
-    answer: 3.758 m²
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
     reference: '3.757732044782'
@@ -668,7 +448,7 @@ rows:
     rounded: '3.758'
     truncated: '3.757'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -686,8 +466,8 @@ rows:
       result: clear
       detail: 'BC: polar-area integral.'
     time:
-      result: clear
-      detail: Astra 10 s, Terra 8 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
@@ -695,49 +475,17 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
-    answer: 0.474 m/s
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
-    answer: 0.474 m/s
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 9
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: numeric
     reference: '0.4743971373701'
@@ -748,7 +496,7 @@ rows:
     rounded: '0.474'
     truncated: '0.474'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -766,8 +514,8 @@ rows:
       result: clear
       detail: 'BC: polar motion with radial and angular components.'
     time:
-      result: clear
-      detail: Astra 8 s, Terra 9 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
@@ -776,49 +524,17 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-a-q02
   response_format: paper
   item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
-    answer: No interior point has a vertical tangent.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
-    answer: No.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: none
     reference: null
@@ -845,8 +561,8 @@ rows:
       result: clear
       detail: 'BC: polar horizontal tangency.'
     time:
-      result: clear
-      detail: Astra 5 s, Terra 10 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: d
@@ -855,49 +571,17 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: d2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
-    answer: k=3, f(2)=5
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
-    answer: k=3; f(2)=5
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: k = 3; f(2) = 5
@@ -926,8 +610,8 @@ rows:
       result: clear
       detail: 'AB-common: piecewise continuity is AB.'
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -935,49 +619,17 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - false
+    solvers: []
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
-    answer: Yes, g'(1)=2.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
-    answer: Yes; g′(1)=2.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: none
     reference: null
@@ -1003,8 +655,8 @@ rows:
       result: clear
       detail: 'AB-common: continuity and differentiability at a join.'
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
@@ -1013,54 +665,20 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
-    answer: '32'
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
-    answer: '32'
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: '32'
@@ -1076,12 +694,11 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: BC-4 written A01(c) finds a cross-section volume. Here the interval
-        length normalizes the integral of a quadratic.
+      detail: BC-4 A01/c replacement computes triangular cross-section volume, not
+        a rate average.
     clues:
       result: clear
-      detail: The interval [2,5] shares tokens with the decimal 2.5 in A26. Neither
-        computation gives the other answer.
+      detail: Repeated small numbers do not provide the definite integral and normalization.
     figure:
       result: n/a
       detail: No figure.
@@ -1089,68 +706,26 @@ rows:
       result: clear
       detail: 'AB-common: average value of a function.'
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 180 s. Timed model sessions only.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A004
-    outcome: item-revised
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Terra submitted 3 with work showing 2. The new interval requires two
-      nonzero endpoint evaluations and an explicit exact average of 32. See revision.md.
-    supersedes_hash: aaa885342d05e1925d4fba20b3aedca1dd16f2d504543cd21b4843dc499ee466
-    superseded_dissenting_lines:
-    - gpt-terra
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   part: c
   reference_answer: The exact average value of \(h\) is \(32\).
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q01
   response_format: paper
   item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
-    answer: F(x)=x⁴+2x, F(1)-F(-2)=-9
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
-    answer: F(x)=x⁴+2x; F(1)-F(-2)=-9
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: '-9'
@@ -1166,12 +741,12 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: BC-3 written A01(b) integrates velocity. Here a polynomial antiderivative
-        is evaluated across zero.
+      detail: bc-3-frq-a-q01/b integrates velocity for displacement; here a generic
+        polynomial integral has different context and integrand.
     clues:
       result: clear
-      detail: Repeated small integers and powers do not determine the sign or endpoint
-        difference.
+      detail: bc-5-mcq-a-q10 numeric overlap 1 and 2 is incidental, not its concavity
+        answer or this integral.
     figure:
       result: n/a
       detail: No figure.
@@ -1179,69 +754,27 @@ rows:
       result: clear
       detail: 'AB-common: polynomial antiderivative and FTC.'
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 180 s. Timed model sessions only.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A005
-    outcome: item-revised
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Astra submitted 19 with work showing 21. The new endpoints require
-      a signed evaluation of 3 minus 12, yielding negative nine. See revision.md.
-    supersedes_hash: 0214c461936d58b26bd2bcc7a0b36680dc4e79cf2de821240eb86358294fb404
-    superseded_dissenting_lines:
-    - gpt-astra
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   part: d
   reference_answer: An antiderivative is \(F(x)=x^4+2x\). The signed endpoint difference
     is \(F(1)-F(-2)=3-12=-9\).
   points:
   - id: d1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: d2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
-    answer: A'=[ln(4/5)/3]A, A(0)=120 mg, A(t)=120(4/5)^(t/3) mg.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
-    answer: A′=(ln(4/5)/3)A; A(t)=120(4/5)^(t/3) mg
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: structural
     reference: A(t)=A₀e⁻ᵏᵗ; k=ln(A₀/A₁)/t₁
@@ -1270,8 +803,8 @@ rows:
       detail: AB-common proportional decay; no calculator; 270 seconds plausible,
         untimed. Practice counts are by skill across the question.
     time:
-      result: clear
-      detail: Astra 7 s, Terra 6 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -1280,60 +813,26 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
-  item_hash: 09e6fac154b80ce8c63c0e02cf9732fc42d7618b3c2d31149cfc93547784e94a
+  item_hash: 5a29a0ab5bb8ff7af43f9eaa3fe9b6e518075282159340977d3a8931e051a3f4
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 09e6fac154b80ce8c63c0e02cf9732fc42d7618b3c2d31149cfc93547784e94a
-    answer: A'(t)=40ln(4/5)(4/5)^(t/3) mg/h
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 09e6fac154b80ce8c63c0e02cf9732fc42d7618b3c2d31149cfc93547784e94a
-    answer: A′(t)=40 ln(4/5)(4/5)^(t/3) mg/hour
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: structural
-    reference: -kA(t)
+    reference: A'(6)=-\frac{128\ln(5/4)}{5} mg/hour
     methods:
-    - chain-rule
-    - differentiate-model
+    - exponential-model
+    - instantaneous-rate
     agreement: '0'
     rounded: null
     truncated: null
@@ -1357,58 +856,26 @@ rows:
         accept the correct unsimplified product or equivalent substitution; b2 requires
         a correct derivative independently of b1.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 5 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
-  reference_answer: \(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).
+  reference_answer: \(-\frac{128\ln(5/4)}{5}\) milligrams per hour.
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
-    answer: 9 hours, uniquely
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 11
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
-    answer: 9 hours
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: '9'
@@ -1437,8 +904,8 @@ rows:
       detail: AB-common exponential target and monotonicity; no calculator; 270 seconds
         plausible, untimed.
     time:
-      result: clear
-      detail: Astra 11 s, Terra 4 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
@@ -1446,54 +913,20 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q02
   response_format: paper
   item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
-    answer: h⁻¹ (per hour)
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
-    answer: hours⁻¹
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: none
     reference: null
@@ -1521,8 +954,8 @@ rows:
       detail: AB-common dimensional analysis; inverse hours; no calculator; 90 seconds
         plausible, untimed.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 90 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: d
@@ -1530,44 +963,14 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
-    answer: t=1/2
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
-    answer: t=1/2
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: 1/2
@@ -1595,8 +998,8 @@ rows:
       result: clear
       detail: 'BC: parametric slope.'
     time:
-      result: clear
-      detail: Astra 7 s, Terra 6 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -1604,49 +1007,17 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
-    answer: 45/16
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
-    answer: 45/16
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: 45/16
@@ -1674,8 +1045,8 @@ rows:
       result: clear
       detail: 'BC: second derivative for parametric curves.'
     time:
-      result: clear
-      detail: Astra 6 s, Terra 6 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
@@ -1683,49 +1054,17 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
-    answer: -14/15
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
-    answer: -14/15
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: structural
     reference: -14/15
@@ -1752,8 +1091,8 @@ rows:
       result: clear
       detail: 'BC: parametric integration; integration by parts.'
     time:
-      result: clear
-      detail: Astra 7 s, Terra 6 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
@@ -1761,54 +1100,20 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q03
   response_format: paper
   item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
-    answer: ∫_{3/2}^2 √(1+(3x-5)²/[4(x-1)]) dx
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
-    answer: ∫_(3/2)^2 √[1+(3x-5)²/(4(x-1))] dx
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: structural
     reference: arc-length-x-integral
@@ -1836,8 +1141,8 @@ rows:
       result: clear
       detail: 'BC: parametric arc length.'
     time:
-      result: clear
-      detail: Astra 8 s, Terra 5 s, planned 180 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: d
@@ -1846,50 +1151,17 @@ rows:
   points:
   - id: d1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: d2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
-    answer: Σ_{n=0}^∞ (-1)^n x^(2n+2)/[(2n+1)(2n+2)] = x²/2 - x⁴/12 + x⁶/30 - x⁸/56
-      + ⋯
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
-    answer: Σₙ₌₀∞ (-1)ⁿx^(2n+2)/[(2n+1)(2n+2)]
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: structural
     reference: \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+2}}{(2n+1)(2n+2)}; x^2/2-x^4/12+x^6/30-x^8/56
@@ -1917,8 +1189,8 @@ rows:
       result: clear
       detail: 'BC: operations on power series.'
     time:
-      result: clear
-      detail: Astra 7 s, Terra 6 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: a
@@ -1926,54 +1198,20 @@ rows:
   points:
   - id: a1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: a3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
-    answer: 9/20, an overestimate with 0<9/20-F(1)<1/56<1/50.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 7
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
-    answer: 9/20; overestimate, error <1/50
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: exact
     reference: 9/20
@@ -2003,8 +1241,8 @@ rows:
       result: clear
       detail: BC series and alternating error; no calculator; fixed 270-second slot.
     time:
-      result: clear
-      detail: Astra 7 s, Terra 6 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: b
@@ -2012,54 +1250,20 @@ rows:
   points:
   - id: b1
     reference: true
-    solvers:
-    - true
-    - false
+    solvers: []
   - id: b2
     reference: true
-    solvers:
-    - true
-    - false
+    solvers: []
   - id: b3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-frq-b-q04
   response_format: paper
   item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
-    answer: Absolutely convergent.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.1-terra
-      family: openai
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
-    answer: Absolutely convergent.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2085,8 +1289,8 @@ rows:
       result: clear
       detail: 'BC: conditional versus absolute convergence.'
     time:
-      result: clear
-      detail: Astra 6 s, Terra 4 s, planned 270 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   part: c
@@ -2094,50 +1298,20 @@ rows:
   points:
   - id: c1
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c2
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
   - id: c3
     reference: true
-    solvers:
-    - true
-    - true
+    solvers: []
 - item: bc-5-mcq-a-q01
   response_format: choice-4
   item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
-    answer: A
-    value: null
-    method: By continuity the minimum occurs at an endpoint or critical number. Comparing
-      -5, 1, -2, 4 gives f(0)=-5 as the least value.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
-    answer: A
-    value: null
-    method: A continuous function on a closed interval attains its minimum at an endpoint
-      or critical point. Comparing -5, 1, -2, and 4 gives -5.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '-5'
@@ -2166,8 +1340,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 3 s, Terra 4 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -2178,31 +1352,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 4951218f64157a18ec2aef495bac01dce7bf5853df2c833adfd29c9257993387
-    answer: B
-    value: null
-    method: The geometric ratio must satisfy |(x-1)/4|<1, so -4<x-1<4 and -3<x<5.
-      At both endpoints terms fail to approach zero.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 4951218f64157a18ec2aef495bac01dce7bf5853df2c833adfd29c9257993387
-    answer: B
-    value: null
-    method: A geometric series converges when |(x-1)/4|<1, equivalent to -3<x<5; at
-      either endpoint the ratio has magnitude 1.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: \((-3, 5)\)
@@ -2231,8 +1381,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 3 s, Terra 4 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -2243,30 +1393,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 57181f6e0b9dbf67bfabae0014e84232bc2a1d9c338a559c08e5ee6775a1c9ac
-    answer: A
-    value: null
-    method: The quotient has form 0/0. L'Hopital's rule gives the limit of 2/(1+2x)
-      as x approaches 0, which is 2.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 57181f6e0b9dbf67bfabae0014e84232bc2a1d9c338a559c08e5ee6775a1c9ac
-    answer: A
-    value: null
-    method: Using ln(1+u)/u -> 1 with u=2x, ln(1+2x)/x = 2 ln(1+2x)/(2x) -> 2.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2293,8 +1420,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -2305,32 +1432,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 06356ae1736f4a97123a432d984ab2b87c131bf207feb4ea8dcacd00daca7637
-    answer: C
-    value: null
-    method: At -2 the graph is falling before the low point, at 0 rising between turns,
-      and at 2 falling after the high point. None has a horizontal tangent, giving
-      -, +, -.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 06356ae1736f4a97123a432d984ab2b87c131bf207feb4ea8dcacd00daca7637
-    answer: C
-    value: null
-    method: The graph falls at x=-2, rises at x=0, and falls at x=2, so the respective
-      slopes are negative, positive, negative.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2358,8 +1460,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 3 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -2370,32 +1472,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 40905c43c63c35a502f4b6ec2dc88bae891db87fbda59940970732ef36301803
-    answer: D
-    value: null
-    method: Substitution gives 0/0. Both functions are differentiable near 0 and 2x
-      is nonzero off 0. The derivative quotient [2/(1+2x)-2]/(2x)=-2/(1+2x) has limit
-      -2, so the rule applies.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 40905c43c63c35a502f4b6ec2dc88bae891db87fbda59940970732ef36301803
-    answer: D
-    value: null
-    method: Substitution gives 0/0. The denominator derivative 2x is nonzero on a
-      punctured neighborhood of 0, so L’Hôpital’s Rule applies.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2409,11 +1486,12 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: A03 also uses a logarithmic limit. A05 tests the hypotheses of the rule
-        after subtracting a linear term.
+      detail: bc-5-mcq-a-q03 has ln(1+2x)/x; the subtracted linear term and L’Hôpital
+        eligibility change the reasoning.
     clues:
       result: clear
-      detail: Knowing the A03 limit does not establish the required derivative condition.
+      detail: No transferable answer identified in reviewed form comparisons; the
+        shared technique does not fix this item’s key.
     figure:
       result: n/a
       detail: no figure
@@ -2421,19 +1499,10 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 120 s. Timed model sessions only.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A001
-    outcome: item-revised
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Both selected D. Clarified the denominator derivative condition in
-      a punctured neighborhood without implying a limit of one application. See revision.md.
-    supersedes_hash: 362f7f211eccb9c692cc0a8273c73d16eea98af9b683f8b5b04439eb2f2906b3
-    superseded_dissenting_lines: []
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   key: D
   key_value: 0/0; can apply because the denominator derivative is nonzero near but
     off 0.
@@ -2443,30 +1512,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 40dd31f56bce8092f11bbe6a2d58bf051149bc324e769e107fad4b57a9c6337a
-    answer: A
-    value: null
-    method: Differentiating e^x(x+1)^(-2) gives e^x[(x+1)^(-2)-2(x+1)^(-3)]. At 0
-      this is 1-2=-1.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 40dd31f56bce8092f11bbe6a2d58bf051149bc324e769e107fad4b57a9c6337a
-    answer: A
-    value: null
-    method: Product rule gives g′(x)=e^x/(x+1)^2-2e^x/(x+1)^3; at x=0 this is 1-2=-1.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '-1'
@@ -2495,8 +1541,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 5 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -2507,31 +1553,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: ae529e901f1cad217020a13ee8058ee96809973892309a3834649cbe74e4c2aa
-    answer: C
-    value: null
-    method: Substitution gives terms (sin t)^n for n>=0. Multiplying each by sin t
-      yields (sin t)^(n+1) with the same starting index 0.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: ae529e901f1cad217020a13ee8058ee96809973892309a3834649cbe74e4c2aa
-    answer: C
-    value: null
-    method: Substitution gives sum from n=0 of sin^n(t); multiplying each term by
-      sin(t) gives sum from n=0 of sin^(n+1)(t).
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: termwise-index-shift
@@ -2560,8 +1582,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -2572,31 +1594,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 43a14e3f3a60785b625118164ed7c4c5f32db7b76aee130c16bccfcaad948340
-    answer: D
-    value: null
-    method: The slopes are f'=10/2.5=4 and g'=6.25/2.5=2.5. Since g(0.5)=1.25, the
-      chain rule gives f'(1.25)g'(0.5)=4(2.5)=10.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 43a14e3f3a60785b625118164ed7c4c5f32db7b76aee130c16bccfcaad948340
-    answer: D
-    value: null
-    method: The line slopes are f′=4 and g′=2.5. Since g(0.5)=1.25 lies in the f domain,
-      the chain rule gives f′(g(0.5))g′(0.5)=4(2.5)=10.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '10'
@@ -2625,8 +1623,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -2637,31 +1635,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: dfbf2fda31e0512a4f13b455d3c6ece2906ad76b9622aeb40cc185763e3ab54c
-    answer: A
-    value: null
-    method: The matching one-sided limits imply lim(x->2) h(x)=5=h(2). This equality
-      is the definition of continuity at 2.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: dfbf2fda31e0512a4f13b455d3c6ece2906ad76b9622aeb40cc185763e3ab54c
-    answer: A
-    value: null
-    method: The matching one-sided limits give lim x→2 h(x)=5=h(2), exactly the definition
-      of continuity at x=2.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2688,8 +1662,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -2701,30 +1675,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 5f7885c2e405cbf6a00603d22be9b4b312cb12847462e25ff824bf8f11a94d14
-    answer: D
-    value: null
-    method: Concavity is upward where f''>0. The only positive sign is on (-1,2).
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 5f7885c2e405cbf6a00603d22be9b4b312cb12847462e25ff824bf8f11a94d14
-    answer: D
-    value: null
-    method: A twice-differentiable function is concave up where f″>0; the table gives
-      this sign on (-1,2).
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -2751,8 +1702,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 5 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -2763,31 +1714,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: ff373661e2a6f17ea6210f43d944224492a497a060546fa8b751ae2a10d4de52
-    answer: C
-    value: null
-    method: Implicit differentiation gives cos x-cos y(dy/dx)=0. At (0,0), dy/dx=cos
-      0/cos 0=1.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: ff373661e2a6f17ea6210f43d944224492a497a060546fa8b751ae2a10d4de52
-    answer: C
-    value: null
-    method: Implicit differentiation gives cos x - cos y·dy/dx=0. At (0,0), 1-dy/dx=0,
-      so dy/dx=1.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: '1'
@@ -2816,8 +1743,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -2828,29 +1755,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 29f24c2d1036210181a722b304a19bcf276608ea8cbc91619eba7fc9fb214e52
-    answer: D
-    value: null
-    method: Half the linear coefficient is -4. Completing the square gives x^2-8x+16+(19-16)=(x-4)^2+3.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 29f24c2d1036210181a722b304a19bcf276608ea8cbc91619eba7fc9fb214e52
-    answer: D
-    value: null
-    method: 'Completing the square: x²-8x+19=(x-4)²-16+19=(x-4)²+3.'
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: (x-4)^2+3
@@ -2879,8 +1784,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -2891,31 +1796,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 212af6dbe06dbc79152b7bf9ce9ab72729baea99581c18918f571b10f8968021
-    answer: C
-    value: null
-    method: The logistic equilibria are 0 and 12. From P(0)=3 growth is positive below
-      the carrying capacity 12, so the solution approaches 12.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 212af6dbe06dbc79152b7bf9ce9ab72729baea99581c18918f571b10f8968021
-    answer: C
-    value: null
-    method: The logistic equation has stable carrying capacity P=12; with P(0)=3 between
-      0 and 12, the increasing solution approaches 12.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '12'
@@ -2945,8 +1826,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -2957,31 +1838,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 237fb7474206919818308a42cba3ff837eed00f3fbccdedeeb57842944523671
-    answer: B
-    value: null
-    method: 'Add horizontal displacement to the initial coordinate: x(2)=1+integral_0^2
-      2t dt=1+[t^2]_0^2=5.'
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 237fb7474206919818308a42cba3ff837eed00f3fbccdedeeb57842944523671
-    answer: B
-    value: null
-    method: The x displacement is integral from 0 to 2 of 2t dt = [t²]₀²=4. Adding
-      x(0)=1 gives x(2)=5.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '5'
@@ -3010,8 +1867,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -3022,31 +1879,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 6f4bf434762bfeab9fb39460deb8ee72707eac9663ac36effc8ed02ed6859107
-    answer: D
-    value: null
-    method: With x'=3, y'=8t, arc length is the integral from 0 to 1 of sqrt(3^2+(8t)^2)
-      dt, giving integrand sqrt(9+64t^2).
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 6f4bf434762bfeab9fb39460deb8ee72707eac9663ac36effc8ed02ed6859107
-    answer: D
-    value: null
-    method: Parametric arc length is ∫√((dx/dt)²+(dy/dt)²) dt. Here dx/dt=3 and dy/dt=8t,
-      giving ∫₀¹√(9+64t²) dt.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: null
@@ -3075,8 +1908,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -3087,31 +1920,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: d14e78dcd71f4dd2f42d487dee93e274c69f38dc64389f19f759bc4b0ec0d8b5
-    answer: C
-    value: null
-    method: Separating gives T=integral_0^2 [1/(y+1)-1/(y+4)]dy/3=[ln((y+1)/(y+4))]_0^2/3=ln(2)/3.
-      Since ln16=4ln2, k=12.
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: d14e78dcd71f4dd2f42d487dee93e274c69f38dc64389f19f759bc4b0ec0d8b5
-    answer: C
-    value: null
-    method: 'Separate: T=∫₀² dy/((y+1)(y+4))=(1/3)[ln((y+1)/(y+4))]₀²=ln 2/3. Thus
-      k=3 ln 16/ln 2=12.'
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '12'
@@ -3127,11 +1936,11 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: BC-1 written B03(c) uses partial fractions in a logistic model. Here
-        the endpoint ratio determines an elapsed-time multiplier.
+      detail: bc-1-frq-b-q03/c also separates a rational IVP and uses partial fractions;
+        it solves a logistic model rather than an elapsed-time multiplier.
     clues:
       result: clear
-      detail: Other occurrences of 12 do not relate the elapsed time to log 16.
+      detail: No direct numerical answer transfer found in reviewed comparisons.
     figure:
       result: n/a
       detail: no figure
@@ -3139,21 +1948,10 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 6 s, Terra 5 s, planned 170 s. Timed model sessions only.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A003
-    outcome: item-revised
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Terra chose B although the working supported C. The revised question
-      separates the partial fraction factor from the multiplier for log 16. Both obtained
-      C. See revision.md.
-    supersedes_hash: bd4f11391d669982c8dc4b336d546a1b31ad793122eb41f0f2c60062f76ea4ab
-    superseded_dissenting_lines:
-    - gpt-terra
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   key: C
   key_value: '12'
 - item: bc-5-mcq-a-q17
@@ -3162,31 +1960,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 9c1e16641db97c1a0929b0dde768daebe0f859e4a8aceb06bb7999c90b17f3ce
-    answer: B
-    value: null
-    method: At each interior a, f(a+h)-f(a)=h[(f(a+h)-f(a))/h] approaches 0 times
-      the finite f'(a), giving continuity throughout (0,1).
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 9c1e16641db97c1a0929b0dde768daebe0f859e4a8aceb06bb7999c90b17f3ce
-    answer: B
-    value: null
-    method: Differentiability at each point implies continuity there, so f is continuous
-      throughout (0,1).
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -3213,8 +1987,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 3 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -3225,31 +1999,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: a0f1b24188220def29f542216cfd189bfda73b850712a59bd4deb49b855ffde4
-    answer: A
-    value: null
-    method: Both subsequences approach the sum. Increasing evens bound it below and
-      decreasing odds above, so the tightest given bounds are S6=2.2 and S7=2.3.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: a0f1b24188220def29f542216cfd189bfda73b850712a59bd4deb49b855ffde4
-    answer: A
-    value: null
-    method: The even partial sums increase toward the sum and odd partial sums decrease
-      toward it, giving S₆=2.2 ≤ S ≤ S₇=2.3.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -3276,8 +2026,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 3 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -3288,29 +2038,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 532d3a05d83e753c8a43ba8f51f29a7387e0c848512441766f3d637aaa4b7b67
-    answer: C
-    value: null
-    method: By the fundamental theorem the integral is F(4)-F(0)=6-(-2)=8.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 532d3a05d83e753c8a43ba8f51f29a7387e0c848512441766f3d637aaa4b7b67
-    answer: C
-    value: null
-    method: By the fundamental theorem of calculus, ∫₀⁴ f(x) dx=F(4)-F(0)=6-(-2)=8.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '8'
@@ -3339,8 +2067,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 3 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -3351,30 +2079,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: fb5aa69bf0bb1c2f08d21271572b96fb35f4141e8a5bf710d781541b823d5267
-    answer: A
-    value: null
-    method: Multiplying by e^(-x) gives (e^(-x)y)'=1, hence e^(-x)y=x+C. At 0, C=1,
-      so y=e^x(x+1).
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: fb5aa69bf0bb1c2f08d21271572b96fb35f4141e8a5bf710d781541b823d5267
-    answer: A
-    value: null
-    method: For y=e^x(x+1), y′=e^x(x+2), hence y′-y=e^x and y(0)=1.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -3401,8 +2106,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 6 s, Terra 4 s, planned 75 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -3413,31 +2118,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 82a76f97b569a47fa18a247bc4765a87db774691ddbb8ec77027a71f33a8f19f
-    answer: D
-    value: null
-    method: The curves cross at e^(2x)=4, x=ln2. For F=e^x+4e^(-x), F'=e^x-4e^(-x)
-      changes from negative to positive. Area=F(0)-F(ln2)+F(ln8)-F(ln2)=5-4+8.5-4=5.5.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 82a76f97b569a47fa18a247bc4765a87db774691ddbb8ec77027a71f33a8f19f
-    answer: D
-    value: null
-    method: The curves cross at x=ln 2. The area is ∫₀^ln2(4e^-x-e^x)dx + ∫_ln2^ln8(e^x-4e^-x)dx
-      = 1+4.5=5.5.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '5.5'
@@ -3466,8 +2147,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 5 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -3478,30 +2159,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 7119c9e93282bcc160cc6821eaaeb1884818f40d82d723b397af3aa958d42c41
-    answer: B
-    value: null
-    method: Since sin(3theta)>=0, subtract the circle's squared radius in the polar
-      area formula. Area=(1/2)integral_0^(pi/3) 18sin(3theta)dtheta=[-3cos(3theta)]_0^(pi/3)=6.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 7119c9e93282bcc160cc6821eaaeb1884818f40d82d723b397af3aa958d42c41
-    answer: B
-    value: null
-    method: Since sin(3θ)≥0 on the interval, the area is (1/2)∫₀^π/3[(16+18 sin 3θ)-16]dθ=9·(2/3)=6.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '6'
@@ -3529,8 +2187,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 5 s, planned 170 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -3541,31 +2199,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: b1cae62c4c76903d59aebc5957fb314449c2f105aec339af25087ce1c31e21e9
-    answer: D
-    value: null
-    method: Taylor's theorem gives R3=f^(4)(c)x^4/4! with c between 0 and x for x>0.
-      Since |sin c|<=1, |R3|<=x^4/24<=(1/2)^4/24=1/384, also valid at 0.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: b1cae62c4c76903d59aebc5957fb314449c2f105aec339af25087ce1c31e21e9
-    answer: D
-    value: null
-    method: The degree-3 Lagrange remainder satisfies |R₃(x)|≤M|x|⁴/4! ≤ (1/2)⁴/24=1/384
-      since |f⁽⁴⁾|≤1.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '0.0026041666666666665'
@@ -3594,8 +2228,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 170 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -3606,30 +2240,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: d3e9b4f76936e613f972aa053d6610cfa74322e46f05ba2d7e0e22e8a733709b
-    answer: B
-    value: null
-    method: Since f is continuous, the fundamental theorem gives G'(x)=f(x), so G'(4)=f(4)=5
-      from the table.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: d3e9b4f76936e613f972aa053d6610cfa74322e46f05ba2d7e0e22e8a733709b
-    answer: B
-    value: null
-    method: The fundamental theorem of calculus gives G′(x)=f(x), so G′(4)=f(4)=5.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '5'
@@ -3658,20 +2269,10 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: adjudicated
-      detail: Astra 4 s, Terra 3 s, planned 120 s. Timed model sessions only. First
-        retest outlier of 320 seconds preserved in F006.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A006
-    outcome: agree
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Astra took 320 seconds on the first retest. The other seven returns
-      on the same question fit the allowance. The table and the Fundamental Theorem
-      suffice. Retain the item and record the outlier without inferring its cause.
-    supersedes_hash: null
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   key: B
   key_value: '5'
 - item: bc-5-mcq-a-q25
@@ -3680,31 +2281,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 72c13a1865124e8f7677b59848655f622ae37a50bbca213daf6565d435775c71
-    answer: B
-    value: null
-    method: Velocity is (2t+0.1,3t^2), so v(-1)=(-1.9,3). Negative horizontal and
-      positive vertical components indicate up and left.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 72c13a1865124e8f7677b59848655f622ae37a50bbca213daf6565d435775c71
-    answer: B
-    value: null
-    method: The velocity is <2t+0.1,3t²>; at t=-1 it is <-1.9,3>, so motion is left
-      and up.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -3731,8 +2308,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -3743,31 +2320,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: f5564618d211d29f744dee37c959892d935e47e124a63eb94c58ad208ef23763
-    answer: A
-    value: null
-    method: Distance squared is x^2+(x^2-6.5)^2=(x^2-6)^2+6.25. Its minimum 6.25 occurs
-      at x=±sqrt(6), giving distance 2.5.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: f5564618d211d29f744dee37c959892d935e47e124a63eb94c58ad208ef23763
-    answer: A
-    value: null
-    method: The squared distance is x²+(x²-6.5)²=(x²-6)²+6.25, minimized at x²=6.
-      The minimum distance is √6.25=2.5.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '2.5'
@@ -3796,8 +2349,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 5 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -3808,30 +2361,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 03a3781c90ef9cd76b9327fcbbc76244df9d377775fefdf85514a31eb88ad0d8
-    answer: A
-    value: null
-    method: Speed=sqrt((3-3t^2)^2+(6t)^2)=3sqrt((1+t^2)^2)=3(1+t^2). Integrating from
-      0 to 1 gives [3t+t^3]_0^1=4.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 03a3781c90ef9cd76b9327fcbbc76244df9d377775fefdf85514a31eb88ad0d8
-    answer: A
-    value: null
-    method: Speed = √((3-3t²)²+(6t)²)=3√((1+t²)²)=3(1+t²). Thus length ∫₀¹3(1+t²)dt=4.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '4'
@@ -3860,8 +2390,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 170 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -3872,31 +2402,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: ab91e6f0601c09d77ed9fc5627af8f9e6a28c66771856b51a250c2f96aaa108f
-    answer: C
-    value: null
-    method: By parts with u=x, dv=e^(-3x)dx the antiderivative is -(x/3+1/9)e^(-3x).
-      Its limit at infinity is 0, so the integral is (3a+1)e^(-3a)/9.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: ab91e6f0601c09d77ed9fc5627af8f9e6a28c66771856b51a250c2f96aaa108f
-    answer: C
-    value: null
-    method: Integration by parts gives antiderivative -(x/3+1/9)e^-3x. Its limit at
-      infinity is 0, yielding (3a+1)e^-3a/9.
-    seconds: 9
-    agrees: true
+  solves: []
   machine:
     kind: structural
     reference: (3a+1)e^{-3a}/9
@@ -3925,8 +2431,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 9 s, planned 170 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -3937,32 +2443,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 3e8df56ead5abf319013237082c784e091c0f1c773c8b270c8691565df00656d
-    answer: B
-    value: null
-    method: Since 2^n+n>=2^n>0, the positive terms are bounded above by 1/2^n. The
-      latter series converges geometrically with ratio 1/2, so direct comparison proves
-      convergence.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 3e8df56ead5abf319013237082c784e091c0f1c773c8b270c8691565df00656d
-    answer: B
-    value: null
-    method: For n≥1, 2^n+n≥2^n, so 0<1/(2^n+n)≤1/2^n. The geometric majorant converges
-      with ratio 1/2.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -3989,8 +2470,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 5 s, planned 120 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -4002,30 +2483,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 539c57a89474ac6a5b2c1da111abc988da882e4bf34f3ad347fc742824ec2664
-    answer: C
-    value: null
-    method: P(x)=1+x+x^2/2+x^3/6. Integrating term by term over [0,1] gives 1+1/2+1/6+1/24=41/24,
-      or 1.708.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 539c57a89474ac6a5b2c1da111abc988da882e4bf34f3ad347fc742824ec2664
-    answer: C
-    value: null
-    method: P(x)=1+x+x²/2+x³/6. Its integral from 0 to 1 is 1+1/2+1/6+1/24=41/24≈1.708.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '1.708333333333'
@@ -4036,7 +2494,7 @@ rows:
     rounded: '1.708'
     truncated: '1.708'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4054,8 +2512,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 5 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -4066,31 +2524,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
-    answer: B
-    value: null
-    method: Set Q'(t)=e^(t/2)/2 equal to (Q(2)-Q(0))/2=(e-1)/2 mg/hour. Solving gives
-      t=2ln(e-1)=1.082650 hours, rounding to 1.083 hours.
-    seconds: 7
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
-    answer: B
-    value: null
-    method: Average rate is (e-1)/2 mg/hour; Q′(t)=e^(t/2)/2. Equating gives t=2 ln(e-1)≈1.083
-      hours.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '1.082649709226'
@@ -4101,7 +2535,7 @@ rows:
     rounded: '1.083'
     truncated: '1.082'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4119,66 +2553,40 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 7 s, Terra 4 s, planned 110 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
   key_value: '1.083'
 - item: bc-5-mcq-b-q03
   response_format: choice-4
-  item_hash: ca8e9a801e2d217fd36ab3438a82aed23b1aceda4a9f27988fcf700a4bc06c51
+  item_hash: 4cfdff501902f2b8e3a9b5e5a585c57ee85e4738e570f5a2b11c682c5c7795f6
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: ca8e9a801e2d217fd36ab3438a82aed23b1aceda4a9f27988fcf700a4bc06c51
-    answer: D
-    value: null
-    method: Dividing numerator and denominator by x gives limit 3/sqrt(7) since sin(x)/x
-      tends to zero. The mean is (1/5)sum_{k=1}^5 |f(k)-3/sqrt(7)|=0.060679, rounding
-      to 0.061.
-    seconds: 7
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: ca8e9a801e2d217fd36ab3438a82aed23b1aceda4a9f27988fcf700a4bc06c51
-    answer: D
-    value: null
-    method: The horizontal asymptote is y=3/√7. The mean (1/5)Σₓ₌₁⁵ |(3x+sin x)/√(7x²+4)-3/√7|≈0.060679,
-      or 0.061.
-    seconds: 7
-    agrees: true
+  solves: []
   machine:
     kind: numeric
-    reference: '0.060678751889480'
+    reference: '1.012917488565'
     methods:
-    - dominant-coefficient-ratio
-    - relative-growth-asymptote
-    - mean-absolute-vertical-distance
-    - independent-reciprocal-hypot-table-check
+    - calculator-table-mean
+    - cancel-leading-term
     agreement: '0'
-    rounded: '0.061'
-    truncated: '0.060'
+    rounded: '1.013'
+    truncated: '1.012'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
       result: clear
-      detail: BC-2 A11 asks about limiting behavior. The five absolute deviations
-        here require a separate table and mean.
+      detail: bc-5-mcq-a-q11 uses trigonometry for implicit differentiation, not relative-growth
+        limit.
     clues:
       result: clear
-      detail: Finding the asymptote alone cannot distinguish the four distance calculations.
+      detail: 'D: divide by x>0; limit 3/√7=1.133893. Table is supporting evidence;
+        distractors and path agree.'
     figure:
       result: n/a
       detail: no figure
@@ -4186,52 +2594,19 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 7 s, Terra 7 s, planned 160 s. Timed model sessions only.
-  status: adjudicated
-  adjudication:
-    id: bc-5-A002
-    outcome: item-revised
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    rationale: Both chose D, but only one old option could exceed one. The revised
-      problem needs five calculator distances and their mean, approximately 0.060679.
-      See revision.md.
-    supersedes_hash: 3c6b5c546ad721884ccf9687264c28860a9a4cafa7689643197823aabfde680b
-    superseded_dissenting_lines: []
+      result: n/a
+      detail: Blind pacing review follows drafting.
+  status: agree
+  adjudication: null
   key: D
-  key_value: '0.061'
+  key_value: '1.013'
 - item: bc-5-mcq-b-q04
   response_format: choice-4
   item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
-    answer: A
-    value: null
-    method: Chain rule gives g'(x)=4x/(2x^2+3), so g'(2)=8/11=0.72727..., rounding
-      to 0.727.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
-    answer: A
-    value: null
-    method: By the chain rule g′(x)=4x/(2x²+3), so g′(2)=8/11≈0.727.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '0.7272727272727'
@@ -4242,7 +2617,7 @@ rows:
     rounded: '0.727'
     truncated: '0.727'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4260,8 +2635,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 3 s, Terra 4 s, planned 110 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -4272,31 +2647,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 2a60936073b5a0401096bc701aa96ee083b552503df60e62999a10b1e21d3065
-    answer: A
-    value: null
-    method: L(x)=f(0)+f'(0)x=1+x gives 1.2 at 0.2. The error |e^0.2-1.2|=0.0214028...
-      rounds to 0.021.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 2a60936073b5a0401096bc701aa96ee083b552503df60e62999a10b1e21d3065
-    answer: A
-    value: null
-    method: The linearization is L(x)=1+x, so L(0.2)=1.2. Absolute error is |e^0.2-1.2|≈0.021403=0.021
-      to three decimals.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '0.02140275816017'
@@ -4307,7 +2658,7 @@ rows:
     rounded: '0.021'
     truncated: '0.021'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4323,8 +2674,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
@@ -4335,31 +2686,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: daf12cc88270ba2b0d97fa60a0525620f52d7e94a490a79f895f1773ce877a7d
-    answer: C
-    value: null
-    method: From the graph f'>0 on (-2,1) and f'<0 on (1,4), so f changes from increasing
-      to decreasing at x=1. The first derivative test gives a relative maximum there.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: daf12cc88270ba2b0d97fa60a0525620f52d7e94a490a79f895f1773ce877a7d
-    answer: C
-    value: null
-    method: At x=1 the graph of f′ crosses from positive to negative, so f changes
-      from increasing to decreasing and has a relative maximum.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -4386,8 +2713,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -4398,30 +2725,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: f0e48a0acedd03a255989bcdb54436dca5739524f026690ff860d688755c04bf
-    answer: C
-    value: null
-    method: Each trapezoid has width 2 minutes. Estimated inflow=(2/2)[(3+5)+(5+4)+(4+2)]=8+9+6=23
-      liters.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: f0e48a0acedd03a255989bcdb54436dca5739524f026690ff860d688755c04bf
-    answer: C
-    value: null
-    method: With width 2 minutes, trapezoids give (2/2)[3+2(5)+2(4)+2]=23 liters.
-    seconds: 3
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '23'
@@ -4450,8 +2754,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 3 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -4462,31 +2766,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
-    answer: D
-    value: null
-    method: The first time sin t=0.8 is T=arcsin(0.8)=0.927295... s. Speed stays positive,
-      so distance=integral_0^T (2+sin t)dt=2T+1-cos T=2T+0.4=2.255 m rounded.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
-    answer: D
-    value: null
-    method: First 2+sin t=2.8 at t=arcsin(0.8)≈0.9273 s. Distance ∫₀ᵗ(2+sin u)du=2t+1-cos
-      t≈2.255 m.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '2.254590436003'
@@ -4497,7 +2777,7 @@ rows:
     rounded: '2.255'
     truncated: '2.254'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4514,8 +2794,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 5 s, planned 220 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -4526,30 +2806,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 2a4f16cbf62be44c2d366d325deea13106df960def2dfc9059593bd5227bdb4b
-    answer: D
-    value: null
-    method: The integrand is even, so the integral is 2[x^3/3+sin x]_0^pi=2pi^3/3=20.67085...,
-      or 20.671.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 2a4f16cbf62be44c2d366d325deea13106df960def2dfc9059593bd5227bdb4b
-    answer: D
-    value: null
-    method: An antiderivative is x³/3+sin x. Evaluating at ±π gives 2π³/3≈20.671.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '20.6708511202'
@@ -4560,7 +2817,7 @@ rows:
     rounded: '20.671'
     truncated: '20.670'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4578,8 +2835,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 4 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: D
@@ -4590,31 +2847,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 360dac5d3b3bb9ffcdc54091a330b85c337a22f42ead96083251ebaa6a33e011
-    answer: B
-    value: null
-    method: V(1)=4 L, V'(1)=-2(1-2)=2 L/h and V''=-2 L/h^2. Thus the amount is increasing
-      while its rate of increase decreases.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 360dac5d3b3bb9ffcdc54091a330b85c337a22f42ead96083251ebaa6a33e011
-    answer: B
-    value: null
-    method: V(1)=4 L, V′(1)=2 L/hour>0, and V″=-2 L/hour²<0. Thus the amount increases
-      while its rate of increase decreases.
-    seconds: 4
-    agrees: true
+  solves: []
   machine:
     kind: none
     reference: null
@@ -4641,8 +2874,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 5 s, Terra 4 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -4653,30 +2886,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 11096ec30d7de1982766fb4c2c87eb4c5495d9ac07c894d1a44ea6d38e5731ed
-    answer: B
-    value: null
-    method: Use rates at left endpoints 0,1,2,3 minutes. The estimated volume is (2+3+4+5)
-      L/min times 1 min =14 liters.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 11096ec30d7de1982766fb4c2c87eb4c5495d9ac07c894d1a44ea6d38e5731ed
-    answer: B
-    value: null
-    method: Using left endpoints t=0,1,2,3, the sum is (2+3+4+5)(1)=14 liters.
-    seconds: 6
-    agrees: true
+  solves: []
   machine:
     kind: exact
     reference: '14'
@@ -4704,8 +2914,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 4 s, Terra 6 s, planned 160 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: B
@@ -4716,31 +2926,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 36fad59732234b44b52ef3a70037b17499809439ca55b0ff904829c72e243194
-    answer: C
-    value: null
-    method: Integrating dM/M=0.18dt and using M(0)=240 yields M=240e^(0.18t). At 3
-      days M=240e^0.54=411.841647 kg, rounded to 411.842 kg.
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 36fad59732234b44b52ef3a70037b17499809439ca55b0ff904829c72e243194
-    answer: C
-    value: null
-    method: Solving M′=0.18M with M(0)=240 gives M(t)=240e^(0.18t). Thus M(3)=240e^0.54≈411.842
-      kg.
-    seconds: 7
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '411.8416469244'
@@ -4751,7 +2937,7 @@ rows:
     rounded: '411.842'
     truncated: '411.841'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4769,8 +2955,8 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 6 s, Terra 7 s, planned 220 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: C
@@ -4781,32 +2967,7 @@ rows:
   author:
     model: gpt-6-luna
     family: openai
-  solves:
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: c2236eb95a7811227e34b45691ccfce9af1b39165f073c543ffe8ae3e845ed8d
-    item_hash: 0b16c5c96efaba54c46e23e4bc11d025a05c70ff75e07db5a2e4ea53808122dd
-    answer: A
-    value: null
-    method: Using terms (-1)^(k-1)x^k/k gives P5(.51)-P3(.55)=-.040054. Terms decrease
-      in magnitude to 0. Both remainders are negative, so -.51^6/6<=R5-R3<=.55^4/4.
-      The larger magnitude is .02287656, or .023.
-    seconds: 8
-    agrees: true
-  - solver:
-      model: gpt-6.1-terra
-      family: openai
-    blind: true
-    sealed_sha256: fb5d70a068084f511b21dd090fcb9af804edf5352cd55041c71e14ce4cb34346
-    item_hash: 0b16c5c96efaba54c46e23e4bc11d025a05c70ff75e07db5a2e4ea53808122dd
-    answer: A
-    value: null
-    method: Both truncations end with positive terms, so remainders lie in [-0.51⁶/6,0]
-      and [-0.55⁴/4,0]. Their difference has absolute value at most max(0.51⁶/6,0.55⁴/4)≈0.023.
-    seconds: 5
-    agrees: true
+  solves: []
   machine:
     kind: numeric
     reference: '0.02287656250000'
@@ -4817,7 +2978,7 @@ rows:
     rounded: '0.023'
     truncated: '0.022'
     margin_ok: true
-    calc_path: verified
+    calc_path: pending
     result: pass
   screens:
     duplicate:
@@ -4836,61 +2997,10 @@ rows:
       result: n/a
       detail: No written scope designation.
     time:
-      result: clear
-      detail: Astra 8 s, Terra 5 s, planned 220 s. Timed model sessions only.
+      result: n/a
+      detail: Blind pacing review follows drafting.
   status: agree
   adjudication: null
   key: A
   key_value: '0.023'
-findings:
-- id: bc-5-F001
-  item: bc-5-mcq-a-q05
-  kind: ambiguity
-  status: fixed
-  summary: Removed wording that could suggest a second application was invalid. See
-    A001.
-- id: bc-5-F002
-  item: bc-5-mcq-b-q03
-  kind: clue
-  status: fixed
-  summary: Large sine inputs exceeded the calculator range. An intermediate repair
-    still let magnitude alone identify D. Five finite table readings now determine
-    the mean distance. See A002.
-- id: bc-5-F003
-  item: bc-5-mcq-a-q16
-  kind: key
-  status: fixed
-  summary: Terra selected B on the second retest. Replaced the multiplier question
-    and obtained two agreeing returns. See A003.
-- id: bc-5-F004
-  item: bc-5-frq-b-q01
-  kind: key
-  status: fixed
-  summary: The first retest had a discrepancy in part c and the second in part d.
-    Retained all original scores and answer fields in history. Each replacement has
-    two agreeing returns. See A004 and A005.
-- id: bc-5-F005
-  item: bc-5-frq-a-q01
-  kind: rubric
-  status: fixed
-  summary: The original and final kiln arguments misstated the derivative sign changes.
-    Sol upheld the c2 and c3 deductions. The score and answer agreement are separate.
-- id: bc-5-F006
-  item: bc-5-mcq-a-q24
-  kind: time
-  status: fixed
-  summary: Retained the 320-second observation on the first retest. The other seven
-    observations fell within the planned time on the same hash. See A006.
-- id: bc-5-F007
-  item: bc-5-frq-b-q04
-  kind: rubric
-  status: fixed
-  summary: On the second and final retests the exact endpoint sum earned b3. Terra
-    did not establish the vanishing integrated remainder. The b1 and dependent b2
-    deductions stand.
-- id: bc-5-F008
-  item: bc-5-frq-b-q01
-  kind: rubric
-  status: fixed
-  summary: Terra matched the left limit and value at the join but omitted the right
-    limit. Retain the a2 deduction and the correct answer agreement separately.
+findings: []
