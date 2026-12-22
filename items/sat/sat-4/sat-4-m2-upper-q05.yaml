@@ -24,10 +24,10 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: infer-parabola-axis-from-equal-outputs
+  task_shape: identify-interval-meeting-two-graph-conditions
   concept: quadratic-function
   evidence_kind: coordinate-graph
-  direction: infer-axis-of-symmetry
+  direction: combine-monotonicity-and-sign
 stem:
 - type: paragraph
   text: A trail marker divides a straight path. Signed position \(x\) measures distance
@@ -35,36 +35,36 @@ stem:
     on the other. The graph shows one parabola, \(y=g(x)\), for positions along the path.
 - type: figure
 - type: paragraph
-  text: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
+  text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 rationale:
 - type: paragraph
   text: >-
-    Choice C is correct. The marked points \((-5,-4)\) and \((-1,-4)\) have the same output, so their midpoint gives the axis x-coordinate: \((-5-1)/2=-3\). The point with x-coordinate −6 is 3 units to the left of this axis, so the other point with the same output is 3 units to the right, at x=0.
+    Choice A is correct. The graph decreases to its vertex at x=−3 and is below the x-axis between its intercepts at x=−6 and x=0. Their overlap is −6<x<−3, so every x-value in (−5,−4) meets both conditions.
 - type: paragraph
-  text: Choice A is incorrect. Reports a marked point's x-coordinate instead of the reflected input.
+  text: Choice B is incorrect. The interval (−2,−1) is below the x-axis but lies to the right of the vertex, where g is increasing.
 - type: paragraph
-  text: Choice B is incorrect. Reports the axis coordinate instead of reflecting the given input.
+  text: Choice C is incorrect. The interval (−7,−6) is to the left of the vertex, where g is decreasing, but it is above the x-axis.
 - type: paragraph
-  text: Choice D is incorrect. Changes the sign of the given input instead of reflecting it across the axis.
+  text: Choice D is incorrect. The interval (−5,−1) extends to both sides of the vertex, so g is not decreasing throughout it.
 distractors:
-- option: A
-  error: reports-marked-point
-  note: Reports a marked point's x-coordinate instead of the reflected input.
 - option: B
-  error: reports-axis
-  note: Reports the axis coordinate instead of reflecting the given input.
+  error: below-but-increasing
+  note: The interval (−2,−1) is below the x-axis but lies to the right of the vertex, where g is increasing.
+- option: C
+  error: decreasing-but-above
+  note: The interval (−7,−6) is to the left of the vertex, where g is decreasing, but it is above the x-axis.
 - option: D
-  error: sign-error
-  note: Changes the sign of the given input instead of reflecting it across the axis.
-skeleton: Infer a parabola's axis of symmetry from two marked points with equal outputs.
+  error: spans-vertex
+  note: The interval (−5,−1) extends to both sides of the vertex, so g is not decreasing throughout it.
+skeleton: Identify the overlap of a parabola's decreasing interval and its below-axis interval.
 params:
   h: 3
   power: 2
-  t: -6
-task: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
+  t: -7
+task: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 bindings:
 - in: stem
-  text: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
+  text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 - in: figure
   at: curves.g.expr
   text: (x+<<h>>)^<<power>>+(<<t>>)-2
@@ -72,13 +72,13 @@ bindings:
   at: curves.g.label
   text: y = g(x)
 options:
-  A: '-5'
-  B: '-3'
-  C: '0'
-  D: '6'
-key: C
+  A: '(−5,−4)'
+  B: '(−2,−1)'
+  C: '(−7,−6)'
+  D: '(−5,−1)'
+key: A
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
   svg: figures/sat-4-m2-upper-q05.svg
-  alt: Graph of the curve y = g(x) on the interval from x = −7 to 1, with 2 marked points.
-  long_description: Reading from left to right, the curve y = g(x) starts at (−7, 8), falls to a low point at (−3, −8) and rises to (1, 8). The curve y = g(x) crosses the x-axis from above to below at x = about −5.83 and crosses the x-axis from below to above at x = about −0.17. The curve y = g(x) has the marked points (−5, −4) and (−1, −4).
+  alt: Graph of the curve y = g(x) on the interval from x = −7 to 1, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−7, 7), falls to a low point at (−3, −9) and rises to (1, 7). The curve y = g(x) crosses the x-axis from above to below at x = −6 and crosses the x-axis from below to above at x = 0.
