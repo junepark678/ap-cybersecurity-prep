@@ -61,8 +61,8 @@ rationale:
     not describe residents responding to that traffic.
 - type: paragraph
   text: Choice D is incorrect. The examples name sounds on two blocks, but the writer uses them to show
-    how local activity supports the claim about quiet streets and to contrast intermittent sounds with
-    steady avenue traffic; distinguishing the blocks is not their function.
+    the contrast between intermittent local sounds and steady avenue traffic. It omits how the chess
+    games and low radios support the opening claim that quiet streets can still be occupied.
 distractors:
 - option: B
   error: overstatement
@@ -74,5 +74,6 @@ distractors:
     responding to that traffic.
 - option: D
   error: example-mismatch
-  note: The examples name sounds on two blocks, but their function is to support the opening claim and
-    contrast intermittent local sounds with steady avenue traffic, not merely distinguish the blocks.
+  note: D captures the closing contrast between intermittent local sounds and steady avenue traffic,
+    but omits how the chess games and low radios support the opening claim that quiet streets can still
+    be occupied.
