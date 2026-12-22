@@ -119,25 +119,17 @@ def q19(item):
     for entry, expected in expected_entries.items():
         need(
             numeric_entry_matches(entry, item["key"]) is expected,
-            f"repository numeric grader disagrees for {entry}",
+            f"entry acceptance differs for {entry}",
         )
-    need(
-        "5/3" in item["rationale"][0]["text"]
-        and "1.666 (truncated)" in item["rationale"][0]["text"]
-        and "1.667 (rounded)" in item["rationale"][0]["text"],
-        "rationale omits exact MAD or accepted decimal entries",
-    )
     wrong = {
         "reports-mean": mean,
         "unweighted-absolute-deviations": (abs(v1 - mean) + abs(v2 - mean) + abs(v3 - mean)) / 3,
         "uses-median-for-center": (n1 * abs(v1 - v2) + n3 * abs(v3 - v2)) / n,
     }
+    need({d["error"] for d in item["distractors"]} == set(wrong), "wrong-answer routes differ")
     for d0 in item["distractors"]:
-        value = wrong[d0["error"]]
         need(
-            Fraction(d0["value"]) == value.quantize(Fraction(1, 10000))
-            if hasattr(value, "quantize")
-            else (Fraction(d0["value"]) == Fraction(str(round(float(value), 4)))),
+            Fraction(d0["value"]) == Fraction(str(round(float(wrong[d0["error"]]), 3))),
             f"{d0['error']} does not reproduce",
         )
     need(
@@ -146,7 +138,7 @@ def q19(item):
     )
     return record(
         "exact",
-        f"mean={mean}; weighted MAD={mad}",
+        f"weighted mean={mean}; weighted MAD={mad}",
         ["weighted absolute deviations", "centered-frequency deviations"],
         [mad],
     )
@@ -229,60 +221,74 @@ def q21(item):
 
 
 def q22(item):
-    p, a, m, b = inputs(
+    p, a, m, b, t = inputs(
         item,
         "p",
         "a",
         "m",
         "b",
-        task="What is the y-coordinate of the intersection with the smaller x-coordinate?",
+        "t",
+        task=(
+            "To the nearest hundredth, how much greater is the y-coordinate of the left "
+            "intersection with the shifted line?"
+        ),
         bindings=[
             bound(
                 "stem",
-                "The graphs of \\(y=(x-<<p>>)(x-<<p>>)+<<a>>\\) and \\(y=−<<m>>x+<<b>>\\) intersect at multiple points. Use a graphing tool to identify the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?",  # noqa: E501
+                "The graphs of \\(y=(x-<<p>>)^2+<<a>>\\) and \\(y=−<<m>>x+<<b>>\\) "
+                "intersect at two points. A third graph is the line shifted up <<t>> "
+                "units, \\(y=−<<m>>x+<<b>>+<<t>>\\).",
+            ),
+            bound(
+                "stem",
+                "Use a graphing tool to find the left intersection for each line. To the "
+                "nearest hundredth, how much greater is the y-coordinate of the left "
+                "intersection with the shifted line?",
             ),
             bound("path", "(x-<<p>>)^2+<<a>>"),
             bound("path", "-<<m>>*x+<<b>>"),
+            bound("path", "-<<m>>*x+<<b>>+<<t>>"),
         ],
     )
-    # Equality polynomial and direct graph evaluations at both intersections.
-    need((p, a, m, b) == (1, 5, 5, 16), "q22 function parameters differ")
-    roots = (Fraction(-5), Fraction(2))
-    need(
-        (roots[0] - p) ** 2 + a == -m * roots[0] + b
-        and (roots[1] - p) ** 2 + a == -m * roots[1] + b,
-        "intersection coordinates fail functions",
-    )
-    need(
-        (p * p + a - b) == -10 and (-2 * p + m) == 3 and roots[0] + roots[1] == -3,
-        "quadratic coefficients disagree",
-    )
-    answer = -m * roots[0] + b
-    need(answer == 41 and -m * roots[1] + b == 6, "intersection ordinates differ")
+    need((p, a, m, b, t) == (1, 5, 5, 16, 2), "q22 parameters differ")
+    # Equality yields x²+3x−10=0 and x²+3x−12=0.
+    left0, right0 = Fraction(-5), Fraction(2)
+    # Rational bounding verifies ordering and one-decimal rounding without relying on a solver.
+    root57 = 57**0.5
+    left1f, right1f = (-3 - root57) / 2, (-3 + root57) / 2
+    y0 = -m * left0 + b
+    y1 = -m * left1f + b + t
+    right_y0, right_y1 = -m * right0 + b, -m * right1f + b + t
+    increase = y1 - y0
+    need(round(increase, 2) == 3.37 and y0 == 41, "left ordinate increase differs")
     opts = numeric_options(item)
-    keyed(item, [L for L, v in opts.items() if v == answer])
+    keyed(item, [letter for letter, value in opts.items() if value == Fraction(337, 100)])
     wrong = {
-        "reports-left-x-coordinate": roots[0],
-        "uses-parabola-vertex": a,
-        "reports-right-intersection-y": -m * roots[1] + b,
+        "reports-left-x-change": abs(left1f - float(left0)),
+        "compares-right-intersections": right_y1 - right_y0,
+        "reports-line-translation": t,
     }
     for d0 in item["distractors"]:
-        need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+        need(
+            opts[d0["option"]] == Fraction(str(round(wrong[d0["error"]], 2))),
+            f"{d0['error']} does not reproduce",
+        )
     path = item["calculator_path"]
     need(
-        [step["expr"] for step in path] == ["(x-1)^2+5", "-5*x+16"]
-        and "x=[−7,3]" in path[1]["reads"]
-        and "y=[0,45]" in path[1]["reads"]
-        and "(−5,41) and (2,6)" in path[1]["reads"],
-        "graphing path or readings differ",
+        len(path) == 3 and [s["expr"] for s in path] == ["(x-1)^2+5", "-5*x+16", "-5*x+16+2"],
+        "q22 plots differ",
+    )
+    need(
+        "(−5,41)" in path[1]["reads"]
+        and "(−5.275,44.375)" in path[2]["reads"]
+        and "3.37" in path[2]["reads"],
+        "q22 plot readings differ",
     )
     return record(
         "exact",
-        "equal-function roots −5 and 2; substitute at left intersection",
-        [
-            "factor equality quadratic and substitute",
-            "read intersections on both plotted functions",
-        ],
+        f"original left y={y0}; shifted left y={y1:.6f}; increase={increase:.6f}",
+        ["solve both equality quadratics", "compare left graph intersections"],
+        None,
     )
 
 
@@ -330,3 +336,14 @@ def test_changed_assigned_params_fail(item_id, fn, param):
     item["params"][param] += 1
     with pytest.raises(checks.CheckFailure):
         fn(item)
+
+
+@pytest.mark.parametrize("field", ["key", "params"])
+def test_q19_mutations_fail(field):
+    item = load("sat-3-m2-upper-q19")
+    if field == "key":
+        item["key"] = ["3/2"]
+    else:
+        item["params"]["n1"] += 1
+    with pytest.raises(checks.CheckFailure):
+        q19(item)

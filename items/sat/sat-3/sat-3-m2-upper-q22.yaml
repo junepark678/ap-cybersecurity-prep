@@ -20,67 +20,67 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: identify-left-intersection-ordinate
+  task_shape: compare-left-intersection-ordinates-after-translation
   concept: nonlinear-equation
   evidence_kind: graphical
-  direction: find-ordinate-at-left-intersection
+  direction: compare-ordinates-at-left-intersections
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-1)(x-1)+5\) and \(y=−5x+16\) intersect at multiple points. Use a graphing tool to identify
-    the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?
+  text: The graphs of \(y=(x-1)^2+5\) and \(y=−5x+16\) intersect at two points. A third graph is the line shifted up 2 units, \(y=−5x+16+2\). Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. Set the functions equal: \((x-1)^2+5=−5x+16\), so
-    \(x^2+3x−10=0=(x+5)(x−2)\), giving x-coordinates −5 and 2. Evaluating either function
-    gives the intersections (−5, 41) and (2, 6), so the y-coordinate at the smaller x-coordinate
-    is 41. With a graphing window of x from −7 to 3 and y from 0 to 45, the calculator reports
-    (−5, 41) and (2, 6), confirming both coordinates and which point is leftmost.
+    Choice D is correct. For the original line, set \( (x-1)^2+5=−5x+16 \), giving \(x^2+3x−10=0=(x+5)(x−2)\); its smaller solution is \(x=−5\), and its y-coordinate is 41. For the shifted line, \( (x-1)^2+5=−5x+18 \) gives \(x^2+3x−12=0\), whose smaller solution is \(x=(−3−\sqrt{57})/2≈−5.275\). Substitution into \(−5x+18\) gives approximately 44.375, so the increase is 44.375−41≈3.37.
 - type: paragraph
-  text: Choice A is incorrect. Reports the smaller x-coordinate, −5, instead of evaluating either function there to find y.
+  text: Choice A is incorrect. It reports the change in the left intersection's x-coordinate, about 0.275, rounded to 0.27, instead of the change in y.
 - type: paragraph
-  text: Choice B is incorrect. Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
+  text: "Choice B is incorrect. It compares the right intersections: the shifted system's right y-coordinate is about 6.625, and 6.625−6 rounds to 0.63."
 - type: paragraph
-  text: Choice C is incorrect. Uses the right intersection, (2, 6), and reports its y-coordinate instead of using the left intersection.
+  text: Choice C is incorrect. It reports the line's 2-unit vertical shift as 2.00, without accounting for the changed x-coordinate.
 distractors:
 - option: A
-  error: reports-left-x-coordinate
-  note: Reports the smaller x-coordinate, −5, instead of evaluating the function there to find y.
+  error: reports-left-x-change
+  note: The left x-coordinate changes by about |−5.275−(−5)|=0.275, which rounds to 0.27.
 - option: B
-  error: uses-parabola-vertex
-  note: Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
+  error: compares-right-intersections
+  note: The right y-coordinate changes from 6 to about 6.625, which rounds to 0.63.
 - option: C
-  error: reports-right-intersection-y
-  note: Uses the right intersection, (2, 6), and reports its y-coordinate instead of using the left intersection.
-skeleton: Set the quadratic and line equal, solve for both intersection x-coordinates, then evaluate the left intersection to find its y-coordinate.
+  error: reports-line-translation
+  note: Reports the line's 2-unit vertical translation as the intersection ordinate change.
+skeleton: Solve each quadratic-line intersection, select the smaller x-coordinate in each system, evaluate both ordinates, and compare.
 params:
   p: 1
   a: 5
   m: 5
   b: 16
-task: What is the y-coordinate of the intersection with the smaller x-coordinate?
+  t: 2
+task: To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x-<<p>>)(x-<<p>>)+<<a>>\) and \(y=−<<m>>x+<<b>>\) intersect at multiple points. Use a graphing
-    tool to identify the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?
+  text: The graphs of \(y=(x-<<p>>)^2+<<a>>\) and \(y=−<<m>>x+<<b>>\) intersect at two points. A third graph is the line shifted up <<t>> units, \(y=−<<m>>x+<<b>>+<<t>>\).
+- in: stem
+  text: Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
 - in: path
   text: (x-<<p>>)^2+<<a>>
 - in: path
   text: -<<m>>*x+<<b>>
+- in: path
+  text: -<<m>>*x+<<b>>+<<t>>
 options:
-  A: '-5'
-  B: '5'
-  C: '6'
-  D: '41'
+  A: '0.27'
+  B: '0.63'
+  C: '2.00'
+  D: '3.37'
 key: D
 calculator_path:
 - op: plot
   expr: (x-1)^2+5
-  reads: The upward-opening parabola has vertex (1, 5).
+  reads: The parabola has vertex (1, 5).
 - op: plot
   expr: -5*x+16
-  reads: In the window x=[−7,3], y=[0,45], the intersections are (−5,41) and (2,6); the requested y-coordinate at the left intersection is 41.
+  reads: In the window x=[−8,3], y=[0,50], the intersections are (−5,41) and (2,6); the left intersection is (−5,41).
+- op: plot
+  expr: -5*x+16+2
+  reads: In the same window, the intersections are approximately (−5.275,44.375) and (2.275,6.625); the left ordinate is about 44.375. Its increase over 41 rounds to 3.37.
