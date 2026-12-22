@@ -141,21 +141,21 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q14") if item is None else item
-    v, h, hyp = checks.inputs(
+    v, h = checks.inputs(
         item,
         "vertical",
         "horizontal",
-        "hypotenuse",
-        task="What is the value of secant A?",
+        task="What is the reciprocal of the cosine of angle A?",
         bindings=[
             checks.bound(
                 "stem",
-                "In right triangle ABC, angle C is a right angle. The figure shows side lengths <<vertical>>, <<horizontal>>, and <<hypotenuse>> units. What is the value of secant A?",  # noqa: E501
+                "In right triangle ABC, angle C is a right angle. The figure shows legs of "
+                "<<vertical>> and <<horizontal>> units. "
+                "What is the reciprocal of the cosine of angle A?",
             ),
             checks.bound("figure", "Right triangle ABC with side lengths in units", "title"),
-            checks.bound("figure", "24", "segments.ca.label"),
-            checks.bound("figure", "7", "segments.cb.label"),
-            checks.bound("figure", "25", "segments.ab.label"),
+            checks.bound("figure", "12", "segments.ca.label"),
+            checks.bound("figure", "5", "segments.cb.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
@@ -164,16 +164,18 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         spec["segments"]
         == [
-            {"from": "C", "to": "A", "label": "24"},
-            {"from": "C", "to": "B", "label": "7"},
-            {"from": "A", "to": "B", "label": "25"},
+            {"from": "C", "to": "A", "label": "12"},
+            {"from": "C", "to": "B", "label": "5"},
+            {"from": "A", "to": "B"},
         ]
         and spec["angles"][0]["right"],
         "figure side labels or right angle differ",
     )
+    hyp = 13
     ans = Fraction(hyp, h)
     checks.need(
-        v * v + h * h == hyp * hyp and ans == Fraction(25, 24) and Fraction(h, hyp) * ans == 1,
+        v * v + h * h == hyp * hyp and (v, h, hyp) == (5, 12, 13)
+        and ans == Fraction(13, 12) and Fraction(h, hyp) * ans == 1,
         "triangle and reciprocal cosine disagree",
     )
     opts = {
@@ -184,16 +186,15 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "uses-opposite-over-hypotenuse": Fraction(v, hyp),
         "uses-hypotenuse-over-opposite": Fraction(hyp, v),
-        "gives-cosine-not-secant": Fraction(h, hyp),
+        "gives-cosine-not-reciprocal": Fraction(h, hyp),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "structural",
-        "CA=24 and AB=25; sec A=25/24",
-        ["reciprocal cosine", "hypotenuse over adjacent leg"],
+        "CA=12, CB=5; AB=13 by the Pythagorean theorem; reciprocal cosine=13/12",
+        ["find the unlabelled hypotenuse", "take reciprocal of adjacent/hypotenuse"],
     )
-
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q15") if item is None else item

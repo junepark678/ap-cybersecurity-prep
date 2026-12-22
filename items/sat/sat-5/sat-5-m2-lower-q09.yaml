@@ -36,7 +36,7 @@ rationale:
   text: Choice A is correct. The interior angles of a triangle total 180°, so x=180−61−62=57°. The exterior
     angle adjacent to x is 123°; it equals 61°+62°, and the adjacent interior angle is 180°−123°=57°.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts 61° and 59° from 180° after misreading 62° as 59°.
+  text: Choice B is incorrect. Rounds both given angles to 60° and calculates 180° − 60° − 60° = 60° instead of using the stated measures.
 - type: paragraph
   text: Choice C is incorrect. Subtracts only 62° from 180°, omitting the 61° angle.
 - type: paragraph
@@ -44,8 +44,8 @@ rationale:
     of its supplementary interior angle.
 distractors:
 - option: B
-  error: subtracts-one-degree-too-few
-  note: Subtracts 61° and 59° from 180° after misreading 62° as 59°.
+  error: rounds-both-angles-to-60
+  note: Rounds both given angles to 60° and calculates 180° − 60° − 60° = 60° instead of using the stated measures.
 - option: C
   error: omits-angle-a
   note: Subtracts only 62° from 180°, omitting the 61° angle.
