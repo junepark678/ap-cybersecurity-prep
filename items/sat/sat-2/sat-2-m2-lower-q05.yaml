@@ -32,25 +32,23 @@ stem:
 - type: paragraph
   text: Plan A costs 8 dollars plus 2 dollars per poster and a 1-dollar charge times
     the square of the poster count. Plan B costs 89 dollars plus 2 dollars per poster.
-    What is the common total cost when the plans cost the same?
+    How many posters can be purchased so that the plans cost the same?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Equating 8 + 2n + n² and 89 + 2n cancels 2n and gives
-    n² = 81, so the nonnegative poster count is n = 9. Substitution gives 8 + 2(9)
-    + 9² = 107 dollars for Plan A and 89 + 2(9) = 107 dollars for Plan B. Choice A
-    reports the poster count instead of its cost. Choice B stops after solving for
-    n², before taking the square root and evaluating either plan. Choice C reports
-    Plan B’s fixed charge without adding its per-poster charge.
+  text: Choice D is correct. At the same poster count n, the plans satisfy 8 + 2n
+    + n² = 89 + 2n. Subtracting the shared 2n term gives n² = 81, so the nonnegative
+    count is n = 9. Choices A, B, and C each underestimate the nonnegative square
+    root of 81, giving 5, 7, and 8, respectively.
 distractors:
 - option: A
-  error: reports-count-as-cost
-  note: Reports the count n = 9 instead of the common cost.
+  error: underestimates-square-root-as-5
+  note: Underestimates the square root of 81 as 5.
 - option: B
-  error: stops-at-squared-count
-  note: Stops at n² = 81 instead of finding the count and evaluating the cost.
+  error: underestimates-square-root-as-7
+  note: Underestimates the square root of 81 as 7.
 - option: C
-  error: reports-fixed-charge
-  note: Reports Plan B’s fixed charge and omits 2 dollars per poster.
+  error: underestimates-square-root-as-8
+  note: Underestimates the square root of 81 as 8.
 skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
   count.
 params:
@@ -59,22 +57,20 @@ params:
   quadratic_a: 1
   fixed_b: 89
   linear_b: 2
-task: What is the common total cost when the plans cost the same?
+task: How many posters can be purchased so that the plans cost the same?
 bindings:
 - in: stem
   text: Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and
-    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. What is the common
-    total cost when the plans cost the same?
+    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs
+    <<fixed_b>> dollars plus <<linear_b>> dollars per poster. How many posters can
+    be purchased so that the plans cost the same?
 options:
-  A: '9'
-  B: '81'
-  C: '89'
-  D: '107'
+  A: '5'
+  B: '7'
+  C: '8'
+  D: '9'
 key: D
 calculator_path:
 - op: plot
   expr: x^2-81
   reads: the two cost curves intersect at the nonnegative count x = 9
-- op: evaluate
-  expr: 8+2*9+9^2
-  reads: the common total cost is 107 dollars
