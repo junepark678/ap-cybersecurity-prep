@@ -39,7 +39,7 @@ stem:
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: tentative about the attribution
-  B: opaque to many visitors
+  B: hard for several visitors to follow
   C: incomplete about the mural’s history
   D: overly general about the date
 key: B
@@ -49,9 +49,9 @@ support:
   - several visitors have asked staff to explain its specialist terms.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The label names the painter and gives a precise year, while visitors
-    have asked staff to explain its specialist terms. That evidence supports calling the label opaque
-    to many visitors.
+  text: Choice B is correct. The label names the painter and gives a precise year, while several
+    visitors have asked staff to explain its specialist terms. That evidence supports calling the
+    label hard for those visitors to follow.
 - type: paragraph
   text: Choice A is incorrect. The director treats the attribution and date as precise; no hesitation
     about the attribution is mentioned.
@@ -68,8 +68,8 @@ distractors:
     is mentioned.
 - option: C
   error: unsupported-scope
-  note: Nothing says the label omits historical information; the concern is that visitors need help
-    with its terminology.
+  note: Nothing says the label omits historical information; the concern is that several visitors
+    need help with its terminology.
 - option: D
   error: irrelevant-content
   note: The label gives an exact year, so the passage does not suggest its date is general.
