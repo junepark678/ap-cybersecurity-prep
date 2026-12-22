@@ -41,8 +41,8 @@ stem:
 - type: paragraph
   text: Which conclusion about the council member’s claim is best supported by the passage?
 options:
-  A: Ticket sales rose by 26, and passholder use rose by 25; the change in total distinct riders
-    remains unknown.
+  A: Ticket sales rose by 26, and 25 more distinct passholders rode; the change in total distinct
+    riders remains unknown.
   B: Ticket sales rose by 26, so the 25 additional passholders prove that overall distinct ridership
     increased.
   C: Ticket sales rose by 26, but the 25 additional passholders must be repeat riders among the
@@ -57,31 +57,31 @@ support:
   - did not identify other ticket buyers or track whether they rode more than once
 rationale:
 - type: paragraph
-  text: Choice A is correct. Ticket sales rose from 412 to 438, a difference of 26; separately,
-    the recorded number of distinct passholders rose from 96 to 121. The records do not identify
-    other buyers or show whether they repeated trips, so the change in total distinct ridership
-    cannot be determined.
+  text: Choice A is correct. Ticket sales rose from 412 to 438, and the distinct-passholder count
+    rose from 96 to 121. Because other buyers were not identified and repeat trips were not tracked,
+    the records do not establish the change in total distinct riders.
 - type: paragraph
-  text: Choice B is incorrect. The passholder count establishes growth among passholders only. Without
-    identifying other buyers and repeat trips, the records cannot establish the direction of change
-    in all distinct riders.
+  text: Choice B is incorrect. The 25-person increase applies to distinct passholders, not all riders.
+    Untracked buyers and repeat trips prevent a conclusion about the direction of change in total
+    distinct riders.
 - type: paragraph
-  text: Choice C is incorrect. Nothing links the 25 additional passholders to earlier-month riders;
-    they may be different people, and other buyers are untracked.
+  text: Choice C is incorrect. Subtracting the monthly passholder counts shows a net increase of
+    25, but it does not identify which individuals rode in both months. The passage gives no basis
+    for saying the additional passholders must be repeat riders.
 - type: paragraph
-  text: Choice D is incorrect. The office provides passholder counts for both months, and 121 is
-    greater than 96. The extra sailing does not erase that recorded increase.
+  text: 'Choice D is incorrect. The extra holiday sailing may affect ticket sales, but it does not
+    make the separately recorded passholder counts uncertain: they rose from 96 to 121.'
 distractors:
 - option: B
   error: equates-tickets-and-riders
-  note: The passholder count establishes growth among passholders only. Without identifying other
-    buyers and repeat trips, the records cannot establish the direction of change in all distinct
-    riders.
+  note: The 25-person increase applies to distinct passholders, not all riders. Untracked buyers
+    and repeat trips prevent a conclusion about the direction of change in total distinct riders.
 - option: C
-  error: unsupported-rider-decrease
-  note: Nothing links the 25 additional passholders to earlier-month riders; they may be different
-    people, and other buyers are untracked.
+  error: unsupported-overlap-across-months
+  note: Subtracting the monthly passholder counts shows a net increase of 25, but it does not identify
+    which individuals rode in both months. The passage gives no basis for saying the additional
+    passholders must be repeat riders.
 - option: D
-  error: assumes-same-riders
-  note: The office provides passholder counts for both months, and 121 is greater than 96. The extra
-    sailing does not erase that recorded increase.
+  error: confuses-extra-sailing-with-observed-count
+  note: 'The extra holiday sailing may affect ticket sales, but it does not make the separately
+    recorded passholder counts uncertain: they rose from 96 to 121.'
