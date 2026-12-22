@@ -33,40 +33,37 @@ passage:
   - A municipal historian studies a century-old flood-relief effort. Supply ledgers list deliveries
     for every ward, while surviving interviews with residents come from just three riverside blocks;
     no interviews were collected elsewhere. The ledgers track where aid went, and the interviews
-    preserve how some recipients described the process. Any account built from both sources would
-    remain ______, because the ledgers trace deliveries citywide but firsthand experience survives
-    only for the blocks where interviews were collected.
+    preserve how some recipients described the process. Any account built from both sources would be
+    ______ because delivery records cover every ward, while firsthand accounts come only from three blocks.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: partial
+  A: redundant
   B: uneven
-  C: fragmentary
+  C: uniformly detailed
   D: selective
-key: C
+key: B
 support:
   quotes:
-  - Supply ledgers list deliveries for every ward
-  - surviving interviews with residents come from just three riverside blocks
+  - delivery records cover every ward
+  - firsthand accounts come only from three blocks
 rationale:
 - type: paragraph
-  text: Choice C is correct. The ledgers give citywide coverage for deliveries, while resident testimony covers only three blocks. The account would therefore have a substantial gap in its firsthand evidence, even though one kind of evidence is geographically broad.
+  text: Choice B is correct. The passage contrasts delivery records from every ward with firsthand accounts from only three blocks, so the geographic coverage differs by evidence type. That makes the account's coverage uneven.
 - type: paragraph
-  text: Choice A is incorrect. “Partial” is plausible because the interviews omit most blocks, but it does not capture how the gap falls specifically in firsthand testimony while delivery data remain citywide.
+  text: Choice A is incorrect. “Redundant” would mean the sources repeat the same information, but the ledgers track deliveries and interviews preserve recipients' descriptions.
 - type: paragraph
-  text: Choice B is incorrect. “Uneven” could describe the difference in geographic reach, but the text asks how complete the combined account would be; the testimony is missing across most of the city.
+  text: Choice C is incorrect. The account cannot be uniformly detailed when firsthand testimony covers only three blocks while delivery records cover every ward.
 - type: paragraph
-  text: Choice D is incorrect. “Selective” suggests deliberate choices about which evidence to include, but the text attributes the narrow testimony to what survived, not to a selection by the historian.
+  text: Choice D is incorrect. “Selective” suggests deliberate choices about which evidence to include, but the passage describes surviving evidence, not a historian's selection.
 distractors:
 - option: A
-  error: misses-evidence-gap
-  note: “Partial” is plausible because interviews omit most blocks, but it does not capture the gap specifically in firsthand testimony while delivery data remain citywide.
-- option: B
-  error: misstates-coverage-pattern
-  note: The records may be organized, but the passage stresses the limited reach of the surviving
-    interviews.
+  error: repeats-evidence
+  note: “Redundant” would mean the sources repeat the same information, but ledgers track deliveries and interviews preserve recipients' descriptions.
+- option: C
+  error: overstates-uniformity
+  note: Firsthand testimony covers only three blocks, unlike the citywide delivery records.
 - option: D
   error: implies-deliberate-selection
-  note: The ledgers report delivery locations and the interviews preserve recipients’ descriptions,
-    so they contribute different evidence.
+  note: The passage describes surviving evidence and does not say the historian deliberately chose which records to include.
