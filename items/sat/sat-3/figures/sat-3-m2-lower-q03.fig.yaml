@@ -1,0 +1,33 @@
+schema_version: 1
+id: sat-3-m2-lower-q03
+kind: geometry
+title: Right triangle
+scale: 16
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 35
+  y: 12
+  label: B
+- id: C
+  x: 35
+  y: 0
+  label: C
+segments:
+- from: A
+  to: B
+  label: '37'
+- from: B
+  to: C
+  label: '12'
+- from: A
+  to: C
+  label: '35'
+angles:
+- at: C
+  from: A
+  to: B
+  right: true

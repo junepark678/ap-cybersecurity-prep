@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: fictional-document-clue
+  concept: program-mark-links-repair-date
+  evidence_kind: outcome-and-uncertainty
+  direction: qualified-utility
+passage:
+  kind: text
+  paragraphs:
+  - In a novel, a conservator lends Mara a box of old theater programs while she researches a vanished
+    actor. One program bears a penciled triangle beside a date, an odd mark absent from the other
+    programs. Mara initially treats it as a printer’s blemish. Later, a stage manager’s diary describes
+    the actor leaving rehearsal early on that date to help repair a torn curtain before opening
+    night. Mara finds a matching triangle beside the curtain repair in the theater’s maintenance
+    ledger, which identifies the same date.
+stem:
+- type: paragraph
+  text: Which choice is the most logical inference from the passage?
+options:
+  A: The triangle establishes that the actor personally printed the program.
+  B: The diary proves that the actor left rehearsal because the program had been printed incorrectly.
+  C: The maintenance ledger shows that the theater replaced the curtain before the actor joined
+    the company.
+  D: The unusual mark helps Mara connect the program’s date to a documented curtain repair.
+key: D
+support:
+  quotes:
+  - a stage manager’s diary describes the actor leaving rehearsal early on that date to help repair
+    a torn curtain
+  - a matching triangle beside the curtain repair in the theater’s maintenance ledger
+rationale:
+- type: paragraph
+  text: Choice D is correct. The diary and ledger place the curtain repair on the date marked by
+    the triangle in the program, so the mark helps link the program to that event.
+- type: paragraph
+  text: Choice A is incorrect. The mark is connected to a date and repair, but nothing identifies
+    who printed or marked the program.
+- type: paragraph
+  text: Choice B is incorrect. The diary says the actor left to help repair a curtain; it does not
+    mention a printing error.
+- type: paragraph
+  text: Choice C is incorrect. The ledger matches the marked date, but the passage gives no such
+    career chronology.
+distractors:
+- option: A
+  error: unsupported-authorship
+  note: The mark is connected to a date and repair, but nothing identifies who printed or marked
+    the program.
+- option: B
+  error: invented-motive
+  note: The diary says the actor left to help repair a curtain; it does not mention a printing error.
+- option: C
+  error: unsupported-chronology
+  note: The ledger matches the marked date, but the passage gives no such career chronology.

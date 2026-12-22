@@ -1,0 +1,246 @@
+[
+  {
+    "item": "sat-2-r1-q03",
+    "item_hash": "2550384a4f6d4dab6ca615c47a54be8cde66a884ebbf73c682c130e0345b8f12",
+    "slot_hash": "e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "B is supported by measured echo reduction. The C rationale wrongly infers unequal final reverberation from unequal reductions. The measured reduction with a residual effect closely repeats sat-5-r2-upper-q03.",
+    "findings": [
+      "The C rationale treats stronger high-frequency reduction as proof that final reverberation was unequal. Unequal reductions could equalize different starting levels. Explain that the passage reports no final cross-frequency comparison and that B describes the demonstrated reduction.",
+      "sat-5-r2-upper-q03 uses the same engineered treatment, measurement, residual effect, and therefore/reduce-without-eliminating conclusion, including a direction-reversal distractor. Change this vocabulary contrast to test selective attenuation through relative effects across frequencies."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q05",
+    "item_hash": "251b5e1d10fa8bdf7e3f303cec47b30c84b9b208a5383742ae67d81c78a39fb2",
+    "slot_hash": "af8fa47ece5ca9d6fbc367c024ccf55897798621bb7cf1b2ac58b570365b3b24",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "B follows from compatible materials and the unresolved source of the late signature. C adds an active dispute; A and D overstate or dismiss what the catalog knows.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r1-q11",
+    "item_hash": "6f5304440a78320cb06d7e0c8abf337390dcb52623cc5d4a1d055bc75ff12513",
+    "slot_hash": "0ea6eed762889d28948d06d2fcb11e5f6398aab50f7044b7e53a0467261bf658",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "A and C both follow directly from the graph. Point savings are 17 minutes versus Cove's 12 and Inlet's 8. The rationale itself proves A. The SVG and descriptions agree.",
+    "findings": [
+      "A is true under the open graph-only stem, as is keyed C. Ask which conclusion addresses consistent time savings across sites, or change A to claim the largest savings at Inlet. Repair the A rationale and align the B and D distractor tags with series reversal and false equality."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q12",
+    "item_hash": "7255178bfbebb1e725992db9919982319cd38733f7edcff2d5e815f1352fa754",
+    "slot_hash": "8949f3120134edea507b3a246f3ecac5a1cb42132d2c4f8b0257323c1a5cab66",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "B correctly gives the gap pattern 7, 7, 4, 7 mL. At week 3 the printed 51 overlaps the daily series and marker. Both figure descriptions preserve the values.",
+    "findings": [
+      "At week 3 the larger-dose label 51 has its baseline 3 px below the small-daily marker center and the glyphs run through the marker and line. The 4 mL gap is necessary for B. Move the larger-dose point labels below the dashed series, retaining the shared baseline label once."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q14",
+    "item_hash": "9f8cf2b7e9146d252889d831620df89978994bd2024f99a08c5cd1cd648f817e",
+    "slot_hash": "4b49c8f541e37b1f709abdd076d5facc187f748532c0c39c897d533516facff1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "A shifts from matching issue and season to isolating how election systems framed debate. The passage establishes a basis for comparison across districts and supplies no evidence attributing differences to the rules.",
+    "findings": [
+      "The comparison matches topic and season, with no account of framing or other district differences. The key's wording attributes framing to the systems beyond the evidence. Rephrase A to say the matched topic and timing provide a common basis for comparing newspaper coverage under the two rules."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q15",
+    "item_hash": "c94286f3dd156f3b45023c8e46e4e3240056bb0ea16d760e5e33236b0e51015e",
+    "slot_hash": "931423fcf90d7a9b44c8f0025e3234072b3a0b15929024a1b75eb54c09cb330d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "A integrates the cover placement and the staff note with the limits of the boarding and survey evidence. Same routes leave frequencies open, and there is no evidence for added trips or the redesign motive in D.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "8c981875ec83afae9b77b81405509c2d9f44b877d6c54ce0e459898046fdcfbe",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "D fits the pending assessments. The model explicitly predicts little change during a rare surge, contrary to C's rationale. The pending judgment and settled distractor closely match sat-4-r2-upper-q03.",
+    "findings": [
+      "The C rationale and distractor note say storm conditions were omitted, but the passage explicitly models a rare surge and reports little change. Explain that maintenance and navigation findings are still pending, and clarify what further storm information residents request.",
+      "sat-4-r2-upper-q03 similarly uses an explicitly pending assessment to cue a provisional adjective and offers settled as an alternative. Use a decision that depends on a stated prerequisite, with plausible alternatives distinguishing conditionality from general uncertainty."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q11",
+    "item_hash": "fd83adb0313e2531d590e71d83b2529461109f46321be38b91dc35defffd9401",
+    "slot_hash": "d67849716afd333808136a1e409afe7bbe7627642c8ba593041c606b6315fcd9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "D compares C's 91% and A's 84% on day 8. A gives one liner, B substitutes the control, and C compares days 2 and 8. The table alt preserves headings and rows.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q12",
+    "item_hash": "68aa4657c00c23141079d2ecb97dae297ea505d045ef580728d6c0c6685a7220",
+    "slot_hash": "8bad0326b6765b1992fd20e5be86baa7147fb450eaf3a6e4b8a85c09dd37fe33",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "B compares 2/12 with 8/4. A gives only absolute gains, C compares levels, and D adds a value judgment. Figure alt and long description agree with the SVG and show the tens-of-rides unit.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q13",
+    "item_hash": "aeef022a458667a7d5f3b5831ec366079e7e44256b9ef825250fe7daa118ca41",
+    "slot_hash": "5294855a02ae1bae358b83545beefe0c2c129e88eb002c6cd16c16bcd36cd602",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "C follows from refusing the expected version and choosing to learn her brother's variation. Her practice cuts against A, and the passage supplies no hostility or family acceptance for B or D.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q02",
+    "item_hash": "40c7e4baad9d6f88add5a6957c96b6dc27d0d55b209fafbb069c1b7ddf1aa506",
+    "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "D is intended, but A concerns reliability for older place-names and its rationale only challenges shoreline reconstruction. The text gives no corresponding limit on the name evidence's completeness or accuracy.",
+    "findings": [
+      "A can describe the named coves even if the mural cannot reconstruct the coastline. Both the key and the A rationale use evidence outside the scope of the blank. Specify that numerous name labels are missing and change A to comprehensive, or broaden the blank to harbor history so both clues bear on it."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q06",
+    "item_hash": "316a0bb1ad559344511be4f817167e0aebc9898f3338969fe0a9aaca3ea82bbd",
+    "slot_hash": "7448011c0645c4b7dcb93f57d364a801a0c4c9772d99692f92e8fbecc41c9d12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "C captures crowding, opposing views, the row-display trial and restoration after lower attendance. B's resolution is unsupported because understanding was unmeasured. A and D misstate topic or sequence.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "c70a21376b61c77428b60ce2ebc99adf1d268fa77e8682209462e101f64846aa",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "D links one show's ending to the next show's silence without evidence of returning listeners or a connection between audiences. A and B concern backstage decisions, leaving only C as an audience-response alternative.",
+    "findings": [
+      "The rationale treats later listeners' silence as increased attention attributable to the earlier ending, although the passage identifies no shared listeners or other link. Anchor the key in the first audience's discussion and ask what response the performer recalls to preserve the details skill. Replace A or B with a plausible misconception about that audience."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q09",
+    "item_hash": "094c1215a83f140002e08e76dd619bf63c5439b4d3dadaa029bb8961ea8f2a0a",
+    "slot_hash": "b7f663c6922149ab44599cbc5ca844be57e4e167e5dbb7ae4da261fe40c26aaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "B fits the revised account. A and C rationales confuse a clerk's omission of dates and names with the petitions themselves being undated or unsigned, misstating the evidence limit the item tests.",
+    "findings": [
+      "The passage says the margin note gave neither dates nor signers. The key rationale adds that the petitions were unsigned and undated, and A and C repeat those claims. Say the surviving note does not establish who signed or when, and keep its evidence distinct from the vote record."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q10",
+    "item_hash": "7116097e1435f224f83f2b6a28197b1ad1f6612d98c4e4824ad9aceb639ab1a0",
+    "slot_hash": "2ad7ed5c16b7e9fd9082ead3be33c212189c5ceb312e3db89b51b15dca5ebbaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "A repeats both the stated result and the stated attribution limit. The item asks for a restated conclusion, and adjacent sat-2-r2-upper-q11 repeats the sole qualified observed-result shortcut.",
+    "findings": [
+      "The text directly states every part of A, so the broad conclusion stem tests restatement and requires little evidence reasoning. Ask which follow-up would best distinguish folder effects from handling effects, with conditions held consistent across folder types and distractors addressing distinct design flaws.",
+      "Adjacent sat-2-r2-upper-q11 again keys A as the only qualified result among a reversal and overclaims. Vary the evidence operation and make multiple distractors respect the study's scope so the qualified option does not identify the key."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q12",
+    "item_hash": "a48dac9ba1e62051326bd8a0a84be4c7a824810234418cfab61c36cae635c89e",
+    "slot_hash": "4733c611132f72556b0069c1abdfa0185cc0d33e7662850d6731f4475614a9c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "revise",
+    "note": "C is numerically correct and the SVG and descriptions agree. A and D fail on scope and logic, and A and C agree on the direction, which defeats B. The hard item can be solved without graph evidence.",
+    "findings": [
+      "A claims cause despite the concurrent form change, D mistakes a difference for a bar to comparison, and A and C both state that new-name shares increased, giving away the reversal in B. C is the sole qualified option. Give several options the same valid attribution limit but different plausible changes, forcing both 36-point calculations."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q13",
+    "item_hash": "32639bf976cf7d83142421772d61116f335adb1b921742d502025fe7d487ade2",
+    "slot_hash": "8e6643ccf134bb80c2d16b7af7398f5075763c9a4466c365fd43755bcfe17114",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb0ef8779d78942c9b7553135f5fd053eb92faaa",
+    "verdict": "pass",
+    "note": "D explains the likely revision and uncertain performance scope. A asserts universal intent, B reverses the catalog judgment, and C conflicts with retention of both copies.",
+    "findings": []
+  }
+]

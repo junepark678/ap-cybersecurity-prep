@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: pairing-marker-repairs-with-outcomes
+  evidence_kind: two-repairs-and-two-observed-outcomes
+  direction: matches-each-repair-to-outcome
+passage:
+  kind: notes
+  lead: 'A county museum is preparing a concise caption about a repaired stone marker beside an
+    old mountain pass:'
+  notes:
+  - A survey found that the marker had tilted toward a drainage channel.
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+  - The museum has a dated photograph from before the repair but no records identifying the original
+    builders.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to meet the museum’s goal of stating both repairs and their
+    observed outcomes?
+options:
+  A: Workers reset the tilted marker on a gravel bed, and water now flows through the drainage channel
+    after storms.
+  B: Workers cleared the drainage channel, and the marker now stands upright on its gravel bed.
+  C: Workers reset the marker on a gravel bed, and it now stands upright. They cleared the drainage
+    channel, which carries water after storms.
+  D: Workers reset the marker on a gravel bed, and it now stands upright. They cleared the drainage
+    channel, which carries water year-round.
+key: C
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  quotes:
+  - Workers reset the marker on a gravel bed and cleared the channel.
+  - The marker now stands upright, and water flows through the cleared channel after storms.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. This pairs each documented repair with its observed outcome: resetting
+    the marker with its upright position, and clearing the drainage channel with post-storm water
+    flow.'
+- type: paragraph
+  text: Choice A is incorrect. This pairs the marker reset with the channel’s water-flow outcome
+    and omits clearing the channel.
+- type: paragraph
+  text: Choice B is incorrect. This states the channel-clearing repair and the marker’s upright
+    outcome, but omits the marker-reset repair and the channel’s restored water-flow outcome.
+- type: paragraph
+  text: Choice D is incorrect. The notes report water flowing through the cleared channel after
+    storms, not throughout the year.
+distractors:
+- option: A
+  error: mismatched-repair-outcome
+  note: This pairs the marker reset with the channel’s water-flow outcome and omits clearing the
+    channel.
+- option: B
+  error: omits-one-repair-and-one-outcome
+  note: This states the channel-clearing repair and the marker’s upright outcome, but omits the
+    marker-reset repair and the channel’s restored water-flow outcome.
+- option: D
+  error: unsupported-duration
+  note: The notes report water flowing through the cleared channel after storms, not throughout
+    the year.

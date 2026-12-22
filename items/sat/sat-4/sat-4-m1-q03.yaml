@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q03
+slot:
+  number: 3
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: randomized-assignment-causal-conclusion
+  concept: evaluate-experimental-evidence
+  evidence_kind: randomized-group-outcomes
+  direction: infer-treatment-effect
+stem:
+- type: paragraph
+  text: In a randomized study, 42 of 48 participants assigned to a practice program passed a skills check. In a comparison group, 27 of 45 passed. Which conclusion about the program is best supported by the study?
+rationale:
+- type: paragraph
+  text: >-
+    Choice B is correct. The practice group rate is 42/48 = 87.5%, compared with 27/45 = 60%, a difference of 27.5 percentage points. Random assignment supports a causal interpretation for these participants. To assess chance variation, condition on the 69 total passes and fixed group sizes: if the program had no effect, the chance that at least 42 passes would fall in the 48-person practice group is about 0.24%. This makes a difference of this size unusual under no effect, though chance remains possible. Since no representative sampling design is described, the result does not establish the effect in every population.
+- type: paragraph
+  text: Choice A is incorrect. The rates differ, so saying the groups had equal pass rates is inconsistent with 87.5% and 60%.
+- type: paragraph
+  text: Choice C is incorrect. Random assignment supports a causal conclusion for this study, so claiming that the difference can only be an association overlooks the design.
+- type: paragraph
+  text: Choice D is incorrect. The randomized comparison supports an effect of the program in the study, but it does not prove that every participant or every population will have the same outcome.
+distractors:
+- option: A
+  error: treats-different-rates-as-equal
+  note: The observed rates are 87.5% and 60%, so the equal-rate conclusion is contradicted by the data.
+- option: C
+  error: ignores-random-assignment
+  note: Random assignment permits a causal interpretation of the observed program and comparison group difference.
+- option: D
+  error: overgeneralizes-study-result
+  note: Random assignment supports causation within the study, but no representative sampling design supports generalizing the result to all populations.
+skeleton: Compare the pass rates, then use random assignment to assess whether the program caused the observed difference.
+params:
+  practice_pass: 42
+  practice_total: 48
+  comparison_pass: 27
+  comparison_total: 45
+task: Which conclusion about the program is best supported by the study?
+bindings:
+- in: stem
+  text: In a randomized study, <<practice_pass>> of <<practice_total>> participants assigned to a practice program passed a skills check. In a comparison group, <<comparison_pass>> of <<comparison_total>> passed. Which conclusion about the program is best supported by the study?
+options:
+  A: The study suggests the groups had equal pass rates, despite their observed difference.
+  B: The program increased passing in this study; the result applies to this study's participants.
+  C: The study suggests an association only, not causation, even though participants were assigned randomly.
+  D: The study suggests that the program likely increases passing across all populations.
+key: B

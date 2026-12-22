@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence
+  concept: add-explanatory-legend-to-historical-map
+  evidence_kind: planned-curatorial-action
+  direction: explain-map-labels
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive is preparing a display about how an old canal shaped the town boundary.
+    One map follows the line used for property taxes; a later survey follows the same physical canal
+    but labels the adjoining parcels under a newer system. The exhibit team will not discard either
+    document. Instead, it plans to ______ the first map with a legend explaining what its boundary
+    labels record.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: redact
+  B: duplicate
+  C: authenticate
+  D: annotate
+key: D
+support:
+  quotes:
+  - plans to ______ the first map with a legend explaining what its boundary labels record
+rationale:
+- type: paragraph
+  text: Choice D is correct. The legend will add an explanation to the map, so “annotate” precisely
+    describes the planned action.
+- type: paragraph
+  text: Choice A is incorrect. Redacting would conceal information, but the team intends to explain
+    the map’s labels.
+- type: paragraph
+  text: Choice B is incorrect. Duplicating would make another copy without adding the planned explanation.
+- type: paragraph
+  text: Choice C is incorrect. Authenticating would establish a document’s genuineness, not clarify
+    the meaning of its boundary labels.
+distractors:
+- option: A
+  error: removal
+  note: Redacting would conceal information, but the team intends to explain the map’s labels.
+- option: B
+  error: reproduction
+  note: Duplicating would make another copy without adding the planned explanation.
+- option: C
+  error: verification
+  note: Authenticating would establish a document’s genuineness, not clarify the meaning of its
+    boundary labels.

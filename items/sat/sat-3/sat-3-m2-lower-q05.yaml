@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine-linear-expression
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expression
+  direction: simplify
+stem:
+- type: paragraph
+  text: A quantity is represented by \(3(2x+5)-2(x-4)\). Which expression is equivalent to the given expression?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Distribute both factors: \(3(2x+5)-2(x-4)=6x+15-2x+8\). Combining like terms
+    gives \(4x+23\). By grouping terms first, the coefficient is \(3\cdot2-2=4\) and the constant is \(3\cdot5+2\cdot4=23\),
+    giving the same expression.'
+- type: paragraph
+  text: Choice A is incorrect. Takes the outside factor 3 as the final coefficient, while correctly combining
+    constants, to get \(3x+23\).
+- type: paragraph
+  text: Choice C is incorrect. Distributes the first product but omits the \(-2x\) term from the second
+    product, leaving \(6x+23\).
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the two x-coefficient magnitudes instead of subtracting: \(6+2=8\),
+    while the constant is 23.'
+distractors:
+- option: A
+  error: uses-outer-factor-as-coefficient
+  note: Takes the outside factor 3 as the final coefficient, while correctly combining constants, to get
+    \(3x+23\).
+- option: C
+  error: omits-negative-x-term
+  note: Distributes the first product but omits the \(-2x\) term from the second product, leaving \(6x+23\).
+- option: D
+  error: adds-x-coefficients
+  note: 'Adds the two x-coefficient magnitudes instead of subtracting: \(6+2=8\), while the constant is
+    23.'
+skeleton: Distribute factors across binomials, then combine like terms to identify an equivalent linear
+  expression.
+params:
+  a: 3
+  b: 2
+  c: 5
+  d: 2
+  e: 4
+task: Which expression is equivalent to the given expression?
+bindings:
+- in: stem
+  text: A quantity is represented by \(<<a>>(<<b>>x+<<c>>)-<<d>>(x-<<e>>)\). Which expression is equivalent
+    to the given expression?
+options:
+  A: 3x+23
+  B: 4x+23
+  C: 6x+23
+  D: 8x+23
+key: B

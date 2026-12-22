@@ -596,6 +596,38 @@ def test_a_closing_row_must_be_about_its_predecessors_rule_and_items() -> None:
     assert any("already withdrawn" in v.measured for v in found)
 
 
+@pytest.mark.parametrize("identifier", ["sat-d-0001", "sat-d-9999", "sat-d-10000", "sat-d-999999"])
+def test_screen_accepts_canonical_id_boundaries(identifier: str) -> None:
+    screen = F.synthetic_screen()
+    rows = screen["rounds"][0]["adjudications"]
+    predecessor = "sat-d-0000" if identifier == "sat-d-0001" else "sat-d-0001"
+    rows[0]["id"] = predecessor
+    rows[1]["id"] = identifier
+    rows[1]["supersedes"] = predecessor
+    assert E.check_screen(screen) == []
+
+
+@pytest.mark.parametrize("identifier", ["sat-d-00000", "sat-d-01000", "sat-d-1000000"])
+def test_screen_rejects_noncanonical_or_out_of_range_ids(identifier: str) -> None:
+    screen = F.synthetic_screen()
+    screen["rounds"][0]["adjudications"][0]["id"] = identifier
+    assert any(v.rule == "schema" for v in E.check_screen(screen))
+
+
+def test_screen_orders_and_supersedes_numerically_across_four_digit_boundary() -> None:
+    screen = F.synthetic_screen()
+    rows = screen["rounds"][0]["adjudications"]
+    rows[0]["id"] = "sat-d-9999"
+    rows[1]["id"] = "sat-d-10000"
+    rows[1]["supersedes"] = "sat-d-9999"
+    assert E.check_screen(screen) == []
+
+    rows.reverse()
+    found = E.check_screen(screen)
+    assert any(v.measured == "id out of order" for v in found)
+    assert any(v.measured == "supersedes sat-d-9999" for v in found)
+
+
 # -- finding carry (R9) --------------------------------------------------------------------------
 
 

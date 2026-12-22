@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-factored-quadratic-zero-product-positive-root
+  concept: nonlinear-equation-in-one-variable
+  evidence_kind: symbolic
+  direction: find-positive-solution
+stem:
+- type: paragraph
+  text: What is the positive solution to the equation \((x-13)(x+7)=0\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. A product is zero when at least one factor is zero, so x − 13 = 0 or
+    x + 7 = 0. The solutions are 13 and −7; the positive solution is 13.
+- type: paragraph
+  text: Choice A is incorrect. It is the other solution, −7, which is not positive.
+- type: paragraph
+  text: Choice B is incorrect. It reports the magnitude 7 from the constant factor instead of setting
+    each factor equal to zero.
+- type: paragraph
+  text: Choice C is incorrect. It averages the factor constants, (13 + 7)/2 = 10, instead of solving either factor.
+distractors:
+- option: A
+  error: other-root
+  note: Takes x + 7 = 0 and reports x = −7, despite the positive-root condition.
+- option: B
+  error: reports-factor-constant
+  note: Reports the magnitude 7 from x + 7 instead of solving x + 7 = 0.
+- option: C
+  error: averages-factor-constants
+  note: Averages the factor constants, (13 + 7)/2 = 10, instead of solving either factor.
+skeleton: Solve a factored nonlinear equation by applying the zero-product property and select its positive solution.
+params:
+  positive: 13
+  negative: 7
+  zero: 0
+task: What is the positive solution to the equation
+bindings:
+- in: stem
+  text: What is the positive solution to the equation \((x-<<positive>>)(x+<<negative>>)=<<zero>>\)?
+options:
+  A: '-7'
+  B: '7'
+  C: '10'
+  D: '13'
+key: D

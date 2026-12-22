@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-smaller-quadratic-zero
+  concept: nonlinear-functions
+  evidence_kind: coordinate-graph
+  direction: identify-intercept
+stem:
+- type: paragraph
+  text: The graph shows the function \(f(x)=x^2-23x+120\).
+- type: figure
+- type: paragraph
+  text: What is the smaller zero of the function?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The graph crosses the x-axis at x = 8 and x = 15, so its smaller zero is
+    8. Algebraically, x² − 23x + 120 = (x − 8)(x − 15), confirming both intercepts and their order.
+- type: paragraph
+  text: Choice A is incorrect. Reports the y-coordinate shared by both x-intercepts instead of their x-coordinates.
+- type: paragraph
+  text: Choice B is incorrect. Mistakes the left edge of the displayed x-window, x = 6, for a zero.
+- type: paragraph
+  text: Choice D is incorrect. Identifies both x-intercepts but selects the larger one.
+distractors:
+- option: A
+  error: reports-y-coordinate
+  note: Reports the y-coordinate shared by both x-intercepts instead of their x-coordinates.
+- option: B
+  error: confuses-window-bound-with-zero
+  note: Mistakes the left edge of the displayed x-window, x = 6, for an x-intercept.
+- option: D
+  error: chooses-larger-zero
+  note: Identifies both x-intercepts but selects the larger one.
+skeleton: Read the smaller x-intercept of a graphed quadratic function.
+params:
+  sum: 23
+  product: 120
+  power: 2
+task: What is the smaller zero of the function?
+bindings:
+- in: stem
+  text: The graph shows the function \(f(x)=x^<<power>>-<<sum>>x+<<product>>\).
+- in: figure
+  at: curves.f.expr
+  text: x^2-23*x+120
+- in: figure
+  at: curves.f.label
+  text: f
+options:
+  A: '0'
+  B: '6'
+  C: '8'
+  D: '15'
+key: C
+figure:
+  spec: figures/sat-2-m2-lower-q10.fig.yaml
+  svg: figures/sat-2-m2-lower-q10.svg
+  alt: Graph of the curve f on the interval from x = 6 to 17, with 2 marked points.
+  long_description: Reading from left to right, the curve f starts at (6, 18), falls to a low point at
+    (11.5, −12.25) and rises to (17, 18). The curve f crosses the x-axis from above to below at x = 8
+    and crosses the x-axis from below to above at x = 15. The curve f has the marked points (8, 0) (labelled)
+    and (15, 0) (labelled).

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: orientation-recording-navigation-evidence
+  evidence_kind: test-results
+  direction: policy-inference
+passage:
+  kind: text
+  paragraphs:
+  - A small history museum added a recorded orientation to its gallery about an old canal. During
+    a week without the recording, visitors often asked volunteers where the canal map was; during
+    the next week, most visitors who listened found the map without help. The museum kept the same
+    floor plan and volunteer schedule throughout both weeks. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: The museum should replace its floor plan because visitors could not locate the map before the
+    recording was added.
+  B: The orientation may help visitors locate the canal map, so the museum could continue offering
+    it.
+  C: The recording has made volunteers unnecessary throughout the museum.
+  D: The canal map should be moved closer to the gallery entrance to attract more visitors.
+key: B
+support:
+  quotes:
+  - During a week without the recording, visitors often asked volunteers where the canal map was;
+    during the next week, most visitors who listened found the map without help.
+  - The museum kept the same floor plan and volunteer schedule throughout both weeks.
+  convention: logical-transition
+rationale:
+- type: paragraph
+  text: Choice B is correct. The comparison links use of the orientation with visitors finding the
+    map without help, while the floor plan and staffing stayed constant. Continuing to offer the
+    recording is therefore a measured inference from the evidence.
+- type: paragraph
+  text: Choice A is incorrect. The floor plan stayed the same; the comparison supports a possible
+    benefit from the recording, not replacing the layout.
+- type: paragraph
+  text: Choice C is incorrect. The evidence concerns one map and one gallery; it says nothing about
+    volunteer needs elsewhere.
+- type: paragraph
+  text: Choice D is incorrect. The comparison measures whether visitors locate the map, not whether
+    its position attracts visitors.
+distractors:
+- option: A
+  error: unsupported-cause
+  note: The floor plan stayed the same; the comparison supports a possible benefit from the recording,
+    not replacing the layout.
+- option: C
+  error: overgeneralization
+  note: The evidence concerns one map and one gallery; it says nothing about volunteer needs elsewhere.
+- option: D
+  error: unrelated-recommendation
+  note: The comparison measures whether visitors locate the map, not whether its position attracts
+    visitors.

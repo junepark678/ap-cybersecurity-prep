@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: temporary-light-on-decay
+  evidence_kind: visual-light-cue
+  direction: brief-glow
+passage:
+  kind: text
+  paragraphs:
+  - The abandoned observatory appears in the poem only at dusk. Its cracked dome catches the last orange
+    light, while the empty hill below it disappears into shadow. The speaker never calls the building
+    beautiful or mourns its closure; instead, she lingers over the brief moment when its damaged surface
+    seems to ______ in the fading light.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: flicker
+  B: glow
+  C: endure
+  D: darken
+key: B
+support:
+  quotes:
+  - Its cracked dome catches the last orange light
+  - brief moment
+rationale:
+- type: paragraph
+  text: Choice B is correct. The last orange light catches the cracked dome, and the speaker lingers on
+    the brief moment it seems to glow. The word describes the surface's temporary radiance.
+- type: paragraph
+  text: Choice A is incorrect. Flicker suggests an unsteady light; the passage emphasizes the dome's
+    brief radiance.
+- type: paragraph
+  text: Choice C is incorrect. The cue is the brief light on the surface, not the building's ability to
+    remain unchanged over time.
+- type: paragraph
+  text: Choice D is incorrect. The dome catches the last orange light, so the cue is a brief radiance
+    rather than a loss of light.
+distractors:
+- option: A
+  error: near-synonym-misfit
+  note: Flicker suggests an unsteady light; the passage emphasizes the dome's brief radiance.
+- option: C
+  error: wrong-cue
+  note: The cue is the brief light on the surface, not the building's ability to remain unchanged.
+- option: D
+  error: opposite-direction
+  note: The dome catches the last orange light, so it briefly gains visible radiance rather than darkening.

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q10
+slot:
+  number: 10
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-linear-function-initial-value
+  concept: slope-intercept-form
+  evidence_kind: coordinate-graph-with-marked-points
+  direction: find-output-at-zero-input
+stem:
+- type: paragraph
+  text: A workshop uses a setting x to control a machine output y. The graph shows the relationship between
+    the setting and the output. What output does the line predict when the setting is zero?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. Between (1, 4) and (4, 13), output rises 13 − 4 = 9 over 4 − 1 = 3 setting
+    units, so the rate is 3. Moving backward one setting unit from (1, 4) gives an output of 4 − 3 = 1
+    at setting zero. Equivalently, the line has equation y = 3x + 1, whose constant term is the starting
+    output.
+- type: paragraph
+  text: Choice B is incorrect. Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+- type: paragraph
+  text: Choice C is incorrect. Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
+- type: paragraph
+  text: Choice D is incorrect. Reports the output 13 at the marked setting x = 4 instead of finding the output when x is zero.
+distractors:
+- option: B
+  error: reports-first-marked-output
+  note: Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+- option: C
+  error: adds-rate-instead-of-subtracting
+  note: Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
+- option: D
+  error: reports-second-marked-output
+  note: Reports the plotted output 13 at the marked setting x = 4 instead of finding the output when x is zero.
+skeleton: Use two marked points to determine the linear rate of change and then find the output when the
+  input is zero.
+params:
+  rate: 3
+  initial: 1
+task: What output does the line predict when the setting is zero?
+bindings:
+- in: figure
+  at: curves.output.expr
+  text: <<rate>>*x+<<initial>>
+options:
+  A: '1'
+  B: '4'
+  C: '7'
+  D: '13'
+key: A
+figure:
+  spec: figures/sat-4-m1-q10.fig.yaml
+  svg: figures/sat-4-m1-q10.svg
+  alt: Graph of the curve output on the interval from x = 1 to 5, with 2 marked points.
+  long_description: Reading from left to right, the curve output starts at (1, 4), rises to (5, 16). The
+    curve output has the marked points (1, 4) (labelled) and (4, 13) (labelled).

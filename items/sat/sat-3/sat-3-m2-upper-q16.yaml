@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-minimum-from-expanded-vertex-shift
+  concept: vertex-form-and-completing-square
+  evidence_kind: quadratic-function-rule
+  direction: find-minimum-value
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=(x-3)^{2}+12(x-3)+43\). What is the minimum value of \(f(x)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Let u = x − 3. Then f = u² + 12u + 43 = (u + 6)² + 7, so the minimum is 7. Also, the vertex is at u = −12/2 = −6; substitution gives 36 − 72 + 43 = 7.
+- type: paragraph
+  text: Choice A is incorrect. Using 12²/2 = 72 instead of the square correction (12/2)² = 36 gives 43 − 72 = −29.
+- type: paragraph
+  text: Choice C is incorrect. Evaluating at x = 3 makes the shifted input zero, giving 43 rather than the minimum.
+- type: paragraph
+  text: Choice D is incorrect. Adding the square correction instead of subtracting it gives 43 + 36 = 79.
+distractors:
+- option: A
+  error: overstates-square-correction
+  note: Using 12²/2 = 72 instead of (12/2)² = 36 gives 43 − 72 = −29.
+- option: C
+  error: reports-shift-origin-value
+  note: Evaluating at x = 3 makes the shifted input zero, giving 43 rather than the minimum.
+- option: D
+  error: adds-square-correction
+  note: Adding the square correction instead of subtracting it gives 43 + 36 = 79.
+skeleton: Rewrite a quadratic function in vertex form and determine its minimum value.
+params:
+  h: 3
+  pow: 2
+  p: 12
+  c: 43
+task: What is the minimum value of \(f(x)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+<<p>>(x-<<h>>)+<<c>>\). What is the minimum
+    value of \(f(x)\)?
+options:
+  A: '-29'
+  B: '7'
+  C: '43'
+  D: '79'
+key: B

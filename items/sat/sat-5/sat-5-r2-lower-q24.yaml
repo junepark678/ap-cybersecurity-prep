@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: observation-duration-definition
+  evidence_kind: timed-nest-monitoring
+  direction: clarify-measurement-definition
+passage:
+  kind: text
+  paragraphs:
+  - An ecology team monitored tagged nests along a restored stream corridor. At each nest, observers
+    recorded the time between a morning check and the first later visit when a hatchling was seen.
+    The report lists those observation durations.______ each value is the elapsed time from a check
+    to a confirmed sighting, not the hatchling’s exact age at emergence.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: ' However,'
+  B: ' Consequently,'
+  C: ' Specifically,'
+  D: ' Meanwhile,'
+key: C
+support:
+  quotes:
+  - The report lists those observation durations.
+  - each value is the elapsed time from a check to a confirmed sighting, not the hatchling’s exact
+    age at emergence.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. Specifically introduces the clarification that follows: the durations
+    measure time from a check to a confirmed sighting, not exact age at emergence.'
+- type: paragraph
+  text: Choice A is incorrect. However signals a contrast, while the next sentence clarifies the
+    meaning of the listed durations without opposing the preceding sentence.
+- type: paragraph
+  text: Choice B is incorrect. Consequently signals a result caused by the listed durations, but
+    the next sentence defines what the recorded measure represents.
+- type: paragraph
+  text: Choice D is incorrect. Meanwhile signals events occurring at the same time, but the next
+    sentence explains the recorded measure rather than adding a concurrent event.
+distractors:
+- option: A
+  error: overstated-conclusion
+  note: However signals a contrast, while the next sentence clarifies the meaning of the listed
+    durations without opposing the preceding sentence.
+- option: B
+  error: example-mismatch
+  note: Consequently signals a result caused by the listed durations, but the next sentence defines
+    what the recorded measure represents.
+- option: D
+  error: unqualified-addition
+  note: Meanwhile signals events occurring at the same time, but the next sentence explains the
+    recorded measure rather than adding a concurrent event.

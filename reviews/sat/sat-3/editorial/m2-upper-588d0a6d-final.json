@@ -1,0 +1,44 @@
+[
+  {
+    "item": "sat-3-m2-upper-q12",
+    "item_hash": "1d0c76075b125be7135702966bbc39721db8cdcaefdc8348011ae9a9ead5a94b",
+    "slot_hash": "390a11e4180520eb5c514d7c6efd6f5660d144beb94ad33e3728202ea0c6eead",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "588d0a6dae3c45416aee1c100931f5425bcb05c4",
+    "verdict": "pass",
+    "note": "C is 12 minutes. The observed drain rate is 4 L/min. A uses 40 as the rate, B reports only the last 7 minutes, and D adds 5 minutes to the 15 minutes required to empty the tank.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q13",
+    "item_hash": "5d8be5bf9eb19ebd0c4f2336b4051711ccd55d6a31a3f24e274ef2f16ad63a03",
+    "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "588d0a6dae3c45416aee1c100931f5425bcb05c4",
+    "verdict": "revise",
+    "note": "The coefficient condition gives k = 1, so the expression is 8x + 4. All choices have x-coefficient 1. The rationale drops the 8 and incorrectly claims that x + 4 equals 20 at x = 2.",
+    "findings": [
+      "Set A–D to 8x − 20, 8x − 12, 8x + 4, and 8x + 5. Keep C keyed and replace the contradictory equivalence and x = 2 check with 8x + 4 and 8(2) + 4 = 20.",
+      "Rebuild the distractor explanations with the given coefficient 8 held fixed. For A, using 3 instead of 9 in the coefficient equation yields k = −2 and constant −20. B reverses the sign of the k-term’s constant to get −12. D drops the last −1 to get 5."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q22",
+    "item_hash": "948a90668ec272aaa46f876a1eb224832756283f6d897c91b83df8b47afd4b01",
+    "slot_hash": "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "588d0a6dae3c45416aee1c100931f5425bcb05c4",
+    "verdict": "pass",
+    "note": "D is 3.37. Left ordinates are 41 and 44.374586… in the supplied window. A gives the left x-change, B gives the right y-change, and C gives only the line’s translation.",
+    "findings": []
+  }
+]

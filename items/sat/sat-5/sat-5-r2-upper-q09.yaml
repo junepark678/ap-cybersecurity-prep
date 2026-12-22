@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-recorded-counts
+  concept: ferry-tickets-and-registered-riders
+  evidence_kind: monthly-ticket-and-passholder-counts
+  direction: passholder-growth-known-overall-change-unknown
+passage:
+  kind: text
+  paragraphs:
+  - 'A coastal town’s ferry office began posting the next day’s departure times at each landing.
+    Its summaries list ticket sales across the route: 412 tickets in one month and 438 in the next.
+    Some riders use registered monthly passes; the office separately counted 96 passholders riding
+    in the first month and 121 in the next. Those counts identify distinct passholders, but the
+    office did not identify other ticket buyers or track whether they rode more than once. The later
+    month also had an extra holiday sailing. A council member points to the totals as evidence that
+    the route reached a broader public. What can the records establish?'
+stem:
+- type: paragraph
+  text: Which conclusion about the council member’s claim is best supported by the passage?
+options:
+  A: Ticket sales rose by 26, and 25 more distinct passholders rode; the change in total distinct
+    riders remains unknown.
+  B: Ticket sales rose by 26, so the 25 additional passholders prove that overall distinct ridership
+    increased.
+  C: Ticket sales rose by 26, but the 25 additional passholders must be repeat riders among the
+    earlier month’s users.
+  D: Ticket sales rose by 26, while the added holiday sailing means the passholder increase cannot
+    be established.
+key: A
+support:
+  quotes:
+  - 412 tickets in one month and 438 in the next
+  - 96 passholders riding in the first month and 121 in the next
+  - did not identify other ticket buyers or track whether they rode more than once
+rationale:
+- type: paragraph
+  text: Choice A is correct. Ticket sales rose from 412 to 438, and the distinct-passholder count
+    rose from 96 to 121. Because other buyers were not identified and repeat trips were not tracked,
+    the records do not establish the change in total distinct riders.
+- type: paragraph
+  text: Choice B is incorrect. The 25-person increase applies to distinct passholders, not all riders.
+    Untracked buyers and repeat trips prevent a conclusion about the direction of change in total
+    distinct riders.
+- type: paragraph
+  text: Choice C is incorrect. Subtracting the monthly passholder counts shows a net increase of
+    25, but it does not identify which individuals rode in both months. The passage gives no basis
+    for saying the additional passholders must be repeat riders.
+- type: paragraph
+  text: 'Choice D is incorrect. The extra holiday sailing may affect ticket sales, but it does not
+    make the separately recorded passholder counts uncertain: they rose from 96 to 121.'
+distractors:
+- option: B
+  error: equates-tickets-and-riders
+  note: The 25-person increase applies to distinct passholders, not all riders. Untracked buyers
+    and repeat trips prevent a conclusion about the direction of change in total distinct riders.
+- option: C
+  error: unsupported-overlap-across-months
+  note: Subtracting the monthly passholder counts shows a net increase of 25, but it does not identify
+    which individuals rode in both months. The passage gives no basis for saying the additional
+    passholders must be repeat riders.
+- option: D
+  error: confuses-extra-sailing-with-observed-count
+  note: 'The extra holiday sailing may affect ticket sales, but it does not make the separately
+    recorded passholder counts uncertain: they rose from 96 to 121.'

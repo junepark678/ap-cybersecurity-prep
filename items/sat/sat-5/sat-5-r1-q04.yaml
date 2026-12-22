@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: dated-flood-record
+  evidence_kind: cross-record-corroboration
+  direction: verb-precision
+passage:
+  kind: text
+  paragraphs:
+  - Geologists mapped sediment along a riverbank after a flood exposed a fresh cut through the soil.
+    Thin bands of sand lay between darker layers, and radiocarbon dates from buried leaves showed
+    that several bands came from floods centuries apart. The dates matched records of unusually
+    wet periods found in nearby lake cores. The exposed bank thus ______ a sequence of past floods
+    that had not been apparent from the surface.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: dated
+  B: caused
+  C: revealed
+  D: predicted
+key: C
+support:
+  quotes:
+  - Thin bands of sand lay between darker layers
+  - The dates matched records of unusually wet periods found in nearby lake cores
+rationale:
+- type: paragraph
+  text: Choice C is correct. The sediment layers and their dated leaves made a sequence of past
+    floods visible, and the lake-core match corroborates that interpretation.
+- type: paragraph
+  text: Choice A is incorrect. The bank exposed the layers; radiocarbon dates from buried leaves,
+    rather than the bank, establish when the deposits formed.
+- type: paragraph
+  text: Choice B is incorrect. The passage describes floods depositing layers that the bank later
+    exposed; it does not say the bank caused the floods.
+- type: paragraph
+  text: Choice D is incorrect. The dated deposits and matching wet-period records concern floods
+    that already occurred, not a forecast.
+distractors:
+- option: A
+  error: confuses-evidence-role
+  note: The bank exposed the layers; radiocarbon dates from buried leaves, rather than the bank,
+    establish when the deposits formed.
+- option: B
+  error: confuses-cause
+  note: The passage describes floods depositing layers that the bank later exposed; it does not
+    say the bank caused the floods.
+- option: D
+  error: future-inference
+  note: The dated deposits and matching wet-period records concern floods that already occurred,
+    not a forecast.

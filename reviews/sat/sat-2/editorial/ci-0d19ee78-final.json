@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "e8270fd637b7ca404231512273e302b61a6e93e9ce51ced445c8f4216f646998",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0d19ee78b96baa655b5eedcfdadd826358be4c19",
+    "verdict": "revise",
+    "note": "D is unique. “Only if,” the absence of an expiration date, and the recorded vote make the hard slot too direct. sat-4-r2-upper-q01 models the pending-test deferral used by distractor B.",
+    "findings": [
+      "Rework the hard-slot inference. Present the recorded authorization and the inspector’s authority to release the opening permit as separate facts. Let the reader infer the condition from those facts instead of stating it in an “only if” clause and explicitly ruling out A with “no expiration date.”",
+      "Replace B (“deferred”) and the transparent antonym C (“unconditional”) with distinct civic statuses such as “advisory” and “revocable.” Specify that the motion authorizes opening upon staff sign-off and that failure to sign off would prevent opening under that motion. This preserves D and removes the ferry peer’s postpone-the-decision contrast."
+    ]
+  }
+]

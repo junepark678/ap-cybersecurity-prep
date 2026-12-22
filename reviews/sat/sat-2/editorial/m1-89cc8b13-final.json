@@ -1,0 +1,72 @@
+[
+  {
+    "item": "sat-2-m1-q09",
+    "item_hash": "a1360119da995b07639b5fd024f837807856998a37c6aef993f9523a3d96b25b",
+    "slot_hash": "d2d8ca7385c4b77f46712229152806d27922a1e0348d345ff0f30eefe66ed858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+    "verdict": "pass",
+    "note": "The three union cells total 40 of 60, equivalent to counting everyone except the 20 who did neither. The table alternative agrees with the display, and all three error fractions check.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q10",
+    "item_hash": "cec706c4c250f814c37456acb1e071357dd98dc561ec3bf87aea7bf21c222f61",
+    "slot_hash": "bbf0be5265230934387348db776e0631a81c02ea00aac9462638af0b05eb3699",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+    "verdict": "revise",
+    "note": "B gives 3–8 batches. Choice C's rationale tests b = 0, which both B and C exclude. Use b = 2, giving 28 liters, which C accepts and the stated minimum excludes.",
+    "findings": [
+      "In choice C's rationale, replace b = 0 with b = 2. At 28 liters, C's lower bound of 24 is met while the stated minimum of 36 is violated."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q11",
+    "item_hash": "32bece3ca329e2d7b207eead8b190f8c1015606890b7d818dd2fbbd7964297ec",
+    "slot_hash": "6e6e4ea8e95432c3a1053a03d0e7e66bb1ddf3271ce52bb4c4a5bb5bb98cba4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+    "verdict": "pass",
+    "note": "The SVG and long description locate the minimum of f at (4, −5). Multiplying by positive 2 and subtracting 3 gives −13. Each distractor matches its stated error.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "64143edec7740b48e9ec46a82508c76986d8137eee2ded192e2b7d4549dfd2f6",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+    "verdict": "revise",
+    "note": "The key 972 and error values check. sat-1-m2-upper-q22 reuses the full two-output growth-factor extrapolation and the stop-at-a-known-output distractor. Change the task and rebuild its choices.",
+    "findings": [
+      "sat-1-m2-upper-q22 and this item both divide two given outputs to find a growth factor over a known interval, then use an interval power to extrapolate one output. Giving f(0) here simplifies the same solution.",
+      "Replace the single-output extrapolation with a different nonlinear-function decision, such as the first integer input where one specified exponential model overtakes a second. Rebuild the options around that comparison, including replacing choice A's stop-at-a-given-output error."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q22",
+    "item_hash": "5699c57ab627af86daaf3795fc9b551d54a28de72302c702c8e800230a847bae",
+    "slot_hash": "44b3e6ec2c33108291fbb39eaca665ed6fd8d95ca641d212680d431236ca2865",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+    "verdict": "pass",
+    "note": "The common scale is 1/2 by c = 2k − 1, so (k,c) = (3,5) and kc = 15. The extra relation determines the scale. All error products check.",
+    "findings": []
+  }
+]

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: parallel-base-form-verbs
+  evidence_kind: parallel-structure
+  direction: series-completion
+passage:
+  kind: text
+  paragraphs:
+  - A marine ecology course asks students to compare field notes from several kelp beds. Before
+    drawing conclusions, volunteers need to identify each species, record its location, and ______
+    observations consistently across sites.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: compared
+  B: comparison
+  C: compare
+  D: comparing
+key: C
+support:
+  quotes:
+  - need to identify each species, record its location, and
+  - observations consistently across sites.
+  convention: parallel-verb-forms
+rationale:
+- type: paragraph
+  text: Choice C is correct. Compare completes the third verb in a parallel series with identify
+    and record, all governed by need to.
+- type: paragraph
+  text: Choice A is incorrect. Compared is past tense and does not parallel the base-form verbs
+    identify and record.
+- type: paragraph
+  text: Choice B is incorrect. Comparison is a noun, but the series requires a verb parallel to
+    identify and record.
+- type: paragraph
+  text: Choice D is incorrect. Comparing is not parallel to the base-form verbs identify and record
+    in this coordinated series.
+distractors:
+- option: A
+  error: tense-mismatch
+  note: Compared is past tense and does not parallel the base-form verbs identify and record.
+- option: B
+  error: noun-breaks-parallelism
+  note: Comparison is a noun, but the series requires a verb parallel to identify and record.
+- option: D
+  error: participle-breaks-parallelism
+  note: Comparing is not parallel to the base-form verbs identify and record in this coordinated
+    series.

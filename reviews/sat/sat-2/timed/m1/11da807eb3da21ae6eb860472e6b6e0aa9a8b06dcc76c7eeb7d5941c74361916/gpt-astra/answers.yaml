@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 83f7287590dc807bd64ce03067e1e034f5672c4f2e71705e8a652cbd381f99c5
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "At x = 0 the graph has y = 3, so the y-intercept is 3."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "The visible graph description gives (0, 3) explicitly, so reading the graph is unnecessary."}]
+- number: 2
+  answer: "D"
+  reasoning: "The factors give x = 13 or x = -7. Only 13 is positive."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The six counts are sorted. Average the middle two to get (9 + 11)/2 = 10."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The opposite side is BC and the hypotenuse is AC, so sin A = BC/AC = 8/17."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "2"
+  reasoning: "Substituting 3 for x gives 12 + 3y = 18, so y = 6/3 = 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "2"
+  reasoning: "Setting y = 0 gives x² = 4, whose positive root is 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Adding the equations cancels y and gives 2x = 38, so x = 19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Distribute and combine like terms to get 6x - 3 - x - 3 = 5x - 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "2/3"
+  reasoning: "Of 60 members, 20 did neither. The probability of at least one is (60 - 20)/60 = 2/3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The total is 12 + 8b liters. Both endpoints are allowed, giving 36 ≤ 12 + 8b ≤ 76."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The minimum f value is -5. Multiplication by 2 preserves order, so the minimum g value is 2(-5) - 3 = -13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "44"
+  reasoning: "For fountain radius r, dividing the path area by π gives (r + 2)² - r² = 4r + 4 = 32. Thus r = 7 and 2(22/7)(7) = 44."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Dividing by 4 gives x - 3 = 7, so x = 10."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Subtract 4 percentage points from 58% to get 54%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "At an x-intercept, (x - 7)(x + 1) = 0. The positive root is 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope is (19 - 4)/(6 - 1) = 3, so f(x) = 3x + 1. Then g(7) = f(13) + 5 = 40 + 5 = 45."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "11"
+  reasoning: "Matching constants gives 3m + 2n = 20. Subtracting twice m + n = 7 gives m = 6, hence n = 1. Matching x terms gives k = 2m - n = 11."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "1.5"
+  reasoning: "Substitute (2, 3) to get 6 + 3b = 18, so b = 4. The intercept difference is 18/3 - 18/4 = 1.5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Parallel lines make angle ABC equal to angle ADE, or 68°. Thus angle ACB = 180° - 68° - 42° = 70°."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Total earnings are 0.08(30000) = 2400. The first earns 600, leaving 1800 for the second. Its rate is 1800/18000 = 10%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The growth factor of f is √(81/9) = 3. The ratio f/g = (9/64)2^t increases, reaching 36/64 at t = 2 and 72/64 at t = 3. It first exceeds 1 at 3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The second equation must be a multiple of the first, so k = 6a and c = 10a. Then 10a = 12a - 1 gives a = 1/2, so kc = 3(5) = 15."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

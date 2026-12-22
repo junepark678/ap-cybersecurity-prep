@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q23
+slot:
+  number: 23
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-evidence-conclusion
+  concept: adaptive-schedule-evidence
+  evidence_kind: soil-moisture-and-weather
+  direction: evidence-to-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - 'An agricultural extension office is comparing two ways to advise orchard managers. One plan
+    sends the same irrigation calendar to every farm in early spring. The other asks managers to
+    measure soil moisture and revise watering after unusually dry or rainy weeks. A report finds
+    that the second plan can respond to conditions that vary across orchards: ______. The report
+    therefore recommends that managers use the measurements when setting each week’s watering schedule.'
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: it sends every orchard the same weekly watering dates throughout the growing season
+  B: it adjusts watering with current soil readings and recent weather, rather than preset calendar
+    dates
+  C: it stops field checks after managers receive the first seasonal watering schedule
+  D: it makes farms with different soils use an identical amount of water each week
+key: B
+support:
+  quotes:
+  - The other asks managers to measure soil moisture and revise watering after unusually dry or
+    rainy weeks.
+  - A report finds that the second plan can respond to conditions that vary across orchards
+rationale:
+- type: paragraph
+  text: Choice B is correct. The text says the second plan measures soil moisture and revises watering
+    after unusually dry or rainy weeks, which is the relevant evidence for its responsiveness.
+- type: paragraph
+  text: Choice A is incorrect. That describes a fixed calendar, whereas the second plan uses changing
+    field conditions.
+- type: paragraph
+  text: Choice C is incorrect. The second plan depends on measuring soil moisture to adjust watering;
+    it does not end checks after one schedule.
+- type: paragraph
+  text: Choice D is incorrect. The report says conditions vary across orchards; it does not claim
+    that farms use identical amounts.
+distractors:
+- option: A
+  error: opposite-method
+  note: That describes a fixed calendar, whereas the second plan uses changing field conditions.
+- option: C
+  error: contradicts-method
+  note: The second plan depends on measuring soil moisture to adjust watering; it does not end checks
+    after one schedule.
+- option: D
+  error: unsupported-guarantee
+  note: The report says conditions vary across orchards; it does not claim that farms use identical
+    amounts.

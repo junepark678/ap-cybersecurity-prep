@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: rough-track-bead-opposite-expectation
+  evidence_kind: prediction-result-contrast
+  direction: expectation-reversal
+passage:
+  kind: text
+  paragraphs:
+  - Physics students predicted that a steel bead would take longer to cross a rough track than a
+    smooth one. They released the bead from the same height on both tracks and repeated each trial.
+    The rough-track runs took less time on average, a difference that persisted when the class exchanged
+    the tracks’ positions. The result was ______, since the rough surface was expected to impede
+    the bead.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: predictable
+  B: irrelevant
+  C: gradual
+  D: counterintuitive
+key: D
+support:
+  quotes:
+  - predicted that a steel bead would take longer
+  - rough-track runs took less time on average
+  - rough surface was expected to impede the bead
+rationale:
+- type: paragraph
+  text: Choice D is correct. The common expectation described is that a rough surface would slow
+    a rolling bead, yet the measured bead crossed the rough track sooner. That result runs against
+    the stated expectation.
+- type: paragraph
+  text: Choice A is incorrect. The measured result runs opposite to the stated expectation, rather
+    than following it.
+- type: paragraph
+  text: Choice B is incorrect. The track comparison produced a clear timing difference, so the result
+    is relevant to the question.
+- type: paragraph
+  text: Choice C is incorrect. “Gradual” would describe a change that develops over time. The reported
+    result is a difference in average crossing times between the rough and smooth tracks; the passage
+    does not say that this difference developed over successive trials.
+distractors:
+- option: A
+  error: expectation-reversal
+  note: The measured result runs opposite to the stated expectation, rather than following it.
+- option: B
+  error: evidence-dismissal
+  note: The track comparison produced a clear timing difference, so the result is relevant to the
+    question.
+- option: C
+  error: time-course-confusion
+  note: “Gradual” would describe a change that develops over time. The reported result is a difference
+    in average crossing times between the rough and smooth tracks; the passage does not say that
+    this difference developed over successive trials.
