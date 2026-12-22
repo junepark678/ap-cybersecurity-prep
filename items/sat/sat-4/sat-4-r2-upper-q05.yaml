@@ -39,8 +39,8 @@ stem:
   text: What does the timetable’s changing role suggest about the stationmaster’s relationship to the
     rail line’s history?
 options:
-  A: At first he avoids the subject, later teaches a child the route, then displays the timetable for
-    station visitors.
+  A: He grows more willing to share the line’s history, first with one person and then with the wider
+    community.
   B: He gradually sets aside the route information as photographs take over its role in recalling the
     town’s past.
   C: He shares the timetable with a child, then keeps its later use limited to that child’s lessons.
@@ -53,28 +53,29 @@ support:
   - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice A is correct. Folding the timetable away suggests reluctance to engage with the line’s
-    past. Using its stops with a child, then displaying it publicly, shows him becoming willing to
-    share that history with an expanding audience.
+  text: Choice A is correct. He first folds the timetable away when asked about the line, then uses it
+    with a child, and finally places it in the public waiting room. This progression shows growing
+    willingness to share the line’s history, first with one person and then with the wider community.
 - type: paragraph
-  text: Choice B is incorrect. He uses the timetable to teach before the final public display, and the
-    passage gives no indication that he discusses the line only after teaching the child.
+  text: Choice B is incorrect. The timetable remains on public display beside the photographs, so the
+    photographs do not take over its role in recalling the town’s past.
 - type: paragraph
-  text: Choice C is incorrect. The photographs accompany the timetable, but the passage does not say he
-    chiefly values it as a link to the town’s broader past; his earlier actions center on the line.
+  text: Choice C is incorrect. The timetable is pinned in the public waiting room, so its later use is
+    available to visitors beyond the child.
 - type: paragraph
-  text: Choice D is incorrect. Pinning the timetable in the public waiting room makes it available to
-    visitors; the passage does not suggest he leaves its public meaning for them to determine.
+  text: Choice D is incorrect. The sequence shows his growing willingness to share the line’s history,
+    but it does not establish that his main purpose in displaying the timetable is to prove the line
+    once served the town.
 distractors:
 - option: B
-  error: reverses-sequence
-  note: He uses the timetable to teach before the final public display, and the passage gives no
-    indication that he discusses the line only after teaching the child.
+  error: unsupported-replacement
+  note: The timetable remains beside the photographs in the public waiting room; the passage does not
+    say the photographs take over its role in recalling the town’s past.
 - option: C
-  error: overstates-purpose
-  note: The photographs accompany the timetable, but the passage does not say he chiefly values it as
-    a link to the town’s broader past; his earlier actions center on the line.
+  error: contradicted-audience-restriction
+  note: The timetable’s public waiting-room display makes it available beyond the child, contrary to
+    the claim that its later use is limited to the child’s lessons.
 - option: D
   error: unsupported-inference
-  note: Pinning the timetable in the public waiting room makes it available to visitors; the passage
-    does not suggest he leaves its public meaning for them to determine.
+  note: The sequence supports increasing willingness to share the line’s history, but does not show
+    that proving the line once served the town is his main purpose.
