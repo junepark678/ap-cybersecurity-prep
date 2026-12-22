@@ -6,7 +6,7 @@ slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '
 stem:
 - type: paragraph
   text: >-
-    For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), what is the arithmetic mean of the vertical distances from its horizontal asymptote at the five x-values \(0,1,2,3,4\), as x approaches positive infinity? Give your answer to the nearest thousandth. Use radians.
+    For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), identify its horizontal asymptote as x approaches positive infinity. What is the arithmetic mean of the vertical distances from the graph to this asymptote at the five x-values \(0,1,2,3,4\)? Give your answer to the nearest thousandth. Use radians.
 options:
   A: '\(0.080\)'
   B: '\(0.844\)'

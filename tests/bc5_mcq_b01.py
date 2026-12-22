@@ -185,13 +185,20 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     need(
         stem_text
         == (
-            r"For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), what is the arithmetic mean of the "
-            r"vertical distances from its horizontal asymptote at the five x-values "
-            r"\(0,1,2,3,4\), as x approaches positive infinity? Give your answer to the "
+            r"For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), identify its horizontal asymptote as "
+            r"x approaches positive infinity. What is the arithmetic mean of the vertical "
+            r"distances from the graph to this asymptote at the five x-values "
+            r"\(0,1,2,3,4\)? Give your answer to the "
             r"nearest thousandth. Use radians."
         ),
         "q03 prints a complete arithmetic-mean question with five inputs and "
         "positive-infinity direction",
+    )
+    need(
+        "identify its horizontal asymptote as x approaches positive infinity. What is the "
+        "arithmetic mean" in stem_text
+        and "at the five x-values \\(0,1,2,3,4\\)?" in stem_text,
+        "q03 scopes positive infinity to identifying the asymptote and finite inputs to the mean",
     )
     need(
         item["bindings"][:2]
