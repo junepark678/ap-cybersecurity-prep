@@ -71,10 +71,10 @@ in the parameter before integrating.
 
 ### Worked example
 
-Find the length of \(x=t^2,\ y=2t^3/3\) for \(1\le t\le2\).
-The derivative components are \(2t\) and \(2t^2\). Since \(t>0\), the integrand
-simplifies to \(2t\sqrt{1+t^2}\). Set \(u=1+t^2\), so \(du=2t\,dt\).
-\[L=\int_2^5\sqrt{u}\,du=\frac{2}{3}\left(5\sqrt{5}-2\sqrt{2}\right).\]
+Find the length of \(x=t-t^3/3,\ y=t^2\) for \(0\le t\le1\).
+The derivative components are \(1-t^2\) and \(2t\), so the speed is
+\(\sqrt{(1-t^2)^2+4t^2}=1+t^2\). Therefore
+\[L=\int_0^1(1+t^2)\,dt=\frac43.\]
 
 ### Why it works
 
@@ -84,8 +84,9 @@ so the Pythagorean theorem gives the length integrand \(\sqrt{(x')^2+(y')^2}\).
 
 ### Error check
 
-The endpoints differ by \(3\) horizontally and \(14/3\) vertically. Their straight-line
-distance is about \(5.55\). The arc length is about \(5.57\), slightly longer.
+The endpoints are \((0,0)\) and \((2/3,1)\), so their straight-line distance is
+\(\sqrt{(2/3)^2+1^2}=\sqrt{13}/3\), about \(1.20\). This is less than the arc
+length \(4/3\), about \(1.33\), as expected.
 
 [Practice parametric arc length](../practice/unit-9.md#arc-length-of-a-parametric-curve)
 
@@ -200,23 +201,24 @@ when the order changes within the target region.
 
 ### Worked example
 
-Find the area inside \(r=4\cos\theta\) and outside \(r=2\). Along the right-facing
-rays, equality requires \(\cos\theta=1/2\), so the boundaries meet at
-\(\theta=-\pi/3\) and \(\theta=\pi/3\). At zero the two radii are \(4\) and \(2\).
-The region outside the origin-centered circle exists only between those angles.
+Find the area inside \(r=4\cos\theta\) and outside \(r=2\sqrt2\). Along the
+right-facing rays, equality requires \(\cos\theta=\sqrt2/2\), so the boundaries
+meet at \(\theta=-\pi/4\) and \(\theta=\pi/4\). At zero the two radii are
+\(4\) and \(2\sqrt2\). The region outside the origin-centered circle exists only
+between those angles.
 
-\[A=\frac12\int_{-\pi/3}^{\pi/3}(16\cos^2\theta-4)\,d\theta
-=\frac{4\pi}{3}+2\sqrt{3}.\]
+\[A=\frac12\int_{-\pi/4}^{\pi/4}(16\cos^2\theta-8)\,d\theta
+=4.\]
 
 ### Why it works
 
-Each contributing ray spans radii from \(2\) to \(4\cos\theta\). Subtract the inner
+Each contributing ray spans radii from \(2\sqrt2\) to \(4\cos\theta\). Subtract the inner
 sector's area from the outer sector's area before summing. The square applies to
 each radius separately.
 
 ### Error check
 
 The integrand is nonnegative and zero at both intersection angles. The result is
-about \(7.65\) square units, less than the whole off-center circle's area \(4\pi\).
+\(4\) square units, which is less than the whole off-center circle's area \(4\pi\).
 
 [Practice area between two polar curves](../practice/unit-9.md#area-between-polar-curves)
