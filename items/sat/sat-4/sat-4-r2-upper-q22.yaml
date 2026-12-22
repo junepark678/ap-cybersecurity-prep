@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-based-recommendation
-  concept: connect-observed-advantage-to-planned-thickness-test
+  concept: follow-up-varies-film-thickness
   evidence_kind: controlled-temperature-comparison-and-planned-follow-up
   direction: identify-evidence-needed-before-broad-application
 passage:
@@ -32,8 +32,8 @@ passage:
   paragraphs:
   - A materials lab tested one thin film and a standard sleeve on identical metal cups. Each cup
     held water at 60°C at the start; after twenty minutes, film-wrapped cups averaged 52°C and sleeved
-    cups averaged 45°C. ______ The team’s next test will compare several film thicknesses on the
-    same cup design.
+    cups averaged 45°C. ______ The team’s next test will compare several film thicknesses with the
+    standard sleeve on the same cup design.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -44,36 +44,33 @@ options:
     warmer than the standard sleeve does?'
   C: A repeat of the original thin-film trial could establish whether the observed temperature difference
     is reproducible.
-  D: Because both sets of cups cooled, the team could next compare how long each one takes to reach
-    room temperature.
+  D: The team could compare how long each thickness takes to reach room temperature rather than
+    measuring retained warmth after the same interval.
 key: B
 support:
   quotes:
   - film-wrapped cups averaged 52°C and sleeved cups averaged 45°C
-  - compare several film thicknesses on the same cup design
+  - compare several film thicknesses with the standard sleeve on the same cup design
 rationale:
 - type: paragraph
-  text: Choice B is correct. This draws a precise question from the warmer film-group reading and
-    connects directly to the announced comparison among thicknesses on the same cup design.
+  text: Choice B is correct. This question directly previews the planned comparison of multiple
+    film thicknesses against the standard sleeve.
 - type: paragraph
-  text: Choice A is incorrect. This is a reasonable question about generalization, but the next
-    test keeps the cup design constant and varies film thickness.
+  text: Choice A is incorrect. The next test keeps the cup design the same rather than varying it.
 - type: paragraph
-  text: Choice C is incorrect. Replication could check the initial result, but it does not connect
-    the observed difference to the stated next step of comparing film thicknesses.
+  text: Choice C is incorrect. Replication could be useful, but it does not introduce the announced
+    comparison across film thicknesses.
 - type: paragraph
-  text: Choice D is incorrect. Cooling time is a plausible follow-up, but the announced next test
-    compares thicknesses and reports temperatures after the same interval.
+  text: Choice D is incorrect. This proposes a different endpoint from the planned comparison against
+    the sleeve.
 distractors:
 - option: A
-  error: changes-design-variable
-  note: This is a reasonable question about generalization, but the next test keeps the cup design
-    constant and varies film thickness.
+  error: changes-cup-design
+  note: The next test keeps the cup design the same rather than varying it.
 - option: C
-  error: replication-instead-of-next-step
-  note: Replication could check the initial result, but it does not connect the observed difference
-    to the stated next step of comparing film thicknesses.
+  error: repeats-instead-of-follow-up
+  note: Replication could be useful, but it does not introduce the announced comparison across film
+    thicknesses.
 - option: D
-  error: changes-outcome-variable
-  note: Cooling time is a plausible follow-up, but the announced next test compares thicknesses
-    and reports temperatures after the same interval.
+  error: changes-endpoint
+  note: This proposes a different endpoint from the planned comparison against the sleeve.

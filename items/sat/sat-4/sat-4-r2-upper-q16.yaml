@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-punctuation-boundary
-  concept: paired-comma-boundaries-around-nonessential-modifier
+  concept: paired-relative-clause-delimiters
   evidence_kind: nonessential-relative-clause
   direction: enclose-modifier
 passage:
@@ -32,44 +32,39 @@ passage:
   paragraphs:
   - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
     marsh stations. Two technicians check the station labels before the data are entered, and the
-    lead verifies that each count is attached to the right tide record. The lead researcher ______
-    considers the field log essential for comparing sites after a high tide.
+    lead verifies that each count is attached to the right tide record. The lead ______ considers
+    the field log essential for comparing sites after a high tide.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', who coordinates the technicians’ sampling schedule,'
-  B: —who coordinates the technicians’ sampling schedule,
-  C: (who coordinates the technicians’ sampling schedule,
-  D: who coordinates the technicians’ sampling schedule,
+  A: researcher, who coordinates the technicians’ sampling schedule,
+  B: researcher—who coordinates the technicians’ sampling schedule,
+  C: researcher (who coordinates the technicians’ sampling schedule),
+  D: researcher who coordinates the technicians’ sampling schedule,
 key: A
 support:
   quotes:
-  - a lead researcher prepares a weekly summary of snail counts
-  - who coordinates the technicians’ sampling schedule
-  - the field log essential for comparing sites after a high tide
+  - Two technicians check the station labels before the data are entered
   convention: paired-punctuation
 rationale:
 - type: paragraph
-  text: Choice A is correct. An opening comma and the comma already printed after “schedule” enclose
-    the nonessential relative clause before the predicate “considers.”
+  text: Choice A is correct. The option includes the head noun and both commas, correctly setting
+    off the supplementary relative clause between “lead” and “considers.”
 - type: paragraph
-  text: Choice B is incorrect. An opening em dash needs a closing em dash after “schedule,” rather
-    than the printed comma.
+  text: Choice B is incorrect. An opening em dash is not paired with the closing comma.
 - type: paragraph
-  text: Choice C is incorrect. An opening parenthesis needs a closing parenthesis after “schedule,”
-    rather than the printed comma.
+  text: Choice C is incorrect. An opening parenthesis must close with a parenthesis, not a comma.
 - type: paragraph
-  text: Choice D is incorrect. Without opening punctuation, the comma after “schedule” cannot correctly
-    set off the modifier.
+  text: Choice D is incorrect. The closing comma has no matching opening punctuation for the supplementary
+    clause.
 distractors:
 - option: B
-  error: mismatched-paired-punctuation
-  note: An opening em dash needs a closing em dash after “schedule,” rather than the printed comma.
+  error: em-dash-comma-mismatch
+  note: An opening em dash is not paired with the closing comma.
 - option: C
-  error: unclosed-parenthesis
-  note: An opening parenthesis needs a closing parenthesis after “schedule,” rather than the printed
-    comma.
+  error: parenthesis-comma-mismatch
+  note: An opening parenthesis must close with a parenthesis, not a comma.
 - option: D
-  error: missing-opening-boundary
-  note: Without opening punctuation, the comma after “schedule” cannot correctly set off the modifier.
+  error: missing-opener
+  note: The closing comma has no matching opening punctuation for the supplementary clause.

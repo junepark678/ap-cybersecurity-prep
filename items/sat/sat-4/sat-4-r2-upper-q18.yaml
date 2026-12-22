@@ -24,16 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: participial-modifier-completion
-  concept: past-participial-modifier-with-understood-object
-  evidence_kind: agent-and-modifier-form
-  direction: match-modifier-to-labels
+  concept: passive-participial-modifier
+  evidence_kind: explicit-subject-and-modifier-form
+  direction: match-modifier-to-summaries
 passage:
   kind: text
   paragraphs:
   - 'A museum team compares two versions of a display label: one uses a technical term, while the
     other defines it in everyday language. Visitors read each version and then answer the same question
-    about the artifact. When ______ side by side, the response patterns show whether the definition
-    helped visitors identify the object’s function.'
+    about the artifact. The team prepares two written summaries of the visitors’ responses. When
+    ______ side by side, the two summaries reveal whether the definition helped visitors identify
+    the object’s function.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,33 +46,29 @@ options:
 key: A
 support:
   quotes:
-  - Visitors read each version
-  - When read side by side
-  - the response patterns show whether the definition helped visitors
+  - The team prepares two written summaries of the visitors’ responses
+  - the two summaries reveal whether the definition helped visitors identify the object’s function
   convention: participial-modifier
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The opening modifier describes the label versions: they are read side
-    by side before the response patterns are compared.'
+  text: Choice A is correct. “Read” is the past participle needed in the reduced passive clause
+    “When read side by side”; its understood subject is the two summaries.
 - type: paragraph
-  text: Choice B is incorrect. “Reading side by side” makes the response patterns appear to perform
-    the reading; the label versions are read by visitors.
+  text: Choice B is incorrect. “Reading” would make the summaries the ones doing the reading, though
+    they are read by the team.
 - type: paragraph
-  text: Choice C is incorrect. “To read side by side” gives an infinitive purpose but leaves no
-    grammatical subject for the opening phrase.
+  text: Choice C is incorrect. An infinitive does not form the reduced passive clause required here.
 - type: paragraph
-  text: Choice D is incorrect. “Having read side by side” makes the response patterns the readers,
-    although visitors read the labels.
+  text: Choice D is incorrect. This active perfect participle implies that the summaries did the
+    reading.
 distractors:
 - option: B
-  error: dangling-present-participle
-  note: “Reading side by side” makes the response patterns appear to perform the reading; the label
-    versions are read by visitors.
+  error: dangling-modifier
+  note: “Reading” would make the summaries the ones doing the reading, though they are read by the
+    team.
 - option: C
-  error: infinitive-fragment
-  note: “To read side by side” gives an infinitive purpose but leaves no grammatical subject for
-    the opening phrase.
+  error: wrong-infinitive-form
+  note: An infinitive does not form the reduced passive clause required here.
 - option: D
-  error: dangling-perfect-participle
-  note: “Having read side by side” makes the response patterns the readers, although visitors read
-    the labels.
+  error: wrong-perfect-form
+  note: This active perfect participle implies that the summaries did the reading.
