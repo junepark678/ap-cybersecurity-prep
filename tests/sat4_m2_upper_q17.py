@@ -278,40 +278,51 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q22") if item is None else item
-    a, b = checks.inputs(
+    a, b, c, p, d = checks.inputs(
         item,
         "a",
         "b",
-        task="Which expression is equivalent to",
+        "c",
+        "p",
+        "d",
+        task="The coefficient of x in",
         bindings=[
             checks.bound(
                 "stem",
                 (
+                    "The coefficient of x in "
+                    r"\(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero, so c=<<c>>. "
                     "Which expression is equivalent to "
-                    r"\((<<a>>x-<<b>>)^2-(<<a>>x+<<b>>)(<<a>>x-<<b>>)\)?"
+                    r"\(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?"
                 ),
             )
         ],
     )
-    coeff = -2 * a * b
-    const = 2 * b * b
-    expanded_coeff = -2 * a * b
-    expanded_const = b * b + b * b
+    checks.need(p == 2, "polynomial exponent changed")
+    linear = -p * a * b + c
+    checks.need(linear == 0 and c == 12, "zero-coefficient condition changed")
+    p_const = b * b + d
+    product_linear = a * c - b * a
+    product_const = -b * c
+    coeff = -product_linear
+    const = p_const - product_const
     checks.need(
-        coeff == -20 and const == 50 and coeff == expanded_coeff and const == expanded_const,
-        "factorization and expansion disagree",
+        (p_const, product_linear, product_const, coeff, const) == (14, 18, -36, -18, 50),
+        "polynomial subtraction calculation changed",
     )
     options = item["options"]
-    checks.keyed(item, [k for k, v in options.items() if v == r"\(-20x+50\)"])
+    checks.keyed(item, [k for k, v in options.items() if v == r"\(-18x+50\)"])
     wrong = {
-        "reverses-subtraction-order": r"\(20x-50\)",
-        "sign-error-constant": r"\(-20x-50\)",
-        "fails-to-multiply-leading-term": r"\(-4x+50\)",
+        "reverses-subtraction-order": r"\(18x-50\)",
+        "fails-to-negate-subtrahend-constant": r"\(-18x-22\)",
+        "multiplication-error-linear-term": r"\(-6x+50\)",
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact", "factor to (2x−5)(−10)", ["factor common binomial", "expand and collect terms"]
+        "exact",
+        "−12+c=0 gives c=12; P=4x²+14 and (2x+12)(2x−3)=4x²+18x−36, so the difference is −18x+50",
+        ["use the zero-coefficient condition", "expand both expressions and subtract"],
     )
 
 
@@ -336,7 +347,7 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
+    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "c")],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
