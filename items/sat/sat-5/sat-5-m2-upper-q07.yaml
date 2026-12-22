@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-horizontal-intersections-sum
+  concept: systems-of-equations
+  evidence_kind: two-graphs
+  direction: sum-abscissas
+stem:
+- type: paragraph
+  text: Consider the system of equations \(y=x^{2}-4x+3\) and \(y=0\). What is the sum of the \(x\)-coordinates
+    of the points where the graphs intersect?
+rationale:
+- type: paragraph
+  text: The graphs intersect where x²−4x+3=0, which factors as (x−1)(x−3)=0, so the abscissas are 1 and
+    3 and their sum is 4. The quadratic formula also gives (4−2)/2+(4+2)/2=4.
+distractors:
+- value: '2'
+  error: reports-axis-level
+  note: Reports the horizontal line value y=1 added to one crossing abscissa 1.
+- value: '3'
+  error: one-crossing-only
+  note: Reports only the right intersection abscissa.
+- value: '1'
+  error: uses-vertex-abscissa
+  note: Reports the quadratic vertex abscissa instead of summing both intersections.
+skeleton: Graph a quadratic and a horizontal line, find both intersection abscissas, and add them.
+params:
+  power: 2
+  coef: 4
+  constant: 3
+  level: 0
+task: the sum of the
+bindings:
+- in: stem
+  text: Consider the system of equations \(y=x^{<<power>>}-<<coef>>x+<<constant>>\) and \(y=<<level>>\).
+    What is the sum of the \(x\)-coordinates of the points where the graphs intersect?
+- in: path
+  text: x^<<power>>-<<coef>>*x+<<constant>>
+- in: path
+  text: <<level>>
+key:
+- '4'
+calculator_path:
+- op: plot
+  expr: x^2-4*x+3
+  reads: The parabola.
+- op: plot
+  expr: '0'
+  reads: The horizontal line; their intersections are read from the graph.
