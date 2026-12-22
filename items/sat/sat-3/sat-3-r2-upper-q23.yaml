@@ -30,11 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A wildlife team placed acoustic sensors at a forest edge and in a nearby clearing. During one
-    week, edge sensors recorded more calls from one frog species. The clearing had warmer nights,
-    and the team measured neither insect abundance nor the frogs’ movement between sites. The observation
-    establishes a difference in recorded calls, but the study cannot isolate its cause. ______ a
-    follow-up study should measure insect abundance and track frog movement at both sites.
+  - Acoustic sensors at a forest edge and nearby clearing recorded more calls from one frog species
+    at the edge during one week. Nights were warmer in the clearing; insect abundance and frog
+    movement went unmeasured. Either factor could explain the difference, so its cause is unclear.
+    ______ a follow-up should measure both factors at both sites.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -47,14 +46,13 @@ key: C
 support:
   convention: transition-logic
   quotes:
-  - The clearing had warmer nights, and the team measured neither insect abundance nor the frogs’
-    movement between sites.
-  - the study cannot isolate its cause.
+  - Nights were warmer in the clearing; insect abundance and frog movement went unmeasured.
+  - Either factor could explain the difference, so its cause is unclear.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because warmer nights and unmeasured insect abundance and movement
-    prevent the team from isolating a cause, the evidence supports those specific measurements in
-    a follow-up study.
+  text: Choice C is correct. Warmer nights offer one possible explanation, while unmeasured insect
+    abundance and frog movement leave others unresolved. Accordingly links that uncertainty to
+    measuring both factors in a follow-up.
 - type: paragraph
   text: Choice A is incorrect. The follow-up recommendation is an implication of the study’s limits,
     not an example of an earlier general claim.
@@ -67,13 +65,13 @@ rationale:
 distractors:
 - option: A
   error: example-mismatch
-  note: The follow-up recommendation is an implication of the study’s limits, not an example of
-    an earlier general claim.
+  note: The follow-up recommends measuring unresolved factors; it does not illustrate an earlier
+    general claim.
 - option: B
   error: unsupported-comparison
-  note: The sentence recommends additional measurements; it does not contrast this recommendation
-    with another finding.
+  note: The follow-up responds to the unresolved cause; it does not oppose the recorded call
+    difference.
 - option: D
   error: simultaneity-mismatch
-  note: The follow-up measurements are proposed in response to the current study and are not a concurrent
+  note: The measurements are proposed because of the study’s unresolved cause, not as a concurrent
     event.
