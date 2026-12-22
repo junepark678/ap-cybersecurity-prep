@@ -48,8 +48,7 @@ distractors:
 - option: B
   error: omits-first-fill-interval
   note: >-
-    Omits the first dispenser's 25 liters and the drain, then converts the second dispenser's full 70
-    liters: 70÷4=17.5 gallons.
+    Omits the first dispenser's 25 liters, then retains 2/5 of the second fill: 70×(2/5)÷4=7 gallons.
 - option: C
   error: skips-drain
   note: >-
@@ -73,7 +72,7 @@ bindings:
   text: (<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>
 options:
   A: '9.5000'
-  B: '17.5000'
+  B: '7.0000'
   C: '23.7500'
   D: '152.0000'
 key: A

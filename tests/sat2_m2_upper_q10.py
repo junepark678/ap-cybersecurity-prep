@@ -60,14 +60,14 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(reflected == solved == 4, "graph symmetry and equation disagree")
     options = checks.numeric_options(item)
     checks.need(
-        options == {"A": Fraction(3), "B": Fraction(4), "C": Fraction(10), "D": Fraction(11)},
+        options == {"A": Fraction(3), "B": Fraction(4), "C": Fraction(9, 2), "D": Fraction(5)},
         "options changed",
     )
     checks.keyed(item, [key for key, value in options.items() if value == solved])
     wrong = {
         "halves-horizontal-offset": Fraction(3),
-        "adds-vertical-difference-to-vertex-x": Fraction(10),
-        "adds-squared-offset-to-vertex-y": Fraction(11),
+        "reads-halfway-between-ticks": Fraction(9, 2),
+        "reads-one-tick-too-far-right": Fraction(5),
     }
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")

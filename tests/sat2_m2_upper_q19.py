@@ -46,7 +46,11 @@ def q19():
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"B": Fraction(second_fill, lpg), "C": Fraction(delivered, lpg), "D": remaining * lpg}
+    wrong = {
+        "B": Fraction(second_fill, lpg) * (1 - Fraction(drained, drain_denominator)),
+        "C": Fraction(delivered, lpg),
+        "D": remaining * lpg,
+    }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
     return record(
