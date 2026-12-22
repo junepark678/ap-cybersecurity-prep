@@ -188,8 +188,8 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    r"The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and "
-                    r"\(y=<<slope>>x+<<intercept>>\) are shown on a graphing calculator. "
+                    r"Use a graphing calculator to graph \(y=(x-<<shift>>)^{<<power>>}\) and "
+                    r"\(y=<<slope>>x+<<intercept>>\). "
                     "At which positive x-coordinate do the graphs cross?"
                 ),
             ),

@@ -30,10 +30,10 @@ fingerprint:
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-2)^{2}\) and \(y=1x+28\) are shown on a graphing calculator. At which positive x-coordinate do the graphs cross?
+  text: Use a graphing calculator to graph \(y=(x-2)^{2}\) and \(y=1x+28\). At which positive x-coordinate do the graphs cross?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Reading the positive crossing on the graph gives x=8. At this input, the quadratic gives (8−2)²=36 and the line gives 8+28=36, confirming the readout.'
+  text: 'Choice D is correct. Graph both equations and read their positive crossing, x=8. At this input, the quadratic gives (8−2)²=36 and the line gives 8+28=36, confirming the intersection.'
 - type: paragraph
   text: Choice A is incorrect. It reads the other crossing, at x=−3; there the quadratic gives (−3−2)²=25 and the line gives −3+28=25.
 - type: paragraph
@@ -59,7 +59,7 @@ params:
 task: At which positive x-coordinate do the graphs cross?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) are shown on a graphing calculator. At which positive x-coordinate do the graphs cross?
+  text: Use a graphing calculator to graph \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\). At which positive x-coordinate do the graphs cross?
 - in: path
   text: (x-<<shift>>)^<<power>>
 - in: path
