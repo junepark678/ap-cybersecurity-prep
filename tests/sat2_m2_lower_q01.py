@@ -215,21 +215,23 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q05") if item is None else item
-    fixed_a, linear_a, quadratic_a, fixed_b, linear_b = checks.inputs(
+    a_linear, a_fixed, b_linear, b_fixed = checks.inputs(
         item,
-        "fixed_a",
-        "linear_a",
-        "quadratic_a",
-        "fixed_b",
-        "linear_b",
-        task="How many posters can be purchased so that the plans cost the same?",
+        "a_linear",
+        "a_fixed",
+        "b_linear",
+        "b_fixed",
+        task=(
+            "Using a graphing calculator, determine the nonnegative poster count at which "
+            "the plans have equal costs."
+        ),
         bindings=[
             checks.bound(
                 "stem",
-                "Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and "
-                "a <<quadratic_a>>-dollar charge times the square of the poster count. "
-                "Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. "
-                "How many posters can be purchased so that the plans cost the same?",
+                "The costs, in dollars, of two poster plans for n posters are "
+                "A(n) = n² + <<a_linear>>n + <<a_fixed>> and "
+                "B(n) = <<b_linear>>n + <<b_fixed>>. Using a graphing calculator, "
+                "determine the nonnegative poster count at which the plans have equal costs.",
             )
         ],
     )
@@ -240,31 +242,75 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "advanced nonlinear system slot changed",
     )
     checks.need(
-        quadratic_a == 1 and linear_a == linear_b,
-        "expected unit quadratic coefficient and matching linear terms",
+        (a_linear, a_fixed, b_linear, b_fixed) == (2, 13, 15, 181),
+        "unexpected cost-model inputs",
     )
-    gap = fixed_b - fixed_a
-    count = isqrt(int(gap))
-    checks.need(count * count == gap, "fixed-cost gap is not a square")
-    checks.need(count == 10, "unexpected nonnegative intersection count")
+    # Rearranging A(n)=B(n) gives a quadratic whose roots are 21 and -8.
+    a_quadratic = 1
+    c = a_fixed - b_fixed
+    discriminant = (a_linear - b_linear) ** 2 - 4 * a_quadratic * c
+    checks.need(discriminant == 841, "equated-model discriminant differs")
+    count = Fraction((b_linear - a_linear) + isqrt(int(discriminant)), 2 * a_quadratic)
+    checks.need(count == 21, "unexpected nonnegative intersection count")
+    checks.need(
+        a_quadratic * count**2 + a_linear * count + a_fixed
+        == b_linear * count + b_fixed,
+        "the two source models do not agree at the answer",
+    )
+    # Independent graph-based check: evaluate the difference at adjacent integers.
+    def difference(n: int) -> int:
+        return a_quadratic * n**2 + (a_linear - b_linear) * n + c
+
+    checks.need(
+        difference(20) == -28 and difference(21) == 0,
+        "graph root is not supported by models",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == count])
     wrong = {
-        "subtracts-fixed-costs-as-16": Fraction(4),
-        "subtracts-fixed-costs-as-49": Fraction(7),
-        "subtracts-fixed-costs-as-81": Fraction(9),
+        "adds-linear-coefficients": Fraction(7),
+        "reverses-linear-difference": Fraction(8),
+        "omits-plan-b-variable-cost": Fraction(12),
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+        answer = wrong[d["error"]]
+        if d["error"] == "adds-linear-coefficients":
+            checks.need(
+                answer**2 + (a_linear + b_linear) * answer == b_fixed - a_fixed,
+                "A error route differs",
+            )
+        elif d["error"] == "reverses-linear-difference":
+            checks.need(
+                answer**2 + (b_linear - a_linear) * answer == b_fixed - a_fixed,
+                "B error route differs",
+            )
+        else:
+            checks.need(
+                a_quadratic * answer**2 + a_linear * answer == b_fixed - a_fixed,
+                "C error route differs",
+            )
+        checks.need(opts[d["option"]] == answer, f"unreproduced {d['error']}")
     path = item["calculator_path"]
     checks.need(
-        path[0]["op"] == "plot" and path[0]["expr"] == "x^2-100", "cost difference graph differs"
+        path == [
+            {
+                "op": "plot",
+                "expr": "x^2+2*x+13",
+                "reads": "the graph of A(n) = n² + 2n + 13",
+            },
+            {
+                "op": "plot",
+                "expr": "15*x+181",
+                "reads": "the graph of B(n) = 15n + 181",
+            },
+            {"op": "plot", "expr": "x^2-13*x-168", "reads": "the positive x-intercept is x = 21"},
+        ],
+        "calculator paths do not plot both source models and their difference",
     )
-    checks.need(len(path) == 1, "calculator path should contain only the intersection step")
     return checks.record(
         "exact",
         f"equal costs at {count} posters",
-        ["cancel the shared linear term", "take the nonnegative square root"],
+        ["solve the factored quadratic equation", "read the nonnegative graph intersection"],
     )
 
 
