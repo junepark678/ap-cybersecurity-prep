@@ -97,14 +97,14 @@ def check_q07():
     )
     need(power == 2, "expected quadratic")
     # Equate the equations, then independently verify the two roots and Vieta sum.
-    bcoef, cterm = coef + 2, constant + 3
+    bcoef, cterm = coef + lslope, constant - lint
     disc = bcoef * bcoef - 4 * cterm
-    need(disc == 24, f"unexpected discriminant {disc}")
-    need(bcoef == 8 and cterm == 10, "rearranged quadratic differs")
+    need(disc == 41, f"unexpected discriminant {disc}")
+    need(bcoef == 9 and cterm == 10, "rearranged quadratic differs")
     roots = ((bcoef - sqrt(disc)) / 2, (bcoef + sqrt(disc)) / 2)
     need(abs(sum(roots) - bcoef) < 1e-12, "quadratic formula and root sum disagree")
     value = bcoef
-    need(value == 8 and item["key"] == ["8"], "incorrect intersection sum")
+    need(value == 9 and item["key"] == ["9"], "incorrect intersection sum")
     need(
         [Fraction(d["value"]) for d in item["distractors"]] == [4, 6, 10],
         "wrong paths do not match",
@@ -148,10 +148,10 @@ def check_q08():
     m = (y2 - y1) / (x2 - x1)
     value = intercept + slope * x
     need(
-        m == slope and value == 8 and x > x2 and value == y2 + (x - x2) * m,
+        m == slope and value == 13 and x > x2 and value == y2 + (x - x2) * m,
         "linear continuation fails",
     )
-    need(item["key"] == ["8"], "incorrect SPR key")
+    need(item["key"] == ["13"], "incorrect SPR key")
     need(
         [Fraction(d["value"]) for d in item["distractors"]] == [x, y2, intercept + slope * (x + 1)],
         "graph errors do not reproduce",
@@ -240,6 +240,7 @@ def check_q10():
         all(original(Fraction(x)) == a * x * x + b * x for x in (1, 2)),
         "expanded form fails substitution",
     )
+    need(original(Fraction(1)) == -1 and original(Fraction(2)) == 8, "substitution checks differ")
     need(
         coeff(opts["A"]) == (5, -34)
         and coeff(opts["C"]) == (7, -20)
@@ -285,8 +286,8 @@ def test_real_items_pass():
     ("number", "old", "new"),
     [
         (6, "key: C", "key: A"),
-        (7, "key:\n- '8'", "key:\n- '9'"),
-        (8, "key:\n- '8'", "key:\n- '9'"),
+        (7, "key:\n- '9'", "key:\n- '8'"),
+        (8, "key:\n- '13'", "key:\n- '8'"),
         (9, "key: D", "key: A"),
         (10, "key: B", "key: A"),
     ],
@@ -305,7 +306,7 @@ def test_changed_key_fails(copied_items, number, old, new):
     [
         (6, "m: 4", "m: 5"),
         (7, "coef: 6", "coef: 5"),
-        (8, "slope: 3", "slope: 4"),
+        (8, "slope: 4", "slope: 5"),
         (9, "a: 15", "a: 16"),
         (10, "inner: 3", "inner: 5"),
     ],

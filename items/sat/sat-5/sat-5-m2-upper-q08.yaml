@@ -34,22 +34,22 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: The slope from the labeled points is (5−(−7))/(2−(−2))=3. Using (2,5), the rule is f(x)=3x−1. Since x=3 is one unit beyond the displayed segment, linear continuation gives f(3)=5+3=8.
+  text: The slope from the labeled points is (9−(−7))/(2−(−2))=4. Using (2,9), the rule is f(x)=4x+1. Since x=3 is one unit beyond the displayed segment, linear continuation gives f(3)=9+4=13.
 distractors:
 - value: '3'
   error: uses-input-as-output
   note: Uses the input value as the function output.
-- value: '5'
+- value: '9'
   error: stops-at-segment-end
   note: Reports the labeled output at the segment endpoint x=2 without continuing to x=3.
-- value: '11'
+- value: '17'
   error: extends-two-units
-  note: Extends two units beyond x=2, adding 6 to the endpoint output.
+  note: Extends two units beyond x=2, adding 8 to the endpoint output.
 skeleton: Read the output of a linear function at a specified input from its graph.
 params:
   input: 3
-  intercept: -1
-  slope: 3
+  intercept: 1
+  slope: 4
 task: What is the value of
 bindings:
 - in: stem
@@ -58,9 +58,9 @@ bindings:
   at: curves.f.expr
   text: <<intercept>>+<<slope>>*x
 key:
-- '8'
+- '13'
 figure:
   spec: figures/sat-5-m2-upper-q08.fig.yaml
   svg: figures/sat-5-m2-upper-q08.svg
   alt: Graph of the curve f on the interval from x = −2 to 2, with 2 marked points.
-  long_description: Reading from left to right, the curve f starts at (−2, −7), rises to (2, 5). The curve f crosses the x-axis from below to above at x = about 0.33. The curve f has the marked points (−2, −7) (labelled) and (2, 5) (labelled).
+  long_description: Reading from left to right, the curve f starts at (−2, −7), rises to (2, 9). The curve f crosses the x-axis from below to above at x = −0.25. The curve f has the marked points (−2, −7) (labelled) and (2, 9) (labelled).
