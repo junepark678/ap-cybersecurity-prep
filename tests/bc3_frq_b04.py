@@ -79,6 +79,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and r"\frac{d}{dx}" in a["rubric"][2]["examples"]["earning"]["response"],
         "a: derivative notation and follow-through",
     )
+    a3_non_earning = a["rubric"][2]["examples"]["not_earning"]
+    need(
+        derivative.split(r"\sum", 1)[-1] not in a3_non_earning["response"]
+        and f"n({linear}n+1)" in a3_non_earning["response"]
+        and f"(x-{center})^{{n-1}}" in a3_non_earning["response"]
+        and "summation notation" in a3_non_earning["verdict"],
+        "a3: correct coefficient and exponent without summation notation",
+    )
     need("f derivative" not in str(a), "a: no malformed derivative notation")
 
     radius = base
@@ -102,6 +110,16 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     )
     need("ratio or root test" in b["rubric"][0]["earns"], "b: ratio and root test accepted")
     need(b["rubric"][1]["depends"] == {"rule": "follows", "point": "b1"}, "b2 follows radius")
+    b3 = b["rubric"][2]
+    need(
+        "both endpoint series" in b3["earns"]
+        and "consistently carried endpoint choices" in b3["earns"]
+        and "convergence shown by a valid test" in b3["earns"]
+        and "both endpoints diverge" in b3["earns"]
+        and "both endpoints are correctly classified as divergent"
+        in b3["examples"]["earning"]["verdict"],
+        "b3: endpoint classifications, correct behavior, and radius-error follow-through",
+    )
 
     # At t=(x-center)/base, sum (linear*n+1)t^n = linear*t/(1-t)^2+t/(1-t).
     t = (test_point - center) / base
