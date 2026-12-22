@@ -39,7 +39,7 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(16/2=8\). The right triangle with legs 8 and 15 has radius \(r=\sqrt{8^2+15^2}=17\). Thus the circumference is \(2\pi r=34\pi\). As an independent check, the diameter is the hypotenuse of a right triangle with legs 16 and 30, so it is \(\sqrt{16^2+30^2}=34\), giving circumference \(34\pi\).
 - type: paragraph
-  text: Choice B is incorrect. Treats the center-to-chord distance 15 as a diameter, giving \(2\pi(30)=60\pi\).
+  text: Choice B is incorrect. Treats the center-to-chord distance 15 as the diameter and applies \(C=\pi d\), giving \(15\pi\).
 - type: paragraph
   text: Choice C is incorrect. Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
 - type: paragraph
@@ -47,7 +47,7 @@ rationale:
 distractors:
 - option: B
   error: uses-distance-as-diameter
-  note: Treats the center-to-chord distance 15 as a diameter, giving \(2\pi(30)=60\pi\).
+  note: Treats the center-to-chord distance 15 as the diameter and applies \(C=\pi d\), giving \(15\pi\).
 - option: C
   error: adds-chord-and-distance
   note: Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
@@ -72,7 +72,7 @@ bindings:
   text: '15'
 options:
   A: \(34\pi\)
-  B: \(60\pi\)
+  B: \(15\pi\)
   C: \(62\pi\)
   D: \(68\pi\)
 key: A
