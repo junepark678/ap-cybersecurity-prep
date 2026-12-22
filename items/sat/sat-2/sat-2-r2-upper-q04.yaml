@@ -32,44 +32,45 @@ passage:
   paragraphs:
   - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
     the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
-    and fragments to rebuild the lost balcony, while leaving a later-added wing untouched. Preservationists
-    favored the second plan as the more ______ approach, since its changes followed documented features
-    of the theater's earlier design.
+    and fragments to rebuild the lost balcony, while leaving a later-added wing intact because records
+    show it belongs to a distinct phase of the theater's history. Preservationists favored the second
+    plan as the more ______ approach, since the changes followed documented features of the earlier
+    design without treating every later addition as damage to be erased.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: cosmetic
-  B: speculative
+  A: conservation-minded
+  B: conjectural
   C: adaptive
-  D: historically faithful
+  D: restorative
 key: D
 support:
   quotes:
-  - use surviving blueprints and fragments to rebuild the lost balcony
   - changes followed documented features
+  - use surviving blueprints and fragments to rebuild the lost balcony
 rationale:
 - type: paragraph
-  text: Choice D is correct. Its proposed reconstruction follows documented features of the earlier
-    theater design, making historically faithful the precise description.
+  text: Choice D is correct. Rebuilding the documented lost balcony recovers an earlier feature,
+    while retaining the separately documented wing avoids reducing the building's history to one period.
 - type: paragraph
-  text: Choice A is incorrect. The second proposal reconstructs a lost balcony, so its work goes
-    beyond surface changes to the facade.
+  text: Choice A is incorrect. Careful preservation is relevant, but the plan actively reconstructs
+    a missing feature rather than only conserving what survives.
 - type: paragraph
-  text: Choice B is incorrect. The plan relies on surviving blueprints and fragments rather than
-    conjecture about the missing balcony.
+  text: Choice B is incorrect. Both the balcony's design and the wing's later date are documented,
+    so the distinction between restoring and retaining is evidence-based.
 - type: paragraph
   text: Choice C is incorrect. The first proposal updates the building for current use; the second
     instead follows evidence about its earlier design.
 distractors:
 - option: A
-  error: scope-minimization
-  note: The second proposal reconstructs a lost balcony, so its work goes beyond surface changes
-    to the facade.
+  error: confuses-conservation-with-restoration
+  note: Careful preservation is relevant, but the plan actively reconstructs a missing feature rather
+    than only conserving what survives.
 - option: B
-  error: evidence-misread
-  note: The plan relies on surviving blueprints and fragments rather than conjecture about the missing
-    balcony.
+  error: ignores-documentation
+  note: Both the balcony's design and the wing's later date are documented, so the distinction between
+    restoring and retaining is evidence-based.
 - option: C
   error: criterion-substitution
   note: The first proposal updates the building for current use; the second instead follows evidence

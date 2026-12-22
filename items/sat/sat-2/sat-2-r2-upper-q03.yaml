@@ -39,7 +39,7 @@ stem:
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: desiccation-tolerant
-  B: drought-escaping
+  B: desiccation-resilient
   C: drought-avoiding
   D: drought-dependent
 key: A
@@ -50,10 +50,11 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The cells remain intact through prolonged dryness, which shows tolerance
-    of dehydration; gradual rehydration is still needed for recovery.
+    of dehydration; the need for gradual rehydration does not establish an unrestricted capacity
+    to recover.
 - type: paragraph
-  text: Choice B is incorrect. A drought-escaping organism avoids dry conditions by completing its
-    life cycle before drought; this moss instead survives long dry spells.
+  text: 'Choice B is incorrect. Resilience describes recovery after a disturbance, but the passage
+    specifically limits recovery: sudden rehydration ruptured many cells.'
 - type: paragraph
   text: Choice C is incorrect. A drought-avoiding organism limits exposure to dry conditions, whereas
     the trials show these cells enduring dehydration.
@@ -62,9 +63,9 @@ rationale:
     moss; it describes survival during them and careful recovery afterward.
 distractors:
 - option: B
-  error: life-cycle-strategy
-  note: A drought-escaping organism avoids dry conditions by completing its life cycle before drought;
-    this moss instead survives long dry spells.
+  error: recovery-confused-with-tolerance
+  note: 'Resilience describes recovery after a disturbance, but the passage specifically limits
+    recovery: sudden rehydration ruptured many cells.'
 - option: C
   error: exposure-strategy
   note: A drought-avoiding organism limits exposure to dry conditions, whereas the trials show these
