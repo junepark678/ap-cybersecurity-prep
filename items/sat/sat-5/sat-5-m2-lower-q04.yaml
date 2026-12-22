@@ -1,0 +1,134 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q04
+slot:
+  number: 4
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-04
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 55
+  calculator_use: fit
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: least-squares-prediction
+  concept: linear-regression
+  evidence_kind: paired-data-table
+  direction: predict-output
+stem:
+- type: paragraph
+  text: A materials lab records the number of minutes a sample is heated and the amount of a compound
+    produced, in grams. The measurements are shown.
+- type: table
+  columns:
+  - Heating time (min)
+  - Compound produced (g)
+  rows:
+  - - '1'
+    - '12'
+  - - '2'
+    - '15'
+  - - '4'
+    - '18'
+  - - '5'
+    - '23'
+  alt: Heating time (min) 1, Compound produced (g) 12. Heating time (min) 2, Compound produced (g) 15.
+    Heating time (min) 4, Compound produced (g) 18. Heating time (min) 5, Compound produced (g) 23.
+- type: paragraph
+  text: A least-squares line is fit to the data. According to this model, how many grams are produced
+    after 6 minutes?
+rationale:
+- type: paragraph
+  text: Choice D is correct. For the four pairs, the means are x̄ = 3 and ȳ = 17. The slope is Σ(x − 3)(y
+    − 17)/Σ(x − 3)² = 25/10 = 2.5, so the intercept is 17 − 2.5(3) = 9.5. At 6 minutes the model predicts
+    2.5(6) + 9.5 = 24.5 grams. Equivalently, the fitted line is y = 2.5x + 9.5, which gives the same prediction.
+- type: paragraph
+  text: Choice A is incorrect. Fitting only the middle points (2, 15) and (4, 18) gives slope 1.5 and
+    intercept 12, so the resulting prediction at 6 is 21.
+- type: paragraph
+  text: Choice B is incorrect. Evaluating the fitted line at 5 minutes instead of the requested 6 gives
+    2.5(5) + 9.5 = 22.
+- type: paragraph
+  text: Choice C is incorrect. Reports the last observed output, 23 grams, instead of using the fitted
+    line to predict the output at 6 minutes.
+distractors:
+- option: A
+  error: fits-middle-pair-only
+  note: Fits only (2, 15) and (4, 18), giving y = 1.5x + 12 and prediction 21 at x = 6.
+- option: B
+  error: uses-previous-input
+  note: 'Evaluates the correct fitted line at 5 instead of 6: 2.5(5) + 9.5 = 22.'
+- option: C
+  error: reports-last-observation
+  note: Reports the last observed output of 23 grams rather than predicting at 6 minutes.
+skeleton: Fit a least-squares linear model to paired measurements and use it to predict a value beyond
+  the observed inputs.
+params:
+  t1: 1
+  g1: 12
+  t2: 2
+  g2: 15
+  t3: 4
+  g3: 18
+  t4: 5
+  g4: 23
+  time: 6
+task: how many grams are produced after 6 minutes?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Heating time (min)
+- in: stem
+  at: 1.columns.1
+  text: Compound produced (g)
+- in: stem
+  at: 1.rows.0.0
+  text: <<t1>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<g1>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<t2>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<g2>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<t3>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<g3>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<t4>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<g4>>
+- in: stem
+  at: '2'
+  text: A least-squares line is fit to the data. According to this model, how many grams are produced
+    after <<time>> minutes?
+options:
+  A: '21.0'
+  B: '22.0'
+  C: '23.0'
+  D: '24.5'
+key: D
+calculator_path:
+- op: plot
+  expr: 2.5*x+9.5
+  reads: At x = 6, the fitted line gives 24.5 grams.
