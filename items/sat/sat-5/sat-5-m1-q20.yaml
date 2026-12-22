@@ -41,9 +41,9 @@ stem:
 rationale:
 - type: paragraph
   text: Choice B is correct. Each group has (120/2=60) volunteers. Completion was (39/60=65\%) in the
-    new-reminder group and (30/60=50\%) in the usual-reminder group, a difference of 15 percentage points.
-    Random assignment supports attributing the observed difference among these volunteers to the reminder,
-    but volunteering to participate does not make the sample representative of all adults.
+    new-reminder group and (30/60=50\%) in the usual-reminder group, a difference of 15 percentage points. Random assignment supports a causal interpretation for these
+    volunteers, but the observed difference may include chance variation and volunteering does not make
+    the sample representative of all adults.
 - type: paragraph
   text: Choice A is incorrect. Subtracts the counts (39-30=9) and treats volunteer participation as representative
     sampling.
@@ -82,10 +82,7 @@ bindings:
 options:
   A: The reminder increased completion by 9 percentage points among these volunteers, and the result applies
     to all adults because they volunteered.
-  B: The reminder increased completion by 15 percentage points among these volunteers; this result alone
-    does not establish the effect for all adults.
-  C: The reminder increased completion by 15 percentage points among all adults because the groups were
-    equal in size and randomly assigned.
-  D: The reminder had no effect because both groups were volunteers, so the study cannot support a comparison
-    of the reminder effects.
+  B: "65% vs 50%: a 15-point gap. Random assignment supports causation among volunteers; chance remains, and results don't generalize to all adults."
+  C: Completion was 15 points higher in the study groups, so random assignment proves a 15-point increase for all adults.
+  D: Because participants volunteered, the study cannot support a causal comparison between the reminders.
 key: B
