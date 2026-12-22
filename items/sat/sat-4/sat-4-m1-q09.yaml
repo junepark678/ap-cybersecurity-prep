@@ -1,0 +1,116 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: weighted-mean-from-frequency-table
+  concept: mean-with-frequencies
+  evidence_kind: two-column-frequency-table
+  direction: divide-weighted-sum-by-total-frequency
+stem:
+- type: paragraph
+  text: A workshop recorded the number of completed tasks for each participant. The table shows the number
+    of Participants at each task count. What was the mean number of completed tasks per participant?
+- type: table
+  columns:
+  - Tasks completed
+  - Participants
+  rows:
+  - - '4'
+    - '1'
+  - - '6'
+    - '2'
+  - - '8'
+    - '2'
+  - - '10'
+    - '1'
+  alt: Tasks completed 4, Participants 1. Tasks completed 6, Participants 2. Tasks completed 8, Participants
+    2. Tasks completed 10, Participants 1.
+rationale:
+- type: paragraph
+  text: 'The weighted sum is 4(1) + 6(2) + 8(2) + 10(1) = 42, and the total number of participants is
+    1 + 2 + 2 + 1 = 6. Thus the mean is 42/6 = 7. As a second method, the frequency pattern is symmetric
+    around 7: one observation is 4 and one is 10, while two are 6 and two are 8, so the pairs each average
+    7.'
+distractors:
+- value: '10.5'
+  error: divides-by-category-count
+  note: Divides the weighted sum 42 by the four distinct task-count categories instead of by the 6 participants.
+- value: '8'
+  error: uses-most-common-value-as-mean
+  note: Reports 8 because it is one of the most frequent counts, although the mean is 7.
+- value: '42'
+  error: reports-weighted-sum
+  note: Calculates the weighted sum 42 but does not divide by the 6 participants.
+skeleton: Find a weighted mean from a frequency table by dividing the sum of all observations by the number
+  of observations.
+params:
+  v4: 4
+  v6: 6
+  v8: 8
+  v10: 10
+  count4: 1
+  count6: 2
+  count8: 2
+  count10: 1
+task: What was the mean number of completed tasks per participant?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Tasks completed
+- in: stem
+  at: 1.columns.1
+  text: Participants
+- in: stem
+  at: 1.rows.0.0
+  text: <<v4>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<count4>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<v6>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<count6>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<v8>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<count8>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<v10>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<count10>>
+- in: path
+  text: (<<v4>>*<<count4>>+<<v6>>*<<count6>>+<<v8>>*<<count8>>+<<v10>>*<<count10>>)/(<<count4>>+<<count6>>+<<count8>>+<<count10>>)
+key:
+- '7'
+calculator_path:
+- op: evaluate
+  expr: (4*1+6*2+8*2+10*1)/(1+2+2+1)
+  reads: '7'

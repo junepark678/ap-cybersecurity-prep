@@ -1,0 +1,37 @@
+schema_version: 1
+id: sat-4-m1-q10
+kind: function-graph
+title: Workshop output by setting
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 15
+grid:
+  step: 1
+scale: 25
+curves:
+- id: output
+  expr: 2*x+3
+  domain:
+  - 0
+  - 5
+points:
+- curve: output
+  x: 1
+  y: 5
+  mark: filled
+  label:
+    text: (1, 5)
+    dx: 8
+    dy: -8
+- curve: output
+  x: 4
+  y: 11
+  mark: filled
+  label:
+    text: (4, 11)
+    dx: -48
+    dy: 14
