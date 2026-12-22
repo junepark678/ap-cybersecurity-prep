@@ -120,12 +120,12 @@ def check_q08() -> dict:
         "e",
         "upper_bound",
         task=(
-            "Which interval contains all values of x that satisfy both "
+            "Which interval represents the solution set of the system "
             "−3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?"
         ),
         bindings=[
             c.bound(
-                "stem", "Which interval contains all values of x that satisfy both "
+                "stem", "Which interval represents the solution set of the system "
                 "<<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>> and 2x + 1 < <<upper_bound>>?"
             )
         ],

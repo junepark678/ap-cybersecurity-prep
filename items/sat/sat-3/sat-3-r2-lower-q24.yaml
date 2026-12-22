@@ -24,16 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-selection
-  concept: specific-hardware-example
-  evidence_kind: general-claim-followed-by-instance
-  direction: illustrate-general-finding
+  concept: remaining-accessibility-obstacle
+  evidence_kind: benefit-followed-by-unresolved-obstacle
+  direction: concede-limitation-after-improvement
 passage:
   kind: text
   paragraphs:
   - A city planning team reviewed upgrades already in use to make an old rail depot easier to use
     for public programs. After reviewing them, the team reported that accessible hardware could help
     volunteers move supplies through the building. A broad lever already fitted to the storeroom
-    door let volunteers open it while carrying boxes. ______ delivery carts still had to wait at the
+    door let volunteers open it while carrying boxes. ______ delivery carts had to wait at the
     narrow exterior entrance while workers moved supplies through. Widening that entrance was
     scheduled for a later phase.
 stem:
@@ -42,13 +42,13 @@ stem:
 options:
   A: Therefore,
   B: For example,
-  C: Likewise,
+  C: Instead,
   D: Even so,
 key: D
 support:
   quotes:
   - A broad lever already fitted to the storeroom door let volunteers open it while carrying boxes.
-  - delivery carts still had to wait at the narrow exterior entrance while workers moved supplies through.
+  - delivery carts had to wait at the narrow exterior entrance while workers moved supplies through.
 rationale:
 - type: paragraph
   text: Choice D is correct. “Even so” correctly marks the entrance delay as a remaining obstacle
@@ -60,8 +60,8 @@ rationale:
   text: Choice B is incorrect. “For example” introduces an instance of a preceding claim, but the
     sentence describes an unresolved problem rather than an example of the lever's benefit.
 - type: paragraph
-  text: Choice C is incorrect. “Likewise” would present the cart delay as another parallel benefit,
-    although it is a remaining obstacle.
+  text: Choice C is incorrect. “Instead” would present the cart delay as a replacement for the lever’s
+    benefit, although the passage describes a separate obstacle that remains alongside that benefit.
 distractors:
 - option: A
   error: unsupported-result
@@ -73,5 +73,4 @@ distractors:
     describes an unresolved problem rather than an example of the lever''s benefit.'
 - option: C
   error: false-parallel
-  note: 'Choice C: “Likewise” would present the cart delay as another parallel benefit, although it is a remaining
-    obstacle.'
+  note: 'Choice C: “Instead” would present the cart delay as a replacement for the lever’s benefit, although the passage describes a separate obstacle that remains alongside that benefit.'
