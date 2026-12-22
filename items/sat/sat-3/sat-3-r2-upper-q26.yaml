@@ -24,31 +24,34 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes
-  concept: repeated-matched-sampling
-  evidence_kind: paired-time-series
-  direction: explains-value-of-repeated-comparison
+  concept: repeated-matched-sampling-with-causal-restraint
+  evidence_kind: paired-time-series-with-shared-weather
+  direction: explains-what-schedule-can-and-cannot-establish
 passage:
   kind: notes
   lead: 'A science center is preparing a concise caption about repeated measurements of pond algae
     after rainfall:'
   notes:
   - Rain can carry nutrients into a pond, potentially changing algae concentration.
-  - The team sampled a storm-affected pond each morning for five days after a storm.
-  - A nearby pond without recent rainfall was sampled on the same mornings.
-  - Algae concentration in the storm-affected pond rose on days two and three, then declined; the
-    comparison pond showed little change.
+  - A storm-affected pond and a nearby pond without recent rainfall were sampled on the same five
+    mornings after the storm.
+  - The affected pond’s algae concentration rose on days two and three, then declined; the comparison
+    pond showed little change.
+  - The ponds received the same regional weather, but only the affected pond received the storm’s
+    runoff; the team did not measure nutrient levels or sample other storms.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to explain the schedule's value?
+  text: Which choice best uses the notes to explain what the sampling schedule allows the team to
+    conclude?
 options:
-  A: The two ponds were sampled after a storm, proving rainfall causes algae to rise in any pond
-    that receives nutrients.
-  B: Repeated morning measurements captured a rise and decline in the affected pond while the comparison
-    pond changed little.
-  C: The team waited until the affected pond’s concentration returned to its earlier level before
-    sampling the other pond.
-  D: The affected pond’s algae rose throughout the five days, whereas the comparison pond declined
-    steadily.
+  A: The shared weather and stable comparison pond show that storm runoff caused the affected pond’s
+    temporary rise, although nutrient levels were not measured.
+  B: Sampling both ponds on the same mornings captured a temporary difference after the storm, but
+    the unmeasured nutrients and single storm limit a causal claim.
+  C: Because the comparison pond showed little change, the team can rule out regional weather and
+    attribute the affected pond’s rise to nutrients in the runoff.
+  D: The five-day schedule shows that runoff increased algae for the full period, with the comparison
+    pond confirming the duration of the effect.
 key: B
 support:
   notes:
@@ -57,32 +60,35 @@ support:
   - 3
   - 4
   quotes:
-  - The team sampled a storm-affected pond each morning for five days after a storm.
-  - A nearby pond without recent rainfall was sampled on the same mornings.
-  - Algae concentration in the storm-affected pond rose on days two and three, then declined; the
-    comparison pond showed little change.
+  - A storm-affected pond and a nearby pond without recent rainfall were sampled on the same five
+    mornings after the storm.
+  - The affected pond’s algae concentration rose on days two and three, then declined; the comparison
+    pond showed little change.
+  - The ponds received the same regional weather, but only the affected pond received the storm’s
+    runoff; the team did not measure nutrient levels or sample other storms.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The repeated matched schedule captures change over time and gives a
-    same-day comparison with little change.
+  text: Choice B is correct. Repeated same-morning samples establish the timing and temporary nature
+    of the difference, while the comparison and shared weather provide context. Without nutrient
+    measurements or another storm, the notes do not isolate runoff as the cause.
 - type: paragraph
-  text: Choice A is incorrect. One storm and two ponds cannot prove a universal causal effect; the
-    measurements also show a later decline.
+  text: Choice A is incorrect. It recognizes the comparison and shared weather but still assigns a
+    cause the team did not measure; one event also cannot establish a general effect.
 - type: paragraph
-  text: Choice C is incorrect. Both ponds were sampled on the same mornings, so the comparison was
-    not delayed until the affected pond returned to an earlier level.
+  text: Choice C is incorrect. Little change in the comparison pond does not rule out every weather
+    difference or establish nutrients as the cause; those levels were not measured.
 - type: paragraph
-  text: Choice D is incorrect. The affected pond declined after day three, and the comparison pond
-    showed little change rather than a steady decline.
+  text: Choice D is incorrect. The affected pond declined after day three, so the increase did not
+    last the full period; the comparison pond does not establish that duration.
 distractors:
 - option: A
   error: universal-causation
-  note: One storm and two ponds cannot prove a universal causal effect; the measurements also show
-    a later decline.
+  note: It recognizes the comparison and shared weather but still assigns a cause the team did not
+    measure; one event also cannot establish a general effect.
 - option: C
-  error: misstates-timing
-  note: Both ponds were sampled on the same mornings, so the comparison was not delayed until the
-    affected pond returned to an earlier level.
+  error: overstates-causal-control
+  note: Little change in the comparison pond does not rule out every weather difference or establish
+    nutrients as the cause; those levels were not measured.
 - option: D
   error: reverses-trend
   note: The affected pond declined after day three, and the comparison pond showed little change
