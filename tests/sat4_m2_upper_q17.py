@@ -155,25 +155,40 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound("stem", "<<cn>>", "1.rows.2.2"),
         ],
     )
+    recorded_a = item["stem"][1]["rows"][0]
+    printed_ac, printed_an = (int(value) for value in recorded_a[1:])
     checks.need(
-        ac == 14 + an and an == 8,
-        "Workshop A audit correction is not half of its recorded noncompletions",
+        (printed_ac, printed_an) == (ac, an),
+        "printed Workshop A row must match the original recorded params",
     )
-    answer = Fraction(ac, ac + bc)
-    ratio_share = Fraction(1, 1 + Fraction(bc, ac))
-    checks.need(answer == ratio_share == Fraction(11, 24), "conditional share methods disagree")
+    checks.need(
+        an % 2 == 0,
+        "half of Workshop A's recorded noncompletions must be a whole number",
+    )
+    moved = an // 2
+    corrected_ac, corrected_an = ac + moved, an - moved
+    checks.need(
+        corrected_ac + corrected_an == printed_ac + printed_an,
+        "Workshop A audit correction did not conserve its total",
+    )
+    answer = Fraction(corrected_ac, corrected_ac + bc)
+    ratio_share = Fraction(1, 1 + Fraction(bc, corrected_ac))
+    checks.need(answer == ratio_share, "conditional share methods disagree")
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == Fraction(458, 1000)])
+    def rounded(value: Fraction) -> Fraction:
+        return Fraction(round(1000 * float(value)), 1000)
+
+    checks.keyed(item, [k for k, v in options.items() if v == rounded(answer)])
     wrong = {
-        "ignores-audit": Fraction(14, 14 + bc),
-        "updates-numerator-only": Fraction(ac, 40),
-        "uses-a-row-rate": Fraction(round(1000 * ac / (ac + an)), 1000),
+        "ignores-audit": rounded(Fraction(printed_ac, printed_ac + bc)),
+        "updates-numerator-only": rounded(Fraction(corrected_ac, printed_ac + bc)),
+        "uses-a-row-rate": rounded(Fraction(corrected_ac, corrected_ac + corrected_an)),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "22/(22+26)=11/24≈0.458",
+        f"{corrected_ac}/({corrected_ac}+{bc})={answer}≈{float(answer):.3f}",
         ["correct A's completed count from the audit", "restrict completed counts to A/B"],
         [answer],
     )
