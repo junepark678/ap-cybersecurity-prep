@@ -30,11 +30,11 @@ fingerprint:
   direction: find-hypotenuse
 stem:
 - type: paragraph
-  text: From level ground, the angle of elevation to a mast top is 30°. The straight-line distance to
-    the top is 24 meters.
+  text: A vertical mast stands on level ground. An observer on the same level ground measures a 30° angle
+    of elevation to its top. The straight-line distance from the observer to the top is 24 meters.
 - type: paragraph
-  text: A cable runs from the mast top to an anchor 16 meters from its base on the opposite side. What
-    is the cable length, in meters?
+  text: A cable runs from the mast top to an anchor 16 meters from its base on the opposite side of the
+    mast from the observer. What is the cable length, in meters, to the nearest meter?
 rationale:
 - type: paragraph
   text: Choice A is correct. In the observation triangle, the mast height is opposite the 30° angle, so
@@ -67,14 +67,12 @@ params:
   angle: 30
   sight: 24
   offset: 16
-task: What is the cable length, in meters?
+task: What is the cable length, in meters, to the nearest meter?
 bindings:
 - in: stem
-  text: From level ground, the angle of elevation to a mast top is <<angle>>°. The straight-line distance
-    to the top is <<sight>> meters.
+  text: A vertical mast stands on level ground. An observer on the same level ground measures a <<angle>>° angle of elevation to its top. The straight-line distance from the observer to the top is <<sight>> meters.
 - in: stem
-  text: A cable runs from the mast top to an anchor <<offset>> meters from its base on the opposite side.
-    What is the cable length, in meters?
+  text: A cable runs from the mast top to an anchor <<offset>> meters from its base on the opposite side of the mast from the observer. What is the cable length, in meters, to the nearest meter?
 options:
   A: '20'
   B: '24'
