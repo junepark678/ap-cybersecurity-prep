@@ -28,8 +28,11 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"After expanding and combining like terms, what is the coefficient of \(x\) in "
-                r"\((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\)?",
+                r"For \(x>4\), the difference between the areas of two rectangular beds "
+                r"with side lengths \(x+<<a>>\), \(x-<<b>>\) and "
+                r"\(<<c>>x+<<d>>\), \(x-<<e>>\) meters is "
+                r"\((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). After expanding, "
+                r"what is the coefficient of \(x\)?",
             )
         ],
     )
@@ -149,7 +152,7 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "reverses-output-order": fr - fl,
         "adds-instead-of-subtracting": fl + fr,
-        "reports-y-intercept": constant,
+        "substitutes-y-intercept-for-left-output": constant - fr,
     }
     for distractor in item["distractors"]:
         checks.need(options[distractor["option"]] == wrong[distractor["error"]],
