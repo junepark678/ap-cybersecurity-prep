@@ -43,8 +43,7 @@ key: D
 support:
   quotes:
   - visitor survey found comparisons difficult when notebooks covered different periods
-  - The curator chose the shared date
-  - Letters show leaders chose pages from different stages of their work
+  - The curator chose the shared date and labeled each notebook with its leader’s departure date; the dates differ.
 rationale:
 - type: paragraph
   text: >-
@@ -52,8 +51,7 @@ rationale:
     different periods easier to compare. Because the leaders departed on different dates, entries
     recorded on the same calendar date can fall at different elapsed stages of their expeditions.
 - type: paragraph
-  text: Choice A is incorrect. Departure dates identify when expeditions began, but they do not
-    identify which pages leaders originally chose for display.
+  text: Choice A is incorrect. The labels provide the expeditions’ departure dates; they cannot identify which pages the leaders originally chose for display.
 - type: paragraph
   text: Choice B is incorrect. Different departure dates mean that a shared calendar date can fall
     at different elapsed stages, not the same stage, across expeditions.
@@ -63,11 +61,10 @@ rationale:
 distractors:
 - option: A
   error: misreads-label-purpose
-  note: The curator chose a shared date, and the labels name leaders. They provide no information about whether an expedition leader originally chose the displayed page.
+  note: The labels provide departure dates, not information about which pages the expedition leaders originally chose for display.
 - option: B
   error: misreads-common-date
-  note: A shared date aligns one point across notebooks; it does not present each expedition’s stages
-    in sequence.
+  note: Because the notebooks have different departure dates, a shared calendar date falls at different elapsed durations in the expeditions; it cannot match them at the same elapsed stage.
 - option: C
   error: confuses-comparison-with-sequence
   note: A shared date aligns entries across notebooks, but it does not arrange each expedition’s entries in sequence.

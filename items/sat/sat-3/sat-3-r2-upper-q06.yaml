@@ -26,7 +26,7 @@ fingerprint:
   task_shape: sentence-function
   concept: failed-first-approach
   evidence_kind: method-sequence
-  direction: motivation
+  direction: outcome-addresses-both-problems
 passage:
   kind: text
   paragraphs:
@@ -40,14 +40,14 @@ stem:
   text: What is the function of the final sentence in the text?
 options:
   A: It reports the result of adjusting the bands separately to address the masking and harshness.
-  B: It explains why separating the recording into frequency bands was necessary.
+  B: It shows that using isolated frequency bands was the only effective way to make the woodwinds easier to hear.
   C: It suggests that the woodwinds’ band was the main reason for choosing separate adjustments.
-  D: It brings together the instruments’ frequency locations to explain the adjustment method.
+  D: It shows that the adjustments made every instrument equally easy to hear without changing any loud passage.
 key: A
 support:
   quotes:
-  - Raising the whole track made already-loud passages harsh
-  - The quiet woodwinds were clearer in a higher band, while bass and percussion dominated the low range.
+  - She adjusted the bands independently.
+  - The woodwinds became easier to hear without making the already-loud passages harsh.
 rationale:
 - type: paragraph
   text: >-
@@ -55,21 +55,19 @@ rationale:
     the woodwinds became easier to hear, while already-loud passages did not become harsh. This
     outcome addresses both the masking problem and the limitation of raising the whole track.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence gives the result of adjusting the bands independently;
-    the second sentence explains why separating the recording into bands was necessary.
+  text: Choice B is incorrect. The sentence reports that the woodwinds became easier to hear, but the passage does not establish that isolated frequency bands were the only effective method.
 - type: paragraph
   text: Choice C is incorrect. The final sentence reports the result for the woodwinds but does not
     say that their band was the main reason for selecting independent adjustments.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence reports an outcome, rather than drawing together
-    the instruments’ frequency locations to explain why the bands were adjusted independently.
+  text: Choice D is incorrect. The sentence reports better audibility for the woodwinds and no added harshness in already-loud passages; it does not say every instrument became equally easy to hear or that no loud passage changed.
 distractors:
 - option: B
-  error: confuses-outcome-with-setup
-  note: The final sentence reports the result of adjusting the bands independently; it does not explain why separating the recording into bands was necessary.
+  error: overstates-method-exclusivity
+  note: The result shows that independent band adjustments helped in this case, but the passage does not establish that isolated frequency bands were the only effective way to make the woodwinds easier to hear.
 - option: C
   error: overstates-reason
   note: The final sentence reports that the woodwinds became easier to hear, but does not identify their band as the main reason for choosing independent adjustments.
 - option: D
-  error: confuses-outcome-with-explanation
-  note: The final sentence reports the outcome of the adjustments rather than explaining their method through the instruments’ frequency locations.
+  error: overgeneralizes-outcome
+  note: The sentence says the woodwinds became easier to hear without making already-loud passages harsh; it does not claim equal audibility for every instrument or no change to any loud passage.
