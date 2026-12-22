@@ -33,41 +33,46 @@ def check_q15(item=None):
         "rightcoef",
         "rightconst",
         "rightadd",
-        task="Find \\(x\\) when A exceeds B by 6 dollars.",
+        task="Find \\(x\\) when A exceeds B by 24 dollars.",
         bindings=[
             bound(
                 "stem",
-                "A charges \\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+F\\); "
+                "A charges \\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+Fx\\), "
+                "with per-unit surcharge \\(F\\); "
                 "B charges \\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\). "
-                "The unknown fee \\(F\\) makes prices match at <<calibration_order>> units. "
+                "Prices match at <<calibration_order>> units. "
                 "Find \\(x\\) when A exceeds B by <<requested_gap>> dollars.",
             )
         ],
     )
     slope_l, const_l = lm * lc, -lm * ls + la
     slope_r, const_r = rm * rc, rm * rk + ra
-    fixed_fee = (slope_r * calibration + const_r) - (slope_l * calibration + const_l)
-    x = calibration + gap / (slope_l - slope_r)
-    need((fixed_fee, x) == (30, 16), "q15 fee inference or price-gap solution is wrong")
-    left = lm * (lc * x - ls) + la + fixed_fee
+    surcharge = (slope_r * calibration + const_r - slope_l * calibration - const_l) / calibration
+    calibrated_slope_l = slope_l + surcharge
+    x = calibration + gap / (calibrated_slope_l - slope_r)
+    need(
+        (surcharge, calibrated_slope_l, x) == (3, 9, 16),
+        "q15 surcharge inference or price-gap solution is wrong",
+    )
+    left = lm * (lc * x - ls) + la + surcharge * x
     right = rm * (rc * x + rk) + ra
     need(left - right == gap, "q15 quotes do not have the requested difference")
     need(
-        (slope_l * calibration + const_l + fixed_fee) == (slope_r * calibration + const_r),
-        "q15 inferred fee does not satisfy the calibration condition",
+        ((slope_l + surcharge) * calibration + const_l) == (slope_r * calibration + const_r),
+        "q15 inferred surcharge does not satisfy the calibration condition",
     )
     need(
-        calibration == 10 and gap == 6 and fixed_fee == 30,
-        "q15 calibration inputs or inferred fixed fee changed",
+        calibration == 10 and gap == 24 and surcharge == 3,
+        "q15 calibration inputs or inferred surcharge changed",
     )
     need(
-        (calibration, calibration - gap, gap) == (10, 4, 6),
+        (calibration, calibration - gap / (calibrated_slope_l - slope_r), gap) == (10, 4, 24),
         "q15 reversed-gap distractor is wrong",
     )
     key = entry_checks(item, [x])
     return record(
         "exact",
-        "Infer the fixed fee from the calibration order, then solve and check the price gap.",
+        "Infer the per-unit surcharge from calibration, then solve and check the price gap.",
         ["linear-model equality", "substitution into both models"],
         key,
     )
@@ -118,19 +123,23 @@ def check_q16(item=None):
     expected = {"A": "3x²−2x−15", "B": "x²−15", "C": "−4x³+5x²−15", "D": "2x³−x²−15"}
     need(opts == expected, "q16 options changed")
     keyed(item, [k for k, v in expected.items() if v == "x²−15"])
+    wrong_expansions = {
+        "A": (0, 3, -2, -15),
+        "C": (-4, 5, 0, -15),
+        "D": (2, -1, 0, -15),
+    }
     need(
-        (3 - 2, -2, -15) == (1, -2, -15)
-        and (-4 + 5 - 15, -15) == (-14, -15)
-        and (2 - 1 - 15, -15) == (-14, -15)
-        and tuple(
-            expression
-            for expression in (
-                3 * known_input**2 - 2 * known_input - 15,
-                -4 * known_input**3 + 5 * known_input**2 - 15,
-                2 * known_input**3 - known_input**2 - 15,
+        all(
+            sum(
+                coefficient * known_input**power
+                for power, coefficient in enumerate(reversed(coeffs))
             )
+            == known_value
+            for coeffs in wrong_expansions.values()
         )
-        == (known_value, known_value, known_value),
+        and wrong_expansions["A"] == (0, 3, -2, -15)
+        and wrong_expansions["C"] == (-4, 5, 0, -15)
+        and wrong_expansions["D"] == (2, -1, 0, -15),
         "q16 distractors do not match the constrained value or their shifted-exponent errors",
     )
     return record(
