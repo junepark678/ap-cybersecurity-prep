@@ -40,8 +40,7 @@ rationale:
 - type: paragraph
   text: 'Choice A is incorrect. Subtracts twice the stated margin: 46−2(7)=32.'
 - type: paragraph
-  text: Choice B is incorrect. Uses 43% as the estimate after subtracting the count's last digit 2 from
-    46, then subtracts the stated margin 7 to get 36%.
+  text: 'Choice B is incorrect. Uses a misread margin of 9 percentage points: 46−9=37%.'
 - type: paragraph
   text: Choice C is incorrect. Subtracts 8 percentage points rather than the stated 7 from the 46% estimate,
     giving 38%.
@@ -50,9 +49,8 @@ distractors:
   error: subtracts-margin-twice
   note: 'Subtracts twice the stated margin: 46−2(7)=32.'
 - option: B
-  error: uses-count-as-percent
-  note: Uses 43% as the estimate after subtracting the count's last digit 2 from 46, then subtracts the
-    stated margin 7 to get 36%.
+  error: uses-margin-of-9
+  note: 'Uses a misread margin of 9 percentage points: 46−9=37%.'
 - option: C
   error: subtracts-one-extra-point
   note: Subtracts 8 percentage points rather than the stated 7 from the 46% estimate, giving 38%.
@@ -76,7 +74,7 @@ bindings:
   text: <<yes>>/<<n>>*100-<<moe>>
 options:
   A: '32'
-  B: '36'
+  B: '37'
   C: '38'
   D: '39'
 key: D
