@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-system-intersection
+  concept: elimination
+  evidence_kind: two-equation-system
+  direction: find-x-coordinate
+stem:
+- type: paragraph
+  text: The graphs of (3x + y = 76) and (x - y = 4) intersect at ((x,y)). What is the (x)-coordinate of
+    their intersection?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Adding 3x + y = 76 and x − y = 4 eliminates y and gives 4x = 80, so x = 20.
+    Alternatively, y = 76 − 3x and y = x − 4; equating gives 76 − 3x = x − 4, hence 80 = 4x and x = 20.
+- type: paragraph
+  text: Choice A is incorrect. This reports the coefficient of x in the first equation instead of the
+    intersection coordinate.
+- type: paragraph
+  text: Choice B is incorrect. Solving the system gives y = 16; this reports y even though the prompt
+    asks for x.
+- type: paragraph
+  text: Choice C is incorrect. Incorrectly subtracting 4 from 76 gives 72; dividing by the combined coefficient
+    4 then yields 18 instead of adding the constants.
+distractors:
+- option: A
+  error: reports-coefficient
+  note: This reports the coefficient of x in the first equation instead of the intersection coordinate.
+- option: B
+  error: reports-y-coordinate
+  note: Solving the system gives y = 16; this reports y even though the prompt asks for x.
+- option: C
+  error: subtracts-constants
+  note: Incorrectly subtracting 4 from 76 gives 72; dividing by the combined coefficient 4 then yields
+    18 instead of adding the constants.
+skeleton: Solve a two-equation linear system and identify the requested coordinate.
+params:
+  a: 3
+  b: 76
+  c: 4
+task: intersect
+bindings:
+- in: stem
+  text: The graphs of (<<a>>x + y = <<b>>) and (x - y = <<c>>) intersect at ((x,y)). What is the (x)-coordinate
+    of their intersection?
+- in: path
+  text: <<b>>-<<a>>*x
+- in: path
+  text: x-<<c>>
+- in: path
+  text: (<<b>>+<<c>>)/(<<a>>+1)
+options:
+  A: '3'
+  B: '16'
+  C: '18'
+  D: '20'
+key: D
+calculator_path:
+- op: plot
+  expr: 76-3*x
+  reads: line y = 76 − 3x
+- op: plot
+  expr: x-4
+  reads: line y = x − 4
+- op: evaluate
+  expr: (76+4)/(3+1)
+  reads: '20'
