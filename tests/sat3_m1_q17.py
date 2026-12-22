@@ -319,6 +319,21 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         and Decimal(5) ** 2 - Decimal(11) * Decimal(5) + 2 < 0,
         "quadratic roots and between-roots sign check disagree",
     )
+    checks.need(
+        (Decimal("0.2") - low) > 0
+        and (Decimal("0.2") - high) < 0
+        and (Decimal("10.8") - low) > 0
+        and (Decimal("10.8") - high) < 0
+        and Decimal("0.2") ** 2 - 11 * Decimal("0.2") + 2 < 0
+        and Decimal("10.8") ** 2 - 11 * Decimal("10.8") + 2 < 0,
+        "rounded boundaries were mistaken for exact equality crossings",
+    )
+    rationale = " ".join(block["text"] for block in item["rationale"])
+    checks.need(
+        all(token in rationale for token in ("0.1849", "10.8151", "not equality", "rounded"))
+        and "Choice A" in rationale and "Choice D" in rationale,
+        "worked solutions must distinguish exact crossings from rounded boundaries",
+    )
     return checks.record(
         "exact",
         f"Below the line between crossings at approximately {rounded_low} and {rounded_high}.",
