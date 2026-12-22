@@ -24,39 +24,41 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: equate-distributed-linear-models
+  task_shape: calibrate-and-compare-distributed-linear-models
   concept: linear-equations
   evidence_kind: symbolic
   direction: solve-variable
 stem:
 - type: paragraph
-  text: Two pricing models charge \(1.5(4x-6)+0.5\) dollars and \(1.25(4x+8)+21.5\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
+  text: A charges \(1.5(4x-6)+0.5+F\); B charges \(1.25(4x+8)+21.5\). The unknown fee \(F\) makes prices match at 10 units. Find \(x\) when A exceeds B by 6 dollars.
 rationale:
 - type: paragraph
-  text: 'Distribute both rates before equating: the first model is \(6x-\frac{17}{2}\), and the second is \(5x+\frac{63}{2}\). Thus \(6x-\frac{17}{2}=5x+\frac{63}{2}\), so subtracting \(5x\) and adding \(\frac{17}{2}\) gives \(x=40\). Substitution checks the result: both charges are \(\frac{463}{2}\) dollars. Independently, their difference simplifies to \(x-40\), which vanishes only at 40. The exact response is 40.'
+  text: 'The first quote simplifies to \(6x-\frac{17}{2}+F\), while the second is \(5x+\frac{63}{2}\). Their equality at \(x=10\) gives \(60-\frac{17}{2}+F=50+\frac{63}{2}\), so \(F=30\). With that fee, the first quote minus the second is \(x-10\). Requiring this difference to be 6 gives \(x=16\). At that order size the quotes are \(\frac{235}{2}\) and \(\frac{223}{2}\), a difference of 6. The exact response is 16.'
 distractors:
-- value: '18.5'
-  error: omits-right-addend
-  note: Drops the final 21.5, leaving right constant 10; equating then gives x=18.5.
-- value: '39'
-  error: constant-collection-slip
-  note: After correct distribution, makes the right constant \(\frac{63}{2}\) one unit too small, so the slope difference of 1 gives \(x=39\).
-- value: '0'
-  error: equates-inner-expressions-only
-  note: Ignores both models’ constant terms and sets their variable parts equal, yielding x=0.
-skeleton: Distribute fractional rates over nested linear expressions, equate the resulting models, and solve the linear equation.
+- value: '10'
+  error: stops-at-calibration
+  note: Finds the order size at which the quotes are equal but does not impose the requested 6-dollar difference.
+- value: '17'
+  error: adds-difference-to-order
+  note: Adds 7 rather than 6 to the known equality order size after correctly finding the fee.
+- value: '6'
+  error: ignores-initial-price-difference
+  note: Treats the requested price difference as the order size instead of accounting for the difference already present at 0 units.
+skeleton: Infer a fixed fee from a known equality, then model and solve a second price-difference condition.
 params:
   leftmult: 1.5
   leftcoef: 4
   leftsub: 6
   leftadd: 0.5
+  calibration_order: 10
+  requested_gap: 6
   rightmult: 1.25
   rightcoef: 4
   rightconst: 8
   rightadd: 21.5
-task: For what value of \(x\) are the charges equal?
+task: Find \(x\) when A exceeds B by 6 dollars.
 bindings:
 - in: stem
-  text: Two pricing models charge \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\) dollars and \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\) dollars for an order of \(x\) units. For what value of \(x\) are the charges equal?
+  text: A charges \(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+F\); B charges \(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\). The unknown fee \(F\) makes prices match at <<calibration_order>> units. Find \(x\) when A exceeds B by <<requested_gap>> dollars.
 key:
-- '40'
+- '16'

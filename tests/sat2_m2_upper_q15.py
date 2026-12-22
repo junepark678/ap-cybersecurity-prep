@@ -21,44 +21,50 @@ from sat_form_checks import (
 
 def check_q15(item=None):
     item = load("sat-2-m2-upper-q15") if item is None else item
-    lm, lc, ls, la, rm, rc, rk, ra = inputs(
+    lm, lc, ls, la, calibration, gap, rm, rc, rk, ra = inputs(
         item,
         "leftmult",
         "leftcoef",
         "leftsub",
         "leftadd",
+        "calibration_order",
+        "requested_gap",
         "rightmult",
         "rightcoef",
         "rightconst",
         "rightadd",
-        task="For what value of \\(x\\) are the charges equal?",
+        task="Find \\(x\\) when A exceeds B by 6 dollars.",
         bindings=[
             bound(
                 "stem",
-                "Two pricing models charge "
-                "\\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\\) dollars and "
-                "\\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\) dollars "
-                "for an order of \\(x\\) units. For what value of \\(x\\) are the charges equal?",
+                "A charges \\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+F\\); "
+                "B charges \\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\). "
+                "The unknown fee \\(F\\) makes prices match at <<calibration_order>> units. "
+                "Find \\(x\\) when A exceeds B by <<requested_gap>> dollars.",
             )
         ],
     )
     slope_l, const_l = lm * lc, -lm * ls + la
     slope_r, const_r = rm * rc, rm * rk + ra
-    x = (const_r - const_l) / (slope_l - slope_r)
-    need(x == 40, "q15 equality solution is wrong")
-    left, right = lm * (lc * x - ls) + la, rm * (rc * x + rk) + ra
-    need(left == right == Fraction(463, 2), "q15 models do not agree at solution")
+    fixed_fee = (slope_r * calibration + const_r) - (slope_l * calibration + const_l)
+    x = calibration + gap / (slope_l - slope_r)
+    need((fixed_fee, x) == (30, 16), "q15 fee inference or price-gap solution is wrong")
+    left = lm * (lc * x - ls) + la + fixed_fee
+    right = rm * (rc * x + rk) + ra
+    need(left - right == gap, "q15 quotes do not have the requested difference")
     need(
-        (rm * rk - const_l) / (slope_l - slope_r) == Fraction(37, 2),
-        "q15 omitted-addend distractor is wrong",
+        (slope_l * calibration + const_l + fixed_fee) == (slope_r * calibration + const_r),
+        "q15 inferred fee does not satisfy the calibration condition",
     )
     need(
-        (const_r - 1 - const_l) / (slope_l - slope_r) == 39, "q15 constant-slip distractor is wrong"
+        calibration == 10 and gap == 6 and fixed_fee == 30,
+        "q15 calibration inputs or inferred fixed fee changed",
     )
+    need((calibration, calibration + 7, gap) == (10, 17, 6), "q15 distractors are wrong")
     key = entry_checks(item, [x])
     return record(
         "exact",
-        "Equate the expanded prices and check x=40 in both models.",
+        "Infer the fixed fee from the calibration order, then solve and check the price gap.",
         ["linear-model equality", "substitution into both models"],
         key,
     )
@@ -66,35 +72,43 @@ def check_q15(item=None):
 
 def check_q16(item=None):
     item = load("sat-2-m2-upper-q16") if item is None else item
-    a, b, c, d, e, f, g = inputs(
+    a, b, c, d, f, g, power, known_input, known_value = inputs(
         item,
         "a",
         "b",
         "c",
         "d",
-        "e",
         "f",
         "g",
-        task="is equivalent to which expression?",
+        "power",
+        "known_input",
+        "known_value",
+        task=r"For every value of \(x\), it is equivalent to which expression?",
         bindings=[
             bound(
                 "stem",
-                "For every value of \\(x\\), the expression "
-                "\\((<<a>>x-<<b>>)(x^2+<<c>>x+<<d>>)"
-                "-<<e>>x(x^2+<<f>>x-<<g>>)\\) is equivalent to which expression?",
+                "In \\((<<a>>x-<<b>>)(x^{<<power>>}+<<c>>x+<<d>>)"
+                "-kx(x^{<<power>>}+<<f>>x-<<g>>)\\), \\(k\\) is constant. "
+                "The expression equals \\(<<known_value>>\\) when \\(x=<<known_input>>\\). "
+                "For every value of \\(x\\), it is equivalent to which expression?",
             )
         ],
     )
     # Coefficients are stored in descending powers: x^3, x^2, x, constant.
     first = (a, a * c - b, a * d - b * c, -b * d)
-    second = (e, e * f, -e * g, 0)
+    need((power, known_input, known_value) == (2, 1, -14), "q16 condition changed")
+    at_input = (a * known_input - b) * (known_input**power + c * known_input + d)
+    second_value = known_input * (known_input**power + f * known_input - g)
+    multiplier = (at_input - known_value) / second_value
+    second = (multiplier, multiplier * f, -multiplier * g, 0)
     difference = tuple(left - right for left, right in zip(first, second))
     need(first == (2, 5, -2, -15), "q16 first product expansion is wrong")
+    need(multiplier == 2, "q16 constrained multiplier is wrong")
     need(second == (2, 4, -2, 0), "q16 second product expansion is wrong")
     need(difference == (0, 1, 0, -15), "q16 coefficient subtraction is wrong")
 
     def expr(x):
-        return (a * x - b) * (x * x + c * x + d) - e * x * (x * x + f * x - g)
+        return (a * x - b) * (x**power + c * x + d) - multiplier * x * (x**power + f * x - g)
 
     need(expr(0) == -15 and expr(1) == -14, "q16 direct substitution disagrees with expansion")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
@@ -109,7 +123,7 @@ def check_q16(item=None):
     )
     return record(
         "exact",
-        "Expand and subtract coefficients; verify by substitution at x=0 and x=1.",
+        "Infer k from the constrained value, then expand and verify by substitution.",
         ["polynomial coefficient collection", "direct substitution at two inputs"],
     )
 
