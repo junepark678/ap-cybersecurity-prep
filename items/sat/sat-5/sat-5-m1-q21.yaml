@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q21
+slot:
+  number: 21
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: symmetric-polynomial-evaluation
+  concept: sum-product-identities
+  evidence_kind: symbolic
+  direction: evaluate-expression
+stem:
+- type: paragraph
+  text: For real numbers (p) and (q), (p+q=13) and (pq=36). What is the value of ((p-q)^{2})?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Since (p−q)²=(p+q)²−4pq, the value is 13²−4(36)=169−144=25. For a second
+    derivation, the numbers p and q have sum 13 and product 36, so they are 9 and 4 in either order; their
+    difference is 5, whose square is 25.
+- type: paragraph
+  text: Choice A is incorrect. The values with sum 13 and product 36 are 9 and 4, so reports their difference
+    5 without squaring it.
+- type: paragraph
+  text: Choice C is incorrect. Reports the supplied product pq rather than evaluating the requested squared
+    difference.
+- type: paragraph
+  text: Choice D is incorrect. Finds p²+q²=13²−2(36)=97 but does not subtract the remaining 2pq.
+distractors:
+- option: A
+  error: reports-unsquared-difference
+  note: The values with sum 13 and product 36 are 9 and 4, so reports their difference 5 without squaring
+    it.
+- option: C
+  error: reports-product
+  note: Reports the supplied product pq rather than evaluating the requested squared difference.
+- option: D
+  error: stops-at-sum-squares
+  note: Finds p²+q²=13²−2(36)=97 but does not subtract the remaining 2pq.
+skeleton: Use the square of a difference identity and the supplied sum and product to evaluate a symmetric
+  expression.
+params:
+  total: 13
+  product: 36
+  power: 2
+task: What is the value of
+bindings:
+- in: stem
+  text: For real numbers (p) and (q), (p+q=<<total>>) and (pq=<<product>>). What is the value of ((p-q)^{<<power>>})?
+options:
+  A: '5'
+  B: '25'
+  C: '36'
+  D: '97'
+key: B
