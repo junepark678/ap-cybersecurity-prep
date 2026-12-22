@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
   concept: council-authorization-staff-signoff
@@ -32,9 +32,9 @@ passage:
   paragraphs:
   - At a harbor council meeting, members considered replacing a storm-damaged footbridge. The council
     recorded a vote authorizing the bridge to open after the anchor bolts passed inspection. Separately,
-    the inspection chief said staff could issue the opening permit only after signing off on the
-    bolts. The chief has not yet signed off, and the bridge remains closed. Under the recorded vote,
-    the council’s authorization is ______.
+    the inspection chief said staff could issue the opening permit only after signing off on the bolts.
+    The chief has not yet signed off, and the bridge remains closed. Under the recorded vote, the council’s
+    authorization is ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -51,27 +51,27 @@ support:
   - The chief has not yet signed off, and the bridge remains closed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The council has recorded authorization, while staff still need to confirm
-    the bolts before releasing the opening permit; the authorization therefore depends on that sign-off.
+  text: Choice D is correct. The vote authorizes opening only after the bolts pass inspection. That condition
+    comes from the council itself. The chief separately explains when staff may issue the permit.
 - type: paragraph
-  text: Choice A is incorrect. An advisory motion would offer guidance rather than authorize staff
-    to release the permit, but the recorded motion authorizes opening after sign-off.
+  text: Choice A is incorrect. An advisory vote would offer guidance. This vote authorizes the bridge
+    to open once the bolts pass inspection.
 - type: paragraph
-  text: Choice B is incorrect. The passage gives no later power to withdraw an effective permit;
-    instead, staff must first sign off before the authorization can be used.
+  text: Choice B is incorrect. Revocable describes a decision that can be withdrawn. The vote specifies
+    a prerequisite for opening and says nothing about withdrawal.
 - type: paragraph
-  text: 'Choice C is incorrect. The recorded vote does not let the bridge open at once: staff must
-    first complete the anchor-bolt inspection and sign off.'
+  text: Choice C is incorrect. The vote requires the bolts to pass inspection before the bridge can open.
+    It gives no permission to open at once.
 distractors:
 - option: A
   error: nonbinding-guidance
-  note: An advisory motion would offer guidance rather than authorize staff to release the permit,
-    but the recorded motion authorizes opening after sign-off.
+  note: An advisory vote would offer guidance. This vote authorizes the bridge to open once the bolts
+    pass inspection.
 - option: B
   error: withdrawable-authorization
-  note: The passage gives no later power to withdraw an effective permit; instead, staff must first
-    sign off before the authorization can be used.
+  note: Revocable describes a decision that can be withdrawn. The vote specifies a prerequisite for opening
+    and says nothing about withdrawal.
 - option: C
   error: premature-effect
-  note: 'The recorded vote does not let the bridge open at once: staff must first complete the anchor-bolt
-    inspection and sign off.'
+  note: The vote requires the bolts to pass inspection before the bridge can open. It gives no permission
+    to open at once.

@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: infer-installation-year-from-use-duration-and-site-access
@@ -30,51 +30,50 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a summer 2024 exhibition, a wooden tide gauge was displayed with a record noting that it
-    had been installed one year earlier. Volunteers had shaped the gauge from salvaged cedar in
-    late 2022, then stored it while the marsh access path remained flooded. The path reopened only
-    after the spring thaw. ______, the volunteers carried the gauge out and secured it beside the
-    marsh channel.
+  - At a summer 2024 exhibition, a photograph showed a wooden tide gauge on a marsh channel. Its caption
+    marked the first anniversary of the gauge’s installation. Volunteers had finished shaping the gauge
+    from salvaged cedar and entered it in the workshop’s storage register in December 2022. ______, after
+    the marsh path reopened in spring, they carried the gauge to the channel and secured it to a post.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: The following year
   B: Meanwhile
-  C: Even so
+  C: Two years later
   D: Later that year
 key: A
 support:
   quotes:
   - At a summer 2024 exhibition
-  - a record noting that it had been installed one year earlier
-  - shaped the gauge from salvaged cedar in late 2022
-  - The path reopened only after the spring thaw
+  - the first anniversary of the gauge’s installation
+  - storage register in December 2022
+  - after the marsh path reopened in spring
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The volunteers made the gauge in late 2022, and the exhibit record
-    places installation one year before summer 2024. The spring thaw after late-2022 fabrication
-    fell in the year before the exhibition, making the first transition fit.
+  text: Choice A is correct. The exhibition record dates the installation to the summer of 2023, one year
+    before the exhibition. The preceding sentence ends in December 2022, so the installation took place
+    the following year.
 - type: paragraph
-  text: Choice B is incorrect. The volunteers could not reach the site until after the thaw, so
-    placement followed the fabrication period rather than occurring alongside it.
+  text: Choice B is incorrect. The storage entry and installation refer to different years. “Meanwhile”
+    would put the installation during the events described in the storage entry.
 - type: paragraph
-  text: Choice C is incorrect. The text presents site access and the later placement as steps in
-    a timeline, with no obstacle or opposing claim for this concession to signal.
+  text: Choice C is incorrect. Two years after the December 2022 entry would be in 2024, when the gauge
+    had already been in place for a year.
 - type: paragraph
-  text: Choice D is incorrect. This places installation later in the exhibition year, but the exhibit
-    record says the gauge had already been installed one year before the summer 2024 exhibition.
+  text: Choice D is incorrect. “That year” refers to 2022, the year of the storage entry. The exhibition
+    record dates the installation to 2023.
 distractors:
 - option: B
   error: overlap-not-sequence
-  note: The volunteers could not reach the site until after the thaw, so placement followed the
-    fabrication period rather than occurring alongside it.
+  note: The storage entry and installation refer to different years. “Meanwhile” would put the installation
+    during the events described in the storage entry.
 - option: C
-  error: unsupported-concession
-  note: The text presents site access and the later placement as steps in a timeline, with no obstacle
-    or opposing claim for this concession to signal.
+  error: counts-from-wrong-year
+  note: Two years after the December 2022 entry would be in 2024, when the gauge had already been in place
+    for a year.
 - option: D
   error: wrong-anchor-year
-  note: This places installation later in the exhibition year, but the exhibit record says the gauge
-    had already been installed one year before the summer 2024 exhibition.
+  note: “That year” refers to 2022, the year of the storage entry. The exhibition record dates the installation
+    to 2023.
