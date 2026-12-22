@@ -67,6 +67,6 @@ key:
 - '231'
 figure:
   alt: Graph of the curve f on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at (2, 3) and rises to (6, 35). The curve f has the marked points (0, 11) and (5, 21).
+  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at (2, 3) and rises to (6, 35). The curve f has the marked points (0, 11) (labelled) and (5, 21) (labelled).
   spec: figures/sat-3-m2-lower-q07.fig.yaml
   svg: figures/sat-3-m2-lower-q07.svg

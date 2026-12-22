@@ -27,6 +27,11 @@ points:
 - curve: f
   x: 0
   y: 11
+  label:
+    text: (0, 11)
 - curve: f
   x: 5
   y: 21
+  label:
+    text: (5, 21)
+    dx: -48
