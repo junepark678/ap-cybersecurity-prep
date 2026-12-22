@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The cooks records showed that the insulated cabinet reduced energy use.
-  B: The cook's records showed that the insulated cabinet reduced energy use.
-  C: The cooks, records showed that the insulated cabinet reduced energy use.
-  D: The cooks' records showed that the insulated cabinet reduced energy use.
+  A: The cooks record showed that the insulated cabinet reduced energy use.
+  B: The cook's record showed that the insulated cabinet reduced energy use.
+  C: The cooks, record showed that the insulated cabinet reduced energy use.
+  D: The cooks' record showed that the insulated cabinet reduced energy use.
 key: D
 support:
   convention: plural-possessive-apostrophe
@@ -51,23 +51,24 @@ support:
   - All five cooks on the cabinet team jointly maintained one shared record
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage states that all five cabinet-team cooks jointly maintained one shared record, so the plural possessive marks the records as belonging to the group.
+  text: Choice D is correct. All five cabinet-team cooks jointly maintained one shared record. The plural possessive cooks' marks the five possessors, while singular record matches the one jointly maintained record.
 - type: paragraph
   text: Choice A is incorrect. The plural noun cooks needs an apostrophe after the s to show that
-    the records belong to the group.
+    the one record belongs to the group; it does not mark the plural possessive required for five cooks.
 - type: paragraph
-  text: Choice B is incorrect. This singular possessive assigns the shared record to one cook, although the passage says all five cabinet-team cooks jointly maintained it.
+  text: Choice B is incorrect. The singular possessive cook's assigns the record to one cook, although the passage says all five cabinet-team cooks jointly maintained it.
 - type: paragraph
-  text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase.
+  text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase; it does not mark the five cooks as possessors of the one record.
 distractors:
 - option: A
   error: missing-apostrophe
-  note: The plural noun cooks needs an apostrophe after the s to show that the records belong to
-    the group.
+  note: The plural noun cooks needs an apostrophe after the s to show that the one record belongs to
+    all five cooks.
 - option: B
   error: wrong-number
-  note: This singular possessive assigns the jointly collected records to one cook, contrary to
-    the passage.
+  note: This singular possessive assigns the one jointly maintained record to one cook, contrary to
+    the passage's statement that all five cooks maintained it.
 - option: C
   error: comma-error
-  note: A comma cannot show ownership and incorrectly breaks the noun phrase.
+  note: A comma cannot show ownership and incorrectly breaks the noun phrase; it does not mark the five
+    cooks as possessors of the one record.

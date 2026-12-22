@@ -38,36 +38,41 @@ stem:
 - type: paragraph
   text: Which choice best describes the function of the examples in the text?
 options:
-  A: show that a quiet street can still have intermittent human activity
-  B: demonstrate that residents prefer outdoor games to indoor recreation
-  C: argue that shopkeepers should replace traffic with recorded music
-  D: show that the avenue's traffic is caused by neighborhood businesses
+  A: show that local activity makes quiet streets sound occupied without producing steady noise
+  B: show that activity on both blocks creates continuous sound through the evening
+  C: illustrate residents’ responses to the traffic noise heard on the avenue
+  D: distinguish the sounds made on the two neighborhood blocks from traffic
 key: A
 support:
   quotes:
+  - quiet streets are not necessarily empty ones
   - these sounds are intermittent and locally produced
+  - unlike the steady traffic noise heard on the avenue
 rationale:
 - type: paragraph
-  text: Choice A is correct. The chess games and low radios are specific instances of activity; their
-    intermittent, local character supports the opening claim and the contrast with traffic.
+  text: Choice A is correct. The chess games and low radios show people active on streets that may seem
+    quiet. The closing contrast explains that these locally produced sounds are intermittent, unlike
+    steady avenue traffic, linking the examples to the opening claim.
 - type: paragraph
-  text: Choice B is incorrect. The examples report activities but do not compare residents' preferences
-    for indoor and outdoor recreation.
+  text: Choice B is incorrect. The writer calls the sounds intermittent and contrasts them with steady
+    traffic; the examples do not show that activity on either block produces steady noise.
 - type: paragraph
-  text: Choice C is incorrect. The writer describes low radios and contrasts them with traffic, but makes
-    no proposal to replace one with the other.
+  text: Choice C is incorrect. The passage contrasts neighborhood sounds with avenue traffic but does
+    not describe residents responding to that traffic.
 - type: paragraph
-  text: Choice D is incorrect. The avenue is a point of comparison; the passage does not connect businesses
-    to its traffic.
+  text: Choice D is incorrect. The examples name sounds on two blocks, but the writer uses them to show
+    how local activity supports the claim about quiet streets and to contrast intermittent sounds with
+    steady avenue traffic; distinguishing the blocks is not their function.
 distractors:
 - option: B
-  error: unsupported-preference
-  note: The examples report activities but do not compare residents' preferences for indoor and outdoor
-    recreation.
+  error: overstatement
+  note: The writer calls the sounds intermittent and contrasts them with steady traffic; the examples do
+    not show that activity on either block produces steady noise.
 - option: C
-  error: mistakes-description-for-policy
-  note: The writer describes low radios and contrasts them with traffic, but makes no proposal to replace
-    one with the other.
+  error: unsupported
+  note: The passage contrasts neighborhood sounds with avenue traffic but does not describe residents
+    responding to that traffic.
 - option: D
-  error: unsupported-causation
-  note: The avenue is a point of comparison; the passage does not connect businesses to its traffic.
+  error: example-mismatch
+  note: The examples name sounds on two blocks, but their function is to support the opening claim and
+    contrast intermittent local sounds with steady avenue traffic, not merely distinguish the blocks.
