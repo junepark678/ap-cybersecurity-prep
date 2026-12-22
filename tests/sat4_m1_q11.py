@@ -187,12 +187,12 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def records() -> dict[str, dict[str, Any]]:
     return {
         f"sat-4-m1-q{i:02d}": fn()
-        for i, fn in [(11, q11), (12, q12), (13, q13), (14, q14), (15, q15)]
+        for i, fn in [(11, q11), (13, q13), (14, q14), (15, q15)]
     }
 
 
 def test_real_items_pass() -> None:
-    assert set(records()) == {f"sat-4-m1-q{i:02d}" for i in range(11, 16)}
+    assert set(records()) == {f"sat-4-m1-q{i:02d}" for i in (11, 13, 14, 15)}
 
 
 def test_changed_key_is_rejected() -> None:

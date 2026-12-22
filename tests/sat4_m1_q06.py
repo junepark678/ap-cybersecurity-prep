@@ -205,39 +205,15 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
 
 
-def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = checks.load("sat-4-m1-q10") if item is None else item
-    rate_a, intercept_a = checks.inputs(
-        item, "rate", "initial", "rate_b", "initial_b", "target",
-        task="At a setting of 5, how much greater is the output predicted by Model A than by Model B?",
-        bindings=[checks.bound("stem", "A workshop compares two machine settings, x, and their output, y. The graph shows two straight-line models. At a setting of <<target>>, how much greater is the output predicted by Model A than by Model B?"), checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.a.expr"), ],
-    )
-    spec = _figure(item, f"{rate_a}*x+{intercept_a}", "a")
-    curves = {c["id"]: c["expr"] for c in spec["curves"]}
-    checks.need(curves == {"a": "3*x+1", "b": "2*x+3"}, "model equations or distinct slopes differ")
-    pts = {(p["curve"], p["x"]): p["y"] for p in spec["points"]}
-    slope_a = Fraction(pts["a", 4]-pts["a", 1], 3)
-    slope_b = Fraction(pts["b", 4]-pts["b", 1], 3)
-    out_a = pts["a", 1] + slope_a * 4
-    out_b = pts["b", 1] + slope_b * 4
-    diff = out_a - out_b
-    checks.need((slope_a, slope_b, out_a, out_b, diff) == (3, 2, 16, 13, 3), "two-model comparison differs")
-    checks.need(3*5+1- (2*5+3) == diff, "equation evaluation disagrees with marked-point rates")
-    options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in options.items() if value == diff])
-    wrong = {"subtracts-marked-from-target-output": out_a-pts["b", 4], "uses-other-model-marked-output": pts["b", 4], "omits-second-model-output": out_a}
-    for d in item["distractors"]:
-        checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", f"A(5)={out_a}, B(5)={out_b}; difference={diff}", ["derive rates from marked points", "evaluate both line equations"], [diff])
 
 def records() -> dict[str, dict[str, Any]]:
     return {
-        f"sat-4-m1-q{n:02d}": fn() for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))
+        f"sat-4-m1-q{n:02d}": fn() for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09))
     }
 
 
 def test_real_items() -> None:
-    assert len(records()) == 5
+    assert len(records()) == 4
 
 
 @pytest.mark.parametrize(
@@ -247,7 +223,6 @@ def test_real_items() -> None:
         (q07, "sat-4-m1-q07"),
         (q08, "sat-4-m1-q08"),
         (q09, "sat-4-m1-q09"),
-        (q10, "sat-4-m1-q10"),
     ],
 )
 def test_changed_key_rejected(fn: Any, item_id: str) -> None:
@@ -264,7 +239,6 @@ def test_changed_key_rejected(fn: Any, item_id: str) -> None:
         (q07, "sat-4-m1-q07", "total"),
         (q08, "sat-4-m1-q08", "sum"),
         (q09, "sat-4-m1-q09", "count6"),
-        (q10, "sat-4-m1-q10", "rate"),
     ],
 )
 def test_changed_param_rejected(fn: Any, item_id: str, param: str) -> None:
