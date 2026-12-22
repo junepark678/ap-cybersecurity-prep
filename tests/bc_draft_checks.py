@@ -12,6 +12,8 @@ from typing import Any
 import yaml
 from apcy import bc_frq, bc_items
 from apcy.yamlio import load_yaml
+from markdown_it import MarkdownIt
+from markdown_it.tree import SyntaxTreeNode
 
 ROOT = Path(__file__).resolve().parents[1]
 SCREENS = ("duplicate", "clues", "figure", "scope", "time")
@@ -86,6 +88,40 @@ def review_digest(data: Any) -> str:
     return hashlib.sha256(yaml.safe_dump(data).encode()).hexdigest()
 
 
+def active_pass(report: str, key: str, digest: str) -> bool:
+    """Read a top-level verdict and its immediately following current-hash line."""
+    blocks = SyntaxTreeNode(MarkdownIt().parse(report)).children
+
+    def visible(block: SyntaxTreeNode) -> str:
+        pieces = []
+        for node in block.walk():
+            if node.type in {"softbreak", "hardbreak"}:
+                break
+            if node.type in {"text", "code_inline"}:
+                pieces.append(node.content)
+        return "".join(pieces)
+
+    matches = [
+        (i, visible(block))
+        for i, block in enumerate(blocks)
+        if block.type == "heading" and visible(block).startswith(key + " ")
+    ]
+    if len(matches) != 1:
+        return False
+    index, title = matches[0]
+    if title != f"{key} — PASS" or index + 1 >= len(blocks):
+        return False
+    paragraph = blocks[index + 1]
+    if paragraph.type != "paragraph":
+        return False
+    return bool(
+        re.match(
+            r"Current (?:digest|(?:item )?hash)(?: \([0-9a-f]+\))?:? " + digest + r"\b",
+            visible(paragraph),
+        )
+    )
+
+
 def check_draft_reviews(ledger: dict[str, Any], hashes: dict[str, str], root: Path = ROOT) -> None:
     """Verify original inventories and require a scoped approval for every replacement."""
     form = ledger["form"]
@@ -111,8 +147,6 @@ def check_draft_reviews(ledger: dict[str, Any], hashes: dict[str, str], root: Pa
         if not scope or event["verdict"] != "pass":
             raise ValueError(f"{event['id']}: missing replacement approval")
         report = (root / event["report"]).read_text(encoding="utf-8")
-        active = re.sub(r"<!--.*?(?:-->|\Z)", "", report, flags=re.DOTALL)
-        sections = re.split(r"(?m)(?=^## )", active)
         for key, previous in scope.items():
             if key not in hashes or key not in rows or previous == hashes[key]:
                 raise ValueError(f"{key}: invalid replacement scope")
@@ -120,11 +154,7 @@ def check_draft_reviews(ledger: dict[str, Any], hashes: dict[str, str], root: Pa
                 raise ValueError(f"{key}: overlapping replacement reviews")
             baseline[key] = previous
             # A report can include superseded decisions and earlier hashes.
-            matches = [s for s in sections if s.startswith(f"## {key} ")]
-            if len(matches) != 1 or not matches[0].startswith(f"## {key} — PASS\n"):
-                raise ValueError(f"{key}: no current pass or conflicting verdicts")
-            current = re.search(r"\b[a-f0-9]{64}\b", matches[0])
-            if not current or current.group() != hashes[key]:
+            if not active_pass(report, key, hashes[key]):
                 raise ValueError(f"{key}: no current pass in {event['report']}")
             ruling = rows[key]["adjudication"]
             if ruling and ruling["by"] != [event["reviewer"]["model"]]:

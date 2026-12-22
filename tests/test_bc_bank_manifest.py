@@ -169,7 +169,9 @@ def test_scoped_reviews_require_a_single_active_approval(tmp_path: Path) -> None
     approval = report.read_text(encoding="utf-8")
     withdrawal = approval.replace("## bc-3-frq-b-q04/a — PASS", "## bc-3-frq-b-q04/a — REVISE")
     assert withdrawal != approval
-    for hidden in (f"<!-- {approval} -->", f"<!--\n{approval}\n-->", approval):
+    withdrawal = " " + withdrawal
+    fenced = f"```markdown\n{approval}\n```"
+    for hidden in (f"<!-- {approval} -->", f"<!--\n{approval}\n-->", approval, fenced):
         report.write_text(f"{withdrawal}\n{hidden}", encoding="utf-8")
         with pytest.raises(ValueError, match="no current pass"):
             check_draft_reviews(ledger, hashes, tmp_path)
