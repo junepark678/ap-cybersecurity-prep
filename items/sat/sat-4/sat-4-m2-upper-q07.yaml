@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-positive-root
+  concept: factoring
+  evidence_kind: symbolic-equation
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: A positive real number (x) satisfies (x^{2} + 3x - 28 = 0). What is the value of (x)?
+rationale:
+- type: paragraph
+  text: Move all terms to one side to get x² + 3x − 28 = 0, which factors as (x + 7)(x − 4) = 0. The roots
+    are −7 and 4, so the positive solution is 4. The quadratic formula gives [−3 ± √(9 + 112)]/2 = [−3
+    ± 11]/2, again yielding 4 as the positive root.
+distractors:
+- value: '-7'
+  error: selects-negative-root
+  note: The factorization gives roots −7 and 4; this value comes from choosing the negative root despite
+    the prompt requiring a positive number.
+- value: '7'
+  error: drops-root-sign
+  note: The negative root is −7; dropping its sign produces 7, which does not satisfy the equation.
+- value: '28'
+  error: reports-constant
+  note: This reports the magnitude of the constant term as x without solving the quadratic.
+skeleton: Solve a quadratic equation by factoring and select its positive root.
+params:
+  power: 2
+  a: 3
+  b: 28
+  c: 0
+task: positive real number
+bindings:
+- in: stem
+  text: A positive real number (x) satisfies (x^{<<power>>} + <<a>>x - <<b>> = <<c>>). What is the value
+    of (x)?
+key:
+- '4'
