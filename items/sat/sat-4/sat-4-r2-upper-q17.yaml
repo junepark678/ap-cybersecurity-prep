@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuate-shared-subject-compound-predicate
-  concept: shared-subject-compound-predicate
+  concept: shared-subject-compound-predicate-explicit-object
   evidence_kind: clause-boundary
   direction: punctuate-compound-predicate
 passage:
@@ -38,10 +38,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', and another clerk checked'
-  B: ', and then checked them'
-  C: ; the clerk checking
-  D: ', with another clerk checking'
+  A: ', another clerk checked the dates'
+  B: and then checked those dates
+  C: ; the dates being checked
+  D: ', with another clerk checked the dates'
 key: B
 support:
   quotes:
@@ -50,26 +50,26 @@ support:
   convention: compound-predicate-with-sequencing-adverb
 rationale:
 - type: paragraph
-  text: Choice B is correct. “And then checked” shares the subject “One clerk” with “compared,”
-    creating a compound predicate; the comma properly marks the sequence of actions.
+  text: Choice B is correct. “And then checked the dates” shares the subject “One clerk” with “compared”
+    and makes “the dates” the explicit object of both comparisons; no comma separates the compound
+    predicate.
 - type: paragraph
-  text: Choice A is incorrect. The comma before “and another clerk checked” leaves two independent
-    clauses joined by a comma alone, creating a comma splice.
+  text: Choice A is incorrect. The comma alone joins the independent clauses “One clerk compared
+    ...” and “another clerk checked the dates.”
 - type: paragraph
-  text: Choice C is incorrect. “Then checking” is not an independent clause, so it cannot follow
-    a semicolon.
+  text: Choice C is incorrect. “The dates being checked” is a phrase, not an independent clause
+    that can follow a semicolon.
 - type: paragraph
-  text: Choice D is incorrect. “With another clerk checking” is a dependent phrase, not an independent
-    clause, so a comma cannot separate it from the preceding clause.
+  text: Choice D is incorrect. The preposition “with” cannot introduce the finite clause “another
+    clerk checked the dates.”
 distractors:
 - option: A
   error: comma-splice
-  note: The comma before “and another clerk checked” leaves two independent clauses joined by a
-    comma alone, creating a comma splice.
+  note: The comma alone joins the independent clauses “One clerk compared ...” and “another clerk
+    checked the dates.”
 - option: C
   error: semicolon-before-fragment
-  note: “Then checking” is not an independent clause, so it cannot follow a semicolon.
+  note: “The dates being checked” is a phrase, not an independent clause that can follow a semicolon.
 - option: D
-  error: comma-before-dependent-phrase
-  note: “With another clerk checking” is a dependent phrase, not an independent clause, so a comma
-    cannot separate it from the preceding clause.
+  error: with-finite-clause
+  note: The preposition “with” cannot introduce the finite clause “another clerk checked the dates.”

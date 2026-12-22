@@ -40,9 +40,9 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Although a frame benefit is consistent with the lower bend count, equal end-point counting
-    opportunities cannot show whether monthly inspections affected bends as they formed; the lower
-    adjustment count may partly reflect the framed maps’ better initial condition.
+  A: Although the lower bend count is consistent with a frame benefit, monthly inspections gave
+    framed maps fewer opportunities to have new bends counted; the lower adjustment count may partly
+    reflect their better initial condition.
   B: The lower bend count proves that frames prevented damage despite the groups’ different starting
     condition; the lower adjustment count may partly reflect the less frequent inspections.
   C: The framed maps’ better initial condition limits the bend comparison, while the lower adjustment
@@ -63,11 +63,10 @@ rationale:
   text: Choice D is correct. The better starting condition limits the bend comparison, and less
     frequent inspections may partly explain the lower adjustment count.
 - type: paragraph
-  text: Choice A is incorrect. The shared end-point assessment gave both groups the same opportunity
-    to have new bends counted, even though the inspection schedules differed. That equal count opportunity
-    does not show whether monthly versus weekly inspections affected how many bends formed. Better
-    starting condition limits the bend comparison, and less frequent inspections may partly explain
-    fewer logged adjustments.
+  text: Choice A is incorrect. Both groups’ new bends were counted in one shared end-point assessment,
+    so monthly inspections did not give framed maps fewer opportunities to have bends counted. The
+    better starting condition could affect adjustment needs, while the inspection schedule directly
+    affects logged adjustments.
 - type: paragraph
   text: Choice B is incorrect. Different starting conditions limit what the bend comparison can
     establish; the passage does not prove that frames prevented damage.
@@ -76,12 +75,10 @@ rationale:
     inspections, so those logs do not establish that frames reduced the need for intervention.
 distractors:
 - option: A
-  error: misassigned-confounds
-  note: The shared end-point assessment gave both groups the same opportunity to have new bends
-    counted, even though the inspection schedules differed. That equal count opportunity does not
-    show whether monthly versus weekly inspections affected how many bends formed. Better starting
-    condition limits the bend comparison, and less frequent inspections may partly explain fewer
-    logged adjustments.
+  error: contradicted-counting-opportunity
+  note: Both groups’ new bends were counted in one shared end-point assessment, so monthly inspections
+    did not give framed maps fewer opportunities to have bends counted. The better starting condition
+    could affect adjustment needs, while the inspection schedule directly affects logged adjustments.
 - option: B
   error: unsupported-causal-claim
   note: Different starting conditions limit what the bend comparison can establish; the passage
