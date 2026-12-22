@@ -57,39 +57,52 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q07") if item is None else item
-    shift, target_x, target_constant = checks.inputs(
+    a, b, c, d, target_quad, exponent, target_linear, target_constant = checks.inputs(
         item,
-        "shift",
-        "target_x_coefficient",
+        "a",
+        "b",
+        "c",
+        "d",
+        "target_quad",
+        "exponent",
+        "target_linear",
         "target_constant",
         task="What is the value of k?",
         bindings=[
             checks.bound(
                 "stem",
-                "For all values of x, (x+<<shift>>)²+k(x+<<shift>>) is equivalent to "
-                "x²+<<target_x_coefficient>>x+<<target_constant>>. What is the value of k?",
+                "For all values of x, (<<a>>x−<<b>>)(<<c>>x+<<d>>)+kx is equivalent to "
+                "<<target_quad>>x^<<exponent>>+<<target_linear>>x−<<target_constant>>. "
+                "What is the value of k?",
             )
         ],
     )
-    shifted_x_coefficient = 2 * shift
-    answer = target_x - shifted_x_coefficient
+    checks.need(exponent == 2, "identity must be quadratic")
+    quadratic = a * c
+    linear = a * d - b * c
+    constant = -b * d
     checks.need(
-        2 * shift + answer == target_x and shift**2 + answer * shift == target_constant,
-        "expanded coefficients do not match",
+        quadratic == target_quad and constant == -target_constant,
+        "fixed quadratic or constant coefficients do not match",
     )
+    answer = target_linear - linear
+    checks.need(linear + answer == target_linear, "x coefficients do not match")
     wrong = {
-        "omits-shifted-coefficient": target_x,
-        "matches-constant-only": target_constant - shift**2,
-        "reverses-coefficient-adjustment": 2 * shift - target_x,
+        "omits-product-linear-term": target_linear,
+        "reverses-coefficient-adjustment": linear - target_linear,
+        "negates-target-coefficient": -target_linear,
     }
-    for d in item["distractors"]:
-        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    for distractor in item["distractors"]:
+        checks.need(
+            Fraction(distractor["value"]) == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
+        )
     key = checks.entry_checks(item, [answer])
     return checks.record(
         "exact",
-        f"x coefficient: 2·{shift}+k={target_x}, so k={answer}; "
-        f"constant check: {shift}²+{answer}·{shift}={target_constant}",
-        ["expand the shifted expression", "match and verify both coefficients"],
+        f"expand to {quadratic}x²+({linear})x−{b*d}; compare x coefficients: "
+        f"{linear}+k={target_linear}, so k={answer}",
+        ["expand the binomial product", "match polynomial coefficients"],
         key,
     )
 
@@ -196,3 +209,17 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["m1"] = 3
     with pytest.raises(checks.CheckFailure):
         q08(item)
+
+
+def test_q07_changed_key_is_rejected() -> None:
+    item = checks.load("sat-2-m2-upper-q07")
+    item["key"] = ["3"]
+    with pytest.raises(checks.CheckFailure):
+        q07(item)
+
+
+def test_q07_changed_param_is_rejected() -> None:
+    item = checks.load("sat-2-m2-upper-q07")
+    item["params"]["a"] = 3
+    with pytest.raises(checks.CheckFailure):
+        q07(item)

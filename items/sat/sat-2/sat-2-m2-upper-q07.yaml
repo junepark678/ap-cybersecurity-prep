@@ -22,34 +22,39 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: nonlinear-equivalent-expression
+  task_shape: polynomial-equivalent-expression
   concept: equivalent-expressions
   evidence_kind: polynomial-identity
   direction: find-coefficient
 stem:
 - type: paragraph
-  text: For all values of x, (x+2)²+k(x+2) is equivalent to x²+7x+10. What is the value of k?
+  text: For all values of x, (2x-1)(3x+4)+kx is equivalent to 6x^2+2x-4. What is the value of k?
 rationale:
 - type: paragraph
-  text: Expanding the left side gives x²+(4+k)x+4+2k. Matching the x-coefficients gives 4+k=7, so k=3. The constant terms then agree as 4+2(3)=10. The implicit intermediate coefficient 4+k links the expansion to the target expression. Enter 3.
+  text: Expanding the product gives 6x²+5x−4, so the full left side has x-coefficient 5+k. Matching coefficients with the right side gives 5+k=2, hence k=−3. The quadratic and constant terms already match. Enter −3.
 distractors:
-- value: '7'
-  error: omits-shifted-coefficient
-  note: Matches the target x-coefficient directly to k and omits the 4x contributed by (x+2)².
-- value: '6'
-  error: matches-constant-only
-  note: Treats the constant contribution from k(x+2) as k rather than 2k, then matches 4+k=10.
-- value: '-3'
+- value: '2'
+  error: omits-product-linear-term
+  note: Uses the target x-coefficient as k and overlooks the 5x contributed by multiplying the binomials.
+- value: '3'
   error: reverses-coefficient-adjustment
-  note: Subtracts 4 from k's target coefficient in the wrong direction, using k=4−7.
-skeleton: Use a nonlinear identity and coefficient matching to determine a constant.
+  note: Reverses the subtraction and reports 5−2 instead of 2−5.
+- value: '-2'
+  error: negates-target-coefficient
+  note: Negates the target coefficient and assumes the product contributes no x-term, reporting −2.
+skeleton: Use a polynomial identity and coefficient matching to determine a constant.
 params:
-  shift: 2
-  target_x_coefficient: 7
-  target_constant: 10
+  a: 2
+  b: 1
+  c: 3
+  d: 4
+  target_quad: 6
+  exponent: 2
+  target_linear: 2
+  target_constant: 4
 task: What is the value of k?
 bindings:
 - in: stem
-  text: For all values of x, (x+<<shift>>)²+k(x+<<shift>>) is equivalent to x²+<<target_x_coefficient>>x+<<target_constant>>. What is the value of k?
+  text: For all values of x, (<<a>>x−<<b>>)(<<c>>x+<<d>>)+kx is equivalent to <<target_quad>>x^<<exponent>>+<<target_linear>>x−<<target_constant>>. What is the value of k?
 key:
-- '3'
+- '-3'
