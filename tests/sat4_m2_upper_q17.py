@@ -194,15 +194,15 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == value])
     wrong = {
-        "uses-adjacent-leg": Fraction(round(1000 * j / hyp), 1000),
-        "uses-reciprocal-tangent": Fraction(round(1000 * j / o), 1000),
+        "divides-by-perimeter": Fraction(round(1000 * o / (o + j + hyp)), 1000),
         "adds-legs-for-hypotenuse": Fraction(round(1000 * o / (o + j)), 1000),
+        "uses-adjacent-leg": Fraction(round(1000 * j / hyp), 1000),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "15-8-17 gives sin θ=15/17≈0.882",
+        "21-20-29 gives sin θ=21/29≈0.724",
         ["Pythagorean theorem then sine ratio", "derive sin² from tan²/(1+tan²)"],
         [value],
     )
