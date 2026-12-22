@@ -37,12 +37,12 @@ passage:
     them, measurements from nearby plots are compared over several months.
 stem:
 - type: paragraph
-  text: The probes, along with a sensor near each plot, ______ soil salinity at several depths
-    throughout the growing season.
+  text: The probes, along with a sensor near each plot, ______ soil salinity at several depths throughout
+    the growing season.
 options:
   A: measures
   B: measure
-  C: measured
+  C: measuring
   D: has measured
 key: B
 support:
@@ -52,24 +52,24 @@ support:
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. Measure agrees with the plural subject probes; the singular phrase a
-    sensor near each plot does not change the subject's number, and the growing-season context
+  text: Choice B is correct. Measure agrees with the plural subject probes; the singular phrase
+    a sensor near each plot does not change the subject's number, and the growing-season context
     describes an ongoing monitoring practice.
 - type: paragraph
   text: Choice A is incorrect. Measures is singular, so it does not agree with the plural subject
     probes.
 - type: paragraph
-  text: Choice C is incorrect. Measured shifts the ongoing monitoring practice into the past.
+  text: Choice C is incorrect. Measuring is a participle and cannot serve as the sentence’s finite
+    verb.
 - type: paragraph
-  text: Choice D is incorrect. Has measured uses a singular auxiliary that does not agree with
-    probes.
+  text: Choice D is incorrect. Has measured uses a singular auxiliary that does not agree with probes.
 distractors:
 - option: A
   error: singular-for-plural-subject
   note: Measures is singular, so it does not agree with the plural subject probes.
 - option: C
-  error: past-for-ongoing-present
-  note: Measured shifts the ongoing monitoring practice into the past.
+  error: nonfinite-verb
+  note: Measuring is a participle and cannot serve as the sentence’s finite verb.
 - option: D
   error: singular-auxiliary-for-plural-subject
   note: Has measured uses a singular auxiliary that does not agree with probes.

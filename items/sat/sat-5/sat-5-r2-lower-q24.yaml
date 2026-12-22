@@ -32,14 +32,12 @@ passage:
   paragraphs:
   - An ecology team compared two restoration plots planted with the same native grass. One plot
     received a thin layer of locally collected leaf litter; the other did not. After a dry month,
-    soil beneath the litter retained more moisture. Given that result, the team expected the litter
-    plot to show greater plant survival. At the end of the short trial, survival was nearly the
-    same in both plots. The team notes that effects may emerge over several growing seasons.
+    soil beneath the litter retained more moisture. At the end of the short trial, survival was
+    nearly the same in both plots. The team notes that effects may emerge over several growing seasons.
 stem:
 - type: paragraph
-  text: Because soil beneath the litter retained more moisture after a dry month, the team expected
-    greater survival in that plot; ______, the two plots had nearly equal survival at the end of
-    the trial.
+  text: The litter plot retained more moisture after a dry month; ______, plant survival in the
+    two plots was nearly the same at the trial’s end.
 options:
   A: consequently
   B: for example
@@ -52,25 +50,28 @@ support:
   - At the end of the short trial, survival was nearly the same in both plots.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The better moisture retention supported an expectation of greater survival,
-    but the trial found nearly equal survival; nevertheless marks that unexpected contrast.
+  text: Choice C is correct. Greater moisture retention suggests the litter plot might have greater
+    survival, but the trial found nearly equal survival; nevertheless marks the contrast between
+    that implied expectation and the observed result.
 - type: paragraph
-  text: Choice A is incorrect. This claims the moisture finding led to nearly equal survival, a
-    causal link the trial does not establish.
+  text: Choice A is incorrect. Consequently would claim that greater moisture retention led to nearly
+    equal survival, a causal link the trial does not establish.
 - type: paragraph
-  text: Choice B is incorrect. The survival outcome is not an example of the soil’s moisture retention.
+  text: Choice B is incorrect. For example would present nearly equal survival as an instance of
+    greater moisture retention, though survival is not an example of the soil-moisture finding.
 - type: paragraph
-  text: Choice D is incorrect. Nearly equal survival does not restate the finding that soil under
-    litter retained more moisture.
+  text: Choice D is incorrect. In other words would restate the finding of greater moisture retention,
+    but nearly equal survival is a different result.
 distractors:
 - option: A
-  error: cause-result
-  note: This claims the moisture finding caused nearly equal survival, a causal link the trial does
-    not establish.
+  error: unsupported-cause
+  note: Consequently would claim that greater moisture retention led to nearly equal survival, a
+    causal link the trial does not establish.
 - option: B
-  error: example
-  note: The survival outcome is not an example of the soil’s moisture retention.
+  error: false-example
+  note: For example would present nearly equal survival as an instance of greater moisture retention,
+    though survival is not an example of the soil-moisture finding.
 - option: D
-  error: restatement
-  note: Nearly equal survival does not restate the finding that soil under litter retained more
-    moisture.
+  error: not-restatement
+  note: In other words would restate the finding of greater moisture retention, but nearly equal
+    survival is a different result.
