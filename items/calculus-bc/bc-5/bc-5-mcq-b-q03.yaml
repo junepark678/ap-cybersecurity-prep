@@ -6,7 +6,7 @@ slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '
 stem:
 - type: paragraph
   text: >-
-    For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find the mean distance to its horizontal asymptote as \(x\to+\infty\) at \(x=0,1,2,3,4\), to the nearest thousandth. Use radians.
+    For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find mean distances from the limiting horizontal line as \(x\to+\infty\) at \(x=0,1,2,3,4\). Round to the nearest thousandth. Use radians.
 options:
   A: '\(0.080\)'
   B: '\(0.844\)'
@@ -21,8 +21,9 @@ solution:
     The horizontal asymptote is \(y=2\). Enter
     \(|(2x^2+12\cos x)/(x^2+5)-2|\) in table mode
     with Start x=0 and Step=1. The distances for \(x=0,1,2,3,4\) display
-    \(0.4000000, 0.5860621, 1.6659736, 1.5628507, 0.8497011\). Their mean
-    is \(1.012917488565360\), which rounds to \(1.013\).
+    \(0.4, 0.586062, 1.66597, 1.56285, 0.849701\). The mean of the displayed
+    values is \(1.0129166\); the full-precision mean is \(1.012917488565360\).
+    Both round to \(1.013\).
 methods:
 - {name: leading-coefficient-limit, summary: Divide by x squared and take the limit as x approaches positive infinity.}
 - {name: table-absolute-mean, summary: Use the calculator table for five absolute distances from the asymptote and average them.}
@@ -31,10 +32,10 @@ distractors:
 - {option: C, error: use-wrong-asymptote, note: 'Use y=1.75 as the horizontal asymptote, then average the absolute distances.'}
 - {option: B, error: insert-asymptote-observation, note: 'Include a sixth zero-distance observation at the asymptote and divide the five-distance total by six.'}
 calculator_path:
-- {op: table, expr: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)', reads: 'Set Start x=0 and Step=1. For x=0, 1, 2, 3, 4 the table displays 0.4000000, 0.5860621, 1.6659736, 1.5628507, 0.8497011; the mean is 1.012917488565360 and rounds to 1.013.'}
+- {op: table, expr: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)', reads: 'Start x=0, Step=1. Displays at x=0–4: 0.4, 0.586062, 1.66597, 1.56285, 0.849701. Displayed mean: 1.0129166; full-precision mean: 1.012917488565360. Both round to 1.013.'}
 skeleton: Divide a rational trigonometric function by its dominant power, then average calculator-table distances from the limit.
 params: {quadratic_coefficient: 2, cosine_coefficient: 12, denominator_constant: 5, first_x: 0, one_x: 1, two_x: 2, three_x: 3, last_x: 4}
 bindings:
-  - {in: stem, at: '0', text: 'For \(f(x)=\frac{<<quadratic_coefficient>>x^2+<<cosine_coefficient>>\cos x}{x^2+<<denominator_constant>>}\), find the mean distance to its horizontal asymptote as \(x\to+\infty\) at \(x=<<first_x>>,<<one_x>>,<<two_x>>,<<three_x>>,<<last_x>>\), to the nearest thousandth. Use radians.'}
+  - {in: stem, at: '0', text: 'For \(f(x)=\frac{<<quadratic_coefficient>>x^2+<<cosine_coefficient>>\cos x}{x^2+<<denominator_constant>>}\), find mean distances from the limiting horizontal line as \(x\to+\infty\) at \(x=<<first_x>>,<<one_x>>,<<two_x>>,<<three_x>>,<<last_x>>\). Round to the nearest thousandth. Use radians.'}
   - {in: path, text: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)'}
-task: For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find the mean distance to its horizontal asymptote as \(x\to+\infty\) at \(x=0,1,2,3,4\), to the nearest thousandth. Use radians.
+task: For \(f(x)=\frac{2x^2+12\cos x}{x^2+5}\), find mean distances from the limiting horizontal line as \(x\to+\infty\) at \(x=0,1,2,3,4\). Round to the nearest thousandth. Use radians.
