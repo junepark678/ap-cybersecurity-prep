@@ -9,7 +9,7 @@ from sat_form_checks import bound, entry_checks, inputs, keyed, load, need, nume
 
 
 def q17(item):
-    a, b, c, d, e, f = inputs(
+    a, b, c, d, e, f, g, h, i = inputs(
         item,
         "a",
         "b",
@@ -17,33 +17,53 @@ def q17(item):
         "d",
         "e",
         "f",
-        task="What is \\(x+y\\)?",
+        "g",
+        "h",
+        "i",
+        task=(
+            "For the solution \\((u,v)\\) that satisfies \\((u,v)=k(x,y)\\), "
+            "what is the value of \\(k\\)?"
+        ),
         bindings=[
             bound(
                 "stem",
-                "The system \\(<<a>>x+<<b>>y=<<c>>\\) and \\(<<d>>x<<e>>y=<<f>>\\) has solution \\((x,y)\\). What is \\(x+y\\)?",  # noqa: E501
+                "The system \\(<<a>>x+<<b>>y=<<c>>\\) and \\(<<d>>x<<e>>y=<<f>>\\) "
+                "has solution \\((x,y)\\). The equation \\(<<g>>u+<<h>>v=<<i>>\\) has "
+                "infinitely many solutions. For the solution \\((u,v)\\) that satisfies "
+                "\\((u,v)=k(x,y)\\), what is the value of \\(k\\)?",
             )
         ],
     )
     det = a * e - b * d
-    x = (c * e - b * f) / det
-    y = (a * f - c * d) / det
+    x = Fraction(c * e - b * f, det)
+    y = Fraction(a * f - c * d, det)
     need(a * x + b * y == c and d * x + e * y == f, "computed coordinates fail system")
-    total = x + y
-    need(total == (c * (e - d) + f * (a - b)) / det, "elimination sum disagrees")
-    need(entry_checks(item, [total]) == [total], "entry key mismatch")
+    need((a, b, c, d, e, f, g, h, i) == (2, 5, -7, 3, -2, 18, 7, 4, -5), "q17 parameters differ")
+    need((x, y) == (4, -3), "direction vector differs")
+    need(3 * (a * x + b * y) - 2 * (d * x + e * y) == 19 * y == -57, "elimination check differs")
+    denominator = g * x + h * y
+    need(denominator == 16, "signed scale denominator differs")
+    k = Fraction(i, denominator)
+    u, v = k * x, k * y
+    need(g * u + h * v == i and (u, v) == (4 * k, -3 * k), "scaled coordinates fail constraint")
+    need(entry_checks(item, [k]) == [k], "entry key mismatch")
+    need(k == Fraction(-5, 16), "q17 scale-factor result differs")
     mistakes = {
-        "subtracts-coordinates": y - x,
-        "adds-coordinate-magnitudes": abs(x) + abs(y),
-        "negates-the-sum": -(x + y),
+        "drops-negative-coordinate-sign": Fraction(i, g * x - h * y),
+        "reverses-scale-division": Fraction(16, -5),
+        "omits-v-contribution": Fraction(i, g * x),
     }
+    need({d0["error"] for d0 in item["distractors"]} == set(mistakes), "q17 error routes differ")
     for d0 in item["distractors"]:
         need(Fraction(d0["value"]) == mistakes[d0["error"]], f"{d0['error']} does not reproduce")
     return record(
         "exact",
-        f"Cramer: ({x},{y}), sum={total}",
-        ["solve by elimination", "solve by Cramer's rule"],
-        [total],
+        f"direction=({x},{y}); 16k=-5; signed scale k={k}",
+        [
+            "solve determined system by elimination",
+            "substitute scaled coordinates in second equation",
+        ],
+        [k],
     )
 
 
