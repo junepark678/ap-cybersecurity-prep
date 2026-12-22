@@ -56,39 +56,47 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(18) if item is None else item
-    a, b, c, d, e, x = checks.inputs(
+    a, b, c, d, e, f, g, h = checks.inputs(
         item,
         "a",
         "b",
         "c",
         "d",
         "e",
-        "xval",
-        task="What is the value of",
+        "f",
+        "g",
+        "h",
+        task="What is the value of 2a+3b?",
         bindings=[
             checks.bound(
                 "stem",
-                "What is the value of ((x+<<a>>)(x-<<b>>)+(<<c>>x-<<d>>)(x+<<e>>)) when (x=<<xval>>)?",  # noqa: E501
+                "The identity (x+<<a>>)(x−<<c>>)+(<<b>>x+<<d>>)(x+<<e>>)="
+                "<<f>>x²+<<g>>x−<<h>> holds for every value of x. What is the value of 2a+3b?",
             )
         ],
     )
-    ans = (x + a) * (x - b) + (c * x - d) * (x + e)
-    quad, linear, const = 1 + c, a - b + c * e - d, -a * b - d * e
+    quad, linear, const = 1 + b, a - c + b * e + d, -a * c + d * e
+    # Independently match the x² and constant coefficients to determine b and a.
+    inferred_b = f - 1
+    inferred_a = (d * e + h) / c
+    ans = 2 * inferred_a + 3 * inferred_b
     checks.need(
-        (ans, quad * x**2 + linear * x + const) == (62, 62), "product and expansion disagree"
+        (quad, linear, const, inferred_a, inferred_b, ans) == (4, 13, -7, 5, 3, 19),
+        "coefficient identity disagrees",
     )
+    checks.need(linear == g, "linear coefficient does not confirm the identity")
     key = checks.entry_checks(item, [ans])
     wrong = {
-        "drops-linear-term": quad * x**2 + const,
-        "keeps-only-quadratic-term": quad * x**2,
-        "omits-negative-constant": quad * x**2 + linear * x,
+        "reverses-constant-sign": Fraction(5),
+        "omits-b-factor-in-linear-coefficient": Fraction(31),
+        "uses-leading-coefficient-as-b": Fraction(22),
     }
     for dstr in item["distractors"]:
         checks.need(Fraction(dstr["value"]) == wrong[dstr["error"]], "unreproduced distractor")
     return checks.record(
         "exact",
-        "6·1+7·8=62; expansion also gives 62",
-        ["evaluate products", "expand then substitute"],
+        "x² and constant matches give b=3, a=5; then 2a+3b=19",
+        ["expand and match coefficients", "solve leading and constant coefficient equations"],
         key,
     )
 
@@ -299,7 +307,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
     "fn,n,param",
     [
         (q17, 17, "coef"),
-        (q18, 18, "a"),
+        (q18, 18, "b"),
         (q19, 19, "n4"),
         (q20, 20, "x"),
         (q21, 21, "new_c"),
