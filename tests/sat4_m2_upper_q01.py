@@ -212,18 +212,23 @@ def q04(i: dict[str, Any]) -> dict[str, Any]:
 
 
 def q05(i: dict[str, Any]) -> dict[str, Any]:
-    h, k, p = inputs(
+    h, p, given_x = inputs(
         i,
         "h",
-        "k",
         "power",
-        task=r"What is the \(x\)-coordinate of its axis of symmetry?",
+        "t",
+        task=(
+            "A point on the parabola has x-coordinate −6. What is the x-coordinate of the other "
+            "point on the parabola with the same y-coordinate?"
+        ),
         bindings=[
             bound(
                 "stem",
-                r"The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?",
+                "A point on the parabola has x-coordinate −6. What is the x-coordinate of the "
+                "other "
+                "point on the parabola with the same y-coordinate?",
             ),
-            bound("figure", "(x-<<h>>)^<<power>>-<<k>>", "curves.g.expr"),
+            bound("figure", "(x+<<h>>)^<<power>>+(<<t>>)-2", "curves.g.expr"),
             bound("figure", "y = g(x)", "curves.g.label"),
         ],
     )
@@ -232,40 +237,43 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
     need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     curve = spec["curves"][0]
     need(
-        curve["expr"] == f"(x-{int(h)})^{int(p)}-{int(k)}" and curve["domain"] == [-4, 5],
+        curve["expr"] == f"(x+3)^{int(p)}+(-6)-2" and curve["domain"] == [-7, 1],
         "graph equation/domain differs",
     )
     need(
-        spec["points"] == [{"curve": "g", "x": -3, "y": 1}, {"curve": "g", "x": 5, "y": 1}],
+        spec["points"] == [{"curve": "g", "x": -5, "y": -4}, {"curve": "g", "x": -1, "y": -4}],
         "marked graph readings differ",
     )
-    need(p == 2 and h == 1 and k == 15, "vertex values differ")
-    # Infer the symmetry axis from equal-height points and verify it in the equation.
+    need(p == 2 and h == 3 and given_x == -6, "graph parameters differ")
+    need(spec["window"]["y"] == [-22, 8], "graph window differs")
+    # Infer the axis only from the two marked equal-height points.
     left = Fraction(spec["points"][0]["x"])
     right = Fraction(spec["points"][1]["x"])
     axis = (left + right) / 2
     need(
-        (left, right, axis) == (-3, 5, 1)
-        and (left - h) ** 2 - k == (right - h) ** 2 - k,
+        (left, right, axis) == (-5, -1, -3)
+        and spec["points"][0]["y"] == spec["points"][1]["y"],
         "axis inference differs",
     )
+    reflected = 2 * axis - given_x
+    need(reflected == 0, "reflected input differs")
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(-15), "B": Fraction(0), "C": axis, "D": Fraction(5)},
+        opts == {"A": left, "B": axis, "C": reflected, "D": Fraction(6)},
         "options differ",
     )
-    keyed(i, [z for z, v in opts.items() if v == axis])
+    keyed(i, [z for z, v in opts.items() if v == reflected])
     wrong = {
-        "reports-vertex-output": Fraction(-k),
-        "reports-axis-origin": Fraction(0),
-        "reports-marked-point": right,
+        "reports-marked-point": left,
+        "reports-axis": axis,
+        "sign-error": Fraction(6),
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
     return record(
         "exact",
         "infer the symmetry axis as the midpoint of equal-height points",
-        ["(-3+5)/2", "read the vertex x-coordinate from the equivalent vertex form"],
+        ["(-5-1)/2", "reflect x=−6 across the inferred axis x=−3"],
     )
 
 
