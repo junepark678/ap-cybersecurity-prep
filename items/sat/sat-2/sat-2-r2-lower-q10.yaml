@@ -36,8 +36,7 @@ passage:
     might emerge only after repeated cycles.
 stem:
 - type: paragraph
-  text: Which finding, if true, would most directly support the conservator’s interpretation that
-    repeated rinsing gradually removes more salt?
+  text: Which result after three rinse cycles would most directly support the conservator’s interpretation?
 options:
   A: After three cycles, rinsed fragments had less salt than matched dry controls.
   B: Before treatment, fragments assigned to both groups had similar salt residue.
@@ -50,8 +49,8 @@ support:
   - might emerge only after repeated cycles
 rationale:
 - type: paragraph
-  text: Choice A is correct. A lower residue after repeated cycles, compared with a matched group
-    over the same period, directly supports a cumulative rinse effect.
+  text: Choice A is correct. The rinsed fragments have less salt than the matched controls after the same
+    three cycles and drying, directly supporting the interpretation.
 - type: paragraph
   text: Choice B is incorrect. Similar starting levels establish comparability but do not show that
     repeated rinsing removes salt.
