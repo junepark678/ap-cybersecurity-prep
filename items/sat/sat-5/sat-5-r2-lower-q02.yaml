@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: oral-history-participation
+  concept: keeper-adapts-observation-method
   evidence_kind: contrast-and-result
-  direction: broader-inclusion
+  direction: method-adaptation
 passage:
   kind: text
   paragraphs:
-  - 'A neighborhood archive began lending oral-history kits: a recorder, a microphone, and a guide for
-    interviewing relatives. In its first year, most kits went to longtime residents, whose recordings
-    documented familiar street names and vanished businesses. The next year, the archive translated the
-    guide and partnered with a youth center. Teen borrowers then recorded family migration stories in
-    several languages, adding voices absent from the earlier collection. The project’s value, archivist
-    Mina Cho observed, lay in ______ participation.'
+  - 'In Nella’s draft story, a lighthouse keeper records each passing ship by its painted name.
+    When fog hides the lettering, she begins noting the interval between a horn and its echo from
+    the headland. The log remains useful, though its entries no longer resemble the tidy lists she
+    first imagined. Nella writes that the keeper’s new method is ______: it lets her continue the
+    work under conditions the original system could not handle.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: broadening
-  B: documenting
-  C: maintaining
-  D: restricting
+  A: adaptable
+  B: decorative
+  C: predictable
+  D: incomplete
 key: A
 support:
   quotes:
-  - lay in ______ participation
+  - begins noting the interval between a horn and its echo
+  - lets her continue the work under conditions the original system could not handle
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage shows the archive adding languages, younger interviewers, and
-    previously absent perspectives; broadening captures that broader participation.
+  text: Choice A is correct. The keeper changes from reading painted names to timing sound when
+    fog makes the first method unusable; adaptable describes a method that can adjust to conditions.
 - type: paragraph
-  text: Choice B is incorrect. The archive is not organizing existing accounts; it is adding contributors
-    and stories.
+  text: Choice B is incorrect. Nothing suggests that the new method is ornamental; its stated value
+    is that it keeps the work possible.
 - type: paragraph
-  text: Choice C is incorrect. Preservation matters to an archive, but the final sentence emphasizes widening
-    participation rather than simply keeping records.
+  text: Choice C is incorrect. The passage describes a response to changing visibility, not an outcome
+    that can be anticipated.
 - type: paragraph
-  text: Choice D is incorrect. The newer stories add perspectives but do not establish that the older
-    accounts were inaccurate.
+  text: Choice D is incorrect. The keeper continues to record ships with the changed method, so
+    the work is not left unfinished.
 distractors:
 - option: B
-  error: process-confusion
-  note: The archive is not organizing existing accounts; it is adding contributors and stories.
+  error: appearance-only
+  note: Nothing suggests that the new method is ornamental; its stated value is that it keeps the
+    work possible.
 - option: C
-  error: partial-purpose
-  note: Preservation matters to an archive, but the final sentence emphasizes widening participation rather
-    than simply keeping records.
+  error: routine-confusion
+  note: The passage describes a response to changing visibility, not an outcome that can be anticipated.
 - option: D
-  error: unsupported-judgment
-  note: The newer stories add perspectives but do not establish that the older accounts were inaccurate.
+  error: unfinished-task
+  note: The keeper continues to record ships with the changed method, so the work is not left unfinished.

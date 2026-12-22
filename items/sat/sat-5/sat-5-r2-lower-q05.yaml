@@ -20,54 +20,59 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: text-structure
-  concept: plankton-sample-analysis
-  evidence_kind: closing-restatement
-  direction: methodological-shift
+  concept: ward-grouped-council-records
+  evidence_kind: closing-interpretation-and-limit
+  direction: method-to-insight
 passage:
   kind: text
   paragraphs:
-  - 'The coastal survey team first sorted its samples by collection date, expecting each day''s jars to
-    show a clear change in plankton abundance. That pattern did not appear. When analyst Rafi Nwosu regrouped
-    the same samples by distance from the harbor, a gradient emerged: near-shore jars contained more of
-    a pollution-tolerant species, while offshore jars contained more sensitive species. The team then
-    checked salinity and temperature records to see whether either could explain the contrast. Their revised
-    analysis shifted attention from when the samples were collected to where.'
+  - 'Historian Amara Bell began examining a port city’s council minutes by decade, hoping to trace
+    when dockworkers first gained a voice in public decisions. The records offered no clear turning
+    point: the same proposals appeared under different committees, and meeting summaries varied
+    in detail. Bell then arranged the minutes by the wards represented at each meeting. That view
+    showed that petitions from two waterfront wards often preceded discussion of harbor rules, while
+    inland wards more often raised school and road concerns. The shift let Bell compare which local
+    interests entered the council record, even though the minutes could not show how many residents
+    shared each view.'
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final sentence?
 options:
-  A: It introduces a conclusion that the pollution-tolerant species caused the offshore pattern.
-  B: It summarizes how the analyst's regrouping changed the focus of the investigation.
-  C: It provides evidence that salinity and temperature had no effect on the samples.
-  D: It explains why the team collected samples on different dates.
+  A: It proposes that waterfront residents had more influence because they were more numerous.
+  B: It explains what the ward-based arrangement made visible and marks a limit of the records.
+  C: It gives evidence that the committees deliberately excluded inland concerns.
+  D: It returns to the original decade-by-decade method to establish when the change occurred.
 key: B
 support:
   quotes:
-  - from when the samples were collected to where
+  - The shift let Bell compare which local interests entered the council record
+  - could not show how many residents shared each view
 rationale:
 - type: paragraph
-  text: Choice B is correct. The final sentence restates the shift from collection dates to location,
-    linking Nwosu's regrouping to the study's new direction.
+  text: Choice B is correct. The final sentence states the insight Bell gained by grouping minutes
+    by ward, then cautions that the records cannot measure how widely those views were held.
 - type: paragraph
-  text: Choice A is incorrect. The passage reports a spatial association and further checks, not a causal
-    conclusion.
+  text: Choice A is incorrect. The minutes identify petitions by ward but give no population counts
+    or basis for comparing residents’ numbers.
 - type: paragraph
-  text: Choice C is incorrect. Those records are being checked; the text gives no result from that comparison.
+  text: Choice C is incorrect. The passage reports differing topics by ward, not a deliberate decision
+    to exclude any group.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence explicitly contrasts dates with location and describes
-    a change in analytical focus.
+  text: Choice D is incorrect. The final sentence describes what the ward arrangement reveals and
+    its evidentiary limit, not a dated turning point.
 distractors:
 - option: A
-  error: cause-confusion
-  note: The passage reports a spatial association and further checks, not a causal conclusion.
+  error: population-inference
+  note: The minutes identify petitions by ward but give no population counts or basis for comparing
+    residents’ numbers.
 - option: C
-  error: unfinished-check
-  note: Those records are being checked; the text gives no result from that comparison.
+  error: intent-inference
+  note: The passage reports differing topics by ward, not a deliberate decision to exclude any group.
 - option: D
-  error: wrong-focus
-  note: The final sentence explicitly contrasts dates with location and describes a change in analytical
-    focus.
+  error: method-reversal
+  note: The final sentence describes what the ward arrangement reveals and its evidentiary limit,
+    not a dated turning point.

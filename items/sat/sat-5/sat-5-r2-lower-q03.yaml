@@ -20,52 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: moss-pigment-study
+  concept: light-pulse-pigment-function
   evidence_kind: explicit-qualification
   direction: withheld-conclusion
 passage:
   kind: text
   paragraphs:
-  - Researchers studying a high-altitude moss found that its leaves darkened after several weeks of intense
-    sunlight. A pigment in the leaves absorbed much of the incoming radiation, and shaded samples produced
-    less of that pigment. The team cautioned that darkening alone did not show whether the pigment improved
-    survival; they planned to compare growth and tissue damage in plants exposed to different light levels.
-    Until those trials are complete, the pigment's role remains ______.
+  - In a growth chamber, botanists gave seedlings either a steady blue lamp or brief blue pulses
+    with the same total exposure time. Both groups developed similar leaf area, but the pulsed-light
+    group produced more of a pigment associated with stress response. Because the study measured
+    neither later survival nor damage from other conditions, the researchers said the pigment’s
+    role was still ______. They plan to test plants through a dry period next.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: protective
-  B: abundant
-  C: harmful
-  D: uncertain
+  A: beneficial
+  B: irrelevant
+  C: consistent
+  D: unresolved
 key: D
 support:
   quotes:
-  - did not show whether the pigment improved survival
+  - measured neither later survival nor damage from other conditions
+  - the pigment’s role was still ______
 rationale:
 - type: paragraph
-  text: Choice D is correct. The team has not yet tested whether the pigment improves survival, so its
-    role remains uncertain.
+  text: Choice D is correct. The experiment found a pigment difference but did not measure survival
+    or damage, so it has not established what role the pigment plays.
 - type: paragraph
-  text: Choice A is incorrect. Absorption is established, but whether it improves survival remains untested.
+  text: Choice A is incorrect. A stress-associated pigment increased, but the study did not measure
+    whether that change helped the seedlings.
 - type: paragraph
-  text: Choice B is incorrect. No amount of pigment is compared or reported; the evidence concerns light
-    absorption.
+  text: Choice B is incorrect. The researchers plan a follow-up test; the passage does not establish
+    that the pigment has no role.
 - type: paragraph
-  text: Choice C is incorrect. The planned damage measurements have not yet established that the pigment
-    harms the moss.
+  text: Choice C is incorrect. The passage compares pigment production between light schedules,
+    not consistency across repeated trials.
 distractors:
 - option: A
-  error: benefit-before-test
-  note: Absorption is established, but whether it improves survival remains untested.
+  error: outcome-overreach
+  note: A stress-associated pigment increased, but the study did not measure whether that change
+    helped the seedlings.
 - option: B
-  error: quantity-unsupported
-  note: No amount of pigment is compared or reported; the evidence concerns light absorption.
+  error: function-dismissal
+  note: The researchers plan a follow-up test; the passage does not establish that the pigment has
+    no role.
 - option: C
-  error: opposite-unsupported
-  note: The planned damage measurements have not yet established that the pigment harms the moss.
+  error: measurement-confusion
+  note: The passage compares pigment production between light schedules, not consistency across
+    repeated trials.
