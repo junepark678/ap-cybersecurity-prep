@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
   concept: historical-evidence-to-practical-conclusion
@@ -31,46 +31,47 @@ passage:
   kind: text
   paragraphs:
   - A historian compared account books from two workshops in an eighteenth-century bellmakers’ guild.
-    The books show that workshops making bells of the same width used different alloys and wall
-    thicknesses, and their records of low-note sustain varied. The guild’s standard width alone
-    therefore did not predict how long a low note would carry. ______ a maker following the guild
-    record would need to consider alloy and thickness as well as width when seeking longer sustain.
+    Bells of the same width were made with different alloys and wall thicknesses, and the books recorded
+    different low-note sustain. The records therefore do not show that changing either alloy or thickness
+    would lengthen sustain; they do show that width by itself was not a reliable guide. ______ a maker
+    using the records to seek longer sustain should treat width as one consideration, not as a sufficient
+    rule.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: By contrast,
-  B: Consequently,
-  C: Earlier,
-  D: Likewise,
-key: B
+  A: For instance,
+  B: By contrast,
+  C: In the meantime,
+  D: Therefore,
+key: D
 support:
   quotes:
-  - The guild’s standard width alone therefore did not predict how long a low note would carry.
+  - width by itself was not a reliable guide
+  - width as one consideration, not as a sufficient rule
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Consequently correctly introduces the practical conclusion supported
-    by the records: width alone did not predict sustain, so a maker would need to consider the other
-    recorded features.'
+  text: 'Choice D is correct. The qualified recommendation follows from the records’ two limits: they
+    do not isolate a causal effect of alloy or thickness, and width alone failed to predict sustain.'
 - type: paragraph
-  text: Choice A is incorrect. By contrast signals an opposition, but the final sentence draws a
-    practical conclusion from the historical records rather than contradicting them.
+  text: Choice A is incorrect. The final sentence is a recommendation drawn from the pattern and limitation,
+    not a particular instance of either.
 - type: paragraph
-  text: Choice C is incorrect. Earlier places the recommendation at an earlier time, but the sentence
-    presents what follows from the preceding evidence.
+  text: Choice B is incorrect. The recommendation does not concede or counter an opposing claim; it follows
+    from the stated limitation of width as a rule.
 - type: paragraph
-  text: Choice D is incorrect. Likewise signals a parallel example, but no second case is introduced;
-    the final sentence states an implication of the guild records.
+  text: Choice C is incorrect. The sentence does not place the recommendation at a time between events;
+    it gives a practical implication of the records.
 distractors:
 - option: A
-  error: contrast-without-opposition
-  note: By contrast signals an opposition, but the final sentence draws a practical conclusion from
-    the historical records rather than contradicting them.
+  error: recommendation-for-example
+  note: The final sentence is a recommendation drawn from the pattern and limitation, not a particular
+    instance of either.
+- option: B
+  error: concession-without-opposition
+  note: The recommendation does not concede or counter an opposing claim; it follows from the stated limitation
+    of width as a rule.
 - option: C
-  error: unsupported-time-sequence
-  note: Earlier places the recommendation at an earlier time, but the sentence presents what follows
-    from the preceding evidence.
-- option: D
-  error: parallel-without-second-case
-  note: Likewise signals a parallel example, but no second case is introduced; the final sentence
-    states an implication of the guild records.
+  error: time-marker-for-implication
+  note: The sentence does not place the recommendation at a time between events; it gives a practical
+    implication of the records.
