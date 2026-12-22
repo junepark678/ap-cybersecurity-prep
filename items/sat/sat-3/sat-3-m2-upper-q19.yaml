@@ -1,0 +1,99 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 110
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: frequency-weighted-mean-absolute-deviation
+  concept: mean-and-absolute-deviation
+  evidence_kind: value-frequency-graph
+  direction: compute-spread
+stem:
+- type: paragraph
+  text: A quality-control team groups the measured lifetimes of its test units by value. The bar graph
+    shows each lifetime and its frequency.
+- type: figure
+- type: paragraph
+  text: What is the mean absolute deviation from the mean lifetime, in hours?
+rationale:
+- type: paragraph
+  text: There are 2+3+1=6 units, and their total lifetime is 2(2)+5(3)+8(1)=27, so the mean is 27/6=4.5
+    hours. The weighted absolute deviations total 2|2−4.5|+3|5−4.5|+|8−4.5|=5+1.5+3.5=10. Thus the mean
+    absolute deviation is 10/6=5/3 hours, about 1.6667. As a check, centering at 5 gives mean 5+[2(−3)+3(0)+1(3)]/6=4.5,
+    and the same absolute-deviation total 10.
+distractors:
+- value: '4.5'
+  error: reports-mean
+  note: Computes the weighted mean correctly, 4.5, but reports it instead of the mean absolute deviation.
+- value: '2.1667'
+  error: unweighted-absolute-deviations
+  note: 'Uses the correct mean but averages the three category distances without frequencies: (2.5+0.5+3.5)/3=6.5/3≈2.1667.'
+- value: '1.5000'
+  error: uses-median-for-center
+  note: 'Uses the median value 5 as center: [2|2−5|+3|5−5|+|8−5|]/6=9/6=1.5.'
+skeleton: Use the frequencies to find the weighted mean, then average the weighted absolute deviations
+  from that mean.
+params:
+  v1: 2
+  n1: 2
+  v2: 5
+  n2: 3
+  v3: 8
+  n3: 1
+task: What is the mean absolute deviation from the mean lifetime, in hours?
+bindings:
+- in: figure
+  at: title
+  text: Test unit lifetimes
+- in: figure
+  at: x_label
+  text: Lifetime (hours)
+- in: figure
+  at: y_label
+  text: Number of units
+- in: figure
+  at: categories
+  text: <<v1>>, <<v2>>, <<v3>>
+- in: figure
+  at: series.units.label
+  text: Units
+- in: figure
+  at: series.units.values
+  text: <<n1>>, <<n2>>, <<n3>>
+key:
+- '1.6667'
+- '1.667'
+- 5/3
+figure:
+  spec: figures/sat-3-m2-upper-q19.fig.yaml
+  svg: figures/sat-3-m2-upper-q19.svg
+  alt: 'Bar graph: Test unit lifetimes. The horizontal axis shows Lifetime (hours), with the categories
+    2, 5 and 8; the vertical axis shows Number of units from 0 to 4. It shows Units.'
+  long_description: 'Units by lifetime (hours): 2: 2; 5: 3; 8: 1.'
+calculator_path:
+- op: evaluate
+  expr: (2*2+5*3+8*1)/(2+3+1)
+  reads: '4.5'
+- op: evaluate
+  expr: (2*abs(2-4.5)+3*abs(5-4.5)+abs(8-4.5))/(2+3+1)
+  reads: '1.6666666667'
