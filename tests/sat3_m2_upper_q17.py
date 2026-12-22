@@ -101,6 +101,7 @@ def q19(item):
         ],
     )
     n = n1 + n2 + n3
+    need((v1, n1, v2, n2, v3, n3) == (2, 2, 5, 3, 8, 1), "q19 source data differ")
     mean = (v1 * n1 + v2 * n2 + v3 * n3) / n
     mad = (n1 * abs(v1 - mean) + n2 * abs(v2 - mean) + n3 * abs(v3 - mean)) / n
     centered = v2 + ((v1 - v2) * n1 + (v3 - v2) * n3) / n
@@ -120,6 +121,12 @@ def q19(item):
             numeric_entry_matches(entry, item["key"]) is expected,
             f"repository numeric grader disagrees for {entry}",
         )
+    need(
+        "5/3" in item["rationale"][0]["text"]
+        and "1.666 (truncated)" in item["rationale"][0]["text"]
+        and "1.667 (rounded)" in item["rationale"][0]["text"],
+        "rationale omits exact MAD or accepted decimal entries",
+    )
     wrong = {
         "reports-mean": mean,
         "unweighted-absolute-deviations": (abs(v1 - mean) + abs(v2 - mean) + abs(v3 - mean)) / 3,
@@ -133,6 +140,10 @@ def q19(item):
             else (Fraction(d0["value"]) == Fraction(str(round(float(value), 4)))),
             f"{d0['error']} does not reproduce",
         )
+    need(
+        [step["reads"] for step in item["calculator_path"]] == ["4.5", "1.6666666667"],
+        "q19 calculator readings differ",
+    )
     return record(
         "exact",
         f"mean={mean}; weighted MAD={mad}",
@@ -235,17 +246,19 @@ def q22(item):
         ],
     )
     # Equality polynomial and direct graph evaluations at both intersections.
-    roots = (Fraction(-1), Fraction(5))
+    need((p, a, m, b) == (1, 5, 5, 16), "q22 function parameters differ")
+    roots = (Fraction(-5), Fraction(2))
     need(
         (roots[0] - p) ** 2 + a == -m * roots[0] + b
         and (roots[1] - p) ** 2 + a == -m * roots[1] + b,
         "intersection coordinates fail functions",
     )
     need(
-        (p * p + a - b) == -5 and (-2 * p + m) == -4 and roots[0] + roots[1] == 4,
+        (p * p + a - b) == -10 and (-2 * p + m) == 3 and roots[0] + roots[1] == -3,
         "quadratic coefficients disagree",
     )
     answer = -m * roots[0] + b
+    need(answer == 41 and -m * roots[1] + b == 6, "intersection ordinates differ")
     opts = numeric_options(item)
     keyed(item, [L for L, v in opts.items() if v == answer])
     wrong = {
@@ -255,9 +268,17 @@ def q22(item):
     }
     for d0 in item["distractors"]:
         need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+    path = item["calculator_path"]
+    need(
+        [step["expr"] for step in path] == ["(x-1)^2+5", "-5*x+16"]
+        and "x=[−7,3]" in path[1]["reads"]
+        and "y=[0,45]" in path[1]["reads"]
+        and "(−5,41) and (2,6)" in path[1]["reads"],
+        "graphing path or readings differ",
+    )
     return record(
         "exact",
-        "equal-function roots −1 and 5; substitute at left intersection",
+        "equal-function roots −5 and 2; substitute at left intersection",
         [
             "factor equality quadratic and substitute",
             "read intersections on both plotted functions",

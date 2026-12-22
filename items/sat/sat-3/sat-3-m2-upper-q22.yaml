@@ -30,33 +30,38 @@ fingerprint:
   direction: find-ordinate-at-left-intersection
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-3)(x-3)+5\) and \(y=−2x+19\) intersect at multiple points. Use a graphing tool to identify
+  text: The graphs of \(y=(x-1)(x-1)+5\) and \(y=−5x+16\) intersect at multiple points. Use a graphing tool to identify
     the intersections. What is the y-coordinate of the intersection with the smaller x-coordinate?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Equality gives \((x-3)^2+5=−2x+19\), or \(x^2-4x-5=0\), so \(x=−1\) or \(x=5\). Substitution gives intersections \((−1,21)\) and \((5,9)\); therefore the y-coordinate at the smaller x-coordinate is 21. The graphing tool shows the same two intersections and confirms which is leftmost.
+  text: >-
+    Choice D is correct. Set the functions equal: \((x-1)^2+5=−5x+16\), so
+    \(x^2+3x−10=0=(x+5)(x−2)\), giving x-coordinates −5 and 2. Evaluating either function
+    gives the intersections (−5, 41) and (2, 6), so the y-coordinate at the smaller x-coordinate
+    is 41. With a graphing window of x from −7 to 3 and y from 0 to 45, the calculator reports
+    (−5, 41) and (2, 6), confirming both coordinates and which point is leftmost.
 - type: paragraph
-  text: Choice A is incorrect. Reports the smaller x-coordinate, −1, instead of evaluating either function there to find y.
+  text: Choice A is incorrect. Reports the smaller x-coordinate, −5, instead of evaluating either function there to find y.
 - type: paragraph
   text: Choice B is incorrect. Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
 - type: paragraph
-  text: Choice C is incorrect. Uses the right intersection, (5,9), and reports its y-coordinate instead of using the left intersection.
+  text: Choice C is incorrect. Uses the right intersection, (2, 6), and reports its y-coordinate instead of using the left intersection.
 distractors:
 - option: A
   error: reports-left-x-coordinate
-  note: Reports the smaller x-coordinate, −1, instead of evaluating the function there to find y.
+  note: Reports the smaller x-coordinate, −5, instead of evaluating the function there to find y.
 - option: B
   error: uses-parabola-vertex
   note: Reports the parabola vertex's y-coordinate, 5, instead of the y-coordinate at the left intersection.
 - option: C
   error: reports-right-intersection-y
-  note: Uses the right intersection, (5,9), and reports its y-coordinate instead of using the left intersection.
+  note: Uses the right intersection, (2, 6), and reports its y-coordinate instead of using the left intersection.
 skeleton: Set the quadratic and line equal, solve for both intersection x-coordinates, then evaluate the left intersection to find its y-coordinate.
 params:
-  p: 3
+  p: 1
   a: 5
-  m: 2
-  b: 19
+  m: 5
+  b: 16
 task: What is the y-coordinate of the intersection with the smaller x-coordinate?
 bindings:
 - in: stem
@@ -67,15 +72,15 @@ bindings:
 - in: path
   text: -<<m>>*x+<<b>>
 options:
-  A: '-1'
+  A: '-5'
   B: '5'
-  C: '9'
-  D: '21'
+  C: '6'
+  D: '41'
 key: D
 calculator_path:
 - op: plot
-  expr: (x-3)^2+5
-  reads: The upward-opening parabola has vertex (3, 5).
+  expr: (x-1)^2+5
+  reads: The upward-opening parabola has vertex (1, 5).
 - op: plot
-  expr: -2*x+19
-  reads: The line intersects the parabola at (−1, 21) and (5, 9); the requested y-coordinate at the left intersection is 21.
+  expr: -5*x+16
+  reads: In the window x=[−7,3], y=[0,45], the intersections are (−5,41) and (2,6); the requested y-coordinate at the left intersection is 41.
