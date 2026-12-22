@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="188" viewBox="0 0 248 188" role="img" font-family="sans-serif" font-size="14">
+<title>Rectangular panel</title>
+<rect width="248" height="188" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="20" data-xmin="0" data-ymax="5">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Rectangular panel</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="148" x2="204" y2="148"/>
+<line class="segment" data-from="B" data-to="C" x1="204" y1="148" x2="204" y2="48"/>
+<line class="segment" data-from="C" data-to="D" x1="204" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="D" data-to="A" x1="44" y1="48" x2="44" y2="148"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="148" r="3"/>
+<circle class="vertex" data-id="B" cx="204" cy="148" r="3"/>
+<circle class="vertex" data-id="C" cx="204" cy="48" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.13" y="160.42">A</text>
+<text class="point-label" data-id="B" x="215.87" y="160.42">B</text>
+<text class="point-label" data-id="C" x="215.87" y="45.58">C</text>
+<text class="point-label" data-id="D" x="32.13" y="45.58">D</text>
+<text class="segment-label" data-from="A" data-to="B" x="124" y="166">8</text>
+<text class="segment-label" data-from="B" data-to="C" x="218" y="102">5</text>
+</g>
+</g>
+</svg>

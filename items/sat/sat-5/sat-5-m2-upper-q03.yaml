@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangle-area-from-side-lengths
+  concept: area-formula
+  evidence_kind: labelled-figure
+  direction: multiply-dimensions
+stem:
+- type: paragraph
+  text: A rectangular panel has dimensions 8 units by 5 units, as shown in the figure. What is its area,
+    in square units?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. The figure labels adjacent side lengths 8 and 5. A rectangle's area is length
+    times width, so 8 × 5 = 40 square units. Counting five rows of eight unit squares gives the same total.
+- type: paragraph
+  text: Choice A is incorrect. Adds the two side lengths, 8 + 5, rather than multiplying them to find
+    area.
+- type: paragraph
+  text: Choice B is incorrect. Uses 8 × 3 = 24 after misreading the side labelled 5 as 3.
+- type: paragraph
+  text: Choice D is incorrect. Squares the longer side length, calculating 7 × 7 after misreading 8 as
+    7.
+distractors:
+- option: A
+  error: adds-side-lengths
+  note: Adds the two side lengths, 8 + 5, rather than multiplying them to find area.
+- option: B
+  error: misreads-side-label
+  note: Uses 8 × 3 = 24 after misreading the side labelled 5 as 3.
+- option: D
+  error: squares-longer-side
+  note: Adds one unit to the labelled length and calculates 9 × 5 = 45.
+skeleton: Use the two perpendicular side lengths of a rectangle to find its area.
+params:
+  length: 8
+  width: 5
+task: What is its area, in square units?
+bindings:
+- in: stem
+  text: A rectangular panel has dimensions <<length>> units by <<width>> units, as shown in the figure.
+    What is its area, in square units?
+- in: path
+  text: <<length>>*<<width>>
+- in: figure
+  at: title
+  text: Rectangular panel
+- in: figure
+  at: segments.ab.label
+  text: '8'
+- in: figure
+  at: segments.bc.label
+  text: '5'
+options:
+  A: '13'
+  B: '24'
+  C: '40'
+  D: '45'
+key: C
+figure:
+  spec: figures/sat-5-m2-upper-q03.fig.yaml
+  svg: figures/sat-5-m2-upper-q03.svg
+  alt: 'Diagram: Rectangular panel. It shows 4 labelled points and 4 segments.'
+  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD.
+    Segment AB is labelled 8. Segment BC is labelled 5. Segment CD has no label. Segment DA has no label.
+calculator_path:
+- op: evaluate
+  expr: 8*5
+  reads: '40'
