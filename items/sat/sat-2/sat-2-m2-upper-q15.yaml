@@ -35,15 +35,15 @@ rationale:
 - type: paragraph
   text: 'The first quote simplifies to \(6x-\frac{17}{2}+F\), while the second is \(5x+\frac{63}{2}\). Their equality at \(x=10\) gives \(60-\frac{17}{2}+F=50+\frac{63}{2}\), so \(F=30\). With that fee, the first quote minus the second is \(x-10\). Requiring this difference to be 6 gives \(x=16\). At that order size the quotes are \(\frac{235}{2}\) and \(\frac{223}{2}\), a difference of 6. The exact response is 16.'
 distractors:
-- value: '10'
-  error: stops-at-calibration
-  note: Finds the order size at which the quotes are equal but does not impose the requested 6-dollar difference.
-- value: '17'
-  error: adds-difference-to-order
-  note: Adds 7 rather than 6 to the known equality order size after correctly finding the fee.
-- value: '6'
-  error: ignores-initial-price-difference
-  note: Treats the requested price difference as the order size instead of accounting for the difference already present at 0 units.
+  - value: '10'
+    error: stops-at-calibration
+    note: Finds the order size at which the quotes are equal but does not impose the requested 6-dollar difference.
+  - value: '4'
+    error: reverses-price-gap
+    note: Reverses which quote is higher and solves (x-10=-6), giving (x=4).
+  - value: '6'
+    error: ignores-initial-price-difference
+    note: Treats the requested price difference as the order size instead of accounting for the difference already present at 0 units.
 skeleton: Infer a fixed fee from a known equality, then model and solve a second price-difference condition.
 params:
   leftmult: 1.5

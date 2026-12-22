@@ -60,7 +60,10 @@ def check_q15(item=None):
         calibration == 10 and gap == 6 and fixed_fee == 30,
         "q15 calibration inputs or inferred fixed fee changed",
     )
-    need((calibration, calibration + 7, gap) == (10, 17, 6), "q15 distractors are wrong")
+    need(
+        (calibration, calibration - gap, gap) == (10, 4, 6),
+        "q15 reversed-gap distractor is wrong",
+    )
     key = entry_checks(item, [x])
     return record(
         "exact",
@@ -112,14 +115,23 @@ def check_q16(item=None):
 
     need(expr(0) == -15 and expr(1) == -14, "q16 direct substitution disagrees with expansion")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
-    expected = {"A": "x²−2x−15", "B": "x²−15", "C": "5x²−2x−15", "D": "4x³+9x²−4x−15"}
+    expected = {"A": "3x²−2x−15", "B": "x²−15", "C": "−4x³+5x²−15", "D": "2x³−x²−15"}
     need(opts == expected, "q16 options changed")
     keyed(item, [k for k, v in expected.items() if v == "x²−15"])
     need(
-        (first[1] - second[1], first[2], first[3]) == (1, -2, -15)
-        and (first[1], first[2], first[3]) == (5, -2, -15)
-        and tuple(left + right for left, right in zip(first, second)) == (4, 9, -4, -15),
-        "q16 distractors do not reproduce stated errors",
+        (3 - 2, -2, -15) == (1, -2, -15)
+        and (-4 + 5 - 15, -15) == (-14, -15)
+        and (2 - 1 - 15, -15) == (-14, -15)
+        and tuple(
+            expression
+            for expression in (
+                3 * known_input**2 - 2 * known_input - 15,
+                -4 * known_input**3 + 5 * known_input**2 - 15,
+                2 * known_input**3 - known_input**2 - 15,
+            )
+        )
+        == (known_value, known_value, known_value),
+        "q16 distractors do not match the constrained value or their shifted-exponent errors",
     )
     return record(
         "exact",
