@@ -16,86 +16,55 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q17") if item is None else item
-    af, ar, bf, br = checks.inputs(
+    af, aq, bf, br = checks.inputs(
         item,
-        "a_fixed",
-        "a_rate",
-        "b_fixed",
-        "b_rate",
-        task="At the session count where the plans cost the same, how many dollars does either plan charge?",  # noqa: E501
-        bindings=[
-            checks.bound(
-                "stem",
-                r"Two service plans charge a fixed enrollment fee plus a constant amount per session. Plan A costs \(<<a_fixed>>+<<a_rate>>x\) dollars for \(x\) sessions, and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars. At the session count where the plans cost the same, how many dollars does either plan charge?",  # noqa: E501
-            )
-        ],
+        "a_fixed", "a_quadratic", "b_fixed", "b_rate",
+        task="what is either plan’s cost?",
+        bindings=[checks.bound(
+            "stem",
+            r"Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?",  # noqa: E501
+        )],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
-    checks.need(
-        item["calculator_path"]
-        == [
-            {"op": "plot", "expr": "18+7*x", "reads": "At x = 12, Plan A costs 102 dollars."},
-            {
-                "op": "plot",
-                "expr": "54+4*x",
-                "reads": "At x = 12, Plan B costs 102 dollars, so the intersection is (12, 102).",
-            },
-        ],
-        "graph evidence does not read both coordinates",
-    )
-    x = (bf - af) / (ar - br)
-    cost_a, cost_b = af + ar * x, bf + br * x
-    checks.need((x, cost_a, cost_b) == (12, 102, 102), "break-even calculations disagree")
-    opts = checks.entry_checks(item, [cost_a])
-    wrong = {
-        "omits-enrollment-fee": ar * x,
-        "mixes-plan-components": af + br * x,
-        "adds-session-rates": af + (ar + br) * x,
-    }
+    checks.need((af, aq, bf, br) == (50, 2, 30, 14), "frozen plan parameters changed")
+    checks.need(item["calculator_path"] == [
+        {"op": "plot", "expr": "50+2*x^2", "reads": "This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2."},  # noqa: E501
+        {"op": "plot", "expr": "30+14*x", "reads": "At the selected intersection x = 2, both plans cost 58 dollars."},  # noqa: E501
+    ], "graph evidence does not identify the selected crossing and cost")
+    # Factor the equality after moving all terms to one side; independently verify both model values.  # noqa: E501
+    disc = (br / aq) ** 2 - 4 * (af - bf) / aq
+    roots = ((br / aq - disc**0.5) / 2, (br / aq + disc**0.5) / 2)
+    checks.need(roots == (2, 5), "intersection roots disagree")
+    lo, hi = roots
+    target = af + aq * lo**2
+    checks.need((target, bf + br * lo) == (58, 58), "selected shared cost disagrees")
+    key = checks.entry_checks(item, [target])
+    wrong = {"treats-squared-input-as-linear": af + aq * lo, "selects-larger-intersection": bf + br * hi, "drops-linear-plan-fee": br * lo}  # noqa: E501
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact", "x=12; both costs=102", ["solve equal costs", "substitute into each plan"], opts
-    )
+    return checks.record("exact", "intersections x=2,5; smaller gives shared cost 58", ["solve quadratic equality", "evaluate both costs"], key)  # noqa: E501
 
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q18") if item is None else item
-    x1, y1, x2, y2, xq = checks.inputs(
-        item,
-        "x_one",
-        "y_one",
-        "x_two",
-        "y_two",
-        "x_query",
-        task="Find the point’s y-coordinate",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). Find the point’s y-coordinate when x is <<x_query>>.",  # noqa: E501
-            )
-        ],
+    x1, y1, x2, y2, total = checks.inputs(
+        item, "x_one", "y_one", "x_two", "y_two", "coordinate_sum",
+        task="What is the point’s x-coordinate?",
+        bindings=[checks.bound("stem", r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has \(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?")],  # noqa: E501
     )
-    m = (y2 - y1) / (x2 - x1)
-    intercept = y1 - m * x1
-    ans = m * xq + intercept
-    from_second = y2 + m * (xq - x2)
-    checks.need(ans == from_second == -14, "line evaluations disagree")
-    key = checks.entry_checks(item, [ans])
-    wrong = {
-        "reports-calibration-y": y2,
-        "uses-coordinate-as-intercept": m * xq + y1,
-        "reverses-slope-sign": -m * xq + (y1 + m * x1),
-    }
+    m = Fraction(y2-y1, x2-x1)
+    intercept = y1 - m*x1
+    x = Fraction(total-intercept, 1+m)
+    y = m*x+intercept
+    # Starting at the first point, use the slope to track how the coordinate sum changes.
+    step = Fraction(total - (x1 + y1), 1 + m)
+    x_from_step = x1 + step
+    checks.need((m, intercept, x, y, step, x_from_step) == (Fraction(-2), 3, -6, 15, -5, -6), "line and coordinate-sum solution disagree")  # noqa: E501
+    key = checks.entry_checks(item, [x])
+    wrong = {"treats-calibration-y-as-intercept": Fraction(total-(y1), 1+m), "reverses-slope-sign": Fraction(total-(y1+m*x1), 1-m), "sets-y-equal-coordinate-sum": Fraction(total-intercept, m)}  # noqa: E501
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact",
-        f"slope={m}; y({xq})={ans}",
-        ["slope and intercept", "extrapolate from second point"],
-        key,
-    )
-
+    return checks.record("exact", f"line y={m}x+{intercept}; constrained point=({x},{y})", ["infer slope and intercept then solve sum", "track coordinate-sum change from a known point"], key)  # noqa: E501
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q19") if item is None else item
@@ -312,3 +281,17 @@ def test_changed_param_is_rejected() -> None:
     item["params"]["a_fixed"] = 19
     with pytest.raises(checks.CheckFailure):
         q17(item)
+
+
+def test_q18_changed_key_is_rejected() -> None:
+    item = checks.load("sat-5-m1-q18")
+    item["key"] = ["-5"]
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
+
+
+def test_q18_changed_param_is_rejected() -> None:
+    item = deepcopy(checks.load("sat-5-m1-q18"))
+    item["params"]["coordinate_sum"] = 10
+    with pytest.raises(checks.CheckFailure):
+        q18(item)
