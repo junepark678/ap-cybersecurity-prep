@@ -330,10 +330,9 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Equal endpoint outputs place the axis at −6; the off-axis value and endpoint give "
-        "scale 3 and vertex value −14, so f(−3)=13",
+        "The axis x = −6 and the two heights give f(x) = 3(x + 6)² − 14, so f(−3) = 13",
         [
-            "infer symmetry axis then jointly solve for scale and vertex value",
+            "find axis, then solve for scale and vertex value",
             "expand quadratic in standard form then evaluate",
         ],
     )
