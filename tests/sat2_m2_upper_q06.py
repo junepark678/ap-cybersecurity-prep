@@ -57,33 +57,39 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q07") if item is None else item
-    offset, target = checks.inputs(
+    shift, target_x, target_constant = checks.inputs(
         item,
-        "offset",
+        "shift",
+        "target_x_coefficient",
         "target_constant",
         task="What is the value of k?",
         bindings=[
             checks.bound(
                 "stem",
-                "For all values of x, (x+<<offset>>)(x−<<offset>>)+k is equivalent to "
-                "x²−<<target_constant>>. What is the value of k?",
+                "For all values of x, (x+<<shift>>)²+k(x+<<shift>>) is equivalent to "
+                "x²+<<target_x_coefficient>>x+<<target_constant>>. What is the value of k?",
             )
         ],
     )
-    answer = offset * offset - target
-    checks.need(answer == offset * offset - target, "coefficient match failed")
+    shifted_x_coefficient = 2 * shift
+    answer = target_x - shifted_x_coefficient
+    checks.need(
+        2 * shift + answer == target_x and shift**2 + answer * shift == target_constant,
+        "expanded coefficients do not match",
+    )
     wrong = {
-        "ignores-target-constant": offset * offset,
-        "adds-constant-magnitudes": offset * offset + target,
-        "reverses-compensation-sign": -answer,
+        "omits-shifted-coefficient": target_x,
+        "matches-constant-only": target_constant - shift**2,
+        "reverses-coefficient-adjustment": 2 * shift - target_x,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     key = checks.entry_checks(item, [answer])
     return checks.record(
         "exact",
-        f"−{offset}²+k=−{target}, so k={answer}",
-        ["difference of squares", "evaluate identity at x=0"],
+        f"x coefficient: 2·{shift}+k={target_x}, so k={answer}; "
+        f"constant check: {shift}²+{answer}·{shift}={target_constant}",
+        ["expand the shifted expression", "match and verify both coefficients"],
         key,
     )
 
@@ -125,22 +131,29 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-upper-q09") if item is None else item
-    numerator, denominator, adjacent = checks.inputs(
+    numerator, denominator, hypotenuse = checks.inputs(
         item,
         "opp_ratio",
         "adj_ratio",
-        "adjacent",
+        "hypotenuse",
         task="how long is the side opposite θ?",
         bindings=[
             checks.bound(
                 "stem",
                 "In a right triangle, an acute angle θ has tan θ = <<opp_ratio>>/<<adj_ratio>>. "
-                "If the side adjacent to θ is <<adjacent>> units long, "
+                "If the hypotenuse is <<hypotenuse>> units long, "
                 "how long is the side opposite θ?",
             )
         ],
     )
-    opposite = Fraction(numerator * adjacent, denominator)
+    scale_squared = Fraction(hypotenuse**2, numerator**2 + denominator**2)
+    checks.need(
+        scale_squared.denominator == 1
+        and isqrt(scale_squared.numerator) ** 2 == scale_squared.numerator,
+        "hypotenuse does not yield an integer scale",
+    )
+    scale = isqrt(scale_squared.numerator)
+    opposite = numerator * scale
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, value in opts.items() if value == opposite])
     hypotenuse_squared = numerator**2 + denominator**2
@@ -150,17 +163,17 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "ratio does not define an integer right triangle",
     )
     wrong = {
-        "reports-scale-factor": Fraction(adjacent, denominator),
-        "assumes-adjacent-is-hypotenuse": Fraction(numerator * adjacent, hypotenuse_ratio),
-        "reports-hypotenuse": Fraction(adjacent * 5, denominator),
+        "reports-unscaled-opposite": numerator,
+        "reports-adjacent": denominator,
+        "reports-hypotenuse": hypotenuse,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"tan θ={numerator}/{denominator}; "
-        f"opposite={numerator}/{denominator}·{adjacent}={opposite}",
-        ["apply tangent definition", "scale the similar triangle side ratio"],
+        f"ratio legs {numerator}:{denominator} gives hypotenuse ratio {hypotenuse_ratio}; "
+        f"scale={hypotenuse}/{hypotenuse_ratio}={scale}; opposite={numerator}·{scale}={opposite}",
+        ["use the tangent ratio and Pythagorean theorem", "find the scale and opposite leg"],
     )
 
 def records() -> dict[str, dict[str, Any]]:

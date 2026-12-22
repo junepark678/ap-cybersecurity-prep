@@ -28,27 +28,28 @@ fingerprint:
   direction: find-coefficient
 stem:
 - type: paragraph
-  text: For all values of x, (x+3)(x−3)+k is equivalent to x²−2. What is the value of k?
+  text: For all values of x, (x+2)²+k(x+2) is equivalent to x²+7x+10. What is the value of k?
 rationale:
 - type: paragraph
-  text: The difference of squares gives (x+3)(x−3)=x²−9, so matching x²−9+k with x²−2 gives −9+k=−2 and k=7. Alternatively, evaluating at x=0 gives the left side is −9+k and the right side is −2, again giving k=7. Enter 7.
+  text: Expanding the left side gives x²+(4+k)x+4+2k. Matching the x-coefficients gives 4+k=7, so k=3. The constant terms then agree as 4+2(3)=10. The implicit intermediate coefficient 4+k links the expansion to the target expression. Enter 3.
 distractors:
-- value: '9'
-  error: ignores-target-constant
-  note: Sets −9+k=0, matching to x² rather than the specified x²−2.
-- value: '11'
-  error: adds-constant-magnitudes
-  note: Adds 9 and 2 instead of solving −9+k=−2.
-- value: '-7'
-  error: reverses-compensation-sign
-  note: Uses k=−(9−2), reversing the sign needed to raise −9 to −2.
+- value: '7'
+  error: omits-shifted-coefficient
+  note: Matches the target x-coefficient directly to k and omits the 4x contributed by (x+2)².
+- value: '6'
+  error: matches-constant-only
+  note: Treats the constant contribution from k(x+2) as k rather than 2k, then matches 4+k=10.
+- value: '-3'
+  error: reverses-coefficient-adjustment
+  note: Subtracts 4 from k's target coefficient in the wrong direction, using k=4−7.
 skeleton: Use a nonlinear identity and coefficient matching to determine a constant.
 params:
-  offset: 3
-  target_constant: 2
+  shift: 2
+  target_x_coefficient: 7
+  target_constant: 10
 task: What is the value of k?
 bindings:
 - in: stem
-  text: For all values of x, (x+<<offset>>)(x−<<offset>>)+k is equivalent to x²−<<target_constant>>. What is the value of k?
+  text: For all values of x, (x+<<shift>>)²+k(x+<<shift>>) is equivalent to x²+<<target_x_coefficient>>x+<<target_constant>>. What is the value of k?
 key:
-- '7'
+- '3'
