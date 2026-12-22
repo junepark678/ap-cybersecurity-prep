@@ -244,7 +244,7 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     wrong = {
         "overstates-square-correction": c - p * p / 2,
         "reports-shift-origin-value": c,
-        "completes-square-with-wrong-sign": c + p * p / 4,
+        "adds-square-correction": c + p * p / 4,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")

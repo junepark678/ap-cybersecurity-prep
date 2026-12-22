@@ -36,23 +36,23 @@ rationale:
   text: Choice B is correct. Let \(u=x-3\). Then \(f=u^2+8u+20=(u+4)^2+4\), so the minimum is 4. Independently,
     the vertex of \(u^2+8u+20\) has \(u=-8/2=-4\); substituting gives \(16-32+20=4\).
 - type: paragraph
-  text: 'Choice A is incorrect. Subtracts half the proper correction from 20: \(20-8^2/2=-12\).'
+  text: 'Choice A is incorrect. It uses \(8^2/2=32\) instead of the square correction \((8/2)^2=16\), giving \(20-32=-12\).'
 - type: paragraph
   text: Choice C is incorrect. Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead
     of finding the minimum.
 - type: paragraph
-  text: Choice D is incorrect. Uses \((u-4)^2\) in place of \((u+4)^2\), which requires adding 16 to the
-    constant and gives \(20+16=36\).
+  text: Choice D is incorrect. After writing \((u+4)^2\), it adds 16 to 20 instead of subtracting 16 to
+    compensate for the 16 already introduced, giving 36.
 distractors:
 - option: A
   error: overstates-square-correction
-  note: 'Subtracts half the proper correction from 20: \(20-8^2/2=-12\).'
+  note: 'It uses \(8^2/2=32\) instead of the square correction \((8/2)^2=16\), giving \(20-32=-12\).'
 - option: C
   error: reports-shift-origin-value
   note: Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead of finding the minimum.
 - option: D
-  error: completes-square-with-wrong-sign
-  note: Uses \((u-4)^2\) in place of \((u+4)^2\), which requires adding 16 to the constant and gives \(20+16=36\).
+  error: adds-square-correction
+  note: After writing \((u+4)^2\), adds 16 to 20 instead of subtracting 16 to compensate for the 16 already introduced, giving 36.
 skeleton: Rewrite a quadratic function in vertex form and determine its minimum value.
 params:
   h: 3
