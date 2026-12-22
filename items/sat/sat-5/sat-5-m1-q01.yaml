@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q01
+slot:
+  number: 1
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: isolate-linear-inequality
+  concept: inverse-operations
+  evidence_kind: symbolic-inequality
+  direction: solve-for-variable
+stem:
+- type: paragraph
+  text: Solve the inequality 3x + 6 ≤ 21. What is the solution?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Subtract 6 from both sides to get 3x ≤ 15. Divide by positive 3, so the
+    direction stays the same: x ≤ 5.'
+- type: paragraph
+  text: Choice A is incorrect. Subtracts 6 but does not divide 15 by 3.
+- type: paragraph
+  text: Choice B is incorrect. Reverses the inequality despite dividing by a positive number.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts 6 to obtain 3x ≤ 15, then treats the right side as the bound
+    for x.
+distractors:
+- option: A
+  error: stops-after-addition
+  note: Subtracts 6 but does not divide 15 by 3.
+- option: B
+  error: reverses-direction
+  note: Reverses the inequality despite dividing by a positive number.
+- option: C
+  error: omits-division
+  note: Subtracts 6 to obtain 3x ≤ 15, then treats the right side as the bound for x.
+skeleton: Isolate the variable in a linear inequality and preserve the inequality direction.
+params:
+  a: 3
+  b: 6
+  c: 21
+task: What is the solution?
+bindings:
+- in: stem
+  text: Solve the inequality <<a>>x + <<b>> ≤ <<c>>. What is the solution?
+options:
+  A: x ≤ 3
+  B: x ≥ 5
+  C: x ≤ 15
+  D: x ≤ 5
+key: D

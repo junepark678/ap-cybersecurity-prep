@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-function-value
+  concept: quadratic-function
+  evidence_kind: coordinate-graph
+  direction: evaluate-at-input
+stem:
+- type: figure
+- type: paragraph
+  text: According to the graph, what is the value of the function when x = 2?
+rationale:
+- type: paragraph
+  text: Choice C is correct. At x = 2, the graph gives 2² + 2 = 6.
+- type: paragraph
+  text: Choice A is incorrect. Reads the lower edge of the displayed window as the function value.
+- type: paragraph
+  text: Choice B is incorrect. Uses x² but omits the added constant.
+- type: paragraph
+  text: Choice D is incorrect. Reads the output at x = 3 instead of the specified input.
+distractors:
+- option: A
+  error: uses-left-bound
+  note: Reads the lower edge of the displayed window as the function value.
+- option: B
+  error: omits-constant
+  note: Uses x² but omits the added constant.
+- option: D
+  error: uses-neighboring-input
+  note: Reads the output at x = 3 instead of the specified input.
+skeleton: Read a function value from a plotted nonlinear function.
+params:
+  xval: 2
+task: what is the value of the function
+bindings:
+- in: stem
+  text: According to the graph, what is the value of the function when x = <<xval>>?
+- in: figure
+  at: curves.parabola.expr
+  text: x^2+2
+options:
+  A: '1'
+  B: '4'
+  C: '6'
+  D: '11'
+key: C
+figure:
+  spec: figures/sat-5-m1-q02.fig.yaml
+  svg: figures/sat-5-m1-q02.svg
+  alt: Graph of the curve parabola on the interval from x = −3 to 3, with no marked points.
+  long_description: Reading from left to right, the curve parabola starts at (−3, 11), falls to a low
+    point at (0, 2) and rises to (3, 11).
