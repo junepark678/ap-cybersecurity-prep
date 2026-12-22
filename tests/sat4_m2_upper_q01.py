@@ -167,60 +167,60 @@ def q04(i: dict[str, Any]) -> dict[str, Any]:
         "rate",
         "minutes",
         "elapsed",
-        task="how many liters does it dispense in 15 minutes?",
+        task="how many liters does it dispense in 1.5 hours?",
         bindings=[
             bound(
                 "stem",
                 "A dispenser fills a container at a constant rate of <<rate>> liters every "
                 "<<minutes>> minutes. At this rate, how many liters does it dispense in "
-                "<<elapsed>> minutes?",
+                "<<elapsed>> hours?",
             )
         ],
     )
-    ans = Fraction(rate * elapsed, minutes)
+    elapsed_minutes = Fraction(elapsed * 60)
+    ans = Fraction(rate * elapsed_minutes, minutes)
     per_min = Fraction(rate, minutes)
     need(
-        (rate, minutes, elapsed, ans) == (42, 6, 15, 105) and per_min * minutes == rate,
+        (rate, minutes, elapsed, elapsed_minutes, ans) == (42, 6, Fraction(3, 2), 90, 630)
+        and per_min * minutes == rate,
         "rate calculation differs",
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(84), "B": Fraction(98), "C": Fraction(105), "D": Fraction(112)},
+        opts == {"A": Fraction(21, 2), "B": Fraction(90), "C": Fraction(630), "D": Fraction(3780)},
         "options differ",
     )
     keyed(i, [k for k, v in opts.items() if v == ans])
     for z in i["distractors"]:
-        elapsed_wrong = {
-            "uses-twelve-minute-interval": 12,
-            "uses-fourteen-minute-interval": 14,
-            "uses-sixteen-minute-interval": 16,
+        error_value = {
+            "treats-hours-as-minutes": per_min * elapsed,
+            "reports-converted-time": elapsed_minutes,
+            "omits-rate-division": rate * elapsed_minutes,
         }[z["error"]]
-        need(opts[z["option"]] == per_min * elapsed_wrong, f"{z['error']} differs")
+        need(opts[z["option"]] == error_value, f"{z['error']} differs")
     need(
-        i["calculator_path"][0]["expr"] == "42/6*15"
+        i["calculator_path"][0]["expr"] == "42/6*(1.5*60)"
         and Fraction(i["calculator_path"][0]["reads"]) == ans,
         "calculator path differs",
     )
     return record(
         "exact",
-        "constant rate scaling",
-        ["liters per minute times duration", "scale measured interval by 15/6"],
+        "convert hours to minutes, then scale the constant rate",
+        ["liters per minute times 90 minutes", "15 six-minute intervals times 42 liters"],
     )
 
 
 def q05(i: dict[str, Any]) -> dict[str, Any]:
-    h, k, p, target = inputs(
+    h, k, p = inputs(
         i,
         "h",
         "k",
         "power",
-        "target",
-        task=r"What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?",
+        task=r"What is the \(x\)-coordinate of its axis of symmetry?",
         bindings=[
             bound(
                 "stem",
-                r"What is the smaller \(x\)-coordinate of a point on the graph where "
-                r"\(g(x)=<<target>>\)?",
+                r"The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?",
             ),
             bound("figure", "(x-<<h>>)^<<power>>-<<k>>", "curves.g.expr"),
             bound("figure", "y = g(x)", "curves.g.label"),
@@ -238,34 +238,33 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
         spec["points"] == [{"curve": "g", "x": -3, "y": 1}, {"curve": "g", "x": 5, "y": 1}],
         "marked graph readings differ",
     )
-    dx2 = target + k
-    need(dx2 == 16 and p == 2 and h == 1, "intersection values differ")
-    # Solve the displayed quadratic and independently substitute both roots.
-    left = h - 4
-    right = h + 4
+    need(p == 2 and h == 1 and k == 15, "vertex values differ")
+    # Infer the symmetry axis from equal-height points and verify it in the equation.
+    left = Fraction(spec["points"][0]["x"])
+    right = Fraction(spec["points"][1]["x"])
+    axis = (left + right) / 2
     need(
-        (left, right) == (-3, 5)
-        and (left - h) ** 2 - k == target
-        and (right - h) ** 2 - k == target,
-        "graph intersections differ",
+        (left, right, axis) == (-3, 5, 1)
+        and (left - h) ** 2 - k == (right - h) ** 2 - k,
+        "axis inference differs",
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(-3), "B": Fraction(0), "C": Fraction(4), "D": Fraction(5)},
+        opts == {"A": Fraction(-15), "B": Fraction(0), "C": axis, "D": Fraction(5)},
         "options differ",
     )
-    keyed(i, [z for z, v in opts.items() if v == left])
+    keyed(i, [z for z, v in opts.items() if v == axis])
     wrong = {
+        "reports-vertex-output": Fraction(-k),
         "reports-axis-origin": Fraction(0),
-        "reports-horizontal-distance": Fraction(4),
-        "selects-right-intersection": right,
+        "reports-marked-point": right,
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
     return record(
         "exact",
-        "read both marked graph intersections and compare signed coordinates",
-        ["compare -3 and 5", "substitute both coordinates in the displayed function"],
+        "infer the symmetry axis as the midpoint of equal-height points",
+        ["(-3+5)/2", "read the vertex x-coordinate from the equivalent vertex form"],
     )
 
 
