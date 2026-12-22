@@ -45,9 +45,23 @@ solution and scoring criteria. The three replacements originated in
 `8355df19`, `3418f654` and `71800567`. Luna corrected the coefficient
 in `b7fdc248` and completed the directions and rubric changes below.
 Astra integrated the records and calculator tests. E003 covers Terra's
-keyed reviews of 58 unchanged hashes. E004 covers Sol's rulings on the
-seven replacements. Sol's contributions to earlier written items are
-recorded in the draft history. The [score review](editorial/sol-scoring.md)
+keyed reviews of 58 unchanged hashes. E004 covers Sol's reviews of
+four replacements, A05, A16, B03 and written B02(b), plus the two
+unchanged timing exceptions. The remaining three parts retain scoring
+text written by Sol. The ledger names Luna as the original author.
+For these parts, both Luna and Sol are excluded from adjudication.
+
+| Part | Retained work by Sol | Earlier dissent | Independent review |
+| --- | --- | --- | --- |
+| B01(c) | c1 exclusion and c2 follow-through in `59ae5e6c` | Terra | [E005 · Astra · A004](editorial/astra-adjudication24.md) |
+| B01(d) | d1 criterion and examples in `59ae5e6c` | Astra | [E006 · Terra · A005](editorial/terra-adjudication24.md) |
+| A01(c) | c1 rate setup and examples in `c9a37147` | None | [E006 · Terra · A007](editorial/terra-adjudication24.md) |
+
+The new reviewers checked the full rubrics after the signed returns and
+scores were sealed. Both had solved and scored earlier. Neither wrote
+nor dissented on the parts assigned to them. Their rulings replace Sol's
+approval of these three parts without changing any student material,
+scores or timings. The [score review](editorial/sol-scoring.md)
 covers historical deductions only. All lines share a provider. The seals
 and commit order establish the recorded bytes and sequence. Student-only
 access and session separation rely on the attestations.
@@ -87,8 +101,8 @@ recorded 19 while correctly evaluating the integral as 21 on the second.
 The two written responses each earned both points. Luna replaced the
 bounds and asked for explicit endpoint work. The new average is
 (100 − 4)/3 = 32 and the new signed difference is 3 − 12 = −9.
-[A003–A005](editorial/sol-endpoints.md) preserve the decisions on these
-disagreements. Both qualifying submissions agree on all three replacements.
+The [endpoint memo](editorial/sol-endpoints.md) records A003 and the
+earlier findings on B01(c) and (d). See E005 and E006 for A004 and A005. Both qualifying submissions agree on all three replacements.
 
 **F005, F007 and F008.** Terra's original and third-retest kiln solutions
 claimed one change in the sign of the rate derivative. There were two,
@@ -103,8 +117,9 @@ omitted a proof that the two reported rate zeros were the only ones.
 The [directions review](editorial/sol-directions.md) upheld the deduction
 and verified the B02(b) request for a derivative setup at twice the later
 observation time. The pigment rate is −128 ln(5/4)/5 milligrams per hour.
-The [kiln recheck](editorial/sol-precision.md) confirms the proof, correct
-example, monotonicity credit and digit-prefix rule. The maximum is
+The [kiln notes](editorial/sol-precision.md) document the precision changes.
+Terra verified the proof, example, monotonicity credit and digit-prefix
+rule in E006. The maximum is
 738.466 °C at 7.435 minutes and the minimum is 690.348 °C at 14 minutes.
 
 ## Timing and cross-form checks

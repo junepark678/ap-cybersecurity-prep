@@ -49,6 +49,15 @@ def test_bc5_all_current_responses_and_calculator_paths_are_checked() -> None:
     } == {"bc-5-F005", "bc-5-F007", "bc-5-F008", "bc-5-F010"}
 
 
+# These three parts retain Sol's rubric text. Only the later, independent
+# adjudications supply the current review, even where Sol found the same result.
+RUBRIC_REVIEWS = {
+    "bc-5-frq-b-q01/c": ("A004", "E005", "gpt-6.3-astra"),
+    "bc-5-frq-b-q01/d": ("A005", "E006", "gpt-6.1-terra"),
+    "bc-5-frq-a-q01/c": ("A007", "E006", "gpt-6.1-terra"),
+}
+
+
 def _current_reviews() -> dict[str, tuple[str, str]]:
     """Apply the independent reports in review order, keeping the last ruling per ID."""
     reports = checks.LEDGER.parent / "editorial"
@@ -99,6 +108,23 @@ def _current_reviews() -> dict[str, tuple[str, str]]:
                 digest = re.search(r"\b[a-f0-9]{64}\b", body)
                 assert digest, item
                 decisions[item] = (digest.group(), verdict.lower())
+    ledger = load_yaml(checks.LEDGER)
+    events = {e["id"]: e for e in ledger["events"]}
+    for row in ledger["rows"]:
+        name = row["item"] + "/" + row.get("part", "")
+        if name not in RUBRIC_REVIEWS:
+            continue
+        aid, eid, reviewer = RUBRIC_REVIEWS[name]
+        ruling = row["adjudication"]
+        event = events["bc-5-" + eid]
+        assert ruling["id"] == "bc-5-" + aid and ruling["by"] == [reviewer]
+        assert event["reviewer"]["model"] == reviewer and event["verdict"] == "pass"
+        report = (checks.LEDGER.parents[3] / event["report"]).read_text(encoding="utf-8")
+        assert reviewer in report and aid in report
+        section = report.rsplit(aid, 1)[1].split("\n## ", 1)[0]
+        assert "PASS" in section and ruling["supersedes_hash"] in section
+        assert row["item_hash"] in section
+        decisions[name] = (row["item_hash"], "pass")
     return decisions
 
 
@@ -118,7 +144,11 @@ def test_bc5_current_reviews_cover_each_part_and_the_same_inventory() -> None:
     assert {event["author"]["model"] for event in events} == {
         row["author"]["model"] for row in ledger["rows"]
     }
-    assert {event["reviewer"]["model"] for event in events} == {"gpt-6.1-terra", "gpt-6.2-sol"}
+    assert {event["reviewer"]["model"] for event in events} == {
+        "gpt-6.1-terra",
+        "gpt-6.2-sol",
+        "gpt-6.3-astra",
+    }
     assert {event["source_sha256"] for event in events} == {
         hashlib.sha256(yaml.safe_dump(hashes).encode()).hexdigest()
     }

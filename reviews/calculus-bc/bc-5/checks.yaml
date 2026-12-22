@@ -205,6 +205,34 @@ events:
   verdict: pass
   report: reviews/calculus-bc/bc-5/revision.md
   findings: []
+- id: bc-5-E005
+  phase: draft
+  kind: editorial
+  date: '2026-12-22'
+  author:
+    model: gpt-6-luna
+    family: openai
+  reviewer:
+    model: gpt-6.3-astra
+    family: openai
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
+  verdict: pass
+  report: reviews/calculus-bc/bc-5/editorial/astra-adjudication24.md
+  findings: []
+- id: bc-5-E006
+  phase: draft
+  kind: editorial
+  date: '2026-12-22'
+  author:
+    model: gpt-6-luna
+    family: openai
+  reviewer:
+    model: gpt-6.1-terra
+    family: openai
+  source_sha256: ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc
+  verdict: pass
+  report: reviews/calculus-bc/bc-5/editorial/terra-adjudication24.md
+  findings: []
 rows:
 - item: bc-5-frq-a-q01
   response_format: paper
@@ -443,7 +471,7 @@ rows:
     id: bc-5-A007
     outcome: item-revised
     by:
-    - gpt-6.2-sol
+    - gpt-6.1-terra
     date: '2026-12-22'
     rationale: Both identified the extrema. Terra omitted a proof that the critical
       times exhaust the interior candidates. Make the proof and temperature setup
@@ -1108,7 +1136,7 @@ rows:
     id: bc-5-A004
     outcome: item-revised
     by:
-    - gpt-6.2-sol
+    - gpt-6.3-astra
     date: '2026-12-22'
     rationale: Terra submitted 3 with work showing 2. The new interval requires two
       nonzero endpoint evaluations and an explicit exact average of 32. See revision.md.
@@ -1198,7 +1226,7 @@ rows:
     id: bc-5-A005
     outcome: item-revised
     by:
-    - gpt-6.2-sol
+    - gpt-6.1-terra
     date: '2026-12-22'
     rationale: Astra submitted 19 with work showing 21. The new endpoints require
       a signed evaluation of 3 minus 12, yielding negative nine. See revision.md.
