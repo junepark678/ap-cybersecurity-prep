@@ -30,8 +30,7 @@ fingerprint:
   direction: select-positive-x
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the x-coordinate of the
-    intersection point whose x-coordinate is positive?
+  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the x-coordinate of the intersection in the first quadrant?
 rationale:
 - type: paragraph
   text: The system is y=x² and y=2x+3. Equating the expressions gives x²=2x+3, or (x−3)(x+1)=0. The two
