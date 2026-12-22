@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-line-from-marked-points
+  concept: linear-function-slope-intercept
+  evidence_kind: coordinate-graph
+  direction: find-function-value
+stem:
+- type: paragraph
+  text: The graph shows a linear function f. What is the value of f(3)?
+- type: figure
+rationale:
+- type: paragraph
+  text: The marked points are (0, 2) and (4, 14), so the slope is (14−2)/(4−0)=3 and the y-intercept is
+    2. Thus f(x)=3x+2 and f(3)=11. Equivalently, from x=0 to x=3 the input increases by 3, so the output
+    increases by 9 from 2 to 11.
+distractors:
+- value: '8'
+  error: uses-half-slope
+  note: Uses half the correct slope, 1.5, so 1.5×3+3.5=8.
+- value: '9'
+  error: uses-slope-as-value
+  note: Reports the slope 3 multiplied by the input 3, omitting the y-intercept.
+- value: '14'
+  error: uses-endpoint-value
+  note: Reports the marked endpoint value f(4)=14 instead of evaluating at x=3.
+skeleton: Use two marked points to determine the rate of change and initial value, then evaluate the linear
+  function at the requested input.
+params:
+  slope: 3
+  intercept: 2
+  target_x: 3
+task: What is the value of f(3)?
+bindings:
+- in: stem
+  text: The graph shows a linear function f. What is the value of f(<<target_x>>)?
+- in: figure
+  at: curves.f.expr
+  text: <<slope>>*x+<<intercept>>
+key:
+- '11'
+figure:
+  spec: figures/sat-5-m2-lower-q08.fig.yaml
+  svg: figures/sat-5-m2-lower-q08.svg
+  alt: Graph of the curve f on the interval from x = 0 to 4, with 2 marked points.
+  long_description: Reading from left to right, the curve f starts at (0, 2), rises to (4, 14). The curve
+    f has the marked points (0, 2) (labelled) and (4, 14) (labelled).
