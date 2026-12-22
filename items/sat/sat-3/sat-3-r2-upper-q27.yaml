@@ -29,18 +29,16 @@ fingerprint:
   direction: matches-each-repair-to-outcome
 passage:
   kind: notes
-  lead: 'A county museum is preparing a concise caption about a repaired stone marker beside an
-    old mountain pass:'
+  lead: 'A museum wants a caption for a repaired stone marker. A dated before-work photo exists,
+    but its builders are unknown:'
   notes:
-  - A survey found that the marker had tilted toward a drainage channel.
-  - Workers reset the marker on a gravel bed and cleared the channel.
-  - The marker now stands upright, and water flows through the cleared channel after storms.
-  - The museum has a dated photograph from before the repair but no records identifying the original
-    builders.
+  - The marker tilted toward a drainage channel.
+  - Workers reset it on gravel and cleared the channel.
+  - It now stands upright; water flows through the channel after storms.
 stem:
 - type: paragraph
-  text: Which choice best uses the notes to meet the museum’s goal of stating both repairs and their
-    observed outcomes?
+  text: Which choice best meets the museum’s goal of pairing both repairs with their documented
+    outcomes, without adding unsupported history?
 options:
   A: Workers reset the tilted marker on a gravel bed, and water now flows through the drainage channel
     after storms.
@@ -55,34 +53,33 @@ support:
   - 1
   - 2
   - 3
-  - 4
   quotes:
-  - Workers reset the marker on a gravel bed and cleared the channel.
-  - The marker now stands upright, and water flows through the cleared channel after storms.
+  - Workers reset it on gravel and cleared the channel.
+  - It now stands upright; water flows through the channel after storms.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. This pairs each documented repair with its observed outcome: resetting
-    the marker with its upright position, and clearing the drainage channel with post-storm water
-    flow.'
+  text: 'Choice C is correct. It pairs resetting the marker with its upright position and clearing
+    the channel with post-storm water flow. The photograph dates the earlier condition but does
+    not identify who built the marker.'
 - type: paragraph
-  text: Choice A is incorrect. This pairs the marker reset with the channel’s water-flow outcome
-    and omits clearing the channel.
+  text: Choice A is incorrect. It pairs the marker reset with channel flow and omits both the
+    channel-clearing repair and upright outcome.
 - type: paragraph
-  text: Choice B is incorrect. This states the channel-clearing repair and the marker’s upright
-    outcome, but omits the marker-reset repair and the channel’s restored water-flow outcome.
+  text: Choice B is incorrect. It pairs channel clearing with the marker’s upright outcome, omits
+    the marker reset and post-storm flow, and mismatches the repairs.
 - type: paragraph
-  text: Choice D is incorrect. The notes report water flowing through the cleared channel after
-    storms, not throughout the year.
+  text: Choice D is incorrect. It claims year-round flow where only post-storm flow is documented,
+    and leaves the marker reset and upright outcome unpaired.
 distractors:
 - option: A
   error: mismatched-repair-outcome
-  note: This pairs the marker reset with the channel’s water-flow outcome and omits clearing the
-    channel.
+  note: This pairs the marker reset with channel flow and omits clearing the channel and the
+    marker’s upright outcome.
 - option: B
   error: omits-one-repair-and-one-outcome
-  note: This states the channel-clearing repair and the marker’s upright outcome, but omits the
-    marker-reset repair and the channel’s restored water-flow outcome.
+  note: This pairs channel clearing with the marker’s upright outcome, omits the marker reset and
+    post-storm flow, and leaves the repairs mismatched.
 - option: D
   error: unsupported-duration
-  note: The notes report water flowing through the cleared channel after storms, not throughout
-    the year.
+  note: The notes support post-storm flow only, not year-round flow; it also fails to pair the
+    marker reset with its upright outcome.
