@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: elimination-then-linear-combination
+  concept: two-variable-linear-system
+  evidence_kind: symbolic
+  direction: evaluate-coordinate-sum
+stem:
+- type: paragraph
+  text: The solution ((x,y)) to the system (2x+3y=75) and (4x-1y=31) is shown by these equations. What
+    is the value of (x+y)?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Multiply the second equation by 3: 12x−3y=93. Add the first equation 2x+3y=75
+    to get 14x=168, so x=12. Substitution into 4x−y=31 gives y=17, hence x+y=29. As a check, 2(12)+3(17)=75
+    and 4(12)−17=31.'
+- type: paragraph
+  text: Choice A is incorrect. The solved coordinates are 12 and 17; reports their absolute difference
+    5 instead of their sum.
+- type: paragraph
+  text: Choice B is incorrect. Elimination gives x=12, but this reports x alone and omits y.
+- type: paragraph
+  text: Choice C is incorrect. Substitution gives 48−y=31. An arithmetic error computes 48−31 as 13, then
+    adds x=12 to this mistaken y=13 to get 25.
+distractors:
+- option: A
+  error: reports-coordinate-difference
+  note: The solved coordinates are 12 and 17; reports their absolute difference 5 instead of their sum.
+- option: B
+  error: reports-x-coordinate
+  note: Elimination gives x=12, but this reports x alone and omits y.
+- option: C
+  error: subtraction-arithmetic-error
+  note: Substitution gives 48−y=31. An arithmetic error computes 48−31 as 13, then adds x=12 to this mistaken
+    y=13 to get 25.
+skeleton: Solve a two-equation linear system by elimination, then combine the solved coordinates.
+params:
+  a: 2
+  b: 3
+  c: 75
+  d: 4
+  e: 1
+  f: 31
+task: What is the value
+bindings:
+- in: stem
+  text: The solution ((x,y)) to the system (<<a>>x+<<b>>y=<<c>>) and (<<d>>x-<<e>>y=<<f>>) is shown by
+    these equations. What is the value of (x+y)?
+options:
+  A: '5'
+  B: '12'
+  C: '25'
+  D: '29'
+key: D
