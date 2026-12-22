@@ -18,8 +18,8 @@ Use its sign to state the concavity there.
 
 ## Arc length of a parametric curve
 
-Find the exact length of \(x=t,\ y=\tfrac23(t+1)^{3/2}\) on \(0\le t\le2\).
-Write the length integral in \(t\) before evaluating it.
+Find the exact length of \(x=6\cos^3t,\ y=6\sin^3t\) on
+\(\pi/6\le t\le\pi/2\). Write the length integral in \(t\) before evaluating it.
 
 ## Vector-valued functions
 
@@ -40,14 +40,14 @@ Show both Cartesian rates.
 
 ## Area enclosed by a polar curve
 
-Find the total area inside \(r=2+\cos\theta\). State an interval that traces the
+Find the total area inside \(r=3+2\sin\theta\). State an interval that traces the
 boundary once and explain your choice.
 
 ## Area between polar curves
 
-Find the area inside \(r=2\sin\theta\) and outside \(r=1\). Use a single
-tracing of the first circle. Give the intersection angles and justify the
-order of the two radii on the interval you integrate.
+Find the area inside \(r=5\sin\theta\) and outside \(r=3\). Give the
+intersection angles and justify the order of the two radii on the interval
+you integrate.
 
 **Calculator lab — Survey outside a planted bed**
 

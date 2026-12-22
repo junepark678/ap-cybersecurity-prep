@@ -1,5 +1,8 @@
 # Calculus BC Form 2 review and assembly
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 All 48 [frozen slots](../../../blueprints/calculus-bc/bc-2.yaml) are checked under
 `bc-checks/3`. The [ledger](checks.yaml) binds each slot, answer and response
 format. The blueprint carries its strand and skill groups. This review covers

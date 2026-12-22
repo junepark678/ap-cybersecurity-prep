@@ -1,5 +1,8 @@
 # Calculus BC form 3 draft review
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 The [ledger](checks.yaml) accounts for the 48 [frozen slots](../../../blueprints/calculus-bc/bc-3.yaml)
 at revision `bc-2027-r1`. It binds 42 multiple-choice answers and 22 written parts
 to their worked solutions, eight figures, 54 scoring decisions and 108 examples.

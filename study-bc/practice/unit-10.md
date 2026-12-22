@@ -55,7 +55,7 @@ Apply the ratio test to \(\sum_{n=1}^\infty 2^n/n!\).
 
 ## Radius and interval of convergence
 
-Find the radius and interval of convergence of \(\sum_{n=1}^\infty (x+1)^n/(n2^n)\). Test both endpoints in the original series.
+Find the radius and interval of convergence of \(\sum_{n=1}^\infty (x-3)^n/(n^2 4^n)\). Test both endpoints in the original series.
 
 ## Series by substitution, differentiation and integration
 
