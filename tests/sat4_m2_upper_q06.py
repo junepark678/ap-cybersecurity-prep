@@ -188,46 +188,53 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q10") if item is None else item
-    a, m, b = checks.inputs(
+    a, p, m, b = checks.inputs(
         item,
         "a",
+        "p",
         "m",
         "b",
         task="positive",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graphs of \(y = x^{<<a>>}\) and "
+                r"The graphs of \(y = x^{<<a>>} + <<p>>x\) and "
                 r"\(y = <<m>>x + <<b>>\) intersect at two points. "
                 r"What is the positive \(x\)-coordinate of an intersection?",
             ),
-            checks.bound("path", "x^2"),
+            checks.bound("path", "x^2+<<p>>*x"),
             checks.bound("path", "<<m>>*x+<<b>>"),
-            checks.bound("path", "(<<m>>+sqrt(<<m>>^2+4*<<b>>))/2"),
         ],
     )
-    disc = m * m + 4 * b
+    disc = (m - p) ** 2 + 4 * b
     root = isqrt(disc.numerator)
-    x = (m + root) / 2
-    other = (m - root) / 2
-    y = x * x
+    x = (m - p + root) / 2
+    other = (m - p - root) / 2
+    y = x * x + p * x
     checks.need(
-        root * root == disc and x == 6 and other == -2 and y == 36 and y == m * x + b,
+        root * root == disc and x == 9 and other == -3 and y == 270 and y == m * x + b,
         "nonlinear intersection differs",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
-        "reports-line-x-intercept": -b / m,
         "selects-negative-root": other,
+        "reports-line-x-intercept": -b / m,
         "reports-axis-of-symmetry": (x + other) / 2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     expected = [
-        {"op": "plot", "expr": f"x^{a}", "reads": "parabola y = x²"},
+        {"op": "plot", "expr": f"x^{a}+{p}*x", "reads": "parabola y = x² + 21x"},
         {"op": "plot", "expr": f"{m}*x+{b}", "reads": f"line y = {m}x + {b}"},
-        {"op": "evaluate", "expr": f"({m}+sqrt({m}^2+4*{b}))/2", "reads": str(x)},
+        {
+            "op": "plot",
+            "expr": "x^2+21*x-(27*x+27)",
+            "reads": (
+                "zeros at x=−3 and x=9, giving intersections (−3, −54) and (9, 270); "
+                "positive x-coordinate is 9"
+            ),
+        },
     ]
     checks.need(item["calculator_path"] == expected, "graph calculator path differs")
     return checks.record(
