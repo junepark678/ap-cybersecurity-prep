@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-product-equation
+  concept: factoring-and-expansion
+  evidence_kind: symbolic-equation
+  direction: find-positive-root
+stem:
+- type: paragraph
+  text: A positive value of \(x\) satisfies \((x−3)(x+6) = x + 30\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Expanding gives x² + 3x − 18 = x + 30, so x² + 2x − 48 = 0. Factoring gives
+    (x + 8)(x − 6) = 0, so the roots are −8 and 6. The positive value is 6.
+- type: paragraph
+  text: Choice B is incorrect. Chooses the magnitude 8 of the negative root instead of the positive root
+    6.
+- type: paragraph
+  text: Choice C is incorrect. Adds the subtracted factor constant 3 to the positive root 6, obtaining
+    9.
+- type: paragraph
+  text: Choice D is incorrect. Reports the magnitude 48 of the constant term in the quadratic as the value
+    of x.
+distractors:
+- option: B
+  error: chooses-negative-root-magnitude
+  note: Chooses the magnitude 8 of the negative root instead of the positive root 6.
+- option: C
+  error: adds-factor-constant-to-root
+  note: Adds the subtracted factor constant 3 to the positive root 6, obtaining 9.
+- option: D
+  error: reports-constant-magnitude
+  note: Reports the magnitude 48 of the constant term in the quadratic as the value of x.
+skeleton: Expand a product of linear factors, collect terms into a quadratic equation, and select its
+  positive solution.
+params:
+  a: 3
+  b: 6
+  c: 30
+task: What is the value of
+bindings:
+- in: stem
+  text: A positive value of \(x\) satisfies \((x−<<a>>)(x+<<b>>) = x + <<c>>\). What is the value of \(x\)?
+options:
+  A: '6'
+  B: '8'
+  C: '9'
+  D: '48'
+key: A
