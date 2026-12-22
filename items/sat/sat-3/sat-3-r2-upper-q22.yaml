@@ -24,46 +24,48 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: limited-inference-from-maintenance-records
-  evidence_kind: dated-records-with-identity-limit
-  direction: draws-limited-conclusion
+  concept: qualification-of-provisional-attribution
+  evidence_kind: material-match-with-provenance-gap
+  direction: narrows-provisional-conclusion
 passage:
   kind: text
   paragraphs:
-  - A coastal museum is cataloging a brass tide gauge recovered during pier repairs. Its corrosion
-    layers correspond to periods in dated maintenance logs, and the logs mention repainting the
-    gauge housing. They do not identify the workers or record when the gauge was first installed.
-    ______ the catalog will connect the gauge with the pier’s upkeep but leave its installation
-    date and installer unidentified.
+  - A coastal museum is cataloging a brass tide gauge recovered during pier repairs. Its alloy
+    matches gauges listed in the harbor authority’s 1920s purchase ledger, and a maintenance log
+    records repainting a gauge at the pier in 1927. The ledger does not say where each gauge was
+    placed, and the log does not identify the object recovered decades later. ______ the catalog
+    will describe the gauge as consistent with equipment bought for the harbor and maintained at
+    the pier, without claiming that this is the same recorded instrument.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example,
-  B: On that basis,
+  B: Still,
   C: Similarly,
   D: Thereafter,
 key: B
 support:
   convention: transition-logic
   quotes:
-  - Its corrosion layers correspond to periods in dated maintenance logs, and the logs mention repainting
-    the gauge housing.
-  - They do not identify the workers or record when the gauge was first installed.
+  - Its alloy matches gauges listed in the harbor authority’s 1920s purchase ledger, and a maintenance
+    log records repainting a gauge at the pier in 1927.
+  - The ledger does not say where each gauge was placed, and the log does not identify the object
+    recovered decades later.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The corrosion layers align with dated logs that document repainting,
-    supporting a link to pier upkeep; the missing installation and worker records limit the catalog
-    claim.
+  text: Choice B is correct. “Still” marks the qualified conclusion; matching material and a pier maintenance
+    entry support consistency with harbor equipment, while neither record links this recovered object
+    to a specific purchase or repair.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence states the catalog’s conclusion from the records;
-    it does not supply an instance of an earlier general claim.
+  text: Choice A is incorrect. The final sentence narrows what can be claimed from the records; it
+    does not give an instance of a general claim.
 - type: paragraph
-  text: Choice C is incorrect. No earlier catalog judgment or comparable case appears for the sentence
-    to extend.
+  text: Choice C is incorrect. The final sentence does not add a second case with a similar relationship;
+    it qualifies the inference about this gauge.
 - type: paragraph
-  text: Choice D is incorrect. The sentence draws an evidentiary conclusion and does not describe
-    an event occurring later in time.
+  text: Choice D is incorrect. The final sentence states the catalog’s present evidentiary judgment,
+    not a later event.
 distractors:
 - option: A
   error: example-mismatch
@@ -71,7 +73,8 @@ distractors:
     an instance of an earlier general claim.
 - option: C
   error: unsupported-parallel
-  note: No earlier catalog judgment or comparable case appears for the sentence to extend.
+  note: The final sentence does not add a second case with a similar relationship; it qualifies the
+    inference about this gauge.
 - option: D
   error: sequence-mismatch
   note: The sentence draws an evidentiary conclusion and does not describe an event occurring later

@@ -40,8 +40,8 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: In parallel,
-  B: Afterward,
+  A: Separately,
+  B: As a result,
   C: In combination,
   D: By comparison,
 key: C
@@ -59,22 +59,23 @@ rationale:
     so both records are needed to establish the stop order; the cards’ missing dates still limit
     claims about service changes.
 - type: paragraph
-  text: Choice A is incorrect. This suggests separate or parallel evidence streams, but neither
-    record alone establishes a sequence of identified locations.
+  text: Choice A is incorrect. “Separately” treats the records as independent support; neither one
+    alone establishes a sequence of identified locations.
 - type: paragraph
-  text: Choice B is incorrect. The sentence draws a conclusion from the records rather than describing
-    a later event.
+  text: Choice B is incorrect. The stop order is not shown to result from one event causing another;
+    it follows from combining the directory’s location key with the cards’ sequence.
 - type: paragraph
   text: Choice D is incorrect. The records play complementary roles in a shared inference; the sentence
     does not compare their similarities or differences.
 distractors:
 - option: A
   error: independent-evidence-claim
-  note: This suggests separate or parallel evidence streams, but neither record alone establishes
-    a sequence of identified locations.
+  note: “Separately” treats the records as independent support; neither one alone establishes a sequence
+    of identified locations.
 - option: B
-  error: unsupported-sequence
-  note: The sentence draws a conclusion from the records rather than describing a later event.
+  error: unsupported-causation
+  note: The stop order is not shown to result from one event causing another; it follows from combining
+    the directory’s location key with the cards’ sequence.
 - option: D
   error: comparison-without-contrast
   note: The records play complementary roles in a shared inference; the sentence does not compare
