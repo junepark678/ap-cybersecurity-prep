@@ -11,7 +11,7 @@ def test_maps_every_strand_to_verified_study_sources_and_frozen_tags():
     assert [row["strand_id"] for row in rows] == sorted(row["strand_id"] for row in rows)
     assert len({row["strand_id"] for row in rows}) == 74
     assert sum(bool(row["calculator_lab"]) for row in rows) == 10
-    assert sum(len(row["exam_items"]) for row in rows) > 0
+    assert len({key for row in rows for key in row["exam_items"]}) == 322
     for row in rows:
         assert row["guide"]["path"].startswith("study-bc/guides/")
         assert row["practice"]["path"].startswith("study-bc/practice/")
@@ -24,8 +24,9 @@ def test_missing_strand_section_fails_closed(tmp_path):
     import shutil
 
     shutil.copytree(root / "study-bc", tmp_path / "study-bc")
+    shutil.copytree(root / "blueprints/calculus-bc", tmp_path / "blueprints/calculus-bc")
     guide = tmp_path / "study-bc/guides/unit-1.md"
     original = guide.read_text(encoding="utf-8")
     guide.write_text(original.replace("## Limits of algebraic expressions", "## Missing", 1))
-    with pytest.raises(ValueError, match="missing or duplicate guide/practice heading"):
+    with pytest.raises(ValueError, match="missing or duplicate guide/practice/answer heading"):
         study_map(tmp_path)

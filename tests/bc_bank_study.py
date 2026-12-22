@@ -16,13 +16,13 @@ def _headings(path: Path) -> list[str]:
 
 def study_map(root: Path) -> list[dict[str, Any]]:
     """Return deterministic strand rows, failing if a study source is not linked."""
-    strands, errors = load_strands(BC_DIR / "strands.yaml")
+    strands, errors = load_strands(root / BC_DIR / "strands.yaml")
     if errors or strands is None:
         raise ValueError("invalid BC strand index: " + "; ".join(map(str, errors)))
 
     forms = []
     for name in FORM_NAMES:
-        form, errors = load_form(BC_DIR / f"{name}.yaml")
+        form, errors = load_form(root / BC_DIR / f"{name}.yaml")
         if errors or form is None:
             raise ValueError(f"invalid frozen form {name}: " + "; ".join(map(str, errors)))
         forms.append(form)
@@ -47,9 +47,11 @@ def study_map(root: Path) -> list[dict[str, Any]]:
         label = strand["label"]
         guide = Path("study-bc/guides") / f"unit-{unit}.md"
         practice = Path("study-bc/practice") / f"unit-{unit}.md"
-        guide_sections, practice_sections = _headings(root / guide), _headings(root / practice)
-        if guide_sections.count(label) != 1 or practice_sections.count(label) != 1:
-            raise ValueError(f"{strand_id}: missing or duplicate guide/practice heading {label!r}")
+        answers = Path("study-bc/answers") / f"unit-{unit}.md"
+        if any(_headings(root / path).count(label) != 1 for path in (guide, practice, answers)):
+            raise ValueError(
+                f"{strand_id}: missing or duplicate guide/practice/answer heading {label!r}"
+            )
 
         practice_text = (root / practice).read_text(encoding="utf-8")
         marker = f"## {label}\n"
@@ -58,15 +60,17 @@ def study_map(root: Path) -> list[dict[str, Any]]:
         refs = Path("study-bc/reference") / f"unit-{unit}.md"
         if not (root / refs).is_file():
             raise ValueError(f"{strand_id}: missing unit reference {refs}")
-        rows.append({
-            "strand_id": strand_id,
-            "unit": unit,
-            "label": label,
-            "unit_reference": refs.as_posix(),
-            "guide": {"path": guide.as_posix(), "section": label, "anchor": _slug(label)},
-            "practice": {"path": practice.as_posix(), "section": label, "anchor": _slug(label)},
-            "answers": Path("study-bc/answers").joinpath(f"unit-{unit}.md").as_posix(),
-            "calculator_lab": lab_match.group(1) if lab_match else None,
-            "exam_items": sorted(tagged[strand_id]),
-        })
+        rows.append(
+            {
+                "strand_id": strand_id,
+                "unit": unit,
+                "label": label,
+                "unit_reference": refs.as_posix(),
+                "guide": {"path": guide.as_posix(), "section": label, "anchor": _slug(label)},
+                "practice": {"path": practice.as_posix(), "section": label, "anchor": _slug(label)},
+                "answers": answers.as_posix(),
+                "calculator_lab": lab_match.group(1) if lab_match else None,
+                "exam_items": sorted(tagged[strand_id]),
+            }
+        )
     return rows

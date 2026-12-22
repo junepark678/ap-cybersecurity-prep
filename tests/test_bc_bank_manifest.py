@@ -2,12 +2,22 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from pathlib import Path
 
 import pytest
-from bc_bank_manifest import ROOT, build_manifest, main
+from bc_bank_manifest import (
+    BATCH,
+    ROOT,
+    build_manifest,
+    check_artifacts,
+    main,
+    print_paths,
+    read_proof,
+    sha256,
+)
 
 
 def test_manifest_pins_bank_counts_and_representative_slot() -> None:
@@ -20,11 +30,28 @@ def test_manifest_pins_bank_counts_and_representative_slot() -> None:
         "study_strands": 74,
     }
     assert len(manifest["authoritative_blueprint"]) == 8
-    assert manifest["reproducible_derived_files"] == []
+    files = manifest["reproducible_derived_files"]
+    assert len(files) == 430
+    assert sum(path.endswith(".pdf") for path in files) == 234
+    assert sum(form["ledger_rows"] for form in manifest["forms"]) == 322
+    for form in manifest["forms"]:
+        assert f"{form['id']}/compiled/plan.js" in files
+        assert len(form["plan_hash"]) == 64
+        assert sum(len(p["points"]) for item in form["items"] for p in item.get("parts", [])) == 54
+    # This pins the complete source mapping, including the checked links and ledger digests.
+    snapshot = json.dumps(manifest, sort_keys=True, indent=2) + "\n"
+    assert (
+        hashlib.sha256(snapshot.encode()).hexdigest()
+        == (ROOT / BATCH / "manifest.sha256").read_text().split()[0]
+    )
     bc1 = next(form for form in manifest["forms"] if form["id"] == "bc-1")
     q1 = next(item for item in bc1["items"] if item["id"] == "bc-1-mcq-a-q01")
     assert q1["slot"] == {
         "number": 1,
+        "module": "mcq-a",
+        "strand": "u2-product-quotient",
+        "difficulty": "easy",
+        "calculator": {"class": "none", "ops": []},
         "skill": "1.E-1.F",
         "response_format": "choice-4",
     }
@@ -60,3 +87,29 @@ def test_cli_check_rejects_nonmatching_json(
     path.write_text("{}\n", encoding="utf-8")
     assert main(["--check", str(path)]) == 1
     assert "manifest differs" in capsys.readouterr().err
+
+
+def test_proof_requires_complete_unique_paths_and_current_package(tmp_path: Path) -> None:
+    spec = tmp_path / "proof.sha256"
+    key = "bc-1/compiled/plan.js"
+    digest = "1" * 64
+    expected = {key: digest}
+    rows = [f"{digest}  {name}\n" for name in [key, *sorted(print_paths())]]
+    for broken in (rows[:-1], rows + [rows[0]], [rows[0].replace(digest, "2" * 64), *rows[1:]]):
+        spec.write_text("".join(broken))
+        with pytest.raises(ValueError):
+            read_proof(spec, expected)
+
+
+def test_proof_rejects_changed_bytes_or_failed_reports(tmp_path: Path) -> None:
+    key = "bc-study/pdf-letter/render-check.json"
+    report = tmp_path / key
+    report.parent.mkdir(parents=True)
+    report.write_text('{"failures":0,"checks":[{"ok":true}]}')
+    expected = {key: sha256(report)}
+    check_artifacts(tmp_path, expected)
+    report.write_text('{"failures":1,"checks":[{"ok":false}]}')
+    with pytest.raises(ValueError, match="changed proof"):
+        check_artifacts(tmp_path, expected)
+    with pytest.raises(ValueError, match="failed render"):
+        check_artifacts(tmp_path, {key: sha256(report)})

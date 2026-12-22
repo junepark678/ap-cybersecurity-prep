@@ -2,7 +2,7 @@
 
 Run ``PYTHONPATH=tools:tests uv run --offline python tests/bc_bank_screen.py``.
 The output is descriptive: it reports item answer/student-facing study-content pairs
-with at least one configured signal. No row is an adjudication.
+and prompt/study-content pairs with at least one configured signal. No row is an adjudication.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
+from typing import NamedTuple
 
 import bc_number_screen
 from apcy.dupes.normalize import normalize, tokens
@@ -54,34 +55,35 @@ def expressions(text: str) -> set[str]:
     return found
 
 
-def signals(answer: str, passage: str) -> dict[str, str]:
-    result: dict[str, str] = {}
-    shared_expr = expressions(answer) & expressions(passage)
-    if shared_expr:
-        result["expression"] = "; ".join(sorted(shared_expr))
-    left, right = set(tokens(normalize(answer))), set(tokens(normalize(passage)))
-    common = left & right
-    union = left | right
-    score = len(common) / len(union) if union else 0.0
-    if len(common) >= PROSE_MIN_TOKENS and score >= PROSE_MIN_JACCARD:
-        result["prose"] = f"{len(common)} tokens; Jaccard {score:.2f}"
-    vals_a = {abs(float(value)) for value in NUMBER.findall(answer)}
-    vals_b = {abs(float(value)) for value in NUMBER.findall(passage)}
-    shared_values = sorted(vals_a & vals_b)
-    if (
-        len(shared_values) >= VALUE_MIN_SHARED
-        and len(shared_values) / max(1, len(vals_a)) >= 0.75
-    ):
-        result["values"] = ", ".join(f"{value:g}" for value in shared_values)
-    return result
+class Features(NamedTuple):
+    math: set[str]
+    words: set[str]
+    values: set[float]
 
 
-def features(text: str) -> tuple[set[str], set[str], set[float]]:
-    return (
+def features(text: str) -> Features:
+    return Features(
         expressions(text),
         set(tokens(normalize(text))),
         {abs(float(value)) for value in NUMBER.findall(text)},
     )
+
+
+def signals(exam: Features, study: Features, *, numeric: bool = True) -> dict[str, str]:
+    result: dict[str, str] = {}
+    common_math = exam.math & study.math
+    if common_math:
+        result["expression"] = "; ".join(sorted(common_math))
+    common = exam.words & study.words
+    if len(common) >= PROSE_MIN_TOKENS:
+        score = len(common) / len(exam.words | study.words)
+        if score >= PROSE_MIN_JACCARD:
+            result["prose"] = f"{len(common)} tokens; Jaccard {score:.2f}"
+    if numeric:
+        shared = exam.values & study.values
+        if len(shared) >= VALUE_MIN_SHARED and len(shared) >= 0.75 * len(exam.values):
+            result["values"] = ", ".join(f"{x:g}" for x in sorted(shared))
+    return result
 
 
 def candidates() -> tuple[list[tuple[str, str, dict[str, str]]], dict[str, int]]:
@@ -91,29 +93,15 @@ def candidates() -> tuple[list[tuple[str, str, dict[str, str]]], dict[str, int]]
     rows = []
     counts: Counter[str] = Counter()
     for item_id, item in items.items():
-        answer = item["answer"]
-        if not answer.strip():
-            continue
-        answer_expr, answer_tokens, answer_values = features(answer)
-        for passage, (passage_expr, passage_tokens, passage_values) in study_passages:
-            found: dict[str, str] = {}
-            shared_expr = answer_expr & passage_expr
-            if shared_expr:
-                found["expression"] = "; ".join(sorted(shared_expr))
-            common = answer_tokens & passage_tokens
-            union = answer_tokens | passage_tokens
-            score = len(common) / len(union) if union else 0.0
-            if len(common) >= PROSE_MIN_TOKENS and score >= PROSE_MIN_JACCARD:
-                found["prose"] = f"{len(common)} tokens; Jaccard {score:.2f}"
-            shared_values = sorted(answer_values & passage_values)
-            if (
-                len(shared_values) >= VALUE_MIN_SHARED
-                and len(shared_values) / max(1, len(answer_values)) >= 0.75
-            ):
-                found["values"] = ", ".join(f"{value:g}" for value in shared_values)
-            if found:
-                rows.append((item_id, passage.location, found))
-                counts.update(found.keys())
+        for field in ("answer", "text"):
+            if not item[field].strip():
+                raise ValueError(f"{item_id} has no {field}")
+            exam = features(item[field])
+            for passage, data in study_passages:
+                found = signals(exam, data, numeric=field == "answer")
+                if found:
+                    rows.append((item_id, passage.location, {"source": field, **found}))
+                    counts.update(found.keys())
     return rows, {
         "items": len(items),
         "study_files": len(study_files),
@@ -125,10 +113,10 @@ def candidates() -> tuple[list[tuple[str, str, dict[str, str]]], dict[str, int]]
 
 def main() -> int:
     rows, counts = candidates()
-    print("# BC item ↔ study-bank answer screening candidates")
+    print("# BC item ↔ study-bank screening candidates")
     print(
         "# Thresholds: expression ≥8 alphanumeric chars; prose ≥6 shared tokens and "
-        "Jaccard ≥0.55; values ≥4 shared distinct magnitudes and ≥75% of answer values."
+        "Jaccard ≥0.55; answer values ≥4 shared distinct magnitudes and ≥75% of answer values."
     )
     print("# Counts: " + ", ".join(f"{key}={value}" for key, value in counts.items()))
     for item_id, location, found in rows:
