@@ -38,12 +38,13 @@ passage:
     both periods. ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: The system wants to estimate the added effect of evening hours among branches that began
+    tutoring. Which choice most logically completes the text?
 options:
   A: Comparing the hours-and-tutoring branches with the unchanged branches estimates the added effect of hours while tutoring is held constant.
   B: Comparing the tutoring-only branches with the unchanged branches estimates the added effect of tutoring while hours are held constant.
   C: Comparing the hours-and-tutoring branches with the tutoring-only branches estimates the added effect of hours while tutoring is held constant.
-  D: Comparing the hours-and-tutoring branches with the unchanged branches estimates the added effect of tutoring while hours are held constant.
+  D: Comparing post-period visit levels at the hours-and-tutoring branches and the tutoring-only branches gives an estimated difference of 900 visits per month.
 key: C
 support:
   quotes:
@@ -53,10 +54,10 @@ support:
   - branches where neither hours nor tutoring changed, visits averaged about 7,900 in both periods.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Both groups being compared began tutoring, so tutoring is held constant;
-    the difference is that only the first group extended evening hours. That comparison therefore
-    estimates the added effect of hours, though other differences between the groups could still
-    affect the estimate.
+  text: Choice C is correct. Visits rose by 1,400 per month at the branches that added evening hours
+    and tutoring (9,600 − 8,200), compared with 600 at the tutoring-only branches (8,700 − 8,100).
+    The roughly 800-visit difference estimates an effect associated with longer hours because both
+    groups began tutoring; other branch differences may still affect the estimate.
 - type: paragraph
   text: Choice A is incorrect. The unchanged branches did not begin tutoring, so this comparison
     changes both hours and tutoring and cannot isolate the added effect of hours.
@@ -64,8 +65,9 @@ rationale:
   text: Choice B is incorrect. The tutoring-only and unchanged groups differ in tutoring but not
     hours, so their comparison estimates tutoring's added effect, not the effect of hours.
 - type: paragraph
-  text: Choice D is incorrect. Comparing the hours-and-tutoring group with the unchanged group varies
-    both interventions, so it cannot isolate tutoring's added effect.
+  text: Choice D is incorrect. It subtracts the post-period levels, 9,600 − 8,700 = 900, instead of
+    comparing the groups' changes from their own before-period levels. The requested estimate is
+    based on 1,400 − 600, or about 800 visits per month.
 distractors:
 - option: A
   error: compares-both-changes-for-hours
@@ -74,5 +76,5 @@ distractors:
   error: identifies-tutoring-effect-instead-of-hours
   note: The tutoring-only and unchanged groups differ in tutoring but not hours, so their comparison estimates tutoring's added effect, not the effect of hours.
 - option: D
-  error: assigns-hours-comparison-to-tutoring
-  note: Comparing the hours-and-tutoring group with the unchanged group varies both interventions, so it cannot isolate tutoring's added effect.
+  error: compares-post-period-levels
+  note: The 900-visit difference (9,600 − 8,700) compares post-period levels and ignores the groups' different starting levels.
