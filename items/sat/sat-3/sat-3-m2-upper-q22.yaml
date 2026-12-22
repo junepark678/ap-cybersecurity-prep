@@ -32,20 +32,20 @@ stem:
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. For the original line, set \( (x-1)^2+5=−5x+16 \), giving \(x^2+3x−10=0=(x+5)(x−2)\); its smaller solution is \(x=−5\), and its y-coordinate is 41. For the shifted line, \( (x-1)^2+5=−5x+18 \) gives \(x^2+3x−12=0\), whose smaller solution is \(x=(−3−\sqrt{57})/2≈−5.275\). Substitution into \(−5x+18\) gives approximately 44.375, so the increase is 44.375−41≈3.37.
+    Choice D is correct. For the original line, set \( (x-1)^2+5=−5x+16 \), giving \(x^2+3x−10=0=(x+5)(x−2)\); its smaller solution is \(x=−5\), and its y-coordinate is 41. For the shifted line, \( (x-1)^2+5=−5x+18 \) gives \(x^2+3x−12=0\), whose smaller solution is \(x=(−3−\sqrt{57})/2≈−5.274917\). Substitution into \(−5x+18\) gives approximately 44.374586. Subtracting the original left ordinate without rounding gives 44.374586…−41=3.374586…, which rounds to 3.37.
 - type: paragraph
-  text: Choice A is incorrect. It reports the change in the left intersection's x-coordinate, about 0.275, rounded to 0.27, instead of the change in y.
+  text: Choice A is incorrect. It reports the change in the left intersection's x-coordinate, about 0.274917, rounded to 0.27, instead of the change in y.
 - type: paragraph
-  text: "Choice B is incorrect. It compares the right intersections: the shifted system's right y-coordinate is about 6.625, and 6.625−6 rounds to 0.63."
+  text: "Choice B is incorrect. It compares the right intersections: the shifted system's right y-coordinate is about 6.625414, and 6.625414…−6=0.625414…, which rounds to 0.63."
 - type: paragraph
   text: Choice C is incorrect. It reports the line's 2-unit vertical shift as 2.00, without accounting for the changed x-coordinate.
 distractors:
 - option: A
   error: reports-left-x-change
-  note: The left x-coordinate changes by about |−5.275−(−5)|=0.275, which rounds to 0.27.
+  note: The left x-coordinate changes by about |−5.274917−(−5)|=0.274917, which rounds to 0.27.
 - option: B
   error: compares-right-intersections
-  note: The right y-coordinate changes from 6 to about 6.625, which rounds to 0.63.
+  note: The right y-coordinate changes from 6 to about 6.625414, so 6.625414…−6=0.625414… rounds to 0.63.
 - option: C
   error: reports-line-translation
   note: Reports the line's 2-unit vertical translation as the intersection ordinate change.
@@ -83,4 +83,4 @@ calculator_path:
   reads: In the window x=[−8,3], y=[0,50], the intersections are (−5,41) and (2,6); the left intersection is (−5,41).
 - op: plot
   expr: -5*x+16+2
-  reads: In the same window, the intersections are approximately (−5.275,44.375) and (2.275,6.625); the left ordinate is about 44.375. Its increase over 41 rounds to 3.37.
+  reads: In the same window, the intersections are approximately (−5.274917,44.374586) and (2.274917,6.625414); the left ordinate increase is 44.374586…−41=3.374586…, which rounds to 3.37.

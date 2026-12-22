@@ -261,6 +261,8 @@ def q22(item):
     right_y0, right_y1 = -m * right0 + b, -m * right1f + b + t
     increase = y1 - y0
     need(round(increase, 2) == 3.37 and y0 == 41, "left ordinate increase differs")
+    need(round(abs(left1f - float(left0)), 2) == 0.27, "left x-change differs")
+    need(round(right_y1 - right_y0, 2) == 0.63, "right y-change differs")
     opts = numeric_options(item)
     keyed(item, [letter for letter, value in opts.items() if value == Fraction(337, 100)])
     wrong = {
@@ -280,13 +282,16 @@ def q22(item):
     )
     need(
         "(−5,41)" in path[1]["reads"]
-        and "(−5.275,44.375)" in path[2]["reads"]
+        and "(−5.274917,44.374586)" in path[2]["reads"]
+        and "(2.274917,6.625414)" in path[2]["reads"]
+        and "3.374586" in path[2]["reads"]
         and "3.37" in path[2]["reads"],
         "q22 plot readings differ",
     )
     return record(
         "exact",
-        f"original left y={y0}; shifted left y={y1:.6f}; increase={increase:.6f}",
+        f"original left y={y0}; shifted left x={left1f:.9f}, y={y1:.9f}; "
+        f"left y-change={increase:.9f}; right y-change={right_y1 - right_y0:.9f}",
         ["solve both equality quadratics", "compare left graph intersections"],
         None,
     )
