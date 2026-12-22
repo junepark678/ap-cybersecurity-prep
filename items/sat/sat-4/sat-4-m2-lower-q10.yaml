@@ -30,31 +30,31 @@ fingerprint:
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: Use a graphing calculator to graph \(y=(x-2)^{2}\) and \(y=1x+28\). At which positive x-coordinate do the graphs cross?
+  text: Use a graphing calculator to graph \(y=(x-2)^{2}\) and \(y=3x+4\). At which positive x-coordinate do the graphs cross?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Graph both equations and read their positive crossing, x=8. At this input, the quadratic gives (8−2)²=36 and the line gives 8+28=36, confirming the intersection.'
+  text: 'Choice D is correct. Graph both equations and read their positive crossing, x=7. At this input, the quadratic gives (7−2)²=25 and the line gives 3(7)+4=25, confirming the intersection.'
 - type: paragraph
-  text: Choice A is incorrect. It reads the other crossing, at x=−3; there the quadratic gives (−3−2)²=25 and the line gives −3+28=25.
+  text: Choice A is incorrect. It reads the other crossing, at x=0; there the quadratic gives (0−2)²=4 and the line gives 3(0)+4=4.
 - type: paragraph
-  text: Choice B is incorrect. If the line's intercept 28 is omitted, the equality becomes (x−2)²=x; x=1 fits that altered equation because 1=1, but on the given line the y-value is 29 rather than 1.
+  text: Choice B is incorrect. It gives x=3, but the quadratic is 1 and the line is 13 there, so the graphs do not cross at that input.
 - type: paragraph
-  text: Choice C is incorrect. At x=6 the quadratic gives 16 while the line gives 34, so that input is not a crossing.
+  text: Choice C is incorrect. At x=5 the quadratic gives 9 while the line gives 19, so that input is not a crossing.
 distractors:
 - option: A
   error: selects-negative-intersection
-  note: At the other crossing x=−3, both plotted functions give y=25.
+  note: At the other crossing x=0, both plotted functions give y=4.
 - option: B
-  error: drops-intercept-selects-smaller-positive-root
-  note: Omitting the line's intercept makes x=1 satisfy (x−2)²=x, but the actual line has y=29 at x=1 while the quadratic has y=1.
+  error: selects-nonintersection
+  note: At x=3, the plotted y-values are 1 and 13, so the graphs do not cross there.
 - option: C
   error: graph-reading-error
-  note: At x=6 the plotted y-values are 16 and 34, which differ by 18.
+  note: At x=5 the plotted y-values are 9 and 19, which differ by 10.
 skeleton: Read the positive intersection of a quadratic graph and a line graph.
 params:
   power: 2
-  slope: 1
-  intercept: 28
+  slope: 3
+  intercept: 4
   shift: 2
 task: At which positive x-coordinate do the graphs cross?
 bindings:
@@ -65,15 +65,15 @@ bindings:
 - in: path
   text: <<slope>>*x+<<intercept>>
 options:
-  A: '-3.0'
-  B: '1.0'
-  C: '6.0'
-  D: '8.0'
+  A: '0.0'
+  B: '3.0'
+  C: '5.0'
+  D: '7.0'
 key: D
 calculator_path:
 - op: plot
   expr: (x-2)^2
   reads: Plot the shifted quadratic function.
 - op: plot
-  expr: 1*x+28
+  expr: 3*x+4
   reads: Plot the linear function and locate their positive intersection.

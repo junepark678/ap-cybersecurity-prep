@@ -198,7 +198,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     # Read both crossing inputs from the graph, then check plotted y-values.
-    roots = (Fraction(8), Fraction(-3))
+    roots = (Fraction(7), Fraction(0))
     checks.need(
         (roots[0] - shift) ** power == slope * roots[0] + intercept,
         "positive intersection fails substitution",
@@ -212,15 +212,15 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, v in opts.items() if v == roots[0]])
     wrong = {
         "selects-negative-intersection": roots[1],
-        "drops-intercept-selects-smaller-positive-root": Fraction(1),
-        "graph-reading-error": roots[0] - 2,
+        "selects-nonintersection": Fraction(3),
+        "graph-reading-error": Fraction(5),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2", "1*x+28"], "graph paths differ"
+        [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2", "3*x+4"], "graph paths differ"
     )
-    checks.need((6 - shift) ** power == 16 and slope * 6 + intercept == 34, "x=6 mismatch differs")
+    checks.need((5 - shift) ** power == 9 and slope * 5 + intercept == 19, "x=5 mismatch differs")
     return checks.record(
         "exact",
         f"graph crossing x-values {roots}; positive crossing {roots[0]}",
