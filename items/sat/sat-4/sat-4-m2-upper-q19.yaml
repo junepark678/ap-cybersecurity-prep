@@ -31,8 +31,10 @@ fingerprint:
 stem:
 - type: paragraph
   text: A training center recorded whether participants in each workshop completed a certification. The
-    table shows the counts. For a randomly selected participant who completed the certification and attended
-    Workshop A or Workshop B, what is the probability that the participant attended Workshop A?
+    table shows the counts. An audit found that half of Workshop A participants recorded as not completing
+    had actually completed; all other entries were correct. For a randomly selected participant who
+    completed the certification and attended Workshop A or Workshop B, what is the probability that the
+    participant attended Workshop A to the nearest thousandth?
 - type: table
   columns:
   - Workshop
@@ -40,44 +42,44 @@ stem:
   - Did not complete
   rows:
   - - A
-    - '14'
-    - '16'
+    - '22'
+    - '8'
   - - B
     - '26'
     - '14'
   - - C
     - '10'
     - '30'
-  alt: Workshop A, Completed 14, Did not complete 16. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
+  alt: Workshop A, Completed 22, Did not complete 8. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
 rationale:
 - type: paragraph
-  text: "Choice B is correct. Restricting to completed participants in A or B gives 14+26=40 people; 14 attended A, so the probability is 14/40=0.350=7/20. The A-to-B count ratio is 14:26, giving the same share 14/(14+26)=7/20."
+  text: "Choice B is correct. The audit moves half of A's 16 recorded noncompletions to completed, so A has 22 completions. Restricting to completed participants in A or B gives 22+26=48 people; 22 attended A, so the probability is 22/48≈0.458."
 - type: paragraph
-  text: "Choice A is incorrect. Including completed participants from C gives 14/(14+26+10)=0.280."
+  text: "Choice A is incorrect. Using A's original recorded completion count and restricting to A and B gives 14/(14+26)=0.350; this misses the audited correction."
 - type: paragraph
-  text: "Choice C is incorrect. The completion rate within A is 14/(14+16)≈0.467, but that is not the requested condition."
+  text: "Choice C is incorrect. Updating A's numerator but leaving the original A/B completed total unchanged gives 22/40=0.550."
 - type: paragraph
-  text: "Choice D is incorrect. Reversing the condition within A/B gives 16/(16+14)≈0.533 among participants who did not complete."
+  text: "Choice D is incorrect. Reversing the condition within A gives the completion rate 22/(22+8)≈0.733, rather than the share of completed A/B participants who attended A."
 distractors:
 - option: A
-  error: includes-workshop-c
-  note: "Includes C among completed A/B/C participants: 14/(14+26+10)=0.280."
+  error: ignores-audit
+  note: "Uses the original A count and ignores the audit: 14/(14+26)=0.350."
 - option: C
-  error: uses-a-row-rate
-  note: "Uses the A completion rate: 14/(14+16)≈0.467."
+  error: updates-numerator-only
+  note: "Uses the corrected A count over the original A/B completed total: 22/40=0.550."
 - option: D
-  error: reverses-conditional-counts
-  note: "Conditions on noncompletion within A/B: 16/(16+14)≈0.533."
+  error: uses-a-row-rate
+  note: "Uses the corrected A completion rate: 22/(22+8)≈0.733."
 skeleton: Restrict a two-way frequency table to specified groups and outcome, then form a conditional
   probability.
 params:
-  ac: 14
-  an: 16
+  ac: 22
+  an: 8
   bc: 26
   bn: 14
   cc: 10
   cn: 30
-task: what is the probability that the participant attended Workshop A?
+task: what is the probability that the participant attended Workshop A to the nearest thousandth?
 bindings:
 - in: stem
   at: 1.columns.0
@@ -116,8 +118,8 @@ bindings:
   at: 1.rows.2.2
   text: <<cn>>
 options:
-  A: '0.280'
-  B: '0.350'
-  C: '0.467'
-  D: '0.533'
+  A: '0.350'
+  B: '0.458'
+  C: '0.550'
+  D: '0.733'
 key: B
