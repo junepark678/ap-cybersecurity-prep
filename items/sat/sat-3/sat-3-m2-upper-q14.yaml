@@ -30,8 +30,8 @@ fingerprint:
   direction: combine-dimensions
 stem:
 - type: paragraph
-  text: A right-triangular prism has the cross section shown. Its total surface area is 288 square units.
-    What is its volume, in cubic units?
+  text: The figure shows a triangular base of a right prism. The total surface area of the prism is
+    288 square units. What is its volume, in cubic units?
 - type: figure
 rationale:
 - type: paragraph
@@ -65,8 +65,8 @@ params:
 task: What is its volume, in cubic units?
 bindings:
 - in: stem
-  text: A right-triangular prism has the cross section shown. Its total surface area is <<surface_area>>
-    square units. What is its volume, in cubic units?
+  text: The figure shows a triangular base of a right prism. The total surface area of the prism is
+    <<surface_area>> square units. What is its volume, in cubic units?
 - in: path
   text: (1/2)*<<base>>*<<height>>*((<<surface_area>>-<<base>>*<<height>>)/(<<base>>+<<height>>+10))
 - in: figure
