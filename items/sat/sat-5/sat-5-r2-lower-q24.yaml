@@ -20,51 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: alternative-explanation
-  evidence_kind: class-comparison
-  direction: causal-caution
+  concept: unexpected-outcome-despite-measured-benefit
+  evidence_kind: restoration-plot-measurements
+  direction: unexpected-result
 passage:
   kind: text
   paragraphs:
-  - A linguistics class asked readers to interpret a short instruction written with an unfamiliar regional
-    term. Readers who saw a diagram first answered more accurately than readers who saw the term alone.
-    However, the classes differed in prior experience with the region, and the instructor did not assign
-    students randomly. The instructor wants to describe the observed comparison while acknowledging that
-    the study cannot show the diagram alone caused the difference.
+  - An ecology team compared two restoration plots planted with the same native grass. One plot
+    received a thin layer of locally collected leaf litter; the other did not. After a dry month,
+    soil beneath the litter retained more moisture. Plant survival, however, was nearly the same
+    in both plots. The team notes that a short trial may not capture effects that emerge over several
+    growing seasons.
 stem:
 - type: paragraph
-  text: Readers shown the diagram answered more accurately; ______, differences in prior experience could
-    also explain the pattern.
+  text: Soil beneath the litter retained more moisture after a dry month; ______, the two plots
+    had nearly equal plant survival.
 options:
-  A: therefore
+  A: consequently
   B: for example
-  C: however
+  C: nevertheless
   D: meanwhile
 key: C
 support:
   quotes:
-  - A linguistics class asked readers to interpre
+  - soil beneath the litter retained more moisture
+  - Plant survival, however, was nearly the same in both plots
+  - a short trial may not capture effects that emerge over several growing seasons
 rationale:
 - type: paragraph
-  text: Choice C is correct. The second clause introduces an alternative explanation that limits a causal
-    interpretation.
+  text: Choice C is correct. The similar survival is unexpected alongside the moisture difference,
+    so this transition marks a finding that holds despite the first observation.
 - type: paragraph
-  text: Choice A is incorrect. The second clause weakens rather than follows from the first.
+  text: Choice A is incorrect. The observations occurred together, but the trial does not show that
+    greater soil moisture caused the survival result.
 - type: paragraph
-  text: Choice B is incorrect. Prior experience is an alternative explanation, not an example of accuracy.
+  text: Choice B is incorrect. Similar survival is a second measured outcome, not an example of
+    the soil holding moisture.
 - type: paragraph
-  text: Choice D is incorrect. The second clause does not report a matching result.
+  text: Choice D is incorrect. The clauses compare outcomes from the same trial; simultaneity alone
+    misses that survival remained similar despite the moisture difference.
 distractors:
 - option: A
-  error: causal-mismatch
-  note: The second clause weakens rather than follows from the first.
+  error: unsupported-causation
+  note: The observations occurred together, but the trial does not show that greater soil moisture
+    caused the survival result.
 - option: B
   error: example-mismatch
-  note: Prior experience is an alternative explanation, not an example of accuracy.
+  note: Similar survival is a second measured outcome, not an example of the soil holding moisture.
 - option: D
-  error: parallel-mismatch
-  note: The second clause does not report a matching result.
+  error: time-only-relation
+  note: The clauses compare outcomes from the same trial; simultaneity alone misses that survival
+    remained similar despite the moisture difference.

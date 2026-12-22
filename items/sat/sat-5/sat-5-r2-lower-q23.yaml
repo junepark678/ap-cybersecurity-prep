@@ -20,48 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: early-versus-later-result
-  evidence_kind: garden-counts
-  direction: concession
+  concept: concurrent-shifts-without-causal-claim
+  evidence_kind: workshop-assignment-logs
+  direction: parallel-development
 passage:
   kind: text
   paragraphs:
-  - A community garden is comparing two compost mixes. Both plots received equal amounts of water and
-    sunlight. The mix containing shredded leaves produced more seedlings in the first month, but later
-    counts were similar. The garden coordinator is preparing a short update for volunteers and wants to
-    report the early difference while making clear that it did not continue.
+  - A municipal archive recently cataloged a set of workshop logs from a clock-repair cooperative.
+    Entries from one winter show that apprentices increasingly handled routine cleaning, while senior
+    repairers took on more complicated cases. The logs record who did each task but do not explain
+    why assignments shifted. A historian is comparing this pattern with staffing records from the
+    following year.
 stem:
 - type: paragraph
-  text: The leaf-rich mix led early, ______ later seedling counts were similar in the two plots.
+  text: The logs show apprentices taking on more routine cleaning; ______, senior repairers handled
+    increasingly complicated cases.
 options:
-  A: although
-  B: however
-  C: therefore
-  D: for example
+  A: at the same time
+  B: as a result
+  C: in other words
+  D: for instance
 key: A
 support:
   quotes:
-  - A community garden is comparing two compost m
+  - apprentices increasingly handled routine cleaning, while senior repairers took on more complicated
+    cases
+  - do not explain why assignments shifted
 rationale:
 - type: paragraph
-  text: Choice A is correct. The later similarity qualifies the earlier difference.
+  text: 'Choice A is correct. Both clauses describe concurrent changes in the division of work:
+    apprentices took routine tasks as senior repairers handled harder cases.'
 - type: paragraph
-  text: Choice B is incorrect. Similar later counts do not follow as a result of the early lead.
+  text: Choice B is incorrect. The logs show the two changes together but do not establish that
+    one caused the other.
 - type: paragraph
-  text: Choice C is incorrect. The later counts are a qualification, not an example.
+  text: Choice C is incorrect. The second clause adds a different group and task rather than restating
+    the apprentices’ work.
 - type: paragraph
-  text: Choice D is incorrect. This fails to express the change from early difference to later similarity.
+  text: Choice D is incorrect. The second clause describes a parallel change, not an example of
+    apprentices’ routine cleaning.
 distractors:
 - option: B
-  error: result-mismatch
-  note: Similar later counts do not follow as a result of the early lead.
+  error: causal-claim
+  note: The logs show the two changes together but do not establish that one caused the other.
 - option: C
-  error: example-mismatch
-  note: The later counts are a qualification, not an example.
+  error: restatement-mismatch
+  note: The second clause adds a different group and task rather than restating the apprentices’
+    work.
 - option: D
-  error: contrast-obscured
-  note: This fails to express the change from early difference to later similarity.
+  error: example-mismatch
+  note: The second clause describes a parallel change, not an example of apprentices’ routine cleaning.
