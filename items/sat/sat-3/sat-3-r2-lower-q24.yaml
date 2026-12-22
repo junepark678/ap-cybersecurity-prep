@@ -56,8 +56,9 @@ rationale:
   text: Choice A is incorrect. The storeroom case supports rather than contrasts with the report’s
     finding.
 - type: paragraph
-  text: Choice C is incorrect. The sentence describes a particular case, not multiple events arranged
-    in time.
+  text: Choice C is incorrect. After orders the lever installation and its later use within the
+    example. In sequence would signal the next stage of an account, but the preceding sentence gives
+    a general finding that this example illustrates.
 - type: paragraph
   text: Choice D is incorrect. The passage continues with a specific instance instead of summing
     up the report.
@@ -66,8 +67,10 @@ distractors:
   error: unsupported-contrast
   note: The storeroom case supports rather than contrasts with the report’s finding.
 - option: C
-  error: sequence-mismatch
-  note: The sentence describes a particular case, not multiple events arranged in time.
+  error: sequence-within-example
+  note: After orders the lever installation and its later use within the example. In sequence would
+    signal the next stage of an account, but the preceding sentence gives a general finding that
+    this example illustrates.
 - option: D
   error: conclusion-mismatch
   note: The passage continues with a specific instance instead of summing up the report.

@@ -48,26 +48,32 @@ support:
   - Strips sealed with a thin resin coating retained more water than untreated strips.
   - the coating formed a seal
   - untreated strips lost more moisture through the wood surface.
-  convention: relative-clause-agreement
+  convention: relative-clause-attachment-and-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The singular relative pronoun which refers to the coating forming a
-    seal; explains agrees with which, and why introduces the reason the untreated strips lost more
+  text: Choice B is correct. Which refers to the preceding clause about the coating forming a seal,
+    so it takes the singular verb explains; why introduces the reason untreated strips lost more
     moisture.
 - type: paragraph
-  text: Choice A is incorrect. That refers to the singular seal, so the verb must be explains.
+  text: Choice A is incorrect. The printed comma introduces a supplementary relative clause, which
+    cannot begin with that here. Also, explains fails singular agreement under the proposed seal
+    reading.
 - type: paragraph
-  text: Choice C is incorrect. Which must be followed by a finite verb here; explaining leaves the
-    clause without one.
+  text: Choice C is incorrect. Which is followed by the nonfinite form explaining, leaving the supplementary
+    clause without a finite verb.
 - type: paragraph
-  text: Choice D is incorrect. That cannot be inserted between explains and the embedded why-clause.
+  text: Choice D is incorrect. The relative clause already contains explains why; adding that before
+    why creates an ungrammatical double subordinator.
 distractors:
 - option: A
-  error: relative-pronoun-agreement
-  note: That refers to the singular seal, so the verb must be explains.
+  error: supplementary-that-and-agreement
+  note: The printed comma introduces a supplementary relative clause, which cannot begin with that
+    here. Also, explains fails singular agreement under the proposed seal reading.
 - option: C
-  error: relative-clause-form
-  note: Which must be followed by a finite verb here; explaining leaves the clause without one.
+  error: nonfinite-relative-clause
+  note: Which is followed by the nonfinite form explaining, leaving the supplementary clause without
+    a finite verb.
 - option: D
   error: double-subordinator
-  note: That cannot be inserted between explains and the embedded why-clause.
+  note: The relative clause already contains explains why; adding that before why creates an ungrammatical
+    double subordinator.
