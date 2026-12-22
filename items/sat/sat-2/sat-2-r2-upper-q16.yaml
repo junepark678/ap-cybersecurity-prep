@@ -31,9 +31,9 @@ passage:
   kind: text
   paragraphs:
   - A municipal archivist found two versions of a zoning amendment in the records of one town council.
-    The clerk had stamped one copy with the date of the vote, but the duplicate lacked a date. The
-    archivist compared the handwriting on the ______ own copy with signatures in the minutes to
-    identify which version had been filed first.
+    One copy bore the clerk’s date stamp, while a duplicate did not; the minutes identify the council
+    as the body that retained the stamped copy. To determine which version had been filed first, the
+    archivist compared its handwriting with signatures in the minutes and then checked the ______ own copy.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,13 +46,13 @@ key: C
 support:
   quotes:
   - records of one town council
-  - The clerk had stamped one copy with the date of the vote
+  - the minutes identify the council as the body that retained the stamped copy
   - the ______ own copy
   convention: singular-possessive-noun
 rationale:
 - type: paragraph
-  text: Choice C is correct. The singular council possesses its own copy, so the singular possessive
-    is required before “own.”
+  text: Choice C is correct. The minutes identify the one council as the possessor, and “own” requires
+    the singular possessive determiner council’s.
 - type: paragraph
   text: Choice A is incorrect. This marks multiple councils as possessors, but the archive concerns
     one council.

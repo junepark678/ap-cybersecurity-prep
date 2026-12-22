@@ -30,10 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - To estimate how quickly a dissolved mineral crystallizes, the researchers used a fixed protocol______
-    each solution to the same temperature, recording the first visible crystals, and repeating the
-    trial three times. Keeping the procedure constant let the team compare samples with different
-    mineral concentrations.
+  - To distinguish concentration effects from changes caused by handling, the researchers used a fixed
+    protocol______ each solution to the same temperature before adding the mineral, recording the first
+    visible crystals only after the mixture had cooled, and repeating the trial three times unless no
+    crystals appeared. The same sequence let the team compare concentrations without changing the
+    observation conditions.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,16 +47,15 @@ key: D
 support:
   quotes:
   - the researchers used a fixed protocol
-  - each solution to the same temperature, recording the first visible crystals, and repeating the
-    trial three times
+  - each solution to the same temperature before adding the mineral, recording the first visible
+    crystals only after the mixture had cooled, and repeating the trial three times unless no crystals
+    appeared
   convention: colon-introduces-list
 rationale:
 - type: paragraph
-  text: Choice D is correct. The complete clause announces a protocol, and the colon introduces
-    its three specific steps.
+  text: Choice D is correct. “The researchers used a fixed protocol” is a complete clause, so a colon introduces the three parallel protocol actions, whose embedded time and condition clauses do not change the list structure.
 - type: paragraph
-  text: Choice A is incorrect. After “which,” the text needs a finite predicate, but “cooling” is
-    a participial form and leaves the relative clause incomplete.
+  text: Choice A is incorrect. The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
 - type: paragraph
   text: Choice B is incorrect. A semicolon must separate independent clauses, but the three -ing
     phrases after it do not form one.
@@ -65,12 +65,11 @@ rationale:
 distractors:
 - option: A
   error: missing-finite-relative-predicate
-  note: After “which,” the text needs a finite predicate, but “cooling” is a participial form and
-    leaves the relative clause incomplete.
+  note: The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
 - option: B
   error: semicolon-before-fragment
   note: A semicolon must separate independent clauses, but the three -ing phrases after it do not
     form one.
 - option: C
   error: period-before-fragment
-  note: The capitalized “Cooling” begins a list fragment, not a sentence with an independent clause.
+  note: The period makes “Cooling each solution…” a fragment because its participles have no finite main verb.

@@ -30,11 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A coastal council planned to move its weekly market to a larger plaza. Vendors worried that the new
-    location would be difficult for older residents to reach, so the council tested a shuttle on market
-    day. After the trial, the council kept the market near the transit stop and arranged seasonal fairs
-    in the plaza. The minutes explain that if the shuttle ______ more frequently, the council might have
-    moved the weekly market.
+  - A coastal council considered moving its weekly market to a larger plaza, but vendors worried that
+    older residents could not reach it easily. The council tested a shuttle on one market day; because
+    the test schedule offered only one trip each hour, the council later kept the market near the transit
+    stop and used the plaza for seasonal fairs. The minutes distinguish the actual trial from an
+    unrealized alternative; if the shuttle ______ more frequently during that test, the council might
+    have moved the weekly market.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -65,10 +66,10 @@ rationale:
 distractors:
 - option: A
   error: present-tense-condition
-  note: Runs describes a present or habitual action, not a hypothetical change to the completed trial.
+  note: Runs describes a present or habitual schedule, not the unreal alternative to the completed trial.
 - option: B
   error: would-in-if-clause
-  note: In this counterfactual condition, the if-clause takes had run; would belongs in the result clause.
+  note: The result already uses “might have moved”; putting “would” in the if-clause would misform the past counterfactual.
 - option: D
   error: present-perfect-condition
   note: Has run describes an action linked to the present rather than the unreal past condition being
