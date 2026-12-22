@@ -40,7 +40,7 @@ stem:
   text: What is the function of the final sentence in the text?
 options:
   A: It concludes that targeted changes address the masking while avoiding harsher loud passages.
-  B: It explains why the engineer adjusts bands separately instead of raising the whole track.
+  B: It introduces the engineer’s first attempt and reports what happened when she raised the whole track.
   C: It concludes that the higher band is the only one that should receive an adjustment.
   D: It attributes the choice of bands solely to which instruments dominate each range.
 key: A
@@ -53,21 +53,21 @@ rationale:
   text: Choice A is correct. The final sentence draws a conclusion from both details. The instruments
     to reveal are concentrated in a band, and raising the entire track would make loud passages harsh.
 - type: paragraph
-  text: Choice B is incomplete. It explains separate adjustment but misses the conclusion about
-    addressing masking without worsening loud passages.
+  text: Choice B is incorrect. The second sentence introduces the whole-track approach and reports its harsh effect;
+    the final sentence instead draws a conclusion about targeted changes from both details.
 - type: paragraph
-  text: Choice C is incorrect. Woodwinds were clearer in the higher band, but bass and percussion
-    dominated the low range, so it was not the only relevant band.
+  text: Choice C is incorrect. The low range’s relevance does not establish that it should be adjusted, and the
+    final sentence endorses selective changes without naming the higher band as the only band to adjust.
 - type: paragraph
   text: Choice D is incorrect. The conclusion also depends on the harsh effect of raising the whole
     track, not only on which instruments dominate each range.
 distractors:
 - option: B
   error: incomplete-function
-  note: It explains separate adjustment but misses the conclusion about addressing masking without worsening loud passages.
+  note: The second sentence introduces the whole-track approach and reports its harsh effect; the final sentence instead draws a conclusion about targeted changes from both details.
 - option: C
   error: ignores-qualifier
-  note: Woodwinds were clearer in the higher band, but bass and percussion dominated the low range, so it was not the only relevant band.
+  note: The low range’s relevance does not establish that it should be adjusted, and the final sentence does not name the higher band as the only band to adjust.
 - option: D
   error: ignores-constraint
   note: The conclusion also depends on the harsh effect of raising the whole track, not only on which instruments dominate each range.
