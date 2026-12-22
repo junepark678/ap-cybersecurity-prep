@@ -24,54 +24,59 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: partial-loss-of-retention-advantage
+  concept: same-retention-lead-across-conditions
   evidence_kind: comparison-across-conditions
-  direction: smaller-positive-difference
+  direction: unchanged-relative-lead-despite-lower-levels
 passage:
   kind: text
   paragraphs:
   - At a restored marsh, ecologists planted salt-tolerant grass along one strip and left an equally
-    exposed neighboring strip bare. Stakes marked the sediment boundary before several weeks of
-    tides. After ordinary tides, the planted strip retained 30 kilograms per meter and the bare
-    strip 18, giving the planted strip a 12-kilogram-per-meter advantage. Following a storm, the
-    respective amounts were 22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter advantage.
+    exposed neighboring strip bare. Before monitoring began, they marked the sediment boundary with
+    stakes and used the same collection method in both strips. During several weeks of ordinary
+    tides, the planted strip retained 30 kilograms of sediment per meter, while the bare strip retained
+    18. A storm later reduced the retained amounts to 22 kilograms per meter in the planted strip
+    and 10 in the bare strip. The field team had expected the planted strip to retain more sediment,
+    but wanted to know whether the storm changed the size of that difference. Because the storm
+    affected both strips, the paired measurements are more informative than either amount on its
+    own. The team will repeat the collection after another storm to see whether the pattern persists.
     The storm ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: eliminated the planted strip’s retention advantage
-  B: reversed the planted strip’s retention advantage
-  C: diminished the planted strip’s retention advantage
-  D: concealed the planted strip’s retention advantage
+  A: made the planted strip’s retention lead more pronounced
+  B: put the planted strip at a retention disadvantage
+  C: left the planted strip’s retention lead essentially unchanged
+  D: made the comparison too uncertain to interpret
 key: C
 support:
   quotes:
-  - After ordinary tides, the planted strip retained 30 kilograms per meter and the bare strip 18,
-    giving the planted strip a 12-kilogram-per-meter advantage. Following a storm, the respective
-    amounts were 22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter advantage.
+  - During several weeks of ordinary tides, the planted strip retained 30 kilograms of sediment
+    per meter, while the bare strip retained 18. A storm later reduced the retained amounts to 22
+    kilograms per meter in the planted strip and 10 in the bare strip.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The stated advantage fell from 12 kilograms per meter after ordinary
-    tides to 8 after the storm, so it diminished but persisted.
+  text: Choice C is correct. After ordinary tides, the planted strip retained 30 kg/m compared with
+    18 kg/m on the bare strip, a 12 kg/m lead. After the storm, the amounts were 22 and 10 kg/m,
+    again a 12 kg/m lead. Both strips retained less sediment, but their difference stayed the same.
 - type: paragraph
-  text: Choice A is incorrect. An 8-kilogram-per-meter advantage remained after the storm, so it
-    was not eliminated.
+  text: Choice A is incorrect. The difference is 12 kg/m in both conditions, so the planted strip’s
+    lead did not grow.
 - type: paragraph
-  text: Choice B is incorrect. After the storm the planted strip retained 22 kilograms per meter,
-    compared with 14 for the bare strip, so its advantage did not reverse.
+  text: Choice B is incorrect. After the storm, the planted strip retained 22 kg/m and the bare
+    strip 10 kg/m, so the planted strip still retained more.
 - type: paragraph
-  text: Choice D is incorrect. The passage explicitly reports an 8-kilogram-per-meter advantage
-    after the storm, so it was not concealed.
+  text: Choice D is incorrect. The passage gives directly comparable measurements for both strips
+    in each condition, and both paired differences are 12 kg/m.
 distractors:
 - option: A
-  error: advantage-eliminated
-  note: An 8-kilogram-per-meter advantage remained after the storm, so it was not eliminated.
+  error: lead-widened
+  note: The difference is 12 kg/m in both conditions, so the planted strip’s lead did not grow.
 - option: B
-  error: direction-reversed
-  note: After the storm the planted strip retained 22 kilograms per meter, compared with 14 for
-    the bare strip, so its advantage did not reverse.
+  error: lead-reversed
+  note: After the storm, the planted strip retained 22 kg/m and the bare strip 10 kg/m, so the planted
+    strip still retained more.
 - option: D
-  error: advantage-concealed
-  note: The passage explicitly reports an 8-kilogram-per-meter advantage after the storm, so it
-    was not concealed.
+  error: comparison-underdetermined
+  note: The passage gives directly comparable measurements for both strips in each condition, and
+    both paired differences are 12 kg/m.
