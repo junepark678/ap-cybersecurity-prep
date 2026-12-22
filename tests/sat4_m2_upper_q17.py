@@ -170,40 +170,50 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q20") if item is None else item
-    o, j = checks.inputs(
+    leg, projection = checks.inputs(
         item,
-        "opp",
-        "adj",
-        task="What is the sine of theta to the nearest thousandth?",
+        "leg",
+        "projection",
+        task="what is the sine of angle A to the nearest thousandth?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A right triangle has an acute angle \(\theta\) with "
-                r"\(\tan\theta=<<opp>>/<<adj>>\). "
-                "What is the sine of theta to the nearest thousandth?",
+                "In right triangle ABC, angle B is a right angle. Point D lies on hypotenuse AC, "
+                "and BD is perpendicular to AC. If AB is <<leg>> units and AD is <<projection>> "
+                "units, what is the sine of angle A to the nearest thousandth?",
             )
         ],
     )
-    hyp2 = o * o + j * j
-    hyp = isqrt(int(hyp2))
-    checks.need(hyp * hyp == hyp2, "hypotenuse is not integral")
-    exact_sine = Fraction(o, hyp)
-    value = Fraction(round(1000 * o / hyp), 1000)
-    tangent_identity = Fraction(o * o, o * o + j * j)
-    checks.need(exact_sine**2 == tangent_identity and o > 0, "sine identity disagrees")
+    hyp = leg * leg / projection
+    other2 = hyp * hyp - leg * leg
+    other = isqrt(int(other2))
+    checks.need(
+        hyp == 50 and other == 40 and other * other == other2,
+        "linked-triangle lengths changed",
+    )
+    value = Fraction(other, hyp)
+    similar_hyp = leg * leg / projection
+    similar_other = isqrt(int(similar_hyp * similar_hyp - leg * leg))
+    checks.need(
+        similar_other == other and Fraction(leg, similar_hyp) == Fraction(3, 5),
+        "similarity check failed",
+    )
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == value])
     wrong = {
-        "divides-by-perimeter": Fraction(round(1000 * o / (o + j + hyp)), 1000),
-        "adds-legs-for-hypotenuse": Fraction(round(1000 * o / (o + j)), 1000),
-        "uses-adjacent-leg": Fraction(round(1000 * j / hyp), 1000),
+        "uses-adjacent-over-hypotenuse": Fraction(3, 5),
+        "assumes-isosceles-triangle": Fraction(707, 1000),
+        "wrong-hypotenuse-substitution": Fraction(758, 1000),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "21-20-29 gives sin θ=21/29≈0.724",
-        ["Pythagorean theorem then sine ratio", "derive sin² from tan²/(1+tan²)"],
+        "30²=18·AC gives AC=50; then BC=40 and sin A=0.800",
+        [
+            "altitude projection theorem then Pythagorean theorem",
+            "similarity then Pythagorean theorem",
+        ],
         [value],
     )
 
@@ -319,7 +329,7 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "opp"), (q21, "a"), (q22, "a")],
+    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
