@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-system-coordinate
+  concept: substitution-and-elimination
+  evidence_kind: two-equation-coefficients
+  direction: find-first-coordinate
+stem:
+- type: paragraph
+  text: The solution (x,y) of the system \(4x+3y=29\) and \(2x-1y=7\) is an ordered pair of real numbers.
+    What is the value of x?
+rationale:
+- type: paragraph
+  text: From 2x − y = 7, y = 2x − 7. Substitution into 4x + 3y = 29 gives 4x + 3(2x − 7) = 29, so 10x
+    − 21 = 29 and x = 5. Then y = 3, confirming the ordered pair (5, 3). Alternatively, multiply 2x −
+    y = 7 by 3 to get 6x − 3y = 21. Adding this to 4x + 3y = 29 gives 10x = 50, hence x = 5. The answer
+    may be entered as 5.
+distractors:
+- value: '3'
+  error: reports-second-coordinate
+  note: Solves the system and obtains the ordered pair (5, 3), but reports y instead of the requested
+    x.
+- value: '3.6'
+  error: distribution-error
+  note: Substitutes y = 2x − 7 into the first equation but distributes 3 only to 2x, writing 4x + 6x −
+    7 = 29; this gives 10x = 36 and x = 3.6.
+- value: '7.25'
+  error: sets-y-to-zero
+  note: Uses only the first equation and assumes y = 0, so 4x = 29 and x = 29/4 = 7.25.
+skeleton: Use substitution or elimination to find one coordinate of the intersection of two nonparallel
+  lines.
+params:
+  a: 4
+  b: 3
+  c: 29
+  d: 2
+  e: 1
+  f: 7
+task: What is the value of x?
+bindings:
+- in: stem
+  text: The solution (x,y) of the system \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x-<<e>>y=<<f>>\) is an ordered
+    pair of real numbers. What is the value of x?
+key:
+- '5'
