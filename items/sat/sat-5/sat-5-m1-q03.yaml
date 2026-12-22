@@ -38,7 +38,7 @@ rationale:
   text: Choice B is incorrect. Rounds the price up to 2.5 dollars per kilogram, then calculates 2.5 ×
     7 = 17.5.
 - type: paragraph
-  text: Choice C is incorrect. Adds the 2.4-dollar unit price to the correct total of 16.8.
+  text: 'Choice C is incorrect. Adds the 2.4-dollar unit price to the correct total of 16.8: 16.8 + 2.4 = 19.2.'
 - type: paragraph
   text: Choice D is incorrect. Rounds the unit price up to 3 dollars per kilogram, then calculates 3 ×
     7 = 21.
@@ -48,7 +48,7 @@ distractors:
   note: Rounds the price up to 2.5 dollars per kilogram, then calculates 2.5 × 7 = 17.5.
 - option: C
   error: adds-unit-price
-  note: Adds the 2.4-dollar unit price to the correct total of 16.8.
+  note: 'Adds the 2.4-dollar unit price to the correct total of 16.8: 16.8 + 2.4 = 19.2.'
 - option: D
   error: rounds-rate-to-integer
   note: Rounds the unit price up to 3 dollars per kilogram, then calculates 3 × 7 = 21.
@@ -65,7 +65,7 @@ bindings:
 options:
   A: '16.8'
   B: '17.5'
-  C: '18.8'
+  C: '19.2'
   D: '21.0'
 key: A
 calculator_path:
