@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-line-intersection-and-coordinate
+  concept: intersection-of-functions
+  evidence_kind: graphical-numeric
+  direction: larger-input-output
+stem:
+- type: paragraph
+  text: A graphing calculator is used to find the intersection points of (y=x^2−7x+6) and (y=2x−2). What
+    is the y-coordinate of the intersection with the greater x-coordinate?
+rationale:
+- type: paragraph
+  text: The intersections satisfy x²−7x+6=2x−2, so x²−9x+8=0=(x−1)(x−8). The greater x-coordinate is 8,
+    and its y-coordinate from the line is 2(8)−2=14. Substituting 8 into the quadratic also gives 64−56+6=14.
+distractors:
+- value: '8'
+  error: reports-x-coordinate
+  note: Reports the greater x-coordinate rather than its y-coordinate.
+- value: '0'
+  error: uses-smaller-intersection
+  note: Selects x=1 rather than the greater root x=8, then evaluates 2(1)−2=0.
+- value: '12'
+  error: misreads-line-intercept
+  note: Uses y=2x−4 instead of the given y=2x−2 at x=8, obtaining 2(8)−4=12.
+skeleton: Find the larger x-coordinate where a quadratic and a line intersect, then evaluate the line
+  at that input.
+params:
+  quad_linear: 7
+  quad_const: 6
+  line_slope: 2
+  line_intercept: 2
+task: What is the y-coordinate of the intersection with the greater x-coordinate?
+bindings:
+- in: stem
+  text: A graphing calculator is used to find the intersection points of (y=x^2−<<quad_linear>>x+<<quad_const>>)
+    and (y=<<line_slope>>x−<<line_intercept>>). What is the y-coordinate of the intersection with the
+    greater x-coordinate?
+key:
+- '14'
+calculator_path:
+- op: plot
+  expr: x^2-7*x+6
+  reads: The quadratic function.
+- op: plot
+  expr: 2*x-2
+  reads: The line.
+- op: plot
+  expr: x^2-7*x+6-(2*x-2)
+  reads: The zeros are x=1 and x=8. The greater intersection has y=2(8)-2=14.
