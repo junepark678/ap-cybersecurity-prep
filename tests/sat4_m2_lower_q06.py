@@ -19,7 +19,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "limit",
         task=(
             "Which inequality describes exactly the batch counts "
-            "that keep the total below 60 pages?"
+            "that keep the total below 72 pages?"
         ),
         bindings=[
             checks.bound(
@@ -32,7 +32,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     bound = (limit - start) / rate
-    checks.need(start + rate * bound == limit and bound == 8, "inequality boundary differs")
+    checks.need(start + rate * bound == limit and bound == 10, "inequality boundary differs")
     checks.need((limit - start) / rate == bound, "isolating x gives another boundary")
     checks.need(
         "nonnegative integer" in item["stem"][0]["text"], "integer restriction is missing"
