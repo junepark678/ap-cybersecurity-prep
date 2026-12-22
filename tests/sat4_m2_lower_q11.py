@@ -22,10 +22,10 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "time",
         "rate",
         "start",
-        task="how many liters of water are in the tank?",
+        task="what is the mass, in kilograms, in the hopper?",
         bindings=[
             checks.bound(
-                "stem", "At t = <<time>> minutes, how many liters of water are in the tank?"
+                "stem", "At t = <<time>> minutes, what is the mass, in kilograms, in the hopper?"
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
@@ -35,34 +35,34 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     points = {(p["x"], p["y"]) for p in spec["points"]}
     checks.need(
-        points == {(2, 11), (5, 23)}
+        points == {(2, 13), (5, 28)}
         and spec["curves"][0]["expr"] == f"{rate}*x+{start}"
         and spec["window"]["x"] == [0, 6]
-        and spec["title"] == "Volume W (liters) by time t (minutes)",
+        and spec["title"] == "Hopper mass W (kilograms) by time t (minutes)",
         "plotted data differ",
     )
-    slope = Fraction(23 - 11, 5 - 2)
-    intercept = Fraction(11) - slope * 2
+    slope = Fraction(28 - 13, 5 - 2)
+    intercept = Fraction(13) - slope * 2
     answer = rate * time + start
     checks.need(
         slope == rate
         and intercept == start
-        and answer == slope * time + intercept == 35
-        and Fraction(23 - 11, 5 - 2) == 4,
+        and answer == slope * time + intercept == 48
+        and Fraction(28 - 13, 5 - 2) == 5,
         "graph calculations disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-six-minute-coordinate": rate * 6 + start,
-        "extends-ten-minutes": rate * 10 + start,
-        "uses-first-time-instead-of-elapsed-time": intercept + Fraction(23 - 11, 2) * time,
+        "omits-start": rate * time,
+        "extends-to-ten-minutes": rate * 10 + start,
+        "uses-first-time-instead-of-elapsed-time": intercept + Fraction(28 - 13, 2) * time,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "graph points give W=4t+3; W(8)=35",
+        "graph points give W=5t+3; W(9)=48",
         ["two-point slope and intercept", "read intercept then extend rate"],
     )
 
@@ -225,8 +225,8 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     key = checks.entry_checks(item, [y])
     wrong = {
         "reports-q-x-instead-of-y": q_x,
-        "subtracts-line-constant-incorrectly": Fraction(5),
-        "uses-wrong-line-constant": Fraction(8),
+        "adds-y-change": p_y + Fraction(a * dx, b),
+        "reports-p-y": p_y,
     }
     for dis in item["distractors"]:
         checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
@@ -240,38 +240,44 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q16") if item is None else item
-    a, h, k, x = checks.inputs(
+    a, h, k, x1, x2 = checks.inputs(
         item,
         "a",
         "h",
         "k",
-        "x",
-        task="What is the value of",
+        "x1",
+        "x2",
+        task=r"What is the value of \(f(5)-f(0)\)?",
         bindings=[
             checks.bound(
                 "stem",
                 r"A nonlinear function is defined by \(f(x)=<<a>>(x-<<h>>)^{2}+<<k>>\). "
-                r"What is the value of \(f(<<x>>)\)?",
+                r"What is the value of \(f(<<x1>>)-f(<<x2>>)\)?",
             )
         ],
     )
-    distance = x - h
-    answer = a * distance**2 + k
+    f1 = a * (x1 - h) ** 2 + k
+    f2 = a * (x2 - h) ** 2 + k
+    answer = f1 - f2
+    expanded1 = a * x1**2 - 2 * a * h * x1 + a * h**2 + k
+    expanded2 = a * x2**2 - 2 * a * h * x2 + a * h**2 + k
     checks.need(
-        answer == a * (distance * distance) + k == 13 and (answer - k) / a == distance**2,
-        "function evaluation methods disagree",
+        (f1, f2, answer) == (31, 16, 15) and expanded1 - expanded2 == answer,
+        "quadratic output difference differs",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, val in opts.items() if val == answer])
     wrong = {
-        "omits-quadratic-term": k,
-        "uses-distance-linearly": a * abs(distance) + k,
-        "moves-coefficient-inside-square": (a * distance) ** 2 + k,
+        "uses-distance-linearly": a * abs(x1 - h) - a * abs(x2 - h),
+        "omits-square-at-zero": f1 - (a * abs(x2 - h) + k),
+        "subtracts-vertex-output": f1 - k,
     }
     for dis in item["distractors"]:
         checks.need(opts[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact", "2(1−3)²+5=13", ["substitute into vertex form", "use squared distance from vertex"]
+        "exact",
+        "f(5)=31 and f(0)=16; their difference is 15",
+        ["evaluate vertex form twice", "expand and substitute both inputs"],
     )
 
 

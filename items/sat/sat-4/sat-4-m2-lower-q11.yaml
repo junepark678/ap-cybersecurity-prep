@@ -30,55 +30,52 @@ fingerprint:
   direction: evaluate-function
 stem:
 - type: paragraph
-  text: A collection tank fills at a constant rate. The graph shows the amount W, in liters, after t minutes.
+  text: A hopper gains material at a constant rate. The graph shows its mass W, in kilograms, after t minutes.
 - type: figure
 - type: paragraph
-  text: At t = 8 minutes, how many liters of water are in the tank?
+  text: At t = 9 minutes, what is the mass, in kilograms, in the hopper?
 rationale:
 - type: paragraph
-  text: Choice B is correct. From (2, 11) and (5, 23), the amount rises 12 liters in 3 minutes, so the
-    rate is 4 liters per minute. Since the graph has 11 liters at 2 minutes, the starting amount is 11
-    − 2·4 = 3 liters. At 8 minutes the amount is 3 + 8·4 = 35 liters.
+  text: Choice B is correct. From (2, 13) and (5, 28), the mass rises 15 kilograms in 3 minutes, so
+    the rate is 5 kilograms per minute. The mass at time 0 is 13 − 2·5 = 3 kilograms. At 9 minutes,
+    the mass is 3 + 9·5 = 48 kilograms.
 - type: paragraph
-  text: Choice A is incorrect. Uses the correct rule W = 4t + 3 but substitutes 6 for the requested 8,
-    giving 27.
+  text: Choice A is incorrect. Uses the correct rate but omits the initial 3 kilograms, giving 5·9 = 45.
 - type: paragraph
-  text: Choice C is incorrect. Uses the correct starting amount and rate but extends to 10 minutes, giving
-    3 + 4·10 = 43.
+  text: Choice C is incorrect. Uses 10 instead of 9 minutes, giving 3 + 5·10 = 53.
 - type: paragraph
-  text: "Choice D is incorrect. Uses the first marked time, 2 minutes, instead of the elapsed 3 minutes to compute a rate: (23 − 11)/2 = 6 liters per minute. Then 3 + 6·8 = 51."
+  text: "Choice D is incorrect. Divides the 15-kilogram rise by the first time coordinate, 2, instead of the 3-minute run, obtaining 7.5 kilograms per minute; then 3 + 7.5·9 = 70.5."
 distractors:
 - option: A
-  error: uses-six-minute-coordinate
-  note: Uses the correct rule W = 4t + 3 but substitutes 6 for the requested 8, giving 27.
+  error: omits-start
+  note: Omits the initial 3 kilograms and calculates 5·9 = 45.
 - option: C
-  error: extends-ten-minutes
-  note: Uses the correct starting amount and rate but extends to 10 minutes, giving 3 + 4·10 = 43.
+  error: extends-to-ten-minutes
+  note: Uses 10 instead of 9 minutes, giving 3 + 5·10 = 53.
 - option: D
   error: uses-first-time-instead-of-elapsed-time
-  note: Uses the first marked time, 2 minutes, instead of the elapsed 3 minutes to compute (23 − 11)/2 = 6 liters per minute, then computes 3 + 6·8 = 51.
+  note: Divides the rise by the first time coordinate, 2, obtaining 7.5 kilograms per minute; 3 + 7.5·9 = 70.5.
 skeleton: Read two plotted values to determine the constant rate and starting amount, then extend the
   linear relationship to a specified time.
 params:
-  time: 8
-  rate: 4
+  time: 9
+  rate: 5
   start: 3
-task: how many liters of water are in the tank?
+task: what is the mass, in kilograms, in the hopper?
 bindings:
 - in: stem
-  text: At t = <<time>> minutes, how many liters of water are in the tank?
+  text: At t = <<time>> minutes, what is the mass, in kilograms, in the hopper?
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: '27'
-  B: '35'
-  C: '43'
-  D: '51'
+  A: '45.0'
+  B: '48.0'
+  C: '53.0'
+  D: '70.5'
 key: B
 figure:
   spec: figures/sat-4-m2-lower-q11.fig.yaml
   svg: figures/sat-4-m2-lower-q11.svg
   alt: Graph of the curve line on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 3), rises to (6, 27). The
-    curve line has the marked points (2, 11) (labelled) and (5, 23) (labelled).
+  long_description: Reading from left to right, the curve line starts at (0, 3), rises to (6, 33). The curve line has the marked points (2, 13) (labelled) and (5, 28) (labelled).
