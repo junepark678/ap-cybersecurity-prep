@@ -23,55 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-independent-clause-join
-  concept: coordinating-conjunction-after-procedural-step
+  task_shape: punctuate-independent-clause-boundary
+  concept: semicolon-between-complementary-archival-checks
   evidence_kind: clause-boundary
-  direction: join-sequential-independent-clauses-with-and
+  direction: separate-independent-clauses-with-semicolon
 passage:
   kind: text
   paragraphs:
-  - A county records office is digitizing two decades of council minutes. Each volume has a catalog
-    card listing meeting dates, index terms, and any missing pages. Under the office procedure,
-    one clerk checks the scanned file against the card and signs off on a volume______ a second
-    clerk verifies the sequence against the index. The independent review catches mismatched page
-    order before the file is archived.
+  - During a survey of harbor records, archivists found that several shipping logs named the same
+    vessel differently. One clerk compared the dates in each log with port registers______ another
+    clerk checked the vessel descriptions against newspaper reports. Together, the checks helped
+    archivists distinguish ships that shared similar names.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', however,'
-  B: ', and'
-  C: ; although
-  D: ', and;'
+  A: ','
+  B: ;
+  C: ; while
+  D: ', therefore,'
 key: B
 support:
   quotes:
-  - one clerk checks the scanned file against the card and signs off on a volume
-  - a second clerk verifies the sequence against the index
-  convention: coordinating-conjunction-clause-boundary
+  - One clerk compared the dates in each log with port registers
+  - another clerk checked the vessel descriptions against newspaper reports
+  convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The comma and coordinating conjunction “and” correctly join the two
-    independent clauses and preserve the stated sequence: sign-off, then verification.'
+  text: Choice B is correct. A semicolon correctly separates the two independent clauses without
+    adding a relationship word the passage does not need.
 - type: paragraph
-  text: Choice A is incorrect. “However” is a conjunctive adverb, not a coordinating conjunction,
-    so the comma cannot join the two independent clauses.
+  text: Choice A is incorrect. A comma alone cannot separate these two independent clauses; it creates
+    a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. “Although” introduces a dependent clause, so a semicolon cannot separate
-    it from the preceding independent clause in this construction.
+  text: Choice C is incorrect. “While” introduces a dependent clause, which cannot follow a semicolon
+    as the second clause here.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot follow the coordinating conjunction “and” here;
-    the two marks do not form a valid boundary between the clauses.
+  text: Choice D is incorrect. “Therefore” is a conjunctive adverb, so commas alone cannot join
+    the two independent clauses.
 distractors:
 - option: A
   error: comma-splice
-  note: “However” is a conjunctive adverb, not a coordinating conjunction, so the comma cannot join
-    the two independent clauses.
+  note: A comma alone cannot separate these two independent clauses; it creates a comma splice.
 - option: C
   error: semicolon-before-dependent-clause
-  note: “Although” introduces a dependent clause, so a semicolon cannot separate it from the preceding
-    independent clause in this construction.
+  note: “While” introduces a dependent clause, which cannot follow a semicolon as the second clause
+    here.
 - option: D
   error: semicolon-after-coordinator
-  note: A semicolon cannot follow the coordinating conjunction “and” here; the two marks do not
-    form a valid boundary between the clauses.
+  note: “Therefore” is a conjunctive adverb, so commas alone cannot join the two independent clauses.
