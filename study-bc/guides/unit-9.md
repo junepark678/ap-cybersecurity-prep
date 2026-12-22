@@ -71,10 +71,10 @@ in the parameter before integrating.
 
 ### Worked example
 
-Find the length of \(x=t-t^3/3,\ y=t^2\) for \(0\le t\le1\).
-The derivative components are \(1-t^2\) and \(2t\), so the speed is
-\(\sqrt{(1-t^2)^2+4t^2}=1+t^2\). Therefore
-\[L=\int_0^1(1+t^2)\,dt=\frac43.\]
+Find the length of \(x=e^{2t}\cos t,\ y=e^{2t}\sin t\) for \(0\le t\le\pi/4\).
+The derivative components are \(e^{2t}(2\cos t-\sin t)\) and
+\(e^{2t}(2\sin t+\cos t)\), so the speed is \(\sqrt5e^{2t}\). Thus
+\[L=\int_0^{\pi/4}\sqrt5e^{2t}\,dt=\frac{\sqrt5}{2}(e^{\pi/2}-1).\]
 
 ### Why it works
 
@@ -84,9 +84,9 @@ so the Pythagorean theorem gives the length integrand \(\sqrt{(x')^2+(y')^2}\).
 
 ### Error check
 
-The endpoints are \((0,0)\) and \((2/3,1)\), so their straight-line distance is
-\(\sqrt{(2/3)^2+1^2}=\sqrt{13}/3\), about \(1.20\). This is less than the arc
-length \(4/3\), about \(1.33\), as expected.
+The endpoints are \((1,0)\) and \((e^{\pi/2}/\sqrt2,e^{\pi/2}/\sqrt2)\), so their
+straight-line distance is \(\sqrt{1+e^\pi-\sqrt2e^{\pi/2}}\), about \(4.16\).
+This is less than the arc length, about \(4.26\), as expected.
 
 [Practice parametric arc length](../practice/unit-9.md#arc-length-of-a-parametric-curve)
 

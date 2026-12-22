@@ -16,11 +16,11 @@ with its slope decreasing as \(t\) and \(x\) increase.
 
 ## Arc length of a parametric curve
 
-The derivative components are \(1\) and \(\sqrt{t+1}\). The curve is smooth
-on the interval and \(x\) increases throughout, so the length is
-\[\int_0^2\sqrt{1+(t+1)}\,dt=\frac23(8-2\sqrt{2}).\]
-This is about \(3.45\). The speed factor is between \(\sqrt{2}\) and \(2\),
-so the length should be between \(2\sqrt{2}\) and \(4\).
+Here \(x'=-18\cos^2t\sin t\) and \(y'=18\sin^2t\cos t\). On the interval,
+\(\sin t,\cos t\ge0\), so the speed is \(18\sin t\cos t\). Therefore
+\[L=\int_{\pi/6}^{\pi/2}18\sin t\cos t\,dt=9[\sin^2t]_{\pi/6}^{\pi/2}=\frac{27}{4}.\]
+The endpoints are \((9\sqrt3/4,3/4)\) and \((0,6)\); their chord is
+\(\sqrt{243/16+441/16}=3\sqrt{19}/2\), about \(6.54\), less than \(6.75\).
 
 ## Vector-valued functions
 
@@ -53,15 +53,13 @@ before halving. The result lies between the areas of circles with radii \(1\) an
 
 ## Area between polar curves
 
-On \([0,\pi]\), \(r=2\sin\theta\) traces the circle of radius one
-centered at \((0,1)\) once. Its radius from the pole is at least one
-from \(\pi/6\) to \(5\pi/6\), with equality at the two endpoints.
-Subtract the area swept out by the unit radius on those rays.
-\[A=\frac12\int_{\pi/6}^{5\pi/6}(4\sin^2\theta-1)\,d\theta
-=\frac12[\theta-\sin(2\theta)]_{\pi/6}^{5\pi/6}
-=\frac{\pi}{3}+\frac{\sqrt3}{2}.\]
-This is less than the area \(\pi\) of the first circle. Integrating through
-a second half-turn would trace the same circle again.
+On \([0,\pi]\), \(r=5\sin\theta\) traces a circle once. Set \(\alpha=\arcsin(3/5)\);
+the radii meet at \(\alpha\) and \(\pi-\alpha\), and \(5\sin\theta\ge3\)
+between them. Hence
+\[A=\frac12\int_\alpha^{\pi-\alpha}(25\sin^2\theta-9)\,d\theta
+=\frac{7\pi}{4}-\frac{7\alpha}{2}+6.\]
+The result is about \(9.25\), positive and less than the circle's area
+\(25\pi/4\). The interval covers the portion of the circle outside radius 3 once.
 
 **Calculator lab — Survey outside a planted bed**
 
