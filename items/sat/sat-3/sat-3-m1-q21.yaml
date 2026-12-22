@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q21
+slot:
+  number: 21
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-linear-intersection
+  concept: nonlinear-equation
+  evidence_kind: graph-zero
+  direction: larger-solution
+stem:
+- type: paragraph
+  text: For the equation \(x^2-5x+4=3x-11\), what is the larger real solution?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Graphing the two sides shows intersections at \(x=3\) and \(x=5\), so the
+    larger solution is 5. Algebraically, moving the right side to the left gives \(x^2-8x+15=0=(x-3)(x-5)\);
+    its roots are 3 and 5, and the larger is 5.
+- type: paragraph
+  text: Choice A is incorrect. This selects a value below the two intersections instead of the larger
+    one.
+- type: paragraph
+  text: Choice C is incorrect. This confuses the larger intersection with an x-value beyond both graph
+    intersections.
+- type: paragraph
+  text: Choice D is incorrect. This takes a distant x-value instead of reading either graph intersection.
+distractors:
+- option: A
+  error: smaller-intersection
+  note: This selects a value below the two intersections instead of the larger one.
+- option: C
+  error: sum-of-roots
+  note: This confuses the larger intersection with an x-value beyond both graph intersections.
+- option: D
+  error: product-of-roots
+  note: This takes a distant x-value instead of reading either graph intersection.
+skeleton: Find the larger intersection of a quadratic graph and a linear graph.
+params:
+  power: 2
+  a: 5
+  b: 4
+  c: 3
+  d: 11
+task: what is the larger real solution?
+bindings:
+- in: stem
+  text: For the equation \(x^<<power>>-<<a>>x+<<b>>=<<c>>x-<<d>>\), what is the larger real solution?
+options:
+  A: '1'
+  B: '5'
+  C: '9'
+  D: '16'
+key: B
+calculator_path:
+- op: plot
+  expr: x^2-8*x+15
+  reads: The zeroes are at x=3 and x=5; the larger x-intercept is 5.
