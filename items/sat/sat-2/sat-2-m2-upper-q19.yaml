@@ -24,16 +24,17 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: two-stage-rate-and-volume-conversion
+  task_shape: inferred-stage-durations-and-volume-conversion
   concept: combined-rates-fractions-and-units
   evidence_kind: contextual-numeric
   direction: find-volume-after-drain
 stem:
 - type: paragraph
-  text: An empty tank is filled at 5 liters per minute for 5 minutes and then at 14 liters per minute for 5 minutes. Then 3/5 of the liquid is drained. Using 4 liters per gallon as an estimate, how many gallons remain?
+  text: Two pumps fill an empty tank sequentially for 10 minutes. Their rates are 5 and 14 L/min. The second delivers 45 L more than the first. Then drain 3/5 of the liquid. At 4 L/gal, how many gallons remain?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first dispenser adds 5×5=25 liters and the second adds 14×5=70 liters, for 95 liters total. Draining 3/5 leaves 2/5, so 95×(2/5)=38 liters remain. Since 4 liters make a gallon, 38÷4=9.5 gallons. Converting each interval first gives (5×5/4 + 14×5/4)×(2/5)=9.5 as well.
+  text: >-
+    Choice A is correct. Let the first and second pumps run for x and y minutes. The schedule gives x+y=10, and the delivery difference gives 14y−5x=45. Substituting x=10−y yields 19y=95, so y=5 and x=5. The pumps deliver 5×5=25 liters and 14×5=70 liters, for 95 liters total. Draining 3/5 leaves 2/5, or 95×(2/5)=38 liters. Dividing by 4 liters per gallon gives 9.5 gallons. Alternatively, first combine the inferred fill volumes and then apply the drain and conversion: (25+70)×(2/5)÷4=9.5.
 - type: paragraph
   text: >-
     Choice B is incorrect. Subtracts the numerical fraction 3/5 directly from the 95-liter volume instead of subtracting 3/5 of that volume. This gives
@@ -56,20 +57,21 @@ distractors:
 - option: D
   error: reverses-conversion-after-drain
   note: After draining, multiplies the 38 liters by 4 instead of dividing by 4, giving 152.
-skeleton: Find each fill volume and combine them, retain the fraction left after draining, then convert the remaining volume to gallons.
+skeleton: Use the total running time and delivery difference to infer both pump durations, combine their volumes, retain the fraction left after draining, then convert to gallons.
 params:
   rate1: 5
   rate2: 14
-  mins: 5
+  total_mins: 10
+  second_more_liters: 45
   drained: 3
   drain_denominator: 5
   liters_per_gallon: 4
 task: how many gallons remain?
 bindings:
 - in: stem
-  text: An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes and then at <<rate2>> liters per minute for <<mins>> minutes. Then <<drained>>/<<drain_denominator>> of the liquid is drained. Using <<liters_per_gallon>> liters per gallon as an estimate, how many gallons remain?
+  text: Two pumps fill an empty tank sequentially for <<total_mins>> minutes. Their rates are <<rate1>> and <<rate2>> L/min. The second delivers <<second_more_liters>> L more than the first. Then drain <<drained>>/<<drain_denominator>> of the liquid. At <<liters_per_gallon>> L/gal, how many gallons remain?
 - in: path
-  text: (<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>
+  text: (<<rate1>>*((<<rate2>>*<<total_mins>>-<<second_more_liters>>)/(<<rate1>>+<<rate2>>))+<<rate2>>*((<<rate1>>*<<total_mins>>+<<second_more_liters>>)/(<<rate1>>+<<rate2>>)))*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>
 options:
   A: '9.5000'
   B: '23.6000'
@@ -78,5 +80,5 @@ options:
 key: A
 calculator_path:
 - op: evaluate
-  expr: (5*5+14*5)*(1-3/5)/4
+  expr: (5*((14*10-45)/(5+14))+14*((5*10+45)/(5+14)))*(1-3/5)/4
   reads: '9.5'

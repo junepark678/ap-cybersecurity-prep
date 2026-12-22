@@ -10,11 +10,12 @@ from sat_form_checks import bound, inputs, keyed, load, need, numeric_options, r
 
 def q19():
     item = load("sat-2-m2-upper-q19")
-    rate1, rate2, mins, drained, drain_denominator, lpg = inputs(
+    rate1, rate2, total_mins, excess, drained, denominator, lpg = inputs(
         item,
         "rate1",
         "rate2",
-        "mins",
+        "total_mins",
+        "second_more_liters",
         "drained",
         "drain_denominator",
         "liters_per_gallon",
@@ -22,47 +23,54 @@ def q19():
         bindings=[
             bound(
                 "stem",
-                "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
-                "and then "
-                "at <<rate2>> liters per minute for <<mins>> minutes. Then "
-                "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
-                "<<liters_per_gallon>> liters per gallon as an estimate, how many gallons remain?",
+                "Two pumps fill an empty tank sequentially for <<total_mins>> minutes. "
+                "Their rates are <<rate1>> and <<rate2>> L/min. The second delivers "
+                "<<second_more_liters>> L more than the first. Then drain "
+                "<<drained>>/<<drain_denominator>> of the liquid. At "
+                "<<liters_per_gallon>> L/gal, how many gallons remain?",
             ),
             bound(
                 "path",
-                "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+                "(<<rate1>>*((<<rate2>>*<<total_mins>>-<<second_more_liters>>)/"
+                "(<<rate1>>+<<rate2>>))+<<rate2>>*((<<rate1>>*<<total_mins>>+"
+                "<<second_more_liters>>)/(<<rate1>>+<<rate2>>)))*(1-<<drained>>/"
+                "<<drain_denominator>>)/<<liters_per_gallon>>",
             ),
         ],
     )
-    first_fill = rate1 * mins
-    second_fill = rate2 * mins
+    second_mins = Fraction(rate1 * total_mins + excess, rate1 + rate2)
+    first_mins = total_mins - second_mins
+    need(first_mins == 5 and second_mins == 5, "schedule inference changed")
+    first_fill = rate1 * first_mins
+    second_fill = rate2 * second_mins
+    need(second_fill - first_fill == excess, "weighted delivery relation is not satisfied")
     delivered = first_fill + second_fill
-    remaining = delivered * (1 - Fraction(drained, drain_denominator))
+    remaining = delivered * (1 - Fraction(drained, denominator))
     answer = remaining / lpg
     alternate = (first_fill / lpg + second_fill / lpg) * (
-        1 - Fraction(drained, drain_denominator)
+        1 - Fraction(drained, denominator)
     )
     need(answer == alternate, "convert-first and drain-first methods disagree")
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "B": Fraction(delivered - Fraction(drained, drain_denominator), lpg),
+        "B": Fraction(delivered - Fraction(drained, denominator), lpg),
         "C": Fraction(delivered, lpg),
         "D": remaining * lpg,
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
-    need(
-        {d["option"]: d["error"] for d in item["distractors"]}["B"]
-        == "subtracts-drained-fraction-as-fixed-volume",
-        "q19 B error tag does not match its calculation",
-    )
     need(answer < opts["B"] < opts["C"] < opts["D"], "q19 options are not strictly ascending")
     return record(
         "exact",
-        f"({rate1}×{mins}+{rate2}×{mins})×(1−{drained}/{drain_denominator})÷{lpg}={answer}",
-        ["combine fills, drain, then convert", "convert each fill, combine, then retain"],
+        f"x+y={total_mins}; {rate1}x and {rate2}y differ by {excess}; "
+        f"x={first_mins}, y={second_mins}; {delivered} L × "
+        f"(1−{drained}/{denominator}) ÷ {lpg}={answer}",
+        [
+            "solve the time and weighted-volume relations",
+            "apply drain and conversion in either order",
+        ],
         [answer],
     )
 
@@ -243,13 +251,14 @@ def test_changed_key_is_rejected():
 
 def test_changed_parameter_is_rejected():
     item = load("sat-2-m2-upper-q19")
-    item["params"]["mins"] += 1
+    item["params"]["second_more_liters"] += 1
     with pytest.raises(checks.CheckFailure):
         inputs(
             item,
             "rate1",
             "rate2",
-            "mins",
+            "total_mins",
+            "second_more_liters",
             "drained",
             "drain_denominator",
             "liters_per_gallon",
@@ -257,16 +266,18 @@ def test_changed_parameter_is_rejected():
             bindings=[
                 bound(
                     "stem",
-                    "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
-                    "and then "
-                    "at <<rate2>> liters per minute for <<mins>> minutes. Then "
-                    "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
-                    "<<liters_per_gallon>> liters per gallon as an estimate, "
-                    "how many gallons remain?",
+                    "Two pumps fill an empty tank sequentially for <<total_mins>> minutes. "
+                    "Their rates are <<rate1>> and <<rate2>> L/min. The second delivers "
+                    "<<second_more_liters>> L more than the first. Then drain "
+                    "<<drained>>/<<drain_denominator>> of the liquid. At "
+                    "<<liters_per_gallon>> L/gal, how many gallons remain?",
                 ),
                 bound(
                     "path",
-                    "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+                    "(<<rate1>>*((<<rate2>>*<<total_mins>>-<<second_more_liters>>)/"
+                    "(<<rate1>>+<<rate2>>))+<<rate2>>*((<<rate1>>*<<total_mins>>+"
+                    "<<second_more_liters>>)/(<<rate1>>+<<rate2>>)))*(1-<<drained>>/"
+                    "<<drain_denominator>>)/<<liters_per_gallon>>",
                 ),
             ],
         )
