@@ -30,8 +30,7 @@ fingerprint:
   direction: reverse-and-compare
 stem:
 - type: paragraph
-  text: A museum had 50000 visitors last year. This year's count of 60000 is 20% higher.
-    Next year's count is projected to be 5% higher than last year's count. By what percent is next year's
+  text: This year, a museum had 60000 visitors, 20% more than last year. Next year's count is projected to be 5% higher than last year's count. By what percent is next year's
     projected count lower than this year's count?
 rationale:
 - type: paragraph
@@ -54,14 +53,13 @@ distractors:
   note: Subtracts the quoted rates, 20% − 5% = 15%, instead of comparing the projected count with this year's count.
 skeleton: Recover the prior-year count, project next year from it, and compare the projection with this year.
 params:
-  prior: 50000
   current: 60000
   increase: 20
   projection_increase: 5
 task: By what percent is next year's projected count lower than this year's count?
 bindings:
 - in: stem
-  text: A museum had <<prior>> visitors last year. This year's count of <<current>> is <<increase>>% higher. Next year's count is projected to be <<projection_increase>>% higher than last year's count. By what percent is next year's projected count lower than this year's count?
+  text: This year, a museum had <<current>> visitors, <<increase>>% more than last year. Next year's count is projected to be <<projection_increase>>% higher than last year's count. By what percent is next year's projected count lower than this year's count?
 options:
   A: 5%
   B: 12.5%
