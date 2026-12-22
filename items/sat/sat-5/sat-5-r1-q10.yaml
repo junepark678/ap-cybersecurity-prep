@@ -20,54 +20,61 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: historical-account
-  concept: access-change
-  evidence_kind: records-and-notices
-  direction: expanded-participation
+  task_shape: historical-evidence-account
+  concept: limits-of-port-queue-evidence
+  evidence_kind: records-with-confounds
+  direction: qualified-impact
 passage:
   kind: text
   paragraphs:
-  - In 1938, a coastal town moved its weekly market from the courthouse square to a covered hall near
-    the rail depot. Some shopkeepers objected that the new site was farther from the main street. Yet
-    freight records show that deliveries of produce became more regular, and market notices soon listed
-    vendors from three neighboring towns. The council minutes mention no formal campaign to attract those
-    sellers; the hall simply gave them a dry place to unload and a predictable schedule for trading.
+  - 'During a 1912 dock strike, the city’s port office published daily lists of ships waiting outside
+    the harbor. The lists recorded cargo and arrival dates, but not whether crews had joined the
+    strike. A local newspaper treated the growing queue as evidence that the walkout had halted
+    nearly all trade. A later historian compared the lists with customs records: several ships had
+    arrived before the strike began, and others were waiting for routine inspections. The historian
+    therefore describes the queue as evidence of disruption, while cautioning that it cannot measure
+    how much trade the strike stopped.'
 stem:
 - type: paragraph
   text: Which choice best states the central idea of the passage?
 options:
-  A: The council may have moved the market mainly to make the courthouse square quieter.
-  B: Shopkeepers may have persuaded the council to return the market to the main street.
-  C: Rail deliveries may have replaced local growers who once sold produce at the weekly market.
-  D: The hall drew regional vendors with sheltered unloading and a predictable trading schedule.
+  A: The port office designed its lists to conceal the strike’s effect from newspaper readers.
+  B: The newspaper’s account was accurate because every queued ship had been stopped by strikers.
+  C: The historian concludes that routine inspections, rather than the strike, caused the port’s
+    disruption.
+  D: The ship lists indicate disruption during the strike but cannot establish its full effect on
+    trade.
 key: D
 support:
   quotes:
-  - vendors from three neighboring towns
-  - Some shopkeepers objected
+  - evidence of disruption
+  - cannot measure how much trade the strike stopped
 rationale:
 - type: paragraph
-  text: Choice D is correct. The new hall offered regular, sheltered unloading, and notices soon included
-    sellers from nearby towns, even as some shopkeepers objected.
+  text: Choice D is correct. The historian treats the queue as relevant evidence while using arrival
+    dates and inspection delays to limit what it can show.
 - type: paragraph
-  text: Choice A is incorrect. The passage gives no evidence that reducing noise motivated the move.
+  text: Choice A is incorrect. The lists omit crew participation, but the passage gives no evidence
+    that the omission was deliberate.
 - type: paragraph
-  text: Choice B is incorrect. No return to the main street is described; the market remained in the hall
-    in the account.
+  text: Choice B is incorrect. Some ships predated the strike and others awaited inspections, so
+    the queue does not show every delay was strike-related.
 - type: paragraph
-  text: Choice C is incorrect. The records indicate more regular deliveries, while notices show additional
-    vendors, not replacement of growers.
+  text: Choice C is incorrect. The historian still regards the queue as evidence of disruption;
+    the qualification limits measurement rather than assigning all delays to inspections.
 distractors:
 - option: A
-  error: regional-access
-  note: The passage gives no evidence that reducing noise motivated the move.
+  error: unsupported-intent
+  note: The lists omit crew participation, but the passage gives no evidence that the omission was
+    deliberate.
 - option: B
-  error: unsupported-motive
-  note: No return to the main street is described; the market remained in the hall in the account.
+  error: overstated-causation
+  note: Some ships predated the strike and others awaited inspections, so the queue does not show
+    every delay was strike-related.
 - option: C
-  error: invented-reversal
-  note: The records indicate more regular deliveries, while notices show additional vendors, not replacement
-    of growers.
+  error: reversed-balance
+  note: The historian still regards the queue as evidence of disruption; the qualification limits
+    measurement rather than assigning all delays to inspections.

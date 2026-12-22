@@ -20,55 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: museum-interpretation
-  concept: reframed-organization
-  evidence_kind: visitor-interviews
-  direction: connection-across-time
+  task_shape: civic-records-review
+  concept: integrating-map-and-memory-records
+  evidence_kind: converging-imperfect-sources
+  direction: qualified-synthesis
 passage:
   kind: text
   paragraphs:
-  - A museum’s audio guide once followed the order of its galleries, beginning with the oldest objects.
-    After visitors reported that they struggled to connect the displays, the museum reorganized the guide
-    around questions such as how people stored food or marked seasonal change. The objects themselves
-    did not move, and the historical dates remained available on labels. In follow-up interviews, visitors
-    more often described links between objects from distant periods, though they still disagreed about
-    which question was most interesting.
+  - A city’s old flood maps mark streets by the depth water reached during past storms. The maps
+    helped planners identify areas repeatedly affected, but they were drawn at different scales
+    and used changing neighborhood boundaries. A recent review aligned the boundaries and compared
+    each map with residents’ descriptions of where water entered homes. In some blocks, the accounts
+    filled gaps between mapped high-water points; in others, residents disagreed about the year
+    or route of flooding. The planning office now treats the maps and recollections as complementary
+    records, while preserving disagreements instead of forcing a single account.
 stem:
 - type: paragraph
   text: Which choice best states the central idea of the passage?
 options:
-  A: Visitors may have preferred the oldest objects and asked the museum to remove later ones.
-  B: The museum may have replaced historical dates with questions that had no single answer.
-  C: A new gallery arrangement may have made visitors agree about the most interesting topic.
-  D: Shared questions helped visitors connect objects across periods, though the collection stayed in
-    place.
+  A: Residents’ recollections establish that the flood maps should be discarded as unreliable.
+  B: Aligning map boundaries proves that every neighborhood experienced flooding in the same way.
+  C: The review shows that residents consistently remembered the exact year and path of each flood.
+  D: Combining maps with residents’ accounts adds detail to the flood record without resolving every
+    uncertainty.
 key: D
 support:
   quotes:
-  - objects themselves did not move
-  - links between objects from distant periods
+  - complementary records
+  - preserving disagreements instead of forcing a single account
 rationale:
 - type: paragraph
-  text: Choice D is correct. The guide’s questions prompted visitors to describe cross-period links; the
-    objects stayed put and dates remained on labels.
+  text: Choice D is correct. The review uses both sources to fill some gaps but retains unresolved
+    disagreement about dates and routes.
 - type: paragraph
-  text: Choice A is incorrect. Nothing says visitors preferred the oldest objects or wanted later ones
-    removed.
+  text: Choice A is incorrect. The office continues to use the maps alongside recollections rather
+    than replacing them.
 - type: paragraph
-  text: Choice B is incorrect. Dates remained on labels, and questions supplemented the guide’s organization.
+  text: Choice B is incorrect. Boundary alignment permits comparison, but the passage reports varying
+    accounts and gaps.
 - type: paragraph
-  text: Choice C is incorrect. Interviewees continued to disagree about which question interested them
-    most.
+  text: Choice C is incorrect. Residents sometimes disagreed about both the year and the route.
 distractors:
 - option: A
-  error: interpretive-connection
-  note: Nothing says visitors preferred the oldest objects or wanted later ones removed.
+  error: source-rejection
+  note: The office continues to use the maps alongside recollections rather than replacing them.
 - option: B
-  error: false-preference
-  note: Dates remained on labels, and questions supplemented the guide’s organization.
+  error: overgeneralized-uniformity
+  note: Boundary alignment permits comparison, but the passage reports varying accounts and gaps.
 - option: C
-  error: retained-dates
-  note: Interviewees continued to disagree about which question interested them most.
+  error: unsupported-consistency
+  note: Residents sometimes disagreed about both the year and the route.

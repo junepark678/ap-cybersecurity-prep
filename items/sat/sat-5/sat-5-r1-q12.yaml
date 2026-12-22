@@ -20,55 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evidence-selection
-  concept: water-retention
-  evidence_kind: measured-outcome
-  direction: supports-claim
+  task_shape: controlled-materials-test
+  concept: repeated-corrosion-measurements
+  evidence_kind: comparative-measurement
+  direction: support-specific-treatment
 passage:
   kind: text
   paragraphs:
-  - A plant physiologist tested whether a thin layer of leaf litter helps seedlings retain moisture. Identical
-    trays received the same amount of water and were kept under the same lamp. Half the trays had a loose
-    litter layer; the others had bare soil. After six days, the covered trays had slightly more moisture,
-    but the seedlings in both groups had grown by nearly the same amount. The team concluded that litter
-    can slow drying under these conditions, while noting that the trial did not test plants outdoors or
-    over a full season.
+  - A materials scientist compared two coatings intended to slow corrosion on steel clips. The clips
+    were divided between the coatings, submerged in the same salt solution, and examined after equal
+    intervals. Investigators recorded the number of new rust spots on each clip. The coating labeled
+    K had a lower average spot count than coating L after each of the three inspections. The team
+    cautioned that the clips were small and uniformly cut, so the experiment did not establish how
+    either coating would perform on larger structures with joints or scratches.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses evidence from the passage to support the claim that the litter
-    layer slowed water loss?
+  text: Which choice most effectively uses evidence from the passage to support the claim that coating
+    K slowed corrosion more than coating L?
 options:
-  A: Covered trays had more moisture than bare-soil trays after six days.
-  B: Seedlings in both groups grew by nearly the same amount.
-  C: The trays received equal water and were kept under the same lamp.
-  D: The trial did not examine outdoor plants over a full season.
+  A: At all three inspections, clips with coating K had a lower average number of new rust spots
+    than clips with coating L.
+  B: Both groups of clips were submerged in the same salt solution and checked at equal intervals.
+  C: The experiment did not establish how the coatings would perform on large structures with joints
+    or scratches.
+  D: The investigators used small, uniformly cut clips so the two coating groups could be compared.
 key: A
 support:
   quotes:
-  - covered trays had slightly more moisture
-  - same amount of water
+  - lower average spot count than coating L after each of the three inspections
 rationale:
 - type: paragraph
-  text: Choice A is correct. The higher remaining moisture in covered trays directly supports slower drying
-    under the matched conditions.
+  text: Choice A is correct. The repeated rust-spot comparison directly measures corrosion and consistently
+    favors coating K.
 - type: paragraph
-  text: Choice B is incorrect. Similar growth describes plant development, not how quickly the soil dried.
+  text: Choice B is incorrect. These controls make the comparison fair but do not report which coating
+    slowed corrosion.
 - type: paragraph
-  text: Choice C is incorrect. Equal initial conditions make the comparison fair but do not establish
-    its result.
+  text: Choice C is incorrect. This qualification concerns generalizing beyond the tested clips,
+    not the observed difference between coatings.
 - type: paragraph
-  text: Choice D is incorrect. The untested outdoor and seasonal conditions limit scope rather than support
-    the claim.
+  text: Choice D is incorrect. The sample description explains the setup but provides no outcome
+    supporting K over L.
 distractors:
 - option: B
-  error: direct-moisture-result
-  note: Similar growth describes plant development, not how quickly the soil dried.
+  error: method-not-result
+  note: These controls make the comparison fair but do not report which coating slowed corrosion.
 - option: C
-  error: growth-not-drying
-  note: Equal initial conditions make the comparison fair but do not establish its result.
+  error: scope-limit
+  note: This qualification concerns generalizing beyond the tested clips, not the observed difference
+    between coatings.
 - option: D
-  error: method-not-outcome
-  note: The untested outdoor and seasonal conditions limit scope rather than support the claim.
+  error: sample-description
+  note: The sample description explains the setup but provides no outcome supporting K over L.

@@ -20,53 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: spatial-inference
-  concept: conditional-strategy
-  evidence_kind: training-evidence
-  direction: adaptive-knowledge
+  task_shape: historical-organization-records
+  concept: constituency-beyond-formal-membership
+  evidence_kind: attendance-and-minutes
+  direction: qualified-inference
 passage:
   kind: text
   paragraphs:
-  - A linguist studying a community’s ferry workers found that their directions used two kinds of reference.
-    When visibility was clear, workers often named fixed landmarks, such as the red water tower. In fog,
-    they relied more on instructions tied to the boat’s current position and direction of travel. New
-    trainees initially found the second style confusing, but after practicing in poor visibility, they
-    used it accurately. The linguist argues that the difference reflects a practical adjustment to conditions,
-    not a lack of spatial knowledge.
+  - A historian examining a neighborhood association’s minutes found repeated debates about whether
+    to preserve an aging bathhouse. Members strongly supported keeping the building, but disagreed
+    over whether it should remain public or become a private club. A later attendance list includes
+    tenants, nearby shopkeepers, and several people who lived outside the district. Because the
+    records name attendees but rarely state how they voted, the historian argues that interest in
+    the bathhouse extended beyond the formal membership, while stopping short of claiming that everyone
+    who attended supported the same plan.
 stem:
 - type: paragraph
   text: Which choice is the most logical inference from the passage?
 options:
-  A: The workers can navigate only when they can see a fixed landmark.
-  B: The trainees learned to avoid giving directions when visibility was poor.
-  C: The community uses boat-relative directions because its workers lack place names.
-  D: Workers use flexible spatial knowledge as visibility changes.
+  A: Every person at the meetings favored keeping the bathhouse open to the public.
+  B: The formal membership included all tenants and shopkeepers who attended.
+  C: People from outside the district opposed preservation because they had no stake in the building.
+  D: Interest reached beyond members, though attendees disagreed about the bathhouse’s future use.
 key: D
 support:
   quotes:
-  - relied more on instructions tied to the boat’s current position
-  - not a lack of spatial knowledge
+  - several people who lived outside the district
+  - disagreed over whether it should remain public or become a private club
 rationale:
 - type: paragraph
-  text: Choice D is correct. Workers switch from fixed landmarks to boat-relative cues in fog, and trainees
-    learn that system through practice; this supports flexible knowledge.
+  text: Choice D is correct. The attendance list extends beyond the formal roll, and the minutes
+    document disagreement over public or private use.
 - type: paragraph
-  text: Choice A is incorrect. The passage says workers rely more on boat-relative instructions in fog.
+  text: Choice A is incorrect. The minutes show disagreement about public or private use, and votes
+    are rarely recorded.
 - type: paragraph
-  text: Choice B is incorrect. Trainees practiced in poor visibility and then used the system accurately.
+  text: Choice B is incorrect. The historian contrasts the attendee list with the formal membership
+    roll.
 - type: paragraph
-  text: Choice C is incorrect. The passage attributes the shift to conditions and provides no evidence
-    that place names are lacking.
+  text: Choice C is incorrect. Their attendance is recorded, but the minutes do not state their
+    positions or motives.
 distractors:
 - option: A
-  error: adaptive-reference
-  note: The passage says workers rely more on boat-relative instructions in fog.
+  error: unsupported-unanimity
+  note: The minutes show disagreement about public or private use, and votes are rarely recorded.
 - option: B
-  error: contradicts-fog-practice
-  note: Trainees practiced in poor visibility and then used the system accurately.
+  error: membership-confusion
+  note: The historian contrasts the attendee list with the formal membership roll.
 - option: C
-  error: contradicts-training-result
-  note: The passage attributes the shift to conditions and provides no evidence that place names are lacking.
+  error: invented-opposition
+  note: Their attendance is recorded, but the minutes do not state their positions or motives.
