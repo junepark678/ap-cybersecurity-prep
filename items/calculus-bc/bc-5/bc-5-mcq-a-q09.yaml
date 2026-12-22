@@ -21,7 +21,7 @@ slot:
   planned_key: A
   fingerprint: {task_shape: justify, given: words, concept: continuity-from-stated-limits}
 stem:
-  - {type: paragraph, text: 'A function \(h\) has \(h(-3)=7\), and its left-hand and right-hand limits as \(x\) approaches \(x=-3\) both equal 7. Which conclusion is justified by this information?'}
+  - {type: paragraph, text: 'A function \(h\) has \(h(-3)=7\), and its left-hand and right-hand limits as \(x\) approaches \(-3\) both equal 7. Which conclusion is justified by this information?'}
 options:
   A: '\(h\) is continuous at \(x=-3\), because both one-sided limits equal the function value.'
   B: '\(h\) is differentiable at \(x=-3\), because the two one-sided limits agree.'
@@ -40,5 +40,5 @@ distractors:
 skeleton: 'Use the two one-sided limits and the function value to test continuity at one point.'
 params: { point: -3, value: 7 }
 bindings:
-  - {in: stem, at: '0', text: 'A function \(h\) has \(h(<<point>>)=<<value>>\), and its left-hand and right-hand limits as \(x\) approaches \(x=<<point>>\) both equal <<value>>. Which conclusion is justified by this information?'}
+  - {in: stem, at: '0', text: 'A function \(h\) has \(h(<<point>>)=<<value>>\), and its left-hand and right-hand limits as \(x\) approaches \(<<point>>\) both equal <<value>>. Which conclusion is justified by this information?'}
 task: 'Which conclusion is justified by this information?'

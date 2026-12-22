@@ -203,7 +203,7 @@ def check_q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 (
                     r"A function \(h\) has \(h(<<point>>)=<<value>>\), and its "
-                    r"left-hand and right-hand limits as \(x\) approaches \(x=<<point>>\) "
+                    r"left-hand and right-hand limits as \(x\) approaches \(<<point>>\) "
                     r"both equal <<value>>. Which conclusion is justified by this information?"
                 ),
                 "0",
