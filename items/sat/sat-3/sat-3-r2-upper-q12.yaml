@@ -36,44 +36,37 @@ passage:
     decline.
 stem:
 - type: paragraph
-  text: According to the graph, which interval accounts for the largest fraction of the total Monday-to-Friday
-    decrease in turbidity, and what fraction is it?
+  text: According to the graph, by what fraction of the total Monday-to-Friday decrease does the largest
+    one-day drop exceed the second-largest one-day drop?
 options:
-  A: Monday–Tuesday; 2/11
-  B: Wednesday–Thursday; 1/11
-  C: Tuesday–Wednesday; 5/16
-  D: Tuesday–Wednesday; 5/11
-key: D
+  A: 2/11
+  B: 5/11
+  C: 3/11
+  D: 2/18
+key: A
 support:
   quotes:
   - plotted readings across five consecutive days
   - compared each pair of neighboring measurements
 rationale:
 - type: paragraph
-  text: Choice D is correct. From Tuesday to Wednesday turbidity falls 5 NTU, and the total Monday-to-Friday
-    decrease is 18−7=11 NTU, so this interval contributes 5/11.
+  text: Choice A is correct. The Tuesday-to-Wednesday drop is 5 NTU, and the second-largest drop, from Thursday to Friday, is 3 NTU. Their difference is 2 NTU; the total Monday-to-Friday decrease is 18−7=11 NTU, so the largest drop exceeds the second-largest by 2/11 of the total.
 - type: paragraph
-  text: Choice A is incorrect. The 2-NTU drop is 2/11 of the total 11-NTU decrease, but it is smaller
-    than the Tuesday-to-Wednesday drop.
+  text: Choice B is incorrect. The largest drop is 5 NTU, or 5/11 of the total decrease; the question asks how much it exceeds the second-largest drop, not for its own share.
 - type: paragraph
-  text: Choice B is incorrect. The 1-NTU drop is 1/11 of the total decrease and is smaller than
-    the Tuesday-to-Wednesday drop.
+  text: Choice C is incorrect. The difference between the largest drop and the next largest is 2 NTU, not 3 NTU; 3 NTU is the size of the second-largest drop.
 - type: paragraph
-  text: Choice C is incorrect. Tuesday to Wednesday is the largest interval drop, 5 NTU, but 16
-    is its starting reading; the full Monday-to-Friday decrease is 11 NTU.
+  text: Choice D is incorrect. The drops differ by 2 NTU, but 18 NTU is the Monday starting reading, not the total decrease across the period.
 distractors:
-- option: A
-  error: adjacent-drop-two
-  note: The 2-NTU drop is 2/11 of the total 11-NTU decrease, but it is smaller than the Tuesday-to-Wednesday
-    drop.
 - option: B
-  error: adjacent-drop-one
-  note: The 1-NTU drop is 1/11 of the total decrease and is smaller than the Tuesday-to-Wednesday
-    drop.
+  error: reports-largest-share
+  note: The largest drop is 5 NTU, or 5/11 of the total decrease; the question asks how much it exceeds the second-largest drop, not for its own share.
 - option: C
-  error: adjacent-drop-three
-  note: Tuesday to Wednesday is the largest interval drop, 5 NTU, but 16 is its starting reading;
-    the full Monday-to-Friday decrease is 11 NTU.
+  error: reports-second-largest-drop
+  note: The difference between the largest drop and the next largest is 2 NTU, not 3 NTU; 3 NTU is the size of the second-largest drop.
+- option: D
+  error: uses-starting-reading
+  note: The drops differ by 2 NTU, but 18 NTU is the Monday starting reading, not the total decrease across the period.
 figure:
   spec: figures/sat-3-r2-upper-q12.fig.yaml
   svg: figures/sat-3-r2-upper-q12.svg
