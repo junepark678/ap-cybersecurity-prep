@@ -259,7 +259,8 @@ def q21(item):
                 "stem",
                 "Find r and then evaluate the expression. Find r such that "
                 "\\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\\) "
-                "has no solution. Then, when \\(r=<<f>>\\), what is the value of "
+                "has no solution. Then, when r is 2/3 greater than that value (so "
+                "\\(r=<<f>>\\)), what is the value of "
                 "\\(<<k>>x+<<m>>\\)?",
             )
         ],
@@ -273,6 +274,8 @@ def q21(item):
     need(lhs_x == calibrated_r * g, "calibration does not equate coefficients")
     need(lhs_constant != rhs_constant, "calibrated equation does not have unequal constants")
     need(calibrated_r == Fraction(10, 3), "calibrated multiplier differs")
+    evaluation_r = calibrated_r + Fraction(2, 3)
+    need(evaluation_r == f == 4, "evaluation value is not 2/3 greater than no-solution value")
     coeff = lhs_x - f * g
     rhs = f * h + j - lhs_constant
     x = rhs / coeff
@@ -280,6 +283,16 @@ def q21(item):
     answer = k * x + m
     need(answer == ((k * rhs) + m * coeff) / coeff, "direct expression computation disagrees")
     need((x, answer) == (Fraction(-33, 2), Fraction(-57)), "q21 solved instance differs")
+    independent_values = {
+        "A": k * x,
+        "B": k * Fraction(25 - lhs_constant, coeff) + m,
+        "C": k * x + 6,
+        "D": k * x + m,
+    }
+    need(
+        independent_values == {"A": -66, "B": -63, "C": -60, "D": -57},
+        "q21 independently evaluated options differ",
+    )
     arithmetic_error_x = (25 - lhs_constant) / (lhs_x - f * g)
     need(arithmetic_error_x == -18, "q21 constant-arithmetic distractor differs")
     opts = numeric_options(item)
