@@ -24,51 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: count-integer-solutions-compound-inequality
+  task_shape: least-parameter-for-integer-solutions-compound-inequality
   concept: linear-inequalities
   evidence_kind: symbolic-interval
-  direction: count-solutions
+  direction: find-least-upper-bound
 stem:
 - type: paragraph
-  text: How many integer values satisfy \(-\frac{5}{2}<\frac{3x-1}{5}\leq 9\)?
+  text: What is the least integer \(k\) for which \(-\frac{5}{2}<\frac{3x-1}{5}\leq\frac{k}{5}\) holds for exactly 19 integer values of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Multiplying by 5 gives −25/2 < 3x−1 ≤ 45. Adding 1 and dividing by 3 gives
-    −23/6 < x ≤ 46/3. Thus the integers are −3 through 15, inclusive, so there are 15−(−3)+1=19. Directly
-    checking the endpoints confirms that −3 and 15 satisfy the original inequality, while −4 and 16 fail.
+  text: Choice B is correct. The lower inequality gives x>−23/6, so the least integer x is −3. Exactly 19 consecutive integers then end at 15. For x=15, the upper expression is 44/5, so k must be at least 44. At k=44, x=15 is included and x=16 is excluded, giving exactly −3 through 15.
 - type: paragraph
-  text: Choice A is incorrect. Counts only the nonnegative integers 0 through 15, omitting −3, −2, and
-    −1.
+  text: Choice A is incorrect. Subtracts the endpoints as 15−(−3)=18 and treats that difference as the count; k=41 is the least value that puts the upper endpoint at 14, yielding 18 integers.
 - type: paragraph
-  text: Choice D is incorrect. Floors the lower bound −23/6 to −4 and incorrectly includes that failing endpoint, then counts −4 through 15 for 20 integers.
+  text: Choice D is incorrect. Counts one extra integer by treating 19 steps from −3 as 20 values, ending at 16; making x=16 satisfy the upper bound requires k=47.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts the endpoint integers 15−(−3)=18 but omits the +1 needed to count both endpoints.
+  text: Choice C is incorrect. Treats the upper inequality as strict, so it requires k>44 and chooses 45 instead of including equality at x=15.
 distractors:
 - option: A
-  error: omits-negative-solutions
-  note: Counts only the nonnegative integers 0 through 15, omitting −3, −2, and −1.
+  error: subtracts-endpoints-without-inclusive-one
+  note: Subtracts 15−(−3)=18 and treats the difference as the count, giving least k=41 for 18 integers.
+- option: C
+  error: treats-inclusive-upper-bound-as-strict
+  note: Excludes equality at x=15 and chooses k=45 rather than 44.
 - option: D
-  error: floors-and-includes-lower-bound
-  note: Floors −23/6 to −4 and incorrectly includes that failing endpoint, counting −4 through 15 for 20 integers.
-- option: B
-  error: omits-inclusive-count
-  note: Subtracts the endpoint integers 15−(−3)=18 but omits the +1 needed to count both endpoints.
-skeleton: Solve both bounds, then count the integers in their intersection.
+  error: counts-one-extra-integer
+  note: Treats 19 steps from −3 as 20 values, ending at 16; that requires k=47.
+skeleton: Find the first integer allowed by the lower bound, use the requested count to identify the last integer, then find the least k.
 params:
   lower_num: 5
   lower_den: 2
   coef: 3
   offset: 1
   den: 5
-  upper: 9
-task: How many integer values satisfy
+  count: 19
+task: What is the least integer
 bindings:
 - in: stem
-  text: How many integer values satisfy \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq
-    <<upper>>\)?
+  text: What is the least integer \(k\) for which \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq\frac{k}{<<den>>}\) holds for exactly <<count>> integer values of \(x\)?
 options:
-  A: '16'
-  B: '18'
-  C: '19'
-  D: '20'
-key: C
+  A: '41'
+  B: '44'
+  C: '45'
+  D: '47'
+key: B
