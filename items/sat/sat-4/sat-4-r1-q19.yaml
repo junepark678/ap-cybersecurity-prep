@@ -39,7 +39,7 @@ options:
   A: spread
   B: spreading
   C: spreads
-  D: to spread
+  D: has spread
 key: A
 support:
   convention: parallel-base-verbs
@@ -64,6 +64,6 @@ distractors:
   error: finite-verb-breaks-series-parallelism
   note: Spreads is a finite verb and does not match coat and align in the coordinated verb series.
 - option: D
-  error: repeated-infinitive-marker
-  note: The phrase already uses one 'to' governing the coordinated actions; repeating it before spread
-    disrupts the parallel series.
+  error: finite-verb-phrase-breaks-series-parallelism
+  note: “Has spread” changes the third action to a finite verb phrase, so it does not match the base-form
+    verbs “coat” and “align.”
