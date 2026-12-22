@@ -33,8 +33,8 @@ passage:
   - A botanist compared two watering schedules at two placements. At each placement, 20 seedlings
     were assigned to each schedule and received the same total water over 12 days; watering timing
     was the intended difference. The table reports survivors. Light and temperature were not separately
-    controlled, so placement could affect survival as well as schedule. The assignment method was not
-    specified.
+    controlled, so placement conditions could affect survival. The method for assigning seedlings to
+    watering schedules within each placement was not specified.
   table:
     columns:
     - Placement
@@ -52,46 +52,48 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: Overall, every-third-day watering had six more survivors, though within-placement differences
-    reversed and placement conditions were uncontrolled.
-  B: Pooled across placements, daily watering had more survivors, although the uncontrolled conditions
-    prevent attributing the difference to schedule alone.
+  A: Overall, every-third-day watering had six more survivors; each schedule had 20 seedlings at
+    each placement, but the study cannot establish that watering schedule caused the difference.
+  B: Overall, every-third-day watering had six more survivors because more seedlings on that schedule
+    were placed away from the window.
   C: Away from the window, every-third-day watering had eight more survivors, establishing that schedule
     as the cause of the overall advantage.
-  D: Pooled across placements, every-third-day watering had more survivors, and the placement-specific
-    results point in the same direction; uncontrolled conditions still limit causal claims.
+  D: The schedules had equal representation at both placements, so the six-survivor pooled difference
+    establishes a causal effect of watering frequency despite the unreported assignment method.
 key: A
 support:
   quotes:
+  - 'At each placement, 20 seedlings were assigned to each schedule'
   - 'Placement Daily Every third day Near window 20 18 Away from window 5 13'
-  - 'The assignment method was not specified.'
+  - 'Light and temperature were not separately controlled, so placement conditions could affect survival.'
+  - 'The method for assigning seedlings to watering schedules within each placement was not specified.'
 rationale:
 - type: paragraph
   text: Choice A is correct. The totals are 31 survivors with every-third-day watering (18 + 13) and 25
-    with daily watering (20 + 5). Daily watering leads by two near the window, while every-third-day
-    watering leads by eight away from it. These results are compatible with a schedule effect that varies
-    by placement. Uncontrolled light and temperature limit explanations for the reversal, and the
-    unspecified assignment method limits causal claims about the pooled difference.
+    with daily watering (20 + 5). Each schedule included 20 seedlings at each placement, so unequal
+    representation by placement cannot explain the pooled difference. However, the assignment method
+    within placements was not reported, limiting causal inference about watering schedule. Separately,
+    uncontrolled light and temperature could affect survival and limit interpretation of differences
+    between placements.
 - type: paragraph
-  text: Choice B is incorrect. Adding the counts gives 25 daily survivors (20 + 5) and 31 every-third-day
-    survivors (18 + 13), so the stated pooled direction is reversed. Its caution about causation is
-    appropriate but cannot repair the count.
+  text: Choice B is incorrect. Each schedule had 20 seedlings at each placement, so the pooled difference
+    cannot be attributed to more every-third-day seedlings being placed away from the window. The table
+    also gives 31 survivors with every-third-day watering and 25 with daily watering.
 - type: paragraph
-  text: Choice C is incorrect. The away-from-window counts favor every-third-day watering by eight, but
-    the near-window counts favor daily watering by two. One within-placement difference cannot establish
-    causation for the pooled result; the assignment method is unspecified and light and temperature were
-    not separately controlled. The reversal is compatible with a schedule effect that varies by placement.
+  text: Choice C is incorrect. Although every-third-day watering has eight more survivors away from the
+    window, that placement comparison does not establish a causal schedule effect. Assignment within
+    placements was unspecified, and uncontrolled light and temperature could affect survival.
 - type: paragraph
-  text: 'Choice D is incorrect. The pooled every-third-day total is indeed higher (31 versus 25), but
-    the placement-specific results do not point in the same direction: daily watering leads near the
-    window (20 versus 18), while every-third-day watering leads away from it (13 versus 5).'
+  text: 'Choice D is incorrect. Equal representation across placements does not establish causation. The
+    method for assigning seedlings to schedules was not reported, so other differences between the
+    assigned groups could account for the pooled association.'
 distractors:
 - option: B
-  error: reverses-pooled-count
-  note: Adding both placements gives 25 daily survivors and 31 every-third-day survivors, opposite to the stated pooled direction.
+  error: misattributes-pooled-difference
+  note: The table gives 31 survivors with every-third-day watering and 25 with daily watering; each schedule had equal representation at each placement, contrary to the proposed placement-count explanation.
 - option: C
   error: overstates-stratum-causation
-  note: The away-from-window counts favor every-third-day by eight, but near-window counts reverse the direction and conditions were uncontrolled.
+  note: The away-from-window counts favor every-third-day by eight, but this association does not establish causation; schedule assignment was unspecified and placement conditions were uncontrolled.
 - option: D
-  error: misses-interaction-direction
-  note: The pooled total favors every-third-day watering, but the two placements favor different schedules.
+  error: overstates-causal-inference
+  note: Equal placement representation does not establish causation when assignment to schedules within placements was not reported.

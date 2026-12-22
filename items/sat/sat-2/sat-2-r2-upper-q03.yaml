@@ -30,11 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A field team studying a desert moss assigned matched samples to two groups for different rewatering
-    treatments, then exposed them to dry air for 48 hours. In both groups, the samples lost most of
-    their water. After drying, microscopy showed that most cells in the gradual-rewatering group
-    remained intact; growth resumed in most samples in that group. Many cells ruptured in the group
-    assigned to sudden soaking. The team called the moss ______.'
+  - 'A field team studying a desert moss assigned matched samples to two groups, then exposed both groups
+    to dry air for 48 hours. In both groups, the samples lost most of their water. After drying, the
+    team rewatered one group gradually and suddenly soaked the other. Microscopy after rewatering
+    showed that most cells in the gradual-rewatering group remained intact, while many cells in the
+    sudden-soaking group had ruptured. Growth later resumed in most gradually rewatered samples. The
+    team called the moss ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -47,19 +48,20 @@ key: A
 support:
   quotes:
   - 'In both groups, the samples lost most of their water.'
-  - 'After drying, microscopy showed that most cells in the gradual-rewatering group remained intact'
-  - 'growth resumed in most samples in that group.'
-  - 'Many cells ruptured in the group assigned to sudden soaking.'
+  - 'After drying, the team rewatered one group gradually and suddenly soaked the other.'
+  - 'Microscopy after rewatering showed that most cells in the gradual-rewatering group remained intact, while many cells in the sudden-soaking group had ruptured.'
+  - 'Growth later resumed in most gradually rewatered samples.'
 rationale:
 - type: paragraph
   text: Choice A is correct. The substantial water loss establishes exposure to desiccation rather than
-    avoidance. After drying, microscopy showed that most cells in the gradual-rewatering group remained
-    intact, and growth resumed in most samples in that group. Many cells in the sudden-soaking group
-    ruptured. Together these findings support tolerance of drying without implying tolerance of abrupt
+    avoidance. After drying, the team rewatered the groups, then microscopy showed that most cells in the
+    gradual-rewatering group remained intact while many cells in the sudden-soaking group had
+    ruptured. Growth later resumed in most gradually rewatered samples. Together these findings support tolerance of drying without implying tolerance of abrupt
     rehydration.
 - type: paragraph
-  text: Choice B is incorrect. Many cells ruptured after sudden soaking, and the growth result was
-    reported for gradual restoration; neither finding supports robustness to abrupt rehydration.
+  text: Choice B is incorrect. Microscopy after rewatering found many ruptured cells in the suddenly soaked group, while growth
+    later resumed in most gradually rewatered samples. The recovery result does not establish
+    robustness across rewatering conditions.
 - type: paragraph
   text: Choice C is incorrect. The samples lost most of their water, so the moss did not avoid the dry
     exposure. Cell integrity after drying and resumed growth in most gradually rehydrated samples
@@ -70,7 +72,7 @@ rationale:
 distractors:
 - option: B
   error: reverses-rehydration-result
-  note: Many cells ruptured after sudden soaking, while resumed growth was reported after gradual water restoration.
+  note: Microscopy after rewatering found many ruptured cells after sudden soaking, while growth later resumed in most gradually rewatered samples.
 - option: C
   error: exposure-strategy
   note: The samples lost most of their water; intact cells after drying and resumed growth in most gradually rehydrated samples are post-exposure responses.
