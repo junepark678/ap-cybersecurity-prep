@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: fractional-linear-equation
+  concept: linear-equations-in-one-variable
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: Solve the equation \(\frac{3(2x-5)}{4}-\frac{x+1}{3}=\frac{5}{6}\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The least common denominator is 12. Multiplying through gives 9(2x − 5) −
+    4(x + 1) = 10. Expanding and collecting terms gives 18x − 45 − 4x − 4 = 10, so 14x = 59 and x = 59/14.
+- type: paragraph
+  text: 'Choice A is incorrect. After distributing, omits the −4x term but keeps the constants: 18x −
+    45 − 4 = 10, so 18x = 59 and x = 59/18.'
+- type: paragraph
+  text: Choice C is incorrect. After correctly obtaining 14x − 49 = 10, incorrectly evaluates 10 + 49
+    as 63, giving x = 63/14 = 9/2.
+- type: paragraph
+  text: Choice D is incorrect. After correctly reducing the equation to 14x = 59, divides 59 by the right-side
+    constant 10 from the cleared equation instead of by 14, obtaining 59/10.
+distractors:
+- option: A
+  error: omits-variable-term
+  note: 'After distributing, omits the −4x term but keeps the constants: 18x − 45 − 4 = 10, so 18x = 59
+    and x = 59/18.'
+- option: C
+  error: constant-subtraction-arithmetic
+  note: After correctly obtaining 14x − 49 = 10, incorrectly evaluates 10 + 49 as 63, giving x = 63/14
+    = 9/2.
+- option: D
+  error: divides-by-right-side
+  note: After correctly reducing the equation to 14x = 59, divides 59 by the right-side constant 10 from
+    the cleared equation instead of by 14, obtaining 59/10.
+skeleton: Clear distinct denominators in a linear equation with grouped expressions, distribute, and isolate
+  the variable.
+params:
+  a: 3
+  b: 2
+  c: 5
+  d: 4
+  e: 1
+  f: 3
+  g: 5
+  h: 6
+task: What is the value of \(x\)?
+bindings:
+- in: stem
+  text: Solve the equation \(\frac{<<a>>(<<b>>x-<<c>>)}{<<d>>}-\frac{x+<<e>>}{<<f>>}=\frac{<<g>>}{<<h>>}\).
+    What is the value of \(x\)?
+options:
+  A: 59/18
+  B: 59/14
+  C: 9/2
+  D: 59/10
+key: B
