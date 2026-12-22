@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
   concept: colon-introduces-direct-question-after-decision-verb
@@ -30,50 +30,41 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A regional council is reviewing a proposal to restore a stone footbridge linking two market
-    streets. Engineers found cracks in three supports, and residents supplied photographs showing
-    how people use the crossing each day. The council will publish both kinds of evidence before
-    voting: the inspection describes structural condition, while the photographs document the bridge’s
-    neighborhood role. Members agreed that the damaged supports need attention before winter, but
-    they still need an estimate of the work. At their next meeting, they will ______ Residents also
-    hope the repair will preserve the bridge’s appearance.'
+  - The council has approved a footbridge repair after engineers checked its supports. At its next meeting,
+    members will ______ The work must begin before winter, before heavy rain returns.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: decide, can the original stones be reused safely?
-  B: decide; whether can the original stones be reused safely?
-  C: decide whether can the original stones be reused safely?
-  D: 'decide: can the original stones be reused safely?'
+  A: decide, can the bridge reopen before winter?
+  B: decide; whether can the bridge reopen before winter?
+  C: decide whether can the bridge reopen before winter?
+  D: 'decide: can the bridge reopen before winter?'
 key: D
 support:
   quotes:
-  - At their next meeting, they will ______ Residents also hope the repair will preserve the bridge’s
-    appearance.
+  - At its next meeting, members will ______ The work must begin before winter, before heavy rain returns.
   convention: colon-introducing-question
 rationale:
 - type: paragraph
-  text: Choice D is correct. The complete clause “they will decide” introduces the directly phrased
-    question; the colon marks the question that specifies what the council will decide.
+  text: Choice D is correct. The complete clause “members will decide” introduces a direct question, so
+    a colon separates the clause from the question that follows.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot attach the directly phrased question to the complete
-    clause “they will decide.”
+  text: Choice A is incorrect. A comma cannot attach a direct question to the complete clause “members
+    will decide.”
 - type: paragraph
-  text: Choice B is incorrect. Whether begins an indirect question, which cannot follow a semicolon
-    as an independent clause; it also requires statement word order.
+  text: Choice B is incorrect. The indirect question uses statement order but cannot follow “decide” with
+    a semicolon.
 - type: paragraph
-  text: Choice C is incorrect. Whether introduces an indirect question with statement order (“whether
-    the original stones can be reused”), not the direct-question inversion “can the original stones
-    be reused.”
+  text: 'Choice C is incorrect. An embedded question after “whether” uses statement order: “whether the
+    bridge can reopen.”'
 distractors:
 - option: A
   error: comma-before-direct-question
-  note: A comma cannot attach the directly phrased question to the complete clause “they will decide.”
+  note: A comma cannot attach a direct question to the complete clause “members will decide.”
 - option: B
   error: semicolon-before-dependent-clause
-  note: Whether begins an indirect question, which cannot follow a semicolon as an independent clause;
-    it also requires statement word order.
+  note: The indirect question uses statement order but cannot follow “decide” with a semicolon.
 - option: C
   error: inverted-indirect-question
-  note: Whether introduces an indirect question with statement order (“whether the original stones
-    can be reused”), not the direct-question inversion “can the original stones be reused.”
+  note: 'An embedded question after “whether” uses statement order: “whether the bridge can reopen.”'
