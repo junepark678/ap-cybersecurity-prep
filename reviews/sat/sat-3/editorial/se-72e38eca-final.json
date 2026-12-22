@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r1-q17",
+    "item_hash": "68c372dc0d3ab558dae3720baace0f78a5a72fb6466e1aa5433f560571b40b78",
+    "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72e38eca6ee2a380449b2a803dc06fc7965aafb7",
+    "verdict": "pass",
+    "note": "Literal insertion makes D the plural possessive for the single shared record. B introduces one cook without a referent, A lacks an apostrophe, and C breaks the noun phrase. Same-skill peers supply no item-specific answer cue.",
+    "findings": []
+  }
+]

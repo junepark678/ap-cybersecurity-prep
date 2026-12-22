@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-r1-q06",
+    "item_hash": "ad5bd2ca3722a2cd6e0de2ec3e3eab8a839ff941adf3942206e60d5862f19447",
+    "slot_hash": "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72e38eca6ee2a380449b2a803dc06fc7965aafb7",
+    "verdict": "revise",
+    "note": "A remains best. D describes the contrast between the two blocks’ sounds and traffic. Its rationale and distractor note misread it as distinguishing the blocks. Explain that D captures the closing contrast and omits how the examples support the opening claim.",
+    "findings": [
+      "Replace the D rationale and distractor note with an explanation that D captures the closing contrast with traffic and omits how the chess games and low radios support the opening claim that quiet streets can still be occupied."
+    ]
+  }
+]

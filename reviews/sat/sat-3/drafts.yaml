@@ -166,7 +166,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q05
   response_format: choice-4
-  item_hash: a8d28136d4234e63015254626856aeac8136a88a9bafa32b7afe30915d08f104
+  item_hash: e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640
   slot_hash: 0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c
   author:
     model: gpt-6-luna
@@ -206,7 +206,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q06
   response_format: choice-4
-  item_hash: b1dfc9780a527ad87734ca26539d12063685b4be84eb43f9ebcc98c2ff67db5d
+  item_hash: bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8
   slot_hash: 6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d
   author:
     model: gpt-6-luna
@@ -646,7 +646,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q17
   response_format: choice-4
-  item_hash: 12cb924c7f3e0fdbf33a237b26b3772926bb24c1dd6b04107cbd047b9ecb544d
+  item_hash: 68c372dc0d3ab558dae3720baace0f78a5a72fb6466e1aa5433f560571b40b78
   slot_hash: abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9
   author:
     model: gpt-6-luna
@@ -806,7 +806,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q21
   response_format: choice-4
-  item_hash: 771a43e91095ff6cccef9e740e7ec06152f74e33446ddfe0d89262eb03e72ee1
+  item_hash: cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271
   slot_hash: bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f
   author:
     model: gpt-6-luna
@@ -12982,6 +12982,107 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-3/editorial/m2-upper-3706eac2-cross.md
   findings: []
+- id: sat-3-E475
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q05
+  source_sha256: 4374245ca663f35cb68dff69ff7c9ef7affef95e9db63545f95631481ec80f9b
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-695eb15e-cross.md
+  findings: []
+- id: sat-3-E476
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q06
+  source_sha256: 048f01b9a63c3bf29b13e2a2f8c2087218fbb6cf88e0c72276af07fe06071330
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/ci-695eb15e-cross.md
+  findings:
+  - sat-3-F308
+- id: sat-3-E477
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q17
+  source_sha256: 490e86c3aedd4ad536f30622db608075979352da2c23fc7f004d9d8855131f0b
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-695eb15e-cross.md
+  findings:
+  - sat-3-F309
+- id: sat-3-E478
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q21
+  source_sha256: 5db61eafab98c4b6ac4b57dcd670a9f314f8a69693397ae4627e879360b05078
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-695eb15e-cross.md
+  findings: []
+- id: sat-3-E479
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q06
+  source_sha256: d585ccd8e063dd14ea6b86fb460e145eacf6c8ef4b3c6a86ba65d6252ea4f49d
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/ci-72e38eca-cross.md
+  findings:
+  - sat-3-F310
+- id: sat-3-E480
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q17
+  source_sha256: e2e4b4ef7724f3e8e843d3f1cedc79c35a62c0813a7796da4cd6c1e6c3c1c896
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-72e38eca-cross.md
+  findings: []
+- id: sat-3-E481
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q06
+  source_sha256: f20afac0ef760bbaf8238f0b05987d1def067213e22508c1c37481aeaff9fa8c
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-9fad5c5a-cross.md
+  findings: []
 findings:
 - id: sat-3-F001
   item: sat-3-r1-q01
@@ -13179,7 +13280,7 @@ findings:
   kind: ambiguity
   status: fixed
   summary: D is intended, but the team context allows B if one cook took the readings. The A rationale
-    puts the plural apostrophe on the wrong side of the s. Rechecked in sat-3-E126.
+    puts the plural apostrophe on the wrong side of the s. Rechecked in sat-3-E480.
 - id: sat-3-F031
   item: sat-3-r1-q18
   kind: rationale
@@ -13203,7 +13304,7 @@ findings:
   kind: figure
   status: fixed
   summary: D best links the equal-size repeat to the unequal trays. The transition-only prompt fits the
-    RW-E-02 peer pattern, while the slot assigns RW-S-02. Rechecked in sat-3-E293.
+    RW-E-02 peer pattern, while the slot assigns RW-S-02. Rechecked in sat-3-E478.
 - id: sat-3-F035
   item: sat-3-r1-q22
   kind: figure
@@ -13529,7 +13630,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D links the equal-area retest to the initial confound. Every choice renders a grammatical sentence,
-    so the fixed RW-S-02 slot tests transition logic. Rechecked in sat-3-E293.
+    so the fixed RW-S-02 slot tests transition logic. Rechecked in sat-3-E478.
 - id: sat-3-F087
   item: sat-3-r1-q22
   kind: rationale
@@ -13786,7 +13887,7 @@ findings:
   kind: scope
   status: fixed
   summary: D correctly uses a comma after the introductory before-clause. The decisive distinction from
-    A is a boundary convention under a form, structure, and sense slot. Rechecked in sat-3-E293.
+    A is a boundary convention under a form, structure, and sense slot. Rechecked in sat-3-E478.
 - id: sat-3-F127
   item: sat-3-r1-q22
   kind: rationale
@@ -13985,7 +14086,7 @@ findings:
   status: fixed
   summary: D follows the usual introductory-clause convention. A differs only by omitting a comma after
     a short, clear opener. The rationale treats the past-tense checked as an agreement marker. Rechecked
-    in sat-3-E293.
+    in sat-3-E478.
 - id: sat-3-F158
   item: sat-3-r1-q22
   kind: scope
@@ -14131,7 +14232,7 @@ findings:
   status: fixed
   summary: D is the unique parallel verb. The support and fingerprint instead label introductory comma
     punctuation. Sat-4-r1-q19 repeats the shared-to three-action list and two verb-form traps. Rechecked
-    in sat-3-E293.
+    in sat-3-E478.
 - id: sat-3-F180
   item: sat-3-r1-q22
   kind: figure
@@ -14224,7 +14325,7 @@ findings:
   kind: scope
   status: fixed
   summary: D is correct, but sat-1-r2-lower-q21 repeats the correlative infinitive cue, A gerund distractor,
-    and lone D infinitive. The earlier item's solution directly identifies D here. Rechecked in sat-3-E293.
+    and lone D infinitive. The earlier item's solution directly identifies D here. Rechecked in sat-3-E478.
 - id: sat-3-F195
   item: sat-3-r1-q22
   kind: rationale
@@ -14939,3 +15040,23 @@ findings:
   status: fixed
   summary: The coefficient condition gives k = 1, so the expression is 8x + 4. All choices have x-coefficient
     1. The rationale drops the 8 and incorrectly claims that x + 4 equals 20 at x = 2. Rechecked in sat-3-E474.
+- id: sat-3-F308
+  item: sat-3-r1-q06
+  kind: rationale
+  status: fixed
+  summary: A combines the opening claim with the closing word “intermittent.” B, C, and D invent a preference,
+    proposal, or cause, so a reader can select A without interpreting the examples at the frozen medium
+    difficulty. Rechecked in sat-3-E481.
+- id: sat-3-F309
+  item: sat-3-r1-q17
+  kind: rationale
+  status: fixed
+  summary: D correctly marks all five cooks as possessors, but the literal completion says “records” immediately
+    after “one shared record.” The rationale also shifts between singular and plural. Rechecked in sat-3-E480.
+- id: sat-3-F310
+  item: sat-3-r1-q06
+  kind: rationale
+  status: fixed
+  summary: A remains best. D describes the contrast between the two blocks’ sounds and traffic. Its rationale
+    and distractor note misread it as distinguishing the blocks. Explain that D captures the closing contrast
+    and omits how the examples support the opening claim. Rechecked in sat-3-E481.

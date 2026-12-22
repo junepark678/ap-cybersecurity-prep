@@ -1,0 +1,30 @@
+[
+ {
+  "item": "sat-3-r1-q05",
+  "item_hash": "e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640",
+  "slot_hash": "0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "695eb15e6f93ad55d6d6c8d36d84fe08e6a18e4c",
+  "verdict": "pass",
+  "note": "C links the opening flour routine to the later letter scene through the same hands. The final disclosure recontextualizes that routine. A, B, and D invent a preference, letter contents, or closure cause.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r1-q06",
+  "item_hash": "80f4fd7a4a2d7d927b9d8d1cae47fe79519a33df8f26557e6da6975bc458538c",
+  "slot_hash": "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "695eb15e6f93ad55d6d6c8d36d84fe08e6a18e4c",
+  "verdict": "revise",
+  "note": "A combines the opening claim with the closing word “intermittent.” B, C, and D invent a preference, proposal, or cause, so a reader can select A without interpreting the examples at the frozen medium difficulty.",
+  "findings": [
+   "Replace B–D with plausible functions tied to the passage, such as showing how local activity produces steady noise, illustrating how people respond to avenue noise, or distinguishing the sounds made on the two blocks. Make A depend on linking the chess and radio examples to the opening claim and the traffic contrast. Update the distractor rationales and cite the opening claim alongside the closing contrast."
+  ]
+ }
+]
