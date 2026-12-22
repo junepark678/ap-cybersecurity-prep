@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: verb-form
-  concept: simple-past-measurement
+  task_shape: clause-boundary
+  concept: repeat-trial-result
   evidence_kind: procedure-details
-  direction: past-event
+  direction: result
 passage:
   kind: text
   paragraphs:
@@ -34,38 +34,44 @@ passage:
     with those from a calibrated reference monitor. The sensor had been checked indoors before it
     was mounted beside the station roof. During the first outdoor trial, a loose cable interrupted
     several readings, so the team repeated the measurement after reconnecting it. The second run
-    produced a complete record for every scheduled interval.
+    produced a complete record for every scheduled interval. Both instruments recorded each scheduled
+    interval during the repeat trial______the team could compare their readings across the full
+    run.
 stem:
 - type: paragraph
-  text: During the repeat trial, the sensors ______ complete readings at every scheduled interval.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: produces
-  B: producing
-  C: has produced
-  D: produced
+  A: ', '
+  B: ' because '
+  C: '; because '
+  D: '; as a result, '
 key: D
 support:
   quotes:
   - The second run produced a complete record for every scheduled interval.
-  convention: verb-tense
+  convention: independent-clauses-semicolon-conjunctive-adverb
 rationale:
 - type: paragraph
-  text: Choice D is correct. Produced is the finite simple-past verb that agrees with sensors and
-    fits the completed trial.
+  text: Choice D is correct. The clauses on both sides are independent, and the second states the
+    result of the complete record described in the first.
 - type: paragraph
-  text: Choice A is incorrect. Produces is singular and does not agree with plural sensors.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. Producing is a participle and leaves the sentence without a finite
-    verb.
+  text: Choice B is incorrect. Because would make the second clause dependent, but it is not followed
+    by a comma and the sentence needs the result relation stated clearly.
 - type: paragraph
-  text: Choice C is incorrect. Has produced is singular and does not agree with plural sensors.
+  text: Choice C is incorrect. The semicolon can join the clauses, but because asserts that the
+    team’s ability to compare caused the recording; the text presents the complete records as enabling
+    the comparison.
 distractors:
 - option: A
-  error: present-tense
-  note: Produces is singular and does not agree with plural sensors.
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses.
 - option: B
-  error: past-progressive
-  note: Producing is a participle and leaves the sentence without a finite verb.
+  error: subordination-boundary
+  note: Because would make the second clause dependent, but it is not followed by a comma and the
+    sentence needs the result relation stated clearly.
 - option: C
-  error: past-perfect
-  note: Has produced is singular and does not agree with plural sensors.
+  error: unsupported-cause
+  note: The semicolon can join the clauses, but because asserts that the team’s ability to compare
+    caused the recording; the text presents the complete records as enabling the comparison.

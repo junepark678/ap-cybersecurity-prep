@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: qualified-engineering-result
+  concept: limited-engineering-evidence
   evidence_kind: comparative-findings
   direction: qualification
 passage:
@@ -32,46 +32,46 @@ passage:
   paragraphs:
   - A coastal engineering group studies whether a porous breakwater reduces wave force without blocking
     sediment movement. In a flume, researchers test identical sections under several wave settings
-    and measure both force and sediment passage. The porous design lowers force in most trials,
-    yet the strongest waves still move substantial sediment through it. The team plans a second
-    series before advising harbor authorities about the structure.
+    and measure both force and sediment passage. The porous design lowers wave force in most trials______the
+    researchers are withholding a recommendation until they test stronger conditions. The strongest
+    waves still move substantial sediment through it.
 stem:
 - type: paragraph
-  text: The porous design lowers wave force in most trials______the researchers are withholding
-    a recommendation until they test stronger conditions.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ' and, '
   B: ', however, '
-  C: ': because, '
+  C: '; consequently, '
   D: '; however, '
 key: D
 support:
   quotes:
-  - The porous design lowers force in most trials, yet the strongest waves still move substantial
-    sediment through it.
-  convention: independent-clauses
+  - The porous design lowers wave force in most trials
+  - The researchers are withholding a recommendation until they test stronger conditions.
+  convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph
-  text: Choice D is correct. The semicolon correctly separates the independent clauses, and however
-    introduces the qualification that the team is still testing the design.
+  text: Choice D is correct. The two sides are independent clauses. However marks the contrast between
+    lower wave force in most trials and the researchers’ decision to withhold a recommendation.
 - type: paragraph
-  text: Choice A is incorrect. The comma after and is unnecessary between these clauses and interrupts
-    the coordinating conjunction.
+  text: 'Choice A is incorrect. The comma is misplaced: when and joins these two independent clauses,
+    the comma belongs before and.'
 - type: paragraph
-  text: Choice B is incorrect. However has the right contrast, but a comma cannot join the two independent
-    clauses.
+  text: Choice B is incorrect. However is a conjunctive adverb, so commas alone cannot join the
+    two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. Because makes the second clause dependent, and the comma leaves the
-    sentence without a complete main-clause continuation.
+  text: Choice C is incorrect. The semicolon is grammatical, but consequently claims the lower force
+    caused the decision to delay advice; the passage says the team will test stronger conditions
+    first.
 distractors:
 - option: A
-  error: misplaced-comma
-  note: The comma after and is unnecessary between these clauses and interrupts the coordinating
-    conjunction.
+  error: coordination-punctuation
+  note: 'The comma is misplaced: when and joins these two independent clauses, the comma belongs
+    before and.'
 - option: B
   error: comma-splice
-  note: However has the right contrast, but a comma cannot join the two independent clauses.
+  note: However is a conjunctive adverb, so commas alone cannot join the two independent clauses.
 - option: C
-  error: incomplete-causal-join
-  note: Because makes the second clause dependent, and the comma leaves the sentence without a complete
-    main-clause continuation.
+  error: wrong-logical-relation
+  note: The semicolon is grammatical, but consequently claims the lower force caused the decision
+    to delay advice; the passage says the team will test stronger conditions first.
