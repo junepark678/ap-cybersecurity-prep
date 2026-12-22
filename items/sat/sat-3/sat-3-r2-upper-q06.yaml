@@ -38,34 +38,32 @@ passage:
     the change to bands where it helped.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the second sentence in the text?
+  text: Which choice best describes the function of checking the combined track against the performance notes?
 options:
-  A: It identifies the cost of a whole-track change, setting up why the later band-specific adjustments are needed.
-  B: It shows that the whole-track change improved quiet parts but weakened the loud passages.
-  C: It establishes that the instruments occupied separate frequency ranges in the original recording.
-  D: It summarizes the completed restoration before the text introduces the original problem.
+  A: It verifies the result against an external record after the adjustments are combined.
+  B: It identifies which instruments were masked before any bands are adjusted.
+  C: It selects the frequency bands that should receive the largest changes.
+  D: It establishes that raising the whole track improved the recording overall.
 key: A
 support:
   quotes:
-  - Raising the whole track made already-loud passages harsh
+  - checked the combined track against the performance notes
 rationale:
 - type: paragraph
-  text: Choice A is correct. The whole-track increase created a cost in already-loud passages. Combined with the later evidence about where quiet parts were clearer, this explains the move to band-specific adjustments.
+  text: Choice A is correct. After adjusting the bands independently, the engineer checks the combined result against performance notes, an external record that can verify the restoration. This differs from diagnosing masking or choosing which bands to adjust.
 - type: paragraph
-  text: Choice B is incorrect. The sentence says the loud passages became harsh; it does not say the whole-track increase improved the quiet parts.
+  text: Choice B is incorrect. The frequency distribution is described before adjustments; checking the notes occurs after the bands are adjusted and combined.
 - type: paragraph
-  text: Choice C is incorrect. The text says where the parts were clearer, not why the instruments had
-    been recorded that way.
+  text: Choice C is incorrect. The earlier frequency information guides band adjustments; the notes are consulted afterward to check the combined result.
 - type: paragraph
-  text: Choice D is incorrect. The second sentence reports the failed broad attempt. The selective method and its result appear later.
+  text: Choice D is incorrect. The notes check follows the band-specific adjustments; it does not evaluate the earlier whole-track increase.
 distractors:
 - option: B
-  error: unsupported
-  note: The sentence says the loud passages became harsh; it does not say the whole-track increase improved the quiet parts.
+  error: wrong-sequence
+  note: The frequency distribution is described before adjustments; the notes check happens after the bands are adjusted and combined.
 - option: C
-  error: wrong-cause
-  note: The sentence gives no reason for the recording’s frequency placement; the later sentence uses that placement to guide the adjustments.
+  error: confuses-diagnosis-with-verification
+  note: The frequency information guides the adjustments; the later notes check verifies the combined result.
 - option: D
-  error: order-error
-  note: The second sentence reports an unsuccessful first attempt; the separate-band method and its outcome
-    follow.
+  error: wrong-stage
+  note: The notes check comes after the band-specific adjustments and does not establish the success of the whole-track increase.

@@ -45,7 +45,7 @@ stem:
     The proposals value both access and preservation, but assign them different weight. Which choice
     best describes their disagreement?
 options:
-  A: Whether visitors should encounter original records despite the care they require
+  A: Whether the exhibit should include letters as well as logbooks
   B: Whether copies would let more visitors examine and compare the records
   C: Whether visitors should be able to handle the records during the exhibit
   D: Whether visitors should see original records or facsimiles
@@ -59,8 +59,7 @@ rationale:
   text: Choice D is correct. The first accepts supervision so visitors can encounter originals; the second
     protects them by keeping them stored and offering copies for handling and comparison.
 - type: paragraph
-  text: Choice A is incorrect. Both proposals concern the same harbor records; the disagreement is about
-    how to display them.
+  text: Choice A is incorrect. Neither proposal excludes letters or argues about which record types to include; both discuss how the records should be displayed.
 - type: paragraph
   text: Choice C is incorrect. The second lets visitors handle copies, but the first does not say visitors
     should handle the original records.
@@ -70,7 +69,7 @@ rationale:
 distractors:
 - option: A
   error: unsupported
-  note: Both proposals concern the same harbor records; the disagreement is how to display them.
+  note: Neither proposal excludes letters or argues about which record types the exhibit should include.
 - option: C
   error: not-disputed
   note: The second lets visitors handle copies, but the first does not say visitors should handle
