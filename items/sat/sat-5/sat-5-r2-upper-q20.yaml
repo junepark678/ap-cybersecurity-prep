@@ -24,54 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: past-perfect-earlier-completed-action
+  concept: printmaker-interrupted-carving
   evidence_kind: dated-sequence
-  direction: earlier-completed-action-before-past-event
+  direction: ongoing-action-interrupted-by-past-event
 passage:
   kind: text
   paragraphs:
-  - A printmaker prepared two versions of a woodblock before exhibiting the final design. A dated
-    photograph shows that she finished the first proof's charcoal marks on Monday. On Thursday,
-    she used a finer tool to sharpen the second proof's border. By the time she began that Thursday
-    work, she ______ the first proof in charcoal.
+  - A printmaker was preparing two woodblocks for an exhibition. Her studio log records that at
+    2:10 p.m., a clamp slipped while she worked on the second block’s border, shifting the wood.
+    A photograph taken at 2:25 shows the border unfinished and the clamp reset beside it. When the
+    clamp slipped, she ______ the border.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: marks
-  B: had marked
-  C: was marking
-  D: would mark
+  A: carved
+  B: was carving
+  C: had carved
+  D: would carve
 key: B
 support:
   quotes:
-  - A dated photograph shows that she finished the first proof's charcoal marks on Monday.
-  - On Thursday, she used a finer tool to sharpen the second proof's border.
-  convention: past-perfect-for-earlier-completed-action
+  - Her studio log records that at 2:10 p.m., a clamp slipped while she worked on the second block’s
+    border, shifting the wood.
+  - A photograph taken at 2:25 shows the border unfinished
+  convention: past-progressive-for-action-interrupted-by-past-event
 rationale:
 - type: paragraph
-  text: Choice B is correct. The dated photograph places the completed charcoal work on Monday,
-    before the Thursday border work. The past perfect marks that earlier completed action.
+  text: Choice B is correct. The log places the clamp slip during the ongoing carving, and the 2:25
+    photograph shows the border still unfinished. The past progressive presents the action underway
+    when it was interrupted.
 - type: paragraph
-  text: Choice A is incorrect. The present tense does not fit the past-tense sequence established
-    by the dated Monday photograph and Thursday work.
+  text: Choice A is incorrect. The simple past presents the border work as a completed event; the
+    log says the clamp slipped during the work and the later photograph shows the border remained
+    unfinished.
 - type: paragraph
-  text: Choice C is incorrect. The photograph establishes that the marks were finished Monday, so
-    they were not still in progress when Thursday work began.
+  text: Choice C is incorrect. The past perfect would place the carving before the clamp slipped,
+    but the log places the slip during the work and the later photograph shows an unfinished border.
 - type: paragraph
-  text: Choice D is incorrect. Read prospectively from the past Thursday viewpoint, would mark places
-    the marking later than Thursday work; the dated photograph establishes it was already finished
-    Monday.
+  text: Choice D is incorrect. Would carve would place the carving later than the past reference
+    point, while the log says the carving was underway at 2:10.
 distractors:
 - option: A
-  error: tense-shift
-  note: The present tense does not fit the past-tense sequence established by the dated Monday photograph
-    and Thursday work.
+  error: aspect-mismatch
+  note: The simple past presents the border work as a completed event; the log says the clamp slipped
+    during the work and the later photograph shows the border remained unfinished.
 - option: C
-  error: aspect-sequence-mismatch
-  note: The photograph establishes that the marks were finished Monday, so they were not still in
-    progress when Thursday work began.
+  error: sequence-mismatch
+  note: The past perfect would place the carving before the clamp slipped, but the log places the
+    slip during the work and the later photograph shows an unfinished border.
 - option: D
   error: future-in-past-mismatch
-  note: Read prospectively from the past Thursday viewpoint, would mark places the marking later
-    than Thursday work; the dated photograph establishes it was already finished Monday.
+  note: Would carve would place the carving later than the past reference point, while the log says
+    the carving was underway at 2:10.

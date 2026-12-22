@@ -23,54 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: select-transition
-  concept: guide-trial-split-outcome-synthesis
+  task_shape: evaluate-trial-against-two-part-prediction
+  concept: flood-guide-prediction-partially-met
   evidence_kind: trial-result
-  direction: summarize-mixed-results
+  direction: identify-supported-and-unsupported-prediction-parts
 passage:
   kind: text
   paragraphs:
-  - A usability team tested a redesigned emergency guide. Participants located evacuation instructions
-    sooner in the redesigned guide, yet they recalled no more warnings the next day than participants
-    who saw the old version. The team had predicted improvement on both measures. ______
+  - A usability team compared two versions of a flood-preparation guide. Readers of the revised
+    guide found evacuation routes faster, but their next-day recall of warning signs matched that
+    of readers of the original. Before the trial, the team predicted that the revision would improve
+    both lookup speed and warning recall. The results therefore show that the revision ______.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: Because lookup improved but recall did not, the redesign made participants favor navigation
-    over remembering warnings.
-  B: Therefore, the trial confirms the team’s prediction on both measures.
-  C: Taken together, the results show faster lookup but no improvement in next-day warning recall.
-  D: Specifically, the trial found no difference in how quickly participants located the instructions.
+  A: improved route lookup and warning recall, as predicted
+  B: worked equally well for every reader, although recall stayed unchanged
+  C: met its lookup prediction, but not its prediction for warning recall
+  D: increased recall by helping readers remember warning signs while navigating
 key: C
 support:
   quotes:
-  - Participants located evacuation instructions sooner in the redesigned guide, yet they recalled
-    no more warnings the next day than participants who saw the old version.
-  - The team had predicted improvement on both measures.
+  - Readers of the revised guide found evacuation routes faster, but their next-day recall of warning
+    signs matched that of readers of the original.
+  - the team predicted that the revision would improve both lookup speed and warning recall.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The trial found quicker instruction lookup and no improvement in next-day
-    recall, so the conclusion preserves the different outcomes on the two measures.
+  text: Choice C is correct. The results meet the prediction for faster lookup but not the prediction
+    for improved next-day recall.
 - type: paragraph
-  text: Choice A is incorrect. This preserves both observed outcomes, but neither result establishes
-    that the redesign caused participants to prioritize navigation over remembering warnings.
+  text: Choice A is incorrect. The trial found no improvement in next-day recall, contrary to the
+    option’s claim that both predicted outcomes occurred.
 - type: paragraph
-  text: Choice B is incorrect. The team predicted improvement on both measures, but the trial found
-    no improvement in next-day recall.
+  text: Choice B is incorrect. The passage does not report equal benefit for every reader; it reports
+    the overall lookup and recall results.
 - type: paragraph
-  text: Choice D is incorrect. Participants located the instructions sooner with the redesigned
-    guide, so this reverses the lookup result.
+  text: Choice D is incorrect. Recall matched the original guide, and the trial does not establish
+    that route lookup caused any change in remembering.
 distractors:
 - option: A
-  error: unsupported-causal-inference
-  note: This preserves both observed outcomes, but neither result establishes that the redesign
-    caused participants to prioritize navigation over remembering warnings.
+  error: overstates-prediction
+  note: The trial found no improvement in next-day recall, contrary to the option’s claim that both
+    predicted outcomes occurred.
 - option: B
-  error: contradicts-mixed-results
-  note: The team predicted improvement on both measures, but the trial found no improvement in next-day
-    recall.
+  error: unsupported-group-claim
+  note: The passage does not report equal benefit for every reader; it reports the overall lookup
+    and recall results.
 - option: D
-  error: contradicts-search-result
-  note: Participants located the instructions sooner with the redesigned guide, so this reverses
-    the lookup result.
+  error: unsupported-cause
+  note: Recall matched the original guide, and the trial does not establish that route lookup caused
+    any change in remembering.

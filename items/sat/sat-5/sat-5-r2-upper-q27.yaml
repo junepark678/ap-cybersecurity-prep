@@ -24,34 +24,38 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: invite-monitoring-with-measurement-contribution
+  concept: invite-stream-monitoring-database-contribution
   evidence_kind: notes-actions-and-purpose
   direction: call-to-participate
 passage:
   kind: notes
-  lead: 'A student is writing a brief announcement for a science club and wants to invite members
-    to join a project while explaining what they will contribute:'
+  lead: 'A student is writing an announcement for a science club and wants to invite members to
+    join a monitoring project while explaining what members will contribute:'
   notes:
-  - The science club is inviting students to join a yearlong stream-monitoring project.
-  - Members will measure water temperature and turbidity at three marked sites once each month.
-  - They will upload the readings to a state watershed database.
-  - A university lab will compare the records to assess how runoff after storms affects stream conditions.
+  - The club invites students to join a yearlong stream-monitoring project.
+  - Members measure water temperature and turbidity at three marked sites once each month.
+  - They upload the readings to a state watershed database.
+  - A university lab compares the records to assess how runoff after storms affects stream conditions.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to accomplish this
     goal?
 options:
-  A: Join the project and record rainfall at three marked stream sites each month for runoff research.
-  B: Join the stream study and submit monthly temperature and turbidity readings for runoff research.
-  C: Join the yearlong stream-monitoring project and help the university lab study runoff after
-    storms.
-  D: The watershed database will receive readings gathered at three marked sites.
+  A: Join the project and record rainfall at three marked stream sites each month to help researchers
+    study runoff after storms.
+  B: 'Join the stream project: measure temperature and turbidity monthly at three sites, then submit
+    readings to the state database.'
+  C: Join the yearlong project and help the university lab assess how runoff after storms affects
+    stream conditions.
+  D: The state watershed database will receive monthly temperature and turbidity readings from the
+    three marked sites.
 key: B
 support:
   quotes:
-  - The science club is inviting students to join a yearlong stream-monitoring project.
-  - Members will measure water temperature and turbidity at three marked sites once each month.
-  - A university lab will compare the records to assess how runoff after storms affects stream conditions.
+  - The club invites students to join a yearlong stream-monitoring project.
+  - Members measure water temperature and turbidity at three marked sites once each month.
+  - They upload the readings to a state watershed database.
+  - A university lab compares the records to assess how runoff after storms affects stream conditions.
   notes:
   - 1
   - 2
@@ -59,17 +63,17 @@ support:
   - 4
 rationale:
 - type: paragraph
-  text: Choice B is correct. This invites participation, specifies the monthly measurements members
-    will make, and gives their purpose in the runoff study.
+  text: Choice B is correct. It invites members, names their monthly measurements, and says they
+    submit readings to the state database, as note 3 specifies. Note 4 gives the runoff study purpose.
 - type: paragraph
   text: Choice A is incorrect. This invites members but assigns rainfall recording; note 2 specifies
     water temperature and turbidity.
 - type: paragraph
-  text: Choice C is incorrect. This is a credible invitation and gives the research purpose from
-    notes 1 and 4, but does not explain what members will contribute.
+  text: Choice C is incorrect. This gives the invitation and purpose from notes 1 and 4 but leaves
+    out the measurements members will contribute.
 - type: paragraph
-  text: Choice D is incorrect. This describes where readings go and where they are collected, but
-    does not invite members or identify their specific measurements.
+  text: Choice D is incorrect. This combines details from notes 2 and 3 but does not invite members
+    to participate.
 distractors:
 - option: A
   error: wrong-measurement
@@ -77,9 +81,8 @@ distractors:
     and turbidity.
 - option: C
   error: contribution-unspecified
-  note: This is a credible invitation and gives the research purpose from notes 1 and 4, but does
-    not explain what members will contribute.
+  note: This gives the invitation and purpose from notes 1 and 4 but leaves out the measurements
+    members will contribute.
 - option: D
-  error: invitation-and-role-omitted
-  note: This describes where readings go and where they are collected, but does not invite members
-    or identify their specific measurements.
+  error: invitation-omitted
+  note: This combines details from notes 2 and 3 but does not invite members to participate.
