@@ -30,14 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A historian compared account books from two workshops in an eighteenth-century bellmakers’ guild.
-    In one workshop, bells of the same width but different alloys and wall thicknesses had different
-    low-note sustain. Across both workshops, some bells of different widths had similar sustain, while
-    width did not consistently track longer sustain. Since the books record finished bells rather than
-    controlled trials, they cannot show that changing alloy or thickness would cause longer sustain;
-    yet the variation among equal-width bells and the weak overall pattern both limit width as a guide.
-    ______ a maker using the records to seek longer sustain should compare several recorded features and
-    avoid treating any one as a proven way to change it.
+  - A historian studied two eighteenth-century bellmakers’ account books. In one, equal-width bells
+    with different alloys and wall thicknesses had different sustain. Across both, width did not
+    consistently predict sustain; some different-width bells had similar sustain. The books list
+    finished bells, not trials, so cannot show changing alloy or thickness causes longer sustain.
+    ______ a maker should compare features without treating one as a proven way to change sustain.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition, given both the comparisons among bells and the limits of the records?
@@ -49,24 +46,24 @@ options:
 key: D
 support:
   quotes:
-  - bells of the same width but different alloys and wall thicknesses had different low-note sustain
-  - books record finished bells rather than controlled trials
-  - width did not consistently track longer sustain
-  - avoid treating any one as a proven way to change it
+  - equal-width bells with different alloys and wall thicknesses had different sustain
+  - books list finished bells, not trials
+  - width did not consistently predict sustain; some different-width bells had similar sustain
+  - compare features without treating one as a proven way to change sustain
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The observations show that width is an inconsistent guide, while the uncontrolled records cannot establish
-    that changing alloy or thickness causes a change in sustain. The recommendation therefore calls for
+  text: 'Choice D is correct. The observations show that width does not consistently predict sustain, while the records cannot establish
+    that changing alloy or thickness causes longer sustain. The recommendation therefore calls for
     comparing features without claiming a proven causal lever.'
 - type: paragraph
-  text: Choice A is incorrect. The final sentence generalizes from the variation and the records’ limits; it does not provide an additional
-    bell as an instance.
+  text: Choice A is incorrect. The final sentence generalizes from the variation and the records’ limits; it does not provide an
+    additional bell as an instance.
 - type: paragraph
-  text: Choice B is incorrect. The recommendation combines the observed weak width pattern with the lack of controlled evidence; it does
-    not counter an opposing claim.
+  text: Choice B is incorrect. The recommendation combines the inconsistent width pattern with the lack of controlled evidence; it
+    does not counter an opposing claim.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation is not timed between events; it follows from what the comparisons suggest and what the
-    account books cannot establish.
+  text: Choice C is incorrect. The recommendation is not timed between events; it follows from what the comparisons suggest and what
+    the account books cannot establish.
 distractors:
 - option: A
   error: recommendation-for-example

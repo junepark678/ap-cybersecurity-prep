@@ -30,12 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a grassland restoration, researchers tagged seeds from several native plants. Wind carried tagged
-    seeds beyond release plots, although most seedlings were found within a few meters. Small mammals
-    might have moved some seeds farther, but too few tags were recovered to test that explanation. ______
-    the team counted a tagged seed as “beyond the plots” only when it was recovered more than 30 meters
-    from its release plot; one wind-carried seed was found 34 meters away, while the mammal explanation
-    remained untested.
+  - Researchers tagged native seeds in a grassland. Wind carried some beyond release plots, though most
+    seedlings appeared nearby. Small mammals may have moved seeds farther, but too few tags tested this.
+    ______ a seed counted as beyond its plot only if recovered more than 30 meters away; one wind-carried
+    seed was found 34 meters away, while mammal movement remained untested.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -47,16 +45,16 @@ options:
 key: A
 support:
   quotes:
-  - Wind carried tagged seeds beyond release plots
-  - too few tags were recovered to test that explanation
-  - counted a tagged seed as “beyond the plots” only when it was recovered more than 30 meters
+  - Wind carried some beyond release plots
+  - too few tags tested this
+  - a seed counted as beyond its plot only if recovered more than 30 meters away
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. “Specifically” introduces the study’s operational definition of the distance claim and the 34-meter observation that meets it. The sentence also preserves the limit on attributing any movement to mammals, so the transition specifies how the earlier general account is being measured rather than claiming a consequence.'
+  text: 'Choice A is correct. “Specifically” introduces the operational definition of the distance claim and the 34-meter observation that meets it. The sentence preserves the limit on attributing movement to mammals, so the transition specifies how the earlier account is measured rather than claiming a consequence.'
 - type: paragraph
-  text: Choice B is incorrect. The 34-meter seed is an example, but the sentence first defines the threshold that makes the observation count as beyond the plots; its main relation to the earlier account is specification.
+  text: Choice B is incorrect. The 34-meter seed is an example, but the sentence defines the threshold that makes it count as beyond the plot; its main relation to the earlier account is specification.
 - type: paragraph
-  text: Choice C is incorrect. The sentence does not set an opposing pattern against the earlier observation. It defines the distance criterion and reports a qualifying case, while retaining uncertainty about mammals.
+  text: Choice C is incorrect. The sentence does not set an opposing pattern against the earlier observation. It defines the distance criterion and reports a qualifying case, while retaining uncertainty about mammal movement.
 - type: paragraph
   text: Choice D is incorrect. The threshold is a classification rule, and the 34-meter recovery is an observation; neither is presented as a result caused by the preceding evidence.
 distractors:
