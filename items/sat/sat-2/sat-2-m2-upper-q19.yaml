@@ -30,14 +30,14 @@ fingerprint:
   direction: find-volume-after-drain
 stem:
 - type: paragraph
-  text: An empty tank is filled at 5 liters per minute for 5 minutes and then at 14 liters per minute for 5 minutes. Then 3/5 of the liquid is drained. If 4 liters make one gallon, how many gallons remain?
+  text: An empty tank is filled at 5 liters per minute for 5 minutes and then at 14 liters per minute for 5 minutes. Then 3/5 of the liquid is drained. Using 4 liters per gallon as an estimate, how many gallons remain?
 rationale:
 - type: paragraph
   text: Choice A is correct. The first dispenser adds 5×5=25 liters and the second adds 14×5=70 liters, for 95 liters total. Draining 3/5 leaves 2/5, so 95×(2/5)=38 liters remain. Since 4 liters make a gallon, 38÷4=9.5 gallons. Converting each interval first gives (5×5/4 + 14×5/4)×(2/5)=9.5 as well.
 - type: paragraph
   text: >-
-    Choice B is incorrect. Omits the first dispenser's 25 liters, then drains 3/5 of the second fill and
-    converts what remains: 70×(2/5)÷4=7 gallons.
+    Choice B is incorrect. Subtracts the numerical fraction 3/5 directly from the 95-liter volume instead of subtracting 3/5 of that volume. This gives
+    (95−3/5)÷4=23.6 gallons.
 - type: paragraph
   text: >-
     Choice C is incorrect. Does not drain any liquid, so converts all 95 liters: 95÷4=23.75 gallons.
@@ -48,7 +48,7 @@ distractors:
 - option: B
   error: omits-first-fill-interval
   note: >-
-    Omits the first dispenser's 25 liters, then retains 2/5 of the second fill: 70×(2/5)÷4=7 gallons.
+    Subtracts 3/5 liter rather than 3/5 of the 95 liters: (95−3/5)÷4=23.6 gallons.
 - option: C
   error: skips-drain
   note: >-
@@ -67,12 +67,12 @@ params:
 task: how many gallons remain?
 bindings:
 - in: stem
-  text: An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes and then at <<rate2>> liters per minute for <<mins>> minutes. Then <<drained>>/<<drain_denominator>> of the liquid is drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?
+  text: An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes and then at <<rate2>> liters per minute for <<mins>> minutes. Then <<drained>>/<<drain_denominator>> of the liquid is drained. Using <<liters_per_gallon>> liters per gallon as an estimate, how many gallons remain?
 - in: path
   text: (<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>
 options:
   A: '9.5000'
-  B: '7.0000'
+  B: '23.6000'
   C: '23.7500'
   D: '152.0000'
 key: A
