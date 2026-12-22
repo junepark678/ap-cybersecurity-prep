@@ -24,53 +24,46 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: recover-linear-function-value
-  concept: slope-from-output-difference
-  evidence_kind: two-function-values
-  direction: evaluate-at-input
+  task_shape: determine-intercept-from-perpendicular-condition
+  concept: perpendicular-line-slope-and-point-substitution
+  evidence_kind: line-equation-and-point
+  direction: solve-for-intercept
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(-3)=5\) and \(f(5)-f(-3)=16\). What is \(f(-8)\)?
+  text: A line has equation \(2x+3y=12\). A second line is perpendicular to this line and passes through \((9,17)\). If its equation is \(y=mx+b\), what is the value of \(b\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The input changes from −3 to 5, a change of 8, while the output changes by
-    16, so the slope is 2. Moving from input −3 to −8 changes the input by −5 and the output by \(2(-5)=-10\);
-    thus \(f(-8)=5-10=-5\).
+  text: Choice A is correct. Rewriting \(2x+3y=12\) gives slope \(-2/3\), so a perpendicular line has slope \(3/2\). Substituting \((9,17)\) into \(y=mx+b\) gives \(17=(3/2)(9)+b\), hence \(b=7/2\). Equivalently, the perpendicular line has standard form \(3x-2y=c\); the point gives \(c=-7\), and rewriting that equation gives \(y=(3/2)x+7/2\).
 - type: paragraph
-  text: Choice B is incorrect. Misreads the stated anchor value 5 as 9, then correctly applies the output
-    change −10, giving −1.
+  text: Choice B is incorrect. Taking the reciprocal of \(-2/3\) but omitting the negative sign gives slope \(2/3\); then \(b=17-(2/3)(9)=11\).
 - type: paragraph
-  text: Choice C is incorrect. Uses a +1 input change rather than −5, so adds the slope 2 to the anchor value 5, obtaining 7.
+  text: Choice C is incorrect. Treating the point's y-coordinate as the y-intercept gives \(b=17\), without accounting for the nonzero x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. Adds the output change 16 to the anchor value 5, then subtracts 1, giving
-    20.
+  text: Choice D is incorrect. Using slope \(-3/2\) instead of \(3/2\), the point gives \(b=17-(-3/2)(9)=61/2\).
 distractors:
 - option: B
-  error: misreads-anchor-value
-  note: Misreads the stated anchor value 5 as 9, then correctly applies the output change −10, giving
-    −1.
+  error: omits-negative-reciprocal-sign
+  note: Uses slope \(2/3\), yielding \(b=17-(2/3)(9)=11\).
 - option: C
-  error: reverses-input-change
-  note: Uses a +1 input change rather than −5, so adds the slope 2 to the anchor value 5, obtaining 7.
+  error: treats-point-y-coordinate-as-intercept
+  note: Reports the point's y-coordinate 17 as the intercept.
 - option: D
-  error: adds-given-output-change
-  note: Reverses the direction and also uses slope 3 instead of 2, obtaining 5+3(5)=20.
-skeleton: Use a function-value difference to determine the rate of change, then recover the requested
-  value from an anchor point.
+  error: uses-negative-perpendicular-slope
+  note: Uses slope \(-3/2\), yielding \(b=17-(-3/2)(9)=61/2\).
+skeleton: Find the perpendicular slope from a line equation, then use a point to solve for an intercept.
 params:
-  u: -3
-  v: 5
-  w: 5
-  delta: 16
-  target: -8
-task: What is \(f(−8)\)?
+  a: 2
+  c: 3
+  d: 12
+  x: 9
+  y: 17
+task: what is the value of \(b\)?
 bindings:
 - in: stem
-  text: A linear function \(f\) satisfies \(f(<<u>>)=<<v>>\) and \(f(<<w>>)-f(<<u>>)=<<delta>>\). What
-    is \(f(<<target>>)\)?
+  text: A line has equation \(<<a>>x+<<c>>y=<<d>>\). A second line is perpendicular to this line and passes through \((<<x>>,<<y>>)\). If its equation is \(y=mx+b\), what is the value of \(b\)?
 options:
-  A: '-5'
-  B: '-1'
-  C: '7'
-  D: '20'
+  A: '3.5'
+  B: '11.0'
+  C: '17.0'
+  D: '30.5'
 key: A
