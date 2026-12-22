@@ -30,11 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A local-history researcher compared a hall’s programs with a clinic intake log filed in 1941,
-    the year the building began serving patients. A program dated 1940 identifies that season as the
-    organizers’ fifth and final one, and the 1941 log records the building’s conversion to clinic use.
-    If the hall were still operating as a lecture venue at this moment, its organizers ______ the
-    season’s opening lecture in progress this year.
+  - 'A local-history researcher is describing the hall as it stands today: it now serves as a clinic.
+    A clinic intake log filed in 1941 records the building’s conversion, and a program dated 1940 calls
+    that season the organizers’ fifth and final one. If the hall were still a lecture venue today, its
+    organizers ______ the season’s opening lecture right now, midway through the scheduled talk.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,26 +45,27 @@ options:
 key: A
 support:
   quotes:
-  - A program dated 1940 identifies that season as the organizers’ fifth and final one
-  - If the hall were still operating as a lecture venue at this moment
-  - the season’s opening lecture in progress this year
+  - 'A local-history researcher is describing the hall as it stands today: it now serves as a clinic.'
+  - 'a program dated 1940 calls that season the organizers’ fifth and final one.'
+  - 'If the hall were still a lecture venue today'
+  - 'its organizers ______ the season’s opening lecture right now'
   convention: present-counterfactual-conditional
 rationale:
 - type: paragraph
-  text: Choice A is correct. The 1940 program identifies the fifth season as the final one, and the 1941 log is evidence of the building’s historical conversion to clinic use. The condition imagines a situation contrary to the hall’s documented present use; “would be presenting” expresses a lecture underway at the stated moment.
+  text: Choice A is correct. The hall’s present use as a clinic makes the if-clause a contrary-to-fact present condition. “Right now, midway through the scheduled talk” places the imagined result in progress at the present moment, so “would be presenting” has the required conditional and progressive meanings. The dated records establish why the lecture venue is hypothetical; they do not themselves establish its current use.
 - type: paragraph
-  text: Choice B is incorrect. “Are presenting” describes an actual present activity, which conflicts with the records showing that the hall stopped hosting talks.
+  text: Choice B is incorrect. “Are presenting” describes an actual present activity and does not mark the result as conditional on the hall’s hypothetical use as a lecture venue.
 - type: paragraph
-  text: Choice C is incorrect. “Had presented” describes a completed past event and does not express the result of the present-day hypothetical condition.
+  text: Choice C is incorrect. “Had presented” places a completed event before a past reference point, but the sentence asks what would be happening now under a present hypothetical condition.
 - type: paragraph
-  text: Choice D is incorrect. “Would have presented” describes a completed result, not a lecture in progress at the stated moment.
+  text: Choice D is incorrect. “Would have presented” gives a completed hypothetical result; “right now, midway through the scheduled talk” requires an ongoing result at the present moment.
 distractors:
 - option: B
   error: actual-present-for-counterfactual-result
-  note: “Are presenting” describes an actual present activity, which conflicts with the records showing that the hall stopped hosting talks.
+  note: “Are presenting” describes an actual present activity rather than the result of the contrary-to-fact present condition.
 - option: C
   error: past-completion-for-present-counterfactual
-  note: “Had presented” describes a completed past event and does not express the result of the present-day hypothetical condition.
+  note: “Had presented” describes a completed event before a past reference point, not an ongoing result now.
 - option: D
   error: past-counterfactual-for-present-counterfactual
-  note: “Would have presented” describes a completed result, not a lecture in progress at the stated moment.
+  note: “Would have presented” describes a completed hypothetical result, not an ongoing event at the present reference time.

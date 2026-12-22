@@ -55,11 +55,12 @@ stem:
 options:
   A: Overall, every-third-day watering had six more survivors, though within-placement differences
     reversed and placement conditions were uncontrolled.
-  B: Near the window, daily watering had two more survivors, so daily watering was more successful overall.
+  B: Pooled across placements, daily watering had more survivors, although the uncontrolled conditions
+    prevent attributing the difference to schedule alone.
   C: Away from the window, every-third-day watering had eight more survivors, establishing that schedule
     as the cause of the overall advantage.
-  D: The within-placement differences cancel, since the schedules differ by two near the window and
-    eight away from it.
+  D: Pooled across placements, every-third-day watering had more survivors, and the placement-specific
+    results point in the same direction; uncontrolled conditions still limit causal claims.
 key: A
 support:
   quotes:
@@ -75,23 +76,25 @@ rationale:
     by placement. Uncontrolled light and temperature limit explanations for the reversal, and the
     unspecified assignment method limits causal claims about the pooled difference.
 - type: paragraph
-  text: Choice B is incorrect. The near-window counts are 20 and 18, but they do not establish that daily
-    watering was more successful overall; the away-from-window counts favor the other schedule by eight.
+  text: Choice B is incorrect. Adding the counts gives 25 daily survivors (20 + 5) and 31 every-third-day
+    survivors (18 + 13), so the stated pooled direction is reversed. Its caution about causation is
+    appropriate but cannot repair the count.
 - type: paragraph
   text: Choice C is incorrect. The away-from-window counts favor every-third-day watering by eight, but
     the near-window counts favor daily watering by two. One within-placement difference cannot establish
     causation for the pooled result; the assignment method is unspecified and light and temperature were
     not separately controlled. The reversal is compatible with a schedule effect that varies by placement.
 - type: paragraph
-  text: "Choice D is incorrect. The differences do not cancel: daily leads by two near the window, while
-    every-third-day leads by eight away from it, producing a six-survivor pooled difference."
+  text: 'Choice D is incorrect. The pooled every-third-day total is indeed higher (31 versus 25), but
+    the placement-specific results do not point in the same direction: daily watering leads near the
+    window (20 versus 18), while every-third-day watering leads away from it (13 versus 5).'
 distractors:
 - option: B
-  error: overgeneralizes-one-stratum
-  note: The near-window counts favor daily watering by two, but the away-from-window counts favor the other schedule by eight.
+  error: reverses-pooled-count
+  note: Adding both placements gives 25 daily survivors and 31 every-third-day survivors, opposite to the stated pooled direction.
 - option: C
   error: overstates-stratum-causation
   note: The away-from-window counts favor every-third-day by eight, but near-window counts reverse the direction and conditions were uncontrolled.
 - option: D
-  error: misreads-differences
-  note: Differences of two and eight do not cancel; they point in opposite directions, leaving a pooled six-survivor advantage.
+  error: misses-interaction-direction
+  note: The pooled total favors every-third-day watering, but the two placements favor different schedules.
