@@ -30,8 +30,9 @@ fingerprint:
   direction: find-linear-coefficient
 stem:
 - type: paragraph
-  text: After expanding and combining like terms, what is the coefficient of \(x\) in
-    \((x+3)(x-2)-(2x+1)(x-4)\)?
+  text: For \(x>4\), the difference between the areas of two rectangular beds with side lengths
+    \(x+3\), \(x-2\) and \(2x+1\), \(x-4\) meters is \((x+3)(x-2)-(2x+1)(x-4)\).
+    After expanding, what is the coefficient of \(x\)?
 rationale:
 - type: paragraph
   text: Expanding gives \(x^2+x-6-(2x^2-7x-4)=-x^2+8x-2\), so the coefficient of
@@ -57,7 +58,8 @@ params:
 task: coefficient of
 bindings:
 - in: stem
-  text: After expanding and combining like terms, what is the coefficient of \(x\) in
-    \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\)?
+  text: For \(x>4\), the difference between the areas of two rectangular beds with side lengths
+    \(x+<<a>>\), \(x-<<b>>\) and \(<<c>>x+<<d>>\), \(x-<<e>>\) meters is
+    \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). After expanding, what is the coefficient of \(x\)?
 key:
 - '8'
