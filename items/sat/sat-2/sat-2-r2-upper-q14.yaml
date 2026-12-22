@@ -36,15 +36,19 @@ passage:
     hired speakers of that language to review those entries before opening the catalog. She kept
     the volunteer wording alongside each review and marked which descriptions remained unchecked.
     The archive’s launch notice also promised visitors that labels would distinguish specific topics,
-    not just document types.
+    not just document types. Because unchecked descriptions could still be searched, the coordinator
+    had to make their provisional status clear while improving the thin coverage.
 stem:
 - type: paragraph
   text: Which inference about the coordinator’s response is best supported?
 options:
-  A: She viewed volunteer descriptions as harmful because their number had doubled.
-  B: She kept unchecked entries visible so visitors could treat them as verified labels.
-  C: She hired language speakers mainly to reduce the number of searchable descriptions.
-  D: She sought review to meet the promised specificity while retaining volunteer entries for checking.
+  A: She treated the growth in volunteer activity as evidence that specialist review was no longer needed.
+  B: She preserved unchecked entries as searchable material but marked them so they would not be
+    mistaken for confirmed descriptions.
+  C: She hired language speakers to replace volunteer wording, since only specialist labels could be
+    included in a searchable catalog.
+  D: She used review to improve topic-level coverage while keeping contributions available with their
+    verification status visible.
 key: D
 support:
   quotes:
@@ -53,26 +57,27 @@ support:
   - marked which descriptions remained unchecked
 rationale:
 - type: paragraph
-  text: Choice D is correct. Generic labels did not meet the stated aim of distinguishing topics;
-    she retained them with review status while specialists address the gap.
+  text: Choice D is correct. The broad labels fell short of the promised topic-level detail, and the
+    visible status allows volunteer work to remain while specialists address that specific gap.
 - type: paragraph
-  text: Choice A is incorrect. The passage reports a coverage gap in one language, not that the
-    larger number of descriptions caused harm.
+  text: Choice A is incorrect. More descriptions did not resolve the language-specific coverage gap,
+    so the passage gives a reason for targeted review.
 - type: paragraph
-  text: Choice B is incorrect. She explicitly marked unchecked entries; the passage does not present
-    them as verified.
+  text: Choice B is incorrect. Marking unchecked entries communicates provisional status rather than
+    inviting visitors to assume that they have been confirmed.
 - type: paragraph
-  text: Choice C is incorrect. The stated problem is generic labeling, and the coordinator keeps
-    the descriptions rather than reducing their number.
+  text: Choice C is incorrect. The passage says she retained volunteer wording alongside reviews;
+    specialists were hired to address the language gap, not to replace all contributions.
 distractors:
 - option: A
   error: misreads-quantity
-  note: The passage reports a coverage gap in one language, not that the larger number of descriptions
-    caused harm.
+  note: More descriptions did not resolve the language-specific coverage gap, so the passage gives
+    a reason for targeted review.
 - option: B
   error: ignores-review-status
-  note: She explicitly marked unchecked entries; the passage does not present them as verified.
+  note: Marking unchecked entries communicates provisional status rather than inviting visitors to
+    assume that they have been confirmed.
 - option: C
   error: mistakes-purpose
-  note: The stated problem is generic labeling, and the coordinator keeps the descriptions rather
-    than reducing their number.
+  note: The passage says she retained volunteer wording alongside reviews; specialists were hired to
+    address the language gap, not to replace all contributions.
