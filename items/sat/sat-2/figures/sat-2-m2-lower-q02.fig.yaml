@@ -1,37 +1,31 @@
 schema_version: 1
 id: sat-2-m2-lower-q02
 kind: function-graph
-title: Water amount W (liters) by time t (minutes)
+title: Water by time
 window:
-  x:
-  - 0
-  - 6
-  y:
-  - 0
-  - 36
+  x: [0, 10]
+  y: [0, 22]
 grid:
-  step: 3
+  step: 2
 scale: 16
 curves:
 - id: line
-  expr: 4*x+5
-  domain:
-  - 0
-  - 6
+  expr: 2.5*x+1
+  domain: [0, 8]
 points:
 - curve: line
   x: 0
-  y: 5
+  y: 1
   mark: filled
   label:
-    text: (0, 5)
+    text: (0, 1)
     dx: 8
     dy: -8
 - curve: line
-  x: 6
-  y: 29
+  x: 8
+  y: 21
   mark: filled
   label:
-    text: (6, 29)
-    dx: -46
-    dy: 14
+    text: (8, 21)
+    dx: -48
+    dy: -8
