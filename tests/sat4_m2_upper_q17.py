@@ -234,7 +234,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q21") if item is None else item
-    a, b, c, d, e, f, g, h = checks.inputs(
+    coef, c1, d1, known_x, shift1, d2, rhs1, rhsd1, c2, d3, shift2, d4, rhs2, rhsd2 = checks.inputs(
         item,
         "a",
         "b",
@@ -244,42 +244,60 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "f",
         "g",
         "h",
-        task=r"What is the value of \(x\)?",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        task="what positive value of",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "Solve the equation "
-                    r"\(\frac{<<a>>(<<b>>x-<<c>>)}{<<d>>}-\frac{x+<<e>>}{<<f>>}"
-                    r"=\frac{<<g>>}{<<h>>}\). What is the value of \(x\)?"
+                    "A number \\(a\\) makes \\(\\frac{<<a>>a-<<b>>}{<<c>>}-"
+                    "\\frac{<<d>>+<<e>>}{<<f>>}=\\frac{<<g>>}{<<h>>}\\) true. "
+                    "Using that value of \\(a\\), "
+                    "what positive value of \\(x\\) satisfies \\(\\frac{ax-<<i>>}{<<j>>}-"
+                    "\\frac{x+<<k>>}{<<l>>}=\\frac{<<m>>}{<<n>>}\\)?"
                 ),
             )
         ],
     )
-    den = d * f * h
-    numerator = a * b * (den // d) - (den // f)  # coefficient after clearing
-    const = a * c * (den // d) + e * (den // f) + g * (den // h)
-    value = Fraction(const, numerator)
-    checks.need(
-        value == Fraction(59, 14)
-        and Fraction(3 * (2 * value - 5), 4) - Fraction(value + 1, 3) == Fraction(5, 6),
-        "equation solution failed",
+    first_sub = Fraction(rhs1, rhsd1) + Fraction(known_x + shift1, d2)
+    recovered = (d1 * first_sub + c1) / known_x
+    value = (Fraction(rhs2, rhsd2) + Fraction(c2, d3) + Fraction(shift2, d4)) / (
+        Fraction(recovered, d3) - Fraction(1, d4)
     )
-    # Substitution into the original fractions and cleared equation are independent checks.
-    checks.need(9 * (2 * value - 5) - 4 * (value + 1) == 10, "cleared-equation check failed")
+    checks.need(
+        coef == 3 and recovered == 2 and value == Fraction(11, 4) and value > 0,
+        "coefficient recovery or constrained solution failed",
+    )
+    checks.need(
+        Fraction(coef * recovered - c1, d1) - Fraction(known_x + shift1, d2)
+        == Fraction(rhs1, rhsd1),
+        "first equation substitution failed",
+    )
+    checks.need(
+        Fraction(recovered * value - c2, d3) - Fraction(value + shift2, d4)
+        == Fraction(rhs2, rhsd2),
+        "second equation substitution failed",
+    )
     options = {k: Fraction(v) for k, v in item["options"].items()}
     checks.need(
         [k for k, v in options.items() if v == value] == [item["key"]], "equation key mismatch"
     )
     wrong = {
-        "omits-variable-term": Fraction(59, 18),
-        "constant-subtraction-arithmetic": Fraction(9, 2),
-        "divides-by-right-side": Fraction(59, 10),
+        "omits-right-side": Fraction(7, 4),
+        "treats-fraction-as-one": Fraction(19, 4),
+        "omits-coefficient": Fraction(11),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact", "LCD gives 14x=59", ["clear denominators", "substitute into original equation"]
+        "exact",
+        "first equation gives a=2; then 4x=11",
+        ["recover the coefficient", "substitute and solve"],
     )
 
 
