@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-discounted-price
+  concept: percentage-decrease
+  evidence_kind: contextual-price
+  direction: find-sale-price
+stem:
+- type: paragraph
+  text: A jacket originally costs 225 dollars. During a sale, its price is reduced by 20% of the original
+    price. What is its sale price, in dollars?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The discount is 20% of 225, or 45, so the sale price is 225 − 45 = 180 dollars.
+    Equivalently, 80% of the original price remains, and 225 × 0.80 = 180.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+- type: paragraph
+  text: 'Choice C is incorrect. Finds 20% of 160 rather than of the original price: 225 − 0.20(160) =
+    193.'
+- type: paragraph
+  text: Choice D is incorrect. Reports the original price without applying the discount.
+distractors:
+- option: A
+  error: uses-wrong-percent
+  note: 'Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+- option: C
+  error: uses-wrong-base
+  note: 'Finds 20% of 160 rather than of the original price: 225 − 0.20(160) = 193.'
+- option: D
+  error: ignores-discount
+  note: Reports the original price without applying the discount.
+skeleton: Find a percentage discount of an original price and subtract it from the original price.
+params:
+  price: 225
+  pct: 20
+task: What is its sale price, in dollars?
+bindings:
+- in: stem
+  text: A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of
+    the original price. What is its sale price, in dollars?
+- in: path
+  text: <<price>>*(1-<<pct>>/100)
+options:
+  A: '171'
+  B: '180'
+  C: '193'
+  D: '225'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 225*(1-20/100)
+  reads: the sale price is 180 dollars
