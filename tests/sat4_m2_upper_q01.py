@@ -221,6 +221,10 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
         curve["expr"] == f"(x-{int(h)})^{int(p)}-{int(k)}" and curve["domain"] == [-4, 5],
         "graph equation/domain differs",
     )
+    need(
+        spec["points"] == [{"curve": "g", "x": -3, "y": 1}, {"curve": "g", "x": 5, "y": 1}],
+        "marked graph readings differ",
+    )
     dx2 = target + k
     need(dx2 == 16 and p == 2 and h == 1, "intersection values differ")
     # Solve the displayed quadratic and independently substitute both roots.
@@ -247,8 +251,8 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
     return record(
         "exact",
-        "solve and read the graph intersections",
-        ["square root displacement", "substitute x values in displayed function"],
+        "read both marked graph intersections and compare signed coordinates",
+        ["compare -3 and 5", "substitute both coordinates in the displayed function"],
     )
 
 

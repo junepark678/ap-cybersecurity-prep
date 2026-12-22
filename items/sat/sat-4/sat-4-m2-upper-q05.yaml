@@ -30,16 +30,17 @@ fingerprint:
   direction: find-smaller-solution
 stem:
 - type: paragraph
-  text: In the \(xy\)-plane, the graph of \(y=g(x)\) is shown.
+  text: A trail marker divides a straight path. Signed position \(x\) measures distance
+    from the marker in meters, with negative values on one side and positive values
+    on the other. The graph shows \(y=g(x)\) for positions along the path.
 - type: figure
 - type: paragraph
   text: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph is y=(x−1)^2−15, with vertex at (1,−15). At height y=1, the graph
-    is 16 units above the vertex, so the horizontal displacement from x=1 is 4 units. The intersections
-    have x=−3 and x=5; the smaller coordinate is −3. Equivalently, solving (x−1)^2−15=1 gives (x−1)^2=16,
-    so x=−3 or x=5.
+  text: Choice A is correct. Reading the marked points where the graph has height 1 gives
+    signed positions \(x=-3\) and \(x=5\). Since \(-3<5\), the smaller x-coordinate
+    is \(-3\).
 - type: paragraph
   text: Choice B is incorrect. Reports the x-coordinate of the origin rather than a point where the curve
     reaches the stated height.
@@ -85,7 +86,8 @@ key: A
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
   svg: figures/sat-4-m2-upper-q05.svg
-  alt: Graph of the curve y = g(x) on the interval from x = −4 to 5, with no marked points.
+  alt: Graph of the curve y = g(x) on the interval from x = −4 to 5, with 2 marked points.
   long_description: Reading from left to right, the curve y = g(x) starts at (−4, 10), falls to a low
     point at (1, −15) and rises to (5, 1). The curve y = g(x) crosses the x-axis from above to below at
-    x = about −2.87 and crosses the x-axis from below to above at x = about 4.87.
+    x = about −2.87 and crosses the x-axis from below to above at x = about 4.87. The curve y = g(x) has
+    the marked points (−3, 1) and (5, 1).

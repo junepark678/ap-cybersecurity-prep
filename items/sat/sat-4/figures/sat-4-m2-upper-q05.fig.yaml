@@ -23,3 +23,10 @@ curves:
     text: y = g(x)
     x: '-2'
     y: '9'
+points:
+- curve: g
+  x: -3
+  y: 1
+- curve: g
+  x: 5
+  y: 1
