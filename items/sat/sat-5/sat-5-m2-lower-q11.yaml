@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-cost-intersection
+  concept: two-variable-linear-equations
+  evidence_kind: contextual-linear-models
+  direction: find-intersection-input
+stem:
+- type: paragraph
+  text: A delivery service charges a base fee plus a constant charge for each mile. Plan A costs \(4m+6\)
+    dollars for \(m\) miles, and Plan B costs \(2m+24\) dollars. At how many miles do the plans cost the
+    same?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Equal costs satisfy 4m+6=2m+24. Subtracting 2m and then 6 gives 2m=18, so
+    m=9. Independently, Plan A charges 2 dollars more per mile but starts 18 dollars below Plan B, so
+    the costs meet after 18 divided by 2, or 9 miles.
+- type: paragraph
+  text: Choice A is incorrect. Uses the sum of the per-mile rates, 4+2=6, instead of their difference,
+    then computes the 18-dollar fee gap divided by 6 as 3.
+- type: paragraph
+  text: Choice B is incorrect. Uses 14 dollars as the base-fee gap, subtracting 4 from the correct gap
+    24−6=18, then divides by 2 to get 7.
+- type: paragraph
+  text: Choice C is incorrect. Uses 16 dollars as the base-fee gap, subtracting 2 from the correct gap
+    24−6=18, then divides by 2 to get 8.
+distractors:
+- option: A
+  error: adds-rate-magnitudes
+  note: Uses the sum of the per-mile rates, 4+2=6, instead of their difference, then computes the 18-dollar
+    fee gap divided by 6 as 3.
+- option: B
+  error: understates-base-fee-gap
+  note: Uses 14 dollars as the base-fee gap, subtracting 4 from the correct gap 24−6=18, then divides
+    by 2 to get 7.
+- option: C
+  error: understates-base-fee-gap-by-two
+  note: Uses 16 dollars as the base-fee gap, subtracting 2 from the correct gap 24−6=18, then divides
+    by 2 to get 8.
+skeleton: Set two linear cost expressions equal and solve the resulting equation in one variable.
+params:
+  ra: 4
+  ba: 6
+  rb: 2
+  bb: 24
+task: At how many miles do the plans cost the same?
+bindings:
+- in: stem
+  text: A delivery service charges a base fee plus a constant charge for each mile. Plan A costs \(<<ra>>m+<<ba>>\)
+    dollars for \(m\) miles, and Plan B costs \(<<rb>>m+<<bb>>\) dollars. At how many miles do the plans
+    cost the same?
+options:
+  A: '3'
+  B: '7'
+  C: '8'
+  D: '9'
+key: D

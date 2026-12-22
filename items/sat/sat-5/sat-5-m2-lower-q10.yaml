@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-and-combine
+  concept: equivalent-linear-expression
+  evidence_kind: symbolic-expression
+  direction: rewrite-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(3(4x+5)-7x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distributing gives 12x+15−7x=5x+15. Factoring the x-terms first gives (12−7)x+15=5x+15,
+    confirming the equivalent expression.
+- type: paragraph
+  text: Choice A is incorrect. Distributes to get 12x+15, then subtracts 7 from the constant instead of
+    subtracting 7x, giving 12x+8.
+- type: paragraph
+  text: Choice B is incorrect. Distributes the first product but omits the final subtraction term, leaving
+    12x+15.
+- type: paragraph
+  text: Choice D is incorrect. Distributes to get 12x+15, then combines 12x and 7x by addition, giving
+    19x+15.
+distractors:
+- option: A
+  error: treats-variable-term-as-constant
+  note: Distributes to get 12x+15, then subtracts 7 from the constant instead of subtracting 7x, giving
+    12x+8.
+- option: B
+  error: drops-subtracted-variable-term
+  note: Distributes the first product but omits the final subtraction term, leaving 12x+15.
+- option: D
+  error: adds-x-coefficients
+  note: Distributes to get 12x+15, then combines 12x and 7x by addition, giving 19x+15.
+skeleton: Distribute a factor, combine like terms, then factor the resulting linear expression.
+params:
+  a: 3
+  b: 4
+  c: 5
+  d: 7
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<a>>(<<b>>x+<<c>>)-<<d>>x\)?
+options:
+  A: 12x+8
+  B: 12x+15
+  C: 5x+15
+  D: 19x+15
+key: C
