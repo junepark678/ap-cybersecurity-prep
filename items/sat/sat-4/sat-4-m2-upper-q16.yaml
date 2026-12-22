@@ -10,68 +10,55 @@ slot:
   difficulty: hard
   pretest: false
   format: choice-4
-  stimulus:
-    kind: none
-    graphic: none
+  stimulus: {kind: none, graphic: none}
   seconds: 105
   calculator_use: none
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: quadratic-from-symmetric-values
-  concept: vertex-form
-  evidence_kind: three-point-numeric
-  direction: evaluate-function
+  task_shape: quadratic-parameter-from-vertex-and-point
+  concept: vertex-form-and-transformation
+  evidence_kind: vertex-and-transformed-point
+  direction: infer-scale-and-evaluate
 stem:
 - type: paragraph
-  text: A function is defined by (f(x)=a(x-h)^2+k), where (a> 0). Its graph passes through ((1,11)), ((5,11)),
-    and ((3,3)). What is (f(7))?
+  text: A quadratic function has vertex \((2,1)\) and can be written as \(f(x)=a(x-2)^2+1\). A transformation of its graph sends the point \((-1,28)\) on the graph to \((5,28)\). What is \(f(5)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The equal outputs at x=1 and x=5 put the axis of symmetry halfway between
-    them, at x=3. Since f(3)=3, the vertex is (3,3). Using (1,11), 11=a(1−3)^2+3, so a=2. Thus f(7)=2(7−3)^2+3=35.
-    Independently, f(x)=2(x−3)^2+3 expands to 2x²−12x+21, and f(7)=98−84+21=35.
+  text: Choice B is correct. The stated vertex fixes the horizontal and vertical shifts at 2 and 1. Since \((-1,28)\) is on the graph, \(28=a(-1-2)^2+1\), so \(9a=27\) and \(a=3\). Then \(f(5)=3(5-2)^2+1=28\). Independently, the point's distance from the vertex is 3, so the rise 27 over the squared distance 9 gives scale 3; the query is also 3 units from the vertex and therefore has output \(1+3(9)=28\).
 - type: paragraph
-  text: 'Choice A is incorrect. Uses the correct a and vertex but subtracts k: 2(7−3)^2−3=29.'
+  text: Choice A is incorrect. It uses 2 as the scale, yielding \(2(3)^2+1=19\).
 - type: paragraph
-  text: 'Choice C is incorrect. Uses the side-point output 11 in place of the vertex output 3: 2(4)^2+11=43.'
+  text: Choice C is incorrect. It adds the vertex height to the point height when finding the rise, using \(a=(28+1)/9\); this gives \((29/9)(9)+1=30\).
 - type: paragraph
-  text: Choice D is incorrect. Uses 5 instead of the correct horizontal distance 4, giving 2(5)^2+3=53.
+  text: Choice D is incorrect. It uses the point's output 28 as the vertical offset instead of the vertex height, giving \(3(3)^2+28=55\).
 distractors:
 - option: A
-  error: subtracts-vertical-offset
-  note: 'Uses the correct a and vertex but subtracts k: 2(7−3)^2−3=29.'
+  error: uses-scale-two
+  note: Uses 2 instead of the scale found from the point, giving \(2(3)^2+1=19\).
 - option: C
-  error: uses-side-output-as-offset
-  note: 'Uses the side-point output 11 in place of the vertex output 3: 2(4)^2+11=43.'
+  error: adds-vertex-to-point-heights
+  note: Adds 28 and 1 to find the rise, so \(a=29/9\) and the output is 30.
 - option: D
-  error: uses-distance-five
-  note: Uses 5 instead of the correct horizontal distance 4, giving 2(5)^2+3=53.
-skeleton: Use symmetry to locate the vertex, determine a vertical scale factor, then evaluate the quadratic
-  function at another input.
+  error: uses-point-height-as-offset
+  note: Uses 28 as the vertical offset, giving \(3(3)^2+28=55\).
+skeleton: Use a vertex and a transformed point to determine a quadratic scale, then evaluate the function at a reflected input.
 params:
-  xleft: 1
-  xright: 5
-  xmid: 3
-  yside: 11
-  yvertex: 3
-  xquery: 7
-  zero: 0
+  h: 2
+  k: 1
+  xpoint: -1
+  ypoint: 28
+  xquery: 5
   power: 2
 task: What is
 bindings:
 - in: stem
-  text: A function is defined by (f(x)=a(x-h)^<<power>>+k), where (a> <<zero>>). Its graph passes through
-    ((<<xleft>>,<<yside>>)), ((<<xright>>,<<yside>>)), and ((<<xmid>>,<<yvertex>>)). What is (f(<<xquery>>))?
+  text: A quadratic function has vertex \((<<h>>,<<k>>)\) and can be written as \(f(x)=a(x-<<h>>)^<<power>>+<<k>>\). A transformation of its graph sends the point \((<<xpoint>>,<<ypoint>>)\) on the graph to \((<<xquery>>,<<ypoint>>)\). What is \(f(<<xquery>>)\)?
 options:
-  A: '29'
-  B: '35'
-  C: '43'
-  D: '53'
+  A: '19'
+  B: '28'
+  C: '30'
+  D: '55'
 key: B
