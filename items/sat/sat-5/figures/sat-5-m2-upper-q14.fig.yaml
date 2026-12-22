@@ -1,31 +1,41 @@
 schema_version: 1
 id: sat-5-m2-upper-q14
 kind: geometry
-title: Right triangle with side lengths in units
-scale: 20
+title: Right triangle and altitude to hypotenuse
+scale: 16
 points:
-- id: C
-  x: 0
-  y: 0
-  label: C
 - id: A
-  x: 15
+  x: 0
   y: 0
   label: A
+- id: D
+  x: 16
+  y: 0
+  label: D
 - id: B
-  x: 0
-  y: 8
+  x: 25
+  y: 0
   label: B
+- id: C
+  x: 16
+  y: 12
+  label: C
 segments:
-- from: C
-  to: A
-  label: '15'
-- from: C
+- from: A
+  to: D
+  label: '16'
+- from: D
   to: B
-  label: '8'
+  label: '9'
 - from: A
   to: B
-  label: '17'
+  label: '25'
+- from: C
+  to: A
+- from: C
+  to: B
+- from: C
+  to: D
 angles:
 - at: C
   from: A
