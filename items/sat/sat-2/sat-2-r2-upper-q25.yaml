@@ -37,12 +37,12 @@ passage:
     ______ a maker should compare features without treating one as a proven way to change sustain.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition, given both the comparisons among bells and the limits of the records?
+  text: Which choice completes the text with the most logical transition?
 options:
   A: For instance,
-  B: By contrast,
-  C: In the meantime,
-  D: Therefore,
+  B: Granted,
+  C: Similarly,
+  D: Accordingly,
 key: D
 support:
   quotes:
@@ -52,18 +52,14 @@ support:
   - compare features without treating one as a proven way to change sustain
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The observations show that width does not consistently predict sustain, while the records cannot establish
-    that changing alloy or thickness causes longer sustain. The recommendation therefore calls for
-    comparing features without claiming a proven causal lever.'
+  text: 'Choice D is correct. The records show both variation among equal-width bells and an inconsistent relationship between width and sustain across the books. Since they list finished bells rather than controlled trials, a maker can compare combinations in the records but cannot infer that changing one feature will lengthen sustain; the recommendation follows from both the comparison and its evidentiary limit.'
 - type: paragraph
   text: Choice A is incorrect. The final sentence generalizes from the variation and the records’ limits; it does not provide an
     additional bell as an instance.
 - type: paragraph
-  text: Choice B is incorrect. The recommendation combines the inconsistent width pattern with the lack of controlled evidence; it
-    does not counter an opposing claim.
+  text: Choice B is incorrect. The recommendation follows from the observations and the books’ limits; it does not concede an opposing claim before making a point despite it.
 - type: paragraph
-  text: Choice C is incorrect. The recommendation is not timed between events; it follows from what the comparisons suggest and what
-    the account books cannot establish.
+  text: 'Choice C is incorrect. The records do not present parallel findings that simply reinforce one another: the equal-width comparison shows variation, while width is inconsistent across both books.'
 distractors:
 - option: A
   error: recommendation-for-example
@@ -74,6 +70,5 @@ distractors:
   note: The recommendation does not concede or counter an opposing claim; it follows from the stated limitation
     of width as a rule.
 - option: C
-  error: time-marker-for-implication
-  note: The sentence does not place the recommendation at a time between events; it gives a practical
-    implication of the records.
+  error: similarity-for-synthesis
+  note: The two record patterns differ in what they establish, and the recommendation synthesizes them with the causal limitation.
