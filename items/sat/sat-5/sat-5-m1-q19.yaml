@@ -1,0 +1,115 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: composite-panel-area-and-coating
+  concept: rectangle-subtraction-and-unit-rate
+  evidence_kind: geometry-figure-and-context
+  direction: find-total-material
+stem:
+- type: paragraph
+  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. The four
+    labelled lengths are in centimeters. Each square centimeter of the remaining panel requires 8 milliliters
+    of coating.
+- type: figure
+- type: paragraph
+  text: How many milliliters of coating are needed for the entire remaining panel?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The full panel area is \(16\times12=192\) square centimeters. The cutout
+    is \(10\times5=50\) square centimeters, so the remaining area is \(192-50=142\). At 8 milliliters
+    per square centimeter, the panel needs \(142\times8=1{,}136\) milliliters.
+- type: paragraph
+  text: Choice B is incorrect. Uses 7 as the cutout height instead of the labelled 5, giving \(16\times12-10\times7=122\)
+    and then \(122\times8=976\).
+- type: paragraph
+  text: 'Choice C is incorrect. Counts the cutout rectangle as part of the panel: \(16\times7+10\times5=162\),
+    then \(162\times8=1{,}296\).'
+- type: paragraph
+  text: 'Choice D is incorrect. Uses the bounding rectangle without removing the notch: \(16\times12\times8=1{,}536\).'
+distractors:
+- option: B
+  error: panel-width-as-notch-height
+  note: Uses 7 as the cutout height instead of the labelled 5, giving \(16\times12-10\times7=122\) and
+    then \(122\times8=976\).
+- option: C
+  error: adds-cutout-to-lower-rectangle
+  note: 'Counts the cutout rectangle as part of the panel: \(16\times7+10\times5=162\), then \(162\times8=1{,}296\).'
+- option: D
+  error: coats-full-bounding-rectangle
+  note: 'Uses the bounding rectangle without removing the notch: \(16\times12\times8=1{,}536\).'
+skeleton: Find the panel area by subtracting the rectangular corner cutout from the full rectangle, then
+  apply the coating rate to the remaining area.
+params:
+  width: 16
+  height: 12
+  cut_width: 10
+  notch_height: 5
+  top_stub: 6
+  rate: 8
+task: How many milliliters of coating are needed for the entire remaining panel?
+bindings:
+- in: stem
+  text: A workshop cuts a rectangular notch from one corner of a rectangular panel, as shown. The four
+    labelled lengths are in centimeters. Each square centimeter of the remaining panel requires <<rate>>
+    milliliters of coating.
+- in: figure
+  at: segments.ab.label
+  text: <<width>>
+- in: figure
+  at: segments.ad.label
+  text: <<height>>
+- in: figure
+  at: segments.ce.label
+  text: <<top_stub>>
+- in: figure
+  at: segments.ef.label
+  text: <<notch_height>>
+- in: figure
+  at: segments.fg.label
+  text: <<cut_width>>
+- in: figure
+  at: title
+  text: L-shaped panel with a rectangular cutout
+options:
+  A: 1,136
+  B: '976'
+  C: 1,296
+  D: 1,536
+key: A
+calculator_path:
+- op: evaluate
+  expr: 16*12-10*5
+  reads: '142'
+- op: evaluate
+  expr: (16*12-10*5)*8
+  reads: '1136'
+figure:
+  spec: figures/sat-5-m1-q19.fig.yaml
+  svg: figures/sat-5-m1-q19.svg
+  alt: 'Diagram: L-shaped panel with a rectangular cutout. It shows 7 labelled points and 7 segments.'
+  long_description: The labelled points are A, B, C, D, E, F and G. Segment AB is labelled 16. Segment
+    BC has no label. Segment CE is labelled 6. Segment EF is labelled 5. Segment FG is labelled 10. Segment
+    GA has no label. Segment AD is labelled 12.
