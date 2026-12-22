@@ -30,51 +30,43 @@ fingerprint:
   direction: evaluate-intermediate-input
 stem:
 - type: paragraph
-  text: A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(1)=18\)
-    and \(f(3)=162\), what value does the function have at \(x=2\)?
+  text: A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(0)=4\)
+    and \(f(2)=100\), what value does the function have at \(x=1\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Dividing the values gives b^(3−1)=162/18=9. Since b is positive, b=3. Then
-    a=18/3=6, so f(2)=6·3²=54. Independently, the inputs 1, 2, and 3 form consecutive steps in a geometric
-    sequence; the middle value is the geometric mean √(18·162)=√2916=54.
+  text: Choice B is correct. Dividing the values gives \(b^{2−0}=100/4=25\), so the positive growth factor is \(b=5\). Since \(f(0)=a=4\), \(f(1)=4·5=20\). The value is also the geometric mean \(\sqrt{4·100}=20\).
 - type: paragraph
-  text: Choice A is incorrect. Reports the first given function value, 18, and adds 1 for the one-step
-    advance instead of multiplying by the growth factor; this produces 19 rather than 18·3=54.
+  text: Choice A is incorrect. Reports the inferred growth factor \(b=5\) as the function value, omitting the factor \(a=4\).
 - type: paragraph
-  text: Choice B is incorrect. Finds b=3 and a=6 but incorrectly squares the leading factor too when evaluating
-    at input 2, obtaining 6²=36; adding 1 for the input step gives 37.
+  text: Choice C is incorrect. Takes the arithmetic midpoint \((4+100)/2=52\), although consecutive exponential values have a geometric, not arithmetic, midpoint.
 - type: paragraph
-  text: Choice D is incorrect. Reports the given value at input 3, 162, then subtracts 61 instead of dividing
-    by the growth factor; this gives 101 rather than 162/3=54.
+  text: Choice D is incorrect. Copies the given value \(f(2)=100\) instead of moving back one input step by dividing by \(b=5\).
 distractors:
 - option: A
-  error: copies-first-endpoint
-  note: Reports the first given function value, 18, and adds 1 for the one-step advance instead of multiplying
-    by the growth factor; this produces 19 rather than 18·3=54.
-- option: B
-  error: squares-leading-factor
-  note: Finds b=3 and a=6 but incorrectly squares the leading factor too when evaluating at input 2, obtaining
-    6²=36; adding 1 for the input step gives 37.
+  error: reports-growth-factor
+  note: Reports the inferred growth factor b=5 as the function value, omitting the factor a=4.
+- option: C
+  error: arithmetic-midpoint
+  note: Takes the arithmetic midpoint (4+100)/2=52 instead of the geometric midpoint.
 - option: D
-  error: copies-third-endpoint
-  note: Reports the given value at input 3, 162, then subtracts 61 instead of dividing by the growth factor;
-    this gives 101 rather than 162/3=54.
+  error: copies-second-endpoint
+  note: Copies the given value f(2)=100 instead of dividing by b=5 to move back one input step.
 skeleton: Infer the growth factor and initial value of an exponential function from two function values,
   then evaluate it at an intermediate input.
 params:
-  x_one: 1
-  y_one: 18
-  x_three: 3
-  y_three: 162
-  x_target: 2
+  x_one: 0
+  y_one: 4
+  x_three: 2
+  y_three: 100
+  x_target: 1
 task: what value does the function have
 bindings:
 - in: stem
   text: A function is defined by \(f(x)=a b^x\), where \(a\) and \(b\) are positive constants. If \(f(<<x_one>>)=<<y_one>>\)
     and \(f(<<x_three>>)=<<y_three>>\), what value does the function have at \(x=<<x_target>>\)?
 options:
-  A: '19'
-  B: '37'
-  C: '54'
-  D: '101'
-key: C
+  A: '5'
+  B: '20'
+  C: '52'
+  D: '100'
+key: B

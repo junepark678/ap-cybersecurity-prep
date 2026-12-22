@@ -256,20 +256,20 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     a = y1 / b**x1
     ans = a * b**t
     gm = Fraction(isqrt(int(y1 * y3)))
-    checks.need((ratio, b, a, ans, gm) == (9, 3, 6, 54, 54), "exponential evaluations disagree")
+    checks.need((ratio, b, a, ans, gm) == (25, 5, 4, 20, 20), "exponential evaluations disagree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [label for label, v in opts.items() if v == ans])
     wrong = {
-        "copies-first-endpoint": 19,
-        "squares-leading-factor": 37,
-        "copies-third-endpoint": 101,
+        "reports-growth-factor": 5,
+        "arithmetic-midpoint": 52,
+        "copies-second-endpoint": 100,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
     checks.need((x1, x3, y1, y3) != (x1, x3, y1, y1), "second function value is unnecessary")
     return checks.record(
         "exact",
-        "b²=162/18=9; f(2)=54=√(18·162)",
+        "b²=100/4=25, so b=5 and a=4; f(1)=20=√(4·100)",
         ["solve a,b then evaluate", "geometric mean of endpoint values"],
         [ans],
     )
