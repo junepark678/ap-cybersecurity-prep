@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="404" height="444" viewBox="0 0 404 444" role="img" font-family="sans-serif" font-size="12">
+<svg xmlns="http://www.w3.org/2000/svg" width="551" height="444" viewBox="0 0 551 444" role="img" font-family="sans-serif" font-size="12">
 <title>Participation and heating-demand decline</title>
-<rect width="404" height="444" fill="#ffffff"/>
+<rect width="551" height="444" fill="#ffffff"/>
 <g id="frame" data-kind="bar-graph" data-ymin="0" data-ymax="80" data-left="62" data-top="62" data-scale="4" data-count="3" data-catw="56">
 <text class="title" x="62" y="22" font-weight="bold" fill="#111111">Participation and heating-demand decline</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
@@ -39,10 +39,10 @@
 <rect class="bar" data-series="decline" data-category="Elm" data-value="4" x="202" y="366" width="17.36" height="16" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
 <text class="value-label" x="210.68" y="361" text-anchor="middle" fill="#111111">4</text>
 <text class="x-title" x="146" y="426" text-anchor="middle" fill="#111111">District</text>
-<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Households and demand (%)</text>
+<text class="y-title" x="62" y="56" text-anchor="start" fill="#111111" font-style="italic">Percent</text>
 <rect class="swatch" x="62" y="30" width="12" height="12" fill="#555555" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="80" y="40" fill="#111111">Participating households</text>
-<rect class="swatch" x="264" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
-<text class="legend" x="282" y="40" fill="#111111">Demand decline</text>
+<text class="legend" x="80" y="40" fill="#111111">Eligible homes participating (%)</text>
+<rect class="swatch" x="320" y="30" width="12" height="12" fill="#bdbdbd" stroke="#111111" stroke-width="1"/>
+<text class="legend" x="338" y="40" fill="#111111">Electricity-use decline (%)</text>
 </g>
 </svg>

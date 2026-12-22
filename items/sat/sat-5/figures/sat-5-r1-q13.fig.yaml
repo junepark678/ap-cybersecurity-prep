@@ -3,20 +3,20 @@ id: sat-5-r1-q13
 kind: bar-graph
 title: Participation and heating-demand decline
 x_label: District
-y_label: Households and demand (%)
+y_label: Percent
 categories:
 - Cedar
 - Birch
 - Elm
 series:
 - id: participation
-  label: Participating households
+  label: Eligible homes participating (%)
   values:
   - 68
   - 44
   - 20
 - id: decline
-  label: Demand decline
+  label: Electricity-use decline (%)
   values:
   - 18
   - 11
