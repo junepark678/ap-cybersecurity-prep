@@ -20,49 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: local-result-versus-broad-claim
+  concept: local-measurement-limits-broad-claim
   evidence_kind: pilot-outcomes
-  direction: concession
+  direction: scope-limitation
 passage:
   kind: text
   paragraphs:
-  - A regional transit board is reviewing a pilot bus lane. During the pilot, buses crossed the central
-    corridor more quickly, while car travel times on nearby streets changed little. The board wants to
-    explain what the pilot showed without claiming that it reduced congestion across the entire region.
+  - 'A regional transit board is evaluating a pilot bus lane on the city’s central corridor. During
+    the trial, buses completed the corridor more quickly, while average car travel times on nearby
+    streets changed little. The board’s summary must distinguish that measured improvement from
+    a broader claim: the pilot did not test whether congestion fell across the entire region.'
 stem:
 - type: paragraph
-  text: The pilot improved bus travel through the corridor, ______ it did not establish a regionwide reduction
-    in congestion.
+  text: The pilot improved bus travel along one corridor; ______, it provides no evidence of a regionwide
+    decline in congestion.
 options:
-  A: however
-  B: therefore
-  C: for example
-  D: but
+  A: therefore
+  B: for example
+  C: similarly
+  D: however
 key: D
 support:
   quotes:
-  - A regional transit board is reviewing a pilot
+  - buses completed the corridor more quickly, while average car travel times on nearby streets
+    changed little
+  - the pilot did not test whether congestion fell across the entire region
 rationale:
 - type: paragraph
-  text: Choice D is correct. The two clauses contrast a supported local result with a broader conclusion
-    the data do not support.
+  text: 'Choice D is correct. The semicolon and comma frame two independent clauses, and the second
+    limits the scope of the first: a local bus improvement does not show a regional congestion decline.'
 - type: paragraph
-  text: Choice A is incorrect. The first finding does not establish the second.
+  text: Choice A is incorrect. This signals a consequence, but the local bus result cannot establish
+    what happened to regionwide congestion.
 - type: paragraph
-  text: Choice B is incorrect. A simple addition misses the limitation central to the board’s goal.
+  text: Choice B is incorrect. The second clause is a limitation on the first claim, not an instance
+    of improved bus travel.
 - type: paragraph
-  text: Choice C is incorrect. The second clause is not the reason buses moved faster.
+  text: Choice C is incorrect. The clauses do not report comparable outcomes; the second marks a
+    limit on the first.
 distractors:
 - option: A
-  error: causal-overstatement
-  note: The first finding does not establish the second.
+  error: unsupported-inference
+  note: This signals a consequence, but the local bus result cannot establish what happened to regionwide
+    congestion.
 - option: B
-  error: missing-contrast
-  note: A simple addition misses the limitation central to the board’s goal.
+  error: example-mismatch
+  note: The second clause is a limitation on the first claim, not an instance of improved bus travel.
 - option: C
-  error: reversed-logic
-  note: The second clause is not the reason buses moved faster.
+  error: false-parallel
+  note: The clauses do not report comparable outcomes; the second marks a limit on the first.

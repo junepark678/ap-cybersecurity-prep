@@ -20,71 +20,69 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: creative-reuse-exhibition
+  concept: exhibit-introduction-varied-practical-reuse
   evidence_kind: curatorial-notes
   direction: introduce-with-varied-examples
 passage:
   kind: notes
   lead: 'While researching a proposed exhibition, a student has taken the following notes:'
   notes:
-  - A neighborhood arts center is planning a small exhibition about how people adapt household objects
-    for new uses.
-  - One contributor turned a damaged wooden ladder into a rack for drying herbs.
-  - Another contributor made a desk organizer from clean jars and a board left over from a shelf project.
-  - The exhibition will include photographs of each object before and after it was adapted.
-  - The organizers want visitors to see the examples as resourceful solutions rather than as instructions
-    for making identical objects.
+  - A coastal history center is planning an exhibit about how fishing communities reused materials
+    from boats and docks.
+  - A retired net maker wove torn fishing net into a flexible basket for carrying shellfish.
+  - A boat mechanic turned a cracked oar into a wall-mounted rack for drying gloves.
+  - The exhibit will pair photographs of each original material with the finished object.
+  - Curators want visitors to notice how practical needs led to different forms of reuse.
 stem:
 - type: paragraph
-  text: The student wants to introduce the exhibition and emphasize the variety of creative reuse it presents.
-    Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: The student wants to introduce the exhibit and emphasize the variety of practical ways coastal
+    workers reused materials. Which choice most effectively uses relevant information from the notes
+    to accomplish this goal?
 options:
-  A: At an arts center exhibition, before-and-after photographs will show a damaged ladder and a desk
-    organizer made from jars and a leftover board.
-  B: 'An arts center exhibition will show creative reuse: a damaged ladder becomes an herb rack, while
-    leftover jars and a board become a desk organizer.'
-  C: The exhibition will include photographs of household objects before and after they were adapted,
-    allowing visitors to compare each object’s two appearances.
-  D: A damaged ladder can be turned into a rack for drying herbs, while clean jars and a leftover board
-    can form a desk organizer.
+  A: The exhibit pairs photos of torn net and a cracked oar with finished objects, showing the materials
+    before and after they were reused.
+  B: 'The exhibit shows practical reuse: a net maker wove torn net into a shellfish basket, while
+    a mechanic made a glove rack from a cracked oar.'
+  C: A net maker wove torn fishing net into a flexible basket for carrying shellfish.
+  D: At the history center, visitors will see photos of reused boat and dock materials next to the
+    finished objects in the exhibition.
 key: B
 support:
   quotes:
-  - The organizers want visitors to see the examples as resourceful solutions rather than as instructions
-    for making identical objects.
+  - A retired net maker wove torn fishing net into a flexible basket for carrying shellfish.
   notes:
   - 1
   - 2
   - 3
   - 4
+  - 5
 rationale:
 - type: paragraph
-  text: Choice B is correct. The choice introduces the exhibition and gives two distinct examples of reuse,
-    with the photographs reinforcing that visitors will see transformations rather than a single prescribed
-    project.
+  text: Choice B is correct. This introduces the exhibit and supports its focus on varied reuse
+    with two distinct transformations tied to different practical needs.
 - type: paragraph
-  text: Choice A is incorrect. The choice lists objects and mentions the photographs, but it does not
-    explain the different adaptations or clearly introduce the exhibition’s focus on creative reuse.
+  text: Choice A is incorrect. This introduces the display method and materials but does not identify
+    the different useful objects made from them.
 - type: paragraph
-  text: Choice C is incorrect. It describes how the exhibition presents the objects but supplies no examples
-    of the different creative uses visitors will encounter.
+  text: Choice C is incorrect. This gives one relevant transformation but omits the exhibit and
+    the variety of reuse the student must emphasize.
 - type: paragraph
-  text: Choice D is incorrect. It gives two varied reuse examples but never identifies the exhibition
-    or its purpose, so it does not introduce the planned display.
+  text: Choice D is incorrect. This introduces the venue and how objects will be shown, but leaves
+    out examples that demonstrate varied practical reuse.
 distractors:
 - option: A
-  error: examples-not-transformations
-  note: The choice lists objects and mentions the photographs, but it does not explain the different adaptations
-    or clearly introduce the exhibition’s focus on creative reuse.
+  error: display-process-only
+  note: This introduces the display method and materials but does not identify the different useful
+    objects made from them.
 - option: C
-  error: method-over-variety
-  note: It describes how the exhibition presents the objects but supplies no examples of the different
-    creative uses visitors will encounter.
+  error: single-example-only
+  note: This gives one relevant transformation but omits the exhibit and the variety of reuse the
+    student must emphasize.
 - option: D
-  error: examples-without-exhibition
-  note: It gives two varied reuse examples but never identifies the exhibition or its purpose, so it does
-    not introduce the planned display.
+  error: venue-and-display-only
+  note: This introduces the venue and how objects will be shown, but leaves out examples that demonstrate
+    varied practical reuse.
