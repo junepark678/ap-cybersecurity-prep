@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-marked-angle
+  concept: right-angle-measure
+  evidence_kind: diagram-mark
+  direction: find-angle
+stem:
+- type: paragraph
+  text: The figure marks angle ABC as a right angle. What is its measure in degrees? 90°.
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. A right-angle mark indicates a measure of 90 degrees.
+- type: paragraph
+  text: Choice A is incorrect. Treats the right angle as two equal angles even though no bisector is shown.
+- type: paragraph
+  text: Choice B is incorrect. Reads the marked angle as 71 degrees instead of using the right-angle symbol.
+- type: paragraph
+  text: Choice D is incorrect. Adds an unrelated turn to the marked interior angle.
+distractors:
+- option: A
+  error: bisects-unmarked-angle
+  note: Treats the right angle as two equal angles even though no bisector is shown.
+- option: B
+  error: misreads-mark
+  note: Reads the marked angle as 71 degrees instead of using the right-angle symbol.
+- option: D
+  error: adds-exterior-turn
+  note: Adds an unrelated turn to the marked interior angle.
+skeleton: Read the marked right angle and state its measure in degrees.
+params:
+  measure: 90
+task: What is its measure in degrees?
+bindings:
+- in: stem
+  text: The figure marks angle ABC as a right angle. What is its measure in degrees? <<measure>>°.
+- in: figure
+  at: title
+  text: Right angle at B
+options:
+  A: '38'
+  B: '71'
+  C: '90'
+  D: '146'
+key: C
+figure:
+  spec: figures/sat-5-m1-q04.fig.yaml
+  svg: figures/sat-5-m1-q04.svg
+  alt: 'Diagram: Right angle at B. It shows 3 labelled points, 2 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. Segment AB has no label. Segment BC has no label.
+    Angle ABC is marked as a right angle.
