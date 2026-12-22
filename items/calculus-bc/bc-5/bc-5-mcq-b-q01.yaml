@@ -8,7 +8,7 @@ stem:
   text: >-
     Let \(P(x)\) be the quadratic Taylor polynomial for \(e^{x+x\cdot x}\)
     centered at \(x=0\). What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?
-options: {A: '\(1.120\)', B: '\(1.256\)', C: '\(1.376\)', D: '\(2.760\)'}
+options: {A: '\(1.056\)', B: '\(1.120\)', C: '\(1.376\)', D: '\(2.760\)'}
 key: C
 solution:
 - type: paragraph
@@ -21,8 +21,8 @@ methods:
 - {name: series-composition, summary: 'Multiply the Taylor series for e^x and e^{x^2}, retaining terms through degree two.'}
 - {name: definite-integral-calculator, summary: Enter the resulting quadratic polynomial and bounds in the definite-integral command.}
 distractors:
-- {option: A, error: omit-quadratic-term, note: 'Omits the 3x^2/2 term, giving [x+x^2/2]_0^0.8=1.120.'}
-- {option: B, error: omit-linear-term, note: 'Omits the x term, giving [x+x^3/2]_0^0.8=1.256.'}
+- {option: A, error: omit-linear-term, note: 'Omits the x term, giving [x+x^3/2]_0^0.8=1.056.'}
+- {option: B, error: omit-quadratic-term, note: 'Omits the 3x^2/2 term, giving [x+x^2/2]_0^0.8=1.120.'}
 - {option: D, error: evaluate-polynomial-at-upper-bound, note: 'Evaluates P(0.8)=1+0.8+3(0.8)^2/2=2.760 instead of integrating.'}
 calculator_path:
 - {op: integral, expr: '1+x+3*x^2/2', from: '0', to: '0.8', reads: 'The definite integral is approximately 1.376.'}

@@ -57,10 +57,10 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     options = numeric_options(item)
     need(
         options == {
-            "A": Fraction(1120, 1000),
-            "B": Fraction(1256, 1000),
-            "C": Fraction(1376, 1000),
-            "D": Fraction(2760, 1000),
+            "A": upper + upper**3 / 2,
+            "B": upper + upper**2 / 2,
+            "C": exact,
+            "D": 1 + upper + 3 * upper**2 / 2,
         },
         "omit linear term, omit quadratic term, keyed integral, and upper-bound polynomial value",
     )
@@ -82,8 +82,8 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     need(
         {entry["option"]: entry["error"] for entry in item["distractors"]}
         == {
-            "A": "omit-quadratic-term",
-            "B": "omit-linear-term",
+            "A": "omit-linear-term",
+            "B": "omit-quadratic-term",
             "D": "evaluate-polynomial-at-upper-bound",
         },
         "q01 distractors name their checked calculations",
