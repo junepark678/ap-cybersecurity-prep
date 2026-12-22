@@ -24,7 +24,7 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: reflect-level-input-across-shifted-vertex-axis
+  task_shape: sum-vertex-axis-and-symmetric-level-inputs
   concept: quadratic-symmetry
   evidence_kind: coordinate-graph
   direction: infer-missing-input
@@ -33,24 +33,24 @@ stem:
   text: The graph shows the function g.
 - type: figure
 - type: paragraph
-  text: The graph shows one input where g(x)=−1 and the vertex of the parabola. What is the sum of the
-    x-coordinate of the vertex and the two inputs where g(x)=−1?
+  text: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1? The graph
+    marks one such input and the vertex; the curve shows the other input.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The vertex gives the symmetry axis x=−1. The shown input −4 is 3 units left of this axis, so the other input is 3 units right, at x=2. The requested sum is −1+(−4)+2=−3.
+  text: Choice B is correct. The vertex gives the symmetry axis x=−1. The marked input −4 is 3 units left of this axis, so reflecting it across the axis gives the other input x=2. Then −1+(−4)+2=−3. Equivalently, the two inputs sum to twice the axis value, 2(−1), so adding the vertex x-coordinate gives 3(−1)=−3.
 - type: paragraph
-  text: Choice A is incorrect. An arithmetic error in reflecting −4 across −1 can give −6 for the second input; then −1+(−4)+(−6)=−11.
+  text: Choice A is incorrect. It adds only the x-coordinates of the two marked points, −4 and −1, and leaves out the other level input, giving −5.
 - type: paragraph
-  text: Choice C is incorrect. It finds the other input, 2, but omits the known input, giving −1+2=1.
+  text: Choice C is incorrect. It finds the other input, 2, but omits the marked input, giving −1+2=1.
 - type: paragraph
   text: Choice D is incorrect. It adds the magnitudes of the three x-coordinates, 1+4+2=7.
 distractors:
 - option: A
-  error: reflection-arithmetic-error
-  note: An arithmetic error gives −6 as the reflected input, then −1+(−4)+(−6)=−11.
+  error: omits-unmarked-level-input
+  note: Adds only the x-coordinates of the two marked points, −4 and −1, giving −5.
 - option: C
   error: omits-known-input
-  note: Finds the other input, 2, but omits the known input, giving −1+2=1.
+  note: Finds the other input, 2, but omits the marked input, giving −1+2=1.
 - option: D
   error: adds-coordinate-magnitudes
   note: Adds the magnitudes of the three x-coordinates, 1+4+2=7.
@@ -63,8 +63,8 @@ params:
 task: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1?
 bindings:
 - in: stem
-  text: The graph shows one input where g(x)=<<level>> and the vertex of the parabola. What is the sum of
-    the x-coordinate of the vertex and the two inputs where g(x)=<<level>>?
+  text: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=<<level>>? The graph
+    marks one such input and the vertex; the curve shows the other input.
 - in: figure
   at: curves.g.expr
   text: -<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>
@@ -72,7 +72,7 @@ bindings:
   at: curves.g.label
   text: g
 options:
-  A: '-11.0000'
+  A: '-5.0000'
   B: '-3.0000'
   C: '1.0000'
   D: '7.0000'
