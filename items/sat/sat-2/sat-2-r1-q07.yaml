@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
-  A: 'Labels solve comparison; trays make specimens easier to retrieve; the catalog retains provenance records.'
-  B: It contrasts a retrieval fix with a comparison solution and a recordkeeping aid.
-  C: 'Trays replace the label system; the catalog groups specimens so researchers can compare wing patterns.'
-  D: 'Labels fall short; the catalog replaces trays as the tool for side-by-side comparison and recordkeeping.'
+  A: 'Labels enable comparison; trays improve retrieval; the catalog preserves provenance records.'
+  B: 'Labels improve retrieval but leave comparison difficult; trays enable comparison; the catalog preserves provenance records.'
+  C: 'Trays enable comparison; labels then improve retrieval; the catalog preserves provenance records.'
+  D: 'Labels improve retrieval; trays enable comparison; the catalog addresses the original problem of missing provenance records.'
 key: B
 support:
   quotes:
@@ -59,18 +59,19 @@ rationale:
   text: Choice A is incorrect. It assigns comparison to labels, although they only make specimens
     easier to find; trays, not labels, enable side-by-side study.
 - type: paragraph
-  text: Choice C is incorrect. The trays supplement the label change rather than replace it, and the
-    catalog preserves provenance rather than comparing wing patterns.
+  text: Choice C is incorrect. Staff reorganized labels first and then arranged specimens on trays;
+    the stated order is the reverse of this choice.
 - type: paragraph
   text: "Choice D is incorrect. The catalog does not replace the trays as a comparison tool: it links
-    each tray to records and preserves provenance, while the trays enable side-by-side study."
+    each tray to records and preserves provenance. The passage identifies difficult comparison, not
+    missing provenance records, as the original problem."
 distractors:
 - option: A
   error: swaps-function
   note: Labels help locate specimens; they do not enable comparison across cabinets.
 - option: C
-  error: misassigns-catalog-role
-  note: The trays, not the catalog, enable side-by-side comparison; the catalog preserves provenance.
+  error: reverses-intervention-order
+  note: Staff first reorganized labels and then arranged selected specimens on trays.
 - option: D
-  error: overstates-replacement
-  note: The catalog links records to trays but does not replace trays as the means of side-by-side study.
+  error: invents-original-recordkeeping-problem
+  note: The original problem was difficult comparison across cabinets; no missing provenance records are described.
