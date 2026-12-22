@@ -212,28 +212,31 @@ def check_q21(item: dict[str, Any]) -> dict[str, Any]:
                 r"The equation \(p(x-<<factor_b>>)+<<constant>>=<<target_a>>\) "
                 r"has solution \(x=<<known_solution>>\), where \(p\) is a constant. "
                 r"Using that value of \(p\), what is the solution of "
-                r"\(x+p=<<second_target>>\)?",
+                r"\(2x+p=<<second_target>>\)?",
             )
         ],
     )
     p = (d - c) / (x0 - b)
-    x = t - p
+    x = (t - p) / 2
     need(p * (x0 - b) + c == d, "inferred coefficient fails first constraint")
-    need(x + p == t, "solution fails second equation")
-    need((d - c) / (x0 - b) == p and t - p == x, "independent reductions disagree")
+    need(2 * x + p == t, "solution fails second equation")
+    need((d - c) / (x0 - b) == p and (t - p) / 2 == x, "independent reductions disagree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == x])
     errors = {
-        "subtraction-arithmetic-error": t - (d - c - 3) / (x0 - b),
-        "uses-unreduced-coefficient": t - (d - c) / x0,
-        "reverses-subtraction": t - (c - d) / (x0 - b),
+        "divides-by-known-solution": (t - (d - c) / x0) / 2,
+        "omits-coefficient-in-second-equation": t / 2,
+        "reverses-subtraction": (t - (c - d) / (x0 - b)) / 2,
     }
     for q in item["distractors"]:
         need(opts[q["option"]] == errors[q["error"]], f"{q['error']} does not reproduce")
     return record(
         "exact",
-        "coefficient constraint then linear equation",
-        ["substitute-known-solution", "isolate-coefficient-and-solve"],
+        "coefficient constraint and scaled linear equation",
+        [
+            "substitute-known-solution-and-isolate-coefficient",
+            "substitute-coefficient-and-isolate-variable",
+        ],
     )
 
 
