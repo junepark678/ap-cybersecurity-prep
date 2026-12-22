@@ -30,41 +30,36 @@ fingerprint:
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-2)^{2}\) and \(y=1x+28\) intersect at two points. What is the positive x-coordinate
-    of an intersection?
+  text: The graphs of \(y=(x-2)^{2}\) and \(y=1x+28\) are shown on a graphing calculator. At which positive x-coordinate do the graphs cross?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The positive crossing of the two graphs is at x=8. Algebra confirms it:
-    (x−2)²=x+28 gives x²−5x−24=0=(x−8)(x+3), so the intersections have x-coordinates 8 and −3. At x=8,
-    both functions equal 36.'
+  text: 'Choice D is correct. Reading the positive crossing on the graph gives x=8. At this input, the quadratic gives (8−2)²=36 and the line gives 8+28=36, confirming the readout.'
 - type: paragraph
-  text: Choice A is incorrect. Selects the negative intersection; substituting x=−3 gives 25 on both sides.
+  text: Choice A is incorrect. It reads the other crossing, at x=−3; there the quadratic gives (−3−2)²=25 and the line gives −3+28=25.
 - type: paragraph
-  text: Choice B is incorrect. Drops the constant 28, solving (x−2)²=x; this gives (x−1)(x−4)=0, and selecting
-    the smaller positive solution gives 1.
+  text: Choice B is incorrect. If the line's intercept 28 is omitted, the equality becomes (x−2)²=x; x=1 fits that altered equation because 1=1, but on the given line the y-value is 29 rather than 1.
 - type: paragraph
-  text: Choice C is incorrect. Reads the positive crossing as x=6, two units to the left of its x-coordinate.
+  text: Choice C is incorrect. At x=6 the quadratic gives 16 while the line gives 34, so that input is not a crossing.
 distractors:
 - option: A
   error: selects-negative-intersection
-  note: The two intersections are −3 and 8; selecting the negative one gives −3.
+  note: At the other crossing x=−3, both plotted functions give y=25.
 - option: B
   error: drops-intercept-selects-smaller-positive-root
-  note: Dropping 28 gives (x−2)²=x, or (x−1)(x−4)=0; selecting the smaller positive root gives 1.
+  note: Omitting the line's intercept makes x=1 satisfy (x−2)²=x, but the actual line has y=29 at x=1 while the quadratic has y=1.
 - option: C
   error: graph-reading-error
-  note: Reads the positive crossing at x=6 rather than x=8.
-skeleton: Graph a quadratic and a line, then identify the positive x-coordinate where their y-values agree.
+  note: At x=6 the plotted y-values are 16 and 34, which differ by 18.
+skeleton: Read the positive intersection of a quadratic graph and a line graph.
 params:
   power: 2
   slope: 1
   intercept: 28
   shift: 2
-task: What is the positive x-coordinate of an intersection?
+task: At which positive x-coordinate do the graphs cross?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) intersect at
-    two points. What is the positive x-coordinate of an intersection?
+  text: The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) are shown on a graphing calculator. At which positive x-coordinate do the graphs cross?
 - in: path
   text: (x-<<shift>>)^<<power>>
 - in: path

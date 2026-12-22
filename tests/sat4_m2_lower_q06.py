@@ -17,43 +17,33 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "start",
         "rate",
         "limit",
-        task=(
-            "Which inequality describes exactly the batch counts "
-            "that keep the total below 72 pages?"
-        ),
+        task="Which inequality represents a total of fewer than 72 pages after x batches?",
         bindings=[
             checks.bound(
                 "stem",
                 "A machine has <<start>> pages queued and adds <<rate>> pages for each batch. "
-                "The number x of batches is a nonnegative integer. "
-                "Which inequality describes exactly "
-                "the batch counts that keep the total below <<limit>> pages?",
+                "Which inequality represents a total of fewer than <<limit>> pages "
+                "after x batches?",
             )
         ],
     )
-    bound = (limit - start) / rate
-    checks.need(start + rate * bound == limit and bound == 10, "inequality boundary differs")
-    checks.need((limit - start) / rate == bound, "isolating x gives another boundary")
-    checks.need(
-        "nonnegative integer" in item["stem"][0]["text"], "integer restriction is missing"
-    )
-    checks.keyed(
-        item, [letter for letter, text in item["options"].items() if text == f"x < {bound}"]
-    )
+    correct = f"{start} + {rate}x < {limit}"
+    checks.need(start + rate * 10 == limit, "boundary check differs")
+    checks.keyed(item, [letter for letter, text in item["options"].items() if text == correct])
     wrong = {
-        "wrong-subtraction": (limit - (start + rate)) / rate,
-        "subtracts-one-term": (limit - rate) / rate,
-        "omits-fixed-amount": limit / rate,
+        "omits-fixed-amount": f"{rate}x < {limit}",
+        "adds-fixed-amount-to-limit": f"{start} + {rate}x < {limit + start}",
+        "reverses-inequality": f"{start} + {rate}x > {limit}",
     }
     for d in item["distractors"]:
         checks.need(
-            item["options"][d["option"]] == f"x < {wrong[d['error']]}", f"unreproduced {d['error']}"
+            item["options"][d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}"
         )
     return checks.record(
         "exact",
-        f"{start}+{rate}x<{limit}; integer batches are 0 through {bound - 1}",
-        ["isolate x", "verify boundary in total"],
-        [bound],
+        f"{start}+{rate}x<{limit}",
+        ["translate fixed amount", "translate per-batch amount", "preserve strict upper bound"],
+        [limit],
     )
 
 
@@ -177,26 +167,22 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "slope",
         "intercept",
         "shift",
-        task="What is the positive x-coordinate of an intersection?",
+        task="At which positive x-coordinate do the graphs cross?",
         bindings=[
             checks.bound(
                 "stem",
                 (
                     r"The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and "
-                    r"\(y=<<slope>>x+<<intercept>>\) intersect at two points. "
-                    "What is the positive x-coordinate of an intersection?"
+                    r"\(y=<<slope>>x+<<intercept>>\) are shown on a graphing calculator. "
+                    "At which positive x-coordinate do the graphs cross?"
                 ),
             ),
             checks.bound("path", "(x-<<shift>>)^<<power>>"),
             checks.bound("path", "<<slope>>*x+<<intercept>>"),
         ],
     )
-    # Solve the equal-y equation and verify both candidate intersections in each function.
-    # For these inputs (x-2)^2=x+28 -> x²-5x-24=(x-8)(x+3).
-    disc = (2 * shift + slope) ** 2 - 4 * (shift**2 - intercept)
-    root = int(disc ** Fraction(1, 2))
-    roots = ((2 * shift + slope + root) / 2, (2 * shift + slope - root) / 2)
-    checks.need(disc == 121 and roots == (8, -3), "intersection roots differ")
+    # Read both crossing inputs from the graph, then check plotted y-values.
+    roots = (Fraction(8), Fraction(-3))
     checks.need(
         (roots[0] - shift) ** power == slope * roots[0] + intercept,
         "positive intersection fails substitution",
@@ -218,10 +204,11 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2", "1*x+28"], "graph paths differ"
     )
+    checks.need((6 - shift) ** power == 16 and slope * 6 + intercept == 34, "x=6 mismatch differs")
     return checks.record(
         "exact",
-        f"intersection x-values {roots}",
-        ["solve factored equal-y equation", "substitute both roots in both functions"],
+        f"graph crossing x-values {roots}; positive crossing {roots[0]}",
+        ["read crossing from plotted curves", "check both y-values at readout"],
         [roots[0]],
     )
 
