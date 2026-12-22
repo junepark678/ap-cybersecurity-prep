@@ -38,8 +38,8 @@ passage:
   - The images help staff track changes to masonry details.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to explain a photography
-    practice and its research value?
+  text: Which choice most effectively uses the notes to explain how a photographer can limit the effect
+    of haze and why clearer photographs help preservation staff?
 options:
   A: Haze can soften contrast in building photographs, while camera distance changes how much haze
     lies between lens and facade.
@@ -60,27 +60,28 @@ support:
   - A camera’s distance from a facade affects how much haze lies between the lens and the stonework.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The notes link distance with intervening haze and describe annual photographs
-    at marked buildings as a way to track masonry changes.
+  text: Choice B is correct. Moving closer shortens the path through haze between the lens and the masonry,
+    which can produce clearer photographs. The notes say staff use annual photographs of marked buildings
+    to track changes to masonry details, so clearer images help those comparisons.
 - type: paragraph
-  text: Choice A is incorrect. This combines two observations but gives no photography practice
-    tied to the team’s repeated surveys.
+  text: Choice A is incorrect. It describes how distance relates to haze but does not tell the photographer
+    what action to take or explain how clearer photographs help staff compare masonry across annual surveys.
 - type: paragraph
-  text: Choice C is incorrect. This explains the photographs’ documentary value but omits a distance
-    practice that can improve contrast.
+  text: Choice C is incorrect. It gives a monitoring practice and its value, but omits how a photographer
+    can limit haze by moving closer to the facade.
 - type: paragraph
-  text: Choice D is incorrect. The notes support clearer images, not a guarantee that every defect
-    will be visible under any conditions.
+  text: Choice D is incorrect. The notes support the possibility of clearer images when less haze lies
+    between lens and stonework; they do not claim that every hidden defect will be revealed.
 distractors:
 - option: A
   error: observations-without-practice
-  note: This combines two observations but gives no photography practice tied to the team’s repeated
-    surveys.
+  note: This describes the distance–haze relationship but gives no action for limiting haze or reason
+    clearer photographs help staff compare masonry across annual surveys.
 - option: C
   error: research-value-only
-  note: This explains the photographs’ documentary value but omits a distance practice that can
-    improve contrast.
+  note: This gives the monitoring practice and its value but omits moving closer to limit haze between
+    lens and facade.
 - option: D
   error: unsupported-certainty
-  note: The notes support clearer images, not a guarantee that every defect will be visible under
-    any conditions.
+  note: The notes support clearer images from limiting haze, not a guarantee that every hidden defect
+    will be revealed.
