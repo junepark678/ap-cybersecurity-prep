@@ -30,55 +30,54 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A municipal historian examined attendance at two public sessions in each of two years. Before
-    Year 2, the council moved the existing evening session to a later hour, hoping to make it easier
-    for residents with daytime work to attend. The daytime session remained at the same hour. Attendance
-    counts show how many residents came to each session, but they do not identify whether the same
-    people attended both or explain why anyone came. The display reports the number of residents
-    at each session.
+  - A historian compared attendance at two public sessions across two years. Before Year 2, the
+    council moved the evening session later, hoping to help residents with daytime jobs attend; the
+    daytime session stayed at its hour. Counts give attendance at each session, not whether the same
+    people came or why.
 stem:
 - type: paragraph
-  text: Which choice best uses the data to describe how total session attendance and the difference
-    between the two session counts changed from Year 1 to Year 2?
+  text: Which choice accurately combines the change in total attendance with the change in the gap
+    between sessions, without claiming what caused either change?
 options:
-  A: Total attendance fell from 104 to 80, while the gap widened from 4 to 16.
-  B: Totals rose from 80 to 104, and the evening count moved closer to the day count, leaving a
-    4-person gap.
-  C: Total attendance rose from 80 to 104, and the sessions ended 22 residents apart in Year 2.
-  D: The later evening hour brought more residents to the sessions, and the gap between session
-    counts narrowed to 4.
+  A: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts became 12 farther
+    apart.
+  B: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts went from 16 apart
+    to 4 apart.
+  C: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts went from 22 apart
+    to 4 apart.
+  D: Moving the evening session later raised attendance from 80 to 104; the counts went from 16
+    apart to 4 apart.
 key: B
 support:
   quotes:
-  - Attendance counts show how many residents came to each session
-  - they do not identify whether the same people attended both or explain why anyone came
+  - Counts give attendance at each session
+  - not whether the same people came or why
 rationale:
 - type: paragraph
   text: Choice B is correct. The Year 1 total is 48 + 32 = 80 and the Year 2 total is 54 + 50 =
-    104. The session gap falls from 48 - 32 = 16 to 54 - 50 = 4, and the evening count moves closer
-    to the day count.
+    104. The gap falls from 48 - 32 = 16 to 54 - 50 = 4. The counts show both changes, but do not
+    establish a cause.
 - type: paragraph
-  text: 'Choice A is incorrect. The values are assigned to the wrong years: the Year 1 total is
-    80 with a 16-person gap, and the Year 2 total is 104 with a 4-person gap.'
+  text: 'Choice A is incorrect. It gets the totals right but reverses the gap: it is 16 in Year 1
+    and 4 in Year 2.'
 - type: paragraph
-  text: Choice C is incorrect. The Year 2 difference is 54 - 50 = 4, while the Year 1 difference
-    is 48 - 32 = 16; the gap narrows rather than ending at 22.
+  text: Choice C is incorrect. It gets the totals and direction right, but the Year 1 gap is
+    48 - 32 = 16, not 22; the Year 2 gap is 54 - 50 = 4.
 - type: paragraph
-  text: Choice D is incorrect. The counts show a higher total and a smaller gap, but they cannot
-    establish that the later hour brought more people.
+  text: Choice D is incorrect. The counts show a higher total and smaller gap, but cannot establish
+    that the later hour caused the increase.
 distractors:
 - option: A
-  error: totals-swap-years
-  note: 'The values are assigned to the wrong years: the Year 1 total is 80 with a 16-person gap,
-    and the Year 2 total is 104 with a 4-person gap.'
+  error: gap-direction-reversed
+  note: 'It gets the totals right but reverses the gap: it is 16 in Year 1 and 4 in Year 2.'
 - option: C
-  error: gap-widens
-  note: The Year 2 difference is 54 - 50 = 4, while the Year 1 difference is 48 - 32 = 16; the gap
-    narrows rather than ending at 22.
+  error: wrong-year-one-gap
+  note: It gets the totals and direction right, but the Year 1 gap is 48 - 32 = 16, not 22; the
+    Year 2 gap is 54 - 50 = 4.
 - option: D
   error: causal-overclaim
-  note: The counts show a higher total and a smaller gap, but they cannot establish that the later
-    hour brought more people.
+  note: The counts show a higher total and smaller gap, but cannot establish that the later hour
+    caused the increase.
 figure:
   spec: figures/sat-5-r2-upper-q12.fig.yaml
   svg: figures/sat-5-r2-upper-q12.svg

@@ -30,32 +30,28 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A regional archive received a bundle of set plans that a retired stage manager said had been
-    used for a celebrated touring production. The sheets include penciled cues for a scene that
-    appears in the production’s surviving prompt book, but the archive cannot determine when those
-    annotations were added. A shipping ledger records the bundle’s arrival from a theater warehouse
-    several years after the tour ended; it does not identify who packed it or who drew the plans.
-    The curator catalogs the sheets as “production plans, source uncertain” and records the stage
-    manager’s account in a separate note. She says the matching cue sequence gives researchers a
-    reason to compare the bundle with other records, while its route into the archive leaves the
-    plans’ authorship open.
+  - A regional archive received set plans that a retired stage manager said were used for a touring
+    production. Their penciled cues match a scene in its surviving prompt book, but when the notes
+    were added is unknown. A ledger shows the plans arrived from a theater warehouse years after the
+    tour; it names neither the packer nor the draftsman. The curator catalogs them as “production
+    plans, source uncertain,” records the manager’s account separately, and says the cue match
+    warrants comparison with other records while authorship remains open.
 stem:
 - type: paragraph
-  text: Which inference about the curator’s approach is best supported?
+  text: Which conclusion best accounts for both the cue match and the gaps in the plans’ history?
 options:
   A: She rejects the stage manager’s account because the archive cannot identify who packed the
     bundle.
   B: She confirms the stage manager’s account because the penciled cues match the prompt book.
-  C: She preserves the stage manager’s account as a research lead but leaves the plans’ authorship
+  C: She treats the account and cue match as leads for comparison, while leaving authorship
     unsettled.
   D: She concludes that the warehouse staff drew the plans before shipping them.
 key: C
 support:
   quotes:
-  - The sheets include penciled cues for a scene that appears in the production’s surviving prompt
-    book
-  - does not identify who packed it or who drew the plans
-  - the matching cue sequence gives researchers a reason to compare the bundle with other records
+  - Their penciled cues match a scene in its surviving prompt book
+  - it names neither the packer nor the draftsman
+  - the cue match warrants comparison with other records
 rationale:
 - type: paragraph
   text: Choice C is correct. The cue sequence warrants further comparison and the account is recorded,
