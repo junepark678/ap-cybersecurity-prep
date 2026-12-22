@@ -221,7 +221,7 @@ parts:
           while \(-1.8-0.18t<0\);
           hence \(r(t)<0\) there. Thus the two listed zeros are the only zeros on \([0,14]\).
       - {type: math-display, tex: 'T(t)=720+\int_0^t r(s)\,ds'}
-      - {type: math-display, tex: 'T(0)=720.000,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)=690.348'}
+      - {type: math-display, tex: 'T(0)=720.000,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)\approx690.348'}
       - type: paragraph
         text: >-
           These are all candidates by the closed-interval extreme value theorem and Fermat's
@@ -259,7 +259,7 @@ parts:
         methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
-            response: 'On \((0,\pi/0.36)\), \(r\) is strictly concave down and has opposite signs at \(0,4,8\), so it has exactly two zeros. For \(t\ge\pi/0.36\), the sine and both non-sine terms are nonpositive, with the latter strictly negative. There are no other zeros, so check both endpoints and both roots.'
+            response: 'On \(0<t<\pi/0.36\), \(r\) is strictly concave down. Since \(r(0)<0<r(4)\) and \(r(8)<0\), there is a zero in each of \((0,4)\) and \((4,8)\); strict concavity permits at most two. For \(\pi/0.36\le t\le14\), \(r(t)<0\). These are the only zeros on \([0,14]\); check both endpoints and roots.'
             verdict: 'Earned: establishes the complete candidate set on the full interval.'
           not_earning:
             response: 'The graph shows two roots, so those are the only critical times.'
@@ -268,18 +268,18 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Evaluates and compares the temperature at both endpoints and both interior critical
-          times, concluding that the global maximum is \(738.466\) °C at \(t=7.435\) min and the
-          global minimum is \(690.348\) °C at \(t=14.000\) min. For the minimum, accept 690.348
-          rounded or 690.347 truncated; for either extremum accept a longer decimal agreeing with
-          the unrounded value, or an equivalent evaluated value, with units and corresponding times.
+          Compares temperatures at both endpoints and both interior critical times, identifying the
+          global maximum \(738.466\) °C at \(t=7.435\) min and minimum \(690.348\) °C at \(t=14.000\)
+          min. Accept 690.348 rounded or 690.347 truncated for the minimum. Longer decimal
+          temperatures and times earn credit when they match the unrounded values in their first
+          three decimal places; rounding and truncation are both accepted. Require units and times.
         not_earned: Compares rates instead of temperatures, omits a required candidate, or gives either global extremum or its time incorrectly.
         depends: {rule: requires, point: c1}
         methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
             response: >-
-              At \(t=0,0.780236,7.435253,14\), the temperatures are \(720.000,719.303,
+              At \(t=0,0.780236,7.435252,14\), the temperatures are \(720.000,719.303,
               738.466,690.348\) °C (the last value truncates to 690.347). Therefore the global
               maximum is \(738.466\) °C at \(7.435\) min and the global minimum is \(690.348\) °C
               at \(14.000\) min.
