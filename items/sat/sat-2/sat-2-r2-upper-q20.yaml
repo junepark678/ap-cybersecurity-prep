@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense
   concept: present-counterfactual-result
@@ -32,40 +32,59 @@ passage:
   paragraphs:
   - 'A local-history researcher is describing the hall as it stands today: it now serves as a clinic.
     A clinic intake log filed in 1941 records the building’s conversion, and a program dated 1940 calls
-    that season the organizers’ fifth and final one. If the hall were still a lecture venue today, its
-    organizers ______ the season’s opening lecture right now, midway through the scheduled talk.'
+    that season the organizers’ fifth and final one. If the hall were still a lecture venue today, ______.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: would be presenting
-  B: are presenting
-  C: had presented
-  D: would have presented
+  A: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
+    talk; in the clinic’s current records, neither the director nor the two nurses are reviewing the attendance
+    sheet
+  B: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
+    talk; in the clinic’s current records, neither the director nor the two nurses is reviewing the attendance
+    sheet
+  C: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
+    talk; in the clinic’s current records, neither the director nor the two nurses are reviewing the attendance
+    sheet
+  D: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
+    talk; in the clinic’s current records, neither the director nor the two nurses is reviewing the attendance
+    sheet
 key: A
 support:
   quotes:
-  - 'A local-history researcher is describing the hall as it stands today: it now serves as a clinic.'
-  - 'a program dated 1940 calls that season the organizers’ fifth and final one.'
-  - 'If the hall were still a lecture venue today'
-  - 'its organizers ______ the season’s opening lecture right now'
-  convention: present-counterfactual-conditional
+  - If the hall were still a lecture venue today
+  - right now, midway through the scheduled talk
+  - neither the director nor the two nurses
+  - the attendance sheet
+  convention: counterfactual-and-neither-nor-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The hall’s present use as a clinic makes the if-clause a contrary-to-fact present condition. “Right now, midway through the scheduled talk” places the imagined result in progress at the present moment, so “would be presenting” has the required conditional and progressive meanings. The dated records establish why the lecture venue is hypothetical; they do not themselves establish its current use.
+  text: 'Choice A is correct. In the first clause, the hall’s present use as a clinic makes the lecture
+    venue a contrary-to-fact present condition, and “right now, midway through the scheduled talk” calls
+    for an ongoing hypothetical result: “would be presenting.” In the separate clinic-records clause,
+    the subject joined by “neither ... nor” is closest to the verb as the plural “two nurses,” so the
+    verb is “are reviewing.”'
 - type: paragraph
-  text: Choice B is incorrect. “Are presenting” describes an actual present activity and does not mark the result as conditional on the hall’s hypothetical use as a lecture venue.
+  text: Choice B is incorrect. “Would be presenting” correctly describes the ongoing hypothetical lecture,
+    but “is reviewing” agrees with the more distant singular director instead of the nearer plural subject,
+    “two nurses.”
 - type: paragraph
-  text: Choice C is incorrect. “Had presented” places a completed event before a past reference point, but the sentence asks what would be happening now under a present hypothetical condition.
+  text: Choice C is incorrect. “Are reviewing” agrees with the nearer plural subject “two nurses,” but
+    “would have presented” describes a completed hypothetical event rather than one in progress now.
 - type: paragraph
-  text: Choice D is incorrect. “Would have presented” gives a completed hypothetical result; “right now, midway through the scheduled talk” requires an ongoing result at the present moment.
+  text: Choice D is incorrect. “Would have presented” puts the hypothetical lecture in the past, and “is
+    reviewing” agrees with the more distant singular director instead of the nearer plural subject, “two
+    nurses.”
 distractors:
 - option: B
-  error: actual-present-for-counterfactual-result
-  note: “Are presenting” describes an actual present activity rather than the result of the contrary-to-fact present condition.
+  error: singular-agreement-for-nearer-plural
+  note: The conditional progressive is appropriate, but “is” incorrectly agrees with the more distant
+    director rather than the nearer plural “two nurses.”
 - option: C
-  error: past-completion-for-present-counterfactual
-  note: “Had presented” describes a completed event before a past reference point, not an ongoing result now.
-- option: D
   error: past-counterfactual-for-present-counterfactual
-  note: “Would have presented” describes a completed hypothetical result, not an ongoing event at the present reference time.
+  note: The plural “are” agrees with the nearer subject, but “would have presented” describes a completed
+    hypothetical result rather than an event ongoing now.
+- option: D
+  error: past-counterfactual-and-singular-agreement
+  note: The first verb describes a completed past hypothetical, and the second agrees with the more distant
+    singular noun rather than the nearer plural subject.

@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: possessive-apostrophe
   concept: singular-owner-possessive
@@ -30,45 +30,46 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A municipal archivist found two versions of a zoning amendment in the records of one town council.
-    One copy bore the clerk’s date stamp, while a duplicate did not; the minutes identify the council
-    as the body that retained the stamped copy. To determine which version had been filed first, the
-    archivist compared its handwriting with signatures in the minutes and then checked the ______ own copy.
+  - 'A municipal archive held duplicate zoning amendments from three neighboring towns. Each copy bore
+    the same clerk’s date stamp, so the archivist used the council minutes to identify which town’s document
+    had been retained: only the minutes of Alder Bay describe keeping the stamped version. The archivist
+    then compared that version’s handwriting with signatures in the minutes and checked the ______ own
+    copy.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: councils’
-  B: councils
-  C: council's
-  D: council
+  A: Alder Bay councils’
+  B: Alder Bay council
+  C: Alder Bay council’s
+  D: Alder Bay councils
 key: C
 support:
   quotes:
-  - records of one town council
-  - the minutes identify the council as the body that retained the stamped copy
+  - duplicate zoning amendments from three neighboring towns
+  - only the minutes of Alder Bay describe keeping the stamped version
   - the ______ own copy
   convention: singular-possessive-noun
 rationale:
 - type: paragraph
-  text: Choice C is correct. The minutes identify the one council as the possessor, and “own” requires
-    the singular possessive determiner council’s.
+  text: Choice C is correct. The passage first distinguishes among three towns and then identifies Alder
+    Bay as the one whose council kept the stamped version. The copy therefore belongs to one council;
+    the singular noun council takes ’s before “own copy.”
 - type: paragraph
-  text: Choice A is incorrect. This marks multiple councils as possessors, but the archive concerns
-    one council.
+  text: Choice A is incorrect. The possessive ending is attached to plural councils, although the minutes
+    identify only Alder Bay council as the owner.
 - type: paragraph
-  text: Choice B is incorrect. A bare plural cannot serve as the possessive determiner required
-    before “own.”
+  text: Choice B is incorrect. This plural noun does not show possession, and the passage identifies one
+    council as the owner.
 - type: paragraph
-  text: Choice D is incorrect. A bare noun cannot modify “own”; this position requires a possessive
-    determiner.
+  text: Choice D is incorrect. This singular noun lacks the possessive ending required before “own copy.”
 distractors:
 - option: A
   error: plural-possessive
-  note: This marks multiple councils as possessors, but the archive concerns one council.
+  note: The possessive is plural even though the passage identifies the one Alder Bay council as owner.
 - option: B
-  error: plural-noun
-  note: A bare plural cannot serve as the possessive determiner required before “own.”
+  error: missing-possessive
+  note: The singular noun lacks the possessive ending required before “own copy.”
 - option: D
-  error: noun-adjunct-before-own
-  note: A bare noun cannot modify “own”; this position requires a possessive determiner.
+  error: plural-noun
+  note: A bare plural neither marks ownership nor agrees with the one council identified in the passage.
