@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="520" viewBox="0 0 520 520" role="img" font-family="sans-serif" font-size="14">
+<title>Circular planting bed</title>
+<rect width="520" height="520" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="18" data-xmin="-12" data-ymax="12">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Circular planting bed</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<circle class="round" data-center="O" cx="260" cy="264" r="216"/>
+<line class="segment" data-from="O" data-to="A" x1="260" y1="264" x2="476" y2="264"/>
+<line class="segment" data-from="O" data-to="B" x1="260" y1="264" x2="152" y2="76.94"/>
+<path class="angle-arc" data-at="O" data-from="A" data-to="B" d="M 280 264 A 20 20 0 0 0 250 246.68"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="O" cx="260" cy="264" r="3"/>
+<circle class="vertex" data-id="A" cx="476" cy="264" r="3"/>
+<circle class="vertex" data-id="B" cx="152" cy="76.94" r="3"/>
+<text class="point-label" data-id="O" x="253" y="281.12">O</text>
+<text class="point-label" data-id="A" x="489.23" y="273.58">A</text>
+<text class="point-label" data-id="B" x="141.42" y="72.78">B</text>
+<text class="segment-label" data-from="O" data-to="A" x="368" y="282">12</text>
+<text class="angle-label" data-at="O" data-from="A" data-to="B" x="278" y="237.82">120°</text>
+</g>
+</g>
+</svg>
