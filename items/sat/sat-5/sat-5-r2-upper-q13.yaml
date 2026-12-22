@@ -23,56 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-symbolic-motive
-  concept: compass-customer-story
-  evidence_kind: object-history-and-dialogue
-  direction: preserve-personal-history
+  task_shape: infer-purpose-of-display
+  concept: surveyors-story-at-shop-closing
+  evidence_kind: object-history-and-closing-plan
+  direction: remembered-visit-shared-at-farewell
 passage:
   kind: text
   paragraphs:
   - In a novella, a retired mapmaker keeps a chipped compass on the counter of her small repair
     shop. Her apprentice offers to polish its brass casing, but she asks him to leave the scratches
-    untouched until the shop’s last week. On quiet afternoons she turns the compass toward the window,
-    though its needle has long been fixed in place. When he asks why she keeps it there, she says
-    a traveling surveyor once brought it in after losing his route and stayed to tell her how he
-    had found his way home. She wants the compass visible when the shop closes for good. The apprentice
-    places a square of blue cloth beneath it, making sure the worn rim does not scrape the counter
-    again.
+    untouched until the shop's final week. On quiet afternoons she turns the compass toward the
+    window, though its needle has long been fixed in place. When the apprentice asks why this one
+    matters, she tells him that a traveling surveyor brought it in after losing his route and stayed
+    to describe how he found his way home. The shop will close for good at the end of the month,
+    and the mapmaker wants the compass visible on the counter for the public closing. The apprentice
+    sets a square of blue cloth beneath it so the worn rim will not scrape the wood.
 stem:
 - type: paragraph
   text: What does the mapmaker’s explanation suggest about the compass’s importance to her?
 options:
-  A: She expects the apprentice to reopen the shop and continue repairing instruments there.
-  B: The compass recalls a customer’s story of finding his way; she wants it visible as the shop
-    closes.
-  C: She hopes polishing the casing will restore the compass so it can guide future travelers.
-  D: She thinks the compass can still point accurately toward the window.
+  A: She plans to use the compass to guide visitors through the shop one last time.
+  B: She wants visitors at the closing to see an object tied to a customer’s story of finding his
+    way home.
+  C: She wants the closing display to advertise the apprentice’s skill at restoring old instruments.
+  D: She is displaying the compass to show that the shop’s repairs made it accurate again.
 key: B
 support:
   quotes:
-  - a traveling surveyor once brought it in after losing his route
-  - She wants the compass visible when the shop closes for good
+  - a traveling surveyor brought it in after losing his route
+  - stayed to describe how he found his way home
+  - wants the compass visible on the counter for the public closing
 rationale:
 - type: paragraph
-  text: Choice B is correct. She connects the compass with the surveyor’s account of getting home
-    and specifically wants it visible during the shop’s final week.
+  text: Choice B is correct. The mapmaker recounts the surveyor’s lost route and return, then chooses
+    to display that compass at the shop’s public closing. The particular object can carry that remembered
+    story into the farewell.
 - type: paragraph
-  text: Choice A is incorrect. She says the shop will close for good, not that the apprentice will
-    take it over.
+  text: Choice A is incorrect. Its needle is fixed, and she wants it displayed rather than used
+    to direct visitors.
 - type: paragraph
-  text: Choice C is incorrect. The needle is fixed, and she asks the apprentice to leave the scratches
-    untouched.
+  text: Choice C is incorrect. She asks the apprentice to leave the scratches untouched and protect
+    the worn rim, not restore it.
 - type: paragraph
-  text: Choice D is incorrect. The needle has long been fixed; the passage links the object to a
-    customer’s story, not practical use.
+  text: Choice D is incorrect. The needle remains fixed; the passage does not say the compass was
+    repaired or made accurate.
 distractors:
 - option: A
-  error: expects-reopening
-  note: She says the shop will close for good, not that the apprentice will take it over.
+  error: practical-guidance
+  note: Its needle is fixed, and she wants it displayed rather than used to direct visitors.
 - option: C
-  error: expects-restoration
-  note: The needle is fixed, and she asks the apprentice to leave the scratches untouched.
+  error: showcases-repair
+  note: She asks the apprentice to leave the scratches untouched and protect the worn rim, not restore
+    it.
 - option: D
-  error: mistakes-function
-  note: The needle has long been fixed; the passage links the object to a customer’s story, not
-    practical use.
+  error: claims-restored-function
+  note: The needle remains fixed; the passage does not say the compass was repaired or made accurate.
