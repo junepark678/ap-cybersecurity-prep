@@ -33,21 +33,21 @@ rationale:
 - type: paragraph
   text: "Choice C is correct. Let t be the number of minutes. The amount remaining is 44 − 4t, so 44 − 4t = 20. Thus 4t = 24 and t = 6. Checking, 44 − 4(6) = 20. Equivalently, the tank loses 44 − 20 = 24 liters, and 24 ÷ 4 = 6 minutes."
 - type: paragraph
-  text: "Choice A is incorrect. Divides the 24-liter loss by uses 6 rather than 4 as the rate: 24 ÷ 6 = 4."
+  text: "Choice A is incorrect. Uses 6 liters per minute instead of the stated 4-liter rate, so 24 ÷ 6 = 4 minutes."
 - type: paragraph
   text: "Choice B is incorrect. Divides the target amount by the rate: 20 ÷ 4 = 5."
 - type: paragraph
-  text: "Choice D is incorrect. Finds the amount lost correctly but subtracts 18 rather than 20, then divides the resulting 26 liters by 2: (44 − 18) ÷ 2 = 13."
+  text: "Choice D is incorrect. Adds the initial and target amounts before dividing by the drain rate: (44 + 20) ÷ 4 = 16 minutes."
 distractors:
 - option: A
-  error: uses-double-rate
-  note: "Divides the 24-liter loss by uses 6 rather than 4 as the rate: 24 ÷ 6 = 4."
+  error: divides-by-six
+  note: "Uses 6 liters per minute instead of the stated 4-liter rate: 24 ÷ 6 = 4."
 - option: B
   error: uses-target-as-loss
   note: "Divides the target amount by the rate: 20 ÷ 4 = 5."
 - option: D
-  error: uses-wrong-rate
-  note: "Finds the amount lost correctly but subtracts 18 rather than 20, then divides the resulting 26 liters by 2: (44 − 18) ÷ 2 = 13."
+  error: adds-levels-before-dividing
+  note: "Adds the initial and target amounts before dividing by the drain rate: (44 + 20) ÷ 4 = 16 minutes."
 skeleton: Set an initial amount minus a constant rate times elapsed time equal to a target amount.
 params:
   initial: 44
@@ -61,5 +61,5 @@ options:
   A: '4'
   B: '5'
   C: '6'
-  D: '13'
+  D: '16'
 key: C

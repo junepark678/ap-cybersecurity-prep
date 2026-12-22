@@ -72,9 +72,9 @@ def check_q12(item: dict[str, Any]) -> dict[str, Any]:
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-double-rate": (initial - target) / (rate + 2),
+        "divides-by-six": (initial - target) / 6,
         "uses-target-as-loss": target / rate,
-        "uses-wrong-rate": (initial - (target - 2)) / (rate / 2),
+        "adds-levels-before-dividing": (initial + target) / rate,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
@@ -109,18 +109,22 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
     constant = -a * c - d * f - g * h
     opts = item["options"]
     need(
-        coefficient == 8 and constant == -31 and opts["C"] == "8x - 31",
+        coefficient == 5 and constant == -32 and opts["C"] == "5x - 32",
         "distributed form is incorrect",
     )
     # Verify identity at two inputs after independently collecting terms.
     for x in (0, 2):
         direct = a * (b * x - c) - d * (e * x + f) + g * (x - h)
         need(direct == coefficient * x + constant, "expression identity fails")
-    keyed(item, [k for k, v in opts.items() if v == "8x - 31"])
+    keyed(item, [k for k, v in opts.items() if v == "5x - 32"])
+    def expression(coef: int, const: int) -> str:
+        sign = "+" if const >= 0 else "-"
+        return f"{coef}x {sign} {abs(const)}"
+
     wrong = {
-        "reverses-subtracted-binomial-sign": f"{coefficient}x - 1",
-        "coefficient-addition-error": "10x - 31",
-        "partial-distribution": "8x - 25",
+        "reverses-subtracted-binomial-sign": expression(coefficient, constant + 2 * d * f),
+        "middle-coefficient-sign-error": expression(a * b + d * e + g, constant),
+        "partial-distribution": expression(coefficient, -c - d * f - g * h),
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
@@ -307,3 +311,17 @@ def test_changed_param_fails() -> None:
     item["params"]["price"] = 200
     with pytest.raises(CheckFailure):
         check_q11(item)
+
+
+@pytest.mark.parametrize(
+    ("item_id", "checker", "field", "value"),
+    [
+        ("sat-3-m2-upper-q12", check_q12, "target", 19),
+        ("sat-3-m2-upper-q13", check_q13, "f", 8),
+    ],
+)
+def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
+    item = load(item_id)
+    item["params"][field] = value
+    with pytest.raises(CheckFailure):
+        checker(item)

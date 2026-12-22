@@ -28,43 +28,43 @@ fingerprint:
   direction: find-equivalent-expression
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \(4(3x - 2) - 3(2x + 5) + 2(x - 4)\) for every value of \(x\)?
+  text: Which expression is equivalent to \(5(2x - 3) - 2(4x + 7) + 3(x - 1)\) for every value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Distribute each factor to get 12x − 8 − 6x − 15 + 2x − 8. Combining coefficients gives (12 − 6 + 2)x = 8x, and combining constants gives −8 − 15 − 8 = −31, so the equivalent expression is 8x − 31. As a check, at x = 2 the original expression is 4(4) − 3(9) + 2(−2) = −15, and 8(2) − 31 = −15.
+  text: Choice C is correct. Distribute each factor to get 10x − 15 − 8x − 14 + 3x − 3. Combining coefficients gives (10 − 8 + 3)x = 5x, and combining constants gives −15 − 14 − 3 = −32, so the equivalent expression is 5x − 32. At x = 2, both the original expression and 5x − 32 equal −22.
 - type: paragraph
-  text: Choice A is incorrect. Distributes the negative factor as −3(2x + 5) = −6x + 15, producing 8x − 1.
+  text: Choice A is incorrect. Distributes the subtracted factor as −2(4x + 7) = −8x + 14, reversing the sign of the constant and producing 5x − 4.
 - type: paragraph
-  text: Choice B is incorrect. Combines the x coefficients as 12 − 6 + 2 = 10 instead of 8 while retaining the correct constant, giving 10x − 31.
+  text: Choice B is incorrect. Replaces the negative contribution −8 from the middle x-term with +8, giving (10 + 8 + 3)x − 32 = 21x − 32.
 - type: paragraph
-  text: Choice D is incorrect. Distributes 4 to 3x but not to −2, producing a constant of −2 − 15 − 8 = −25 and the expression 8x − 25.
+  text: Choice D is incorrect. Distributes 5 to 2x but not to −3, so the constant is −3 − 14 − 3 = −20 and the expression is 5x − 20.
 distractors:
 - option: A
   error: reverses-subtracted-binomial-sign
-  note: Distributes the negative factor as −3(2x + 5) = −6x + 15, producing 8x − 1.
+  note: Distributes the subtracted factor as −2(4x + 7) = −8x + 14, reversing the sign of the constant and producing 5x − 4.
 - option: B
-  error: coefficient-addition-error
-  note: Combines the x coefficients as 12 − 6 + 2 = 10 instead of 8 while retaining the correct constant, giving 10x − 31.
+  error: middle-coefficient-sign-error
+  note: Replaces the negative contribution −8 from the middle x-term with +8, giving (10 + 8 + 3)x − 32 = 21x − 32.
 - option: D
   error: partial-distribution
-  note: Distributes 4 to 3x but not to −2, producing a constant of −2 − 15 − 8 = −25 and the expression 8x − 25.
+  note: Distributes 5 to 2x but not to −3, so the constant is −3 − 14 − 3 = −20 and the expression is 5x − 20.
 skeleton: Distribute factors across three binomials, then combine the variable coefficients and constants.
 params:
-  a: 4
-  b: 3
-  c: 2
-  d: 3
-  e: 2
-  f: 5
-  g: 2
-  h: 4
+  a: 5
+  b: 2
+  c: 3
+  d: 2
+  e: 4
+  f: 7
+  g: 3
+  h: 1
 task: Which expression is equivalent
 bindings:
 - in: stem
   text: Which expression is equivalent to \(<<a>>(<<b>>x - <<c>>) - <<d>>(<<e>>x + <<f>>) + <<g>>(x - <<h>>)\) for every value of \(x\)?
 options:
-  A: 8x - 1
-  B: 10x - 31
-  C: 8x - 31
-  D: 8x - 25
+  A: 5x - 4
+  B: 21x - 32
+  C: 5x - 32
+  D: 5x - 20
 key: C
