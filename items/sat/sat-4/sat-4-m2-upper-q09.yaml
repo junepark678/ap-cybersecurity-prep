@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q09
+slot:
+  number: 9
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangle-area
+  concept: product-of-side-lengths
+  evidence_kind: contextual-measurement
+  direction: find-area
+stem:
+- type: paragraph
+  text: A rectangular panel is (17) centimeters wide and (6) centimeters long. What is its area, in square
+    centimeters?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The area is 17 × 6 = 102 square centimeters. By decomposition, 10 × 6 = 60
+    and 7 × 6 = 42; their sum is 102.
+- type: paragraph
+  text: Choice A is incorrect. Adding the side lengths gives 17 + 6 = 23 instead of multiplying them.
+- type: paragraph
+  text: Choice B is incorrect. Using 12 instead of the stated length gives 12 × 6 = 72.
+- type: paragraph
+  text: Choice D is incorrect. Using 7 instead of the stated width gives 17 × 7 = 119.
+distractors:
+- option: A
+  error: adds-side-lengths
+  note: Adding the side lengths gives 17 + 6 = 23 instead of multiplying them.
+- option: B
+  error: uses-shortened-width
+  note: Using 12 instead of the stated length gives 12 × 6 = 72.
+- option: D
+  error: adds-one-to-width
+  note: Using 7 instead of the stated width gives 17 × 7 = 119.
+skeleton: Find the area of a rectangle from its side lengths.
+params:
+  w: 17
+  h: 6
+task: area, in square centimeters
+bindings:
+- in: stem
+  text: A rectangular panel is (<<w>>) centimeters wide and (<<h>>) centimeters long. What is its area,
+    in square centimeters?
+- in: path
+  text: <<w>>*<<h>>
+options:
+  A: '23'
+  B: '72'
+  C: '102'
+  D: '119'
+key: C
+calculator_path:
+- op: evaluate
+  expr: 17*6
+  reads: '102'
