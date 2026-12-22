@@ -1099,7 +1099,7 @@ rows:
     solvers: []
 - item: bc-3-frq-b-q04
   response_format: paper
-  item_hash: 57253dd5bdc7fcb174af2dceed3adf3dada4f84f785220658b5459e79a151e8b
+  item_hash: 01ab3712c254e65b2fcbf917ab1876c70faa10073fe86571ddeda5f4a65468ec
   author:
     model: gpt-6-luna
     family: openai
