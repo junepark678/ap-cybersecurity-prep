@@ -23,55 +23,59 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evaluate-causal-record
-  concept: ferry-ticket-causal-limits
-  evidence_kind: comparison-and-confounds
-  direction: withhold-causal-attribution
+  task_shape: interpret-recorded-counts
+  concept: ticket-totals-and-rider-breadth
+  evidence_kind: monthly-ticket-totals-and-purchaser-limits
+  direction: sales-increase-distinct-riders-unknown
 passage:
   kind: text
   paragraphs:
-  - 'A coastal town''s ferry office began displaying the next day''s departure times at each landing.
-    The office later compared two monthly summaries: during the first month, 412 tickets were sold
-    across the route; during the second, 438 were sold. The second month also included an extra
-    holiday sailing, and the summaries count tickets rather than distinct passengers. A council
-    member said the display caused ridership to rise. The office manager noted that the summaries
-    combine weekday trips with holiday travel and do not separate repeat buyers from occasional
-    riders.'
+  - 'A coastal town''s ferry office began posting the next day''s departure times at each landing.
+    Its summaries list ticket sales across the route: 412 tickets in one month and 438 in the next.
+    The counts include tickets bought by the same person on separate trips, and the office did not
+    record how many different riders purchased them. The later month had an extra holiday sailing,
+    but the summaries provide no breakdown by sailing or purchaser. A council member described the
+    totals as evidence that the route reached a broader public. The office manager cautioned that
+    ticket counts can show how many fares were sold, while leaving the number and range of distinct
+    riders unknown.'
 stem:
 - type: paragraph
   text: Which conclusion about the council member’s claim is best supported by the passage?
 options:
-  A: Sales rose, but the summaries cannot separate the display’s effect from holiday travel or other
-    changes.
-  B: The display brought 26 additional distinct passengers to the route during the second month.
-  C: The extra holiday sailing accounts for the full increase of 26 tickets between these months.
-  D: The display had no effect on sales because the second month included an extra sailing.
+  A: The ticket total rose by 26, but the summaries do not show whether more distinct people rode.
+  B: The route had exactly 26 more distinct riders in the later month.
+  C: The later month’s 438 tickets represent fewer riders because repeat purchases are included.
+  D: The two totals establish that the same set of riders used the route in both months.
 key: A
 support:
   quotes:
-  - 412 tickets were sold across the route; during the second, 438 were sold
-  - included an extra holiday sailing
-  - count tickets rather than distinct passengers
+  - 412 tickets in one month and 438 in the next
+  - counts include tickets bought by the same person on separate trips
+  - did not record how many different riders purchased them
 rationale:
 - type: paragraph
-  text: Choice A is correct. The totals increase from 412 to 438, but the later month includes an
-    extra holiday sailing and the records do not isolate causes.
+  text: Choice A is correct. The totals are 412 and 438, a rise of 26 tickets. Because repeat purchases
+    are counted and purchasers are not identified, the summaries cannot establish whether the number
+    of distinct riders increased.
 - type: paragraph
-  text: Choice B is incorrect. The summaries count tickets, not distinct people, and do not identify
-    the display as the cause.
+  text: Choice B is incorrect. A ticket may be a repeat purchase by the same person, so the difference
+    is not a count of new distinct riders.
 - type: paragraph
-  text: Choice C is incorrect. No ticket total for the holiday sailing is given.
+  text: Choice C is incorrect. The summaries give no purchaser identities or repeat-purchase totals
+    from which to infer fewer riders.
 - type: paragraph
-  text: Choice D is incorrect. The extra sailing complicates comparison but does not prove the display
-    had no effect.
+  text: Choice D is incorrect. No breakdown links purchasers across months, so the totals do not
+    identify a shared or unchanged rider group.
 distractors:
 - option: B
-  error: confuses-tickets-passengers
-  note: The summaries count tickets, not distinct people, and do not identify the display as the
-    cause.
+  error: equates-tickets-and-riders
+  note: A ticket may be a repeat purchase by the same person, so the difference is not a count of
+    new distinct riders.
 - option: C
-  error: unsupported-cause
-  note: No ticket total for the holiday sailing is given.
+  error: unsupported-rider-decrease
+  note: The summaries give no purchaser identities or repeat-purchase totals from which to infer
+    fewer riders.
 - option: D
-  error: overstates-limitation
-  note: The extra sailing complicates comparison but does not prove the display had no effect.
+  error: assumes-same-riders
+  note: No breakdown links purchasers across months, so the totals do not identify a shared or unchanged
+    rider group.
