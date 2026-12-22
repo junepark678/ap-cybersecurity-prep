@@ -24,15 +24,17 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-transition
-  concept: repeat-trial-as-consequence-of-observed-result
-  evidence_kind: experimental-result-and-followup
-  direction: result-to-next-step
+  concept: follow-up-despite-replicated-pattern-and-confound
+  evidence_kind: repeat-result-and-uncontrolled-variable
+  direction: evidence-to-cautious-next-step
 passage:
   kind: text
   paragraphs:
   - A microbiology group compared two nutrient mixtures in sealed dishes. The mixture with less
-    phosphate produced fewer bacterial colonies after five days, while the other mixture supported
-    steady growth. ______ the team repeated the comparison with a fresh batch to confirm the difference.
+    phosphate produced fewer bacterial colonies after five days, and a fresh batch showed the same
+    pattern. However, the mixtures also differed slightly in acidity, which can affect bacterial
+    growth. ______ the team is testing new mixtures with acidity held constant before attributing
+    the difference to phosphate.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -40,34 +42,36 @@ options:
   A: By contrast,
   B: Even so,
   C: Therefore,
-  D: Meanwhile,
-key: C
+  D: For example,
+key: B
 support:
   quotes:
-  - produced fewer bacterial colonies after five days
-  - the team repeated the comparison with a fresh batch to confirm the difference.
+  - a fresh batch showed the same pattern
+  - the mixtures also differed slightly in acidity, which can affect bacterial growth.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The lower colony count in the low-phosphate dishes is the result that
-    prompted the team to repeat the comparison, so “Therefore” marks the stated consequence.
+  text: Choice B is correct. The fresh batch strengthens the observed pattern, but the acidity
+      difference leaves a competing explanation. “Even so” connects the consistent result to a
+      follow-up that controls that unresolved variable.
 - type: paragraph
-  text: Choice A is incorrect. Repeating the comparison to confirm the observed difference does
-    not contrast with the colony-count result.
+  text: Choice A is incorrect. The team is not contrasting the pattern with the acidity issue; it
+      is responding to the issue while retaining the pattern as evidence.
 - type: paragraph
-  text: Choice B is incorrect. The repeat trial does not run counter to the colony-count result;
-    it follows from that result.
+  text: Choice C is incorrect. The consistent pattern alone does not establish phosphate as its
+      cause because acidity also differed, so “Therefore” overstates what the evidence licenses.
 - type: paragraph
-  text: Choice D is incorrect. The passage presents the repeat as a response to the observed difference,
-    not as an event occurring alongside it.
+  text: Choice D is incorrect. The controlled comparison is the planned next step, not an example
+      of the earlier observation.
 distractors:
 - option: A
   error: unsupported-contrast
-  note: Repeating the comparison to confirm the observed difference does not contrast with the colony-count
-    result.
-- option: B
-  error: concession-without-opposition
-  note: The repeat trial does not run counter to the colony-count result; it follows from that result.
+  note: The follow-up addresses an alternative explanation for the pattern rather than contrasting
+      with that pattern.
+- option: C
+  error: causal-overreach
+  note: The consistent pattern alone does not establish phosphate as its cause because acidity also
+    differed, so “Therefore” overstates what the evidence licenses.
 - option: D
-  error: simultaneous-event
-  note: The passage presents the repeat as a response to the observed difference, not as an event
-    occurring alongside it.
+  error: example-without-instance
+  note: The controlled comparison is the planned next step, not an example of the earlier
+      observation.

@@ -32,16 +32,16 @@ passage:
   paragraphs:
   - A harbor historian reconstructed freight schedules from ledgers kept during a canal expansion.
     The records list shipments in the order they arrived, but a clerk sometimes inserted a note
-    after reconciling a disputed tally. In the final ledger, the entries for that week, after the
-    clerk reconciled the tally, ______
+    after reconciling a disputed tally. Because the clerk's note was entered after the ships had
+    already been logged, the entries for that week ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: were cross-checked against the dock receipts, the receipts showed which shipments had been
     delayed.
-  B: were cross-checked against the dock receipts; because the receipts showed which shipments had
-    been delayed.
+  B: were cross-checked against the dock receipts; because they showed which shipments had been
+    delayed.
   C: were cross-checked against the dock receipts; showing which shipments had been delayed.
   D: were cross-checked against the dock receipts; the receipts showed which shipments had been
     delayed.
@@ -49,32 +49,34 @@ key: D
 support:
   convention: sentence-boundary
   quotes:
-  - the entries for that week, after the clerk reconciled the tally
+  - Because the clerk's note was entered after the ships had already been logged, the entries for
+    that week
   - the receipts showed which shipments had been delayed
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The completion contains two independent clauses: “the entries ...
-    were cross-checked” and “the receipts showed.” The semicolon separates them, and the period
-    closes the sentence.'
+  text: 'Choice D is correct. The opening because-clause supplies the reason for checking the
+      entries, and the main clause “the entries ... were cross-checked” is complete before the
+      semicolon. After it, “the receipts showed” is a second independent clause, so the semicolon
+      correctly separates the two complete clauses.'
 - type: paragraph
-  text: Choice A is incorrect. A comma alone joins the independent clauses “the entries ... were
-    cross-checked” and “the receipts showed.”
+  text: Choice A is incorrect. The comma alone joins the complete clauses “the entries ... were
+      cross-checked” and “the receipts showed.” The opening because-clause does not license that
+      comma splice.
 - type: paragraph
-  text: Choice B is incorrect. After the semicolon, “because the receipts showed...” is dependent,
-    so it cannot stand as the second clause after a semicolon.
+  text: Choice B is incorrect. “Because they showed...” is dependent, so the material after the
+      semicolon is not an independent clause.
 - type: paragraph
   text: Choice C is incorrect. After the semicolon, “showing which shipments...” is a participial
     phrase, not an independent clause.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone joins the independent clauses “the entries ... were cross-checked” and “the
-    receipts showed.”
+  note: The comma alone joins the complete clauses “the entries ... were cross-checked” and “the
+      receipts showed”; the opening dependent clause does not license the comma splice.
 - option: B
   error: semicolon-before-dependent-clause
-  note: After the semicolon, “because the receipts showed...” is dependent, so it cannot stand as
-    the second clause after a semicolon.
+  note: “Because they showed...” is dependent and cannot stand as the second clause after a
+      semicolon.
 - option: C
   error: semicolon-before-participial-fragment
-  note: After the semicolon, “showing which shipments...” is a participial phrase, not an independent
-    clause.
+  note: “Showing which shipments...” is a participial phrase, not an independent clause.
