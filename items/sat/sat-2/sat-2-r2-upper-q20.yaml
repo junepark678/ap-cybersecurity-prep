@@ -57,30 +57,29 @@ rationale:
 - type: paragraph
   text: 'Choice A is correct. In the first clause, the hall’s present use as a clinic makes the lecture
     venue a contrary-to-fact present condition, and “right now, midway through the scheduled talk” calls
-    for an ongoing hypothetical result: “would be presenting.” In the separate clinic-records clause,
+    for an ongoing hypothetical result: “would be presenting.” In the staff-meeting clause,
     the subject joined by “neither ... nor” is closest to the verb as the plural “two nurses,” so the
-    verb is “are reviewing.”'
+    verb is “are seeing patients.”'
 - type: paragraph
   text: Choice B is incorrect. “Would be presenting” correctly describes the ongoing hypothetical lecture,
-    but “is reviewing” agrees with the more distant singular director instead of the nearer plural subject,
+    but “is seeing patients” agrees with the more distant singular director instead of the nearer plural subject,
     “two nurses.”
 - type: paragraph
-  text: Choice C is incorrect. “Are reviewing” agrees with the nearer plural subject “two nurses,” but
+  text: Choice C is incorrect. “Are seeing patients” agrees with the nearer plural subject “two nurses,” but
     “would have presented” describes a completed hypothetical event rather than one in progress now.
 - type: paragraph
-  text: Choice D is incorrect. “Would have presented” puts the hypothetical lecture in the past, and “is
-    reviewing” agrees with the more distant singular director instead of the nearer plural subject, “two
+  text: Choice D is incorrect. “Would have presented” puts the hypothetical lecture in the past, and “is seeing patients” agrees with the more distant singular director instead of the nearer plural subject, “two
     nurses.”
 distractors:
 - option: B
   error: singular-agreement-for-nearer-plural
-  note: The conditional progressive is appropriate, but “is” incorrectly agrees with the more distant
+  note: The conditional progressive is appropriate, but “is seeing patients” incorrectly agrees with the more distant
     director rather than the nearer plural “two nurses.”
 - option: C
   error: past-counterfactual-for-present-counterfactual
-  note: The plural “are” agrees with the nearer subject, but “would have presented” describes a completed
+  note: “Are seeing patients” agrees with the nearer subject, but “would have presented” describes a completed
     hypothetical result rather than an event ongoing now.
 - option: D
   error: past-counterfactual-and-singular-agreement
-  note: The first verb describes a completed past hypothetical, and the second agrees with the more distant
+  note: The first verb describes a completed past hypothetical, and “is seeing patients” agrees with the more distant
     singular noun rather than the nearer plural subject.
