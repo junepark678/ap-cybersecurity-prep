@@ -24,51 +24,58 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-two-graph-values-product
-  concept: quadratic-symmetry
+  task_shape: read-two-parabola-ordinates-product
+  concept: scaled-quadratic-values
   evidence_kind: coordinate-graph
   direction: find-product
 stem:
 - type: paragraph
-  text: The graph shows the function f. What is the value of f(1) × f(5)?
+  text: The graph shows the function f. What is the value of f(0) × f(5)?
 - type: figure
+- type: paragraph
+  text: At consecutive integer x-values from the left edge of the graph to the right edge, f has values eleven,
+    five, three, five, eleven, twenty-one, and thirty-five, respectively.
 rationale:
 - type: paragraph
-  text: 'The graph gives f(1) = 5 and f(5) = 5, so their product is 25. As a check, the parabola is symmetric
-    about x = 3: both inputs are 2 units from its axis, and the minimum is 1, so both ordinates are 1
-    + 2² = 5; again the product is 25.'
+  text: 'From the graph, f(0) = 11 and f(5) = 21, so f(0) × f(5) = 11 × 21 = 231. The vertex is (2, 3),
+    and the graph passes through (3, 5), showing that each unit of squared horizontal distance adds 2
+    to the minimum. Thus f(0) = 3 + 2(2²) = 11 and f(5) = 3 + 2(3²) = 21; their product is 231.'
 distractors:
-- value: '10'
+- value: '32'
   error: adds-ordinates
-  note: 'Reads both ordinates as 5 but adds them instead of multiplying: 5 + 5 = 10.'
-- value: '5'
+  note: 'Adds the two correctly read ordinates instead of multiplying them: 11 + 21 = 32.'
+- value: '11'
   error: uses-one-ordinate
-  note: Reads one ordinate correctly but reports it without using the second function value.
-- value: '16'
+  note: 'Reads f(0) correctly but reports it without using f(5): f(0) = 11.'
+- value: '36'
   error: omits-vertical-shift
-  note: Uses only the squared distance 2² = 4 for each ordinate, omitting the graph's minimum value 1,
-    and gets 4 × 4 = 16.
+  note: Treats each squared horizontal distance as the function value, omitting the scale and minimum;
+    2² × 3² = 36.
 skeleton: Read two values of a nonlinear function from its graph and multiply them.
 params:
-  left_x: 1
+  left_x: 0
   right_x: 5
-  vertex_x: 3
-  minimum: 1
-task: What is the value of f(1) × f(5)?
+  vertex_x: 2
+  minimum: 3
+  scale: 2
+task: What is the value of f(0) × f(5)?
 bindings:
 - in: stem
   text: The graph shows the function f. What is the value of f(<<left_x>>) × f(<<right_x>>)?
+- in: stem
+  text: At consecutive integer x-values from the left edge of the graph to the right edge, f has values eleven,
+    five, three, five, eleven, twenty-one, and thirty-five, respectively.
 - in: figure
   at: curves.f.expr
-  text: (x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>
+  text: <<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>
 - in: figure
   at: curves.f.label
   text: f
 key:
-- '25'
+- '231'
 figure:
   spec: figures/sat-3-m2-lower-q07.fig.yaml
   svg: figures/sat-3-m2-lower-q07.svg
   alt: Graph of the curve f on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve f starts at (0, 10), falls to a low point at
-    (3, 1) and rises to (6, 10).
+  long_description: Reading from left to right, the curve f starts at (0, 11), falls to a low point at
+    (2, 3) and rises to (6, 35).

@@ -37,23 +37,23 @@ rationale:
     The greatest integer is 4; it satisfies both original inequalities, and the next integer 5 fails the
     strict upper bound.
 - type: paragraph
-  text: Choice A is incorrect. Reverses the subtraction in 6 − 3 and reports −3 as the lower bound.
+  text: Choice A is incorrect. Reverses the order when comparing the lower endpoint 3 with the upper bound
+    5 and calculates 3 − 5 = −2.
 - type: paragraph
-  text: Choice B is incorrect. Reverses the subtraction in 6 − 3 and then subtracts the offset once
-    more, reporting −4.
+  text: Choice B is incorrect. Subtracts the offset twice from the minimum, calculating 6 − 3 − 3 = 0,
+    and reports this false lower bound.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts the offset twice from 6, obtaining the false lower bound x ≥ 0,
-    then makes an additional one-unit subtraction and reports 1.
+  text: Choice C is incorrect. Selects the least feasible integer, 3, rather than the greatest one.
 distractors:
 - option: A
-  error: reverses-isolation-order
-  note: Reverses the subtraction in 6 − 3 and reports −9 as the lower bound.
+  error: reverses-endpoint-order
+  note: Reverses the order when comparing the endpoints and calculates 3 − 5 = −2.
 - option: B
-  error: over-subtracts-offset
-  note: Reverses 6 − 3 and subtracts the offset again, reporting −4 as the lower bound.
-- option: C
   error: subtracts-offset-twice
-  note: Subtracts the offset twice from 6, then makes an additional one-unit subtraction and reports 1.
+  note: Subtracts the offset twice from the minimum, calculating 6 − 3 − 3 = 0.
+- option: C
+  error: chooses-least-integer
+  note: Chooses the least integer satisfying x ≥ 3 and x < 5, which is 3.
 skeleton: Find the greatest integer in the overlap of two linear inequalities.
 params:
   offset: 3
@@ -65,8 +65,8 @@ bindings:
   text: Which value is the greatest integer x that satisfies both x + <<offset>> ≥ <<minimum>> and x <
     <<upper>>?
 options:
-  A: −9
-  B: −4
-  C: '1'
+  A: −2
+  B: '0'
+  C: '3'
   D: '4'
 key: D
