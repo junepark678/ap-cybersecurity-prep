@@ -62,11 +62,11 @@ rationale:
   text: Choice B is incorrect. The first displays originals and the second offers facsimiles; this choice reverses
     which format supports each kind of visitor access.
 - type: paragraph
-  text: Choice C is incorrect. The second lets visitors handle copies, but the first offers the originals for
-    viewing under supervision; neither proposal bars handling all displayed materials.
+  text: Choice C is incorrect. Text 2 explicitly allows visitors to handle facsimiles, contrary to the claim that
+    they would study them without handling. Text 1 does not specify whether visitors may handle originals.
 - type: paragraph
-  text: Choice A is incorrect. It captures the difference in format but misses that the second proposal also
-    allows handling and comparison while the first emphasizes seeing handwriting.
+  text: Choice A is incorrect. Text 1 proposes supervised viewing of original handwriting, but it does not offer
+    original records for visitors to handle. Text 2 expressly allows visitors to handle and compare facsimiles.
 distractors:
 - option: B
   error: reverses-proposal-benefits
@@ -77,4 +77,4 @@ distractors:
 - option: A
   error: incomplete-tradeoff
   note: >-
-    Format alone omits the contrasting reasons: handwriting access versus handling and comparison.
+    Text 1 proposes supervised viewing of original handwriting and gives no support for offering original records to handle. Text 2 expressly gives visitors handling and comparison with facsimiles.

@@ -35,7 +35,7 @@ stem:
 - type: paragraph
   text: Which conclusion about the curator’s display choice is best supported by the text?
 options:
-  A: It aligns pages from one date and identifies the leader whose route is indexed for each notebook.
+  A: It aligns pages from one date and uses the labels to show which pages the leaders originally chose.
   B: It aligns pages from one date and lets visitors trace each expedition through its stages in sequence.
   C: It aligns pages to address the survey concern and uses leader labels with the index to link each notebook to its expedition.
   D: It aligns pages from one date and lets visitors compare expedition distances through the leader labels.
@@ -43,15 +43,15 @@ key: C
 support:
   quotes:
   - visitor survey found comparisons difficult when notebooks covered different periods
-  - added labels naming each leader
+  - The curator chose the shared date and added labels naming each leader.
   - index files each expedition route under its leader’s name
 rationale:
 - type: paragraph
   text: Choice C is correct. The survey explains why the curator aligned pages by date. The leader labels then
     connect notebooks to the index, where each expedition route is filed under its leader.
 - type: paragraph
-  text: Choice A is incorrect. The shared date does align pages, and the labels name leaders, but the text does not
-    say the labels identify which leader selected each displayed page.
+  text: Choice A is incorrect. The curator chose a shared date, and the labels name the expedition leaders; neither
+    detail says that a leader originally chose the page displayed for that date.
 - type: paragraph
   text: Choice B is incorrect. A shared date aligns one point across notebooks; it does not present each expedition’s
     stages in sequence.
@@ -61,8 +61,7 @@ rationale:
 distractors:
 - option: A
   error: misreads-label-purpose
-  note: Pages are selected by date, and the labels name leaders; the text does not say the labels identify who
-    selected a displayed page.
+  note: The curator chose a shared date, and the labels name leaders. They provide no information about whether an expedition leader originally chose the displayed page.
 - option: B
   error: misreads-common-date
   note: A shared date aligns one point across notebooks; it does not present each expedition’s stages
