@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rational-linear-equation
+  concept: common-denominator
+  evidence_kind: symbolic-equation
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: "What value of (x) satisfies (\frac{3x + 2}{4} - \frac{x - 1}{6} = \frac{x + 8}{3})?"
+rationale:
+- type: paragraph
+  text: Multiplying by 12 gives 9x + 6 − 2(x − 1) = 4(x + 8), so 7x + 8 = 4x + 32 and x = 8. Alternatively,
+    combining the left fractions gives (7x + 8)/12 = (x + 8)/3; multiplying by 12 yields 7x + 8 = 4x +
+    32, again giving x = 8.
+distractors:
+- value: '5'
+  error: subtracts-coefficient-from-constant
+  note: This subtracts the coefficient 3 from the parameter 8 and reports 5 without solving the equation.
+- value: '6'
+  error: divides-by-wrong-coefficient
+  note: After collecting terms, 3x = 24; dividing by the right-side coefficient 4 instead of the collected
+    coefficient 3 gives 6.
+- value: 28/3
+  error: distributes-negative-incorrectly
+  note: If −2(x − 1) is incorrectly expanded as −2x − 2, the cleared equation becomes 7x + 4 = 4x + 32,
+    so x = 28/3.
+skeleton: Clear distinct denominators in a linear equation and solve for the unknown.
+params:
+  a: 3
+  b: 2
+  c: 4
+  d: 1
+  e: 6
+  f: 8
+  g: 3
+task: satisfies
+bindings:
+- in: stem
+  text: "What value of (x) satisfies (\frac{<<a>>x + <<b>>}{<<c>>} - \frac{x - <<d>>}{<<e>>} = \frac{x\
+    \ + <<f>>}{<<g>>})?"
+key:
+- '8'
