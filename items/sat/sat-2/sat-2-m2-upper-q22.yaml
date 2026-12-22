@@ -30,45 +30,42 @@ fingerprint:
   direction: find-product-of-zeros
 stem:
 - type: paragraph
-  text: A function is defined by f(x)=(x+1)^2+(x+1)−30. What is the product of all values of x for which
-    f(x)=0?
+  text: A function is defined by f(x)=(x+s)^2+(x+s)−30, where s is positive. If f(0)=−10, what is the
+    product of all values of x for which f(x)=0?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Let u=x+1. Then u²+u−30=0, so (u−5)(u+6)=0 and u=5 or u=−6. Since x=u−1,
-    the zeros are x=4 and x=−7, whose product is −28. Expanding gives x²+3x−28, whose constant-to-leading-coefficient
-    ratio also gives a root product of −28.
+  text: Choice C is correct. From f(0)=s²+s−30=−10, we get s²+s−20=0, so (s+5)(s−4)=0; positivity gives s=4. Let u=x+s. Then u²+u−30=0, so u=5 or −6, and the zeros in x are 1 and −10, with product −10. As a second method, substitute s=4 and expand to x²+9x−10=0; by the product-of-roots relation, the product is −10.
 - type: paragraph
-  text: Choice A is incorrect. Leaves u=5 unchanged but converts u=−6 to x=−7, then multiplies 5×(−7)=−35.
+  text: Choice A is incorrect. Finds the shifted roots but subtracts s from only the negative root, then multiplies 5×(−10)=−50.
 - type: paragraph
-  text: Choice B is incorrect. Multiplies the substituted-variable roots 5×(−6)=−30 without converting
-    both back to x.
+  text: Choice B is incorrect. Multiplies the substituted-variable roots 5×(−6)=−30 without converting both back to x.
 - type: paragraph
-  text: Choice D is incorrect. Adds the actual roots, 4+(−7)=−3, instead of multiplying them.
+  text: Choice D is incorrect. Adds the actual roots, 1+(−10)=−9, instead of multiplying them.
 distractors:
 - option: A
   error: shifts-only-one-root
-  note: Leaves u=5 unchanged but converts u=−6 to x=−7, then multiplies 5×(−7)=−35.
+  note: Finds the shifted roots but subtracts s from only the negative root, then multiplies 5×(−10)=−50.
 - option: B
   error: uses-substituted-variable-roots
   note: Multiplies the substituted-variable roots 5×(−6)=−30 without converting both back to x.
 - option: D
   error: reports-root-sum
-  note: Adds the actual roots, 4+(−7)=−3, instead of multiplying them.
+  note: Adds the actual roots, 1+(−10)=−9, instead of multiplying them.
 skeleton: Substitute a shifted variable, factor the resulting quadratic to find both values, translate each back
   to x, then multiply the roots (or expand and use the constant-to-leading-coefficient ratio).
 params:
-  shift: 1
   power: 2
   constant: 30
+  input: 0
+  function_value: -10
   zero: 0
 task: the product of all values of x for which f(x)=0?
 bindings:
 - in: stem
-  text: A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the
-    product of all values of x for which f(x)=<<zero>>?
+  text: A function is defined by f(x)=(x+s)^<<power>>+(x+s)−<<constant>>, where s is positive. If f(<<input>>)=<<function_value>>, what is the product of all values of x for which f(x)=<<zero>>?
 options:
-  A: −35
+  A: −50
   B: −30
-  C: −28
-  D: −3
+  C: −10
+  D: −9
 key: C
