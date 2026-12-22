@@ -149,15 +149,15 @@ parts:
   slot: {strand: u6-ftc-evaluate, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 180}
   tags: {unit: 6, skill_groups: [1.E-1.F, 3.E-3.G]}
   stem:
-  - {type: paragraph, text: 'Evaluate \(\int_{-1}^{2}(4x^3+2)\,dx\) exactly, and identify an antiderivative used.'}
-  task: 'Evaluate \(\int_{-1}^{2}(4x^3+2)\,dx\) exactly, and identify an antiderivative used.'
+  - {type: paragraph, text: 'For \(4x^3+2\) on \([-2,1]\), identify an antiderivative and evaluate the signed endpoint difference exactly.'}
+  task: 'For \(4x^3+2\) on \([-2,1]\), identify an antiderivative and evaluate the signed endpoint difference exactly.'
   skeleton: Find an antiderivative of the continuous polynomial and subtract its lower endpoint value from the upper endpoint value.
-  params: {d_cube: 4, d_power: 3, d_constant: 2, d_lower: -1, d_upper: 2}
+  params: {d_cube: 4, d_power: 3, d_constant: 2, d_lower: -2, d_upper: 1}
   bindings:
-  - {in: stem, text: 'Evaluate \(\int_{<<d_lower>>}^{<<d_upper>>}(<<d_cube>>x^<<d_power>>+<<d_constant>>)\,dx\) exactly, and identify an antiderivative used.'}
-  answer: {text: 'Using \(F(x)=x^4+2x\), the integral is \(F(2)-F(-1)=21\).', value: '21'}
+  - {in: stem, text: 'For \(<<d_cube>>x^<<d_power>>+<<d_constant>>\) on \([<<d_lower>>,<<d_upper>>]\), identify an antiderivative and evaluate the signed endpoint difference exactly.'}
+  answer: {text: 'An antiderivative is \(F(x)=x^4+2x\). The signed endpoint difference is \(F(1)-F(-2)=3-12=-9\).', value: '-9'}
   solution:
-  - {type: paragraph, text: 'The integrand is continuous on \([-1,2]\) and \(F(x)=x^4+2x\) is an antiderivative. The Fundamental Theorem of Calculus gives \(F(2)-F(-1)=(16+4)-(1-2)=21\).'}
+  - {type: paragraph, text: 'The integrand is continuous on \([-2,1]\), and \(F(x)=x^4+2x\) is an antiderivative. By the Fundamental Theorem of Calculus, the signed endpoint difference is \(F(1)-F(-2)=(1+2)-(16-4)=3-12=-9\).'}
   methods: [{name: ftc-antiderivative, summary: Find an antiderivative and subtract its value at the lower limit from its value at the upper limit.}]
   space: {pages: 1, fits: The antiderivative and two endpoint substitutions fit in a few lines.}
   rubric:
@@ -173,10 +173,10 @@ parts:
   - id: d2
     skill_group: 3.E-3.G
     kind: justification
-    earns: 'Subtracts \(F(-1)\) from \(F(2)\) and obtains \(21\) for a correct antiderivative. Follow through when the student correctly applies and evaluates this endpoint difference for a stated incorrect antiderivative that is defined throughout the interval.'
+    earns: 'Subtracts \(F(-2)\) from \(F(1)\), explicitly showing the signed endpoint difference, and obtains \(-9\) for a correct antiderivative. Follow through when the student correctly applies and evaluates this endpoint difference for a stated incorrect antiderivative that is defined throughout the interval.'
     not_earned: Reverses or omits an endpoint, gives an incorrect evaluation of the endpoint difference, or supplies only the result without endpoint work.
     depends: {rule: follows, point: d1}
     methods: [ftc-antiderivative]
     examples:
-      earning: {response: 'Using \(F(x)=4x^4+2x\), \(F(2)-F(-1)=68-2=66\).', verdict: 'Earned: the student correctly applies and evaluates the endpoint difference for the stated function.'}
-      not_earning: {response: '\(F(-1)-F(2)=-1-20=-21\).', verdict: 'Not earned: the student subtracts the value at the upper limit from the value at the lower limit.'}
+      earning: {response: 'Using \(F(x)=4x^4+2x\), \(F(1)-F(-2)=6-60=-54\).', verdict: 'Earned: the student correctly applies and evaluates the endpoint difference for the stated function.'}
+      not_earning: {response: '\(F(-2)-F(1)=12-3=9\).', verdict: 'Not earned: the student subtracts the value at the upper limit from the value at the lower limit.'}
