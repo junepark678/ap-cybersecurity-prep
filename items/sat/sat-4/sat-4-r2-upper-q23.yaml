@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-synthesis
-  concept: qualified-two-outcome-inference-with-different-confounds
+  concept: qualify-confounded-conservation-comparison
   evidence_kind: two-observations-from-display-trial
   direction: infer-cautious-implication
 passage:
@@ -40,12 +40,12 @@ stem:
   text: Which choice most logically completes the text?
 options:
   A: The lower bend count is consistent with a frame benefit, though the maps’ better initial condition
-    limits that inference; because framed maps were checked less often, their lower adjustment count
-    is also less informative.
-  B: The lower bend count is consistent with a frame benefit, while the adjustment counts are comparable
+    limits that inference; drawer maps were inspected monthly and framed maps weekly, so the adjustment
+    counts reflect unequal schedules.
+  B: The lower bend count proves that framing caused the maps to bend less, even though framed maps
+    started in better condition; the adjustment counts may also reflect the inspection schedule.
+  C: The lower bend count is consistent with a frame benefit, while the adjustment counts are comparable
     because staff used the same six-month observation period for both groups.
-  C: The lower bend count is consistent with a frame benefit despite the groups’ different starting
-    condition, and fewer adjustments may partly reflect the framed maps’ monthly checks.
   D: The lower bend count is consistent with a benefit from framing, but the unequal starting condition
     limits that inference, and fewer inspections may partly account for the lower adjustment count.
 key: D
@@ -55,29 +55,27 @@ support:
   - those maps were inspected monthly, whereas drawer maps were inspected weekly
 rationale:
 - type: paragraph
-  text: Choice D is correct. The fewer bends are compatible with a frame benefit, but better initial
-    condition could affect that result. The monthly checks also gave staff fewer opportunities to
-    record and make adjustments than the weekly checks.
+  text: Choice D is correct. This completion connects the better initial condition to the bend comparison
+    and the less frequent inspections to the adjustment count, qualifying both results.
 - type: paragraph
-  text: 'Choice A is incorrect. The stated counts are qualified, but this reverses the schedule:
-    framed maps were inspected monthly and drawer maps weekly, so fewer inspections apply to the
-    framed maps.'
+  text: Choice A is incorrect. The passage says framed maps were inspected monthly and drawer maps
+    weekly; this reverses those frequencies.
 - type: paragraph
-  text: Choice B is incorrect. The bend inference is cautiously phrased, but a shared six-month
-    period does not make adjustment counts comparable when inspection frequency differed.
+  text: Choice B is incorrect. The unequal starting condition prevents the comparison from proving
+    that framing caused the lower bend count.
 - type: paragraph
-  text: Choice C is incorrect. The schedule caveat is relevant, but the framed maps started in better
-    condition, which limits the causal inference from their lower bend count.
+  text: Choice C is incorrect. The same overall observation period does not make adjustment counts
+    comparable when inspection frequencies differed.
 distractors:
 - option: A
-  error: misreads-inspection-direction
-  note: 'The stated counts are qualified, but this reverses the schedule: framed maps were inspected
-    monthly and drawer maps weekly, so fewer inspections apply to the framed maps.'
+  error: reversed-inspection-schedule
+  note: The passage says framed maps were inspected monthly and drawer maps weekly; this reverses
+    those frequencies.
 - option: B
-  error: ignores-unequal-inspection-opportunities
-  note: The bend inference is cautiously phrased, but a shared six-month period does not make adjustment
-    counts comparable when inspection frequency differed.
+  error: unsupported-causal-claim
+  note: The unequal starting condition prevents the comparison from proving that framing caused
+    the lower bend count.
 - option: C
-  error: reverses-starting-condition-limitation
-  note: The schedule caveat is relevant, but the framed maps started in better condition, which
-    limits the causal inference from their lower bend count.
+  error: ignores-inspection-frequency
+  note: The same overall observation period does not make adjustment counts comparable when inspection
+    frequencies differed.

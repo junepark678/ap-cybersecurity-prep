@@ -24,52 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-punctuation-boundary
-  concept: paired-comma-relative-clause-boundary
-  evidence_kind: nonessential-relative-clause
-  direction: enclose-modifier
+  concept: independent-clauses-conjunctive-adverb
+  evidence_kind: independent-clause-boundary
+  direction: join-clauses-with-conjunctive-adverb
 passage:
   kind: text
   paragraphs:
   - A county records office is digitizing two decades of council minutes. Each volume has a catalog
-    card with the meeting dates, index terms, and a short note about missing pages. A clerk checks
-    the card against the scanned file, and a second clerk verifies the sequence before the volume
-    is marked complete. The catalog card ______ is the reference point for those checks.
+    card with the meeting dates, index terms, and a short note about missing pages. A first clerk
+    checks the card against the scanned file and marks the volume complete ______ a second clerk
+    verifies the sequence against the index.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: —which is stored in a sleeve beside its volume,
-  B: ', which is stored in a sleeve beside its volume,'
-  C: (which is stored in a sleeve beside its volume,
-  D: which is stored in a sleeve beside its volume,
+  A: ', therefore,'
+  B: ; therefore,
+  C: ; therefore
+  D: . Therefore,
 key: B
 support:
   quotes:
-  - Each volume has a catalog card
-  - which is stored in a sleeve beside its volume
-  - the reference point for those checks
+  - A first clerk checks the card against the scanned file
+  - a second clerk verifies the sequence against the index
   convention: paired-punctuation
 rationale:
 - type: paragraph
-  text: Choice B is correct. The paired commas enclose the nonessential relative clause before the
-    predicate “is.”
+  text: Choice B is correct. A semicolon joins the two independent clauses, and the conjunctive
+    adverb “therefore” appropriately signals that the second clerk’s verification follows completion
+    of the first check.
 - type: paragraph
-  text: Choice A is incorrect. An opening em dash needs a closing em dash before “is,” but the passage
-    supplies a comma.
+  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. An opening parenthesis needs a closing parenthesis before “is,” but
-    the passage supplies a comma.
+  text: Choice C is incorrect. The conjunctive adverb “therefore” needs a comma after it in this
+    construction.
 - type: paragraph
-  text: Choice D is incorrect. The comma after “volume” has no matching opening punctuation for
-    this nonessential modifier.
+  text: Choice D is incorrect. After a period the next word must begin with a capital, but “a second
+    clerk” remains lowercase.
 distractors:
 - option: A
-  error: mismatched-paired-punctuation
-  note: An opening em dash needs a closing em dash before “is,” but the passage supplies a comma.
+  error: comma-splice
+  note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: unclosed-parenthesis
-  note: An opening parenthesis needs a closing parenthesis before “is,” but the passage supplies
-    a comma.
+  error: missing-adverb-comma
+  note: The conjunctive adverb “therefore” needs a comma after it in this construction.
 - option: D
-  error: missing-opening-boundary
-  note: The comma after “volume” has no matching opening punctuation for this nonessential modifier.
+  error: capitalization-after-period
+  note: After a period the next word must begin with a capital, but “a second clerk” remains lowercase.
