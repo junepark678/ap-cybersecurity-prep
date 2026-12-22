@@ -31,7 +31,7 @@ fingerprint:
 stem:
 - type: paragraph
   text: A training center recorded whether participants in each workshop completed a certification. The
-    table shows the counts. An audit found that half of Workshop A participants recorded as not completing
+    table shows the recorded counts before the audit. An audit found that half of Workshop A participants recorded as not completing
     had actually completed; all other entries were correct. For a randomly selected participant who
     completed the certification and attended Workshop A or Workshop B, what is the probability that the
     participant attended Workshop A to the nearest thousandth?
@@ -42,18 +42,18 @@ stem:
   - Did not complete
   rows:
   - - A
-    - '22'
-    - '8'
+    - '14'
+    - '16'
   - - B
     - '26'
     - '14'
   - - C
     - '10'
     - '30'
-  alt: Workshop A, Completed 22, Did not complete 8. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
+  alt: Workshop A, Completed 14, Did not complete 16. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
 rationale:
 - type: paragraph
-  text: "Choice B is correct. The audit moves half of A's 16 recorded noncompletions to completed, so A has 22 completions. Restricting to completed participants in A or B gives 22+26=48 people; 22 attended A, so the probability is 22/48≈0.458."
+  text: "Choice B is correct. The table is the recorded table before the audit: Workshop A has 14 completions and 16 noncompletions. The audit moves half of the 16 recorded noncompletions to completed, so A has 14+8=22 completions. Restricting to completed participants in A or B gives 22+26=48 people; 22 attended A, so the probability is 22/48≈0.458."
 - type: paragraph
   text: "Choice A is incorrect. Using A's original recorded completion count and restricting to A and B gives 14/(14+26)=0.350; this misses the audited correction."
 - type: paragraph
@@ -73,8 +73,8 @@ distractors:
 skeleton: Restrict a two-way frequency table to specified groups and outcome, then form a conditional
   probability.
 params:
-  ac: 22
-  an: 8
+  ac: 14
+  an: 16
   bc: 26
   bn: 14
   cc: 10
