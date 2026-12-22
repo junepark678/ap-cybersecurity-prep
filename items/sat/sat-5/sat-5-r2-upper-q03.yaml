@@ -63,8 +63,9 @@ rationale:
   text: Choice B is incorrect. The gap between the strips fell from 12 kilograms per meter after
     ordinary tides to 8 after the storm, so the advantage did not stay the same.
 - type: paragraph
-  text: Choice D is incorrect. The planted strip’s lead was 8 kilograms per meter after the storm,
-    smaller than its 12-kilogram lead after ordinary tides.
+  text: Choice D is incorrect. The planted strip held 8 kilograms per meter more sediment after
+    the storm, compared with 12 kilograms per meter more after ordinary tides; its advantage therefore
+    became smaller, not greater.
 distractors:
 - option: A
   error: reversed-conditions
@@ -76,5 +77,6 @@ distractors:
     the storm, so the advantage did not stay the same.
 - option: D
   error: reverses-protective-effect
-  note: The planted strip’s lead was 8 kilograms per meter after the storm, smaller than its 12-kilogram
-    lead after ordinary tides.
+  note: The planted strip held 8 kilograms per meter more sediment after the storm, compared with
+    12 kilograms per meter more after ordinary tides; its advantage therefore became smaller, not
+    greater.

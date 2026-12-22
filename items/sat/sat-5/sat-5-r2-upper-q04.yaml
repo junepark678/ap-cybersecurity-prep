@@ -35,16 +35,16 @@ passage:
     repeatedly asks whether Irene remembers their childhood neighborhood. Irene once called those
     memories trivial and skimmed past them, preferring the livelier accounts of city life. Still,
     she kept every letter. Then one reply from Irene went unanswered. As the days passed, she reopened
-    Saira's pages and lingered over the ordinary details she had once dismissed. The scene closes
-    with Irene reading those lines again, now attending to what they mean to her.
+    Saira's pages and lingered over the ordinary details she had once dismissed. She set the gallery
+    pages aside and began again at the lines about their old street.
 stem:
 - type: paragraph
   text: Which choice best describes the function of the final sentence in the text as a whole?
 options:
-  A: It shifts attention to how the neighborhood changed as the two women grew older.
-  B: It shows Irene finding new significance in the details she once skimmed.
-  C: It shows Irene rereading the letters to verify whether Saira’s gallery accounts are accurate.
-  D: It summarizes the letters’ topics without showing a change in Irene’s response.
+  A: It shifts attention to changes in the neighborhood since the women were young.
+  B: It shows Irene giving sustained attention to details she had once skimmed.
+  C: It suggests Irene rereads the letters to understand why Saira stopped replying.
+  D: It returns to the letters’ subjects without showing a change in Irene’s response.
 key: B
 support:
   quotes:
@@ -52,25 +52,30 @@ support:
   - lingered over the ordinary details
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The final sentence focuses on Irene’s changed attention: she now considers
-    meaningful details that she previously skimmed.'
+  text: Choice B is correct. Irene once skimmed the childhood memories as trivial, but now sets
+    aside the gallery pages to reread those lines; this shift makes the final action show her renewed
+    attention.
 - type: paragraph
-  text: Choice A is incorrect. The final action concerns Irene’s reading of the letters, not changes
-    in the neighborhood.
+  text: Choice A is incorrect. The final action concerns Irene’s reading, while the passage gives
+    no account of how the neighborhood changed.
 - type: paragraph
-  text: Choice C is incorrect. The passage links her rereading to ordinary details she had dismissed,
-    not fact-checking the gallery accounts.
+  text: Choice C is incorrect. The unanswered reply precedes the rereading, but the closing action
+    specifically redirects Irene from gallery pages to the lines about their old street, showing
+    a change in what she attends to rather than an attempt to explain the silence.
 - type: paragraph
-  text: Choice D is incorrect. Irene’s renewed attention contrasts with her earlier dismissal of
-    those details.
+  text: 'Choice D is incorrect. The final action does more than revisit topics: Irene changes which
+    pages she reads closely, reversing her earlier preference for the gallery accounts.'
 distractors:
 - option: A
   error: setting-shift
-  note: The final action concerns Irene’s reading of the letters, not changes in the neighborhood.
+  note: The final action concerns Irene’s reading, while the passage gives no account of how the
+    neighborhood changed.
 - option: C
-  error: corroboration-purpose
-  note: The passage links her rereading to ordinary details she had dismissed, not fact-checking
-    the gallery accounts.
+  error: mistakes-sequence-for-purpose
+  note: The unanswered reply precedes the rereading, but the closing action specifically redirects
+    Irene from gallery pages to the lines about their old street, showing a change in what she attends
+    to rather than an attempt to explain the silence.
 - option: D
   error: misses-character-change
-  note: Irene’s renewed attention contrasts with her earlier dismissal of those details.
+  note: 'The final action does more than revisit topics: Irene changes which pages she reads closely,
+    reversing her earlier preference for the gallery accounts.'
