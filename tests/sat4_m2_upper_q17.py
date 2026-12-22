@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from math import isqrt
+from math import isqrt, sqrt
 from pathlib import Path
 from typing import Any
 
@@ -184,32 +184,34 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    hyp = leg * leg / projection
+    hyp = Fraction(leg * leg, projection)
     other2 = hyp * hyp - leg * leg
-    other = isqrt(int(other2))
+    other = Fraction(609, 20)
     checks.need(
-        hyp == 50 and other == 40 and other * other == other2,
+        hyp == Fraction(841, 20) and other * other == other2,
         "linked-triangle lengths changed",
     )
     value = Fraction(other, hyp)
-    similar_hyp = leg * leg / projection
-    similar_other = isqrt(int(similar_hyp * similar_hyp - leg * leg))
+    small_other = isqrt(int(leg * leg - projection * projection))
+    similar_other = Fraction(leg * small_other, projection)
     checks.need(
-        similar_other == other and Fraction(leg, similar_hyp) == Fraction(3, 5),
+        similar_other == other and Fraction(projection, leg) == Fraction(20, 29),
         "similarity check failed",
     )
     options = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in options.items() if v == value])
+    checks.keyed(item, [k for k, v in options.items() if v == Fraction(724, 1000)])
     wrong = {
-        "uses-adjacent-over-hypotenuse": Fraction(3, 5),
+        "uses-adjacent-over-hypotenuse": Fraction(round(1000 * float(leg / hyp)), 1000),
         "assumes-isosceles-triangle": Fraction(707, 1000),
-        "wrong-hypotenuse-substitution": Fraction(758, 1000),
+        "wrong-hypotenuse-substitution": Fraction(
+            round(1000 * sqrt(Fraction(6561, 4) - leg * leg) / Fraction(81, 2)), 1000
+        ),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
         "exact",
-        "30²=18·AC gives AC=50; then BC=40 and sin A=0.800",
+        "29²=20·AC gives AC=841/20; then BC=609/20 and sin A=609/841≈0.724",
         [
             "altitude projection theorem then Pythagorean theorem",
             "similarity then Pythagorean theorem",
