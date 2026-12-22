@@ -111,21 +111,27 @@ def check_q07() -> dict:
 
 def check_q08() -> dict:
     i = c.load("sat-3-m2-upper-q08")
-    a, b, cc, d, e = c.inputs(
+    a, b, cc, d, e, upper_bound = c.inputs(
         i,
         "a",
         "b",
         "c",
         "d",
         "e",
-        task="Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?",
+        "upper_bound",
+        task=(
+            "Which interval contains all values of x that satisfy both "
+            "−3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?"
+        ),
         bindings=[
             c.bound(
-                "stem", "Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?"
+                "stem", "Which interval contains all values of x that satisfy both "
+                "<<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>> and 2x + 1 < <<upper_bound>>?"
             )
         ],
     )
     threshold = F(a * cc + e, a * b - d)
+    upper = F(upper_bound - 1, 2)
     c.need(
         threshold == F(-1) and a * (b * threshold - cc) == d * threshold + e,
         "boundary differs",
@@ -133,51 +139,59 @@ def check_q08() -> dict:
     c.need(F(a * (b * (threshold - 1) - cc)) > d * (threshold - 1) + e, "lower-side check differs")
     c.need(F(a * (b * (threshold + 1) - cc)) <= d * (threshold + 1) + e, "upper-side check differs")
     c.need(
+        2 * threshold + 1 < upper_bound and 2 * upper + 1 == upper_bound,
+        "second constraint differs",
+    )
+    c.need(
         {k: bc_items.plain_option(v) for k, v in i["options"].items()}
-        == {"A": "x ≥ -8/5", "B": "x ≤ -1", "C": "x ≥ -1", "D": "x ≥ 1"},
+        == {"A": "[-8/5, 9/2)", "B": "(-∞, -1]", "C": "[-1, 9/2)", "D": "[1, 9/2)"},
         "options differ",
     )
     c.keyed(i, ["C"] if threshold == F(-1) else [])
     wrong_distribution = F(e - a * cc, a * b - d)
     wrong_constant_sign = F(-(a * cc + e), a * b - d)
     c.need(
-        [wrong_distribution, threshold, wrong_constant_sign]
-        == [F(-8, 5), F(-1), F(1)],
+        [wrong_distribution, threshold, wrong_constant_sign, upper]
+        == [F(-8, 5), F(-1), F(1), F(9, 2)],
         "distractor errors do not reproduce",
     )
     return c.record(
         "exact",
-        "linear inequality",
-        ["negative-factor distribution", "sign reversal and interval checks"],
+        "intersected linear inequalities",
+        ["negative-factor distribution", "sign reversal", "strict upper bound"],
     )
 
 
 def check_q09() -> dict:
     i = c.load("sat-3-m2-upper-q09")
-    h, k, px, py = c.inputs(
+    x1, y1, px, py = c.inputs(
         i,
-        "h",
-        "k",
+        "x1",
+        "y1",
         "px",
         "py",
-        task="What is its area?",
+        task="What is the area of the circle?",
         bindings=[
             c.bound(
                 "stem",
-                "A circle has center (<<h>>, −<<k>>) and passes through the point "
-                "(<<px>>, <<py>>). What is its area?",
+                "The endpoints of a circle's diameter are (<<x1>>, <<y1>>) and "
+                "(<<px>>, <<py>>). What is the area of the circle?",
             )
         ],
     )
-    dx, dy = px - h, py + k
-    radius_squared = dx * dx + dy * dy
+    dx, dy = px - x1, py - y1
+    diameter_squared = dx * dx + dy * dy
+    radius_squared = F(diameter_squared, 4)
     area = radius_squared
-    c.need((dx, dy, radius_squared, area) == (4, 6, 52, 52), "distance or area differs")
+    c.need(
+        (dx, dy, diameter_squared, radius_squared, area) == (8, 12, 208, 52, 52),
+        "distance or area differs",
+    )
     opts = {letter: bc_items.plain_option(value) for letter, value in i["options"].items()}
     c.need(opts == {"A": "16π", "B": "36π", "C": "52π", "D": "100π"}, "options differ")
     c.keyed(i, [letter for letter, value in opts.items() if value == f"{area}π"])
     c.need(
-        [F(dx**2), F(dy**2), F((dx + dy) ** 2)] == [16, 36, 100],
+        [F((dx / 2) ** 2), F((dy / 2) ** 2), F(((dx + dy) / 2) ** 2)] == [16, 36, 100],
         "distractors do not reproduce",
     )
     return c.record(

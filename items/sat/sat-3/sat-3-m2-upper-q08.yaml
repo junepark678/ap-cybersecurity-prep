@@ -24,51 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: solve-linear-inequality
+  task_shape: intersect-linear-inequality-constraints
   concept: distribution-and-isolation
   evidence_kind: symbolic-equivalence
-  direction: find-solution-set
+  direction: find-solution-interval
 stem:
 - type: paragraph
-  text: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?
+  text: Which interval contains all values of x that satisfy both −3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Distribute −3: −6x + 3 ≤ 4x + 13. Subtract 4x and 3 to get −10x ≤ 10. Dividing
-    by −10 reverses the inequality, so x ≥ −1. At x = 0 the inequality is true, consistent with this
-    solution set.'
+  text: Choice C is correct. Distribute −3 to get −6x + 3 ≤ 4x + 13, so −10x ≤ 10. Dividing by −10 reverses the inequality and gives x ≥ −1. The second constraint gives x < 9/2. Their intersection is [−1, 9/2).
 - type: paragraph
-  text: Choice A is incorrect. Distributes −3 as −6x − 3, then obtains −10x ≤ 16. Dividing by −10 correctly
-    reverses the inequality, giving x ≥ −8/5; that boundary does not satisfy the original inequality.
+  text: Choice A is incorrect. It distributes −3 as −6x − 3, obtaining x ≥ −8/5, then intersects with x < 9/2. This incorrectly shifts only the lower endpoint.
 - type: paragraph
-  text: Choice B is incorrect. Reaches −10x ≤ 10 but fails to reverse the inequality when dividing by −10,
-    giving x ≤ −1.
+  text: Choice B is incorrect. It fails to reverse the inequality when dividing −10x ≤ 10 by −10, then intersects x ≤ −1 with x < 9/2.
 - type: paragraph
-  text: Choice D is incorrect. Moves the constant terms to get −10x ≤ 10 but changes 10 to −10, then divides
-    by −10 and reverses the sign, giving x ≥ 1.
+  text: Choice D is incorrect. It changes 10 to −10 when isolating −10x, then divides by −10 and intersects x ≥ 1 with x < 9/2.
 distractors:
 - option: A
-  error: distributes-negative-factor-with-wrong-sign
-  note: Distributes −3 as −6x − 3, then obtains −10x ≤ 16. Dividing by −10 correctly reverses the inequality, giving x ≥ −8/5; that boundary does not satisfy the original inequality.
+  error: negative-factor-distribution-sign
+  note: Distributes −3 as −6x − 3, obtaining x ≥ −8/5, then intersects with x < 9/2.
 - option: B
   error: fails-to-reverse-on-negative-division
-  note: Reaches −10x ≤ 10 but fails to reverse the inequality when dividing by −10, giving x ≤ −1.
+  note: Fails to reverse the inequality when dividing −10x ≤ 10 by −10, then intersects x ≤ −1 with x < 9/2.
 - option: D
   error: changes-constant-sign
-  note: Moves the constant terms to get −10x ≤ 10 but changes 10 to −10, then divides by −10 and reverses the sign, giving x ≥ 1.
-skeleton: Distribute a factor, collect variable terms, and solve a linear inequality.
+  note: Changes 10 to −10 when isolating −10x, then divides by −10 and intersects x ≥ 1 with x < 9/2.
+skeleton: Solve two linear inequalities and intersect their solution sets.
 params:
   a: -3
   b: 2
   c: 1
   d: 4
   e: 13
-task: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?
+  upper_bound: 10
+task: Which interval contains all values of x that satisfy both −3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?
 bindings:
 - in: stem
-  text: Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?
+  text: Which interval contains all values of x that satisfy both <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>> and 2x + 1 < <<upper_bound>>?
 options:
-  A: x ≥ −8/5
-  B: x ≤ −1
-  C: x ≥ −1
-  D: x ≥ 1
+  A: '[−8/5, 9/2)'
+  B: '(−∞, −1]'
+  C: '[−1, 9/2)'
+  D: '[1, 9/2)'
 key: C

@@ -24,42 +24,42 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: find-circle-area-from-center-and-point
+  task_shape: find-circle-area-from-diameter-endpoints
   concept: distance-and-circle-area
   evidence_kind: coordinates
   direction: calculate-area
 stem:
 - type: paragraph
-  text: A circle has center (2, −1) and passes through the point (6, 5). What is its area?
+  text: The endpoints of a circle's diameter are (−2, −7) and (6, 5). What is the area of the circle?
 rationale:
 - type: paragraph
-  text: "Choice C is correct. The radius is the distance from the center to the given point: √((6 − 2)² + (5 − (−1))²) = √(16 + 36) = √52. The area is π(√52)² = 52π."
+  text: Choice C is correct. The diameter length is √((6 − (−2))² + (5 − (−7))²) = √(8² + 12²) = √208 = 4√13. The radius is 2√13, so the area is π(2√13)² = 52π.
 - type: paragraph
-  text: Choice A is incorrect. Uses only the horizontal separation, 6 − 2 = 4, as the radius and gets 16π.
+  text: Choice A is incorrect. It uses only the horizontal separation, 8, as the diameter, giving radius 4 and area 16π.
 - type: paragraph
-  text: Choice B is incorrect. Uses only the vertical separation, 5 − (−1) = 6, as the radius and gets 36π.
+  text: Choice B is incorrect. It uses only the vertical separation, 12, as the diameter, giving radius 6 and area 36π.
 - type: paragraph
-  text: Choice D is incorrect. Adds the horizontal and vertical separations, 4 + 6 = 10, as if they formed a straight-line distance, and gets 100π.
+  text: Choice D is incorrect. It adds the horizontal and vertical separations, 8 + 12 = 20, as the diameter, giving radius 10 and area 100π.
 distractors:
 - option: A
   error: horizontal-distance-only
-  note: Uses only the horizontal separation, 6 − 2 = 4, as the radius and gets 16π.
+  note: Uses only the horizontal separation, 8, as the diameter, giving radius 4 and area 16π.
 - option: B
   error: vertical-distance-only
-  note: Uses only the vertical separation, 5 − (−1) = 6, as the radius and gets 36π.
+  note: Uses only the vertical separation, 12, as the diameter, giving radius 6 and area 36π.
 - option: D
   error: adds-coordinate-separations
-  note: Adds the horizontal and vertical separations, 4 + 6 = 10, as if they formed a straight-line distance, and gets 100π.
-skeleton: Find the distance from a circle's center to a point on it, then use the area formula.
+  note: Adds the horizontal and vertical separations, 8 + 12 = 20, as the diameter, giving radius 10 and area 100π.
+skeleton: Find a circle's diameter from its endpoints, halve it, then use the area formula.
 params:
-  h: 2
-  k: 1
+  x1: -2
+  y1: -7
   px: 6
   py: 5
-task: What is its area?
+task: What is the area of the circle?
 bindings:
 - in: stem
-  text: A circle has center (<<h>>, −<<k>>) and passes through the point (<<px>>, <<py>>). What is its area?
+  text: The endpoints of a circle's diameter are (<<x1>>, <<y1>>) and (<<px>>, <<py>>). What is the area of the circle?
 options:
   A: 16π
   B: 36π
