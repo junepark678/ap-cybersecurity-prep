@@ -88,8 +88,8 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, v in opts.items() if v == value])
     wrong = {
         "uses-lower-window-bound": Fraction(1),
-        "omits-constant": x * x,
-        "uses-neighboring-input": Fraction(11),
+        "reports-change-from-minimum": Fraction(4),
+        "reads-right-neighbor": Fraction(11),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -99,7 +99,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "graph description omits key features",
     )
     return checks.record(
-        "structural", "x=2 gives y=6 on y=x²+2", ["evaluate expression", "read plotted curve"]
+        "structural", "marked point (2, 6) gives output 6", ["evaluate expression", "read plotted curve"]
     )
 
 

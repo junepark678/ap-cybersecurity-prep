@@ -34,11 +34,11 @@ stem:
   text: According to the graph, what is the value of the function when x = 2?
 rationale:
 - type: paragraph
-  text: Choice C is correct. At x = 2, the graph gives 2² + 2 = 6.
+  text: Choice C is correct. Locate x = 2 on the horizontal axis and read the marked point's ordinate, 6.
 - type: paragraph
   text: Choice A is incorrect. Reads the lower edge of the displayed window as the function value.
 - type: paragraph
-  text: Choice B is incorrect. Uses x² but omits the added constant.
+  text: Choice B is incorrect. Reports the vertical change from the minimum ordinate 2 to the marked ordinate 6 as the output.
 - type: paragraph
   text: Choice D is incorrect. Reads the output at x = 3 instead of the specified input.
 distractors:
@@ -46,10 +46,10 @@ distractors:
   error: uses-lower-window-bound
   note: Reads the lower edge of the displayed window as the function value.
 - option: B
-  error: omits-constant
-  note: Uses x² but omits the added constant.
+  error: reports-change-from-minimum
+  note: Reports the vertical change from the minimum ordinate 2 to the marked ordinate 6 as the output.
 - option: D
-  error: uses-neighboring-input
+  error: reads-right-neighbor
   note: Reads the output at x = 3 instead of the specified input.
 skeleton: Read a function value from a plotted nonlinear function.
 params:
