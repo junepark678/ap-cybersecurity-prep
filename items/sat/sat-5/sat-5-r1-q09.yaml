@@ -20,53 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: garden-narrative
-  concept: inherited-routine
-  evidence_kind: passage-detail
-  direction: continuity
+  task_shape: rehearsal-narrative
+  concept: interpreting-performance-note
+  evidence_kind: decision-and-response
+  direction: retaining-an-effective-choice
 passage:
   kind: text
   paragraphs:
-  - At the edge of a winter garden, Mara kept a chipped blue cup beside the seed trays. She had inherited
-    it from her aunt, who used it each spring to measure water for seedlings. When a sudden frost threatened
-    the young beans, Mara carried the cup outside and covered each plant with it. By morning the leaves
-    had survived, though the cup had cracked in the cold. Mara set the pieces on the sill, then reached
-    for another container and began again.
+  - 'At the rehearsal for a small-town play, the actor found a penciled note in the margin of her late
+    grandfather’s script: “Leave room for the pause.” He had played the innkeeper for years, and
+    the note marked the moment after the traveler’s question. The actor had planned to rush through the
+    scene to keep the performance short. During rehearsal, though, she waited through the silence
+    and heard the audience laugh at the innkeeper’s delayed reply. She kept the pause in the next
+    run, though it made the scene longer.'
 stem:
 - type: paragraph
   text: Which choice best states the central idea of the passage?
 options:
-  A: Mara’s aunt may have grown beans more successfully than Mara did during the frost.
-  B: Mara may conclude that winter bean growing is not worth the effort after the frost.
-  C: Mara keeps her aunt’s spring gardening routine going after the cup breaks.
-  D: Mara may value the cracked cup chiefly because it was an expensive antique.
+  A: The grandfather wrote the play to criticize the town’s theater.
+  B: The actor removes the innkeeper scene because its humor depends on a longer performance.
+  C: The actor keeps her grandfather’s pause after seeing the audience respond.
+  D: The audience prefers familiar plays to new interpretations.
 key: C
 support:
   quotes:
-  - used it each spring
-  - began again
+  - She kept the pause in the next run
+  - heard the audience laugh at the innkeeper’s delayed reply
 rationale:
 - type: paragraph
-  text: Choice C is correct. The aunt’s cup gave Mara a useful spring routine, and Mara keeps tending
-    the plants after it breaks. The passage does not compare their skill, say she gives up, or establish
-    that the cup was valuable.
+  text: Choice C is correct. The actor first plans to shorten the scene, then retains the pause after
+    the audience responds to it.
 - type: paragraph
-  text: Choice A is incorrect. It describes Mara rather than comparing the two gardeners’ effectiveness.
+  text: Choice A is incorrect. The note concerns timing; the passage says nothing about criticism
+    or the grandfather’s purpose in writing the play.
 - type: paragraph
-  text: Choice B is incorrect. Mara responds to the frost by protecting the beans and starting again.
+  text: Choice B is incorrect. She keeps the pause after the laughter, and the passage never says
+    she removes the scene.
 - type: paragraph
-  text: Choice D is incorrect. The cup is described as chipped and inherited, but not as expensive or
-    antique.
+  text: Choice D is incorrect. The audience laughs at one delayed reply; no comparison of familiar
+    and new plays is offered.
 distractors:
 - option: A
-  error: intergenerational-practice
-  note: It describes Mara rather than comparing the two gardeners’ effectiveness.
+  error: invented-motive
+  note: The note concerns timing; the passage says nothing about criticism or the grandfather’s
+    purpose in writing the play.
 - option: B
-  error: adaptation-after-loss
-  note: Mara responds to the frost by protecting the beans and starting again.
+  error: reversed-decision
+  note: She keeps the pause after the laughter, and the passage never says she removes the scene.
 - option: D
-  error: unsupported-value
-  note: The cup is described as chipped and inherited, but not as expensive or antique.
+  error: overgeneralized-reaction
+  note: The audience laughs at one delayed reply; no comparison of familiar and new plays is offered.

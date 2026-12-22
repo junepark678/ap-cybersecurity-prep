@@ -20,55 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: archival-inference
-  concept: storage-conditions
-  evidence_kind: preservation-evidence
-  direction: broader-checklist
+  task_shape: fictional-route-discovery
+  concept: map-retains-useful-route-information
+  evidence_kind: outcome-and-uncertainty
+  direction: qualified-utility
 passage:
   kind: text
   paragraphs:
-  - 'When the town archive digitized its harbor maps, the team expected the newest sheets to require the
-    most repair: they had been handled more often, and several showed torn corners. But the oldest map,
-    drawn on thin paper, had faded most severely where sunlight crossed the reading room. Staff placed
-    it in a low-light enclosure and scanned it in sections. The newer sheets needed only brief cleaning.
-    The project changed the team’s preservation checklist to ask where an object had been stored, not
-    merely how often it had been used.'
+  - The cartographer gave the protagonist a map whose river bends east, although every other village
+    map shows it running north. At first, the protagonist assumes the mapmaker made an error. Later,
+    she notices that the eastern route leads to a footpath around a washed-out bridge, while the
+    northern route ends at the water. She cannot tell whether the mapmaker knew the bridge had failed,
+    but she follows the footpath and reaches the next village before nightfall.
 stem:
 - type: paragraph
   text: Which choice is the most logical inference from the passage?
 options:
-  A: The newest harbor maps may have been too fragile to digitize safely.
-  B: The archive may have kept all maps in direct sunlight before digitization.
-  C: The oldest map may have been less historically useful because its paper had faded.
-  D: Storage conditions sometimes harm archival objects despite limited handling.
+  A: The mapmaker deliberately changed the river’s course to conceal the footpath.
+  B: The northern route had always been impassable, despite its appearance on village maps.
+  C: The protagonist reaches the village because she recognizes the mapmaker’s handwriting.
+  D: The map’s odd route proves more useful than the familiar route in current conditions.
 key: D
 support:
   quotes:
-  - faded most severely where sunlight crossed
-  - not merely how often it had been used
+  - the eastern route leads to a footpath around a washed-out bridge
+  - She cannot tell whether the mapmaker knew the bridge had failed
 rationale:
 - type: paragraph
-  text: Choice D is correct. The oldest map’s sunlight exposure caused severe fading, prompting staff
-    to consider storage history alongside handling.
+  text: Choice D is correct. The unexpected route leads around a washed-out bridge, although the
+    protagonist cannot know what the mapmaker knew.
 - type: paragraph
-  text: Choice A is incorrect. The team successfully scanned it in sections, and newer sheets needed only
-    brief cleaning.
+  text: Choice A is incorrect. The map represents the river differently, but the passage gives no
+    evidence of a deliberate attempt to hide a route.
 - type: paragraph
-  text: Choice B is incorrect. The passage identifies sunlight crossing the room, not that all maps were
-    stored there.
+  text: Choice B is incorrect. The bridge is washed out now; the passage does not say it was always
+    impassable.
 - type: paragraph
-  text: Choice C is incorrect. Fading affected preservation, but the passage does not say it reduced historical
-    usefulness.
+  text: Choice C is incorrect. No handwriting is described; she follows the footpath.
 distractors:
 - option: A
-  error: storage-exposure
-  note: The team successfully scanned it in sections, and newer sheets needed only brief cleaning.
+  error: unsupported-intent
+  note: The map represents the river differently, but the passage gives no evidence of a deliberate
+    attempt to hide a route.
 - option: B
-  error: overgeneralized-fragility
-  note: The passage identifies sunlight crossing the room, not that all maps were stored there.
+  error: overstated-history
+  note: The bridge is washed out now; the passage does not say it was always impassable.
 - option: C
-  error: unsupported-storage-history
-  note: Fading affected preservation, but the passage does not say it reduced historical usefulness.
+  error: invented-cause
+  note: No handwriting is described; she follows the footpath.
