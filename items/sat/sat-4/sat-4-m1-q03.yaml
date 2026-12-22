@@ -20,63 +20,47 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: randomized-study-rate-comparison
-  concept: evaluating-experimental-claim
-  evidence_kind: group-outcome-rates
-  direction: practice-group-difference
+  task_shape: randomized-assignment-causal-conclusion
+  concept: evaluate-experimental-evidence
+  evidence_kind: randomized-group-outcomes
+  direction: infer-treatment-effect
 stem:
 - type: paragraph
-  text: In a randomized study, 30 of 40 participants assigned to a practice program passed a skills check.
-    In a comparison group, 24 of 40 passed. By how many percentage points was the pass rate higher in
-    the practice group?
+  text: In a randomized study, 36 of 48 participants assigned to a practice program passed a skills check. In a comparison group, 27 of 45 passed. Which conclusion about the program is best supported by the study?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The practice group pass rate was 30/40 = 75%, and the comparison group rate
-    was 24/40 = 60%. The difference is 75% − 60% = 15 percentage points. Since participants were randomly
-    assigned, these results support the claim that the practice program increased the pass rate in this
-    study; they do not establish the same effect for every population.
+  text: Choice B is correct. The practice group rate is 36/48 = 75%, and the comparison rate is 27/45 = 60%, a difference of 15 percentage points. Because participants were randomly assigned and the observed difference was larger than chance would typically explain, the results support a causal claim that the program increased passing in this study. The study alone does not establish that the same effect will occur in every population.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the counts to get 6, then divides by the comparison group total,
-    60, obtaining 6/60 = 10%.
+  text: Choice A is incorrect. The rates differ, so saying the groups had equal pass rates is inconsistent with 75% and 60%.
 - type: paragraph
-  text: 'Choice C is incorrect. Divides the six-pass count gap by the 16 participants who did not pass
-    in the comparison group: 6/16 = 37.5%, which rounds to 38%.'
+  text: Choice C is incorrect. Random assignment supports a causal conclusion for this study, so claiming that the difference can only be an association overlooks the design.
 - type: paragraph
-  text: Choice D is incorrect. Incorrectly computes the comparison rate as 32% (24/75), then subtracts
-    32 from 75 to get 43 percentage points.
+  text: Choice D is incorrect. The randomized comparison supports an effect of the program in the study, but it does not prove that every participant or every population will have the same outcome.
 distractors:
 - option: A
-  error: uses-wrong-denominator
-  note: Subtracts the counts to get 6, then divides by the comparison group total, 60, obtaining 6/60
-    = 10%.
+  error: treats-different-rates-as-equal
+  note: The calculated rates are 75% and 60%, so the equal-rate conclusion is contradicted by the data.
 - option: C
-  error: uses-failure-denominator
-  note: 'Divides the six-pass count gap by the 16 participants who did not pass in the comparison group:
-    6/16 = 37.5%, which rounds to 38%.'
+  error: ignores-random-assignment
+  note: Random assignment permits a causal interpretation of the observed program and comparison group difference.
 - option: D
-  error: misstates-comparison-rate
-  note: Incorrectly computes the comparison rate as 32% (24/75), then subtracts 32 from 75 to get 43 percentage
-    points.
-skeleton: Compute each group’s pass percentage from its own total, then subtract the comparison rate from
-  the practice rate. Random assignment supports evaluating a causal claim.
+  error: overgeneralizes-study-result
+  note: Evidence from this study does not prove the effect will occur for every participant or population.
+skeleton: Compare the pass rates, then use random assignment to assess whether the program caused the observed difference.
 params:
-  practice_pass: 30
-  practice_total: 40
-  comparison_pass: 24
-  comparison_total: 40
-task: By how many percentage points was the pass rate higher in the practice group?
+  practice_pass: 36
+  practice_total: 48
+  comparison_pass: 27
+  comparison_total: 45
+task: Which conclusion about the program is best supported by the study?
 bindings:
 - in: stem
-  text: In a randomized study, <<practice_pass>> of <<practice_total>> participants assigned to a practice
-    program passed a skills check. In a comparison group, <<comparison_pass>> of <<comparison_total>>
-    passed. By how many percentage points was the pass rate higher in the practice group?
+  text: In a randomized study, <<practice_pass>> of <<practice_total>> participants assigned to a practice program passed a skills check. In a comparison group, <<comparison_pass>> of <<comparison_total>> passed. Which conclusion about the program is best supported by the study?
 options:
-  A: '8'
-  B: '15'
-  C: '38'
-  D: '43'
+  A: The study suggests the groups had equal pass rates, despite their observed difference.
+  B: The program increased passing in this study; the result applies to this study's participants.
+  C: The study suggests an association only, since participants chose their assigned groups.
+  D: The study suggests that the program likely increases passing across all populations.
 key: B
