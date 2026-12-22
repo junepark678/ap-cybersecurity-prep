@@ -23,51 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: relative-clause-completion
-  concept: relative-clause-attachment-and-agreement
-  evidence_kind: numerical-antecedent-and-predicate
-  direction: agree-with-antecedent
+  task_shape: supplementary-modifier-punctuation
+  concept: paired-comma-modifier-and-unit-attachment
+  evidence_kind: mixed-measure-list
+  direction: punctuate-modifier-for-proportion
 passage:
   kind: text
   paragraphs:
   - At a coastal station, botanists compare eelgrass trays at different temperatures, holding light and
-    salinity constant. They record survival rate, mean root length, and the proportion of seedlings with
-    new leaves, ______. The team will repeat the trial.
+    salinity constant. They record survival rate, the proportion of seedlings with new leaves______ and
+    mean root length. The team will repeat the trial.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: which are rounded to the nearest tenth of a percentage point
-  B: which is rounded to the nearest tenth of a millimeter
-  C: which is rounded to the nearest tenth of a percentage point
-  D: which rounding to the nearest tenth of a percentage point
+  A: ', a measure reported in millimeters,'
+  B: ' a measure reported in percentage points,'
+  C: ', a measure reported in percentage points,'
+  D: ', measures reported in percentage points,'
 key: C
 support:
   quotes:
-  - They record survival rate, mean root length, and the proportion of seedlings with new leaves, ______.
-  convention: relative-clause-attachment-and-agreement
+  - They record survival rate, the proportion of seedlings with new leaves______ and mean root length.
+  convention: supplementary-modifier-punctuation-and-attachment
 rationale:
 - type: paragraph
-  text: Choice C is correct. The clause must attach to the final listed measure, the proportion, whose
-    singular head requires “is”; “percentage point” also fits a proportion. The nearby plural “seedlings”
-    and the root-length measure make agreement and meaning both matter.
+  text: Choice C is correct. “A measure reported in percentage points” is supplementary information about
+    the singular proportion, and paired commas set it off before the list continues to mean root length.
 - type: paragraph
-  text: Choice A is incorrect. “Are” could agree with the nearby plural “seedlings,” but a proportion
-    is singular; the full list cannot be rounded in percentage points because it includes mean root length.
+  text: Choice A is incorrect. Millimeters measure root length; the modifier follows the proportion of
+    seedlings with new leaves.
 - type: paragraph
-  text: Choice B is incorrect. Although its singular verb agrees with “proportion,” millimeters measure
-    root length, not a proportion.
+  text: Choice B is incorrect. The supplementary modifier has a closing comma but no opening comma after
+    “leaves.”
 - type: paragraph
-  text: Choice D is incorrect. “Which” introduces a supplementary relative clause, but “rounding” is nonfinite
-    and leaves it without a finite verb.
+  text: Choice D is incorrect. “Measures” is plural, but the modifier renames the singular “proportion.”
 distractors:
-- option: A
-  error: plural-verb-for-proportion
-  note: “Are” could agree with “seedlings,” but the singular “proportion” takes “is”; the full list also
-    cannot be measured in percentage points because it includes root length.
 - option: B
-  error: supplementary-that-and-agreement
-  note: Millimeters fit root length, but the clause follows and describes the proportion.
+  error: missing-opening-comma
+  note: The modifier needs an opening comma after “leaves” as well as its closing comma.
+- option: A
+  error: wrong-unit-for-proportion
+  note: Millimeters describe root length, not the proportion of seedlings with new leaves.
 - option: D
-  error: nonfinite-relative-clause
-  note: The supplementary relative clause needs a finite verb.
+  error: plural-renaming-phrase
+  note: A plural “measures” cannot rename the singular “proportion.”
