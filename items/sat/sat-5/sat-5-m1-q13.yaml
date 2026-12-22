@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q13
+slot:
+  number: 13
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-eliminate-variable
+  concept: linear-system-addition
+  evidence_kind: symbolic
+  direction: find-variable
+stem:
+- type: paragraph
+  text: Solve the system \(3x+2y=7\) and \(x-2y=-27\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Adding the equations cancels the (y)-terms: (4x=7+(−27)=−20), so (x=−5).
+    As a second derivation, the first equation gives (y=(7−3x)/2), while the second gives (y=(x+27)/2).
+    Equating these expressions gives (7−3x=x+27), so (−4x=20) and (x=−5).'
+- type: paragraph
+  text: Choice B is incorrect. Copies the right side of the first equation as the requested value instead
+    of solving the system.
+- type: paragraph
+  text: 'Choice C is incorrect. Adds the left sides to cancel (y), but subtracts the right-side values:
+    (7−(−27)=34), then divides by (4) to get (8.5).'
+- type: paragraph
+  text: Choice D is incorrect. Solves the system but reports (y=11) instead of the requested (x=−5).
+distractors:
+- option: B
+  error: copies-right-side
+  note: Copies the right side of the first equation as the requested value instead of solving the system.
+- option: C
+  error: subtracts-right-sides
+  note: 'Adds the left sides to cancel (y), but subtracts the right-side values: (7−(−27)=34), then divides
+    by (4) to get (8.5).'
+- option: D
+  error: reports-eliminated-variable
+  note: Solves the system but reports (y=11) instead of the requested (x=−5).
+skeleton: Combine the equations to eliminate one variable, then solve for the requested variable.
+params:
+  a: 3
+  b: 2
+  c: 7
+  d: 2
+  e: -27
+task: What is the value of \(x\)?
+bindings:
+- in: stem
+  text: Solve the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-<<d>>y=<<e>>\). What is the value of \(x\)?
+options:
+  A: −5.0
+  B: '7.0'
+  C: '8.5'
+  D: '11.0'
+key: A
