@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: nonlinear-system-positive-intersection
+  concept: quadratic-linear-intersection
+  evidence_kind: graphical-system
+  direction: select-positive-x
+stem:
+- type: paragraph
+  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the x-coordinate of the intersection in the first quadrant?
+rationale:
+- type: paragraph
+  text: The system is y=x² and y=2x+3. Equating the expressions gives x²=2x+3, or (x−3)(x+1)=0. The two
+    intersections are (−1, 1) and (3, 9), so the point with positive x-coordinate has x=3. A graphing
+    calculator confirms these observed coordinates when both equations are plotted.
+distractors:
+- value: '-1'
+  error: selects-negative-intersection
+  note: Selects the other intersection, whose x-coordinate is −1.
+- value: '1'
+  error: uses-negative-point-y
+  note: Selects the y-coordinate 1 from the intersection (−1, 1).
+- value: '9'
+  error: reports-positive-point-y
+  note: Reads the y-coordinate 9 from the positive-x intersection (3, 9).
+skeleton: Set the quadratic and linear expressions equal, solve the resulting quadratic for both intersection
+  coordinates, and select the positive coordinate.
+params:
+  quad_power: 2
+  line_slope: 2
+  line_intercept: 3
+task: What is the x-coordinate of the intersection in the first quadrant?
+bindings:
+- in: stem
+  text: The graphs of \(y=x^<<quad_power>>\) and \(y=<<line_slope>>x+<<line_intercept>>\) intersect at
+    two points. What is the x-coordinate of the intersection in the first quadrant?
+key:
+- '3'
+calculator_path:
+- op: plot
+  expr: x^2
+  reads: the parabola passes through (−1, 1) and (3, 9)
+- op: plot
+  expr: 2*x+3
+  reads: the line and parabola intersect at the observed coordinates (−1, 1) and (3, 9)
