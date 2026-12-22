@@ -30,56 +30,58 @@ fingerprint:
   direction: interpolate-output-from-two-points
 stem:
 - type: paragraph
-  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship.
-    What output does the model predict at a setting of 4?
+  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship and passes through (1, 7) and (6, 22). What output does the model predict at a setting of 4.5?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. Between the marked points (2, 9) and (5, 21), the output rises 12 units as
-    the setting rises 3 units, so the rate is 12/3 = 4 output units per setting unit. From x=2 to x=4
-    is 2 setting units, so the predicted output is 9 + 4(2) = 17.
+  text: Choice D is correct. Between the marked points (1, 7) and (6, 22), the output rises 15 units as
+    the setting rises 5 units, so the rate is 15/5 = 3 output units per setting unit. From x=1 to x=4.5
+    is 3.5 setting units, so the predicted output is 7 + 3(3.5) = 17.5.
 - type: paragraph
-  text: Choice A is incorrect. Reports the output at the first marked setting, x=2, without adjusting
-    for the change to x=4.
+  text: Choice A is incorrect. Reports the marked output 7 at x=1 without adjusting for the change
+    to x=4.5.
 - type: paragraph
-  text: Choice B is incorrect. Uses the 12-unit output change over the full three-unit interval as the
-    output at x=4.
+  text: Choice B is incorrect. Treats the line as proportional and calculates 3 times 4.5 = 13.5,
+    omitting the starting output of 4.
 - type: paragraph
-  text: Choice C is incorrect. Extends the rate of 4 from x=2 across all 4 setting units, omitting the
-    starting output of 1 at x=0.
+  text: Choice C is incorrect. Uses the 15-unit output change over the full five-unit interval as the
+    output at x=4.5.
 distractors:
 - option: A
   error: uses-first-marked-output
-  note: Reports the marked output 9 at x=2 without adjusting to x=4.
+  note: Reports the marked output 7 at x=1 without adjusting to x=4.5.
 - option: B
-  error: uses-full-interval-change
-  note: Reports the 12-unit output change across x=2 to x=5 as the output at x=4.
+  error: treats-line-as-proportional
+  note: "Treats the line as proportional: 3 times 4.5 = 13.5, omitting the starting output of 4."
 - option: C
-  error: omits-initial-output
-  note: Uses 4×4=16, omitting the line’s starting output of 1.
+  error: uses-full-interval-change
+  note: Reports the 15-unit output change across x=1 to x=6 as the output at x=4.5.
 skeleton: Find the rate from two marked points, then apply it over the interval from the first point to
   the requested input.
 params:
-  rate: 4
-  initial: 1
-  target: 4
-task: What output does the model predict at a setting of 4?
+  rate: 3
+  initial: 4
+  target: 4.5
+  x1: 1
+  y1: 7
+  x2: 6
+  y2: 22
+task: What output does the model predict at a setting of 4.5?
 bindings:
 - in: stem
-  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship.
-    What output does the model predict at a setting of <<target>>?
+  text: A workshop tests a machine setting, x, and its output, y. The graph shows a straight-line relationship and passes through (<<x1>>, <<y1>>) and (<<x2>>, <<y2>>). What output does the model predict at a setting of <<target>>?
 - in: figure
   at: curves.output.expr
   text: <<rate>>*x+<<initial>>
 options:
-  A: '9'
-  B: '12'
-  C: '16'
-  D: '17'
+  A: '7.0'
+  B: '13.5'
+  C: '15.0'
+  D: '17.5'
 key: D
 figure:
   spec: figures/sat-4-m1-q10.fig.yaml
   svg: figures/sat-4-m1-q10.svg
   alt: Graph of the curve output on the interval from x = 1 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve output starts at (1, 5), rises to (6, 25). The
-    curve output has the marked points (2, 9) (labelled) and (5, 21) (labelled).
+  long_description: Reading from left to right, the curve output starts at (1, 7), rises to (6, 22). The
+    curve output has the marked points (1, 7) (labelled) and (6, 22) (labelled).

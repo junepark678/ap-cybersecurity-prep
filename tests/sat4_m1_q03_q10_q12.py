@@ -65,50 +65,62 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q10") if item is None else item
-    rate, initial, target = checks.inputs(
+    rate, initial, target, x1, y1, x2, y2 = checks.inputs(
         item,
         "rate",
         "initial",
         "target",
-        task="What output does the model predict at a setting of 4?",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        task="What output does the model predict at a setting of 4.5?",
         bindings=[
             checks.bound(
                 "stem",
                 "A workshop tests a machine setting, x, and its output, y. The graph shows a "
-                "straight-line relationship. What output does the model predict at a setting "
-                "of <<target>>?",
+                "straight-line relationship and passes through (<<x1>>, <<y1>>) and "
+                "(<<x2>>, <<y2>>). "
+                "What output does the model predict at a setting of <<target>>?",
             ),
             checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr"),
         ],
     )
-    checks.need((rate, initial, target) == (4, 1, 4), "line parameters changed")
+    checks.need(
+        (rate, initial, target, x1, y1, x2, y2) == (3, 4, Fraction(9, 2), 1, 7, 6, 22),
+        "line parameters changed",
+    )
     base = ROOT / "items/sat/sat-4"
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure spec")
     checks.need(
-        spec["curves"] == [{"id": "output", "expr": f"{rate}*x+{initial}", "domain": [1, 6]}],
+        spec["curves"] == [{"id": "output", "expr": f"{rate}*x+{initial}", "domain": [x1, x2]}],
         "plotted function differs",
     )
-    checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(2, 9), (5, 21)],
-        "plotted source points differ",
-    )
-    slope = Fraction(21 - 9, 5 - 2)
-    answer = 9 + slope * (target - 2)
-    checks.need(slope == rate and answer == 17, "interpolation inference disagrees")
+    source = [(p["x"], p["y"]) for p in spec["points"]]
+    checks.need(source == [(x1, y1), (x2, y2)], "plotted source anchors differ")
+    slope = Fraction(source[1][1] - source[0][1], source[1][0] - source[0][0])
+    answer_from_anchors = source[0][1] + slope * (target - source[0][0])
+    answer_from_model = rate * target + initial
+    checks.need(slope == rate and answer_from_anchors == answer_from_model == Fraction(35, 2),
+                "interpolation and linear model disagree")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"uses-first-marked-output": Fraction(9), "uses-full-interval-change": Fraction(12),
-             "omits-initial-output": Fraction(16)}
+    checks.keyed(item, [k for k, value in opts.items() if value == answer_from_anchors])
+    wrong = {
+        "uses-first-marked-output": Fraction(7),
+        "treats-line-as-proportional": rate * target,
+        "uses-full-interval-change": Fraction(source[1][1] - source[0][1]),
+    }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need("curve output" in item["figure"]["alt"], "alt text omits plotted relationship")
+    checks.need(item["figure"]["long_description"] == sat_figures.describe_long(spec),
+                "long description differs from graph")
     return checks.record(
         "exact",
-        "(21−9)/(5−2)=4; 9+4(4−2)=17",
-        ["infer rate then interpolate", "evaluate the linear model at the interior input"],
-        [answer],
+        "(22−7)/(6−1)=3; 7+3(4.5−1)=17.5",
+        ["infer rate then interpolate", "evaluate slope-intercept model"],
+        [answer_from_model],
     )
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -174,11 +186,12 @@ def test_key_mutation_rejected(fn):
         fn(item)
 
 
-@pytest.mark.parametrize("fn,name", [(q03, "practice_pass"), (q10, "rate"), (q12, "line_shift")])
+@pytest.mark.parametrize("fn,name", [(q03, "practice_pass"), (q10, "target"), (q12, "line_shift")])
 def test_parameter_mutation_rejected(fn, name):
     item = deepcopy(
         checks.load({q03: "sat-4-m1-q03", q10: "sat-4-m1-q10", q12: "sat-4-m1-q12"}[fn])
     )
-    item["params"][name] += 1
+    value = item["params"][name]
+    item["params"][name] = str(float(value) + 1) if isinstance(value, str) else value + 1
     with pytest.raises(checks.CheckFailure):
         fn(item)
