@@ -39,10 +39,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It compares two possible causes of the district’s growth and uses the tax rolls to select one.
-  B: It contrasts two plans, then treats the later plan as a complete account of life throughout
-    the district.
-  C: It begins with tax records and traces how harbor expansion produced the lanes behind the warehouses.
+  A: It compares two plans, then uses tax rolls to attribute the lanes to harbor expansion.
+  B: It compares two plans, then uses tax rolls to establish both the lanes’ importance and the later
+    plan’s completeness.
+  C: It presents tax rolls before the plans, then uses the maps to explain why workers lived in the lanes.
   D: It compares two maps, then uses tax records to explain why features omitted from the earlier
     plan matter.
 key: D
@@ -55,24 +55,20 @@ rationale:
   text: Choice D is correct. The account moves from a comparison of the plans to records that establish
     the social importance of the later plan’s small lanes.
 - type: paragraph
-  text: Choice A is incorrect. The text offers no competing explanations for district growth; it
-    relates map coverage to tax-roll evidence.
+  text: Choice A is incorrect. The rolls show what the lanes contained, not that harbor expansion caused them.
 - type: paragraph
-  text: Choice B is incorrect. The rolls establish the importance of the lanes, not that the later
-    plan is complete throughout the district.
+  text: Choice B is incorrect. The rolls show the lanes mattered, but neither they nor the later plan establish
+    that the map covers all district life.
 - type: paragraph
-  text: Choice C is incorrect. The plans are introduced first, and the text does not claim harbor
-    expansion produced the lanes.
+  text: Choice C is incorrect. The plans come first, and the rolls describe activity in the lanes rather than
+    explaining why workers lived there.
 distractors:
 - option: A
-  error: invented-explanations
-  note: The text offers no competing explanations for district growth; it relates map coverage to
-    tax-roll evidence.
+  error: unsupported-cause
+  note: The rolls show what the lanes contained, not that harbor expansion caused them.
 - option: B
   error: overstates-map-coverage
-  note: The rolls establish the importance of the lanes, not that the later plan is complete throughout
-    the district.
+  note: The rolls show the lanes mattered, but neither they nor the later plan establish full coverage.
 - option: C
-  error: reverses-sequence
-  note: The plans are introduced first, and the text does not claim harbor expansion produced the
-    lanes.
+  error: reverses-sequence-and-invents-purpose
+  note: The plans come first; the rolls describe activity in the lanes rather than why workers lived there.

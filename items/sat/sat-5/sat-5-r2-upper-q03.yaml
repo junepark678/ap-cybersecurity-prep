@@ -43,10 +43,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: enlarged
-  B: reversed
-  C: invariant
-  D: indeterminate
+  A: narrowed as the planted strip lost more sediment overall
+  B: reversed once the storm lowered both strips’ retention
+  C: unchanged despite lower retention in both strips
+  D: indeterminate because the measurements came from separate strips
 key: C
 support:
   quotes:
@@ -59,23 +59,21 @@ rationale:
     18 kg/m on the bare strip, a 12 kg/m absolute lead. After the storm, the amounts were 22 and
     10 kg/m, again a 12 kg/m absolute lead. Both strips retained less sediment, but the margin was “invariant,” meaning it neither widened nor narrowed.
 - type: paragraph
-  text: Choice A is incorrect. Enlarged means the planted strip’s margin grew, but it remained
-    12 kg/m in both conditions.
+  text: Choice A is incorrect. The planted strip lost 8 kg/m and the bare strip also lost 8 kg/m, so the
+    planted strip did not lose more relative to its neighbor; its 12 kg/m lead persisted.
 - type: paragraph
-  text: Choice B is incorrect. Reversed means the bare strip would have the greater retention; after the
-    storm the planted strip retained 22 kg/m and the bare strip 10 kg/m.
+  text: Choice B is incorrect. Lower retention in both strips does not reverse which retained more; the
+    planted strip still retained 22 kg/m, compared with 10 kg/m in the bare strip.
 - type: paragraph
-  text: Choice D is incorrect. Indeterminate means the margin cannot be established, but the passage
-    gives paired measurements for both strips in each condition, showing a 12 kg/m margin.
+  text: Choice D is incorrect. The strips were measured separately, but the passage gives both values for
+    each condition, so their difference is 12 kg/m both before and after the storm.
 distractors:
 - option: A
-  error: lead-widened
-  note: Enlarged means the planted strip’s margin grew, but it remained 12 kg/m in both conditions.
+  error: confuses-total-loss-with-relative-change
+  note: Both strips lost 8 kg/m, so the planted strip’s 12 kg/m lead persisted.
 - option: B
-  error: lead-reversed
-  note: Reversed means the bare strip would have the greater retention; after the storm the planted
-    strip retained 22 kg/m and the bare strip 10 kg/m.
+  error: confuses-lower-level-with-reversal
+  note: Both values fell, but the planted strip still retained more, 22 kg/m versus 10 kg/m.
 - option: D
-  error: comparison-underdetermined
-  note: Indeterminate means the margin cannot be established, but the paired measurements show a
-    12 kg/m margin in both conditions.
+  error: treats-separate-strips-as-unpaired
+  note: Both strips have a reported value in each condition, allowing the 12 kg/m margins to be compared.
