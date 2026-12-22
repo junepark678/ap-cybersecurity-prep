@@ -36,18 +36,18 @@ rationale:
   text: Choice A is correct. Taking square roots gives x = 13 or x = −13, and the condition that x is positive
     selects 13. Also, x² − 169 = (x − 13)(x + 13), whose roots are 13 and −13; only 13 meets the condition.
 - type: paragraph
-  text: Choice B is incorrect. Rounds the root up to 14, but 14² = 196, not 169.
+  text: 'Choice B is incorrect. Guesses a root one too high: 14² = 196, not 169.'
 - type: paragraph
-  text: Choice C is incorrect. Uses the adjacent lower perfect square, 11² = 121, instead of taking the square root of 169.
+  text: Choice C is incorrect. Reports the adjacent lower perfect square, 12² = 144, instead of the root of 169.
 - type: paragraph
   text: Choice D is incorrect. Reports the radicand 169 rather than its positive square root.
 distractors:
 - option: B
-  error: rounds-root-up
-  note: Rounds the root up to 14, but 14² = 196, not 169.
+  error: guesses-root-one-too-high
+  note: 'Guesses a root one too high: 14² = 196, not 169.'
 - option: C
-  error: uses-adjacent-square
-  note: Uses the adjacent lower perfect square, 11² = 121, instead of taking the square root of 169.
+  error: reports-adjacent-lower-square
+  note: Reports the adjacent lower perfect square, 12² = 144, instead of the root of 169.
 - option: D
   error: reports-radicand
   note: Reports the radicand 169 rather than its positive square root.
@@ -62,6 +62,6 @@ bindings:
 options:
   A: '13'
   B: '14'
-  C: '121'
+  C: '144'
   D: '169'
 key: A

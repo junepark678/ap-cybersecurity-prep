@@ -208,12 +208,14 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
         len(item["calculator_path"]) == 2
+        and item["calculator_path"][0]["op"] == "evaluate"
         and item["calculator_path"][0]["expr"] == "2.5*x+9.5"
+        and "Enter x₁ = [1, 2, 4, 5]" in item["calculator_path"][0]["reads"]
         and "x₁ = [1, 2, 4, 5]" in item["calculator_path"][0]["reads"]
         and "y₁ = [12, 15, 18, 23]" in item["calculator_path"][0]["reads"]
-        and "fit y₁ ~ mx₁ + b" in item["calculator_path"][0]["reads"]
-        and item["calculator_path"][1]["expr"] == "2.5*6+9.5",
-        "calculator path must enter paired data, fit, and evaluate the prediction",
+        and item["calculator_path"][1]["expr"] == "6*2.5+9.5"
+        and "After fitting" in item["calculator_path"][1]["reads"],
+        "calculator path must enter paired data, fit before plotting, and evaluate the prediction",
     )
     return checks.record(
         "exact",
@@ -249,8 +251,8 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == root])
     wrong = {
-        "rounds-root-up": Fraction(root + 1),
-        "uses-adjacent-square": Fraction((root - 2) ** 2),
+        "guesses-root-one-too-high": Fraction(root + 1),
+        "reports-adjacent-lower-square": Fraction((root - 1) ** 2),
         "reports-radicand": Fraction(square),
     }
     for d in item["distractors"]:
