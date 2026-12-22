@@ -40,13 +40,12 @@ passage:
     deliveries for a week and record whether the morning curling changed.'
 stem:
 - type: paragraph
-  text: Which statement best describes how Inez investigated the difference between the two rows?
+  text: What is the strongest inference from Inez’s checks and proposed weeklong test?
 options:
   A: She changed the door-side row’s watering and compared its soil with the inner row.
   B: She moved the curled seedlings to a window and checked whether they recovered.
   C: She asked workers to leave the door open and checked the seedlings once afterward.
-  D: She compared watering and soil, observed air movement by the door, and proposed a weeklong
-    test.
+  D: Watering is less likely; door airflow may explain curling, which her weeklong test could assess.
 key: D
 support:
   quotes:
@@ -55,9 +54,9 @@ support:
   - keep the door shut during deliveries for a week
 rationale:
 - type: paragraph
-  text: Choice D is correct. In the story, Inez checks the matching irrigation schedule and moist
-    soil, uses a ribbon to observe airflow when the door is open, then proposes keeping the door
-    shut and recording the seedlings for a week.
+  text: Choice D is correct. Matching schedules and moist soil weaken a watering explanation. The
+    ribbon's movement toward the curled seedlings links the open door with airflow there, and the
+    proposed weeklong closed-door observation could test whether curling changes.
 - type: paragraph
   text: Choice A is incorrect. Inez finds the schedules match and the soil moist; she does not alter
     watering.
@@ -65,8 +64,8 @@ rationale:
   text: Choice B is incorrect. No seedlings are moved; the observed difference is near the service
     door.
 - type: paragraph
-  text: Choice C is incorrect. She proposes keeping the door shut during deliveries and recording
-    results for a week.
+  text: Choice C is incorrect. She proposes closing the door and recording results for a week, so
+    the plan could investigate airflow rather than confirm an effect from leaving it open once.
 distractors:
 - option: A
   error: invented-watering-change
@@ -76,4 +75,5 @@ distractors:
   note: No seedlings are moved; the observed difference is near the service door.
 - option: C
   error: reversed-proposed-test
-  note: She proposes keeping the door shut during deliveries and recording results for a week.
+  note: She proposes closing the door and recording results for a week, so the plan could investigate
+    airflow rather than confirm an effect from leaving it open once.

@@ -52,12 +52,12 @@ passage:
       8, 11%.'
 stem:
 - type: paragraph
-  text: Which choice best describes what the data support?
+  text: Which conclusion best integrates the two measures while respecting the trial’s limit?
 options:
   A: Exposed seedlings had fewer broken stems, and their soil moisture was higher.
   B: The two sides had the same soil moisture, although the exposed side had more broken stems.
   C: The weeklong counts establish that the wall will protect seedlings all season.
-  D: Sheltered seedlings had fewer broken stems and higher soil moisture than exposed seedlings.
+  D: Sheltered seedlings had fewer breaks and more moisture; one week cannot show season-long protection.
 key: D
 support:
   quotes:
@@ -66,8 +66,9 @@ support:
   - short trial could not show whether any protection would persist through a full growing season
 rationale:
 - type: paragraph
-  text: Choice D is correct. The table reports 3 broken stems and 18% moisture on the sheltered
-    side, compared with 8 and 11% on the exposed side.
+  text: Choice D is correct. The sheltered side combines 3 broken stems with 18% moisture, versus
+    8 and 11% on the exposed side. Those paired observations describe this weeklong trial, but do
+    not establish season-long protection or isolate the cause of either difference.
 - type: paragraph
   text: Choice A is incorrect. The table gives the exposed side 8 broken stems and 11% moisture,
     versus 3 and 18% sheltered.
@@ -80,10 +81,12 @@ rationale:
 distractors:
 - option: A
   error: reverses-comparisons
-  note: The table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
+  note: The table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered;
+    the observed differences do not establish season-long protection or their cause.
 - option: B
   error: misreads-moisture
-  note: Soil moisture is 18% sheltered and 11% exposed, so the values are not equal.
+  note: Soil moisture is 18% sheltered and 11% exposed, so the values are not equal; both measures
+    differ between the sides.
 - option: C
   error: overgeneralizes-duration
   note: The team says the short trial cannot show whether protection persists through a full growing
