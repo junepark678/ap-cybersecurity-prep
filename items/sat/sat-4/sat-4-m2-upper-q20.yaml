@@ -30,39 +30,38 @@ fingerprint:
   direction: find-sine
 stem:
 - type: paragraph
-  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=15/8\). What is the sine of theta to the nearest thousandth?
+  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=21/20\). What is the sine of theta to the nearest thousandth?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The opposite and adjacent legs are 15 and 8. The hypotenuse is sqrt(15²+8²)=17,
-    so sin θ=15/17. Also, sin²θ=tan²θ/(1+tan²θ)=(15/8)²/(1+(15/8)²)=225/289; since θ is acute, sin θ=15/17.
+  text: Choice D is correct. The legs opposite and adjacent to θ are 21 and 20, so the hypotenuse is sqrt(21²+20²)=29 and sin θ=21/29≈0.724. Independently, tan²θ/(1+tan²θ)=(21/20)²/(1+(21/20)²)=441/841, so the positive sine is sqrt(441/841)=21/29≈0.724.
 - type: paragraph
-  text: Choice A is incorrect. Uses the adjacent leg as the numerator, giving cos θ=8/17≈0.471.
+  text: Choice A is incorrect. Dividing the opposite leg by the sum of all three sides gives 21/(21+20+29)=0.300.
 - type: paragraph
-  text: Choice B is incorrect. Reports the reciprocal of the given tangent, 8/15≈0.533, as the sine.
+  text: Choice B is incorrect. Adds the two legs as an estimate of the hypotenuse, giving 21/(21+20)=21/41≈0.512.
 - type: paragraph
-  text: Choice C is incorrect. Adds the legs to estimate the hypotenuse, then gives 15/(15+8)=15/23≈0.652.
+  text: Choice C is incorrect. Uses the adjacent leg as the numerator, giving cos θ=20/29≈0.690.
 distractors:
 - option: A
-  error: uses-adjacent-leg
-  note: Uses the adjacent leg as the numerator, giving cos θ=8/17≈0.471.
+  error: divides-by-perimeter
+  note: Divides the opposite leg by the sum of all three sides, 21/(21+20+29)=0.300.
 - option: B
-  error: uses-reciprocal-tangent
-  note: Reports the reciprocal of the given tangent, 8/15≈0.533, as the sine.
-- option: C
   error: adds-legs-for-hypotenuse
-  note: Adds the legs to estimate the hypotenuse, then gives 15/(15+8)=15/23≈0.652.
+  note: Adds the two legs as an estimate of the hypotenuse, giving 21/(21+20)=21/41≈0.512.
+- option: C
+  error: uses-adjacent-leg
+  note: Uses the adjacent leg as the numerator, giving cos θ=20/29≈0.690.
 skeleton: Use a tangent ratio to identify the legs, then apply the Pythagorean theorem and the sine ratio.
 params:
-  opp: 15
-  adj: 8
+  opp: 21
+  adj: 20
 task: What is the sine of theta to the nearest thousandth?
 bindings:
 - in: stem
   text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). What is the
     sine of theta to the nearest thousandth?
 options:
-  A: '0.471'
-  B: '0.533'
-  C: '0.652'
-  D: '0.882'
+  A: '0.300'
+  B: '0.512'
+  C: '0.690'
+  D: '0.724'
 key: D
