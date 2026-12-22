@@ -1,0 +1,43 @@
+schema_version: 1
+id: sat-4-m2-upper-q14
+kind: geometry
+title: Triangle exterior angle
+scale: 40
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 0.174
+  y: 0.985
+  label: B
+- id: C
+  x: 0.631
+  y: 0
+  label: C
+- id: D
+  x: -0.6
+  y: 0
+  label: D
+segments:
+- from: D
+  to: A
+- from: A
+  to: B
+- from: B
+  to: C
+- from: C
+  to: A
+angles:
+- at: A
+  from: D
+  to: B
+  label: 100°
+- at: B
+  from: A
+  to: C
+  label: 35°
+- at: C
+  from: B
+  to: A
