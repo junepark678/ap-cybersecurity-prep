@@ -96,6 +96,15 @@ def check_q07() -> dict:
         == ["(0, 11)", "(5, 21)"],
         "marked coordinates are not visibly labelled",
     )
+    c.need(
+        [point["label"] for point in spec["points"]]
+        == [
+            {"text": "(0, 11)", "dx": -44, "dy": -7},
+            {"text": "(5, 21)", "dx": -46, "dy": -11},
+        ]
+        and spec["curves"][0]["label"] == {"text": "f", "x": "3.7", "y": 28},
+        "label placements differ from the reviewed positions",
+    )
     c.need('(0, 11)' in svg and '(5, 21)' in svg, "visible point labels differ")
     c.need(
         fleft == spec["points"][0]["y"] and fright == spec["points"][1]["y"],
