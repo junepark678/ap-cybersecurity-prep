@@ -30,45 +30,40 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A small theater company asked a metalworker to make two stage pieces. For a comedy set in a
-    crowded train station, the worker assembled a rack of luggage tags that could be rearranged
-    between scenes. For a play about a lighthouse keeper, the worker made one fixed brass dial,
-    its face worn smooth around a single mark. The two objects were ______, each taking a different
-    form within the company’s productions.
+  - A small theater company commissioned two stage pieces from a metalworker. The comedy’s train-station
+    set needed a rack of luggage tags that could be rearranged between scenes; the lighthouse play
+    needed a fixed brass dial worn smooth around one mark. The objects were ______ for their productions,
+    although their shared maker and material alone would not establish that relationship.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: mass-produced
+  A: standardized
   B: bespoke
-  C: interchangeable
+  C: adaptable
   D: improvised
 key: B
 support:
   quotes:
-  - For a comedy set in a crowded train station
-  - For a play about a lighthouse keeper
+  - The comedy’s train-station set needed a rack of luggage tags that could be rearranged between scenes
+  - the lighthouse play needed a fixed brass dial worn smooth around one mark
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The worker made distinct objects for two particular productions, including
-    details tied to each setting: rearrangeable luggage tags and a worn lighthouse dial.'
+  text: 'Choice B is correct. Each commission responds to a distinct production need: movable tags for changing station scenes and a fixed, marked dial for the lighthouse play. That evidence supports objects made specifically for those productions.'
 - type: paragraph
-  text: Choice A is incorrect. Nothing suggests the objects were manufactured in quantity; each
-    is described as a particular stage piece.
+  text: Choice A is incorrect. A shared maker and metal could suggest a common production method, but the two distinct commissions and their production-specific functions do not show a standard design.
 - type: paragraph
-  text: Choice C is incorrect. The luggage rack changes between scenes, but the fixed dial has a
-    different form and role.
+  text: Choice C is incorrect. The rack is rearrangeable, but the dial is fixed; the flexibility of one object does not characterize both.
 - type: paragraph
   text: Choice D is incorrect. The passage describes what was made, not whether the worker created
     it spontaneously or without preparation.
 distractors:
 - option: A
-  error: ignores-specificity
-  note: Nothing suggests the objects were manufactured in quantity; each is described as a particular
-    stage piece.
+  error: assumes-common-design
+  note: A shared maker and metal could suggest a common method, but the distinct commissions and production-specific functions do not show a standard design.
 - option: C
-  error: ignores-difference
-  note: The luggage rack changes between scenes, but the fixed dial has a different form and role.
+  error: generalizes-one-feature
+  note: The rack is rearrangeable, but the dial is fixed; the flexibility of one object does not characterize both.
 - option: D
   error: unsupported-process
   note: The passage describes what was made, not whether the worker created it spontaneously or
