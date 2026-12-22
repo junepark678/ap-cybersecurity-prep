@@ -24,89 +24,88 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: composite-panel-area-and-coating
+  task_shape: panel-area-with-two-openings-and-rate
   concept: rectangle-subtraction-and-unit-rate
   evidence_kind: geometry-figure-and-context
   direction: find-total-material
 stem:
 - type: paragraph
-  text: The panel has an upper-left rectangular notch. Its bottom edge is 16 cm, full right edge 12 cm,
-    top edge 6 cm, inward edge 10 cm, and lower left edge 7 cm. Coating requires 8 ml per square centimeter.
+  text: "Panel: 18 cm by 14 cm. Top: 6 cm wide, bottom 9 cm above panel bottom. Right: 4 by 3 cm. Rate:\
+    \ 5 ml/cm\xB2."
 - type: figure
 - type: paragraph
-  text: How many milliliters of coating are needed for the entire remaining panel?
+  text: How many milliliters of coating are needed for the remaining panel?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The notch height is the total height minus the lower height, \(12-7=5\) centimeters.
-    The full panel area is \(16\times12=192\) square centimeters, and the cutout is \(10\times5=50\) square
-    centimeters, so the remaining area is \(192-50=142\). At 8 milliliters per square centimeter, the
-    panel needs \(142\times8=1{,}136\) milliliters.
+  text: "Choice A is correct. The top opening is 14\u22129=5 cm deep, so its area is 6\xD75=30 cm\xB2\
+    . The separate side opening has area 4\xD73=12 cm\xB2. Subtracting both nonoverlapping openings from\
+    \ the 18\xD714=252 cm\xB2 panel leaves 252\u221230\u221212=210 cm\xB2. At 5 ml per square centimeter,\
+    \ 210\xD75=1,050 ml."
 - type: paragraph
-  text: Choice B is incorrect. Uses the lower height of 7 as the notch height instead of finding \(12-7=5\),
-    giving \(16\times12-10\times7=122\) and then \(122\times8=976\).
+  text: "Choice B is incorrect. Subtracts only the top opening: (252\u221230)\xD75=1,110 ml."
 - type: paragraph
-  text: 'Choice C is incorrect. Counts the cutout rectangle as part of the panel: \(16\times7+10\times5=162\),
-    then \(162\times8=1{,}296\).'
+  text: "Choice C is incorrect. Uses 9 cm as the top opening depth, giving (252\u22126\xD79\u22124\xD7\
+    3)\xD75=930 ml."
 - type: paragraph
-  text: 'Choice D is incorrect. Uses the bounding rectangle without removing the notch: \(16\times12\times8=1{,}536\).'
+  text: "Choice D is incorrect. Uses the full panel area without subtracting either opening: 252\xD75=1,260\
+    \ ml."
 distractors:
 - option: B
-  error: lower-height-as-notch-height
-  note: Uses the lower height of 7 as the notch height instead of finding \(12-7=5\), giving \(16\times12-10\times7=122\)
-    and then \(122\times8=976\).
+  error: omits-side-opening
+  note: "Subtracts only the top opening: (252\u221230)\xD75=1,110 ml."
 - option: C
-  error: adds-cutout-to-lower-rectangle
-  note: 'Counts the cutout rectangle as part of the panel: \(16\times7+10\times5=162\), then \(162\times8=1{,}296\).'
+  error: uses-alignment-as-depth
+  note: "Uses 9 cm as the top opening depth, giving (252\u22126\xD79\u22124\xD73)\xD75=930 ml."
 - option: D
-  error: coats-full-bounding-rectangle
-  note: 'Uses the bounding rectangle without removing the notch: \(16\times12\times8=1{,}536\).'
-skeleton: Find the panel area by subtracting the rectangular corner cutout from the full rectangle, then
-  apply the coating rate to the remaining area.
+  error: coats-full-panel
+  note: "Does not subtract either opening: 252\xD75=1,260 ml."
+skeleton: Infer the depth of the top opening from its bottom alignment, subtract the areas of both nonoverlapping
+  openings from the panel area, then apply the coating rate.
 params:
-  width: 16
-  height: 12
-  cut_width: 10
-  lower_height: 7
-  top_stub: 6
-  rate: 8
-task: How many milliliters of coating are needed for the entire remaining panel?
+  width: 18
+  height: 14
+  top_opening_width: 6
+  top_opening_bottom: 9
+  side_opening_width: 4
+  side_opening_height: 3
+  rate: 5
+task: How many milliliters of coating are needed for the remaining panel?
 bindings:
 - in: stem
-  text: The panel has an upper-left rectangular notch. Its bottom edge is <<width>> cm, full right edge
-    <<height>> cm, top edge <<top_stub>> cm, inward edge <<cut_width>> cm, and lower left edge <<lower_height>>
-    cm. Coating requires <<rate>> ml per square centimeter.
+  text: "Panel: <<width>> cm by <<height>> cm. Top: <<top_opening_width>> cm wide, bottom <<top_opening_bottom>>\
+    \ cm above panel bottom. Right: <<side_opening_width>> by <<side_opening_height>> cm. Rate: <<rate>>\
+    \ ml/cm\xB2."
+- in: figure
+  at: title
+  text: Panel with two rectangular openings
 - in: figure
   at: segments.ab.label
   text: <<width>>
 - in: figure
-  at: segments.ce.label
-  text: <<top_stub>>
+  at: segments.cd.label
+  text: <<side_opening_width>>
 - in: figure
-  at: segments.ga.label
-  text: <<lower_height>>
-- in: figure
-  at: segments.fg.label
-  text: <<cut_width>>
-- in: figure
-  at: title
-  text: L-shaped panel with upper-left notch
+  at: segments.ij.label
+  text: <<top_opening_width>>
 options:
-  A: 1,136
-  B: '976'
-  C: 1,296
-  D: 1,536
+  A: 1,050
+  B: 1,110
+  C: '930'
+  D: 1,260
 key: A
 calculator_path:
 - op: evaluate
-  expr: 16*12-10*5
-  reads: '142'
+  expr: 14-9
+  reads: '5'
 - op: evaluate
-  expr: (16*12-10*5)*8
-  reads: '1136'
+  expr: (18*14-6*(14-9)-4*3)*5
+  reads: '1050'
 figure:
   spec: figures/sat-5-m1-q19.fig.yaml
   svg: figures/sat-5-m1-q19.svg
-  alt: 'Diagram: L-shaped panel with upper-left notch. It shows 6 labelled points and 6 segments.'
-  long_description: The labelled points are A, B, C, E, F and G. The segments form the closed outline
-    ABCEFG. The outline turns inward at F. Segment AB is labelled 16. Segment BC has no label. Segment
-    CE is labelled 6. Segment EF has no label. Segment FG is labelled 10. Segment GA is labelled 7.
+  alt: 'Diagram: Panel with two rectangular openings. It shows 12 labelled points and 12 segments.'
+  long_description: The labelled points are A, B, C, D, E, F, G, H, I, J, K and L. The segments form the
+    closed outline ABCDEFGHIJKL. The outline turns inward at D, E, I and J. Segment AB is labelled 18.
+    Segment BC has no label. Segment CD is labelled 4. Segment DE has no label. Segment EF has no label.
+    Segment FG has no label. Segment GH has no label. Segment HI has no label. Segment IJ is labelled
+    6. Segment JK has no label. Segment KL has no label. Segment LA has no label.

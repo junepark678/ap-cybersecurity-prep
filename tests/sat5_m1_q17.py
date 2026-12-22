@@ -18,19 +18,36 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q17") if item is None else item
     af, aq, bf, br = checks.inputs(
         item,
-        "a_fixed", "a_quadratic", "b_fixed", "b_rate",
+        "a_fixed",
+        "a_quadratic",
+        "b_fixed",
+        "b_rate",
         task="what is either plan’s cost?",
-        bindings=[checks.bound(
-            "stem",
-            r"Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?",  # noqa: E501
-        )],
+        bindings=[
+            checks.bound(
+                "stem",
+                r"Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?",  # noqa: E501
+            )
+        ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
     checks.need((af, aq, bf, br) == (50, 2, 30, 14), "frozen plan parameters changed")
-    checks.need(item["calculator_path"] == [
-        {"op": "plot", "expr": "50+2*x^2", "reads": "This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2."},  # noqa: E501
-        {"op": "plot", "expr": "30+14*x", "reads": "At the selected intersection x = 2, both plans cost 58 dollars."},  # noqa: E501
-    ], "graph evidence does not identify the selected crossing and cost")
+    checks.need(
+        item["calculator_path"]
+        == [
+            {
+                "op": "plot",
+                "expr": "50+2*x^2",
+                "reads": "This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2.",
+            },  # noqa: E501
+            {
+                "op": "plot",
+                "expr": "30+14*x",
+                "reads": "At the selected intersection x = 2, both plans cost 58 dollars.",
+            },  # noqa: E501
+        ],
+        "graph evidence does not identify the selected crossing and cost",
+    )
     # Factor the equality after moving all terms to one side; independently verify both model values.  # noqa: E501
     disc = (br / aq) ** 2 - 4 * (af - bf) / aq
     roots = ((br / aq - disc**0.5) / 2, (br / aq + disc**0.5) / 2)
@@ -39,102 +56,127 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     target = af + aq * lo**2
     checks.need((target, bf + br * lo) == (58, 58), "selected shared cost disagrees")
     key = checks.entry_checks(item, [target])
-    wrong = {"treats-squared-input-as-linear": af + aq * lo, "selects-larger-intersection": bf + br * hi, "drops-linear-plan-fee": br * lo}  # noqa: E501
+    wrong = {
+        "treats-squared-input-as-linear": af + aq * lo,
+        "selects-larger-intersection": bf + br * hi,
+        "drops-linear-plan-fee": br * lo,
+    }  # noqa: E501
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", "intersections x=2,5; smaller gives shared cost 58", ["solve quadratic equality", "evaluate both costs"], key)  # noqa: E501
+    return checks.record(
+        "exact",
+        "intersections x=2,5; smaller gives shared cost 58",
+        ["solve quadratic equality", "evaluate both costs"],
+        key,
+    )  # noqa: E501
 
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q18") if item is None else item
     x1, y1, x2, y2, total = checks.inputs(
-        item, "x_one", "y_one", "x_two", "y_two", "coordinate_sum",
-        task="What is the point’s x-coordinate?",
-        bindings=[checks.bound("stem", r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has \(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?")],  # noqa: E501
-    )
-    m = Fraction(y2-y1, x2-x1)
-    intercept = y1 - m*x1
-    x = Fraction(total-intercept, 1+m)
-    y = m*x+intercept
-    # Starting at the first point, use the slope to track how the coordinate sum changes.
-    step = Fraction(total - (x1 + y1), 1 + m)
-    x_from_step = x1 + step
-    checks.need((m, intercept, x, y, step, x_from_step) == (Fraction(-2), 3, -6, 15, -5, -6), "line and coordinate-sum solution disagree")  # noqa: E501
-    key = checks.entry_checks(item, [x])
-    wrong = {"treats-calibration-y-as-intercept": Fraction(total-(y1), 1+m), "reverses-slope-sign": Fraction(total-(y1+m*x1), 1-m), "sets-y-equal-coordinate-sum": Fraction(total-intercept, m)}  # noqa: E501
-    for d in item["distractors"]:
-        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", f"line y={m}x+{intercept}; constrained point=({x},{y})", ["infer slope and intercept then solve sum", "track coordinate-sum change from a known point"], key)  # noqa: E501
-
-def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
-    item = checks.load("sat-5-m1-q19") if item is None else item
-    w, h, cw, lower, stub, rate = checks.inputs(
         item,
-        "width",
-        "height",
-        "cut_width",
-        "lower_height",
-        "top_stub",
-        "rate",
-        task="How many milliliters of coating are needed for the entire remaining panel?",
+        "x_one",
+        "y_one",
+        "x_two",
+        "y_two",
+        "coordinate_sum",
+        task="What is the point’s x-coordinate?",
         bindings=[
             checks.bound(
                 "stem",
-                "The panel has an upper-left rectangular notch. Its bottom edge is <<width>> cm, full right edge <<height>> cm, top edge <<top_stub>> cm, inward edge <<cut_width>> cm, and lower left edge <<lower_height>> cm. Coating requires <<rate>> ml per square centimeter.",  # noqa: E501
-            ),
-            checks.bound("figure", "<<width>>", "segments.ab.label"),
-            checks.bound("figure", "<<top_stub>>", "segments.ce.label"),
-            checks.bound("figure", "<<lower_height>>", "segments.ga.label"),
-            checks.bound("figure", "<<cut_width>>", "segments.fg.label"),
+                r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has \(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?",
+            )
+        ],  # noqa: E501
+    )
+    m = Fraction(y2 - y1, x2 - x1)
+    intercept = y1 - m * x1
+    x = Fraction(total - intercept, 1 + m)
+    y = m * x + intercept
+    # Starting at the first point, use the slope to track how the coordinate sum changes.
+    step = Fraction(total - (x1 + y1), 1 + m)
+    x_from_step = x1 + step
+    checks.need(
+        (m, intercept, x, y, step, x_from_step) == (Fraction(-2), 3, -6, 15, -5, -6),
+        "line and coordinate-sum solution disagree",
+    )  # noqa: E501
+    key = checks.entry_checks(item, [x])
+    wrong = {
+        "treats-calibration-y-as-intercept": Fraction(total - (y1), 1 + m),
+        "reverses-slope-sign": Fraction(total - (y1 + m * x1), 1 - m),
+        "sets-y-equal-coordinate-sum": Fraction(total - intercept, m),
+    }  # noqa: E501
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact",
+        f"line y={m}x+{intercept}; constrained point=({x},{y})",
+        [
+            "infer slope and intercept then solve sum",
+            "track coordinate-sum change from a known point",
+        ],
+        key,
+    )  # noqa: E501
+
+
+def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
+    item = checks.load("sat-5-m1-q19") if item is None else item
+    w, h, tw, bottom, sw, sh, rate = checks.inputs(
+        item,
+        "width",
+        "height",
+        "top_opening_width",
+        "top_opening_bottom",
+        "side_opening_width",
+        "side_opening_height",
+        "rate",
+        task="How many milliliters of coating are needed for the remaining panel?",
+        bindings=[
             checks.bound(
-                "figure",
-                "L-shaped panel with upper-left notch",
-                "title",
+                "stem",
+                "Panel: <<width>> cm by <<height>> cm. Top: <<top_opening_width>> cm wide, bottom <<top_opening_bottom>> cm above panel bottom. Right: <<side_opening_width>> by <<side_opening_height>> cm. Rate: <<rate>> ml/cm².",
             ),
+            checks.bound("figure", "Panel with two rectangular openings", "title"),
+            checks.bound("figure", "<<width>>", "segments.ab.label"),
+            checks.bound("figure", "<<side_opening_width>>", "segments.cd.label"),
+            checks.bound("figure", "<<top_opening_width>>", "segments.ij.label"),
         ],
     )
-    nh = h - lower
     base = ROOT / "items/sat/sat-5"
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure specification")
     pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
     checks.need(
-        pts["B"][0] - pts["A"][0] == w
-        and pts["C"][1] - pts["A"][1] == h
-        and pts["C"][0] - pts["E"][0] == stub
-        and pts["G"][1] - pts["A"][1] == lower
-        and pts["C"][1] - pts["F"][1] == nh
-        and pts["F"][0] - pts["G"][0] == cw,
-        "figure geometry and labels disagree",
+        pts["B"][0] - pts["A"][0] == w and pts["G"][1] - pts["A"][1] == h,
+        "panel dimensions disagree",
     )
-    area = w * h - cw * nh
+    depth = h - bottom
+    area = w * h - tw * depth - sw * sh
     answer = area * rate
-    alt_form = (w - cw) * h + cw * (h - nh)
-    checks.need(area == alt_form == 142 and answer == 1136, "area/coating calculations disagree")
+    checks.need(
+        (depth, area, answer) == (5, 210, 1050), "opening-area or coating calculation disagrees"
+    )
     opts = {
         k: Fraction(checks.bc_items.plain_option(v).replace(",", ""))
         for k, v in item["options"].items()
     }
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "lower-height-as-notch-height": (w * h - cw * lower) * rate,
-        "adds-cutout-to-lower-rectangle": (w * (h - nh) + cw * nh) * rate,
-        "coats-full-bounding-rectangle": w * h * rate,
+        "omits-side-opening": (w * h - tw * depth) * rate,
+        "uses-alignment-as-depth": (w * h - tw * bottom - sw * sh) * rate,
+        "coats-full-panel": w * h * rate,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    desc = item["figure"]["alt"] + " " + item["figure"]["long_description"]
     stem_text = item["stem"][0]["text"]
-    checks.need(
-        "upper-left" in desc
-        and all(value in stem_text for value in ("16 cm", "12 cm", "7 cm", "6 cm", "10 cm")),
-        "accessible text omits notch orientation or dimensions",
-    )
+    checks.need(all(value in stem_text for value in ("18 cm", "14 cm", "6 cm", "9 cm", "4 cm", "3 cm", "5 ml")), "stem omits dimensions or rate")
     return checks.record(
         "exact",
         f"area={area} cm2; coating={answer} ml",
-        ["infer notch height then subtract cutout", "sum two remaining rectangles"],
+        [
+            "infer opening depth then subtract both openings",
+            "subtract both opening areas from bounding rectangle",
+        ],
     )
 
 
@@ -180,13 +222,18 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "group completed" in text and "compared with" in text and "gap" in text
             for text in item["options"].values()
         )
-        and "65%" in item["options"]["A"] and "50%" in item["options"]["A"]
+        and "65%" in item["options"]["A"]
+        and "50%" in item["options"]["A"]
         and "all adults" in item["options"]["A"]
-        and "65%" in item["options"]["B"] and "50%" in item["options"]["B"]
-        and "chance remains" in item["options"]["B"] and "all adults" in item["options"]["B"]
-        and "65%" in item["options"]["C"] and "50%" in item["options"]["C"]
+        and "65%" in item["options"]["B"]
+        and "50%" in item["options"]["B"]
+        and "chance remains" in item["options"]["B"]
+        and "all adults" in item["options"]["B"]
+        and "65%" in item["options"]["C"]
+        and "50%" in item["options"]["C"]
         and "may show" in item["options"]["C"]
-        and "60%" in item["options"]["D"] and "50%" in item["options"]["D"]
+        and "60%" in item["options"]["D"]
+        and "50%" in item["options"]["D"]
         and "among these volunteers" in item["options"]["D"],
         "parallel choices or stated errors do not match",
     )
