@@ -32,50 +32,49 @@ passage:
   texts:
   - label: Text 1
     paragraphs:
-    - A town council is considering a small archive exhibit about the harbor’s history. One proposal
-      would display original logbooks and letters in a climate-controlled room, arguing that visitors
-      should encounter the fragile sources themselves. The authors say that seeing the handwriting
-      and paper may help visitors appreciate how sailors recorded daily work, even if the documents
-      need careful supervision.
+    - A town council is planning a harbor-history exhibit. One proposal would display original logbooks
+      and letters in a climate-controlled room. Its authors say seeing the handwriting would help
+      visitors understand how sailors recorded daily work, though the fragile pages need supervision.
   - label: Text 2
     paragraphs:
-    - A second proposal would show high-resolution facsimiles in the public gallery and keep originals
-      in storage. Its authors argue that visitors could handle the copies and compare pages without
-      risking damage. They also believe reproductions would allow more people to examine the material
-      at once.
+    - A second proposal would store originals and show high-resolution facsimiles. Visitors could handle
+      copies and compare pages without risking damage; more people could examine them at once.
 stem:
 - type: paragraph
-  text: Which choice best describes a point of disagreement between the authors of the two proposals?
+  text: >-
+    The proposals value both access and preservation, but assign them different weight. Which choice
+    best describes their disagreement?
 options:
-  A: Whether the exhibit should focus on the harbor’s history and past sailors
-  B: Whether sailors recorded their daily work in logbooks and letters
-  C: Whether reproductions can show handwriting on the original pages
-  D: Whether originals should be displayed for direct visitor access
+  A: Whether visitors should encounter original records despite the care they require
+  B: Whether copies would let more visitors examine and compare the records
+  C: Whether visitors should be able to handle the records during the exhibit
+  D: Whether visitors should see original records or facsimiles
 key: D
 support:
   quotes:
-  - visitors should encounter the fragile sources themselves
-  - keep originals in storage
+  - seeing the handwriting would help visitors understand how sailors recorded daily work
+  - store originals and show high-resolution facsimiles
 rationale:
 - type: paragraph
-  text: Choice D is correct. The first favors displaying originals for direct encounter; the second
-    would keep them in storage and show copies.
+  text: Choice D is correct. The first accepts supervision so visitors can encounter originals; the second
+    protects them by keeping them stored and offering copies for handling and comparison.
 - type: paragraph
-  text: Choice A is incorrect. Both proposals address a harbor-history exhibit and its records.
+  text: Choice A is incorrect. Both proposals concern the same harbor records; the disagreement is about
+    how to display them.
 - type: paragraph
-  text: Choice C is incorrect. The second proposal explicitly plans high-resolution facsimiles,
-    while the first displays originals.
+  text: Choice C is incorrect. The second lets visitors handle copies, but the first does not say visitors
+    should handle the original records.
 - type: paragraph
-  text: Choice B is incorrect. Both proposals treat the logbooks and letters as records of sailors’
-    work.
+  text: Choice B is incorrect. Both proposals address the same records, but the second says more people
+    could examine them; that access benefit is not the core trade-off between the proposals.
 distractors:
 - option: A
   error: unsupported
-  note: Both proposals address a harbor-history exhibit and its records.
+  note: Both proposals concern the same harbor records; the disagreement is how to display them.
 - option: C
   error: not-disputed
-  note: The second proposal explicitly plans high-resolution facsimiles, while the first displays
-    originals.
+  note: The second lets visitors handle copies, but the first does not say visitors should handle
+    the original records.
 - option: B
   error: design-option
-  note: Both proposals treat the logbooks and letters as records of sailors’ work.
+  note: The second does offer wider access, but that alone omits the first proposal’s reason for displaying originals.
