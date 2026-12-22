@@ -141,7 +141,7 @@ For a power series centered at \(c\), find the radius \(R\) using a ratio or roo
 
 ### Worked example
 
-Find the interval for \(\sum_{n=1}^\infty (x-1)^n/n^2\). The ratio of consecutive absolute terms tends to \(|x-1|\), so \(R=1\). At \(x=0\), the series is \(\sum(-1)^n/n^2\), which converges absolutely by comparison with \(\sum1/n^2\). At \(x=2\), it is \(\sum1/n^2\), which converges by the p-series test. The interval is \([0,2]\).
+Find the interval for \(\sum_{n=1}^\infty n(x-1)^n\). At the center \(x=1\) every term is zero. Elsewhere the ratio of successive absolute terms is \(\frac{n+1}{n}|x-1|\), which tends to \(|x-1|\). The radius is \(1\). At \(x=0\) the terms are \(n(-1)^n\), and at \(x=2\) they are \(n\). Neither sequence tends to zero, so the interval is \((0,2)\).
 
 ### Why it works
 
@@ -149,7 +149,7 @@ Inside the radius the ratio limit is below one. Outside it is above one. At the 
 
 ### Error check
 
-Test \(x=0\) and \(x=2\) directly. Both endpoint series converge absolutely by the p-series test, so both brackets are included.
+At each endpoint the ratio limit is \(1\). The term test rules out both endpoints, even though the signs alternate at \(x=0\).
 
 [Practice radius and interval of convergence](../practice/unit-10.md#radius-and-interval-of-convergence)
 

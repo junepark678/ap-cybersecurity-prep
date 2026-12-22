@@ -14,7 +14,7 @@ If F′=f, then ∫_a^b f(x)dx=F(b)−F(a). The definite integral is signed net 
 
 ### Worked example
 
-Evaluate ∫_1^3(2x²+x)dx. An antiderivative is (2/3)x³+x², so the value is (18+9)−(2/3+1)=74/3.
+Evaluate \(\int_1^3(2x^2+2x)\,dx\). An antiderivative is \(F(x)=\frac23x^3+x^2\), so the value is \((18+9)-(\frac23+1)=\frac{76}{3}\).
 
 ### Why it works
 
@@ -22,7 +22,7 @@ The Fundamental Theorem connects accumulated rate to endpoint change in an antid
 
 ### Error check
 
-Differentiate (2/3)x³+x² to recover 2x²+x. The endpoint values are 27 and 7/3, whose difference is 74/3.
+Differentiating gives \(F'(x)=2x^2+2x\). The endpoint values are \(F(3)=27\) and \(F(1)=5/3\). Subtracting in this order gives a positive result, as expected because the integrand is positive throughout the interval.
 
 [Practice fundamental theorem and definite integral evaluation](../practice/unit-6.md#fundamental-theorem-and-definite-integral-evaluation)
 

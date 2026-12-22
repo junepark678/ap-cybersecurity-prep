@@ -95,7 +95,7 @@ The first derivative is the instantaneous rate of change. Its derivative measure
 
 ### Error check
 
-At zero, direct differentiation gives \(p'(x)=e^x(x^2+2x)\) and \(p''(x)=e^x(x^2+4x+2)\). Thus \(p(0)=0\), \(p'(0)=0\), and \(p''(0)=2\), consistent with a local minimum at zero.
+Check the second derivative from the limit definition. Since \(p'(0)=0\), the difference quotient \((p'(h)-p'(0))/h\) simplifies to \(e^h(h+2)\) for \(h\ne0\). Its limit is \(2\).
 
 [Practice higher-order derivatives](../practice/unit-3.md#higher-order-derivatives)
 
