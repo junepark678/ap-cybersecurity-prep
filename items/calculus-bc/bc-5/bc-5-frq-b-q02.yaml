@@ -101,41 +101,40 @@ parts:
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
   stem:
   - type: paragraph
-    text: State the instantaneous rate of change of the pigment mass as a function of time.
-  task: State the instantaneous rate of change of the pigment mass as a function of time.
-  skeleton: Differentiate the exponential pigment-mass function with respect to time.
+    text: Find the average rate of change of the pigment mass over the three-hour observation interval. Give the rate with units.
+  task: Find the average rate of change of the pigment mass over the three-hour observation interval. Give the rate with units.
+  skeleton: Divide the change in pigment mass by the elapsed time over the stated interval.
   params: {}
   bindings: []
-  answer: {text: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).'}
+  answer: {text: '\(-8\) milligrams per hour.'}
   solution:
   - type: paragraph
     text: >-
-      Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
-      \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
+      The average rate of change is \(\frac{A(3)-A(0)}{3-0}=\frac{96-120}{3}=-8\)
+      milligrams per hour.
   methods:
-  - {name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}
-  - {name: substitute-into-rate-law, summary: Substitute the exponential model into the proportional-rate equation from part a.}
-  space: {pages: 1, fits: One chain-rule derivative fits in a line.}
+  - {name: average-rate-difference-quotient, summary: Divide the observed change in pigment mass by the elapsed time.}
+  space: {pages: 1, fits: A difference quotient and its evaluation fit in one line.}
   rubric:
   - id: b1
     skill_group: 1.C-1.D
     kind: setup
-    earns: Shows the chain-rule derivative of the exponential model or directly substitutes the model into the proportional-rate law from part a, including the factor \(-\frac{\ln(5/4)}{3}\).
-    not_earned: Omits the derivative of the exponent or the corresponding proportional-rate factor, or gives no derivative setup.
-    methods: [differentiate-exponential-model, substitute-into-rate-law]
-    setup: Differentiate the stated exponential pigment-mass function by the chain rule, or directly substitute the model into the proportional-rate law from part a.
+    earns: Sets up the average rate as \(\frac{A(3)-A(0)}{3-0}\), or an equivalent change in pigment mass divided by elapsed time over the interval.
+    not_earned: Uses the wrong endpoints, reverses only the numerator or denominator so the quotient is inconsistent, or gives no average-rate setup.
+    methods: [average-rate-difference-quotient]
+    setup: Use the change in pigment mass divided by the change in time from 0 to 3 hours.
     examples:
-      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
-      not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
+      earning: {response: '\(\frac{96-120}{3-0}\)', verdict: 'Earned: this is the change in mass divided by elapsed time.'}
+      not_earning: {response: '\(\frac{120-96}{3-0}\)', verdict: 'Not earned: the numerator reverses the stated change from the initial to final mass.'}
   - id: b2
     skill_group: 1.E-1.F
     kind: answer
-    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent correct expression, including the correct unsimplified product from b1 or direct substitution into the proportional-rate law from part a.
-    not_earned: Gives an incorrect derivative or omits a required factor from the derivative setup or proportional-rate substitution.
-    methods: [differentiate-exponential-model, substitute-into-rate-law]
+    earns: Evaluates the average rate as \(-8\) milligrams per hour or an equivalent signed rate with equivalent units.
+    not_earned: Gives an incorrect value, positive rate, or omits units.
+    methods: [average-rate-difference-quotient]
     examples:
-      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})\).', verdict: 'Earned: this correct unsimplified product is equivalent to the simplified derivative.'}
-      not_earning: {response: '\(\frac{dA}{dt}=-120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the factor \(\ln(5/4)/3\) is missing.'}
+      earning: {response: 'The average rate is \(-8\text{ mg/hour}\).', verdict: 'Earned: the signed rate and units are correct.'}
+      not_earning: {response: 'The average rate is \(8\) milligrams per hour.', verdict: 'Not earned: the pigment mass decreases, so the rate is negative.'}
 - part: c
   slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
   tags: {unit: 7, skill_groups: [1.E-1.F, 3.E-3.G, 3.B-3.D]}

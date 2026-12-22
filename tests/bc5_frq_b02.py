@@ -34,7 +34,10 @@ TASKS = {
         "Write a differential equation for \\(A\\), solve the initial-value problem using the "
         "observations, and verify that your solution satisfies both observations."
     ),
-    "b": "State the instantaneous rate of change of the pigment mass as a function of time.",
+    "b": (
+        "Find the average rate of change of the pigment mass over the three-hour observation "
+        "interval. Give the rate with units."
+    ),
     "c": (
         "Using the exponential model determined by the observations, find when the pigment mass "
         "reaches \\(<<target_amount>>\\) milligrams."
@@ -106,37 +109,26 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         and "without substituting into both observations" in a3["not_earned"],
         "a3: carried k earns follow-through only when both observations are substituted",
     )
-    need(
-        b["answer"]["text"]
-        == (
-            rf"\(\frac{{dA}}{{dt}}=-\frac{{\ln(5/4)}}{{{elapsed_s}}}{initial_s}"
-            rf"e^{{-t\ln(5/4)/{elapsed_s}}}\)."
-        ),
-        "b: derivative key changed",
-    )
+    need(b["answer"]["text"] == r"\(-8\) milligrams per hour.", "b: average-rate key changed")
     btext = " ".join(x["text"] for x in b["solution"])
     need(
-        rf"-{int(initial / elapsed)}\ln(5/4)e^{{-t\ln(5/4)/{elapsed_s}}}" in btext,
-        "b: chain-rule derivative changed",
+        r"\frac{A(3)-A(0)}{3-0}=\frac{96-120}{3}=-8" in btext,
+        "b: difference-quotient calculation changed",
     )
     b1, b2 = b["rubric"]
-    need("depends" not in b2, "b2: score the derivative independently of an incorrect setup")
     need(
-        any(method["name"] == "substitute-into-rate-law" for method in b["methods"])
-        and "substitute-into-rate-law" in b1["methods"]
-        and "substitute-into-rate-law" in b2["methods"]
-        and
-        "directly substitutes the model" in b1["earns"]
-        and "proportional-rate law from part a" in b1["setup"]
-        and "corresponding proportional-rate factor" in b1["not_earned"],
-        "b1: direct substitution into the rate law must be accepted",
+        b1["kind"] == "setup"
+        and "average rate" in b1["earns"]
+        and "elapsed time" in b1["earns"]
+        and b2["kind"] == "answer"
+        and r"\(-8\)" in b2["earns"]
+        and "units" in b2["earns"]
+        and "depends" not in b2,
+        "b: setup and evaluated rate criteria must independently match the target",
     )
     need(
-        "unsimplified product from b1" in b2["earns"]
-        and "proportional-rate law from part a" in b2["earns"]
-        and "omits a required factor" in b2["not_earned"]
-        and "unsimplified product" in b2["examples"]["earning"]["verdict"],
-        "b2: equivalent unsimplified and rate-law forms must earn the answer point",
+        "-kA" not in b["task"] and "instantaneous" not in b["task"],
+        "b: prompt must ask for an average rate from the shared observations",
     )
     need(
         c["answer"]
@@ -187,7 +179,12 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         f"{ID}/a": record(
             "structural", "A(t)=A₀e⁻ᵏᵗ; k=ln(A₀/A₁)/t₁", ["separable-ivp", "observation-ratio"], "0"
         ),
-        f"{ID}/b": record("structural", "-kA(t)", ["chain-rule", "differentiate-model"], "0"),
+        f"{ID}/b": record(
+            "structural",
+            "(96-120)/(3-0)=-8 mg/hour",
+            ["difference-quotient", "average-rate"],
+            "0",
+        ),
         f"{ID}/c": record(
             "exact", "9", ["solve-log-equation", "invert-observation-ratio"], "0"
         ),
@@ -221,8 +218,8 @@ def test_changed_key_is_rejected() -> None:
         check(item)
 
 
-def test_incorrect_setup_cannot_override_derivative_criterion() -> None:
+def test_average_rate_criteria_are_independent() -> None:
     item = load(ID)
     part_of(item, "b")["rubric"][1]["depends"] = {"rule": "follows", "point": "b1"}
-    with pytest.raises(CheckFailure, match="score the derivative independently"):
+    with pytest.raises(CheckFailure, match="setup and evaluated rate criteria"):
         check(item)
