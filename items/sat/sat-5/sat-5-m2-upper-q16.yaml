@@ -34,7 +34,7 @@ stem:
 rationale:
 - type: paragraph
   text: Choice C is correct. The graphing calculator plots y=(x−1)²+2 and y=2x+3. Their intersections
-    occur at x=0 and x=4, so the larger solution is 0. Algebraically, setting them equal gives x²−2x+3=2x+3,
+    occur at x=0 and x=4, so the larger solution is 4. Algebraically, setting them equal gives x²−2x+3=2x+3,
     hence x²−4x=x(x−4)=0; both values satisfy the original equation.
 - type: paragraph
   text: Choice A is incorrect. Selects the left intersection x=0 rather than the larger intersection.
@@ -77,4 +77,4 @@ calculator_path:
   reads: The parabola has vertex (1, 2).
 - op: plot
   expr: 2*x+3
-  reads: The line intersects the parabola at (0, 3) and (4, 11); the larger x-coordinate is 0.
+  reads: The line intersects the parabola at (0, 3) and (4, 11); the larger x-coordinate is 4.

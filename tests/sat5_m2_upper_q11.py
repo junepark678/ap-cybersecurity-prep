@@ -1,0 +1,371 @@
+"""Exact independent checks for SAT-5 m2-upper questions 11–16."""
+
+from __future__ import annotations
+
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import pytest
+import sat_form_checks as checks
+from apcy import sat_figures
+
+BASE = Path("items/sat/sat-5")
+
+
+def q11(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q11") if i is None else i
+    small, large, rs, rl, total = checks.inputs(
+        i,
+        "small",
+        "large",
+        "sheets_small",
+        "sheets_large",
+        "total",
+        task="which equation represents this information",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"A print shop completes \(<<small>>\) standard posters and "
+                r"\(<<large>>\) oversized posters in one batch.",
+            ),
+            checks.bound(
+                "stem",
+                r"Each standard poster uses \(<<sheets_small>>\) sheets, and each oversized "
+                r"poster uses \(<<sheets_large>>\) sheets. The batch uses \(<<total>>\) "
+                r"sheets altogether.",
+            ),
+        ],
+    )
+    need = checks.need
+    need((small, large, rs, rl, total) == (8, 5, 3, 7, 59), "poster values changed")
+    need(
+        rs * small + rl * large == total and (rs + rl) * (small + large) == 130 != total,
+        "two total checks differ",
+    )
+    opts = {k: v.replace(" ", "") for k, v in i["options"].items()}
+    expected = {"A": "3x+7y=59", "B": "7x+3y=59", "C": "3x−7y=59", "D": "3x+7y=13"}
+    need(opts == expected, "equation options changed")
+    checks.keyed(i, [k for k, v in opts.items() if v == expected["A"]])
+    wrong = {
+        "swaps-unit-rates": expected["B"],
+        "subtracts-resource-uses": expected["C"],
+        "uses-poster-count-total": "3x+7y=13",
+    }
+    for d in i["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact", "3 sheets×8 + 7×5 = 59", ["unit-rate equation", "substitute counts"]
+    )
+
+
+def q12(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q12") if i is None else i
+    n, estimate, margin = checks.inputs(
+        i,
+        "sample_size",
+        "estimate",
+        "margin",
+        task="what is the upper endpoint of the interval",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"A survey of \(<<sample_size>>\) randomly selected residents estimates that "
+                r"\(<<estimate>>\) percent support a proposal.",
+            ),
+            checks.bound(
+                "stem", r"The estimate has a margin of error of \(<<margin>>\) percentage points."
+            ),
+            checks.bound("path", "<<estimate>>+<<margin>>"),
+        ],
+    )
+    checks.need((n, estimate, margin) == (625, 43, 6), "survey values changed")
+    upper = estimate + margin
+    checks.need(
+        upper == 49 and estimate - margin == 37 and (37 + 49) / 2 == estimate,
+        "interval calculations differ",
+    )
+    opts = checks.numeric_options(i)
+    checks.need(
+        opts == {"A": Fraction(37), "B": Fraction(43), "C": Fraction(46), "D": Fraction(49)},
+        "options changed",
+    )
+    checks.keyed(i, [k for k, v in opts.items() if v == upper])
+    wrong = {
+        "reports-lower-endpoint": estimate - margin,
+        "reports-point-estimate": estimate,
+        "uses-half-margin": estimate + margin / 2,
+    }
+    for d in i["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(i["calculator_path"][0]["expr"] == "43+6", "calculator path changed")
+    return checks.record(
+        "exact", "43±6 gives upper endpoint 49", ["endpoint addition", "interval symmetry"]
+    )
+
+
+def q13(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q13") if i is None else i
+    h, k, v = checks.inputs(
+        i,
+        "h",
+        "k",
+        "v",
+        task="which input is greater?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"The function is defined by \(f(x)=(x-<<h>>)^2+<<k>>\). "
+                r"If \(f(x)=<<v>>\), which input is greater?",
+            )
+        ],
+    )
+    checks.need((h, k, v) == (3, 2, 102), "quadratic values changed")
+    delta = Fraction(10)
+    checks.need(delta * delta == v - k, "square-root distance differs")
+    roots = (h - delta, h + delta)
+    checks.need(
+        roots == (-7, 13) and (roots[0] - h) ** 2 + k == v and (roots[1] - h) ** 2 + k == v,
+        "preimages fail",
+    )
+    expanded = (h * h + k - v, -2 * h, Fraction(1))
+    checks.need(
+        expanded == (-91, -6, 1) and (roots[0] - 13) * (roots[0] + 7) == 0, "expanded check differs"
+    )
+    opts = checks.numeric_options(i)
+    checks.need(
+        opts == {"A": Fraction(-7), "B": Fraction(7), "C": Fraction(10), "D": Fraction(13)},
+        "options changed",
+    )
+    checks.keyed(i, [key for key, val in opts.items() if val == roots[1]])
+    wrong = {
+        "selects-smaller-preimage": roots[0],
+        "reports-distance-from-vertex": delta,
+        "subtracts-shift-instead-of-adding": delta - h,
+    }
+    for d in i["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "exact", "(x−3)²=100 gives −7, 13", ["square-root branches", "factored quadratic"]
+    )
+
+
+def q14(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q14") if i is None else i
+    height, base, hyp = checks.inputs(
+        i,
+        "height",
+        "base",
+        "hyp",
+        task="What is the value of cosine A?",
+        bindings=[
+            checks.bound(
+                "stem",
+                "In right triangle ABC, angle C is a right angle. The figure shows side lengths "
+                "<<height>>, <<base>>, and <<hyp>> units. What is the value of cosine A?",
+            ),
+            checks.bound("figure", "Right triangle with side lengths in units", "title"),
+            checks.bound("figure", "15", "segments.ca.label"),
+            checks.bound("figure", "8", "segments.cb.label"),
+            checks.bound("figure", "17", "segments.ab.label"),
+        ],
+    )
+    checks.need((height, base, hyp) == (8, 15, 17), "triangle values changed")
+    spec = checks.load_yaml(BASE / i["figure"]["spec"])
+    svg = (BASE / i["figure"]["svg"]).read_text(encoding="utf-8")
+    checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure spec")
+    checks.need(
+        spec["segments"]
+        == [
+            {"from": "C", "to": "A", "label": "15"},
+            {"from": "C", "to": "B", "label": "8"},
+            {"from": "A", "to": "B", "label": "17"},
+        ],
+        "figure sides changed",
+    )
+    checks.need(
+        height**2 + base**2 == hyp**2 and Fraction(base, hyp) == Fraction(15, 17),
+        "Pythagorean/cosine calculation differs",
+    )
+    opts = {k: Fraction(v) for k, v in i["options"].items()}
+    checks.need(
+        opts
+        == {"A": Fraction(8, 17), "B": Fraction(15, 23), "C": Fraction(15, 17), "D": Fraction(1)},
+        "options changed",
+    )
+    checks.keyed(i, [k for k, v in opts.items() if v == Fraction(base, hyp)])
+    wrong = {
+        "uses-opposite-leg": Fraction(height, hyp),
+        "adds-legs-for-hypotenuse": Fraction(base, height + base),
+        "uses-adjacent-twice": Fraction(base, base),
+    }
+    for d in i["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    return checks.record(
+        "structural", "CA/AB = 15/17; 8²+15²=17²", ["side identification", "Pythagorean check"]
+    )
+
+
+def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q15") if i is None else i
+    ax, ay, r1, bx, r2 = checks.inputs(
+        i,
+        "ax",
+        "ay",
+        "r1",
+        "bx",
+        "r2",
+        task="What is the value of x?",
+        bindings=[
+            checks.bound("stem", r"\(<<ax>>x+<<ay>>y=<<r1>>\)"),
+            checks.bound("stem", r"\(<<bx>>x−y=<<r2>>\)"),
+        ],
+    )
+    checks.need((ax, ay, r1, bx, r2) == (3, 2, 20, 2, 11), "system values changed")
+    x = Fraction(r1 + ay * r2, ax + ay * bx)
+    y = bx * x - r2
+    checks.need(
+        (x, y) == (6, 1) and ax * x + ay * y == r1 and bx * x - y == r2,
+        "substitution solution fails",
+    )
+    checks.need(
+        (ax + ay * bx) * x == r1 + ay * r2 and 2 * (bx * x - y) + (ax * x + ay * y) == 2 * r2 + r1,
+        "elimination method differs",
+    )
+    key = checks.entry_checks(i, [x])
+    wrong = {
+        "reverses-isolated-variable-sign": Fraction(2),
+        "division-arithmetic-slip": Fraction(7),
+        "drops-remaining-variable": Fraction(9),
+    }
+    for d in i["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+        checks.need(
+            d["note"]
+            == {
+                "reverses-isolated-variable-sign": (
+                    "From 2x − y = 11, incorrectly rearranges to y = 11 − 2x. "
+                    "Substitution gives 3x + 22 − 4x = 20, so x = 2."
+                ),
+                "division-arithmetic-slip": (
+                    "Elimination correctly gives 7x = 42, but dividing 42 by 7 "
+                    "incorrectly as 7 produces this response."
+                ),
+                "drops-remaining-variable": (
+                    "Subtracting the equations gives x + 3y = 9, then incorrectly "
+                    "treats the right side 9 as x while ignoring the 3y term."
+                ),
+            }[d["error"]],
+            "distractor explanation changed",
+        )
+    return checks.record(
+        "exact",
+        "eliminate y: 7x=42; substitution gives (6,1)",
+        ["substitution", "linear combination"],
+        key,
+    )
+
+
+def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
+    i = checks.load("sat-5-m2-upper-q16") if i is None else i
+    shift, power, offset, slope, intercept = checks.inputs(
+        i,
+        "shift",
+        "power",
+        "offset",
+        "slope",
+        "intercept",
+        task="What is the larger solution?",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"Solve the equation "
+                r"\((x-<<shift>>)^{<<power>>}+<<offset>>=<<slope>>x+<<intercept>>\). "
+                r"What is the larger solution?",
+            )
+        ],
+    )
+    checks.need(
+        (shift, power, offset, slope, intercept) == (1, 2, 2, 2, 3), "intersection values changed"
+    )
+    # Graph values at the two roots, plus exact algebraic factoring.
+    roots = (Fraction(0), Fraction(4))
+
+    def lhs(x: Fraction) -> Fraction:
+        return (x - shift) ** power + offset
+
+    def rhs(x: Fraction) -> Fraction:
+        return slope * x + intercept
+
+    checks.need(
+        all(lhs(x) == rhs(x) for x in roots) and lhs(Fraction(2)) < rhs(Fraction(2)),
+        "graph intersections differ",
+    )
+    checks.need(
+        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (0, -4, 1),
+        "quadratic coefficients differ",
+    )
+    opts = checks.numeric_options(i)
+    checks.need(
+        opts == {"A": Fraction(0), "B": Fraction(3), "C": Fraction(4), "D": Fraction(11)},
+        "options changed",
+    )
+    checks.keyed(i, [k for k, v in opts.items() if v == max(roots)])
+    wrong = {
+        "chooses-smaller-intersection": roots[0],
+        "uses-intersection-ordinate": Fraction(3),
+        "uses-intersection-ordinate-right": Fraction(11),
+    }
+    for d in i["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    path = i["calculator_path"]
+    checks.need(
+        path[0]["expr"] == "(x-1)^2+2"
+        and path[1]["expr"] == "2*x+3"
+        and "larger x-coordinate is 4" in path[1]["reads"],
+        "calculator path contradicts answer",
+    )
+    return checks.record(
+        "structural",
+        "intersections at x=0,4; larger is 4",
+        ["graph intersections", "factor x(x−4)"],
+    )
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {
+        f"sat-5-m2-upper-q{n}": fn()
+        for n, fn in zip(range(11, 17), (q11, q12, q13, q14, q15, q16), strict=True)
+    }
+
+
+def test_real_items() -> None:
+    assert len(records()) == 6
+
+
+@pytest.mark.parametrize(
+    "fn,n", [(fn, n) for n, fn in zip(range(11, 17), (q11, q12, q13, q14, q15, q16), strict=True)]
+)
+def test_changed_key_is_rejected(fn: Any, n: int) -> None:
+    item = checks.load(f"sat-5-m2-upper-q{n}")
+    item["key"] = "A" if item["key"] != "A" else "B"
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
+
+
+@pytest.mark.parametrize(
+    "fn,n,param",
+    [
+        (q11, 11, "small"),
+        (q12, 12, "margin"),
+        (q13, 13, "h"),
+        (q14, 14, "base"),
+        (q15, 15, "r1"),
+        (q16, 16, "slope"),
+    ],
+)
+def test_changed_param_is_rejected(fn: Any, n: int, param: str) -> None:
+    item = checks.load(f"sat-5-m2-upper-q{n}")
+    item["params"][param] = str(Fraction(str(item["params"][param])) + 1)
+    with pytest.raises(checks.CheckFailure):
+        fn(item)
