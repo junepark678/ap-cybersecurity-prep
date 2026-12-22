@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: circle-circumference-from-radius
+  concept: circumference-radius-formula
+  evidence_kind: diagram-label
+  direction: find-circumference
+stem:
+- type: paragraph
+  text: The figure shows a circle centered at \(O\) with radius \(3\). What is its circumference in terms
+    of pi?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The radius is 3, so C = 2πr = 2π(3) = 6π. The diameter is 6, and C = πd also
+    gives 6π.
+- type: paragraph
+  text: Choice B is incorrect. Adds the radius to 2πr, incorrectly using (2r+r)π.
+- type: paragraph
+  text: Choice C is incorrect. Uses the diameter as the radius in C = 2πr.
+- type: paragraph
+  text: Choice D is incorrect. Uses π times the product of radius and diameter.
+distractors:
+- option: B
+  error: adds-radius-to-circumference
+  note: Adds the radius to 2πr, incorrectly using (2r+r)π.
+- option: C
+  error: uses-diameter-as-radius
+  note: Uses the diameter as the radius in C = 2πr.
+- option: D
+  error: multiplies-radius-by-diameter
+  note: Uses π times the product of radius and diameter.
+skeleton: Use the radius of a circle to find its circumference.
+params:
+  r: 3
+task: What is its circumference in terms of pi?
+bindings:
+- in: stem
+  text: The figure shows a circle centered at \(O\) with radius \(<<r>>\). What is its circumference in
+    terms of pi?
+- in: figure
+  at: title
+  text: Circle centered at O
+- in: figure
+  at: circles.o.label
+  text: '3'
+options:
+  A: 6π
+  B: 7π
+  C: 8π
+  D: 9π
+key: A
+figure:
+  spec: figures/sat-3-m1-q04.fig.yaml
+  svg: figures/sat-3-m1-q04.svg
+  alt: 'Diagram: Circle centered at O. It shows 2 labelled points and 1 circle.'
+  long_description: The labelled points are O and A. A circle has its center at O. A radius drawn from
+    O to the circle is labelled 3.

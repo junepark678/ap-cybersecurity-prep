@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-squared-binomial-pairs
+  concept: conjugate-products
+  evidence_kind: symbolic-expansion
+  direction: evaluate-expression
+stem:
+- type: paragraph
+  text: For x = 2, what is the value of \((x+4)^{2}-(x-4)^{2}\)?
+rationale:
+- type: paragraph
+  text: Expansion gives (x² + 8x + 16) − (x² − 8x + 16) = 16x, so at x = 2 the value is 32. Alternatively,
+    factor to ((x+4)−(x−4))((x+4)+(x−4)) = 8·2x = 16x, which evaluates to 32.
+distractors:
+- value: '16'
+  error: omits-one-cross-term
+  note: Keeps only one of the two opposite cross terms, giving 8x before substitution.
+- value: '40'
+  error: adds-squared-values
+  note: Adds 36 and 4 instead of subtracting the squared binomial values.
+- value: '64'
+  error: squares-constant-difference
+  note: Squares the difference of the constants, using (2·4)² as the result.
+skeleton: Evaluate a difference of squared binomials using expansion or the difference-of-squares identity.
+params:
+  xval: 2
+  a: 4
+task: what is the value
+bindings:
+- in: stem
+  text: For x = <<xval>>, what is the value of \((x+<<a>>)^{2}-(x-<<a>>)^{2}\)?
+key:
+- '32'
