@@ -88,12 +88,9 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
         },
         "q01 distractors name their checked calculations",
     )
-    return {
-        "kind": "numeric",
-        "value": exact,
-        "independent_value": simpson,
-        "methods": ["composed-series-antiderivative", "composite-simpson"],
-    }
+    return numeric_record(
+        float(exact), float(simpson), ["composed-series-antiderivative", "composite-simpson"]
+    )
 
 
 def _check_q02(item: dict[str, Any]) -> dict[str, Any]:
