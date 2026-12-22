@@ -30,34 +30,34 @@ fingerprint:
   direction: find-x-coordinate
 stem:
 - type: paragraph
-  text: Two linear equations are \(1x+1y=16\), and \(2x−1y=-1\). What is the value of x in the solution
+  text: Two linear equations are \(1x+1y=16\), and \(2x−1y=2\). What is the value of x in the solution
     to the system?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Adding the equations gives 3x=15, so x=5. Substitution gives y=11 from x+y=16,
-    and 2(5)−11=−1 verifies the second equation.
+  text: Choice C is correct. Adding the equations gives 3x=18, so x=6. Substitution gives y=10 from x+y=16,
+    and 2(6)−10=2 verifies the second equation.
 - type: paragraph
   text: >-
-    Choice A is incorrect. Adds the equations to get 3x=15 but reverses the sign before dividing: x=−15/3=−5.
+    Choice A is incorrect. Adds the equations to get 3x=18 but reverses the sign before dividing: x=−18/3=−6.
 - type: paragraph
   text: >-
-    Choice B is incorrect. After adding the equations to get 3x=15, incorrectly adds the y-coefficient magnitude 1 to the x-coefficients 1 and 2, then divides by 4, giving 3.75.
+    Choice B is incorrect. After adding the equations to get 3x=18, incorrectly adds the y-coefficient magnitude 1 to the x-coefficients 1 and 2, then divides by 4, giving 4.5.
 - type: paragraph
   text: >-
-    Choice D is incorrect. Solves the pair correctly but reports y=11 instead of x=5.
+    Choice D is incorrect. Solves the pair correctly but reports y=10 instead of x=6.
 distractors:
 - option: A
   error: sign-error-after-elimination
   note: >-
-    Adds the equations to get 3x=15 but reverses the sign before dividing: x=−15/3=−5.
+    Adds the equations to get 3x=18 but reverses the sign before dividing: x=−18/3=−6.
 - option: B
   error: wrong-coefficient-after-elimination
   note: >-
-    After adding the equations to get 3x=15, incorrectly adds the y-coefficient magnitude 1 to the x-coefficients 1 and 2, then divides by 4, giving 3.75.
+    After adding the equations to get 3x=18, incorrectly adds the y-coefficient magnitude 1 to the x-coefficients 1 and 2, then divides by 4, giving 4.5.
 - option: D
   error: reports-other-variable
   note: >-
-    Solves the pair correctly but reports y=11 instead of x=5.
+    Solves the pair correctly but reports y=10 instead of x=6.
 skeleton: Combine two linear equations to eliminate one variable, then solve for the requested variable.
 params:
   a_x: 1
@@ -65,15 +65,15 @@ params:
   sum: 16
   b_x: 2
   b_y: 1
-  difference: -1
+  difference: 2
 task: What is the value of x in the solution to the system?
 bindings:
 - in: stem
   text: Two linear equations are \(<<a_x>>x+<<a_y>>y=<<sum>>\), and \(<<b_x>>x−<<b_y>>y=<<difference>>\).
     What is the value of x in the solution to the system?
 options:
-  A: '-5.00'
-  B: '3.75'
-  C: '5.00'
-  D: '11.00'
+  A: '-6.00'
+  B: '4.50'
+  C: '6.00'
+  D: '10.00'
 key: C

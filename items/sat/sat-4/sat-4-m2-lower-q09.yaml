@@ -30,32 +30,30 @@ fingerprint:
   direction: find-area
 stem:
 - type: paragraph
-  text: A rectangular panel has a length of 1 cm and a width of 11 cm. What is its area, in square centimeters?
+  text: A rectangular panel has a length of 3 cm and a width of 11 cm. What is its area, in square centimeters?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The area is 1(11)=11 square centimeters. Splitting the width as 10+1 gives
-    1(10)+1(1)=10+1=11.
+  text: Choice B is correct. The area is 3(11)=33 square centimeters. Splitting the width as 10+1 gives
+    3(10)+3(1)=30+3=33.
 - type: paragraph
-  text: Choice A is incorrect. Treats the 1-centimeter side as zero width, so the calculated area is 0
-    square centimeters.
+  text: Choice A is incorrect. Copies the 11-centimeter width as the area instead of multiplying by the other side.
 - type: paragraph
-  text: 'Choice C is incorrect. Adds the stated dimensions instead of multiplying them: 1+11=12.'
+  text: 'Choice C is incorrect. Counts one extra centimeter in the width: 3(11+1)=36.'
 - type: paragraph
-  text: 'Choice D is incorrect. Calculates the perimeter, then counts one extra unit along the boundary:
-    2(1+11)+1=25.'
+  text: 'Choice D is incorrect. Counts one extra centimeter in each side: (3+1)(11+1)=48.'
 distractors:
 - option: A
-  error: treats-side-as-zero-width
-  note: Treats the 1-centimeter side as zero width and reports 0 square centimeters.
+  error: copies-width
+  note: Copies the 11-centimeter width as the area instead of multiplying by the other side.
 - option: C
-  error: adds-side-lengths
-  note: 'Adds the side lengths instead of multiplying: 1+11=12.'
+  error: extra-width-unit
+  note: 'Counts one extra centimeter in the width: 3(11+1)=36.'
 - option: D
-  error: perimeter-extra-boundary-unit
-  note: 'Uses the perimeter and counts one extra boundary unit: 2(1+11)+1=25.'
+  error: extra-length-unit
+  note: 'Counts one extra centimeter in each side: (3+1)(11+1)=48.'
 skeleton: Multiply the perpendicular side lengths of a rectangle to find its area.
 params:
-  length: 1
+  length: 3
   width: 11
 task: What is its area, in square centimeters?
 bindings:
@@ -65,12 +63,12 @@ bindings:
 - in: path
   text: <<length>>*<<width>>
 options:
-  A: '0'
-  B: '11'
-  C: '12'
-  D: '25'
+  A: '11'
+  B: '33'
+  C: '36'
+  D: '48'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 1*11
+  expr: 3*11
   reads: Multiply the rectangle side lengths.
