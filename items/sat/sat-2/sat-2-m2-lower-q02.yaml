@@ -36,22 +36,22 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. At t = 0 the graph shows 5 liters, and from (0, 5) to
-    (2, 11) the amount rises 6 liters in 2 minutes, so the rate is 3 liters per
+  text: Choice D is correct. The graph marks (0, 5) and (6, 23), so the amount rises
+    18 liters in 6 minutes and the rate is 3 liters per
     minute. Therefore W = 3t + 5. Choice A swaps the rate and starting amount. Choice
-    B uses the 6-liter rise over 2 minutes as a rate of 6 and omits the initial 5
-    liters. Choice C keeps the correct initial amount but reads the rise over 2
-    minutes as a rate of 5 by treating the initial amount as the rate.
+    B uses the endpoint time 6 as the rate and omits the initial 5 liters. Choice C
+    copies the initial value 5 into the rate while retaining 5 as
+    the intercept.
 distractors:
 - option: A
   error: swaps-rate-and-start
   note: Swaps the graph’s vertical intercept and rate.
 - option: B
-  error: uses-rise-as-rate
-  note: Uses the 6-liter rise over two minutes as a rate of 6 and omits the initial amount.
+  error: uses-endpoint-time-as-rate
+  note: Uses the endpoint time 6 as the rate and omits the initial amount.
 - option: C
-  error: uses-later-amount-as-start
-  note: Keeps the starting amount but mistakenly uses that amount as the rate.
+  error: uses-start-as-rate
+  note: Copies the initial value 5 into the rate while retaining it as the intercept.
 skeleton: Read the initial value and constant rate from a line graph to select a contextual
   linear model.
 params:
@@ -66,6 +66,9 @@ bindings:
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
+- in: figure
+  at: curves.line.label
+  text: W (liters)
 options:
   A: W = 5t + 3
   B: W = 6t + 0
@@ -75,6 +78,5 @@ key: D
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
-  alt: Graph of the curve line on the interval from x = 0 to 6, with no marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 5), rises
-    to (6, 23).
+  alt: Graph of the curve W (liters) on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve W (liters) starts at (0, 5), rises to (6, 23). The curve W (liters) has the marked points (0, 5) (labelled) and (6, 23) (labelled).

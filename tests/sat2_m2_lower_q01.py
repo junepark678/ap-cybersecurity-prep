@@ -79,18 +79,26 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "in liters, after t minutes?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
+            checks.bound("figure", "W (liters)", "curves.line.label"),
         ],
     )
     spec = figure(item)
     checks.need(rate == 3 and start == 5, "unexpected graph inputs")
     checks.need(spec["curves"][0]["expr"] == f"{rate}*x+{start}", "graph line differs")
+    checks.need(
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (6, 23)],
+        "graph marks differ from explanation points",
+    )
+    checks.need(
+        spec["curves"][0]["label"]["text"] == "W (liters)", "vertical quantity label differs"
+    )
+    checks.need("t (minutes)" in spec["title"], "horizontal-axis quantity missing")
     opts = item["options"]
     answer = f"W = {rate}t + {start}"
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     checks.need(opts["A"] == f"W = {start}t + {rate}", "swapped coefficients differ")
-    checks.need(opts["B"] == f"W = {2 * rate}t + 0", "rise rate and omitted start differ")
+    checks.need(opts["B"] == "W = 6t + 0", "endpoint-time rate and omitted start differ")
     checks.need(opts["C"] == f"W = {start}t + {start}", "wrong rate with correct start differs")
-    checks.need(spec["curves"][0].get("label") is None, "equation label gives away model")
     return checks.record(
         "exact", "water model W = 3t + 5", ["read vertical intercept", "compute rise over run"]
     )
