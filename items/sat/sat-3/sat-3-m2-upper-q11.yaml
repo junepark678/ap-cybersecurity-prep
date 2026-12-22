@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: successive-percent-changes
+  concept: multiplicative-percent-change
+  evidence_kind: contextual-price
+  direction: final-value
+stem:
+- type: paragraph
+  text: A device costs 80 dollars. Its price is increased by 25 percent and then decreased by 20 percent.
+    What is the final price, in dollars?
+rationale:
+- type: paragraph
+  text: Choice B is correct. After the increase, the price is 80(1 + 25/100) = 100 dollars; after the
+    decrease, it is 100(1 − 20/100) = 80 dollars. Independently, the increase is 25% of 80, or 20 dollars,
+    giving 100 dollars; the decrease is 20% of 100, also 20 dollars, returning the price to 80 dollars.
+- type: paragraph
+  text: Choice A is incorrect. Calculates 80(1 − 20/100) = 64 dollars, applying the decrease to the original
+    price and omitting the increase.
+- type: paragraph
+  text: Choice C is incorrect. Adds the rates to get a net increase of 25% − 20% = 5%, then calculates
+    80(1 + 5/100) = 84 dollars.
+- type: paragraph
+  text: Choice D is incorrect. Calculates the 25% increase, 80(1 + 25/100) = 100 dollars, but omits the
+    subsequent decrease.
+distractors:
+- option: A
+  error: applies-decrease-only
+  note: Calculates 80(1 − 20/100) = 64 dollars, applying the decrease to the original price and omitting
+    the increase.
+- option: C
+  error: adds-percentage-rates
+  note: Adds the rates to get a net increase of 25% − 20% = 5%, then calculates 80(1 + 5/100) = 84 dollars.
+- option: D
+  error: stops-after-increase
+  note: Calculates the 25% increase, 80(1 + 25/100) = 100 dollars, but omits the subsequent decrease.
+skeleton: Apply successive percentage changes to a starting price and find the resulting price.
+params:
+  price: 80
+  increase: 25
+  decrease: 20
+task: What is the final price, in dollars?
+bindings:
+- in: stem
+  text: A device costs <<price>> dollars. Its price is increased by <<increase>> percent and then decreased
+    by <<decrease>> percent. What is the final price, in dollars?
+- in: path
+  text: <<price>>*(1+<<increase>>/100)*(1-<<decrease>>/100)
+options:
+  A: '64'
+  B: '80'
+  C: '84'
+  D: '100'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 80*(1+25/100)*(1-20/100)
+  reads: Apply the two percentage multipliers in sequence.
