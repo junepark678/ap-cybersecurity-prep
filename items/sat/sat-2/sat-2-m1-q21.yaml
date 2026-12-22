@@ -28,41 +28,41 @@ fingerprint:
   direction: compare-growth-rates-at-integer-inputs
 stem:
 - type: paragraph
-  text: For integer values of t, the exponential model f satisfies f(1)=6 and f(4)=162. Another exponential model is g(t)=81·1.5ᵗ, where the growth factor is positive. What is the least integer t for which f(t)>g(t)?
+  text: For integer values of t, the exponential model f satisfies f(0)=5 and f(2)=45. Another exponential model is g(t)=64·1.5ᵗ, where the growth factor is positive. What is the least integer t for which f(t)>g(t)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Write f(t)=a·rᵗ. The inputs 1 and 4 are three units apart, so f(4)/f(1)=r³=162/6=27. Since the growth factor is positive, r=3, and a=6/3=2. Thus f(t)=2·3ᵗ. Dividing by g(t)=81·1.5ᵗ gives f(t)/g(t)=(2/81)·2ᵗ, which doubles at each integer step. At t=5 the ratio is 64/81<1; at t=6 it is 128/81>1. Therefore 6 is the least integer that works.
+  text: Choice B is correct. Write f(t)=a·rᵗ. The inputs 0 and 2 are two units apart, so f(2)/f(0)=r²=45/5=9. Since the growth factor is positive, r=3, and a=5. Thus f(t)=5·3ᵗ. Dividing by g(t)=64·1.5ᵗ gives f(t)/g(t)=(5/64)·2ᵗ, which doubles at each integer step. At t=3 the ratio is 5/8<1; at t=4 it is 5/4>1. Therefore 4 is the least integer that works.
 - type: paragraph
-  text: Choice A is incorrect. At t=5 the ratio is 64/81<1, so stopping one integer before the crossover does not satisfy f(t)>g(t).
+  text: Choice A is incorrect. At t=3 the ratio is 5/8<1, so stopping one integer before the crossover does not satisfy f(t)>g(t).
 - type: paragraph
-  text: Choice C is incorrect. If the coefficient 2 in f(t)/g(t)=(2/81)·2ᵗ is dropped, the ratio is incorrectly calculated as 2ᵗ/81; that mistaken ratio first exceeds 1 at t=7.
+  text: Choice C is incorrect. If the coefficient in f(t)/g(t)=(5/64)·2ᵗ is mistakenly reduced by a factor of 32, the ratio is incorrectly calculated as 5·2ᵗ/2048; that mistaken ratio first exceeds 1 at t=9.
 - type: paragraph
-  text: Choice D is incorrect. Dividing the coefficient 2 by 2 instead of multiplying the ratio by 2 gives the mistaken ratio 2ᵗ/162, which first exceeds 1 at t=8.
+  text: Choice D is incorrect. If the coefficient in f(t)/g(t)=(5/64)·2ᵗ is mistakenly reduced by a factor of 1024, the ratio is incorrectly calculated as 5·2ᵗ/65536; that mistaken ratio first exceeds 1 at t=14.
 distractors:
 - option: A
   error: stops-one-integer-before-crossover
-  note: At t=5, the exact ratio is 64/81<1, so this input is one integer too early.
+  note: At t=3, the exact ratio is 5/8<1, so this input is one integer too early.
 - option: C
-  error: drops-coefficient-in-ratio
-  note: Dropping the coefficient 2 gives the mistaken comparison 2ᵗ/81>1, whose first integer solution is 7.
+  error: scales-coefficient-down-by-32
+  note: Reducing the coefficient by a factor of 32 gives the mistaken comparison 5·2ᵗ/2048>1, whose first integer solution is 9.
 - option: D
-  error: divides-by-two-instead-of-multiplying-ratio
-  note: Dividing the coefficient 2 by 2 gives the mistaken comparison 2ᵗ/162>1, whose first integer solution is 8.
+  error: scales-coefficient-down-by-1024
+  note: Reducing the coefficient by a factor of 1024 gives the mistaken comparison 5·2ᵗ/65536>1, whose first integer solution is 14.
 skeleton: Compare two exponential models and identify their first integer crossover.
 params:
-  t_first: 1
-  f_at_1: 6
-  t_second: 4
-  f_at_3: 162
-  g_scale: 81
+  t_first: 0
+  f_at_1: 5
+  t_second: 2
+  f_at_3: 45
+  g_scale: 64
   g_base: 1.5
 task: What is the least integer t for which f(t)>g(t)?
 bindings:
 - in: stem
   text: For integer values of t, the exponential model f satisfies f(<<t_first>>)=<<f_at_1>> and f(<<t_second>>)=<<f_at_3>>. Another exponential model is g(t)=<<g_scale>>·<<g_base>>ᵗ, where the growth factor is positive. What is the least integer t for which f(t)>g(t)?
 options:
-  A: '5'
-  B: '6'
-  C: '7'
-  D: '8'
+  A: '3'
+  B: '4'
+  C: '9'
+  D: '14'
 key: B

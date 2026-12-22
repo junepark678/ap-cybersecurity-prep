@@ -133,68 +133,64 @@ def q21(item=None):
     )
     need(
         (t_first, f_at_1, t_second, f_at_3, g_scale, g_base)
-        == (1, 6, 4, 162, 81, Fraction(3, 2)),
+        == (0, 5, 2, 45, 64, Fraction(3, 2)),
         "q21 model data changed",
     )
     gap = t_second - t_first
     f_base_to_gap = Fraction(f_at_3, f_at_1)
     need(
-        gap == 3 and f_base_to_gap == 27,
+        gap == 2 and f_base_to_gap == 9,
         "f growth factor does not follow from its two given values",
     )
-    # The positive exponential base whose cube is 27 is 3.
     f_base = Fraction(3)
     f_scale = Fraction(f_at_1, 1) / f_base**t_first
     need(
-        f_scale == 2
+        f_scale == 5
         and f_scale * f_base**t_first == f_at_1
         and f_scale * f_base**t_second == f_at_3,
         "reconstructed f model does not match both given values",
     )
     ratio_base = f_base / g_base
-    ratio_at_5 = Fraction(f_scale, g_scale) * ratio_base**5
-    ratio_at_6 = Fraction(f_scale, g_scale) * ratio_base**6
-    need(ratio_at_5 == Fraction(64, 81) < 1, "f is not below g at t=5")
-    need(ratio_at_6 == Fraction(128, 81) > 1, "f does not exceed g at t=6")
+    ratio_at_3 = Fraction(f_scale, g_scale) * ratio_base**3
+    ratio_at_4 = Fraction(f_scale, g_scale) * ratio_base**4
+    need(ratio_at_3 == Fraction(5, 8) < 1, "f is not below g at t=3")
+    need(ratio_at_4 == Fraction(5, 4) > 1, "f does not exceed g at t=4")
     need(ratio_base == 2 > 1, "ratio does not increase with integer t")
     opts = numeric_options(item)
-    answer = 6
+    answer = 4
     keyed(item, [k for k, v in opts.items() if v == answer])
-    need(opts == {"A": 5, "B": 6, "C": 7, "D": 8}, "q21 crossover options changed")
-    # Independently compare the model values at adjacent integers.
+    need(opts == {"A": 3, "B": 4, "C": 9, "D": 14}, "q21 crossover options changed")
     need(
-        Fraction(f_scale * f_base**5) == 486
-        and Fraction(g_scale) * Fraction(g_base) ** 5 == Fraction(19683, 32),
+        f_scale * f_base**3 == 135
+        and Fraction(g_scale) * Fraction(g_base) ** 3 == 216,
         "model values at the last failing input do not reproduce",
     )
     need(
-        Fraction(f_scale * f_base**6) == 1458
-        and Fraction(g_scale) * Fraction(g_base) ** 6 == Fraction(59049, 64),
+        f_scale * f_base**4 == 405
+        and Fraction(g_scale) * Fraction(g_base) ** 4 == 324,
         "model values at the first successful input do not reproduce",
     )
-    # Each distractor is checked against its stated selection error.
-    need(ratio_at_5 < 1 and opts["A"] == answer - 1, "A is not one integer before crossover")
-    ratio_without_coefficient_at_6 = Fraction(1, g_scale) * ratio_base**6
+    need(ratio_at_3 < 1 and opts["A"] == answer - 1, "A is not one integer before crossover")
+    # Reducing f's coefficient by 32 changes the ratio to 5*2^t/2048.
     need(
-        ratio_without_coefficient_at_6 == Fraction(64, 81) < 1
-        and Fraction(1, g_scale) * ratio_base**7 == Fraction(128, 81) > 1
-        and opts["C"] == 7,
-        "C does not reproduce dropping the coefficient 2",
+        Fraction(5, 32 * g_scale) * ratio_base**8 == Fraction(5, 8) < 1
+        and Fraction(5, 32 * g_scale) * ratio_base**9 == Fraction(5, 4) > 1
+        and opts["C"] == 9,
+        "C does not reproduce reducing f's coefficient by 32",
     )
-    ratio_divided_coefficient_at_7 = Fraction(1, 2 * g_scale) * ratio_base**7
+    # Reducing it by 1024 changes the ratio to 5*2^t/65536.
     need(
-        ratio_divided_coefficient_at_7 == Fraction(64, 81) < 1
-        and Fraction(1, 2 * g_scale) * ratio_base**8 == Fraction(128, 81) > 1
-        and opts["D"] == 8,
-        "D does not reproduce dividing the coefficient 2 by 2",
+        Fraction(5, 1024 * g_scale) * ratio_base**13 == Fraction(5, 8) < 1
+        and Fraction(5, 1024 * g_scale) * ratio_base**14 == Fraction(5, 4) > 1
+        and opts["D"] == 14,
+        "D does not reproduce reducing f's coefficient by 1024",
     )
     return record(
         "exact",
-        f"f(t)=2·3^t; ratios at 5 and 6 are {ratio_at_5} and {ratio_at_6}; first integer={answer}",
+        f"f(t)=5·3^t; ratios at 3 and 4 are {ratio_at_3} and {ratio_at_4}; first integer={answer}",
         ["reconstruct the exponential rule from two values, then compare ratios",
          "derive the positive base from the two given outputs, then test adjacent integers"],
     )
-
 
 def q22(item=None):
     item = load("sat-2-m1-q22") if item is None else item
