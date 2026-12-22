@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-output-and-minimum
+  concept: vertex-and-function-evaluation
+  evidence_kind: symbolic
+  direction: combine-two-outputs
+stem:
+- type: paragraph
+  text: The function \(g\) is defined by \(g(x)=2x^2-12x+23\). What is the product of \(g(2)\) and the
+    minimum value of \(g\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Completing the square gives \(g(x)=2(x-3)^2+5\), so the minimum value is
+    \(5\). Also, \(g(2)=2(2)^2-12(2)+23=7\), and the requested product is \(7\cdot5=35\). Independently,
+    the vertex occurs at \(x=-(-12)/(2\cdot2)=3\), where \(g(3)=5\); direct substitution gives \(g(2)=7\),
+    so the product is again \(35\).
+- type: paragraph
+  text: Choice A is incorrect. Finds the minimum value correctly but reports it without multiplying by
+    \(g(2)\).
+- type: paragraph
+  text: Choice B is incorrect. Evaluates \(g(2)=7\) correctly but omits the minimum value from the product.
+- type: paragraph
+  text: 'Choice D is incorrect. Evaluates at \(x=1\) rather than \(x=2\), then multiplies by the minimum:
+    \(g(1)=13\) and \(13\cdot5=65\).'
+distractors:
+- option: A
+  error: minimum-only
+  note: Finds the minimum value correctly but reports it without multiplying by \(g(2)\).
+- option: B
+  error: specified-output-only
+  note: Evaluates \(g(2)=7\) correctly but omits the minimum value from the product.
+- option: D
+  error: adjacent-input-output
+  note: 'Evaluates at \(x=1\) rather than \(x=2\), then multiplies by the minimum: \(g(1)=13\) and \(13\cdot5=65\).'
+skeleton: Rewrite a quadratic in vertex form, then combine its minimum output with the output at a specified
+  input.
+params:
+  a: 2
+  power: 2
+  b: 12
+  c: 23
+  input: 2
+task: What is the product
+bindings:
+- in: stem
+  text: The function \(g\) is defined by \(g(x)=<<a>>x^<<power>>-<<b>>x+<<c>>\). What is the product of
+    \(g(<<input>>)\) and the minimum value of \(g\)?
+options:
+  A: '5'
+  B: '7'
+  C: '35'
+  D: '65'
+key: C
