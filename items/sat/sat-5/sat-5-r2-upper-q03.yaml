@@ -34,17 +34,16 @@ passage:
     exposed neighboring strip bare. Before monitoring began, they marked the sediment boundary with
     stakes and used the same collection method in both strips. During ordinary tides, the planted
     strip retained 30 kg/m and the bare strip retained 18 kg/m. After a storm, the planted strip
-    retained 22 kg/m and the bare strip retained 10 kg/m. A report says the storm's effect on the
-    planted strip was ______ its retention advantage over the bare strip; the report must distinguish
-    the absolute gap, the gap relative to bare-strip retention, and which strip retained more.
+    retained 22 kg/m and the bare strip retained 10 kg/m. The planted strip’s retention advantage over
+    the bare strip ______ after the storm.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: a narrowing of the absolute gap, from 12 kg/m to 12 kg/m
-  B: a larger relative advantage, as the planted-to-bare ratio rose from 30/18 to 22/10
-  C: a reversal in direction, since the bare strip retained more after the storm
-  D: a reduction in retention, while the absolute planted-strip advantage stayed 12 kg/m
+  A: narrowed by 8 kg/m, from 12 kg/m to 4 kg/m
+  B: shrank relative to bare retention; ratio rose from 30/18 to 22/10
+  C: reversed direction, since the bare strip retained more after the storm
+  D: widened relative to bare retention; the absolute gap stayed 12 kg/m
 key: D
 support:
   quotes:
@@ -52,25 +51,27 @@ support:
     After a storm, the planted strip retained 22 kg/m and the bare strip retained 10 kg/m.
 rationale:
 - type: paragraph
-  text: Choice D is correct. In ordinary conditions, planted retention exceeded bare retention by
-    30 − 18 = 12 kg/m. After the storm, the difference was 22 − 10 = 12 kg/m. Retention decreased
-    in both strips while the absolute advantage stayed 12 kg/m. The ratio rose from 30/18 to 22/10,
-    which is a relative change and does not alter that absolute gap.
+  text: Choice D is correct. The planted strip exceeded the bare strip by 30 − 18 = 12 kg/m during
+    ordinary tides and by 22 − 10 = 12 kg/m after the storm, so the absolute gap stayed fixed and
+    planted retention remained higher. Relative to bare retention, the gap grew from 12/18 to 12/10;
+    the planted-to-bare ratio likewise rose from 30/18 to 22/10. Thus the advantage widened only in
+    relative terms.
 - type: paragraph
-  text: Choice A is incorrect. Both absolute gaps equal 12 kg/m, so the gap did not narrow.
+  text: "Choice A is incorrect. The planted strip's 8 kg/m loss is not a change in its advantage:
+    the bare strip also lost 8 kg/m, leaving the gap at 12 kg/m in both conditions."
 - type: paragraph
-  text: Choice B is incorrect. The planted-to-bare ratio rose, but that relative comparison is distinct
-    from the absolute difference, which stayed 12 kg/m.
+  text: "Choice B is incorrect. The relative lead did not shrink: the gap was 12/18 of bare retention
+    during ordinary tides and 12/10 after the storm. The absolute gap nevertheless stayed 12 kg/m."
 - type: paragraph
   text: "Choice C is incorrect. The planted strip retained more in both conditions: 30 versus 18 kg/m,
     then 22 versus 10 kg/m. The direction did not reverse."
 distractors:
 - option: A
-  error: labels-equal-gaps-as-narrowing
-  note: "Both absolute gaps are 12 kg/m: 30 − 18 and 22 − 10."
+  error: subtracts-one-strip-loss-from-gap
+  note: The planted strip lost 8 kg/m, but the bare strip also lost 8 kg/m, so the absolute gap stayed at 12 kg/m.
 - option: B
-  error: conflates-relative-and-absolute-comparison
-  note: The ratio rose, but the absolute advantage stayed 12 kg/m.
+  error: reverses-relative-comparison
+  note: The relative gap increased from 12/18 to 12/10 even though the absolute gap stayed at 12 kg/m.
 - option: C
   error: reverses-direction-without-evidence
   note: Planted retention remained higher by 12 kg/m after the storm.

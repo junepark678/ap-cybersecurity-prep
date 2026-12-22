@@ -61,8 +61,9 @@ rationale:
   text: Choice A is incorrect. The ribbon’s direction is consistent with airflow reaching the seedlings,
     but the observation does not prove airflow caused the curling.
 - type: paragraph
-  text: Choice B is incorrect. The proposed test changes whether the door is open, but neither leaf
-    cooling nor soil drying is measured, so it cannot distinguish those mechanisms.
+  text: Choice B is incorrect. It is true that the trial cannot separate cooling from drying, since
+    neither is measured. But closing the door changes exposure to several conditions, and curling is
+    the only outcome recorded, so the trial will not establish whether airflow itself matters.
 - type: paragraph
   text: Choice C is incorrect. Moist soil weakens a watering explanation, but does not rule out airflow;
     the ribbon moved toward the curled seedlings when the door was open.
@@ -71,8 +72,8 @@ distractors:
   error: treats-correlation-as-proof
   note: Ribbon movement is consistent with airflow reaching the seedlings, but does not prove airflow caused the curling.
 - option: B
-  error: claims-unmeasured-mechanisms-separated
-  note: The weeklong door test measures curling, not leaf cooling or soil drying separately.
+  error: overstates-what-door-test-can-isolate
+  note: The test records curling after changing door exposure, which also changes cooling and drying conditions; it cannot isolate airflow's role.
 - option: C
   error: overreads-moisture-check
   note: Moist soil weakens a watering explanation but does not rule out airflow; the ribbon moved toward the curled seedlings.
