@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: perpendicular-chord-circumference
+  concept: circle-radius-from-chord
+  evidence_kind: figure-lengths
+  direction: find-circumference
+stem:
+- type: paragraph
+  text: In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular to chord \(AC\).
+    The chord has length 12, and \(OD\) has length 8.
+- type: figure
+- type: paragraph
+  text: What is the circumference of the circle?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(12/2=6\).
+    The right triangle with legs \(6\) and \(8\) has radius \(r=\sqrt{6^2+8^2}=10\). Thus the circumference
+    is \(2\pi r=20\pi\). As a check, the radius and chord geometry gives \(r^2=(12/2)^2+8^2=100\), so
+    \(r=10\).
+- type: paragraph
+  text: Choice B is incorrect. Treats the full chord length, 12, as the radius, giving \(2\pi(12)=24\pi\).
+- type: paragraph
+  text: Choice C is incorrect. Adds the half-chord and perpendicular lengths to get radius 14, then \(2\pi(14)=28\pi\).
+- type: paragraph
+  text: Choice D is incorrect. Finds the correct radius 10 and circumference \(20\pi\), then doubles the
+    circumference once more.
+distractors:
+- option: B
+  error: full-chord-as-radius
+  note: Treats the full chord length, 12, as the radius, giving \(2\pi(12)=24\pi\).
+- option: C
+  error: adds-perpendicular-lengths
+  note: Adds the half-chord and perpendicular lengths to get radius 14, then \(2\pi(14)=28\pi\).
+- option: D
+  error: doubles-circumference
+  note: Finds the correct radius 10 and circumference \(20\pi\), then doubles the circumference once more.
+skeleton: Use the perpendicular from the center to bisect a chord, then use the resulting right triangle
+  to find the radius and circumference.
+params:
+  chord: 12
+  distance: 8
+task: What is the circumference of the circle?
+bindings:
+- in: stem
+  text: In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular to chord \(AC\).
+    The chord has length <<chord>>, and \(OD\) has length <<distance>>.
+- in: figure
+  at: title
+  text: Circle with chord AC and center O
+- in: figure
+  at: segments.ac.label
+  text: '12'
+- in: figure
+  at: segments.od.label
+  text: '8'
+options:
+  A: \(20\pi\)
+  B: \(24\pi\)
+  C: \(28\pi\)
+  D: \(40\pi\)
+key: A
+figure:
+  spec: figures/sat-4-m1-q19.fig.yaml
+  svg: figures/sat-4-m1-q19.svg
+  alt: 'Diagram: Circle with chord AC and center O. It shows 3 labelled points, 4 segments, 1 marked angle
+    and 1 circle.'
+  long_description: The labelled points are O, A and C. Segment AC is labelled 12. Segment OD is labelled
+    8. Segment OA has no label. Segment OC has no label. Angle ODA is marked as a right angle. A circle
+    has its center at O.

@@ -1,0 +1,102 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q20
+slot:
+  number: 20
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: population-proportion-lower-bound
+  concept: margin-of-error-interval
+  evidence_kind: sample-count-and-population-size
+  direction: estimate-minimum-count
+stem:
+- type: paragraph
+  text: A random sample of 1000 residents from a population of 1800 residents found that 580 supported
+    a proposal. A margin of error of 4 percentage points applies to the sample proportion.
+- type: paragraph
+  text: Using the lower endpoint of the resulting interval, what is the estimated minimum number of residents
+    in the population who support the proposal?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sample proportion is 580/1000 = 0.58. Subtracting 0.04 gives a lower
+    bound of 0.54. Applying that proportion to 1,800 residents gives 0.54(1,800) = 972. Equivalently,
+    the count estimate at the sample proportion is 1,044, and the margin corresponds to 0.04(1,800) =
+    72 residents, so the lower endpoint is 1,044 − 72 = 972.
+- type: paragraph
+  text: 'Choice B is incorrect. Treats the four percentage-point margin as a relative 4% decrease from
+    0.58: 0.58(0.96)(1,800) = 1,002.24.'
+- type: paragraph
+  text: 'Choice C is incorrect. Uses only the sample proportion: 0.58(1,800) = 1,044, without taking the
+    lower endpoint.'
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the margin instead of subtracting it: (0.58 + 0.04)(1,800) = 1,116.'
+distractors:
+- option: B
+  error: relative-percent-margin
+  note: 'Treats the four percentage-point margin as a relative 4% decrease from 0.58: 0.58(0.96)(1,800)
+    = 1,002.24.'
+- option: C
+  error: omits-margin
+  note: 'Uses only the sample proportion: 0.58(1,800) = 1,044, without taking the lower endpoint.'
+- option: D
+  error: uses-upper-endpoint
+  note: 'Adds the margin instead of subtracting it: (0.58 + 0.04)(1,800) = 1,116.'
+skeleton: Find the sample proportion, subtract the margin of error in percentage points, and apply the
+  lower proportion bound to the population size.
+params:
+  sample_size: 1000
+  population: 1800
+  yes_count: 580
+  margin: 4
+task: what is the estimated minimum number of residents in the population who support the proposal?
+bindings:
+- in: stem
+  text: A random sample of <<sample_size>> residents from a population of <<population>> residents found
+    that <<yes_count>> supported a proposal. A margin of error of <<margin>> percentage points applies
+    to the sample proportion.
+- in: path
+  text: <<yes_count>>/<<sample_size>>
+- in: path
+  text: <<yes_count>>/<<sample_size>>-<<margin>>/100
+- in: path
+  text: (<<yes_count>>/<<sample_size>>-<<margin>>/100)*<<population>>
+- in: path
+  text: <<yes_count>>/<<sample_size>>*<<population>>-(<<margin>>/100)*<<population>>
+options:
+  A: '972.00'
+  B: '1002.24'
+  C: '1044.00'
+  D: '1116.00'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 580/1000
+  reads: '0.58'
+- op: evaluate
+  expr: 580/1000-4/100
+  reads: '0.54'
+- op: evaluate
+  expr: (580/1000-4/100)*1800
+  reads: '972'
+- op: evaluate
+  expr: 580/1000*1800-(4/100)*1800
+  reads: '972'
