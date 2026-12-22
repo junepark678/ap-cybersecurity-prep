@@ -38,8 +38,8 @@ passage:
   - The inventory for that production identifies a heavy brocade robe with a long train.
   - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and skirt;
     its inventory lists lightweight cotton.
-  - Across the six productions, the matched diaries and inventories document a shift from elaborate
-    period clothing to simpler contemporary dress.
+  - Archive staff compare each diary with its production inventory because some diaries omit
+    construction details.
 stem:
 - type: paragraph
   text: Which choice most effectively uses relevant information from the notes to accomplish this
@@ -56,8 +56,8 @@ options:
 key: C
 support:
   quotes:
-  - Across the six productions, the matched diaries and inventories document a shift from elaborate
-    period clothing to simpler contemporary dress.
+  - Archive staff compare each diary with its production inventory because some diaries omit
+    construction details.
   notes:
   - 1
   - 2
@@ -66,15 +66,16 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. This compares both productions and pairs each diary with its inventory,
-    showing the shift from elaborate to simpler dress.
+  text: Choice C is correct. It pairs each production's diary with its inventory. The first
+    records a robe with a train, while the later pair documents a plain cotton outfit. The archive
+    note explains why both record types matter.
 - type: paragraph
   text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
     and inventory evidence to explain the change.
 - type: paragraph
-  text: Choice B is incorrect. The diaries establish a change in descriptions, but neither specifies
-    the fabrics; without the inventories, this comparison cannot support the fabric contrast in
-    the notes or demonstrate what the paired records add.
+  text: Choice B is incorrect. The diaries show different settings and garments, but omit the
+    construction details that distinguish the elaborate robe from the plain cotton outfit; the
+    inventories supply those details.
 - type: paragraph
   text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with
     the earlier elaborate costume or explain the shift across productions.
@@ -85,9 +86,9 @@ distractors:
     to explain the change.
 - option: B
   error: diaries-only
-  note: The diaries establish a change in descriptions, but neither specifies the fabrics; without
-    the inventories, this comparison cannot support the fabric contrast in the notes or demonstrate
-    what the paired records add.
+  note: The diaries show different settings and garments, but omit the construction details that
+    distinguish the elaborate robe from the plain cotton outfit; the inventories supply those
+    details.
 - option: D
   error: one-pair-only
   note: This accurately combines the 1928 pair but does not compare it with the earlier elaborate
