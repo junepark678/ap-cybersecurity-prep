@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q03
+slot:
+  number: 3
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: unit-price-total-cost
+  concept: unit-rate
+  evidence_kind: contextual-numerical
+  direction: find-total-cost
+stem:
+- type: paragraph
+  text: A supplier charges 2.4 dollars per kilogram of a material. What is the cost of 7 kilograms?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Multiply the unit price by the quantity: 2.4 × 7 = 16.8 dollars.'
+- type: paragraph
+  text: Choice B is incorrect. Rounds the price up to 2.5 dollars per kilogram, then calculates 2.5 ×
+    7 = 17.5.
+- type: paragraph
+  text: Choice C is incorrect. Adds the 2.4-dollar unit price to the correct total of 16.8.
+- type: paragraph
+  text: Choice D is incorrect. Rounds the unit price up to 3 dollars per kilogram, then calculates 3 ×
+    7 = 21.
+distractors:
+- option: B
+  error: rounds-rate-up
+  note: Rounds the price up to 2.5 dollars per kilogram, then calculates 2.5 × 7 = 17.5.
+- option: C
+  error: adds-unit-price
+  note: Adds the 2.4-dollar unit price to the correct total of 16.8.
+- option: D
+  error: rounds-rate-to-integer
+  note: Rounds the unit price up to 3 dollars per kilogram, then calculates 3 × 7 = 21.
+skeleton: Multiply a unit price by a quantity to find a total cost.
+params:
+  rate: '2.4'
+  mass: 7
+task: What is the cost of 7 kilograms?
+bindings:
+- in: stem
+  text: A supplier charges <<rate>> dollars per kilogram of a material. What is the cost of <<mass>> kilograms?
+- in: path
+  text: <<rate>>*<<mass>>
+options:
+  A: '16.8'
+  B: '17.5'
+  C: '18.8'
+  D: '21.0'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 2.4*7
+  reads: total cost in dollars
