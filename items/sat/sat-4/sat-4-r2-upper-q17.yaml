@@ -68,10 +68,10 @@ distractors:
   note: “However” is a conjunctive adverb, not a coordinating conjunction, so the comma cannot join
     the two independent clauses.
 - option: C
-  error: invalid-adverb-boundary
+  error: semicolon-before-dependent-clause
   note: “Although” introduces a dependent clause, so a semicolon cannot separate it from the preceding
     independent clause in this construction.
 - option: D
-  error: lowercase-after-period
+  error: semicolon-after-coordinator
   note: A semicolon cannot follow the coordinating conjunction “and” here; the two marks do not
     form a valid boundary between the clauses.
