@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: data-evidence-selection
-  concept: same-interval-change-comparison
+  concept: same-interval-two-endpoint-change
   evidence_kind: paired-series-differences
   direction: compare-decreases
 passage:
@@ -38,14 +38,10 @@ stem:
 - type: paragraph
   text: Which choice most effectively uses data from the graph to support the report’s claim?
 options:
-  A: From the opening review to month 4, the share fell 50 percentage points in North Ward and 29
-    points in South Ward.
-  B: From month 2 to month 4, the share fell 25 percentage points in North Ward and 13 points in
-    South Ward.
-  C: From month 1 to month 3, the share fell 26 percentage points in North Ward and 15 points in
-    South Ward.
-  D: From month 2 to month 4, the share fell 13 percentage points in North Ward and 25 points in
-    South Ward.
+  A: From month 2 to month 4, North Ward fell 25 percentage points and South Ward fell 15 points.
+  B: From month 2 to month 4, North Ward fell 25 percentage points and South Ward fell 13 points.
+  C: From month 2 to month 4, North Ward fell 28 percentage points and South Ward fell 13 points.
+  D: From month 2 to month 4, North Ward fell 28 percentage points and South Ward fell 15 points.
 key: B
 support:
   quotes:
@@ -54,32 +50,35 @@ support:
     South Ward’s did.
 rationale:
 - type: paragraph
-  text: Choice B is correct. North Ward fell from 55% to 30%, a 25-point decrease; South Ward fell
-    from 40% to 27%, a 13-point decrease over the same interval.
+  text: Choice B is correct. The graph shows North Ward at 60% in month 2 and 35% in month 4 (a
+    25-point decrease), while South Ward goes from 40% to 27% (a 13-point decrease).
 - type: paragraph
-  text: Choice A is incorrect. Those 50- and 29-point decreases compare the opening review with
-    month 4, not month 2 with month 4.
+  text: Choice A is incorrect. North’s 60% and 35% endpoints yield 25 points, but South’s plotted
+    40% and 27% yield 13 points, not 15.
 - type: paragraph
-  text: Choice C is incorrect. Those 26- and 15-point decreases cover month 1 to month 3, not the
-    interval in the report.
+  text: Choice C is incorrect. South’s 40% and 27% endpoints yield 13 points, but North’s 55% and
+    30% yield 25 points, not 28.
 - type: paragraph
-  text: Choice D is incorrect. It reverses the wards’ month 2 to month 4 decreases; North’s is 25
-    points and South’s is 13.
+  text: 'Choice D is incorrect. Neither reported decline matches the graph: North falls 25 points
+    (60% to 35%) and South falls 13 (40% to 27%).'
 distractors:
 - option: A
-  error: wrong-endpoints
-  note: These values compare the opening review with month 4 instead of month 2 with month 4.
+  error: south-endpoint
+  note: North’s 60% and 35% endpoints yield 25 points, but South’s plotted 40% and 27% yield 13
+    points, not 15.
 - option: C
-  error: wrong-interval
-  note: These are the decreases over months 1 to 3, not months 2 to 4.
+  error: north-endpoint
+  note: South’s 40% and 27% endpoints yield 13 points, but North’s 60% and 35% yield 25 points,
+    not 28.
 - option: D
-  error: reversed-series
-  note: The decreases are assigned to the opposite wards.
+  error: both-endpoints
+  note: 'Neither reported decline matches the graph: North falls 25 points (60% to 35%) and South
+    falls 13 (40% to 27%).'
 figure:
   spec: figures/sat-3-r1-q12.fig.yaml
   svg: figures/sat-3-r1-q12.svg
   alt: 'Line graph: Unresolved permit cases by ward. The horizontal axis shows Review, with the
     categories Start, One, Two, Three and Four; the vertical axis shows Unresolved cases (%) from
     0 to 90. It shows North Ward and South Ward.'
-  long_description: 'North Ward by review: Start: 80; One: 72; Two: 55; Three: 46; Four: 30. South
+  long_description: 'North Ward by review: Start: 80; One: 72; Two: 60; Three: 46; Four: 35. South
     Ward by review: Start: 56; One: 50; Two: 40; Three: 35; Four: 27.'
