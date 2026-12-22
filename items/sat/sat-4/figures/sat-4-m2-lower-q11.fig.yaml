@@ -5,33 +5,33 @@ title: Hopper mass
 window:
   x:
   - 0
-  - 10
+  - 8
   y:
   - 0
-  - 24
+  - 30
 grid:
   step: 2
-scale: 16
+scale: 14
 curves:
 - id: line
-  expr: 2*x+1
+  expr: 3*x+5
   domain:
   - 0
-  - 10
+  - 8
 points:
 - curve: line
   x: 2
-  y: 5
+  y: 11
   mark: filled
   label:
-    text: (2, 5)
+    text: (2, 11)
     dx: 8
     dy: -12
 - curve: line
   x: 6
-  y: 13
+  y: 23
   mark: filled
   label:
-    text: (6, 13)
-    dx: 8
-    dy: -12
+    text: (6, 23)
+    dx: -48
+    dy: 18

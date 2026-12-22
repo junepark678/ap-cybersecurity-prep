@@ -27,53 +27,52 @@ fingerprint:
   task_shape: linear-model-from-coordinate-graph
   concept: slope-and-intercept
   evidence_kind: plotted-coordinate-pairs
-  direction: evaluate-function
+  direction: solve-for-input
 stem:
 - type: paragraph
   text: A hopper gains material at a constant rate. The graph shows the mass y, in kilograms, over time x, in minutes.
 - type: figure
 - type: paragraph
-  text: At x = 8 minutes, what is y, the mass in kilograms, in the hopper?
+  text: If the linear relationship shown by the graph is extended, at what time will the hopper contain 32 kilograms?
 rationale:
 - type: paragraph
-  text: Choice B is correct. From (2, 5) and (6, 13), y rises 8 kilograms in 4 minutes, so the rate is 2 kilograms per minute. At x = 0, y is 5 − 2·2 = 1 kilogram. At x = 8, y is 1 + 8·2 = 17 kilograms.
+  text: Choice B is correct. Between (2, 11) and (6, 23), the mass rises 12 kilograms in 4 minutes, so the rate is 3 kilograms per minute. The starting mass is 11 − 3·2 = 5 kilograms. Set 32 = 3x + 5; subtracting 5 and dividing by 3 gives x = 9 minutes.
 - type: paragraph
-  text: Choice A is incorrect. Omitting the initial 1 kilogram gives 2·8 = 16.
+  text: Choice A is incorrect. Using the rise of 12 kilograms as the run of 3 minutes gives a rate of 4 kilograms per minute. Then (32 − 5) ÷ 4 = 6.75 minutes.
 - type: paragraph
-  text: Choice C is incorrect. Using 10 instead of 8 minutes gives 1 + 2·10 = 21.
+  text: Choice C is incorrect. Using 2 kilograms as the starting mass instead of finding the y-intercept gives (32 − 2) ÷ 3 = 10 minutes.
 - type: paragraph
-  text: Choice D is incorrect. Dividing the 8-kilogram rise by the first time coordinate, 2, instead of the 4-minute run gives 4 kilograms per minute. The resulting intercept is 5 − 2·4 = −3, so −3 + 4·8 = 29.
+  text: Choice D is incorrect. Ignoring the starting mass gives 32 ÷ 3 = 10.67 minutes, which rounds to 10.7 minutes.
 distractors:
 - option: A
-  error: omits-start
-  note: Omits the initial 1 kilogram and calculates 2·8 = 16.
+  error: confuses-rise-with-run
+  note: Uses the 12-kilogram rise as a 3-kilogram-per-minute rate; (32 − 5) ÷ 4 = 6.75.
 - option: C
-  error: extends-to-ten-minutes
-  note: Uses 10 instead of 8 minutes, giving 1 + 2·10 = 21.
+  error: uses-x-coordinate-as-intercept
+  note: Uses 2 as the starting mass; (32 − 2) ÷ 3 = 10.
 - option: D
-  error: uses-first-time-instead-of-elapsed-time
-  note: Divides the rise by the first time coordinate, 2, obtaining 4 kilograms per minute and intercept −3; −3 + 4·8 = 29.
-skeleton: Read two plotted values to determine the constant rate and starting amount, then extend the
-  linear relationship to a specified time.
+  error: omits-intercept
+  note: Ignores the starting mass and calculates 32 ÷ 3 = 10.67, rounded to 10.7.
+skeleton: Read two plotted values to determine the constant rate and starting amount, then solve a linear equation for an unplotted time.
 params:
-  time: 8
-  rate: 2
-  start: 1
-task: what is y, the mass in kilograms, in the hopper?
+  target: 32
+  rate: 3
+  start: 5
+task: at what time will the hopper contain 32 kilograms?
 bindings:
 - in: stem
-  text: At x = <<time>> minutes, what is y, the mass in kilograms, in the hopper?
+  text: If the linear relationship shown by the graph is extended, at what time will the hopper contain <<target>> kilograms?
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: '16.0'
-  B: '17.0'
-  C: '21.0'
-  D: '29.0'
+  A: '6.8'
+  B: '9.0'
+  C: '10.0'
+  D: '10.7'
 key: B
 figure:
   spec: figures/sat-4-m2-lower-q11.fig.yaml
   svg: figures/sat-4-m2-lower-q11.svg
-  alt: Graph of the curve line on the interval from x = 0 to 10, with 2 marked points.
-  long_description: Reading from left to right, the curve line starts at (0, 1), rises to (10, 21). The curve line has the marked points (2, 5) (labelled) and (6, 13) (labelled).
+  alt: Graph of the curve line on the interval from x = 0 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (8, 29). The curve line has the marked points (2, 11) (labelled) and (6, 23) (labelled).
