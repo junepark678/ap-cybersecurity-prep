@@ -43,26 +43,26 @@ passage:
       but it did not remove that initial barrier.
 stem:
 - type: paragraph
-  text: What point does Historian B make about the lending circles?
+  text: Which conclusion about the lending circles is supported by both historians?
 options:
-  A: B argues the circles never provided small loans to their members.
-  B: B says local trust prevented neighbors from managing repayments.
-  C: B says banks created circles to replace ordinary large loans.
-  D: B accepts the small loans but says upfront contributions limited access.
+  A: The circles gave loans only to people who had already borrowed from a bank, according to both historians.
+  B: Neighbors adjusted repayment terms only after borrowers had fallen behind on a loan.
+  C: Lending circles removed the need for members to contribute any money before borrowing.
+  D: Text 1 says bank approval was not needed; Text 2 says contributions limited access to members with spare income.
 key: D
 support:
   quotes:
+  - could borrow small amounts without a bank's approval
   - members had to contribute before borrowing
 rationale:
 - type: paragraph
-  text: Choice D is correct. B says members could get small loans, but they first had to contribute,
-    which limited borrowing to people with spare income.
+  text: Choice D is correct. Text 1 says members could borrow small amounts without bank approval; Text 2 qualifies that benefit by explaining that members first had to contribute, limiting access to people with spare income. Neither claim alone gives the full conclusion.
 - type: paragraph
-  text: Choice A is incorrect. B explicitly agrees that the circles offered small loans.
+  text: Choice A is incorrect. Neither text says prior bank borrowing was required; Text 1 specifically says members could borrow without a bank's approval.
 - type: paragraph
-  text: Choice B is incorrect. B says local trust may have helped manage repayment, not prevented it.
+  text: Choice B is incorrect. Text 1 says neighbors could adjust repayment terms, but it does not say they did so only when borrowers fell behind.
 - type: paragraph
-  text: Choice C is incorrect. Neither historian says banks created the circles or replaced larger loans.
+  text: Choice C is incorrect. Text 2 says members had to contribute before borrowing, so the circles did not remove that requirement.
 distractors:
 - option: A
   error: target-error-1

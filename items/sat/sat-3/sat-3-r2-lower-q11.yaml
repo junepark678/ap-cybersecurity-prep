@@ -30,11 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A civic researcher compared attendance at four neighborhood assemblies held in the same district
-    during one month. Each meeting used the same agenda and was announced through the same channels.
-    The bar graph reports attendance by meeting format. The researcher cautions that the meetings
-    were not randomly scheduled, so the counts show a pattern but cannot establish why residents
-    chose to attend.
+  - >-
+    A researcher compared four neighborhood assemblies. The graph reports attendance by meeting format: Evening attendance was 7.1 tens and Weekend attendance was 6.4 tens. The researcher cautions that meetings were not randomly scheduled, so the counts cannot establish why residents chose to attend.
 stem:
 - type: paragraph
   text: According to the graph, how many more residents attended the evening meeting than the weekend meeting?
@@ -46,11 +43,11 @@ options:
 key: A
 support:
   quotes:
-  - the meetings were not randomly scheduled
+  - 'Evening attendance was 7.1 tens'
+  - 'Weekend attendance was 6.4 tens'
 rationale:
 - type: paragraph
-  text: Choice A is correct. Evening attendance was 7.1 tens, or 71 residents, and weekend attendance
-    was 6.4 tens, or 64 residents. The difference is 7 residents.
+  text: Choice A is correct. Evening attendance was 7.1 tens and weekend attendance was 6.4 tens. Their difference is 0.7 tens, or 7 residents.
 - type: paragraph
   text: Choice B is incorrect. Sixteen is the difference between afternoon attendance (52) and morning
     attendance (36), not between evening and weekend attendance.
@@ -58,8 +55,7 @@ rationale:
   text: Choice C is incorrect. Nineteen is the difference between evening attendance (71) and afternoon
     attendance (52), not between evening and weekend attendance.
 - type: paragraph
-  text: Choice D is incorrect. The graph shows 71 evening attendees and 64 weekend attendees, a difference
-    of 7, not 9.
+  text: Choice D is incorrect. Subtracting the displayed values gives 7.1 − 6.4 = 0.7 tens. Treating that difference as 0.7 residents mistakes tens for individual residents; the correct conversion is 7 residents.
 distractors:
 - option: B
   error: misread-value
@@ -70,8 +66,8 @@ distractors:
   note: Nineteen is the difference between evening attendance (71) and afternoon attendance (52), not
     between evening and weekend attendance.
 - option: D
-  error: misread-maximum
-  note: The graph shows 71 evening attendees and 64 weekend attendees, a difference of 7, not 9.
+  error: tens-treated-as-residents
+  note: Subtracting gives 0.7 tens; treating that as 0.7 residents fails to convert tens to individual residents. The difference is 7 residents.
 figure:
   spec: figures/sat-3-r2-lower-q11.fig.yaml
   svg: figures/sat-3-r2-lower-q11.svg
