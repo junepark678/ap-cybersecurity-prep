@@ -406,7 +406,7 @@ def test_form_five_reviewed_interval_and_decimal_matches() -> None:
     targets = {
         ("a-q02", "3 5"): {"option B": ["mcq-a-q21"]},
         ("a-q10", "1 2"): {
-            "stem": ["mcq-a-q06", "mcq-a-q19", "mcq-a-q24", "mcq-b-q11"],
+            "stem": ["mcq-a-q06", "mcq-a-q19", "mcq-a-q24", "mcq-b-q03", "mcq-b-q11"],
             "stimulus": ["mcq-a-q08", "mcq-a-q25"],
             "option B": ["mcq-a-q18"],
             "option D": ["mcq-a-q18"],
@@ -419,7 +419,7 @@ def test_form_five_reviewed_interval_and_decimal_matches() -> None:
                 "mcq-b-q06",
                 "mcq-b-q10",
             ],
-            "stem": ["mcq-a-q08", "mcq-a-q09", "mcq-b-q06", "mcq-b-q07"],
+            "stem": ["mcq-a-q08", "mcq-a-q09", "mcq-b-q03", "mcq-b-q06", "mcq-b-q07"],
             "option B": ["mcq-a-q10"],
             "option C": ["mcq-a-q10"],
         },

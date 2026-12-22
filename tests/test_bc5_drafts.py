@@ -31,31 +31,22 @@ def test_bc5_all_current_responses_and_calculator_paths_are_checked() -> None:
     ledger = load_yaml(checks.LEDGER)
     assert {slot["state"] for slot in ledger["inventory"]} == {"checked"}
     assert sum(r["machine"]["calc_path"] == "verified" for r in ledger["rows"]) == 15
-    missing = set()
+    time_flags = {"bc-5-mcq-a-q20", "bc-5-mcq-a-q24"}
     for row in ledger["rows"]:
         assert len(row["solves"]) == 2
         assert len({s["solver"]["model"] for s in row["solves"]}) == 2
         assert all(
             s["item_hash"] == row["item_hash"] and s["blind"] and s["agrees"] for s in row["solves"]
         )
-        expected_time = "adjudicated" if row["item"] == "bc-5-mcq-a-q24" else "clear"
+        expected_time = "adjudicated" if row["item"] in time_flags else "clear"
         assert row["screens"]["time"]["result"] == expected_time
         for point in row.get("points", []):
             assert point["reference"]
-            for solve, earned in zip(row["solves"], point["solvers"], strict=True):
-                if not earned:
-                    assert solve["solver"]["model"] == "gpt-6.1-terra"
-                    missing.add((row["item"], point["id"]))
-    assert missing == {
-        ("bc-5-frq-a-q01", "c2"),
-        ("bc-5-frq-a-q01", "c3"),
-        ("bc-5-frq-b-q01", "a2"),
-        ("bc-5-frq-b-q04", "b1"),
-        ("bc-5-frq-b-q04", "b2"),
-    }
-    assert {item for item, _ in missing} == {
-        f["item"] for f in ledger["findings"] if f["kind"] == "rubric" and f["status"] == "fixed"
-    }
+            assert point["solvers"] == [True, True]
+    # The current response files do not erase earlier scoring findings.
+    assert {
+        f["id"] for f in ledger["findings"] if f["kind"] == "rubric" and f["status"] == "fixed"
+    } == {"bc-5-F005", "bc-5-F007", "bc-5-F008", "bc-5-F010"}
 
 
 def _current_reviews() -> dict[str, tuple[str, str]]:
@@ -84,7 +75,16 @@ def _current_reviews() -> dict[str, tuple[str, str]]:
         "derivative",
     )
     history = [reports / f"terra-{name}.md" for name in names]
-    history.extend(reports / f"sol-{name}.md" for name in ("calculator", "distances", "endpoints"))
+    rulings = (
+        "calculator",
+        "distances",
+        "endpoints",
+        "independent",
+        "directions",
+        "final",
+        "precision",
+    )
+    history.extend(reports / f"sol-{name}.md" for name in rulings)
     for report in history:
         text = report.read_text(encoding="utf-8")
         for section in re.split(r"(?m)(?=^#{1,2} )", text):

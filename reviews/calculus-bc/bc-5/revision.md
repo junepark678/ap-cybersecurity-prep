@@ -1,60 +1,83 @@
 # Calculus BC Form 5 review and assembly
 
 The [ledger](checks.yaml) covers all 48 [frozen slots](../../../blueprints/calculus-bc/bc-5.yaml)
-at revision `bc-2027-r1`. Each row binds the question or part to its slot,
+at revision `bc-2027-r1`. Each row binds a question or part to its slot,
 response format, source hash, author, machine checks, solutions and scores.
 The slots give the skill and strand. The 65 current item and part hashes
 have a combined SHA-256 of
-`65716e62032c15a2b0c9afaee1fe036c6b2d2fb51a58a9c10e55b10fe2a4cd11`.
+`ef636b425f5a83fd39de986ea66081019fa2236a9c596e7e9ab6977b6ce3d9dc`.
 
-## Independent solutions and scoring
+## Qualifying sitting
 
-Astra and Terra each answered a fresh student-only packet with the keys
-withheld on each sitting. Both [final returns](seals.yaml) were sealed in
-`eda8c6dc`. Separate sessions scored the other line's written work on all
-54 criteria. The scores were committed in `2964db8b` before import in
-`75fb9d9f`. Both submissions agree with all 42 keys and all 23 written
-answers. The five deductions for incomplete or incorrect justifications
-stand. Neither solver reported a wording or accessibility issue on the
-last sitting.
+Two new sessions each answered the entire form using only student material.
+Both [returns](seals.yaml) were sealed in `dde3e1d9` before separate scoring
+sessions applied all 54 criteria to the other line's work. The scores were
+committed in `558997f2` and imported in `50418f39`. Both solvers agreed with
+all 42 keys and all 23 written answers. Neither reported wording or
+accessibility concerns. Reimport reproduced the checked ledger byte for byte.
 
-| Final session | Choice | Written | Seconds | Scored by |
+| Fifth retest | Choice | Written | Seconds | Scored by |
 | --- | ---: | ---: | ---: | --- |
-| [Astra](solves/gpt-astra.yaml) | 42/42 | 54/54 | 358 | [Terra](scores/gpt-terra.yaml) |
-| [Terra](solves/gpt-terra.yaml) | 42/42 | 49/54 | 329 | [Astra](scores/gpt-astra.yaml) |
+| [Astra](solves/gpt-astra.yaml) | 42/42 | 54/54 | 389 | [Terra](scores/gpt-terra.yaml) |
+| [Terra](solves/gpt-terra.yaml) | 42/42 | 54/54 | 330 | [Astra](scores/gpt-astra.yaml) |
 
-The [draft history](drafts.md) records Luna's authorship and earlier
-contributions. For the current inventory, E003 covers Terra's keyed
-reviews on 60 unchanged hashes. E004 covers Sol's rulings on the five
-Luna replacements. Astra integrated the positive-end clarification in
-B03, the calculator checks, and earlier decimal and derivative scoring
-clarifications. Sol contributed to earlier B01 and B04 work. Sol's
-independent item rulings concern the replacements. The [scoring review](editorial/sol-scoring.md)
-checks the application of printed criteria. The model lines share a
-provider. Git records the seal contents and commit order. Student-only
-access and separation of sessions rest on the recorded attestations.
+In written A02(c), subtracting Terra's displayed six-place intermediate
+values gives 0.474398. Subtracting before rounding gives 0.474397137…
+meters per second. Both round to the required 0.474 and the setup and
+units earn full credit.
 
-## Findings and retests
+## Authorship and independence
 
-Prior responses and scores remain available in Git. The scores in the
-last two columns are choices correct, written points earned and elapsed
-seconds. A different short answer in the submitted field remains a
-disagreement even if the written work earns full credit.
+The [draft history](drafts.md) records Luna's authorship and contributions
+from Sol and Astra. Astra had edited the earlier MCQ B03 wording and
+worked answer in `58c3b571`, the earlier A01(c) decimal rule in `fe107550`
+and the earlier B02(b) scoring instructions in `879502d0`. The original
+ledger tracked the primary author alone. Those edits made Astra ineligible
+to supply qualifying solves on those versions or to score the two written
+parts. The original and first three retests below are historical evidence
+only. The fourth used new questions whose directions were subsequently
+clarified. Only the fifth retest contributes solves and scores here.
+
+Luna authored a new table function and five inputs, a global-extrema task
+in place of maximum deviation, and an instantaneous pigment-rate task
+in place of the earlier question. Each written replacement has its own
+solution and scoring criteria. The three replacements originated in
+`8355df19`, `3418f654` and `71800567`. Luna corrected the coefficient
+in `b7fdc248` and completed the directions and rubric changes below.
+Astra integrated the records and calculator tests. E003 covers Terra's
+keyed reviews of 58 unchanged hashes. E004 covers Sol's rulings on the
+seven replacements. Sol's contributions to earlier written items are
+recorded in the draft history. The [score review](editorial/sol-scoring.md)
+covers historical deductions only. All lines share a provider. The seals
+and commit order establish the recorded bytes and sequence. Student-only
+access and session separation rely on the attestations.
+
+## Historical findings and retests
+
+Each row points to the preserved submissions and scores in Git. The last
+two columns give choices correct, written points and seconds. A different
+short answer in the submitted field remains a disagreement even when
+the written work earns full credit.
 
 | Sitting | Both seals | Both scores | Import | Astra | Terra |
 | --- | --- | --- | --- | --- | --- |
 | Original | `415dd656` | `8dfd3e64` | `6c45f7fc` | 42, 54, 338 | 42, 52, 324 |
 | First retest | `4d842553` | `c90ea65b` | `22f48ec0` | 42, 54, 677 | 42, 54, 305 |
 | Second retest | `dd099fce` | `470d371e` | `0e30120d` | 42, 54, 329 | 41, 52, 335 |
+| Third retest | `eda8c6dc` | `2964db8b` | `75fb9d9f` | 42, 54, 358 | 42, 49, 329 |
+| Fourth retest | `166d9c84` | `6ea9c30e` | `9ad07cc9` | 42, 54, 795 | 42, 53, 385 |
 
-**F001 and F002.** On A05 the word “once” suggested another use of
-L’Hôpital’s Rule might be invalid. A001 now tests the denominator
-derivative condition in a punctured neighborhood. On B03 the old table
-exceeded the calculator's sine input range. The [first repair](editorial/sol-calculator.md)
-put the inputs in range but still let students pick the only option
-above one. A002 requires five table readings. Subtract the positive-end
-asymptote 3/√7, take absolute values, then average. The [mean distance](editorial/sol-distances.md)
-is about 0.060678752, giving D, 0.061. Neither change followed answer dissent.
+**F001, F002 and F012.** A05 now tests the condition on the denominator
+derivative in a punctured neighborhood. In B03 the [first repair](editorial/sol-calculator.md)
+brought the sine inputs into calculator range but left a shortcut.
+The [next table](editorial/sol-distances.md) yielded 0.061. Luna's
+[independent replacement](editorial/sol-independent.md) uses cosine
+in radians. Astra's fourth retest identified the intended operation
+but flagged “mean distances.” The [final wording](editorial/sol-final.md)
+separates the positive-infinity limit from the five finite inputs.
+The horizontal asymptote is 2. The absolute vertical deviations average
+1.012917488565360 at full precision and 1.0129166 using six significant
+digits on the table. Both give D, 1.013.
 
 **F003 and F004.** Terra selected B on A16 despite working that yielded C.
 The revised problem separates the partial fraction coefficient from the
@@ -64,49 +87,58 @@ recorded 19 while correctly evaluating the integral as 21 on the second.
 The two written responses each earned both points. Luna replaced the
 bounds and asked for explicit endpoint work. The new average is
 (100 − 4)/3 = 32 and the new signed difference is 3 − 12 = −9.
-[A003–A005](editorial/sol-endpoints.md) retain the individual dissenting
-lines and prior hashes. Both final submissions agree on all replacements.
+[A003–A005](editorial/sol-endpoints.md) preserve the decisions on these
+disagreements. Both qualifying submissions agree on all three replacements.
 
-**F005, F007 and F008.** Terra's original and final A01(c) solutions
-found the right maximum deviation but claimed that the rate derivative
-changes sign once. It changes sign at about 4.165 and 13.289 minutes.
-The incomplete argument for a global maximum costs c2 and c3. In B04(b)
-on the second and final retests, Terra gave the correct sum 9/20 but
-did not justify the endpoint identity by controlling the integrated
-remainder. The missing b1 also costs the dependent b2. In the final
-B01(a), matching the left limit to the function value earns a1. The
-answer does not explain why the right limit agrees, as a2 requires.
-The scoring review records earning methods for each. The printed
-criteria resolve the differences without changes to the rubric.
+**F005, F007 and F008.** Terra's original and third-retest kiln solutions
+claimed one change in the sign of the rate derivative. There were two,
+at about 4.165 and 13.289 minutes, costing c2 and c3. In B04(b) on the
+second and third retests, the exact sum 9/20 earned b3 but Terra did not
+establish that the integrated remainder vanished. The missing b1 also
+cost the dependent b2. In the third B01(a) retest the right-hand limit
+was unjustified, costing a2.
+
+**F010 and F011.** The fourth A01(c) retest earned Terra c1 and c3 but
+omitted a proof that the two reported rate zeros were the only ones.
+The [directions review](editorial/sol-directions.md) upheld the deduction
+and verified the B02(b) request for a derivative setup at twice the later
+observation time. The pigment rate is −128 ln(5/4)/5 milligrams per hour.
+The [kiln recheck](editorial/sol-precision.md) confirms the proof, correct
+example, monotonicity credit and digit-prefix rule. The maximum is
+738.466 °C at 7.435 minutes and the minimum is 690.348 °C at 14 minutes.
 
 ## Timing and cross-form checks
 
 | Module | Planned seconds | Window | Astra | Terra |
 | --- | ---: | ---: | ---: | ---: |
-| MCQ A | 3370 | 3720 | 127 | 120 |
-| MCQ B | 2160 | 2280 | 65 | 61 |
-| Written A | 1620 | 1800 | 72 | 74 |
-| Written B | 3240 | 3600 | 94 | 74 |
+| MCQ A | 3370 | 3720 | 135 | 115 |
+| MCQ B | 2160 | 2280 | 88 | 56 |
+| Written A | 1620 | 1800 | 77 | 77 |
+| Written B | 3240 | 3600 | 89 | 82 |
 
-All final responses fit their individual allowances. F006 and A006 retain
-the A24 first-retest observation of 320 seconds against a 120-second
-allocation and 180-second review threshold. The other seven returns on
-this hash fit. The table supplies the integrand's value at 4 directly,
-so the Fundamental Theorem resolves the question. The reason for the
-outlier is unknown. Times measure model sessions from reveal to submission,
-rounded up to whole seconds. Human pacing and difficulty remain unmeasured.
+All qualifying responses fit their individual allowances. F006 preserves
+Astra's first-retest A24 time of 320 seconds against a 120-second plan
+and a 180-second review threshold. F009 preserves Astra's fourth-retest
+A20 time of 335 seconds against 75 seconds planned and a 112.5-second
+threshold. For each question the other eleven responses on the same
+hash fit. Sol reviewed the [A24 calculation](editorial/sol-distances.md)
+and the [A20 timing](editorial/sol-directions.md). The isolated delays
+remain unexplained. Times include model and tool latency from reveal to
+submission, rounded up to whole seconds. Human pacing remains unmeasured.
 The frozen mix has 10 easy, 24 medium and 8 hard choices. Counts for
 units 1–10 are 3, 3, 3, 3, 5, 7, 3, 3, 5 and 7.
 
-The five-form scan covered 210 choices and 112 written parts. No pair
-failed or needed a waiver. Of 49 possible phrase cues, 48 were unchanged
-from the draft comparison. The new one joins A26's minimum distance of
-2.5 to the endpoints [2,5] in B01(c). Those endpoints give no information
-about the parabola. This replaces a match on 1 and 2 in B01(d).
-The number scan found 13,597 matches with SHA-256
-`aec60d241749ba2180bcd876c15da65b32a040a3c7948b14fab21fed5e071846`.
-The 517 removed and 306 added matches involve revised material. Shared
-powers, endpoint values and small integers supply no transferable answer.
+The five-form scan covered 210 choices and 112 written parts with zero
+failures and zero waivers. Of 51 phrase matches, 48 carried over from
+the draft. Tokenization links A26's distance 2.5 to the bounds [2,5]
+in B01(c) and to the exponent and constant in B03's denominator.
+A10's interval also matches consecutive table inputs 1 and 2 in B03.
+These repetitions supply no step in the keyed computations. An earlier
+match on 1 and 2 in B01(d) disappeared. The number scan found 13,543
+matches with SHA-256
+`4ee73fdd6d6ac09fd1ab0444e95ca9655789d956e5f16fe78da2b645318acca7`.
+All 761 removed and 496 added matches involve revised material.
+Shared powers, endpoint values and small integers supply no transferable answer.
 
 ## Calculator and print proof
 
@@ -116,15 +148,17 @@ absolute deviations and both logarithmic error bounds. The engine and
 inventory tests cover 82 cases. Four Chromium file runs cover 78 steps
 across Forms 2–5.
 
-The source at `3342dd628cb754e31641dc1083800fe57c57d349` compiled to plan
-`34c12c7b78caa3fcf62a6a793ae94460d5c9a386c86bd075ea61ecba487dc1db`.
+The source at `c21d2411e6d9e383ff99847cd3679eab43db32d3` compiled to plan
+`ef366b57075564c9c76afb352ba0e1ccfd5a1e6ac1e26f83522a076cdec49718`.
 The [inventory](proof.sha256) lists 64 generated files. Each paper size
 includes four question booklets, four sheets, two response booklets,
-four reviews and a local tally. All 138 page text hashes matched across
-68 A4 and 70 Letter pages. The render and separate checks passed on
-both sizes. Luna inspected the changed A05 and B03 statements, table
-and worked key, then the A16 and B01 student and scoring pages. The
-new values, endpoint work and instructions fit in both formats.
+four reviews and a local tally. All 139 page text hashes matched across
+69 A4 and 70 Letter pages. Render and separate checks passed for both
+sizes. Direct PDF and page-record counts give nine A4 and ten Letter
+pages for the MCQ A booklet, correcting the equal counts in the visual
+review notes. Luna inspected both sizes for the changed prompts, table,
+endpoint calculations, pigment setup and kiln scoring example. Only
+the two written A review PDFs changed after the final rubric correction.
 Physical printing and assistive technology testing remain outside this
 evidence.
 
