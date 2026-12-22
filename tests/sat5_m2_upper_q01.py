@@ -218,10 +218,20 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
             opts[distractor["option"]] == wrong[distractor["error"]],
             f"unreproduced {distractor['error']}",
         )
+    path = item["calculator_path"]
+    raw_pairs = [(x1, y1), (x2, y2), (x3, y3), (x4, y4)]
     checks.need(
-        item["calculator_path"][0]["expr"] == "13/5"
-        and item["calculator_path"][1]["expr"] == "2.6*6+2.5",
-        "calculator path differs",
+        len(path) == 3
+        and path[0]["op"] == "evaluate"
+        and all(f"({x}, {y})" in path[0]["reads"] for x, y in raw_pairs)
+        and "Fit the least-squares line" in path[0]["reads"]
+        and path[0]["expr"] == (
+            "((1-2.5)*(5-9)+(2-2.5)*(8-9)+(3-2.5)*(10-9)+(4-2.5)*(13-9))"
+            "/((1-2.5)^2+(2-2.5)^2+(3-2.5)^2+(4-2.5)^2)"
+        )
+        and path[1]["expr"] == "9-2.6*2.5"
+        and path[2]["expr"] == "2.6*6+2.5",
+        "calculator path must fit from raw pairs, find intercept, and predict",
     )
     return checks.record(
         "exact",
