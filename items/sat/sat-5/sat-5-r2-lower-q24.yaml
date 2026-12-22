@@ -24,50 +24,53 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: one-plot-limit-on-texture-inference
-  evidence_kind: plot-specific-duration-and-sample-size
-  direction: qualify-generalization
+  concept: observation-duration-definition
+  evidence_kind: timed-nest-monitoring
+  direction: clarify-measurement-definition
 passage:
   kind: text
   paragraphs:
-  - An ecology team compared how long leaf-litter plots retained moisture after rain. Its clay-rich
-    plot stayed moist for four days; its sandy plot, for one. Because each soil type was represented
-    by only one plot, the team said the apparent difference might not hold elsewhere. The plots
-    showed different moisture-retention periods______ the observations suggest a possible role for
-    soil texture, but they cannot establish a general pattern.
+  - An ecology team monitored tagged nests along a restored stream corridor. At each nest, observers
+    recorded the time between a morning check and the first later visit when a hatchling was seen.
+    The report lists those observation durations.______ each value is the elapsed time from a check
+    to a confirmed sighting, not the hatchling’s exact age at emergence.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Therefore,
-  B: For example,
-  C: Still,
-  D: In addition,
+  A: ' However,'
+  B: ' Consequently,'
+  C: ' Specifically,'
+  D: ' Meanwhile,'
 key: C
 support:
   quotes:
-  - Its clay-rich plot stayed moist for four days; its sandy plot, for one.
-  - each soil type was represented by only one plot
+  - The report lists those observation durations.
+  - each value is the elapsed time from a check to a confirmed sighting, not the hatchling’s exact
+    age at emergence.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Still qualifies the tentative inference: two plots show a difference,
-    but one plot per soil type cannot establish a general pattern.'
+  text: 'Choice C is correct. Specifically introduces the clarification that follows: the durations
+    measure time from a check to a confirmed sighting, not exact age at emergence.'
 - type: paragraph
-  text: Choice A is incorrect. Therefore makes the measurements establish the effect despite the
-    stated one-plot limit.
+  text: Choice A is incorrect. However signals a contrast, while the next sentence clarifies the
+    meaning of the listed durations without opposing the preceding sentence.
 - type: paragraph
-  text: Choice B is incorrect. For example introduces an illustration, but the sentence qualifies
-    the reach of the inference.
+  text: Choice B is incorrect. Consequently signals a result caused by the listed durations, but
+    the next sentence defines what the recorded measure represents.
 - type: paragraph
-  text: Choice D is incorrect. In addition adds a point without signaling that the sample limits
-    the inference.
+  text: Choice D is incorrect. Meanwhile signals events occurring at the same time, but the next
+    sentence explains the recorded measure rather than adding a concurrent event.
 distractors:
 - option: A
   error: overstated-conclusion
-  note: Therefore makes the measurements establish the effect despite the stated one-plot limit.
+  note: However signals a contrast, while the next sentence clarifies the meaning of the listed
+    durations without opposing the preceding sentence.
 - option: B
   error: example-mismatch
-  note: For example introduces an illustration, but the sentence qualifies the reach of the inference.
+  note: Consequently signals a result caused by the listed durations, but the next sentence defines
+    what the recorded measure represents.
 - option: D
   error: unqualified-addition
-  note: In addition adds a point without signaling that the sample limits the inference.
+  note: Meanwhile signals events occurring at the same time, but the next sentence explains the
+    recorded measure rather than adding a concurrent event.

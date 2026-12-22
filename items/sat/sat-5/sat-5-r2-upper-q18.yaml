@@ -60,8 +60,8 @@ rationale:
   text: Choice B is incorrect. A colon cannot serve as the separator between these list entries
     and would interrupt the series after its introduction.
 - type: paragraph
-  text: Choice C is incorrect. A dash is not used consistently with the semicolons needed to distinguish
-    the entries’ internal commas.
+  text: Choice C is incorrect. A period would break the series and leave “East cut, open to prevailing
+    wind; and South pool, bordered by sedges” as a fragment.
 distractors:
 - option: A
   error: comma-crowding
@@ -72,5 +72,5 @@ distractors:
     series after its introduction.
 - option: C
   error: inconsistent-series-separator
-  note: A period would break the series and leave the remaining station descriptions as an incomplete
-    sentence.
+  note: A period would break the series and leave “East cut, open to prevailing wind; and South
+    pool, bordered by sedges” as a fragment.
