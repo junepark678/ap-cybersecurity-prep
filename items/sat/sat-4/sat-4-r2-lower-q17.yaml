@@ -30,9 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A regional archive recently digitized a collection of shipyard maps. The drawings show how docks
-    expanded as new cargo routes opened, while handwritten notes identify repair sheds and storage
-    yards. The ______ are worn, so the conservators made protective sleeves. Each sleeve bears a
+  - A regional archive recently digitized twelve shipyard maps. The ______ are worn, so conservators
+    made protective sleeves. Each sleeve bears a
     label that identifies the map inside. Staff members added a reference grid before comparing
     sheets drawn at different scales. The collection now includes a short guide explaining the symbols
     used on each sheet. Researchers can request a high-resolution copy when a faint annotation matters
@@ -48,8 +47,8 @@ options:
 key: A
 support:
   quotes:
-  - The drawings show how docks expanded as new cargo routes opened, while handwritten notes identify
-    repair sheds and storage yards.
+  - A regional archive recently digitized twelve shipyard maps. The ______ are worn, so conservators
+    made protective sleeves.
   convention: plural-possessive
 rationale:
 - type: paragraph

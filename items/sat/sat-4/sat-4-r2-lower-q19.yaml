@@ -23,51 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: singular-institution-subject
-  evidence_kind: present-tense
-  direction: number
+  task_shape: parallel-verb-forms
+  concept: coordinated-modal-verbs
+  evidence_kind: coordinated-actions
+  direction: base-form
 passage:
   kind: text
   paragraphs:
   - At a community observatory, visitors borrow a small telescope for evening skywatching. Before
     going outside, each visitor learns how to focus it and avoid pointing it near the Sun. A volunteer
-    helps groups choose a viewing area away from streetlights. The observatory ______ a printed
-    chart showing bright planets and seasonal constellations. Cloud cover sometimes interrupts a
+    helps groups choose a viewing area away from streetlights. Visitors can borrow a telescope,
+    consult a chart, and ______ observations. Cloud cover sometimes interrupts a
     session, so an indoor demonstration is also available. Families return the telescope the next
     day with a note about what they observed. These steps help newcomers explore the night sky safely.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: provide
-  B: provided
-  C: are providing
-  D: provides
-key: D
+  A: recording
+  B: record
+  C: recorded
+  D: records
+key: B
 support:
   quotes:
-  - The observatory ______ a printed chart showing bright planets and seasonal constellations.
-  convention: subject-verb-agreement
+  - Visitors can borrow a telescope, consult a chart, and ______ observations.
+  convention: parallelism
 rationale:
 - type: paragraph
-  text: Choice D is correct. The singular subject ‘The observatory’ takes ‘provides’ in the present
-    tense.
+  text: >-
+    Choice B is correct. After the modal ‘can,’ the coordinated verbs use the base form: ‘borrow,’
+    ‘consult,’ and ‘record.’
 - type: paragraph
-  text: Choice A is incorrect. The singular subject ‘The observatory’ requires ‘provides,’ not ‘provide.’
+  text: Choice A is incorrect. ‘Recording’ is a participle and does not match the base-form verbs
+    ‘borrow’ and ‘consult’ after ‘can.’
 - type: paragraph
-  text: Choice B is incorrect. The passage describes the observatory’s current practice, so present
-    ‘provides’ fits.
+  text: Choice C is incorrect. ‘Recorded’ is past tense, but the modal ‘can’ takes a base-form verb.
 - type: paragraph
-  text: Choice C is incorrect. The singular subject needs ‘is providing’; plural ‘are’ cannot agree
-    with ‘The observatory.’
+  text: Choice D is incorrect. ‘Records’ is a finite third-person singular form; the modal ‘can’ takes
+    the base form ‘record.’
 distractors:
 - option: A
-  error: agreement-number
-  note: The singular subject ‘The observatory’ requires ‘provides,’ not ‘provide.’
-- option: B
-  error: tense
-  note: The passage describes the observatory’s current practice, so present ‘provides’ fits.
+  error: nonparallel-participle
+  note: ‘Recording’ is a participle and does not match the base-form verbs ‘borrow’ and ‘consult’ after ‘can.’
 - option: C
-  error: agreement-and-meaning
-  note: The singular subject needs ‘is providing’; plural ‘are’ cannot agree with ‘The observatory.’
+  error: tense-after-modal
+  note: ‘Recorded’ is past tense, but the modal ‘can’ takes a base-form verb.
+- option: D
+  error: agreement-after-modal
+  note: ‘Records’ is a finite third-person singular form; the modal ‘can’ takes the base form ‘record.’
