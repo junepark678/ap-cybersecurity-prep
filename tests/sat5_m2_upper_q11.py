@@ -279,17 +279,17 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"Solve the equation "
+                r"A graphing calculator can plot both sides of the equation "
                 r"\((x-<<shift>>)^{<<power>>}+<<offset>>=<<slope>>x+<<intercept>>\). "
                 r"What is the larger solution?",
             )
         ],
     )
     checks.need(
-        (shift, power, offset, slope, intercept) == (1, 2, 2, 2, 3), "intersection values changed"
+        (shift, power, offset, slope, intercept) == (3, 2, 2, 2, 4), "intersection values changed"
     )
     # Graph values at the two roots, plus exact algebraic factoring.
-    roots = (Fraction(0), Fraction(4))
+    roots = (Fraction(1), Fraction(7))
 
     def lhs(x: Fraction) -> Fraction:
         return (x - shift) ** power + offset
@@ -302,33 +302,33 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         "graph intersections differ",
     )
     checks.need(
-        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (0, -4, 1),
+        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (7, -8, 1),
         "quadratic coefficients differ",
     )
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(0), "B": Fraction(3), "C": Fraction(4), "D": Fraction(11)},
+        opts == {"A": Fraction(1), "B": Fraction(3), "C": Fraction(7), "D": Fraction(18)},
         "options changed",
     )
     checks.keyed(i, [k for k, v in opts.items() if v == max(roots)])
     wrong = {
         "chooses-smaller-intersection": roots[0],
         "uses-intersection-ordinate": Fraction(3),
-        "uses-intersection-ordinate-right": Fraction(11),
+        "uses-intersection-ordinate-right": Fraction(18),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     path = i["calculator_path"]
     checks.need(
-        path[0]["expr"] == "(x-1)^2+2"
-        and path[1]["expr"] == "2*x+3"
-        and "larger x-coordinate is 4" in path[1]["reads"],
+        path[0]["expr"] == "(x-3)^2+2"
+        and path[1]["expr"] == "2*x+4"
+        and "greater x-coordinate, 7" in path[1]["reads"],
         "calculator path contradicts answer",
     )
     return checks.record(
         "structural",
-        "intersections at x=0,4; larger is 4",
-        ["graph intersections", "factor x(x−4)"],
+        "intersections at x=1,7; larger is 7",
+        ["set up both graph rules", "factor x²−8x+7"],
     )
 
 
