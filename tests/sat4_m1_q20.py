@@ -135,7 +135,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "y2",
         "low",
         "high",
-        task=r"What is the value of \(f(8)-f(3)\)?",
+        task=r"What is the value of \(f(11)-f(1)\)?",
         bindings=[
             checks.bound(
                 "stem",
@@ -148,13 +148,20 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     intercept = y1 - slope * x1
     answer = slope * (high - low)
     via_values = (slope * high + intercept) - (slope * low + intercept)
-    checks.need(answer == via_values == 15, "rate and linear-rule methods disagree")
+    checks.need(
+        (x1, y1, x2, y2, low, high) == (-3, 8, 5, 20, 1, 11),
+        "anchors or requested interval changed",
+    )
+    checks.need(
+        answer == via_values == 15 and high - low != x2 - x1,
+        "rate and linear-rule methods disagree or intervals match",
+    )
     options = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in options.items() if value == answer])
     wrong = {
-        "uses-lower-input-as-interval": slope * low,
-        "averages-outputs-for-f3": slope * high + intercept - (y1 + y2) / 2,
-        "subtracts-intercept-again": answer - intercept,
+        "substitutes-known-lower-input": slope * (high - x2),
+        "uses-anchor-output-change": y2 - y1,
+        "miscounts-requested-interval": slope * (high - low - 1),
     }
     for distractor in item["distractors"]:
         checks.need(

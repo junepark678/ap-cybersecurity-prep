@@ -30,41 +30,41 @@ fingerprint:
   direction: compare-output-change
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(1)=4\) and \(f(6)=19\). What is the value of \(f(8)-f(3)\)?
+  text: A linear function \(f\) satisfies \(f(-3)=8\) and \(f(5)=20\). What is the value of \(f(11)-f(1)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The input increases from 1 to 6 by 5 while the output increases from 4 to 19 by 15, so the rate of change is 15/5=3. The inputs 3 and 8 are 5 apart, so \(f(8)-f(3)=3(5)=15\). As a check, the line through the given values is \(f(x)=3x+1\), giving \(f(8)-f(3)=25-10=15\).
+  text: Choice D is correct. Between the given inputs −3 and 5, the input change is 8 and the output change is 12, so the rate of change is \(12/8=3/2\). The requested inputs 1 and 11 are 10 apart, so the output difference is \( (3/2)(10)=15 \). As a check, the line through the given values is \(f(x)=(3/2)x+25/2\), so \(f(11)-f(1)=29-14=15\).
 - type: paragraph
-  text: Choice A is incorrect. Finds the correct rate of change, 3, but multiplies it by the lower requested input 3 rather than by the interval length 8−3, giving 9.
+  text: "Choice A is incorrect. Substitutes the known input 5 for the requested lower input 1, so the computed change is from 5 to 11: (3/2)(11−5)=9."
 - type: paragraph
-  text: Choice B is incorrect. Finds \(f(8)=25\) but mistakenly uses the average of the two given outputs, \((4+19)/2=11.5\), for \(f(3)\), giving 25−11.5=13.5.
+  text: Choice B is incorrect. Uses the observed output change \(20-8=12\) as the requested output difference without scaling it to the longer requested interval.
 - type: paragraph
-  text: Choice C is incorrect. Computes the correct difference 15 but subtracts the intercept 1 a second time, reporting 14.
+  text: Choice C is incorrect. Uses 9, rather than 10, as the requested input interval, then computes \( (3/2)(9)=13.5 \).
 distractors:
 - option: A
-  error: uses-lower-input-as-interval
-  note: Multiplies the rate 3 by the lower requested input 3 instead of the interval length 5, giving 9.
+  error: substitutes-known-lower-input
+  note: Uses the known input 5 in place of the requested lower input 1, so \( (3/2)(11-5)=9 \).
 - option: B
-  error: averages-outputs-for-f3
-  note: Uses 11.5, the average of 4 and 19, as \(f(3)\), then computes 25−11.5=13.5.
+  error: uses-anchor-output-change
+  note: Uses the observed output change \(20-8=12\) without scaling it to the requested interval.
 - option: C
-  error: subtracts-intercept-again
-  note: Subtracts the intercept 1 a second time from the correct output difference 15, yielding 14.
+  error: miscounts-requested-interval
+  note: Counts the requested input interval as 9, then computes \( (3/2)(9)=13.5 \).
 skeleton: Infer the linear rate from two function values, then apply it to a second input interval.
 params:
-  x1: 1
-  y1: 4
-  x2: 6
-  y2: 19
-  low: 3
-  high: 8
-task: What is the value of \(f(8)-f(3)\)?
+  x1: -3
+  y1: 8
+  x2: 5
+  y2: 20
+  low: 1
+  high: 11
+task: What is the value of \(f(11)-f(1)\)?
 bindings:
 - in: stem
   text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the value of \(f(<<high>>)-f(<<low>>)\)?
 options:
   A: '9.0'
-  B: '13.5'
-  C: '14.0'
+  B: '12.0'
+  C: '13.5'
   D: '15.0'
 key: D

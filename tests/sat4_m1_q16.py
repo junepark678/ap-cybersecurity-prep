@@ -223,10 +223,13 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "radius data disagree",
     )
     answer = 2 * radius
-    via_diameter = chord**2 + 4 * distance**2
+    # Let E be antipodal to C. Triangle CAE is right at A by Thales; O
+    # bisects CE, and D bisects AC, so OD is its midsegment and AE=2·OD.
+    ae = 2 * distance
+    via_diameter = chord**2 + ae**2
     checks.need(
         via_diameter == (2 * radius) ** 2 and answer == 34,
-        "half-chord and diameter calculations disagree",
+        "constructed diameter triangle and half-chord calculations disagree",
     )
     opts = {
         k: Fraction(v.replace(r"\(", "").replace(r"\)", "").replace(r"\pi", ""))
