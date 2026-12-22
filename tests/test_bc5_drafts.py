@@ -46,7 +46,7 @@ def test_bc5_all_current_responses_and_calculator_paths_are_checked() -> None:
     # The current response files do not erase earlier scoring findings.
     assert {
         f["id"] for f in ledger["findings"] if f["kind"] == "rubric" and f["status"] == "fixed"
-    } == {"bc-5-F005", "bc-5-F007", "bc-5-F008", "bc-5-F010"}
+    } == {"bc-5-F005", "bc-5-F007", "bc-5-F008", "bc-5-F010", "bc-5-F018"}
 
 
 # These three parts retain Sol's rubric text. Only the later, independent
@@ -92,6 +92,8 @@ def _current_reviews() -> dict[str, tuple[str, str]]:
         "directions",
         "final",
         "precision",
+        "bank5-final",
+        "bank5-bound",
     )
     history.extend(reports / f"sol-{name}.md" for name in rulings)
     for report in history:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
+from decimal import Decimal
 from fractions import Fraction
 from typing import Any
 
@@ -159,7 +160,9 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     for option, calculation in (("A", "1/6144"), ("B", "27/10240"), ("C", "9/2048")):
         need(calculation in notes[option], f"{option} shows its substituted-M calculation")
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 23, "frozen exact slot")
-    return record("exact", str(lagrange), ["lagrange-remainder-bound", "integral-remainder"])
+    reference = Decimal(lagrange.numerator) / Decimal(lagrange.denominator)
+    need(Fraction(reference) == lagrange, "the ledger decimal represents the bound exactly")
+    return record("exact", str(reference), ["lagrange-remainder-bound", "integral-remainder"])
 
 
 def check_q24(item: dict[str, Any]) -> dict[str, Any]:
