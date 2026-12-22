@@ -188,61 +188,64 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q10") if item is None else item
-    a, p, m, b = checks.inputs(
+    a, p, m, b, c = checks.inputs(
         item,
         "a",
         "p",
         "m",
         "b",
-        task="positive",
+        "c",
+        task="vertical distance between the y-coordinates",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graphs of \(y = x^{<<a>>} + <<p>>x\) and "
-                r"\(y = <<m>>x + <<b>>\) intersect at two points. "
-                r"What is the positive \(x\)-coordinate of an intersection?",
+                r"The graphs of \(y = x^{<<a>>} − <<p>>x − <<c>>\) and \(y = <<m>>x + <<b>>\) "
+                r"intersect at two points. What is the vertical distance between the "
+                r"y-coordinates of the intersection points?",
             ),
-            checks.bound("path", "x^2+<<p>>*x"),
+            checks.bound("path", "x^2-<<p>>*x-<<c>>"),
             checks.bound("path", "<<m>>*x+<<b>>"),
         ],
     )
-    disc = (m - p) ** 2 + 4 * b
+    disc = (m + p) ** 2 + 4 * (c + b)
     root = isqrt(disc.numerator)
-    x = (m - p + root) / 2
-    other = (m - p - root) / 2
-    y = x * x + p * x
+    x = (m + p + root) / 2
+    other = (m + p - root) / 2
+    y = x * x - p * x - c
+    other_y = other * other - p * other - c
+    separation = abs(y - other_y)
     checks.need(
-        root * root == disc and x == 8 and other == -6 and y == 144 and y == m * x + b
-        and m * other + b == -24,
+        a == 2 and root * root == disc and x == 7 and other == -2 and y == 22 and y == m * x + b
+        and other_y == -5 and m * other + b == other_y and separation == 27,
         "nonlinear intersection differs",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == x])
+    checks.keyed(item, [k for k, v in opts.items() if v == separation])
     wrong = {
-        "selects-negative-root": other,
-        "reports-line-x-intercept": -b / m,
-        "reports-axis-of-symmetry": (x + other) / 2,
+        "reports-parabola-y-intercept": -c,
+        "reports-lower-intersection-height": other_y,
+        "reports-x-coordinate-gap": x - other,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     expected = [
-        {"op": "plot", "expr": f"x^{a}+{p}*x", "reads": f"parabola y = x² + {p}x"},
-        {"op": "plot", "expr": f"{m}*x+{b}", "reads": f"line y = {m}x + {b}"},
+        {"op": "plot", "expr": f"x^2-{p}*x-{c}", "reads": "parabola y = x² − 2x − 13"},
+        {"op": "plot", "expr": f"{m}*x+{b}", "reads": "line y = 3x + 1"},
         {
             "op": "plot",
-            "expr": f"x^2+{p}*x-({m}*x+{b})",
+            "expr": f"x^2-{p}*x-{c}-({m}*x+{b})",
             "reads": (
-                "zeros at x=−6 and x=8, giving intersections (−6, −24) and (8, 144); "
-                "positive x-coordinate is 8"
+                "zeros at x=−2 and x=7; intersection heights are −5 and 22, "
+                "so vertical distance is 27"
             ),
         },
     ]
     checks.need(item["calculator_path"] == expected, "graph calculator path differs")
     return checks.record(
         "exact",
-        f"intersections ({other},{m * other+b}) and ({x},{y})",
+        f"intersections ({other},{other_y}) and ({x},{y}); vertical distance={separation}",
         ["solve equal outputs", "substitute in both graphs"],
-        [x],
+        [separation],
     )
 
 

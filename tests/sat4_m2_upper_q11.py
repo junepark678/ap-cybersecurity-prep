@@ -79,8 +79,8 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer_from_points])
     wrong = {
-        "uses-decrease-two": start - 2 * time,
-        "uses-reference-input": y2,
+        "subtraction-error-in-slope": y2 + Fraction(-15, 6) * (time - 8),
+        "uses-decrease-two": y2 - 2 * (time - 8),
         "misreads-intercept": 80 + rate * time,
     }
     for d in item["distractors"]:

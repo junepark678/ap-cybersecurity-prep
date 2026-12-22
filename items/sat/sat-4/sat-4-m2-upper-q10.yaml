@@ -24,65 +24,60 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: line-parabola-intersection
-  concept: positive-root-of-intersection-equation
+  task_shape: vertical-separation-of-line-parabola-intersections
+  concept: vertical-distance-between-intersection-heights
   evidence_kind: nonlinear-system
-  direction: find-x-coordinate
+  direction: find-vertical-distance
 stem:
 - type: paragraph
-  text: The graphs of \(y = x^{2} + 10x\) and \(y = 12x + 48\) intersect at two points. What is the positive
-    \(x\)-coordinate of an intersection?
+  text: The graphs of \(y = x^{2} − 2x − 13\) and \(y = 3x + 1\) intersect at two points. What is the vertical distance between the y-coordinates of the intersection points?
 rationale:
 - type: paragraph
-  text: Choice D is correct. At an intersection the y-values agree, so x² + 10x = 12x + 48, or x² − 2x − 48 =
-    0. Factoring gives (x − 8)(x + 6) = 0; the positive x-coordinate is 8. Substitution confirms that
-    both graphs give y = 144 at x = 8.
+  text: Choice D is correct. Equating the expressions gives x² − 5x − 14 = 0, so (x − 7)(x + 2) = 0 and the intersections have x-coordinates 7 and −2. Substitution gives heights 22 and −5, so the vertical distance is |22 − (−5)| = 27.
 - type: paragraph
-  text: Choice A is incorrect. The roots are −6 and 8; this selects the negative intersection coordinate
-    instead of the positive one.
+  text: Choice A is incorrect. Reporting the parabola’s y-intercept, −13, does not give the distance between the intersection heights.
 - type: paragraph
-  text: Choice B is incorrect. Setting y=0 in the line gives x=−4, the line’s x-intercept; it is not the
-    intersection coordinate.
+  text: Choice B is incorrect. Reporting the lower intersection height, −5, gives one y-coordinate rather than the vertical distance.
 - type: paragraph
-  text: Choice C is incorrect. The roots −6 and 8 have midpoint (−6 + 8)/2 = 1, the axis of symmetry of the difference quadratic y=x²−2x−48, not an intersection x-coordinate.
+  text: Choice C is incorrect. The x-coordinates differ by 7 − (−2) = 9; that horizontal distance is not the requested vertical distance.
 distractors:
 - option: A
-  error: selects-negative-root
-  note: The roots are −6 and 8; reports the negative root instead of the positive one.
+  error: reports-parabola-y-intercept
+  note: Reports the parabola’s constant term −13, its y-intercept.
 - option: B
-  error: reports-line-x-intercept
-  note: Setting y=0 in y=12x+48 gives x=−4, the line intercept, not the system intersection.
+  error: reports-lower-intersection-height
+  note: Reports the lower intersection height −5 instead of the vertical distance.
 - option: C
-  error: reports-axis-of-symmetry
-  note: The roots −6 and 8 have midpoint (−6+8)/2=1, the axis of symmetry.
-skeleton: Find the positive intersection coordinate of a line and a parabola.
+  error: reports-x-coordinate-gap
+  note: Reports 7 − (−2) = 9, the horizontal coordinate gap.
+skeleton: Find the vertical distance between the intersection points of a line and a parabola.
 params:
   a: 2
-  p: 10
-  m: 12
-  b: 48
-task: positive
+  p: 2
+  m: 3
+  b: 1
+  c: 13
+task: vertical distance between the y-coordinates
 bindings:
 - in: stem
-  text: The graphs of \(y = x^{<<a>>} + <<p>>x\) and \(y = <<m>>x + <<b>>\) intersect at two points. What is the
-    positive \(x\)-coordinate of an intersection?
+  text: The graphs of \(y = x^{<<a>>} − <<p>>x − <<c>>\) and \(y = <<m>>x + <<b>>\) intersect at two points. What is the vertical distance between the y-coordinates of the intersection points?
 - in: path
-  text: x^2+<<p>>*x
+  text: x^2-<<p>>*x-<<c>>
 - in: path
   text: <<m>>*x+<<b>>
 options:
-  A: '-6'
-  B: '-4'
-  C: '1'
-  D: '8'
+  A: '-13'
+  B: '-5'
+  C: '9'
+  D: '27'
 key: D
 calculator_path:
 - op: plot
-  expr: x^2+10*x
-  reads: parabola y = x² + 10x
+  expr: x^2-2*x-13
+  reads: parabola y = x² − 2x − 13
 - op: plot
-  expr: 12*x+48
-  reads: line y = 12x + 48
+  expr: 3*x+1
+  reads: line y = 3x + 1
 - op: plot
-  expr: x^2+10*x-(12*x+48)
-  reads: zeros at x=−6 and x=8, giving intersections (−6, −24) and (8, 144); positive x-coordinate is 8
+  expr: x^2-2*x-13-(3*x+1)
+  reads: zeros at x=−2 and x=7; intersection heights are −5 and 22, so vertical distance is 27
