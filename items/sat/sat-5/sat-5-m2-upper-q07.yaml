@@ -34,11 +34,11 @@ stem:
     of the points where the graphs intersect?
 rationale:
 - type: paragraph
-  text: At an intersection, x²−6x+7=3x−3, so x²−9x+10=0. The quadratic formula gives x=(9−√41)/2 and x=(9+√41)/2, whose sum is 9; this also follows from the root-sum relationship −(−9)/1=9.
+  text: At an intersection, x²−6x+7=3x−3, so x²−9x+10=0. The quadratic formula gives x=(9−√41)/2≈1.29844 and x=(9+√41)/2≈7.70156. Their approximate graph readings, 1.3 and 7.7, sum to 9. Exactly, the radicals cancel, giving [(9−√41)+(9+√41)]/2=9; equivalently, the root-sum relationship is −(−9)/1=9.
 distractors:
-- value: '4'
+- value: '4.5'
   error: halves-root-sum
-  note: Reports the mean of the two intersection abscissas instead of their sum.
+  note: Reports the mean, 9/2=4.5, of the two intersection abscissas instead of their sum.
 - value: '6'
   error: copies-parabola-coefficient
   note: Uses the parabola coefficient magnitude before accounting for the line's 3x term.
@@ -69,4 +69,4 @@ calculator_path:
   reads: The parabola.
 - op: plot
   expr: 3*x-3
-  reads: The sloped line, not a horizontal line. Use a viewing window that includes both crossings, locate each intersection, read its x-coordinate as (9−√41)/2 and (9+√41)/2, and add them to get 9.
+  reads: In a window containing both crossings, read x≈1.29844 and x≈7.70156. Their exact values sum to 9 because the radicals cancel.

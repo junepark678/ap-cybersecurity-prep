@@ -30,41 +30,40 @@ fingerprint:
   direction: find-positive-root
 stem:
 - type: paragraph
-  text: A positive value of \(x\) satisfies \((x−4)(x+3) = x + 12\). What is the value of \(x\)?
+  text: Two instruments report readings of \((x+2)(x−3)\) and \(5x+85\) for a setting \(x\). At what positive setting do their readings agree?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding gives x² − x − 12 = x + 12, so x² − 2x − 24 = 0. Factoring gives
-    (x − 6)(x + 4) = 0, so the roots are 6 and −4. The positive value is 6.
+  text: "Choice B is correct. Set the readings equal and collect terms: x²−x−6=5x+85, so x²−6x−91=0. The quadratic formula gives x=(6±√400)/2. Since √400=20, the roots are 13 and −7; the positive setting is 13. Substitution gives 120 on each instrument."
 - type: paragraph
-  text: Choice A is incorrect. Chooses the negative root −4 instead of the positive root 6.
+  text: Choice A is incorrect. Chooses the negative root −7 instead of the positive root 13.
 - type: paragraph
-  text: Choice C is incorrect. Adds both factor constants, 4 and 3, to the positive root 6, obtaining 13.
+  text: Choice C is incorrect. Uses twice the square root of the discriminant, 2√400=40, without dividing by 2.
 - type: paragraph
-  text: Choice D is incorrect. Reports the magnitude 24 of the constant term in the quadratic as the value
+  text: Choice D is incorrect. Reports the magnitude 91 of the constant term in the collected quadratic as the value
     of x.
 distractors:
 - option: A
   error: chooses-negative-root
-  note: Chooses the negative root −4 instead of the positive root 6.
+  note: Chooses the negative root −7 instead of the positive root 13.
 - option: C
-  error: adds-factor-constants-to-root
-  note: Adds both factor constants, 4 and 3, to the positive root 6, obtaining 13.
+  error: doubles-discriminant-square-root
+  note: Uses twice the square root of the discriminant, 2√400=40, without dividing by 2.
 - option: D
   error: reports-constant-magnitude
-  note: Reports the magnitude 24 of the constant term in the quadratic as the value of x.
-skeleton: Expand a product of linear factors, collect terms into a quadratic equation, and select its
-  positive solution.
+  note: Reports the magnitude 91 of the constant term in the collected quadratic as the value of x.
+skeleton: Equate two instrument readings, collect terms into a quadratic equation, and select its positive solution.
 params:
-  a: 4
+  a: 2
   b: 3
-  c: 12
-task: What is the value of
+  c: 85
+  line_slope: 5
+task: At what positive setting do their readings agree?
 bindings:
 - in: stem
-  text: A positive value of \(x\) satisfies \((x−<<a>>)(x+<<b>>) = x + <<c>>\). What is the value of \(x\)?
+  text: Two instruments report readings of \((x+<<a>>)(x−<<b>>)\) and \(<<line_slope>>x+<<c>>\) for a setting \(x\). At what positive setting do their readings agree?
 options:
-  A: '-4'
-  B: '6'
-  C: '13'
-  D: '24'
+  A: '-7'
+  B: '13'
+  C: '40'
+  D: '91'
 key: B

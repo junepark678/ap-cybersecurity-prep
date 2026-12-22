@@ -4,28 +4,28 @@ kind: function-graph
 title: Linear function segment
 window:
   x: [-4, 6]
-  y: [-10, 10]
+  y: [-12, 12]
 grid:
   step: 2
 scale: 16
 curves:
 - id: f
-  expr: 1+4*x
-  domain: [-2, 2]
+  expr: 1+5*x
+  domain: [-2, 1]
 points:
 - curve: f
   x: -2
-  y: -7
+  y: -9
   mark: filled
   label:
-    text: (−2, −7)
+    text: (−2, −9)
     dx: 14
     dy: -11
 - curve: f
-  x: 2
-  y: 9
+  x: 1
+  y: 6
   mark: filled
   label:
-    text: (2, 9)
+    text: (1, 6)
     dx: 13
     dy: -10

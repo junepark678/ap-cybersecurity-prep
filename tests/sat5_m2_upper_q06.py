@@ -102,11 +102,13 @@ def check_q07():
     need(disc == 41, f"unexpected discriminant {disc}")
     need(bcoef == 9 and cterm == 10, "rearranged quadratic differs")
     roots = ((bcoef - sqrt(disc)) / 2, (bcoef + sqrt(disc)) / 2)
+    need(disc == 41 and abs(roots[0] - 1.29844) < 0.00001 and abs(roots[1] - 7.70156) < 0.00001,
+         "approximate intersection readings disagree")
     need(abs(sum(roots) - bcoef) < 1e-12, "quadratic formula and root sum disagree")
     value = bcoef
     need(value == 9 and item["key"] == ["9"], "incorrect intersection sum")
     need(
-        [Fraction(d["value"]) for d in item["distractors"]] == [4, 6, 10],
+        [Fraction(d["value"]) for d in item["distractors"]] == [Fraction(9, 2), 6, 10],
         "wrong paths do not match",
     )
     return record(
@@ -148,10 +150,10 @@ def check_q08():
     m = (y2 - y1) / (x2 - x1)
     value = intercept + slope * x
     need(
-        m == slope and value == 13 and x > x2 and value == y2 + (x - x2) * m,
+        m == slope and value == 16 and x > x2 and value == y2 + (x - x2) * m,
         "linear continuation fails",
     )
-    need(item["key"] == ["13"], "incorrect SPR key")
+    need(item["key"] == ["16"], "incorrect SPR key")
     need(
         [Fraction(d["value"]) for d in item["distractors"]] == [x, y2, intercept + slope * (x + 1)],
         "graph errors do not reproduce",
@@ -287,7 +289,7 @@ def test_real_items_pass():
     [
         (6, "key: C", "key: A"),
         (7, "key:\n- '9'", "key:\n- '8'"),
-        (8, "key:\n- '13'", "key:\n- '8'"),
+        (8, "key:\n- '16'", "key:\n- '8'"),
         (9, "key: D", "key: A"),
         (10, "key: B", "key: A"),
     ],
@@ -306,7 +308,7 @@ def test_changed_key_fails(copied_items, number, old, new):
     [
         (6, "m: 4", "m: 5"),
         (7, "coef: 6", "coef: 5"),
-        (8, "slope: 4", "slope: 5"),
+        (8, "slope: 5", "slope: 6"),
         (9, "a: 15", "a: 16"),
         (10, "inner: 3", "inner: 5"),
     ],
