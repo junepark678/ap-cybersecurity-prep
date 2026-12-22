@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evaluate-causal-record
-  concept: ferry-schedule-ticket-comparison
-  evidence_kind: comparison-and-coverage
-  direction: reject-unisolated-cause
+  concept: ferry-ticket-causal-limits
+  evidence_kind: comparison-and-confounds
+  direction: withhold-causal-attribution
 passage:
   kind: text
   paragraphs:
@@ -34,44 +34,44 @@ passage:
     The office later compared two monthly summaries: during the first month, 412 tickets were sold
     across the route; during the second, 438 were sold. The second month also included an extra
     holiday sailing, and the summaries count tickets rather than distinct passengers. A council
-    member said the display caused ridership to rise. The office manager replied that the totals
-    alone cannot show why ticket sales changed.'
+    member said the display caused ridership to rise. The office manager noted that the summaries
+    combine weekday trips with holiday travel and do not separate repeat buyers from occasional
+    riders.'
 stem:
 - type: paragraph
-  text: Which conclusion about the clerk's claim is best supported by the passage?
+  text: Which conclusion about the council member’s claim is best supported by the passage?
 options:
-  A: Sales rose, but the display cannot be credited with causing the increase.
-  B: Sales fell after the office began posting departure times.
-  C: The holiday sailing proves the display had no effect on ticket sales.
-  D: The records show that 26 more individual passengers rode the ferry.
+  A: Sales rose, but the summaries cannot separate the display’s effect from holiday travel or other
+    changes.
+  B: The display brought 26 additional distinct passengers to the route during the second month.
+  C: The extra holiday sailing accounts for the full increase of 26 tickets between these months.
+  D: The display had no effect on sales because the second month included an extra sailing.
 key: A
 support:
   quotes:
-  - during the first month, 412 tickets were sold across the route; during the second, 438 were
-    sold
+  - 412 tickets were sold across the route; during the second, 438 were sold
   - included an extra holiday sailing
   - count tickets rather than distinct passengers
 rationale:
 - type: paragraph
-  text: Choice A is correct. Sales rose from 412 to 438, yet the second month included an extra
-    sailing, and the summaries do not identify reasons for purchases.
+  text: Choice A is correct. The totals increase from 412 to 438, but the later month includes an
+    extra holiday sailing and the records do not isolate causes.
 - type: paragraph
-  text: Choice B is incorrect. The second total is 438, which exceeds the first month's 412.
+  text: Choice B is incorrect. The summaries count tickets, not distinct people, and do not identify
+    the display as the cause.
 - type: paragraph
-  text: Choice C is incorrect. The extra sailing complicates the comparison but does not show that
-    the display had zero effect.
+  text: Choice C is incorrect. No ticket total for the holiday sailing is given.
 - type: paragraph
-  text: Choice D is incorrect. The records count tickets, not distinct passengers, so ticket totals
-    do not give a passenger count.
+  text: Choice D is incorrect. The extra sailing complicates comparison but does not prove the display
+    had no effect.
 distractors:
 - option: B
-  error: reverses-total
-  note: The second total is 438, which exceeds the first month's 412.
+  error: confuses-tickets-passengers
+  note: The summaries count tickets, not distinct people, and do not identify the display as the
+    cause.
 - option: C
-  error: overstates-confound
-  note: The extra sailing complicates the comparison but does not show that the display had zero
-    effect.
+  error: unsupported-cause
+  note: No ticket total for the holiday sailing is given.
 - option: D
-  error: confuses-tickets-people
-  note: The records count tickets, not distinct passengers, so ticket totals do not give a passenger
-    count.
+  error: overstates-limitation
+  note: The extra sailing complicates comparison but does not prove the display had no effect.

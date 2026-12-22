@@ -24,47 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-verb
-  concept: attenuation-of-vibration
+  concept: marsh-erosion-curbing
   evidence_kind: longitudinal-comparison
   direction: slower-without-stopping
 passage:
   kind: text
   paragraphs:
-  - Engineers placed vibration sensors on a footbridge and tested panels fitted with flexible joints.
-    Under the same sequence of test pulses, sensors beside the joints registered lower peak movement
-    than those on a rigid section, though both sections continued to move and the difference narrowed
-    during longer pulses. The joints therefore did not stop vibration; they ______ its peak force.
+  - In a coastal restoration project, ecologists planted salt-tolerant grasses along two exposed
+    sections of marsh. After a month of ordinary tides, the planted section held more sediment than
+    a nearby bare section. During a storm, however, waves still carried some soil away, and the
+    difference between the sections became smaller. The grasses did not prevent erosion; they ______
+    it.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: amplified
-  B: redirected
-  C: attenuated
-  D: recorded
+  A: accelerated
+  B: measured
+  C: curbed
+  D: concealed
 key: C
 support:
   quotes:
-  - sensors beside the joints registered lower peak movement than those on a rigid section, though
-    both sections continued to move
+  - the planted section held more sediment than a nearby bare section
+  - waves still carried some soil away
 rationale:
 - type: paragraph
-  text: Choice C is correct. The flexible joints reduced peak movement while leaving some vibration,
-    so they weakened the force rather than eliminating or redirecting it.
+  text: Choice C is correct. The grasses reduced erosion, although the storm still carried soil
+    away and narrowed the difference between the sections.
 - type: paragraph
-  text: Choice A is incorrect. The sensor readings were lower near the flexible joints, not higher.
+  text: Choice A is incorrect. This says erosion increased, contrary to the greater sediment retained
+    by the planted section.
 - type: paragraph
-  text: Choice B is incorrect. The passage reports a smaller peak force, not a change in the force’s
-    direction.
+  text: Choice B is incorrect. The passage reports observations but does not say the grasses measured
+    erosion.
 - type: paragraph
-  text: Choice D is incorrect. The sensors recorded movement; the joints changed its magnitude.
+  text: Choice D is incorrect. Nothing suggests the grasses hid erosion from observers.
 distractors:
 - option: A
   error: opposite-effect
-  note: The sensor readings were lower near the flexible joints, not higher.
+  note: This says erosion increased, contrary to the greater sediment retained by the planted section.
 - option: B
-  error: different-mechanism
-  note: The passage reports a smaller peak force, not a change in the force’s direction.
+  error: wrong-function
+  note: The passage reports observations but does not say the grasses measured erosion.
 - option: D
-  error: measurement-action
-  note: The sensors recorded movement; the joints changed its magnitude.
+  error: unsupported-action
+  note: Nothing suggests the grasses hid erosion from observers.
