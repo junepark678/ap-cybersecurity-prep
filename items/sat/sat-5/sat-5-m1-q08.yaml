@@ -27,51 +27,51 @@ fingerprint:
   task_shape: nonlinear-system-intersection
   concept: quadratic-and-linear-system
   evidence_kind: graphing-calculator
-  direction: find-y-coordinate-left-crossing
+  direction: locate-interval-containing-both-crossings
 stem:
 - type: paragraph
-  text: A graphing calculator displays the graphs of \(y=x*x-2\) and \(y=x+10\). What is the y-coordinate of the left intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-4\) and \(y=x+16\). Which open interval contains the x-coordinates of both intersections?
 rationale:
 - type: paragraph
-  text: Choice A is correct. At an intersection, \(x*x-2=x+10\), so \(x*x-x-12=0\), or \( (x+3)(x-4)=0\). The left intersection has \(x=-3\), and \(y=(-3)^2-2=7\). The graphs cross at \((-3,7)\) and \((4,14)\), confirming the requested point.
+  text: Choice A is correct. Equating the expressions gives x*x − x − 20 = (x + 4)(x − 5) = 0, so the crossing inputs are −4 and 5. Both lie strictly inside (−5, 6).
 - type: paragraph
-  text: Choice B is incorrect. This reports the line's y-intercept, 10, instead of the y-coordinate at the left intersection.
+  text: Choice B ends at 4 and therefore misses the crossing at x = 5.
 - type: paragraph
-  text: Choice C is incorrect. At the left intersection, adding 2 to \((-3)^2=9\) gives 11; the constant in the quadratic should be subtracted.
+  text: Choice C starts at −3 and therefore misses the crossing at x = −4.
 - type: paragraph
-  text: Choice D is incorrect. Reads the line at x = 6, giving 16, instead of selecting the left intersection.
+  text: Choice D contains x = 5 but not x = −4, so it contains only the right crossing.
 distractors:
 - option: B
-  error: reports-line-intercept
-  note: Reports the line's y-intercept 10 instead of the output at the left intersection.
+  error: upper-bound-too-low
+  note: The interval ends at 4, below the crossing at x = 5.
 - option: C
-  error: adds-quadratic-constant
-  note: Adds 5 to \((-3)^2=9\), obtaining 11, instead of subtracting 2.
+  error: lower-bound-too-high
+  note: The interval starts at −3, above the crossing at x = −4.
 - option: D
-  error: uses-x-six-gridline
-  note: Reads the line at x = 6, where y = 16, instead of selecting the left intersection.
-skeleton: Graph a quadratic and a line, then find the vertical coordinate at the left of two intersections.
+  error: right-crossing-only
+  note: The interval contains x = 5 but excludes x = −4.
+skeleton: Graph a quadratic and a line, then identify an interval containing both intersection inputs.
 params:
-  quadratic_constant: 2
-  line_intercept: 10
-task: the y-coordinate of the left intersection
+  quadratic_constant: 4
+  line_intercept: 16
+task: Which open interval contains the x-coordinates of both intersections?
 bindings:
 - in: stem
-  text: A graphing calculator displays the graphs of \(y=x*x-<<quadratic_constant>>\) and \(y=x+<<line_intercept>>\). What is the y-coordinate of the left intersection?
+  text: A graphing calculator displays the graphs of \(y=x*x-<<quadratic_constant>>\) and \(y=x+<<line_intercept>>\). Which open interval contains the x-coordinates of both intersections?
 - in: path
   text: x*x-<<quadratic_constant>>
 - in: path
   text: x+<<line_intercept>>
 options:
-  A: '7'
-  B: '10'
-  C: '11'
-  D: '16'
+  A: '(-5, 6)'
+  B: '(-5, 4)'
+  C: '(-3, 6)'
+  D: '(4, 6)'
 key: A
 calculator_path:
 - op: plot
-  expr: x*x-2
-  reads: quadratic graph; intersections are (-3, 7) and (4, 14)
+  expr: x*x-4
+  reads: quadratic graph; intersections are (-4, 12) and (5, 21)
 - op: plot
-  expr: x+10
-  reads: line graph; select the left intersection (-3, 7)
+  expr: x+16
+  reads: line graph; both intersections are (-4, 12) and (5, 21)

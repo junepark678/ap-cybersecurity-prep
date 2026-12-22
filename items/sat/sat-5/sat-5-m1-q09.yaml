@@ -27,41 +27,37 @@ fingerprint:
   task_shape: reverse-sequential-percent-change
   concept: percentages
   evidence_kind: context-values
-  direction: find-original-price
+  direction: find-tax-rate-after-discount
 stem:
 - type: paragraph
-  text: After a 20% discount and then 5% sales tax on the discounted price, a jacket costs 126 dollars. What
-    was its price before the discount, in dollars?
+  text: A jacket originally costs 150 dollars. After a 20% discount, sales tax is added to the discounted price, and the final cost is 126 dollars. What is the sales tax rate, in percent?
 rationale:
 - type: paragraph
-  text: Let the original price be P dollars. The discount leaves 0.80P, and the 5% tax makes the final price
-    0.80P(1.05) = 0.84P. Thus 0.84P = 126, so P = 126/0.84 = 150 dollars. The operations must be undone
-    in reverse order by dividing first by 1.05 and then by 0.80.
+  text: The 20% discount reduces the 150-dollar price to 0.80 × 150 = 120 dollars. The tax adds 126 − 120 = 6 dollars, so the tax rate is (6/120) × 100 = 5%. The tax percentage is based on the discounted price.
 distractors:
-- value: '157.5'
-  error: omits-tax-in-reversal
-  note: Divides 126 by 0.80 but fails to undo the 5% tax multiplier.
-- value: '2520/17'
-  error: adds-percentage-changes
-  note: Adds the 20% decrease and 5% increase as a net 15% decrease, then computes 126/0.85.
-- value: '3150/19'
-  error: reverses-tax-as-decrease
-  note: Treats the 5% tax as a 5% decrease and computes 126/(0.80×0.95).
-skeleton: Reverse a percentage discount followed by sales tax to find the original price from the final price.
+- value: '10'
+  error: doubles-tax-amount
+  note: Doubles the 6-dollar tax amount before dividing by the discounted price, giving 10%.
+- value: '4'
+  error: uses-original-price-base
+  note: Divides the 6-dollar tax by the original 150-dollar price and reports 4%.
+- value: '6'
+  error: reports-tax-amount
+  note: Reports the 6-dollar tax amount as a percentage without dividing by the discounted price.
+skeleton: Find a sales-tax percentage from the original price, discount rate, and final price.
 params:
+  original: 150
   final: 126
   discount: 20
-  tax: 5
-task: What was its price before the discount, in dollars?
+task: What is the sales tax rate, in percent?
 bindings:
 - in: stem
-  text: After a <<discount>>% discount and then <<tax>>% sales tax on the discounted price, a jacket costs
-    <<final>> dollars. What was its price before the discount, in dollars?
+  text: A jacket originally costs <<original>> dollars. After a <<discount>>% discount, sales tax is added to the discounted price, and the final cost is <<final>> dollars. What is the sales tax rate, in percent?
 - in: path
-  text: <<final>>/(1+<<tax>>/100)/(1-<<discount>>/100)
+  text: ((<<final>>-<<original>>*(1-<<discount>>/100))/(<<original>>*(1-<<discount>>/100)))*100
 key:
-- '150'
+- '5'
 calculator_path:
 - op: evaluate
-  expr: 126/(1+5/100)/(1-20/100)
-  reads: the original price before the discount
+  expr: ((126-150*(1-20/100))/(150*(1-20/100)))*100
+  reads: the tax rate on the discounted price, in percent
