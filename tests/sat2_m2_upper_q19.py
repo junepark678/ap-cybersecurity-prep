@@ -85,15 +85,15 @@ def q20():
         "vertical_clearance",
         "horizontal_clearance",
         "pi",
-        task="what panel area remains after cutting out the circle?",
+        task="find the remaining panel area in square inches.",
         bindings=[
             bound(
                 "stem",
-                "A rectangle has perimeter <<perimeter>> and width <<width_difference>> "
-                "more than height. A centered circle is <<vertical_clearance>> from each "
-                "vertical side and "
-                "<<horizontal_clearance>> from each horizontal side. With π=<<pi>>, what panel "
-                "area remains after cutting out the circle?",
+                "A rectangle has a <<perimeter>>-inch perimeter and is "
+                "<<width_difference>> inches wider than tall. "
+                "A centered circle is <<vertical_clearance>> inches from each vertical side and "
+                "<<horizontal_clearance>> inch from each horizontal side. With π=<<pi>>, "
+                "find the remaining panel area in square inches.",
             ),
             bound(
                 "path",
@@ -122,9 +122,9 @@ def q20():
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "A": panel_area - pi * (radius + vertical) ** 2,
-        "C": panel_area,
-        "D": panel_area + opening_area,
+        "A": (width - horizontal) * height - pi * radius**2,
+        "C": panel_area - pi * (radius - 1) ** 2,
+        "D": panel_area - 2 * pi * radius,
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q20 distractor {letter} does not reproduce")
@@ -133,8 +133,8 @@ def q20():
         f"h={height}, w={width}; d_v={vertical_diameter}; d_h={horizontal_diameter}; "
         f"remaining area={answer}",
         [
-            "infer dimensions, then both clearance diameters",
-            "use the independent horizontal clearance to calculate the opening",
+            "infer dimensions and radius from the vertical clearance",
+            "check the radius independently with the horizontal clearance",
         ],
         [answer],
     )
@@ -212,12 +212,12 @@ def q22():
         "input",
         "function_value",
         "zero",
-        task="the product of all values of x for which f(x)=0?",
+        task="the sum of all values of x for which f(x)=0?",
         bindings=[
             bound(
                 "stem",
                 "A function is defined by f(x)=(x+s)^<<power>>+(x+s)−<<constant>>, "
-                "where s is positive. If f(<<input>>)=<<function_value>>, what is the product "
+                "where s is positive. If f(<<input>>)=<<function_value>>, what is the sum "
                 "of all values of x for "
                 "which f(x)=<<zero>>?",
             )
@@ -240,23 +240,23 @@ def q22():
     need(root_discriminant**2 == discriminant, "discriminant is not a rational square")
     u_roots = [(-1 + root_discriminant) / 2, (-1 - root_discriminant) / 2]
     roots = [u - shift for u in u_roots]
-    answer = roots[0] * roots[1]
+    answer = roots[0] + roots[1]
     need(
-        roots == [1, -10] and answer == shift**2 + shift - constant,
-        "shifted and expanded products disagree",
+        roots == [1, -10] and answer == Fraction(-9) and answer == -(9),
+        "translated roots and expanded sum disagree",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"A": u_roots[0] * (u_roots[1] - shift), "B": u_roots[0] * u_roots[1], "D": sum(roots)}
+    wrong = {"A": u_roots[0] * u_roots[1], "B": function_value, "D": shift}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q22 distractor {letter} does not reproduce")
     return record(
         "exact",
         f"f({input_x}) gives u²+u={determined}; positive shift={shift}; "
-        f"x roots {roots}, product {answer}",
+        f"x roots {roots}, sum {answer}",
         [
             "infer positive shift then translate both roots",
-            "expand then use the constant-to-leading ratio",
+            "expand then use the negative linear-to-leading ratio",
         ],
         [answer],
     )
