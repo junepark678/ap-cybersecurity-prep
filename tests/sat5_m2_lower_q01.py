@@ -44,9 +44,9 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == vertex_y])
     wrong = {
-        "confuses-axis-tick": -k - 1,
+        "confuses-axis-tick": -6,
         "reports-vertex-input": h,
-        "confuses-zero-with-minimum": 0,
+        "confuses-zero-with-minimum": (1 - h) ** p - k,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -233,7 +233,9 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A positive number x satisfies x² = <<square>>. What is the value of x?",
+                "A square sign has an area of <<square>> square inches. "
+                "Its side length is x + three inches, where x is positive. "
+                "What is the value of x?",
                 "0",
             )
         ],
@@ -242,23 +244,28 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     while root * root < square:
         root += 1
     checks.need(
-        root * root == square and root == 13 and root > 0, "positive square root is not exact"
+        root * root == square and root == 11 and root > 3,
+        "square side or positive-value condition is wrong",
     )
     checks.need(
         (root - 1) ** 2 < square < (root + 1) ** 2, "adjacent squares do not bound radicand"
     )
-    checks.need((root - 13) * (root + 13) == square - 169, "difference of squares check failed")
+    checks.need((root - 11) * (root + 11) == square - 121, "difference of squares check failed")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == root])
+    answer = root - 3
+    checks.need(answer == 8 and answer + 3 == root, "shifted side length was not isolated")
+    checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "guesses-root-one-too-high": Fraction(root + 1),
-        "reports-adjacent-lower-square": Fraction((root - 1) ** 2),
-        "reports-radicand": Fraction(square),
+        "guesses-root-one-too-high": Fraction(9),
+        "reports-adjacent-lower-square": Fraction(10),
+        "reports-radicand": Fraction(root),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "x²=169 and x>0 gives x=13", ["positive square root", "factor x²−169"]
+        "exact",
+        "(x+3)²=121 and x>0 gives x=8",
+        ["positive square root for side", "subtract the offset"],
     )
 
 
