@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-equation-ticket-count
+  concept: linear-system
+  evidence_kind: context-values
+  direction: find-one-variable
+stem:
+- type: paragraph
+  text: At a school event, adult tickets cost \(8\) dollars and student tickets cost \(5\) dollars. A
+    group buys \(11\) tickets for \(76\) dollars. If \(a\) is the number of adult tickets and \(s\) the
+    number of student tickets, how many adult tickets were bought?
+rationale:
+- type: paragraph
+  text: The equations are a + s = 11 and 8a + 5s = 76. Substituting s = 11 − a gives 8a + 55 − 5a = 76,
+    so 3a = 21 and a = 7. By elimination, subtract 5(a+s)=55 from the cost equation to get 3a=21, hence
+    a=7.
+distractors:
+- value: '3'
+  error: wrong-price-difference
+  note: Uses a mistaken 7-dollar price gap, so 21 divided by 7 gives 3 adults.
+- value: '4'
+  error: reports-student-count
+  note: Solving gives 4 student tickets, which is reported in place of adult tickets.
+- value: '8'
+  error: reports-adult-price
+  note: Reports the 8-dollar adult ticket price as a ticket count.
+skeleton: Solve two linear equations representing a total count and a total cost.
+params:
+  adult: 8
+  student: 5
+  count: 11
+  total: 76
+task: how many adult tickets were bought?
+bindings:
+- in: stem
+  text: At a school event, adult tickets cost \(<<adult>>\) dollars and student tickets cost \(<<student>>\)
+    dollars. A group buys \(<<count>>\) tickets for \(<<total>>\) dollars. If \(a\) is the number of adult
+    tickets and \(s\) the number of student tickets, how many adult tickets were bought?
+key:
+- '7'
