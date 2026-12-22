@@ -282,9 +282,12 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     scale = Fraction(ypair-yaxis, (xleft-axis)**2)
     distance = query-axis
     answer = yaxis+scale*distance**2
-    expanded_answer = scale*query**2-2*scale*axis*query+scale*axis**2+yaxis
+    quadratic_a = scale
+    quadratic_b = -2 * scale * axis
+    quadratic_c = scale * axis**2 + yaxis
+    expanded_answer = quadratic_a * query**2 + quadratic_b * query + quadratic_c
     checks.need(
-        (axis, scale, answer, expanded_answer) == (2, 3, 29, 29),
+        (axis, scale, answer, expanded_answer) == (1, 1, 13, 13),
         "quadratic methods disagree",
     )
     opts = checks.numeric_options(item)
@@ -296,14 +299,14 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "divides-rise-by-distance-not-square": (
             yaxis + Fraction(ypair-yaxis, xaxis-xleft)*(query-axis)**2
         ),
-        "measures-query-from-zero": yaxis + scale*query**2,
+        "measures-query-from-zero": yaxis + scale * query**2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Equal endpoint outputs place the axis at 2; rise 12 over squared distance 4 "
-        "gives scale 3 and f(5)=29",
+        "Equal endpoint outputs place the axis at 1; rise 16 over squared distance 16 "
+        "gives scale 1 and f(−1)=13",
         [
             "infer symmetry axis then scale and evaluate",
             "expand quadratic in standard form then evaluate",
