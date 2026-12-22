@@ -67,14 +67,15 @@ def check_q07() -> dict:
         "vertex",
         "shift",
         task=(
-            "How much greater is the absolute change in f from x = 0 to x = 3 "
-            "than from x = 3 to x = 6?"
+            "What is the difference between the absolute changes in f over the intervals "
+            "from x = 0 to x = 2 and from x = 2 to x = 6?"
         ),
         bindings=[
             c.bound(
                 "stem",
-                "How much greater is the absolute change in f from x = <<left_x>> "
-                "to x = <<vertex_x>> than from x = <<vertex_x>> to x = <<right_x>>?",
+                "What is the difference between the absolute changes in f over the intervals "
+                "from x = <<left_x>> to x = <<vertex_x>> and from x = <<vertex_x>> "
+                "to x = <<right_x>>?",
             ),
             c.bound("figure", "abs(x-<<vertex>>)+<<shift>>", "curves.f.expr"),
             c.bound("figure", "f", "curves.f.label"),
@@ -86,8 +87,8 @@ def check_q07() -> dict:
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
     y_left, y_vertex, y_right = expr(F(left_x)), expr(F(vertex_x)), expr(F(right_x))
     left_change, right_change = abs(y_vertex - y_left), abs(y_right - y_vertex)
-    difference = left_change - right_change
-    c.need((y_left, y_vertex, y_right) == (4, 1, 4), "marked points differ from source curve")
+    difference = abs(left_change - right_change)
+    c.need((y_left, y_vertex, y_right) == (3, 1, 5), "marked points differ from source curve")
     c.need(
         (
             F(abs(left_x - vertex) + shift),
@@ -97,9 +98,9 @@ def check_q07() -> dict:
         == (y_left, y_vertex, y_right),
         "absolute-distance calculation differs",
     )
-    c.need((left_change, right_change, difference) == (3, 3, 0), "absolute changes differ")
+    c.need((left_change, right_change, difference) == (2, 4, 2), "absolute changes differ")
     c.need(
-        (left_change + right_change, left_change, y_left) == (6, 3, 4),
+        (left_change + right_change, right_change, y_right) == (6, 4, 5),
         "distractors do not reproduce",
     )
     key = c.entry_checks(i, [difference])
@@ -236,7 +237,7 @@ def test_all_five_assigned_items_pass() -> None:
     "item,old,new",
     [
         ("sat-3-m2-upper-q06.yaml", "total_points: 30", "total_points: 31"),
-        ("sat-3-m2-upper-q07.yaml", "shift: 1", "shift: 2"),
+        ("sat-3-m2-upper-q07.yaml", "vertex_x: 2", "vertex_x: 3"),
         ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
         ("sat-3-m2-upper-q09.yaml", "r2: 49", "r2: 50"),
         ("sat-3-m2-upper-q10.yaml", "product: 153", "product: 154"),
@@ -253,7 +254,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
     "item,old,new",
     [
         ("sat-3-m2-upper-q06.yaml", "- '6'", "- '7'"),
-        ("sat-3-m2-upper-q07.yaml", "- '0'", "- '1'"),
+        ("sat-3-m2-upper-q07.yaml", "- '2'", "- '3'"),
         ("sat-3-m2-upper-q08.yaml", "key: C", "key: B"),
         ("sat-3-m2-upper-q09.yaml", "key: C", "key: B"),
         ("sat-3-m2-upper-q10.yaml", "key: D", "key: A"),

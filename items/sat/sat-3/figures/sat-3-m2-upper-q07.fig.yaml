@@ -14,21 +14,21 @@ grid:
 scale: 35
 curves:
 - id: f
-  expr: abs(x-3)+1
+  expr: abs(x-2)+1
   domain:
   - 0
   - 6
   label:
     text: f
     x: 5
-    y: 3
+    y: 4
 points:
 - curve: f
   x: 0
-  y: 4
+  y: 3
 - curve: f
-  x: 3
+  x: 2
   y: 1
 - curve: f
   x: 6
-  y: 4
+  y: 5
