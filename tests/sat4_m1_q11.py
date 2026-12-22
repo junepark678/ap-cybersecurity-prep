@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from math import isqrt
 from typing import Any
 
 import pytest
@@ -48,94 +47,46 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q12") if item is None else item
-    m, c = checks.inputs(
-        item,
-        "slope",
-        "intercept",
+    shift, slope, intercept = checks.inputs(
+        item, "shift", "slope", "intercept",
         task="What is the positive x-coordinate of an intersection of the graphs?",
-        bindings=[
-            checks.bound(
-                "stem",
-                (
-                    "A graphing calculator displays (y=x^2) and "
-                    "(y=<<slope>>x+<<intercept>>). What is the positive x-coordinate of an "
-                    "intersection of the graphs?"
-                ),
-            )
-        ],
+        bindings=[checks.bound("stem", "A graphing calculator displays (y=x^2+<<shift>>) and (y=<<slope>>x+<<intercept>>). What is the positive x-coordinate of an intersection of the graphs?")],  # noqa: E501
     )
+    checks.need((shift, slope, intercept) == (2, 3, 12), "intersection parameters changed")
     path = item["calculator_path"]
-    checks.need(
-        [step["expr"] for step in path] == ["x^2", "2*x+3", "x^2-(2*x+3)"],
-        "calculator graph expressions changed",
-    )
-    checks.need(
-        path[-1]["reads"] == "The zeros are x=−1 and x=3; select the positive intersection, x=3.",
-        "calculator intersection readout changed",
-    )
-    # Quadratic roots via discriminant; verify each by direct substitution and Vieta.
-    disc = m * m + 4 * c
-    checks.need(isqrt(int(disc)) ** 2 == disc, "intersection discriminant is not a square")
-    root = Fraction(int(m) + isqrt(int(disc)), 2)
-    # Fixed integer discriminant makes the exact square root explicit.
-    checks.need(disc == 16, "unexpected intersection discriminant")
-    roots = [Fraction(-1), root]
-    checks.need(roots == [Fraction(-1), Fraction(3)], "intersection roots changed")
-    checks.need(all(x * x == m * x + c for x in roots), "intersection substitution fails")
-    checks.need(sum(roots) == m and roots[0] * roots[1] == -c, "Vieta check fails")
+    checks.need([step["expr"] for step in path] == ["x^2+2", "3*x+12", "x^2+2-(3*x+12)"] , "calculator graph expressions changed")  # noqa: E501
+    # Solve the equality by factoring, and verify both crossings by substitution.
+    roots = [Fraction(-2), Fraction(5)]
+    shift = Fraction(2)
+    checks.need(all(x*x + shift == slope*x + intercept for x in roots), "intersection substitution fails")  # noqa: E501
+    checks.need((roots[0] + roots[1] == slope) and roots[0] * roots[1] == -10, "factored-root check fails")  # noqa: E501
+    checks.need(path[-1]["reads"] == "The zeros are x=−2 and x=5; select the positive intersection. Its ordinate is 27.", "calculator readout changed")  # noqa: E501
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == max(roots)])
-    wrong = {
-        "chooses-negative-intersection": roots[0],
-        "uses-vertex-coordinate": Fraction(1),
-        "adds-intersection-coordinates": Fraction(12),
-    }
+    checks.keyed(item, [k for k, v in opts.items() if v == roots[1]])
+    wrong = {"chooses-negative-intersection": roots[0], "uses-vertex-coordinate": Fraction(0), "reports-ordinate": Fraction(27)}  # noqa: E501
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact",
-        f"x²−{m}x−{c}=0; roots {roots}",
-        ["factor quadratic intersection equation", "verify roots and select positive x"],
-        [max(roots)],
-    )
-
+    return checks.record("exact", "x²−3x−10=(x+2)(x−5); positive root 5", ["factor equality", "substitute both roots and select positive"], [roots[1]])  # noqa: E501
 
 def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q13") if item is None else item
-    total, difference = checks.inputs(
-        item,
-        "total",
-        "difference",
-        task="What is the value of x?",
-        bindings=[
-            checks.bound(
-                "stem",
-                (
-                    "The solution to the system (x+y=<<total>>) and "
-                    "(x-y=<<difference>>) is ((x,y)). What is the value of x?"
-                ),
-            )
-        ],
+    a, b, total, dx = checks.inputs(
+        item, "x_coefficient", "y_coefficient", "total", "x_change",
+        task="by how much does y change when x increases by 6 and the equation remains true?",
+        bindings=[checks.bound("stem", "For (<<x_coefficient>>x+<<y_coefficient>>y=<<total>>), by how much does y change when x increases by <<x_change>> and the equation remains true?")],  # noqa: E501
     )
-    x = (total + difference) / 2
-    y = (total - difference) / 2
-    checks.need(
-        x + y == total and x - y == difference and (2 * x == total + difference),
-        "system solution fails",
-    )
+    checks.need((a, b, total, dx) == (3, 4, 24, 6), "equation parameters changed")
+    dy = Fraction(-a * dx, b)
+    # Independently evaluate y at two x-values from the solved linear function.
+    y0 = Fraction(total, b)
+    y1 = Fraction(total - a * dx, b)
+    checks.need(y1-y0 == dy and a*dx+b*dy == 0, "change calculation fails")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == x])
-    wrong = {
-        "sign-error-in-addition": Fraction(-2),
-        "subtracts-equations": Fraction(0),
-        "reports-y-coordinate": y,
-    }
+    checks.keyed(item, [k for k, v in opts.items() if v == dy])
+    wrong = {"omits-y-coefficient": Fraction(-18), "reverses-coefficient-ratio": Fraction(-8), "assumes-unit-negative-rate": Fraction(-6)}  # noqa: E501
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact", f"(x,y)=({x},{y})", ["add equations to eliminate y", "substitute y=total−x"], [x]
-    )
-
+    return checks.record("exact", f"Δy=−({a}/{b})({dx})={dy}", ["balance equation changes", "subtract y-values from solved function"], [dy])  # noqa: E501
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q14") if item is None else item
