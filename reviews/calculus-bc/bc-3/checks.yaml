@@ -1197,7 +1197,7 @@ rows:
     solvers: []
 - item: bc-3-frq-b-q04
   response_format: paper
-  item_hash: e9cf776cb50efa2b70bce1908765aed4c4bab121ff8a3f6da6b8c8ffb955ae7a
+  item_hash: cfc1e0d4a5f0fa4b0daafbc5562b22b41e10f47eff756747988ccb6efd7c9ef0
   author:
     model: gpt-6-luna
     family: openai
