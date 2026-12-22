@@ -49,40 +49,44 @@ stem:
 - type: paragraph
   text: Which conclusion is best supported?
 options:
-  A: The every-third-day group had more survivors here, but the schedule cannot be isolated from its
-    different light and temperature exposure.
-  B: The higher count shows that less frequent watering improves survival whenever total water is equal.
-  C: Daily watering performed better because equal water totals rule out other explanations for the
-    count difference.
-  D: Since both groups received equal water, the survival difference is too small to support even a
-    comparison within this trial.
+  A: The every-third-day group had six more survivors here, but its window placement leaves the
+    schedule's contribution uncertain despite equal total water.
+  B: The six-survivor advantage identifies the every-third-day schedule as the cause, since both
+    groups received equal total water.
+  C: The different placement makes the counts uninterpretable, so the trial does not show which group
+    had more survivors.
+  D: The daily group had six more survivors, although the placement difference prevents attributing
+    that advantage to watering timing.
 key: A
 support:
   quotes:
   - Each group began with 40 seedlings
   - received the same total water over 12 days
+  - The every-third-day group was kept nearer a window
   - neither light nor temperature was separately controlled
 rationale:
 - type: paragraph
-  text: Choice A is correct. The equal starting counts and table show 31 versus 25 survivors, but the
-    groups also differed in position and uncontrolled conditions, so the result does not isolate timing.
+  text: Choice A is correct. From equal starting counts, the table shows 31 survivors with every-third-day
+    watering and 25 with daily watering. Equal total water makes this a useful comparison, but the
+    nearer-window placement and uncontrolled light and temperature keep it from isolating timing.
 - type: paragraph
-  text: Choice B is incorrect. One comparison with different light and temperature exposure cannot
-    establish a general effect or isolate the schedule's contribution.
+  text: Choice B is incorrect. The six-person difference is observed, but equal total water does not
+    remove the placement difference or establish that timing caused it.
 - type: paragraph
-  text: Choice C is incorrect. The observed count is higher in the every-third-day group, and equal
-    water totals do not rule out differing conditions as explanations.
+  text: Choice C is incorrect. Although placement limits causal attribution, the table still directly
+    shows 31 survivors in the every-third-day group and 25 in the daily group.
 - type: paragraph
-  text: Choice D is incorrect. Equal water totals do not make the counts equal; 25 survived in one
-    group and 31 in the other.
+  text: 'Choice D is incorrect. The counts are reversed: 31 survived in the every-third-day group and
+    25 in the daily group.'
 distractors:
 - option: B
-  error: overgeneralizes-trial
-  note: One comparison with different light and temperature exposure cannot establish a general effect
-    or isolate the schedule's contribution.
+  error: treats-water-match-as-causal-control
+  note: Equal total water does not remove the placement difference or establish that timing caused the
+    observed six-survivor advantage.
 - option: C
-  error: reverses-counts
-  note: The table shows 25 alive with daily watering and 31 with every-third-day watering.
+  error: denies-observed-comparison
+  note: Placement limits causal attribution, but the table still shows 31 survivors with every-third-day
+    watering and 25 with daily watering.
 - option: D
-  error: ignores-count-difference
-  note: Equal water totals do not make the counts equal; 25 survived in one group and 31 in the other.
+  error: reverses-counts
+  note: The table shows 31 alive with every-third-day watering and 25 with daily watering.
