@@ -115,12 +115,15 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "x_right",
         "linear",
         "constant",
-        task="What is the value of f(1) − f(4)?",
+        task=(
+            "A function g is defined by g(x) = f(x) + k, where k is a constant. "
+            "What value of k makes g(4) equal to f(1)?"
+        ),
         bindings=[
             checks.bound(
                 "stem",
-                "The graph shows the function f. What is the value of f(<<x_left>>) − "
-                "f(<<x_right>>)?",
+                "A function g is defined by g(x) = f(x) + k, where k is a constant. "
+                "What value of k makes g(<<x_right>>) equal to f(<<x_left>>)?",
             ),
             checks.bound("figure", "x*x<<linear>>*x+<<constant>>", "curves.f.expr"),
             checks.bound("figure", "f", "curves.f.label"),
@@ -141,8 +144,7 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(f"({x}, {y})" in description, f"description omits plotted point ({x}, {y})")
     fl, fr = left * left + linear * left + constant, right * right + linear * right + constant
     difference = fl - fr
-    factored = (left - right) * (left + right + linear)
-    checks.need((fl, fr, difference, factored) == (3, 12, -9, -9), "graph evaluations disagree")
+    checks.need((fl, fr, difference) == (3, 12, -9), "graph evaluations disagree")
     options = checks.numeric_options(item)
     checks.keyed(item, [key for key, value in options.items() if value == difference])
     checks.need(
@@ -150,17 +152,17 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "numeric choices are not increasing",
     )
     wrong = {
-        "reverses-output-order": fr - fl,
-        "adds-instead-of-subtracting": fl + fr,
-        "substitutes-y-intercept-for-left-output": constant - fr,
+        "reverses-vertical-change": fr - fl,
+        "adds-graph-values": fl + fr,
+        "substitutes-y-intercept-for-target": constant - fr,
     }
     for distractor in item["distractors"]:
         checks.need(options[distractor["option"]] == wrong[distractor["error"]],
                     f"unreproduced {distractor['error']}")
     return checks.record(
         "exact",
-        f"f({left})={fl}, f({right})={fr}, difference={difference}",
-        ["read the two plotted coordinates", "factor the quadratic difference"],
+        f"f({left})={fl}, f({right})={fr}, required shift={difference}",
+        ["read the two plotted coordinates", "solve f({right}) + k = f({left})"],
     )
 
 
