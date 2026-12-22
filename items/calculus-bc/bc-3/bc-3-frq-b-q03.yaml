@@ -111,49 +111,50 @@ parts:
   - part: c
     slot: {strand: u6-improper, calculator: {class: none, ops: []}, answer_form: statement, check: editorial, method_named: false, seconds: 270}
     tags: {unit: 6, skill_groups: ['2.C-2.E', '3.B-3.D', '3.E-3.G']}
-    stem: [{type: paragraph, text: 'Determine whether \(\int_1^\infty \frac{1}{x+1}\,dx\) converges or diverges. Justify your conclusion.'}]
-    task: 'Determine whether \(\int_1^\infty \frac{1}{x+1}\,dx\) converges or diverges'
-    skeleton: Prove divergence by evaluating a shifted reciprocal integral on a finite interval or bounding its integrand below by a divergent p-integral.
-    params: {c_lower: 1, c_numerator: 1, c_shift: 1}
-    bindings: [{in: stem, text: 'Determine whether \(\int_<<c_lower>>^\infty \frac{<<c_numerator>>}{x+<<c_shift>>}\,dx\) converges or diverges. Justify your conclusion.'}]
+    stem: [{type: paragraph, text: 'Determine whether the improper integral \(\int_0^1 \frac{1}{x^{3/2}}\,dx\) converges or diverges. Justify your conclusion.'}]
+    task: 'Determine whether the improper integral \(\int_0^1 \frac{1}{x^{3/2}}\,dx\) converges or diverges'
+    skeleton: Express the finite singular endpoint as a limit and establish divergence from the power antiderivative or a valid lower comparison.
+    params: {c_upper: 1, c_numerator: 1, c_power_num: 3, c_power_den: 2}
+    bindings: [{in: stem, text: 'Determine whether the improper integral \(\int_0^<<c_upper>> \frac{<<c_numerator>>}{x^{<<c_power_num>>/<<c_power_den>>}}\,dx\) converges or diverges. Justify your conclusion.'}]
     answer: {text: 'The integral diverges because its truncated integral grows without bound.'}
     solution:
-      - {type: math-display, tex: '\int_1^b\frac{1}{x+1}\,dx=\ln(b+1)-\ln 2'}
-      - {type: paragraph, text: 'As \(b\to\infty\), \(\ln(b+1)-\ln 2\to\infty\), so the improper integral diverges.'}
-      - {type: paragraph, text: 'Alternatively, for \(x\geq1\), \(x+1\leq2x\), so \(0<\frac{1}{2x}\leq\frac{1}{x+1}\). Because \(\int_1^\infty\frac{1}{2x}\,dx\) diverges, the given integral diverges by comparison.'}
-      - {type: paragraph, text: 'With \(u=x+1\), the integral becomes \(\int_2^\infty u^{-1}\,du\), which diverges by the p-integral test with exponent one.'}
+      - {type: math-display, tex: '\int_0^1\frac{1}{x^{3/2}}\,dx=\lim_{a\to0^+}\int_a^1\frac{1}{x^{3/2}}\,dx'}
+      - {type: math-display, tex: '\int_a^1 x^{-3/2}\,dx=\left[-2x^{-1/2}\right]_a^1=\frac{2}{\sqrt{a}}-2'}
+      - {type: paragraph, text: 'As \(a\to0^+\), \(2/\sqrt{a}-2\to\infty\), so the improper integral diverges.'}
+      - {type: paragraph, text: 'Alternatively, for \(0<x\leq1\), \(x^{-3/2}\geq x^{-1}>0\). Since \(\int_0^1 x^{-1}\,dx\) diverges, the given integral diverges by direct comparison.'}
     methods:
-      - {name: shifted-p-integral, summary: 'Translate the variable and identify the resulting divergent p-integral.'}
-      - {name: truncated-integral-limit, summary: 'Evaluate the integral up to a finite upper bound and let that bound increase without limit.'}
-      - {name: direct-comparison, summary: 'Bound the integrand below on the interval by a positive multiple of a divergent p-integral.'}
-    space: {pages: 1, fits: 'Either the finite integral and its limit or the lower bound and its comparison fit in a few lines.'}
+      - {name: truncated-integral-limit, summary: 'Replace the singular endpoint by a positive lower bound, evaluate the finite integral, and take the one-sided limit.'}
+      - {name: direct-comparison, summary: 'Bound the integrand below by a positive divergent p-integrand near the singular endpoint.'}
+      - {name: p-integral-test, summary: 'Apply the finite-endpoint p-integral criterion for exponent at least one.'}
+    space: {pages: 1, fits: 'The improper limit and power antiderivative, or a one-line lower comparison, establish divergence.'}
     rubric:
       - id: c1
         skill_group: '2.C-2.E'
         kind: procedure
-        earns: 'Obtains \(\ln(b+1)-\ln 2\) for the truncated integral, or identifies a suitable comparison function such as \(1/(2x)\), or rewrites the integral by substitution as a p-integral.'
-        not_earned: 'Gives an incorrect truncated integral or offers only a comparison function that cannot establish divergence.'
-        methods: [truncated-integral-limit, direct-comparison, shifted-p-integral]
+        earns: 'Uses the correct finite-endpoint improper-integral setup with a one-sided limit, or identifies a valid comparison setup or applies the p-integral test to the singularity.'
+        setup: 'Replace the endpoint 0 with a positive lower bound approaching zero, or state a valid comparison or p-integral setup for the singularity.'
+        not_earned: 'Treats 0 as an ordinary endpoint, reverses the one-sided limit, or gives a comparison that cannot establish divergence.'
+        methods: [truncated-integral-limit, direct-comparison, p-integral-test]
         examples:
-          earning: {response: '\(\int_1^b \frac{1}{x+1}\,dx=\ln(b+1)-\ln 2\)', verdict: 'Earned: the truncated integral is evaluated correctly.'}
-          not_earning: {response: 'Compare with \(1/x\), which is larger than the given integrand.', verdict: 'Not earned: a divergent upper bound cannot establish divergence.'}
+          earning: {response: '\(\lim_{a\to0^+}\int_a^1 x^{-3/2}\,dx\)', verdict: 'Earned: the finite singular endpoint is represented by the correct one-sided limit.'}
+          not_earning: {response: '\(\int_0^1 x^{-3/2}\,dx=[-2x^{-1/2}]_0^1\)', verdict: 'Not earned: zero is substituted as an ordinary endpoint.'}
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Shows that the truncated integral tends to infinity, identifies a divergent p-integral after substitution, or gives a valid lower-bound inequality on a tail interval and establishes the divergence of the lower bound. For the limit method, a carried error in the finite endpoint constant is allowed.'
-        not_earned: 'Gives no valid reason for unbounded growth, uses an upper bound to claim divergence, or treats a zero integrand limit as a convergence test.'
+        earns: 'Obtains \(2/\sqrt{a}-2\) for the truncated integral and shows it tends to infinity, or gives a valid lower comparison with a divergent p-integral or correctly applies the p-integral criterion.'
+        not_earned: 'Uses an incorrect antiderivative or limit, compares only with a larger divergent function, or asserts divergence without a valid criterion.'
         depends: {rule: follows, point: c1}
-        methods: [truncated-integral-limit, direct-comparison, shifted-p-integral]
+        methods: [truncated-integral-limit, direct-comparison, p-integral-test]
         examples:
-          earning: {response: 'For \(x\geq1\), \(x+1\leq2x\), so \(\frac{1}{x+1}\geq\frac{1}{2x}>0\). The integral of \(1/(2x)\) from 1 to infinity diverges by the p-integral test.', verdict: 'Earned: a divergent lower bound is justified on the whole interval.'}
-          not_earning: {response: 'The integrand tends to zero, so the improper integral converges.', verdict: 'Not earned: a zero integrand limit does not establish convergence.'}
+          earning: {response: '\(\int_a^1x^{-3/2}\,dx=2/\sqrt a-2\to\infty\) as \(a\to0^+\).', verdict: 'Earned: the finite truncation is evaluated and its one-sided limit is unbounded.'}
+          not_earning: {response: 'Compare \(x^{-3/2}\) with \(x^{-2}\), whose integral diverges.', verdict: 'Not earned: \(x^{-2}\) is larger and cannot serve as a divergent lower bound.'}
       - id: c3
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'States that the given improper integral diverges and ties the conclusion to the unbounded limit or other valid divergence argument.'
+        earns: 'States that the given improper integral diverges and ties the conclusion to the unbounded one-sided limit or another valid divergence argument.'
         not_earned: 'States convergence, omits the conclusion, or asserts divergence without supporting reasoning.'
         depends: {rule: requires, point: c2}
-        methods: [truncated-integral-limit, direct-comparison, shifted-p-integral]
+        methods: [truncated-integral-limit, direct-comparison, p-integral-test]
         examples:
-          earning: {response: '\(\ln(b+1)-\ln 2\to\infty\) as \(b\to\infty\), so the given improper integral diverges.', verdict: 'Earned: the divergence conclusion follows from the unbounded limit.'}
-          not_earning: {response: '\(\ln(b+1)-\ln 2\to\infty\) as \(b\to\infty\).', verdict: 'Not earned: the response gives the limit but leaves the conclusion about the integral unstated.'}
+          earning: {response: '\(2/\sqrt a-2\to\infty\) as \(a\to0^+\), so the given improper integral diverges.', verdict: 'Earned: the divergence conclusion follows from the unbounded one-sided limit.'}
+          not_earning: {response: '\(2/\sqrt a-2\to\infty\) as \(a\to0^+\).', verdict: 'Not earned: the response gives the limit but leaves the conclusion about the integral unstated.'}

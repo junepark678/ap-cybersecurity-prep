@@ -24,7 +24,10 @@ B_TASK = (
     r"Determine whether the improper integral \(\int_2^\infty \frac{1}{x^2}\,dx\) "
     "converges, and if it does, find its value"
 )
-C_TASK = r"Determine whether \(\int_1^\infty \frac{1}{x+1}\,dx\) converges or diverges"
+C_TASK = (
+    r"Determine whether the improper integral \(\int_0^1 \frac{1}{x^{3/2}}\,dx\) "
+    "converges or diverges"
+)
 PARTS: PartConstants = {
     "a": (
         "Find the exact length of the curve",
@@ -46,8 +49,9 @@ PARTS: PartConstants = {
         [
             bound(
                 "stem",
-                r"Determine whether \(\int_<<c_lower>>^\infty "
-                r"\frac{<<c_numerator>>}{x+<<c_shift>>}\,dx\) converges or diverges. "
+                r"Determine whether the improper integral \(\int_0^<<c_upper>> "
+                r"\frac{<<c_numerator>>}{x^{<<c_power_num>>/<<c_power_den>>}}\,dx\) "
+                "converges or diverges. "
                 "Justify your conclusion.",
             )
         ],
@@ -164,23 +168,19 @@ def _check_convergent(part: dict[str, Any], values: dict[str, Fraction]) -> dict
 
 
 def _check_divergent(part: dict[str, Any], values: dict[str, Fraction]) -> None:
-    lower, numerator, shift = (values[name] for name in ("c_lower", "c_numerator", "c_shift"))
-    need(
-        lower > 0 and shift > 0 and numerator > 0,
-        "c: the integral needs a positive shifted reciprocal on a positive tail",
+    upper, numerator, power_num, power_den = (
+        values[name] for name in ("c_upper", "c_numerator", "c_power_num", "c_power_den")
     )
+    power = power_num / power_den
+    need(upper > 0 and numerator > 0 and power > 1,
+         "c: a positive power singularity at zero must be improper and divergent")
 
-    # Method 1: the coefficient of the unbounded logarithm is numerator.
-    # Method 2: x+shift <= (1+shift/lower)*x for x >= lower, so each dyadic block
-    # contributes at least half the coefficient of the divergent reciprocal lower bound.
-    comparison = numerator / (1 + shift / lower)
-    for blocks in (1, 4, 8):
-        upper = lower * 2**blocks
-        log_area = float(numerator) * math.log(float((upper + shift) / (lower + shift)))
-        need(
-            log_area >= blocks * comparison / 2 > 0,
-            "c: the logarithmic area must meet the growing dyadic lower bound",
-        )
+    # The truncated power antiderivative grows without bound as a approaches zero.
+    truncated = 2 * numerator * (1 / math.sqrt(1e-12) - 1 / math.sqrt(float(upper)))
+    need(truncated > 1e6, "c: the truncated power integral must grow without bound")
+    # On (0,1], x^(-3/2) >= x^(-1), a divergent lower p-integral.
+    need(power == Fraction(3, 2) and upper == 1 and numerator == 1,
+         "c: the reference comparison uses x^(-3/2) on (0,1]")
 
     need(
         part["answer"]
@@ -189,25 +189,24 @@ def _check_divergent(part: dict[str, Any], values: dict[str, Fraction]) -> None:
     )
     solution = part["solution"]
     need(
-        numerator == 1
-        and solution[0]["tex"]
-        == rf"\int_{lower}^b\frac{{1}}{{x+{shift}}}\,dx="
-        rf"\ln(b+{shift})-\ln {lower + shift}"
-        and rf"\(\ln(b+{shift})-\ln {lower + shift}\to\infty\)" in solution[1]["text"]
-        and rf"\(0<\frac{{{comparison.numerator}}}{{{comparison.denominator}x}}"
-        rf"\leq\frac{{1}}{{x+{shift}}}\)"
-        in solution[2]["text"]
-        and "the given integral diverges by comparison" in solution[2]["text"]
-        and rf"\(\int_{lower + shift}^\infty u^{{-1}}\,du\)" in solution[3]["text"],
-        "c: solution states both the unbounded logarithm and the divergent lower comparison",
+        solution[0]["tex"]
+        == r"\int_0^1\frac{1}{x^{3/2}}\,dx=\lim_{a\to0^+}\int_a^1\frac{1}{x^{3/2}}\,dx"
+        and solution[1]["tex"]
+        == r"\int_a^1 x^{-3/2}\,dx=\left[-2x^{-1/2}\right]_a^1=\frac{2}{\sqrt{a}}-2"
+        and r"\(2/\sqrt{a}-2\to\infty\)" in solution[2]["text"]
+        and r"\(x^{-3/2}\geq x^{-1}>0\)" in solution[3]["text"]
+        and r"\(\int_0^1 x^{-1}\,dx\)" in solution[3]["text"],
+        "c: solution gives the finite-endpoint limit and valid lower comparison",
     )
     c1, c2, c3 = part["rubric"]
     need(
-        "direct-comparison" in c1["methods"]
+        c1["skill_group"] == "2.C-2.E"
+        and c2["kind"] == "justification"
+        and "one-sided limit" in c1["earns"]
         and "direct-comparison" in c2["methods"]
         and c2["depends"] == {"rule": "follows", "point": "c1"}
         and c3["depends"] == {"rule": "requires", "point": "c2"},
-        "c: credit either proof, then require its justification for the conclusion point",
+        "c: score finite-singularity setup, divergence justification, then conclusion",
     )
 
 
