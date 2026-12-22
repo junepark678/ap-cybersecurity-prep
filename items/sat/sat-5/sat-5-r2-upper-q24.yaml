@@ -30,47 +30,48 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A usability team compared two versions of a flood-preparation guide. Readers of the revised
-    guide found evacuation routes faster, but their next-day recall of warning signs matched that
-    of readers of the original. Before the trial, the team predicted that the revision would improve
-    both lookup speed and warning recall. The results therefore show that the revision ______.
+  - A usability team tested a revised flood guide against the original. Revised-guide readers
+    located evacuation routes faster, while next-day warning-sign recall was unchanged. The team
+    had predicted gains in both measures; the study reports group averages, not individual
+    trajectories. ______, the team described its prediction as only partly borne out.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: improved route lookup and warning recall, as predicted
-  B: worked equally well for every reader, although recall stayed unchanged
-  C: met its lookup prediction, but not its prediction for warning recall
-  D: increased recall by helping readers remember warning signs while navigating
+  A: Moreover
+  B: For example
+  C: Accordingly
+  D: Likewise
 key: C
 support:
   quotes:
-  - Readers of the revised guide found evacuation routes faster, but their next-day recall of warning
-    signs matched that of readers of the original.
-  - the team predicted that the revision would improve both lookup speed and warning recall.
+  - Revised-guide readers located evacuation routes faster, while next-day warning-sign recall was
+    unchanged.
+  - The team had predicted gains in both measures; the study reports group averages, not individual
+    trajectories.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The results meet the prediction for faster lookup but not the prediction
-    for improved next-day recall.
+  text: Choice C is correct. Accordingly signals a conclusion from the two measured outcomes and
+    the group's limited scope; only route lookup improved.
 - type: paragraph
-  text: Choice A is incorrect. The trial found no improvement in next-day recall, contrary to the
-    option’s claim that both predicted outcomes occurred.
+  text: Choice A is incorrect. Moreover adds another point, but the final clause draws a conclusion
+    from the measured outcomes.
 - type: paragraph
-  text: Choice B is incorrect. The passage does not report equal benefit for every reader; it reports
-    the overall lookup and recall results.
+  text: Choice B is incorrect. The final claim is an inference from the results, not an example
+    illustrating the team's prediction.
 - type: paragraph
-  text: Choice D is incorrect. Recall matched the original guide, and the trial does not establish
-    that route lookup caused any change in remembering.
+  text: Choice D is incorrect. Likewise would indicate a parallel or similar result, but the two
+    measured outcomes differ; lookup improved and recall did not.
 distractors:
 - option: A
-  error: overstates-prediction
-  note: The trial found no improvement in next-day recall, contrary to the option’s claim that both
-    predicted outcomes occurred.
+  error: additive-transition
+  note: Moreover adds another point, but the final clause draws a conclusion from the measured
+    outcomes.
 - option: B
-  error: unsupported-group-claim
-  note: The passage does not report equal benefit for every reader; it reports the overall lookup
-    and recall results.
+  error: example-transition
+  note: The final claim is an inference from the results, not an example illustrating the team's
+    prediction.
 - option: D
-  error: unsupported-cause
-  note: Recall matched the original guide, and the trial does not establish that route lookup caused
-    any change in remembering.
+  error: similarity-transition
+  note: Likewise would indicate a parallel or similar result, but the two measured outcomes differ;
+    lookup improved and recall did not.
