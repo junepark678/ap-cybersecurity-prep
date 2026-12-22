@@ -37,19 +37,18 @@ rationale:
     As a check, \(f(t)=2t+2\) gives \(f(4x+2)=2(4x+2)+2=8x+6\), exactly the stated identity.
 - type: paragraph
   text: Choice A is incorrect. Mistakenly assumes the coefficient 8 on the right is the slope of the composite,
-    then divides by 4 incorrectly to use slope 1 and intercept −2; this gives \(9-2=7\).
+    and stops before dividing by 4, reporting \(9-2=7\) rather than applying the scale.
 - type: paragraph
-  text: Choice B is incorrect. Treats the output offset 6 as the function's intercept while using slope
-    1, so the incorrect rule \(f(t)=t+3\) gives 12 at 9.
+  text: Choice B is incorrect. Swaps the input and output offsets and solves \(4x+6=9\), giving \(x=3/4\). Substitution into \(8x+6\) gives 12.
 - type: paragraph
   text: Choice C is incorrect. Correctly finds slope 2 but miscomputes the intercept as −1, giving \(f(9)=2(9)-1=17\).
 distractors:
 - option: A
-  error: uses-unit-slope
+  error: stops-before-scaling
   note: Mistakenly assumes the coefficient 8 on the right is the slope of the composite, then divides
     by 4 incorrectly to use slope 1 and intercept −2; this gives \(9-2=7\).
 - option: B
-  error: copies-offset-as-intercept
+  error: swaps-offsets
   note: Treats the output offset 6 as the function's intercept while using slope 1, so the incorrect rule
     \(f(t)=t+3\) gives 12 at 9.
 - option: C

@@ -10,75 +10,41 @@ slot:
   difficulty: hard
   pretest: false
   format: choice-4
-  stimulus:
-    kind: none
-    graphic: none
+  stimulus: {kind: none, graphic: none}
   seconds: 105
   calculator_use: graph
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: quadratic-line-intersection-coordinate
+  task_shape: standalone-quadratic-root
   concept: nonlinear-equation
-  evidence_kind: graph-and-substitution
-  direction: find-ordinate-of-leftmost-point
+  evidence_kind: graph-and-root-selection
+  direction: find-smaller-solution
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^{2}-5x-4\) and \(y=x+2\) intersect at two points. What is the y-coordinate
-    of the leftmost intersection, to the nearest tenth?
+  text: What is the smaller solution of \(x^{<<power>>}-6x-6=<<zero>>\), to the nearest tenth?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Equating the y-expressions gives \(x^{2}-6x-6=0\), whose roots are \(3\pm\sqrt{15}\).
-    The leftmost intersection has \(x=3-\sqrt{15}\approx-0.873\). Its y-coordinate is \(x+2=5-\sqrt{15}\approx1.127\),
-    which rounds to 1.1. Independently, plotting the functions shows the leftmost crossing near \((-0.9,1.1)\).
+  text: Choice B is correct. The quadratic formula gives \(x=(6\pm\sqrt{36+24})/2=3\pm\sqrt{15}\). Since \(\sqrt{15}\approx3.873\), the smaller solution is about −0.873, which rounds to −0.9. Graphing the single expression shows its smaller zero near −0.9.
 - type: paragraph
-  text: Choice A is incorrect. Finds the smaller root \(3-\sqrt{15}\approx-0.873\) but reports its x-coordinate,
-    rounded to −0.9, instead of its y-coordinate.
+  text: Choice A is incorrect. Approximating \(\sqrt{15}\) as 4.1 instead of about 3.9 gives \(3-4.1=-1.1\).
 - type: paragraph
-  text: Choice C is incorrect. Finds the larger root \(3+\sqrt{15}\approx6.873\) but reports its x-coordinate,
-    rounded to 6.9.
+  text: Choice C is incorrect. Reversing the subtraction gives \(\sqrt{15}-3\approx0.9\).
 - type: paragraph
-  text: Choice D is incorrect. Uses the larger root \(3+\sqrt{15}\) and substitutes it into the line,
-    obtaining \(5+\sqrt{15}\approx8.873\), or 8.9.
+  text: Choice D is incorrect. Selecting the larger solution gives \(3+\sqrt{15}\approx6.9\).
 distractors:
-- option: A
-  error: reports-leftmost-abscissa
-  note: Finds the smaller root \(3-\sqrt{15}\approx-0.873\) but reports its x-coordinate, rounded to −0.9,
-    instead of its y-coordinate.
-- option: C
-  error: reports-rightmost-abscissa
-  note: Finds the larger root \(3+\sqrt{15}\approx6.873\) but reports its x-coordinate, rounded to 6.9.
-- option: D
-  error: uses-right-intersection-ordinate
-  note: Uses the larger root \(3+\sqrt{15}\) and substitutes it into the line, obtaining \(5+\sqrt{15}\approx8.873\),
-    or 8.9.
-skeleton: Set the quadratic and line equal, select the smaller intersection, then evaluate either graph
-  there.
-params:
-  quad_coefficient: 5
-  quad_constant: 4
-  line_constant: 2
-task: What is the y-coordinate of the leftmost intersection, to the nearest tenth?
+- {option: A, error: sqrt-overestimate, note: 'Approximating \(\sqrt{15}\) as 4.1 gives \(3-4.1=-1.1\).'}
+- {option: C, error: reverses-subtraction, note: 'Reversing the subtraction gives \(\sqrt{15}-3\approx0.9\).'}
+- {option: D, error: selects-larger-root, note: 'Selecting the larger solution gives \(3+\sqrt{15}\approx6.9\).'}
+skeleton: Use the quadratic formula, then choose the smaller of the two real solutions.
+params: {quad_coefficient: 6, quad_constant: 6, zero: 0, power: 2}
+task: What is the smaller solution of \(x^{<<power>>}-6x-6=<<zero>>\), to the nearest tenth?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^{2}-<<quad_coefficient>>x-<<quad_constant>>\) and \(y=x+<<line_constant>>\)
-    intersect at two points. What is the y-coordinate of the leftmost intersection, to the nearest tenth?
-options:
-  A: '-0.9'
-  B: '1.1'
-  C: '6.9'
-  D: '8.9'
+  text: What is the smaller solution of \(x^{<<power>>}-<<quad_coefficient>>x-<<quad_constant>>=<<zero>>\), to the nearest tenth?
+options: {A: '-1.1', B: '-0.9', C: '0.9', D: '6.9'}
 key: B
 calculator_path:
-- op: plot
-  expr: x^2-5*x-4
-  reads: Plot the quadratic function.
-- op: plot
-  expr: x+2
-  reads: Plot the line; identify the leftmost crossing and read its y-coordinate.
+- {op: plot, expr: x^2-6*x-6, reads: Plot the quadratic expression; identify its smaller zero.}
