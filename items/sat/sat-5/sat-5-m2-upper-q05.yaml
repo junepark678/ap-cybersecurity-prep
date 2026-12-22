@@ -30,43 +30,43 @@ fingerprint:
   direction: find-positive-root
 stem:
 - type: paragraph
-  text: A positive value of \(x\) satisfies \((x−3)(x+6) = x + 30\). What is the value of \(x\)?
+  text: A positive value of \(x\) satisfies \((x−4)(x+3) = x + 3\). What is the value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Expanding gives x² + 3x − 18 = x + 30, so x² + 2x − 48 = 0. Factoring gives
-    (x + 8)(x − 6) = 0, so the roots are −8 and 6. The positive value is 6.
+  text: Choice B is correct. Expanding gives x² − x − 12 = x + 3, so x² − 2x − 15 = 0. Factoring gives
+    (x − 5)(x + 3) = 0, so the roots are 5 and −3. The positive value is 5.
 - type: paragraph
-  text: Choice B is incorrect. Chooses the magnitude 8 of the negative root instead of the positive root
-    6.
+  text: Choice A is incorrect. Chooses the magnitude 3 of the negative root instead of the positive root
+    5.
 - type: paragraph
-  text: Choice C is incorrect. Adds the subtracted factor constant 3 to the positive root 6, obtaining
+  text: Choice C is incorrect. Adds the subtracted factor constant 4 to the positive root 5, obtaining
     9.
 - type: paragraph
-  text: Choice D is incorrect. Reports the magnitude 48 of the constant term in the quadratic as the value
+  text: Choice D is incorrect. Reports the magnitude 15 of the constant term in the quadratic as the value
     of x.
 distractors:
-- option: B
+- option: A
   error: chooses-negative-root-magnitude
-  note: Chooses the magnitude 8 of the negative root instead of the positive root 6.
+  note: Chooses the magnitude 3 of the negative root instead of the positive root 5.
 - option: C
   error: adds-factor-constant-to-root
-  note: Adds the subtracted factor constant 3 to the positive root 6, obtaining 9.
+  note: Adds the subtracted factor constant 4 to the positive root 5, obtaining 9.
 - option: D
   error: reports-constant-magnitude
-  note: Reports the magnitude 48 of the constant term in the quadratic as the value of x.
+  note: Reports the magnitude 15 of the constant term in the quadratic as the value of x.
 skeleton: Expand a product of linear factors, collect terms into a quadratic equation, and select its
   positive solution.
 params:
-  a: 3
-  b: 6
-  c: 30
+  a: 4
+  b: 3
+  c: 3
 task: What is the value of
 bindings:
 - in: stem
   text: A positive value of \(x\) satisfies \((x−<<a>>)(x+<<b>>) = x + <<c>>\). What is the value of \(x\)?
 options:
-  A: '6'
-  B: '8'
+  A: '3'
+  B: '5'
   C: '9'
-  D: '48'
-key: A
+  D: '15'
+key: B
