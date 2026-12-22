@@ -107,7 +107,7 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                r"The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x + <<e>>) + "
+                r"The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + "
                 r"<<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is "
                 r"expanded and simplified. Which expression is equivalent to it for every "
                 r"value of \(x\)?",
@@ -115,20 +115,36 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     multiplier = (a * b + g - coefficient) / d
-    constant = -a * c - multiplier * e - g * h
+    constant = -a * c + multiplier * e - g * h
+    omitted_multiplier = (b + g - coefficient) / d
+    omitted_constant = -a * c + omitted_multiplier * e - g * h
+    reversed_sign_constant = -a * c - multiplier * e - g * h
+    dropped_last_constant = -a * c + multiplier * e
     opts = item["options"]
     need(
-        multiplier == 3 and constant == -39 and opts["C"] == "x - 39",
+        multiplier == 1 and constant == 4 and omitted_multiplier == -2
+        and omitted_constant == -20 and reversed_sign_constant == -12
+        and dropped_last_constant == 5 and opts["C"] == "x + 4",
         "coefficient inference or collected constant is incorrect",
     )
     for x in (0, 2):
-        direct = a * (b * x - c) - multiplier * (d * x + e) + g * (x - h)
+        direct = a * (b * x - c) - multiplier * (d * x - e) + g * (x - h)
         need(direct == coefficient * x + constant, "substituted expression identity fails")
-    keyed(item, [k for k, v in opts.items() if v == "x - 39"])
+    need(
+        a * b + g - multiplier * d == coefficient
+        and a * (b * 0 - c) - multiplier * (d * 0 - e) + g * (0 - h) == constant,
+        "coefficient equation or independently collected constant disagrees",
+    )
+    keyed(item, [k for k, v in opts.items() if v == "x + 4"])
+
+    def expression(value: float) -> str:
+        sign = "+" if value >= 0 else "-"
+        return f"x {sign} {abs(value):g}"
+
     wrong = {
-        "first-product-arithmetic-slip": "x - 45",
-        "constant-arithmetic-slip": "x - 43",
-        "final-product-arithmetic-slip": "x - 37",
+        "first-product-arithmetic-slip": expression(omitted_constant),
+        "constant-arithmetic-slip": expression(reversed_sign_constant),
+        "final-product-arithmetic-slip": expression(dropped_last_constant),
     }
     for z in item["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
@@ -327,7 +343,7 @@ def test_changed_param_fails() -> None:
     ("item_id", "checker", "field", "value"),
     [
         ("sat-3-m2-upper-q12", check_q12, "target", 17),
-        ("sat-3-m2-upper-q13", check_q13, "e", 8),
+        ("sat-3-m2-upper-q13", check_q13, "e", 7),
     ],
 )
 def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
@@ -335,6 +351,13 @@ def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
     item["params"][field] = value
     with pytest.raises(CheckFailure):
         checker(item)
+
+
+def test_q13_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q13")
+    item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q13(item)
 
 
 def test_q14_changed_key_fails() -> None:

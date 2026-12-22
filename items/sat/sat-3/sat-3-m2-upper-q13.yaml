@@ -28,43 +28,43 @@ fingerprint:
   direction: find-equivalent-expression
 stem:
 - type: paragraph
-  text: The expression \(5(2x - 3) - k(4x + 7) + 3(x - 1)\) has an x-coefficient of 1 after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+  text: The expression \(3(3x - 1) - k(2x - 8) + 1(x - 1)\) has an x-coefficient of 8 after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The coefficient condition gives 10 − 4k + 3 = 1, so 13 − 4k = 1 and k = 3. Substituting gives 5(2x − 3) − 3(4x + 7) + 3(x − 1). Expanding yields 10x − 15 − 12x − 21 + 3x − 3; the x-coefficient is 1 and the constant is −39. Thus the expression is x − 39. As a check, at x = 0 the original expression with k = 3 and x − 39 both equal −39.
+  text: Choice C is correct. The coefficient condition gives 9 − 2k + 1 = 8, so k = 1. Substituting gives 3(3x − 1) − (2x − 8) + (x − 1). Expanding yields 9x − 3 − 2x + 8 + x − 1 = 8x + 4, so the expression is x + 4. At x = 0, both forms equal 4; at x = 2, both equal 20.
 - type: paragraph
-  text: Choice A is incorrect. When evaluating the constant from the first product, incorrectly computes 5 times 3 as 21 instead of 15, giving −21 − 21 − 3 = −45; the x-coefficient remains 1.
+  text: Choice A is incorrect. If the factor 3 on the first term's 3x is omitted while finding k, the coefficient equation becomes 3 − 2k + 1 = 8, giving k = −2. The constant is then −3 − (−2)(−8) − 1 = −20, so this error gives x − 20.
 - type: paragraph
-  text: Choice B is incorrect. Miscomputes 3 times −1 as −7 instead of −3, giving −15 − 21 − 7 = −43.
+  text: Choice B is incorrect. Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12, so the resulting expression is x − 12.
 - type: paragraph
-  text: Choice D is incorrect. Miscomputes 5 times −3 as −13 instead of −15, giving −13 − 21 − 3 = −37.
+  text: Choice D is incorrect. Dropping the final constant −1 gives −3 − (1)(−8) = 5, so the resulting expression is x + 5.
 distractors:
 - option: A
   error: first-product-arithmetic-slip
-  note: Miscomputes 5 times 3 as 21 instead of 15, giving −21 − 21 − 3 = −45.
+  note: Omitting the factor 3 on 3x gives k = −2 from 3 − 2k + 1 = 8; the constant becomes −3 − (−2)(−8) − 1 = −20.
 - option: B
   error: constant-arithmetic-slip
-  note: Miscomputes 3 times −1 as −7 instead of −3, giving −15 − 21 − 7 = −43.
+  note: Reversing the sign of the distributed constant from the k-term gives −3 + (1)(−8) − 1 = −12.
 - option: D
   error: final-product-arithmetic-slip
-  note: Miscomputes 5 times −3 as −13 instead of −15, giving −13 − 21 − 3 = −37.
-skeleton: Infer an unknown multiplier from the simplified variable coefficient, then substitute it and simplify the constant term.
+  note: Dropping the final constant −1 gives −3 − (1)(−8) = 5.
+skeleton: Infer an unknown multiplier from the simplified variable coefficient, then distribute and collect the constant term.
 params:
-  a: 5
-  b: 2
-  c: 3
-  d: 4
-  e: 7
-  g: 3
+  a: 3
+  b: 3
+  c: 1
+  d: 2
+  e: 8
+  g: 1
   h: 1
-  coefficient: 1
+  coefficient: 8
 task: Which expression is equivalent
 bindings:
 - in: stem
-  text: The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x + <<e>>) + <<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
+  text: The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + <<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is expanded and simplified. Which expression is equivalent to it for every value of \(x\)?
 options:
-  A: x - 45
-  B: x - 43
-  C: x - 39
-  D: x - 37
+  A: x - 20
+  B: x - 12
+  C: x + 4
+  D: x + 5
 key: C
