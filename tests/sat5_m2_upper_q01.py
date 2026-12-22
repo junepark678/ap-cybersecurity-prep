@@ -246,34 +246,40 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-upper-q05") if item is None else item
-    a, b, c = checks.inputs(
+    a, b, c, line_slope = checks.inputs(
         item,
         "a",
         "b",
         "c",
-        task="What is the value of",
+        "line_slope",
+        task="At what positive setting do their readings agree?",
         bindings=[
             checks.bound(
                 "stem",
-                "A positive value of \\(x\\) satisfies \\((x−<<a>>)(x+<<b>>) "
-                "= x + <<c>>\\). What is the value of \\(x\\)?",
+                "Two instruments report readings of \\((x+<<a>>)(x−<<b>>)\\) and "
+                "\\(<<line_slope>>x+<<c>>\\) for a setting \\(x\\). At what positive setting do "
+                "their readings agree?",
             )
         ],
     )
-    roots = [-b - 1, a + 2]
-    checks.need((a, b, c) == (4, 3, 12), "equation parameters changed")
+    roots = [-b - 4, a + 11]
+    checks.need((a, b, c) == (2, 3, 85), "equation parameters changed")
     checks.need(
-        (a + 2) == 6 and (a + 2 - a) * (a + 2 + b) == a + 2 + c, "positive root substitution fails"
+        line_slope == 5
+        and (a + 11) == 13
+        and (a + 11 + a) * (a + 11 - b) == line_slope * (a + 11) + c,
+        "positive root substitution fails",
     )
     checks.need(
-        (-b - 1 - a) * (-b - 1 + b) == -b - 1 + c and roots == [-4, 6], "factor roots disagree"
+        (-b - 4 + a) * (-b - 4 - b) == line_slope * (-b - 4) + c and roots == [-7, 13],
+        "factor roots disagree",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == 6])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == 13])
     wrong = {
-        "chooses-negative-root": Fraction(-4),
-        "adds-factor-constants-to-root": Fraction(13),
-        "reports-constant-magnitude": Fraction(24),
+        "chooses-negative-root": Fraction(-7),
+        "doubles-discriminant-square-root": Fraction(40),
+        "reports-constant-magnitude": Fraction(91),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -282,7 +288,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "(x−4)(x+3)=x+12; positive root 6",
+        "(x+2)(x−3)=5x+85; positive root 13",
         ["expand and factor", "verify roots in equation"],
     )
 
