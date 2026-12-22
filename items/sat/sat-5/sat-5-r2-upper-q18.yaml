@@ -31,44 +31,45 @@ passage:
   kind: text
   paragraphs:
   - A coastal observatory measured wave height at two buoys during the same storm. Buoy East registered
-    higher waves; however______ the sensors were mounted at different depths.
+    higher waves______ the sensors were mounted at different depths.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ;
-  B: ':'
-  C: .
-  D: ','
+  A: ', however, '
+  B: '; therefore, '
+  C: '; instead, '
+  D: '; however, '
 key: D
 support:
   quotes:
-  - Buoy East registered higher waves; however
+  - Buoy East registered higher waves
   - the sensors were mounted at different depths.
-  convention: comma-after-conjunctive-adverb
+  convention: semicolon-before-conjunctive-adverb-and-comma-after
 rationale:
 - type: paragraph
-  text: Choice D is correct. The comma correctly follows the conjunctive adverb however before the
-    independent clause that qualifies the observation.
+  text: Choice D is correct. The semicolon separates the complete observation from the complete
+    qualification, and the comma closes the conjunctive adverb however.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon does not follow the conjunctive adverb however to connect
-    the clause; a comma is needed after the transition.
+  text: Choice A is incorrect. The comma after however is correct, but the comma before it cannot
+    join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. A colon after however does not correctly punctuate the transition
-    before the independent clause.
+  text: Choice B is incorrect. This is punctuated correctly, but therefore claims that the differing
+    mounting depths resulted in the higher wave reading; the passage states only that the depths
+    differed.
 - type: paragraph
-  text: Choice C is incorrect. A period would end the sentence after however, leaving the lower-case
-    continuation without a grammatical connection.
+  text: Choice C is incorrect. The punctuation is valid, but instead presents the differing sensor
+    depths as a replacement for the wave reading rather than a qualification of the comparison.
 distractors:
 - option: A
   error: comma-splice
-  note: A semicolon does not follow the conjunctive adverb however to connect the clause; a comma
-    is needed after the transition.
+  note: The comma after however is correct, but the comma before it cannot join these two independent
+    clauses.
 - option: B
-  error: colon-misuse
-  note: A colon after however does not correctly punctuate the transition before the independent
-    clause.
+  error: unsupported-causal-transition
+  note: This is punctuated correctly, but therefore claims that the differing mounting depths resulted
+    in the higher wave reading; the passage states only that the depths differed.
 - option: C
-  error: missing-comma-after-transition
-  note: A period would end the sentence after however, leaving the lower-case continuation without
-    a grammatical connection.
+  error: substitution-mismatch
+  note: The punctuation is valid, but instead presents the differing sensor depths as a replacement
+    for the wave reading rather than a qualification of the comparison.
