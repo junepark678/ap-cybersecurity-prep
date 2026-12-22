@@ -23,51 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: singular-team-with-intervening-plural-and-shared-object
-  evidence_kind: intervening-modifier
-  direction: singular-subject-with-plural-nearby-noun
+  task_shape: paired-punctuation-boundary
+  concept: paired-comma-boundaries-around-nonessential-modifier
+  evidence_kind: nonessential-relative-clause
+  direction: enclose-modifier
 passage:
   kind: text
   paragraphs:
-  - In a coastal ecology lab, researchers compare snail counts recorded at several marsh sites.
-    Today, the study team, including technicians who catalog dozens of specimens each week, ______
-    the field log useful for checking whether site counts changed after a high tide.
+  - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
+    marsh stations. Two technicians check the station labels before the data are entered, and the
+    lead verifies that each count is attached to the right tide record. The lead researcher ______
+    considers the field log essential for comparing sites after a high tide.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: finds
-  B: find
-  C: found
-  D: have found
+  A: ', who coordinates the technicians’ sampling schedule,'
+  B: —who coordinates the technicians’ sampling schedule,
+  C: (who coordinates the technicians’ sampling schedule,
+  D: who coordinates the technicians’ sampling schedule,
 key: A
 support:
   quotes:
-  - Today, the study team, including technicians who catalog dozens of specimens each week
-  - the field log useful
-  convention: subject-verb-agreement
+  - a lead researcher prepares a weekly summary of snail counts
+  - who coordinates the technicians’ sampling schedule
+  - the field log essential for comparing sites after a high tide
+  convention: paired-punctuation
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Team” is the singular subject; the plural “technicians” sits inside
-    an intervening modifier. The present marker “Today” supports the simple present, and every choice
-    shares the object “the field log.”
+  text: Choice A is correct. An opening comma and the comma already printed after “schedule” enclose
+    the nonessential relative clause before the predicate “considers.”
 - type: paragraph
-  text: Choice B is incorrect. The plural verb does not agree with singular “team,” even though
-    plural “technicians” intervenes.
+  text: Choice B is incorrect. An opening em dash needs a closing em dash after “schedule,” rather
+    than the printed comma.
 - type: paragraph
-  text: Choice C is incorrect. The past verb conflicts with the explicit present-time marker “Today.”
+  text: Choice C is incorrect. An opening parenthesis needs a closing parenthesis after “schedule,”
+    rather than the printed comma.
 - type: paragraph
-  text: Choice D is incorrect. The plural auxiliary “have” disagrees with singular “team,” and the
-    present-perfect form does not match the simple present time frame.
+  text: Choice D is incorrect. Without opening punctuation, the comma after “schedule” cannot correctly
+    set off the modifier.
 distractors:
 - option: B
-  error: number-disagreement
-  note: The plural verb does not agree with singular “team,” even though plural “technicians” intervenes.
+  error: mismatched-paired-punctuation
+  note: An opening em dash needs a closing em dash after “schedule,” rather than the printed comma.
 - option: C
-  error: tense-disagreement
-  note: The past verb conflicts with the explicit present-time marker “Today.”
+  error: unclosed-parenthesis
+  note: An opening parenthesis needs a closing parenthesis after “schedule,” rather than the printed
+    comma.
 - option: D
-  error: number-and-tense
-  note: The plural auxiliary “have” disagrees with singular “team,” and the present-perfect form
-    does not match the simple present time frame.
+  error: missing-opening-boundary
+  note: Without opening punctuation, the comma after “schedule” cannot correctly set off the modifier.

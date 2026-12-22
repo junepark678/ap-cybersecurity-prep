@@ -23,52 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-prepositional-complement
-  concept: gerund-complement-after-preposition
+  task_shape: complete-conjunctive-link
+  concept: concessive-relation-between-two-effects
   evidence_kind: verb-form-and-context
   direction: preserve-uncertainty
 passage:
   kind: text
   paragraphs:
-  - A translator revising a cycle of poems recast several lines so their rhythm carried into English.
-    The new versions clarified the speakers’ shifting viewpoints ______ the uncertainty that gives
-    the cycle its meaning.
+  - A translator preparing a bilingual program compares each English line with the poem’s original
+    syntax and sound. In one passage, the speaker hesitates before naming a loss. The revision makes
+    the speaker’s identity clearer, ______ the translated line retains the hesitation and its measured
+    rhythm. The program notes explain why the pause remains, even though the wording is now more
+    direct.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: without erased
-  B: without to have erased
-  C: without erasing
-  D: without being erased
+  A: because
+  B: unless
+  C: while
+  D: after
 key: C
 support:
-  convention: gerund-after-preposition
   quotes:
-  - The new versions clarified the speakers’ shifting viewpoints
-  - the uncertainty that gives the cycle its meaning
+  - The revision makes the speaker’s identity clearer
+  - the translated line retains the hesitation and its measured rhythm
+  convention: conjunctive-relation
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Without” is a preposition and takes the gerund “erasing,” whose direct
-    object is “the uncertainty.”
+  text: Choice C is correct. “While” links the clearer identity and the retained hesitation as effects
+    that coexist in the revised line.
 - type: paragraph
-  text: Choice A is incorrect. “Erased” is a past participle, not a noun or gerund that can serve
-    as the complement of “without.”
+  text: Choice A is incorrect. “Because” presents the retained hesitation as the reason the revision
+    clarifies the speaker, although the sentence reports two effects of the revision.
 - type: paragraph
-  text: Choice B is incorrect. The preposition “without” cannot be followed by the infinitive “to
-    have erased.”
+  text: Choice B is incorrect. “Unless” turns the retained hesitation into a condition for clarifying
+    the speaker, a condition the passage does not give.
 - type: paragraph
-  text: Choice D is incorrect. “Being erased” is passive and cannot take “the uncertainty” as its
-    direct object; it also reverses what the versions do.
+  text: Choice D is incorrect. “After” gives a time sequence, but the sentence says the revision
+    both clarifies the speaker and retains the hesitation.
 distractors:
 - option: A
-  error: past-participle-after-preposition
-  note: “Erased” is a past participle, not a noun or gerund that can serve as the complement of
-    “without.”
+  error: reason-instead-of-concession
+  note: “Because” presents the retained hesitation as the reason the revision clarifies the speaker,
+    although the sentence reports two effects of the revision.
 - option: B
-  error: infinitive-after-preposition
-  note: The preposition “without” cannot be followed by the infinitive “to have erased.”
+  error: condition-instead-of-concession
+  note: “Unless” turns the retained hesitation into a condition for clarifying the speaker, a condition
+    the passage does not give.
 - option: D
-  error: passive-object-mismatch
-  note: “Being erased” is passive and cannot take “the uncertainty” as its direct object; it also
-    reverses what the versions do.
+  error: result-instead-of-concession
+  note: “After” gives a time sequence, but the sentence says the revision both clarifies the speaker
+    and retains the hesitation.

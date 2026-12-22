@@ -23,54 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: pronoun-antecedent-agreement
-  concept: singular-institution-possessor-amid-plural-curators
-  evidence_kind: singular-each-with-plural-context
-  direction: select-singular-possessive
+  task_shape: paired-punctuation-boundary
+  concept: paired-comma-relative-clause-boundary
+  evidence_kind: nonessential-relative-clause
+  direction: enclose-modifier
 passage:
   kind: text
   paragraphs:
-  - A regional archive is preparing two collections for a joint exhibit. Curators review each collection
-    in turn, comparing its registrar’s inventory with a checklist of ______ conservation needs.
-    The checklist is filed under the collection number, and the review form names one collection
-    at a time.
+  - A county records office is digitizing two decades of council minutes. Each volume has a catalog
+    card with the meeting dates, index terms, and a short note about missing pages. A clerk checks
+    the card against the scanned file, and a second clerk verifies the sequence before the volume
+    is marked complete. The catalog card ______ is the reference point for those checks.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: their
-  B: its
-  C: it's
-  D: there
+  A: —which is stored in a sleeve beside its volume,
+  B: ', which is stored in a sleeve beside its volume,'
+  C: (which is stored in a sleeve beside its volume,
+  D: which is stored in a sleeve beside its volume,
 key: B
 support:
   quotes:
-  - comparing its registrar’s inventory with a checklist of
-  - The checklist is filed under the collection number
-  - the review form names one collection at a time
-  convention: pronoun-antecedent-agreement
+  - Each volume has a catalog card
+  - which is stored in a sleeve beside its volume
+  - the reference point for those checks
+  convention: paired-punctuation
 rationale:
 - type: paragraph
-  text: Choice B is correct. “Each collection” is the singular possessor, so “its conservation needs”
-    refers to the storage needs of each collection in turn. The nearby plural “curators” does not
-    possess those needs.
+  text: Choice B is correct. The paired commas enclose the nonessential relative clause before the
+    predicate “is.”
 - type: paragraph
-  text: Choice A is incorrect. “Their” would refer to the curators, but the checklist is filed under
-    a single collection number and the form names one collection at a time.
+  text: Choice A is incorrect. An opening em dash needs a closing em dash before “is,” but the passage
+    supplies a comma.
 - type: paragraph
-  text: Choice C is incorrect. “It’s” means “it is” or “it has”; neither expansion can modify “conservation
-    needs.”
+  text: Choice C is incorrect. An opening parenthesis needs a closing parenthesis before “is,” but
+    the passage supplies a comma.
 - type: paragraph
-  text: Choice D is incorrect. “There” is a place adverb, not a possessive determiner for “conservation
-    needs.”
+  text: Choice D is incorrect. The comma after “volume” has no matching opening punctuation for
+    this nonessential modifier.
 distractors:
 - option: A
-  error: plural-antecedent
-  note: “Their” would refer to the curators, but the checklist is filed under a single collection
-    number and the form names one collection at a time.
+  error: mismatched-paired-punctuation
+  note: An opening em dash needs a closing em dash before “is,” but the passage supplies a comma.
 - option: C
-  error: possessive-apostrophe
-  note: “It’s” means “it is” or “it has”; neither expansion can modify “conservation needs.”
+  error: unclosed-parenthesis
+  note: An opening parenthesis needs a closing parenthesis before “is,” but the passage supplies
+    a comma.
 - option: D
-  error: adverb-for-possessive
-  note: “There” is a place adverb, not a possessive determiner for “conservation needs.”
+  error: missing-opening-boundary
+  note: The comma after “volume” has no matching opening punctuation for this nonessential modifier.

@@ -23,54 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: semicolon-between-clauses-with-introductory-modifier
-  evidence_kind: two-independent-clauses
-  direction: join-related-claims
+  task_shape: participial-modifier-completion
+  concept: past-participial-modifier-with-understood-object
+  evidence_kind: agent-and-modifier-form
+  direction: match-modifier-to-labels
 passage:
   kind: text
   paragraphs:
-  - A museum curator keeps one card listing pigments and another describing fabric repairs. Each
-    card answers a different storage question______read side by side, the cards reveal which materials
-    need extra support.
+  - 'A museum team compares two versions of a display label: one uses a technical term, while the
+    other defines it in everyday language. Visitors read each version and then answer the same question
+    about the artifact. When ______ side by side, the response patterns show whether the definition
+    helped visitors identify the object’s function.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: '; '
-  B: ', '
-  C: ' '
-  D: '; which '
+  A: read
+  B: reading
+  C: to read
+  D: having read
 key: A
 support:
   quotes:
-  - Each card answers a different storage question
-  - read side by side, the cards reveal which materials need extra support
-  convention: independent-clause-boundary
+  - Visitors read each version
+  - When read side by side
+  - the response patterns show whether the definition helped visitors
+  convention: participial-modifier
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. The completed sentence has two independent clauses: “Each card answers
-    a different storage question” and “read side by side, the cards reveal which materials need
-    extra support.” A semicolon correctly joins them.'
+  text: 'Choice A is correct. The opening modifier describes the label versions: they are read side
+    by side before the response patterns are compared.'
 - type: paragraph
-  text: Choice B is incorrect. The comma alone separates two independent clauses and creates a comma
-    splice.
+  text: Choice B is incorrect. “Reading side by side” makes the response patterns appear to perform
+    the reading; the label versions are read by visitors.
 - type: paragraph
-  text: Choice C is incorrect. With only a space, the second independent clause runs directly into
-    the first without a boundary.
+  text: Choice C is incorrect. “To read side by side” gives an infinitive purpose but leaves no
+    grammatical subject for the opening phrase.
 - type: paragraph
-  text: Choice D is incorrect. This yields “question; which read side by side, the cards reveal…”;
-    the clause beginning “which” then incorrectly makes “the cards reveal” a second predicate after
-    a comma.
+  text: Choice D is incorrect. “Having read side by side” makes the response patterns the readers,
+    although visitors read the labels.
 distractors:
 - option: B
-  error: comma-splice
-  note: The comma alone separates two independent clauses and creates a comma splice.
+  error: dangling-present-participle
+  note: “Reading side by side” makes the response patterns appear to perform the reading; the label
+    versions are read by visitors.
 - option: C
-  error: fused-sentence
-  note: With only a space, the second independent clause runs directly into the first without a
-    boundary.
+  error: infinitive-fragment
+  note: “To read side by side” gives an infinitive purpose but leaves no grammatical subject for
+    the opening phrase.
 - option: D
-  error: relative-clause-fragment
-  note: This yields “question; which read side by side, the cards reveal…”; the clause beginning
-    “which” then incorrectly makes “the cards reveal” a second predicate after a comma.
+  error: dangling-perfect-participle
+  note: “Having read side by side” makes the response patterns the readers, although visitors read
+    the labels.
