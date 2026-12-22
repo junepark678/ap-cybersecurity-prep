@@ -28,11 +28,11 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"For \(x>4\), the difference between the areas of two rectangular beds "
-                r"with side lengths \(x+<<a>>\), \(x-<<b>>\) and "
-                r"\(<<c>>x+<<d>>\), \(x-<<e>>\) meters is "
-                r"\((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). After expanding, "
-                r"what is the coefficient of \(x\)?",
+                r"For \(x>4\), the first bed has side lengths \(x+<<a>>\) and "
+                r"\(x-<<b>>\), and the second has side lengths \(<<c>>x+<<d>>\) and "
+                r"\(x-<<e>>\). The first bed’s area minus the second bed’s area is "
+                r"\((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). "
+                r"What is the coefficient of \(x\)?",
             )
         ],
     )

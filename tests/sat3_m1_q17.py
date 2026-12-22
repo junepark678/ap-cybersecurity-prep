@@ -301,7 +301,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "omitting the line does not produce the listed distractor boundaries",
     )
     wrong = {
-        "selects-smaller-intersection": "x ≤ 0.2 or x ≥ 10.8",
+        "selects-exterior-rays": "x ≤ 0.2 or x ≥ 10.8",
         "omits-line-expression": f"{omitted_rounded[0]} < x < {omitted_rounded[1]}",
         "includes-intersection-endpoints": f"{rounded_low} ≤ x ≤ {rounded_high}",
     }
