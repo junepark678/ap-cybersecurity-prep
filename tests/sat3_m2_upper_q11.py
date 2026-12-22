@@ -127,19 +127,22 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q14(item: dict[str, Any]) -> dict[str, Any]:
-    base, height, length = inputs(
+    base, height, surface = inputs(
         item,
         "base",
         "height",
-        "length",
+        "surface_area",
         task="What is its volume, in cubic units?",
         bindings=[
             bound(
                 "stem",
-                "The figure shows the right-triangular cross section of a prism. The prism is "
-                "<<length>> units long. What is its volume, in cubic units?",
+                "A right-triangular prism has the cross section shown. Its total surface area is "
+                "<<surface_area>> square units. What is its volume, in cubic units?",
             ),
-            bound("path", "(1/2)*<<base>>*<<height>>*<<length>>"),
+            bound(
+                "path",
+                "(1/2)*<<base>>*<<height>>*((<<surface_area>>-<<base>>*<<height>>)/(<<base>>+<<height>>+10))",
+            ),
             bound("figure", "Right-triangular cross section", "title"),
             bound("figure", "<<base>>", "segments.ab.label"),
             bound("figure", "<<height>>", "segments.ac.label"),
@@ -154,39 +157,46 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
         and spec["angles"][0]["right"],
         "figure dimensions or right angle disagree",
     )
-    answer = base * height * length / 2
+    hyp = (base**2 + height**2) ** 0.5
+    cross_area = base * height / 2
+    length = (surface - 2 * cross_area) / (base + height + hyp)
+    answer = cross_area * length
     need(
-        answer == (base * length / 2) * height == 120,
-        "triangle-area and half-box volume methods disagree",
+        hyp == 10
+        and length == 10
+        and 2 * cross_area + length * (base + height + hyp) == surface
+        and answer == 240,
+        "surface-area length derivation or volume fails",
     )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "hypotenuse-as-base": 10 * height * length / 2,
-        "surface-area-confusion": 2 * (base * height / 2) + length * (base + height + 10),
-        "base-as-length": base * height / 2 * base,
+        "omits-triangular-ends": cross_area * (surface / (base + height + hyp)),
+        "treats-surface-area-as-length": cross_area * surface,
+        "counts-one-triangle": cross_area * ((surface - cross_area) / (base + height + hyp)),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "figure dimensions and right angle; triangular prism volume",
-        ["triangle-area-times-length", "half-rectangular-prism"],
+        "right-triangle hypotenuse, surface-area equation and prism volume",
+        ["pythagorean-theorem", "solve-surface-area-for-length", "cross-section-area-times-length"],
     )
 
 
 def check_q15(item: dict[str, Any]) -> dict[str, Any]:
-    x, m, b = inputs(
+    x, change, m, b = inputs(
         item,
         "input",
+        "output_change",
         "slope",
         "intercept",
-        task="What is the value of f(−3)?",
+        task="At what input is the output 6 greater than f(−4)?",
         bindings=[
             bound(
                 "stem",
-                "The graph shows y = f(x), where f is a linear function. What is the value "
-                "of f(−<<input>>)?",
+                "The graph shows a linear function y = f(x). At what input is the output "
+                "<<output_change>> greater than f(−<<input>>)?",
             ),
             bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
             bound("figure", "y = f(x)", "curves.f.label"),
@@ -198,22 +208,26 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         sat_figures.check_svg(spec, svg) == [] and spec["curves"][0]["expr"] == f"{m}*x+{b}",
         "graph source differs from bound rule",
     )
-    need(m * (-4) + b == -5 and m * (-2) + b == -1, "graph's explanatory points disagree")
-    answer = m * (-x) + b
-    need(answer == b - m * x == (-5 + -1) / 2 == -3, "substitution and linear midpoint disagree")
+    y0, y1 = m * (-4) + b, m * 0 + b
+    rate = (y1 - y0) / 4
+    answer = -x + change / rate
+    need(
+        (y0, y1, rate, answer) == (-10, 2, 3, -2) and m * answer + b == y0 + change,
+        "graph rate and output-change inference disagree",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "nearest-plotted-output": m * (-2) + b,
-        "reports-intercept": b,
-        "positive-input-error": m * x + b,
+        "adds-output-change-to-input": -x + change,
+        "uses-wrong-rate": -x + change / (m + 1),
+        "reverses-input-direction": -x - change / rate,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "graph rule, endpoints and midpoint at queried input",
-        ["substitute-negative-input", "interpolate-between-graph-points"],
+        "infer graph rate and convert output change to input change",
+        ["read-two-graph-values", "calculate-rate", "solve-for-input"],
     )
 
 

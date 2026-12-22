@@ -30,47 +30,45 @@ fingerprint:
   direction: combine-dimensions
 stem:
 - type: paragraph
-  text: The figure shows the right-triangular cross section of a prism. The prism is 5 units long. What
-    is its volume, in cubic units?
+  text: A right-triangular prism has the cross section shown. Its total surface area is 288 square units.
+    What is its volume, in cubic units?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The cross-section area is (1/2)(8)(6) = 24 square units, so the volume is
-    24(5) = 120 cubic units. Equivalently, the prism is half of an 8-by-6-by-5 rectangular prism, whose
-    volume is 240 cubic units. The exact response is 120.
+  text: Choice A is correct. The triangle's third side is 10 by the Pythagorean theorem. The two triangular
+    ends have total area 2(24) = 48, and the three rectangles have total area (8 + 6 + 10)L = 24L.
+    Thus 48 + 24L = 288, so L = 10. The volume is (1/2)(8)(6)(10) = 240 cubic units.
 - type: paragraph
-  text: Choice B is incorrect. Using the slanted side 10 as though it were perpendicular to the 6-unit
-    side gives (1/2)(10)(6)(5) = 150.
+  text: Choice C is incorrect. Omitting the two triangular ends gives L = 288/24 = 12, then volume
+    24(12) = 288.
 - type: paragraph
-  text: Choice C is incorrect. Adding the two triangular ends and three rectangular faces gives 2(24)
-    + 5(8 + 6 + 10) = 168, a surface area rather than a volume.
+  text: Choice D is incorrect. Treating the total surface area as the prism length gives (1/2)(8)(6)(288)
+    = 6912.
 - type: paragraph
-  text: Choice D is incorrect. The cross-section area is 24, but using the 8-unit base as the prism length
-    gives 24(8) = 192.
+  text: Choice B is incorrect. Counting only one triangular end gives 24 + 24L = 288, so L = 11 and
+    volume 24(11) = 264.
 distractors:
-- option: B
-  error: hypotenuse-as-base
-  note: Using the slanted side 10 as though it were perpendicular to the 6-unit side gives (1/2)(10)(6)(5)
-    = 150.
 - option: C
-  error: surface-area-confusion
-  note: Adding the two triangular ends and three rectangular faces gives 2(24) + 5(8 + 6 + 10) = 168,
-    a surface area rather than a volume.
+  error: omits-triangular-ends
+  note: Omitting the two triangular ends gives L = 288/24 = 12, then volume 24(12) = 288.
 - option: D
-  error: base-as-length
-  note: The cross-section area is 24, but using the 8-unit base as the prism length gives 24(8) = 192.
-skeleton: Find the area of a right-triangular cross section, then multiply by the prism length.
+  error: treats-surface-area-as-length
+  note: Treating the total surface area as the prism length gives (1/2)(8)(6)(288) = 6912.
+- option: B
+  error: counts-one-triangle
+  note: Counting only one triangular end gives 24 + 24L = 288, so L = 11 and volume 24(11) = 264.
+skeleton: Derive a missing prism length from total surface area, then use the cross-section area to find volume.
 params:
   base: 8
   height: 6
-  length: 5
+  surface_area: 288
 task: What is its volume, in cubic units?
 bindings:
 - in: stem
-  text: The figure shows the right-triangular cross section of a prism. The prism is <<length>> units
-    long. What is its volume, in cubic units?
+  text: A right-triangular prism has the cross section shown. Its total surface area is <<surface_area>>
+    square units. What is its volume, in cubic units?
 - in: path
-  text: (1/2)*<<base>>*<<height>>*<<length>>
+  text: (1/2)*<<base>>*<<height>>*((<<surface_area>>-<<base>>*<<height>>)/(<<base>>+<<height>>+10))
 - in: figure
   at: title
   text: Right-triangular cross section
@@ -81,10 +79,10 @@ bindings:
   at: segments.ac.label
   text: <<height>>
 options:
-  A: '120'
-  B: '150'
-  C: '168'
-  D: '192'
+  A: '240'
+  B: '264'
+  C: '288'
+  D: '6912'
 key: A
 figure:
   spec: figures/sat-3-m2-upper-q14.fig.yaml
@@ -95,5 +93,5 @@ figure:
     angle.
 calculator_path:
 - op: evaluate
-  expr: (1/2)*8*6*5
-  reads: '120'
+  expr: (1/2)*8*6*((288-8*6)/(8+6+10))
+  reads: '240'
