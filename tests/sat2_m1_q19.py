@@ -1,5 +1,6 @@
 """Independent machine checks for SAT-2 module 1 questions 19–22."""
 
+from fractions import Fraction
 
 import pytest
 import sat_form_checks as checks
@@ -89,18 +90,15 @@ def q20(item=None):
     total_gain = overall_rate / 100 * (first_amount + second_amount)
     first_gain = first_rate / 100 * first_amount
     second_rate = (total_gain - first_gain) / second_amount * 100
-    weighted_check = (
-        first_amount * first_rate + second_amount * second_rate
-    ) / (first_amount + second_amount)
-    need(second_rate == 10, "q20 weighted rate is not 10 percent")
-    need(
-        weighted_check == overall_rate, "q20 weighted average does not recover the combined rate"
+    weighted_check = (first_amount * first_rate + second_amount * second_rate) / (
+        first_amount + second_amount
     )
+    need(second_rate == 10, "q20 weighted rate is not 10 percent")
+    need(weighted_check == overall_rate, "q20 weighted average does not recover the combined rate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == second_rate])
     need(
-        opts["A"] == overall_rate
-        - (overall_rate - first_rate) * first_amount / second_amount
+        opts["A"] == overall_rate - (overall_rate - first_rate) * first_amount / second_amount
         and opts["B"] == overall_rate
         and opts["D"] == 2 * overall_rate - first_rate,
         "q20 distractors do not reproduce",
@@ -116,46 +114,100 @@ def q20(item=None):
 def q21(item=None):
     item = load("sat-2-m1-q21") if item is None else item
     input0, output0, input1, output1, target = inputs(
-        item, "input0", "output0", "input1", "output1", "target",
+        item,
+        "input0",
+        "output0",
+        "input1",
+        "output1",
+        "target",
         task="what is",
-        bindings=[bound("stem", r"An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?")],
+        bindings=[
+            bound(
+                "stem",
+                r"An exponential function has the form \(f(t)=a\cdot r^t\), "
+                r"where \(a\) and \(r\) are positive constants. "
+                r"If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), "
+                r"what is \(f(<<target>>)\)?",
+            )
+        ],
     )
     need((input0, input1, target) == (0, 3, 5), "q21 input values changed")
     ratio = output1 / output0
     base = ratio ** (1 / (input1 - input0))
-    value = output0 * base ** target
+    value = output0 * base**target
     interval_value = output1 * ratio ** ((target - input1) / (input1 - input0))
-    need(round(base) == 3 and round(value) == round(interval_value) == 972, "q21 exponential methods disagree")
+    need(
+        round(base) == 3 and round(value) == round(interval_value) == 972,
+        "q21 exponential methods disagree",
+    )
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == value])
-    need(opts["A"] == output1 and opts["C"] == output1 * ratio and opts["D"] == output1 * base**target,
-         "q21 distractors do not reproduce")
-    return record("exact", f"r^3={ratio}, r={base}; f({target})={value}",
-                  ["derive the per-unit base, then evaluate", "extend the three-unit multiplier over the remaining two units"], None)
+    need(
+        opts["A"] == output1
+        and opts["C"] == output1 * ratio
+        and opts["D"] == output1 * base**target,
+        "q21 distractors do not reproduce",
+    )
+    return record(
+        "exact",
+        f"r^3={ratio}, r={base}; f({target})={value}",
+        [
+            "derive the per-unit base, then evaluate",
+            "extend the three-unit multiplier over the remaining two units",
+        ],
+    )
 
 
 def q22(item=None):
     item = load("sat-2-m1-q22") if item is None else item
-    a, b, rhs, ycoef = inputs(
-        item, "a", "b", "rhs", "ycoef", task=r"What is the value of \(kc\)?",
-        bindings=[bound("stem", r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+<<ycoef>>y=c\) has infinitely many solutions, where \(k\) and \(c\) are constants. Also, \(c=2k-1\). What is the value of \(kc\)?")],
+    a, b, rhs, multiplier, offset = inputs(
+        item,
+        "a",
+        "b",
+        "rhs",
+        "multiplier",
+        "offset",
+        task=r"What is the value of \(kc\)?",
+        bindings=[
+            bound(
+                "stem",
+                r"The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+my=c\) "
+                r"has infinitely many solutions, "
+                r"where \(k\), \(m\), and \(c\) are constants. Also, "
+                r"\(c=<<multiplier>>k-<<offset>>\). What is the value of \(kc\)?",
+            )
+        ],
     )
-    scale_from_relation = 1 / (2 * a - rhs)
-    scale_from_y = ycoef / b
-    k, c = a * scale_from_relation, rhs * scale_from_relation
+    scale = offset / (multiplier * a - rhs)
+    k, c, m = a * scale, rhs * scale, b * scale
     value = k * c
-    need(scale_from_relation == scale_from_y == 0.5, "q22 relation and coefficient scale disagree")
-    need(c == 2 * k - 1 and value == 15, "q22 additional relation does not solve")
-    intercept_c = ycoef * (rhs / b)
-    intercept_k = (intercept_c + 1) / 2
-    need(intercept_k == k and intercept_c == c and intercept_k * intercept_c == value,
-         "q22 relation and coefficient method disagree")
+    need(
+        scale == Fraction(1, 2) and (k, m, c, value) == (3, 2, 5, 15),
+        "q22 dependent-system scale or product is wrong",
+    )
+    need(c == multiplier * k - offset, "q22 extra relation does not hold")
+    # Eliminate the scale by expressing c as rhs/a times k in the extra relation.
+    eliminated_k = offset / (multiplier - rhs / a)
+    eliminated_c = rhs / a * eliminated_k
+    need(
+        eliminated_k == k and eliminated_c == c and eliminated_k * eliminated_c == value,
+        "q22 relation-based elimination disagrees",
+    )
     options = numeric_options(item)
     keyed(item, [key for key, val in options.items() if val == value])
-    need(options["B"] == 18 and options["C"] == a * b and options["D"] == a * rhs,
-         "q22 distractors do not reproduce")
-    return record("exact", f"scale={scale_from_relation}; k={k}, c={c}; kc={value}",
-                  ["solve the added relation for the scale", "compare coefficients and verify the added relation"], None)
+    need(
+        options["B"] == k * (multiplier * k) and options["C"] == a * b and options["D"] == a * rhs,
+        "q22 distractors do not reproduce",
+    )
+    return record(
+        "exact",
+        f"scale={scale}; k={k}, m={m}, c={c}; kc={value}",
+        [
+            "solve the added relation for the common scale",
+            "eliminate the scale using the x and constant coefficients",
+        ],
+    )
+
 
 def records():
     return {f"sat-2-m1-q{i:02d}": fn() for i, fn in zip(range(19, 23), (q19, q20, q21, q22))}
@@ -186,7 +238,7 @@ def test_q19_changed_key_is_rejected():
         q19(item)
 
 
-@pytest.mark.parametrize(("checker", "param"), [(q20, "overall_rate"), (q22, "a")])
+@pytest.mark.parametrize(("checker", "param"), [(q20, "overall_rate"), (q22, "multiplier")])
 def test_changed_parameter_is_rejected(checker, param):
     item = load(f"sat-2-m1-{checker.__name__}")
     item["params"][param] += 1

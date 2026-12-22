@@ -30,41 +30,40 @@ fingerprint:
   direction: determine-constant-product
 stem:
 - type: paragraph
-  text: The system \(6x+4y=10\) and \(kx+2y=c\) has infinitely many solutions, where \(k\) and \(c\) are
+  text: The system \(6x+4y=10\) and \(kx+my=c\) has infinitely many solutions, where \(k\), \(m\), and \(c\) are
     constants. Also, \(c=2k-1\). What is the value of \(kc\)?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. Let the second equation be \(\lambda\) times the first. Then \(k=6\lambda\) and \(c=10\lambda\). The extra condition \(c=2k−1\) gives \(10\lambda=12\lambda−1\), so \(\lambda=1/2\). Thus \(k=3\), \(c=5\), and \(kc=15\). Alternatively, the coefficient ratios from the dependent equations require \(k/6=c/10=2/4=1/2\); these values satisfy the added relation and their product is 15.'
+  text: 'Choice A is correct. Let the second equation be \(\lambda\) times the first. Then \(k=6\lambda\), \(m=4\lambda\), and \(c=10\lambda\). The extra condition \(c=2k−1\) gives \(10\lambda=12\lambda−1\), so \(\lambda=1/2\). Thus \(k=3\), \(m=2\), \(c=5\), and \(kc=15\).'
 - type: paragraph
-  text: Choice B is incorrect. If the constant is mistakenly found by subtracting the y-coefficient from
-    the right side, then \(c=10-4=6\), and the product is \(3\cdot6=18\).
+  text: Choice B is incorrect. After finding \(k=3\), dropping the \(-1\) in the extra relation gives the mistaken value \(c=2k=6\), so the product is \(3\cdot6=18\).
 - type: paragraph
   text: Choice C is incorrect. Multiplying the two coefficients in the first equation gives \(6\cdot4=24\),
     but neither coefficient is the constant \(c\).
 - type: paragraph
-  text: Choice D is incorrect. Copying the first equation’s x-coefficient and constant gives \(6\cdot10=60\).
-    The y-coefficient has been halved, so both of those values must also be halved.
+  text: Choice D is incorrect. Copying the first equation’s x-coefficient and constant gives \(6\cdot10=60\), without applying the scale required by the dependent equations.
 distractors:
 - option: B
-  error: subtracts-y-coefficient-from-constant
-  note: Incorrectly uses \(10-4=6\) for \(c\), then computes \(3\cdot6=18\).
+  error: drops-offset-in-added-relation
+  note: After finding \(k=3\), drops the \(-1\) in \(c=2k-1\), uses \(c=2k=6\), then computes \(3\cdot6=18\).
 - option: C
   error: multiplies-original-coefficients
   note: Multiplies the first equation’s coefficients, \(6\cdot4=24\), instead of finding \(k\) and \(c\).
 - option: D
   error: copies-both-original-values
-  note: Uses \(6\cdot10=60\) without scaling either factor.
+  note: Uses \(6\cdot10=60\) without applying the common scale to either value.
 skeleton: Match coefficients in dependent equations to find both constants, then apply the requested operation.
 params:
   a: 6
   b: 4
   rhs: 10
-  ycoef: 2
+  multiplier: 2
+  offset: 1
 task: What is the value of \(kc\)?
 bindings:
 - in: stem
-  text: The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+<<ycoef>>y=c\) has infinitely many solutions, where
-    \(k\) and \(c\) are constants. Also, \(c=2k-1\). What is the value of \(kc\)?
+  text: The system \(<<a>>x+<<b>>y=<<rhs>>\) and \(kx+my=c\) has infinitely many solutions, where
+    \(k\), \(m\), and \(c\) are constants. Also, \(c=<<multiplier>>k-<<offset>>\). What is the value of \(kc\)?
 options:
   A: '15'
   B: '18'

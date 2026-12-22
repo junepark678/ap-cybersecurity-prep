@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-exponential-base-from-three-unit-growth-then-extrapolate-two-units
+  task_shape: infer-exponential-base-and-extrapolate
   concept: exponential-functions
   evidence_kind: paired-function-values
   direction: evaluate-at-new-input
