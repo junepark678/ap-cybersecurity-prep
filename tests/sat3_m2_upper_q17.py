@@ -1,0 +1,276 @@
+"""Exact checks for SAT-3 m2-upper q17–q22."""
+
+from fractions import Fraction
+
+import pytest
+import sat_form_checks as checks
+from sat_form_checks import bound, entry_checks, inputs, keyed, load, need, numeric_options, record
+
+
+def q17(item):
+    a, b, c, d, e, f = inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        task="What is \\(x+y\\)?",
+        bindings=[
+            bound(
+                "stem",
+                "The system \\(<<a>>x+<<b>>y=<<c>>\\) and \\(<<d>>x<<e>>y=<<f>>\\) has solution \\((x,y)\\). What is \\(x+y\\)?",  # noqa: E501
+            )
+        ],
+    )
+    det = a * e - b * d
+    x = (c * e - b * f) / det
+    y = (a * f - c * d) / det
+    need(a * x + b * y == c and d * x + e * y == f, "computed coordinates fail system")
+    total = x + y
+    need(total == (c * (e - d) + f * (a - b)) / det, "elimination sum disagrees")
+    need(entry_checks(item, [total]) == [total], "entry key mismatch")
+    mistakes = {
+        "subtracts-coordinates": y - x,
+        "adds-coordinate-magnitudes": abs(x) + abs(y),
+        "reverses-coordinate-order": -(x + y),
+    }
+    for d0 in item["distractors"]:
+        need(Fraction(d0["value"]) == mistakes[d0["error"]], f"{d0['error']} does not reproduce")
+    return record(
+        "exact",
+        f"Cramer: ({x},{y}), sum={total}",
+        ["solve by elimination", "solve by Cramer's rule"],
+        [total],
+    )
+
+
+def q18(item):
+    a, b, c = inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        task="What is \\(x\\)?",
+        bindings=[
+            bound(
+                "stem",
+                "A real number \\(x\\) satisfies \\((x^2-<<a>>)^2=<<b>>\\), and \\(x><<c>>\\). What is \\(x\\)?",  # noqa: E501
+            )
+        ],
+    )
+    need(b == 16, "nested equation must have square root 4")
+    roots = {Fraction(x) for x in (-3, -1, 1, 3) if (x * x - a) ** 2 == b and x > c}
+    need(roots == {Fraction(3)}, f"domain-filtered roots are {roots}")
+    answer = Fraction(3)
+    need(entry_checks(item, [answer]) == [answer], "entry key mismatch")
+    wrong = {
+        "selects-inner-positive-root": Fraction(1),
+        "ignores-domain-restriction": Fraction(-3),
+        "adds-square-root-to-constant": Fraction(5),
+    }
+    for d0 in item["distractors"]:
+        need(Fraction(d0["value"]) == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+    return record(
+        "exact",
+        "solve both square branches, then apply domain",
+        ["square-root branches", "factor (x²−9)(x²−1)"],
+        [answer],
+    )
+
+
+def q19(item):
+    v1, n1, v2, n2, v3, n3 = inputs(
+        item,
+        "v1",
+        "n1",
+        "v2",
+        "n2",
+        "v3",
+        "n3",
+        task="What is the mean absolute deviation from the mean lifetime, in hours?",
+        bindings=[
+            bound("figure", "Test unit lifetimes", "title"),
+            bound("figure", "Lifetime (hours)", "x_label"),
+            bound("figure", "Number of units", "y_label"),
+            bound("figure", "<<v1>>, <<v2>>, <<v3>>", "categories"),
+            bound("figure", "Units", "series.units.label"),
+            bound("figure", "<<n1>>, <<n2>>, <<n3>>", "series.units.values"),
+        ],
+    )
+    n = n1 + n2 + n3
+    mean = (v1 * n1 + v2 * n2 + v3 * n3) / n
+    mad = (n1 * abs(v1 - mean) + n2 * abs(v2 - mean) + n3 * abs(v3 - mean)) / n
+    centered = v2 + ((v1 - v2) * n1 + (v3 - v2) * n3) / n
+    alt = (n1 * abs(v1 - centered) + n2 * abs(v2 - centered) + n3 * abs(v3 - centered)) / n
+    need(centered == mean and mad == alt, "weighted and centered calculations disagree")
+    need(
+        Fraction(item["key"][0]) == Fraction(16667, 10000)
+        and Fraction(item["key"][1]) == Fraction(1667, 1000)
+        and item["key"][2] == "5/3",
+        "MAD accepted answers changed",
+    )
+    wrong = {
+        "reports-mean": mean,
+        "unweighted-absolute-deviations": (abs(v1 - mean) + abs(v2 - mean) + abs(v3 - mean)) / 3,
+        "uses-median-for-center": (n1 * abs(v1 - v2) + n3 * abs(v3 - v2)) / n,
+    }
+    for d0 in item["distractors"]:
+        value = wrong[d0["error"]]
+        need(
+            Fraction(d0["value"]) == value.quantize(Fraction(1, 10000))
+            if hasattr(value, "quantize")
+            else (Fraction(d0["value"]) == Fraction(str(round(float(value), 4)))),
+            f"{d0['error']} does not reproduce",
+        )
+    return record(
+        "exact",
+        f"mean={mean}; weighted MAD={mad}",
+        ["weighted absolute deviations", "centered-frequency deviations"],
+        [mad],
+    )
+
+
+def q20(item):
+    e, k = inputs(
+        item,
+        "e",
+        "k",
+        task="What is the measure, in degrees, of the interior angle at R?",
+        bindings=[
+            bound(
+                "stem",
+                "In triangle \\(PQR\\), the interior angle at \\(Q\\) is <<k>> degrees greater than the interior angle at \\(P\\). The exterior angle at \\(R\\) measures \\(<<e>>\\) degrees. What is the measure, in degrees, of the interior angle at R?",  # noqa: E501
+            )
+        ],
+    )
+    p = (e - k) / 2
+    q = p + k
+    r = 180 - e
+    need(p + q == e and p + q + r == 180, "angle relations fail")
+    opts = numeric_options(item)
+    keyed(item, [letter for letter, value in opts.items() if value == r])
+    wrong = {
+        "reports-angle-p": p,
+        "misadds-angle-difference": 180 - p - (p + 1),
+        "reports-exterior-angle": e,
+    }
+    for d0 in item["distractors"]:
+        need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+    return record(
+        "exact",
+        f"remote angles {p},{q}; linear pair gives R={r}",
+        ["exterior angle theorem", "supplementary pai"],
+    )
+
+
+def q21(item):
+    a, b, c, d, e, f, g, h, j, k, m = inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "j",
+        "k",
+        "m",
+        task="What is the value of \\(4x+9\\)?",
+        bindings=[
+            bound(
+                "stem",
+                "Solve the equation \\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=<<f>>(<<g>>x+<<h>>)+<<j>>\\). What is the value of \\(<<k>>x+<<m>>\\)?",  # noqa: E501
+            )
+        ],
+    )
+    coeff = a * b + d - f * g
+    rhs = f * h + j + a * c - d * e
+    x = rhs / coeff
+    need(a * (b * x - c) + d * (x + e) == f * (g * x + h) + j, "solution fails original equation")
+    answer = k * x + m
+    need(answer == ((k * rhs) + m * coeff) / coeff, "direct expression computation disagrees")
+    opts = numeric_options(item)
+    keyed(item, [L for L, v in opts.items() if v == answer])
+    wrong = {
+        "constant-transfer-sign": k * Fraction(-1, 4) + m,
+        "misreads-expression-constant": k * x + 2,
+        "final-addition-error": k * x + 8,
+    }
+    for d0 in item["distractors"]:
+        need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+    return record(
+        "exact", f"x={x}; target={answer}", ["expand and solve", "substitute solution into target"]
+    )
+
+
+def q22(item):
+    p, a, m, b = inputs(
+        item,
+        "p",
+        "a",
+        "m",
+        "b",
+        task="What is the greater x-coordinate?",
+        bindings=[
+            bound(
+                "stem",
+                "The graphs of \\(y=(x-<<p>>)^2+<<a>>\\) and \\(y=<<m>>x+<<b>>\\) intersect at two points. Use a graphing tool to identify the intersections. What is the greater x-coordinate?",  # noqa: E501
+            ),
+            bound("path", "(x-<<p>>)^2+<<a>>"),
+            bound("path", "<<m>>*x+<<b>>"),
+        ],
+    )
+    # Equality polynomial and direct graph evaluations at both intersections.
+    roots = (Fraction(0), Fraction(4))
+    need(
+        (roots[0] - p) ** 2 + a == m * roots[0] + b and (roots[1] - p) ** 2 + a == m * roots[1] + b,
+        "intersection coordinates fail functions",
+    )
+    need(
+        (p * p + a - b) == 0 and (-2 * p - m) == -4 and roots[0] + roots[1] == 4,
+        "quadratic coefficients disagree",
+    )
+    answer = max(roots)
+    opts = numeric_options(item)
+    keyed(item, [L for L, v in opts.items() if v == answer])
+    wrong = {
+        "sign-error-in-root": Fraction(-2),
+        "selects-smaller-intersection": min(roots),
+        "uses-parabola-vertex": p,
+    }
+    for d0 in item["distractors"]:
+        need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
+    return record(
+        "exact",
+        "equal-function roots 0 and 4; choose large",
+        ["solve equality algebraically", "evaluate both functions at intersections"],
+    )
+
+
+def records():
+    return {
+        f"sat-3-m2-upper-q{i:02}": fn(load(f"sat-3-m2-upper-q{i:02}"))
+        for i, fn in zip(range(17, 23), (q17, q18, q19, q20, q21, q22), strict=True)
+    }
+
+
+def test_real_items_pass():
+    assert len(records()) == 6
+
+
+def test_changed_key_fails():
+    item = load("sat-3-m2-upper-q17")
+    item["key"] = ["5"]
+    with pytest.raises(checks.CheckFailure):
+        q17(item)
+
+
+def test_changed_param_fails():
+    item = load("sat-3-m2-upper-q17")
+    item["params"]["a"] += 1
+    with pytest.raises(checks.CheckFailure):
+        q17(item)
