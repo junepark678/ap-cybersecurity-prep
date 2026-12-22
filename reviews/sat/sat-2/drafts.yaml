@@ -86,7 +86,7 @@ rows:
   adjudication: null
 - item: sat-2-r1-q03
   response_format: choice-4
-  item_hash: 8ce65cff96702a80571c7009fa1f2cbbcba3527ed20b7249c64a5a7dd612ee79
+  item_hash: 814dfeb3059625d866c8f2642f60ac0896c3597428aa766cdaa84ddbec64d83d
   slot_hash: e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9
   author:
     model: gpt-6-luna
@@ -624,8 +624,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: clear
-      detail: no pair reported by `apcy dupes` over items/sat
+      result: flagged
+      detail: 'sat-2-r1-q16 and sat-5-r2-upper-q18: score 0.07'
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -806,7 +806,7 @@ rows:
   adjudication: null
 - item: sat-2-r1-q21
   response_format: choice-4
-  item_hash: 8eafac545550d3e46ba0be88eabf5a1383b9b689f6e121968c924ca6424dc688
+  item_hash: 763dbe7112566df2a6243bb46665cc1b0ac4e484e11a2761bd3cf9c033604aeb
   slot_hash: fbaeb1aadebc3a91b4b315b169c28ab1e2fa248b3ec98b4896e72feac9f60e02
   author:
     model: gpt-6-luna
@@ -1966,7 +1966,7 @@ rows:
   adjudication: null
 - item: sat-2-r2-lower-q23
   response_format: choice-4
-  item_hash: eb61c0174e1ec91716a179e4047b8bf45aaf6fbda6a7cf8514a7c4b77f07214a
+  item_hash: cc341785484724f6cc7adbdf048a95945c0e921f623abe5c5087c4d2e19d8395
   slot_hash: 268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f
   author:
     model: gpt-6-luna
@@ -13363,6 +13363,78 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-2/editorial/m2-upper-e9627cae-cross.md
   findings: []
+- id: sat-2-E500
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q03
+  source_sha256: acefb5405e557f08b29bc0245717721bc85e1f1b894915cafc16d529fb7bb3ce
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-d3652547-cross.md
+  findings: []
+- id: sat-2-E501
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q21
+  source_sha256: 72ec14cd30860cb406b3d26891bd508064127870497a22b24df980216c6fe909
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-d3652547-cross.md
+  findings:
+  - sat-2-F329
+- id: sat-2-E502
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q21
+  source_sha256: 74f38e17ae56d4dfa0a3f87d84fa10ac1271d82e388839def10189edcb839ee9
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-883aafff-cross.md
+  findings:
+  - sat-2-F330
+- id: sat-2-E503
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q23
+  source_sha256: bbfa0c9611e6bf4e92f63ad89df167cda11132bfcf5bfdfb0fbe3053f281e5cc
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-883aafff-cross.md
+  findings: []
+- id: sat-2-E504
+  date: '2026-12-22'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q21
+  source_sha256: 04be6e27ca47d9a8f3e0b9034ade01f8901a19f5273836225aa82fb731b1ad1e
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-f2884ea3-cross.md
+  findings: []
 findings:
 - id: sat-2-F001
   item: sat-2-r1-q02
@@ -13375,7 +13447,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: C is best, but “complicated that view” prephrases it. sat-5-r1-q03 keys the same relation as
-    “complicate” and shares confirm and conceal distractors. Rechecked in sat-2-E335.
+    “complicate” and shares confirm and conceal distractors. Rechecked in sat-2-E500.
 - id: sat-2-F003
   item: sat-2-r1-q05
   kind: ambiguity
@@ -13608,7 +13680,7 @@ findings:
   kind: rationale
   status: fixed
   summary: A is intended. In D, “they” can refer to the staff named in the preceding sentence, who could
-    preserve access while the arrangement reduced losses. Rechecked in sat-2-E130.
+    preserve access while the arrangement reduced losses. Rechecked in sat-2-E504.
 - id: sat-2-F041
   item: sat-2-r1-q22
   kind: duplicate
@@ -13689,7 +13761,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B draws a supported recommendation. The conservation setup and final move closely repeat sat-3-r2-lower-q24,
-    including keyed position B and the concession and example distractors. Rechecked in sat-2-E145.
+    including keyed position B and the concession and example distractors. Rechecked in sat-2-E503.
 - id: sat-2-F054
   item: sat-2-r2-lower-q24
   kind: rationale
@@ -13797,7 +13869,7 @@ findings:
   status: fixed
   summary: B fits, but the kept-system/added-clarity sentence and two options closely match sat-3-r2-upper-q04.
     Sat-5-r1-q02 also keys ‘refines’ for keeping the underlying feature and sharpening its effect. Rechecked
-    in sat-2-E335.
+    in sat-2-E500.
 - id: sat-2-F070
   item: sat-2-r1-q05
   kind: figure
@@ -14111,7 +14183,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B follows from retaining donor entries and adding locations. Both the preserve-and-add answer
-    and key distractor logic recur in sat-3-r2-upper-q04. Rechecked in sat-2-E335.
+    and key distractor logic recur in sat-3-r2-upper-q04. Rechecked in sat-2-E500.
 - id: sat-2-F119
   item: sat-2-r1-q05
   kind: figure
@@ -14338,7 +14410,7 @@ findings:
   status: fixed
   summary: B is supported by measured echo reduction. The C rationale wrongly infers unequal final reverberation
     from unequal reductions. The measured reduction with a residual effect closely repeats sat-5-r2-upper-q03.
-    Rechecked in sat-2-E335.
+    Rechecked in sat-2-E500.
 - id: sat-2-F156
   item: sat-2-r1-q11
   kind: figure
@@ -14785,7 +14857,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B and the measured reductions are sound. The frequency-band filter passage is applied physical
-    science, while the frozen slot is humanities. Rechecked in sat-2-E335.
+    science, while the frozen slot is humanities. Rechecked in sat-2-E500.
 - id: sat-2-F228
   item: sat-2-r1-q12
   kind: rationale
@@ -15448,3 +15520,17 @@ findings:
   summary: A (29) and all distractor calculations check out. Earlier sat-2-m1-q16 prints the exact ordered
     outputs (4, 19) recovered here, allowing students to bypass the system. Change both outputs and regenerate
     the stem, choices, and rationale. Rechecked in sat-2-E499.
+- id: sat-2-F329
+  item: sat-2-r1-q21
+  kind: duplicate
+  status: fixed
+  summary: A alone agrees with “set,” but sat-5-r2-upper-q19 uses the same three distractor structures,
+    and “In a recent review” does not establish the current review cited for present tense. Rechecked
+    in sat-2-E504.
+- id: sat-2-F330
+  item: sat-2-r1-q21
+  kind: duplicate
+  status: fixed
+  summary: A agrees with plural “recordings.” The head, singular aside, and all four verb forms map directly
+    onto sat-3-r2-upper-q20. The passage centers on seasonal bird-call research in a humanities slot.
+    Rechecked in sat-2-E504.
