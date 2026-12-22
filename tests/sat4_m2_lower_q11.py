@@ -37,10 +37,20 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         points == {(2, 18), (5, 39)}
         and spec["curves"][0]["expr"] == f"{rate}*x+{start}"
-        and spec["window"]["x"] == [0, 6]
-        and spec["window"]["y"] == [0, 48]
-        and spec["title"] == "Hopper mass y (kg) by time x (min)",
+        and spec["window"]["x"] == [0, 10]
+        and spec["window"]["y"] == [0, 80]
+        and spec["scale"] == 32
+        and spec["title"] == "Hopper mass (kg) over time (min)",
         "plotted data differ",
+    )
+    description = item["figure"]["long_description"]
+    checks.need(
+        description == sat_figures.describe_long(spec)
+        and "(0, 4)" in description
+        and "(10, 74)" in description
+        and "(2, 18)" in description
+        and "(5, 39)" in description,
+        "text alternative does not match the plotted range and labeled observations",
     )
     slope = Fraction(39 - 18, 5 - 2)
     intercept = Fraction(18) - slope * 2

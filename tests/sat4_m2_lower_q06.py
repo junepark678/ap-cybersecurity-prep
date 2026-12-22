@@ -153,7 +153,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "copies-width": Fraction(width),
         "extra-width-unit": length * (width + 1),
-        "extra-length-unit": (length + 1) * (width + 1),
+        "increases-both-side-lengths": (length + 1) * (width + 1),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")

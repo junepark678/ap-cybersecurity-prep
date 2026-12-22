@@ -1,23 +1,23 @@
 schema_version: 1
 id: sat-4-m2-lower-q11
 kind: function-graph
-title: Hopper mass y (kg) by time x (min)
+title: Hopper mass (kg) over time (min)
 window:
   x:
   - 0
-  - 6
+  - 10
   y:
   - 0
-  - 48
+  - 80
 grid:
   step: 8
-scale: 8
+scale: 32
 curves:
 - id: line
   expr: 7*x+4
   domain:
   - 0
-  - 6
+  - 10
 points:
 - curve: line
   x: 2
@@ -26,12 +26,12 @@ points:
   label:
     text: (2, 18)
     dx: 8
-    dy: -9
+    dy: -12
 - curve: line
   x: 5
   y: 39
   mark: filled
   label:
     text: (5, 39)
-    dx: -48
-    dy: -9
+    dx: -54
+    dy: -12

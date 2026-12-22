@@ -40,7 +40,7 @@ rationale:
 - type: paragraph
   text: 'Choice C is incorrect. Counts one extra centimeter in the width: 3(11+1)=36.'
 - type: paragraph
-  text: 'Choice D is incorrect. Counts one extra centimeter in each side: (3+1)(11+1)=48.'
+  text: 'Choice D is incorrect. Adds one centimeter to both measured side lengths before multiplying: (3+1)(11+1)=4·12=48.'
 distractors:
 - option: A
   error: copies-width
@@ -49,8 +49,8 @@ distractors:
   error: extra-width-unit
   note: 'Counts one extra centimeter in the width: 3(11+1)=36.'
 - option: D
-  error: extra-length-unit
-  note: 'Counts one extra centimeter in each side: (3+1)(11+1)=48.'
+  error: increases-both-side-lengths
+  note: 'Adds one centimeter to both measured side lengths before multiplying: (3+1)(11+1)=4·12=48.'
 skeleton: Multiply the perpendicular side lengths of a rectangle to find its area.
 params:
   length: 3
