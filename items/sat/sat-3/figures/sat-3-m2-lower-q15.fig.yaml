@@ -7,15 +7,21 @@ window:
   - 0
   - 4
   y:
-  - -12
-  - 4
+  - 0
+  - 14
 grid:
   step: 1
-label_every: 1
 scale: 28
 curves:
 - id: g
-  expr: -3*x+1
+  expr: 3*x+1
   domain:
   - 0
   - 4
+points:
+- curve: g
+  x: 1
+  y: 4
+- curve: g
+  x: 3
+  y: 10
