@@ -20,55 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: word-in-context
-  concept: marsh-channel-redesign
-  evidence_kind: stated-outcome
-  direction: positive-assessment
+  concept: annotated-maps-interpretation
+  evidence_kind: combined-details
+  direction: interpretive-clarity
 passage:
   kind: text
   paragraphs:
-  - 'On the edge of a tidal marsh, the town council replaced a straight concrete drain with a winding
-    channel. The new channel took longer to build, and at first several shop owners complained that the
-    work disrupted deliveries. After two rainy seasons, however, water spread across the channel''s planted
-    banks instead of rushing toward the market street. The council called the redesign ______: it had
-    reduced flood risk while restoring habitat.'
+  - In a museum essay on early city maps, curator Lena Ortiz compares a street grid with handwritten
+    notes in the margins. One map marks a public well; another records the market’s weekly closing
+    day, and a third adds the name residents used for a lane absent from official records. Ortiz
+    argues that reading the maps together makes the neighborhood’s past more ______ than any single
+    plan can. The layered evidence preserves both formal design and everyday use.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: expensive
-  B: temporary
-  C: successful
-  D: controversial
+  A: accurate
+  B: recent
+  C: legible
+  D: decorative
 key: C
 support:
   quotes:
-  - reduced flood risk while restoring habitat
+  - reading the maps together makes the neighborhood’s past more ______ than any single plan can
+  - preserves both formal design and everyday use
 rationale:
 - type: paragraph
-  text: Choice C is correct. The following clause gives two achieved aims—lower flood risk and restored
-    habitat—so successful precisely describes the redesign's result.
+  text: Choice C is correct. Ortiz combines maps and residents’ annotations to make the neighborhood’s
+    past easier to understand; legible means clear or understandable.
 - type: paragraph
-  text: Choice A is incorrect. Cost is not stated, and expense would not express the two benefits that
-    define the redesign's result.
+  text: Choice A is incorrect. The passage does not compare the maps with independent records to
+    establish which is more factually accurate.
 - type: paragraph
-  text: Choice B is incorrect. The text reports outcomes after two rainy seasons, not that the redesign
-    was short-lived.
+  text: Choice B is incorrect. The combination of sources clarifies the past; it does not make that
+    past more recent.
 - type: paragraph
-  text: Choice D is incorrect. Some shop owners initially objected to construction, but the blank characterizes
-    the redesign in light of its measured results.
+  text: Choice D is incorrect. The notes add evidence about how people used the neighborhood, rather
+    than ornamenting the maps.
 distractors:
 - option: A
-  error: cost-not-result
-  note: Cost is not stated, and expense would not express the two benefits that define the redesign's
-    result.
+  error: unsupported-certainty
+  note: The passage does not compare the maps with independent records to establish which is more
+    factually accurate.
 - option: B
-  error: duration-not-result
-  note: The text reports outcomes after two rainy seasons, not that the redesign was short-lived.
+  error: time-confusion
+  note: The combination of sources clarifies the past; it does not make that past more recent.
 - option: D
-  error: opinion-not-result
-  note: Some shop owners initially objected to construction, but the blank characterizes the redesign
-    in light of its measured results.
+  error: appearance-confusion
+  note: The notes add evidence about how people used the neighborhood, rather than ornamenting the
+    maps.

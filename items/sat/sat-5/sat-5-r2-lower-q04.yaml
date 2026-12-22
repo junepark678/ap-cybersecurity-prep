@@ -20,54 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: text-purpose
-  concept: library-layout-tradeoff
-  evidence_kind: design-details-and-effect
-  direction: joint-function
+  concept: fictional-character-shared-choice
+  evidence_kind: character-actions
+  direction: character-change
 passage:
   kind: text
   paragraphs:
-  - When architect Inez Vale redesigned the reading room, she kept the original oak shelves but moved
-    them away from the windows. The old arrangement looked orderly in the renovation drawings; in practice,
-    it blocked daylight and left the center tables dim. Vale placed low bookcases along the interior wall
-    and added narrow desks beside the windows. Visitors could still reach the full collection, while readers
-    gained brighter work surfaces. Her plan treated furniture placement as part of the room’s use, not
-    merely its appearance.
+  - In her novel, Sora gives the retired cartographer a habit of straightening every picture frame
+    in the rooms he visits. After his daughter leaves home, he begins leaving one frame slightly
+    crooked. When she returns, he asks her to choose where to hang a new family photograph. “You
+    know this wall better than I do,” he says, setting down the level he had brought.
 stem:
 - type: paragraph
   text: Which choice best describes the main purpose of the text?
 options:
-  A: To argue that historic shelves should be removed from renovated libraries
-  B: To compare the cost of two ways to renovate a reading room
-  C: To explain how Vale improved daylight while keeping books accessible
-  D: To show that visitors preferred the appearance of the original room
+  A: To argue that household photographs should be arranged symmetrically
+  B: To compare the daughter’s preferred rooms with her father’s
+  C: To show a character gradually sharing control with his daughter
+  D: To explain why the cartographer left his profession
 key: C
 support:
   quotes:
-  - Visitors could still reach the full collection
+  - begins leaving one frame slightly crooked
+  - asks her to choose where to hang a new family photograph
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The passage traces specific layout choices and their joint effect: the Visitors
-    could still reach the full collection while reading areas received more daylight.'
+  text: Choice C is correct. The framing habit shifts from exact correction to inviting his daughter’s
+    choice, showing a change in how he relates to her.
 - type: paragraph
-  text: Choice A is incorrect. Vale keeps the oak shelves, and the passage offers no general argument
-    for removing historic furnishings.
+  text: Choice A is incorrect. Sora uses the frames to reveal a character’s behavior; the passage
+    makes no recommendation about arranging photographs.
 - type: paragraph
-  text: Choice B is incorrect. No costs are given; the comparison concerns how layouts affected light
-    and use.
+  text: Choice B is incorrect. No room preferences are compared; the change concerns how the father
+    responds to his daughter.
 - type: paragraph
-  text: Choice D is incorrect. The drawings looked orderly, but no visitor preference is reported and
-    the old room was dim.
+  text: Choice D is incorrect. The passage describes his habits at home and says nothing about why
+    he retired.
 distractors:
 - option: A
-  error: opposite-action
-  note: Vale keeps the oak shelves, and the passage offers no general argument for removing historic furnishings.
+  error: general-prescription
+  note: Sora uses the frames to reveal a character’s behavior; the passage makes no recommendation
+    about arranging photographs.
 - option: B
-  error: missing-cost-comparison
-  note: No costs are given; the comparison concerns how layouts affected light and use.
+  error: unsupported-comparison
+  note: No room preferences are compared; the change concerns how the father responds to his daughter.
 - option: D
-  error: unsupported-preference
-  note: The drawings looked orderly, but no visitor preference is reported and the old room was dim.
+  error: wrong-event
+  note: The passage describes his habits at home and says nothing about why he retired.
