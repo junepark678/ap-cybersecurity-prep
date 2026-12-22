@@ -34,7 +34,7 @@ passage:
     team of five cooks moved a pot from a burner to an insulated cabinet, while another team kept
     its pot on low heat and stirred it regularly. The first method used less energy, but the stew
     cooled more near the pot's edge. Each team recorded the energy used and temperatures at four
-    points before deciding whether the cabinet could work for larger events. ______
+    points before deciding whether the cabinet could work for larger events. All five cooks on the cabinet team jointly maintained one shared record. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -48,17 +48,15 @@ support:
   convention: plural-possessive-apostrophe
   quotes:
   - A kitchen team of five cooks
-  - Each team recorded the energy used and temperatures at four points
+  - All five cooks on the cabinet team jointly maintained one shared record
 rationale:
 - type: paragraph
-  text: Choice D is correct. The apostrophe after the plural noun marks records collected by the
-    five cooks together.
+  text: Choice D is correct. The passage states that all five cabinet-team cooks jointly maintained one shared record, so the plural possessive marks the records as belonging to the group.
 - type: paragraph
   text: Choice A is incorrect. The plural noun cooks needs an apostrophe after the s to show that
     the records belong to the group.
 - type: paragraph
-  text: Choice B is incorrect. This singular possessive assigns the jointly collected records to
-    one cook, contrary to the passage.
+  text: Choice B is incorrect. This singular possessive assigns the shared record to one cook, although the passage says all five cabinet-team cooks jointly maintained it.
 - type: paragraph
   text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase.
 distractors:
