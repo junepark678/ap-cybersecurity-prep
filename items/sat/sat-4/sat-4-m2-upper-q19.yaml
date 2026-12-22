@@ -1,0 +1,128 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: conditional-probability-restricted-groups
+  concept: conditional-probability
+  evidence_kind: two-way-frequency-table
+  direction: find-proportion
+stem:
+- type: paragraph
+  text: A training center recorded whether participants in each workshop completed a certification. The
+    table shows the counts. For a randomly selected participant who completed the certification and attended
+    Workshop A or Workshop B, what is the probability that the participant attended Workshop A?
+- type: table
+  columns:
+  - Workshop
+  - Completed
+  - Did not complete
+  rows:
+  - - A
+    - '12'
+    - '18'
+  - - B
+    - '20'
+    - '10'
+  - - C
+    - '8'
+    - '32'
+  alt: Workshop A, Completed 12, Did not complete 18. Workshop B, Completed 20, Did not complete 10. Workshop
+    C, Completed 8, Did not complete 32.
+rationale:
+- type: paragraph
+  text: Choice B is correct. Among certified participants in A or B there are 12+20=32. Of those, 12 attended
+    A, so the probability is 12/32=0.375. As an independent check, the restricted certified group splits
+    into 12 in A and 20 in B, and 12/32 is the A share.
+- type: paragraph
+  text: Choice A is incorrect. Includes Workshop C in the conditional group, giving 12/(12+20+8)=0.300.
+- type: paragraph
+  text: Choice C is incorrect. Uses the A-row completion rate, 12/(12+18)=0.400, instead of conditioning
+    on completion.
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the A completed count to the B noncompletion count, then divides
+    by 40: (12+10)/40=0.550.'
+distractors:
+- option: A
+  error: includes-workshop-c
+  note: Includes Workshop C in the conditional group, giving 12/(12+20+8)=0.300.
+- option: C
+  error: reverses-conditional-counts
+  note: Uses the A-row completion rate, 12/(12+18)=0.400, instead of conditioning on completion.
+- option: D
+  error: misreads-table-entry
+  note: 'Adds the A completed count to the B noncompletion count, then divides by 40: (12+10)/40=0.550.'
+skeleton: Restrict a two-way frequency table to specified groups and outcome, then form a conditional
+  probability.
+params:
+  ac: 12
+  an: 18
+  bc: 20
+  bn: 10
+  cc: 8
+  cn: 32
+task: what is the probability that the participant attended Workshop A?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Workshop
+- in: stem
+  at: 1.columns.1
+  text: Completed
+- in: stem
+  at: 1.columns.2
+  text: Did not complete
+- in: stem
+  at: 1.rows.0.0
+  text: A
+- in: stem
+  at: 1.rows.0.1
+  text: <<ac>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<an>>
+- in: stem
+  at: 1.rows.1.0
+  text: B
+- in: stem
+  at: 1.rows.1.1
+  text: <<bc>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<bn>>
+- in: stem
+  at: 1.rows.2.0
+  text: C
+- in: stem
+  at: 1.rows.2.1
+  text: <<cc>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<cn>>
+options:
+  A: '0.300'
+  B: '0.375'
+  C: '0.400'
+  D: '0.550'
+key: B
