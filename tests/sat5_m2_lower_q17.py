@@ -168,7 +168,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     half = chord / 2
     radius_sq = half**2 + distance**2
     checks.need(
-        half == 6 and radius_sq == 100 and radius_sq == 10**2, "radius calculations disagree"
+        half == 5 and radius_sq == 106 and radius_sq == 106, "radius calculations disagree"
     )
     opts = {
         k: Fraction(checks.bc_items.plain_option(v).replace(r"\pi", "").strip())
@@ -186,7 +186,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "r²=6²+8²=100; area=100π",
+        "r²=5²+9²=106; area=106π",
         ["Pythagorean theorem", "verify chord from radius"],
         [radius_sq],
     )
@@ -218,13 +218,13 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     rhs_m, rhs_c = e, e * f + g
     ans = (rhs_c - lhs_c) / (lhs_m - rhs_m)
     check_lhs, check_rhs = a * (b * ans - c) - d, e * (ans + f) + g
-    checks.need(ans == 8 and check_lhs == check_rhs == 47, "equation solutions disagree")
+    checks.need(ans == 5 and check_lhs == check_rhs == 32, "equation solutions disagree")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "drops-right-constant": Fraction(29, 5),
-        "reverses-left-constant-sign": 6,
-        "partial-distribution-left": Fraction(31, 5),
+        "drops-right-constant": Fraction(13, 4),
+        "reverses-left-constant-sign": Fraction(17, 4),
+        "partial-distribution-left": Fraction(7, 2),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -232,7 +232,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "8x−17=3x+23; x=8",
+        "10x−18=2x+22; x=5",
         ["expand and isolate x", "substitute into original equation"],
         [ans],
     )
@@ -253,9 +253,9 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 (
-                    "A quadratic function (f) has the form (f(x)=x^<<power>>+px+q), "
-                    "where (p) and (q) are constants. If (f(<<xone>>)=<<fone>>) "
-                    "and (f(<<xtwo>>)=<<ftwo>>), what is (f(<<target>>))?"
+                    r"A quadratic function \(f\) has the form \(f(x)=x^{<<power>>}+px+q\), "
+                    r"where \(p\) and \(q\) are constants. If \(f(<<xone>>)=<<fone>>\) "
+                    r"and \(f(<<xtwo>>)=<<ftwo>>\), what is \(f(<<target>>)\)?"
                 ),
             )
         ],
@@ -272,7 +272,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "constant-from-output": 31,
+        "constant-from-output": 30,
         "doubles-constant-at-evaluation": 34,
         "ignores-square-output-change": 41,
     }
