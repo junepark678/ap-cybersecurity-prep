@@ -42,7 +42,7 @@ stem:
   text: Which choice best describes the function of the final sentence in the text as a whole?
 options:
   A: It shifts attention to how the neighborhood changed as the two women grew older.
-  B: It shows that Saira’s unanswered reply leads Irene to value details she had once dismissed.
+  B: It shows Irene finding new significance in the details she once skimmed.
   C: It shows Irene rereading the letters to verify whether Saira’s gallery accounts are accurate.
   D: It summarizes the letters’ topics without showing a change in Irene’s response.
 key: B
@@ -52,9 +52,8 @@ support:
   - lingered over the ordinary details
 rationale:
 - type: paragraph
-  text: Choice B is correct. Earlier, Irene called the neighborhood memories trivial and skimmed
-    them. After her reply goes unanswered, she lingers over those same ordinary details, revealing
-    a changed regard for them.
+  text: 'Choice B is correct. The final sentence focuses on Irene’s changed attention: she now considers
+    meaningful details that she previously skimmed.'
 - type: paragraph
   text: Choice A is incorrect. The final action concerns Irene’s reading of the letters, not changes
     in the neighborhood.

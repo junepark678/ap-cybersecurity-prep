@@ -24,58 +24,64 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: interpret-recorded-counts
-  concept: ticket-totals-and-rider-breadth
-  evidence_kind: monthly-ticket-totals-and-purchaser-limits
-  direction: sales-increase-distinct-riders-unknown
+  concept: ferry-tickets-and-registered-riders
+  evidence_kind: monthly-ticket-and-passholder-counts
+  direction: passholder-growth-known-overall-change-unknown
 passage:
   kind: text
   paragraphs:
-  - 'A coastal town''s ferry office began posting the next day''s departure times at each landing.
+  - 'A coastal town’s ferry office began posting the next day’s departure times at each landing.
     Its summaries list ticket sales across the route: 412 tickets in one month and 438 in the next.
-    The counts include tickets bought by the same person on separate trips, and the office did not
-    record how many different riders purchased them. The later month had an extra holiday sailing,
-    but the summaries provide no breakdown by sailing or purchaser. A council member described the
-    totals as evidence that the route reached a broader public. The office manager cautioned that
-    ticket counts can show how many fares were sold, while leaving the number and range of distinct
-    riders unknown.'
+    Some riders use registered monthly passes; the office separately counted 96 passholders riding
+    in the first month and 121 in the next. Those counts identify distinct passholders, but the
+    office did not identify other ticket buyers or track whether they rode more than once. The later
+    month also had an extra holiday sailing. A council member points to the totals as evidence that
+    the route reached a broader public. What can the records establish?'
 stem:
 - type: paragraph
   text: Which conclusion about the council member’s claim is best supported by the passage?
 options:
-  A: The ticket total rose by 26, but the summaries do not show whether more distinct people rode.
-  B: The route had exactly 26 more distinct riders in the later month.
-  C: The later month’s 438 tickets represent fewer riders because repeat purchases are included.
-  D: The two totals establish that the same set of riders used the route in both months.
+  A: Ticket sales rose by 26, and passholder use rose by 25; the change in total distinct riders
+    remains unknown.
+  B: Ticket sales rose by 26, so the 25 additional passholders prove that overall distinct ridership
+    increased.
+  C: Ticket sales rose by 26, but the 25 additional passholders must be repeat riders among the
+    earlier month’s users.
+  D: Ticket sales rose by 26, while the added holiday sailing means the passholder increase cannot
+    be established.
 key: A
 support:
   quotes:
   - 412 tickets in one month and 438 in the next
-  - counts include tickets bought by the same person on separate trips
-  - did not record how many different riders purchased them
+  - 96 passholders riding in the first month and 121 in the next
+  - did not identify other ticket buyers or track whether they rode more than once
 rationale:
 - type: paragraph
-  text: Choice A is correct. The totals are 412 and 438, a rise of 26 tickets. Because repeat purchases
-    are counted and purchasers are not identified, the summaries cannot establish whether the number
-    of distinct riders increased.
+  text: Choice A is correct. Ticket sales rose from 412 to 438, a difference of 26; separately,
+    the recorded number of distinct passholders rose from 96 to 121. The records do not identify
+    other buyers or show whether they repeated trips, so the change in total distinct ridership
+    cannot be determined.
 - type: paragraph
-  text: Choice B is incorrect. A ticket may be a repeat purchase by the same person, so the difference
-    is not a count of new distinct riders.
+  text: Choice B is incorrect. The passholder count establishes growth among passholders only. Without
+    identifying other buyers and repeat trips, the records cannot establish the direction of change
+    in all distinct riders.
 - type: paragraph
-  text: Choice C is incorrect. The summaries give no purchaser identities or repeat-purchase totals
-    from which to infer fewer riders.
+  text: Choice C is incorrect. Nothing links the 25 additional passholders to earlier-month riders;
+    they may be different people, and other buyers are untracked.
 - type: paragraph
-  text: Choice D is incorrect. No breakdown links purchasers across months, so the totals do not
-    identify a shared or unchanged rider group.
+  text: Choice D is incorrect. The office provides passholder counts for both months, and 121 is
+    greater than 96. The extra sailing does not erase that recorded increase.
 distractors:
 - option: B
   error: equates-tickets-and-riders
-  note: A ticket may be a repeat purchase by the same person, so the difference is not a count of
-    new distinct riders.
+  note: The passholder count establishes growth among passholders only. Without identifying other
+    buyers and repeat trips, the records cannot establish the direction of change in all distinct
+    riders.
 - option: C
   error: unsupported-rider-decrease
-  note: The summaries give no purchaser identities or repeat-purchase totals from which to infer
-    fewer riders.
+  note: Nothing links the 25 additional passholders to earlier-month riders; they may be different
+    people, and other buyers are untracked.
 - option: D
   error: assumes-same-riders
-  note: No breakdown links purchasers across months, so the totals do not identify a shared or unchanged
-    rider group.
+  note: The office provides passholder counts for both months, and 121 is greater than 96. The extra
+    sailing does not erase that recorded increase.
