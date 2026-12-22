@@ -38,7 +38,7 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ', that was drawn by stage manager Mara Venn'
-  B: ' that was drawn by stage manager Mara Venn,'
+  B: ' that stage manager Mara Venn, drew'
   C: ', that stage manager Mara Venn drew,'
   D: ' that stage manager Mara Venn drew'
 key: D
@@ -54,7 +54,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. The comma detaches a clause introduced by “that”; Standard English uses “that” here as an integrated relative marker.
 - type: paragraph
-  text: Choice B is incorrect. The comma before “while” is stray; it separates the main clause from its following while clause.
+  text: Choice B is incorrect. The comma separates the subject “Mara Venn” from the verb “drew” in the identifying clause.
 - type: paragraph
   text: Choice C is incorrect. The paired commas detach a clause introduced by “that”; Standard English
     uses “that” here as an integrated relative marker.
@@ -66,5 +66,5 @@ distractors:
   error: supplementary-relative-clause
   note: The paired commas detach a clause introduced by “that,” which is an integrated relative marker here.
 - option: B
-  error: unpaired-comma-after-restrictive-clause
-  note: The comma before “while” is stray and separates the main clause from its following while clause.
+  error: comma-between-subject-and-verb
+  note: The comma separates the subject “Mara Venn” from the verb “drew” in the identifying clause.

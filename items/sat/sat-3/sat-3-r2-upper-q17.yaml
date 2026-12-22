@@ -60,10 +60,10 @@ rationale:
 - type: paragraph
   text: Choice D is incorrect. “Measures” and “percentages” are plural, but the appositive refers to the singular “proportion.”
 distractors:
-- option: B
+- option: A
   error: missing-opening-comma
   note: The appositive needs an opening comma after “leaves” as well as its closing comma.
-- option: A
+- option: B
   error: missing-closing-comma
   note: The appositive needs a closing comma before “appears” as well as its opening comma.
 - option: D
