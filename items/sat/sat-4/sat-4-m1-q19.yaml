@@ -36,7 +36,7 @@ stem:
   text: What is the circumference of the circle?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(16/2=8\). The right triangle with legs 8 and 15 has radius \(r=\sqrt{8^2+15^2}=17\). Thus the circumference is \(2\pi r=34\pi\). As an independent check, the diameter is the hypotenuse of a right triangle with legs 16 and 30, so it is \(\sqrt{16^2+30^2}=34\), giving circumference \(34\pi\).
+  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(16/2=8\). The right triangle with legs 8 and 15 has radius \(r=\sqrt{8^2+15^2}=17\). Thus the circumference is \(2\pi r=34\pi\). For an independent check, let \(E\) be the point opposite \(C\) on the circle, so \(CE\) is a diameter. Since the angle at \(A\) subtends a diameter, triangle \(CAE\) is right at \(A\). \(O\) is the midpoint of \(CE\), and \(D\) is the midpoint of \(AC\) because the perpendicular from \(O\) bisects chord \(AC\). Thus \(OD\) joins the midpoints of two sides of triangle \(CAE\), so it is a midsegment and \(AE=2(15)=30\). Therefore \(CE=\sqrt{16^2+30^2}=34\), giving circumference \(34\pi\).
 - type: paragraph
   text: Choice B is incorrect. Treats the center-to-chord distance 15 as the diameter and applies \(C=\pi d\), giving \(15\pi\).
 - type: paragraph
