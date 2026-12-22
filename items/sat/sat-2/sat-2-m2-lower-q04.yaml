@@ -34,14 +34,12 @@ stem:
     days. The scatterplot shows the measurements.
 - type: figure
 - type: paragraph
-  text: Using the least-squares line for the plotted data, what depth does the model
-    predict for day 5?
+  text: The least-squares line is y = 2.8x + 2. What depth does the model predict for day 5?
 rationale:
 - type: paragraph
-  text: Choice C is correct. For the four points, n = 4, Σx = 10, Σy = 36, Σx² = 30,
-    and Σxy = 104. The least-squares slope is [4(104) − 10(36)]/[4(30) − 10²] = 2.8,
-    and the intercept is 36/4 − 2.8(10/4) = 2. The model predicts 2.8(5) + 2 = 16
-    meters on day 5.
+  text: Choice C is correct. Substituting day 5 into the given model gives 2.8(5) + 2 = 16
+    meters. Choice A uses day 4, choice B omits the intercept, and choice D extends
+    only the last observed rise.
 - type: paragraph
   text: Choice A is incorrect. Evaluating the fitted line at day 4 instead of day
     5 gives 2.8(4) + 2 = 13.2 meters.
@@ -65,6 +63,8 @@ skeleton: Fit a least-squares line to paired measurements and evaluate it at a l
   input.
 params:
   week: 5
+  slope: 2.8
+  intercept: 2
   x1: 1
   x2: 2
   x3: 3
@@ -73,11 +73,10 @@ params:
   y2: 8
   y3: 9
   y4: 14
-task: what depth does the model predict for day 5?
+task: What depth does the model predict for day 5?
 bindings:
 - in: stem
-  text: Using the least-squares line for the plotted data, what depth does the model
-    predict for day <<week>>?
+  text: The least-squares line is y = <<slope>>x + <<intercept>>. What depth does the model predict for day <<week>>?
 - in: figure
   at: title
   text: Reservoir depth by day
@@ -100,12 +99,6 @@ options:
   D: '19.0'
 key: C
 calculator_path:
-- op: evaluate
-  expr: (4*(1*5+2*8+3*9+4*14)-(1+2+3+4)*(5+8+9+14))/(4*(1^2+2^2+3^2+4^2)-(1+2+3+4)^2)
-  reads: '2.8'
-- op: evaluate
-  expr: (5+8+9+14)/4-2.8*(1+2+3+4)/4
-  reads: '2'
 - op: evaluate
   expr: 2.8*5+2
   reads: '16'

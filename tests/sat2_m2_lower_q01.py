@@ -142,9 +142,11 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m2-lower-q04") if item is None else item
-    day, *xy = checks.inputs(
+    day, slope_input, intercept_input, *xy = checks.inputs(
         item,
         "week",
+        "slope",
+        "intercept",
         "x1",
         "x2",
         "x3",
@@ -153,14 +155,13 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "y2",
         "y3",
         "y4",
-        task="what depth does the model predict for day 5?",
+        task="What depth does the model predict for day 5?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "Using the least-squares line for the plotted data, what depth does the model "
-                    "predict "
-                    "for day <<week>>?"
+                    "The least-squares line is y = <<slope>>x + <<intercept>>. What depth "
+                    "does the model predict for day <<week>>?"
                 ),
             ),
             checks.bound("figure", "Reservoir depth by day", "title"),
@@ -171,6 +172,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     xs, ys = xy[:4], xy[4:]
+    checks.need(slope_input == Fraction(14, 5) and intercept_input == 2, "model inputs differ")
     spec = figure(item)
     checks.need(
         [(p["x"], p["y"]) for p in spec["points"]] == list(zip(xs, ys, strict=True)),
@@ -186,7 +188,8 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         (x - Fraction(sx, n)) * (y - Fraction(sy, n)) for x, y in zip(xs, ys, strict=True)
     ) / sum((x - Fraction(sx, n)) ** 2 for x in xs)
     checks.need(
-        slope == centered and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
+        slope == centered and slope == slope_input and intercept == intercept_input
+        and pred == Fraction(sy, n) + centered * (day - Fraction(sx, n)),
         "regression methods disagree",
     )
     opts = checks.numeric_options(item)
