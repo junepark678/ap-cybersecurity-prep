@@ -30,7 +30,7 @@ fingerprint:
   direction: find-remaining-area
 stem:
 - type: paragraph
-  text: A rectangle has perimeter 52 and width 2 more than height. A centered circle is 2 from each vertical side and 1 from each horizontal side. With π=3, what panel area remains after cutting out the circle?
+  text: A rectangle has a 52-inch perimeter and is 2 inches wider than tall. A centered circle is 2 inches from each vertical side and 1 inch from each horizontal side. With π=3, find the remaining panel area in square inches.
 rationale:
 - type: paragraph
   text: Choice B is correct. If the height is h, the width is h+2; the perimeter gives 2(h+h+2)=52,
@@ -40,23 +40,21 @@ rationale:
     As a second method, the semiperimeter is 26; the dimensions are 26/2±2/2=14 and 12. The two
     independent clearance calculations both give radius 5, so 14×12−3×5²=93.
 - type: paragraph
-  text: Choice A is incorrect. Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from
-    168, giving 21.
+  text: Choice A is incorrect. Subtracts only one 1-inch horizontal clearance from the 14-inch width, then calculates 13×12−3×5²=81.
 - type: paragraph
-  text: Choice C is incorrect. Finds the panel area but forgets to subtract the opening area, giving 168.
+  text: Choice C is incorrect. Uses radius 4 rather than 5 after incorrectly combining the 2-inch and 1-inch clearances as a 2-inch reduction to the diameter, giving 168−3×4²=120.
 - type: paragraph
-  text: Choice D is incorrect. Finds the panel area 168 and adds the opening area 75 instead of subtracting
-    it, giving 243.
+  text: Choice D is incorrect. Subtracts the circumference 2×3×5=30 from the panel area 168, treating a length as an area, and gets 138.
 distractors:
 - option: A
-  error: adds-clearance-to-radius
-  note: Adds a 2-inch clearance to the 5-inch radius, then subtracts 3×7² from 168, giving 21.
+  error: subtracts-one-clearance-strip
+  note: Subtracts only one 1-inch horizontal clearance from the width, then calculates 13×12−3×5²=81.
 - option: C
-  error: skips-opening-subtraction
-  note: Finds the panel area but forgets to subtract the opening area, giving 168.
+  error: combines-unequal-clearances
+  note: Uses radius 4 rather than 5 after incorrectly combining the 2-inch and 1-inch clearances as a 2-inch diameter reduction, giving 168−3×4²=120.
 - option: D
-  error: adds-opening-area
-  note: Finds the panel area 168 and adds the opening area 75 instead of subtracting it, giving 243.
+  error: subtracts-circumference-as-area
+  note: Subtracts circumference 2×3×5=30 from the area 168, obtaining 138.
 skeleton: Use the two clearances and the panel width to infer the opening diameter, halve it for the radius,
   then subtract the circular opening area from the rectangle area.
 params:
@@ -65,17 +63,17 @@ params:
   vertical_clearance: 2
   horizontal_clearance: 1
   pi: 3
-task: what panel area remains after cutting out the circle?
+task: find the remaining panel area in square inches.
 bindings:
 - in: stem
-  text: A rectangle has perimeter <<perimeter>> and width <<width_difference>> more than height. A centered circle is <<vertical_clearance>> from each vertical side and <<horizontal_clearance>> from each horizontal side. With π=<<pi>>, what panel area remains after cutting out the circle?
+  text: A rectangle has a <<perimeter>>-inch perimeter and is <<width_difference>> inches wider than tall. A centered circle is <<vertical_clearance>> inches from each vertical side and <<horizontal_clearance>> inch from each horizontal side. With π=<<pi>>, find the remaining panel area in square inches.
 - in: path
   text: ((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2
 options:
-  A: '21'
+  A: '81'
   B: '93'
-  C: '168'
-  D: '243'
+  C: '120'
+  D: '138'
 key: B
 calculator_path:
 - op: evaluate
