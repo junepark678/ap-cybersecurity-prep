@@ -23,57 +23,56 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-conventions
-  concept: complex-series-final-conjunction
-  evidence_kind: sentence-structure
-  direction: separates-complex-list-items
+  task_shape: relative-clause-completion
+  concept: relative-pronoun-antecedent-agreement
+  evidence_kind: noun-phrase-antecedent
+  direction: agree-with-antecedent
 passage:
   kind: text
   paragraphs:
   - 'At a coastal research station, marine botanists test how eelgrass seedlings respond to different
     water temperatures. Each tray holds seedlings from the same collection, and the team keeps light
     and salinity constant. After six weeks, researchers record three measures for each temperature
-    group: the survival rate, calculated from tray counts; the mean root length, measured from five
-    seedlings per ______. The team will repeat the trial before recommending conditions for restoration
-    beds.'
+    group: the survival rate, calculated from tray counts; the mean root length, measured for five
+    seedlings in each tray; and the proportion of seedlings with new leaves, ______. The team will
+    repeat the trial before recommending conditions for restoration beds.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: tray, and the proportion of seedlings with new leaves, recorded at the final inspection
-  B: tray; and the proportion of seedlings with new leaves; recorded at the final inspection
-  C: tray; and the proportion of seedlings with new leaves, recorded at the final inspection
-  D: 'tray: and the proportion of seedlings with new leaves, recorded at the final inspection'
+  A: which are noted during the final inspection
+  B: that are noted during the final inspection
+  C: which is noted during the final inspection
+  D: which noting during the final inspection
 key: C
 support:
   quotes:
   - 'researchers record three measures for each temperature group: the survival rate, calculated
-    from tray counts; the mean root length, measured from five seedlings per tray; and the proportion
-    of seedlings with new leaves, recorded at the final inspection.'
+    from tray counts; the mean root length, measured for five seedlings in each tray; and the proportion
+    of seedlings with new leaves, ______.'
   convention: items-in-series
 rationale:
 - type: paragraph
-  text: Choice C is correct. The first two measures contain internal commas, so semicolons separate
-    the complex list items; and correctly introduces the third measure after the semicolon.
+  text: Choice C is correct. Which refers to the proportion of seedlings with new leaves, and the
+    singular verb is agrees with that noun phrase; the relative clause supplies how the measure
+    is recorded.
 - type: paragraph
-  text: Choice A is incorrect. A comma does not clearly separate the third item from the preceding
-    item, which already contains an internal comma.
+  text: Choice A is incorrect. The antecedent proportion is singular, so the relative clause takes
+    is rather than are.
 - type: paragraph
-  text: Choice B is incorrect. The semicolon after “leaves” wrongly separates the noun phrase from
-    its nonessential participial description.
+  text: Choice B is incorrect. The singular antecedent proportion requires a singular verb in the
+    clause introduced by that; are incorrectly treats the seedlings as the antecedent.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot replace the semicolon that separates the final item
-    from the already-started complex series.
+  text: Choice D is incorrect. Which must introduce a finite clause here; noting alone cannot complete
+    the relative clause.
 distractors:
 - option: A
-  error: comma-in-complex-series
-  note: A comma does not clearly separate the third item from the preceding item, which already
-    contains an internal comma.
+  error: singular-antecedent-plural-verb
+  note: The antecedent proportion is singular, so the relative clause takes is rather than are.
 - option: B
-  error: semicolon-before-supplement
-  note: The semicolon after “leaves” wrongly separates the noun phrase from its nonessential participial
-    description.
+  error: that-clause-number-disagreement
+  note: The singular antecedent proportion requires a singular verb in the clause introduced by
+    that; are incorrectly treats the seedlings as the antecedent.
 - option: D
-  error: colon-inside-series
-  note: A colon cannot replace the semicolon that separates the final item from the already-started
-    complex series.
+  error: nonfinite-relative-clause
+  note: Which must introduce a finite clause here; noting alone cannot complete the relative clause.

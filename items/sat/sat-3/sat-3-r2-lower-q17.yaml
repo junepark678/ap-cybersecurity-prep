@@ -23,50 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
-  concept: causal-subordinator-boundary
-  evidence_kind: independent-and-dependent-clauses
-  direction: join-reason
+  task_shape: relative-clause-completion
+  concept: relative-clause-attachment-and-agreement
+  evidence_kind: antecedent-and-clause-structure
+  direction: connect-explanation
 passage:
   kind: text
   paragraphs:
   - In a materials lab, technicians weighed cedar strips before and after a humid week. Strips sealed
-    with a thin resin coating retained more water than untreated strips ______ the coating slowed
-    moisture loss through the wood surface.
+    with a thin resin coating retained more water than untreated strips. The technicians concluded
+    that the coating formed a seal, ______ untreated strips lost more moisture through the wood
+    surface. This comparison helped the team refine its moisture-control procedure.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: because,
-  B: because
-  C: because;
-  D: because, therefore
+  A: that explain why
+  B: which explains why
+  C: which explaining why
+  D: which explains that why
 key: B
 support:
   quotes:
-  - Strips sealed with a thin resin coating retained more water than untreated strips ______ the
-    coating slowed moisture loss through the wood surface.
-  convention: subordinating-conjunction
+  - Strips sealed with a thin resin coating retained more water than untreated strips.
+  - the coating formed a seal
+  - untreated strips lost more moisture through the wood surface.
+  convention: relative-clause-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. Because directly introduces the dependent clause “the coating slowed
-    moisture loss through the wood surface,” giving the cause of the strips’ greater water retention.
+  text: Choice B is correct. The singular relative pronoun which refers to the coating forming a
+    seal; explains agrees with which, and why introduces the reason the untreated strips lost more
+    moisture.
 - type: paragraph
-  text: Choice A is incorrect. The comma separates because from the dependent clause it must introduce.
+  text: Choice A is incorrect. That refers to the singular seal, so the verb must be explains.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate because from the dependent clause it
-    introduces.
+  text: Choice C is incorrect. Which must be followed by a finite verb here; explaining leaves the
+    clause without one.
 - type: paragraph
-  text: Choice D is incorrect. The comma separates because from its clause, and therefore presents
-    that clause as a consequence even though it gives the cause of retention.
+  text: Choice D is incorrect. That cannot be inserted between explains and the embedded why-clause.
 distractors:
 - option: A
-  error: comma-after-subordinator
-  note: The comma separates because from the dependent clause it must introduce.
+  error: relative-pronoun-agreement
+  note: That refers to the singular seal, so the verb must be explains.
 - option: C
-  error: semicolon-after-subordinator
-  note: A semicolon cannot separate because from the dependent clause it introduces.
+  error: relative-clause-form
+  note: Which must be followed by a finite verb here; explaining leaves the clause without one.
 - option: D
-  error: broken-conjunction-and-direction
-  note: The comma separates because from its clause, and therefore presents that clause as a consequence
-    even though it gives the cause of retention.
+  error: double-subordinator
+  note: That cannot be inserted between explains and the embedded why-clause.
