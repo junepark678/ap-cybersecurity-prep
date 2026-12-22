@@ -24,45 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: difference-of-squared-binomial-conjugates
+  task_shape: difference-of-squared-binomial-conjugates-new-shift
   concept: equivalent-expressions
   evidence_kind: symbolic-expansion
   direction: find-linear-coefficient
 stem:
 - type: paragraph
-  text: Which expression is equivalent to (x + 5)² − (x − 5)² for all values of x?
+  text: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding gives (x² + 10x + 25) − (x² − 10x + 25) = 20x. Factoring independently
-    gives 10·2x = 20x.
+  text: Choice B is correct. Expanding gives (x² + 14x + 49) − (x² − 14x + 49) = 28x. Factoring independently
+    gives 14·2x = 28x.
 - type: paragraph
   text: Choice A is incorrect. Incorrectly combines the two linear contributions as three times the shift,
-    giving 3(5)x = 15x.
+    giving 3(7)x = 21x.
 - type: paragraph
-  text: Choice C is incorrect. Uses the square of the shift as the coefficient of x, giving 5²x = 25x.
+  text: Choice C is incorrect. Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
 - type: paragraph
-  text: Choice D is incorrect. Doubles one +10x contribution instead of adding two +10x contributions, giving 30x.
+  text: Choice D is incorrect. Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
 distractors:
 - option: A
   error: combines-linear-terms-incorrectly
-  note: Incorrectly combines the two linear contributions as three times the shift, giving 3(5)x = 15x.
+  note: Incorrectly combines the two linear contributions as three times the shift, giving 3(7)x = 21x.
 - option: C
-  error: uses-square-of-shift
-  note: Uses the square of the shift as the coefficient of x, giving 5²x = 25x.
+  error: adds-shift-magnitudes
+  note: Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
 - option: D
   error: doubles-one-linear-contribution
-  note: Doubles one +10x contribution instead of adding two +10x contributions, giving 30x.
+  note: Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
 skeleton: Expand the two squared binomials, combine like terms, and verify the resulting coefficient by
   factoring the difference of squares.
 params:
-  shift: 5
-task: Which expression is equivalent to (x + 5)² − (x − 5)² for all values of x?
+  shift: 7
+task: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
 bindings:
 - in: stem
   text: Which expression is equivalent to (x + <<shift>>)² − (x − <<shift>>)² for all values of x?
 options:
-  A: 15x
-  B: 20x
-  C: 25x
-  D: 30x
+  A: 21x
+  B: 28x
+  C: 35x
+  D: 42x
 key: B

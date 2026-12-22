@@ -15,7 +15,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     (h,) = checks.inputs(
         item,
         "shift",
-        task="Which expression is equivalent to (x + 5)² − (x − 5)² for all values of x?",
+        task="Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?",
         bindings=[
             checks.bound(
                 "stem",
@@ -25,21 +25,21 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     value = 4 * h
-    checks.need(value == 20 and (h + h) * 2 == value, "difference of squares disagrees")
+    checks.need(value == 28 and (h + h) * 2 == value, "difference of squares disagrees")
     # Direct expansion and cancellation provide independent derivations.
     checks.need((2 * h + 2 * h) == value, "expanded terms disagree")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
     checks.keyed(item, [k for k, v in opts.items() if v == f"{value}x"])
     wrong = {
         "combines-linear-terms-incorrectly": 3 * h,
-        "uses-square-of-shift": h * h,
+        "adds-shift-magnitudes": 5 * h,
         "doubles-one-linear-contribution": 6 * h,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == f"{wrong[d['error']]}x", f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Conjugates give 4(5)x=20x",
+        "Conjugates give 4(7)x=28x",
         ["expand and cancel squares", "factor difference of squares"],
     )
 
@@ -56,7 +56,8 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem",
                 "A right triangle has a hypotenuse of <<hyp>> units and one leg of "
                 "<<leg>> units. For the acute angle opposite the <<leg>>-unit leg, "
-                "what is the value of the tangent of the angle?",
+                "what is the value of the tangent of the angle? Enter an exact fraction "
+                "in the form numerator/denominator.",
             )
         ],
     )
@@ -68,7 +69,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     value = leg / adjacent
     checks.need(
-        value == Fraction(5, 12) and leg * leg + adjacent * adjacent == hyp * hyp,
+        value == Fraction(7, 24) and leg * leg + adjacent * adjacent == hyp * hyp,
         "tangent and side check disagree",
     )
     checks.entry_checks(item, [value])
@@ -81,8 +82,8 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "13²−5²=12²; tan θ=5/12",
-        ["Pythagorean theorem then SOHCAH", "5-12-13 identity and ratio"],
+        "25²−7²=24²; tan θ=7/24",
+        ["Pythagorean theorem then tangent ratio", "7-24-25 identity and ratio"],
         [value],
     )
 

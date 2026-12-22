@@ -24,38 +24,40 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: derive-adjacent-leg-then-tangent
+  task_shape: derive-adjacent-leg-then-tangent-new-triple
   concept: right-triangle-trigonometry
   evidence_kind: side-lengths
   direction: find-exact-ratio
 stem:
 - type: paragraph
-  text: A right triangle has a hypotenuse of 13 units and one leg of 5 units. For the acute angle opposite
-    the 5-unit leg, what is the value of the tangent of the angle?
+  text: A right triangle has a hypotenuse of 25 units and one leg of 7 units. For the acute angle opposite
+    the 7-unit leg, what is the value of the tangent of the angle? Enter an exact fraction in the form
+    numerator/denominator.
 rationale:
 - type: paragraph
-  text: Let the adjacent leg have length a. By the Pythagorean theorem, a² + 5² = 13², so a² = 144 and
-    a = 12 because a length is positive. Tangent is opposite divided by adjacent, so tan θ = 5/12. The
-    5-12-13 side lengths also verify the ratio directly. The exact entry 5/12 is accepted.
+  text: Let the adjacent leg have length a. By the Pythagorean theorem, a² + 7² = 25², so a² = 576 and
+    a = 24 because a length is positive. Tangent is opposite divided by adjacent, so tan θ = 7/24. The
+    7-24-25 side lengths also verify the ratio directly. Enter 7/24 exactly; a decimal approximation is not requested.
 distractors:
-- value: 5/13
+- value: 7/25
   error: uses-hypotenuse-as-adjacent
   note: Divides the opposite leg by the hypotenuse instead of the adjacent leg.
-- value: 12/5
+- value: 24/7
   error: reverses-tangent-ratio
   note: Uses adjacent divided by opposite, which is cotangent rather than tangent.
-- value: 12/13
+- value: 24/25
   error: uses-adjacent-over-hypotenuse
   note: Uses adjacent divided by hypotenuse, which is cosine rather than tangent.
 skeleton: Use the Pythagorean theorem to find the missing leg, then form tangent as opposite leg divided
   by adjacent leg.
 params:
-  hyp: 13
-  leg: 5
+  hyp: 25
+  leg: 7
 task: what is the value of the tangent of the angle?
 bindings:
 - in: stem
   text: A right triangle has a hypotenuse of <<hyp>> units and one leg of <<leg>> units. For the acute
-    angle opposite the <<leg>>-unit leg, what is the value of the tangent of the angle?
+    angle opposite the <<leg>>-unit leg, what is the value of the tangent of the angle? Enter an exact
+    fraction in the form numerator/denominator.
 key:
-- 5/12
+- 7/24
