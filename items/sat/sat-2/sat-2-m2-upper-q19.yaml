@@ -46,7 +46,7 @@ rationale:
     Choice D is incorrect. After draining, multiplies the 38 liters by 4 instead of dividing by 4, giving 152.
 distractors:
 - option: B
-  error: omits-first-fill-interval
+  error: subtracts-drained-fraction-as-fixed-volume
   note: >-
     Subtracts 3/5 liter rather than 3/5 of the 95 liters: (95−3/5)÷4=23.6 gallons.
 - option: C

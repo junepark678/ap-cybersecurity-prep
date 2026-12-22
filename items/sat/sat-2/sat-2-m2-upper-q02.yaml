@@ -30,21 +30,21 @@ fingerprint:
   direction: evaluate-at-input
 stem:
 - type: paragraph
-  text: The graph shows the function \(f\). What is the value of \(f(9)\)?
+  text: The graph shows a straight line segment for the function \(f\). What is the value of \(f(9)\)?
 - type: figure
 rationale:
 - type: paragraph
   text: "Choice D is correct. The line passes through (8, 15) and (10, 19), so its value halfway between those inputs is halfway between 15 and 19: f(9)=17."
 - type: paragraph
-  text: Choice A is incorrect. Reading the left endpoint x=0 gives f(0)=−1.
+  text: Choice A is incorrect. Reading the y-intercept gives f(0)=−1.
 - type: paragraph
   text: Choice B is incorrect. Reading at x=7 instead of x=9 gives f(7)=13.
 - type: paragraph
   text: Choice C is incorrect. Reading one unit early at x=8 gives f(8)=15.
 distractors:
 - option: A
-  error: reads-left-endpoint
-  note: Reads f(0)=−1 at the left endpoint.
+  error: reads-y-intercept
+  note: Reads the y-intercept f(0)=−1.
 - option: B
   error: reads-x-seven
   note: Reads f(7)=13 instead of the requested input.
@@ -59,7 +59,7 @@ params:
 task: What is the value of
 bindings:
 - in: stem
-  text: The graph shows the function \(f\). What is the value of \(f(<<n>>)\)?
+  text: The graph shows a straight line segment for the function \(f\). What is the value of \(f(<<n>>)\)?
 - in: figure
   at: curves.f.expr
   text: <<a>>+<<b>>*x

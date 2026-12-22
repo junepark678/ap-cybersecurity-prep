@@ -69,7 +69,9 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         task="What is the value of",
         bindings=[
             checks.bound(
-                "stem", r"The graph shows the function \(f\). What is the value of \(f(<<n>>)\)?"
+                "stem",
+                r"The graph shows a straight line segment for the function \(f\). "
+                r"What is the value of \(f(<<n>>)\)?",
             ),
             checks.bound("figure", "<<a>>+<<b>>*x", "curves.f.expr"),
         ],
@@ -89,12 +91,21 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "reads-left-endpoint": a,
+        "reads-y-intercept": a,
         "reads-one-unit-early": a + b * (n - 1),
         "reads-x-seven": a + b * (n - 2),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(
+        {d["option"]: d["error"] for d in item["distractors"]}["A"] == "reads-y-intercept",
+        "A error tag does not identify the y-intercept",
+    )
+    rationale = " ".join(part.get("text", "") for part in item.get("rationale", []))
+    checks.need(
+        "Reading the y-intercept gives f(0)=−1" in rationale,
+        "A rationale mislabels the intercept",
+    )
     return checks.record(
         "exact",
         f"f({n})={answer}",
