@@ -24,48 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: exterior-angle-difference-system
+  task_shape: isosceles-vertical-angle-difference-system
   concept: triangle-angle-relations
   evidence_kind: symbolic-angle-data
-  direction: find-remote-angle-from-difference
+  direction: infer-remote-angle-then-find-angle-from-difference
 stem:
 - type: paragraph
-  text: In triangle \(PQR\), the interior angle at \(Q\) is 28 degrees greater than the interior angle
-    at \(P\). The exterior angle at \(R\) measures \(132\) degrees. What is the measure, in degrees, of
-    the interior angle at Q?
+  text: In triangle \(PQR\), segments \(PR\) and \(QR\) extend past \(R\) to \(S\) and \(T\). In triangle \(RST\), \(RS=RT\) and angle RST measures 66 degrees. In triangle \(PQR\), angle \(Q\) is 28 degrees greater than angle \(P\). What is the measure, in degrees, of the interior angle at Q?
 rationale:
 - type: paragraph
-  text: Choice A is correct. By the exterior-angle theorem, the remote angles sum to 132 degrees. If the angle at P is p, then the angle at Q is p+28, so p+(p+28)=132. Thus p=52 and the angle at Q is 80 degrees. As a check, R=180−132=48, and the triangle sum gives Q=180−52−48=80 degrees.
+  text: Choice C is correct. Since \(RS=RT\), triangle \(RST\) is isosceles, so its base angles at \(S\) and \(T\) are both 66°. Thus angle SRT measures 180−66−66=48 degrees. The lines through \(P,R,S\) and \(Q,R,T\) intersect at \(R\), so angle PRQ is vertical to angle SRT and also measures 48°. The other two angles of triangle \(PQR\) therefore sum to 132°. Let the angle at \(P\) be \(p\); then the angle at \(Q\) is \(p+28°\), giving \(p+(p+28°)=132°\). Hence \(p=52°\) and the angle at \(Q\) is 80°.
 - type: paragraph
-  text: Choice B is incorrect. Adds the full 28-degree difference after halving 132, calculating 66+28=94 instead of first splitting the difference between both remote angles.
+  text: Choice A is incorrect. It finds \(p=52°\), the angle at \(P\), but the question asks for the angle at \(Q\), which is 28° greater.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts half the 28-degree difference from 132, calculating 132−14=118 instead of taking half of the resulting sum.
+  text: Choice B is incorrect. It uses 66°, a base angle of isosceles triangle \(RST\), as the angle at \(Q\), without transferring the vertex angle at \(R\) to triangle \(PQR\).
 - type: paragraph
-  text: Choice D is incorrect. Reports the given exterior angle, 132, instead of calculating either remote interior angle.
+  text: Choice D is incorrect. It adds the full 28-degree difference to one 66-degree base angle, giving 94 degrees, without first finding the sum of the two remote angles.
 distractors:
+- option: A
+  error: reports-p-angle
+  note: Solves the angle sum and difference but reports \(p=52°\), the angle at P, instead of \(p+28°\) at Q.
 - option: B
-  error: adds-full-difference-after-halving
-  note: Adds the full difference after halving 132, calculating 66+28=94.
-- option: C
-  error: subtracts-half-difference-from-exterior
-  note: Subtracts half the difference from 132, calculating 132−14=118.
+  error: uses-base-angle-for-q
+  note: Reports the 66° base angle of triangle RST as the requested angle at Q.
 - option: D
-  error: reports-exterior-angle
-  note: Reports the given exterior angle, 132, instead of a remote interior angle.
-skeleton: Use the exterior-angle theorem together with the stated difference between the remote interior
-  angles, then check with the triangle angle sum.
+  error: adds-difference-to-base-angle
+  note: Adds the 28-degree difference to a 66-degree base angle, getting 94 instead of solving for angle Q.
+skeleton: Infer angle R in the isosceles extension triangle, transfer it by vertical angles, then use the sum and difference of the two remote angles.
 params:
-  e: 132
+  e: 66
   k: 28
 task: What is the measure, in degrees, of the interior angle at Q?
 bindings:
 - in: stem
-  text: In triangle \(PQR\), the interior angle at \(Q\) is <<k>> degrees greater than the interior angle
-    at \(P\). The exterior angle at \(R\) measures \(<<e>>\) degrees. What is the measure, in degrees,
-    of the interior angle at Q?
+  text: In triangle \(PQR\), segments \(PR\) and \(QR\) extend past \(R\) to \(S\) and \(T\). In triangle \(RST\), \(RS=RT\) and angle RST measures <<e>> degrees. In triangle \(PQR\), angle \(Q\) is <<k>> degrees greater than angle \(P\). What is the measure, in degrees, of the interior angle at Q?
 options:
-  A: '80'
-  B: '94'
-  C: '118'
-  D: '132'
-key: A
+  A: '52'
+  B: '66'
+  C: '80'
+  D: '94'
+key: C
