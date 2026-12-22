@@ -145,7 +145,8 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
         bindings=[
             bound(
                 "stem",
-                "A right-triangular prism has the cross section shown. Its total surface area is "
+                "The figure shows a triangular base of a right prism. The total surface area "
+                "of the prism is "
                 "<<surface_area>> square units. What is its volume, in cubic units?",
             ),
             bound(
@@ -200,11 +201,11 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         "output_change",
         "slope",
         "intercept",
-        task="At what input is the output 6 greater than f(−4)?",
+        task="At what input is its output 21 greater than f(−4)?",
         bindings=[
             bound(
                 "stem",
-                "The graph shows a linear function y = f(x). At what input is the output "
+                "A linear function f is defined for every real input. At what input is its output "
                 "<<output_change>> greater than f(−<<input>>)?",
             ),
             bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
@@ -217,11 +218,14 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         sat_figures.check_svg(spec, svg) == [] and spec["curves"][0]["expr"] == f"{m}*x+{b}",
         "graph source differs from bound rule",
     )
-    y0, y1 = m * (-4) + b, m * 0 + b
-    rate = (y1 - y0) / 4
-    answer = -x + change / rate
+    y0, y1 = m * (-x) + b, m * 0 + b
+    rate = (y1 - y0) / x
+    target_y = y0 + change
+    answer = (target_y - b) / m
     need(
-        (y0, y1, rate, answer) == (-10, 2, 3, -2) and m * answer + b == y0 + change,
+        (y0, y1, rate, target_y, answer) == (-10, 2, 3, 11, 3)
+        and -x + change / rate == answer
+        and m * answer + b == target_y,
         "graph rate and output-change inference disagree",
     )
     opts = numeric_options(item)
@@ -235,7 +239,7 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "infer graph rate and convert output change to input change",
+        "infer graph rate and extrapolate a target output to its input",
         ["read-two-graph-values", "calculate-rate", "solve-for-input"],
     )
 
@@ -259,7 +263,9 @@ def check_q16(item: dict[str, Any]) -> dict[str, Any]:
     need(power == 2, "minimum requires the quadratic rule")
     answer = c - p * p / 4
     need(
-        answer == (c - p * p / 4) == 4 and answer == (-p / 2) ** 2 + p * (-p / 2) + c,
+        answer == 7
+        and answer == (-p / 2) ** 2 + p * (-p / 2) + c
+        and (h - p / 2 - h) ** 2 + p * (h - p / 2 - h) + c == answer,
         "vertex and completed-square minima disagree",
     )
     opts = numeric_options(item)
@@ -325,3 +331,24 @@ def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
     item["params"][field] = value
     with pytest.raises(CheckFailure):
         checker(item)
+
+
+def test_q14_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q14")
+    item["key"] = "D"
+    with pytest.raises(CheckFailure):
+        check_q14(item)
+
+
+def test_q15_changed_param_fails() -> None:
+    item = load("sat-3-m2-upper-q15")
+    item["params"]["slope"] = 4
+    with pytest.raises(CheckFailure):
+        check_q15(item)
+
+
+def test_q16_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q16")
+    item["key"] = "D"
+    with pytest.raises(CheckFailure):
+        check_q16(item)

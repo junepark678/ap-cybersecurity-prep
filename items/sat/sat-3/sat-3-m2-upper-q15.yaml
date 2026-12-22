@@ -24,45 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-linear-function
+  task_shape: infer-input-change-from-output-change
   concept: slope-and-intercept
   evidence_kind: coordinate-graph
-  direction: substitute-negative-input
+  direction: extrapolate-input-from-output-change
 stem:
 - type: paragraph
-  text: The graph shows a linear function y = f(x). At what input is the output 6 greater than f(−4)?
+  text: A linear function f is defined for every real input. At what input is its output 21 greater than f(−4)?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice C is correct. From the graph, f(−4) = −10 and f(0) = 2, so the output rises 12 over
-    4 input units, a rate of 3 per input unit. An output increase of 6 therefore requires an input increase
-    of 6/3 = 2. Starting at −4 gives input −2.
+  text: Choice C is correct. From the graph, f(−4) = −10 and f(0) = 2, so the rate is (2 − (−10))/(0 − (−4)) = 3. The target output is −10 + 21 = 11, so 3x + 2 = 11 and x = 3.
 - type: paragraph
-  text: Choice D is incorrect. Adds the output change 6 directly to the starting input, giving −4 + 6 = 2.
+  text: Choice D is incorrect. Adds the output change directly to the starting input, giving −4 + 21 = 17.
 - type: paragraph
-  text: Choice B is incorrect. Uses a rate of 4, one greater than the graph rate, so 6/4 = 1.5 and −4 + 1.5 = −2.5.
+  text: Choice B is incorrect. Uses a rate of 4 instead of 3. The input change is 21/4 = 5.25, so the input is −4 + 5.25 = 1.25.
 - type: paragraph
-  text: Choice A is incorrect. Reverses the direction of the input change, subtracting 2 from −4 to get −6.
+  text: "Choice A is incorrect. Reverses the direction of the input change: 21/3 = 7, then −4 − 7 = −11."
 distractors:
 - option: D
   error: adds-output-change-to-input
-  note: Adds the output change 6 directly to the starting input, giving −4 + 6 = 2.
+  note: Adds the output change directly to the starting input, giving −4 + 21 = 17.
 - option: B
   error: uses-wrong-rate
-  note: Uses a rate of 4, one greater than the graph rate, so 6/4 = 1.5 and −4 + 1.5 = −2.5.
+  note: Uses a rate of 4 instead of 3. The input change is 21/4 = 5.25, so the input is −4 + 5.25 = 1.25.
 - option: A
   error: reverses-input-direction
-  note: Reverses the direction of the input change, subtracting 2 from −4 to get −6.
+  note: "Reverses the direction of the input change: 21/3 = 7, then −4 − 7 = −11."
 skeleton: Read two graph values to infer the rate of change, then convert an output difference to an input difference.
 params:
   input: 4
-  output_change: 6
+  output_change: 21
   slope: 3
   intercept: 2
-task: At what input is the output 6 greater than f(−4)?
+task: At what input is its output 21 greater than f(−4)?
 bindings:
 - in: stem
-  text: The graph shows a linear function y = f(x). At what input is the output <<output_change>> greater than f(−<<input>>)?
+  text: A linear function f is defined for every real input. At what input is its output <<output_change>> greater than f(−<<input>>)?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>
@@ -70,10 +68,10 @@ bindings:
   at: curves.f.label
   text: y = f(x)
 options:
-  A: '-6.0'
-  B: '-2.5'
-  C: '-2.0'
-  D: '2.0'
+  A: '-11.00'
+  B: '1.25'
+  C: '3.00'
+  D: '17.00'
 key: C
 figure:
   spec: figures/sat-3-m2-upper-q15.fig.yaml

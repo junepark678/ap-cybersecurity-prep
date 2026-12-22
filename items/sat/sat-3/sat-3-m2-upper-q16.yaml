@@ -30,43 +30,40 @@ fingerprint:
   direction: find-minimum-value
 stem:
 - type: paragraph
-  text: A function is defined by \(f(x)=(x-3)^{2}+8(x-3)+20\). What is the minimum value of \(f(x)\)?
+  text: A function is defined by \(f(x)=(x-3)^{2}+12(x-3)+43\). What is the minimum value of \(f(x)\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Let \(u=x-3\). Then \(f=u^2+8u+20=(u+4)^2+4\), so the minimum is 4. Independently,
-    the vertex of \(u^2+8u+20\) has \(u=-8/2=-4\); substituting gives \(16-32+20=4\).
+  text: Choice B is correct. Let u = x − 3. Then f = u² + 12u + 43 = (u + 6)² + 7, so the minimum is 7. Also, the vertex is at u = −12/2 = −6; substitution gives 36 − 72 + 43 = 7.
 - type: paragraph
-  text: 'Choice A is incorrect. It uses \(8^2/2=32\) instead of the square correction \((8/2)^2=16\), giving \(20-32=-12\).'
+  text: Choice A is incorrect. Using 12²/2 = 72 instead of the square correction (12/2)² = 36 gives 43 − 72 = −29.
 - type: paragraph
-  text: Choice C is incorrect. Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead
-    of finding the minimum.
+  text: Choice C is incorrect. Evaluating at x = 3 makes the shifted input zero, giving 43 rather than the minimum.
 - type: paragraph
-  text: Choice D is incorrect. After writing \((u+4)^2\), it adds 16 to 20 instead of subtracting 16 to
-    compensate for the 16 already introduced, giving 36.
+  text: Choice D is incorrect. Adding the square correction instead of subtracting it gives 43 + 36 = 79.
 distractors:
 - option: A
   error: overstates-square-correction
-  note: 'It uses \(8^2/2=32\) instead of the square correction \((8/2)^2=16\), giving \(20-32=-12\).'
+  note: Using 12²/2 = 72 instead of (12/2)² = 36 gives 43 − 72 = −29.
 - option: C
   error: reports-shift-origin-value
-  note: Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead of finding the minimum.
+  note: Evaluating at x = 3 makes the shifted input zero, giving 43 rather than the minimum.
 - option: D
   error: adds-square-correction
-  note: After writing \((u+4)^2\), adds 16 to 20 instead of subtracting 16 to compensate for the 16 already introduced, giving 36.
+  note: Adding the square correction instead of subtracting it gives 43 + 36 = 79.
 skeleton: Rewrite a quadratic function in vertex form and determine its minimum value.
 params:
   h: 3
   pow: 2
-  p: 8
-  c: 20
+  p: 12
+  c: 43
 task: What is the minimum value of \(f(x)\)?
 bindings:
 - in: stem
   text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+<<p>>(x-<<h>>)+<<c>>\). What is the minimum
     value of \(f(x)\)?
 options:
-  A: '-12'
-  B: '4'
-  C: '20'
-  D: '36'
+  A: '-29'
+  B: '7'
+  C: '43'
+  D: '79'
 key: B
