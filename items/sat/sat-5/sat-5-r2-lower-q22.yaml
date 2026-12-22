@@ -24,52 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: local-measurement-limits-broad-claim
+  concept: pilot-outcome-example
   evidence_kind: pilot-outcomes
-  direction: scope-limitation
+  direction: example
 passage:
   kind: text
   paragraphs:
   - 'A regional transit board is evaluating a pilot bus lane on the city’s central corridor. During
     the trial, buses completed the corridor more quickly, while average car travel times on nearby
-    streets changed little. The board’s summary must distinguish that measured improvement from
-    a broader claim: the pilot did not test whether congestion fell across the entire region.'
+    streets changed little. The board tracked several outcomes during the trial. ______, buses
+    completed the central corridor more quickly during the trial.'
 stem:
 - type: paragraph
-  text: The pilot improved bus travel along one corridor; ______, the trial did not measure congestion
-    across the region.
+  text: Which choice completes the text with the most logical transition?
 options:
   A: therefore
   B: for example
   C: similarly
   D: however
-key: D
+key: B
 support:
   quotes:
-  - buses completed the corridor more quickly, while average car travel times on nearby streets
-    changed little
-  - the pilot did not test whether congestion fell across the entire region
+  - The board tracked several outcomes during the trial.
+  - buses completed the corridor more quickly
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The second clause limits the first claim: a corridor improvement does
-    not establish what happened to congestion across the region.'
+  text: Choice B is correct. The sentence gives a specific measured outcome from the trial, so for
+    example properly introduces it as an instance of the outcomes the board tracked.
 - type: paragraph
-  text: Choice A is incorrect. Therefore signals a result, but the trial did not measure regional
-    congestion, so that result is not established.
+  text: Choice C is incorrect. Similarly signals a parallel outcome, but this sentence supplies a
+    specific instance of the tracked outcomes rather than another general parallel claim.
 - type: paragraph
-  text: Choice B is incorrect. The second clause is a measurement limit, not an example of improved
-    bus travel.
+  text: Choice D is incorrect. However signals a contrast, but the sentence gives an example of
+    the outcomes tracked rather than a contrasting qualification.
 - type: paragraph
-  text: Choice C is incorrect. The clauses do not report similar outcomes; the second states what
-    the trial did not measure.
+  text: Choice A is incorrect. Therefore presents the faster corridor trips as a consequence of
+    the broad statement about tracking outcomes, rather than identifying a specific example.
 distractors:
 - option: A
-  error: unsupported-inference
-  note: Therefore signals a result, but the trial did not measure regional congestion, so that result
-    is not established.
-- option: B
-  error: example-mismatch
-  note: The second clause is a measurement limit, not an example of improved bus travel.
+  error: result-mismatch
+  note: Therefore presents the faster corridor trips as a consequence of the broad statement about
+    tracking outcomes, rather than identifying a specific example.
 - option: C
   error: false-parallel
-  note: The clauses do not report similar outcomes; the second states what the trial did not measure.
+  note: Similarly signals a parallel outcome, but this sentence supplies a specific instance of the
+    tracked outcomes rather than another general parallel claim.
+- option: D
+  error: contrast-mismatch
+  note: However signals a contrast, but the sentence gives an example of the outcomes tracked rather
+    than a contrasting qualification.
