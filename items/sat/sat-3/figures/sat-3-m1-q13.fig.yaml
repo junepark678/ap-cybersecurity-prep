@@ -18,3 +18,25 @@ curves:
   domain:
   - -1
   - 5
+points:
+- curve: line
+  x: -1
+  y: 3
+- curve: line
+  x: 0
+  y: 2
+- curve: line
+  x: 1
+  y: 1
+- curve: line
+  x: 2
+  y: 0
+- curve: line
+  x: 3
+  y: -1
+- curve: line
+  x: 4
+  y: -2
+- curve: line
+  x: 5
+  y: -3

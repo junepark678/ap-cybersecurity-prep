@@ -53,12 +53,12 @@ def check_q12(item=None):
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == positive])
     need(
-        options == {"A": Fraction(7), "B": Fraction(-5), "C": Fraction(9), "D": Fraction(11)},
+        options == {"A": Fraction(-5), "B": Fraction(7), "C": Fraction(9), "D": Fraction(11)},
         "q12 options changed",
     )
-    need(options["A"] == Fraction(7), "q12 omitted-shift distractor changed")
+    need(options["B"] == Fraction(7), "q12 omitted-shift distractor changed")
     need(
-        options["B"] == shift - r and options["D"] == positive + shift,
+        options["A"] == shift - r and options["D"] == positive + shift,
         "q12 distractors do not follow their stated errors",
     )
     return record(
@@ -96,10 +96,11 @@ def check_q13(item=None):
     options = numeric_options(item)
     keyed(item, [k for k, v in options.items() if v == value])
     need(
-        options["B"] == intercept + slope * Fraction(7, 2) and options["C"] == intercept + slope * -2,
+        options["B"] == intercept + slope * Fraction(7, 2)
+        and options["C"] == intercept + slope * -2,
         "q13 in-window distractors are not reproduced",
     )
-    need(options["D"] == intercept + slope * -2, "q13 extrapolation distractor is not reproduced")
+    need(options["D"] == intercept + slope * -3, "q13 extrapolation distractor is not reproduced")
     need(
         options == {"A": Fraction(-2), "B": Fraction(-3, 2), "C": Fraction(4), "D": Fraction(5)},
         "q13 options changed",
@@ -112,7 +113,7 @@ def check_q13(item=None):
     need(
         {d["error"]: d["option"] for d in item["distractors"]}
         == {
-            "reads-f-at-3.5": "B",
+            "reads-f-at-3-and-half": "B",
             "reads-f-at-minus-2": "C",
             "extrapolates-outside-window": "D",
         },

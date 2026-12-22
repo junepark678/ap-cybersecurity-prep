@@ -37,20 +37,20 @@ rationale:
     The greater solution is 9. Equivalently, expansion gives x²−4x−45=0=(x−9)(x+5), with greater root
     9.
 - type: paragraph
-  text: Choice A is incorrect. Takes the positive square root of 49 but reports 7 without adding the shift
-    of 2.
+  text: Choice A is incorrect. Takes the negative square-root branch, \(x-2=-7\), giving \(x=-5\), instead of
+    selecting the greater solution.
 - type: paragraph
-  text: Choice B is incorrect. Takes the negative square-root branch, (x-2=-7), giving (x=-5).
+  text: Choice B is incorrect. Takes the positive square root of 49 but reports 7 without adding the shift of 2.
 - type: paragraph
   text: Choice D is incorrect. Takes the positive square root as 7, then adds the shift of 2 twice to
     get 11.
 distractors:
 - option: A
-  error: omits-shift
-  note: Takes the positive square root of 49 but reports 7 without adding the shift of 2.
-- option: B
   error: takes-negative-square-root-branch
   note: Uses (x-2=-7), so (x=2-7=-5), instead of selecting the greater solution.
+- option: B
+  error: omits-shift
+  note: Takes the positive square root of 49 but reports 7 without adding the shift of 2.
 - option: D
   error: adds-shift-twice
   note: Takes the positive square root as 7, then adds the shift of 2 twice to get 11.
@@ -64,8 +64,8 @@ bindings:
 - in: stem
   text: The greater solution of \((x-<<shift>>)^{2}=<<square>>\) is what value of \(x\)?
 options:
-  A: '7'
-  B: −5
+  A: −5
+  B: '7'
   C: '9'
   D: '11'
 key: C
