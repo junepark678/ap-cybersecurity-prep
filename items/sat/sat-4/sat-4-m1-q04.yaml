@@ -38,21 +38,21 @@ rationale:
   text: 'Choice A is correct. A rectangle’s area is the product of its side lengths: 3 × 4 = 12 square
     units. The same result comes from 4 rows of 3 unit squares.'
 - type: paragraph
-  text: Choice B is incorrect. Uses 5 instead of the labeled length 7, giving 5 × 4 = 20.
+  text: "Choice B is incorrect. Adds the length to the area: 3 × 4 + 3 = 15."
 - type: paragraph
-  text: Choice C is incorrect. Finds 3 × 4 = 12, then adds the height 4 once more.
+  text: "Choice C is incorrect. Adds four widths to the area: 3 × 4 + 4 × 4 = 28."
 - type: paragraph
-  text: Choice D is incorrect. Finds the perimeter 2(7 + 4) = 22 and doubles it.
+  text: "Choice D is incorrect. Triples the perimeter, then subtracts 3: 3 × 2(3 + 4) − 3 = 39."
 distractors:
 - option: B
-  error: uses-shortened-length
-  note: Uses 5 instead of the labeled length 7, giving 5 × 4 = 20.
+  error: adds-length-to-area
+  note: "Adds the length to the area: 3 × 4 + 3 = 15."
 - option: C
-  error: adds-height-to-area
-  note: Finds 3 × 4 = 12, then adds the height 4 once more.
+  error: adds-four-widths-to-area
+  note: "Adds four widths to the area: 3 × 4 + 4 × 4 = 28."
 - option: D
-  error: doubles-perimeter
-  note: Finds the perimeter 2(7 + 4) = 22 and doubles it.
+  error: triples-perimeter-minus-three
+  note: "Triples the perimeter, then subtracts 3: 3 × 2(3 + 4) − 3 = 39."
 skeleton: Multiply the two perpendicular side lengths of a rectangle to find its area.
 params:
   length: 3
@@ -73,9 +73,9 @@ bindings:
   text: '4'
 options:
   A: '12'
-  B: '20'
-  C: '33'
-  D: '44'
+  B: '15'
+  C: '28'
+  D: '39'
 key: A
 figure:
   spec: figures/sat-4-m1-q04.fig.yaml
