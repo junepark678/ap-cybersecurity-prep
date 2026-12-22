@@ -26,8 +26,9 @@ ASKS = {
     "b": r"Determine whether \(g\) is differentiable at \(x=<<b_join>>\).",
     "c": r"For \(h(x)=<<c_quad>>x^<<c_power>>-<<c_linear>>x\) on "
     r"\([<<c_lower>>,<<c_upper>>]\), find the average value of \(h\).",
-    "d": r"Evaluate \(\int_{<<d_lower>>}^{<<d_upper>>}(<<d_cube>>x^<<d_power>>"
-    r"+<<d_constant>>)\,dx\) exactly, and identify an antiderivative used.",
+    "d": r"For \(<<d_cube>>x^<<d_power>>+<<d_constant>>\) on "
+    r"\([<<d_lower>>,<<d_upper>>]\), identify an antiderivative and evaluate "
+    r"the signed endpoint difference exactly.",
 }
 DEFINITIONS = {
     "a": r"For a real constant \(k\), define \(f\) on the real numbers by "
@@ -270,6 +271,7 @@ def _definite_integral(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str
         v[k] for k in ("d_cube", "d_power", "d_constant", "d_lower", "d_upper")
     )
     need(power == 3 and low < high, "d: a cubic must be given with ordered finite bounds")
+    need((cube, constant, low, high) == (4, 2, -2, 1), "d: frozen signed-evaluation slot changed")
     leading = cube / (power + 1)
     upper_terms, lower_terms = (
         (leading * high**4, constant * high),
@@ -287,14 +289,15 @@ def _definite_integral(part: dict[str, Any], v: dict[str, Fraction]) -> dict[str
     need(
         part["answer"]
         == {
-            "text": rf"Using \({antiderivative}\), the integral is \({delta}={integral}\).",
+            "text": rf"An antiderivative is \({antiderivative}\). "
+            rf"The signed endpoint difference is \({delta}={upper}-{lower}={integral}\).",
             "value": str(integral),
         },
         "d: the reference must use upper minus lower and give the exact integral",
     )
     _work(
         part,
-        (f"[{low},{high}]", antiderivative, f"{delta}={endpoint_work}={integral}"),
+        (f"[{low},{high}]", antiderivative, f"{delta}={endpoint_work}={upper}-{lower}={integral}"),
         ("integrand is continuous", "Fundamental Theorem of Calculus"),
     )
 
@@ -395,9 +398,9 @@ def test_coordinated_domain_change_fails() -> None:
         ("a", ("answer", "text"), "k=3", "k=4", "a: the reference"),
         ("b", ("answer", "text"), "is differentiable", "is discontinuous", "b: the editorial"),
         ("c", ("answer", "value"), "2", "4", "c: the reference"),
-        ("d", ("answer", "value"), "21", "19", "d: the reference"),
+        ("d", ("answer", "value"), "-9", "19", "d: the reference"),
         ("b", ("solution", 1, "text"), "x+1", "x-1", "b: the worked solution"),
-        ("d", ("solution", 0, "text"), "(1-2)", "(2-1)", "d: the worked solution"),
+        ("d", ("solution", 0, "text"), "(1+2)", "(2+1)", "d: the worked solution"),
         ("c", ("rubric", 1, "depends", "rule"), "follows", "requires", "c2: the follow-through"),
         (
             "a",
@@ -409,8 +412,8 @@ def test_coordinated_domain_change_fails() -> None:
         (
             "d",
             ("rubric", 1, "examples", "earning", "response"),
-            "68-2=66",
-            "68-2=70",
+            "6-60=-54",
+            "6-60=-50",
             "d2: earning",
         ),
     ],
