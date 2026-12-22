@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: choose-smaller-quadratic-root
+  concept: factor-monic-quadratic
+  evidence_kind: symbolic-equation
+  direction: select-solution
+stem:
+- type: paragraph
+  text: Solve the equation \(x^2-4x-5=0\). What is the smaller solution?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The expression factors as (x−5)(x+1)=0, so its roots are 5 and −1; the smaller
+    solution is −1. Plotting y=x²−4x−5 shows intercepts at −1 and 5.
+- type: paragraph
+  text: Choice A is incorrect. Reports the negative constant term as the root.
+- type: paragraph
+  text: Choice C is incorrect. Uses the magnitude of the smaller root.
+- type: paragraph
+  text: Choice D is incorrect. Selects the larger of the two roots.
+distractors:
+- option: A
+  error: reports-negative-constant
+  note: Reports the negative constant term as the root.
+- option: C
+  error: drops-negative-root-sign
+  note: Uses the magnitude of the smaller root.
+- option: D
+  error: selects-larger-root
+  note: Selects the larger of the two roots.
+skeleton: Set the quadratic equal to zero, factor it into linear factors, and identify the smaller root;
+  the plotted intercepts confirm the roots.
+params:
+  power: 2
+  sum: 4
+  prod: 5
+  zero: 0
+task: What is the smaller solution?
+bindings:
+- in: stem
+  text: Solve the equation \(x^<<power>>-<<sum>>x-<<prod>>=<<zero>>\). What is the smaller solution?
+options:
+  A: '-5'
+  B: '-1'
+  C: '1'
+  D: '5'
+key: B
+calculator_path:
+- op: plot
+  expr: x^2-4*x-5
+  reads: The x-intercepts are −1 and 5; the smaller solution is −1.

@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q18
+slot:
+  number: 18
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: combine-powers-to-find-exponent
+  concept: exponent-laws
+  evidence_kind: symbolic-expression
+  direction: find-exponent
+stem:
+- type: paragraph
+  text: For \(x\ne0\), the expression \(\frac{(x^3)^4\cdot x^{-5}}{(x^2)^3}\) is equivalent to \(x^n\).
+    What is the value of \(n\)?
+rationale:
+- type: paragraph
+  text: The numerator has exponent 3·4−5=7, and the denominator has exponent 2·3=6. Dividing subtracts
+    exponents, so n=7−6=1. Equivalently, the factors contribute 12 copies of x, remove 5, then divide
+    by 6 copies, leaving one copy of x.
+distractors:
+- value: '7'
+  error: omits-denominator-exponent
+  note: Combines only the numerator exponents, 3·4−5=7, and omits division by the denominator.
+- value: '6'
+  error: uses-denominator-exponent
+  note: Reports the denominator exponent 2·3=6 as the final exponent.
+- value: '17'
+  error: adds-denominator-exponent
+  note: 'Adds the denominator exponent instead of subtracting it: 3·4−5+2·3=17.'
+skeleton: Use the power-of-a-power, product, and quotient rules to combine the exponents into one exponent
+  on x.
+params:
+  a: 3
+  b: 4
+  c: 5
+  d: 2
+  e: 3
+task: What is the value of \(n\)?
+bindings:
+- in: stem
+  text: For \(x\ne0\), the expression \(\frac{(x^<<a>>)^<<b>>\cdot x^{-<<c>>}}{(x^<<d>>)^<<e>>}\) is equivalent
+    to \(x^n\). What is the value of \(n\)?
+key:
+- '1'
