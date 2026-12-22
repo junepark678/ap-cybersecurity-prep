@@ -20,20 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-context
-  concept: age-estimation-bias
+  concept: restoration-layer-age-bias
   evidence_kind: buried-layer-evidence
   direction: younger-appearance-to-lower-age
 passage:
   kind: text
   paragraphs:
-  - A field team compared two ways of estimating the age of a dune ridge. The ridge's outer face was partly
-    buried by a later deposit, so its visible edge looked younger than the layers beneath it. A method
-    based only on the exposed face would therefore ______ the ridge's age, while measurements from several
-    buried layers could recover a more reliable estimate.
+  - A conservator examined a painted panel whose surface had been restored centuries after the original
+    work. The newer pigment covered parts of the first layer, making the visible design seem younger
+    than the painting beneath it. An estimate based only on the exposed pigment would therefore
+    ______ the age of the original work.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,27 +45,28 @@ options:
 key: D
 support:
   quotes:
-  - A field team compared two ways of estimating the age of a dune ridge.
+  - The newer pigment covered parts of the first layer, making the visible design seem younger than
+    the painting beneath it.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Because a later deposit concealed part of the ridge, the exposed face would
-    make the ridge appear younger and thus understate its age.
+  text: Choice D is correct. The exposed pigment belongs to a later restoration, so dating only
+    that layer would make the original painting seem younger than it is.
 - type: paragraph
-  text: Choice A is incorrect. That would make the ridge seem older, while concealment makes its exposed
-    face seem younger.
+  text: Choice A is incorrect. The later pigment would make the original work seem younger, not
+    older.
 - type: paragraph
-  text: Choice B is incorrect. The exposed edge is specifically described as a misleading basis, not a
-    confirmation.
+  text: Choice B is incorrect. A date for the restoration layer would not confirm the age of the
+    original painting.
 - type: paragraph
-  text: Choice C is incorrect. The team is estimating age; the issue is a systematic downward bias, not
-    merely performing a calculation.
+  text: Choice C is incorrect. The issue is the direction of the age estimate’s bias, not whether
+    an estimate can be calculated.
 distractors:
 - option: A
-  error: reverses-direction
-  note: That would make the ridge seem older, while concealment makes its exposed face seem younger.
+  error: direction-reversal
+  note: The later pigment would make the original work seem younger, not older.
 - option: B
-  error: confuses-estimation-with-confirmation
-  note: The exposed edge is specifically described as a misleading basis, not a confirmation.
+  error: evidence-confusion
+  note: A date for the restoration layer would not confirm the age of the original painting.
 - option: C
   error: imprecise-action
-  note: The team is estimating age; the issue is a systematic downward bias, not merely performing a calculation.
+  note: The issue is the direction of the age estimate’s bias, not whether an estimate can be calculated.

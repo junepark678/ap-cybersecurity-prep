@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-positions
-  concept: transit-evaluation-criteria
+  concept: staging-clarity-and-ambiguity
   evidence_kind: shared-concern-different-evidence-standard
   direction: qualified-agreement
 passage:
@@ -32,52 +32,54 @@ passage:
   texts:
   - label: Text 1
     paragraphs:
-    - A transit planner argues that a new cross-town bus route should be judged by how many riders reach
-      jobs and clinics without transferring. A short pilot recorded few boardings at first, but several
-      riders said the route replaced two slow trips with one direct trip. The planner concludes that evaluating
-      only total boardings can miss a route's value to people whose travel became simpler.
+    - A theater historian argues that a production should be judged partly by whether staging makes
+      a play’s shifting point of view legible. Earlier versions used two balconies as locations;
+      audience notes suggest some viewers missed speaker changes. A later version used a rotating
+      platform and drew clearer responses in a small discussion group. The historian says it may
+      help audiences follow the shifts, though the discussion was informal.
   - label: Text 2
     paragraphs:
-    - A budget analyst agrees that direct trips can matter but argues that the pilot is too small to establish
-      broad benefits. Some riders may have shifted from existing buses rather than gained access, and
-      the pilot did not compare travel times across neighborhoods. The analyst recommends a longer trial
-      that measures transfers avoided and access gained, alongside total boardings.
+    - A stage designer agrees that the platform made speaker changes easier to follow for several
+      people. She cautions that many in the group had studied the play, and clearer responses do
+      not show whether the staging preserved its intended ambiguity. She recommends comparing interpretations
+      across groups with different levels of familiarity before deciding whether the design succeeds.
 stem:
 - type: paragraph
-  text: Which choice best describes how the analyst's position relates to the planner's?
+  text: Which choice best describes how the designer's position relates to the historian's?
 options:
-  A: The analyst shares the concern about transfers but says the pilot cannot yet show whether access
-    improved overall.
-  B: The analyst rejects transfer counts as irrelevant and argues that total boardings alone settle the
-    route’s value.
-  C: The analyst claims the pilot already proves that the route expanded access in every neighborhood.
-  D: The analyst argues that the route should be assessed only by travel time, regardless of riders’ access
-    to destinations.
+  A: The designer accepts that the platform clarified speaker changes but questions how broadly
+    and faithfully the result applies.
+  B: The designer disputes the historian’s account, finding that the earlier balcony staging clarified
+    speaker changes better.
+  C: The designer treats the discussion as proof that the platform works equally well for audiences
+    with any familiarity.
+  D: The designer sets aside audience interpretation and judges the staging only by the director’s
+    stated intention.
 key: A
 support:
   quotes:
-  - A transit planner argues that a new cross-town bus route should be judged by how many riders reach
-    jobs and clinics without transferring.
+  - A later version used a rotating platform and drew clearer responses in a small discussion group.
+  - She cautions that many in the group had studied the play, and clearer responses do not show
+    whether the staging preserved its intended ambiguity.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The analyst shares the planner’s interest in transfers, while questioning
-    whether the pilot can distinguish genuinely improved access from riders shifting between services.
+  text: Choice A is correct. The designer acknowledges the reported improvement, then points to
+    the group’s prior familiarity and the unresolved question of whether clarity preserves ambiguity.
 - type: paragraph
-  text: Choice B is incorrect. The analyst explicitly includes transfers avoided among measures for a
-    longer trial.
+  text: Choice B is incorrect. She agrees that the rotating platform helped several participants
+    follow speaker changes.
 - type: paragraph
-  text: Choice C is incorrect. The analyst says the pilot is too small and notes that neighborhood travel
-    times were not compared.
+  text: Choice C is incorrect. The group was limited and included many students already familiar
+    with the play.
 - type: paragraph
-  text: Choice D is incorrect. The recommendation includes access gained as well as transfers avoided
-    and total boardings.
+  text: Choice D is incorrect. She recommends comparing audience interpretations across groups.
 distractors:
 - option: B
-  error: reverses-agreement
-  note: The analyst explicitly includes transfers avoided among measures for a longer trial.
+  error: reversal-of-response
+  note: She agrees that the platform helped several discussion participants follow speaker changes.
 - option: C
-  error: overstates-evidence
-  note: The analyst says the pilot is too small and notes that neighborhood travel times were not compared.
+  error: overgeneralized-evidence
+  note: The discussion group was limited and included many students familiar with the play.
 - option: D
-  error: narrows-evaluation
-  note: The recommendation includes access gained as well as transfers avoided and total boardings.
+  error: opposed-standard
+  note: She specifically recommends comparing audience interpretations across groups.

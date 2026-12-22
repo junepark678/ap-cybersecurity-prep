@@ -20,50 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-verb
-  concept: rate-versus-prevention
+  concept: attenuation-of-vibration
   evidence_kind: longitudinal-comparison
   direction: slower-without-stopping
 passage:
   kind: text
   paragraphs:
-  - A chemist tested a coating designed to slow the corrosion of iron in salty water. For the first week,
-    coated samples changed little, while uncoated samples developed visible pits. After several months,
-    however, the coated samples also corroded, though more slowly. The coating therefore did not prevent
-    corrosion; it ______ the process.
+  - Engineers placed vibration sensors on a footbridge and tested panels fitted with flexible joints.
+    Under the same sequence of test pulses, sensors beside the joints registered lower peak movement
+    than those on a rigid section, though both sections continued to move and the difference narrowed
+    during longer pulses. The joints therefore did not stop vibration; they ______ its peak force.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: accelerated
-  B: eliminated
-  C: retarded
-  D: measured
+  A: amplified
+  B: redirected
+  C: attenuated
+  D: recorded
 key: C
 support:
   quotes:
-  - A chemist tested a coating designed to slow the corrosion of iron in salty water.
+  - sensors beside the joints registered lower peak movement than those on a rigid section, though
+    both sections continued to move
 rationale:
 - type: paragraph
-  text: Choice C is correct. The coating reduced the rate without stopping corrosion, so it retarded the
-    process.
+  text: Choice C is correct. The flexible joints reduced peak movement while leaving some vibration,
+    so they weakened the force rather than eliminating or redirecting it.
 - type: paragraph
-  text: Choice A is incorrect. The coated samples corroded more slowly, not faster.
+  text: Choice A is incorrect. The sensor readings were lower near the flexible joints, not higher.
 - type: paragraph
-  text: Choice B is incorrect. Months later, coated samples had corroded, so corrosion was not eliminated.
+  text: Choice B is incorrect. The passage reports a smaller peak force, not a change in the force’s
+    direction.
 - type: paragraph
-  text: Choice D is incorrect. The coating affected corrosion; the passage does not say it measured the
-    process.
+  text: Choice D is incorrect. The sensors recorded movement; the joints changed its magnitude.
 distractors:
 - option: A
-  error: reverses-effect
-  note: The coated samples corroded more slowly, not faster.
+  error: opposite-effect
+  note: The sensor readings were lower near the flexible joints, not higher.
 - option: B
-  error: overstates-outcome
-  note: Months later, coated samples had corroded, so corrosion was not eliminated.
+  error: different-mechanism
+  note: The passage reports a smaller peak force, not a change in the force’s direction.
 - option: D
-  error: confuses-process-with-observation
-  note: The coating affected corrosion; the passage does not say it measured the process.
+  error: measurement-action
+  note: The sensors recorded movement; the joints changed its magnitude.
