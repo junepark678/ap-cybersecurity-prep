@@ -24,43 +24,44 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: positive-square-root-equation
-  concept: quadratic-equation
-  evidence_kind: symbolic
+  task_shape: contextual-rational-equation
+  concept: rate-equation
+  evidence_kind: contextual-equation
   direction: find-variable
 stem:
 - type: paragraph
-  text: A square sign has an area of 121 square inches. Its side length is three inches longer than x inches, where x is positive. What is the value of x?
+  text: A car travels 154 miles at a constant speed of x miles per hour and takes 14 hours. What is the value of x?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The side length is the positive square root of 121, or 11 inches. Thus x + 3 = 11, so x = 8.
+  text: Choice A is correct. Distance equals rate times time, so 154 = 14x. Dividing by 14 gives x = 11 miles per hour; equivalently, 154/x = 14.
 - type: paragraph
-  text: 'Choice B is incorrect. Reports the side length 11 instead of subtracting the offset.'
+  text: 'Choice B is incorrect. Uses the 14-hour travel time as the speed, without solving the rate equation.'
 - type: paragraph
-  text: 'Choice C is incorrect. Adds the offset to the side length, giving 14 instead of 8.'
+  text: 'Choice C is incorrect. Rounds the 14-hour time down to 10 hours, then rounds 154 ÷ 10 = 15.4 to 15 mph.'
 - type: paragraph
-  text: Choice D is incorrect. Treats 121 as the perimeter of the square sign, then computes 121 ÷ 4 − 3 = 27.25.
+  text: Choice D is incorrect. Reports the distance traveled, 154 miles, as the speed in miles per hour.
 distractors:
 - option: C
-  error: adds-offset-to-side-length
-  note: Adds the offset to the side length, giving 14 instead of 8.
+  error: rounds-time-to-ten
+  note: Rounds the 14-hour time down to 10 hours, then rounds 154 ÷ 10 = 15.4 to 15 mph.
 - option: D
-  error: treats-area-as-perimeter
-  note: Treats 121 as the perimeter of the square sign, then computes 121 ÷ 4 − 3 = 27.25.
+  error: reports-distance-as-speed
+  note: Reports the distance traveled, 154 miles, as the speed in miles per hour.
 - option: B
-  error: reports-side-length
-  note: Reports the side length 11 instead of subtracting the offset.
-skeleton: Solve a one-variable nonlinear equation and apply the stated positive-value condition.
+  error: uses-time-as-speed
+  note: Uses the 14-hour travel time as the speed, without solving the rate equation.
+skeleton: Solve a contextual rate equation for the unknown speed.
 params:
-  square: 121
+  distance: 154
+  time: 14
 task: What is the value of x?
 bindings:
 - in: stem
   at: '0'
-  text: A square sign has an area of <<square>> square inches. Its side length is three inches longer than x inches, where x is positive. What is the value of x?
+  text: A car travels <<distance>> miles at a constant speed of x miles per hour and takes <<time>> hours. What is the value of x?
 options:
-  A: '8.00'
-  B: '11.00'
-  C: '14.00'
-  D: '27.25'
+  A: '11'
+  B: '14'
+  C: '15'
+  D: '154'
 key: A
