@@ -15,9 +15,9 @@ slot:
 stem:
   - type: paragraph
     text: 'Consider the power series \(\sum_{n=1}^{\infty} \frac{(2n+1)(x-1)^n}{3^n}\).'
-params: {center: 1, base: 3, start: 1, test_point: 2}
+params: {center: 1, base: 3, start: 1, linear: 2, test_point: 2}
 bindings:
-  - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty} \frac{(2n+1)(x-<<center>>)^n}{<<base>>^n}\).'}
+  - {in: stem, text: 'Consider the power series \(\sum_{n=<<start>>}^{\infty} \frac{(<<linear>>n+1)(x-<<center>>)^n}{<<base>>^n}\).'}
 parts:
   - part: a
     slot: {strand: u10-series-operations, calculator: {class: none, ops: []}, answer_form: expression, check: structural, method_named: false, seconds: 270}
@@ -57,13 +57,13 @@ parts:
       - id: a3
         skill_group: '4.A-4.E'
         kind: notation
-        earns: 'Presents a valid derivative power series in powers of x-1.'
-        not_earned: 'Gives incorrect coefficients or no derivative power series.'
+        earns: 'Presents the derivative power series with valid notation in powers of x-1; credit consistent follow-through from the coefficient and exponent earned in a2.'
+        not_earned: 'Gives no derivative series, or uses no notation that identifies the result as the derivative.'
         depends: {rule: follows, point: a2}
         methods: [power-series-differentiation, geometric-series-reindexing]
         examples:
-          earning: {response: '\(f derivative=\sum_{n=1}^{\infty} n(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Earned: this is the differentiated power series.'}
-          not_earning: {response: '\(f derivative=\sum_{n=1}^{\infty}(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Not earned: the factor n is omitted.'}
+          earning: {response: '\(\frac{d}{dx}\sum_{n=1}^{\infty}(2n+1)(x-1)^n/3^n=\sum_{n=1}^{\infty}n(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Earned: this is the differentiated power series.'}
+          not_earning: {response: '\(\frac{d}{dx}\sum_{n=1}^{\infty}(2n+1)(x-1)^n/3^n=(2n+1)(x-1)^{n-1}/3^n\)', verdict: 'Not earned: the factor n is omitted.'}
   - part: b
     slot: {strand: u10-interval, calculator: {class: none, ops: []}, answer_form: interval, check: exact, method_named: false, seconds: 270}
     tags: {unit: 10, skill_groups: ['1.E-1.F', '3.B-3.D']}
@@ -84,11 +84,11 @@ parts:
       - id: b1
         skill_group: '1.E-1.F'
         kind: procedure
-        earns: 'Obtains ratio limit \(|x-1|/3\) and radius 3.'
-        not_earned: 'Uses an incorrect ratio or radius.'
+        earns: 'Obtains radius 3 by a valid ratio or root test calculation, including the correct limiting expression.'
+        not_earned: 'Uses an incorrect ratio or root calculation, or obtains an incorrect radius.'
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
-          earning: {response: 'The ratio limit is \(|x-1|/3\), so \(R=3\).', verdict: 'Earned: the correct radius follows.'}
+          earning: {response: 'The root test gives limit \(\left|x-1\right|/3\), hence \(R=3\).', verdict: 'Earned: the correct radius follows.'}
           not_earning: {response: 'The ratio limit is \(|x-1|\), so \(R=1\).', verdict: 'Not earned: the base 3 is omitted.'}
       - id: b2
         skill_group: '3.B-3.D'
@@ -122,8 +122,8 @@ parts:
       - {type: paragraph, text: 'Since |1/3|<1, both geometric series and the differentiated geometric series converge absolutely.'}
       - {type: paragraph, text: 'From \(\sum_{n=0}^{\infty}r^n=1/(1-r)\), differentiation gives \(\sum_{n=1}^{\infty}nr^n=r/(1-r)^2\). Thus the sum is 2(3/4)+1/2=2.'}
     methods:
-      - {name: alternating-series-log-sum, summary: 'Evaluate the interior series using geometric series identities.'}
-      - {name: integrate-geometric-series, summary: 'Manipulate the geometric series and its derivative to obtain the exact sum.'}
+      - {name: geometric-series-manipulation, summary: 'Evaluate the interior series using geometric series identities.'}
+      - {name: shift-and-subtract, summary: 'Shift and subtract geometric series to obtain the exact sum.'}
     space: {pages: 1, fits: 'The substitution and geometric evaluation fit on three lines.'}
     rubric:
       - id: c1
@@ -131,27 +131,27 @@ parts:
         kind: answer
         earns: 'Substitutes \(x=2\) into the original series and obtains terms \((2n+1)/3^n\).'
         not_earned: 'Substitutes into the derivative series or simplifies the terms incorrectly.'
-        methods: [alternating-series-log-sum, integrate-geometric-series]
+        methods: [geometric-series-manipulation, shift-and-subtract]
         examples:
           earning: {response: 'At \(x=2\), terms are \((2n+1)/3^n\).', verdict: 'Earned: the original series is evaluated at the requested input.'}
           not_earning: {response: 'At \(x=2\), terms are \((2n+1)/3^{n-1}\).', verdict: 'Not earned: the base power is shifted incorrectly.'}
       - id: c2
         skill_group: '3.B-3.D'
         kind: justification
-        earns: 'Justifies convergence using \(|1/3|<1\) for the geometric series and its differentiated series.'
+        earns: 'Justifies convergence at the substituted input using the interior condition from part (b), or a valid geometric-series convergence argument.'
         not_earned: 'Claims convergence without a valid reason.'
         depends: {rule: follows, point: c1}
-        methods: [alternating-series-log-sum, integrate-geometric-series]
+        methods: [geometric-series-manipulation, shift-and-subtract]
         examples:
           earning: {response: 'Because \(|1/3|<1\), both the geometric series and its differentiated series converge absolutely.', verdict: 'Earned: the convergence condition is stated and applied.'}
           not_earning: {response: 'The terms tend to zero, so it converges.', verdict: 'Not earned: a zero term limit alone is insufficient.'}
       - id: c3
         skill_group: '3.E-3.G'
         kind: justification
-        earns: 'Uses the geometric sum and its derivative to evaluate the substituted series exactly as 2, with the manipulations shown.'
+        earns: 'Shows a valid geometric-series calculation for the substituted original series and obtains 2; accept shift-and-subtract or equivalent justified geometric evaluations.'
         not_earned: 'Gives an unsupported sum or an incorrect value.'
-        depends: {rule: follows, point: c2}
-        methods: [alternating-series-log-sum, integrate-geometric-series]
+        depends: {rule: follows, point: c1}
+        methods: [geometric-series-manipulation, shift-and-subtract]
         examples:
           earning: {response: 'Using \(\sum r^n=r/(1-r)\) and \(\sum nr^n=r/(1-r)^2\) at \(r=1/3\) gives \(2(3/4)+1/2=2\).', verdict: 'Earned: both identities are applied and the exact sum is obtained.'}
           not_earning: {response: 'The sum is 1.', verdict: 'Not earned: the exact evaluation is incorrect.'}

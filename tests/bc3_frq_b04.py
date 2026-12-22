@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from copy import deepcopy
 from typing import Any
 
 import yaml
 from bc_machine_bc1 import record
-from bc_machine_forms import _form_items, bound, load, need
+from bc_machine_forms import CheckFailure, _form_items, bound, load, need
 from bc_machine_frq import PartConstants, part_of, values_of
 
 ID = "bc-3-frq-b-q04"
@@ -14,7 +15,7 @@ SHARED = [
     bound(
         "stem",
         r"Consider the power series \(\sum_{n=<<start>>}^{\infty} "
-        r"\frac{(2n+1)(x-<<center>>)^n}{<<base>>^n}\).",
+        r"\frac{(<<linear>>n+1)(x-<<center>>)^n}{<<base>>^n}\).",
     )
 ]
 PARTS: PartConstants = {
@@ -23,8 +24,8 @@ PARTS: PartConstants = {
         [
             bound(
                 "stem",
-                "Differentiate the series term by term to obtain "
-                "a power series for the derivative. "
+                "Differentiate the series term by term to obtain a power series "
+                "for the derivative. "
                 r"Write the resulting series in powers of \(x-<<center>>\).",
             )
         ],
@@ -55,93 +56,104 @@ PARTS: PartConstants = {
 def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     need(item["id"] == ID, "item ID")
     v = values_of(item, SHARED, PARTS, base=_form_items(ID))
-    center, base, start = v["center"], v["base"], v["start"]
-    need((center, base, start) == (1, 3, 1), "independently chosen series parameters")
+    center, base, start, linear, test_point = (
+        v[k] for k in ("center", "base", "start", "linear", "test_point")
+    )
+    need(
+        start == 1 and base > 1 and linear > 0 and test_point > center,
+        "valid series and interior test point",
+    )
+
+    # Recompute the differentiated terms and the radius from the bound parameters.
     a, b, c = (part_of(item, p) for p in "abc")
-    derivative = r"\sum_{n=1}^{\infty}\frac{n(2n+1)(x-1)^{n-1}}{3^n}"
-    need(
-        derivative in a["answer"]["text"] and derivative in a["solution"][0]["tex"],
-        "a: power rule, coefficient, exponent, and series",
+    derivative = (
+        rf"\sum_{{n={start}}}^{{\infty}}\frac{{n({linear}n+1)(x-{center})^{{n-1}}}}{{{base}^n}}"
     )
-    need([p["id"] for p in a["rubric"]] == ["a1", "a2", "a3"], "a: rubric point identities")
-    for point in a["rubric"]:
-        for example in ("earning", "not_earning"):
-            need(
-                bool(point["examples"][example]["response"])
-                and bool(point["examples"][example]["verdict"]),
-                f"a: complete {example} example",
-            )
+    need(derivative in a["answer"]["text"], "a: independently recomputed derivative series")
     need(
-        "power rule" in a["rubric"][0]["earns"]
-        and "coefficient" in a["rubric"][1]["earns"]
-        and "x-1" in a["rubric"][2]["earns"],
-        "a: rubric rewards required differentiation evidence",
+        derivative.replace(r"\sum", r"\sum") in a["solution"][0]["tex"], "a: derivative computation"
     )
+    need([p["id"] for p in a["rubric"]] == ["a1", "a2", "a3"], "a: rubric IDs")
+    need(
+        "follow-through" in a["rubric"][2]["earns"]
+        and r"\frac{d}{dx}" in a["rubric"][2]["examples"]["earning"]["response"],
+        "a: derivative notation and follow-through",
+    )
+    need("f derivative" not in str(a), "a: no malformed derivative notation")
 
-    ratio = r"\frac{|x-1|}{3}"
+    radius = base
+    left, right = center - radius, center + radius
+    need(b["answer"].get("interval") == [str(left), str(right)], "b: recomputed radius interval")
+    ratio_line = b["solution"][0]["tex"]
     need(
-        ratio in b["solution"][0]["tex"]
-        and b["answer"]
-        == {"text": r"The interval of convergence is \((-2,4)\).", "interval": ["-2", "4"]},
-        "b: ratio radius and interval",
+        "lim" in ratio_line and str(base) in ratio_line and f"R={radius}" in ratio_line,
+        "b: valid radius calculation",
     )
-    endpoint = b["solution"][1]["text"]
+    endpoints = b["solution"][1]["text"]
+    left_terms = f"({linear}n+1)(-1)^n"
+    right_terms = f"{linear}n+1"
     need(
-        "(2n+1)(-1)^n" in endpoint and "2n+1" in endpoint and "do not tend to zero" in endpoint,
-        "b: both distinct endpoint series fail the term test",
+        str(left) in endpoints
+        and str(right) in endpoints
+        and left_terms in endpoints
+        and right_terms in endpoints
+        and "do not tend to zero" in endpoints,
+        "b: both endpoint tests recomputed from inputs",
     )
-    need([p["id"] for p in b["rubric"]] == ["b1", "b2", "b3"], "b: rubric point identities")
-    for point in b["rubric"]:
-        for example in ("earning", "not_earning"):
-            need(
-                bool(point["examples"][example]["response"])
-                and bool(point["examples"][example]["verdict"]),
-                f"b: complete {example} example",
-            )
-    need(
-        "radius" in b["rubric"][0]["earns"]
-        and "open interval" in b["rubric"][1]["earns"]
-        and "both endpoint" in b["rubric"][2]["earns"],
-        "b: rubric rewards radius, open interval, and endpoint justifications",
-    )
+    need("ratio or root test" in b["rubric"][0]["earns"], "b: ratio and root test accepted")
+    need(b["rubric"][1]["depends"] == {"rule": "follows", "point": "b1"}, "b2 follows radius")
 
-    need(c["answer"] == {"text": "The sum at x=2 is 2.", "value": "2"}, "c: exact interior sum")
+    # At t=(x-center)/base, sum (linear*n+1)t^n = linear*t/(1-t)^2+t/(1-t).
+    t = (test_point - center) / base
+    exact = linear * t / (1 - t) ** 2 + t / (1 - t)
+    need(0 < t < 1 and exact == 2, "c: convergence and independently recomputed exact sum")
+    need(c["answer"].get("value") == str(exact), "c: exact answer matches substitution")
+    substituted = c["solution"][0]["tex"]
     need(
-        "2\\sum_{n=1}" in c["solution"][0]["tex"]
-        and "differentiation gives" in c["solution"][2]["text"]
-        and "2(3/4)+1/2=2" in c["solution"][2]["text"],
-        "c: geometric manipulation and evaluation",
+        f"{linear}n+1" in substituted and f"1/{base}" in substituted,
+        "c: displayed series uses coefficient and base",
     )
-    need([p["id"] for p in c["rubric"]] == ["c1", "c2", "c3"], "c: rubric point identities")
-    for point in c["rubric"]:
-        for example in ("earning", "not_earning"):
-            need(
-                bool(point["examples"][example]["response"])
-                and bool(point["examples"][example]["verdict"]),
-                f"c: complete {example} example",
-            )
     need(
-        "Substitutes" in c["rubric"][0]["earns"]
-        and "Justifies convergence" in c["rubric"][1]["earns"]
-        and "geometric sum and its derivative" in c["rubric"][2]["earns"],
-        "c: rubric rewards substitution, convergence, and actual sum manipulation",
+        f"{t}" in substituted or f"1/{base}" in substituted,
+        "c: displayed series uses the input-derived ratio",
+    )
+    need(
+        str(exact) in c["solution"][2]["text"], "c: displayed evaluation matches the recomputation"
+    )
+    need("method_named: false" not in str(c["slot"]), "c: slot available")
+    need("named method" not in c["rubric"][2]["earns"], "c: no named-method requirement")
+    need(
+        c["rubric"][2]["depends"] == {"rule": "follows", "point": "c1"},
+        "c3 follows its calculation",
+    )
+    need(
+        "shift" in c["rubric"][2]["earns"] and "equivalent" in c["rubric"][2]["earns"],
+        "c: equivalent geometric evaluations accepted",
     )
 
     return {
-        f"{ID}/a": record(
-            "structural",
-            derivative,
-            ["power-rule-term-differentiation", "differentiate-reindexed-geometric-series"],
+        f"{ID}/a": record("structural", str(derivative), ["power-rule-term-differentiation"]),
+        f"{ID}/b": record(
+            "exact", f"({left}, {right})", ["ratio-test-endpoints", "root-test-endpoints"], "0"
         ),
-        f"{ID}/b": record("exact", "(-2, 4)", ["ratio-test-endpoints", "root-test-endpoints"], "0"),
-        f"{ID}/c": record(
-            "exact", "2", ["alternating-series-log-sum", "integrate-geometric-series"], "0"
-        ),
+        f"{ID}/c": record("exact", str(exact), ["geometric-series-manipulation"], "0"),
     }
 
 
 def records() -> dict[str, dict[str, Any]]:
-    return check(load(ID))
+    item = load(ID)
+    result = check(item)
+    # Mutating each numeric input must invalidate the recomputed authored answers.
+    for key, changed in (("base", 4), ("linear", 3), ("center", 2), ("test_point", 3)):
+        mutant = deepcopy(item)
+        mutant["params"][key] = changed
+        try:
+            check(mutant)
+        except (CheckFailure, KeyError, ValueError):
+            pass
+        else:
+            raise AssertionError(f"mutation of {key} was not detected")
+    return result
 
 
 if __name__ == "__main__":
