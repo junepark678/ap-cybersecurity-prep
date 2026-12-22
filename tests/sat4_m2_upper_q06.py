@@ -212,8 +212,8 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     other = (m - p - root) / 2
     y = x * x + p * x
     checks.need(
-        root * root == disc and x == 9 and other == -3 and y == 270 and y == m * x + b
-        and m * other + b == -54,
+        root * root == disc and x == 8 and other == -6 and y == 144 and y == m * x + b
+        and m * other + b == -24,
         "nonlinear intersection differs",
     )
     opts = checks.numeric_options(item)
@@ -226,14 +226,14 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     expected = [
-        {"op": "plot", "expr": f"x^{a}+{p}*x", "reads": "parabola y = x² + 21x"},
+        {"op": "plot", "expr": f"x^{a}+{p}*x", "reads": f"parabola y = x² + {p}x"},
         {"op": "plot", "expr": f"{m}*x+{b}", "reads": f"line y = {m}x + {b}"},
         {
             "op": "plot",
-            "expr": "x^2+21*x-(27*x+27)",
+            "expr": f"x^2+{p}*x-({m}*x+{b})",
             "reads": (
-                "zeros at x=−3 and x=9, giving intersections (−3, −54) and (9, 270); "
-                "positive x-coordinate is 9"
+                "zeros at x=−6 and x=8, giving intersections (−6, −24) and (8, 144); "
+                "positive x-coordinate is 8"
             ),
         },
     ]

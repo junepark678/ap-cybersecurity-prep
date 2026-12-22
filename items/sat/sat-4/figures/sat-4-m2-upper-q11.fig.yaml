@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-4-m2-upper-q11
 kind: function-graph
-title: Cooling model
+title: Straight line
 window:
   x: [0, 8]
   y: [50, 80]

@@ -30,7 +30,7 @@ fingerprint:
   direction: predict-output
 stem:
 - type: paragraph
-  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = 10 minutes?
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. The y-axis is marked from 50 to 80 °C in increments of 5 °C. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = 10 minutes?
 - type: figure
 rationale:
 - type: paragraph
@@ -58,10 +58,15 @@ params:
   time: 10
   slope: -3
   intercept: 77
+  ymin: 50
+  ymax: 80
+  ystep: 5
 task: What temperature does the model predict
 bindings:
 - in: stem
-  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = <<time>> minutes?
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute <<time>>.
+- in: stem
+  text: The y-axis is marked from <<ymin>> to <<ymax>> °C in increments of <<ystep>> °C. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = <<time>> minutes?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>

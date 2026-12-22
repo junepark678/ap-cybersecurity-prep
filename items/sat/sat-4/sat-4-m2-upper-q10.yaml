@@ -30,37 +30,37 @@ fingerprint:
   direction: find-x-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y = x^{2} + 21x\) and \(y = 27x + 27\) intersect at two points. What is the positive
+  text: The graphs of \(y = x^{2} + 10x\) and \(y = 12x + 48\) intersect at two points. What is the positive
     \(x\)-coordinate of an intersection?
 rationale:
 - type: paragraph
-  text: Choice D is correct. At an intersection the y-values agree, so x² + 21x = 27x + 27, or x² − 6x − 27 =
-    0. Factoring gives (x − 9)(x + 3) = 0; the positive x-coordinate is 9. Substitution confirms that
-    both graphs give y = 144 at x = 9.
+  text: Choice D is correct. At an intersection the y-values agree, so x² + 10x = 12x + 48, or x² − 2x − 48 =
+    0. Factoring gives (x − 8)(x + 6) = 0; the positive x-coordinate is 8. Substitution confirms that
+    both graphs give y = 144 at x = 8.
 - type: paragraph
-  text: Choice A is incorrect. The roots are −3 and 9; this selects the negative intersection coordinate
+  text: Choice A is incorrect. The roots are −6 and 8; this selects the negative intersection coordinate
     instead of the positive one.
 - type: paragraph
-  text: Choice B is incorrect. Setting y=0 in the line gives x=−1, the line’s x-intercept; it is not the
+  text: Choice B is incorrect. Setting y=0 in the line gives x=−4, the line’s x-intercept; it is not the
     intersection coordinate.
 - type: paragraph
-  text: Choice C is incorrect. The roots −3 and 9 have midpoint (−3 + 9)/2 = 3, the axis of symmetry of the difference quadratic y=x²−6x−27, not an intersection x-coordinate.
+  text: Choice C is incorrect. The roots −6 and 8 have midpoint (−6 + 8)/2 = 1, the axis of symmetry of the difference quadratic y=x²−2x−48, not an intersection x-coordinate.
 distractors:
 - option: A
   error: selects-negative-root
-  note: The roots are −3 and 9; reports the negative root instead of the positive one.
+  note: The roots are −6 and 8; reports the negative root instead of the positive one.
 - option: B
   error: reports-line-x-intercept
-  note: Setting y=0 in y=27x+27 gives x=−1, the line intercept, not the system intersection.
+  note: Setting y=0 in y=12x+48 gives x=−4, the line intercept, not the system intersection.
 - option: C
   error: reports-axis-of-symmetry
-  note: The roots −3 and 9 have midpoint (−3+9)/2=3, the axis of symmetry.
+  note: The roots −6 and 8 have midpoint (−6+8)/2=1, the axis of symmetry.
 skeleton: Find the positive intersection coordinate of a line and a parabola.
 params:
   a: 2
-  p: 21
-  m: 27
-  b: 27
+  p: 10
+  m: 12
+  b: 48
 task: positive
 bindings:
 - in: stem
@@ -71,18 +71,18 @@ bindings:
 - in: path
   text: <<m>>*x+<<b>>
 options:
-  A: '-3'
-  B: '-1'
-  C: '3'
-  D: '9'
+  A: '-6'
+  B: '-4'
+  C: '1'
+  D: '8'
 key: D
 calculator_path:
 - op: plot
-  expr: x^2+21*x
-  reads: parabola y = x² + 21x
+  expr: x^2+10*x
+  reads: parabola y = x² + 10x
 - op: plot
-  expr: 27*x+27
-  reads: line y = 27x + 27
+  expr: 12*x+48
+  reads: line y = 12x + 48
 - op: plot
-  expr: x^2+21*x-(27*x+27)
-  reads: zeros at x=−3 and x=9, giving intersections (−3, −54) and (9, 270); positive x-coordinate is 9
+  expr: x^2+10*x-(12*x+48)
+  reads: zeros at x=−6 and x=8, giving intersections (−6, −24) and (8, 144); positive x-coordinate is 8
