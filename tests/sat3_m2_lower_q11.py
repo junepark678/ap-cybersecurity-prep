@@ -22,13 +22,13 @@ from sat_form_checks import (
 
 ITEMS = Path("items/sat/sat-3")
 
-Q11_TASK = "What is its sale price, in dollars?"
+Q11_TASK = "What was the original price, in dollars?"
 Q11_BINDINGS = [
     bound(
         "stem",
-        "A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of the original price. What is its sale price, in dollars?",  # noqa: E501
+        "After a <<pct>>% discount and then a 10% sales tax on the discounted price, a customer pays <<price>> dollars for a jacket. What was the original price, in dollars?",  # noqa: E501
     ),
-    bound("path", "<<price>>*(1-<<pct>>/100)"),
+    bound("path", "<<price>>/(1.10*(1-<<pct>>/100))"),
 ]
 Q12_TASK = "What was its elevation, in meters, before it began rising?"
 Q12_BINDINGS = [
@@ -46,14 +46,14 @@ Q13_BINDINGS = [
 ]
 Q14_TASK = "What is its area?"
 Q14_BINDINGS = [
-    bound("path", "<<base>>*<<height>>/2"),
+    bound("path", "sqrt(<<hypotenuse>>^2-<<base>>^2)*<<base>>/2"),
     bound("figure", "Triangle diagram", "title"),
     bound("figure", "<<base>>", "segments.ab.label"),
-    bound("figure", "<<height>>", "segments.ac.label"),
+    bound("figure", "<<hypotenuse>>", "segments.ac.label"),
 ]
-Q15_TASK = "What is the value of g(3)?"
+Q15_TASK = "What is the value of g(6)?"
 Q15_BINDINGS = [
-    bound("stem", "The graph shows the function g. What is the value of g(<<x>>)?"),
+    bound("stem", "The graph shows the linear function g. What is the value of g(<<x>>)?"),
     bound("figure", "-<<slope>>*x+<<intercept>>", "curves.g.expr"),
 ]
 Q16_TASK = r"What is the value of \(f(−4)\)?"
@@ -66,24 +66,17 @@ Q16_BINDINGS = [
 
 
 def check_q11(item: dict[str, Any]) -> dict[str, Any]:
-    price, pct = inputs(item, "price", "pct", task=Q11_TASK, bindings=Q11_BINDINGS)
-    discount = price * pct / 100
-    answer = price - discount
-    need(answer == price * (1 - pct / 100), "discount and remaining-price methods disagree")
+    paid, pct = inputs(item, "price", "pct", task=Q11_TASK, bindings=Q11_BINDINGS)
+    factor = (1 - pct / 100) * Fraction(110, 100)
+    original = paid / factor
+    need(original * factor == paid, "successive percentage adjustments do not recover paid price")
+    need(paid / Fraction(110, 100) / (1-pct/100) == original, "reverse-order method disagrees")
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == answer])
-    mistakes = {
-        "uses-wrong-percent": price * Fraction(76, 100),
-        "uses-wrong-base": price - pct * 160 / 100,
-        "ignores-discount": price,
-    }
+    keyed(item, [k for k, v in opts.items() if v == original])
+    mistakes = {"reports-before-tax": paid / Fraction(110,100), "ignores-tax": paid / (1-pct/100), "reports-paid": paid}
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
-    return record(
-        "exact",
-        "original price less discount and retained percentage",
-        ["subtract-discount", "multiply-retained-rate"],
-    )
+    return record("exact", "reverse tax and discount factors", ["combined-factor", "reverse-adjustments"])
 
 
 def check_q12(item: dict[str, Any]) -> dict[str, Any]:
@@ -134,13 +127,14 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q14(item: dict[str, Any]) -> dict[str, Any]:
-    base, height = inputs(item, "base", "height", task=Q14_TASK, bindings=Q14_BINDINGS)
+    base, hypotenuse = inputs(item, "base", "hypotenuse", task=Q14_TASK, bindings=Q14_BINDINGS)
+    height = int((hypotenuse**2-base**2)**Fraction(1,2))
     spec = load_yaml(ITEMS / item["figure"]["spec"])
     svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "triangle SVG disagrees with spec")
     need(
         spec["segments"][0]["label"] == str(base)
-        and spec["segments"][1]["label"] == str(height)
+        and spec["segments"][1]["label"] == str(hypotenuse)
         and spec["angles"][0]["right"],
         "figure does not show the stated perpendicular sides",
     )
@@ -149,9 +143,9 @@ def check_q14(item: dict[str, Any]) -> dict[str, Any]:
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
-        "adds-side-lengths": base + height,
-        "adds-side-lengths-and-unit": base + 2 * height,
-        "squares-height-after-halving": base * height * height / 3,
+        "omits-half": base * height,
+        "hypotenuse-as-height": base * hypotenuse / 2,
+        "hypotenuse-and-omits-half": base * hypotenuse,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
@@ -173,12 +167,12 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
         spec["curves"][0]["expr"] == f"-{slope}*x+{intercept}", "graph rule differs from parameters"
     )
     answer = -slope * x + intercept
-    need(answer == intercept - slope * x, "slope-intercept and repeated-change methods disagree")
+    need(answer == intercept - slope * x and intercept-4*slope-2*slope == answer, "extension and formula disagree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
-        "uses-wrong-input-and-intercept-sign": -slope * 4 - intercept,
-        "uses-adjacent-input-and-omits-intercept": -slope * 4,
+        "uses-input-five": intercept - slope * 5,
+        "stops-at-visible-edge": intercept - slope * 4,
         "omits-intercept": -slope * x,
     }
     for d in item["distractors"]:

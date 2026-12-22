@@ -24,53 +24,50 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: find-discounted-price
-  concept: percentage-decrease
+  task_shape: recover-original-after-adjustments
+  concept: successive-percentages
   evidence_kind: contextual-price
-  direction: find-sale-price
+  direction: reverse-adjustments
 stem:
 - type: paragraph
-  text: A jacket originally costs 225 dollars. During a sale, its price is reduced by 20% of the original
-    price. What is its sale price, in dollars?
+  text: After a 20% discount and then a 10% sales tax on the discounted price, a customer pays 198 dollars
+    for a jacket. What was the original price, in dollars?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The discount is 20% of 225, or 45, so the sale price is 225 − 45 = 180 dollars.
-    Equivalently, 80% of the original price remains, and 225 × 0.80 = 180.
+  text: Choice B is correct. The two adjustments leave 0.80 × 1.10 = 0.88 of the original price. Thus the original price is 198 ÷ 0.88 = 225 dollars. Reversing in order also gives 198 ÷ 1.10 = 180, then 180 ÷ 0.80 = 225.
 - type: paragraph
-  text: 'Choice A is incorrect. Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+  text: 'Choice A is incorrect. Reports the discounted amount before tax: 198 ÷ 1.10 = 180.'
 - type: paragraph
-  text: 'Choice C is incorrect. Finds 20% of 160 rather than of the original price: 225 − 0.20(160) =
-    193.'
+  text: 'Choice C is incorrect. Reverses only the discount and ignores the tax: 198 ÷ 0.80 = 247.5.'
 - type: paragraph
-  text: Choice D is incorrect. Reports the original price without applying the discount.
+  text: Choice D is incorrect. Reports the amount paid as the original price.
 distractors:
 - option: A
-  error: uses-wrong-percent
-  note: 'Subtracts 24% instead of 20%: 225 × 0.76 = 171.'
+  error: reports-before-tax
+  note: 'Reports the discounted amount before tax: 198 ÷ 1.10 = 180.'
 - option: C
-  error: uses-wrong-base
-  note: 'Finds 20% of 160 rather than of the original price: 225 − 0.20(160) = 193.'
+  error: ignores-tax
+  note: "Reports the amount paid, 198 dollars, as the original price."
 - option: D
-  error: ignores-discount
-  note: Reports the original price without applying the discount.
-skeleton: Find a percentage discount of an original price and subtract it from the original price.
+  error: reports-paid
+  note: Reports the amount paid, 198 dollars, as the original price.
+skeleton: Reverse successive percentage adjustments to recover an original price.
 params:
-  price: 225
+  price: 198
   pct: 20
-task: What is its sale price, in dollars?
+task: What was the original price, in dollars?
 bindings:
 - in: stem
-  text: A jacket originally costs <<price>> dollars. During a sale, its price is reduced by <<pct>>% of
-    the original price. What is its sale price, in dollars?
+  text: After a <<pct>>% discount and then a 10% sales tax on the discounted price, a customer pays <<price>> dollars for a jacket. What was the original price, in dollars?
 - in: path
-  text: <<price>>*(1-<<pct>>/100)
+  text: <<price>>/(1.10*(1-<<pct>>/100))
 options:
-  A: '171'
-  B: '180'
-  C: '193'
-  D: '225'
+  A: '180'
+  B: '225'
+  C: '247.5'
+  D: '198'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 225*(1-20/100)
-  reads: the sale price is 180 dollars
+  expr: 198/(1.10*(1-20/100))
+  reads: the original price is 225 dollars

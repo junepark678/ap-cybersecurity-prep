@@ -9,20 +9,20 @@ points:
   y: 0
   label: A
 - id: B
-  x: 3
+  x: 5
   y: 0
   label: B
 - id: C
   x: 0
-  y: 4
+  y: 13
   label: C
 segments:
 - from: A
   to: B
-  label: '3'
+  label: '5'
 - from: A
   to: C
-  label: '4'
+  label: '13'
 - from: B
   to: C
 angles:

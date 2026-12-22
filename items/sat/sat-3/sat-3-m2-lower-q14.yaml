@@ -20,9 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical
+    knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
   task_shape: area-right-triangle
   concept: triangle-area
@@ -30,38 +29,36 @@ fingerprint:
   direction: multiply-and-halve
 stem:
 - type: paragraph
-  text: The figure shows a right triangle. What is its area?
+  text: The figure shows a right triangle with hypotenuse <<hypotenuse>> units and one leg <<base>> units. What is its area, in square units?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The perpendicular side lengths are 3 and 4. The area is (3 × 4) ÷ 2 = 6.
-    Independently, a rectangle with those side lengths has area 12, and the diagonal divides it into two
-    congruent triangles, so this triangle has area 12 ÷ 2 = 6 square units.
+  text: Choice A is correct. The missing leg is √(13² − 5²) = √144 = 12 by the Pythagorean theorem. The area is (5 × 12) ÷
+    2 = 30. A 5-by-12 rectangle has area 60, so either diagonal half has area 30.
 - type: paragraph
-  text: Choice B is incorrect. Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+  text: 'Choice B omits the factor of one-half: 5 × 12 = 60.'
 - type: paragraph
-  text: Choice C is incorrect. Adds the height twice to the base, 3 + 4 + 4 = 11, instead of using the
-    triangle area formula.
+  text: 'Choice C uses the hypotenuse as the height: (5 × 13) ÷ 2 = 32.5.'
 - type: paragraph
-  text: Choice D is incorrect. Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
+  text: 'Choice D uses the hypotenuse as the other leg and omits halving: 5 × 13 = 65.'
 distractors:
 - option: B
-  error: adds-side-lengths
-  note: Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+  error: omits-half
+  note: Omits one-half, so 5 × 12 = 60 square units.
 - option: C
-  error: adds-side-lengths-and-unit
-  note: Adds the height twice to the base, 3 + 4 + 4 = 11, instead of using the triangle area formula.
+  error: hypotenuse-as-height
+  note: (5 × 13) ÷ 2 = 32.5.
 - option: D
-  error: squares-height-after-halving
-  note: Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
-skeleton: Use the two perpendicular side lengths of a right triangle to find its area.
+  error: hypotenuse-and-omits-half
+  note: Uses the hypotenuse and omits one-half, so 5 × 13 = 65.
+skeleton: Use the Pythagorean theorem to find a missing leg before finding right-triangle area.
 params:
-  base: 3
-  height: 4
-task: What is its area?
+  base: 5
+  hypotenuse: 13
+task: What is its area, in square units?
 bindings:
 - in: path
-  text: <<base>>*<<height>>/2
+  text: sqrt(<<hypotenuse>>^2-<<base>>^2)*<<base>>/2
 - in: figure
   at: title
   text: Triangle diagram
@@ -70,21 +67,21 @@ bindings:
   text: <<base>>
 - in: figure
   at: segments.ac.label
-  text: <<height>>
+  text: <<hypotenuse>>
 options:
-  A: '6'
-  B: '7'
-  C: '11'
-  D: '16'
+  A: '30'
+  B: '60'
+  C: '32.5'
+  D: '65'
 key: A
 figure:
   spec: figures/sat-3-m2-lower-q14.fig.yaml
   svg: figures/sat-3-m2-lower-q14.svg
   alt: 'Diagram: Triangle diagram. It shows 3 labelled points, 3 segments and 1 marked angle.'
-  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 3. Segment AC is labelled 4. Segment BC has no label. Angle BAC is marked as a right
-    angle.
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB is labelled 5
+    and segment AC is labelled 13. Segment BC has no label. Angle BAC is marked as a right angle. The side labelled 13 is
+    opposite the right angle and is the hypotenuse.
 calculator_path:
 - op: evaluate
-  expr: 3*4/2
-  reads: '6'
+  expr: sqrt(13^2-5^2)*5/2
+  reads: '30'

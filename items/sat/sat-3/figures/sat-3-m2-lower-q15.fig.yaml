@@ -15,7 +15,7 @@ label_every: 1
 scale: 28
 curves:
 - id: g
-  expr: -3*x+1
+  expr: -2*x+3
   domain:
   - 0
   - 4
