@@ -24,47 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: quadratic-symmetry-scale-and-output
-  concept: derive-scale-factor-and-evaluate
+  task_shape: vertex-form-level-intersections-distance
+  concept: evaluate-vertex-form-and-solve-level-equation
   evidence_kind: symbolic
-  direction: find-function-output
+  direction: find-distance-between-intersections
 stem:
 - type: paragraph
-  text: A quadratic function \(f\) has a zero at \(x=1\) and vertex x-coordinate 4. Its graph passes through \((2,-6)\). What is the value of f at input 5?
+  text: A quadratic function has vertex \((4,-10)\) and passes through \((2,-6)\). What is the distance between the two points where its graph intersects the line \(y=-3\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. By symmetry about x = 4, the zero at 1 has a partner at 7. Thus \(f(x)=a(x-1)(x-7)\). Substituting \((2,-6)\) gives \(-6=-5a\), so \(a=6/5\); then \(f(5)=(6/5)(4)(-2)=-48/5\).
+  text: >-
+    Choice B is correct. Write the function in vertex form: \(f(x)=a(x-4)^2-10\). Substituting \((2,-6)\) gives \(-6=4a-10\), so \(a=1\). At height \(-3\), \((x-4)^2-10=-3\), hence \((x-4)^2=7\) and the intersections have x-coordinates \(4-\sqrt7\) and \(4+\sqrt7\). Their distance is \(2\sqrt7\), or 5.3 to the nearest tenth.
 - type: paragraph
-  text: Choice A is incorrect. Uses the vertex x-coordinate as the requested input, producing the vertex value.
+  text: Choice A is incorrect. It reports the vertical distance from the given point's output to the target level, \(|-3-(-6)|=3\), as a horizontal distance.
 - type: paragraph
-  text: Choice C is incorrect. Assumes the scale factor is 1 rather than deriving it from the given point.
+  text: Choice C is incorrect. It doubles the vertex x-coordinate, \(2(4)=8\), rather than finding the horizontal distance between the intersections.
 - type: paragraph
-  text: Choice D is incorrect. Reports the given output at x=2 instead of evaluating at 5.
+  text: Choice D is incorrect. It doubles the vertical rise from the vertex to the target level, \(2|-3-(-10)|=14\), as though that rise were the horizontal offset on each side.
 distractors:
 - option: A
-  error: uses-vertex-as-input
-  note: Uses the vertex x-coordinate as the requested input, producing the vertex value.
+  error: confuses-vertical-change-with-distance
+  note: Reports the vertical difference from the given output to the target level, obtaining 3.
 - option: C
-  error: assumes-unit-scale
-  note: Assumes the scale factor is 1 rather than deriving it from the given point.
+  error: doubles-vertex-coordinate
+  note: Doubles the vertex x-coordinate to obtain 8.
 - option: D
-  error: reports-given-output
-  note: Reports the given output at x=2 instead of evaluating at 5.
-skeleton: Use vertex symmetry to recover a quadratic zero, then determine its scale and evaluate at a new input.
+  error: doubles-vertical-rise
+  note: Doubles the vertical rise from the vertex to the target level, obtaining 14 as the total distance.
+skeleton: Use a point and the vertex to determine a quadratic's scale, then solve a level equation and find the distance between its intersections.
 params:
-  r: 1
   vx: 4
+  vy: -10
   px: 2
   py: -6
-  xq: 5
-task: What is the value of f at input 5?
+  level: -3
+task: the distance between the two points
 bindings:
 - in: stem
-  text: A quadratic function \(f\) has a zero at \(x=<<r>>\) and vertex x-coordinate <<vx>>. Its graph
-    passes through \((<<px>>,<<py>>)\). What is the value of f at input <<xq>>?
+  text: A quadratic function has vertex \((<<vx>>,<<vy>>)\) and passes through \((<<px>>,<<py>>)\). What is the distance between the two points where its graph intersects the line \(y=<<level>>\)?
 options:
-  A: '-10.8'
-  B: '-9.6'
-  C: '-8.0'
-  D: '-6.0'
+  A: '3.0'
+  B: '5.3'
+  C: '8.0'
+  D: '14.0'
 key: B

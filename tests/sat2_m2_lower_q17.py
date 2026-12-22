@@ -73,6 +73,8 @@ def q18():
         original_roots == [Fraction(-1), Fraction(-7)],
         "original zeros must remain distinct from shifted repeated zero",
     )
+    shifted_vertex_y = minimum + answer
+    need(shifted_vertex_y == 0 and answer == 9, "shifted minimum must be zero")
     actual = entry_checks(item, [answer])
     wrong = {"under-shifts": 8, "shifts-by-original-constant": c, "overshoots-vertex": 11}
     for d in item["distractors"]:
@@ -246,45 +248,54 @@ def q21():
 
 def q22():
     item = load("sat-2-m2-lower-q22")
-    r, vx, px, py, xq = inputs(
+    vx, vy, px, py, level = inputs(
         item,
-        "r",
         "vx",
+        "vy",
         "px",
         "py",
-        "xq",
-        task="What is the value of f at input 5?",
+        "level",
+        task="the distance between the two points",
         bindings=[
             bound(
                 "stem",
-                r"A quadratic function \(f\) has a zero at \(x=<<r>>\) and vertex "
-                r"x-coordinate <<vx>>. Its graph passes through \((<<px>>,<<py>>)\). "
-                r"What is the value of f at input <<xq>>?",
+                r"A quadratic function has vertex \((<<vx>>,<<vy>>)\) and passes through "
+                r"\((<<px>>,<<py>>)\). What is the distance between the two points where "
+                r"its graph intersects the line \(y=<<level>>\)?",
             )
         ],
     )
-    other_root = 2 * vx - r
-    scale = py / ((px - r) * (px - other_root))
-    answer = scale * (xq - r) * (xq - other_root)
-    need(other_root == 7, "vertex symmetry does not recover the second zero")
-    need(scale == Fraction(6, 5), "point does not determine the expected scale")
-    need(answer == Fraction(-48, 5), "symmetry-based evaluation is incorrect")
+    scale = (py - vy) / (px - vx) ** 2
+    squared_offset = (level - vy) / scale
+    distance = 2 * squared_offset**Fraction(1, 2)
+    need(scale == 1, "point and vertex do not determine the expected scale")
+    need(squared_offset == 7, "level equation gives the wrong squared offset")
+    need(
+        Fraction(105, 20) ** 2 <= squared_offset * 4 < Fraction(107, 20) ** 2,
+        "distance is not 2√7 rounded to the nearest tenth",
+    )
+    # Independent calculation from the two roots of (x−vx)^2=(level−vy)/scale.
+    left = vx - squared_offset**Fraction(1, 2)
+    right = vx + squared_offset**Fraction(1, 2)
+    need(right - left == distance, "intersection coordinates give a different distance")
     opts = numeric_options(item)
+    answer = Fraction(53, 10)
     keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-vertex-as-input": scale * (vx - r) * (vx - other_root),
-        "assumes-unit-scale": (xq - r) * (xq - other_root),
-        "reports-given-output": py,
+        "confuses-vertical-change-with-distance": abs(level - py),
+        "doubles-vertex-coordinate": 2 * vx,
+        "doubles-vertical-rise": 2 * (level - vy),
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"q22 distractor {d['error']} not reproduced")
     return record(
         "exact",
-        f"other zero={2 * vx}-{r}={other_root}; a={scale}; f({xq})={answer}",
+        f"a=({py}-{vy})/({px}-{vx})²={scale}; (x-{vx})²=({level}-{vy})/{scale}=7; "
+        f"distance=2√7≈{answer}",
         [
-            "reflect zero across vertex",
-            "derive scale then evaluate",
-            "quadratic symmetry and point scale",
+            "derive scale from vertex and point",
+            "solve level equation for symmetric intersections",
+            "subtract intersection coordinates",
         ],
         None,
     )
