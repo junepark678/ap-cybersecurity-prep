@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: causal-inference
+  concept: selection-confound-in-observational-program
+  evidence_kind: observational-comparison
+  direction: qualify-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - 'In one district, a municipal program offered small grants to storefronts that restored their
+    original signs. The program''s records show that participating shops were more likely than nonparticipants
+    to remain open three years later. Yet the comparison does not establish that sign restoration
+    caused the difference: shops able to complete an application may already have had steadier finances
+    or more committed owners. The records do suggest a useful question for future research—whether
+    a modest public investment can help preserve businesses that otherwise face pressure to close.'
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage?
+options:
+  A: The grant may have contributed to the participating shops’ higher survival rate.
+  B: The application process ensured that only financially stable shops received grants.
+  C: The difference in survival proves the grants were ineffective.
+  D: The records show an association, but shop differences may explain some of the survival gap.
+key: D
+support:
+  quotes:
+  - participating shops were more likely than nonparticipants to remain open three years later
+  - shops able to complete an application may already have had steadier finances or more committed
+    owners
+rationale:
+- type: paragraph
+  text: Choice D is correct. The records establish a survival difference, while the application-related
+    differences could also contribute; the evidence cannot separate those possibilities.
+- type: paragraph
+  text: Choice A is incorrect. The association is compatible with a grant effect, but the passage
+    also raises a possible selection difference, so this omits an important qualification.
+- type: paragraph
+  text: Choice B is incorrect. The passage suggests applicants may have been steadier beforehand;
+    it does not say the process ensured that or establish who received grants.
+- type: paragraph
+  text: Choice C is incorrect. The passage leaves the grant’s effect unresolved; it does not show
+    that the program had no effect.
+distractors:
+- option: A
+  error: incomplete-qualification
+  note: The association is compatible with a grant effect, but the passage also raises a possible
+    selection difference, so this omits an important qualification.
+- option: B
+  error: certainty-invention
+  note: The passage suggests applicants may have been steadier beforehand; it does not say the process
+    ensured that or establish who received grants.
+- option: C
+  error: unsupported-null
+  note: The passage leaves the grant’s effect unresolved; it does not show that the program had
+    no effect.

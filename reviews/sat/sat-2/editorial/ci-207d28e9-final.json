@@ -1,0 +1,147 @@
+[
+  {
+    "item": "sat-2-r1-q03",
+    "item_hash": "adbbb72bee28c3165f6f63e0485796985828840987956201d526411cc0043623",
+    "slot_hash": "e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "B and the measured reductions are sound. The frequency-band filter passage is applied physical science, while the frozen slot is humanities.",
+    "findings": [
+      "Place the attenuation contrast in a humanities context such as sound conservation in a recording archive, with the conservation question driving the passage."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q11",
+    "item_hash": "f4c885eace41aea3415567900794736ca295009cb1c5fe4d2d42eae34abf227b",
+    "slot_hash": "0ea6eed762889d28948d06d2fcb11e5f6398aab50f7044b7e53a0467261bf658",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "pass",
+    "note": "C matches all three paired bars and their text equivalents. The shoreline-following savings are 12, 17, and 8 minutes, which also rule out A, B, and D.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r1-q12",
+    "item_hash": "47eec5ab60d9fb23b5b6d66fe2915a73a7578c9eeb431f400553b554ecc4a911",
+    "slot_hash": "8949f3120134edea507b3a246f3ecac5a1cb42132d2c4f8b0257323c1a5cab66",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "B is supported by gaps of 14, 14, 12, and 14 mL in weeks 1–4. The explanation and distractor note for D give the signs of the last two gap changes backward.",
+    "findings": [
+      "Correct the signed changes in both places to 0, −2, and +2 mL for weeks 1–4. State the weeks explicitly in B to account for the baseline tie."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q14",
+    "item_hash": "470a11025baf0ff3f3a1175416fa47a86624b8c55ce8e938354171b07db7f7c0",
+    "slot_hash": "4b49c8f541e37b1f709abdd076d5facc187f748532c0c39c897d533516facff1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "pass",
+    "note": "A draws the limited comparison supported by the shared repair topic and election seasons. The passage lacks evidence for the frequency or causal claims, and expressly gives different election rules.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "0e387decb3e757bbc37648e17c1d10e70868d6deee6c770b23984e873b4d5312",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "D is correct, but 'needs both' and 'on those two prerequisites' give the definition and preposition at the blank. B and C fail the construction, and their explanations address the assessment or model.",
+    "findings": [
+      "Show the two outstanding approval requirements through separate actions or statements. Remove the immediately preceding summary and use options that fit the sentence frame to preserve the hard slot.",
+      "Explain B and C in terms of the council’s approval and its dependency, rather than the importance of the assessment or the surge prediction."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q02",
+    "item_hash": "687cbb6b77c970cb39d3f5b004995b47ea8dab392b42b60b42d7c8a65c7489e7",
+    "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "D is correct. The 'some survives, much is missing' clue selects partial over comprehensive here and in sat-3-r2-upper-q03. The same correct word and foil transfer across forms.",
+    "findings": [
+      "Give the mural a distinct vocabulary target, such as how the names corroborate another source, and rebuild the option set around that relationship."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "13b747c52bbce997788d887b75e285e6cce3ca951c5bc1c2bafa757c2d2d6b3b",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "D alone is hedged and restates the report that listeners wondered how the promise would be kept. The stem asks for an inference and the medium item is answerable by that paraphrase.",
+    "findings": [
+      "Show listeners comparing possible ways the character could act and let the reader infer their interest. Make the confidence level of the four options comparable."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q09",
+    "item_hash": "4a174ceae53f0908f60d59344280b235fdd2963013627d23084a2a56285b863b",
+    "slot_hash": "b7f663c6922149ab44599cbc5ca844be57e4e167e5dbb7ae4da261fe40c26aaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "B is uniquely best, but the draft quotation already states its two halves. A and C rely on signers or dates explicitly ruled out, and D repeats the rejected claim. That leaves little work for the hard slot.",
+    "findings": [
+      "Keep the three records, remove the prewritten conclusion, and ask how an account should qualify both claims. Use close readings of the scope of each record in the distractors and attribute the petitions to the clerk’s note in B."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q10",
+    "item_hash": "3f1db1cc1cf5dcc8e08d047e8e09316fce1ab81ce08b872946b7e33bd34905fe",
+    "slot_hash": "2ad7ed5c16b7e9fd9082ead3be33c212189c5ceb312e3db89b51b15dca5ebbaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "pass",
+    "note": "A addresses handling while retaining a concurrent comparison and random assignment. B retains shift selection, C drops the sleeve comparison, and D keeps treatment tied to shifts.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q12",
+    "item_hash": "e70bb476d9fb9e433c63d274262bf799b30363811bec3b6ecc6fc151e62c7aad",
+    "slot_hash": "4733c611132f72556b0069c1abdfa0185cc0d33e7662850d6731f4475614a9c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+    "verdict": "revise",
+    "note": "C gives both 36-point rises. All choices repeat the form caveat, so arithmetic alone answers the two-part stem. A and D are equivalent errors because old and new shares are complements.",
+    "findings": [
+      "Give at least one distractor both correct increases and a plausible overclaim about attribution or residents’ speech. Replace the duplicate complement distractor with a different graph-reading error."
+    ]
+  }
+]

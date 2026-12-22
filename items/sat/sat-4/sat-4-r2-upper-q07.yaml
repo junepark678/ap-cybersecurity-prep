@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q07
+slot:
+  number: 7
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-response-across-paired-claims
+  concept: public-workshop-access
+  evidence_kind: partly-addressed-concern
+  direction: credit-introduction-question-session-access
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A maker-space director argues that a public workshop should reserve some evening hours for walk-in
+      use. Residents who cannot predict their schedules, she says, may be shut out by advance booking;
+      open hours also let newcomers try tools before committing to a course. She acknowledges that walk-ins
+      can mean waiting, but says posted limits on tool time would keep access fair.
+  - label: Text 2
+    paragraphs:
+    - A volunteer coordinator favors booking all workshop sessions. In her view, a reservation ensures
+      that each person has time to complete a project and lets staff prepare suitable materials. She agrees
+      that advance booking can deter people with changing schedules, and proposes a weekly drop-in orientation
+      where newcomers can learn about tools without occupying a full work session.
+stem:
+- type: paragraph
+  text: Based on the texts, how would the director in Text 1 most likely respond to the coordinator's
+    proposal in Text 2?
+options:
+  A: She would reject it because the coordinator's plan offers no way for newcomers to encounter the tools.
+  B: She would agree it fully resolves scheduling concerns because each work session would be booked.
+  C: She might welcome the orientation but note that it leaves scheduled tool time inflexible.
+  D: She would oppose it because the coordinator believes staff should prepare materials in advance.
+key: C
+support:
+  quotes:
+  - cannot predict their schedules
+  - weekly drop-in orientation
+  - without occupying a full work session
+rationale:
+- type: paragraph
+  text: Choice C is correct. The coordinator offers newcomers a drop-in introduction, addressing part
+    of Text 1's concern. But Text 1 also argues that unpredictable schedules require open opportunities
+    to use tools, so an orientation alone does not meet the director's full goal.
+- type: paragraph
+  text: Choice A is incorrect. Text 2 explicitly proposes a weekly drop-in orientation for newcomers to
+    learn about tools.
+- type: paragraph
+  text: Choice B is incorrect. The director values access for people whose schedules are hard to predict;
+    booking all sessions does not provide that.
+- type: paragraph
+  text: Choice D is incorrect. Text 1 does not object to preparation; its concern is flexible access for
+    residents.
+distractors:
+- option: A
+  error: misses-concession
+  note: Text 2 explicitly proposes a weekly drop-in orientation for newcomers to learn about tools.
+- option: B
+  error: reverses-priority
+  note: The director values access for people whose schedules are hard to predict; booking all sessions
+    does not provide that.
+- option: D
+  error: unsupported-objection
+  note: Text 1 does not object to preparation; its concern is flexible access for residents.

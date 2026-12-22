@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: extrapolate-linear-function-from-graph
+  concept: slope-intercept-form
+  evidence_kind: coordinate-graph
+  direction: infer-rate-then-evaluate
+stem:
+- type: paragraph
+  text: The graph shows a linear function g with marked points (1, 5) and (3, 11). What is g(6), an output
+    beyond the displayed x-values?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice D is correct. Between (1, 5) and (3, 11), the output rises 6 while the input rises 2, so the rate of change is 3. Substituting (1, 5) into g(x) = 3x + b gives b = 2. Thus g(6) = 3(6) + 2 = 20. From the second point, the input increases by 3, so the output increases by 3 × 3 = 9, giving 11 + 9 = 20.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses x = 2 instead of the requested x = 6: 3(2) + 2 = 8.'
+- type: paragraph
+  text: 'Choice B is incorrect. Uses x = 3, the largest displayed x-value, instead of extrapolating to x = 6: 3(3) + 2 = 11.'
+- type: paragraph
+  text: 'Choice C is incorrect. Finds the rate 3 but omits the y-intercept: 3(6) = 18.'
+distractors:
+- option: A
+  error: uses-x-two
+  note: 'Substitutes x = 2 instead of x = 6: 3(2) + 2 = 8.'
+- option: B
+  error: stops-at-displayed-endpoint
+  note: 'Uses the largest displayed input x = 3: 3(3) + 2 = 11.'
+- option: C
+  error: omits-y-intercept
+  note: 'Uses only the rate term: 3(6) = 18.'
+skeleton: Read the rule for a linear function from its coordinate graph and evaluate it at a specified
+  input.
+params:
+  x: 6
+  slope: 3
+  intercept: 2
+  x1: 1
+  y1: 5
+  x2: 3
+  y2: 11
+task: What is g(6), an output beyond the displayed x-values?
+bindings:
+- in: stem
+  text: The graph shows a linear function g with marked points (<<x1>>, <<y1>>) and (<<x2>>, <<y2>>).
+    What is g(<<x>>), an output beyond the displayed x-values?
+- in: figure
+  at: curves.g.expr
+  text: <<slope>>*x+<<intercept>>
+options:
+  A: '8'
+  B: '11'
+  C: '18'
+  D: '20'
+key: D
+figure:
+  spec: figures/sat-3-m2-lower-q15.fig.yaml
+  svg: figures/sat-3-m2-lower-q15.svg
+  alt: Graph of the curve g on the interval from x = 0 to 3, with 2 marked points.
+  long_description: Reading from left to right, the curve g starts at (0, 2), rises to (3, 11). The curve g has the marked points (1, 5) and (3, 11).

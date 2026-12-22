@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-2-r2-lower-q25",
+    "item_hash": "1886e32c761b4d57b9cb5d3ddbc7cba449537064fc768d6e0b7b81bd65179d80",
+    "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "efff999306cc210501b4f4fda53875601a8acd5e",
+    "verdict": "pass",
+    "note": "A. One year before summer 2024 is 2023. The November 2022 workshop date makes placement the following year. Storage through winter rules out overlap, and both competing year transitions misdate placement.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q17",
+    "item_hash": "7feb5a2caa2c5eb45ace41bb2bd2c86aa41bb72f8e2041f75a0b725c961931d7",
+    "slot_hash": "1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "efff999306cc210501b4f4fda53875601a8acd5e",
+    "verdict": "pass",
+    "note": "C. Who is the subject of had traced. The completed sentence pairs the commas around after examining the panels under magnification within the relative clause. A has the wrong pronoun case, B lacks the inner closing comma, and D misassigns traced.",
+    "findings": []
+  }
+]

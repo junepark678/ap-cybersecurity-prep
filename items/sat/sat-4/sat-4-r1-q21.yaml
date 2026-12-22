@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q21
+slot:
+  number: 21
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-relationship
+  concept: causal-subordinator-with-finite-clause
+  evidence_kind: evidence-limitation
+  direction: qualify-claim
+passage:
+  kind: text
+  paragraphs:
+  - A historian compared city directories from before and after a tram line opened. The later directories
+    list more businesses near stops, but they cannot establish why the count changed. The historian
+    reports only the change in listings ______ the records do not identify its cause.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: because of
+  B: despite
+  C: because
+  D: due to
+key: C
+support:
+  convention: subordinating-conjunction
+  quotes:
+  - The historian reports only the change in listings
+  - the records do not identify its cause
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Because” introduces the finite clause “the records do not identify
+    its cause” as the reason the historian limits the report to the change in listings.
+- type: paragraph
+  text: Choice A is incorrect. “Because of” must introduce a noun phrase or gerund; it cannot directly
+    take the finite clause “the records do not identify its cause.”
+- type: paragraph
+  text: Choice B is incorrect. “Despite” requires a noun phrase or gerund, not the finite clause
+    that follows the blank.
+- type: paragraph
+  text: Choice D is incorrect. “Due to” must be followed by a noun phrase or gerund; the supplied
+    words after the blank form a finite clause.
+distractors:
+- option: A
+  error: because-of-finite-clause
+  note: “Because of” must introduce a noun phrase or gerund; it cannot directly take the finite
+    clause “the records do not identify its cause.”
+- option: B
+  error: preposition-before-finite-clause
+  note: “Despite” requires a noun phrase or gerund, not the finite clause that follows the blank.
+- option: D
+  error: due-to-finite-clause
+  note: “Due to” must be followed by a noun phrase or gerund; the supplied words after the blank
+    form a finite clause.

@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: evidence-to-operational-definition
+  evidence_kind: dispersal-observation-and-distance-threshold
+  direction: specify-how-distance-claim-is-counted
+passage:
+  kind: text
+  paragraphs:
+  - Researchers tagged native seeds in a grassland. Wind carried some beyond release plots, though most
+    seedlings appeared nearby. Small mammals may have moved seeds farther, but too few tags tested this.
+    Researchers defined a seed as beyond its plot only when recovered more than 30 meters away. ______
+    one wind-carried seed recovered 34 meters away met that rule; mammal movement remained untested.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: Specifically,
+  C: Conversely,
+  D: As a result,
+key: A
+support:
+  quotes:
+  - Wind carried some beyond release plots
+  - too few tags tested this
+  - defined a seed as beyond its plot only when recovered more than 30 meters away
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. “For example” introduces the one wind-carried seed recovered 34 meters away, an instance that meets the previously stated rule of more than 30 meters. The passage still says mammal movement remains untested.'
+- type: paragraph
+  text: Choice B is incorrect. The sentence after the blank gives one qualifying recovery, so it is an example of the threshold stated immediately before the blank; “Specifically” would introduce a clarification or detail, not mark this instance as an example.
+- type: paragraph
+  text: Choice C is incorrect. A seed recovered 34 meters away illustrates the threshold rather than opposing it; the caveat about untested mammal movement does not reverse the example.
+- type: paragraph
+  text: Choice D is incorrect. The recovery is an instance that meets the defined threshold, not an outcome caused by stating the rule.
+distractors:
+- option: B
+  error: scope-clarification-for-instance
+  note: The sentence before the blank already defines the distance rule; the sentence after it gives a particular 34-meter recovery as an instance.
+- option: C
+  error: contrast-for-instance
+  note: The 34-meter recovery meets the stated rule and illustrates it; the note that mammal movement remains untested does not create an opposing relationship.
+- option: D
+  error: consequence-for-instance
+  note: The 34-meter recovery is an example of the prior threshold, not a consequence caused by stating that threshold.

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-marked-angle
+  concept: right-angle-measure
+  evidence_kind: diagram-mark
+  direction: find-angle
+stem:
+- type: paragraph
+  text: A full turn is 4 right angles. The figure marks angle ABC as a right angle. What is its measure in degrees?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. A right-angle mark indicates a measure of 90 degrees.
+- type: paragraph
+  text: Choice A is incorrect. Divides 360° by 6, incorrectly counting six equal angles in a full turn, to get 60°.
+- type: paragraph
+  text: Choice B is incorrect. Divides 360° by 5, incorrectly counting five equal angles in a full turn, to get 72°.
+- type: paragraph
+  text: Choice D is incorrect. Reports the reflex angle around the vertex, 360° − 90° = 270°, instead of the marked interior angle.
+distractors:
+- option: A
+  error: counts-six-quarters
+  note: Divides 360° by 6, incorrectly counting six equal angles in a full turn, to get 60°.
+- option: B
+  error: counts-five-quarters
+  note: Divides 360° by 5, incorrectly counting five equal angles in a full turn, to get 72°.
+- option: D
+  error: reports-reflex-angle
+  note: Reports the reflex angle around the vertex, 360° − 90° = 270°, instead of the marked interior angle.
+skeleton: Read the marked right angle and state its measure in degrees.
+params:
+  quarter_count: 4
+task: What is its measure in degrees?
+bindings:
+- in: stem
+  text: A full turn is <<quarter_count>> right angles. The figure marks angle ABC as a right angle. What is its measure in degrees?
+- in: figure
+  at: title
+  text: Right angle at B
+options:
+  A: '60'
+  B: '72'
+  C: '90'
+  D: '270'
+key: C
+figure:
+  spec: figures/sat-5-m1-q04.fig.yaml
+  svg: figures/sat-5-m1-q04.svg
+  alt: 'Diagram: Right angle at B. It shows 3 labelled points, 2 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. Segment AB has no label. Segment BC has no label.
+    Angle ABC is marked as a right angle.

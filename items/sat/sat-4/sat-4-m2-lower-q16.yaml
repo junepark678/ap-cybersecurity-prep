@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-output-difference
+  concept: vertex-form
+  evidence_kind: symbolic
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A nonlinear function is defined by \(f(x)=3(x-2)^{2}+4\). What is the value of \(f(5)-f(0)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. \(f(5)=3(3)^2+4=31\) and \(f(0)=3(-2)^2+4=16\), so the difference is 15.
+    Expanding gives \(3x^2-12x+16\); substituting 5 and 0 again gives 31 and 16.
+- type: paragraph
+  text: Choice A is incorrect. Uses the distance from the vertex linearly at both inputs, giving the mistaken values 13 and 10 and difference 3.
+- type: paragraph
+  text: Choice C is incorrect. At x = 0, omits squaring the distance and calculates \(3(2)+4=10\); then 31 − 10 = 21.
+- type: paragraph
+  text: Choice D is incorrect. Subtracts the vertex output 4 instead of \(f(0)\), giving \(31-4=27\).
+distractors:
+- option: A
+  error: uses-distance-linearly
+  note: Uses the distance from the vertex linearly at both inputs, getting 13 and 10; their difference is 3.
+- option: C
+  error: omits-square-at-zero
+  note: At x = 0, uses 3·2 + 4 = 10 instead of 3·2² + 4 = 16; then 31 − 10 = 21.
+- option: D
+  error: subtracts-vertex-output
+  note: Subtracts the vertex output 4 instead of \(f(0)=16\), giving \(31-4=27\).
+skeleton: Evaluate a quadratic function at two inputs and compare its outputs.
+params:
+  a: 3
+  h: 2
+  k: 4
+  x1: 5
+  x2: 0
+task: What is the value of \(f(5)-f(0)\)?
+bindings:
+- in: stem
+  text: A nonlinear function is defined by \(f(x)=<<a>>(x-<<h>>)^{2}+<<k>>\). What is the value of \(f(<<x1>>)-f(<<x2>>)\)?
+options:
+  A: '3'
+  B: '15'
+  C: '21'
+  D: '27'
+key: B

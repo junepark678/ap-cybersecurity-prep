@@ -1,0 +1,8 @@
+{
+  "sat-2-m2-upper-q10": "B (4). The two points at y = −1 have x-coordinates 0 and 4, so their horizontal distance is |4−0|. The actual description matches the plot and supplies both labels. The right label starts at x=174 on a 210 px canvas and its trailing characters extend beyond the canvas. The opening question is singular although the next sentence recognizes two solutions.",
+  "sat-2-m2-upper-q13": "D (121). Equating the graphs gives x²−7x−1=0, with root sum 7 and product −1. The y-product is 9(−1)+15(7)+25=121. The two intersections and target coordinates are clear.",
+  "sat-2-m2-upper-q14": "8. A perpendicular from the center bisects chord AB, so AM=6. In right triangle AMO, OM=√(10²−6²)=8. The SVG and actual description agree on the given length and right angle; the stem supplies AB=12 and explicitly locates M.",
+  "sat-2-m2-upper-q19": "A (6.5625). The dispenser supplies 35 L; retaining three quarters leaves 26.25 L, which is 6.5625 gal at the stated conversion. The conditions and units are clear.",
+  "sat-2-m2-upper-q20": "B (93). Diameter =14−2−2=10, so the area left is 14·12−3·5²=93 square inches. The panel opening and the edge clearances determine the needed dimensions.",
+  "sat-2-m2-upper-q21": "B (7). Dividing each inequality by its negative coefficient reverses the sign, giving x≥−2.5 and x<5. The integers −2 through 4 inclusive number seven."
+}

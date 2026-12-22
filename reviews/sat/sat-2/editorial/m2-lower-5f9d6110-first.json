@@ -1,0 +1,17 @@
+{
+  "sat-2-m2-lower-q02": "D. The SVG and description give (0, 4) and (6, 16), so W = 2t + 4. The intercept alone selects D. The graph uses x and y where the stem uses t and W, and the alternatives call the straight line a ‘curve line.’ The SVG data-expr contains the target equation.",
+  "sat-2-m2-lower-q04": "C. The four SVG points match the text alternative and give means 2.5 and 9, slope 14/5 and intercept 2. The model predicts 16.0 on day 5.",
+  "sat-2-m2-lower-q05": "D. Equating costs cancels the per-poster terms and gives n² = 81, so the poster count is 9.",
+  "sat-2-m2-lower-q06": "7. Subtract 3 × 8 from 31.",
+  "sat-2-m2-lower-q07": "20. Difference of squares gives (10)(2x) = 20x.",
+  "sat-2-m2-lower-q10": "C. The factors are (x − 8)(x − 15), so the smaller zero is 8. The descriptions list both marked zeros, but in the SVG the (15, 0) label begins at x = 144 in a 176-unit viewport and runs off the right edge. The labeled crossings reduce the task to interpreting zero and comparing values.",
+  "sat-2-m2-lower-q11": "B. Random assignment supports causality for the studied volunteers. A extrapolates to all members, C turns a group average into an individual claim, and D conflates volunteering with assignment and calls the adult volunteers students.",
+  "sat-2-m2-lower-q13": "A. The polynomial equals (x − 3.5)², so 3.5 is the sole root.",
+  "sat-2-m2-lower-q14": "7. External tangency puts P between O and Q on the centers' segment, so PQ = 10 − 3. The diagram agrees, and the text alternative could state the collinearity and both circles' contact at P explicitly; the stem supplies the external tangency.",
+  "sat-2-m2-lower-q16": "B. Distributing yields 10x − 6 − 6x − 12 + 4x − 7 = 8x − 25.",
+  "sat-2-m2-lower-q17": "B. The intercept is 17 − 3(6) = −1. B, C, and D share the specified point, and only B uses the specified slope among those.",
+  "sat-2-m2-lower-q18": "9. The original minimum is −9 because y = (x + 4)² − 9.",
+  "sat-2-m2-lower-q20": "B. Taking the given base dimensions as interior, the width is 15 − 9 = 6 and the height is 810/54 = 15, so total face area is 2(54 + 135 + 90) = 558. Stating that the base measurements are interior would remove a possible mismatch with the explicitly interior volume and surface area.",
+  "sat-2-m2-lower-q21": "D. The vertical interval for y is nonempty iff 4x + 8 < k. Its lowest threshold for x ≥ 2 is 16. For k = 17, x = 2 and y = 15 work.",
+  "sat-2-m2-lower-q22": "B. At x = 2 the product is −5, so a = 6/5. At x = 5 the product is −8, giving −9.6. The vertex abscissa 4 is already implied by the two roots."
+}

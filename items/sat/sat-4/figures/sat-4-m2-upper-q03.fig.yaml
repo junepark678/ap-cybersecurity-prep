@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-4-m2-upper-q03
+kind: geometry
+title: Circular planting bed
+scale: 18
+points:
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: A
+  x: 12
+  y: 0
+  label: A
+- id: B
+  x: -6
+  y: 10.392
+  label: B
+segments:
+- from: O
+  to: A
+  label: '12'
+- from: O
+  to: B
+angles:
+- at: O
+  from: A
+  to: B
+  label: 120°
+circles:
+- center: O
+  radius: 12

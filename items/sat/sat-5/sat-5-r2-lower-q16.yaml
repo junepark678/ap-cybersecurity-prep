@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: archive-parallel-actions
+  evidence_kind: editing-policy
+  direction: parallel-actions
+passage:
+  kind: text
+  paragraphs:
+  - The county archive preserves surveyors’ pencil marks on scanned road maps______staff members
+    add current road names as digital labels. Researchers can compare the old annotations with the
+    names used today.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: '; meanwhile, '
+  B: ' while; '
+  C: ', meanwhile, '
+  D: ': meanwhile, '
+key: A
+support:
+  quotes:
+  - The county archive preserves surveyors’ pencil marks on scanned road maps
+  - staff members add current road names as digital labels.
+  convention: conjunctive-adverb-semicolon
+rationale:
+- type: paragraph
+  text: Choice A is correct. Each side is an independent clause, and the semicolon correctly joins
+    them; the comma marks meanwhile as a conjunctive adverb between the clauses.
+- type: paragraph
+  text: Choice B is incorrect. While introduces a dependent clause, so the semicolon after it cannot
+    separate the two clauses.
+- type: paragraph
+  text: Choice C is incorrect. The comma after the first independent clause creates a comma splice
+    before meanwhile.
+- type: paragraph
+  text: Choice D is incorrect. The second clause is a parallel action, not an explanation or elaboration
+    introduced by a colon.
+distractors:
+- option: B
+  error: misplaced-semicolon
+  note: While introduces a dependent clause, so the semicolon after it cannot separate the two clauses.
+- option: C
+  error: comma-splice
+  note: The comma after the first independent clause creates a comma splice before meanwhile.
+- option: D
+  error: misused-colon
+  note: The second clause is a parallel action, not an explanation or elaboration introduced by
+    a colon.

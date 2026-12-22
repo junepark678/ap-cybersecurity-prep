@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: combine-total-and-gap
+  concept: session-count-change
+  evidence_kind: two-year-bar-counts
+  direction: describe-change-without-causal-claim
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian examined attendance at two public sessions in each of two years. Before
+    Year 2, the council moved the existing evening session to a later hour, hoping to make it easier
+    for residents with daytime work to attend. The daytime session remained at the same hour. Attendance
+    counts show how many residents came to each session, but they do not identify whether the same
+    people attended both or explain why anyone came. The display reports the number of residents
+    at each session.
+stem:
+- type: paragraph
+  text: Which choice best uses the data to describe how total session attendance and the difference
+    between the two session counts changed from Year 1 to Year 2?
+options:
+  A: Total attendance fell from 104 to 80, while the gap widened from 4 to 16.
+  B: Totals rose from 80 to 104, and the evening count moved closer to the day count, leaving a
+    4-person gap.
+  C: Total attendance rose from 80 to 104, and the sessions ended 22 residents apart in Year 2.
+  D: The later evening hour brought more residents to the sessions, and the gap between session
+    counts narrowed to 4.
+key: B
+support:
+  quotes:
+  - Attendance counts show how many residents came to each session
+  - they do not identify whether the same people attended both or explain why anyone came
+rationale:
+- type: paragraph
+  text: Choice B is correct. The Year 1 total is 48 + 32 = 80 and the Year 2 total is 54 + 50 =
+    104. The session gap falls from 48 - 32 = 16 to 54 - 50 = 4, and the evening count moves closer
+    to the day count.
+- type: paragraph
+  text: 'Choice A is incorrect. The values are assigned to the wrong years: the Year 1 total is
+    80 with a 16-person gap, and the Year 2 total is 104 with a 4-person gap.'
+- type: paragraph
+  text: Choice C is incorrect. The Year 2 difference is 54 - 50 = 4, while the Year 1 difference
+    is 48 - 32 = 16; the gap narrows rather than ending at 22.
+- type: paragraph
+  text: Choice D is incorrect. The counts show a higher total and a smaller gap, but they cannot
+    establish that the later hour brought more people.
+distractors:
+- option: A
+  error: totals-swap-years
+  note: 'The values are assigned to the wrong years: the Year 1 total is 80 with a 16-person gap,
+    and the Year 2 total is 104 with a 4-person gap.'
+- option: C
+  error: gap-widens
+  note: The Year 2 difference is 54 - 50 = 4, while the Year 1 difference is 48 - 32 = 16; the gap
+    narrows rather than ending at 22.
+- option: D
+  error: causal-overclaim
+  note: The counts show a higher total and a smaller gap, but they cannot establish that the later
+    hour brought more people.
+figure:
+  spec: figures/sat-5-r2-upper-q12.fig.yaml
+  svg: figures/sat-5-r2-upper-q12.svg
+  alt: 'Bar graph: Residents attending council sessions. The horizontal axis shows Year, with the
+    categories Y1 and Y2; the vertical axis shows Residents from 0 to 60. It shows Day session and
+    Evening session.'
+  long_description: 'Day session by year: Y1: 48; Y2: 54. Evening session by year: Y1: 32; Y2: 50.'

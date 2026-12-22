@@ -1,0 +1,11 @@
+{
+  "sat-2-m2-lower-q02": "D. At t=0 the line is near 5 and at t=6 it is near 23, so the rise over 6 minutes is 18 and the rate is 3. The text alternative gives exact off-grid endpoint values. The SVG uses generic x and y where the stem uses t and W. The choices are distinguishable from the plotted line.",
+  "sat-2-m2-lower-q04": "C. Both SVG and description give (1,5), (2,8), (3,9), (4,14). The means are (2.5,9), the cross-deviation sum is 14 and the day squared-deviation sum is 5. The fit gives 9+(14/5)(5−2.5)=16.",
+  "sat-2-m2-lower-q05": "D. Equating 8+2n+n² and 89+2n gives n²=81. The poster count is 9, yielding 89+2(9)=107 dollars. A returns the count and C omits the per-poster charge.",
+  "sat-2-m2-lower-q07": "20. Difference of squares gives ((x+5)−(x−5))((x+5)+(x−5))=10(2x)=20x. The coefficient is fixed by the identity for all x.",
+  "sat-2-m2-lower-q10": "C. The polynomial factors as (x−8)(x−15). The SVG labels both intercepts and the description identifies the same crossings. The smaller x-coordinate is 8.",
+  "sat-2-m2-lower-q11": "B. Pairing people with similar initial scores makes the comparison less sensitive to baseline variation. The outcome counts do not give the magnitude of any score changes. The three other claims are false.",
+  "sat-2-m2-lower-q18": "9. The expression equals (x+4)²−9, so the minimum is −9 and the upward shift to make the vertex touch the axis is 9.",
+  "sat-2-m2-lower-q20": "B. The width is 30/2−9=6 and the height is 810/(9·6)=15. The stated six faces give area 2(54+135+90)=558.",
+  "sat-2-m2-lower-q22": "B. The root reflected across x=4 is 7. Thus f(x)=a(x−1)(x−7). The point at x=2 gives −5a=−6; hence f(5)=−8(6/5)=−9.6."
+}

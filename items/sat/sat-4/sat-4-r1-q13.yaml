@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: apply-threshold-then-compare-paired-differences
+  concept: threshold-and-compare-cover-reductions
+  evidence_kind: bar-graph
+  direction: dry-meets-half-threshold-cover-gap-is-sixteen
+passage:
+  kind: text
+  paragraphs:
+  - A field team tested whether lightweight covers conserve water around young plants. At dry and
+    moist plots, it placed one covered tray and one uncovered tray beside seedlings for the same
+    interval. The graph shows water lost from each tray. The team predicted that covers would reduce
+    evaporation, especially where soil was dry.
+stem:
+- type: paragraph
+  text: Which plot condition shows a reduction of at least 50% in water loss when covered, and by
+    how many milliliters do the two reductions differ?
+options:
+  A: Dry plots; 4 mL
+  B: Dry plots; 16 mL
+  C: Moist plots; 16 mL
+  D: Dry plots; 6 mL
+key: B
+support:
+  quotes:
+  - At dry and moist plots, it placed one covered tray and one uncovered tray beside seedlings for
+    the same interval.
+  - The graph shows water lost from each tray.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The dry reduction is 42 − 18 = 24 mL, which is at least half of 42
+    mL. The moist reduction is 20 − 12 = 8 mL, so the two reductions differ by 24 − 8 = 16 mL.
+- type: paragraph
+  text: Choice A is incorrect. The 4 mL comes from subtracting the uncovered moist loss, 20 mL,
+    from the dry reduction of 24 mL. The requested comparison is between the two reductions, 24
+    mL and 8 mL.
+- type: paragraph
+  text: Choice C is incorrect. The reductions differ by 16 mL, but the moist reduction is 8 mL out
+    of 20 mL, or 40%, so the moist condition does not meet the 50% threshold.
+- type: paragraph
+  text: 'Choice D is incorrect. The 6 mL is the difference between covered losses, 18 − 12. The
+    requested comparison is between the reductions: 42 − 18 = 24 mL and 20 − 12 = 8 mL, so their
+    difference is 24 − 8 = 16 mL.'
+distractors:
+- option: A
+  error: subtracts-uncovered-moist-loss
+  note: The 4 mL comes from subtracting the uncovered moist loss, 20 mL, from the dry reduction
+    of 24 mL. The requested comparison is between the two reductions, 24 mL and 8 mL.
+- option: C
+  error: selects-nonqualifying-condition
+  note: The reductions differ by 16 mL, but the moist reduction is 8 mL out of 20 mL, or 40%, so
+    the moist condition does not meet the 50% threshold.
+- option: D
+  error: compares-covered-losses-across-plots
+  note: 'The 6 mL is the difference between covered losses, 18 − 12. The requested comparison is
+    between the reductions: 42 − 18 = 24 mL and 20 − 12 = 8 mL, so their difference is 24 − 8 =
+    16 mL.'
+figure:
+  spec: figures/sat-4-r1-q13.fig.yaml
+  svg: figures/sat-4-r1-q13.svg
+  alt: 'Bar graph: Water lost from trays. The horizontal axis shows Plot condition, with the categories
+    Dry and Moist; the vertical axis shows Water lost (mL) from 0 to 50. It shows Covered and Uncovered.'
+  long_description: 'Covered by plot condition: Dry: 18; Moist: 12. Uncovered by plot condition:
+    Dry: 42; Moist: 20.'

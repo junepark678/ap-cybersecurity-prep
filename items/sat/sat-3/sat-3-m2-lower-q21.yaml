@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-coefficient-then-solve
+  concept: solution-constraint
+  evidence_kind: symbolic
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: The equation \(p(x-2)+3=2p+10\) has solution \(x=6\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(p(2x-3)+4=3x+11\)?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Substitute x=6 into the first equation: 4p+3=2p+10, so 2p=7 and p=7/2. In the second equation, distribute p: (7/2)(2x−3)+4=3x+11, so 7x−21/2+4=3x+11. Collecting x-terms and constants gives 4x=35/2, hence x=35/8=4.375. Substitution checks: (7/2)(6−2)+3=17=2(7/2)+10, and (7/2)(2(35/8)−3)+4=3(35/8)+11=193/8.'
+- type: paragraph
+  text: Choice B is incorrect. Omitting the +4 term gives 7x−21/2=3x+11, so 4x=43/2 and x=43/8=5.375.
+- type: paragraph
+  text: Choice C is incorrect. If −21/2+4 is incorrectly combined as −29/2, then 4x=51/2, giving x=51/8=6.375.
+- type: paragraph
+  text: Choice D is incorrect. If the inferred p is incorrectly taken as 7/4 by dividing 7 by 4 instead of by the remaining coefficient 2, substitution into the second equation gives (7/4)(2x−3)+4=3x+11, hence x=49/2=24.5.
+distractors:
+- option: B
+  error: omits-second-constant
+  note: Omitting +4 gives 4x=43/2 and x=43/8=5.375.
+- option: C
+  error: miscombines-constant-terms
+  note: Combining −21/2+4 as −29/2 gives 4x=51/2 and x=51/8=6.375.
+- option: D
+  error: divides-inferred-coefficient-by-four
+  note: Taking p=7/4 instead of solving 2p=7 gives x=49/2=24.5 in the second equation.
+skeleton: Infer an unknown coefficient from a known solution, then distribute that coefficient and collect variable terms on both sides of a second linear equation.
+params:
+  factor_b: 2
+  constant: 3
+  coefficient_rhs: 2
+  target_a: 10
+  known_solution: 6
+  second_xfactor: 2
+  second_offset: 3
+  second_constant: 4
+  second_xcoef: 3
+  second_target: 11
+task: what is the solution of
+bindings:
+- in: stem
+  text: The equation \(p(x-<<factor_b>>)+<<constant>>=<<coefficient_rhs>>p+<<target_a>>\) has solution \(x=<<known_solution>>\), where \(p\) is a constant. Using that value of \(p\), what is the solution of \(p(<<second_xfactor>>x-<<second_offset>>)+<<second_constant>>=<<second_xcoef>>x+<<second_target>>\)?
+options:
+  A: '4.375'
+  B: '5.375'
+  C: '6.375'
+  D: '24.500'
+key: A

@@ -1,0 +1,31 @@
+[
+ {
+  "item": "sat-2-r1-q21",
+  "item_hash": "3fddf92c4e4c1cc079d9ecc750cec469e79e2ab8a0f084f0e0fe54a590ec8d8a",
+  "slot_hash": "fbaeb1aadebc3a91b4b315b169c28ab1e2fa248b3ec98b4896e72feac9f60e02",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "883aafff36ee58a2c559aec163afad1fcf5fa9c0",
+  "verdict": "revise",
+  "note": "A agrees with plural “recordings.” The head, singular aside, and all four verb forms map directly onto sat-3-r2-upper-q20. The passage centers on seasonal bird-call research in a humanities slot.",
+  "findings": [
+   "Sat-3-r2-upper-q20 uses the same plural head, singular aside, and four forms of one verb in a new order. Its D/A/C/B correspond to this item's A/B/C/D. Replace the agreement construction with one involving a postverbal subject, such as an archive inventory of two recorded interviews, and rebuild the distractors around the new construction.",
+   "The text uses an archive to discuss bird-call seasonality. For the humanities slot, use oral-history material, such as interviews documenting canal workers’ working lives. Make the recordings themselves the historical record in the revised wording."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q23",
+  "item_hash": "cc341785484724f6cc7adbdf048a95945c0e921f623abe5c5087c4d2e19d8395",
+  "slot_hash": "268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "883aafff36ee58a2c559aec163afad1fcf5fa9c0",
+  "verdict": "pass",
+  "note": "B cautiously connects the orientation to locating the map. The unchanged floor plan and schedule support continuing the trial. A overstates navigation failure, C generalizes to all volunteers, and D introduces visitor attraction.",
+  "findings": []
+ }
+]

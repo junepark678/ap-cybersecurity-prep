@@ -1,0 +1,34 @@
+schema_version: 1
+id: sat-5-m2-upper-q03
+kind: geometry
+title: Rectangular panel
+scale: 20
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 8
+  y: 0
+  label: B
+- id: C
+  x: 8
+  y: 5
+  label: C
+- id: D
+  x: 0
+  y: 5
+  label: D
+segments:
+- from: A
+  to: B
+  label: '8'
+- from: B
+  to: C
+  label: '5'
+- from: C
+  to: D
+- from: D
+  to: A
+to_scale: true

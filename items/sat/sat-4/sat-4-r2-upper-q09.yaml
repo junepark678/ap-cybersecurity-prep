@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-repeated-trial
+  concept: seedling-salt-association
+  evidence_kind: controlled-comparison
+  direction: association-not-cause
+passage:
+  kind: text
+  paragraphs:
+  - In a soil laboratory, researchers compared two trays of seedlings under identical lamps. One
+    tray received water containing a modest amount of dissolved salt; the other received unsalted
+    water. After ten days, the salted tray's plants had shorter roots on average, but their leaves
+    contained more of a compound associated with drought response. The team repeated the trial with
+    fresh soil and found the same pattern. They cautioned that the result did not show whether the
+    compound caused slower root growth or merely accumulated as the plants responded to salt. They
+    also noted that field soils vary in drainage, so a greenhouse result cannot predict every crop's
+    performance.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the passage?
+options:
+  A: Salt exposure accompanied shorter roots and more drought-response compound; the compound’s
+    role remains unknown.
+  B: The compound caused the roots to grow less, since its level rose as root length fell.
+  C: Salt will reduce crop yields in every field because greenhouse seedlings had shorter roots.
+  D: Unsalted plants lacked drought-response compounds, so salt was necessary for the compound to
+    appear.
+key: A
+support:
+  quotes:
+  - the salted tray's plants had shorter roots on average
+  - leaves contained more of a compound associated with drought response
+  - did not show whether the compound caused slower root growth
+rationale:
+- type: paragraph
+  text: Choice A is correct. Across repeated trials, salted seedlings had shorter roots and more
+    of the compound. The researchers explicitly could not determine whether the compound caused
+    slower growth or accumulated in response to salt.
+- type: paragraph
+  text: Choice B is incorrect. The researchers say the trial cannot determine whether the compound
+    caused slower root growth.
+- type: paragraph
+  text: Choice C is incorrect. The experiment measured greenhouse seedlings, not crop yields, and
+    the passage notes that field drainage varies.
+- type: paragraph
+  text: Choice D is incorrect. The passage reports more compound in salted plants, not its absence
+    from unsalted plants.
+distractors:
+- option: B
+  error: correlation-as-causation
+  note: The researchers say the trial cannot determine whether the compound caused slower root growth.
+- option: C
+  error: overgeneralizes-setting
+  note: The experiment measured greenhouse seedlings, not crop yields, and the passage notes that
+    field drainage varies.
+- option: D
+  error: claims-absence
+  note: The passage reports more compound in salted plants, not its absence from unsalted plants.

@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-trend-with-exception
+  concept: lecture-attendance-rises-falls-rises
+  evidence_kind: bar-graph
+  direction: increase-decrease-increase
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian compared attendance at four evening lectures to examine whether later
+    start times coincided with larger audiences. The lectures were held at the same venue, and the
+    historian notes that the small series cannot show that start time alone caused attendance to
+    change.
+stem:
+- type: paragraph
+  text: Which choice best characterizes the attendance pattern shown in the graph?
+options:
+  A: Attendance increased at every later start, from 42 at 5h30 to 54 at 7h00.
+  B: Attendance rose from 5h30 to 6h00, dipped at 6h30, then rose again at 7h00.
+  C: The 7h00 lecture had the largest audience, with 55 attendees.
+  D: Starting later caused the audience to grow by 12 people overall.
+key: B
+support:
+  quotes:
+  - small series cannot show that start time alone caused attendance to change
+rationale:
+- type: paragraph
+  text: Choice B is correct. The four bars show 42, 55, 50, and 54 attendees in order, so attendance
+    rises, falls, and rises again.
+- type: paragraph
+  text: Choice A is incorrect. The 6:30 count of 50 is below the 6:00 count of 55.
+- type: paragraph
+  text: Choice C is incorrect. The maximum, 55, is at 6:00; the 7:00 count is 54.
+- type: paragraph
+  text: Choice D is incorrect. The graph records a small series and does not establish that start
+    time caused attendance changes.
+distractors:
+- option: A
+  error: missed-intermediate-decline
+  note: The 6:30 count of 50 is below the 6:00 count of 55.
+- option: C
+  error: misassigned-peak
+  note: The maximum, 55, is at 6:00; the 7:00 count is 54.
+- option: D
+  error: causal-overclaim
+  note: The graph records a small series and does not establish that start time caused attendance
+    changes.
+figure:
+  spec: figures/sat-3-r2-upper-q11.fig.yaml
+  svg: figures/sat-3-r2-upper-q11.svg
+  alt: 'Bar graph: Lecture attendance by start time. The horizontal axis shows Start time, with
+    the categories 5h30, 6h00, 6h30 and 7h00; the vertical axis shows Attendees from 0 to 60. It
+    shows Attendees.'
+  long_description: 'Attendees by start time: 5h30: 42; 6h00: 55; 6h30: 50; 7h00: 54.'

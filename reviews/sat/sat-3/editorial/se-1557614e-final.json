@@ -1,0 +1,294 @@
+[
+  {
+    "item": "sat-3-r1-q19",
+    "item_hash": "bf9b7158ce62615c0c530c929ebf43cddb78eb851afcbbe303421d6e4c597699",
+    "slot_hash": "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B and keyed D both form grammatical sentences. B retains “the entries … were cross-checked” as the independent clause, directly contradicting its rejection.",
+    "findings": [
+      "A is a comma splice and C leaves a participial fragment after a semicolon. In B, the finite clause after because supplies a plausible reason for checking the entries against receipts.",
+      "Remedy: Replace B with a genuinely invalid boundary, add terminal punctuation to the completed sentence, and update the rationale."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q21",
+    "item_hash": "7e03b92c87a3a1468d0843e561825132aa5cad39c63eb31b603f757daab9b8b5",
+    "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "D is the unique parallel verb. The support and fingerprint instead label introductory comma punctuation. Sat-4-r1-q19 repeats the shared-to three-action list and two verb-form traps.",
+    "findings": [
+      "The blank tests the third verb after a shared to. The introductory clause and its comma are outside the blank. Sat-4-r1-q19 uses the same bare/ing/singular finite set for the third procedural action.",
+      "Remedy: Label the convention and fingerprint as parallel infinitives. Change the coordination pattern so the item requires a different parallelism decision."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q22",
+    "item_hash": "b12206e4a8065f6495b4880f4935dcb1220bba0d8918862e7bae13be22681c64",
+    "slot_hash": "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "A and C both allow the curators to use the index. D also permits a purpose reading with curators as the passive agent. The support labels this modifier item as sentence boundaries.",
+    "findings": [
+      "In C, “using the location index” can attach to “matched.” In D, “to match” can express the purpose of the curators' use of the index.",
+      "Remedy: Replace C and D with modifiers whose only available subject or attachment is faulty, and label the support as modifier attachment."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q24",
+    "item_hash": "ad093b6eacc38703e6801c6ab678969acc82027597675a80bb6f450ac98f9dc7",
+    "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "C is the intended concession, but literal insertion leaves “Even so, The researchers.” The physical obstacle, continued plan, and concession choice recur in sat-3-r2-lower-q24.",
+    "findings": [
+      "Every option ends in a comma before the supplied capitalized The. The lower alternative also asks for concession when an access barrier fails to stop the planned activity.",
+      "Remedy: Lowercase “the” in the continuation. Rework one of the two items to test a different relationship."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "2b2f0fdc0a59b60ee8c057f3fd6517069b315f27f32d8f8114abefaf165ffa05",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B is correct, but its rationale mistakes the reason clause for a cause of lower moisture loss. The coating slowing moisture loss explains higher water retention.",
+    "findings": [
+      "The independent clause reports that coated strips retained more water. The because clause names slowed moisture loss as the reason for that result.",
+      "Remedy: Explain the relationship in that direction and identify D as an invalid combination of clause linkers."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "ef30f2e8eae84f33ffe84dfa7115d9e207d92c7cfba4011f03bdc38744ea42de",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B is correct. D says “; while,” but its rationale discusses whereas. Sat-3-r2-lower-q21 repeats the comma-plus-while key and the semicolon-plus-while and and-while traps.",
+    "findings": [
+      "D places a semicolon before a dependent while clause. C leaves an incomplete coordination. The distractor labels also mismatch the literal A, C and D choices.",
+      "Remedy: Explain the actual choices and align the distractor tags. Change the boundary pattern in one of the two lower-module items."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q19",
+    "item_hash": "2885746f23fc9458667c5fc9f2bd2140a7725efabb384c4e7e338e039156c7c5",
+    "slot_hash": "3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B “helped” and keyed D both agree with singular “index,” and the context allows a past-tense reading. Sat-5-r1-q19 repeats the same help/helped agreement-versus-tense setup.",
+    "findings": [
+      "The archive's present project can coexist with a description of how its index helped in prior work. The item does not require the main clause to be present tense.",
+      "Remedy: Replace helped with an unmistakable agreement error, and vary the verb or subject structure to break the close peer match."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q21",
+    "item_hash": "6f2d1f557c50c7c470cc94e6244c42b49bdd8ba9667ebf5aeda6195ed3023b3a",
+    "slot_hash": "d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "A literally produces “the the bus route.” C is correct, but the item tests clause boundaries in RW-S-02 and repeats the while key and two traps from sat-3-r2-lower-q18.",
+    "findings": [
+      "The semicolon before while in B precedes a dependent clause. D leaves an incomplete coordination. The keyed labels for B and D and the rationale for A fail to match the supplied text.",
+      "Remedy: Remove the extra article from A and align feedback with the actual options. Rewrite the item to test a form or structure convention in its frozen slot."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q22",
+    "item_hash": "0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475",
+    "slot_hash": "5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "C marks the practical result of tagging each record with both street names. The final sentence gives a retrieval outcome and does not supply a concurrent event, example of tagging or concession.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q23",
+    "item_hash": "307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c",
+    "slot_hash": "153ad44ea03c90d2a084b06d72a083b37969b556389ed1c28b44a6e0d8d46ba9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "A marks the inlet pair as one documented example of the all-pairs finding. The other transitions signal consequences or contrasts that the final sentence does not express.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "e66a4feefe0eecd826124c5b7a567120fef3f339646c99bcbbd1212a1db619e7",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B can mark the vote as proceeding despite barriers, but C can introduce the vote as a response that defers upgrades. The obstacle-plus-proceeding setup repeats sat-3-r1-q24.",
+    "findings": [
+      "The key justification dismisses causation for the funding alone. The sentence actually presents a two-part decision, and the access and budget barriers give a clear reason for its deferral component.",
+      "Remedy: Remove the deferral from the transition sentence if keeping the concession. Change the relationship in this item or sat-3-r1-q24."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "dbee4658bcbc0c02bdf213caa84196a1d4bd669406c7ee83cdf1df99ee541589",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "D provides both commas around the nonessential noun appositive. A and B omit one of the two boundaries, and C splits the subject from its appositive with a semicolon.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "5b560c9428abeaca168432e08d317eb42360ffe89a23f270fa4baa9b18d9db09",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B and keyed C both give grammatical complex lists. B is a valid three-part list without a final conjunction, so the rationale's claimed requirement does not distinguish the two.",
+    "findings": [
+      "The separators in B already mark all three parallel noun phrases in the explanatory series. Standard English permits an asyndetic list here.",
+      "Remedy: Replace B with an option whose semicolon or syntax fails. Explain the separation of internally punctuated list items."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "274db68fd1fa95bd2d03464c9d9a031f17ff06c782b29d9d9f73a6542357ff3c",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "D introduces the question directly, but B also permits two related independent clauses: “they will decide” and “can the original stones be reused safely?”",
+    "findings": [
+      "The rationale rejects B by appealing to independent clauses, although the direct question can stand alone and the passage already supplies an object for decide by implication.",
+      "Remedy: Use a distractor that creates a dependent or malformed clause. Keep the colon in the choice that introduces the direct question."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "83c78f3f3ac0867982ee2265d4dd5d66f5c29efc94582eae5ab39b20e65ccd30",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B draws an evidence-based conclusion, but A can introduce the positive upkeep finding despite missing installation evidence. The supported finding plus missing date repeats sat-3-r2-upper-q24.",
+    "findings": [
+      "The last sentence gives both a positive archival use and a limit. “Even so” can refer to the positive result despite the missing evidence immediately before the blank.",
+      "Remedy: Replace A and make the conclusion clearly a consequence of the evidence, or change the relationship to distinguish this item from upper q24."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q23",
+    "item_hash": "17531d2861178cfda16c0eb9ad2bf3b5cfb7c03a9b59c72ab56ec20d03e34cc2",
+    "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "C presents a consequence where the final sentence repeats an observation and its limit. Sat-2-r2-upper-q22 uses the same restatement and the identical A/B/D distractors.",
+    "findings": [
+      "The sensors registered calls before the researchers reached their conclusion. The last sentence restates both parts of the previous sentence, and the keyed rationale treats that rewording as a new consequence.",
+      "Remedy: Have the final sentence add a genuine inference if keeping Accordingly. Replace the repeated distractor set."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "f48ecbd13084526e6cfb6266a13027e86d4ba6467f1c3953a762eb1704c8ad4a",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "Keyed C synthesizes the evidence, but A can introduce the stop-order finding despite the undated cards. Similar records-without-dates wording makes both readings transferable across forms.",
+    "findings": [
+      "Sat-5-r2-upper-q22 uses the dating gap to cue Nevertheless. Sat-4-r1-q23 uses Taken together to combine a limited finding and its caveat, and shares Even so and For example with this item.",
+      "Remedy: Change the relation or remove the concession distractor and make both contributing sources essential to the last sentence."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q25",
+    "item_hash": "7b4b3ccdca8bd3732ee1bc6a4e8a37106115923950054430fee06ed7846215b1",
+    "slot_hash": "63e47b508caa45a3022c6655441c2da4330982aab6ed2c6cc5076b0b112a94c1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "A reports the fixed-block annual counts and the contrast near versus farther from the plaza. B contradicts the method, C claims causation and D invents rent and lease tracking.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "9d0adae01adc96cecf9144d168e925c6589e6f382e3b27f15644a8487e1fbbac",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "C is correct. The explanation for B reverses what B says. B gives one repair, channel clearing, and one outcome, the upright marker.",
+    "findings": [
+      "B omits the marker reset and the restored water flow. It does not report both outcomes or omit both repairs as the keyed rationale and distractor note claim.",
+      "Remedy: Rewrite B's explanation and tag to name its actual omissions."
+    ]
+  }
+]

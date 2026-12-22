@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q15
+slot:
+  number: 15
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: historical-organization-records
+  concept: attendance-and-position-record-limits
+  evidence_kind: attendance-and-minutes
+  direction: qualified-inference
+passage:
+  kind: text
+  paragraphs:
+  - A historian reviewed the minutes and attendance sheets of a neighborhood association that debated
+    what to do with an aging bathhouse. On three sheets, the clerk listed voting members in one
+    column and guests in another; several tenants and nearby shopkeepers appear under guests. The
+    minutes record strong support for keeping the building but also a disagreement over whether
+    it should remain open to the public or become a private club. They rarely identify which attendees
+    took either position. At the historian’s request, the archive will retain the original sheets
+    alongside a transcript that preserves the separate columns.
+stem:
+- type: paragraph
+  text: Which choice is the most logical inference from the passage?
+options:
+  A: All guests supported keeping the bathhouse public, while all voting members favored a private
+    club.
+  B: The guest entries establish that tenants and shopkeepers favored keeping the bathhouse open
+    to the public.
+  C: The association had decided to make the bathhouse a private club before the recorded debates.
+  D: The records show broader interest and disagreement about use, but the minutes rarely identify
+    individual positions.
+key: D
+support:
+  quotes:
+  - several tenants and nearby shopkeepers appear under guests
+  - They rarely identify which attendees took either position
+rationale:
+- type: paragraph
+  text: Choice D is correct. The attendance sheets include tenants and shopkeepers as guests, and
+    the minutes report both support for keeping the bathhouse and disagreement about its use. Because
+    the minutes rarely identify which attendees took either position, the records do not reliably
+    connect positions to particular people.
+- type: paragraph
+  text: Choice A is incorrect. The records do not assign either position to guests or voting members.
+- type: paragraph
+  text: Choice B is incorrect. Guest listings establish attendance, not the guests’ views.
+- type: paragraph
+  text: Choice C is incorrect. The passage describes debate and disagreement, not an earlier decision.
+distractors:
+- option: A
+  error: invented-alignment
+  note: The records do not assign either position to guests or voting members.
+- option: B
+  error: guest-position-inference
+  note: Guest listings establish attendance, not the guests’ views.
+- option: C
+  error: invented-prior-decision
+  note: The passage describes debate and disagreement, not an earlier decision.

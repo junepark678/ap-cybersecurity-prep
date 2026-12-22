@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: subject-clause-agreement
+  concept: agreement-with-subject-clause
+  evidence_kind: clausal-subject
+  direction: match-finite-verb-to-subject-clause
+passage:
+  kind: text
+  paragraphs:
+  - A local history project compares interview transcripts with a timeline assembled from dated
+    council minutes. Some speakers recall events out of order, so the project marks uncertain dates
+    rather than silently correcting them. What an oral-history transcript preserves ______ on both
+    the speaker’s memory and the questions asked by the interviewer.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: depends
+  B: depend
+  C: depended
+  D: are depending
+key: A
+support:
+  quotes:
+  - What an oral-history transcript preserves
+  - on both the speaker’s memory and the questions asked
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice A is correct. “What an oral-history transcript preserves” is a singular clause acting
+    as the subject, so it takes the singular verb “depends.”
+- type: paragraph
+  text: Choice B is incorrect. “Depend” is plural, but the subject clause “what an oral-history
+    transcript preserves” is singular.
+- type: paragraph
+  text: Choice C is incorrect. “Depended” changes the general present claim to past tense.
+- type: paragraph
+  text: Choice D is incorrect. “Are depending” is plural and progressive; the singular subject clause
+    calls for a singular present verb.
+distractors:
+- option: B
+  error: plural-agreement
+  note: “Depend” is plural, but the subject clause “what an oral-history transcript preserves” is
+    singular.
+- option: C
+  error: past-tense
+  note: “Depended” changes the general present claim to past tense.
+- option: D
+  error: agreement-and-aspect
+  note: “Are depending” is plural and progressive; the singular subject clause calls for a singular
+    present verb.

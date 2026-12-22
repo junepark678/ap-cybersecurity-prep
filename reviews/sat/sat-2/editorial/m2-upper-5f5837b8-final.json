@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "e1a1ccf0745794057738ef030730949d9d08f3ea020b16eaae7b9b657d6866fc",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f5837b857e98560cf59bb21b9c03b929868ce3d",
+    "verdict": "revise",
+    "note": "A (29) and all distractor calculations check out. Earlier sat-2-m1-q16 prints the exact ordered outputs (4, 19) recovered here, allowing students to bypass the system. Change both outputs and regenerate the stem, choices, and rationale.",
+    "findings": [
+      "Earlier sat-2-m1-q16 gives 4 and 19 in the same order as the hidden f(-1)=4 and f(2)=19 in this item. Substituting that pair bypasses solving the two equations. Use distinct underlying outputs and recompute the stem, options, key rationale, and distractor rationales. For example, use 8 and 23, replace 42 with 54, and use options A=33, B=38, C=48, D=83."
+    ]
+  }
+]

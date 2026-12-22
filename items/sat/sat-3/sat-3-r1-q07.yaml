@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organization-of-text
+  concept: method-grouping-within-group-condition
+  evidence_kind: conflicting-measurements
+  direction: qualification
+passage:
+  kind: text
+  paragraphs:
+  - 'A marine archive sorts reports from several buoy stations by the method used to estimate wave
+    height. Its first section groups readings from pressure sensors; a second gathers readings inferred
+    from camera images. Within the camera section, the catalog flags records made during heavy spray,
+    when the shoreline could be hard to distinguish. The two sections preserve separate estimates
+    of the same storm, while the flags identify conditions that may affect one method. '
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: groups readings by method, then flags heavy spray as a condition affecting both pressure sensors
+    and cameras
+  B: groups readings by method, then uses the spray flag to resolve disagreements between the two
+    methods
+  C: groups readings according to whether heavy spray occurred, then distinguishes pressure sensors
+    from cameras within each group
+  D: groups pressure-sensor and camera-based readings, then flags spray as a condition affecting
+    camera estimates
+key: D
+support:
+  quotes:
+  - sorts reports from several buoy stations by the method used to estimate wave height
+  - flags records made during heavy spray, when the shoreline could be hard to distinguish
+rationale:
+- type: paragraph
+  text: Choice D is correct. The first two sections group reports by measurement method; the spray
+    flag applies to records in the camera section.
+- type: paragraph
+  text: Choice A is incorrect. The flag is within the camera section and does not say spray affects
+    pressure sensors.
+- type: paragraph
+  text: Choice B is incorrect. The catalog preserves separate estimates and never says the flag
+    resolves a disagreement.
+- type: paragraph
+  text: Choice C is incorrect. The sections are organized by method; spray is only a flag within
+    the camera section.
+distractors:
+- option: A
+  error: overgeneralizes-condition
+  note: The flag is within the camera section and does not say spray affects pressure sensors.
+- option: B
+  error: invented-resolution
+  note: The catalog preserves separate estimates and never says the flag resolves a disagreement.
+- option: C
+  error: reverses-organization
+  note: The sections are organized by method; spray is only a flag within the camera section.

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q22
+slot:
+  number: 22
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-quadratic-coefficients
+  concept: nonlinear-function-values
+  evidence_kind: two-function-values
+  direction: evaluate-new-input
+stem:
+- type: paragraph
+  text: A quadratic function (f) has the form (f(x)=x^2+px+q), where (p) and (q) are constants. If (f(1)=8)
+    and (f(3)=20), what is (f(4))?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The given values give 1+p+q=8 and 9+3p+q=20, so p+q=7 and 3p+q=11. Subtracting
+    yields 2p=4, hence p=2 and q=5. Therefore f(4)=16+8+5=29.
+- type: paragraph
+  text: Choice B is incorrect. After finding p=2, uses q=7 from f(1)=8 without subtracting the x² contribution
+    of 1, then evaluates 16+8+7=31.
+- type: paragraph
+  text: Choice C is incorrect. Finds p=2 and q=5 correctly, but doubles the constant term when evaluating,
+    obtaining 16+8+2(5)=34.
+- type: paragraph
+  text: Choice D is incorrect. Treats the full output difference 20−8=12 as the change due to the linear
+    term, so p=12/(3−1)=6; then q=8−1−6=1 and evaluates 16+24+1=41.
+distractors:
+- option: B
+  error: constant-from-output
+  note: After finding p=2, uses q=7 from f(1)=8 without subtracting the x² contribution of 1, then evaluates
+    16+8+7=31.
+- option: C
+  error: doubles-constant-at-evaluation
+  note: Finds p=2 and q=5 correctly, but doubles the constant term when evaluating, obtaining 16+8+2(5)=34.
+- option: D
+  error: ignores-square-output-change
+  note: Treats the full output difference 20−8=12 as the change due to the linear term, so p=12/(3−1)=6;
+    then q=8−1−6=1 and evaluates 16+24+1=41.
+skeleton: Infer two coefficients of a quadratic function from two function values, then evaluate it at
+  a new input.
+params:
+  power: 2
+  xone: 1
+  fone: 8
+  xtwo: 3
+  ftwo: 20
+  target: 4
+task: f(4)
+bindings:
+- in: stem
+  text: A quadratic function (f) has the form (f(x)=x^<<power>>+px+q), where (p) and (q) are constants.
+    If (f(<<xone>>)=<<fone>>) and (f(<<xtwo>>)=<<ftwo>>), what is (f(<<target>>))?
+options:
+  A: '29'
+  B: '31'
+  C: '34'
+  D: '41'
+key: A

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangle-area
+  concept: length-times-width
+  evidence_kind: geometric-measurements
+  direction: find-area
+stem:
+- type: paragraph
+  text: A rectangular panel has a length of 3 cm and a width of 11 cm. What is its area, in square centimeters?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The area is 3(11)=33 square centimeters. Splitting the width as 10+1 gives
+    3(10)+3(1)=30+3=33.
+- type: paragraph
+  text: Choice A is incorrect. Copies the 11-centimeter width as the area instead of multiplying by the other side.
+- type: paragraph
+  text: 'Choice C is incorrect. Counts one extra centimeter in the width: 3(11+1)=36.'
+- type: paragraph
+  text: 'Choice D is incorrect. Adds one centimeter to both measured side lengths before multiplying: (3+1)(11+1)=4·12=48.'
+distractors:
+- option: A
+  error: copies-width
+  note: Copies the 11-centimeter width as the area instead of multiplying by the other side.
+- option: C
+  error: extra-width-unit
+  note: 'Counts one extra centimeter in the width: 3(11+1)=36.'
+- option: D
+  error: increases-both-side-lengths
+  note: 'Adds one centimeter to both measured side lengths before multiplying: (3+1)(11+1)=4·12=48.'
+skeleton: Multiply the perpendicular side lengths of a rectangle to find its area.
+params:
+  length: 3
+  width: 11
+task: What is its area, in square centimeters?
+bindings:
+- in: stem
+  text: A rectangular panel has a length of <<length>> cm and a width of <<width>> cm. What is its area,
+    in square centimeters?
+- in: path
+  text: <<length>>*<<width>>
+options:
+  A: '11'
+  B: '33'
+  C: '36'
+  D: '48'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 3*11
+  reads: Multiply the rectangle side lengths.

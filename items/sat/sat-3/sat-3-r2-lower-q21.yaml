@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q21
+slot:
+  number: 21
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-form
+  concept: gerund-complement-after-method-preposition
+  evidence_kind: gerund-object-of-preposition
+  direction: match-complement-form
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian rebuilt a transit index from two route registers. One lists a streetcar
+    terminus at the east bank; the later register records a bus line crossing the new bridge to
+    the western market. To confirm the index entries, researchers verified each one by checking
+    it against the original register and by ______ questionable dates against notes from the bridge
+    survey. The comparison helped them separate documented changes from later annotations.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: compare
+  B: to compare
+  C: comparing
+  D: compares
+key: C
+support:
+  quotes:
+  - researchers verified each one by checking it against the original register and by ______ questionable
+    dates against notes from the bridge survey
+  convention: verb-form-after-preposition
+rationale:
+- type: paragraph
+  text: Choice C is correct. The preposition by takes a gerund, and comparing parallels checking
+    in the paired method phrases.
+- type: paragraph
+  text: Choice A is incorrect. A bare verb cannot follow the preposition by; it must be a gerund
+    here.
+- type: paragraph
+  text: Choice B is incorrect. An infinitive cannot serve as the object of the preposition by in
+    this phrase.
+- type: paragraph
+  text: Choice D is incorrect. A finite verb cannot follow by as its object; the sentence needs
+    a gerund.
+distractors:
+- option: A
+  error: bare-verb-after-preposition
+  note: A bare verb cannot follow the preposition by; it must be a gerund here.
+- option: B
+  error: infinitive-after-preposition
+  note: An infinitive cannot serve as the object of the preposition by in this phrase.
+- option: D
+  error: finite-verb-after-preposition
+  note: A finite verb cannot follow by as its object; the sentence needs a gerund.

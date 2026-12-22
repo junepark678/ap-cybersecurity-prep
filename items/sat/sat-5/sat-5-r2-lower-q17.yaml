@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-boundary
+  concept: postmark-limited-inference
+  evidence_kind: documentary-limitation
+  direction: contrast
+passage:
+  kind: text
+  paragraphs:
+  - A university press is preparing a critical edition of a playwright’s letters. The editor checks
+    each transcription against a high-resolution scan and records uncertain readings in a separate
+    note. Several envelopes have postmarks from towns the playwright visited that year, but the
+    letters themselves do not identify where they were written. The letters do not name their places
+    of composition______the postmarks can help researchers trace the playwright’s travels.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', for example, '
+  B: ': although, '
+  C: '; nevertheless, '
+  D: ', although, '
+key: C
+support:
+  quotes:
+  - Several envelopes have postmarks from towns the playwright visited that year, but the letters
+    themselves do not identify where they were written.
+  convention: conjunctive-adverb-semicolon
+rationale:
+- type: paragraph
+  text: Choice C is correct. The first and second clauses are independent, and nevertheless correctly
+    signals that the postmarks remain useful despite the letters’ silence about their places of
+    composition.
+- type: paragraph
+  text: Choice A is incorrect. The comma splice remains, and the postmarks are not an example of
+    the letters failing to name their places.
+- type: paragraph
+  text: Choice B is incorrect. The colon improperly introduces the dependent concession here, and
+    the comma separates although from the clause it introduces.
+- type: paragraph
+  text: Choice D is incorrect. The comma after although improperly separates it from the clause
+    it introduces.
+distractors:
+- option: A
+  error: comma-splice-example
+  note: The comma splice remains, and the postmarks are not an example of the letters failing to
+    name their places.
+- option: B
+  error: colon-subordinator-comma
+  note: The colon improperly introduces the dependent concession here, and the comma separates although
+    from the clause it introduces.
+- option: D
+  error: comma-after-subordinator
+  note: The comma after although improperly separates it from the clause it introduces.

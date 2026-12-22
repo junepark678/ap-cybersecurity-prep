@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: d53dcae69c9789c4fe91333af5eff66d23725edf0b18af47fbb6ade0d8e0d107
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Giving every vendor the same chance at a prime stall makes access equitable."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The plantings and open gate anticipate a visitor, suggesting a deliberate welcome."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Attenuated means reduced in strength. The upper-band drop was 18 units compared with 4 in the lower band."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "ambiguity", "detail": "Two filters are introduced, but the singular “the filter” is never identified. This does not change the answer."}]
+- number: 4
+  answer: "C"
+  reasoning: "Testing under few atmospheric conditions limited how far the results could be generalized."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The signature cannot settle authorship, and no disagreement among experts is reported. Uncertain fits."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The cook reunites the saucer with its cup and shows care by asking if her brother has eaten."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Packed storage hindered comparisons. Better labels helped retrieval, then trays and a catalog enabled comparison."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Text 2 finds that agreement depends on wind, so its authors would assess local wind before relocating the sensor."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The stops, repeated steps, and extended silence emphasize the time and effort required to reach the door."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Attendance rising with popular guests even at branches with unchanged hours supports an alternative explanation."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "Shoreline-following took 30 versus 42, 38 versus 55, and 40 versus 48 minutes, less at every site."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Subtracting larger-dose values from daily values for weeks 1–4 gives 14, 14, 12, and 14 mL."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "“Waiting” and “patient” suggest anticipation, consistent with the goal of making the orchard feel less empty."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Coverage of the same topic in corresponding election seasons permits comparison across the two electoral systems."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The cover gives late-night service more visibility. Boarding reports show no clear change in use."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A comma separates the introductory “Before comparing” phrase from the main clause beginning with “they.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "The singular subject “each” takes “has” despite the plural noun in the intervening phrase."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The supplementary clause describing the window needs a comma on each side."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "A comma followed by “and” correctly connects the two independent clauses about recording data."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The introductory dependent clause beginning with “Although” needs a comma before the main clause."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "A maintains past tense and connects two independent clauses while preserving the stated meaning. D invents a revision by the playwright."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "D is also grammatical and the passage does not rule out the playwright revising the cues. The stem asks only about conventions."}, {"kind": "clue", "detail": "A closely repeats the preceding two sentences, making it selectable by content alone."}]
+- number: 22
+  answer: "C"
+  reasoning: "A comma correctly introduces the contrasting dependent clause beginning with “whereas.”"
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Rail arrivals appear only after the line opened, suggesting the railway affected travel to inspections."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The second adhesive met the clean-removal requirement, so “Therefore” correctly signals the consequence."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "D directly connects studying scans with keeping the brittle original safely stored between demonstrations."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A states the goal of recording valley oral histories and gives both ways to consult the archive for free."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D links the newly exposed symbols and dates to what guides can explain about the limits of interpreting them."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

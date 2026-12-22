@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-input-change-from-output-change
+  concept: slope-and-intercept
+  evidence_kind: coordinate-graph
+  direction: extrapolate-input-from-output-change
+stem:
+- type: paragraph
+  text: The graph shows linear f. Let g(x) = f(2x) + k. If g(1) is 12 greater than f(0), at what input is g(x) 34 greater than f(−4)?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. The graph gives f(−4) = −15 and f(0) = 1, so f has slope 4 and f(2) = 9. Since g(1) = f(2) + k = f(0) + 12 = 13, k = 4. The target is −15 + 34 = 19, so 4(2x) + 1 + 4 = 19 and x = 1.75.
+- type: paragraph
+  text: Choice D is incorrect. It accounts for the horizontal scaling but omits the vertical shift, solving 8x + 1 = 19 and getting 2.25.
+- type: paragraph
+  text: Choice B is incorrect. It underestimates the calibrated shift as k = 6 and solves 8x + 7 = 19, giving 1.5.
+- type: paragraph
+  text: Choice A is incorrect. It doubles the calibrated shift and uses k = 8, solving 8x + 9 = 19 and getting 1.25.
+distractors:
+- option: D
+  error: omits-vertical-shift
+  note: Accounts for the horizontal scaling but omits k, solving 8x + 1 = 19 and getting 2.25.
+- option: B
+  error: underestimates-calibration
+  note: Uses k = 6 instead of 4, solving 8x + 7 = 19 and getting 1.5.
+- option: A
+  error: doubles-calibration
+  note: Doubles the calibrated shift to k = 8, solving 8x + 9 = 19 and getting 1.25.
+skeleton: Read the graph to infer a linear rule, use a relation between two functions to find a vertical shift, then solve for an input under a horizontal scaling.
+params:
+  input: 4
+  output_change: 34
+  slope: 4
+  intercept: 1
+  horizontal_scale: 2
+  calibration_delta: 12
+  calibration_input: 1
+  reference_input: 0
+task: at what input is g(x) 34 greater than f(−4)?
+bindings:
+- in: stem
+  text: The graph shows linear f. Let g(x) = f(<<horizontal_scale>>x) + k. If g(<<calibration_input>>) is <<calibration_delta>> greater than f(<<reference_input>>), at what input is g(x) <<output_change>> greater than f(−<<input>>)?
+- in: figure
+  at: curves.f.expr
+  text: <<slope>>*x+<<intercept>>
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+options:
+  A: '1.25'
+  B: '1.50'
+  C: '1.75'
+  D: '2.25'
+key: C
+figure:
+  spec: figures/sat-3-m2-upper-q15.fig.yaml
+  svg: figures/sat-3-m2-upper-q15.svg
+  alt: Graph of the curve y = f(x) on the interval from x = −4 to 0, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−4, −15), rises to (0, 1). The curve y = f(x) crosses the x-axis from below to above at x = −0.25.

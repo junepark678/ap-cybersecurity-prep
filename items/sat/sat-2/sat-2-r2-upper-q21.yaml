@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: correlative-conjunction-agreement
+  concept: agreement-with-nearest-subject-in-paired-constructions
+  evidence_kind: two-independent-nearest-subjects
+  direction: match-each-verb-to-nearest-subject
+passage:
+  kind: text
+  paragraphs:
+  - A team compared two dated maps of a protected cove. The newer shows more eastern eelgrass, while
+    the western edge is nearly unchanged. Neither survey notes, which include observers’ estimates, nor
+    the map’s label ______. The team will publish both maps.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: record when the expansion began, and neither the cove’s marker nor the eastern plots shows the western edge’s stability
+  B: records when the expansion began, and neither the cove’s marker nor the eastern plots shows the western edge’s stability
+  C: record when the expansion began, and neither the cove’s marker nor the eastern plots show the western edge’s stability
+  D: records when the expansion began, and neither the cove’s marker nor the eastern plots show the western edge’s stability
+key: D
+support:
+  quotes:
+  - Neither survey notes, which include observers’ estimates, nor the map’s label
+  - neither the cove’s marker nor the eastern plots
+  convention: subject-verb-agreement-in-paired-constructions
+rationale:
+- type: paragraph
+  text: Choice D is correct. In the first neither…nor construction, singular “map’s label” is nearer than plural “survey notes,” so “records” agrees with the singular subject. In the second, plural “eastern plots” is nearer than singular “cove’s marker,” so “show” agrees with the plural subject. “Observers” is inside a relative clause and does not control agreement. Both proximity decisions are needed.
+- type: paragraph
+  text: Choice A is incorrect. “Record” agrees with the more distant “survey notes,” not the nearer singular “map’s brief label”; “shows” likewise fails to agree with the nearer plural “eastern plots.”
+- type: paragraph
+  text: Choice B is incorrect. Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
+- type: paragraph
+  text: Choice C is incorrect. The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”
+distractors:
+- option: A
+  error: plural-verb-with-nearest-singular
+  note: “Record” fails to agree with the nearer singular subject “map’s brief label,” and “shows” fails to agree with the nearer plural subject “eastern plots.”
+- option: B
+  error: second-verb-mismatch-nearest-subject
+  note: Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
+- option: C
+  error: first-verb-mismatch-nearest-subject
+  note: The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”

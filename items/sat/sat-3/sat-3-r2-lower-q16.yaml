@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence
+  concept: plural-subject-verb
+  evidence_kind: subject-number
+  direction: agreement
+passage:
+  kind: text
+  paragraphs:
+  - A conservator cataloging a set of maps found that the ink on several sheets had faded unevenly. Although
+    the paper remained sturdy, the maps' delicate annotations ______ careful handling during digitization.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: requires
+  B: requiring
+  C: has required
+  D: require
+key: D
+support:
+  quotes:
+  - A conservator cataloging a set of maps found that the ink on several sheets had faded unevenly. Although
+    the paper remained sturdy, the maps' delicate annotations ______ careful handling during digitization.
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. The plural subject ‘annotations’ takes the plural verb ‘require.’
+- type: paragraph
+  text: Choice A is incorrect. ‘Requires’ is singular, but the subject ‘annotations’ is plural.
+- type: paragraph
+  text: Choice B is incorrect. The clause needs a finite verb; ‘requiring’ cannot serve as its predicate
+    here.
+- type: paragraph
+  text: Choice C is incorrect. ‘Has’ is singular and does not agree with plural ‘annotations.’
+distractors:
+- option: A
+  error: subject-verb-agreement
+  note: ‘Requires’ is singular, but the subject ‘annotations’ is plural.
+- option: B
+  error: finite-verb-needed
+  note: The clause needs a finite verb; ‘requiring’ cannot serve as its predicate here.
+- option: C
+  error: number-and-tense
+  note: ‘Has’ is singular and does not agree with plural ‘annotations.’

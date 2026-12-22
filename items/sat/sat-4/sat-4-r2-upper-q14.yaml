@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-character-contrast
+  concept: juxtaposed-character-reactions
+  evidence_kind: staging-choice
+  direction: infer-purpose-of-juxtaposition
+passage:
+  kind: text
+  paragraphs:
+  - During rehearsal, an actor pauses whenever a distant bell sounds; he says the pause shows his
+    character waiting for news from a ship. In an early draft, the character’s sister paused at
+    the same bell, though she had already learned the ship was safe. The playwright removes the
+    sister’s pause but keeps the actor’s. For the next rehearsal, she asks that the two scenes be
+    performed back to back, with no blackout between them.
+stem:
+- type: paragraph
+  text: What does the playwright’s recommendation most strongly suggest?
+options:
+  A: She wants the siblings to react alike to the bell.
+  B: She wants the actor to drop his pause because the ship is safe.
+  C: She wants the bell to announce the ship’s safe arrival.
+  D: She wants to see if the siblings’ contrast is clear onstage.
+key: D
+support:
+  quotes:
+  - his character waiting for news from a ship
+  - she had already learned the ship was safe
+  - removes the sister’s pause but keeps the actor’s
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sister knows the ship is safe while the actor’s character waits
+    for news; placing the scenes together tests whether the contrast is clear.
+- type: paragraph
+  text: Choice A is incorrect. The playwright removes the sister’s pause but retains the actor’s.
+- type: paragraph
+  text: Choice B is incorrect. The sister knows the ship is safe; the actor’s character is waiting
+    for news.
+- type: paragraph
+  text: Choice C is incorrect. The distant bell does not establish the ship’s status.
+distractors:
+- option: A
+  error: contrasts-evidence
+  note: The playwright removes the sister’s pause but retains the actor’s.
+- option: B
+  error: misassigns-knowledge
+  note: The sister knows the ship is safe; the actor’s character is waiting for news.
+- option: C
+  error: invented-event
+  note: The distant bell does not establish the ship’s status.

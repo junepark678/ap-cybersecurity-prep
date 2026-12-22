@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q26
+slot:
+  number: 26
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-explain-practice-and-value
+  concept: facade-distance-comparison
+  evidence_kind: distance-contrast-and-repeat-surveys
+  direction: practice-to-documentary-value
+passage:
+  kind: notes
+  lead: 'A municipal preservation office is preparing a field guide about photographing historic
+    buildings:'
+  notes:
+  - Haze can soften contrast in photographs of historic buildings.
+  - A camera’s distance from a facade affects how much haze lies between the lens and the stonework.
+  - A preservation team photographs the same marked buildings during annual surveys.
+  - The images help staff track changes to masonry details.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to explain a photography
+    practice and its research value?
+options:
+  A: Haze can soften contrast in building photographs, while camera distance changes how much haze
+    lies between lens and facade.
+  B: Moving closer reduces haze between lens and facade; clearer masonry photos help staff track
+    changes across annual surveys.
+  C: Annual photographs of marked buildings let preservation staff compare masonry details and track
+    changes from survey to survey.
+  D: A close camera position may reveal every hidden masonry defect, even when viewing conditions
+    obscure the stonework.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  quotes:
+  - A camera’s distance from a facade affects how much haze lies between the lens and the stonework.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The notes link distance with intervening haze and describe annual photographs
+    at marked buildings as a way to track masonry changes.
+- type: paragraph
+  text: Choice A is incorrect. This combines two observations but gives no photography practice
+    tied to the team’s repeated surveys.
+- type: paragraph
+  text: Choice C is incorrect. This explains the photographs’ documentary value but omits a distance
+    practice that can improve contrast.
+- type: paragraph
+  text: Choice D is incorrect. The notes support clearer images, not a guarantee that every defect
+    will be visible under any conditions.
+distractors:
+- option: A
+  error: observations-without-practice
+  note: This combines two observations but gives no photography practice tied to the team’s repeated
+    surveys.
+- option: C
+  error: research-value-only
+  note: This explains the photographs’ documentary value but omits a distance practice that can
+    improve contrast.
+- option: D
+  error: unsupported-certainty
+  note: The notes support clearer images, not a guarantee that every defect will be visible under
+    any conditions.

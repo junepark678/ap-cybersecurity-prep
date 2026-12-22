@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q08
+slot:
+  number: 8
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-equation
+  concept: inverse-operations
+  evidence_kind: symbolic-equation
+  direction: find-variable
+stem:
+- type: paragraph
+  text: Solve \(3x+5=29\).
+rationale:
+- type: paragraph
+  text: 'Subtracting 5 gives 3x=24, and dividing by 3 gives x=8. Check: 3(8)+5=29.'
+distractors:
+- value: '6'
+  error: uses-wrong-coefficient
+  note: After subtracting 5, divides 24 by 4 instead of the coefficient 3.
+- value: '12'
+  error: uses-half-coefficient
+  note: After subtracting 5, divides 24 by 2 instead of the coefficient 3.
+- value: '24'
+  error: stops-after-subtraction
+  note: Subtracts 5 but does not divide the result by 3.
+skeleton: Undo addition and multiplication in a one-variable linear equation.
+params:
+  a: 3
+  b: 5
+  c: 29
+task: Solve \(3x+5=29\).
+bindings:
+- in: stem
+  text: Solve \(<<a>>x+<<b>>=<<c>>\).
+key:
+- '8'

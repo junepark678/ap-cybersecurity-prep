@@ -1,0 +1,115 @@
+[
+  {
+    "item": "sat-3-r1-q07",
+    "item_hash": "be0246f71ac712dc610ea9ce56e9f23ed6d58f72d684bf4ab91551802c166c92",
+    "slot_hash": "49d2c022d3ffd8dbab5048a146462c8b83286884cb5646a459ddc0c4752e7cd5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "D follows the method-first organization and limits the spray flag to the camera section. The three distractors add an unsupported scope or purpose, or reverse the order.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q12",
+    "item_hash": "8588bbb9192447c71acb155626594cafa76da8260e2aab172ffd0d1035e778cc",
+    "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B and both graphic descriptions are accurate. The gain comparison repeats the claim test and endpoint-versus-gain and swapped-gain distractors of sat-4-r1-q13.",
+    "findings": [
+      "sat-4-r1-q13 also keys B on comparing gains in support of a claim. Its C swaps the gains and D substitutes endpoints, which matches the two principal traps in this item's D and A.",
+      "Remedy: Keep the graph-evidence skill and test a different claim about the two methods, such as when the lead first exceeds a threshold. Rebuild the distractors around that claim."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q15",
+    "item_hash": "c33f754a0586ccd0e89bab7fb00564eeb15a71cf2d16617b896fdee7b47b3378",
+    "slot_hash": "8c9b3e30592ef414b7c33c0555f7dd5f8961a1204af2927dbd383c30a5ae237f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "C follows from rising readings under a constant setting. B introduces an unsupported direction of bias, and the records establish neither A's design purpose nor D's reliability comparison.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q03",
+    "item_hash": "5e1e74d93951eeed1574300203ceb9346839724057e256d31a89668d1d299eb2",
+    "slot_hash": "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "C is unique, but the text after the blank spells out the geographic limitation and the other options describe plainly different relations. The frozen hard slot needs a more discriminating vocabulary choice.",
+    "findings": [
+      "The phrase “only a few neighborhoods” gives the geographic qualifier directly. None of the three distractors describes a plausible difference in geographic coverage.",
+      "Remedy: Keep the hard vocabulary slot. Let readers infer the uneven coverage from the records and offer plausible alternatives that differ in scope or precision."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q04",
+    "item_hash": "07feaa905d7b780fd2471477378a27ee885fb7711c579039a6725407a014a769",
+    "slot_hash": "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "revise",
+    "note": "B is unique but the final clause defines the target almost directly. The deliberate/accidental decision also recurs as purposeful/coincidental here and in sat-2-r1-q02.",
+    "findings": [
+      "The prompt restates the intended meaning immediately after the blank. Sat-2-r1-q02 teaches the same intention-versus-chance distinction with deliberate and accidental, even though the scene differs.",
+      "Remedy: Change the lexical distinction and make the meaning depend on the two commissions. Use closer distractors to fit the frozen hard slot."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q08",
+    "item_hash": "0c0407b78e62e108f53979ce5a992fdf2ece447b6ecd96f70f0abdf973c23198",
+    "slot_hash": "0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "B best explains why Nera files the letters beside the plans. Recurrence of the room name and the plan mark supports a location link, while the records do not establish authorship or damage.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "6837f8146ba2fe716059e823ea483cd96d90a43eefec1a66d3e843ac27b80ae1",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "C combines the survey-supported value of a shared date with the leader labels' link to the expedition index. The alternative claims about page choice, sequence and distance lack support.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q12",
+    "item_hash": "28987b4eecd62141b75724226343a01ab616675ed3550044011dd1c95d51efef",
+    "slot_hash": "a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "1557614e4a9fa0bdf940e0bd25d274dccdd8c68f",
+    "verdict": "pass",
+    "note": "D uses the largest adjacent drop, 5 NTU, over the 11-NTU overall decline. SVG and descriptions agree. A/B use smaller drops, and C uses the starting reading as the denominator.",
+    "findings": []
+  }
+]

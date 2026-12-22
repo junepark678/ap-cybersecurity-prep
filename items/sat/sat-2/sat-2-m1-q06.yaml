@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: true
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-constant-system-positive-root
+  concept: nonlinear-system-intersection
+  evidence_kind: symbolic
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: 'A machine setting x and its output y satisfy y = x² − 4. At which positive value of x does
+    this graph intersect the line y = 0?'
+rationale:
+- type: paragraph
+  text: At an intersection, x² − 4 = 0, so x² = 4 and x = ±2. The question asks for the positive value,
+    so x = 2. Checking gives 2² − 4 = 0, which is the output on the other graph as well.
+distractors:
+- value: '0'
+  error: reports-zero-output
+  note: Reports the shared output y = 0 instead of the positive x-coordinate.
+- value: '4'
+  error: omits-square-root
+  note: Solves x² = 4 but reports 4 without taking the square root.
+- value: '-2'
+  error: ignores-positive-condition
+  note: Uses the negative root x = −2 despite the question asking for the positive intersection.
+skeleton: Set the outputs of a quadratic function and a constant function equal, solve for the requested
+  positive input, and verify the intersection with a graph.
+params:
+  b: 4
+  zero: 0
+task: At which positive value of x does this graph intersect the line y = 0?
+bindings:
+- in: stem
+  text: 'A machine setting x and its output y satisfy y = x² − <<b>>. At which positive value of x does
+    this graph intersect the line y = <<zero>>?'
+- in: path
+  text: x^2-<<b>>
+key:
+- '2'
+calculator_path:
+- op: plot
+  expr: x^2-4
+  reads: The graphs intersect at (2, 0), so the submitted positive x-coordinate is 2.

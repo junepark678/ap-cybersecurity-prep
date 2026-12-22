@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-advice
+  concept: underwater-site-visit-advice
+  evidence_kind: preparation-and-in-visit-documentation
+  direction: advise-before-and-during
+passage:
+  kind: notes
+  lead: 'A coastal-history center is preparing a handout for visitors documenting a submerged harbor
+    settlement:'
+  notes:
+  - Before the visit, teams should agree on a route, a depth limit, and a return time.
+  - At the site, visitors should photograph structures from a steady distance.
+  - Divers should avoid touching artifacts, and a buddy team checks each other’s air supply during
+    the visit.
+  - After surfacing, visitors can compare images and record where each feature was found.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to advise visitors
+    on preparing for and documenting a submerged heritage site?
+options:
+  A: After surfacing, compare photographs and record each feature’s location; during the visit,
+    keep a steady distance from the structures.
+  B: Set a route, depth limit, and return time before entering the water; at the site, photograph
+    structures from a steady distance and check a partner’s air supply.
+  C: Plan a route and return time, then photograph artifacts closely so their carved details are
+    clear while a partner checks the air supply.
+  D: Photograph structures from a distance and check a partner’s air supply, using the planned route
+    and depth limit to decide which artifacts to touch.
+key: B
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  quotes:
+  - Before the visit, teams should agree on a route, a depth limit, and a return time.
+  - At the site, visitors should photograph structures from a steady distance.
+  - Divers should avoid touching artifacts, and a buddy team checks each other’s air supply during
+    the visit.
+rationale:
+- type: paragraph
+  text: Choice B is correct. B combines the advance route, depth, and return plan with the onsite
+    steady-distance photography and buddy air check.
+- type: paragraph
+  text: Choice A is incorrect. A gives post-visit documentation and steady-distance advice but omits
+    the required advance route, depth limit, and return time.
+- type: paragraph
+  text: Choice C is incorrect. C omits the depth limit, and the notes do not say artifacts have
+    carved details.
+- type: paragraph
+  text: Choice D is incorrect. D adds touching artifacts, which the notes explicitly advise visitors
+    to avoid.
+distractors:
+- option: A
+  error: sequence-omission
+  note: A gives post-visit documentation and steady-distance advice but omits the required advance
+    route, depth limit, and return time.
+- option: C
+  error: unsupported-detail-and-omission
+  note: C omits the depth limit, and the notes do not say artifacts have carved details.
+- option: D
+  error: contradicts-safety-note
+  note: D adds touching artifacts, which the notes explicitly advise visitors to avoid.
