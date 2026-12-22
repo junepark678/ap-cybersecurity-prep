@@ -23,49 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-independent-clause-join
-  concept: conjunctive-adverb-boundary-and-contrast
+  task_shape: introductory-dependent-clause-boundary
+  concept: comma-after-subordinate-introduction
   evidence_kind: clause-boundary
   direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - In 1912, the port authority began recording each harbor closure. Its summary lists dates and
-    durations______ it still does not identify which ships were delayed.
+  - During a mural restoration, conservators tested a solvent on a hidden corner before treating
+    the painted surface. The surface was fragile, so they worked in small sections and checked each
+    area under neutral light. Although the solvent removed surface dust without changing the blue
+    pigment______ the team postponed its use until the test panels had fully dried.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: '; moreover,'
-  B: '; however,'
-  C: ', however,'
-  D: '; therefore,'
-key: B
+  A: ', '
+  B: '; '
+  C: ':'
+  D: ' '
+key: A
 support:
   quotes:
-  - Its summary lists dates and durations
-  - it still does not identify which ships were delayed.
-  convention: conjunctive-adverb-contrast-boundary
+  - Although the solvent removed surface dust without changing the blue pigment
+  - the team postponed its use until the test panels had fully dried.
+  convention: comma-after-introductory-dependent-clause
 rationale:
 - type: paragraph
-  text: Choice B is correct. Both sides are independent clauses, so however needs a semicolon before
-    it and a comma after it. It also marks the contrast between what the summary records and omits.
+  text: Choice A is correct. Although introduces a dependent clause before the independent clause
+    “the team postponed its use.” A comma separates the introductory dependent clause from that
+    main clause.
 - type: paragraph
-  text: Choice A is incorrect. Moreover signals an addition, while the second clause contrasts with
-    the first by identifying what the summary leaves out.
+  text: Choice B is incorrect. The clause beginning with Although is dependent, so a semicolon
+    cannot separate it from the main clause.
 - type: paragraph
-  text: Choice C is incorrect. A comma after however does not provide the required boundary between
-    these independent clauses.
+  text: Choice C is incorrect. A colon does not introduce an explanation after this dependent
+    clause; the main clause needs a comma boundary.
 - type: paragraph
-  text: Choice D is incorrect. Therefore suggests a consequence, but the clauses contrast the
-    summary's coverage with its omission.
+  text: Choice D is incorrect. Without punctuation, the introductory dependent clause runs directly
+    into the main clause.
 distractors:
-- option: A
-  error: additive-transition
-  note: Moreover signals an addition, while the second clause contrasts with the first by identifying what the summary leaves out.
+- option: B
+  error: semicolon-after-subordinator
+  note: The clause beginning with Although is dependent, so a semicolon cannot separate it from the main clause.
 - option: C
-  error: comma-splice
-  note: A comma after however does not provide the required boundary between these independent clauses.
+  error: colon-after-dependent-clause
+  note: A colon does not introduce an explanation after this dependent clause; the main clause needs a comma boundary.
 - option: D
-  error: misused-transition
-  note: Therefore suggests a consequence, but the clauses contrast the summary's coverage with its omission.
+  error: missing-introductory-comma
+  note: Without punctuation, the introductory dependent clause runs directly into the main clause.
