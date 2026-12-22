@@ -24,30 +24,32 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-advice
-  concept: dive-plan-inwater-and-debrief
-  evidence_kind: preparation-and-inwater-practices
+  concept: heritage-site-preparation-and-documentation
+  evidence_kind: preparation-and-in-visit-documentation
   direction: advise-before-and-during
 passage:
   kind: notes
-  lead: 'A local diving club is creating a beginner handout about observing marine life responsibly:'
+  lead: 'A coastal-history center is preparing a handout for visitors documenting a submerged harbor
+    settlement:'
   notes:
-  - A dive plan records the route, depth limit, and expected return time.
-  - Divers should keep a steady distance from animals and avoid touching reef surfaces.
-  - A buddy team checks each other's air supply during the dive.
-  - After surfacing, divers compare observations and note any plan changes.
+  - Before the visit, teams should agree on a route, a depth limit, and a return time.
+  - At the site, visitors should photograph structures from a steady distance.
+  - Divers should avoid touching artifacts, and a buddy team checks each other’s air supply during
+    the visit.
+  - After surfacing, visitors can compare images and record where each feature was found.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to advise beginners
-    about preparation and conduct during a dive?
+  text: Which choice most effectively uses relevant information from the notes to advise visitors
+    on preparing for and documenting a submerged heritage site?
 options:
-  A: Compare observations after surfacing and note plan changes, then keep clear of wildlife during
-    the dive.
-  B: Plan the route, depth limit, and expected return time before descent; keep clear of wildlife
-    and check a buddy’s air during the dive.
-  C: Prepare a route and depth limit, then maintain distance from animals while allowing brief contact
-    with reef surfaces during an air check.
-  D: Keep a steady distance from animals and check a buddy’s air during the dive, using the team’s
-    route and depth limit as guidance.
+  A: After surfacing, compare photographs and record each feature’s location; during the visit,
+    keep a steady distance from the structures.
+  B: Set a route, depth limit, and return time before entering the water; at the site, photograph
+    structures from a distance and check a partner’s air supply.
+  C: Plan a route and return time, then photograph artifacts closely so their carved details are
+    clear while a partner checks the air supply.
+  D: Photograph structures from a distance and check a partner’s air supply, using the planned route
+    and depth limit to decide which artifacts to touch.
 key: B
 support:
   notes:
@@ -55,32 +57,34 @@ support:
   - 2
   - 3
   quotes:
-  - A dive plan records the route, depth limit, and expected return time.
-  - Divers should keep a steady distance from animals and avoid touching reef surfaces.
-  - A buddy team checks each other's air supply during the dive.
+  - Before the visit, teams should agree on a route, a depth limit, and a return time.
+  - At the site, visitors should photograph structures from a steady distance.
+  - Divers should avoid touching artifacts, and a buddy team checks each other’s air supply during
+    the visit.
 rationale:
 - type: paragraph
-  text: Choice B is correct. This combines the complete pre-dive plan with both specified in-water
-    practices.
+  text: 'Choice B is correct. This gives the supported preparation steps and two in-visit actions:
+    photographing structures from a distance and checking a partner’s air supply.'
 - type: paragraph
-  text: Choice A is incorrect. Both actions appear in the notes, but this leaves out the required
-    pre-dive plan and buddy air check.
+  text: Choice A is incorrect. This includes supported documentation and observation, but it puts
+    the post-visit comparison first and omits preparation of the route, depth limit, and return
+    time.
 - type: paragraph
-  text: Choice C is incorrect. This includes preparation and an air check, but allowing contact
-    directly contradicts the instruction to avoid touching reef surfaces.
+  text: Choice C is incorrect. This includes some preparation and an air check, but close photography
+    conflicts with the instruction to keep a steady distance from site structures.
 - type: paragraph
-  text: Choice D is incorrect. This covers in-water conduct but omits the expected return time and
-    does not advise beginners to make the complete plan before descent.
+  text: Choice D is incorrect. This includes two supported in-visit actions, but it omits the return
+    time and wrongly advises touching artifacts.
 distractors:
 - option: A
   error: post-dive-omission
-  note: Both actions appear in the notes, but this leaves out the required pre-dive plan and buddy
-    air check.
+  note: This includes supported documentation and observation, but it puts the post-visit comparison
+    first and omits preparation of the route, depth limit, and return time.
 - option: C
   error: contradicts-no-touch
-  note: This includes preparation and an air check, but allowing contact directly contradicts the
-    instruction to avoid touching reef surfaces.
+  note: This includes some preparation and an air check, but close photography conflicts with the
+    instruction to keep a steady distance from site structures.
 - option: D
   error: incomplete-preparation
-  note: This covers in-water conduct but omits the expected return time and does not advise beginners
-    to make the complete plan before descent.
+  note: This includes two supported in-visit actions, but it omits the return time and wrongly advises
+    touching artifacts.

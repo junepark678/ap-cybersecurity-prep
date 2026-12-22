@@ -24,16 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense
-  concept: past-tense-completed-study
+  concept: singular-set-in-completed-study
   evidence_kind: completed-time-period
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - A marine biology team placed temperature sensors at several depths in a sheltered inlet. Readings
-    from the deepest sensor changed less between afternoon and midnight than readings near the surface.
-    During the completed six-week study, the set of readings from the deepest sensor ______ less
-    over the course of each day.
+  - A marine biology team placed temperature sensors at several depths in a sheltered inlet. At
+    each depth, the daily difference between afternoon and midnight temperatures was measured. During
+    the completed six-week study, the set of readings from the deepest sensor ______ less over the
+    course of each day.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -50,27 +50,27 @@ support:
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. The study is explicitly completed, so the simple past reports what
-    the readings did during that period.
+  text: Choice C is correct. The simple past changed agrees with the singular subject set and reports
+    what occurred during the completed six-week study.
 - type: paragraph
-  text: Choice A is incorrect. Change is a valid present-tense form for the plural noun readings,
-    but the sentence describes a completed study.
+  text: Choice A is incorrect. The set is a singular subject, so the bare present form change does
+    not agree; it also fails to place this completed study in the past.
 - type: paragraph
-  text: Choice B is incorrect. This present perfect progressive suggests a process continuing toward
-    the present, unlike the completed six-week study.
+  text: Choice B is incorrect. Has been changing is present perfect progressive, which suggests
+    a process extending toward now rather than reporting the bounded, completed study.
 - type: paragraph
-  text: Choice D is incorrect. Future perfect needs a future reference point by which the change
-    will be complete; the sentence gives none.
+  text: Choice D is incorrect. Will have changed places the change in the future, but the passage
+    describes a study that has already ended.
 distractors:
 - option: A
   error: present-tense
-  note: Change is a valid present-tense form for the plural noun readings, but the sentence describes
-    a completed study.
+  note: The set is a singular subject, so the bare present form change does not agree; it also fails
+    to place this completed study in the past.
 - option: B
   error: present-perfect
-  note: This present perfect progressive suggests a process continuing toward the present, unlike
-    the completed six-week study.
+  note: Has been changing is present perfect progressive, which suggests a process extending toward
+    now rather than reporting the bounded, completed study.
 - option: D
   error: future-perfect
-  note: Future perfect needs a future reference point by which the change will be complete; the
-    sentence gives none.
+  note: Will have changed places the change in the future, but the passage describes a study that
+    has already ended.

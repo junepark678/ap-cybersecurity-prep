@@ -23,54 +23,56 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: completed-pilot-methods
-  evidence_kind: plural-head-subject
+  task_shape: verb-tense
+  concept: dated-public-health-pilot-timing
+  evidence_kind: completed-time-period
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - 'A city health department tested three ways to collect neighborhood noise reports: a phone line,
-    a mailed form, and a short online survey. The phone line received the most reports from older
-    residents, while the online survey drew more responses from people under thirty. During the
-    2018 pilot, the three methods ______ different groups of residents.'
+  - 'A city health department compared three ways of collecting residents’ reports of nighttime
+    noise exposure: a phone line, a mailed form, and an online survey. The phone line received the
+    most reports from older residents, while the survey drew more responses from people under thirty.
+    The department completed its 2018 pilot and published the findings in 2019. During the pilot,
+    the three methods ______ different groups of residents.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: reach
-  B: were reaching
+  B: will be reaching
   C: have reached
   D: reached
 key: D
 support:
   quotes:
-  - During the 2018 pilot
-  - the three methods
-  - different groups of residents
+  - reports of nighttime noise exposure
+  - completed its 2018 pilot and published the findings in 2019
+  - During the pilot
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage reports findings from a bounded pilot in 2018, so simple
-    past reached matches the completed trial.
+  text: Choice D is correct. Reached is simple past and correctly reports what the three methods
+    did during the completed 2018 pilot.
 - type: paragraph
-  text: Choice A is incorrect. Reach agrees with plural methods, but present tense does not match
-    the completed 2018 pilot.
+  text: Choice A is incorrect. Reach is present tense, but the sentence locates the methods’ results
+    in the completed 2018 pilot.
 - type: paragraph
-  text: Choice B is incorrect. Were reaching agrees with plural methods, but the sentence reports
-    the pilot’s result rather than an action in progress at a past moment.
+  text: Choice B is incorrect. Will be reaching is future progressive; the pilot occurred in 2018
+    and its findings were published in 2019, so no future reaching is described.
 - type: paragraph
-  text: Choice C is incorrect. Have reached agrees with plural methods, but present perfect does
-    not fit the explicitly dated, completed pilot.
+  text: Choice C is incorrect. Have reached is present perfect, which does not fit the specifically
+    dated, completed pilot whose findings were published in 2019.
 distractors:
 - option: A
   error: present-tense
-  note: Reach agrees with plural methods, but present tense does not match the completed 2018 pilot.
+  note: Reach is present tense, but the sentence locates the methods’ results in the completed 2018
+    pilot.
 - option: B
   error: past-progressive
-  note: Were reaching agrees with plural methods, but the sentence reports the pilot’s result rather
-    than an action in progress at a past moment.
+  note: Will be reaching is future progressive; the pilot occurred in 2018 and its findings were
+    published in 2019, so no future reaching is described.
 - option: C
   error: present-perfect
-  note: Have reached agrees with plural methods, but present perfect does not fit the explicitly
-    dated, completed pilot.
+  note: Have reached is present perfect, which does not fit the specifically dated, completed pilot
+    whose findings were published in 2019.
