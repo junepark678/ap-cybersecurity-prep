@@ -1,0 +1,138 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-04
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 90
+  calculator_use: fit
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: least-squares-prediction
+  concept: linear-regression
+  evidence_kind: paired-data-table
+  direction: predict-output
+stem:
+- type: paragraph
+  text: A lab records the input setting of a process and the resulting output. Measurements are shown.
+- type: table
+  columns:
+  - Input setting
+  - Output (units)
+  rows:
+  - - '1'
+    - '5'
+  - - '2'
+    - '8'
+  - - '3'
+    - '10'
+  - - '4'
+    - '13'
+  alt: Input setting 1, Output (units) 5. Input setting 2, Output (units) 8. Input setting 3, Output (units)
+    10. Input setting 4, Output (units) 13.
+- type: paragraph
+  text: A least-squares line is fit to the data. According to the model, what output is predicted when
+    the input setting is 6?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The means are x̄ = 2.5 and ȳ = 9. The least-squares slope is Σ(x − 2.5)(y
+    − 9)/Σ(x − 2.5)² = 13/5 = 2.6; the intercept is 9 − 2.6(2.5) = 2.5. At input 6, the prediction is
+    2.6(6) + 2.5 = 18.1. Calculating the slope from centered data and then evaluating the fitted line
+    gives the same result.
+- type: paragraph
+  text: 'Choice B is incorrect. Uses only the first and last pairs: slope (13 − 5)/(4 − 1) = 8/3 and intercept
+    5 − 8/3 = 7/3, giving (8/3)(6) + 7/3 = 18⅓, or 18.3 to one decimal place.'
+- type: paragraph
+  text: Choice C is incorrect. Fits only (3, 10) and (4, 13), giving y = 3x + 1; at input 6 this predicts
+    19.
+- type: paragraph
+  text: 'Choice D is incorrect. Uses the correct fitted line but evaluates at input 7 rather than 6: 2.6(7)
+    + 2.5 = 20.7.'
+distractors:
+- option: B
+  error: uses-endpoints-only
+  note: 'Uses only the first and last pairs: slope (13 − 5)/(4 − 1) = 8/3 and intercept 5 − 8/3 = 7/3,
+    giving (8/3)(6) + 7/3 = 18⅓, or 18.3 to one decimal place.'
+- option: C
+  error: fits-last-two-points
+  note: Fits only (3, 10) and (4, 13), giving y = 3x + 1; at input 6 this predicts 19.
+- option: D
+  error: uses-next-input
+  note: 'Uses the correct fitted line but evaluates at input 7 rather than 6: 2.6(7) + 2.5 = 20.7.'
+skeleton: Fit a least-squares linear model to paired measurements and predict an output beyond the observed
+  inputs.
+params:
+  x1: 1
+  y1: 5
+  x2: 2
+  y2: 8
+  x3: 3
+  y3: 10
+  x4: 4
+  y4: 13
+  xt: 6
+task: what output is predicted when the input setting is 6?
+bindings:
+- in: stem
+  at: '2'
+  text: A least-squares line is fit to the data. According to the model, what output is predicted when
+    the input setting is <<xt>>?
+- in: stem
+  at: 1.columns.0
+  text: Input setting
+- in: stem
+  at: 1.columns.1
+  text: Output (units)
+- in: stem
+  at: 1.rows.0.0
+  text: <<x1>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<y1>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<x2>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<y2>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<x3>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<y3>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<x4>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<y4>>
+options:
+  A: '18.1'
+  B: '18.3'
+  C: '19.0'
+  D: '20.7'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 13/5
+  reads: '2.6'
+- op: evaluate
+  expr: 2.6*6+2.5
+  reads: '18.1'
