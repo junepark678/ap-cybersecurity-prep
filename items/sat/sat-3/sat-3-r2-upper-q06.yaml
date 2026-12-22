@@ -32,38 +32,42 @@ passage:
   paragraphs:
   - A sound engineer restoring an old concert recording found that some instruments were hard to hear
     when the ensemble played together. Raising the whole track made already-loud passages harsh, so she
-    separated it into frequency bands. Because the quiet woodwinds were clearer in a higher band while
-    bass and percussion dominated the low range, she adjusted the bands independently and checked the
-    combined track against the performance notes. The method addressed the masking problem while limiting
-    the change to bands where it helped.
+    separated it into frequency bands. The quiet woodwinds were clearer in a higher band, while bass
+    and percussion dominated the low range. She adjusted the bands independently. Thus, both details
+    support targeted changes, since boosting every band would worsen the already-loud passages.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of checking the combined track against the performance notes?
+  text: What is the function of the final sentence in the text?
 options:
-  A: It verifies the result against an external record after the adjustments are combined.
-  B: It identifies which instruments were masked before any bands are adjusted.
-  C: It selects the frequency bands that should receive the largest changes.
-  D: It establishes that raising the whole track improved the recording overall.
+  A: It concludes that targeted changes address the masking while avoiding harsher loud passages.
+  B: It explains why the engineer adjusts bands separately instead of raising the whole track.
+  C: It concludes that the higher band is the only one that should receive an adjustment.
+  D: It attributes the choice of bands solely to which instruments dominate each range.
 key: A
 support:
   quotes:
-  - checked the combined track against the performance notes
+  - Raising the whole track made already-loud passages harsh
+  - The quiet woodwinds were clearer in a higher band, while bass and percussion dominated the low range.
 rationale:
 - type: paragraph
-  text: Choice A is correct. After adjusting the bands independently, the engineer checks the combined result against performance notes, an external record that can verify the restoration. This differs from diagnosing masking or choosing which bands to adjust.
+  text: Choice A is correct. The final sentence draws a conclusion from both details. The instruments
+    to reveal are concentrated in a band, and raising the entire track would make loud passages harsh.
 - type: paragraph
-  text: Choice B is incorrect. The frequency distribution is described before adjustments; checking the notes occurs after the bands are adjusted and combined.
+  text: Choice B is incomplete. It explains separate adjustment but misses the conclusion about
+    addressing masking without worsening loud passages.
 - type: paragraph
-  text: Choice C is incorrect. The earlier frequency information guides band adjustments; the notes are consulted afterward to check the combined result.
+  text: Choice C is incorrect. Woodwinds were clearer in the higher band, but bass and percussion
+    dominated the low range, so it was not the only relevant band.
 - type: paragraph
-  text: Choice D is incorrect. The notes check follows the band-specific adjustments; it does not evaluate the earlier whole-track increase.
+  text: Choice D is incorrect. The conclusion also depends on the harsh effect of raising the whole
+    track, not only on which instruments dominate each range.
 distractors:
 - option: B
-  error: wrong-sequence
-  note: The frequency distribution is described before adjustments; the notes check happens after the bands are adjusted and combined.
+  error: incomplete-function
+  note: It explains separate adjustment but misses the conclusion about addressing masking without worsening loud passages.
 - option: C
-  error: confuses-diagnosis-with-verification
-  note: The frequency information guides the adjustments; the later notes check verifies the combined result.
+  error: ignores-qualifier
+  note: Woodwinds were clearer in the higher band, but bass and percussion dominated the low range, so it was not the only relevant band.
 - option: D
-  error: wrong-stage
-  note: The notes check comes after the band-specific adjustments and does not establish the success of the whole-track increase.
+  error: ignores-constraint
+  note: The conclusion also depends on the harsh effect of raising the whole track, not only on which instruments dominate each range.

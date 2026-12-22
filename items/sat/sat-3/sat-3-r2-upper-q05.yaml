@@ -32,41 +32,41 @@ passage:
   paragraphs:
   - In a novel about a family-run observatory, the narrator first describes a brass key passed from
     one generation to the next. Years later, a flood damages the observatory. The youngest sibling
-    returns carrying the key. The narrator does not say whether it still opens the main door. Instead,
-    the sibling uses it to unlock a cabinet containing the original star charts.
+    returns carrying the key. Though the main door is unusable, the sibling uses it to unlock a
+    cabinet containing the original star charts.
 stem:
 - type: paragraph
   text: Which choice best describes the organization of the text?
 options:
-  A: It compares the siblings’ observing practices and judges their accuracy.
-  B: It shifts from the flood to an unrelated account of chartmaking.
-  C: It links an inherited key to the flood-damaged observatory and its original charts.
-  D: It explains why the youngest sibling rejects the observatory’s traditions.
+  A: It moves from the inherited key to an explanation of the sibling’s motives for repairing the building.
+  B: It moves from the flood damage to an account of how the observatory’s charts were made.
+  C: It follows the inherited key to its later use reaching records after the main door is unusable.
+  D: It contrasts the siblings’ views on whether the records should be preserved.
 key: C
 support:
   quotes:
   - a brass key passed from one generation to the next
-  - the sibling uses it to unlock a cabinet containing the original star charts
+  - Though the main door is unusable, the sibling uses it to unlock a cabinet
 rationale:
 - type: paragraph
-  text: Choice C is correct. The text first introduces the key as an inherited object, then shows
-    it opening the chart cabinet after the flood.
+  text: Choice C is correct. The passage moves from the key’s inheritance to its use in preserving
+    access to original records when flood damage has made the main door unusable.
 - type: paragraph
-  text: Choice A is incorrect. No observing practices or differences in accuracy are discussed.
+  text: Choice A is incorrect. The sibling’s motive for repairing the building is not explained; the
+    key’s use in reaching the charts is.
 - type: paragraph
-  text: Choice B is incorrect. The key links the flood episode to the chart cabinet; the text gives
-    no account of chart production.
+  text: Choice B is incorrect because the charts are retrieved from a cabinet; their production is
+    not described.
 - type: paragraph
-  text: Choice D is incorrect. The sibling returns and uses an inherited key to access the family’s
-    charts.
+  text: Choice D is incorrect. The passage does not present competing views; the sibling uses the key
+    to reach the records.
 distractors:
 - option: A
-  error: invented-comparison
-  note: No observing practices or differences in accuracy are discussed.
+  error: unsupported-motive
+  note: The sibling’s motive for repairing the building is not explained; the key’s use in reaching the charts is.
 - option: B
-  error: false-shift
-  note: The key links the flood episode to the chart cabinet; the text gives no account of chart
-    production.
+  error: unsupported-detail
+  note: The charts are retrieved from a cabinet; their production is not described.
 - option: D
-  error: reversal
-  note: The sibling returns and uses an inherited key to access the family’s charts.
+  error: invented-disagreement
+  note: The passage does not present competing views; the sibling uses the key to reach the records.
