@@ -19,9 +19,9 @@ curves:
   - 0
   - 6
   label:
-    text: W (liters)
-    x: 2
-    y: 11
+    text: Water amount W (liters)
+    x: 0.5
+    y: 21
 points:
 - curve: line
   x: 0

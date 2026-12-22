@@ -30,9 +30,7 @@ fingerprint:
   direction: select-model
 stem:
 - type: paragraph
-  text: A tank is being filled at a constant rate. The graph shows the amount of water,
-    in liters, t minutes after filling begins. Which equation gives the amount W,
-    in liters, after t minutes?
+  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
 - type: figure
 rationale:
 - type: paragraph
@@ -60,15 +58,13 @@ params:
 task: Which equation gives the amount W, in liters, after t minutes?
 bindings:
 - in: stem
-  text: A tank is being filled at a constant rate. The graph shows the amount of water,
-    in liters, t minutes after filling begins. Which equation gives the amount W,
-    in liters, after t minutes?
+  text: A tank is being filled at a constant rate. In the graph, x represents time in minutes and y represents the amount of water in liters. The graph shows the amount of water, in liters, t minutes after filling begins. Which equation gives the amount W, in liters, after t minutes?
 - in: figure
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 - in: figure
   at: curves.line.label
-  text: W (liters)
+  text: Water amount W (liters)
 options:
   A: W = 5t + 3
   B: W = 6t + 0
@@ -78,5 +74,5 @@ key: D
 figure:
   spec: figures/sat-2-m2-lower-q02.fig.yaml
   svg: figures/sat-2-m2-lower-q02.svg
-  alt: Graph of the curve W (liters) on the interval from x = 0 to 6, with 2 marked points.
-  long_description: Reading from left to right, the curve W (liters) starts at (0, 5), rises to (6, 23). The curve W (liters) has the marked points (0, 5) (labelled) and (6, 23) (labelled).
+  alt: Graph of the curve Water amount W (liters) on the interval from x = 0 to 6, with 2 marked points.
+  long_description: Reading from left to right, the curve Water amount W (liters) starts at (0, 5), rises to (6, 23). The curve Water amount W (liters) has the marked points (0, 5) (labelled) and (6, 23) (labelled).

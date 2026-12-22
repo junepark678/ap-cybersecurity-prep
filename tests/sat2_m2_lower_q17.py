@@ -255,13 +255,13 @@ def q22():
         "px",
         "py",
         "level",
-        task="the distance between the two points",
+        task="the distance, to the nearest tenth, between the two points",
         bindings=[
             bound(
                 "stem",
                 r"A quadratic function has vertex \((<<vx>>,<<vy>>)\) and passes through "
-                r"\((<<px>>,<<py>>)\). What is the distance between the two points where "
-                r"its graph intersects the line \(y=<<level>>\)?",
+                r"\((<<px>>,<<py>>)\). What is the distance, to the nearest tenth, between "
+                r"the two points where its graph intersects the line \(y=<<level>>\)?",
             )
         ],
     )

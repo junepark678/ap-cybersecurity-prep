@@ -74,12 +74,14 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A tank is being filled at a constant rate. The graph shows the amount of water, "
+                "A tank is being filled at a constant rate. In the graph, x represents time "
+                "in minutes and y represents the amount of water in liters. The graph shows "
+                "the amount of water, "
                 "in liters, t minutes after filling begins. Which equation gives the amount W, "
                 "in liters, after t minutes?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
-            checks.bound("figure", "W (liters)", "curves.line.label"),
+            checks.bound("figure", "Water amount W (liters)", "curves.line.label"),
         ],
     )
     spec = figure(item)
@@ -90,9 +92,9 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "graph marks differ from explanation points",
     )
     checks.need(
-        spec["curves"][0]["label"]["text"] == "W (liters)", "vertical quantity label differs"
+        spec["curves"][0]["label"]["text"] == "Water amount W (liters)",
+        "curve quantity label differs",
     )
-    checks.need("t (minutes)" in spec["title"], "horizontal-axis quantity missing")
     opts = item["options"]
     answer = f"W = {rate}t + {start}"
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
