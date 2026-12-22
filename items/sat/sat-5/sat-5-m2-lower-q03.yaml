@@ -30,7 +30,7 @@ fingerprint:
   direction: find-area
 stem:
 - type: paragraph
-  text: A panel is shaped like the trapezoid shown. What is its area in square centimeters?
+  text: The closed outline ABCD is a trapezoid with AB parallel to DC. Point E lies on AB directly below D, and the right-angle mark shows that DE is the height. All lengths shown are in centimeters. What is the area of the trapezoid in square centimeters?
 - type: figure
 rationale:
 - type: paragraph
@@ -60,13 +60,13 @@ params:
   longbase: 12
   shortbase: 4
   height: 6
-task: What is its area in square centimeters?
+task: What is the area of the trapezoid in square centimeters?
 bindings:
 - in: path
   text: ((<<longbase>>+<<shortbase>>)/2)*<<height>>
 - in: figure
   at: title
-  text: Trapezoid with parallel bases and perpendicular height
+  text: Trapezoid dimensions
 - in: figure
   at: segments.ab.label
   text: <<longbase>>
@@ -85,7 +85,7 @@ key: B
 figure:
   spec: figures/sat-5-m2-lower-q03.fig.yaml
   svg: figures/sat-5-m2-lower-q03.svg
-  alt: 'Diagram: Trapezoid with parallel bases and perpendicular height. It shows 5 labelled points, 5
+  alt: 'Diagram: Trapezoid dimensions. It shows 5 labelled points, 5
     segments and 1 marked angle.'
   long_description: The labelled points are A, B, C, D and E. Segment AB is labelled 12. Segment DC is
     labelled 4. Segment DE is labelled 6. Segment BC has no label. Segment AD has no label. Angle DEA

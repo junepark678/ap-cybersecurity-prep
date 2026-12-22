@@ -43,7 +43,11 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == vertex_y])
-    wrong = {"confuses-axis-tick": -k - 1, "reports-vertex-input": h, "drops-negative-sign": 9}
+    wrong = {
+        "confuses-axis-tick": -k - 1,
+        "reports-vertex-input": h,
+        "confuses-zero-with-minimum": 0,
+    }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
@@ -95,11 +99,11 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "longbase",
         "shortbase",
         "height",
-        task="What is its area in square centimeters?",
+        task="What is the area of the trapezoid in square centimeters?",
         bindings=[
             checks.bound("path", "((<<longbase>>+<<shortbase>>)/2)*<<height>>"),
             checks.bound(
-                "figure", "Trapezoid with parallel bases and perpendicular height", "title"
+                "figure", "Trapezoid dimensions", "title"
             ),
             checks.bound("figure", "<<longbase>>", "segments.ab.label"),
             checks.bound("figure", "<<shortbase>>", "segments.dc.label"),
@@ -119,6 +123,12 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
         spec["angles"][0]["right"] and spec["points"][3]["y"] - spec["points"][4]["y"] == height,
         "marked height is not perpendicular/height",
     )
+    stem = (
+        "The closed outline ABCD is a trapezoid with AB parallel to DC. Point E lies on AB "
+        "directly below D, and the right-angle mark shows that DE is the height. All lengths "
+        "shown are in centimeters. What is the area of the trapezoid in square centimeters?"
+    )
+    checks.need(stem in checks.sat_items.stem_text(item), "stem omits defining geometry or units")
     area = (long + short) * height / 2
     checks.need(
         area == 48 and (long + short) * height / 2 == long * height / 2 + short * height / 2,
@@ -196,7 +206,15 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(item["calculator_path"][0]["expr"] == "2.5*x+9.5", "calculator path differs")
+    checks.need(
+        len(item["calculator_path"]) == 2
+        and item["calculator_path"][0]["expr"] == "2.5*x+9.5"
+        and "x₁ = [1, 2, 4, 5]" in item["calculator_path"][0]["reads"]
+        and "y₁ = [12, 15, 18, 23]" in item["calculator_path"][0]["reads"]
+        and "fit y₁ ~ mx₁ + b" in item["calculator_path"][0]["reads"]
+        and item["calculator_path"][1]["expr"] == "2.5*6+9.5",
+        "calculator path must enter paired data, fit, and evaluate the prediction",
+    )
     return checks.record(
         "exact",
         "least-squares line y=2.5x+9.5; y(6)=24.5",

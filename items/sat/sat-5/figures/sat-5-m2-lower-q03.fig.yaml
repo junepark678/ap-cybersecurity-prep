@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-m2-lower-q03
 kind: geometry
-title: Trapezoid with parallel bases and perpendicular height
+title: Trapezoid dimensions
 scale: 24
 points:
 - id: a
