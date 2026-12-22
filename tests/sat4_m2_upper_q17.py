@@ -123,8 +123,8 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact", "roots −2 and 8; midpoint 3; outputs 42 and −8; gap 50",
-        ["solve for crossings, average inputs, and evaluate both curves",
-         "find the vertical gap from the absolute difference of outputs"],
+        ["solve crossings and evaluate both curves at midpoint",
+         "take the absolute difference of the two outputs"],
         [Fraction(50)],
     )
 
