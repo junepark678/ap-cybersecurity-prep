@@ -24,51 +24,47 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: recover-linear-rule-from-transformed-input
+  task_shape: infer-linear-rate-from-linked-function-values
   concept: linear-functions
-  evidence_kind: input-transformation
-  direction: evaluate-at-target
+  evidence_kind: linked-function-values
+  direction: compare-output-change
 stem:
 - type: paragraph
-  text: A linear function \(f\) satisfies \(f(4x+2)=8x+6\) for every real \(x\). What is \(f(9)\)?
+  text: A linear function \(f\) satisfies \(f(1)=4\) and \(f(6)=19\). What is the value of \(f(8)-f(3)\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Let \(t=4x+2\), so \(x=(t-2)/4\). Then \(f(t)=8(t-2)/4+6=2t+2\), and \(f(9)=2(9)+2=20\).
-    As a check, \(f(t)=2t+2\) gives \(f(4x+2)=2(4x+2)+2=8x+6\), exactly the stated identity.
+  text: Choice D is correct. The input increases from 1 to 6 by 5 while the output increases from 4 to 19 by 15, so the rate of change is 15/5=3. The inputs 3 and 8 are 5 apart, so \(f(8)-f(3)=3(5)=15\). As a check, the line through the given values is \(f(x)=3x+1\), giving \(f(8)-f(3)=25-10=15\).
 - type: paragraph
-  text: Choice A is incorrect. Mistakenly assumes the coefficient 8 on the right is the slope of the composite,
-    and stops before dividing by 4, reporting \(9-2=7\) rather than applying the scale.
+  text: Choice A is incorrect. Finds the correct rate of change, 3, but multiplies it by the lower requested input 3 rather than by the interval length 8−3, giving 9.
 - type: paragraph
-  text: Choice B is incorrect. Swaps the input and output offsets and solves \(4x+6=9\), giving \(x=3/4\). Substitution into \(8x+6\) gives 12.
+  text: Choice B is incorrect. Finds \(f(8)=25\) but mistakenly uses the average of the two given outputs, \((4+19)/2=11.5\), for \(f(3)\), giving 25−11.5=13.5.
 - type: paragraph
-  text: Choice C is incorrect. Drops the recovered intercept after finding slope 2, using \(f(t)=2t\) and obtaining \(f(9)=18\).
+  text: Choice C is incorrect. Computes the correct difference 15 but subtracts the intercept 1 a second time, reporting 14.
 distractors:
 - option: A
-  error: stops-before-scaling
-  note: Mistakenly assumes the coefficient 8 on the right is the slope of the composite, then divides
-    by 4 incorrectly to use slope 1 and intercept −2; this gives \(9-2=7\).
+  error: uses-lower-input-as-interval
+  note: Multiplies the rate 3 by the lower requested input 3 instead of the interval length 5, giving 9.
 - option: B
-  error: swaps-offsets
-  note: Treats the output offset 6 as the function's intercept while using slope 1, so the incorrect rule
-    \(f(t)=t+3\) gives 12 at 9.
+  error: averages-outputs-for-f3
+  note: Uses 11.5, the average of 4 and 19, as \(f(3)\), then computes 25−11.5=13.5.
 - option: C
-  error: drops-intercept
-  note: Drops the recovered intercept after finding slope 2, using \(f(t)=2t\) and obtaining \(f(9)=18\).
-skeleton: Rewrite the transformed input as a new variable, express the output in that variable, then evaluate.
+  error: subtracts-intercept-again
+  note: Subtracts the intercept 1 a second time from the correct output difference 15, yielding 14.
+skeleton: Infer the linear rate from two function values, then apply it to a second input interval.
 params:
-  scale: 4
-  shift: 2
-  slope: 8
-  offset: 6
-  target: 9
-task: What is \(f(9)\)?
+  x1: 1
+  y1: 4
+  x2: 6
+  y2: 19
+  low: 3
+  high: 8
+task: What is the value of \(f(8)-f(3)\)?
 bindings:
 - in: stem
-  text: A linear function \(f\) satisfies \(f(<<scale>>x+<<shift>>)=<<slope>>x+<<offset>>\) for every
-    real \(x\). What is \(f(<<target>>)\)?
+  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the value of \(f(<<high>>)-f(<<low>>)\)?
 options:
-  A: '7'
-  B: '12'
-  C: '18'
-  D: '20'
+  A: '9.0'
+  B: '13.5'
+  C: '14.0'
+  D: '15.0'
 key: D

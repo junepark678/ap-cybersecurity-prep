@@ -186,9 +186,11 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular "
-                r"to chord \(AC\). The chord has length <<chord>>, and "
-                r"\(OD\) has length <<distance>>.",
+                r"In the figure, \(O\) is the center of the circle, \(A\) and \(C\) "
+                r"lie on the circle, "
+                r"so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) "
+                r"on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). "
+                r"The chord has length <<chord>>, and \(OD\) has length <<distance>>.",
             ),
             checks.bound("figure", "Circle with chord AC and center O", "title"),
             checks.bound("figure", "15", "segments.od.label"),

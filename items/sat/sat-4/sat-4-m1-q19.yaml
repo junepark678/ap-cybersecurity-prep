@@ -30,8 +30,7 @@ fingerprint:
   direction: find-circumference
 stem:
 - type: paragraph
-  text: In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular to chord \(AC\).
-    The chord has length 16, and \(OD\) has length 15.
+  text: In the figure, \(O\) is the center of the circle, \(A\) and \(C\) lie on the circle, so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). The chord has length 16, and \(OD\) has length 15.
 - type: figure
 - type: paragraph
   text: What is the circumference of the circle?
@@ -62,8 +61,7 @@ params:
 task: What is the circumference of the circle?
 bindings:
 - in: stem
-  text: In the figure, \(O\) is the center of the circle, and \(OD\) is perpendicular to chord \(AC\).
-    The chord has length <<chord>>, and \(OD\) has length <<distance>>.
+  text: In the figure, \(O\) is the center of the circle, \(A\) and \(C\) lie on the circle, so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). The chord has length <<chord>>, and \(OD\) has length <<distance>>.
 - in: figure
   at: title
   text: Circle with chord AC and center O
