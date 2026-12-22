@@ -41,11 +41,9 @@ rationale:
   text: Choice A is incorrect. Subtracts the first line’s intercept from the second, 7 − 1 = 6, then reports
     the complementary difference 7 − 6 = 1 as the coordinate.
 - type: paragraph
-  text: Choice C is incorrect. Adds the intercepts 1 and 7 to get 8, then adds the unit x-value found
-    from the slope difference, reporting 9.
+  text: Choice C is incorrect. Uses the second line’s intercept and adds the intersection’s x-coordinate, 7 + 2 = 9, without evaluating the slope term.
 - type: paragraph
-  text: 'Choice D is incorrect. Finds x = 2 but substitutes x² + 1, using a square instead of the first
-    line’s linear term: 2² + 1 = 5—then mistakenly adds the other intercept 11 to get 16.'
+  text: Choice D is incorrect. Doubles the correct y-coordinate and then adds the x-coordinate, 2(5) + 2 = 12, confusing a scaled output with the requested coordinate.
 distractors:
 - option: A
   error: subtracts-intercepts
@@ -74,7 +72,7 @@ options:
   A: '1'
   B: '5'
   C: '9'
-  D: '16'
+  D: '12'
 key: B
 calculator_path:
 - op: plot
