@@ -31,52 +31,53 @@ passage:
   kind: text
   paragraphs:
   - Residents described digitized letters for an archive, doubling entries. Few could read one language,
-    leaving its letters broadly labeled. The coordinator hired speakers to review them, kept volunteer
-    wording, and marked unchecked entries. These stayed searchable, so visitors needed their status.
-    The archive had promised topic-specific labels, not document types; review targeted that gap while
-    keeping contributions.
+    leaving its letters broadly labeled. The coordinator hired speakers to review them and kept volunteer
+    wording. In the catalog, volunteer wording appeared beside specialist revisions, and unchecked
+    entries carried a badge; all remained searchable. The archive had promised topic-specific labels,
+    not document types, but many letters in that language still lacked them.
 stem:
 - type: paragraph
   text: Which inference about the coordinator’s response is best supported?
 options:
   A: She treated the growth in volunteer activity as evidence that specialist review was no longer
     needed.
-  B: She removed unchecked entries from search while leaving their wording in the archive, so visitors
-    would not mistake them for confirmed descriptions.
-  C: She hired language speakers to replace volunteer wording, since only specialist labels could
-    be included in a searchable catalog.
-  D: She used review to improve topic-level coverage while keeping contributions available with their
-    verification status visible.
+  B: She wanted visitors to distinguish volunteer descriptions from specialist revisions while keeping
+    both available in search.
+  C: She aimed to make letters easier to retrieve by language and document type, even if topic labels
+    remained broad.
+  D: She sought topic-level coverage while keeping volunteer wording searchable and marking entries
+    that lacked review.
 key: D
 support:
   quotes:
   - Few could read one language
   - topic-specific labels, not document types
-  - marked unchecked entries
+  - unchecked entries carried a badge
 rationale:
 - type: paragraph
-  text: Choice D is correct. Specialist review addresses language-specific labels that lack the promised
-    topic detail, while retained wording and visible unchecked status keep contributions available
-    without presenting all of them as verified.
+  text: Choice D is correct. Since many letters still lack the promised topic labels, the specialist
+    review can address that coverage gap. The catalog keeps volunteer wording searchable beside
+    revisions and marks unchecked entries, supporting the inference that contributions remain available
+    with their status visible.
 - type: paragraph
   text: Choice A is incorrect. More descriptions did not resolve the language-specific coverage gap,
     so the passage gives a reason for targeted review.
 - type: paragraph
-  text: Choice B is incorrect. The passage explicitly says unchecked descriptions could still be searched;
-    marking their status did not remove them from search.
+  text: Choice B is incorrect. Distinguishing volunteer wording from specialist revisions is part of
+    the catalog practice, but it does not explain why specialists were hired while promised topic labels
+    remained missing.
 - type: paragraph
-  text: Choice C is incorrect. The passage says she retained volunteer wording alongside reviews;
-    specialists were hired to address the language gap, not to replace all contributions.
+  text: Choice C is incorrect. The passage identifies topic-specific labels, rather than document types,
+    as the archive's promise; retrieval by document type does not explain the targeted review.
 distractors:
 - option: A
   error: misreads-quantity
   note: More descriptions did not resolve the language-specific coverage gap, so the passage gives
     a reason for targeted review.
 - option: B
-  error: contradicts-searchability
-  note: The passage explicitly says unchecked descriptions could still be searched; marking their
-    status did not remove them from search.
-- option: C
   error: mistakes-purpose
-  note: The passage says she retained volunteer wording alongside reviews; specialists were hired
-    to address the language gap, not to replace all contributions.
+  note: Distinguishing volunteer wording from specialist revisions is part of the catalog practice, but it does not explain why specialists were hired while promised topic labels remained missing.
+- option: C
+  error: wrong-label-scope
+  note: The passage identifies topic-specific labels, rather than document types, as the archive's
+    promise; retrieval by document type does not explain the targeted review.

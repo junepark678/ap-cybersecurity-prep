@@ -24,17 +24,17 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
-  concept: display-trial-outcome-with-unresolved-criterion
+  concept: display-trial-result-with-partial-goal-support
   evidence_kind: problem-debate-trial-response
-  direction: response-without-resolving-competing-criterion
+  direction: measured-result-supports-one-goal
 passage:
   kind: text
   paragraphs:
   - 'At a city archive, visitors clustered around a large flood map, blocking smaller sheets. Staff
     disagreed: some said it oriented newcomers; others said crowding hid changes across the full set.
-    Staff tried a row display for a week and recorded which maps visitors consulted. Attendance fell,
-    so the archive restored the single-map display. The essay gives no measure of understanding, leaving
-    the competing claims unresolved.'
+    Staff tried a row display for a week and recorded whether first-time visitors located the river
+    district. More did so than with the single map, and the archive kept the row display on weekends.
+    The trial recorded no changes visitors noticed across the full set.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
@@ -49,24 +49,25 @@ options:
 key: C
 support:
   quotes:
-  - visitors clustered around a large flood map
   - some said it oriented newcomers
   - crowding hid changes across the full set
-  - Attendance fell, so the archive restored the single-map display
+  - More did so than with the single map
+  - The trial recorded no changes visitors noticed across the full set
 rationale:
 - type: paragraph
   text: Choice C is correct. The text moves from crowding to competing views, then reports a row trial
-    and the archive’s response to lower attendance. That response does not establish which arrangement
-    better served the staff’s two goals.
+    that measured first-time visitors' navigation and the archive's weekend response. The result bears
+    on orientation for newcomers, while the passage gives no result about noticing changes across the
+    full set.
 - type: paragraph
   text: Choice A is incorrect. The passage concerns visitor display and consultation; it gives no
     mapmaking process or accuracy comparison.
 - type: paragraph
-  text: Choice B is incorrect. Attendance fell during the row display, but understanding was not measured,
-    so the competing claims about orientation and comparison remain unresolved.
+  text: Choice B is incorrect. The trial supports the orientation goal for first-time visitors, but reports no result about whether
+    visitors noticed changes across the full set; it therefore does not resolve both staff concerns.
 - type: paragraph
-  text: Choice D is incorrect. The row arrangement was the trial, and attendance fell; the passage
-    does not call that change successful or place the staff arguments after it.
+  text: Choice D is incorrect. The passage reports a favorable navigation result and keeps the row display on weekends; it does not
+    call the change wholly successful or place the staff arguments after it.
 distractors:
 - option: A
   error: invented-topic
@@ -74,9 +75,9 @@ distractors:
     comparison.
 - option: B
   error: overstates-resolution
-  note: Attendance fell during the row display, but understanding was not measured, so the competing
-    claims about orientation and comparison remain unresolved.
+  note: The trial supports the orientation goal for first-time visitors, but reports no result about
+    whether visitors noticed changes across the full set; it therefore does not resolve both staff concerns.
 - option: D
   error: reverses-outcome
-  note: The row arrangement was the trial, and attendance fell; the passage does not call that change
-    successful or place the staff arguments after it.
+  note: The passage reports a favorable navigation result and keeps the row display on weekends; it
+    does not call the change wholly successful or place the staff arguments after it.

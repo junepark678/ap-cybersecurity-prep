@@ -73,8 +73,9 @@ rationale:
     watering led by six survivors overall. The table supports both comparisons; the counts do not
     establish that the watering schedule caused the difference.
 - type: paragraph
-  text: Choice B is incorrect. Its pooled outcome matches the table, but the near-window comparison
-    favors daily watering, not every-third-day watering.
+  text: Choice B is incorrect. It reverses the near-window winner, where daily leads by 2, and gives
+    a pooled lead of 10 by adding the unsigned margins 2 and 8. The signed every-third-day margins,
+    −2 and +8, sum to a lead of 6.
 - type: paragraph
   text: Choice C is incorrect. The near-window comparison is accurate, but the pooled lead is six
     survivors for every-third-day watering, not ten. The near-window and away-from-window comparisons
@@ -84,11 +85,11 @@ rationale:
     had the lead, so the near-window direction is reversed.
 distractors:
   - option: B
-    error: reverses-near-window-comparison
+    error: reverses-both-comparisons
     note: The near-window direction is reversed; the daily schedule has the observed lead there.
   - option: C
     error: adds-opposing-margins
     note: The near-window and away-from-window margins favor opposite schedules, so the margins offset rather than add.
   - option: D
-    error: subtracts-same-direction-margins
+    error: reverses-near-window-comparison
     note: The pooled lead is correct, but the near-window comparison is reversed; daily watering had the lead there.
