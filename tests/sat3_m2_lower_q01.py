@@ -22,20 +22,22 @@ from sat_form_checks import (
 
 ITEMS = Path("items/sat/sat-3")
 
-Q01_TASK = "What is the x-coordinate of the intersection?"
+Q01_TASK = "What is the smaller x-coordinate of the intersections?"
 Q01_BINDINGS = [
     bound(
         "stem",
-        r"The system is \(y = <<m_a>>x + <<b_a>>\) and \(y = <<m_b>>x + <<b_b>>\). What is the x-coordinate of the intersection?",  # noqa: E501
+        r"The graphs of \(y=x^<<power>>\) and \(y=<<m>>x<<c>>\) intersect at two points. "
+        "What is the smaller x-coordinate of the intersections?",
     )
 ]
+
 Q02_TASK = r"Which ordered pair \((x,y)\) is a solution to \(3x + 2y = 17\)?"
 Q02_BINDINGS = [
     bound("stem", r"Which ordered pair \((x,y)\) is a solution to \(<<a>>x + <<b>>y = <<c>>\)?")
 ]
 Q03_TASK = r"What is \(\sin A\) to the nearest hundredth?"
 Q03_BINDINGS = [
-    bound("figure", "Right triangle and angle A", "title"),
+    bound("figure", "Right triangle", "title"),
     bound("figure", "<<hyp>>", "segments.ab.label"),
     bound("figure", "<<opp>>", "segments.bc.label"),
     bound("figure", "<<adj>>", "segments.ac.label"),
@@ -58,25 +60,35 @@ Q05_BINDINGS = [
 
 
 def check_q01(item: dict[str, Any]) -> dict[str, Any]:
-    ma, ba, mb, bb = inputs(item, "m_a", "b_a", "m_b", "b_b", task=Q01_TASK, bindings=Q01_BINDINGS)
-    need(ma != mb, "parallel lines have no unique intersection")
-    x = (bb - ba) / (ma - mb)
-    y = ma * x + ba
-    # Equalize the expressions, then verify the ordered intersection by substitution.
-    need(ma * x + ba == mb * x + bb and y == mb * x + bb, "line intersection does not check")
+    m, c, power = inputs(item, "m", "c", "power", task=Q01_TASK, bindings=Q01_BINDINGS)
+    # Solve x^2 = mx + c by factoring, then verify each plotted intersection.
+    need(power == 2, "the first graph must be quadratic")
+    discriminant = m * m + 4 * c
+    need(discriminant > 0, "the graphs must have two intersections")
+    root = int(discriminant**0.5)
+    need(root * root == discriminant, "the intersection roots must be integral")
+    roots = sorted(((m - root) / 2, (m + root) / 2))
+    need(all(x * x == m * x + c for x in roots), "intersection substitution fails")
     options = numeric_options(item)
-    keyed(item, [letter for letter, value in options.items() if value == x])
+    keyed(item, [letter for letter, value in options.items() if value == roots[0]])
     wrong = {
-        "reports-y-coordinate": y,
-        "omits-slope-combination": bb - ba,
-        "adds-intercepts": ba + bb,
+        "chooses-larger-intersection": roots[1],
+        "reports-y-coordinate": roots[0] ** 2,
+        "adds-slope-and-root": m + roots[0],
     }
     for d in item["distractors"]:
         need(options[d["option"]] == wrong[d["error"]], f"{d['error']} does not produce its option")
+    path = item["calculator_path"]
+    need(
+        len(path) == 2
+        and path[0]["expr"] == "x^2"
+        and path[1]["expr"] == f"{m}*x{c}",
+        "calculator plots disagree with source equations",
+    )
     return record(
-        "exact",
-        "equal slopes and substitution in both lines",
-        ["solve-equal-lines", "substitute-intersection"],
+        "structural",
+        "quadratic factoring and plotted intersections",
+        ["factor-equate-functions", "substitute-both-intersections"],
     )
 
 
@@ -123,9 +135,9 @@ def check_q03(item: dict[str, Any]) -> dict[str, Any]:
     options = numeric_options(item)
     keyed(item, [letter for letter, value in options.items() if value == answer])
     errors = {
-        "adjacent-over-hypotenuse": adj / hyp,
-        "hypotenuse-over-opposite": hyp / opp,
+        "subtracts-adjacent-from-hypotenuse": (hyp - adj) / hyp,
         "opposite-over-adjacent": opp / adj,
+        "adjacent-over-hypotenuse": adj / hyp,
     }
     for d in item["distractors"]:
         need(
