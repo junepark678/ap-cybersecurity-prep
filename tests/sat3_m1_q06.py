@@ -60,7 +60,8 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"What is the greatest integer that satisfies both inequalities \(<<coef>>x-<<offset>>< <<bound>>\) and \(x+<<shift>>\geq <<minimum>>\)?",
+                r"What is the greatest integer that satisfies both inequalities "
+                r"\(<<coef>>x-<<offset>>< <<bound>>\) and \(x+<<shift>>\geq <<minimum>>\)?",
             )
         ],
     )
@@ -99,7 +100,8 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "The graph shows the function f. What is the value of f(<<x_left>>) − f(<<x_right>>)?",
+                "The graph shows the function f. What is the value of f(<<x_left>>) − "
+                "f(<<x_right>>)?",
             ),
             checks.bound("figure", "(x-<<axis>>)*(x-<<axis>>)+2", "curves.f.expr"),
             checks.bound("figure", "f", "curves.f.label"),
@@ -140,7 +142,10 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A district invited families to try a new reading app. Families chose whether to use it. After <<weeks>> weeks, students in families that used the app had higher average reading scores than students in families that did not. Which conclusion is best supported by this study?",
+                "A district invited families to try a new reading app. Families chose whether to "
+                "use it. After <<weeks>> weeks, students in families that used the app had higher"
+                " average reading scores than students in families that did not. Which conclusion"
+                " is best supported by this study?",
             )
         ],
     )
@@ -177,7 +182,9 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A workshop charges a fixed setup fee of <<fee>> dollars plus <<rate>> dollars per printed poster. If the total charge for an order is <<total>> dollars, how many posters were printed?",
+                "A workshop charges a fixed setup fee of <<fee>> dollars plus <<rate>> dollars "
+                "per printed poster. If the total charge for an order is <<total>> dollars, how "
+                "many posters were printed?",
             )
         ],
     )
@@ -213,7 +220,10 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular panel is <<width>> centimeters wide and <<height>> centimeters tall. A triangular opening with base <<base>> centimeters and perpendicular height <<triangle_height>> centimeters is cut out of the panel. What is the area, in square centimeters, of the remaining panel?",
+                "A rectangular panel is <<width>> centimeters wide and <<height>> centimeters "
+                "tall. A triangular opening with base <<base>> centimeters and perpendicular "
+                "height <<triangle_height>> centimeters is cut out of the panel. What is the "
+                "area, in square centimeters, of the remaining panel?",
             ),
             checks.bound("path", "<<width>>*<<height>>"),
             checks.bound("path", "0.5*<<base>>*<<triangle_height>>"),

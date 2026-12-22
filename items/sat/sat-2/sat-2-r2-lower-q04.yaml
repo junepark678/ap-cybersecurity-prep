@@ -51,27 +51,29 @@ support:
   - Staff review inspection reports before dating a permit and leave its date blank when an inspection fails.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The council authorized opening on the date staff enter on the permit and
-    ruled out another council vote. Since staff leave the date blank when an inspection fails, the
-    authorization takes effect only when inspection permits staff to date the permit; the reader must
-    connect the two motions to infer that condition.
+  text: Choice D is correct. The council has authorized reopening on the date staff enter on a permit.
+    A failed inspection leaves the date blank, so the bridge can reopen under the vote only if the inspection
+    allows staff to date the permit.
 - type: paragraph
   text: Choice A is incorrect. An advisory vote would offer guidance. This vote authorizes the bridge
     to open on a specified permit date without another council vote.
 - type: paragraph
-  text: 'Choice B is incorrect. Pending could suggest the council still must approve opening later. That
-    reading fails at “with no further council vote”: the council has already authorized opening. Staff
-    dating the permit records the date administratively; it is not a second council approval.'
+  text: Choice B is incorrect. Reopening may still be pending while staff await the inspection report.
+    The blank describes the council’s authorization, which the council has already granted without requiring
+    another vote.
 - type: paragraph
-  text: Choice C is incorrect. The rejected motion proposed a fixed July 1 opening, while the adopted
-    motion ties opening to a date staff can enter only when inspection reports support it.
+  text: Choice C is incorrect. The vote alone gives no right to reopen the bridge immediately. The adopted
+    motion requires a date on the permit, and an inspection failure would leave that date blank.
 distractors:
 - option: A
   error: nonbinding-guidance
-  note: An advisory vote would offer guidance. The adopted motion authorizes opening on the staff permit date without another council vote.
+  note: An advisory vote would offer guidance. The adopted motion authorizes opening on the staff permit
+    date without another council vote.
 - option: B
   error: second-approval-misreading
-  note: 'Pending could suggest the council still must approve opening later. That reading fails at “with no further council vote”: staff dating the permit is administrative, not a second council approval.'
+  note: Reopening may still be pending while staff await the inspection report. The blank describes the
+    council’s authorization, which the council has already granted without requiring another vote.
 - option: C
   error: premature-effect
-  note: The rejected motion proposed a fixed July 1 opening; the adopted motion ties opening to the permit date staff can enter when inspection reports support it.
+  note: The vote alone gives no right to reopen the bridge immediately. The adopted motion requires a
+    date on the permit, and an inspection failure would leave that date blank.
