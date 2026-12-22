@@ -164,42 +164,50 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q14") if item is None else item
-    ext, known = checks.inputs(
+    ext = checks.inputs(
         item,
         "ext_angle",
-        "known_angle",
-        task="What is the measure of angle BCA, in degrees?",
+        task="What is the measure of angle ABC, in degrees?",
         bindings=[
             checks.bound(
                 "stem",
-                "The figure shows triangle ABC with side AC extended through A to D. The measure "
-                "of angle DAB is <<ext_angle>>°, and the measure of angle ABC is <<known_angle>>°. "
-                "What is the measure of angle BCA, in degrees?",
+                "In the figure, side AC of triangle ABC is extended through A to D. The triangle "
+                "is isosceles with AB = AC, and angle DAB measures <<ext_angle>>°. "
+                "What is the measure "
+                "of angle ABC, in degrees?",
             ),
-            checks.bound("figure", "Triangle exterior angle", "title"),
-            checks.bound("figure", "100°", "angles.dab.label"),
-            checks.bound("figure", "35°", "angles.abc.label"),
+            checks.bound("figure", "Isosceles", "title"),
+            checks.bound("figure", "124°", "angles.dab.label"),
         ],
     )
+    ext = ext[0]
     spec = load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "geometry SVG differs from source")
-    answer = ext - known
-    adjacent = 180 - ext
-    other_way = 180 - adjacent - known
-    checks.need((answer, adjacent, other_way) == (65, 80, 65), "angle methods disagree")
+    points = {p["id"]: p for p in spec["points"]}
+    ax, ay = float(points["A"]["x"]), float(points["A"]["y"])
+    bx, by = float(points["B"]["x"]), float(points["B"]["y"])
+    cx, cy = float(points["C"]["x"]), float(points["C"]["y"])
+    ab2 = (ax - bx) ** 2 + (ay - by) ** 2
+    ac2 = (ax - cx) ** 2 + (ay - cy) ** 2
+    checks.need(abs(ab2 - ac2) < 1e-5, "isosceles geometry differs")
+    checks.need(Fraction(ext) == 124, "exterior-angle parameter differs")
+    apex = 180 - ext
+    answer = (180 - apex) / 2
+    alternate = ext / 2
+    checks.need((apex, answer, alternate) == (56, 62, 62), "angle methods disagree")
     key = checks.entry_checks(item, [answer])
     wrong = {
-        "subtracts-from-supplement": Fraction(45),
-        "reports-adjacent-angle": adjacent,
-        "adds-remote-angle": ext + known,
+        "halves-apex-angle": apex / 2,
+        "reports-adjacent-angle": apex,
+        "reports-exterior-angle": ext,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "100−35=65; triangle sum confirms",
-        ["exterior angle theorem", "linear pair and triangle sum"],
+        "180−124=56; equal base angles are (180−56)/2=62",
+        ["linear pair then triangle sum", "exterior angle theorem and equal remote angles"],
         key,
     )
 

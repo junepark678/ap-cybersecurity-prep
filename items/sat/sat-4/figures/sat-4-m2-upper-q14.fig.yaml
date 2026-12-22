@@ -1,23 +1,23 @@
 schema_version: 1
 id: sat-4-m2-upper-q14
 kind: geometry
-title: Triangle exterior angle
-scale: 40
+title: Isosceles
+scale: 38
 points:
 - id: A
   x: 0
   y: 0
   label: A
 - id: B
-  x: 0.174
-  y: 0.985
+  x: 0.559193
+  y: 0.829038
   label: B
 - id: C
-  x: 0.631
+  x: 1
   y: 0
   label: C
 - id: D
-  x: -0.6
+  x: -0.75
   y: 0
   label: D
 segments:
@@ -33,11 +33,4 @@ angles:
 - at: A
   from: D
   to: B
-  label: 100°
-- at: B
-  from: A
-  to: C
-  label: 35°
-- at: C
-  from: B
-  to: A
+  label: 124°
