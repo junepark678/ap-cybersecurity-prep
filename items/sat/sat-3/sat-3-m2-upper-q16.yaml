@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-minimum-from-expanded-vertex-shift
+  concept: vertex-form-and-completing-square
+  evidence_kind: quadratic-function-rule
+  direction: find-minimum-value
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=(x-3)^{2}+8(x-3)+20\). What is the minimum value of \(f(x)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Let \(u=x-3\). Then \(f=u^2+8u+20=(u+4)^2+4\), so the minimum is 4. Independently,
+    the vertex of \(u^2+8u+20\) has \(u=-8/2=-4\); substituting gives \(16-32+20=4\).
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts half the proper correction from 20: \(20-8^2/2=-12\).'
+- type: paragraph
+  text: Choice C is incorrect. Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead
+    of finding the minimum.
+- type: paragraph
+  text: Choice D is incorrect. Uses \((u-4)^2\) in place of \((u+4)^2\), which requires adding 16 to the
+    constant and gives \(20+16=36\).
+distractors:
+- option: A
+  error: overstates-square-correction
+  note: 'Subtracts half the proper correction from 20: \(20-8^2/2=-12\).'
+- option: C
+  error: reports-shift-origin-value
+  note: Evaluates at \(x=3\), where the shifted input is zero, and reports 20 instead of finding the minimum.
+- option: D
+  error: completes-square-with-wrong-sign
+  note: Uses \((u-4)^2\) in place of \((u+4)^2\), which requires adding 16 to the constant and gives \(20+16=36\).
+skeleton: Rewrite a quadratic function in vertex form and determine its minimum value.
+params:
+  h: 3
+  pow: 2
+  p: 8
+  c: 20
+task: What is the minimum value of \(f(x)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+<<p>>(x-<<h>>)+<<c>>\). What is the minimum
+    value of \(f(x)\)?
+options:
+  A: '-12'
+  B: '4'
+  C: '20'
+  D: '36'
+key: B
