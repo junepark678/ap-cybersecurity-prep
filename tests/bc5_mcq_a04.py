@@ -25,7 +25,9 @@ Q05_TASK = (
     r"whether L’Hôpital’s Rule can be applied?"
 )
 Q05_STEM = (
-    r"Consider \(\lim_{x\to <<limit_point>>}\frac{e^{<<rate>>x}-<<offset>>-<<rate>>x}{x\cdot x}\). "
+    r"Consider \(\lim_{x\to <<limit_point>>}"
+    r"\frac{\ln(<<offset>>+(<<rate>>x)\cdot(<<rate>>x))}"
+    r"{(<<rate>>x)\cdot(<<rate>>x)}\). "
     + Q05_TASK
 )
 Q06_TASK = r"what is the derivative of \(g\) at \(x=0\)?"
@@ -137,26 +139,31 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "B incorrectly tests the numerator derivative at the point",
     )
     need(
-        "After one application the form is still 0/0; cannot apply again" in options["C"],
-        "C misclassifies a second 0/0 form",
+        "After one application the quotient simplifies to 1/(1 + 9x²)" in options["C"]
+        and "could not be applied to the original limit" in options["C"],
+        "C wrongly treats the simplified quotient as a reason to disqualify the application",
     )
     need(
         "can apply because the denominator derivative is nonzero near but off 0" in options["D"],
         "D states the denominator derivative condition on a punctured neighborhood",
     )
-    numerator_at_limit = math.exp(float(rate * limit_point)) - 1 - float(rate * limit_point)
-    denominator_at_limit = float(limit_point**2)
+    numerator_at_limit = math.log(float(offset + (rate * limit_point) ** 2))
+    denominator_at_limit = float((rate * limit_point) ** 2)
     need(numerator_at_limit == denominator_at_limit == 0, "direct substitution gives 0/0")
-    first_num_at_limit = rate * math.exp(float(rate * limit_point)) - rate
-    first_den_at_limit = 2 * limit_point
+    first_num_at_limit = 2 * rate**2 * limit_point / float(offset + (rate * limit_point) ** 2)
+    first_den_at_limit = 2 * rate**2 * limit_point
     need(
         first_num_at_limit == first_den_at_limit == 0,
         "first derivative quotient is 0/0",
     )
-    second_derivative_quotient = (rate**2 * math.exp(float(rate * limit_point))) / 2
+    second_derivative_quotient = 1 / float(offset + (rate * limit_point) ** 2)
     need(
-        second_derivative_quotient == Fraction(9, 2),
-        "second application is valid and yields limit 9/2",
+        second_derivative_quotient == 1,
+        "first application is valid and yields limit 1",
+    )
+    need(
+        offset == 1 and rate != 0,
+        "log argument is positive and denominator derivative is nonzero nearby",
     )
     keyed(item, ["D"])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key matches plan")
