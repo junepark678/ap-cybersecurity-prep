@@ -41,7 +41,7 @@ stem:
   text: Which choice completes the text with the most logical transition?
 options:
   A: For instance,
-  B: Granted,
+  B: Instead,
   C: Similarly,
   D: Accordingly,
 key: D
@@ -57,16 +57,16 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. The next sentence combines the two observed patterns; it does not supply another bell as an instance.
 - type: paragraph
-  text: Choice B is incorrect. The two observations reinforce the need to consider the patterns together; the sentence does not concede a counterpoint before continuing despite it.
+  text: Choice B is incorrect. “Instead” would signal a replacement or contrast, but the sentence combines the two recorded patterns into one inference.
 - type: paragraph
   text: 'Choice C is incorrect. The equal-width comparison shows variation, while the across-book width pattern is inconsistent; the next sentence draws a combined inference from those different observations rather than merely presenting a parallel result.'
 distractors:
 - option: A
-  error: recommendation-for-example
+  error: inference-for-example
   note: The sentence after the blank synthesizes the two recorded patterns; it does not give a particular bell as an instance of either.
 - option: B
-  error: concession-without-opposition
-  note: The two observations do not present an opposing claim for the next sentence to concede; the next sentence combines their implications.
+  error: contrast-for-synthesis
+  note: The sentence combines both observations; it does not replace one finding with another or set them against each other.
 - option: C
   error: similarity-for-synthesis
   note: The two record patterns differ in what they establish, and the next sentence combines them; it does not simply add a similar finding. The causal limitation follows afterward.

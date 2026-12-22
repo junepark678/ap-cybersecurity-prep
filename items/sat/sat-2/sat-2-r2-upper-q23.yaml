@@ -32,10 +32,10 @@ passage:
   paragraphs:
   - A touring theater replaced bulky painted scenery with reversible cloth panels wound around light
     poles. The panels traveled with the costumes, and reversing them changed an interior scene into a
-    grove. The company had room for only one wagon, so the set’s small travel footprint mattered as
-    much as its quick changes. The compact set fit on that single wagon, allowing the company to travel
-    to towns beyond the reach of a second-wagon route. ______ the crew could schedule more stops without
-    seeking another freight allowance.
+    grove. The company had room for only one wagon, since paying for a second wagon would exceed its
+    freight budget. The compact set fit on that single wagon, allowing the company to travel to towns
+    it otherwise could not afford to reach. ______ With the additional stops booked, the company could
+    collect ticket deposits from those towns before setting out.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition, given the relationship between the set’s portability and the new venues?
@@ -48,23 +48,24 @@ key: D
 support:
   quotes:
   - The company had room for only one wagon
-  - to towns beyond the reach of a second-wagon route. ______ the crew could schedule more stops without seeking another freight allowance.
+  - paying for a second wagon would exceed its freight budget
+  - towns it otherwise could not afford to reach. ______ With the additional stops booked, the company could collect ticket deposits from those towns before setting out.
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The compact set lets the company reach towns beyond a second-wagon route; consequently, its crew can schedule more stops without another freight allowance. The final sentence states the practical result of the expanded reach.'
+  text: 'Choice D is correct. The compact set lets the company reach towns it could not afford to serve with a second wagon. Consequently, the resulting bookings let the company collect ticket deposits before departure, a distinct financial result of reaching those towns.'
 - type: paragraph
-  text: Choice A is incorrect. The final sentence states a route-wide scheduling consequence of the expanded reach; it does not name a specific town or stop as an example.
+  text: Choice A is incorrect. The final sentence describes collecting deposits from the additional bookings; it does not give a specific town or booking as an example.
 - type: paragraph
-  text: Choice B is incorrect. The compact set enables wider travel and more stops within the one-wagon limit. The final sentence continues that causal chain; it does not reverse direction or concede an obstacle.
+  text: Choice B is incorrect. The final sentence continues the causal chain from added destinations to deposits on bookings; it does not concede an obstacle or limit that result.
 - type: paragraph
-  text: Choice C is incorrect. The preceding sentence says the set reaches additional towns; the sentence after the blank adds the distinct result that the crew can schedule more stops within its freight allowance, rather than restating the reach claim.
+  text: Choice C is incorrect. The final sentence adds a distinct financial consequence—collecting deposits on bookings—rather than restating what the set's compactness enables.
 distractors:
 - option: A
   error: example-for-implication
-  note: The final claim states the practical scheduling result of reaching towns beyond the second-wagon route; it does not give another instance of the compact design.
+  note: The final claim states a practical financial result of bookings from the newly reachable towns; it does not give another instance of the compact design.
 - option: B
   error: concession-for-consequence
-  note: The compact set enables wider travel and more stops within the one-wagon limit. The final sentence continues that causal chain; it does not reverse direction or concede an obstacle.
+  note: The final sentence continues the causal chain from added destinations to deposits on bookings; it does not concede an obstacle or limit that result.
 - option: C
   error: restatement-for-consequence
-  note: The final sentence draws a practical implication for scheduling rather than restating the compact design.
+  note: The final sentence adds the financial consequence of collecting deposits on bookings; it does not restate the compact design or the expanded reach.
