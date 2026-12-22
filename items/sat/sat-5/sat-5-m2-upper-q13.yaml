@@ -40,24 +40,24 @@ rationale:
   text: Choice A is incorrect. The negative square-root branch gives x − 3 = −10, hence x = −7, but the
     question asks for the greater input.
 - type: paragraph
-  text: Choice B is incorrect. Taking the square root gives a distance of 10 from the vertex; reporting
-    that distance as x omits the horizontal shift.
-- type: paragraph
-  text: Choice C is incorrect. Uses the positive distance 10 but subtracts the horizontal shift, giving
+  text: Choice B is incorrect. Uses the positive distance 10 but subtracts the horizontal shift, giving
     10 − 3 = 7; this does not identify the greater input.
+- type: paragraph
+  text: Choice C is incorrect. Taking the square root gives a distance of 10 from the vertex; reporting
+    that distance as x omits the horizontal shift.
 distractors:
 - option: A
   error: selects-smaller-preimage
   note: The negative square-root branch gives x − 3 = −10, hence x = −7, but the question asks for the
     greater input.
 - option: B
-  error: reports-distance-from-vertex
-  note: Taking the square root gives a distance of 10 from the vertex; reporting that distance as x omits
-    the horizontal shift.
-- option: C
   error: subtracts-shift-instead-of-adding
   note: Uses the positive distance 10 but subtracts the horizontal shift, giving 10 − 3 = 7; this does
     not identify the greater input.
+- option: C
+  error: reports-distance-from-vertex
+  note: Taking the square root gives a distance of 10 from the vertex; reporting that distance as x omits
+    the horizontal shift.
 skeleton: Evaluate an inverse quadratic relation and select the larger preimage.
 params:
   h: 3
