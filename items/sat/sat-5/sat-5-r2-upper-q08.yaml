@@ -23,54 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: decision-inference
-  concept: greenhouse-draft-investigation
-  evidence_kind: sequence-of-observations
-  direction: test-for-airflow
+  task_shape: sequence-of-investigation
+  concept: fictional-greenhouse-door-investigation
+  evidence_kind: checks-observation-proposed-test
+  direction: compare-and-test-airflow
 passage:
   kind: text
   paragraphs:
-  - At a greenhouse, Inez noticed that a row of seedlings beside a service door had curled leaves
-    each morning, while a row farther inside looked normal. The irrigation log showed the same schedule
-    for both rows, and the soil in each tray felt moist. She moved a lightweight ribbon to several
-    points along the doorway and watched it during the next delivery. It lifted toward the seedlings
-    whenever the door stood open, then hung still after the door closed. Inez asked the staff to
-    keep the door shut during deliveries for a week and record whether the morning curling changed.
+  - 'In a story set at a neighborhood greenhouse, Inez noticed that seedlings beside the service
+    door curled each morning, while a row farther inside looked healthy. She checked the irrigation
+    log: both rows received the same schedule. The soil in every tray felt moist, too, so she could
+    not explain the contrast by watering. Near the end of the day, a delivery worker propped the
+    door open. Inez tied a lightweight ribbon at several points along the doorway and watched it
+    during the next delivery. Each time the door stood open, the ribbon lifted toward the curled
+    seedlings; after the door closed, it hung still. She asked the staff to keep the door shut during
+    deliveries for a week and record whether the morning curling changed.'
 stem:
 - type: paragraph
   text: Which statement best describes how Inez investigated the difference between the two rows?
 options:
-  A: She altered watering for the door-side row and compared its soil with the inner row.
-  B: She moved the curled seedlings toward the windows to see whether they recovered afterward.
-  C: She asked workers to avoid touching leaves, then checked the plants once afterward.
+  A: She changed the door-side row’s watering and compared its soil with the inner row.
+  B: She moved the curled seedlings to a window and checked whether they recovered.
+  C: She asked workers to leave the door open and checked the seedlings once afterward.
   D: She compared watering and soil, observed air movement by the door, and proposed a weeklong
     test.
 key: D
 support:
   quotes:
-  - The irrigation log showed the same schedule for both rows
-  - It lifted toward the seedlings whenever the door stood open
-  - record whether the morning curling changed
+  - both rows received the same schedule
+  - the ribbon lifted toward the curled seedlings
+  - keep the door shut during deliveries for a week
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage reports matched irrigation and moist soil, a ribbon responding
-    to the open door, and the proposed weeklong trial.
+  text: Choice D is correct. In the story, Inez checks the matching irrigation schedule and moist
+    soil, uses a ribbon to observe airflow when the door is open, then proposes keeping the door
+    shut and recording the seedlings for a week.
 - type: paragraph
-  text: Choice A is incorrect. She found matching irrigation schedules and proposed keeping the
-    door shut.
+  text: Choice A is incorrect. Inez finds the schedules match and the soil moist; she does not alter
+    watering.
 - type: paragraph
-  text: Choice B is incorrect. The passage does not describe moving seedlings or testing window
-    light.
+  text: Choice B is incorrect. No seedlings are moved; the observed difference is near the service
+    door.
 - type: paragraph
-  text: Choice C is incorrect. She tested airflow with a ribbon and proposed recording curling for
-    a week.
+  text: Choice C is incorrect. She proposes keeping the door shut during deliveries and recording
+    results for a week.
 distractors:
 - option: A
-  error: action-not-taken
-  note: She found matching irrigation schedules and proposed keeping the door shut.
+  error: invented-watering-change
+  note: Inez finds the schedules match and the soil moist; she does not alter watering.
 - option: B
-  error: invented-action
-  note: The passage does not describe moving seedlings or testing window light.
+  error: invented-relocation
+  note: No seedlings are moved; the observed difference is near the service door.
 - option: C
-  error: unsupported-test
-  note: She tested airflow with a ribbon and proposed recording curling for a week.
+  error: reversed-proposed-test
+  note: She proposes keeping the door shut during deliveries and recording results for a week.

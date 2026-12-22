@@ -23,50 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-with-verb
-  concept: marsh-erosion-curbing
-  evidence_kind: longitudinal-comparison
-  direction: slower-without-stopping
+  task_shape: complete-with-phrase
+  concept: condition-dependent-marsh-protection
+  evidence_kind: comparison-across-conditions
+  direction: stronger-protection-in-ordinary-tides
 passage:
   kind: text
   paragraphs:
-  - In a coastal restoration project, ecologists planted salt-tolerant grasses along two exposed
-    sections of marsh. After a month of ordinary tides, the planted section held more sediment than
-    a nearby bare section. During a storm, however, waves still carried some soil away, and the
-    difference between the sections became smaller. The grasses did not prevent erosion; they ______
-    it.
+  - At the northern edge of a restored marsh, ecologists planted one strip of salt-tolerant grass
+    beside an equally exposed bare strip. They marked stakes before the growing season and measured
+    how much sediment remained after several weeks. Following ordinary tides, the planted strip
+    held noticeably more sediment than the bare strip. A storm later pushed waves across both strips;
+    some soil washed from each, and the difference in retained sediment narrowed. The field team
+    therefore described the grass's protection as dependent on the conditions observed. Its protective
+    effect was ______.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: accelerated
-  B: measured
-  C: curbed
-  D: concealed
+  A: stronger during the storm than during ordinary tides
+  B: equally strong during ordinary tides and the storm
+  C: stronger during ordinary tides than during the storm
+  D: absent during ordinary tides but present during the storm
 key: C
 support:
   quotes:
-  - the planted section held more sediment than a nearby bare section
-  - waves still carried some soil away
+  - planted strip held noticeably more sediment
+  - difference in retained sediment narrowed
 rationale:
 - type: paragraph
-  text: Choice C is correct. The grasses reduced erosion, although the storm still carried soil
-    away and narrowed the difference between the sections.
+  text: Choice C is correct. The planted strip retained noticeably more sediment after ordinary
+    tides, while the difference narrowed during the storm and both strips lost soil. The protection
+    was therefore stronger in ordinary conditions.
 - type: paragraph
-  text: Choice A is incorrect. This says erosion increased, contrary to the greater sediment retained
-    by the planted section.
+  text: 'Choice A is incorrect. This reverses the observations: the difference in retained sediment
+    narrowed during the storm.'
 - type: paragraph
-  text: Choice B is incorrect. The passage reports observations but does not say the grasses measured
-    erosion.
+  text: Choice B is incorrect. The difference in retained sediment narrowed during the storm, so
+    the observed protection was not equal.
 - type: paragraph
-  text: Choice D is incorrect. Nothing suggests the grasses hid erosion from observers.
+  text: Choice D is incorrect. The planted strip held more sediment after ordinary tides, indicating
+    that some protection was present then.
 distractors:
 - option: A
-  error: opposite-effect
-  note: This says erosion increased, contrary to the greater sediment retained by the planted section.
+  error: reversed-conditions
+  note: 'This reverses the observations: the difference in retained sediment narrowed during the
+    storm.'
 - option: B
-  error: wrong-function
-  note: The passage reports observations but does not say the grasses measured erosion.
+  error: ignores-change-in-effect
+  note: The difference in retained sediment narrowed during the storm, so the observed protection
+    was not equal.
 - option: D
-  error: unsupported-action
-  note: Nothing suggests the grasses hid erosion from observers.
+  error: reverses-protective-effect
+  note: The planted strip held more sediment after ordinary tides, indicating that some protection
+    was present then.
