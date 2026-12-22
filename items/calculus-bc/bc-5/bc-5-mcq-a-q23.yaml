@@ -22,17 +22,17 @@ slot:
   fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
 stem:
   - type: paragraph
-    text: 'For \(f(x)=\sin x\), use \(P_3(x)=x-x^3/3!\) on \(0\le x\le 1/2\), derive and apply the degree-3 Lagrange remainder bound with \(M=1\) for \(|f(x)-P_3(x)|\).'
+    text: 'For \(f(x)=\sin x\), use \(P_3(x)=x-x^3/3!\) on \(0\le x\le 3/4\), derive and apply the degree-3 Lagrange remainder bound with \(M=1\) for \(|f(x)-P_3(x)|\).'
 
 options:
   A: '\(1/6144\)'
-  B: '\(1/1920\)'
-  C: '\(1/640\)'
-  D: '\(1/384\)'
+  B: '\(27/10240\)'
+  C: '\(9/2048\)'
+  D: '\(27/2048\)'
 key: D
 solution:
   - type: paragraph
-    text: 'For the degree-three Taylor polynomial, the Lagrange remainder satisfies \(|R_3(x)|\le M|x|^4/4!\), where \(M\) bounds \(|f^{(4)}|\) on the interval. Since \(f^{(4)}(x)=\sin x\), \(|f^{(4)}(x)|\le1\), so take \(M=1\). Then \(|R_3(x)|\le(1/2)^4/4!=1/384\) throughout the interval.'
+    text: 'For the degree-three Taylor polynomial, the Lagrange remainder satisfies \(|R_3(x)|\le M|x|^4/4!\), where \(M\) bounds \(|f^{(4)}|\) on the interval. Since \(f^{(4)}(x)=\sin x\), \(|f^{(4)}(x)|\le1\), so take \(M=1\). Then \(|R_3(x)|\le(3/4)^4/4!=27/2048\) throughout the interval.'
 methods:
   - name: lagrange-remainder-bound
     summary: Use the fourth derivative maximum on the interval in the Lagrange remainder formula.
@@ -41,20 +41,20 @@ methods:
 distractors:
   - option: A
     error: use-wrong-endpoint
-    note: 'Uses \(x=1/4\) in place of the interval endpoint \(1/2\): \((1/4)^4/4!=1/6144\).'
+    note: 'Uses \(x=1/4\) in place of the interval endpoint \(3/4\): \((1/4)^4/4!=1/6144\).'
   - option: B
     error: use-wrong-factorial
-    note: 'Uses \(5!\) instead of \(4!\): \((1/2)^4/5!=1/1920\).'
+    note: 'Uses \(5!\) instead of \(4!\): \((3/4)^4/5!=27/10240\).'
   - option: C
     error: use-wrong-maximum
-    note: 'Uses \(M=3/5\) instead of the stated \(M=1\): \((3/5)(1/2)^4/4!=1/640\).'
+    note: 'Uses \(M=1/3\) instead of the stated \(M=1\): \((1/3)(3/4)^4/4!=9/2048\).'
 skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
 params:
   degree: 3
   maximum: 1
   lower_endpoint: 0
-  upper_numerator: 1
-  upper_denominator: 2
+  upper_numerator: 3
+  upper_denominator: 4
 bindings:
   - {in: stem, at: '0', text: 'For \(f(x)=\sin x\), use \(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\) on \(<<lower_endpoint>>\le x\le <<upper_numerator>>/<<upper_denominator>>\), derive and apply the degree-<<degree>> Lagrange remainder bound with \(M=<<maximum>>\) for \(|f(x)-P_<<degree>>(x)|\).'}
 task: derive and apply the degree-3 Lagrange remainder bound

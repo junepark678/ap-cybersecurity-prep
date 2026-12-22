@@ -115,25 +115,27 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need(
-        (degree, maximum, lower, numerator, denominator) == (3, 1, 0, 1, 2),
+        (degree, maximum, lower, numerator, denominator) == (3, 1, 0, 3, 4),
         "frozen polynomial degree and interval",
     )
     # Route 1 uses M=1 in the Lagrange formula; route 2 bounds the integral remainder.
     lagrange = Fraction(maximum, 1) * Fraction(numerator, denominator) ** 4 / 24
     integral_remainder_bound = Fraction(1, 24) * Fraction(numerator, denominator) ** 4
     need(
-        lagrange == integral_remainder_bound == Fraction(1, 384),
-        "Lagrange and integral remainder give 1/384",
+        lagrange == integral_remainder_bound == Fraction(27, 2048),
+        "Lagrange and integral remainder give 27/2048",
     )
-    expected = {"A": r"\(1/6144\)", "B": r"\(1/1920\)", "C": r"\(1/640\)", "D": r"\(1/384\)"}
+    expected = {"A": r"\(1/6144\)", "B": r"\(27/10240\)", "C": r"\(9/2048\)", "D": r"\(27/2048\)"}
     need(item["options"] == expected, "all four error bound choices")
+    values = [Fraction(v[2:-2]) for v in expected.values()]
+    need(values == sorted(values), "error bound choices are in increased order")
     keyed(item, [k for k, v in expected.items() if Fraction(v[2:-2]) == lagrange])
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
     rationale = item["solution"][0]["text"]
     need(
         "M=1" in rationale
-        and "(1/2)^4/4!" in rationale
-        and "1/384" in rationale,
+        and "(3/4)^4/4!" in rationale
+        and "27/2048" in rationale,
         "rationale retains the nondecimal endpoint and factorial reference while evaluating it",
     )
     stem_text = item["stem"][0]["text"]
@@ -155,11 +157,11 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
         "all distractor diagnoses",
     )
     notes = {d["option"]: d["note"] for d in item["distractors"]}
-    for option, calculation in (("A", "1/6144"), ("B", "1/1920"), ("C", "1/640")):
+    for option, calculation in (("A", "1/6144"), ("B", "27/10240"), ("C", "9/2048")):
         need(calculation in notes[option], f"{option} shows its substituted-M calculation")
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 23, "frozen exact slot")
     return record(
-        "exact", str(float(lagrange)), ["lagrange-remainder-bound", "integral-remainder"]
+        "exact", str(lagrange), ["lagrange-remainder-bound", "integral-remainder"]
     )
 
 
