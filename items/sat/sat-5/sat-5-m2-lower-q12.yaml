@@ -1,0 +1,92 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q12
+slot:
+  number: 12
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sample-proportion-interval-endpoint
+  concept: margin-of-error
+  evidence_kind: survey-count-and-sample-size
+  direction: find-lower-endpoint
+stem:
+- type: paragraph
+  text: A random sample of 200 registered participants in a community survey included 92 who supported
+    a proposed change. The sample proportion is used as an estimate, with a margin of error of 7 percentage
+    points. What is the lower endpoint of the resulting interval, in percent?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sample proportion is 92/200=0.46, or 46%. Subtracting the 7-percentage-point
+    margin gives a lower endpoint of 39%. Equivalently, 0.46−0.07=0.39, which is 39%.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts twice the stated margin: 46−2(7)=32.'
+- type: paragraph
+  text: Choice B is incorrect. Uses 43% as the estimate after subtracting the count's last digit 2 from
+    46, then subtracts the stated margin 7 to get 36%.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts 8 percentage points rather than the stated 7 from the 46% estimate,
+    giving 38%.
+distractors:
+- option: A
+  error: subtracts-margin-twice
+  note: 'Subtracts twice the stated margin: 46−2(7)=32.'
+- option: B
+  error: uses-count-as-percent
+  note: Uses 43% as the estimate after subtracting the count's last digit 2 from 46, then subtracts the
+    stated margin 7 to get 36%.
+- option: C
+  error: subtracts-one-extra-point
+  note: Subtracts 8 percentage points rather than the stated 7 from the 46% estimate, giving 38%.
+skeleton: Find the sample percentage from a count and sample size, then subtract the stated margin of
+  error.
+params:
+  n: 200
+  'yes': 92
+  moe: 7
+task: What is the lower endpoint of the resulting interval, in percent?
+bindings:
+- in: stem
+  text: A random sample of <<n>> registered participants in a community survey included <<yes>> who supported
+    a proposed change. The sample proportion is used as an estimate, with a margin of error of <<moe>>
+    percentage points. What is the lower endpoint of the resulting interval, in percent?
+- in: path
+  text: <<yes>>/<<n>>
+- in: path
+  text: <<yes>>/<<n>>*100
+- in: path
+  text: <<yes>>/<<n>>*100-<<moe>>
+options:
+  A: '32'
+  B: '36'
+  C: '38'
+  D: '39'
+key: D
+calculator_path:
+- op: evaluate
+  expr: 92/200
+  reads: Divide the number who supported the change by the number surveyed to obtain the sample proportion.
+- op: evaluate
+  expr: 92/200*100
+  reads: Convert the sample proportion to a percentage.
+- op: evaluate
+  expr: 92/200*100-7
+  reads: Subtract the margin of error in percentage points to find the lower endpoint.
