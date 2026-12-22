@@ -95,7 +95,7 @@ The first derivative is the instantaneous rate of change. Its derivative measure
 
 ### Error check
 
-At zero, \(p(0)=0\), \(p'(0)=0\), and the expansion \(e^x=1+x+x^2/2+\cdots\) gives \(p(x)=x^2+x^3+\cdots\). The coefficient of \(x^2\) implies \(p''(0)=2\).
+At zero, direct differentiation gives \(p'(x)=e^x(x^2+2x)\) and \(p''(x)=e^x(x^2+4x+2)\). Thus \(p(0)=0\), \(p'(0)=0\), and \(p''(0)=2\), consistent with a local minimum at zero.
 
 [Practice higher-order derivatives](../practice/unit-3.md#higher-order-derivatives)
 

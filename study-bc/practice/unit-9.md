@@ -40,7 +40,7 @@ Show both Cartesian rates.
 
 ## Area enclosed by a polar curve
 
-Find the total area inside \(r=2+\cos\theta\). State an interval that traces the
+Find the total area inside \(r=3+2\sin\theta\). State an interval that traces the
 boundary once and explain your choice.
 
 ## Area between polar curves

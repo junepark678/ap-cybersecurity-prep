@@ -151,11 +151,11 @@ If \(r<0\), locate the point on the ray opposite the angle.
 
 ### Worked example
 
-Find the tangent slope of \(r=2+\cos\theta\) at \(\theta=\pi/2\). Here \(r=2\)
-and \(r'=-1\), so the point is \((0,2)\). The Cartesian rates are
-\(dx/d\theta=r'\cos\theta-r\sin\theta=-2\) and
-\(dy/d\theta=r'\sin\theta+r\cos\theta=-1\).
-Their ratio gives slope \(1/2\).
+Find the tangent slope of \(r=3+2\sin\theta\) at \(\theta=0\). Here \(r=3\)
+and \(r'=2\), so the point is \((3,0)\). The Cartesian rates are
+\(dx/d\theta=r'\cos\theta-r\sin\theta=2\) and
+\(dy/d\theta=r'\sin\theta+r\cos\theta=3\).
+Their ratio gives slope \(3/2\).
 
 ### Why it works
 
@@ -164,7 +164,7 @@ angle, the chain rule gives their ratio as the tangent slope.
 
 ### Error check
 
-As \(\theta\) increases slightly past \(\pi/2\), both \(x\) and \(y\) decrease.
+As \(\theta\) increases slightly past zero, both \(x\) and \(y\) increase.
 The positive slope agrees with those signs.
 
 [Practice a polar tangent](../practice/unit-9.md#slopes-of-polar-curves)

@@ -141,7 +141,7 @@ For a power series centered at \(c\), find the radius \(R\) using a ratio or roo
 
 ### Worked example
 
-Find the interval for \(\sum_{n=1}^\infty (x-2)^n/n\). The ratio of consecutive absolute terms tends to \(|x-2|\), so \(R=1\). At \(x=1\), the series is \(\sum(-1)^n/n\), which converges. At \(x=3\), it is the harmonic series and diverges. The interval is \([1,3)\).
+Find the interval for \(\sum_{n=1}^\infty (x-1)^n/n^2\). The ratio of consecutive absolute terms tends to \(|x-1|\), so \(R=1\). At \(x=0\), the series is \(\sum(-1)^n/n^2\), which converges absolutely by comparison with \(\sum1/n^2\). At \(x=2\), it is \(\sum1/n^2\), which converges by the p-series test. The interval is \([0,2]\).
 
 ### Why it works
 
@@ -149,7 +149,7 @@ Inside the radius the ratio limit is below one. Outside it is above one. At the 
 
 ### Error check
 
-Test \(x=1\) and \(x=3\) directly. The alternating harmonic series converges conditionally, while the positive harmonic series diverges. This confirms the bracket choices.
+Test \(x=0\) and \(x=2\) directly. Both endpoint series converge absolutely by the p-series test, so both brackets are included.
 
 [Practice radius and interval of convergence](../practice/unit-10.md#radius-and-interval-of-convergence)
 

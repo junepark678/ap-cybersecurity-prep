@@ -40,7 +40,7 @@ With \(a_n=2^n/n!\), \(|a_{n+1}/a_n|=2/(n+1)\to0<1\). The series converges absol
 
 ## Radius and interval of convergence
 
-The ratio of consecutive absolute terms tends to \(|x+1|/2\). Thus \(R=2\) around center \(-1\), giving candidate endpoints \(-3\) and \(1\). At \(x=-3\), the series is \(\sum(-1)^n/n\), which converges. At \(x=1\), it is \(\sum1/n\), which diverges. The interval is \([-3,1)\).
+The ratio of consecutive absolute terms tends to \(|x-3|/4\). Thus \(R=4\) around center \(3\), giving candidate endpoints \(-1\) and \(7\). At \(x=-1\), the terms are \((-1)^n/n^2\), so the series converges absolutely by comparison with \(\sum1/n^2\). At \(x=7\), the series is \(\sum1/n^2\), which converges by the p-series test. The interval is \([-1,7]\).
 
 ## Series by substitution, differentiation and integration
 

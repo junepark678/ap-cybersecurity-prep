@@ -46,9 +46,10 @@ Both rates are positive and their ratio gives slope \(1\).
 ## Area enclosed by a polar curve
 
 Since \(r\ge1\), a full turn \(0\le\theta\le2\pi\) sweeps the region once.
-\[\frac12\int_0^{2\pi}(4+4\cos\theta+\cos^2\theta)\,d\theta=\frac{9\pi}{2}.\]
-The integral before halving is \(8\pi+0+\pi\). The result lies between the
-areas of circles with radii \(1\) and \(3\).
+\[A=\frac12\int_0^{2\pi}(3+2\sin\theta)^2\,d\theta
+=\frac12\int_0^{2\pi}(9+12\sin\theta+4\sin^2\theta)\,d\theta=11\pi.\]
+The three terms integrate to \(18\pi\), \(0\), and \(4\pi\), respectively,
+before halving. The result lies between the areas of circles with radii \(1\) and \(5\).
 
 ## Area between polar curves
 
