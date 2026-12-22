@@ -37,8 +37,8 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ' a measure reported as a percentage,'
-  B: ', a measure reported as a percentage'
+  A: ', a measure reported as a percentage'
+  B: ' a measure reported as a percentage,'
   C: ', a measure reported as a percentage,'
   D: ', measures reported as percentages,'
 key: C
@@ -52,20 +52,20 @@ rationale:
     paired commas set off that supplementary appositive before the sentence continues with what appears
     beside it in the report.
 - type: paragraph
-  text: Choice A is incorrect. It has a closing comma but no opening comma after “leaves,” so the
-    supplementary appositive is not properly set off.
+  text: Choice A is incorrect. The completed text reads “leaves, a measure reported as a percentage
+    appears beside,” so it has an opening comma after “leaves” but no closing comma before “appears.”
 - type: paragraph
-  text: Choice B is incorrect. It has an opening comma but no closing comma before “appears,” so the
-    supplementary appositive is not properly set off.
+  text: Choice B is incorrect. The completed text reads “leaves a measure reported as a percentage,
+    appears beside,” so it has a closing comma before “appears” but no opening comma after “leaves.”
 - type: paragraph
   text: Choice D is incorrect. “Measures” and “percentages” are plural, but the appositive refers to the singular “proportion.”
 distractors:
 - option: B
   error: missing-opening-comma
-  note: The appositive needs an opening comma after “leaves” as well as its closing comma.
+  note: The appositive needs an opening comma after “leaves” as well as its closing comma before “appears.”
 - option: A
   error: missing-closing-comma
-  note: The appositive needs a closing comma before “appears” as well as its opening comma.
+  note: The appositive needs a closing comma before “appears” as well as its opening comma after “leaves.”
 - option: D
   error: plural-renaming-phrase
   note: Plural “measures” cannot rename the singular “proportion,” and the appositive must be singular.

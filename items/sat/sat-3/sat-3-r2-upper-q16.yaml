@@ -24,47 +24,49 @@ provenance:
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: restrictive-relative-clause-identification
-  evidence_kind: competing-period-plans
-  direction: restrictive-modifier-boundary
+  concept: supplementary-participial-modifier-punctuation
+  evidence_kind: theater-plan-date
+  direction: paired-comma-boundaries
 passage:
   kind: text
   paragraphs:
   - 'The theater has two seating plans from before the 1980 renovation, drawn by different stage
-    managers. The program will display the plan______ while visitors compare its aisle layout with the
-    current room. Mara Venn’s signed notes identify which manager drew each plan.'
+    managers. Mara Venn’s plan______ will be displayed during the exhibit, and the label will identify
+    its date.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', that was drawn by stage manager Mara Venn'
-  B: ' that was drawn by stage manager Mara Venn,'
-  C: ', that stage manager Mara Venn drew,'
-  D: ' that stage manager Mara Venn drew'
+  A: ', drawn before 1980'
+  B: ' drawn before 1980,'
+  C: '; drawn before 1980,'
+  D: ', drawn before 1980,'
 key: D
 support:
   quotes:
-  - The theater has two seating plans from before the 1980 renovation, drawn by different stage managers.
-  - Mara Venn’s signed notes identify which manager drew each plan.
-  convention: restrictive-relative-clause
+  - Mara Venn’s plan______ will be displayed during the exhibit, and the label will identify its date.
+  convention: supplementary-participial-modifier-punctuation
 rationale:
 - type: paragraph
-  text: Choice D is correct. The program needs to identify which of the two plans it will display. The
-    restrictive clause “that stage manager Mara Venn drew” identifies which of the two pre-renovation plans the program will display and takes no commas.
+  text: Choice D is correct. The supplementary phrase “drawn before 1980” describes Mara Venn’s plan
+    and needs a comma on each side. In the completed sentence, the second comma separates the phrase
+    from the finite verb “will be displayed.”
 - type: paragraph
-  text: Choice A is incorrect. The comma detaches a clause introduced by “that”; Standard English uses “that” here as an integrated relative marker.
+  text: Choice A is incorrect. The completed text has an opening comma after “plan” but no closing
+    comma before “will be displayed,” so the supplementary phrase is not properly set off.
 - type: paragraph
-  text: Choice B is incorrect. The comma before “while” is stray; it separates the main clause from its following while clause.
+  text: Choice B is incorrect. The completed text has a closing comma after “1980” but no opening
+    comma after “plan,” so the supplementary phrase is not properly set off.
 - type: paragraph
-  text: Choice C is incorrect. The paired commas detach a clause introduced by “that”; Standard English
-    uses “that” here as an integrated relative marker.
+  text: Choice C is incorrect. A semicolon cannot separate the subject from its supplementary phrase;
+    the phrase needs an opening comma after “plan.”
 distractors:
 - option: A
-  error: comma-around-restrictive-clause
-  note: The comma detaches a clause introduced by “that,” which is an integrated relative marker here.
-- option: C
-  error: supplementary-relative-clause
-  note: The paired commas detach a clause introduced by “that,” which is an integrated relative marker here.
+  error: missing-closing-comma
+  note: The supplementary phrase needs a closing comma before “will be displayed,” as well as its opening comma.
 - option: B
-  error: unpaired-comma-after-restrictive-clause
-  note: The comma before “while” is stray and separates the main clause from its following while clause.
+  error: missing-opening-comma
+  note: The supplementary phrase needs an opening comma after “plan,” as well as its closing comma.
+- option: C
+  error: semicolon-after-subject
+  note: A semicolon cannot introduce the supplementary phrase after the subject.
