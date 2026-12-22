@@ -86,7 +86,17 @@ def check_q07() -> dict:
         {"curve": "f", "x": lx, "y": 11},
         {"curve": "f", "x": rx, "y": 21},
     ]
-    c.need(spec["points"] == expected_points, "marked readings differ")
+    c.need(
+        [{key: point[key] for key in ("curve", "x", "y")} for point in spec["points"]]
+        == expected_points,
+        "marked readings differ",
+    )
+    c.need(
+        [point.get("label", {}).get("text") for point in spec["points"]]
+        == ["(0, 11)", "(5, 21)"],
+        "marked coordinates are not visibly labelled",
+    )
+    c.need('(0, 11)' in svg and '(5, 21)' in svg, "visible point labels differ")
     c.need(
         fleft == spec["points"][0]["y"] and fright == spec["points"][1]["y"],
         "markers disagree with curve",
