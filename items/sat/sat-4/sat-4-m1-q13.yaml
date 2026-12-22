@@ -24,47 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: linear-system-elimination
+  task_shape: linear-equation-change-of-variable
   concept: linear-equations-two-variables
   evidence_kind: symbolic
-  direction: find-x-coordinate
+  direction: determine-change-in-y
 stem:
 - type: paragraph
-  text: The solution to the system (x+y=7) and (x-y=1) is ((x,y)). What is the value of x?
+  text: For (3x+4y=24), by how much does y change when x increases by 6 and the equation remains true?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Adding the equations eliminates y and gives 2x = 8, so x = 4. By substitution,
-    x − (7 − x) = 1, so 2x = 8 and again x = 4.
+  text: Choice D is correct. The change terms satisfy 3(6)+4Δy=0, so Δy=−18/4=−4.5. Equivalently, solving y=6−(3/4)x shows the slope is −3/4, and multiplying by the x-change 6 gives −4.5.
 - type: paragraph
-  text: Choice A is incorrect. Treats the sum of the left sides as 2y, then uses 2y = 8 with a sign reversal
-    to report −2.
+  text: Choice A is incorrect. Omits division by the y coefficient and computes −3(6)=−18.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts the equations to eliminate x, then reports the resulting zero
-    coefficient as x.
+  text: Choice B is incorrect. Reverses the coefficient ratio and computes −(4/3)(6)=−8.
 - type: paragraph
-  text: Choice C is incorrect. Solves for y = 3 but reports it instead of x.
+  text: Choice C is incorrect. Assumes the change in y is the negative of the change in x, giving −6.
 distractors:
 - option: A
-  error: sign-error-in-addition
-  note: Treats the sum of the left sides as 2y, then uses 2y = 8 with a sign reversal to report −2.
+  error: omits-y-coefficient
+  note: Uses only the coefficient ratio numerator and computes −3(6)=−18.
 - option: B
-  error: subtracts-equations
-  note: Subtracts the equations to eliminate x, then reports the resulting zero coefficient as x.
+  error: reverses-coefficient-ratio
+  note: Uses −(4/3)(6) instead of −(3/4)(6), obtaining −8.
 - option: C
-  error: reports-y-coordinate
-  note: Solves for y = 3 but reports it instead of x.
-skeleton: Combine two linear equations to isolate one variable in a system.
+  error: assumes-unit-negative-rate
+  note: Assumes each 1-unit increase in x requires a 1-unit decrease in y, obtaining −6.
+skeleton: Use both coefficients in a linear equation to determine how one variable changes when the other changes.
 params:
-  total: 7
-  difference: 1
-task: What is the value of x?
+  x_change: 6
+  x_coefficient: 3
+  y_coefficient: 4
+  total: 24
+task: by how much does y change when x increases by 6 and the equation remains true?
 bindings:
 - in: stem
-  text: The solution to the system (x+y=<<total>>) and (x-y=<<difference>>) is ((x,y)). What is the value
-    of x?
+  text: For (<<x_coefficient>>x+<<y_coefficient>>y=<<total>>), by how much does y change when x increases by <<x_change>> and the equation remains true?
 options:
-  A: '-2'
-  B: '0'
-  C: '3'
-  D: '4'
+  A: '-18.0'
+  B: '-8.0'
+  C: '-6.0'
+  D: '-4.5'
 key: D

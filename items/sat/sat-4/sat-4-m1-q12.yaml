@@ -24,59 +24,56 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: line-parabola-intersection
+  task_shape: shifted-parabola-line-intersection
   concept: nonlinear-system
   evidence_kind: graphical-and-algebraic
   direction: positive-x-coordinate
 stem:
 - type: paragraph
-  text: A graphing calculator displays (y=x^2) and (y=2x+3). What is the positive x-coordinate of an intersection
+  text: A graphing calculator displays (y=x^2+2) and (y=3x+12). What is the positive x-coordinate of an intersection
     of the graphs?
 rationale:
 - type: paragraph
-  text: Choice C is correct. At an intersection, the y-values are equal, so x² = 2x + 3. Rearranging gives
-    (x − 3)(x + 1) = 0 and x = 3 or x = −1. The positive x-coordinate is 3. A graph shows the same intersections,
-    (−1, 1) and (3, 9).
+  text: Choice C is correct. At an intersection, x² + 2 = 3x + 12, so x² − 3x − 10 = 0 = (x + 2)(x − 5). The intersections have x-coordinates −2 and 5; the positive one is 5. Substitution gives y = 6 at x = −2 and y = 27 at x = 5.
 - type: paragraph
-  text: Choice A is incorrect. Chooses the negative x-coordinate of the other intersection.
+  text: Choice A is incorrect. Chooses the negative x-coordinate, −2, of the other intersection.
 - type: paragraph
-  text: Choice B is incorrect. Reports the x-coordinate of the parabola’s vertex as the requested intersection.
+  text: Choice B is incorrect. Reports the parabola vertex’s x-coordinate, 0, as the requested intersection.
 - type: paragraph
-  text: Choice D is incorrect. Adds the positive intersection coordinates’ x and y values, 3 + 9, incorrectly
-    obtaining 12; the plotted scale is misread as 7.
+  text: Choice D is incorrect. Reports 27, the y-coordinate of the positive intersection, instead of its x-coordinate.
 distractors:
 - option: A
   error: chooses-negative-intersection
-  note: Chooses the negative x-coordinate of the other intersection.
+  note: Chooses the negative x-coordinate, −2, of the other intersection.
 - option: B
   error: uses-vertex-coordinate
-  note: Reports the x-coordinate of the parabola’s vertex as the requested intersection.
+  note: Reports the parabola vertex’s x-coordinate, 0, as the requested intersection.
 - option: D
-  error: adds-intersection-coordinates
-  note: Adds the positive intersection coordinates’ x and y values, 3 + 9, incorrectly obtaining 12; the
-    plotted scale is misread as 7.
-skeleton: Find the positive intersection of a parabola and a line using a graph or by solving their equality.
+  error: reports-ordinate
+  note: Reports 27, the y-coordinate of the positive intersection, instead of its x-coordinate.
+skeleton: Find the positive intersection of a shifted parabola and a line using a graph or by solving their equality.
 params:
-  slope: 2
-  intercept: 3
+  shift: 2
+  slope: 3
+  intercept: 12
 task: What is the positive x-coordinate of an intersection of the graphs?
 bindings:
 - in: stem
-  text: A graphing calculator displays (y=x^2) and (y=<<slope>>x+<<intercept>>). What is the positive
+  text: A graphing calculator displays (y=x^2+<<shift>>) and (y=<<slope>>x+<<intercept>>). What is the positive
     x-coordinate of an intersection of the graphs?
 options:
-  A: '-1'
-  B: '1'
-  C: '3'
-  D: '12'
+  A: '-2'
+  B: '0'
+  C: '5'
+  D: '27'
 key: C
 calculator_path:
 - op: plot
-  expr: x^2
-  reads: The parabola y=x².
+  expr: x^2+2
+  reads: The parabola y=x²+2.
 - op: plot
-  expr: 2*x+3
-  reads: The line y=2x+3.
+  expr: 3*x+12
+  reads: The line y=3x+12.
 - op: plot
-  expr: x^2-(2*x+3)
-  reads: The zeros are x=−1 and x=3; select the positive intersection, x=3.
+  expr: x^2+2-(3*x+12)
+  reads: The zeros are x=−2 and x=5; select the positive intersection. Its ordinate is 27.
