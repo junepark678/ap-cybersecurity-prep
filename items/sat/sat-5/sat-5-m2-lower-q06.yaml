@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-contextual-linear-equation
+  concept: inverse-operations
+  evidence_kind: symbolic-equation
+  direction: find-variable
+stem:
+- type: paragraph
+  text: A community garden has 38 beds in all. 5 beds are set aside for seedlings. If the remaining beds
+    are arranged in rows of 3 beds each, how many rows are there?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The equation is 3r + 5 = 38. Subtract 5 to get 3r = 33, then divide by 3
+    to get 11 rows. Checking, 3(11) + 5 = 38.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts 23 instead of 5: (38 − 23)/3 = 5. The equation requires removing
+    only the 5 beds set aside.'
+- type: paragraph
+  text: 'Choice B is incorrect. Subtracts 17 instead of 5: (38 − 17)/3 = 7. The equation requires removing
+    only the 5 beds set aside.'
+- type: paragraph
+  text: 'Choice C is incorrect. Subtracts 11 instead of 5: (38 − 11)/3 = 9. The equation requires removing
+    only the 5 beds set aside.'
+distractors:
+- option: A
+  error: subtracts-excess-amount-23
+  note: 'Subtracts 23 instead of 5: (38 − 23)/3 = 5.'
+- option: B
+  error: subtracts-excess-amount-17
+  note: 'Subtracts 17 instead of 5: (38 − 17)/3 = 7.'
+- option: C
+  error: subtracts-excess-amount-11
+  note: 'Subtracts 11 instead of 5: (38 − 11)/3 = 9.'
+skeleton: Solve a one-variable linear equation by removing a constant term and dividing by the variable
+  coefficient.
+params:
+  perrow: 3
+  extra: 5
+  total: 38
+task: how many rows are there?
+bindings:
+- in: stem
+  text: A community garden has <<total>> beds in all. <<extra>> beds are set aside for seedlings. If the
+    remaining beds are arranged in rows of <<perrow>> beds each, how many rows are there?
+options:
+  A: '5'
+  B: '7'
+  C: '9'
+  D: '11'
+key: D
