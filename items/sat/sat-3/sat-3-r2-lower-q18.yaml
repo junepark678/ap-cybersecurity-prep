@@ -30,42 +30,48 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The conservator compared recordings from several positions around the old fort. The ridge listeners,
-    ______ still heard the recovered signal bell clearly. Visitors beside the lower courtyard wall
-    often missed its notes because a stone passage muffled the sound there. Open ground carried
-    the bell beyond the outer wall.
+  - The conservator compared recordings from several positions around the old fort. The ridge
+    listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    muffled the notes for visitors beside the lower courtyard wall. Recordings from open ground
+    confirmed that the bell carried beyond the outer wall.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: although they stood farther from the bell than the courtyard visitors
-  B: although they stood farther from the bell than the courtyard visitors,
-  C: although; they stood farther from the bell than the courtyard visitors,
-  D: although they stood farther from the bell than the courtyard visitors.
+  A: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors
+  B: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors,
+  C: although; the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors,
+  D: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors.
 key: B
 support:
   quotes:
-  - The ridge listeners, ______ still heard the recovered signal bell clearly.
+  - The ridge listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    muffled the notes for visitors beside the lower courtyard wall.
   convention: dependent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The opening comma and comma after the concessive although-clause enclose
-    it within the subject and predicate; the main clause then continues with “still heard.”
+  text: Choice B is correct. The introductory comma opens an interruption after the subject. The
+      although-clause contains two coordinated complete clauses (“the signal was faint” and “they
+      stood farther”), and its closing comma lets the main predicate “still heard” resume. The
+      later even-though clause independently explains the courtyard recordings.
 - type: paragraph
-  text: Choice A is incorrect. Without a comma after the dependent although-clause, it runs into
-    the main predicate.
+  text: Choice A is incorrect. Without the closing comma, the long although-clause is not marked
+      as an interruption and runs into “still heard,” obscuring where the main predicate resumes.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot follow although to separate it from the clause
-    it introduces.
+  text: Choice C is incorrect. A semicolon cannot separate “although” from the dependent clause
+      it introduces; the coordinated clauses inside that clause do not change its dependent status.
 - type: paragraph
-  text: Choice D is incorrect. The period ends the sentence before its main predicate “still heard.”
+  text: Choice D is incorrect. The period ends the sentence before the main predicate “still heard”; “even though” then begins a dependent clause with no main clause.
 distractors:
 - option: A
   error: missing-closing-comma
-  note: Without a comma after the dependent although-clause, it runs into the main predicate.
+  note: Without the closing comma, the extended although-clause runs into “still heard,” obscuring
+      where the interrupted main clause resumes.
 - option: C
   error: semicolon-after-subordinator
-  note: A semicolon cannot follow although to separate it from the clause it introduces.
+  note: A semicolon cannot separate “although” from its dependent clause; coordination inside the
+      clause does not make it independent.
 - option: D
   error: period-breaks-main-clause
-  note: The period ends the sentence before its main predicate “still heard.”
+  note: The period ends the sentence before “still heard”; the remaining even-though clause would
+      be dependent on its own.
