@@ -19,7 +19,6 @@
 <text class="point-label" data-id="m" x="164" y="283">M</text>
 <text class="point-label" data-id="a" x="78.72" y="273.43">A</text>
 <text class="point-label" data-id="b" x="249.28" y="273.43">B</text>
-<text class="segment-label" data-from="a" data-to="b" x="164" y="254">12</text>
 <text class="segment-label" data-from="o" data-to="a" x="116.8" y="211.6">10</text>
 </g>
 <text class="note" x="12" y="336" fill="#111111" font-style="italic">Not drawn to scale.</text>

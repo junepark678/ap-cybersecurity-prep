@@ -24,19 +24,20 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: quadratic-line-intersection-count
+  task_shape: product-of-ordinates-at-quadratic-line-intersections
   concept: nonlinear-equation
   evidence_kind: graphical
-  direction: count-real-solutions
+  direction: find-product-of-intersection-ordinates
 stem:
 - type: paragraph
   text: A graphing calculator displays the graphs of \(y=(x−2)^2\) and \(y=3x+5\). What is the product
     of the corresponding y-coordinates at their two intersections?
 rationale:
 - type: paragraph
-  text: Choice D is correct. The calculator shows intersections near (−0.1401, 4.5797) and (7.1401,
-    26.4203). Equating the functions gives x²−7x−1=0, so the intersection x-values have sum 7 and
-    product −1. Since each y-coordinate is 3x+5, their product is 9(−1)+15(7)+25=121.
+  text: Choice D is correct. The calculator shows intersections near (−0.1401, 4.5798) and (7.1401,
+    26.4202). Equating the functions gives x²−7x−1=0, whose roots are (7±√53)/2. Evaluating
+    3x+5 at those unrounded roots gives (31−3√53)/2 and (31+3√53)/2, approximately 4.5798
+    and 26.4202. Their product is (31²−9·53)/4=121.
 - type: paragraph
   text: Choice A is incorrect. Reports the product of the x-coordinates, −1, instead of transforming them
     through the line to find the requested y-coordinate product.
@@ -79,4 +80,4 @@ calculator_path:
   reads: The line with slope 3 and y-intercept positive 5.
 - op: plot
   expr: (x-2)^2-(3*x+5)
-  reads: 'Zeros: x=−0.1401 and x=7.1401; line readings y≈4.5797 and y≈26.4203. Vieta: sum 7 and product −1; exact y-value product 121.'
+  reads: 'Zeros x≈−0.1401, 7.1401. Exact roots (7±√53)/2; applying 3x+5 gives (31±3√53)/2≈4.5798, 26.4202. Product=(31²−9·53)/4=121.'

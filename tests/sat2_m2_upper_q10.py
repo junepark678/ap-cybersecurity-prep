@@ -169,15 +169,13 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     answer = slope**2 * root_product + slope * intercept * root_sum + intercept**2
     checks.need(answer == 121 and root_sum == 7 and root_product == -1, "Vieta calculation differs")
     checks.need(
-        "x=−0.1401" in path[2]["reads"]
-        and "x=7.1401" in path[2]["reads"]
-        and "y≈4.5797" in path[2]["reads"]
-        and "y≈26.4203" in path[2]["reads"],
-        "calculator intersection readings differ",
-    )
-    checks.need(
-        "sum 7 and product −1" in path[2]["reads"] and "product 121" in path[2]["reads"],
-        "calculator interpretation differs",
+        "Zeros x≈−0.1401, 7.1401" in path[2]["reads"]
+        and "Exact roots (7±√53)/2" in path[2]["reads"]
+        and "applying 3x+5" in path[2]["reads"]
+        and "(31±3√53)/2" in path[2]["reads"]
+        and "4.5798, 26.4202" in path[2]["reads"]
+        and "Product=(31²−9·53)/4=121" in path[2]["reads"],
+        "unrounded ordinate evaluation differs",
     )
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == answer])
@@ -208,7 +206,6 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "stem", r"If \(OA=<<radius>>\) and \(AB=<<chord>>\), what is the length of \(OM\)?"
             ),
             checks.bound("figure", "Circle chord and center distance", "title"),
-            checks.bound("figure", "<<chord>>", "segments.ab.label"),
             checks.bound("figure", "<<radius>>", "segments.oa.label"),
         ],
     )
@@ -220,6 +217,9 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         spec["angles"] == [{"at": "m", "from": "a", "to": "o", "right": True}],
         "perpendicular marker differs",
+    )
+    checks.need(
+        "label" not in spec["segments"][0], "chord length must be stated outside the diagram"
     )
     half = chord / 2
     from math import isqrt
