@@ -228,7 +228,7 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     output = a * n * n - b * n + c
     product = minimum * output
     checks.need(
-        vertex == 3 and minimum == 5 and output == 7 and product == 35,
+        vertex == 3 and minimum == 4 and output == 16 and product == 64,
         "quadratic calculation disagrees",
     )
     checks.need(
@@ -247,7 +247,7 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d0["option"]] == wrong[d0["error"]], f"unreproduced {d0['error']}")
     return checks.record(
         "exact",
-        "g(x)=2(x−3)²+5; 7·5=35",
+        "g(x)=3(x−3)²+4; 16·4=64",
         ["complete square and evaluate", "vertex formula and substitution"],
     )
 
@@ -276,7 +276,7 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     intercept = oa - slope * ia
     x = (target - intercept) / slope
     checks.need(
-        slope == 3 and intercept == 2 and x == 13 and slope * x + intercept == target,
+        slope == 7 and intercept == -11 and x == 9 and slope * x + intercept == target,
         "calibration solution disagrees",
     )
     checks.need(
@@ -294,7 +294,7 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d0["option"]] == wrong[d0["error"]], f"unreproduced {d0['error']}")
     return checks.record(
         "exact",
-        "Slope 3 and intercept 2 give input 13",
+        "Slope 7 and intercept −11 give input 9",
         ["derive affine rule and invert", "scale output change from first point"],
     )
 

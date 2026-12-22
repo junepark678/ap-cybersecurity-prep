@@ -30,48 +30,48 @@ fingerprint:
   direction: combine-two-outputs
 stem:
 - type: paragraph
-  text: The function \(g\) is defined by \(g(x)=2x^2-12x+23\). What is the product of \(g(2)\) and the
+  text: The function \(g\) is defined by \(g(x)=3x^2-18x+31\). What is the product of \(g(1)\) and the
     minimum value of \(g\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Completing the square gives \(g(x)=2(x-3)^2+5\), so the minimum value is
-    \(5\). Also, \(g(2)=2(2)^2-12(2)+23=7\), and the requested product is \(7\cdot5=35\). Independently,
-    the vertex occurs at \(x=-(-12)/(2\cdot2)=3\), where \(g(3)=5\); direct substitution gives \(g(2)=7\),
-    so the product is again \(35\).
+  text: Choice C is correct. Completing the square gives \(g(x)=3(x-3)^2+4\), so the minimum value is
+    \(4\). Also, \(g(1)=3(1)^2-18(1)+31=16\), and the requested product is \(16\cdot4=64\). Independently,
+    the vertex occurs at \(x=-(-18)/(2\cdot3)=3\), where \(g(3)=4\); direct substitution gives \(g(1)=16\),
+    so the product is again \(64\).
 - type: paragraph
   text: Choice A is incorrect. Finds the minimum value correctly but reports it without multiplying by
-    \(g(2)\).
+    \(g(1)\).
 - type: paragraph
-  text: Choice B is incorrect. Evaluates \(g(2)=7\) correctly but omits the minimum value from the product.
+  text: Choice B is incorrect. Evaluates \(g(1)=16\) correctly but omits the minimum value from the product.
 - type: paragraph
-  text: 'Choice D is incorrect. Evaluates at \(x=1\) rather than \(x=2\), then multiplies by the minimum:
-    \(g(1)=13\) and \(13\cdot5=65\).'
+  text: 'Choice D is incorrect. Evaluates at \(x=0\) rather than \(x=1\), then multiplies by the minimum:
+    \(g(0)=31\) and \(31\cdot4=124\).'
 distractors:
 - option: A
   error: minimum-only
-  note: Finds the minimum value correctly but reports it without multiplying by \(g(2)\).
+  note: Finds the minimum value correctly but reports it without multiplying by \(g(1)\).
 - option: B
   error: specified-output-only
-  note: Evaluates \(g(2)=7\) correctly but omits the minimum value from the product.
+  note: Evaluates \(g(1)=16\) correctly but omits the minimum value from the product.
 - option: D
   error: adjacent-input-output
-  note: 'Evaluates at \(x=1\) rather than \(x=2\), then multiplies by the minimum: \(g(1)=13\) and \(13\cdot5=65\).'
+  note: 'Evaluates at \(x=0\) rather than \(x=1\), then multiplies by the minimum: \(g(0)=31\) and \(31\cdot4=124\).'
 skeleton: Rewrite a quadratic in vertex form, then combine its minimum output with the output at a specified
   input.
 params:
-  a: 2
+  a: 3
   power: 2
-  b: 12
-  c: 23
-  input: 2
+  b: 18
+  c: 31
+  input: 1
 task: What is the product
 bindings:
 - in: stem
   text: The function \(g\) is defined by \(g(x)=<<a>>x^<<power>>-<<b>>x+<<c>>\). What is the product of
     \(g(<<input>>)\) and the minimum value of \(g\)?
 options:
-  A: '5'
-  B: '7'
-  C: '35'
-  D: '65'
+  A: '4'
+  B: '16'
+  C: '64'
+  D: '124'
 key: C
