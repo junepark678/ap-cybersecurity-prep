@@ -43,8 +43,8 @@ stem:
   text: Which inference about the coordinator’s response is best supported?
 options:
   A: She treated the growth in volunteer activity as evidence that specialist review was no longer needed.
-  B: She preserved unchecked entries as searchable material but marked them so they would not be
-    mistaken for confirmed descriptions.
+  B: She removed unchecked entries from search while leaving their wording in the archive, so visitors
+    would not mistake them for confirmed descriptions.
   C: She hired language speakers to replace volunteer wording, since only specialist labels could be
     included in a searchable catalog.
   D: She used review to improve topic-level coverage while keeping contributions available with their
@@ -63,8 +63,8 @@ rationale:
   text: Choice A is incorrect. More descriptions did not resolve the language-specific coverage gap,
     so the passage gives a reason for targeted review.
 - type: paragraph
-  text: Choice B is incorrect. Marking unchecked entries communicates provisional status rather than
-    inviting visitors to assume that they have been confirmed.
+  text: Choice B is incorrect. The passage explicitly says unchecked descriptions could still be
+    searched; marking their status did not remove them from search.
 - type: paragraph
   text: Choice C is incorrect. The passage says she retained volunteer wording alongside reviews;
     specialists were hired to address the language gap, not to replace all contributions.
@@ -74,9 +74,9 @@ distractors:
   note: More descriptions did not resolve the language-specific coverage gap, so the passage gives
     a reason for targeted review.
 - option: B
-  error: ignores-review-status
-  note: Marking unchecked entries communicates provisional status rather than inviting visitors to
-    assume that they have been confirmed.
+  error: contradicts-searchability
+  note: The passage explicitly says unchecked descriptions could still be searched; marking their
+    status did not remove them from search.
 - option: C
   error: mistakes-purpose
   note: The passage says she retained volunteer wording alongside reviews; specialists were hired to
