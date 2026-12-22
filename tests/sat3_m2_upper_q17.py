@@ -312,78 +312,71 @@ def q21(item):
 
 
 def q22(item):
-    p, a, m, b, t = inputs(
+    power, p, a, m, b, gap = inputs(
         item,
+        "power",
         "p",
         "a",
         "m",
         "b",
-        "t",
+        "gap",
         task=(
-            "To the nearest hundredth, how much greater is the y-coordinate of the left "
-            "intersection with the shifted line?"
+            "When the line shifts up by "
+            r"\(c\), by how much does the y-coordinate of its left crossing "
+            "with the parabola increase?"
         ),
         bindings=[
             bound(
                 "stem",
-                "The graphs of \\(y=(x-<<p>>)^2+<<a>>\\) and \\(y=−<<m>>x+<<b>>\\) "
-                "intersect at two points. A third graph is the line shifted up <<t>> "
-                "units, \\(y=−<<m>>x+<<b>>+<<t>>\\).",
+                "Graph \\(f(x)=(x-<<p>>)^<<power>>+<<a>>\\) and "
+                "\\(L(x)=-<<m>>x+<<b>>\\). For positive \\(c\\), the inputs where "
+                "\\(f(x)=L(x)+c\\) differ by <<gap>>. When the line shifts up "
+                "by \\(c\\), by how much does the y-coordinate of its left "
+                "crossing with the parabola increase?",
             ),
-            bound(
-                "stem",
-                "Use a graphing tool to find the left intersection for each line. To the "
-                "nearest hundredth, how much greater is the y-coordinate of the left "
-                "intersection with the shifted line?",
-            ),
-            bound("path", "(x-<<p>>)^2+<<a>>"),
+            bound("path", "(x-<<p>>)^<<power>>+<<a>>"),
             bound("path", "-<<m>>*x+<<b>>"),
-            bound("path", "-<<m>>*x+<<b>>+<<t>>"),
+            bound("path", "-<<m>>*x+<<b>>+3.75"),
         ],
     )
-    need((p, a, m, b, t) == (1, 5, 5, 16, 2), "q22 parameters differ")
-    # Equality yields x²+3x−10=0 and x²+3x−12=0.
+    need((power, p, a, m, b, gap) == (2, 1, 5, 5, 16, 8), "q22 parameters differ")
+    c = (gap**2 - 49) / 4
+    need(c == Fraction(15, 4), "q22 inferred translation differs")
     left0, right0 = Fraction(-5), Fraction(2)
-    # Rational bounding verifies ordering and one-decimal rounding without relying on a solver.
-    root57 = 57**0.5
-    left1f, right1f = (-3 - root57) / 2, (-3 + root57) / 2
-    y0 = -m * left0 + b
-    y1 = -m * left1f + b + t
-    right_y0, right_y1 = -m * right0 + b, -m * right1f + b + t
+    left1, right1 = Fraction(-11, 2), Fraction(5, 2)
+    y0, y1 = -m * left0 + b, -m * left1 + b + c
+    right_y0, right_y1 = -m * right0 + b, -m * right1 + b + c
     increase = y1 - y0
-    need(round(increase, 2) == 3.37 and y0 == 41, "left ordinate increase differs")
-    need(round(abs(left1f - float(left0)), 2) == 0.27, "left x-change differs")
-    need(round(right_y1 - right_y0, 2) == 0.63, "right y-change differs")
+    need((y0, y1, increase) == (41, Fraction(189, 4), Fraction(25, 4)), "q22 left ordinates differ")
+    need(right_y1 - right_y0 == Fraction(5, 4), "q22 right ordinate change differs")
     opts = numeric_options(item)
-    keyed(item, [letter for letter, value in opts.items() if value == Fraction(337, 100)])
+    keyed(item, [letter for letter, value in opts.items() if value == increase])
     wrong = {
-        "reports-left-x-change": abs(left1f - float(left0)),
+        "reports-left-x-change": abs(left1 - left0),
         "compares-right-intersections": right_y1 - right_y0,
-        "reports-line-translation": t,
+        "reports-line-translation": c,
     }
     for d0 in item["distractors"]:
-        need(
-            opts[d0["option"]] == Fraction(str(round(wrong[d0["error"]], 2))),
-            f"{d0['error']} does not reproduce",
-        )
+        need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
     path = item["calculator_path"]
     need(
-        len(path) == 3 and [s["expr"] for s in path] == ["(x-1)^2+5", "-5*x+16", "-5*x+16+2"],
+        len(path) == 3
+        and [step["expr"] for step in path]
+        == ["(x-1)^2+5", "-5*x+16", "-5*x+16+3.75"],
         "q22 plots differ",
     )
     need(
-        "(−5,41)" in path[1]["reads"]
-        and "(−5.274917,44.374586)" in path[2]["reads"]
-        and "(2.274917,6.625414)" in path[2]["reads"]
-        and "3.374586" in path[2]["reads"]
-        and "3.37" in path[2]["reads"],
+        "(-5,41)" in path[1]["reads"]
+        and "(-5.5,47.25)" in path[2]["reads"]
+        and "(2.5,7.25)" in path[2]["reads"]
+        and "6.25" in path[2]["reads"],
         "q22 plot readings differ",
     )
     return record(
         "exact",
-        f"Left y={y0}, shifted x={left1f:.9f}, y={y1:.9f}; "
-        f"Change in y: L={increase:.9f}, R={right_y1 - right_y0:.9f}",
-        ["solve both equality quadratics", "compare left graph intersections"],
+        f"inferred translation={c}; left y-values={y0}, {y1}; "
+        f"right ordinate change={right_y1 - right_y0}; requested change={increase}",
+        ["infer translation from root separation", "graph and compare left intersections"],
         None,
     )
 

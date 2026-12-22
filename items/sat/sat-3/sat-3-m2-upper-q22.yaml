@@ -22,57 +22,64 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: compare-left-intersection-ordinates-after-translation
+  task_shape: infer-shift-from-span-compare-left-ordinates
   concept: nonlinear-equation
   evidence_kind: graphical
-  direction: compare-ordinates-at-left-intersections
+  direction: infer-then-compare-left-ordinates
 stem:
 - type: paragraph
-  text: The graphs of \(y=(x-1)^2+5\) and \(y=−5x+16\) intersect at two points. A third graph is the line shifted up 2 units, \(y=−5x+16+2\). Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+  text: Graph \(f(x)=(x-1)^2+5\) and \(L(x)=-5x+16\). For positive \(c\), the inputs where \(f(x)=L(x)+c\) differ by 8. When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. For the original line, set \( (x-1)^2+5=−5x+16 \), giving \(x^2+3x−10=0=(x+5)(x−2)\); its smaller solution is \(x=−5\), and its y-coordinate is 41. For the shifted line, \( (x-1)^2+5=−5x+18 \) gives \(x^2+3x−12=0\), whose smaller solution is \(x=(−3−\sqrt{57})/2≈−5.274917\). Substitution into \(−5x+18\) gives approximately 44.374586. Subtracting the original left ordinate without rounding gives 44.374586…−41=3.374586…, which rounds to 3.37.
+    Choice D is correct. Setting the parabola equal to the third line gives
+    \(x^2+3x-(10+c)=0\). Its two roots are 8 units apart, so their difference
+    \(\sqrt{49+4c}\) is 8; therefore \(c=15/4=3.75\). Graph
+    \(y=(x-1)^2+5\), \(y=-5x+16\), and \(y=-5x+16+3.75\). The original
+    left intersection is \((-5,41)\), and the third graph's left intersection
+    is \((-5.5,47.25)\). Their y-coordinates differ by \(47.25-41=6.25\).
 - type: paragraph
-  text: Choice A is incorrect. It reports the change in the left intersection's x-coordinate, about 0.274917, rounded to 0.27, instead of the change in y.
+  text: >-
+    Choice A is incorrect. It reports the horizontal change between the two left crossings, \(|-5.5-(-5)|=0.50\), instead of comparing their y-coordinates.
 - type: paragraph
-  text: "Choice B is incorrect. It compares the right intersections: the shifted system's right y-coordinate is about 6.625414, and 6.625414…−6=0.625414…, which rounds to 0.63."
+  text: >-
+    Choice B is incorrect. It compares the right crossings: the original right ordinate is 6, and the third graph's is 7.25, so the change is 1.25.
 - type: paragraph
-  text: Choice C is incorrect. It reports the line's 2-unit vertical shift as 2.00, without accounting for the changed x-coordinate.
+  text: >-
+    Choice C is incorrect. It reports the inferred vertical translation, 3.75, without evaluating the changed left intersection.
 distractors:
 - option: A
   error: reports-left-x-change
-  note: The left x-coordinate changes by about |−5.274917−(−5)|=0.274917, which rounds to 0.27.
+  note: The left x-coordinate changes by \(|-5.5-(-5)|=0.50\), which is not the requested ordinate change.
 - option: B
   error: compares-right-intersections
-  note: The right y-coordinate changes from 6 to about 6.625414, so 6.625414…−6=0.625414… rounds to 0.63.
+  note: The right ordinate changes from 6 to 7.25, a change of 1.25.
 - option: C
   error: reports-line-translation
-  note: Reports the line's 2-unit vertical translation as the intersection ordinate change.
-skeleton: Solve each quadratic-line intersection, select the smaller x-coordinate in each system, evaluate both ordinates, and compare.
+  note: Reports the inferred 3.75-unit line translation as the intersection ordinate change.
+skeleton: Infer a line translation from the distance between its two crossings, then compare the y-coordinates at the left crossings.
 params:
+  power: 2
   p: 1
   a: 5
   m: 5
   b: 16
-  t: 2
-task: To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+  gap: 8
+task: When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
 bindings:
 - in: stem
-  text: The graphs of \(y=(x-<<p>>)^2+<<a>>\) and \(y=−<<m>>x+<<b>>\) intersect at two points. A third graph is the line shifted up <<t>> units, \(y=−<<m>>x+<<b>>+<<t>>\).
-- in: stem
-  text: Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+  text: Graph \(f(x)=(x-<<p>>)^<<power>>+<<a>>\) and \(L(x)=-<<m>>x+<<b>>\). For positive \(c\), the inputs where \(f(x)=L(x)+c\) differ by <<gap>>. When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
 - in: path
-  text: (x-<<p>>)^2+<<a>>
+  text: (x-<<p>>)^<<power>>+<<a>>
 - in: path
   text: -<<m>>*x+<<b>>
 - in: path
-  text: -<<m>>*x+<<b>>+<<t>>
+  text: -<<m>>*x+<<b>>+3.75
 options:
-  A: '0.27'
-  B: '0.63'
-  C: '2.00'
-  D: '3.37'
+  A: '0.50'
+  B: '1.25'
+  C: '3.75'
+  D: '6.25'
 key: D
 calculator_path:
 - op: plot
@@ -80,7 +87,7 @@ calculator_path:
   reads: The parabola has vertex (1, 5).
 - op: plot
   expr: -5*x+16
-  reads: In the window x=[−8,3], y=[0,50], the intersections are (−5,41) and (2,6); the left intersection is (−5,41).
+  reads: The intersections are (-5,41) and (2,6); select the one with smaller x-coordinate.
 - op: plot
-  expr: -5*x+16+2
-  reads: In the same window, the intersections are approximately (−5.274917,44.374586) and (2.274917,6.625414); the left ordinate increase is 44.374586…−41=3.374586…, which rounds to 3.37.
+  expr: -5*x+16+3.75
+  reads: The intersections are (-5.5,47.25) and (2.5,7.25); select the one with smaller x-coordinate. The requested difference is 47.25-41=6.25.
