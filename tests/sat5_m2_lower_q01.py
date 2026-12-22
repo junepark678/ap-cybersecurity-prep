@@ -226,46 +226,35 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q05") if item is None else item
-    (square,) = checks.inputs(
+    distance, time = checks.inputs(
         item,
-        "square",
+        "distance",
+        "time",
         task="What is the value of x?",
         bindings=[
             checks.bound(
                 "stem",
-                "A square sign has an area of <<square>> square inches. "
-                "Its side length is three inches longer than x inches, where x is positive. "
-                "What is the value of x?",
+                "A car travels <<distance>> miles at a constant speed of x miles per hour "
+                "and takes <<time>> hours. What is the value of x?",
                 "0",
             )
         ],
     )
-    root = int(square ** Fraction(1, 2))
-    while root * root < square:
-        root += 1
-    checks.need(
-        root * root == square and root == 11 and root > 3,
-        "square side or positive-value condition is wrong",
-    )
-    checks.need(
-        (root - 1) ** 2 < square < (root + 1) ** 2, "adjacent squares do not bound radicand"
-    )
-    checks.need((root - 11) * (root + 11) == square - 121, "difference of squares check failed")
+    speed = Fraction(distance, time)
+    checks.need(speed == 11 and distance / speed == time, "distance-rate-time equation fails")
     opts = checks.numeric_options(item)
-    answer = root - 3
-    checks.need(answer == 8 and answer + 3 == root, "shifted side length was not isolated")
-    checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == speed])
     wrong = {
-        "adds-offset-to-side-length": Fraction(14),
-        "treats-area-as-perimeter": Fraction(109, 4),
-        "reports-side-length": Fraction(root),
+        "uses-time-as-speed": Fraction(time),
+        "rounds-time-to-ten": Fraction(15),
+        "reports-distance-as-speed": Fraction(distance),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "(x+3)²=121 and x>0 gives x=8",
-        ["positive square root for side", "subtract the offset"],
+        "154/x=14 gives x=11 mph",
+        ["distance equals rate times time", "divide distance by time"],
     )
 
 
@@ -295,7 +284,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
         (q02, "sat-5-m2-lower-q02", "a"),
         (q03, "sat-5-m2-lower-q03", "height"),
         (q04, "sat-5-m2-lower-q04", "time"),
-        (q05, "sat-5-m2-lower-q05", "square"),
+        (q05, "sat-5-m2-lower-q05", "distance"),
     ],
 )
 def test_changed_param_is_rejected(fn: Any, item_id: str, param: str) -> None:

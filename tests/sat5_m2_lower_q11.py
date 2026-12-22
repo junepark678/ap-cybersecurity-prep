@@ -184,8 +184,8 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     checks.keyed(item, [k for k, val in opts.items() if val == ans])
     wrong = {
-        "uses-opposite-over-hypotenuse": Fraction(v, hyp),
-        "uses-hypotenuse-over-opposite": Fraction(hyp, v),
+        "uses-opposite-over-adjacent": Fraction(v, h),
+        "adds-legs-for-hypotenuse": Fraction(v + h, h),
         "gives-cosine-not-reciprocal": Fraction(h, hyp),
     }
     for d in item["distractors"]:
