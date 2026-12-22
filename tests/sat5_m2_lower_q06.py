@@ -39,12 +39,20 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, v in opts.items() if v == rows])
     wrong = {
         "reports-reserved-beds": Fraction(extra),
-        "uses-triple-row-size": (total - extra) / (3 * perrow),
-        "removes-extra-row-group": (total - extra - 3 * perrow) / perrow,
+        "divides-by-row-size-twice": Fraction(total - extra, perrow * perrow),
+        "ignores-seedling-reserve": Fraction(total // perrow),
     }
+    checks.need(
+        (total - extra) // perrow == rows and total // perrow == 37,
+        "complete-row count differs",
+    )
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", "3r+5=113 gives r=36", ["isolate rows", "verify total beds"])
+    return checks.record(
+        "exact",
+        "(113−5)/3=36; ignoring the reserve gives 37 complete rows",
+        ["isolate rows", "check full-bed count"],
+    )
 
 
 def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
