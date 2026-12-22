@@ -25,57 +25,45 @@ provenance:
     or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: ash-moisture-intervening-phrase
-  evidence_kind: sentence-structure
-  direction: subject-verb-agreement-across-intervening-phrase
+  concept: ash-moisture-trial-timeframe
+  evidence_kind: timeline-and-verb-aspect
+  direction: sequence-of-events-and-past-perfect
 passage:
   kind: text
   paragraphs:
-  - A botanist tracks seedlings in three ash plots. Each week, the team records moisture and
-    minerals separately and measures plant height. The report describes water availability
-    across plots, with minerals as a separate observation. ______ Measurements continue through
-    the final week.
+  - A botanist tracked moisture weekly in three ash plots during a trial. By its final week,
+    the records showed that moisture levels ______ since the trial began.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard
     English?
 options:
-  A: The weekly moisture readings for each of the three plots, together with a summary of
-    mineral levels, shows a decline during the trial.
-  B: The weekly moisture readings for each of the three plots, together with a summary of
-    mineral levels, showing a decline during the trial.
-  C: The weekly moisture readings for each of the three plots, together with a summary of
-    mineral levels, has shown a decline during the trial.
-  D: The weekly moisture readings for each of the three plots, together with a summary of
-    mineral levels, show a decline during the trial.
+  A: declined
+  B: have declined
+  C: declining
+  D: had declined
 key: D
 support:
   quotes:
-  - Each week, the team records moisture and minerals separately and measures plant height
-  - Measurements continue through the final week
-  convention: agreement-with-intervening-phrase-and-present-verb
+  - A botanist tracked moisture weekly in three ash plots during a trial
+  - By its final week, the records showed that moisture levels had declined since the trial began
+  convention: past-perfect-for-change-before-a-past-reference-point
 rationale:
 - type: paragraph
-  text: Choice D is correct. Readings is the plural head of the subject; the intervening together-with
-    phrase does not control agreement. The trial is ongoing, so the simple present show states
-    its current pattern and supplies a finite predicate.
+  text: Choice D is correct. The report looks back from the past reference point, the final week, to a change that began earlier in the trial. Past perfect had declined marks that earlier change. The weekly records establish an ongoing measurement series, and the sentence places the report at the trial’s final week.
 - type: paragraph
-  text: Choice A is incorrect. It uses singular shows with the plural head readings; the supplementary
-    summary does not make the subject singular.
+  text: Choice A is incorrect. Simple past declined does not mark that the decline was already in progress before the report’s final-week reference point.
 - type: paragraph
-  text: Choice B is incorrect. Showing is nonfinite and leaves the sentence without a main
-    verb.
+  text: Choice B is incorrect. Have declined is present perfect, which anchors the change to the present, although the sentence frames the report and its reference point in the past.
 - type: paragraph
-  text: Choice C is incorrect. The singular auxiliary has does not agree with the plural head
-    readings.
+  text: Choice C is incorrect. Declining is nonfinite and cannot serve as the clause’s predicate.
 distractors:
 - option: A
-  error: plural-head-with-singular-verb
-  note: Readings is the plural head; the intervening supplementary phrase does not make it
-    singular.
+  error: simple-past-for-earlier-change
+  note: Simple past does not mark that the decline preceded the past reference point, the final week.
 - option: B
-  error: nonfinite-predicate
-  note: Showing cannot serve as the sentence’s finite main verb.
+  error: present-perfect-with-past-reference
+  note: Present perfect anchors the change to the present instead of the past report.
 - option: C
-  error: plural-head-with-singular-auxiliary
-  note: Readings is plural and takes have, not has.
+  error: nonfinite-predicate
+  note: Declining is nonfinite and cannot serve as the sentence predicate.
