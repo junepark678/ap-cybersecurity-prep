@@ -1,0 +1,393 @@
+form: bc-5
+solver: gpt-astra
+answers:
+- item: bc-5-mcq-a-q01
+  item_hash: 2f0c589e87deb77c81a19292e7b98b269e61816a01e61f6268a59ba2d5fb269b
+  answer: A
+  value: null
+  method: By continuity the minimum occurs at an endpoint or critical number. Comparing -5, 1, -2, 4 gives f(0)=-5 as the least value.
+  seconds: 3
+- item: bc-5-mcq-a-q02
+  item_hash: 4951218f64157a18ec2aef495bac01dce7bf5853df2c833adfd29c9257993387
+  answer: B
+  value: null
+  method: The geometric ratio must satisfy |(x-1)/4|<1, so -4<x-1<4 and -3<x<5. At both endpoints terms fail to approach zero.
+  seconds: 3
+- item: bc-5-mcq-a-q03
+  item_hash: 57181f6e0b9dbf67bfabae0014e84232bc2a1d9c338a559c08e5ee6775a1c9ac
+  answer: A
+  value: null
+  method: The quotient has form 0/0. L'Hopital's rule gives the limit of 2/(1+2x) as x approaches 0, which is 2.
+  seconds: 4
+- item: bc-5-mcq-a-q04
+  item_hash: 06356ae1736f4a97123a432d984ab2b87c131bf207feb4ea8dcacd00daca7637
+  answer: C
+  value: null
+  method: At -2 the graph is falling before the low point, at 0 rising between turns, and at 2 falling after the high point. None has a horizontal tangent, giving -, +, -.
+  seconds: 3
+- item: bc-5-mcq-a-q05
+  item_hash: 40905c43c63c35a502f4b6ec2dc88bae891db87fbda59940970732ef36301803
+  answer: D
+  value: null
+  method: Substitution gives 0/0. Both functions are differentiable near 0 and 2x is nonzero off 0. The derivative quotient [2/(1+2x)-2]/(2x)=-2/(1+2x) has limit -2, so the rule applies.
+  seconds: 5
+- item: bc-5-mcq-a-q06
+  item_hash: 40dd31f56bce8092f11bbe6a2d58bf051149bc324e769e107fad4b57a9c6337a
+  answer: A
+  value: null
+  method: Differentiating e^x(x+1)^(-2) gives e^x[(x+1)^(-2)-2(x+1)^(-3)]. At 0 this is 1-2=-1.
+  seconds: 4
+- item: bc-5-mcq-a-q07
+  item_hash: ae529e901f1cad217020a13ee8058ee96809973892309a3834649cbe74e4c2aa
+  answer: C
+  value: null
+  method: Substitution gives terms (sin t)^n for n>=0. Multiplying each by sin t yields (sin t)^(n+1) with the same starting index 0.
+  seconds: 4
+- item: bc-5-mcq-a-q08
+  item_hash: 43a14e3f3a60785b625118164ed7c4c5f32db7b76aee130c16bccfcaad948340
+  answer: D
+  value: null
+  method: The slopes are f'=10/2.5=4 and g'=6.25/2.5=2.5. Since g(0.5)=1.25, the chain rule gives f'(1.25)g'(0.5)=4(2.5)=10.
+  seconds: 5
+- item: bc-5-mcq-a-q09
+  item_hash: dfbf2fda31e0512a4f13b455d3c6ece2906ad76b9622aeb40cc185763e3ab54c
+  answer: A
+  value: null
+  method: The matching one-sided limits imply lim(x->2) h(x)=5=h(2). This equality is the definition of continuity at 2.
+  seconds: 4
+- item: bc-5-mcq-a-q10
+  item_hash: 5f7885c2e405cbf6a00603d22be9b4b312cb12847462e25ff824bf8f11a94d14
+  answer: D
+  value: null
+  method: Concavity is upward where f''>0. The only positive sign is on (-1,2).
+  seconds: 4
+- item: bc-5-mcq-a-q11
+  item_hash: ff373661e2a6f17ea6210f43d944224492a497a060546fa8b751ae2a10d4de52
+  answer: C
+  value: null
+  method: Implicit differentiation gives cos x-cos y(dy/dx)=0. At (0,0), dy/dx=cos 0/cos 0=1.
+  seconds: 4
+- item: bc-5-mcq-a-q12
+  item_hash: 29f24c2d1036210181a722b304a19bcf276608ea8cbc91619eba7fc9fb214e52
+  answer: D
+  value: null
+  method: Half the linear coefficient is -4. Completing the square gives x^2-8x+16+(19-16)=(x-4)^2+3.
+  seconds: 4
+- item: bc-5-mcq-a-q13
+  item_hash: 212af6dbe06dbc79152b7bf9ce9ab72729baea99581c18918f571b10f8968021
+  answer: C
+  value: null
+  method: The logistic equilibria are 0 and 12. From P(0)=3 growth is positive below the carrying capacity 12, so the solution approaches 12.
+  seconds: 4
+- item: bc-5-mcq-a-q14
+  item_hash: 237fb7474206919818308a42cba3ff837eed00f3fbccdedeeb57842944523671
+  answer: B
+  value: null
+  method: 'Add horizontal displacement to the initial coordinate: x(2)=1+integral_0^2 2t dt=1+[t^2]_0^2=5.'
+  seconds: 5
+- item: bc-5-mcq-a-q15
+  item_hash: 6f4bf434762bfeab9fb39460deb8ee72707eac9663ac36effc8ed02ed6859107
+  answer: D
+  value: null
+  method: With x'=3, y'=8t, arc length is the integral from 0 to 1 of sqrt(3^2+(8t)^2) dt, giving integrand sqrt(9+64t^2).
+  seconds: 4
+- item: bc-5-mcq-a-q16
+  item_hash: d14e78dcd71f4dd2f42d487dee93e274c69f38dc64389f19f759bc4b0ec0d8b5
+  answer: C
+  value: null
+  method: Separating gives T=integral_0^2 [1/(y+1)-1/(y+4)]dy/3=[ln((y+1)/(y+4))]_0^2/3=ln(2)/3. Since ln16=4ln2, k=12.
+  seconds: 6
+- item: bc-5-mcq-a-q17
+  item_hash: 9c1e16641db97c1a0929b0dde768daebe0f859e4a8aceb06bb7999c90b17f3ce
+  answer: B
+  value: null
+  method: At each interior a, f(a+h)-f(a)=h[(f(a+h)-f(a))/h] approaches 0 times the finite f'(a), giving continuity throughout (0,1).
+  seconds: 5
+- item: bc-5-mcq-a-q18
+  item_hash: a0f1b24188220def29f542216cfd189bfda73b850712a59bd4deb49b855ffde4
+  answer: A
+  value: null
+  method: Both subsequences approach the sum. Increasing evens bound it below and decreasing odds above, so the tightest given bounds are S6=2.2 and S7=2.3.
+  seconds: 5
+- item: bc-5-mcq-a-q19
+  item_hash: 532d3a05d83e753c8a43ba8f51f29a7387e0c848512441766f3d637aaa4b7b67
+  answer: C
+  value: null
+  method: By the fundamental theorem the integral is F(4)-F(0)=6-(-2)=8.
+  seconds: 5
+- item: bc-5-mcq-a-q20
+  item_hash: fb5aa69bf0bb1c2f08d21271572b96fb35f4141e8a5bf710d781541b823d5267
+  answer: A
+  value: null
+  method: Multiplying by e^(-x) gives (e^(-x)y)'=1, hence e^(-x)y=x+C. At 0, C=1, so y=e^x(x+1).
+  seconds: 6
+- item: bc-5-mcq-a-q21
+  item_hash: 82a76f97b569a47fa18a247bc4765a87db774691ddbb8ec77027a71f33a8f19f
+  answer: D
+  value: null
+  method: The curves cross at e^(2x)=4, x=ln2. For F=e^x+4e^(-x), F'=e^x-4e^(-x) changes from negative to positive. Area=F(0)-F(ln2)+F(ln8)-F(ln2)=5-4+8.5-4=5.5.
+  seconds: 5
+- item: bc-5-mcq-a-q22
+  item_hash: 7119c9e93282bcc160cc6821eaaeb1884818f40d82d723b397af3aa958d42c41
+  answer: B
+  value: null
+  method: Since sin(3theta)>=0, subtract the circle's squared radius in the polar area formula. Area=(1/2)integral_0^(pi/3) 18sin(3theta)dtheta=[-3cos(3theta)]_0^(pi/3)=6.
+  seconds: 5
+- item: bc-5-mcq-a-q23
+  item_hash: b1cae62c4c76903d59aebc5957fb314449c2f105aec339af25087ce1c31e21e9
+  answer: D
+  value: null
+  method: Taylor's theorem gives R3=f^(4)(c)x^4/4! with c between 0 and x for x>0. Since |sin c|<=1, |R3|<=x^4/24<=(1/2)^4/24=1/384, also valid at 0.
+  seconds: 4
+- item: bc-5-mcq-a-q24
+  item_hash: d3e9b4f76936e613f972aa053d6610cfa74322e46f05ba2d7e0e22e8a733709b
+  answer: B
+  value: null
+  method: Since f is continuous, the fundamental theorem gives G'(x)=f(x), so G'(4)=f(4)=5 from the table.
+  seconds: 4
+- item: bc-5-mcq-a-q25
+  item_hash: 72c13a1865124e8f7677b59848655f622ae37a50bbca213daf6565d435775c71
+  answer: B
+  value: null
+  method: Velocity is (2t+0.1,3t^2), so v(-1)=(-1.9,3). Negative horizontal and positive vertical components indicate up and left.
+  seconds: 4
+- item: bc-5-mcq-a-q26
+  item_hash: f5564618d211d29f744dee37c959892d935e47e124a63eb94c58ad208ef23763
+  answer: A
+  value: null
+  method: Distance squared is x^2+(x^2-6.5)^2=(x^2-6)^2+6.25. Its minimum 6.25 occurs at x=±sqrt(6), giving distance 2.5.
+  seconds: 5
+- item: bc-5-mcq-a-q27
+  item_hash: 03a3781c90ef9cd76b9327fcbbc76244df9d377775fefdf85514a31eb88ad0d8
+  answer: A
+  value: null
+  method: Speed=sqrt((3-3t^2)^2+(6t)^2)=3sqrt((1+t^2)^2)=3(1+t^2). Integrating from 0 to 1 gives [3t+t^3]_0^1=4.
+  seconds: 4
+- item: bc-5-mcq-a-q28
+  item_hash: ab91e6f0601c09d77ed9fc5627af8f9e6a28c66771856b51a250c2f96aaa108f
+  answer: C
+  value: null
+  method: By parts with u=x, dv=e^(-3x)dx the antiderivative is -(x/3+1/9)e^(-3x). Its limit at infinity is 0, so the integral is (3a+1)e^(-3a)/9.
+  seconds: 5
+- item: bc-5-mcq-a-q29
+  item_hash: 3e8df56ead5abf319013237082c784e091c0f1c773c8b270c8691565df00656d
+  answer: B
+  value: null
+  method: Since 2^n+n>=2^n>0, the positive terms are bounded above by 1/2^n. The latter series converges geometrically with ratio 1/2, so direct comparison proves convergence.
+  seconds: 4
+- item: bc-5-mcq-b-q01
+  item_hash: 539c57a89474ac6a5b2c1da111abc988da882e4bf34f3ad347fc742824ec2664
+  answer: C
+  value: null
+  method: P(x)=1+x+x^2/2+x^3/6. Integrating term by term over [0,1] gives 1+1/2+1/6+1/24=41/24, or 1.708.
+  seconds: 4
+- item: bc-5-mcq-b-q02
+  item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
+  answer: B
+  value: null
+  method: Set Q'(t)=e^(t/2)/2 equal to (Q(2)-Q(0))/2=(e-1)/2 mg/hour. Solving gives t=2ln(e-1)=1.082650 hours, rounding to 1.083 hours.
+  seconds: 7
+- item: bc-5-mcq-b-q03
+  item_hash: ca8e9a801e2d217fd36ab3438a82aed23b1aceda4a9f27988fcf700a4bc06c51
+  answer: D
+  value: null
+  method: Dividing numerator and denominator by x gives limit 3/sqrt(7) since sin(x)/x tends to zero. The mean is (1/5)sum_{k=1}^5 |f(k)-3/sqrt(7)|=0.060679, rounding to 0.061.
+  seconds: 7
+- item: bc-5-mcq-b-q04
+  item_hash: 18cb650902d6b3fd8b31f1ba6d26426fcf1395c0423792675aaadce97faa72ba
+  answer: A
+  value: null
+  method: Chain rule gives g'(x)=4x/(2x^2+3), so g'(2)=8/11=0.72727..., rounding to 0.727.
+  seconds: 3
+- item: bc-5-mcq-b-q05
+  item_hash: 2a60936073b5a0401096bc701aa96ee083b552503df60e62999a10b1e21d3065
+  answer: A
+  value: null
+  method: L(x)=f(0)+f'(0)x=1+x gives 1.2 at 0.2. The error |e^0.2-1.2|=0.0214028... rounds to 0.021.
+  seconds: 4
+- item: bc-5-mcq-b-q06
+  item_hash: daf12cc88270ba2b0d97fa60a0525620f52d7e94a490a79f895f1773ce877a7d
+  answer: C
+  value: null
+  method: From the graph f'>0 on (-2,1) and f'<0 on (1,4), so f changes from increasing to decreasing at x=1. The first derivative test gives a relative maximum there.
+  seconds: 4
+- item: bc-5-mcq-b-q07
+  item_hash: f0e48a0acedd03a255989bcdb54436dca5739524f026690ff860d688755c04bf
+  answer: C
+  value: null
+  method: Each trapezoid has width 2 minutes. Estimated inflow=(2/2)[(3+5)+(5+4)+(4+2)]=8+9+6=23 liters.
+  seconds: 4
+- item: bc-5-mcq-b-q08
+  item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
+  answer: D
+  value: null
+  method: The first time sin t=0.8 is T=arcsin(0.8)=0.927295... s. Speed stays positive, so distance=integral_0^T (2+sin t)dt=2T+1-cos T=2T+0.4=2.255 m rounded.
+  seconds: 5
+- item: bc-5-mcq-b-q09
+  item_hash: 2a4f16cbf62be44c2d366d325deea13106df960def2dfc9059593bd5227bdb4b
+  answer: D
+  value: null
+  method: The integrand is even, so the integral is 2[x^3/3+sin x]_0^pi=2pi^3/3=20.67085..., or 20.671.
+  seconds: 4
+- item: bc-5-mcq-b-q10
+  item_hash: 360dac5d3b3bb9ffcdc54091a330b85c337a22f42ead96083251ebaa6a33e011
+  answer: B
+  value: null
+  method: V(1)=4 L, V'(1)=-2(1-2)=2 L/h and V''=-2 L/h^2. Thus the amount is increasing while its rate of increase decreases.
+  seconds: 5
+- item: bc-5-mcq-b-q11
+  item_hash: 11096ec30d7de1982766fb4c2c87eb4c5495d9ac07c894d1a44ea6d38e5731ed
+  answer: B
+  value: null
+  method: Use rates at left endpoints 0,1,2,3 minutes. The estimated volume is (2+3+4+5) L/min times 1 min =14 liters.
+  seconds: 4
+- item: bc-5-mcq-b-q12
+  item_hash: 36fad59732234b44b52ef3a70037b17499809439ca55b0ff904829c72e243194
+  answer: C
+  value: null
+  method: Integrating dM/M=0.18dt and using M(0)=240 yields M=240e^(0.18t). At 3 days M=240e^0.54=411.841647 kg, rounded to 411.842 kg.
+  seconds: 6
+- item: bc-5-mcq-b-q13
+  item_hash: 0b16c5c96efaba54c46e23e4bc11d025a05c70ff75e07db5a2e4ea53808122dd
+  answer: A
+  value: null
+  method: Using terms (-1)^(k-1)x^k/k gives P5(.51)-P3(.55)=-.040054. Terms decrease in magnitude to 0. Both remainders are negative, so -.51^6/6<=R5-R3<=.55^4/4. The larger magnitude is .02287656, or .023.
+  seconds: 8
+- item: bc-5-frq-a-q01
+  part: a
+  item_hash: dc3de3faae407ff8985f608754a888bc09de351c4115a30513c154394ad6accc
+  answer: 53.4 °C
+  solution: The time widths are 2, 3, 4 and 5 minutes. Multiplying each by the recorded rate in °C/min at the corresponding endpoint gives L=2(-1.8)+3(2.5)+4(4.1)+5(-4.1)=-0.2 °C and R=2(2.5)+3(4.1)+4(-4.1)+5(-10.9)=-53.6 °C. The excess is L-R=-0.2-(-53.6)=53.4 °C.
+  seconds: 8
+- item: bc-5-frq-a-q01
+  part: b
+  item_hash: e206e3052deb796270e9ed109b5b402e834b74c12ce578c612e3490c4f3c18f2
+  answer: 729.881 °C
+  solution: Adding the accumulated model change to the initial temperature gives T(10)=720+∫₀¹⁰ [7sin(0.36t)-1.8-0.18t]dt=720+(7/0.36)(1-cos(3.6))-18-9=729.88141365... °C.
+  seconds: 8
+- item: bc-5-frq-a-q01
+  part: c
+  item_hash: 623edfe33268ce2252cc3b61cbad0f7ee4e4c987a5c7121dab0a7771e715694d
+  answer: 29.652 °C at t=14.000 min
+  solution: Let D(t)=T(t)-720=∫₀ᵗ r(u)du=(7/0.36)(1-cos(0.36t))-1.8t-0.09t² in °C. The maximum of |D| must come from a maximum or minimum of D, so compare endpoints and all zeros of D'=r. On [0,π/0.36], r'=2.52cos(0.36t)-0.18 decreases from positive to negative. Since r is negative at both ends and r(4)>0, it crosses zero exactly twice, numerically at 0.780236102 and 7.435252270 min. Thereafter through 14 min the sine is nonpositive once t≥π/0.36 and r<0. At 0, the two roots and 14, respectively, D is 0, -0.697196, 18.466242 and -29.652428 °C. The largest magnitude occurs at the final endpoint.
+  seconds: 13
+- item: bc-5-frq-a-q01
+  part: d
+  item_hash: 8c639926de7c850cbf6ef0896dcd0029d18e5c0bbb78ef2c27dedfea0a472304
+  answer: -0.724 °C/min²
+  solution: By the chain rule r'(7)=7(0.36)cos(0.36·7)-0.18=-2.228639133... °C/min². The secant slope is [r(10)-r(3)]/(10-3)=[-6.697643103...-3.833704648...]/7=-1.504478250... °C/min². Subtracting the secant slope from r'(7) gives -0.724160883... °C/min².
+  seconds: 10
+- item: bc-5-frq-a-q02
+  part: a
+  item_hash: 9b06e8f6251805456c13e65a916045610a23e9cb68af4b1dc8348a6782ea20b5
+  answer: 2.173 m
+  solution: Use x=r cos t and y=r sin t with r'=-4t sin(2t²). Then x'=r'cos t-r sin t and y'=r'sin t+r cos t. At t=0.66 s the position is approximately (2.08866748,1.62102509) m and velocity (-3.21670651,0.85025130) m/s. The tangent slope m=y'/x'≈-0.26432356. Setting X=0 in Y-y=m(X-x) gives b=y-mx≈1.62102509+0.26432356(2.08866748)=2.173109... m.
+  seconds: 10
+- item: bc-5-frq-a-q02
+  part: b
+  item_hash: 992d98e671e0743dea1178393ffa0484fba1c8a75864f5c3ff1686316d5993d2
+  answer: 3.758 m²
+  solution: Since r>0 and θ=t increases from 0 to 1.12 radians without repeating a direction, the radial sectors sweep out the region once. Using dA=(1/2)r²dθ gives A=(1/2)∫₀^{1.12}(2+cos(2t²))² dt. Numerical integration gives 3.757732045... m².
+  seconds: 10
+- item: bc-5-frq-a-q02
+  part: c
+  item_hash: 50c0308b1281406c28903b1f0f974e104da5dfbe55999923f773327e86b8f624
+  answer: 0.474 m/s
+  solution: The perpendicular radial and transverse components of velocity are r'=-4t sin(2t²) and rθ'=r since θ'=1 rad/s. At t=0.91 s these are -3.626733374 and 1.914700108 m/s, respectively. Thus speed=√((r')²+r²)≈4.101130511 m/s. Subtracting |r'| gives 4.101130511-3.626733374≈0.474397137 m/s.
+  seconds: 8
+- item: bc-5-frq-a-q02
+  part: d
+  item_hash: c9002175a54c3bbef634ede618b54bf088db0533e2b52c34575390a3441931f7
+  answer: No interior point has a vertical tangent.
+  solution: For 0<t<1.12, we have t<π/2 and 0<2t²<2.5088<π. Thus sin t, cos t and sin(2t²) are positive, as is r. Consequently x'(t)=-4t sin(2t²)cos t-r sin t<0 everywhere inside the interval. Since y' is finite and x' never vanishes there, dy/dx=y'/x' is finite at every interior point.
+  seconds: 5
+- item: bc-5-frq-b-q01
+  part: a
+  item_hash: a87a3288f665008cca9140d7833b9085376aed3df209b90b08062b70734d3c48
+  answer: k=3, f(2)=5
+  solution: The left limit at 2 is 2²+1=5. From the linear piece the right limit and f(2) both equal 2k-1. Continuity requires 2k-1=5, giving k=3 and f(2)=5.
+  seconds: 4
+- item: bc-5-frq-b-q01
+  part: b
+  item_hash: 1dc1012b312d7acd9d0b0a2c6d2094bc9bf55f51095e495d867a2178e64179f7
+  answer: Yes, g'(1)=2.
+  solution: The left limit is 1²=1=g(1), and the right limit is 2(1)-1=1, so g is continuous at 1. For h<0 the difference quotient [(1+h)²-1]/h=2+h tends to 2. For h>0 the quotient [2(1+h)-1-1]/h=2 also tends to 2. The one-sided derivatives agree, so g is differentiable at 1 with derivative 2.
+  seconds: 5
+- item: bc-5-frq-b-q01
+  part: c
+  item_hash: a3659438657fa4d44f49963bf92dc72824cfa6ea304b348161da3e68aaaa2d37
+  answer: '32'
+  solution: Average value=(1/(5-2))∫₂⁵(3x²-2x)dx=(1/3)[x³-x²]₂⁵=((125-25)-(8-4))/3=96/3=32.
+  seconds: 4
+- item: bc-5-frq-b-q01
+  part: d
+  item_hash: 9246f8268b37228cde187f318d2c5b1166bc3076e144cc7637b69a6f966cb7ff
+  answer: F(x)=x⁴+2x, F(1)-F(-2)=-9
+  solution: By the power rule F(x)=x⁴+2x has F'(x)=4x³+2. Upper endpoint minus lower gives F(1)-F(-2)=(1+2)-(16-4)=3-12=-9.
+  seconds: 5
+- item: bc-5-frq-b-q02
+  part: a
+  item_hash: 80829defad7f39fc89ec13a615b83e9fa991aea3574d1f9b06b02a42044ace4c
+  answer: A'=[ln(4/5)/3]A, A(0)=120 mg, A(t)=120(4/5)^(t/3) mg.
+  solution: Proportional change means A'=kA, A(0)=120 mg, with constant k in h⁻¹. For positive mass, integrating dA/A=k dt gives ln(A/120)=kt, hence A=120e^(kt). Since 96=120e^(3k), k=ln(4/5)/3 h⁻¹<0. Therefore A(t)=120(4/5)^(t/3) mg. Differentiation multiplies A by ln(4/5)/3 as required, and A(0)=120(4/5)^0=120 mg while A(3)=120(4/5)=96 mg.
+  seconds: 7
+- item: bc-5-frq-b-q02
+  part: b
+  item_hash: 09e6fac154b80ce8c63c0e02cf9732fc42d7618b3c2d31149cfc93547784e94a
+  answer: A'(t)=40ln(4/5)(4/5)^(t/3) mg/h
+  solution: Differentiate 120(4/5)^(t/3) with respect to hours. The chain rule gives A'(t)=120(4/5)^(t/3)ln(4/5)·(1/3)=40ln(4/5)(4/5)^(t/3) mg/h, negative because ln(4/5)<0.
+  seconds: 5
+- item: bc-5-frq-b-q02
+  part: c
+  item_hash: 82353c63ccea528df7e27a54213e684841d3f4161bb6d19f942e992f4809a5ad
+  answer: 9 hours, uniquely
+  solution: Set 120(4/5)^(t/3)=61.44. Dividing by 120 gives (4/5)^(t/3)=0.512=64/125=(4/5)^3. Thus t/3=3 and t=9 hours. Since A(t)>0 and A'(t)=[ln(4/5)/3]A(t)<0 throughout t≥0, A is strictly decreasing and this time is unique.
+  seconds: 11
+- item: bc-5-frq-b-q02
+  part: d
+  item_hash: 7923a17e0b46d92de5b197adc076f109559c7120223588fc74720d5bd596c23c
+  answer: h⁻¹ (per hour)
+  solution: From A'=kA, k=A'/A. Dividing milligrams per hour by milligrams leaves inverse hours, h⁻¹.
+  seconds: 5
+- item: bc-5-frq-b-q03
+  part: a
+  item_hash: 5c7ea36d36e78e413db5489326e579193d0d3072b5409224f3f75f2a00863f14
+  answer: t=1/2
+  solution: Here x'=2t and y'=3t²-2. At 0, x'=0 while y'=-2, so there is no finite slope there. For t>0, set (3t²-2)/(2t)=-5/4. Clearing denominators gives 6t²+5t-4=0, or (3t+4)(2t-1)=0. The roots are -4/3 and 1/2. Only 1/2 lies in (0,1], where the denominator is nonzero, proving uniqueness.
+  seconds: 7
+- item: bc-5-frq-b-q03
+  part: b
+  item_hash: 37790c12372d45981a238cdc08f32c50f1824ba20462207d3d6ea720e4e5ea1c
+  answer: 45/16
+  solution: From 1+t²=13/9 and t≥0, t=2/3. The slope is (3t²-2)/(2t)=3t/2-1/t. Differentiate with respect to t and divide by dx/dt to obtain d²y/dx²=(3/2+1/t²)/(2t). At t=2/3 this is (3/2+9/4)/(4/3)=(15/4)(3/4)=45/16.
+  seconds: 6
+- item: bc-5-frq-b-q03
+  part: c
+  item_hash: 62e796a3168f273365f1ea5212c7c2c3167ef60b5329cc8d0df940fe733e1bd0
+  answer: -14/15
+  solution: Since dx=2t dt, ∫y dx=∫₀¹(t³-2t)2t dt. Integrate by parts with u=t³-2t and dv=2t dt, so du=(3t²-2)dt and v=t². This gives [t²(t³-2t)]₀¹-∫₀¹t²(3t²-2)dt=-1-[3t⁵/5-2t³/3]₀¹=-1-3/5+2/3=-14/15.
+  seconds: 7
+- item: bc-5-frq-b-q03
+  part: d
+  item_hash: 334de98aee21e3038e56719b0154f547313e74f3e2d132d7a725760415e6bbfd
+  answer: ∫_{3/2}^2 √(1+(3x-5)²/[4(x-1)]) dx
+  solution: Because t≥0, x=1+t² gives t=√(x-1), increasing from 1/√2 to 1 as x goes from 3/2 to 2. This traces the segment once. Substituting into dy/dx=(3t²-2)/(2t) gives (3x-5)/(2√(x-1)). Since ds=√(1+(dy/dx)²)dx for increasing x, the length is ∫_{3/2}^2 √(1+(3x-5)²/[4(x-1)]) dx.
+  seconds: 8
+- item: bc-5-frq-b-q04
+  part: a
+  item_hash: 0171a3f0247057f7b5a0897f9e89140ead62a93b181f1288b1955a89a69a7d5b
+  answer: Σ_{n=0}^∞ (-1)^n x^(2n+2)/[(2n+1)(2n+2)] = x²/2 - x⁴/12 + x⁶/30 - x⁸/56 + ⋯
+  solution: For |u|<1, the geometric series gives 1/(1+u²)=Σ_{n=0}^∞(-1)^n u^(2n). Power series can be integrated term by term inside their radius of convergence, so integration from 0 to t gives arctan t=Σ_{n=0}^∞(-1)^n t^(2n+1)/(2n+1), using arctan 0=0. Integrating again from 0 to x<1 gives F(x)=Σ_{n=0}^∞(-1)^n x^(2n+2)/[(2n+1)(2n+2)]=x²/2-x⁴/12+x⁶/30-x⁸/56+⋯.
+  seconds: 7
+- item: bc-5-frq-b-q04
+  part: b
+  item_hash: 09a03330185eb9293256b2b39451075f6af5dcf89077030d0691e99181c24fa9
+  answer: 9/20, an overestimate with 0<9/20-F(1)<1/56<1/50.
+  solution: At x=1 the sum is S=1/2-1/12+1/30=(30-5+2)/60=9/20. To handle the endpoint, use the exact identity 1/(1+u²)=1-u²+u⁴-u⁶/(1+u²). Integrating first from 0 to t and then from t=0 to 1 yields S-F(1)=∫₀¹∫₀ᵗ u⁶/(1+u²) du dt. For u>0 the integrand is positive and strictly less than u⁶. Thus 0<S-F(1)<∫₀¹ t⁷/7 dt=1/56<1/50, so S is an overestimate.
+  seconds: 7
+- item: bc-5-frq-b-q04
+  part: c
+  item_hash: 0a2dce1fe16a0910d5993f8d4332770f2fa70ee0950681807cd2416733ea2dba
+  answer: Absolutely convergent.
+  solution: At x=1 the series of absolute values is Σ_{n=0}^∞ 1/[(2n+1)(2n+2)]. For n≥0 each factor in the denominator is at least n+1, so the terms are positive and at most 1/(n+1)². Since Σ_{n=0}^∞ 1/(n+1)² is a convergent p-series with p=2>1, direct comparison proves absolute convergence.
+  seconds: 6
