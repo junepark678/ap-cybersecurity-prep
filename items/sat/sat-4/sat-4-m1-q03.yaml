@@ -38,7 +38,7 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. Random assignment supports a causal conclusion for this study, so claiming that the difference can only be an association overlooks the design.
 - type: paragraph
-  text: Choice D is incorrect. The randomized comparison supports an effect of the program in the study, but it does not prove that every participant or every population will have the same outcome.
+  text: Choice D is incorrect. Random assignment supports a causal inference about the program for these participants, but the study describes no representative sampling that would justify extending the effect to all populations.
 distractors:
 - option: A
   error: treats-different-rates-as-equal

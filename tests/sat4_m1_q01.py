@@ -138,13 +138,15 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     checks.need(pp * ct - cp * pt == answer * pt * ct / 100, "cross-product difference disagrees")
     checks.need(
-        practice_rate == Fraction(3, 4) and comparison_rate == Fraction(3, 5), "rates differ"
+        practice_rate == Fraction(7, 8) and comparison_rate == Fraction(3, 5), "rates differ"
     )
     checks.keyed(item, ["B"])
     choices = item["options"]
     checks.need("equal pass rates" in choices["A"], "A no longer represents equal rates")
     checks.need("participants chose" in choices["C"], "C no longer misreads random assignment")
     checks.need("all populations" in choices["D"], "D no longer overgeneralizes")
+    d_rationale = item["rationale"][3]["text"]
+    checks.need("these participants" in d_rationale and "all populations" in d_rationale, "D rationale fails to distinguish causal scope and generalization")
     checks.need("randomized study" in item["stem"][0]["text"], "study is not randomized")
     checks.need(
         "larger than chance" in item["rationale"][0]["text"],

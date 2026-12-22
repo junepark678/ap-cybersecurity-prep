@@ -24,56 +24,58 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: read-linear-function-initial-value
-  concept: slope-intercept-form
+  task_shape: compare-two-linear-model-outputs
+  concept: compare-linear-functions
   evidence_kind: coordinate-graph-with-marked-points
-  direction: find-output-at-zero-input
+  direction: compare-outputs-at-specified-input
 stem:
 - type: paragraph
-  text: A workshop uses a setting x to control a machine output y. The graph shows the relationship between
-    the setting and the output. What output does the line predict when the setting is zero?
+  text: A workshop compares two machine settings, x, and their output, y. The graph shows two straight-line models. At a setting of <<target>>, how much greater is the output predicted by Model A than by Model B?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. Between (1, 4) and (4, 13), output rises 13 − 4 = 9 over 4 − 1 = 3 setting
-    units, so the rate is 3. Moving backward one setting unit from (1, 4) gives an output of 4 − 3 = 1
-    at setting zero. Equivalently, the line has equation y = 3x + 1, whose constant term is the starting
-    output.
+  text: Choice A is correct. Model A rises (13 − 4)/(4 − 1) = 3 output units per setting unit. Using (1, 4), its output at 5 is 4 + 3(5 − 1) = 16. Model B rises (11 − 5)/(4 − 1) = 2 per unit; using (1, 5), its output at 5 is 5 + 2(5 − 1) = 13. The difference is 16 − 13 = 3. Equivalently, the models are y=3x+1 and y=2x+3.
 - type: paragraph
-  text: Choice B is incorrect. Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+  text: Choice B is incorrect. Uses the difference in rates, 3−2=1, as though it were the output difference at the requested setting.
 - type: paragraph
-  text: Choice C is incorrect. Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
+  text: Choice C is incorrect. Reports Model B's output of 11 at x=4 as the difference.
 - type: paragraph
-  text: Choice D is incorrect. Reports the output 13 at the marked setting x = 4 instead of finding the output when x is zero.
+  text: Choice D is incorrect. Finds Model A's output of 16 but does not subtract Model B's output at the requested setting.
 distractors:
 - option: B
-  error: reports-first-marked-output
-  note: Reports the output 4 at the marked setting x = 1 instead of moving back one unit to setting zero.
+  error: uses-rate-difference
+  note: Uses the rate difference 3−2=1 as the output difference.
 - option: C
-  error: adds-rate-instead-of-subtracting
-  note: Adds the rate of 3 to the output 4 at x = 1 instead of subtracting the rate to move back to x = 0, giving 7.
+  error: reports-other-model-marked-output
+  note: Reports Model B's marked output of 11 as the difference.
 - option: D
-  error: reports-second-marked-output
-  note: Reports the plotted output 13 at the marked setting x = 4 instead of finding the output when x is zero.
-skeleton: Use two marked points to determine the linear rate of change and then find the output when the
-  input is zero.
+  error: uses-rate-difference
+  note: Uses Model A's output 16 without subtracting Model B's output at the target.
+skeleton: Derive each linear rate from its marked points, evaluate both models at the requested setting, and compare.
 params:
   rate: 3
   initial: 1
-task: What output does the line predict when the setting is zero?
+  target: 5
+  rate_b: 2
+  initial_b: 3
+task: At a setting of 5, how much greater is the output predicted by Model A than by Model B?
 bindings:
+- in: stem
+  text: A workshop compares two machine settings, x, and their output, y. The graph shows two straight-line models. At a setting of <<target>>, how much greater is the output predicted by Model A than by Model B?
 - in: figure
-  at: curves.output.expr
+  at: curves.a.expr
   text: <<rate>>*x+<<initial>>
+- in: figure
+  at: curves.b.expr
+  text: <<rate_b>>*x+<<initial_b>>
 options:
-  A: '1'
-  B: '4'
-  C: '7'
-  D: '13'
+  A: '3'
+  B: '6'
+  C: '11'
+  D: '16'
 key: A
 figure:
   spec: figures/sat-4-m1-q10.fig.yaml
   svg: figures/sat-4-m1-q10.svg
-  alt: Graph of the curve output on the interval from x = 1 to 5, with 2 marked points.
-  long_description: Reading from left to right, the curve output starts at (1, 4), rises to (5, 16). The
-    curve output has the marked points (1, 4) (labelled) and (4, 13) (labelled).
+  alt: Graph of the curves a and b on the interval from x = 1 to 5, with 4 marked points.
+  long_description: Reading from left to right, the curve a starts at (1, 4), rises to (5, 16). Reading from left to right, the curve b starts at (1, 5), rises to (5, 13). The curve a has the marked points (1, 4) (labelled) and (4, 13) (labelled). The curve b has the marked points (1, 5) (labelled) and (4, 11) (labelled).

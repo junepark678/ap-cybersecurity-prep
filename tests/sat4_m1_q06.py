@@ -207,43 +207,28 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q10") if item is None else item
-    rate, initial = checks.inputs(
-        item,
-        "rate",
-        "initial",
-        task="What output does the line predict when the setting is zero?",
-        bindings=[checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.output.expr")],
+    rate_a, intercept_a = checks.inputs(
+        item, "rate", "initial", "rate_b", "initial_b", "target",
+        task="At a setting of 5, how much greater is the output predicted by Model A than by Model B?",
+        bindings=[checks.bound("stem", "A workshop compares two machine settings, x, and their output, y. The graph shows two straight-line models. At a setting of <<target>>, how much greater is the output predicted by Model A than by Model B?"), checks.bound("figure", "<<rate>>*x+<<initial>>", "curves.a.expr"), ],
     )
-    spec = _figure(item, f"{rate}*x+{initial}", "output")
-    points = spec["points"]
-    p1 = next(p for p in points if p["x"] == 1)
-    p4 = next(p for p in points if p["x"] == 4)
-    from_points = Fraction(p4["y"] - p1["y"], p4["x"] - p1["x"])
-    intercept = Fraction(p1["y"]) - from_points * p1["x"]
-    checks.need(
-        (p1["y"], p4["y"], from_points, intercept) == (4, 13, 3, 1),
-        "marked points do not yield the stated intercept",
-    )
-    checks.need(intercept == rate * 0 + initial, "line equation gives another intercept")
+    spec = _figure(item, f"{rate_a}*x+{intercept_a}", "a")
+    curves = {c["id"]: c["expr"] for c in spec["curves"]}
+    checks.need(curves == {"a": "3*x+1", "b": "2*x+3"}, "model equations or distinct slopes differ")
+    pts = {(p["curve"], p["x"]): p["y"] for p in spec["points"]}
+    slope_a = Fraction(pts["a", 4]-pts["a", 1], 3)
+    slope_b = Fraction(pts["b", 4]-pts["b", 1], 3)
+    out_a = pts["a", 1] + slope_a * 4
+    out_b = pts["b", 1] + slope_b * 4
+    diff = out_a - out_b
+    checks.need((slope_a, slope_b, out_a, out_b, diff) == (3, 2, 16, 13, 3), "two-model comparison differs")
+    checks.need(3*5+1- (2*5+3) == diff, "equation evaluation disagrees with marked-point rates")
     options = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in options.items() if value == intercept])
-    wrong = {
-        "reports-first-marked-output": p1["y"],
-        "adds-rate-instead-of-subtracting": p1["y"] + from_points,
-        "reports-second-marked-output": p4["y"],
-    }
+    checks.keyed(item, [letter for letter, value in options.items() if value == diff])
+    wrong = {"subtracts-marked-from-target-output": out_a-pts["b", 4], "uses-other-model-marked-output": pts["b", 4], "omits-second-model-output": out_a}
     for d in item["distractors"]:
         checks.need(options[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record(
-        "exact",
-        f"slope {from_points}, y-intercept {intercept}",
-        [
-            "slope and backward step from marked points",
-            "derive intercept from two-point linear equation",
-        ],
-        [intercept],
-    )
-
+    return checks.record("exact", f"A(5)={out_a}, B(5)={out_b}; difference={diff}", ["derive rates from marked points", "evaluate both line equations"], [diff])
 
 def records() -> dict[str, dict[str, Any]]:
     return {

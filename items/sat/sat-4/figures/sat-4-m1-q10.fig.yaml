@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-4-m1-q10
 kind: function-graph
-title: Workshop output by setting
+title: Compare workshop models
 window:
   x:
   - 1
@@ -13,13 +13,18 @@ grid:
   step: 1
 scale: 25
 curves:
-- id: output
+- id: a
   expr: 3*x+1
   domain:
   - 1
   - 5
+- id: b
+  expr: <<rate_b>>*x+<<initial_b>>
+  domain:
+  - 1
+  - 5
 points:
-- curve: output
+- curve: a
   x: 1
   y: 4
   mark: filled
@@ -27,7 +32,7 @@ points:
     text: (1, 4)
     dx: 8
     dy: -8
-- curve: output
+- curve: a
   x: 4
   y: 13
   mark: filled
@@ -35,3 +40,19 @@ points:
     text: (4, 13)
     dx: -48
     dy: 14
+- curve: b
+  x: 1
+  y: 5
+  mark: filled
+  label:
+    text: (1, 5)
+    dx: 8
+    dy: 12
+- curve: b
+  x: 4
+  y: 11
+  mark: filled
+  label:
+    text: (4, 11)
+    dx: 8
+    dy: -8

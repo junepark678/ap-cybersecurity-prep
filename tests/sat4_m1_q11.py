@@ -49,7 +49,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q12") if item is None else item
     shift, slope, intercept = checks.inputs(
         item, "shift", "slope", "intercept",
-        task="What is the positive x-coordinate of an intersection of the graphs?",
+        task="What is the x-coordinate of their intersection?",
         bindings=[checks.bound("stem", "A graphing calculator displays (y=x^2+<<shift>>) and (y=<<slope>>x+<<intercept>>). What is the positive x-coordinate of an intersection of the graphs?")],  # noqa: E501
     )
     checks.need((shift, slope, intercept) == (2, 3, 12), "intersection parameters changed")
