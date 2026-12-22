@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-4-m2-upper-q05
+kind: function-graph
+title: Graph of y = g(x)
+window:
+  x:
+  - -4
+  - 5
+  y:
+  - -16
+  - 12
+grid:
+  step: 1
+label_every: 1
+scale: 16
+curves:
+- id: g
+  expr: (x-1)^2-15
+  domain:
+  - -4
+  - 5
+  label:
+    text: y = g(x)
+    x: '-5.5'
+    y: '1'

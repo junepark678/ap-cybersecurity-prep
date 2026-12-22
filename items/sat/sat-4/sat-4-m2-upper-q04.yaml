@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: scale-rate-to-time
+  concept: constant-ratio
+  evidence_kind: contextual-quantities
+  direction: find-total-volume
+stem:
+- type: paragraph
+  text: A dispenser fills a container at a constant rate of 42 liters every 6 minutes. At this rate, how
+    many liters does it dispense in 15 minutes?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The rate is 42 ÷ 6 = 7 liters per minute, so in 15 minutes the dispenser
+    releases 7 × 15 = 105 liters. Equivalently, 15 minutes is 15/6 of the measured interval, and 42 ×
+    15/6 = 105 liters.
+- type: paragraph
+  text: Choice A is incorrect. Uses 12 minutes rather than 15, giving 7 × 12 = 84 liters.
+- type: paragraph
+  text: Choice B is incorrect. Uses 14 minutes rather than 15, giving 7 × 14 = 98 liters.
+- type: paragraph
+  text: Choice D is incorrect. Uses 16 minutes rather than 15, giving 7 × 16 = 112 liters.
+distractors:
+- option: A
+  error: uses-twelve-minute-interval
+  note: Uses 12 minutes rather than 15, giving 7 × 12 = 84 liters.
+- option: B
+  error: uses-fourteen-minute-interval
+  note: Uses 14 minutes rather than 15, giving 7 × 14 = 98 liters.
+- option: D
+  error: uses-sixteen-minute-interval
+  note: Uses 16 minutes rather than 15, giving 7 × 16 = 112 liters.
+skeleton: Use a constant rate to scale a measured amount to a different time interval.
+params:
+  rate: 42
+  minutes: 6
+  elapsed: 15
+task: how many liters does it dispense in 15 minutes?
+bindings:
+- in: stem
+  text: A dispenser fills a container at a constant rate of <<rate>> liters every <<minutes>> minutes.
+    At this rate, how many liters does it dispense in <<elapsed>> minutes?
+options:
+  A: '84'
+  B: '98'
+  C: '105'
+  D: '112'
+key: C
+calculator_path:
+- op: evaluate
+  expr: 42/6*15
+  reads: '105'

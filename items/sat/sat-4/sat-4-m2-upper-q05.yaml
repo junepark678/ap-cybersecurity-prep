@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-lower-horizontal-intersection
+  concept: quadratic-function
+  evidence_kind: coordinate-graph
+  direction: find-smaller-solution
+stem:
+- type: paragraph
+  text: In the \(xy\)-plane, the graph of \(y=g(x)\) is shown.
+- type: figure
+- type: paragraph
+  text: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph is y=(x−1)^2−15, with vertex at (1,−15). At height y=1, the graph
+    is 16 units above the vertex, so the horizontal displacement from x=1 is 4 units. The intersections
+    have x=−3 and x=5; the smaller coordinate is −3. Equivalently, solving (x−1)^2−15=1 gives (x−1)^2=16,
+    so x=−3 or x=5.
+- type: paragraph
+  text: Choice B is incorrect. Reports the x-coordinate of the origin rather than a point where the curve
+    reaches the stated height.
+- type: paragraph
+  text: Choice C is incorrect. Reports the 4-unit horizontal displacement from the axis of symmetry, not
+    the x-coordinate.
+- type: paragraph
+  text: Choice D is incorrect. Uses the far endpoint of the displayed domain rather than the smaller intersection
+    instead of the smaller one.
+distractors:
+- option: B
+  error: reports-axis-origin
+  note: Reports the x-coordinate of the origin rather than a point where the curve reaches the stated
+    height.
+- option: C
+  error: reports-horizontal-distance
+  note: Reports the 4-unit horizontal displacement from the axis of symmetry, not the x-coordinate.
+- option: D
+  error: selects-right-intersection
+  note: Uses the far endpoint of the displayed domain rather than the smaller intersection instead of
+    the smaller one.
+skeleton: Use a displayed nonlinear graph to locate intersections with a horizontal level and select the
+  smaller horizontal coordinate.
+params:
+  h: 1
+  k: 15
+  power: 2
+  target: 1
+task: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=1\)?
+bindings:
+- in: stem
+  text: What is the smaller \(x\)-coordinate of a point on the graph where \(g(x)=<<target>>\)?
+- in: figure
+  at: curves.g.expr
+  text: (x-<<h>>)^<<power>>-<<k>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+options:
+  A: −3
+  B: '0'
+  C: '4'
+  D: '9'
+key: A
+figure:
+  spec: figures/sat-4-m2-upper-q05.fig.yaml
+  svg: figures/sat-4-m2-upper-q05.svg
+  alt: Graph of the curve y = g(x) on the interval from x = −4 to 5, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−4, 10), falls to a low
+    point at (1, −15) and rises to (5, 1). The curve y = g(x) crosses the x-axis from above to below at
+    x = about −2.87 and crosses the x-axis from below to above at x = about 4.87.
