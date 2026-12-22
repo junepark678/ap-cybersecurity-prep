@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q10
+slot:
+  number: 10
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-and-solve-one-equation
+  concept: linear-equation-two-variables
+  evidence_kind: contextual-coefficients
+  direction: find-second-variable
+stem:
+- type: paragraph
+  text: A community garden records the combined mass, in kilograms, of x soil bags and y compost bags
+    with the equation 3x + 4y = 40. If x = 4 soil bags are used, what value of y makes the equation true?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Substituting x = 4 gives 3(4) + 4y = 40, so 4y = 28 and y = 7. Checking,
+    3(4) + 4(7) = 40. The specified x-value reduces the single equation in two variables to an equation
+    in y.
+- type: paragraph
+  text: Choice A is incorrect. Reports the given value x = 4 as the value of y without solving the equation.
+- type: paragraph
+  text: 'Choice B is incorrect. Subtracts the x-term to get 28, but then divides by the sum 3 + 4 rather
+    than by the y-coefficient: If the x-term is mistakenly calculated as 20 instead of 12, then (40 − 20)/4 = 5.'
+- type: paragraph
+  text: 'Choice C is incorrect. After finding 4y = 28, subtracts the given x-value once more before dividing:
+    (28 − 4)/4 = 6.'
+distractors:
+- option: A
+  error: reports-given-variable
+  note: Reports the given value x = 4 as the value of y without solving the equation.
+- option: B
+  error: divides-by-sum-of-coefficients
+  note: 'Subtracts the x-term to get 28, but then divides by the sum 3 + 4 rather than by the y-coefficient:
+    If the x-term is mistakenly calculated as 20 instead of 12, then (40 − 20)/4 = 5.'
+- option: C
+  error: subtracts-given-value-again
+  note: 'After finding 4y = 28, subtracts the given x-value once more before dividing: (28 − 4)/4 = 6.'
+skeleton: Substitute the specified value of one variable in a single linear equation in two variables,
+  then solve for the other variable.
+params:
+  soil: 3
+  compost: 4
+  total: 40
+  count: 4
+task: what value of y makes the equation true?
+bindings:
+- in: stem
+  text: A community garden records the combined mass, in kilograms, of x soil bags and y compost bags
+    with the equation <<soil>>x + <<compost>>y = <<total>>. If x = <<count>> soil bags are used, what
+    value of y makes the equation true?
+options:
+  A: '4'
+  B: '5'
+  C: '6'
+  D: '7'
+key: D
