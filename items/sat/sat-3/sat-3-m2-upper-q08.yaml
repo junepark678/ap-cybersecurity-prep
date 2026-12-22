@@ -30,45 +30,45 @@ fingerprint:
   direction: find-solution-set
 stem:
 - type: paragraph
-  text: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?
+  text: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Distribute −3: −6x + 3 ≤ 4x + 7. Subtract 4x and 3 to get −10x ≤ 4. Dividing
-    by −10 reverses the inequality, so x ≥ −2/5. At x = 0 the inequality is true, consistent with this
+  text: 'Choice C is correct. Distribute −3: −6x + 3 ≤ 4x + 13. Subtract 4x and 3 to get −10x ≤ 10. Dividing
+    by −10 reverses the inequality, so x ≥ −1. At x = 0 the inequality is true, consistent with this
     solution set.'
 - type: paragraph
-  text: Choice A is incorrect. Distributes −3 as −6x − 3, then obtains −10x ≤ 10 and incorrectly reverses
-    on division, giving x ≥ −1; the resulting boundary does not satisfy the original inequality.
+  text: Choice A is incorrect. Distributes −3 as −6x − 3, then obtains −10x ≤ 16. Dividing by −10 correctly
+    reverses the inequality, giving x ≥ −8/5; that boundary does not satisfy the original inequality.
 - type: paragraph
-  text: Choice B is incorrect. Reaches −10x ≤ 4 but fails to reverse the inequality when dividing by −10,
-    giving x ≤ −2/5.
+  text: Choice B is incorrect. Reaches −10x ≤ 10 but fails to reverse the inequality when dividing by −10,
+    giving x ≤ −1.
 - type: paragraph
-  text: Choice D is incorrect. Moves the constant terms to get −10x ≤ 4 but changes 4 to −4, then divides
-    by −10 and reverses the sign, giving x ≥ 2/5.
+  text: Choice D is incorrect. Moves the constant terms to get −10x ≤ 10 but changes 10 to −10, then divides
+    by −10 and reverses the sign, giving x ≥ 1.
 distractors:
 - option: A
   error: distributes-negative-factor-with-wrong-sign
-  note: Distributes −3 as −6x − 3, then obtains −10x ≤ 10 and incorrectly reverses on division, giving x ≥ −1; the resulting boundary does not satisfy the original inequality.
+  note: Distributes −3 as −6x − 3, then obtains −10x ≤ 16. Dividing by −10 correctly reverses the inequality, giving x ≥ −8/5; that boundary does not satisfy the original inequality.
 - option: B
   error: fails-to-reverse-on-negative-division
-  note: Reaches −10x ≤ 4 but fails to reverse the inequality when dividing by −10, giving x ≤ −2/5.
+  note: Reaches −10x ≤ 10 but fails to reverse the inequality when dividing by −10, giving x ≤ −1.
 - option: D
   error: changes-constant-sign
-  note: Moves the constant terms to get −10x ≤ 4 but changes 4 to −4, then divides by −10 and reverses the sign, giving x ≥ 2/5.
+  note: Moves the constant terms to get −10x ≤ 10 but changes 10 to −10, then divides by −10 and reverses the sign, giving x ≥ 1.
 skeleton: Distribute a factor, collect variable terms, and solve a linear inequality.
 params:
   a: -3
   b: 2
   c: 1
   d: 4
-  e: 7
-task: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?
+  e: 13
+task: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 13?
 bindings:
 - in: stem
   text: Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?
 options:
-  A: x ≥ −1
-  B: x ≤ −2/5
-  C: x ≥ −2/5
-  D: x ≥ 2/5
+  A: x ≥ −8/5
+  B: x ≤ −1
+  C: x ≥ −1
+  D: x ≥ 1
 key: C
