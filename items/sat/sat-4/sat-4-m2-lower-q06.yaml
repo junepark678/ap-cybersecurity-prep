@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-inequality-context
+  concept: distribute-and-isolate
+  evidence_kind: quantity-bound
+  direction: solve-for-input
+stem:
+- type: paragraph
+  text: A machine has 12 pages queued and adds 6 pages for each batch. To keep the total below 60 pages,
+    which condition must the number x of batches satisfy?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The total is 6x + 12, so 6x + 12 < 60. Subtracting 12 gives 6x < 48, and
+    dividing by 6 gives x < 8.
+- type: paragraph
+  text: Choice A is incorrect. Subtracting 18 instead of 12 gives 6x < 42, so x < 7.
+- type: paragraph
+  text: Choice C is incorrect. Subtracting only 6 from 60 gives 6x < 54, so x < 9.
+- type: paragraph
+  text: Choice D is incorrect. Ignoring the 12 pages gives 6x < 60, so x < 10.
+distractors:
+- option: A
+  error: wrong-subtraction
+  note: Subtracting 18 instead of 12 gives 6x < 42, so x < 7.
+- option: C
+  error: subtracts-one-term
+  note: Subtracting only 6 from 60 gives 6x < 54, so x < 9.
+- option: D
+  error: omits-fixed-amount
+  note: Ignoring the 12 pages gives 6x < 60, so x < 10.
+skeleton: Translate a contextual upper bound into a linear inequality and solve it for the number of batches.
+params:
+  start: 12
+  rate: 6
+  limit: 60
+task: which condition must the number x of batches satisfy?
+bindings:
+- in: stem
+  text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. To keep the total
+    below <<limit>> pages, which condition must the number x of batches satisfy?
+options:
+  A: x < 7
+  B: x < 8
+  C: x < 9
+  D: x < 10
+key: B
