@@ -30,49 +30,50 @@ fingerprint:
   direction: find-total-volume
 stem:
 - type: paragraph
-  text: A dispenser fills a container at a constant rate of 42 liters every 6 minutes. At this rate, how
-    many liters does it dispense in 1.5 hours?
+  text: A tank contains 168 liters of water. A dispenser adds water at a constant rate of 42 liters every
+    6 minutes. How many minutes will it take for the tank to contain 798 liters?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Convert 1.5 hours to 90 minutes, then use the rate 42 ÷ 6 = 7 liters per
-    minute. The dispenser releases 7 × 90 = 630 liters. Equivalently, 90 minutes is 15 six-minute
-    intervals, and 15 × 42 = 630 liters.
+  text: Choice C is correct. The dispenser must add 798 − 168 = 630 liters. Its rate is 42 ÷ 6 = 7
+    liters per minute, so the required time is 630 ÷ 7 = 90 minutes. Equivalently, 630 liters is 15
+    batches of 42 liters, and 15 batches take 15 × 6 = 90 minutes.
 - type: paragraph
-  text: Choice A is incorrect. Uses 1.5 as minutes rather than converting hours to minutes, giving
-    7 × 1.5 = 10.5 liters.
+  text: Choice A is incorrect. Dividing the required 630 liters by 42 gives 15 six-minute intervals;
+    reporting the number of intervals as minutes gives 15.
 - type: paragraph
-  text: Choice B is incorrect. Converts the elapsed time correctly but reports the 90 minutes as if
-    they were 90 liters.
+  text: Choice B is incorrect. Divides the target amount, 798 liters, by 42 liters per batch and
+    reports 19 batches as 19 minutes, without subtracting the water already in the tank.
 - type: paragraph
-  text: Choice D is incorrect. Multiplies 42 liters by 90 minutes without dividing by the 6-minute
-    interval, giving 3,780.
+  text: Choice D is incorrect. Subtracts 42 liters, rather than the starting 168 liters, from the
+    798-liter target. The resulting 756 liters correspond to 18 batches, or 108 minutes.
 distractors:
 - option: A
-  error: treats-hours-as-minutes
-  note: Uses 1.5 as minutes rather than converting hours to minutes, giving 7 × 1.5 = 10.5 liters.
+  error: reports-batches-as-minutes
+  note: Dividing the required 630 liters by 42 gives 15 six-minute intervals; reporting the number of intervals as minutes gives 15.
 - option: B
-  error: reports-converted-time
-  note: Converts the elapsed time correctly but reports the 90 minutes as if they were 90 liters.
+  error: ignores-starting-volume
+  note: Divides the target amount, 798 liters, by 42 liters per batch and reports 19 batches as 19 minutes, without subtracting the water already in the tank.
 - option: D
-  error: omits-rate-division
-  note: Multiplies 42 liters by 90 minutes without dividing by the 6-minute interval, giving 3,780.
-skeleton: Convert an elapsed time to minutes and use a constant rate to find the total volume.
+  error: scales-target-instead-of-increase
+  note: Subtracts 42 liters, rather than the starting 168 liters, from the 798-liter target. The resulting 756 liters correspond to 18 batches, or 108 minutes.
+skeleton: Find the volume to add, then use a constant rate to find the required time.
 params:
   rate: 42
   minutes: 6
-  elapsed: 1.5
-task: how many liters does it dispense in 1.5 hours?
+  start: 168
+  target: 798
+task: How many minutes will it take for the tank to contain 798 liters?
 bindings:
 - in: stem
-  text: A dispenser fills a container at a constant rate of <<rate>> liters every <<minutes>> minutes.
-    At this rate, how many liters does it dispense in <<elapsed>> hours?
+  text: A tank contains <<start>> liters of water. A dispenser adds water at a constant rate of <<rate>> liters every
+    <<minutes>> minutes. How many minutes will it take for the tank to contain <<target>> liters?
 options:
-  A: '10.5'
-  B: '90.0'
-  C: '630.0'
-  D: '3780.0'
+  A: '15'
+  B: '19'
+  C: '90'
+  D: '108'
 key: C
 calculator_path:
 - op: evaluate
-  expr: 42/6*(1.5*60)
-  reads: '630'
+  expr: (798-168)/(42/6)
+  reads: '90'
