@@ -31,27 +31,27 @@ passage:
   kind: text
   paragraphs:
   - During a survey of harbor records, archivists found that several shipping logs named the same
-    vessel differently. One clerk compared the dates in each log with port registers______ against
+    vessel differently. One clerk compared the dates in each log with port ______ against
     newspaper reports. The paired checks helped archivists distinguish ships that shared similar
     names.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', another clerk checked the dates'
-  B: and then checked those dates
-  C: ; the dates being checked
-  D: ', with another clerk checked the dates'
+  A: 'registers, another clerk checked the dates'
+  B: registers and then checked those dates
+  C: 'registers; the dates being checked'
+  D: 'registers, with another clerk checked the dates'
 key: B
 support:
   quotes:
-  - One clerk compared the dates in each log with port registers
+  - with port registers and then checked those dates
   - against newspaper reports
   convention: compound-predicate-with-sequencing-adverb
 rationale:
 - type: paragraph
-  text: Choice B is correct. “And then checked the dates” shares the subject “One clerk” with “compared”
-    and makes “the dates” the explicit object of both comparisons; no comma separates the compound
+  text: Choice B is correct. “and then checked those dates” shares the subject “One clerk” with “compared”
+    and makes “those dates” refer back to “the dates in each log”; no comma separates the compound
     predicate.
 - type: paragraph
   text: Choice A is incorrect. The comma alone joins the independent clauses “One clerk compared
