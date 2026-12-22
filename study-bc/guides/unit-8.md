@@ -136,6 +136,6 @@ A small horizontal change \(dx\) and vertical change \(dy=f'(x)\,dx\) form a seg
 
 ### Error check
 
-The endpoint chord has length \(\sqrt{(\pi/4)^2+(\ln\sqrt2)^2}\), about \(0.86\), which is less than \(L=\ln(1+\sqrt2)\), about \(0.88\), as it should. (More precisely, squaring gives chord squared about \(0.737\) and arc length squared about \(0.777\).)
+The endpoint chord has length \(\sqrt{(\pi/4)^2+(\ln\sqrt2)^2}\), about \(0.86\), which is less than \(L=\ln(1+\sqrt2)\), about \(0.88\), as it should.
 
 [Practice arc length of a smooth planar curve](../practice/unit-8.md#arc-length-of-a-smooth-planar-curve)
