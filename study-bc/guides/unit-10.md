@@ -141,15 +141,22 @@ For a power series centered at \(c\), find the radius \(R\) using a ratio or roo
 
 ### Worked example
 
-Find the interval for \(\sum_{n=1}^\infty n(x-1)^n\). At the center \(x=1\) every term is zero. Elsewhere the ratio of successive absolute terms is \(\frac{n+1}{n}|x-1|\), which tends to \(|x-1|\). The radius is \(1\). At \(x=0\) the terms are \(n(-1)^n\), and at \(x=2\) they are \(n\). Neither sequence tends to zero, so the interval is \((0,2)\).
+Find the interval of convergence of \(\sum_{n=1}^\infty (x+5)^n/(2n)!\).
+At the center \(x=-5\) every term is zero. Elsewhere the ratio of successive
+absolute terms is \(|x+5|/[(2n+2)(2n+1)]\), which tends to zero for each
+fixed \(x\). The radius is infinite and the interval is \((-\infty,\infty)\).
 
 ### Why it works
 
-Inside the radius the ratio limit is below one. Outside it is above one. At the endpoints that geometric ratio argument gives one and cannot decide convergence.
+For any fixed input the factorial in the denominator eventually grows faster
+than the numerator. The ratio test gives absolute convergence even far from
+the center.
 
 ### Error check
 
-At each endpoint the ratio limit is \(1\). The term test rules out both endpoints, even though the signs alternate at \(x=0\).
+There are no finite endpoints to test here. If the radius is finite and
+positive, substitute both endpoints into the original series. A ratio limit
+of one leaves convergence undecided.
 
 [Practice radius and interval of convergence](../practice/unit-10.md#radius-and-interval-of-convergence)
 
