@@ -43,12 +43,17 @@ Q13_BINDINGS = [
         r"In the expression \((x+<<a>>)^{<<p>>}+(<<b>>x-<<c>>)^{<<p>>}\), what is the coefficient of \(x\) after the expression is expanded and like terms are combined?",  # noqa: E501
     )
 ]
-Q14_TASK = "What is its area?"
+Q14_TASK = "What is the area of the triangle?"
 Q14_BINDINGS = [
-    bound("path", "<<base>>*<<height>>/2"),
-    bound("figure", "Triangle diagram", "title"),
-    bound("figure", "<<base>>", "segments.ab.label"),
-    bound("figure", "<<height>>", "segments.ac.label"),
+    bound(
+        "stem",
+        "The figure shows a right triangle with a leg of <<leg>> units and a hypotenuse of "
+        "<<hypotenuse>> units. What is the area of the triangle?",
+    ),
+    bound("path", "<<leg>>*sqrt(<<hypotenuse>>^2-<<leg>>^2)/2"),
+    bound("figure", "Right triangle", "title"),
+    bound("figure", "<<leg>>", "segments.ab.label"),
+    bound("figure", "<<hypotenuse>>", "segments.bc.label"),
 ]
 Q15_TASK = "What is the value of g(3)?"
 Q15_BINDINGS = [
@@ -138,31 +143,41 @@ def check_q13(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q14(item: dict[str, Any]) -> dict[str, Any]:
-    base, height = inputs(item, "base", "height", task=Q14_TASK, bindings=Q14_BINDINGS)
+    leg, hypotenuse = inputs(
+        item, "leg", "hypotenuse", task=Q14_TASK, bindings=Q14_BINDINGS
+    )
     spec = load_yaml(ITEMS / item["figure"]["spec"])
     svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "triangle SVG disagrees with spec")
     need(
-        spec["segments"][0]["label"] == str(base)
-        and spec["segments"][1]["label"] == str(height)
+        spec["segments"][0]["label"] == str(leg)
+        and spec["segments"][2]["label"] == str(hypotenuse)
         and spec["angles"][0]["right"],
-        "figure does not show the stated perpendicular sides",
+        "figure does not show the stated leg, hypotenuse, and right angle",
     )
-    answer = base * height / 2
-    need(answer * 2 == base * height, "triangle area does not double to rectangle area")
+    need(
+        spec["segments"][0]["from"] == "A" and spec["segments"][0]["to"] == "B",
+        "leg placement differs",
+    )
+    missing_leg = (hypotenuse**2 - leg**2) ** Fraction(1, 2)
+    need(missing_leg**2 + leg**2 == hypotenuse**2, "Pythagorean recovery fails")
+    answer = leg * missing_leg / 2
+    need(answer == missing_leg * (leg / 2), "two area arrangements disagree")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
     mistakes = {
-        "adds-side-lengths": base + height,
-        "adds-side-lengths-and-unit": base + 2 * height,
-        "squares-height-after-halving": base * height * height / 3,
+        "uses-hypotenuse-as-height": leg * hypotenuse / 2,
+        "rounds-sqrt-of-sum-of-squares": (
+            leg * round((hypotenuse**2 + leg**2) ** Fraction(1, 2)) / 2
+        ),
+        "adds-leg-and-hypotenuse-for-missing-leg": leg * (leg + hypotenuse) / 2,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == mistakes[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "structural",
-        "figure labels, right angle, and area by rectangle and formula",
-        ["base-times-height-over-two", "half-rectangle"],
+        "figure labels, right angle, missing leg by Pythagorean theorem, and triangle area",
+        ["pythagorean-subtraction-then-area", "leg-pair-check-and-half-product"],
     )
 
 
@@ -249,3 +264,17 @@ def test_changed_param_fails() -> None:
     item["params"]["price"] = 200
     with pytest.raises(CheckFailure):
         check_q11(item)
+
+
+def test_q14_changed_key_fails() -> None:
+    item = load("sat-3-m2-lower-q14")
+    item["key"] = "B"
+    with pytest.raises(CheckFailure):
+        check_q14(item)
+
+
+def test_q14_changed_param_fails() -> None:
+    item = load("sat-3-m2-lower-q14")
+    item["params"]["leg"] = 12
+    with pytest.raises(CheckFailure):
+        check_q14(item)

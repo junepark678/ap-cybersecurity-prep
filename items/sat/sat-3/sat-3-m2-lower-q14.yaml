@@ -24,67 +24,74 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: area-right-triangle
-  concept: triangle-area
+  task_shape: right-triangle-area
+  concept: pythagorean-theorem-and-area
   evidence_kind: diagram-labels
-  direction: multiply-and-halve
+  direction: find-missing-leg-then-area
 stem:
 - type: paragraph
-  text: The figure shows a right triangle. What is its area?
+  text: The figure shows a right triangle with a leg of 10 units and a hypotenuse of 26 units. What is
+    the area of the triangle?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The perpendicular side lengths are 3 and 4. The area is (3 × 4) ÷ 2 = 6.
-    Independently, a rectangle with those side lengths has area 12, and the diagonal divides it into two
-    congruent triangles, so this triangle has area 12 ÷ 2 = 6 square units.
+  text: Choice A is correct. Let h be the missing leg. By the Pythagorean theorem, h² + 10² = 26², so
+    h = √(676 − 100) = 24. The area is (10 × 24) ÷ 2 = 120 square units. As a check, the two perpendicular
+    legs are 10 and 24, and the diagonal is √(10² + 24²) = 26, matching the labeled hypotenuse.
 - type: paragraph
-  text: Choice B is incorrect. Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+  text: 'Choice B is incorrect. Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
 - type: paragraph
-  text: Choice C is incorrect. Adds the height twice to the base, 3 + 4 + 4 = 11, instead of using the
-    triangle area formula.
+  text: Choice C is incorrect. Subtracts the squares in the wrong order, using √(26² + 10²) = √776 ≈ 27.9
+    and rounding the missing leg to 28; then (10 × 28) ÷ 2 = 140.
 - type: paragraph
-  text: Choice D is incorrect. Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
+  text: Choice D is incorrect. Adds the given leg and hypotenuse to estimate the missing leg, 10 + 26
+    = 36, then calculates (10 × 36) ÷ 2 = 180.
 distractors:
 - option: B
-  error: adds-side-lengths
-  note: Adds the two labelled side lengths, 3 + 4 = 7, instead of finding area.
+  error: uses-hypotenuse-as-height
+  note: 'Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
 - option: C
-  error: adds-side-lengths-and-unit
-  note: Adds the height twice to the base, 3 + 4 + 4 = 11, instead of using the triangle area formula.
+  error: rounds-sqrt-of-sum-of-squares
+  note: 'Adds the squares instead of subtracting: √(26² + 10²) ≈ 27.9, rounds to 28, and finds (10 × 28)
+    ÷ 2 = 140.'
 - option: D
-  error: squares-height-after-halving
-  note: Uses 3 × 4² ÷ 3 = 16 instead of the triangle area formula.
-skeleton: Use the two perpendicular side lengths of a right triangle to find its area.
+  error: adds-leg-and-hypotenuse-for-missing-leg
+  note: Adds the given leg and hypotenuse to estimate the missing leg, 10 + 26 = 36, then calculates (10
+    × 36) ÷ 2 = 180.
+skeleton: Use a right triangle leg and hypotenuse to find its other leg, then find the area.
 params:
-  base: 3
-  height: 4
-task: What is its area?
+  leg: 10
+  hypotenuse: 26
+task: What is the area of the triangle?
 bindings:
+- in: stem
+  text: The figure shows a right triangle with a leg of <<leg>> units and a hypotenuse of <<hypotenuse>>
+    units. What is the area of the triangle?
 - in: path
-  text: <<base>>*<<height>>/2
+  text: <<leg>>*sqrt(<<hypotenuse>>^2-<<leg>>^2)/2
 - in: figure
   at: title
-  text: Triangle diagram
+  text: Right triangle
 - in: figure
   at: segments.ab.label
-  text: <<base>>
+  text: <<leg>>
 - in: figure
-  at: segments.ac.label
-  text: <<height>>
+  at: segments.bc.label
+  text: <<hypotenuse>>
 options:
-  A: '6'
-  B: '7'
-  C: '11'
-  D: '16'
+  A: '120'
+  B: '130'
+  C: '140'
+  D: '180'
 key: A
 figure:
   spec: figures/sat-3-m2-lower-q14.fig.yaml
   svg: figures/sat-3-m2-lower-q14.svg
-  alt: 'Diagram: Triangle diagram. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 3. Segment AC is labelled 4. Segment BC has no label. Angle BAC is marked as a right
+    AB is labelled 10. Segment AC has no label. Segment BC is labelled 26. Angle BAC is marked as a right
     angle.
 calculator_path:
 - op: evaluate
-  expr: 3*4/2
-  reads: '6'
+  expr: 10*sqrt(26^2-10^2)/2
+  reads: '120'
