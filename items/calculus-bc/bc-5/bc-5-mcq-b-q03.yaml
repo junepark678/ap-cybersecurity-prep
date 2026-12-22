@@ -5,28 +5,38 @@ id: bc-5-mcq-b-q03
 slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '1.E-1.F', representation: analytic, figure: none, family: trigonometric, context: none, calculator: {class: active, ops: [table]}, answer_form: decimal-3, check: numeric, difficulty: medium, seconds: 160, option_order: natural-numeric, planned_key: D, fingerprint: {task_shape: compute, given: formula, concept: limit-at-infinity-relative-growth}}
 stem:
 - type: paragraph
-  text: 'What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{7x^2+4}}\), to the nearest thousandth?'
-options: {A: '\(0.000\)', B: '\(0.429\)', C: '\(0.451\)', D: '\(1.134\)'}
+  text: >-
+    For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), identify its horizontal asymptote as x approaches positive infinity. What is the arithmetic mean of the vertical distances from the graph to this asymptote at the five x-values \(0,1,2,3,4\)? Give your answer to the nearest thousandth. Use radians.
+options:
+  A: '\(0.080\)'
+  B: '\(0.844\)'
+  C: '\(0.863\)'
+  D: '\(1.013\)'
 key: D
 solution:
 - type: paragraph
   text: >-
-    Divide numerator and denominator by \(x\). Since \(\sin(x)/x\to0\) and \(4/x^2\to0\),
-    the ratio tends to \(3/\sqrt{7}=1.133893\ldots\), which rounds to 1.134. In table mode,
-    set Start x to 1,000,000 and Step to 499,500,000; verify the cells at 1,000,000,
-    500,500,000, and 1,000,000,000 approach 1.133893 and support this conclusion.
+    Divide numerator and denominator by \(x^2\). As \(x\to+\infty\),
+    \(f(x)\to2\), since \(12\cos(x)/x^2\to0\) and \(5/x^2\to0\).
+    The horizontal asymptote is \(y=2\). Enter
+    \(|(2x^2+12\cos x)/(x^2+5)-2|\) in table mode
+    with Start x=0 and Step=1. The distances for \(x=0,1,2,3,4\) display
+    \(0.4, 0.586062, 1.66597, 1.56285, 0.849701\). The mean of the displayed
+    values is \(1.0129166\); the full-precision mean is \(1.012917488565360\).
+    Both round to \(1.013\).
 methods:
-- {name: dominant-growth, summary: Divide numerator and denominator by x and use boundedness of sine.}
-- {name: calculator-table-trend, summary: Evaluate at increasing positive inputs and identify the stabilized value.}
+- {name: leading-coefficient-limit, summary: Divide by x squared and take the limit as x approaches positive infinity.}
+- {name: table-absolute-mean, summary: Use the calculator table for five absolute distances from the asymptote and average them.}
 distractors:
-- {option: A, error: retain-only-bounded-term, note: Focuses on the bounded sine term and treats the entire ratio as tending to zero.}
-- {option: B, error: divide-by-radicand-coefficient, note: 'Divides the leading numerator coefficient by the radicand coefficient directly, giving 3/7=0.429 instead of taking the square root.'}
-- {option: C, error: add-leading-radical-and-constant, note: 'Adds the leading square root sqrt(7) and lower-order constant 4 in the denominator, giving 3/(sqrt(7)+4), approximately 0.451.'}
+- {option: A, error: average-only-above-asymptote, note: 'Discard the four observations below the asymptote, then divide the sole retained distance by five.'}
+- {option: C, error: use-wrong-asymptote, note: 'Use y=1.75 as the horizontal asymptote, then average the absolute distances.'}
+- {option: B, error: insert-asymptote-observation, note: 'Include a sixth zero-distance observation at the asymptote and divide the five-distance total by six.'}
 calculator_path:
-- {op: table, expr: '(3*x+sin(x))/sqrt(7*x^2+4)', reads: 'With Start x=1000000 and Step=499500000, verify table cells at x=1000000, 500500000, and 1000000000; the values approach 1.133893 and support 1.134 to the nearest thousandth.'}
-skeleton: Compare dominant linear growth in a trigonometric numerator and radical denominator to determine a limit.
-params: {numerator_coefficient: 3, denominator_coefficient: 7, constant: 4, power: 2}
+- {op: table, expr: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)', reads: 'Start x=0, Step=1. Displays at x=0–4: 0.4, 0.586062, 1.66597, 1.56285, 0.849701. Displayed mean: 1.0129166; full-precision mean: 1.012917488565360. Both round to 1.013.'}
+skeleton: Divide a rational trigonometric function by its dominant power, then average calculator-table distances from the limit.
+params: {quadratic_coefficient: 2, cosine_coefficient: 12, denominator_constant: 5, first_x: 0, one_x: 1, two_x: 2, three_x: 3, last_x: 4}
 bindings:
-  - {in: stem, at: '0', text: 'What is \(\lim_{x\to\infty}\frac{<<numerator_coefficient>>x+\sin x}{\sqrt{<<denominator_coefficient>>x^<<power>>+<<constant>>}}\), to the nearest thousandth?'}
-  - {in: path, text: '(3*x+sin(x))/sqrt(7*x^2+4)'}
-task: What is \(\lim_{x\to\infty}\frac{3x+\sin x}{\sqrt{7x^2+4}}\), to the nearest thousandth?
+  - {in: stem, at: '0', text: 'For \(f(x)=(<<quadratic_coefficient>>x^2+<<cosine_coefficient>>\cos x)/(x^2+<<denominator_constant>>)\)'}
+  - {in: stem, at: '0', text: 'the five x-values \(<<first_x>>,<<one_x>>,<<two_x>>,<<three_x>>,<<last_x>>\)'}
+  - {in: path, text: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)'}
+task: the arithmetic mean

@@ -27,11 +27,21 @@ export function activePaths(form: string) {
   return cases;
 }
 
-// BC-3 B01 specifies the table settings in its written calculator instructions.
+// BC-3 B01 and BC-5 B03 specify the table settings in their written calculator instructions.
 export function limitTable(reads: string) {
-  const settings = /Start x to (-?[0-9.]+) and Step to ([0-9.]+)\./.exec(reads);
+  const settings = /Start x(?: to|=)\s*(-?\d+(?:\.\d+)?)(?:\s+and|,) Step(?: to|=)\s*(\d+(?:\.\d+)?)/.exec(reads);
   if (!settings) throw new Error(`Missing table settings: ${reads}`);
   return { start: Number(settings[1]), step: Number(settings[2]) };
+}
+
+// Subtract the limiting line algebraically before measuring each BC-5 B03 distance.
+export function tableSamples(form: string, limit: number) {
+  if (form === 'bc-5') {
+    return [0, 1, 2, 3, 4].map((x, row) => ({
+      row, x, value: Math.abs(12 * Math.cos(x) - 10) / (x ** 2 + 5),
+    }));
+  }
+  return [-0.001, 0.001].map((x, index) => ({ row: index + 1, x, value: limit }));
 }
 
 // The vertical bounds for these two graphs are in the written instructions.
@@ -42,6 +52,7 @@ export function verticalWindow(id: string, step: Graph): [number, number] {
     throw new Error(`Missing or invalid vertical window for ${id}`);
   }
   if (id === 'bc-4-frq-a-q01.a.1') return [0, 4];
+  if (id === 'bc-5-frq-a-q01.c.1') return [-12, 6];
   if (id.startsWith('bc-4-mcq-b-q02.')) return [-0.15, 0.15];
   return [-10, 10];
 }
@@ -63,6 +74,25 @@ export function tolerance(op: Step['op'], target: number) {
     case 'derivative': return Math.abs(target) * 1e-8;
     default: return 1e-8;
   }
+}
+
+// Additional calculations requested in a step's instructions.
+export function scalarChecks(id: string, step: Scalar) {
+  const main = { input: scalarInput(step), reference: expected[id]! };
+  if (id === 'bc-5-frq-a-q01.c.2') {
+    return [main, ...[0.7802361022, 14].map(t => ({
+      input: scalarInput({ ...step, to: String(t) }),
+      reference: 7 * (1 - Math.cos(0.36 * t)) / 0.36 - 1.8 * t - 0.09 * t ** 2,
+    }))];
+  }
+  if (id === 'bc-5-frq-a-q01.d.1') {
+    return [main, ...[3, 10].map(t => ({
+      input: scalarInput({ op: 'evaluate', expr: step.expr, at: String(t) }),
+      reference: 7 * Math.sin(0.36 * t) - 1.8 - 0.18 * t,
+    }))];
+  }
+  if (id === 'bc-5-mcq-b-q13.1') return [main, { input: '0.51^6/6', reference: 0.51 ** 6 / 6 }];
+  return [main];
 }
 
 // B10 and B12 explicitly carry a ten-place constant into the second input.
@@ -100,6 +130,19 @@ export const expected: Record<string, number> = {
   'bc-4-mcq-b-q10.1': 9.316243311068016, 'bc-4-mcq-b-q10.2': (dr * Math.sin(angle) + r * Math.cos(angle)) / (dr * Math.cos(angle) - r * Math.sin(angle)),
   'bc-4-mcq-b-q12.1': 10.741587115077477, 'bc-4-mcq-b-q12.2': 10.7415871151 * 3 / 56,
   'bc-4-mcq-b-q13.1': 3.356693980033321, 'bc-4-mcq-b-q13.2': 1.1942858431775514,
+  'bc-5-mcq-b-q01.1': 41 / 24, 'bc-5-mcq-b-q01.2': 41 / 24,
+  'bc-5-mcq-b-q02.1': Math.exp(0.5) / 2, 'bc-5-mcq-b-q02.2': 2 * Math.log(Math.E - 1),
+  'bc-5-mcq-b-q03.1': 1.01291748856536, 'bc-5-mcq-b-q04.1': 8 / 11,
+  'bc-5-mcq-b-q05.1': Math.exp(0.2), 'bc-5-mcq-b-q08.1': Math.PI / 2 - Math.acos(0.8),
+  'bc-5-mcq-b-q08.2': 2 * Math.asin(0.8) + 1 - Math.cos(Math.asin(0.8)),
+  'bc-5-mcq-b-q09.1': 2 * Math.PI ** 3 / 3,
+  'bc-5-mcq-b-q12.1': 240 * Math.exp(0.54), 'bc-5-mcq-b-q13.1': 0.55 ** 4 / 4,
+  'bc-5-frq-a-q01.b.1': 7 * (1 - Math.cos(3.6)) / 0.36 - 18 - 9,
+  'bc-5-frq-a-q01.c.1': 7.4352522705,
+  'bc-5-frq-a-q01.c.2': 7 * (1 - Math.cos(0.36 * 7.4352522705)) / 0.36 - 1.8 * 7.4352522705 - 0.09 * 7.4352522705 ** 2,
+  'bc-5-frq-a-q01.d.1': 2.52 * Math.cos(2.52) - 0.18,
+  'bc-5-frq-a-q02.a.1': (-4 * 0.66 * Math.sin(2 * 0.66 ** 2) * Math.sin(0.66) + (2 + Math.cos(2 * 0.66 ** 2)) * Math.cos(0.66)) / (-4 * 0.66 * Math.sin(2 * 0.66 ** 2) * Math.cos(0.66) - (2 + Math.cos(2 * 0.66 ** 2)) * Math.sin(0.66)),
+  'bc-5-frq-a-q02.b.1': 3.757732045, 'bc-5-frq-a-q02.c.1': -3.626733374,
 };
 
 type Feature = { x: number; y?: number };
@@ -120,6 +163,13 @@ export function graphSearches(id: string, step: Graph): Search[] {
     throw new Error('Missing plot reference for ' + id);
   }
   const range = step.interval;
+  if (id === 'bc-5-frq-a-q01.c.1') {
+    return [
+      { range: ['0', '14'], kind: 'root', features: [{ x: 0.7802361022 }, target] },
+      { range, kind: 'root', features: [target] },
+      { range: ['0', '1'], kind: 'root', features: [{ x: 0.7802361022 }] },
+    ];
+  }
   if (id === 'bc-4-mcq-b-q02.2') {
     const heights = [...step.reads.matchAll(/approximately ([−-]?\d+\.\d+)/g)]
       .map(match => Number(match[1]!.replace('−', '-')));

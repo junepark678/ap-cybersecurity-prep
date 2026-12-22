@@ -140,7 +140,10 @@ def check_q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "After one application the form is still 0/0; cannot apply again" in options["C"],
         "C misclassifies a second 0/0 form",
     )
-    need("can apply once nearby" in options["D"], "D states the valid first application")
+    need(
+        "can apply because the denominator derivative is nonzero near but off 0" in options["D"],
+        "D states the denominator derivative condition on a punctured neighborhood",
+    )
     numerator_at_limit = math.log(float(1 + rate * limit_point)) - float(rate * limit_point)
     denominator_at_limit = float(limit_point**2)
     need(numerator_at_limit == denominator_at_limit == 0, "direct substitution gives 0/0")

@@ -101,41 +101,44 @@ parts:
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
   stem:
   - type: paragraph
-    text: State the instantaneous rate of change of the pigment mass as a function of time.
-  task: State the instantaneous rate of change of the pigment mass as a function of time.
-  skeleton: Differentiate the exponential pigment-mass function with respect to time.
+    text: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the time of the later observation. Show how you set up the instantaneous rate, and give an exact expression with units.
+  task: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the time of the later observation. Show how you set up the instantaneous rate, and give an exact expression with units.
+  skeleton: Differentiate the fitted exponential model or use the proportional-rate equation, then evaluate the instantaneous rate at twice the time of the later observation.
   params: {}
   bindings: []
-  answer: {text: '\(\frac{dA}{dt}=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\).'}
+  answer: {text: '\(-\frac{128\ln(5/4)}{5}\) milligrams per hour.'}
   solution:
   - type: paragraph
     text: >-
-      Differentiating \(A(t)=120e^{-t\ln(5/4)/3}\) gives
-      \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) milligrams per hour.
+      The model is \(A(t)=120e^{-t\ln(5/4)/3}\), so the proportional-rate equation is
+      \(A'(t)=-\frac{\ln(5/4)}{3}A(t)\). Equivalently, differentiating the model gives
+      \(A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\). The later observation is at
+      \(t=3\), so twice its time is \(t=6\). Thus
+      \(A'(6)=-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{128\ln(5/4)}{5}\)
+      milligrams per hour.
   methods:
-  - {name: differentiate-exponential-model, summary: Apply the chain rule to the exponential pigment-mass function.}
-  - {name: substitute-into-rate-law, summary: Substitute the exponential model into the proportional-rate equation from part a.}
-  space: {pages: 1, fits: One chain-rule derivative fits in a line.}
+  - {name: exponential-instantaneous-rate, summary: Differentiate the fitted exponential model or use its proportional-rate equation and evaluate at twice the time of the later observation.}
+  space: {pages: 1, fits: The derivative and exact substitution fit in a short sequence of equations.}
   rubric:
   - id: b1
     skill_group: 1.C-1.D
     kind: setup
-    earns: Shows the chain-rule derivative of the exponential model or directly substitutes the model into the proportional-rate law from part a, including the factor \(-\frac{\ln(5/4)}{3}\).
-    not_earned: Omits the derivative of the exponent or the corresponding proportional-rate factor, or gives no derivative setup.
-    methods: [differentiate-exponential-model, substitute-into-rate-law]
-    setup: Differentiate the stated exponential pigment-mass function by the chain rule, or directly substitute the model into the proportional-rate law from part a.
+    earns: Sets up the instantaneous rate by differentiating the exponential model determined by the observations, or by using the proportional-rate equation with its decay constant, and evaluates that rate at twice the time of the later observation.
+    not_earned: Uses an average-rate quotient, evaluates at the wrong time, or gives no instantaneous-rate setup.
+    methods: [exponential-instantaneous-rate]
+    setup: Differentiate the fitted model or use its proportional-rate equation, then evaluate at twice the time of the later observation.
     examples:
-      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\left(-\frac{\ln(5/4)}{3}\right)\).', verdict: 'Earned: the chain-rule factor is included.'}
-      not_earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the derivative of the exponent is missing.'}
+      earning: {response: "\\(A'(t)=-\\frac{\\ln(5/4)}{3}A(t)\\), so \\(A'(6)=-\\frac{\\ln(5/4)}{3}A(6)\\)", verdict: 'Earned: the proportional-rate equation is evaluated at twice the time of the later observation.'}
+      not_earning: {response: '\(\frac{96-120}{3}\)', verdict: 'Not earned: this is an average rate, not the requested instantaneous rate.'}
   - id: b2
     skill_group: 1.E-1.F
     kind: answer
-    earns: Gives \(\frac{dA}{dt}=-40\ln(5/4)e^{-t\ln(5/4)/3}\) or an equivalent correct expression, including the correct unsimplified product from b1 or direct substitution into the proportional-rate law from part a.
-    not_earned: Gives an incorrect derivative or omits a required factor from the derivative setup or proportional-rate substitution.
-    methods: [differentiate-exponential-model, substitute-into-rate-law]
+    earns: Gives \(-\frac{128\ln(5/4)}{5}\) milligrams per hour or an equivalent exact expression with equivalent units.
+    not_earned: Gives an incorrect expression, a positive rate, or omits units.
+    methods: [exponential-instantaneous-rate]
     examples:
-      earning: {response: '\(\frac{dA}{dt}=120e^{-t\ln(5/4)/3}(-\frac{\ln(5/4)}{3})\).', verdict: 'Earned: this correct unsimplified product is equivalent to the simplified derivative.'}
-      not_earning: {response: '\(\frac{dA}{dt}=-120e^{-t\ln(5/4)/3}\).', verdict: 'Not earned: the factor \(\ln(5/4)/3\) is missing.'}
+      earning: {response: '\(-\frac{128\ln(5/4)}{5}\text{ mg/hour}\)', verdict: 'Earned: the exact instantaneous rate and units are correct.'}
+      not_earning: {response: '\(\frac{16\ln(5/4)}{15}\) milligrams per hour.', verdict: 'Not earned: the pigment mass decreases, so the rate is negative.'}
 - part: c
   slot: {strand: u7-separable, calculator: {class: none, ops: []}, answer_form: exact-number, check: exact, method_named: false, seconds: 270}
   tags: {unit: 7, skill_groups: [1.E-1.F, 3.E-3.G, 3.B-3.D]}
