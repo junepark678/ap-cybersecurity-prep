@@ -23,51 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: fictional-route-discovery
-  concept: map-retains-useful-route-information
+  task_shape: fictional-document-clue
+  concept: program-mark-links-repair-date
   evidence_kind: outcome-and-uncertainty
   direction: qualified-utility
 passage:
   kind: text
   paragraphs:
-  - The cartographer gave the protagonist a map whose river bends east, although every other village
-    map shows it running north. At first, the protagonist assumes the mapmaker made an error. Later,
-    she notices that the eastern route leads to a footpath around a washed-out bridge, while the
-    northern route ends at the water. She cannot tell whether the mapmaker knew the bridge had failed,
-    but she follows the footpath and reaches the next village before nightfall.
+  - In a novel, a conservator lends Mara a box of old theater programs while she researches a vanished
+    actor. One program bears a penciled triangle beside a date, an odd mark absent from the other
+    programs. Mara initially treats it as a printer’s blemish. Later, a stage manager’s diary describes
+    the actor leaving rehearsal early on that date to help repair a torn curtain before opening
+    night. Mara finds a matching triangle beside the curtain repair in the theater’s maintenance
+    ledger, which identifies the same date.
 stem:
 - type: paragraph
   text: Which choice is the most logical inference from the passage?
 options:
-  A: The mapmaker deliberately changed the river’s course to conceal the footpath.
-  B: The northern route had always been impassable, despite its appearance on village maps.
-  C: The protagonist reaches the village because she recognizes the mapmaker’s handwriting.
-  D: The map’s odd route proves more useful than the familiar route in current conditions.
+  A: The triangle establishes that the actor personally printed the program.
+  B: The diary proves that the actor left rehearsal because the program had been printed incorrectly.
+  C: The maintenance ledger shows that the theater replaced the curtain before the actor joined
+    the company.
+  D: The unusual mark helps Mara connect the program’s date to a documented curtain repair.
 key: D
 support:
   quotes:
-  - the eastern route leads to a footpath around a washed-out bridge
-  - She cannot tell whether the mapmaker knew the bridge had failed
+  - a stage manager’s diary describes the actor leaving rehearsal early on that date to help repair
+    a torn curtain
+  - a matching triangle beside the curtain repair in the theater’s maintenance ledger
 rationale:
 - type: paragraph
-  text: Choice D is correct. The unexpected route leads around a washed-out bridge, although the
-    protagonist cannot know what the mapmaker knew.
+  text: Choice D is correct. The diary and ledger place the curtain repair on the date marked by
+    the triangle in the program, so the mark helps link the program to that event.
 - type: paragraph
-  text: Choice A is incorrect. The map represents the river differently, but the passage gives no
-    evidence of a deliberate attempt to hide a route.
+  text: Choice A is incorrect. The mark is connected to a date and repair, but nothing identifies
+    who printed or marked the program.
 - type: paragraph
-  text: Choice B is incorrect. The bridge is washed out now; the passage does not say it was always
-    impassable.
+  text: Choice B is incorrect. The diary says the actor left to help repair a curtain; it does not
+    mention a printing error.
 - type: paragraph
-  text: Choice C is incorrect. No handwriting is described; she follows the footpath.
+  text: Choice C is incorrect. The ledger matches the marked date, but the passage gives no such
+    career chronology.
 distractors:
 - option: A
-  error: unsupported-intent
-  note: The map represents the river differently, but the passage gives no evidence of a deliberate
-    attempt to hide a route.
+  error: unsupported-authorship
+  note: The mark is connected to a date and repair, but nothing identifies who printed or marked
+    the program.
 - option: B
-  error: overstated-history
-  note: The bridge is washed out now; the passage does not say it was always impassable.
+  error: invented-motive
+  note: The diary says the actor left to help repair a curtain; it does not mention a printing error.
 - option: C
-  error: invented-cause
-  note: No handwriting is described; she follows the footpath.
+  error: unsupported-chronology
+  note: The ledger matches the marked date, but the passage gives no such career chronology.

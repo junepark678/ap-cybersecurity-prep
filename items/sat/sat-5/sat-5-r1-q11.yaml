@@ -24,52 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: civic-records-review
-  concept: integrating-map-and-memory-records
+  concept: coastal-records-and-recollections
   evidence_kind: converging-imperfect-sources
   direction: qualified-synthesis
 passage:
   kind: text
   paragraphs:
-  - A city’s old flood maps mark streets by the depth water reached during past storms. The maps
-    helped planners identify areas repeatedly affected, but they were drawn at different scales
-    and used changing neighborhood boundaries. A recent review aligned the boundaries and compared
-    each map with residents’ descriptions of where water entered homes. In some blocks, the accounts
-    filled gaps between mapped high-water points; in others, residents disagreed about the year
-    or route of flooding. The planning office now treats the maps and recollections as complementary
-    records, while preserving disagreements instead of forcing a single account.
+  - A coastal town is reconstructing the history of a seawall from engineering maps and residents’
+    recollections. The maps place the wall’s height and shape at several dates, though their scales
+    differ and some shoreline boundaries have shifted. Residents’ accounts add descriptions of water
+    entering particular streets during storms. Several accounts identify blocks missing from the
+    maps, while recollections of one storm’s year and direction conflict. The planning office will
+    file the maps and interviews in separate folders, with a shared index that links each street
+    to the available records.
 stem:
 - type: paragraph
   text: Which choice best states the central idea of the passage?
 options:
-  A: Residents’ recollections establish that the flood maps should be discarded as unreliable.
-  B: Aligning map boundaries proves that every neighborhood experienced flooding in the same way.
-  C: The review shows that residents consistently remembered the exact year and path of each flood.
-  D: Combining maps with residents’ accounts adds detail to the flood record without resolving every
-    uncertainty.
+  A: Some recollections establish storm dates and routes that the maps leave uncertain.
+  B: The maps and interviews together provide a complete account of each storm.
+  C: Differences in map scale account for residents’ conflicting storm dates and routes.
+  D: Maps and recollections add different details, while some storm dates and routes remain uncertain.
 key: D
 support:
   quotes:
-  - complementary records
-  - preserving disagreements instead of forcing a single account
+  - Residents’ accounts add descriptions of water entering particular streets during storms
+  - Several accounts identify blocks missing from the maps
+  - recollections of one storm’s year and direction conflict
 rationale:
 - type: paragraph
-  text: Choice D is correct. The review uses both sources to fill some gaps but retains unresolved
-    disagreement about dates and routes.
+  text: Choice D is correct. The maps give dated structural information, and residents’ accounts
+    add street-level observations; recollections of a storm’s timing and direction conflict.
 - type: paragraph
-  text: Choice A is incorrect. The office continues to use the maps alongside recollections rather
-    than replacing them.
+  text: Choice A is incorrect. Some recollections add unmapped locations, but accounts of a storm’s
+    year and direction conflict.
 - type: paragraph
-  text: Choice B is incorrect. Boundary alignment permits comparison, but the passage reports varying
-    accounts and gaps.
+  text: Choice B is incorrect. The sources add different details, yet recollections of one storm’s
+    year and direction conflict.
 - type: paragraph
-  text: Choice C is incorrect. Residents sometimes disagreed about both the year and the route.
+  text: Choice C is incorrect. The passage mentions scale differences and conflicting recollections
+    but does not say one causes the other.
 distractors:
 - option: A
-  error: source-rejection
-  note: The office continues to use the maps alongside recollections rather than replacing them.
+  error: unsupported-completion
+  note: Some recollections add unmapped locations, but accounts of a storm’s year and direction
+    conflict.
 - option: B
-  error: overgeneralized-uniformity
-  note: Boundary alignment permits comparison, but the passage reports varying accounts and gaps.
+  error: missed-added-detail
+  note: The sources add different details, yet recollections of one storm’s year and direction conflict.
 - option: C
-  error: unsupported-consistency
-  note: Residents sometimes disagreed about both the year and the route.
+  error: misassigned-conflict
+  note: The passage mentions scale differences and conflicting recollections but does not say one
+    causes the other.
