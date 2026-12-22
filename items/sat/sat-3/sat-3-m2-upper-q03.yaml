@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: scale-sine-ratio
+  concept: right-triangle-trigonometry
+  evidence_kind: diagram-and-ratio
+  direction: find-opposite-side
+stem:
+- type: paragraph
+  text: In the figure, triangle (ABC) is right at (C), and its hypotenuse is 10 units. If (sin A=4/5),
+    what is the length, in units, of the side opposite angle \(A\)?
+- type: figure
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. For angle A, sine is opposite divided by hypotenuse. Let the opposite side
+    have length s. Then s/10 = 4/5, so s = 10(4/5) = 8 units. This is consistent with the displayed right
+    triangle: its sides can be 6, 8, and 10.'
+- type: paragraph
+  text: 'Choice A is incorrect. Divides the hypotenuse by the denominator and ignores the numerator: 10/5
+    = 2.'
+- type: paragraph
+  text: Choice B is incorrect. Reports the denominator of the sine ratio as the side length, without scaling
+    the ratio by the hypotenuse.
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the numerator to the hypotenuse instead of taking that fraction of
+    it: 10 + 4 = 14.'
+distractors:
+- option: A
+  error: uses-only-denominator
+  note: 'Divides the hypotenuse by the denominator and ignores the numerator: 10/5 = 2.'
+- option: B
+  error: reports-denominator
+  note: Reports the denominator of the sine ratio as the side length, without scaling the ratio by the
+    hypotenuse.
+- option: D
+  error: adds-numerator-to-hypotenuse
+  note: 'Adds the numerator to the hypotenuse instead of taking that fraction of it: 10 + 4 = 14.'
+skeleton: Use the sine ratio and the hypotenuse to find the side opposite the marked acute angle.
+params:
+  hyp: 10
+  num: 4
+  den: 5
+task: what is the length, in units, of the side opposite angle \(A\)?
+bindings:
+- in: stem
+  text: In the figure, triangle (ABC) is right at (C), and its hypotenuse is <<hyp>> units. If (sin A=<<num>>/<<den>>),
+    what is the length, in units, of the side opposite angle \(A\)?
+- in: figure
+  at: title
+  text: Right triangle ABC
+- in: figure
+  at: segments.ab.label
+  text: <<hyp>>
+options:
+  A: '2'
+  B: '5'
+  C: '8'
+  D: '14'
+key: C
+figure:
+  spec: figures/sat-3-m2-upper-q03.fig.yaml
+  svg: figures/sat-3-m2-upper-q03.svg
+  alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and 2 marked angles.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 10. Segment AC has no label. Segment BC has no label. Angle ACB is marked as a right
+    angle. Angle BAC is marked with an arc.
