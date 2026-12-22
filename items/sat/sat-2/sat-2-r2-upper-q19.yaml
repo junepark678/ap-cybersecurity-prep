@@ -30,12 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A coastal council considered moving its weekly market to a larger plaza, but vendors worried that
-    older residents could not reach it easily. The council tested a shuttle on one market day; because
-    the test schedule offered only one trip each hour, the council later kept the market near the transit
-    stop and used the plaza for seasonal fairs. The minutes distinguish the actual trial from an
-    unrealized alternative; if the shuttle ______ more frequently during that test, the council might
-    have moved the weekly market.
+  - Vendors worried older residents could not reach a proposed market plaza, so a council tested a
+    shuttle. It ran once an hour, so the weekly market stayed by a transit stop. If the shuttle ______
+    more often, the council might have moved the market.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -48,7 +45,7 @@ key: C
 support:
   quotes:
   - if the shuttle
-  - the council might have moved the weekly market
+  - the council might have moved the market
   convention: past-unreal-conditional
 rationale:
 - type: paragraph

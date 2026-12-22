@@ -30,10 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In the municipal archive, the conservator, ______, compared the pigment layers on two panels before
-    recommending that they be displayed together. The first panel had been moved from a demolished assembly
-    hall, while the second came from a nearby school. Matching the panels’ unusual green underlayer helped
-    the conservator establish that both had been painted during the same renovation campaign.
+  - In the archive, the conservator, ______, compared two panels before recommending they be displayed
+    together. One came from a demolished hall and the other from a nearby school. Their matching green
+    underlayer showed both belonged to the same renovation campaign.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
