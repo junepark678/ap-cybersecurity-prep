@@ -30,10 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a summer 2024 exhibition, a photograph showed a wooden tide gauge on a marsh channel. Its caption
-    marked the first anniversary of the gauge’s installation. Volunteers had finished shaping the gauge
-    from salvaged cedar and entered it in the workshop’s storage register in December 2022. ______, after
-    the marsh path reopened in spring, they carried the gauge to the channel and secured it to a post.
+  - At a summer 2024 exhibition, a wooden tide gauge stood beside a marsh channel, and its label noted
+    that it had been placed there one year earlier. The workshop log recorded that volunteers finished
+    the cedar gauge in November 2022 and kept it in storage through the winter. ______, once the marsh
+    footpath reopened in spring, the volunteers carried it to the channel and fixed it to a post.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,34 +46,34 @@ key: A
 support:
   quotes:
   - At a summer 2024 exhibition
-  - the first anniversary of the gauge’s installation
-  - storage register in December 2022
-  - after the marsh path reopened in spring
+  - placed there one year earlier
+  - finished the cedar gauge in November 2022
+  - footpath reopened in spring
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The exhibition record dates the installation to the summer of 2023, one year
-    before the exhibition. The preceding sentence ends in December 2022, so the installation took place
-    the following year.
+  text: Choice A is correct. The label places the installation in summer 2023, a year before the 2024
+    exhibition. The log places completion in November 2022, so moving the gauge to the marsh occurred
+    in the next calendar year, after winter storage and the spring reopening.
 - type: paragraph
-  text: Choice B is incorrect. The storage entry and installation refer to different years. “Meanwhile”
-    would put the installation during the events described in the storage entry.
+  text: Choice B is incorrect. “Meanwhile” would suggest the installation overlapped the completion and
+    storage period. The label instead dates placement to the following year.
 - type: paragraph
-  text: Choice C is incorrect. Two years after the December 2022 entry would be in 2024, when the gauge
-    had already been in place for a year.
+  text: Choice C is incorrect. Two years after the November 2022 completion would put the placement in
+    2024. The label indicates it was already installed a year before the 2024 exhibition.
 - type: paragraph
-  text: Choice D is incorrect. “That year” refers to 2022, the year of the storage entry. The exhibition
-    record dates the installation to 2023.
+  text: Choice D is incorrect. “That year” points back to 2022, the year the workshop log records completion.
+    But the gauge remained in storage through winter, and the label dates placement to 2023.
 distractors:
 - option: B
   error: overlap-not-sequence
-  note: The storage entry and installation refer to different years. “Meanwhile” would put the installation
-    during the events described in the storage entry.
+  note: “Meanwhile” suggests placement overlapped completion or storage. The label dates placement to
+    the year after the 2022 completion.
 - option: C
   error: counts-from-wrong-year
-  note: Two years after the December 2022 entry would be in 2024, when the gauge had already been in place
-    for a year.
+  note: Two years after the November 2022 completion would be in 2024, although the label says the gauge
+    was installed a year before that exhibition.
 - option: D
   error: wrong-anchor-year
-  note: “That year” refers to 2022, the year of the storage entry. The exhibition record dates the installation
-    to 2023.
+  note: “That year” refers to 2022, when the gauge was completed. Winter storage and the one-year label
+    place installation in 2023.
