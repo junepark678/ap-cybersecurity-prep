@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: ed1c2754dcf5a8bb63f4fb3b99e1c3197d79e758c99ec2022d806f410ea06187
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "(x-1)(x-4)=0, so the larger root is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The slope is (21-1)/(8-0)=2.5 liters per minute."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "An exterior angle equals the sum of the remote interior angles: 23+34=57 degrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares slope is 3.3 and the intercept is 1.5; at day 5 the predicted depth is 18.0."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The graphs intersect at n=21; algebraically (n-21)(n+8)=0, and only 21 is nonnegative."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "7"
+  reasoning: "The mileage charge is 8 times 3 = 24 dollars, so the fixed fee is 31-24=7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "20"
+  reasoning: "Subtracting the expanded squares gives 20x, so a=20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Equating the expressions gives 2x+1=-x+10, hence 3x=9 and x=3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "By the Pythagorean theorem, the hypotenuse is sqrt(9²+12²)=sqrt(225)=15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The marked x-intercepts are 8 and 15; the smaller zero is 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Pairing similar initial scores controls baseline variation in the within-pair treatment comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The total cost is 18+6n, and at most 78 means it is no greater than 78."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The expression is (x-7/2)², so its only zero is 3.50."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "7"
+  reasoning: "For externally tangent circles the center distance is the sum of radii, so the other radius is 10-3=7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "19"
+  reasoning: "Multiplying by 4 gives 3x-5=2x+14, so x=19."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Distribute and combine: 10x-6-6x-12+4x-7=8x-25."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Substitute (6,17) into y=3x+b: b=17-18=-1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "9"
+  reasoning: "Complete the square: y=(x+4)²-9. Moving the vertex to the x-axis requires a shift up by 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The original price is 3 times 4 = 12 dollars; 75% of 12 is 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The base width is 15-9=6 and height is 810/(9 times 6)=15. Area is 2(9 times 6+9 times 15+6 times 15)=558."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Feasibility requires 3x+8 < k-x, or k>4x+8. Since x>=2, k>16; k=17 works with x=2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Vertex form is y=(x-4)²-10. At y=-3, x=4±sqrt(7), giving distance 2sqrt(7), about 5.3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

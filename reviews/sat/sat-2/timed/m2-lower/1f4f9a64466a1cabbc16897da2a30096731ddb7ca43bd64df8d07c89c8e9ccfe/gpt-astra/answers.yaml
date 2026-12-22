@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 2c235a06fc4b1c248510f0681732eb96903bd15a7a321a99924a5ece66b1d933
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Factoring gives (x−1)(x−4)=0. The larger root is 4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The slope through the two labeled points is (21−1)/(8−0)=2.5 liters per minute."
+  elapsed_seconds: 15
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "figure", "detail": "The upper border touches the (8, 21) label. The coordinates remain readable."}]
+- number: 3
+  answer: "D"
+  reasoning: "The exterior angle equals the sum of the remote interior angles, 23°+34°=57°."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares slope is 16.5/5=3.3, and the line passes through (2.5,9.75). At day 5 the prediction is 9.75+3.3(5−2.5)=18.0 m."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The graphs intersect at n=21 for nonnegative n. Both plans cost $496 there."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "7"
+  reasoning: "The mileage charge was 3×8=$24, leaving $31−$24=$7 for the fee."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "20"
+  reasoning: "The difference of squares is (10)(2x)=20x, so a=20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Equating the expressions for y gives 2x+1=−x+10, so 3x=9 and x=3."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "By the Pythagorean theorem, the hypotenuse is √(9²+12²)=√225=15."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The x-intercepts are (8,0) and (15,0), so the smaller zero is 8."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "figure", "detail": "The right plot border passes through the space inside the (15, 0) label."}]
+- number: 11
+  answer: "B"
+  reasoning: "Comparing volunteers with similar initial scores reduces the influence of baseline balance on the observed treatment difference."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The cost of n items including setup is 6n+18. At most $78 means 6n+18≤78."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The equation is (x−7/2)²=0, giving x=3.50."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "7"
+  reasoning: "External tangency puts P between O and Q, so PQ=OQ−OP=10−3=7."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "figure", "detail": "The 10 sits above PQ and could be mistaken for its length. The stem and description clarify it measures all of OQ."}]
+- number: 15
+  answer: "19"
+  reasoning: "Multiplying by 4 gives 3x−5=2x+14, so x=19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Distributing and combining gives (10−6+4)x−6−12−7=8x−25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "For f(x)=3x+b, we have 17=18+b. Thus b=−1."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "9"
+  reasoning: "Completing the square gives y=(x+4)²−9. Tangency requires raising the minimum from −9 to 0, a shift of 9 units."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The customer pays 75% of 3×4 dollars, or 0.75×12=$9."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The width is 30/2−9=6 cm. The base area is 54 cm² and the height is 810/54=15 cm. The total area is 2(54)+30(15)=558 cm²."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "A y exists exactly when 3x+8<k−x, or k>4x+8. The minimum of 4x+8 is 16 at x=2. Strict inequality rules out 16, and k=17 works with (2,15)."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Using (2,−6) in y=a(x−4)²−10 gives 4a=4. At y=−3, x=4±√7, so the horizontal distance is 2√7≈5.3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

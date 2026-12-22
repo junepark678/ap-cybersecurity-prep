@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: e55f7e0a74d9b48f1abd73c3a352fde0cbeeb4117609751b3aedf7717176b3a4
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "An equal chance for every vendor makes access equitable."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Planting bulbs and leaving the gate open suggest a planned welcome, making the preparations deliberate."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Attenuated means reduced in strength. The first filter reduced upper-band hiss by 18 units versus 4 in the lower band."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Testing only a narrow range of conditions limits how far the findings generalize."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The museum retains the attribution with a reservation because the signature is later. Qualified expresses this caution without implying a dispute."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The saucer rejoins the cup, and the cook shows care by asking about food. No dispute is described."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Labels aided retrieval, trays made comparisons possible, and records gave origins without assessing resemblance."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Since accuracy varied with exposure, the second team would measure local wind to evaluate whether moving the sensor is necessary."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The repeated stops, silence, and several attempts focus the audience on how slow and difficult the crossing is."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Rising attendance with guest presenters at branches keeping the same hours supports presenters as another possible cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "At Cove, Point, and Inlet the shoreline times of 30, 38, and 40 minutes are below 42, 55, and 48 respectively."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "time", "detail": "Time includes setting up an available offline SVG viewer after the first renderer was unavailable."}]
+- number: 12
+  answer: "B"
+  reasoning: "Subtracting larger-dose amounts from daily amounts gives 82−68 = 14, 68−54 = 14, 55−43 = 12, and 46−32 = 14 mL."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "The progression from silent to waiting to patient suggests expectation, consistent with making the orchard seem less empty."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "The same issue appears in corresponding election seasons under different rules, enabling comparison of coverage without establishing effects on debate."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The cover highlights late-night service, while the reports show no clear ridership change."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A comma separates the introductory phrase beginning with Before comparing from the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "The singular subject each takes has, even with the intervening plural noun schedules."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The nonessential clause which the speaker has left ajar needs commas on both sides."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "A comma and the conjunction and correctly join the two independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The opening dependent clause introduced by Although takes a comma before the main clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "The subject follows the verb. Two interviews is plural and requires are."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The conversion had to be complete before analysis began in the past, so the past perfect passive fits."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Rail travel first appears in entries after the line opened, suggesting that the line changed how inspectors arrived."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The second adhesive lifted cleanly and met the trial strength minimum. Accordingly signals that selecting it follows from those facts."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "D explicitly connects studying scans with protecting the original in storage and limiting its display."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A states the purpose of recording valley oral histories and gives both ways of accessing the free archive."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D combines what the restoration uncovered with the limits on interpretation that guides explain to visitors."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
