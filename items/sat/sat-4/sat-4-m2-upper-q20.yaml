@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-trigonometric-ratio
+  concept: right-triangle-ratios
+  evidence_kind: leg-ratio
+  direction: find-sine
+stem:
+- type: paragraph
+  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=12/5\). What is the value of
+    sin theta?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Since tan(theta)=12/5, the opposite and adjacent legs can be taken as 12
+    and 5. The hypotenuse is sqrt(12²+5²)=13. Therefore sin(theta)=opposite/hypotenuse=12/13≈0.923. Checking
+    with the 5–12–13 right triangle confirms the ratio.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses the adjacent leg as the numerator: 5/13≈0.385.'
+- type: paragraph
+  text: 'Choice B is incorrect. Uses the tangent ratio as sine: 5/12≈0.417.'
+- type: paragraph
+  text: Choice C is incorrect. Adds the legs to estimate the hypotenuse, then gets 12/(12+5)=12/17≈0.706.
+distractors:
+- option: A
+  error: uses-adjacent-leg
+  note: 'Uses the adjacent leg as the numerator: 5/13≈0.385.'
+- option: B
+  error: uses-tangent-as-sine
+  note: 'Uses the tangent ratio as sine: 5/12≈0.417.'
+- option: C
+  error: adds-legs-for-hypotenuse
+  note: Adds the legs to estimate the hypotenuse, then gets 12/(12+5)=12/17≈0.706.
+skeleton: Use the tangent ratio to identify legs, then the Pythagorean theorem and the sine ratio.
+params:
+  opp: 12
+  adj: 5
+task: What is the value of sin theta?
+bindings:
+- in: stem
+  text: A right triangle has an acute angle \(\theta\) with \(\tan\theta=<<opp>>/<<adj>>\). What is the
+    value of sin theta?
+options:
+  A: '0.385'
+  B: '0.417'
+  C: '0.706'
+  D: '0.923'
+key: D
