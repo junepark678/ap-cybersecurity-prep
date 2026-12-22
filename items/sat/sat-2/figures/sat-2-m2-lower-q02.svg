@@ -56,6 +56,6 @@
 <circle class="mark" data-curve="line" data-x="0.0" data-y="1.0" cx="46" cy="366" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="point-label" x="54" y="358" fill="#111111">(0, 1)</text>
 <circle class="mark" data-curve="line" data-x="8.0" data-y="21.0" cx="174" cy="46" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="point-label" x="126" y="38" fill="#111111">(8, 21)</text>
+<text class="point-label" x="126" y="63" fill="#111111">(8, 21)</text>
 </g>
 </svg>

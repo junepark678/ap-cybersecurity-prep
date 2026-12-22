@@ -187,7 +187,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     left, right = (Fraction(p["x"]) for p in spec["points"])
     checks.need([left, right] == [8, 15], "marked zero source data differs")
     checks.need(
-        spec["window"]["x"] == [6, 18] and spec["window"]["y"] == [-16, 20]
+        spec["window"]["x"] == [6, 20] and spec["window"]["y"] == [-16, 20]
         and int(svg.split('height="')[1].split('"')[0]) <= 520
         and int(svg.split('width="')[1].split('"')[0]) <= 520,
         "graph exceeds compact dimensions",

@@ -84,6 +84,7 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = figure(item)
     checks.need(rate == Fraction(5, 2) and start == 1, "unexpected graph inputs")
     checks.need(spec["curves"][0]["expr"] == "2.5*x+1", "graph line differs")
+    checks.need(spec["points"][1]["label"]["dy"] == 17, "upper point label overlaps graph border")
     checks.need(
         [(p["x"], p["y"]) for p in spec["points"]] == [(0, start), (8, 21)],
         "graph marks differ from explanation points",

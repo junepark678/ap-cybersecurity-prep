@@ -16,7 +16,7 @@
 <text class="point-label" data-id="o" x="102" y="221">O</text>
 <text class="point-label" data-id="p" x="178.1" y="211.1">P</text>
 <text class="point-label" data-id="q" x="370" y="221">Q</text>
-<text class="segment-label" data-from="o" data-to="q" x="236" y="206">10</text>
+<text class="segment-label" data-from="o" data-to="q" x="236" y="206">OQ = 10</text>
 <text class="segment-label" data-from="o" data-to="p" x="152" y="206">3</text>
 </g>
 </g>
