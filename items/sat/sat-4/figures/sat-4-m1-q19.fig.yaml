@@ -2,33 +2,33 @@ schema_version: 1
 id: sat-4-m1-q19
 kind: geometry
 title: Circle with chord AC and center O
-scale: 18
+scale: 20
 points:
 - id: O
   x: 0
   y: 0
   label: O
 - id: A
-  x: -6
-  y: 8
+  x: -8
+  y: 15
   label: A
 - id: C
-  x: 6
-  y: 8
+  x: 8
+  y: 15
   label: C
 - id: D
   x: 0
-  y: 8
+  y: 15
+  label: D
 circles:
 - center: O
-  radius: 10
+  radius: 17
 segments:
 - from: A
   to: C
-  label: '12'
 - from: O
   to: D
-  label: '8'
+  label: '15'
 - from: O
   to: A
 - from: O

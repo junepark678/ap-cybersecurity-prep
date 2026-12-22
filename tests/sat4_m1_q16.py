@@ -178,8 +178,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 r"\(OD\) has length <<distance>>.",
             ),
             checks.bound("figure", "Circle with chord AC and center O", "title"),
-            checks.bound("figure", "12", "segments.ac.label"),
-            checks.bound("figure", "8", "segments.od.label"),
+            checks.bound("figure", "15", "segments.od.label"),
         ],
     )
     base = ROOT / "items/sat/sat-4"
@@ -211,7 +210,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     answer = 2 * radius
     via_diameter = chord**2 + 4 * distance**2
     checks.need(
-        via_diameter == (2 * radius) ** 2 and answer == 20,
+        via_diameter == (2 * radius) ** 2 and answer == 34,
         "half-chord and diameter calculations disagree",
     )
     opts = {
@@ -220,8 +219,8 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "full-chord-as-radius": 2 * chord,
-        "adds-perpendicular-lengths": 2 * (chord / 2 + distance),
+        "uses-distance-as-diameter": 4 * distance,
+        "adds-chord-and-distance": 2 * (chord + distance),
         "doubles-circumference": 2 * answer,
     }
     for distractor in item["distractors"]:
@@ -233,8 +232,8 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"radius {radius}; circumference {answer}π",
         [
-            "right triangle with half the chord",
-            "radius squared from chord and perpendicular distance",
+            "bisect chord and apply the Pythagorean theorem",
+            "use the diameter right triangle and circumference formula",
         ],
     )
 
