@@ -30,40 +30,39 @@ fingerprint:
   direction: substitute-negative-input
 stem:
 - type: paragraph
-  text: The graph shows y = f(x), where f is a linear function. What is the value of f(−3)?
+  text: The graph shows a linear function y = f(x). At what input is the output 6 greater than f(−4)?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph shows that the line rises 2 units for each 1-unit increase in x
-    and crosses the y-axis at 3, so f(x) = 2x + 3. Thus f(−3) = 2(−3) + 3 = −3. Also, the graph gives
-    f(−4) = −5 and f(−2) = −1; since −3 is halfway between those inputs on a line, its output is halfway
-    between −5 and −1, which is −3.
+  text: Choice C is correct. From the graph, f(−4) = −10 and f(0) = 2, so the output rises 12 over
+    4 input units, a rate of 3 per input unit. An output increase of 6 therefore requires an input increase
+    of 6/3 = 2. Starting at −4 gives input −2.
 - type: paragraph
-  text: Choice B is incorrect. Reads the point at x = −2, whose output is −1, instead of finding the output
-    at x = −3.
+  text: Choice D is incorrect. Adds the output change 6 directly to the starting input, giving −4 + 6 = 2.
 - type: paragraph
-  text: Choice C is incorrect. Reports the y-intercept, 3, without evaluating the function at x = −3.
+  text: Choice B is incorrect. Uses a rate of 4, one greater than the graph rate, so 6/4 = 1.5 and −4 + 1.5 = −2.5.
 - type: paragraph
-  text: Choice D is incorrect. Uses 2(3) + 3 = 9, treating the specified input −3 as positive.
+  text: Choice A is incorrect. Reverses the direction of the input change, subtracting 2 from −4 to get −6.
 distractors:
-- option: B
-  error: nearest-plotted-output
-  note: Reads the point at x = −2, whose output is −1, instead of finding the output at x = −3.
-- option: C
-  error: reports-intercept
-  note: Reports the y-intercept, 3, without evaluating the function at x = −3.
 - option: D
-  error: positive-input-error
-  note: Uses 2(3) + 3 = 9, treating the specified input −3 as positive.
-skeleton: Use the slope and vertical intercept of a linear function to evaluate it at a specified input.
+  error: adds-output-change-to-input
+  note: Adds the output change 6 directly to the starting input, giving −4 + 6 = 2.
+- option: B
+  error: uses-wrong-rate
+  note: Uses a rate of 4, one greater than the graph rate, so 6/4 = 1.5 and −4 + 1.5 = −2.5.
+- option: A
+  error: reverses-input-direction
+  note: Reverses the direction of the input change, subtracting 2 from −4 to get −6.
+skeleton: Read two graph values to infer the rate of change, then convert an output difference to an input difference.
 params:
-  input: 3
-  slope: 2
-  intercept: 3
-task: What is the value of f(−3)?
+  input: 4
+  output_change: 6
+  slope: 3
+  intercept: 2
+task: At what input is the output 6 greater than f(−4)?
 bindings:
 - in: stem
-  text: The graph shows y = f(x), where f is a linear function. What is the value of f(−<<input>>)?
+  text: The graph shows a linear function y = f(x). At what input is the output <<output_change>> greater than f(−<<input>>)?
 - in: figure
   at: curves.f.expr
   text: <<slope>>*x+<<intercept>>
@@ -71,14 +70,13 @@ bindings:
   at: curves.f.label
   text: y = f(x)
 options:
-  A: '-3'
-  B: '-1'
-  C: '3'
-  D: '9'
-key: A
+  A: '-6.0'
+  B: '-2.5'
+  C: '-2.0'
+  D: '2.0'
+key: C
 figure:
   spec: figures/sat-3-m2-upper-q15.fig.yaml
   svg: figures/sat-3-m2-upper-q15.svg
-  alt: Graph of the curve y = f(x) on the interval from x = −4 to 4, with no marked points.
-  long_description: Reading from left to right, the curve y = f(x) starts at (−4, −5), rises to (4, 11).
-    The curve y = f(x) crosses the x-axis from below to above at x = −1.5.
+  alt: Graph of the curve y = f(x) on the interval from x = −4 to 0, with no marked points.
+  long_description: Reading from left to right, the curve y = f(x) starts at (−4, −10), rises to (0, 2). The curve y = f(x) crosses the x-axis from below to above at x = about −0.67.
