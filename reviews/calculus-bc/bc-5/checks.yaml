@@ -1470,7 +1470,7 @@ rows:
   key_value: negative, positive, negative
 - item: bc-5-mcq-a-q05
   response_format: choice-4
-  item_hash: 949af573f45b425388f20b87ec7f4be092e189d22be182fc6112d64a2d2e48ce
+  item_hash: d3af55178d5dda3c2bf7c16d5cd2b6684a0ed6734fe9198b869d420d87e6e6b7
   author:
     model: gpt-6-luna
     family: openai
@@ -2477,20 +2477,20 @@ rows:
     converges.
 - item: bc-5-mcq-b-q01
   response_format: choice-4
-  item_hash: 8f55bd7d2f511ba09744772f4fc34fa0aa701dfe8399176b157c49aef4b4035a
+  item_hash: cc93067c779425da482104e0c50ee5aca1191bace398d9b02e321323392baf91
   author:
     model: gpt-6-luna
     family: openai
   solves: []
   machine:
     kind: numeric
-    reference: '3.333333333333'
+    reference: '1.431884000000'
     methods:
-    - antiderivative-endpoint-evaluation
+    - composed-series-antiderivative
     - composite-simpson
     agreement: '0'
-    rounded: '3.333'
-    truncated: '3.333'
+    rounded: '1.432'
+    truncated: '1.431'
     margin_ok: true
     calc_path: pending
     result: pass
@@ -2513,7 +2513,7 @@ rows:
   status: agree
   adjudication: null
   key: C
-  key_value: '3.333'
+  key_value: '1.432'
 - item: bc-5-mcq-b-q02
   response_format: choice-4
   item_hash: f4307cbff55fd85702e0d92e683174b5b2f6a4d61fdf93637a9a3db16ca446dc
@@ -2716,14 +2716,14 @@ rows:
   key_value: At \(x=1\), because \(f'\) changes from positive to negative.
 - item: bc-5-mcq-b-q07
   response_format: choice-4
-  item_hash: ba1f4152527c21996b4b8821f5a5f8ab0af7b3962e14069cff4109bd62d3f010
+  item_hash: 3a62cc5ac71f8fa2150e135000da8626e982b4d6a9fa8ed02c84601970c7c21f
   author:
     model: gpt-6-luna
     family: openai
   solves: []
   machine:
     kind: exact
-    reference: '25'
+    reference: '28'
     methods:
     - sum-of-unequal-interval-trapezoids
     - add-signed-change-to-initial-amount
@@ -2752,7 +2752,7 @@ rows:
   status: agree
   adjudication: null
   key: C
-  key_value: '25'
+  key_value: '28'
 - item: bc-5-mcq-b-q08
   response_format: choice-4
   item_hash: af880e115c9407b8b6a2e37b53dc0d8af1bbc5d8b9cc42d6f4ef4e1e4f044fbb
