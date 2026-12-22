@@ -13,7 +13,7 @@ from bc_machine_bc1_n import compiled
 from bc_machine_forms import CheckFailure, bound, inputs, load, need
 
 Q01, Q02, Q03 = (f"bc-5-mcq-b-q{i:02}" for i in range(1, 4))
-TASK01 = r"What is \(\int_0^{0.8} P(x)\,dx\), to the nearest thousandth?"
+TASK01 = r"What is \(\int_0^{0.82} P(x)\,dx\), to the nearest thousandth?"
 TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
@@ -39,7 +39,7 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
             bound("path", "1+x+3*x^2/2"),
         ],
     )
-    need((center, lower, upper) == (0, 0, Fraction(4, 5)), "frozen center and integral bounds")
+    need((center, lower, upper) == (0, 0, Fraction(41, 50)), "frozen center and integral bounds")
     exact = upper + upper**2 / 2 + upper**3 / 2
     n = 100
     h = (upper - lower) / n
@@ -55,28 +55,37 @@ def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
     )
     need(abs(exact - simpson) < 1e-10, "antiderivative and Simpson integration agree")
     options = numeric_options(item)
+    expected_options = {
+        "A": upper + upper**3 / 2,
+        "B": upper + upper**2 / 2,
+        "C": exact,
+        "D": 1 + upper + 3 * upper**2 / 2,
+    }
     need(
-        options == {
-            "A": upper + upper**3 / 2,
-            "B": upper + upper**2 / 2,
-            "C": exact,
-            "D": 1 + upper + 3 * upper**2 / 2,
-        },
+        {letter: round(float(value), 3) for letter, value in options.items()}
+        == {letter: round(float(value), 3) for letter, value in expected_options.items()},
         "omit linear term, omit quadratic term, keyed integral, and upper-bound polynomial value",
     )
-    keyed(item, [letter for letter, value in options.items() if abs(float(value) - exact) < 0.0005])
+    keyed(
+        item,
+        [
+            letter
+            for letter, value in options.items()
+            if round(float(value), 3) == round(float(exact), 3)
+        ],
+    )
     need(item["key"] == item["slot"]["planned_key"] == "C", "frozen key")
     need(item["slot"]["check"] == "numeric", "numeric check type")
     integ, poly = item["calculator_path"]
     need(
         integ["op"] == "integral" and integ["expr"] == "1+x+3*x^2/2"
-        and integ["from"] == "0" and integ["to"] == "0.8"
-        and integ["reads"] == "The definite integral is approximately 1.376.",
+        and integ["from"] == "0" and integ["to"] == "0.82"
+        and integ["reads"] == "The definite integral is approximately 1.432.",
         "calculator integral of the composed quadratic",
     )
     need(
-        poly["op"] == "evaluate" and poly["expr"] == "0.8+0.8^2/2+0.8^3/2"
-        and poly["reads"] == "The sum is 1.376.",
+        poly["op"] == "evaluate" and poly["expr"] == "0.82+0.82^2/2+0.82^3/2"
+        and poly["reads"] == "The sum is 1.432.",
         "decimal-friendly term-by-term evaluation",
     )
     need(
