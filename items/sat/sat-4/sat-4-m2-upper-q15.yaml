@@ -18,34 +18,36 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: linear-relation-change
+  task_shape: infer-linear-rate-from-values
   concept: slope-as-constant-rate
-  evidence_kind: equation-coefficients-and-input-change
-  direction: find-output-change
+  evidence_kind: two-function-values
+  direction: signed-output-difference
 stem:
 - type: paragraph
-  text: A pair of values (x,y) satisfies the equation \(6x+5y=41\). If x increases by 5 while the pair continues to satisfy the equation, by how much does y change?
+  text: A linear function \(f\) satisfies \(f(2)=19\) and \(f(7)=4\). What is the signed difference \(f(10)-f(3)\)?
 rationale:
 - type: paragraph
-  text: The change must satisfy \(6(5)+5\Delta y=0\), so \(5\Delta y=-30\) and \(\Delta y=-6\). Equivalently, solving for y gives \(y=\frac{41}{5}-\frac{6}{5}x\); an increase of 5 in x changes y by \(-\frac{6}{5}(5)=-6\). Enter −6.
+  text: The slope is \((4-19)/(7-2)=-3\). Since the two requested inputs differ by \(10-3=7\), the signed output difference is \(-3(7)=-21\). Equivalently, the linear rule has intercept \(19-(-3)(2)=25\), so \(f(10)-f(3)=(-30+25)-(-9+25)=-5-16=-21\). Enter −21.
 distractors:
-- value: '6'
-  error: reverses-change-direction
-  note: Uses the magnitude 6 but reports a positive change, despite y decreasing as x increases in the equation.
-- value: '-5'
-  error: approximates-equal-coefficients
-  note: Treats the coefficients 6 and 5 as equal, approximating the slope by −1 and giving a change of \((-1)(5)=-5\).
-- value: '-30'
-  error: omits-y-coefficient-division
-  note: Finds the required change in the term 5y, −30, but reports it as the change in y without dividing by 5.
-skeleton: Use a linear equation in two variables to determine how one variable changes when the other changes.
+- value: '21'
+  error: reports-magnitude-of-signed-difference
+  note: Reports the magnitude of the 21-unit decrease as a positive difference.
+- value: '-15'
+  error: uses-output-difference-as-rate
+  note: Uses the change from x=2 to x=7, −15, directly as the requested difference without scaling to the 7-unit input separation.
+- value: '-7'
+  error: uses-input-difference-as-output-difference
+  note: Reports the input difference \(10-3=7\) with the decreasing direction, without multiplying by the slope magnitude 3.
+skeleton: Use two known values of a linear function to infer a signed output difference at other inputs.
 params:
-  a: 6
-  b: 5
-  c: 41
-  delta_x: 5
-task: by how much does y change?
+  x1: 2
+  y1: 19
+  x2: 7
+  y2: 4
+  x_query: 10
+  x_reference: 3
+task: What is the signed difference
 bindings:
 - in: stem
-  text: A pair of values (x,y) satisfies the equation \(<<a>>x+<<b>>y=<<c>>\). If x increases by <<delta_x>> while the pair continues to satisfy the equation, by how much does y change?
-key: ['-6']
+  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the signed difference \(f(<<x_query>>)-f(<<x_reference>>)\)?
+key: ['-21']

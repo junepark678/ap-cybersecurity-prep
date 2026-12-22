@@ -219,88 +219,75 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q15") if item is None else item
-    a, b, c, delta_x = checks.inputs(
+    x1, y1, x2, y2, x_query, x_reference = checks.inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "delta_x",
-        task="by how much does y change?",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"A pair of values (x,y) satisfies the equation \(<<a>>x+<<b>>y=<<c>>\). "
-                r"If x increases by <<delta_x>> while the pair continues to satisfy the equation, "
-                "by how much does y change?",
-            )
-        ],
+        "x1", "y1", "x2", "y2", "x_query", "x_reference",
+        task="What is the signed difference",
+        bindings=[checks.bound(
+            "stem",
+            r"A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). "
+            r"What is the signed difference \(f(<<x_query>>)-f(<<x_reference>>)\)?",
+        )],
     )
-    answer = Fraction(-a * delta_x, b)
-    slope = Fraction(-a, b)
-    checks.need(
-        (answer, slope * delta_x, a * delta_x + b * answer) == (-6, -6, 0),
-        "linear change methods disagree",
-    )
+    slope = Fraction(y2-y1, x2-x1)
+    answer = slope * (x_query-x_reference)
+    intercept = y1-slope*x1
+    answer_by_values = (slope*x_query+intercept)-(slope*x_reference+intercept)
+    checks.need((slope, answer, answer_by_values) == (-3, -21, -21), "linear methods disagree")
     key = checks.entry_checks(item, [answer])
     wrong = {
-        "reverses-change-direction": -answer,
-        "approximates-equal-coefficients": -delta_x,
-        "omits-y-coefficient-division": -a * delta_x,
+        "reports-magnitude-of-signed-difference": -answer,
+        "uses-output-difference-as-rate": y2-y1,
+        "uses-input-difference-as-output-difference": -(x_query-x_reference),
     }
-    for dis in item["distractors"]:
-        checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    for d in item["distractors"]:
+        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact",
-        "6×5+5Δy=0, so Δy=−6",
-        ["balance equation changes", "use slope from solved-for-y form"],
+        "exact", "(4−19)/(7−2)=−3; over 10−3=7, the signed difference is −21",
+        ["scale input interval by inferred slope", "derive intercept and subtract function values"],
         key,
     )
-
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q16") if item is None else item
     h, k, point_x, point_y, query, power = checks.inputs(
-        item,
-        "h",
-        "k",
-        "xpoint",
-        "ypoint",
-        "xquery",
-        "power",
+        item, "h", "k", "xpoint", "ypoint", "xquery", "power",
         task="What is",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"A quadratic function has vertex \((<<h>>,<<k>>)\) and can be written as "
-                r"\(f(x)=a(x-<<h>>)^<<power>>+<<k>>\). "
-                r"A transformation of its graph sends the point "
-                r"\((<<xpoint>>,<<ypoint>>)\) on the graph to \((<<xquery>>,<<ypoint>>)\). "
-                r"What is \(f(<<xquery>>)\)?",
-            )
-        ],
+        bindings=[checks.bound(
+            "stem",
+            r"A quadratic function has vertex \((-<<h>>,<<k>>)\) and can be written as "
+            r"\(f(x)=a(x+<<h>>)^<<power>>+<<k>>\). The point "
+            r"\((<<xpoint>>,<<ypoint>>)\) is on its graph. What is \(f(<<xquery>>)\)?",
+        )],
     )
-    reflected = query - h == h - point_x
-    checks.need(power == 2 and point_x != h and reflected, "quadratic/reflection differs")
-    a = Fraction(point_y - k, (point_x - h) ** 2)
-    distance = query - h
-    answer = a * distance**2 + k
+    h = -h
     checks.need(
-        (a, answer) == (3, 28) and answer == point_y and answer == k + (point_y - k),
-        "quadratic methods disagree",
+        power == 2 and query-h != h-point_x,
+        "query is symmetric with the known point or power changed",
     )
+    point_distance = point_x-h
+    query_distance = query-h
+    a = Fraction(point_y-k, point_distance**2)
+    answer = a*query_distance**2+k
+    quadratic_coefficient = a
+    linear_coefficient = -2*a*h
+    constant = a*h**2+k
+    expanded_answer = quadratic_coefficient*query**2+linear_coefficient*query+constant
+    checks.need((a, answer, expanded_answer) == (2, 52, 52), "quadratic methods disagree")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "uses-scale-two": 2 * distance**2 + k,
-        "adds-vertex-to-point-heights": Fraction(point_y + k, (point_x - h) ** 2) * distance**2 + k,
-        "uses-point-height-as-offset": a * distance**2 + point_y,
+        "assumes-unit-scale": query_distance**2+k,
+        "uses-point-height-as-offset": a*query_distance**2+point_y,
+        "divides-rise-by-distance-not-square": (
+            Fraction(point_y-k, point_distance)*query_distance**2+k
+        ),
     }
-    for dis in item["distractors"]:
-        checks.need(opts[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    for d in item["distractors"]:
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact",
-        "vertex (2,1), point gives a=3; f(5)=28",
-        ["derive scale from vertex and point", "reflect across vertex axis then evaluate"],
+        "exact", "Point and vertex give a=32/16=2; f(2)=2·25+2=52",
+        ["solve vertex form then evaluate", "expand the recovered quadratic and evaluate"],
     )
 
 
