@@ -23,55 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: paired-punctuation-boundary
-  concept: procedural-consequence-between-independent-clauses
-  evidence_kind: independent-clause-boundary
-  direction: join-clauses-with-conjunctive-adverb
+  task_shape: complete-independent-clause-join
+  concept: coordinating-conjunction-after-procedural-step
+  evidence_kind: clause-boundary
+  direction: join-sequential-independent-clauses-with-and
 passage:
   kind: text
   paragraphs:
   - A county records office is digitizing two decades of council minutes. Each volume has a catalog
-    card with the meeting dates, index terms, and a short note about missing pages. Office procedure
-    requires an independent second check after a volume is marked complete. A first clerk checks
-    the card against the scanned file and marks the volume complete ______ the second clerk verifies
-    the sequence against the index.
+    card listing meeting dates, index terms, and any missing pages. Under the office procedure,
+    one clerk checks the scanned file against the card and signs off on a volume______ a second
+    clerk verifies the sequence against the index. The independent review catches mismatched page
+    order before the file is archived.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', therefore,'
-  B: ; therefore,
-  C: ; therefore;
-  D: . therefore,
+  A: ', however,'
+  B: ', and'
+  C: ; although
+  D: ', and;'
 key: B
 support:
   quotes:
-  - Office procedure requires an independent second check after a volume is marked complete. A first
-    clerk checks the card against the scanned file and marks the volume complete
-  - the second clerk verifies the sequence against the index
-  convention: paired-punctuation
+  - one clerk checks the scanned file against the card and signs off on a volume
+  - a second clerk verifies the sequence against the index
+  convention: coordinating-conjunction-clause-boundary
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The semicolon joins the two independent clauses, and “therefore” signals
-    the required consequence: office procedure calls for a second verification once the first clerk
-    marks the volume complete.'
+  text: 'Choice B is correct. The comma and coordinating conjunction “and” correctly join the two
+    independent clauses and preserve the stated sequence: sign-off, then verification.'
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. “However” is a conjunctive adverb, not a coordinating conjunction,
+    so the comma cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon after “therefore” does not correctly separate the adverb
-    from the independent clause that follows.
+  text: Choice C is incorrect. “Although” introduces a dependent clause, so a semicolon cannot separate
+    it from the preceding independent clause in this construction.
 - type: paragraph
-  text: Choice D is incorrect. A period ends the first sentence, so the following word must be capitalized;
-    “therefore” is lowercase.
+  text: Choice D is incorrect. A semicolon cannot follow the coordinating conjunction “and” here;
+    the two marks do not form a valid boundary between the clauses.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  note: “However” is a conjunctive adverb, not a coordinating conjunction, so the comma cannot join
+    the two independent clauses.
 - option: C
   error: invalid-adverb-boundary
-  note: A semicolon after “therefore” does not correctly separate the adverb from the independent
-    clause that follows.
+  note: “Although” introduces a dependent clause, so a semicolon cannot separate it from the preceding
+    independent clause in this construction.
 - option: D
   error: lowercase-after-period
-  note: A period ends the first sentence, so the following word must be capitalized; “therefore”
-    is lowercase.
+  note: A semicolon cannot follow the coordinating conjunction “and” here; the two marks do not
+    form a valid boundary between the clauses.

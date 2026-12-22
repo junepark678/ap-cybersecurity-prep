@@ -30,10 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A museum compared maps kept flat in drawers with maps displayed upright in fitted frames. After
-    six months, framed maps had fewer new edge bends, but they had also started in better condition.
-    Staff recorded fewer adjustments for framed maps; those maps were inspected monthly, whereas
-    drawer maps were inspected weekly. ______
+  - A museum compared maps kept flat in drawers with maps displayed upright in fitted frames. Staff
+    photographed each map at the start and, six months later, counted new edge bends for both groups
+    in one end-point assessment using those baseline photos as the reference. Framed maps had fewer
+    new bends, but they had started in better condition. Staff logged adjustments only during scheduled
+    inspections; framed maps were inspected monthly, whereas drawer maps were inspected weekly.
+    ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -51,17 +53,20 @@ options:
 key: D
 support:
   quotes:
-  - framed maps had fewer new edge bends, but they had also started in better condition
-  - Staff recorded fewer adjustments for framed maps; those maps were inspected monthly, whereas
-    drawer maps were inspected weekly
+  - counted new edge bends for both groups in one end-point assessment using those baseline photos
+    as the reference
+  - Staff logged adjustments only during scheduled inspections; framed maps were inspected monthly,
+    whereas drawer maps were inspected weekly
 rationale:
 - type: paragraph
   text: Choice D is correct. The passage reports fewer new bends for framed maps, which began in
     better condition, and fewer adjustments for those maps, which were inspected monthly rather
     than weekly. The completion assigns each limitation to the outcome it could affect.
 - type: paragraph
-  text: Choice A is incorrect. This assigns inspection frequency to the bend comparison and starting
-    condition to adjustment counts, although the stated differences bear on the opposite outcomes.
+  text: Choice A is incorrect. The shared six-month end-point assessment gave both groups the same
+    opportunity for staff to detect and count new bends, so monthly versus weekly inspections do
+    not explain the lower bend count. The framed maps’ better starting condition can still affect
+    that comparison. Less frequent inspections may, however, mean fewer logged adjustments.
 - type: paragraph
   text: Choice B is incorrect. Different initial conditions keep the bend comparison from proving
     that framing caused the difference.
@@ -71,8 +76,10 @@ rationale:
 distractors:
 - option: A
   error: misassigned-confounds
-  note: This assigns inspection frequency to the bend comparison and starting condition to adjustment
-    counts, although the stated differences bear on the opposite outcomes.
+  note: The shared six-month end-point assessment gave both groups the same opportunity for staff
+    to detect and count new bends, so monthly versus weekly inspections do not explain the lower
+    bend count. The framed maps’ better starting condition can still affect that comparison. Less
+    frequent inspections may, however, mean fewer logged adjustments.
 - option: B
   error: unsupported-causal-claim
   note: Different initial conditions keep the bend comparison from proving that framing caused the
