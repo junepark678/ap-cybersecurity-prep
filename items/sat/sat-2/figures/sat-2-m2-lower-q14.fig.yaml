@@ -23,7 +23,7 @@ circles:
 segments:
 - from: o
   to: q
-  label: '10'
+  label: OQ = 10
 - from: o
   to: p
   label: '3'

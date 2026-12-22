@@ -127,7 +127,7 @@ def check_q14(item=None):
             ),
             bound("stem", "What is the radius of the circle centered at Q, in units?"),
             bound("figure", "Externally tangent circles", "title"),
-            bound("figure", "<<distance>>", "segments.oq.label"),
+            bound("figure", "OQ = <<distance>>", "segments.oq.label"),
             bound("figure", "<<radius>>", "segments.op.label"),
         ],
     )

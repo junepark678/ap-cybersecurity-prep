@@ -39,7 +39,7 @@ stem:
 options:
   A: Despite the gap remained,
   B: To address that gap,
-  C: That gap having been addressed,
+  C: Because the gap still unresolved,
   D: The gap was addressed,
 key: B
 support:
@@ -56,8 +56,8 @@ rationale:
   text: Choice A is incorrect. Despite must be followed by a noun phrase or gerund, not the clause
     “the gap remained.”
 - type: paragraph
-  text: Choice C is incorrect. This absolute construction says the gap was already addressed before
-    the historian turned to the diaries.
+  text: Choice C is incorrect. The clause introduced by “because” lacks a finite verb. “The gap still
+    unresolved” would need a verb such as “was.”
 - type: paragraph
   text: Choice D is incorrect. This independent clause cannot be joined to the following independent
     clause with only a comma.
@@ -66,9 +66,9 @@ distractors:
   error: malformed-concession
   note: Despite must be followed by a noun phrase or gerund, not the clause “the gap remained.”
 - option: C
-  error: completed-action-absolute
-  note: This absolute construction says the gap was already addressed before the historian turned
-    to the diaries.
+  error: missing-finite-verb
+  note: The clause introduced by “because” lacks a finite verb. “The gap still unresolved” would
+    need a verb such as “was.”
 - option: D
   error: comma-splice
   note: This independent clause cannot be joined to the following independent clause with only a
