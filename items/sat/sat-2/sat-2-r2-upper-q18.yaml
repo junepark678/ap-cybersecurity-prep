@@ -54,8 +54,8 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon must separate independent clauses, but the three -ing
-    phrases after it do not form one.
+  text: Choice B is incorrect. A semicolon cannot join this complete clause to the following list
+    of phrases, which lacks a finite main verb.
 - type: paragraph
   text: Choice C is incorrect. The capitalized “Cooling” begins a list fragment, not a sentence
     with an independent clause.
@@ -65,8 +65,8 @@ distractors:
   note: The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
 - option: B
   error: semicolon-before-fragment
-  note: A semicolon must separate independent clauses, but the three -ing phrases after it do not
-    form one.
+  note: A semicolon cannot join this complete clause to the following list of phrases, which lacks
+    a finite main verb.
 - option: C
   error: period-before-fragment
   note: The period makes “Cooling each solution…” a fragment because its participles have no finite main verb.
