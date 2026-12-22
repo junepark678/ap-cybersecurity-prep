@@ -20,55 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-scope
-  concept: field-observation
-  evidence_kind: opening-and-closing-times
-  direction: opening-only-association
+  concept: poetry-exhibition-response-scope
+  evidence_kind: two-response-measures
+  direction: longer-visits-no-return-reading-pattern
 passage:
   kind: text
   paragraphs:
-  - A field team measured the opening and closing times of flowers in a coastal meadow. On clear days,
-    the blossoms opened earlier than they did on overcast days, but the team recorded no consistent difference
-    in the time they closed. Because the study followed one species for only three weeks, its notes do
-    not show whether the pattern holds in other plants or later in the season. The team plans to repeat
-    the observations in spring.
+  - A museum curator compared visitors’ responses to two displays of the same set of poems. On evenings
+    when a reader performed the poems aloud, visitors stayed longer in the gallery than on evenings
+    when the texts were displayed without a performance. The number of visitors who returned to
+    read a poem did not show a consistent difference between the two formats. Because the museum
+    observed only one exhibition over four weeks, its report describes that season’s visits rather
+    than a general effect of live readings.
 stem:
 - type: paragraph
   text: Which statement best describes what the observations support?
 options:
-  A: On clear days, the blossoms opened later than they did on overcast days.
-  B: Clear days consistently changed both the opening and closing times.
-  C: Clear days were associated with earlier opening, not a consistent change in closing time.
-  D: The three-week pattern establishes how all meadow plants behave throughout the year.
+  A: Visitors spent less time in the gallery when poems were read aloud.
+  B: Live readings consistently increased visit length and return reading.
+  C: Readings coincided with longer visits, not more return reading.
+  D: The exhibition establishes that live readings lengthen visits at every museum.
 key: C
 support:
   quotes:
-  - On clear days, the blossoms opened earlier
-  - recorded no consistent difference in the time they closed
+  - visitors stayed longer in the gallery
+  - did not show a consistent difference between the two formats
 rationale:
 - type: paragraph
-  text: Choice C is correct. The observations link clear days to earlier opening; they show no consistent
-    closing-time difference.
+  text: Choice C is correct. Visitors stayed longer on performance evenings, while return reading
+    showed no consistent difference.
 - type: paragraph
-  text: Choice A is incorrect. Clear days corresponded to earlier opening, not later opening.
+  text: Choice A is incorrect. The report says visitors stayed longer on performance evenings.
 - type: paragraph
-  text: Choice B is incorrect. The notes report no consistent difference in closing time, so the opening
-    pattern cannot be transferred to closing.
+  text: Choice B is incorrect. The return-reading measure showed no consistent difference.
 - type: paragraph
-  text: Choice D is incorrect. The team studied one species over three weeks and explicitly plans more
-    observations before broader claims.
+  text: Choice D is incorrect. The report describes one exhibition at one museum over four weeks.
 distractors:
 - option: A
-  error: reverses-opening-pattern
-  note: Clear days corresponded to earlier opening, not later opening.
+  error: reverses-duration
+  note: The report says visitors stayed longer on performance evenings.
 - option: B
-  error: extends-to-closing
-  note: The notes report no consistent difference in closing time, so the opening pattern cannot be transferred
-    to closing.
+  error: extends-to-second-measure
+  note: The return-reading measure showed no consistent difference.
 - option: D
-  error: overgeneralizes-sample
-  note: The team studied one species over three weeks and explicitly plans more observations before broader
-    claims.
+  error: overgeneralizes-setting
+  note: The report describes one exhibition at one museum over four weeks.

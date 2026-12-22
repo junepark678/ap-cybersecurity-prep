@@ -20,62 +20,61 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-text-response
-  concept: library-study-spaces
-  evidence_kind: opponents-stated-priority
-  direction: adequacy-of-accommodation
+  concept: fossil-pigment-preservation-comparison
+  evidence_kind: opponents-stated-method
+  direction: qualified-agreement-with-controls
 passage:
   kind: paired-text
   texts:
   - label: Text 1
     paragraphs:
-    - 'A public library is considering replacing its quiet individual study booths with more collaborative
-      tables. Librarian Ana Ruiz supports the plan: many students arrive in groups, and tables would let
-      staff host tutoring without moving furniture. She concedes that some visitors rely on the booths
-      but says a few smaller rooms could remain available for quiet work.'
+    - Paleontologist Mira Sen studies fossil feathers that retain traces of pigment-producing structures.
+      She argues that the structures in one newly uncovered specimen resemble those associated with
+      dark feathers in several living bird species. Sen proposes comparing the fossil with a larger
+      set of well-preserved specimens before describing the animal’s coloring in the museum display.
   - label: Text 2
     paragraphs:
-    - Architect Dev Malik opposes removing the booths. He agrees that group tutoring needs a place, but
-      argues that the library can add tables in the underused lobby. The enclosed booths serve readers
-      who need low distraction, he notes, and a lobby table cannot provide that same condition. In his
-      view, expanding group space should not eliminate a distinct resource.
+    - Paleontologist Tomas Vale agrees that the structures may preserve clues about color, but notes
+      that fossilization can alter their shape. He argues that comparisons should include specimens
+      from different rock layers, where preservation conditions vary. Vale would first ask whether
+      the apparent similarity persists across those samples; only then, he says, should researchers
+      make a claim about the animal’s coloring.
 stem:
 - type: paragraph
-  text: How would Malik most likely respond to Ruiz's proposal to retain a few smaller quiet rooms?
+  text: How would Vale most likely respond to Sen’s suggestion that the specimen’s structures indicate
+    dark feathers?
 options:
-  A: He would welcome the proposal because he believes quiet rooms are unnecessary.
-  B: He would ask whether the smaller rooms still serve readers who need low distraction.
-  C: He would reject any tutoring tables because group study is not a library function.
-  D: He would say that a few smaller rooms would make lobby tables less useful.
+  A: He would say the current specimen proves the animal had dark feathers.
+  B: He would postpone a color claim until preservation differences are compared.
+  C: He would reject comparisons because fossils cannot preserve color clues.
+  D: He would compare only specimens from a single rock layer.
 key: B
 support:
   quotes:
-  - The enclosed booths serve readers who need low distraction
-  - a few smaller rooms could remain available for quiet work
+  - fossilization can alter their shape
+  - comparisons should include specimens from different rock layers
 rationale:
 - type: paragraph
-  text: Choice B is correct. Malik's objection centers on retaining a distinct quiet resource; he would
-    likely assess whether the smaller rooms adequately serve that function.
+  text: Choice B is correct. Vale says fossilization can alter the structures and recommends comparisons
+    across rock layers with different preservation conditions.
 - type: paragraph
-  text: Choice A is incorrect. Malik specifically argues that enclosed booths serve readers who need low
-    distraction.
+  text: Choice A is incorrect. Vale says fossilization can alter the structures and calls for comparisons
+    across samples.
 - type: paragraph
-  text: Choice C is incorrect. Malik accepts the need for group tutoring and proposes putting tables in
-    the lobby.
+  text: Choice C is incorrect. Vale agrees that the structures may preserve clues about color.
 - type: paragraph
-  text: Choice D is incorrect. Malik objects to losing quiet space and suggests lobby tables; he does
-    not claim the two uses interfere.
+  text: Choice D is incorrect. Vale specifically calls for specimens from different rock layers.
 distractors:
 - option: A
-  error: opposite-position
-  note: Malik specifically argues that enclosed booths serve readers who need low distraction.
+  error: overstates-evidence
+  note: Vale says fossilization can alter the structures and calls for comparisons across samples.
 - option: C
-  error: overgeneralized-objection
-  note: Malik accepts the need for group tutoring and proposes putting tables in the lobby.
+  error: opposite-position
+  note: Vale agrees that the structures may preserve clues about color.
 - option: D
-  error: unsupported-effect
-  note: Malik objects to losing quiet space and suggests lobby tables; he does not claim the two uses
-    interfere.
+  error: reverses-method
+  note: Vale specifically calls for specimens from different rock layers.

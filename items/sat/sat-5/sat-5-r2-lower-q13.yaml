@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: infer-procedure-priority
-  concept: archive-preservation
-  evidence_kind: trial-and-treatment-sequence
-  direction: cautious-preparation-before-digitization
+  concept: letter-display-cautious-treatment
+  evidence_kind: consultation-and-trial-sequence
+  direction: test-before-fragile-display
 passage:
   kind: text
   paragraphs:
-  - When the city archive began digitizing its map collection, archivists first scanned sheets that were
-    already flat and clean. Several fragile maps, curled along their edges, stayed in storage while staff
-    tested a low-humidity cabinet and a new support board. The first trial map lay flat after two days,
-    but the team kept it in the cabinet for another week before scanning. The project report lists that
-    map as completed, while the other fragile sheets remain untreated.
+  - While preparing a small exhibition of her grandmother’s letters, Elian first chose the pages
+    with the clearest handwriting. One letter had a torn fold, so she set it aside and asked the
+    paper conservator to examine it. After the conservator recommended a thin support sheet, Elian
+    tested the method on a less fragile letter. Only then did she place the torn page in a sleeve
+    for display. In her notes, she marked the test and consultation beside that letter.
 stem:
 - type: paragraph
-  text: Which conclusion about the archivists’ approach is best supported?
+  text: Which conclusion about Elian’s approach is best supported?
 options:
-  A: The team scanned the trial map before it lay flat in the cabinet.
-  B: They used a cautious trial to prepare a fragile map before scanning it.
-  C: Every fragile map will respond to the cabinet and support board in the same way.
-  D: The archivists rejected the trial map and left it untreated.
+  A: She displayed the torn letter before asking anyone to examine it.
+  B: She tested a preservation method and sought advice before displaying a fragile letter.
+  C: She assumed the support sheet would work equally well on every letter.
+  D: She decided the torn letter was too damaged to include in the exhibition.
 key: B
 support:
   quotes:
-  - The first trial map lay flat after two days, but the team kept it in the cabinet for another week
-    before scanning
-  - lists that map as completed
+  - asked the paper conservator to examine it
+  - tested the method on a less fragile letter
+  - place the torn page in a sleeve for display
 rationale:
 - type: paragraph
-  text: Choice B is correct. Keeping the initially flattened map in the cabinet for another week suggests
-    the team prioritized safe preparation over immediate scanning.
+  text: Choice B is correct. Elian consulted a conservator, tried the support method on a less fragile
+    page, and then prepared the torn letter for display.
 - type: paragraph
-  text: Choice A is incorrect. The map was kept in the cabinet after it lay flat and before it was scanned.
+  text: Choice A is incorrect. She asked the conservator to examine the letter before testing the
+    method or displaying it.
 - type: paragraph
-  text: Choice C is incorrect. Only one trial map is described; the passage does not say every fragile
-    sheet will respond the same way.
+  text: Choice C is incorrect. She tested the method on a less fragile letter; no universal result
+    is reported.
 - type: paragraph
-  text: Choice D is incorrect. The report lists the map as completed, so the team did eventually scan
-    it.
+  text: Choice D is incorrect. She placed the letter in a sleeve for display.
 distractors:
 - option: A
   error: reverses-sequence
-  note: The map was kept in the cabinet after it lay flat and before it was scanned.
+  note: She asked the conservator to examine the letter before testing the method or displaying
+    it.
 - option: C
-  error: generalizes-one-trial
-  note: Only one trial map is described; the passage does not say every fragile sheet will respond the
-    same way.
+  error: generalizes-trial
+  note: She tested the method on a less fragile letter; no universal result is reported.
 - option: D
   error: unsupported-rejection
-  note: The report lists the map as completed, so the team did eventually scan it.
+  note: She placed the letter in a sleeve for display.
