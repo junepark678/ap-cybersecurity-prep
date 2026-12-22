@@ -147,12 +147,14 @@ line references.
 Some Unit 10 examples still supply creditable intermediate work. The
 [arctangent series](../../../study-bc/guides/unit-10.md#L171) gives BC-5
 FRQ B04(a)'s a1 criterion directly. Students must still integrate it and
-justify the new series. Scaling to `arctan(3x)/3` also supplies BC-1
-B04(a)'s general term. The cosine example gives the quadratic used in
-BC-4 B11, leaving the graph selection. Reflecting the logarithmic series
-and changing its sign gives the BC-4 B04 coefficients. Students must
-connect the derivative to the geometric series and identify the endpoints
-before applying the guide's harmonic tests. The convergence proof for
+justify the new series. Recognizing the scaling to `arctan(3x)/3` lets
+a student recover all three criteria for BC-1 B04(a) by writing the
+first four terms and the indexed general term. The cosine example gives
+the quadratic used in BC-4 B11, leaving the graph selection. Reflecting
+the logarithmic series and changing its sign gives the BC-4 B04
+coefficients. The worked key uses repeated differentiation. Students
+must justify the coefficients, give a valid radius argument and identify
+the endpoints before applying the guide's harmonic tests. The convergence proof for
 `n/3^n` supplies one component of BC-3 B04(c), leaving the exact sum.
 We accept these canonical examples for internal study and practice.
 Scores after study can reflect exposure to those particular results.
@@ -171,7 +173,8 @@ these into the current inventory to reproduce the original inventory.
 The event digest uses SHA-256 of the sorted YAML mapping of IDs to hashes,
 for the whole baseline on earlier events and only the approved current
 IDs on each new event. The manifest verifies the original event lists,
-each replacement digest and the current PASS section in its cited report.
+each replacement digest and the single current PASS section for each
+covered ID. It also pins the complete text of each cited draft report.
 The earlier hash in a row's adjudication can refer to a later intermediate
 version. Earlier versions and intermediate digests remain in Git.
 

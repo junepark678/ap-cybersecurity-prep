@@ -111,6 +111,8 @@ def check_draft_reviews(ledger: dict[str, Any], hashes: dict[str, str], root: Pa
         if not scope or event["verdict"] != "pass":
             raise ValueError(f"{event['id']}: missing replacement approval")
         report = (root / event["report"]).read_text(encoding="utf-8")
+        active = re.sub(r"<!--.*?(?:-->|\Z)", "", report, flags=re.DOTALL)
+        sections = re.split(r"(?m)(?=^## )", active)
         for key, previous in scope.items():
             if key not in hashes or key not in rows or previous == hashes[key]:
                 raise ValueError(f"{key}: invalid replacement scope")
@@ -118,9 +120,10 @@ def check_draft_reviews(ledger: dict[str, Any], hashes: dict[str, str], root: Pa
                 raise ValueError(f"{key}: overlapping replacement reviews")
             baseline[key] = previous
             # A report can include superseded decisions and earlier hashes.
-            heading = f"## {key} — PASS\n"
-            section = report.partition(heading)[2].split("\n## ", 1)[0]
-            current = re.search(r"\b[a-f0-9]{64}\b", section)
+            matches = [s for s in sections if s.startswith(f"## {key} ")]
+            if len(matches) != 1 or not matches[0].startswith(f"## {key} — PASS\n"):
+                raise ValueError(f"{key}: no current pass or conflicting verdicts")
+            current = re.search(r"\b[a-f0-9]{64}\b", matches[0])
             if not current or current.group() != hashes[key]:
                 raise ValueError(f"{key}: no current pass in {event['report']}")
             ruling = rows[key]["adjudication"]

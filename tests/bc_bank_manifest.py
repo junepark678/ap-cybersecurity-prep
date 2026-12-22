@@ -119,6 +119,7 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         raise ValueError("cannot load BC strands: " + "; ".join(map(str, errors)))
 
     forms = []
+    reports = set()
     packages: dict[str, str] = {}
     mcq_total = frq_total = part_total = 0
     for name in FORM_NAMES:
@@ -143,8 +144,10 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         )
         if ledger_problems:
             raise ValueError(f"{name} ledger validation failed: " + "; ".join(ledger_problems))
+        ledger = load_yaml(ledger_path)
+        reports.update(e["report"] for e in ledger.get("events", []) if e["phase"] == "draft")
         if name in {"bc-3", "bc-5"}:
-            check_draft_reviews(load_yaml(ledger_path), digests, root)
+            check_draft_reviews(ledger, digests, root)
         slots = {slot["id"]: slot for slot in form["slots"] + form["frq"]}
         plan_hash, files = package_inventory(form, items, base)
         packages.update(files)
@@ -220,6 +223,7 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         "forms": forms,
         "study": study,
         "strand_links": study_map(root),
+        "draft_reports": [entry(root / path, root) for path in sorted(reports)],
         "review_scopes": entry(root / BATCH / "replacements.yaml", root),
         "proof": entry(proof, root),
         "reproducible_derived_files": inventory,

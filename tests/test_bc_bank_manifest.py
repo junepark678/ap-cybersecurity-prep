@@ -32,6 +32,11 @@ def test_manifest_pins_bank_counts_and_representative_slot() -> None:
         "study_strands": 74,
     }
     assert len(manifest["authoritative_blueprint"]) == 8
+    assert any(
+        row["path"].endswith("/terra-bank3-derivative.md")
+        and row["sha256"] == sha256(ROOT / row["path"])
+        for row in manifest["draft_reports"]
+    )
     files = manifest["reproducible_derived_files"]
     assert len(files) == 430
     assert sum(path.endswith(".pdf") for path in files) == 234
@@ -151,3 +156,20 @@ def test_scoped_reviews_reject_rebinding_missing_passes_and_stale_sources(form: 
     final["report"] = drafts[-2]["report"]
     with pytest.raises(ValueError, match="no current pass"):
         check_draft_reviews(ledger, hashes)
+
+
+def test_scoped_reviews_require_a_single_active_approval(tmp_path: Path) -> None:
+    shutil.copytree(ROOT / "reviews/calculus-bc", tmp_path / "reviews/calculus-bc")
+    ledger = load_yaml(tmp_path / "reviews/calculus-bc/bc-3/checks.yaml")
+    hashes = {
+        r["item"] + ("/" + r["part"] if "part" in r else ""): r["item_hash"]
+        for r in ledger["rows"]
+    }
+    report = tmp_path / next(e["report"] for e in ledger["events"] if e["id"] == "bc-3-E007")
+    approval = report.read_text(encoding="utf-8")
+    withdrawal = approval.replace("## bc-3-frq-b-q04/a — PASS", "## bc-3-frq-b-q04/a — REVISE")
+    assert withdrawal != approval
+    for hidden in (f"<!-- {approval} -->", f"<!--\n{approval}\n-->", approval):
+        report.write_text(f"{withdrawal}\n{hidden}", encoding="utf-8")
+        with pytest.raises(ValueError, match="no current pass"):
+            check_draft_reviews(ledger, hashes, tmp_path)
