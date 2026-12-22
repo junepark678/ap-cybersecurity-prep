@@ -20,78 +20,75 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-data-to-support-claim
-  concept: adjacent-percentage-point-changes-in-two-series
+  concept: two-adjacent-transitions-in-two-percentage-series
   evidence_kind: bar-graph
-  direction: adjacent-change-pattern
+  direction: verify-both-adjacent-change-claims
 passage:
   kind: text
   paragraphs:
-  - A regional council compared the share of eligible homes that joined an insulation-grant program
-    with the percentage decline in average monthly electricity use in three districts. Each district
-    had 100 eligible homes, so participation is reported as a percentage of that same-sized group.
-    The council’s graph displays participation and electricity-use decline for Alder, Juniper, and
-    Rowan. The districts differed in building age, so the council treated the graph as an initial
-    comparison rather than proof that the grants alone caused any change. It plans to examine household
-    participation and weather records before deciding whether to expand the program.
+  - A regional council compared the share of eligible homes joining an insulation-grant program with the
+    percentage decline in average monthly electricity use in three districts. Each district had 100 eligible
+    homes. The graph shows both measures for Alder, Juniper, and Rowan; building ages varied, so the council
+    treats the comparison as descriptive. To assess whether the program contributed to changes, it plans
+    to compare household participation with weather records.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the graph to compare participation and electricity-use
-    decline across Alder, Juniper, and Rowan?
+  text: Which choice most accurately compares the changes in both measures across the two consecutive
+    district transitions?
 options:
-  A: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline
-    falls 7; from Juniper to Rowan, participation falls 24 points and electricity-use decline falls
-    7.
-  B: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline
-    falls 11; from Juniper to Rowan, participation falls 44 points and electricity-use decline falls
-    4.
-  C: From Alder to Juniper, participation falls 44 percentage points and electricity-use decline
-    falls 7; from Juniper to Rowan, participation falls 20 points and electricity-use decline falls
-    4.
-  D: From Alder to Juniper, participation falls 44 percentage points and electricity-use decline
-    falls 11; from Juniper to Rowan, participation falls 24 points and electricity-use decline falls
-    7.
+  A: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline falls
+    7 percentage points; from Juniper to Rowan, participation falls 24 percentage points and electricity-use
+    decline falls 7 percentage points.
+  B: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline falls
+    7 percentage points; from Juniper to Rowan, participation falls 24 percentage points and electricity-use
+    decline falls 3 percentage points.
+  C: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline falls
+    11 percentage points; from Juniper to Rowan, participation falls 24 percentage points and electricity-use
+    decline falls 7 percentage points.
+  D: From Alder to Juniper, participation falls 24 percentage points and electricity-use decline falls
+    7 percentage points; from Juniper to Rowan, participation falls 44 percentage points and electricity-use
+    decline falls 7 percentage points.
 key: A
 support:
   quotes:
-  - The council’s graph displays participation and electricity-use decline for Alder, Juniper, and
-    Rowan.
+  - The graph shows both measures for Alder, Juniper, and Rowan; building ages varied, so the council
+    treats the comparison as descriptive.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph shows participation at 68%, 44%, and 20%, so it falls 24
-    points in each interval. Electricity-use decline is 18%, 11%, and 4%, so that measure falls
-    7 points in each interval.
+  text: Choice A is correct. The graph gives participation values of 68%, 44%, and 20%, so the two decreases
+    are each 24 percentage points. Electricity-use decline values are 18%, 11%, and 4%, so each decrease
+    is 7 percentage points.
 - type: paragraph
-  text: Choice B is incorrect. The first participation change is 24 points, but 11% is the Juniper
-    electricity-use level, 44% the Juniper participation level, and the later electricity-use decline
-    change is 7 points.
+  text: Choice B is incorrect. The Juniper-to-Rowan electricity-use decline changes from 11% to 4%, a
+    decrease of 7 percentage points, not 3.
 - type: paragraph
-  text: Choice C is incorrect. The first electricity-use decline change is 7 points, but 44% and
-    20% are participation levels, and the final electricity-use decline change is also 7 points.
+  text: Choice C is incorrect. The first electricity-use decline changes from 18% to 11%, a decrease of
+    7 percentage points; 11% is Juniper’s decline value.
 - type: paragraph
-  text: Choice D is incorrect. The final participation change is 24 points and final electricity-use
-    decline change is 7, but the earlier values 44% and 11% are Juniper levels, not interval changes.
+  text: Choice D is incorrect. The Juniper-to-Rowan participation change is 44% minus 20%, or 24 percentage
+    points; 44% is Juniper’s participation value.
 distractors:
 - option: B
-  error: one-correct-interval-measure
-  note: The first participation change is 24 points, but 11% is the Juniper electricity-use level,
-    44% the Juniper participation level, and the later electricity-use decline change is 7 points.
+  error: second-decline-subtraction
+  note: The Juniper-to-Rowan electricity-use decline changes from 11% to 4%, a decrease of 7 percentage
+    points, not 3.
 - option: C
-  error: one-correct-first-decline
-  note: The first electricity-use decline change is 7 points, but 44% and 20% are participation
-    levels, and the final electricity-use decline change is also 7 points.
+  error: first-decline-level
+  note: The first electricity-use decline changes from 18% to 11%, a decrease of 7 percentage points;
+    11% is Juniper’s decline value.
 - option: D
-  error: one-correct-final-comparison
-  note: The final participation change is 24 points and final electricity-use decline change is
-    7, but the earlier values 44% and 11% are Juniper levels, not interval changes.
+  error: second-participation-level
+  note: The Juniper-to-Rowan participation change is 44% minus 20%, or 24 percentage points; 44% is Juniper’s
+    participation value.
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
-  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District,
-    with the categories Alder, Juniper and Rowan; the vertical axis shows Percent from 0 to 80.
-    It shows Eligible homes participating (%) and Electricity-use decline (%).'
-  long_description: 'Eligible homes participating (%) by district: Alder: 68; Juniper: 44; Rowan:
-    20. Electricity-use decline (%) by district: Alder: 18; Juniper: 11; Rowan: 4.'
+  alt: 'Bar graph: Participation and electricity-use decline. The horizontal axis shows District, with
+    the categories Alder, Juniper and Rowan; the vertical axis shows Percent from 0 to 80. It shows Eligible
+    homes participating (%) and Electricity-use decline (%).'
+  long_description: 'Eligible homes participating (%) by district: Alder: 68; Juniper: 44; Rowan: 20.
+    Electricity-use decline (%) by district: Alder: 18; Juniper: 11; Rowan: 4.'

@@ -23,55 +23,56 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-with-phrase
-  concept: planted-strip-retention-gap-across-tide-conditions
+  task_shape: contextual-word-choice
+  concept: storm-narrows-retention-advantage
   evidence_kind: comparison-across-conditions
-  direction: positive-but-narrower-lead-after-storm
+  direction: smaller-positive-difference
 passage:
   kind: text
   paragraphs:
-  - At the northern edge of a restored marsh, ecologists planted one strip of salt-tolerant grass
-    beside an equally exposed bare strip. They marked stakes before the growing season and measured
-    how much sediment remained after several weeks. After ordinary tides, the planted strip held
-    30 kilograms of sediment per meter, compared with 18 kilograms on the bare strip. After a storm,
-    the planted strip held 22 kilograms per meter and the bare strip held 14. The planted strip
-    retained less sediment after the storm than after ordinary tides, but so did the bare strip.
-    The planted strip’s sediment-retention advantage was ______.
+  - At a restored marsh, ecologists planted salt-tolerant grass along one strip and left an equally
+    exposed neighboring strip bare. Stakes marked the sediment boundary before several weeks of
+    tides. After ordinary tides, the planted strip retained 30 kilograms per meter and the bare
+    strip 18, a 12-kilogram-per-meter advantage. Following a storm, the respective amounts were
+    22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter advantage. Thus, although both
+    strips lost sediment, the storm ______ the planted strip’s advantage.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise phrase?
 options:
-  A: absent after the storm, though present after ordinary tides
-  B: unchanged after the storm, despite lower sediment on both strips
-  C: still present after the storm, though smaller than after ordinary tides
-  D: greater after the storm, despite lower sediment on both strips
+  A: reversed, leaving the bare strip with the lead
+  B: preserved, keeping its size at the earlier level
+  C: narrowed, while leaving a measurable advantage
+  D: obscured, preventing a reliable comparison
 key: C
 support:
   quotes:
-  - After ordinary tides, the planted strip held 30 kilograms of sediment per meter, compared with
-    18 kilograms on the bare strip.
-  - After a storm, the planted strip held 22 kilograms per meter and the bare strip held 14.
+  - After ordinary tides, the planted strip retained 30 kilograms per meter and the bare strip 18,
+    a 12-kilogram-per-meter advantage.
+  - Following a storm, the respective amounts were 22 and 14 kilograms per meter, leaving an 8-kilogram-per-meter
+    advantage.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The planted strip’s advantage is 30−18=12 kilograms per meter after
-    ordinary tides and 22−14=8 after the storm. It remains positive but narrows.
+  text: Choice C is correct. The advantage narrowed from 12 kilograms per meter after ordinary tides
+    to 8 kilograms per meter after the storm, remaining positive.
 - type: paragraph
-  text: Choice A is incorrect. The planted strip still holds 22−14=8 kilograms per meter more sediment
+  text: Choice A is incorrect. The planted strip retained 22 kilograms per meter after the storm,
+    8 more than the bare strip’s 14, so its lead remained positive.
+- type: paragraph
+  text: Choice B is incorrect. The advantage decreased from 12 kilograms per meter after ordinary
+    tides to 8 kilograms per meter after the storm.
+- type: paragraph
+  text: Choice D is incorrect. The measured amounts establish a clear 8-kilogram-per-meter advantage
     after the storm.
-- type: paragraph
-  text: Choice B is incorrect. The advantage narrows from 12 kilograms per meter after ordinary
-    tides to 8 after the storm.
-- type: paragraph
-  text: Choice D is incorrect. The advantage is 8 kilograms per meter after the storm, less than
-    the 12-kilogram advantage after ordinary tides.
 distractors:
 - option: A
-  error: advantage-disappears
-  note: The planted strip still holds 22−14=8 kilograms per meter more sediment after the storm.
+  error: direction-reversed
+  note: The planted strip retained 22 kilograms per meter after the storm, 8 more than the bare
+    strip’s 14, so its lead remained positive.
 - option: B
   error: gap-unchanged
-  note: The advantage narrows from 12 kilograms per meter after ordinary tides to 8 after the storm.
+  note: The advantage decreased from 12 kilograms per meter after ordinary tides to 8 kilograms
+    per meter after the storm.
 - option: D
-  error: gap-reversed
-  note: The advantage is 8 kilograms per meter after the storm, less than the 12-kilogram advantage
-    after ordinary tides.
+  error: evidence-clear
+  note: The measured amounts establish a clear 8-kilogram-per-meter advantage after the storm.
