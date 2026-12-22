@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complement-form
+  concept: subjunctive-after-recommend
+  evidence_kind: mandative-that-clause
+  direction: select-required-complement
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
+    labels with a clear sealant and leave the others untreated. They place both groups outside for
+    a month, recording how much of each printed instruction remains legible after rain and sun.
+    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
+    The team recommends that technicians ______ a clear coating before the labels are installed.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: apply
+  B: applies
+  C: applied
+  D: to apply
+key: A
+support:
+  quotes:
+  - The team recommends that technicians
+  - a clear coating before the labels are installed
+  convention: mandative-that-clause-subjunctive
+rationale:
+- type: paragraph
+  text: Choice A is correct. The recommendation introduces a that-clause; its plural subject 'technicians' takes the base-form verb 'apply' in this mandative construction.
+- type: paragraph
+  text: Choice B is incorrect. The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+- type: paragraph
+  text: Choice C is incorrect. 'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause.
+- type: paragraph
+  text: Choice D is incorrect. 'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause.
+distractors:
+- option: B
+  error: singular-agreement-in-that-clause
+  note: The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+- option: C
+  error: past-form-in-mandative-clause
+  note: "'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause."
+- option: D
+  error: infinitive-instead-of-finite-clause-verb
+  note: "'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause."

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-factorable-quadratic-greater-root
+  concept: quadratic-formula
+  evidence_kind: symbolic-equation
+  direction: find-greater-solution
+stem:
+- type: paragraph
+  text: For the equation x squared minus 13 x plus 36 equals 0, what is the greater solution?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The quadratic factors as (x − 4)(x − 9) = 0, so the solutions are 4 and 9
+    and the greater solution is 9. By the quadratic formula, x = (13 ± √(169 − 144))/2 = (13 ± 5)/2, giving
+    4 and 9.
+- type: paragraph
+  text: Choice A is incorrect. Reverses the sign of the greater root when reading x − 9 = 0.
+- type: paragraph
+  text: Choice B is incorrect. Finds both valid roots but selects the smaller solution.
+- type: paragraph
+  text: Choice C is incorrect. Uses √25 = 1 in the quadratic formula, giving (13 + 1) ÷ 2 = 7 instead
+    of using √25 = 5.
+distractors:
+- option: A
+  error: reverses-root-sign
+  note: Reverses the sign of the greater root when reading x − 9 = 0.
+- option: B
+  error: selects-smaller-root
+  note: Finds both valid roots but selects the smaller solution.
+- option: C
+  error: miscomputes-discriminant-root
+  note: Uses √25 = 1 in the quadratic formula, giving (13 + 1) ÷ 2 = 7 instead of using √25 = 5.
+skeleton: Solve a quadratic equation by factoring or by the quadratic formula, then select the greater
+  root.
+params:
+  sum: 13
+  product: 36
+  zero: 0
+task: what is the greater solution
+bindings:
+- in: stem
+  text: For the equation x squared minus <<sum>> x plus <<product>> equals <<zero>>, what is the greater
+    solution?
+options:
+  A: '-9'
+  B: '4'
+  C: '7'
+  D: '9'
+key: D

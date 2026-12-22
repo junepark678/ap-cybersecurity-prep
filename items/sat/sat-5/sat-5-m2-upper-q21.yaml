@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-and-re-solve-linear-equation
+  concept: distribute-hidden-multiplier
+  evidence_kind: symbolic-equation
+  direction: solve-variable
+stem:
+- type: paragraph
+  text: For the equation \(5(2x−5)+3=4x+c\), the solution is \(x=4\) when \(c=2\). If \(c=-34\), what
+    is the solution to the equation?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Using the first condition gives \(k(2\cdot4−5)+3=4\cdot4+2\), so \(3k+3=18\)
+    and \(k=5\). With \(c=−34\), the equation becomes \(5(2x−5)+3=4x−34\), hence \(10x−22=4x−34\), \(6x=−12\),
+    and \(x=−2\).
+- type: paragraph
+  text: Choice B is incorrect. After expanding, omits the +3 and solves 10x−25=4x−34, obtaining x=−3/2.
+- type: paragraph
+  text: Choice C is incorrect. Uses the solution from the equation with the old value of c without solving
+    the changed equation.
+- type: paragraph
+  text: Choice D is incorrect. After expansion, incorrectly changes −34 to +34 when moving the constant,
+    obtaining 6x=56 and x=28/3.
+distractors:
+- option: B
+  error: omits-added-constant
+  note: After expanding, omits the +3 and solves 10x−25=4x−34, obtaining x=−3/2.
+- option: C
+  error: reuses-old-solution
+  note: Uses the solution from the equation with the old value of c without solving the changed equation.
+- option: D
+  error: reverses-constant-sign
+  note: After expansion, incorrectly changes −34 to +34 when moving the constant, obtaining 6x=56 and
+    x=28/3.
+skeleton: Infer a hidden multiplier from a known solution, then solve the resulting linear equation after
+  a constant changes.
+params:
+  k: 5
+  a: 2
+  b: 5
+  d: 3
+  m: 4
+  given: 4
+  old_c: 2
+  new_c: -34
+task: what is the solution to the equation?
+bindings:
+- in: stem
+  text: For the equation \(<<k>>(<<a>>x−<<b>>)+<<d>>=<<m>>x+c\), the solution is \(x=<<given>>\) when
+    \(c=<<old_c>>\). If \(c=<<new_c>>\), what is the solution to the equation?
+options:
+  A: −2
+  B: −3/2
+  C: '4'
+  D: 28/3
+key: A

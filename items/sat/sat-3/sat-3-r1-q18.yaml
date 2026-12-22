@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: clause-punctuation
+  concept: intervening-phrase-agreement
+  evidence_kind: syntax
+  direction: agreement
+passage:
+  kind: text
+  paragraphs:
+  - At a neighborhood greenhouse, staff tested whether a lightweight awning could reduce water loss
+    from young plants during a dry spell. They placed similar saplings in paired beds and covered
+    one bed at midday. The covered soil stayed cooler in repeated checks, even when afternoon sunlight
+    reached the uncovered bed. In the second week, ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: the sapling, shaded by the awning, lost less water.
+  B: the sapling, shaded by the awning, lose less water.
+  C: the sapling shaded by the awning, lost less water.
+  D: the sapling—shaded by the awning; lost less water.
+key: A
+support:
+  convention: subject-verb-agreement
+  quotes:
+  - The covered soil stayed cooler in repeated checks
+rationale:
+- type: paragraph
+  text: Choice A is correct. The singular subject sapling agrees with lost, and commas enclose the
+    nonessential phrase.
+- type: paragraph
+  text: Choice B is incorrect. The plural verb lose disagrees with singular sapling.
+- type: paragraph
+  text: Choice C is incorrect. The nonessential phrase needs an opening comma.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot close an inserted phrase inside the clause.
+distractors:
+- option: B
+  error: subject-verb-agreement
+  note: The plural verb lose disagrees with singular sapling.
+- option: C
+  error: comma-boundary
+  note: The nonessential phrase needs an opening comma.
+- option: D
+  error: semicolon-boundary
+  note: A semicolon cannot close an inserted phrase inside the clause.

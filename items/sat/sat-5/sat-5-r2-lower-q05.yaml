@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q05
+slot:
+  number: 5
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-structure
+  concept: ward-grouped-council-records
+  evidence_kind: closing-interpretation-and-limit
+  direction: method-to-insight
+passage:
+  kind: text
+  paragraphs:
+  - 'Historian Amara Bell began examining a port city’s council minutes by decade, hoping to trace
+    when dockworkers first gained a voice in public decisions. The records offered no clear turning
+    point: the same proposals appeared under different committees, and meeting summaries varied
+    in detail. Bell then arranged the minutes by the wards represented at each meeting. That view
+    showed that petitions from two waterfront wards often preceded discussion of harbor rules, while
+    inland wards more often raised school and road concerns. The shift let Bell compare which local
+    interests entered the council record, even though the minutes could not show how many residents
+    shared each view.'
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the final sentence?
+options:
+  A: It proposes that waterfront residents had more influence because they were more numerous.
+  B: It explains what the ward-based arrangement made visible and marks a limit of the records.
+  C: It gives evidence that the committees deliberately excluded inland concerns.
+  D: It returns to the original decade-by-decade method to establish when the change occurred.
+key: B
+support:
+  quotes:
+  - The shift let Bell compare which local interests entered the council record
+  - could not show how many residents shared each view
+rationale:
+- type: paragraph
+  text: Choice B is correct. The final sentence states the insight Bell gained by grouping minutes
+    by ward, then cautions that the records cannot measure how widely those views were held.
+- type: paragraph
+  text: Choice A is incorrect. The minutes identify petitions by ward but give no population counts
+    or basis for comparing residents’ numbers.
+- type: paragraph
+  text: Choice C is incorrect. The passage reports differing topics by ward, not a deliberate decision
+    to exclude any group.
+- type: paragraph
+  text: Choice D is incorrect. The final sentence describes what the ward arrangement reveals and
+    its evidentiary limit, not a dated turning point.
+distractors:
+- option: A
+  error: population-inference
+  note: The minutes identify petitions by ward but give no population counts or basis for comparing
+    residents’ numbers.
+- option: C
+  error: intent-inference
+  note: The passage reports differing topics by ward, not a deliberate decision to exclude any group.
+- option: D
+  error: method-reversal
+  note: The final sentence describes what the ward arrangement reveals and its evidentiary limit,
+    not a dated turning point.

@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-positions
+  concept: staging-clarity-and-ambiguity
+  evidence_kind: shared-concern-different-evidence-standard
+  direction: qualified-agreement
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - A theater historian argues that a production should be judged partly by whether staging makes
+      a play’s shifting point of view legible. Earlier versions used two balconies as locations;
+      audience notes suggest some viewers missed speaker changes. A later version used a rotating
+      platform and drew clearer responses in a small discussion group. The historian says it may
+      help audiences follow the shifts, though the discussion was informal.
+  - label: Text 2
+    paragraphs:
+    - A stage designer agrees that the platform made speaker changes easier to follow for several
+      people. She cautions that many in the group had studied the play, and clearer responses do
+      not show whether the staging preserved its intended ambiguity. She recommends comparing interpretations
+      across groups with different levels of familiarity before deciding whether the design succeeds.
+stem:
+- type: paragraph
+  text: Which choice best describes how the designer's position relates to the historian's?
+options:
+  A: The designer agrees that the platform clarified speaker changes, while questioning how broadly
+    and faithfully it worked.
+  B: The designer disputes the account and says the balcony staging clarified changes better for
+    viewers.
+  C: The designer says the discussion proves the platform works for audiences with any level of
+    familiarity.
+  D: The designer ignores audience interpretations and judges the staging by the director’s stated
+    intention.
+key: A
+support:
+  quotes:
+  - A later version used a rotating platform and drew clearer responses in a small discussion group.
+  - She cautions that many in the group had studied the play, and clearer responses do not show
+    whether the staging preserved its intended ambiguity.
+rationale:
+- type: paragraph
+  text: Choice A is correct. She accepts the reported improvement for several people, then raises
+    concerns about the group’s familiarity and whether ambiguity was preserved.
+- type: paragraph
+  text: Choice B is incorrect. She agrees that the platform made speaker changes easier to follow
+    and does not praise the balcony version.
+- type: paragraph
+  text: Choice C is incorrect. Many participants had studied the play, so she recommends comparisons
+    across groups.
+- type: paragraph
+  text: Choice D is incorrect. She discusses audience interpretations and never mentions a director’s
+    intention.
+distractors:
+- option: B
+  error: reverses-evidence
+  note: She agrees that the platform made speaker changes easier to follow and does not praise the
+    balcony version.
+- option: C
+  error: overgeneralizes-sample
+  note: Many participants had studied the play, so she recommends comparisons across groups.
+- option: D
+  error: invented-criterion
+  note: She discusses audience interpretations and never mentions a director’s intention.

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: comma-after-introductory-dependent-clause
+  evidence_kind: two-clause-syntax
+  direction: complete-sentence
+passage:
+  kind: text
+  paragraphs:
+  - The spectrometer recorded a faint spectral line on three consecutive nights, and the team logged
+    the instrument settings after each session. Before comparing the star’s mineral signature with
+    distant measurements______ they confirmed that the settings had remained stable.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: ':'
+  B: ','
+  C: ;
+  D: .
+key: B
+support:
+  quotes:
+  - Before comparing the star’s mineral signature with distant measurements
+  - they confirmed that the settings had remained stable
+  convention: introductory-dependent-clause-comma
+rationale:
+- type: paragraph
+  text: Choice B is correct. The introductory dependent clause “Before comparing the star’s mineral
+    signature with distant measurements” must be followed by a comma before the independent clause
+    “they confirmed that the settings had remained stable.”
+- type: paragraph
+  text: Choice A is incorrect. A colon cannot separate this introductory dependent clause from its
+    main clause.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot separate an introductory dependent clause from
+    its main clause.
+- type: paragraph
+  text: Choice D is incorrect. The period strands “Before comparing the star’s mineral signature
+    with distant measurements” as a fragment; the following lowercase “they” begins a complete main
+    clause and would also need capitalization after a period.
+distractors:
+- option: A
+  error: colon-after-dependent-clause
+  note: A colon cannot separate this introductory dependent clause from its main clause.
+- option: C
+  error: semicolon-after-dependent-clause
+  note: A semicolon cannot separate an introductory dependent clause from its main clause.
+- option: D
+  error: period-before-main-clause
+  note: The period strands “Before comparing the star’s mineral signature with distant measurements”
+    as a fragment; the following lowercase “they” begins a complete main clause and would also need
+    capitalization after a period.

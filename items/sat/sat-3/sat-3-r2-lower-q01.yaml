@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word
+  concept: habitat-selection
+  evidence_kind: contrastive-detail
+  direction: attract
+passage:
+  kind: text
+  paragraphs:
+  - A researcher comparing two wetland restoration sites found that both had similar soil and water conditions.
+    Yet the first site quickly attracted nesting herons, while the second remained quiet. The first site
+    contained a broad, undisturbed strip of reeds along the water; the second had only scattered patches.
+    The researcher therefore proposed that the strip's continuous cover made the habitat more ______ to
+    the birds.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: similar
+  B: temporary
+  C: visible
+  D: appealing
+key: D
+support:
+  quotes:
+  - broad, undisturbed strip of reeds along the water
+rationale:
+- type: paragraph
+  text: Choice D is correct. A continuous, undisturbed reed strip could offer the shelter that makes a
+    nesting site attractive; the passage contrasts that feature with scattered patches.
+- type: paragraph
+  text: Choice A is incorrect. Similar describes resemblance, not the site's capacity to attract herons.
+- type: paragraph
+  text: Choice B is incorrect. Nothing indicates that the habitat or its appeal lasts only briefly.
+- type: paragraph
+  text: Choice C is incorrect. Visibility does not explain why herons nested at one site but not the other.
+distractors:
+- option: A
+  error: target-error-1
+  note: Similar describes resemblance, not the site's capacity to attract herons.
+- option: B
+  error: target-error-2
+  note: Nothing indicates that the habitat or its appeal lasts only briefly.
+- option: C
+  error: target-error-3
+  note: Visibility does not explain why herons nested at one site but not the other.

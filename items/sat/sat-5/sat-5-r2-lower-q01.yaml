@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: annotated-maps-interpretive-clarity
+  evidence_kind: combined-details
+  direction: interpretive-clarity
+passage:
+  kind: text
+  paragraphs:
+  - In a museum essay on early city maps, curator Lena Ortiz compares a street grid with handwritten
+    notes in the margins. One map marks a public well; another records the market’s weekly closing
+    day, and a third adds the name residents used for a lane absent from official records. Ortiz
+    argues that reading the maps together makes the neighborhood’s past more ______ than any single
+    plan can. The layered evidence preserves both formal design and everyday use.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: uniform
+  B: recent
+  C: legible
+  D: decorative
+key: C
+support:
+  quotes:
+  - reading the maps together makes the neighborhood’s past more ______ than any single plan can
+  - preserves both formal design and everyday use
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Legible” means understandable. The well, market schedule, and local
+    lane name let readers understand both the street plan and everyday use more readily.
+- type: paragraph
+  text: Choice A is incorrect. “Uniform” would mean consistent in form or character. The passage
+    instead says that combining the maps makes the neighborhood’s past easier for readers to understand;
+    the maps’ added everyday details do not make the past uniform.
+- type: paragraph
+  text: Choice B is incorrect. “Recent” concerns when events occurred, while the maps provide evidence
+    about earlier neighborhood life.
+- type: paragraph
+  text: Choice D is incorrect. “Decorative” describes appearance, but the marginal notes supply
+    information about neighborhood life.
+distractors:
+- option: A
+  error: wrong-dimension
+  note: “Uniform” would mean consistent in form or character. The passage instead says that combining
+    the maps makes the neighborhood’s past easier for readers to understand; the maps’ added everyday
+    details do not make the past uniform.
+- option: B
+  error: time-confusion
+  note: “Recent” concerns when events occurred, while the maps provide evidence about earlier neighborhood
+    life.
+- option: D
+  error: appearance-confusion
+  note: “Decorative” describes appearance, but the marginal notes supply information about neighborhood
+    life.

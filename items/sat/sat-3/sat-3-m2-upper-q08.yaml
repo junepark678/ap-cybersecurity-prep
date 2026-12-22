@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-inequality
+  concept: distribution-and-isolation
+  evidence_kind: symbolic-equivalence
+  direction: find-solution-set
+stem:
+- type: paragraph
+  text: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. Distribute −3: −6x + 3 ≤ 4x + 7. Subtract 4x and 3 to get −10x ≤ 4. Dividing
+    by −10 reverses the inequality, so x ≥ −2/5. At x = 0 the inequality is true, consistent with this
+    solution set.'
+- type: paragraph
+  text: Choice A is incorrect. Distributes −3 as −6x − 3, then obtains −10x ≤ 10 and incorrectly reverses
+    on division, giving x ≥ −1; the resulting boundary does not satisfy the original inequality.
+- type: paragraph
+  text: Choice B is incorrect. Reaches −10x ≤ 4 but fails to reverse the inequality when dividing by −10,
+    giving x ≤ −2/5.
+- type: paragraph
+  text: Choice D is incorrect. Moves the constant terms to get −10x ≤ 4 but changes 4 to −4, then divides
+    by −10 and reverses the sign, giving x ≥ 2/5.
+distractors:
+- option: A
+  error: distributes-negative-factor-with-wrong-sign
+  note: Distributes −3 as −6x − 3, then obtains −10x ≤ 10 and incorrectly reverses on division, giving x ≥ −1; the resulting boundary does not satisfy the original inequality.
+- option: B
+  error: fails-to-reverse-on-negative-division
+  note: Reaches −10x ≤ 4 but fails to reverse the inequality when dividing by −10, giving x ≤ −2/5.
+- option: D
+  error: changes-constant-sign
+  note: Moves the constant terms to get −10x ≤ 4 but changes 4 to −4, then divides by −10 and reverses the sign, giving x ≥ 2/5.
+skeleton: Distribute a factor, collect variable terms, and solve a linear inequality.
+params:
+  a: -3
+  b: 2
+  c: 1
+  d: 4
+  e: 7
+task: Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?
+bindings:
+- in: stem
+  text: Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?
+options:
+  A: x ≥ −1
+  B: x ≤ −2/5
+  C: x ≥ −2/5
+  D: x ≥ 2/5
+key: C

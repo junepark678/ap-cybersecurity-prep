@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-evaluation
+  concept: nonlinear-function
+  evidence_kind: symbolic
+  direction: evaluate-output
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=x^2+3x+9\). What is the value of \(f(−4)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Substitution gives f(−4) = (−4)² + 3(−4) + 9 = 16 − 12 + 9 = 13. As a second
+    derivation, rewrite x² + 3x + 9 as x(x + 3) + 9; at x = −4 this is (−4)(−1) + 9 = 13.
+- type: paragraph
+  text: Choice A is incorrect. Uses only the constant term, 9.
+- type: paragraph
+  text: Choice C is incorrect. Omits the negative linear contribution, using 16 + 9 = 25.
+- type: paragraph
+  text: Choice D is incorrect. Uses 4 instead of −4, giving 4² + 3(4) + 9 = 37.
+distractors:
+- option: A
+  error: omits-square-and-linear
+  note: Uses only the constant term, 9.
+- option: C
+  error: omits-negative-term
+  note: Omits the negative linear contribution, using 16 + 9 = 25.
+- option: D
+  error: uses-positive-input
+  note: Uses 4 instead of −4, giving 4² + 3(4) + 9 = 37.
+skeleton: Evaluate a quadratic function at a specified input by substituting the input and simplifying.
+params:
+  power: 2
+  linear: 3
+  constant: 9
+  input: 4
+task: What is the value of \(f(−4)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=x^<<power>>+<<linear>>x+<<constant>>\). What is the value of \(f(−<<input>>)\)?
+options:
+  A: '9'
+  B: '13'
+  C: '25'
+  D: '37'
+key: B

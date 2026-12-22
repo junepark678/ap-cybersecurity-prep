@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-interval-to-total-change
+  concept: largest-interval-share-of-total-turbidity-decline
+  evidence_kind: line-graph
+  direction: identify-interval-and-quantify-share
+passage:
+  kind: text
+  paragraphs:
+  - After a storm, a field team monitored turbidity in a shallow lake as suspended soil settled.
+    Small shore inflows could cause short-term fluctuations, so the team plotted readings across
+    five consecutive days and compared each pair of neighboring measurements to locate the sharpest
+    decline.
+stem:
+- type: paragraph
+  text: According to the graph, by what fraction of the total Monday-to-Friday decrease does the largest
+    one-day drop exceed the second-largest one-day drop?
+options:
+  A: 2/11
+  B: 5/11
+  C: 3/11
+  D: 2/18
+key: A
+support:
+  quotes:
+  - plotted readings across five consecutive days
+  - compared each pair of neighboring measurements
+rationale:
+- type: paragraph
+  text: Choice A is correct. The Tuesday-to-Wednesday drop is 5 NTU, and the second-largest drop, from Thursday to Friday, is 3 NTU. Their difference is 2 NTU; the total Monday-to-Friday decrease is 18−7=11 NTU, so the largest drop exceeds the second-largest by 2/11 of the total.
+- type: paragraph
+  text: Choice B is incorrect. The largest drop is 5 NTU, or 5/11 of the total decrease; the question asks how much it exceeds the second-largest drop, not for its own share.
+- type: paragraph
+  text: Choice C is incorrect. The difference between the largest drop and the next largest is 2 NTU, not 3 NTU; 3 NTU is the size of the second-largest drop.
+- type: paragraph
+  text: Choice D is incorrect. The drops differ by 2 NTU, but 18 NTU is the Monday starting reading, not the total decrease across the period.
+distractors:
+- option: B
+  error: reports-largest-share
+  note: The largest drop is 5 NTU, or 5/11 of the total decrease; the question asks how much it exceeds the second-largest drop, not for its own share.
+- option: C
+  error: reports-second-largest-drop
+  note: The difference between the largest drop and the next largest is 2 NTU, not 3 NTU; 3 NTU is the size of the second-largest drop.
+- option: D
+  error: uses-starting-reading
+  note: The drops differ by 2 NTU, but 18 NTU is the Monday starting reading, not the total decrease across the period.
+figure:
+  spec: figures/sat-3-r2-upper-q12.fig.yaml
+  svg: figures/sat-3-r2-upper-q12.svg
+  alt: 'Line graph: Turbidity in shallow lake after rain. The horizontal axis shows Day, with the
+    categories Mon, Tue, Wed, Thu and Fri; the vertical axis shows Turbidity (NTU) from 0 to 20.
+    It shows Turbidity.'
+  long_description: 'Turbidity by day: Mon: 18; Tue: 16; Wed: 11; Thu: 10; Fri: 7.'

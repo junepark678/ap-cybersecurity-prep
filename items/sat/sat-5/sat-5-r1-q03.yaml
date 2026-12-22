@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: competing-public-priorities
+  evidence_kind: trade-off
+  direction: logical-effect
+passage:
+  kind: text
+  paragraphs:
+  - A city council compared two proposals for redesigning a public square. One would add shaded
+    seating, which residents requested during summer meetings; the other would keep more open space
+    for weekend markets, a priority in vendor surveys. The council’s review found strong support
+    for both goals, but the square could not accommodate all the proposed seating and market stalls.
+    The findings ______ a simple ranking of the two plans.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: complicate
+  B: confirm
+  C: replace
+  D: conceal
+key: A
+support:
+  quotes:
+  - strong support for both goals
+  - could not accommodate all the proposed seating and market stalls
+rationale:
+- type: paragraph
+  text: Choice A is correct. The proposals prioritize different uses of the square, and the limited
+    space prevents the council from fully accommodating both.
+- type: paragraph
+  text: Choice B is incorrect. The evidence presents different strengths and does not establish
+    one overall winner.
+- type: paragraph
+  text: Choice C is incorrect. The results qualify a ranking rather than provide a new ranking in
+    its place.
+- type: paragraph
+  text: Choice D is incorrect. The survey makes the differences visible instead of hiding them.
+distractors:
+- option: B
+  error: affirmation
+  note: The evidence presents different strengths and does not establish one overall winner.
+- option: C
+  error: substitution
+  note: The results qualify a ranking rather than provide a new ranking in its place.
+- option: D
+  error: concealment
+  note: The survey makes the differences visible instead of hiding them.

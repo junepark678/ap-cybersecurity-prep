@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-m2-upper-q13",
+  "item_hash": "99f6f9502473ce6123fd96f6ea1b52af4e28c9d2b3cf150862681a07973eb47b",
+  "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "3706eac2a85f27968be960666af27351b689039e",
+  "verdict": "pass",
+  "note": "C is 8x + 4. Expansion gives (10 − 2k)x + 8k − 4 and k = 1. The stated errors give constants −20, −12, and 5 for A, B, and D. At x = 2 both correct expressions equal 20.",
+  "findings": []
+ }
+]

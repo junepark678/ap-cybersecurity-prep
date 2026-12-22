@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q15
+slot:
+  number: 15
+  module: m2-lower
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-combine-variables
+  concept: linear-elimination-substitution
+  evidence_kind: symbolic-equations
+  direction: find-variable-sum
+stem:
+- type: paragraph
+  text: Solve the system \(3x+2y=13\) and \(x-y=1\). What is the value of \(x+y\)?
+rationale:
+- type: paragraph
+  text: From x−y=1, y=x−1. Substitution gives 3x+2(x−1)=13, so 5x=15 and x=3; then y=2 and x+y=5. By elimination,
+    twice the second equation is 2x−2y=2. Adding it to 3x+2y=13 gives 5x=15, so x=3 and y=2, again giving
+    5.
+distractors:
+- value: '1'
+  error: reports-difference
+  note: Reports x−y, which is given as 1, rather than the requested sum.
+- value: '3'
+  error: reports-x-only
+  note: Solves the system but reports x alone instead of x+y.
+- value: '13'
+  error: reports-right-side
+  note: Reports the first equation’s right-hand side instead of the variable sum.
+skeleton: Solve a two-equation linear system and combine its variable values.
+params:
+  a: 3
+  b: 2
+  c: 13
+  d: 1
+task: What is the value of \(x+y\)?
+bindings:
+- in: stem
+  text: Solve the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-y=<<d>>\). What is the value of \(x+y\)?
+key:
+- '5'

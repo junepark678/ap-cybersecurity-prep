@@ -1,0 +1,57 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q18
+slot:
+  number: 18
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: vertical-shift-tangent-quadratic
+  concept: quadratic-real-zeros
+  evidence_kind: symbolic
+  direction: find-tangent-shift
+stem:
+- type: paragraph
+  text: The graph of \(y=x^{2}+8x+7\) is shifted vertically upward until it is tangent to the \(x\)-axis. By how many units must it be shifted?
+rationale:
+- type: paragraph
+  text: Completing the square gives \(x^2+8x+7=(x+4)^2-9\), whose minimum is \(-9\). The original graph crosses the \(x\)-axis at \(x=-7\) and \(x=-1\). Shifting it upward 9 units changes the minimum to 0, so the shifted graph is \(y=(x+4)^2\) and has one double zero at \(x=-4\), making it tangent to the axis.
+distractors:
+- value: '8'
+  error: under-shifts
+  note: Shifts up 8 units, leaving the vertex one unit below the x-axis.
+- value: '7'
+  error: shifts-by-original-constant
+  note: Uses the original constant as the shift amount and leaves the vertex two units below the x-axis.
+- value: '11'
+  error: overshoots-vertex
+  note: Adds 11 units, placing the vertex 2 units above the x-axis rather than on it.
+skeleton: Determine the vertical shift that makes an upward-opening quadratic tangent to the x-axis.
+params:
+  p: 2
+  b: 8
+  c: 7
+task: By how many units must it be shifted?
+bindings:
+- in: stem
+  text: 'The graph of \(y=x^{<<p>>}+<<b>>x+<<c>>\) is shifted vertically upward until it is tangent to the \(x\)-axis. By how many units must it be shifted?'
+key:
+- '9'

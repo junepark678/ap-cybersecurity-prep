@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-sine-ratio
+  concept: sine-opposite-hypotenuse
+  evidence_kind: diagram-side-labels
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: The figure shows right triangle ABC with a right angle at C. What is \(\sin A\) to the nearest
+    hundredth?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice B is correct. Relative to angle A, BC=12 is opposite and AB=37 is the hypotenuse, so sin
+    A=12/37≈0.32. The other leg is AC=35, and 12²+35²=144+1225=1369=37², confirming the side lengths.
+- type: paragraph
+  text: 'Choice A is incorrect. It subtracts the adjacent side from the hypotenuse before dividing by
+    the hypotenuse: (37−35)/37≈0.05.'
+- type: paragraph
+  text: Choice C is incorrect. It uses opposite over adjacent, 12/35≈0.34, the tangent ratio.
+- type: paragraph
+  text: 'Choice D is incorrect. It uses the adjacent leg over the hypotenuse: 35/37≈0.95.'
+distractors:
+- option: A
+  error: subtracts-adjacent-from-hypotenuse
+  note: 'It subtracts the adjacent side from the hypotenuse before dividing by the hypotenuse: (37−35)/37≈0.05.'
+- option: C
+  error: opposite-over-adjacent
+  note: It uses opposite over adjacent, 12/35≈0.34, the tangent ratio.
+- option: D
+  error: adjacent-over-hypotenuse
+  note: 'It uses the adjacent leg over the hypotenuse: 35/37≈0.95.'
+skeleton: Identify the opposite leg and hypotenuse for the marked angle, then calculate the sine ratio.
+params:
+  hyp: 37
+  opp: 12
+  adj: 35
+task: What is \(\sin A\) to the nearest hundredth?
+bindings:
+- in: figure
+  at: title
+  text: Right triangle
+- in: figure
+  at: segments.ab.label
+  text: <<hyp>>
+- in: figure
+  at: segments.bc.label
+  text: <<opp>>
+- in: figure
+  at: segments.ac.label
+  text: <<adj>>
+options:
+  A: '0.05'
+  B: '0.32'
+  C: '0.34'
+  D: '0.95'
+key: B
+figure:
+  spec: figures/sat-3-m2-lower-q03.fig.yaml
+  svg: figures/sat-3-m2-lower-q03.svg
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 37. Segment BC is labelled 12. Segment AC is labelled 35. Angle ACB is marked as a right
+    angle.

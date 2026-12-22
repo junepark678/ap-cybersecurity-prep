@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="232" viewBox="0 0 280 232" role="img" font-family="sans-serif" font-size="14">
+<title>Right-triangular cross section</title>
+<rect width="280" height="232" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="0" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right-triangular cross section</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="192" x2="236" y2="192"/>
+<line class="segment" data-from="A" data-to="C" x1="44" y1="192" x2="44" y2="48"/>
+<line class="segment" data-from="B" data-to="C" x1="236" y1="192" x2="44" y2="48"/>
+<polyline class="right-angle" data-at="A" data-from="B" data-to="C" points="55,192 55,181 44,181"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="192" r="3"/>
+<circle class="vertex" data-id="B" cx="236" cy="192" r="3"/>
+<circle class="vertex" data-id="C" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.8" y="205.4">A</text>
+<text class="point-label" data-id="B" x="249.11" y="201.92">B</text>
+<text class="point-label" data-id="C" x="41.28" y="39.27">C</text>
+<text class="segment-label" data-from="A" data-to="B" x="140" y="210">8</text>
+<text class="segment-label" data-from="A" data-to="C" x="30" y="124">6</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-contrasted-independent-clauses
+  concept: parallel-present-verbs-agree-with-subjects
+  evidence_kind: verb-form-and-context
+  direction: preserve-contrast
+passage:
+  kind: text
+  paragraphs:
+  - A translator preparing a bilingual program compares each English line with the poem’s original
+    syntax and sound. In one passage, the speaker hesitates before naming a loss. The revision ______.
+    The program notes explain why the pause remains, even though the wording is now more direct.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: make the speaker’s identity clearer, while the translated line retains the hesitation and its
+    measured rhythm
+  B: makes the speaker’s identity clearer, while the translated line retain the hesitation and its
+    measured rhythm
+  C: makes the speaker’s identity clearer, while the translated line retains the hesitation and
+    its measured rhythm
+  D: making the speaker’s identity clearer, while the translated line retained the hesitation and
+    its measured rhythm
+key: C
+support:
+  quotes:
+  - The revision
+  - the wording is now more direct
+  convention: subject-verb-agreement-and-finite-verbs
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Makes” agrees with the singular subject “The revision,” and “retains”
+    agrees with “the translated line.” Both present-tense clauses describe the effects of the revision,
+    with “while” preserving their contrast.
+- type: paragraph
+  text: Choice A is incorrect. “Make” lacks the singular -s required by “The revision”; “retains”
+    agrees with “the translated line.”
+- type: paragraph
+  text: Choice B is incorrect. “Retain” lacks the singular -s required by “the translated line”;
+    “makes” agrees with “The revision.”
+- type: paragraph
+  text: Choice D is incorrect. “Making” is a participle where the first clause needs a finite verb,
+    and “retained” shifts the second clause to past tense.
+distractors:
+- option: A
+  error: missing-singular-s-first-clause
+  note: “Make” lacks the singular -s required by “The revision”; “retains” agrees with “the translated
+    line.”
+- option: B
+  error: missing-singular-s-second-clause
+  note: “Retain” lacks the singular -s required by “the translated line”; “makes” agrees with “The
+    revision.”
+- option: D
+  error: participle-and-tense-mismatch
+  note: “Making” is a participle where the first clause needs a finite verb, and “retained” shifts
+    the second clause to past tense.

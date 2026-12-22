@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: restrictive-relative-clause-identification
+  evidence_kind: competing-period-plans
+  direction: restrictive-modifier-boundary
+passage:
+  kind: text
+  paragraphs:
+  - 'The theater has two seating plans: one from before the 1980 renovation and one from after it. The
+    program will display the older plan______ while visitors compare its aisle layout with the current
+    room. Mara Venn’s signed notes identify who drew it.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', that was drawn by stage manager Mara Venn'
+  B: ' that was drawn by stage manager Mara Venn,'
+  C: ', that stage manager Mara Venn drew,'
+  D: ' that stage manager Mara Venn drew'
+key: D
+support:
+  quotes:
+  - 'The theater has two seating plans: one from before the 1980 renovation and one from after it.'
+  - Mara Venn’s signed notes identify who drew it.
+  convention: restrictive-relative-clause
+rationale:
+- type: paragraph
+  text: Choice D is correct. The program needs to identify which of the two plans it will display. The
+    restrictive clause “that stage manager Mara Venn drew” specifies the older plan and takes no commas.
+- type: paragraph
+  text: Choice A is incorrect. The comma wrongly sets off the identifying clause as supplementary.
+- type: paragraph
+  text: Choice B is incorrect. The closing comma is unpaired, and the identifying clause takes no commas.
+- type: paragraph
+  text: Choice C is incorrect. Paired commas present the clause as extra information instead of identifying
+    which plan the program will display.
+distractors:
+- option: A
+  error: comma-around-restrictive-clause
+  note: The comma wrongly marks the identifying relative clause as supplementary.
+- option: C
+  error: supplementary-relative-clause
+  note: Paired commas wrongly make the clause supplementary rather than identifying the plan.
+- option: B
+  error: unpaired-comma-after-restrictive-clause
+  note: The identifying clause takes no commas; the closing comma is unpaired.

@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q08
+slot:
+  number: 8
+  module: r1
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-response
+  concept: programming-play-across-versions
+  evidence_kind: contrasting-performance-history
+  direction: qualify-and-extend
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - 'Some readers of the fictional play The Glass Orchard favor introducing it through its first
+      performance: a harvest festival staged by a small town company. That beginning helps explain
+      its songs and handmade props.'
+  - label: Text 2
+    paragraphs:
+    - Others argue that a program should trace the play’s later revisions. A touring troupe cut
+      two songs, and a radio adaptation changed the ending. The original performance remains relevant,
+      but treating it as the complete account can hide how new audiences reshaped the work.
+stem:
+- type: paragraph
+  text: Based on the texts, how would the author of Text 2 most likely respond to the view in Text
+    1?
+options:
+  A: The play belongs in an account of its first staging; later versions belong in a separate account.
+  B: A radio adaptation matters more than a live performance because it reached listeners beyond
+    the town.
+  C: The play’s songs and props should be omitted because productions changed them over time.
+  D: A first performance belongs in the account, alongside later productions that altered the play.
+key: D
+support:
+  quotes:
+  - The original performance remains relevant, but treating it as the complete account can hide
+    how new audiences reshaped the work.
+rationale:
+- type: paragraph
+  text: Choice D is correct. Text 2 keeps the original performance relevant while explaining that
+    the touring troupe cut songs and the radio version changed the ending.
+- type: paragraph
+  text: Choice A is incorrect. Text 2 says the first performance is relevant but warns against treating
+    it as the complete account.
+- type: paragraph
+  text: Choice B is incorrect. Text 2 reports a changed ending but does not rank radio above the
+    live production.
+- type: paragraph
+  text: Choice C is incorrect. Text 2 notes that a touring troupe cut two songs; it does not recommend
+    removing the play’s songs and props from a program.
+distractors:
+- option: A
+  error: overstates-original-priority
+  note: Text 2 says the first performance is relevant but warns against treating it as the complete
+    account.
+- option: B
+  error: unsupported-ranking
+  note: Text 2 reports a changed ending but does not rank radio above the live production.
+- option: C
+  error: reverses-implication
+  note: Text 2 notes that a touring troupe cut two songs; it does not recommend removing the play’s
+    songs and props from a program.

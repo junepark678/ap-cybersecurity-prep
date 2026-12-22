@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: model-two-variable-capacity
+  concept: linear-inequality
+  evidence_kind: context-symbolic
+  direction: translate-upper-bound
+stem:
+- type: paragraph
+  text: At a booth with at most 30 hours, bracelets take 2 hours each and necklaces take 3 each. Workers
+    used 6 hours for bracelets and plan 8 more. What is the greatest whole number of additional necklaces
+    within the limit?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The planned bracelet work uses 6+8=14 hours, leaving at most 30−14=16 hours
+    for necklaces. Since each necklace takes 3 hours, n≤16/3, so the greatest whole number is 5.
+- type: paragraph
+  text: Choice B is incorrect. It rounds 16/3 up, which would require 18 hours for necklaces and exceed
+    the 16 hours remaining.
+- type: paragraph
+  text: Choice C is incorrect. It subtracts only the 8 planned hours and ignores the 6 already spent.
+- type: paragraph
+  text: Choice D is incorrect. It subtracts only the 6 hours already spent and ignores the planned 8 hours.
+distractors:
+- option: B
+  error: rounds-fraction-up
+  note: Rounds 16/3 up, requiring 18 necklace hours when only 16 remain.
+- option: C
+  error: ignores-spent-bracelet-hours
+  note: Subtracts only the 8 planned hours and ignores 6 hours already spent.
+- option: D
+  error: ignores-planned-bracelet-hours
+  note: Subtracts only the 6 hours already spent and ignores 8 planned hours.
+skeleton: Subtract committed work from a capacity, then apply a whole-item constraint.
+params:
+  hours: 30
+  bracelet_hours: 2
+  necklace_hours: 3
+  spent_hours: 6
+  planned_hours: 8
+task: What is the greatest whole number of additional necklaces within the limit?
+bindings:
+- in: stem
+  text: At a booth with at most <<hours>> hours, bracelets take <<bracelet_hours>> hours each and necklaces
+    take <<necklace_hours>> each. Workers used <<spent_hours>> hours for bracelets and plan <<planned_hours>>
+    more. What is the greatest whole number of additional necklaces within the limit?
+options:
+  A: '5'
+  B: '6'
+  C: '7'
+  D: '8'
+key: A

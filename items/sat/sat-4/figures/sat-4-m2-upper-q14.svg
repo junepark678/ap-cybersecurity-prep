@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154.5" height="119.5" viewBox="0 0 154.5 119.5" role="img" font-family="sans-serif" font-size="14">
+<title>Isosceles</title>
+<rect width="154.5" height="119.5" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="38" data-xmin="-0.75" data-ymax="0.829038">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Isosceles</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="D" data-to="A" x1="44" y1="79.5" x2="72.5" y2="79.5"/>
+<line class="segment" data-from="A" data-to="B" x1="72.5" y1="79.5" x2="93.75" y2="48"/>
+<line class="segment" data-from="B" data-to="C" x1="93.75" y1="48" x2="110.5" y2="79.5"/>
+<line class="segment" data-from="C" data-to="A" x1="110.5" y1="79.5" x2="72.5" y2="79.5"/>
+<path class="angle-arc" data-at="A" data-from="D" data-to="B" d="M 52.5 79.5 A 20 20 0 0 1 83.68 62.92"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="72.5" cy="79.5" r="3"/>
+<circle class="vertex" data-id="B" cx="93.75" cy="48" r="3"/>
+<circle class="vertex" data-id="C" cx="110.5" cy="79.5" r="3"/>
+<circle class="vertex" data-id="D" cx="44" cy="79.5" r="3"/>
+<text class="point-label" data-id="A" x="62.72" y="94.52">A</text>
+<text class="point-label" data-id="B" x="104.83" y="44.45">B</text>
+<text class="point-label" data-id="C" x="124.05" y="88.02">C</text>
+<text class="point-label" data-id="D" x="30.32" y="87.48">D</text>
+<text class="angle-label" data-at="A" data-from="D" data-to="B" x="55.6" y="52.72">124°</text>
+</g>
+</g>
+</svg>

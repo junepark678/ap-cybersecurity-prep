@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="232" viewBox="0 0 376 232" role="img" font-family="sans-serif" font-size="14">
+<title>Trapezoid with parallel bases and perpendicular height</title>
+<rect width="376" height="232" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="24" data-xmin="0" data-ymax="6">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Trapezoid with parallel bases and perpendicular height</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="a" data-to="b" x1="44" y1="192" x2="332" y2="192"/>
+<line class="segment" data-from="d" data-to="c" x1="140" y1="48" x2="236" y2="48"/>
+<line class="segment" data-from="d" data-to="e" x1="140" y1="48" x2="140" y2="192"/>
+<line class="segment" data-from="b" data-to="c" x1="332" y1="192" x2="236" y2="48"/>
+<line class="segment" data-from="a" data-to="d" x1="44" y1="192" x2="140" y2="48"/>
+<polyline class="right-angle" data-at="e" data-from="d" data-to="a" points="140,181 129,181 129,192"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="a" cx="44" cy="192" r="3"/>
+<circle class="vertex" data-id="b" cx="332" cy="192" r="3"/>
+<circle class="vertex" data-id="c" cx="236" cy="48" r="3"/>
+<circle class="vertex" data-id="d" cx="140" cy="48" r="3"/>
+<circle class="vertex" data-id="e" cx="140" cy="192" r="3"/>
+<text class="point-label" data-id="a" x="31.13" y="202.51">A</text>
+<text class="point-label" data-id="b" x="345.11" y="201.92">B</text>
+<text class="point-label" data-id="c" x="247.63" y="45.21">C</text>
+<text class="point-label" data-id="d" x="139.64" y="39">D</text>
+<text class="point-label" data-id="e" x="132.23" y="208.65">E</text>
+<text class="segment-label" data-from="a" data-to="b" x="188" y="210">12</text>
+<text class="segment-label" data-from="d" data-to="c" x="188" y="38">4</text>
+<text class="segment-label" data-from="d" data-to="e" x="126" y="124">6</text>
+</g>
+</g>
+</svg>

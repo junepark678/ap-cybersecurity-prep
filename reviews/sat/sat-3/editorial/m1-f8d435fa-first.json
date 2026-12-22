@@ -1,0 +1,6 @@
+{
+  "sat-3-m1-q06": "8. The products are x²+x−6 and 2x²−7x−4, so subtraction gives −x²+8x−2. The requested numerical coefficient is unique.",
+  "sat-3-m1-q08": "A. The SVG marks give f(1)=3 and f(4)=12, hence 3−12=−9. The text alternative provides the same coordinates. The SVG is tall but the native ticks and marks distinguish both values.",
+  "sat-3-m1-q13": "A. The plotted marks (0,3) and (4,1) give slope −1/2. Over an 8-unit increase in x, the change is −4. The stem specifies all real x, so x=10 is valid beyond the window. The alternative gives both marks, although its opening describes the visible interval as if it might be the domain.",
+  "sat-3-m1-q21": "B. Equating the functions gives x²−11x+2=0, with roots (11±√113)/2. The larger is about 10.815, hence 10.8. The raw stem uses x^{2} inside ordinary parentheses with no math delimiters, so the exponent notation can display literally."
+}

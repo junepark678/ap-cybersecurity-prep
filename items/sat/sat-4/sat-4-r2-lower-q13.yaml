@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-proportions
+  concept: library-reminders
+  evidence_kind: table-ratios
+  direction: highest-on-time-share
+passage:
+  kind: text
+  paragraphs:
+  - A regional library consortium tested three ways to remind borrowers about due dates. Each branch used
+    one method for a month, then counted returns received by the due date and late returns. Staff wanted
+    to compare the proportion returned on time, since branches differed in total circulation. They recorded
+    the counts below. No branch changed its reminder method during the month, and the consortium did not
+    track why individual borrowers returned books late.
+  table:
+    columns:
+    - Branch
+    - On time
+    - Late
+    rows:
+    - - Juniper
+      - '180'
+      - '20'
+    - - Maple
+      - '225'
+      - '75'
+    - - Rowan
+      - '160'
+      - '40'
+    alt: 'Table with the columns Branch and then On time, Late. Juniper: 180, 20; Maple: 225, 75; Rowan:
+      160, 40.'
+stem:
+- type: paragraph
+  text: Which branch had the highest proportion of books returned on time?
+options:
+  A: Maple had the highest on-time proportion.
+  B: All branches had the same on-time proportion.
+  C: Juniper had the highest on-time proportion.
+  D: Rowan had the highest on-time proportion.
+key: C
+support:
+  quotes:
+  - total circulation
+rationale:
+- type: paragraph
+  text: Choice C is correct. Juniper had 180 of 200 returns on time (90%), more proportionally than Maple
+    (75%) or Rowan (80%).
+- type: paragraph
+  text: Choice A is incorrect. Maple had the greatest raw count, 225, but that is 75% of its 300 returns.
+- type: paragraph
+  text: 'Choice B is incorrect. The table gives different on-time shares: 90%, 75%, and 80%.'
+- type: paragraph
+  text: Choice D is incorrect. Rowan had 160 of 200 returns on time, or 80%, below Juniper’s 90%.
+distractors:
+- option: A
+  error: compares-raw-count
+  note: Maple had the greatest raw count, 225, but that is 75% of its 300 returns.
+- option: B
+  error: ignores-denominators
+  note: 'The table gives different on-time shares: 90%, 75%, and 80%.'
+- option: D
+  error: compares-late-count
+  note: Rowan had 160 of 200 returns on time, or 80%, below Juniper’s 90%.

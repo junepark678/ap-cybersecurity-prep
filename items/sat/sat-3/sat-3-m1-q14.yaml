@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q14
+slot:
+  number: 14
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: scale-constant-production-rate
+  concept: unit-rate
+  evidence_kind: contextual-numeric
+  direction: find-output
+stem:
+- type: paragraph
+  text: A printer produces 18 pages in 3 minutes at a constant rate. How many pages will it produce in
+    8 minutes?
+rationale:
+- type: paragraph
+  text: The rate is 18 ÷ 3 = 6 pages per minute, so in 8 minutes the printer produces 6 × 8 = 48 pages.
+    Equivalently, 8 ÷ 3 = 8/3 original intervals, and (8/3) × 18 = 48 pages. The exact SPR entry is 48.
+distractors:
+- value: '144'
+  error: omits-rate-interval-division
+  note: Multiplies 18 pages by 8 minutes without first dividing by the 3-minute interval.
+- value: '14'
+  error: adds-rate-and-time
+  note: Finds the rate of 6 pages per minute but adds the 8-minute duration, giving 14.
+- value: 4/3
+  error: reverses-unit-rate
+  note: Uses the reciprocal rate of 3/18 minutes per page and multiplies it by 8 minutes, obtaining 4/3.
+skeleton: Use a constant unit rate to scale a quantity from one time interval to another.
+params:
+  pages: 18
+  minutes: 3
+  target_minutes: 8
+task: How many pages will it produce in 8 minutes?
+bindings:
+- in: stem
+  text: A printer produces <<pages>> pages in <<minutes>> minutes at a constant rate. How many pages will
+    it produce in <<target_minutes>> minutes?
+- in: path
+  text: <<pages>>/<<minutes>>*<<target_minutes>>
+key:
+- '48'
+calculator_path:
+- op: evaluate
+  expr: 18/3*8
+  reads: '48'

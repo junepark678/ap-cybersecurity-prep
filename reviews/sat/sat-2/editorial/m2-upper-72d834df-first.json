@@ -1,0 +1,6 @@
+{
+  "sat-2-m2-upper-q02": "D (17). The marked coordinates (8, 15) and (10, 19) bracket 9, so the straight segment gives the midpoint height 17. SVG positions and marked labels agree with the long description, which gives sufficient exact data.",
+  "sat-2-m2-upper-q17": "A (29). The three-unit increase in x adds 15, so the slope is 5. The five units from −1 to 4 add 25 to 4. The difference notation is clear and the options are distinct.",
+  "sat-2-m2-upper-q18": "20. The shifted factor vanishes at −2. Then g(0) = 4 − 2k = 2, giving k = 1, and g(3) = 25 − 5 = 20. The equation fixes k uniquely and the answer is an exact integer.",
+  "sat-2-m2-upper-q19": "A (9.5000). The two fills add 25 and 70 L. The remaining two-fifths of 95 L is 38 L, and dividing by 4 L per gallon gives 9.5 gallons under the stated approximation. All rates and durations are explicit."
+}

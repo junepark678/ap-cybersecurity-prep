@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "73c48569d391c0ae582d3f9872bcc4ef3cb4fa37fa8ed6ffc4b8dd3accddf3ed",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e9ab8d637b0929a757efd0537c89c6af7d6ed912",
+    "verdict": "revise",
+    "note": "A=29 is correct. D=49 has no supported route to its nine-unit count. The given anchor and integer output difference make the hard item a direct slope calculation and evaluation. Require an inferred anchor and rebuild D.",
+    "findings": [
+      "D=49 assumes a nine-unit distance between −1 and 4 without an identifiable student operation. If retaining the stem, replace D with 79 from using the output difference 15 as the slope: 4+15·5=79. If revising the stem for difficulty, recompute D from that same slope misconception using the revised data and update its rationale and metadata.",
+      "The supplied anchor and output difference reduce this frozen hard slot to dividing 15 by 3 and advancing five units at slope 5. To support the hard slot, replace the direct anchor with a second output relationship, for example f(−1)+2f(2)=42 alongside the existing difference. That requires recovering an anchor before evaluating and still gives 29. Recheck every option and explanation against the revised stem."
+    ]
+  }
+]

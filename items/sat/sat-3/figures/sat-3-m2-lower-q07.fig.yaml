@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-3-m2-lower-q07
+kind: function-graph
+title: Function f
+window:
+  x:
+  - 0
+  - 6
+  y:
+  - 0
+  - 40
+grid:
+  step: 1
+label_every: 5
+scale: 10
+curves:
+- id: f
+  expr: 2*(x-2)*(x-2)+3
+  domain:
+  - 0
+  - 6
+  label:
+    text: f
+    x: 4
+    y: 20
+points:
+- curve: f
+  x: 0
+  y: 11
+- curve: f
+  x: 5
+  y: 21

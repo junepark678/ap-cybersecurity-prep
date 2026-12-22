@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-sentence-word-choice
+  concept: parallel-records-before-replacement
+  evidence_kind: coexisting-methods
+  direction: delayed-replacement
+passage:
+  kind: text
+  paragraphs:
+  - 'In the provincial archive, clerks once copied each tax record by hand. When the council began
+    using a printed ledger, the change did not immediately ______ the older method: for several
+    years, clerks checked the printed totals against handwritten copies before filing them. Only
+    after the new columns proved reliable did the archive stop making duplicates.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: preserve
+  B: accelerate
+  C: describe
+  D: supplant
+key: D
+support:
+  quotes:
+  - for several years, clerks checked the printed totals against handwritten copies
+  - Only after the new columns proved reliable did the archive stop making duplicates.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The handwritten copies continued for several years, so the printed
+    ledger did not immediately replace the older method; only later did the archive stop making
+    duplicates.
+- type: paragraph
+  text: Choice A is incorrect. “Did not immediately preserve” would mean the change failed to maintain
+    the old method at first. The passage instead says both methods continued before hand copying
+    ended.
+- type: paragraph
+  text: Choice B is incorrect. The passage reports parallel checking and later discontinuation,
+    but gives no evidence that the new ledger sped up copying.
+- type: paragraph
+  text: Choice C is incorrect. The blank concerns whether the new ledger replaced the handwritten
+    method; describing the older method would not fit the later contrast with duplicate copies.
+distractors:
+- option: A
+  error: negation-reverses-action
+  note: “Did not immediately preserve” would mean the change failed to maintain the old method at
+    first. The passage instead says both methods continued before hand copying ended.
+- option: B
+  error: unsupported-speed-change
+  note: The passage reports parallel checking and later discontinuation, but gives no evidence that
+    the new ledger sped up copying.
+- option: C
+  error: wrong-function
+  note: The blank concerns whether the new ledger replaced the handwritten method; describing the
+    older method would not fit the later contrast with duplicate copies.

@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-function
+  concept: failed-first-approach
+  evidence_kind: method-sequence
+  direction: motivation
+passage:
+  kind: text
+  paragraphs:
+  - A sound engineer restoring an old concert recording found that some instruments were hard to hear
+    when the ensemble played together. Raising the whole track made already-loud passages harsh, so she
+    separated it into frequency bands. Because the quiet woodwinds were clearer in a higher band while
+    bass and percussion dominated the low range, she adjusted the bands independently and checked the
+    combined track against the performance notes. The method addressed the masking problem while limiting
+    the change to bands where it helped.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of checking the combined track against the performance notes?
+options:
+  A: It verifies the result against an external record after the adjustments are combined.
+  B: It identifies which instruments were masked before any bands are adjusted.
+  C: It selects the frequency bands that should receive the largest changes.
+  D: It establishes that raising the whole track improved the recording overall.
+key: A
+support:
+  quotes:
+  - checked the combined track against the performance notes
+rationale:
+- type: paragraph
+  text: Choice A is correct. After adjusting the bands independently, the engineer checks the combined result against performance notes, an external record that can verify the restoration. This differs from diagnosing masking or choosing which bands to adjust.
+- type: paragraph
+  text: Choice B is incorrect. The frequency distribution is described before adjustments; checking the notes occurs after the bands are adjusted and combined.
+- type: paragraph
+  text: Choice C is incorrect. The earlier frequency information guides band adjustments; the notes are consulted afterward to check the combined result.
+- type: paragraph
+  text: Choice D is incorrect. The notes check follows the band-specific adjustments; it does not evaluate the earlier whole-track increase.
+distractors:
+- option: B
+  error: wrong-sequence
+  note: The frequency distribution is described before adjustments; the notes check happens after the bands are adjusted and combined.
+- option: C
+  error: confuses-diagnosis-with-verification
+  note: The frequency information guides the adjustments; the later notes check verifies the combined result.
+- option: D
+  error: wrong-stage
+  note: The notes check comes after the band-specific adjustments and does not establish the success of the whole-track increase.

@@ -1,0 +1,91 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-parallel-trends-with-concurrent-change
+  concept: district-changes-with-attribution-and-scope
+  evidence_kind: two-district-bar-graph-and-concurrent-form-change
+  direction: calculate-point-changes-and-limit-causal-scope
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian examined whether a street-renaming program affected the names residents
+    used in council petitions. The bar graph reports each district’s share of petitions using new
+    names, with the old-name share making up the remainder. It compares each district before and
+    after the program. A redesigned petition form introduced at the same time printed official street
+    names; the historian therefore cautions that the graph tracks petition wording, not residents’
+    speech beyond the council process.
+stem:
+- type: paragraph
+  text: Which inference best combines the two district changes with the limit on attributing those
+    changes?
+options:
+  A: New-name shares rose 36 points in both districts; therefore, the renaming program caused residents
+    to adopt the new names in everyday speech.
+  B: New-name shares rose 36% in both districts; the simultaneous form change means the graph cannot
+    isolate the program’s effect.
+  C: New-name shares rose 36 points in both districts; the simultaneous form change means the graph
+    cannot isolate the renaming program’s effect.
+  D: New-name shares rose 36 points in both districts; the form change proves residents had already
+    adopted the new names before the program.
+key: C
+support:
+  quotes:
+  - A redesigned petition form introduced at the same time printed official street names
+  - the graph tracks petition wording, not residents’ speech beyond the council process
+rationale:
+- type: paragraph
+  text: Choice C is correct. A rose from 32% to 68% and B from 35% to 71%, each a 36-point increase;
+    the redesigned form also changed at the same time, so the graph cannot isolate the program’s
+    effect.
+- type: paragraph
+  text: Choice A is incorrect. The same increases are shown, but the form change confounds attribution
+    and the graph covers petition wording rather than everyday speech.
+- type: paragraph
+  text: Choice B is incorrect. The rise is 36 percentage points, not a 36 percent relative increase;
+    the attribution caveat is otherwise consistent.
+- type: paragraph
+  text: Choice D is incorrect. The before-and-after data do not establish prior adoption, and the
+    concurrent form change prevents that causal conclusion.
+distractors:
+- option: A
+  error: causal-and-population-overclaim
+  note: The same increases are shown, but the form change confounds attribution and the graph covers
+    petition wording rather than everyday speech.
+- option: B
+  error: confuses-points-with-percent
+  note: The rise is 36 percentage points, not a 36 percent relative increase; the attribution caveat
+    is otherwise consistent.
+- option: D
+  error: reverses-timing-and-causality
+  note: The before-and-after data do not establish prior adoption, and the concurrent form change
+    prevents that causal conclusion.
+figure:
+  spec: figures/sat-2-r2-upper-q12.fig.yaml
+  svg: figures/sat-2-r2-upper-q12.svg
+  alt: 'Bar graph: Petitions using new street names. The horizontal axis shows District and period,
+    with the categories A-before, A-after, B-before and B-after; the vertical axis shows Share of
+    petitions (%) from 0 to 100. It shows New name and Old name.'
+  long_description: 'New name by district and period: A-before: 32; A-after: 68; B-before: 35; B-after:
+    71. Old name by district and period: A-before: 68; A-after: 32; B-before: 65; B-after: 29.'

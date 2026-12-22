@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q03
+slot:
+  number: 3
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-precision
+  concept: shared-materials-limit-attribution
+  evidence_kind: nonunique-material-traits
+  direction: cannot-identify-maker
+passage:
+  kind: text
+  paragraphs:
+  - A museum curator sorting unsigned prints finds that several local workshops used the same ink
+    and paper during the period when one print was made. A note on the back names the town but not
+    the artist, and no workshop records survive. Because the materials were widely shared, the curator
+    concludes that ink and paper alone cannot ______ who made the print.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: establish
+  B: restore
+  C: conceal
+  D: duplicate
+key: A
+support:
+  quotes:
+  - several local workshops used the same ink and paper during the period when one print was made
+  - the curator concludes that ink and paper alone cannot ______ who made the print
+rationale:
+- type: paragraph
+  text: Choice A is correct. Several workshops used the same ink and paper, so those materials alone
+    cannot determine which artist made the unsigned print.
+- type: paragraph
+  text: Choice B is incorrect. Restore means repair or return the print to an earlier condition;
+    the passage asks what its materials reveal about authorship.
+- type: paragraph
+  text: Choice C is incorrect. The ink and paper are available for examination; they do not hide
+    the print’s maker.
+- type: paragraph
+  text: Choice D is incorrect. Duplicate means make a copy of the print, while the blank asks whether
+    the materials identify its artist.
+distractors:
+- option: B
+  error: confuses-attribution-with-repair
+  note: Restore means repair or return the print to an earlier condition; the passage asks what
+    its materials reveal about authorship.
+- option: C
+  error: opposite-meaning
+  note: The ink and paper are available for examination; they do not hide the print’s maker.
+- option: D
+  error: wrong-action
+  note: Duplicate means make a copy of the print, while the blank asks whether the materials identify
+    its artist.
