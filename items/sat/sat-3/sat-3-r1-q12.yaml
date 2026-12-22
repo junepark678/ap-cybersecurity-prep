@@ -56,8 +56,8 @@ rationale:
   text: Choice A is incorrect. North’s 60% and 35% endpoints yield 25 points, but South’s plotted
     40% and 27% yield 13 points, not 15.
 - type: paragraph
-  text: Choice C is incorrect. South’s 40% and 27% endpoints yield 13 points, but North’s 55% and
-    30% yield 25 points, not 28.
+  text: Choice C is incorrect. South’s 40% and 27% endpoints yield 13 points, but North’s 60% and
+    35% yield 25 points, not 28.
 - type: paragraph
   text: 'Choice D is incorrect. Neither reported decline matches the graph: North falls 25 points
     (60% to 35%) and South falls 13 (40% to 27%).'
