@@ -52,12 +52,17 @@ options:
   C: 'Paired records show the style shift: the 1912 diary leaves a court costume’s fabric vague,
     but its inventory lists brocade; the 1928 diary and inventory describe a plain cotton outfit.'
   D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
-    cotton, documenting one later production’s contemporary costume.
+    cotton, documenting one later production’s street-scene costume.
 key: C
 support:
   quotes:
   - Archive staff compare each diary with its production inventory because some diaries omit
     construction details.
+  - In a 1912 diary, a manager described a “court scene” costume without specifying its fabric or
+    cut.
+  - The inventory for that production identifies a heavy brocade robe with a long train.
+  - For a 1928 production, the diary describes a “street scene” costume as a plain jacket and
+    skirt; its inventory lists lightweight cotton.
   notes:
   - 1
   - 2
@@ -66,9 +71,10 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. It pairs each production's diary with its inventory. The first
-    records a robe with a train, while the later pair documents a plain cotton outfit. The archive
-    note explains why both record types matter.
+  text: Choice C is correct. The 1912 diary omits fabric details, while its inventory identifies a heavy
+    brocade robe; the 1928 diary and inventory describe a plain cotton outfit. Together, the pairs
+    show a change from an elaborate costume to a plain one. The archive note explains why both
+    record types matter.
 - type: paragraph
   text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
     and inventory evidence to explain the change.
@@ -91,5 +97,4 @@ distractors:
     details.
 - option: D
   error: one-pair-only
-  note: This accurately combines the 1928 pair but does not compare it with the earlier elaborate
-    costume or explain the shift across productions.
+  note: This accurately combines the 1928 pair but does not compare it with the earlier brocade costume or explain the shift across productions.
