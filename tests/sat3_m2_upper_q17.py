@@ -200,8 +200,7 @@ def q19(item):
     )
     return record(
         "exact",
-        f"original weighted mean={original_mean}; corrected lifetime={corrected_lifetime}; "
-        f"corrected frequencies={corrected_counts}; weighted MAD={mad}",
+        f"Mean {original_mean}, fix {corrected_lifetime}, counts {corrected_counts}, MAD {mad}",
         ["infer the replacement from the target total", "weighted absolute deviations"],
         [mad],
     )
