@@ -13,35 +13,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q16") if item is None else item
-    a, b, c, d, e = checks.inputs(
+    a, b, c, d, e, f = checks.inputs(
         item,
         "a",
         "b",
         "c",
         "d",
         "e",
-        task=r"What is the value of \(2x-y\)?",
+        "f",
+        task=r"What is the value of \(3x+y\)?",
         bindings=[
             checks.bound(
                 "stem",
                 r"Solve the system \(<<a>>x+<<b>>y=<<c>>\) and "
-                r"\(x-y=<<d>>\). What is the value of \(<<e>>x-y\)?",
+                r"\(x-<<f>>y=<<d>>\). What is the value of \(<<e>>x+y\)?",
             )
         ],
     )
-    y = (c - a * d) / (a + b)
-    x = y + d
-    answer = e * x - y
-    determinant = -a - b
+    y = (c - a * d) / (f * a + b)
+    x = f * y + d
+    answer = e * x + y
+    determinant = -f * a - b
     y2 = (d * a - c) / determinant
     x2 = (c - b * y2) / a
     checks.need(
-        (x, y) == (x2, y2) and (a * x + b * y, x - y) == (c, d),
+        (x, y) == (x2, y2) and (a * x + b * y, x - f * y) == (c, d),
         "substitution and elimination disagree",
     )
-    checks.need(answer == e * x2 - y2 == 7, "requested expression differs")
+    checks.need(answer == e * x2 + y2 == 18, "requested expression differs")
     checks.need(item["key"] == [str(answer)], "SPR key differs")
-    wrong = {"reports-x-only": x, "uses-sum-in-expression": x + y, "omits-subtracted-y": e * x}
+    wrong = {
+        "reports-x-only": x,
+        "uses-sum-in-expression": x + y,
+        "uses-wrong-coefficient": 2 * x + y,
+    }
     for distractor in item["distractors"]:
         checks.need(
             Fraction(distractor["value"]) == wrong[distractor["error"]],
@@ -246,9 +251,9 @@ def test_real_items():
     assert len(records()) == 4
 
 
-def test_changed_key_is_rejected():
-    item = checks.load("sat-4-m1-q18")
-    item["key"] = "A"
+def test_q16_changed_key_is_rejected():
+    item = checks.load("sat-4-m1-q16")
+    item["key"] = ["17"]
     with pytest.raises(checks.CheckFailure):
         q18(item)
 
