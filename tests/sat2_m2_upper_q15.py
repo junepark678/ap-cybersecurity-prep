@@ -21,44 +21,50 @@ from sat_form_checks import (
 
 def check_q15(item=None):
     item = load("sat-2-m2-upper-q15") if item is None else item
-    lm, lc, ls, la, rm, rc, rk, ra = inputs(
+    lm, lc, ls, la, calibration, gap, rm, rc, rk, ra = inputs(
         item,
         "leftmult",
         "leftcoef",
         "leftsub",
         "leftadd",
+        "calibration_order",
+        "requested_gap",
         "rightmult",
         "rightcoef",
         "rightconst",
         "rightadd",
-        task="For what value of \\(x\\) are the charges equal?",
+        task="Find \\(x\\) when A exceeds B by 6 dollars.",
         bindings=[
             bound(
                 "stem",
-                "Two pricing models charge "
-                "\\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>\\) dollars and "
-                "\\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\) dollars "
-                "for an order of \\(x\\) units. For what value of \\(x\\) are the charges equal?",
+                "A charges \\(<<leftmult>>(<<leftcoef>>x-<<leftsub>>)+<<leftadd>>+F\\); "
+                "B charges \\(<<rightmult>>(<<rightcoef>>x+<<rightconst>>)+<<rightadd>>\\). "
+                "The unknown fee \\(F\\) makes prices match at <<calibration_order>> units. "
+                "Find \\(x\\) when A exceeds B by <<requested_gap>> dollars.",
             )
         ],
     )
     slope_l, const_l = lm * lc, -lm * ls + la
     slope_r, const_r = rm * rc, rm * rk + ra
-    x = (const_r - const_l) / (slope_l - slope_r)
-    need(x == 40, "q15 equality solution is wrong")
-    left, right = lm * (lc * x - ls) + la, rm * (rc * x + rk) + ra
-    need(left == right == Fraction(463, 2), "q15 models do not agree at solution")
+    fixed_fee = (slope_r * calibration + const_r) - (slope_l * calibration + const_l)
+    x = calibration + gap / (slope_l - slope_r)
+    need((fixed_fee, x) == (30, 16), "q15 fee inference or price-gap solution is wrong")
+    left = lm * (lc * x - ls) + la + fixed_fee
+    right = rm * (rc * x + rk) + ra
+    need(left - right == gap, "q15 quotes do not have the requested difference")
     need(
-        (rm * rk - const_l) / (slope_l - slope_r) == Fraction(37, 2),
-        "q15 omitted-addend distractor is wrong",
+        (slope_l * calibration + const_l + fixed_fee) == (slope_r * calibration + const_r),
+        "q15 inferred fee does not satisfy the calibration condition",
     )
     need(
-        (const_r - 1 - const_l) / (slope_l - slope_r) == 39, "q15 constant-slip distractor is wrong"
+        calibration == 10 and gap == 6 and fixed_fee == 30,
+        "q15 calibration inputs or inferred fixed fee changed",
     )
+    need((calibration, calibration + 7, gap) == (10, 17, 6), "q15 distractors are wrong")
     key = entry_checks(item, [x])
     return record(
         "exact",
-        "Equate the expanded prices and check x=40 in both models.",
+        "Infer the fixed fee from the calibration order, then solve and check the price gap.",
         ["linear-model equality", "substitution into both models"],
         key,
     )
