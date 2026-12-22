@@ -35,22 +35,22 @@ stem:
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice D is correct. For angle A, the adjacent leg is CA=24 units and the hypotenuse is AB=25
+  text: Choice C is correct. For angle A, the adjacent leg is CA=24 units and the hypotenuse is AB=25
     units, so sec A=25/24. Equivalently, cos A=24/25 by the cosine ratio, and sec A=1/cos A=25/24.
 - type: paragraph
   text: Choice A is incorrect. Uses the opposite leg over the hypotenuse, 7/25, which is sin A.
 - type: paragraph
-  text: Choice B is incorrect. Uses the opposite leg over the adjacent leg, 7/24, which is tan A.
+  text: Choice D is incorrect. Uses the hypotenuse over the opposite leg, 25/7, which is cosec A.
 - type: paragraph
-  text: Choice C is incorrect. Gives the cosine ratio 24/25 without taking its reciprocal.
+  text: Choice B is incorrect. Gives the cosine ratio 24/25 without taking its reciprocal.
 distractors:
 - option: A
   error: uses-opposite-over-hypotenuse
   note: Uses the opposite leg over the hypotenuse, 7/25, which is sin A.
+- option: D
+  error: uses-hypotenuse-over-opposite
+  note: Uses the hypotenuse over the opposite leg, 25/7, which is cosec A.
 - option: B
-  error: uses-opposite-over-adjacent
-  note: Uses the opposite leg over the adjacent leg, 7/24, which is tan A.
-- option: C
   error: gives-cosine-not-secant
   note: Gives the cosine ratio 24/25 without taking its reciprocal.
 skeleton: Use the right-triangle side lengths to evaluate the secant ratio at an acute angle.
@@ -77,10 +77,10 @@ bindings:
   text: '25'
 options:
   A: \(\frac{7}{25}\)
-  B: \(\frac{7}{24}\)
-  C: \(\frac{24}{25}\)
-  D: \(\frac{25}{24}\)
-key: D
+  B: \(\frac{24}{25}\)
+  C: \(\frac{25}{24}\)
+  D: \(\frac{25}{7}\)
+key: C
 figure:
   spec: figures/sat-5-m2-lower-q14.fig.yaml
   svg: figures/sat-5-m2-lower-q14.svg

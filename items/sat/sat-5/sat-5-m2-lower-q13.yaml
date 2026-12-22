@@ -30,7 +30,7 @@ fingerprint:
   direction: find-greater-root
 stem:
 - type: paragraph
-  text: Which value is the greater solution to the equation \(x^2-17x+60=0\)?
+  text: For the function \(f(x)=x^2-17x+60\), which value is the greater zero?
 rationale:
 - type: paragraph
   text: Choice C is correct. The factors are (x−5)(x−12), since 5+12=17 and 5×12=60. Thus the solutions
@@ -39,32 +39,31 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Solves the quadratic but selects the smaller solution, 5.
 - type: paragraph
-  text: Choice B is incorrect. Subtracts 9 from the sum 17 and reports 8 instead of solving the quadratic.
+  text: Choice B is incorrect. Uses the vertex x-coordinate, 17/2=8.5, as a zero.
 - type: paragraph
-  text: Choice D is incorrect. Miscomputes the discriminant as 441, so √441=21 and (17+21)/2=19.
+  text: Choice D is incorrect. Reports the discriminant, 17²−4(60)=49, as a zero.
 distractors:
 - option: A
   error: selects-smaller-root
   note: Solves the quadratic but selects the smaller solution, 5.
 - option: B
-  error: uses-sum-minus-nine
-  note: Subtracts 9 from the sum 17 and reports 8 instead of solving the quadratic.
+  error: uses-vertex-x-coordinate
+  note: Uses the vertex x-coordinate, 17/2=8.5, as a zero.
 - option: D
-  error: reports-miscomputed-discriminant
-  note: Miscomputes the discriminant as 441, so √441=21 and (17+21)/2=19.
+  error: reports-discriminant-as-zero
+  note: Reports the discriminant, 17²−4(60)=49, as a zero.
 skeleton: Factor a quadratic from its sum and product and select its greater root.
 params:
   sum: 17
   product: 60
-  zero: 0
   power: 2
-task: Which value is the greater solution to the equation
+task: which value is the greater zero?
 bindings:
 - in: stem
-  text: Which value is the greater solution to the equation \(x^<<power>>-<<sum>>x+<<product>>=<<zero>>\)?
+  text: For the function \(f(x)=x^<<power>>-<<sum>>x+<<product>>\), which value is the greater zero?
 options:
-  A: '5'
-  B: '8'
-  C: '12'
-  D: '19'
+  A: '5.0'
+  B: '8.5'
+  C: '12.0'
+  D: '49.0'
 key: C
