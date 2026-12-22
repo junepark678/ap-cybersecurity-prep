@@ -135,13 +135,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q19") if item is None else item
     ac, an, bc, bn, cc, cn = checks.inputs(
-        item,
-        "ac",
-        "an",
-        "bc",
-        "bn",
-        "cc",
-        "cn",
+        item, "ac", "an", "bc", "bn", "cc", "cn",
         task="what is the probability that the participant attended Workshop A?",
         bindings=[
             checks.bound("stem", "Workshop", "1.columns.0"),
@@ -214,7 +208,9 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "uses-adjacent-over-hypotenuse": Fraction(round(1000 * float(leg / hyp)), 1000),
         "assumes-isosceles-triangle": Fraction(707, 1000),
-        "premature-cosine-rounding": Fraction(round(1000 * sqrt(1 - Fraction(7, 10) ** 2)), 1000),
+        "premature-cosine-rounding": Fraction(
+            round(1000 * sqrt(1 - Fraction(7, 10) ** 2)), 1000
+        ),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
@@ -231,125 +227,91 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q21") if item is None else item
-    names = (
-        "coefficient_numerator",
-        "first_constant",
-        "first_denominator",
-        "known_x",
-        "first_shift",
-        "first_denominator_two",
-        "first_rhs_numerator",
-        "first_rhs_denominator",
-        "second_constant",
-        "second_denominator",
-        "second_shift",
-        "second_denominator_two",
-        "second_rhs_numerator",
-        "second_rhs_denominator",
-    )
-    values = checks.inputs(
+    a, b, c, d, e, f, g, h = checks.inputs(
         item,
-        *names,
-        task="what positive value of",
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        task=r"What is the value of \(x\)?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "A number \\(a\\) makes \\(\\frac{<<coefficient_numerator>>a-"
-                    "<<first_constant>>}{<<first_denominator>>}-\\frac{<<known_x>>+"
-                    "<<first_shift>>}{<<first_denominator_two>>}=\\frac{<<first_rhs_numerator>>}"
-                    "{<<first_rhs_denominator>>}\\) true. Using that value of \\(a\\), "
-                    "what positive value of \\(x\\) satisfies \\(\\frac{ax-<<second_constant>>}"
-                    "{<<second_denominator>>}-\\frac{x+<<second_shift>>}"
-                    "{<<second_denominator_two>>}=\\frac{<<second_rhs_numerator>>}"
-                    "{<<second_rhs_denominator>>}\\)?"
+                    "Solve the equation "
+                    r"\(\frac{<<a>>(<<b>>x-<<c>>)}{<<d>>}-\frac{x+<<e>>}{<<f>>}"
+                    r"=\frac{<<g>>}{<<h>>}\). What is the value of \(x\)?"
                 ),
             )
         ],
     )
-    (coef, c1, d1, known_x, shift1, d2, rhs1, rhsd1, c2, d3, shift2, d4, rhs2, rhsd2) = values
-    # Recompute from the first fractional equation without relying on the keyed value.
-    first_sub = Fraction(rhs1, rhsd1) + Fraction(known_x + shift1, d2)
-    recovered = (d1 * first_sub + c1) / known_x
-    value = (Fraction(rhs2, rhsd2) + Fraction(c2, d3) + Fraction(shift2, d4)) / (
-        Fraction(recovered, d3) - Fraction(1, d4)
-    )
+    den = d * f * h
+    numerator = a * b * (den // d) - (den // f)  # coefficient after clearing
+    const = a * c * (den // d) + e * (den // f) + g * (den // h)
+    value = Fraction(const, numerator)
     checks.need(
-        recovered == 2 and value == Fraction(11, 4) and value > 0,
-        "coefficient recovery or constrained solution failed",
+        value == Fraction(59, 14)
+        and Fraction(3 * (2 * value - 5), 4) - Fraction(value + 1, 3) == Fraction(5, 6),
+        "equation solution failed",
     )
-    checks.need(
-        Fraction(coef * recovered - c1, d1) - Fraction(known_x + shift1, d2)
-        == Fraction(rhs1, rhsd1),
-        "first equation substitution failed",
-    )
-    checks.need(
-        Fraction(recovered * value - c2, d3) - Fraction(value + shift2, d4)
-        == Fraction(rhs2, rhsd2),
-        "second equation substitution failed",
-    )
+    # Substitution into the original fractions and cleared equation are independent checks.
+    checks.need(9 * (2 * value - 5) - 4 * (value + 1) == 10, "cleared-equation check failed")
     options = {k: Fraction(v) for k, v in item["options"].items()}
-    checks.keyed(item, [k for k, v in options.items() if v == value])
+    checks.need(
+        [k for k, v in options.items() if v == value] == [item["key"]], "equation key mismatch"
+    )
     wrong = {
-        "fails-to-determine-coefficient": Fraction(11),
-        "constant-combination": Fraction(9, 4),
-        "incomplete-distribution": Fraction(5, 4),
+        "omits-variable-term": Fraction(59, 18),
+        "constant-subtraction-arithmetic": Fraction(9, 2),
+        "divides-by-right-side": Fraction(59, 10),
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact",
-        "first equation gives a=2; second gives 4x=11",
-        ["recover the coefficient", "substitute and solve the positive-value equation"],
+        "exact", "LCD gives 14x=59", ["clear denominators", "substitute into original equation"]
     )
 
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q22") if item is None else item
-    a, b, added, zero = checks.inputs(
+    a, b = checks.inputs(
         item,
-        "binomial_coefficient",
-        "constant",
-        "added_constant",
-        "zero_linear_coefficient",
+        "a",
+        "b",
         task="Which expression is equivalent to",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    "In the polynomial \\(P(x)=(<<binomial_coefficient>>x-<<constant>>)^2+"
-                    "cx+<<added_constant>>\\), the coefficient of \\(x\\) is "
-                    "<<zero_linear_coefficient>>. Which expression is equivalent to "
-                    "\\(P(x)-(<<binomial_coefficient>>x+<<constant>>)"
-                    "(<<binomial_coefficient>>x-<<constant>>)\\)?"
+                    "Which expression is equivalent to "
+                    r"\((<<a>>x-<<b>>)^2-(<<a>>x+<<b>>)(<<a>>x-<<b>>)\)?"
                 ),
             )
         ],
     )
-    c = 2 * a * b
-    p_const = b * b + added
-    result = p_const + b * b
+    coeff = -2 * a * b
+    const = 2 * b * b
+    expanded_coeff = -2 * a * b
+    expanded_const = b * b + b * b
     checks.need(
-        c == 12 and p_const == 14 and zero == 0 and result == 23,
-        "cancellation or simplification failed",
+        coeff == -20 and const == 50 and coeff == expanded_coeff and const == expanded_const,
+        "factorization and expansion disagree",
     )
-    checks.need(
-        b * b + c * 0 + added == p_const and (2 * a + b) * (2 * a - b) == 4 * a * a - b * b,
-        "polynomial evaluations disagree",
-    )
-    options = {k: Fraction(v) for k, v in item["options"].items()}
-    checks.keyed(item, [k for k, v in options.items() if v == result])
+    options = item["options"]
+    checks.keyed(item, [k for k, v in options.items() if v == r"\(-20x+50\)"])
     wrong = {
-        "product-sign-error": Fraction(5),
-        "reverses-subtraction-order": Fraction(-23),
-        "omits-added-constant": Fraction(18),
+        "reverses-subtraction-order": r"\(20x-50\)",
+        "sign-error-constant": r"\(-20x-50\)",
+        "fails-to-multiply-leading-term": r"\(-4x+50\)",
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact",
-        "c=12; (4x²+14)−(4x²−9)=23",
-        ["cancel the linear coefficient", "subtract and simplify the related product"],
+        "exact", "factor to (2x−5)(−10)", ["factor common binomial", "expand and collect terms"]
     )
 
 
@@ -374,14 +336,7 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [
-        (q17, "coef_left"),
-        (q18, "quad_linear"),
-        (q19, "ac"),
-        (q20, "leg"),
-        (q21, "coefficient_numerator"),
-        (q22, "binomial_coefficient"),
-    ],
+    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
