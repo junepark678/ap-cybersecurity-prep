@@ -185,11 +185,12 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Use the model to find the greatest absolute deviation of the kiln temperature from its
-          initial temperature during the trial, and when it occurs. Justify your answer over the
-          entire trial. Give the positive deviation and time to three decimal places with units.
-    task: 'Use the model to find the greatest absolute deviation of the kiln temperature from its initial temperature during the trial, and when it occurs.'
-    skeleton: Find all interior critical times of temperature, include both endpoints, and compare the absolute signed temperature changes from the initial value.
+          Find the global maximum and global minimum kiln temperatures on the full trial interval.
+          Justify both extrema by comparing the endpoint temperatures and the temperatures at all
+          interior critical times. Give each temperature and the time when it occurs to three
+          decimal places with units.
+    task: 'Find the global maximum and global minimum kiln temperatures on the full trial interval.'
+    skeleton: Find every interior zero of the temperature rate, evaluate the temperature at those times and both endpoints, and compare all candidate values.
     bindings:
       - {in: path, text: '<<amplitude>>*sin(<<frequency>>*x)-<<offset>>-<<drift>>*x'}
     calculator_path:
@@ -201,42 +202,43 @@ parts:
         expr: '7*sin(0.36*x)-1.8-0.18*x'
         from: '0'
         to: '7.4352522705'
-        reads: 'Use the unrounded second zero as the upper bound. The integral is about 18.466242103. Repeating with the first zero and with 14 gives about −0.697195851 and −29.652428347. Add 720 to each net change.'
-    answer: {text: 'The greatest absolute deviation is \(29.652\) degrees Celsius at \(t=14\) minutes.', value: '29.652'}
+        reads: 'Use the unrounded zeros as bounds from 0. The integrals to t about 0.7802361022, t about 7.4352522705, and t=14 are about −0.697195851, 18.466242103, and −29.652428347. Add 720 to each net change.'
+    answer: {text: 'The global maximum is \(738.466\) degrees Celsius at \(t=7.435\) minutes; the global minimum is \(690.348\) degrees Celsius at \(t=14.000\) minutes.', value: '738.466'}
     solution:
       - type: paragraph
         text: >-
           The modeled \(T\) is continuous on \([0,14]\) and differentiable in its interior.
-          Interior nonzero extrema can occur only where \(T'(t)=r(t)=0\). Solving \(r(t)=0\)
-          gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\); any point where
-          \(T(t)=720\) has zero deviation.
+          Interior extrema can occur only where \(T'(t)=r(t)=0\). Solving \(r(t)=0\)
+          gives \(t_1\approx 0.7802361022\) and \(t_2\approx7.4352522705\).
       - type: paragraph
         text: >-
-          To see why the graph shows all the zeros, observe that \(r\) is strictly concave down
-          for \(0<0.36t<\pi\), since \(r''(t)=-0.9072\sin(0.36t)<0\) there.
-          Its signs at \(t=0,4,8\) are negative, positive and negative, so it has two zeros
-          on that first half-wave and strict concavity rules out a third.
-          When \(\pi\le0.36t\le5.04\), the sine is nonpositive and the other terms make \(r(t)<0\).
+          To establish that these are all rate zeros, note that \(r''(t)=-0.9072\sin(0.36t)<0\)
+          when \(0<0.36t<\pi\), so \(r\) is strictly concave there. Its values at 0, 4,
+          and 8 have signs negative, positive, and negative. Continuity gives a zero in each
+          of \((0,4)\) and \((4,8)\); strict concavity on \([0,\pi/0.36]\) makes \(r'\)
+          strictly decreasing, so \(r\) can cross zero at most twice on this interval. For
+          \(\pi/0.36\le t\le14\), \(\pi\le0.36t\le5.04<2\pi\), so \(\sin(0.36t)\le0\),
+          while \(-1.8-0.18t<0\);
+          hence \(r(t)<0\) there. Thus the two listed zeros are the only zeros on \([0,14]\).
       - {type: math-display, tex: 'T(t)=720+\int_0^t r(s)\,ds'}
-      - {type: math-display, tex: 'T(0)=720,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)\approx690.348'}
-      - {type: math-display, tex: '|T(0)-720|=0,\quad |T(t_1)-720|\approx0.697,\quad |T(t_2)-720|\approx18.466,\quad |T(14)-720|\approx29.652'}
+      - {type: math-display, tex: 'T(0)=720.000,\quad T(t_1)\approx719.303,\quad T(t_2)\approx738.466,\quad T(14)=690.348'}
       - type: paragraph
         text: >-
-          Since \(T(t)-720=\int_0^t r(s)\,ds\), its absolute value is the deviation from the
-          initial temperature. The greatest deviation is \(29.652\) degrees Celsius at \(t=14\)
-          minutes. Any time with \(T(t)=720\) has zero deviation.
+          These are all candidates by the closed-interval extreme value theorem and Fermat's
+          theorem. Comparing them gives a global maximum of \(738.466\) degrees Celsius at
+          \(t=7.435\) minutes, and a global minimum of \(690.348\) degrees Celsius at \(t=14\) minutes.
     methods:
-      - {name: closed-interval-absolute-deviation, summary: 'Compare the absolute signed accumulated temperature changes at both interior zeros of the rate and both endpoints.'}
-      - {name: global-sign-and-deviation, summary: 'Use the signs of the rate to describe temperature change, then compare absolute deviations from the initial temperature at every candidate.'}
-    space: {pages: 1, fits: 'The rate zeros, endpoint and interior candidate deviations, and comparison fit on one response page.'}
+      - {name: closed-interval-extrema, summary: 'Find all critical times by solving the temperature-rate equation, evaluate temperature at both endpoints and those times, and compare the candidate values.'}
+      - {name: monotonic-interval-extrema, summary: 'Use the rate signs to determine monotonicity on each interval, then identify the greatest and least endpoint values of those intervals.'}
+    space: {pages: 1, fits: 'The rate-zero proof, candidate temperatures, and global maximum and minimum comparison fit on one response page.'}
     rubric:
       - id: c1
         skill_group: 1.C-1.D
         kind: setup
         setup: '\(T''(t)=r(t)=0\) for interior critical times.'
-        earns: Identifies zeros of the modeled temperature rate as candidates for interior extrema of absolute deviation, or gives an equivalent complete global argument that rules out omitted candidates. Accept equivalent zero or sign-change setup for the rate.
+        earns: Identifies zeros of the modeled temperature rate as candidates for interior extrema of temperature, or gives an equivalent complete monotonicity argument that rules out omitted candidates.
         not_earned: Sets the temperature or the derivative of the modeled rate equal to zero.
-        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+        methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
             response: '\(T''(t)=r(t)=7\sin(0.36t)-1.8-0.18t=0\) for interior critical times.'
@@ -248,42 +250,44 @@ parts:
         skill_group: 3.B-3.D
         kind: justification
         earns: >-
-          Gives a rigorous global justification by comparing both endpoints and all interior
-          candidates, or an equivalent sign or bound argument that rules out omitted candidates.
-          Any time with \(T(t)=720\) has zero deviation and may be ruled out implicitly.
-        not_earned: Omits an endpoint or interior critical candidate without otherwise ruling it out, or assumes a local temperature maximum gives the greatest absolute deviation.
-        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+          Proves that the two listed zeros are the only zeros of \(r\) on \([0,14]\), and
+          therefore that both endpoints and both interior critical times are the complete candidate
+          set for the global extrema. Accept a complete argument using the signs of \(r\) and
+          intervals where \(T\) increases or decreases that proves the
+          same completeness.
+        not_earned: Omits a candidate or asserts the calculator graph shows all zeros without a mathematical justification.
+        methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
-            response: 'The deviation is continuous on \([0,14]\). Its interior nonzero extrema can occur where \(r(t)=0\), near 0.780 and 7.435; I compare these with both endpoints. Any time where \(T(t)=720\) has deviation zero, so cannot exceed the positive deviation at 14.'
-            verdict: 'Earned: gives a complete closed-interval argument and rules out zero-deviation times.'
+            response: 'On \((0,\pi/0.36)\), \(r\) is strictly concave down and has opposite signs at \(0,4,8\), so it has exactly two zeros. For \(t\ge\pi/0.36\), the sine and both non-sine terms are nonpositive, with the latter strictly negative. There are no other zeros, so check both endpoints and both roots.'
+            verdict: 'Earned: establishes the complete candidate set on the full interval.'
           not_earning:
-            response: 'The temperature has a local maximum at the later zero, so its absolute deviation must be greatest there.'
-            verdict: 'Not earned: a temperature maximum does not establish the greatest absolute deviation; the endpoint at 14 and other candidates must be checked.'
+            response: 'The graph shows two roots, so those are the only critical times.'
+            verdict: 'Not earned: a graph alone does not prove that no additional rate zeros were missed.'
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Uses \(T(t)-720=\int_0^t r(s)\,ds\) or equivalent to rigorously establish the greatest
-          absolute deviation as positive \(29.652\) degrees Celsius at \(t=14\), by evaluating all
-          required candidates or an equivalent global sign or bound argument. Accept three-place
-          results, longer decimals beginning with \(29.652\), and equivalent evaluated values.
-        not_earned: Compares rates or temperatures without taking absolute deviations, omits a candidate without otherwise ruling it out, or gives an incorrect deviation or time.
+          Evaluates and compares the temperature at both endpoints and both interior critical
+          times, concluding that the global maximum is \(738.466\) °C at \(t=7.435\) min and the
+          global minimum is \(690.348\) °C at \(t=14.000\) min. For the minimum, accept 690.348
+          rounded or 690.347 truncated; for either extremum accept a longer decimal agreeing with
+          the unrounded value, or an equivalent evaluated value, with units and corresponding times.
+        not_earned: Compares rates instead of temperatures, omits a required candidate, or gives either global extremum or its time incorrectly.
         depends: {rule: requires, point: c1}
-        methods: [closed-interval-absolute-deviation, global-sign-and-deviation]
+        methods: [closed-interval-extrema, monotonic-interval-extrema]
         examples:
           earning:
             response: >-
-              \(r\) has signs negative, positive, negative on intervals split by its only zeros
-              near \(0.780\) and \(7.435\); thus \(T\) is monotone on each, bounding deviation by
-              endpoints. At \(t=0,0.780,7.435,14\), deviations are \(0,0.697,18.466,29.652\)
-              °C. Last is greatest; no need locate a return to 720.
+              At \(t=0,0.780236,7.435253,14\), the temperatures are \(720.000,719.303,
+              738.466,690.348\) °C (the last value truncates to 690.347). Therefore the global
+              maximum is \(738.466\) °C at \(7.435\) min and the global minimum is \(690.348\) °C
+              at \(14.000\) min.
             verdict: >-
-              Earned: a complete sign argument and endpoint bound establish the global maximum;
-              it does not need to locate any return to 720.
+              Earned: compares all endpoint and critical-point temperatures to establish both global extrema.
           not_earning:
-            response: 'At \(t_2\approx7.435\), the temperature is greatest, so the greatest absolute deviation is \(18.466\) degrees Celsius.'
-            verdict: 'Not earned: fails to compare the endpoint deviation of about 29.652 degrees and does not account for all candidates.'
+            response: 'The maximum is at \(t=7.435\), so the minimum is at \(t=0.780\).'
+            verdict: 'Not earned: the global minimum requires comparison with both endpoints and both critical times.'
   - part: d
     slot: {strand: u2-average-vs-instant, calculator: {class: active, ops: [derivative]}, answer_form: decimal-3, check: numeric, method_named: false, seconds: 180}
     tags: {unit: 2, skill_groups: ['2.C-2.E', '4.A-4.E']}
