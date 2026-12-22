@@ -33,7 +33,7 @@ passage:
   - A microbiology group compared two nutrient mixtures in sealed dishes. The mixture with less
     phosphate produced fewer bacterial colonies after five days, and a fresh batch showed the same
     pattern. The mixtures also differed slightly in acidity, which can affect bacterial growth.
-    Because acidity could explain the difference, ______ the team is testing new mixtures with
+    That acidity difference could explain the result. ______ the team is testing new mixtures with
     acidity held constant before attributing the result to phosphate.
 stem:
 - type: paragraph
@@ -50,10 +50,9 @@ support:
   - The mixtures also differed slightly in acidity, which can affect bacterial growth.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Because acidity can affect bacterial growth and differed between the
-      mixtures, it could explain the colony difference. “Therefore” introduces the team’s logical
-      next step by recommending that the team hold acidity constant before attributing the result
-      to phosphate.
+  text: Choice C is correct. The possible acidity confound gives a reason for the follow-up already
+      underway. “Therefore” connects that concern to the team’s decision to test mixtures with
+      acidity held constant before attributing the result to phosphate.
 - type: paragraph
   text: Choice A is incorrect. “By contrast” signals opposition, but the team’s test follows from
       the unresolved acidity difference rather than opposing it.

@@ -24,16 +24,16 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: follow-up-measurements-from-causal-limit
+  concept: expectation-contrasted-with-observation
   evidence_kind: measured-difference-with-confounds
-  direction: recommends-follow-up-measurement
+  direction: expectation-to-counter-observation
 passage:
   kind: text
   paragraphs:
-  - During one week, acoustic sensors recorded more calls from one frog species at a forest edge
-    than at a nearby clearing. Because warmer nights can increase calling, the clearing’s warmer
-    nights might seem to predict more calls there; insect abundance and frog movement went
-    unmeasured, leaving that prediction untested. ______ the edge had the higher count.
+  - During one week, acoustic sensors monitored calls from one frog species at a forest edge and a
+    nearby clearing. Because warmer nights can increase calling, the clearing’s warmer nights might
+    seem to predict more calls there. Insect abundance and frog movement were unmeasured, leaving
+    temperature’s role uncertain. ______ the edge had the higher count.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -47,12 +47,12 @@ support:
   convention: transition-logic
   quotes:
   - warmer nights can increase calling
-  - insect abundance and frog movement went unmeasured
+  - Insect abundance and frog movement were unmeasured
 rationale:
 - type: paragraph
-  text: Choice C is correct. The warmer clearing creates an expectation of more calls there, but
-    the observed count was higher at the edge. “Even so” marks that counter-expectation; the
-    unmeasured insect abundance and frog movement also prevent assigning a cause to the difference.
+  text: Choice C is correct. Warmer nights could lead one to expect more calls at the clearing, but the
+    edge had the higher count that week. “Even so” connects that observation to the expectation.
+    Because insect abundance and frog movement were unmeasured, temperature’s role remains uncertain.
 - type: paragraph
   text: Choice A is incorrect. The higher edge count is an observed result, not an illustration of
     an earlier general claim.
