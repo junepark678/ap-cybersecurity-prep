@@ -38,7 +38,7 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard
     English?
 options:
-  A: declined
+  A: would decline
   B: have declined
   C: declining
   D: had declined
@@ -50,17 +50,17 @@ support:
   convention: past-perfect-for-change-before-a-past-reference-point
 rationale:
 - type: paragraph
-  text: Choice D is correct. The report looks back from the past reference point, the final week, to a change that began earlier in the trial. Past perfect had declined marks that earlier change. The weekly records establish an ongoing measurement series, and the sentence places the report at the trial’s final week.
+  text: Choice D is correct. “By its final week” gives a past reference point. “Had declined” places the change by that point, looking back to the trial’s beginning.
 - type: paragraph
-  text: Choice A is incorrect. Simple past declined does not mark that the decline was already in progress before the report’s final-week reference point.
+  text: Choice A is incorrect. “Would decline” projects a decline forward from a past point, whereas the sentence reports a change that had occurred by the final week.
 - type: paragraph
   text: Choice B is incorrect. Have declined is present perfect, which anchors the change to the present, although the sentence frames the report and its reference point in the past.
 - type: paragraph
   text: Choice C is incorrect. Declining is nonfinite and cannot serve as the clause’s predicate.
 distractors:
 - option: A
-  error: simple-past-for-earlier-change
-  note: Simple past does not mark that the decline preceded the past reference point, the final week.
+  error: future-in-the-past
+  note: “Would decline” projects a decline forward from a past point, unlike the reported change that had occurred by the final week.
 - option: B
   error: present-perfect-with-past-reference
   note: Present perfect anchors the change to the present instead of the past report.

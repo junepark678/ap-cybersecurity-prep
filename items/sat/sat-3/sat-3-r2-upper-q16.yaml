@@ -30,9 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'The theater has two seating plans: one from before the 1980 renovation and one from after it. The
-    program will display the older plan______ while visitors compare its aisle layout with the current
-    room. Mara Venn’s signed notes identify who drew it.'
+  - 'The theater has two seating plans from before the 1980 renovation, drawn by different stage
+    managers. The program will display the plan______ while visitors compare its aisle layout with the
+    current room. Mara Venn’s signed notes identify which manager drew each plan.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -44,27 +44,27 @@ options:
 key: D
 support:
   quotes:
-  - 'The theater has two seating plans: one from before the 1980 renovation and one from after it.'
-  - Mara Venn’s signed notes identify who drew it.
+  - The theater has two seating plans from before the 1980 renovation, drawn by different stage managers.
+  - Mara Venn’s signed notes identify which manager drew each plan.
   convention: restrictive-relative-clause
 rationale:
 - type: paragraph
   text: Choice D is correct. The program needs to identify which of the two plans it will display. The
-    restrictive clause “that stage manager Mara Venn drew” specifies the older plan and takes no commas.
+    restrictive clause “that stage manager Mara Venn drew” identifies which of the two pre-renovation plans the program will display and takes no commas.
 - type: paragraph
-  text: Choice A is incorrect. The comma wrongly sets off the identifying clause as supplementary.
+  text: Choice A is incorrect. The comma detaches a clause introduced by “that”; Standard English uses “that” here as an integrated relative marker.
 - type: paragraph
-  text: Choice B is incorrect. The closing comma is unpaired, and the identifying clause takes no commas.
+  text: Choice B is incorrect. The comma before “while” is stray; it separates the main clause from its following while clause.
 - type: paragraph
-  text: Choice C is incorrect. Paired commas present the clause as extra information instead of identifying
-    which plan the program will display.
+  text: Choice C is incorrect. The paired commas detach a clause introduced by “that”; Standard English
+    uses “that” here as an integrated relative marker.
 distractors:
 - option: A
   error: comma-around-restrictive-clause
-  note: The comma wrongly marks the identifying relative clause as supplementary.
+  note: The comma detaches a clause introduced by “that,” which is an integrated relative marker here.
 - option: C
   error: supplementary-relative-clause
-  note: Paired commas wrongly make the clause supplementary rather than identifying the plan.
+  note: The paired commas detach a clause introduced by “that,” which is an integrated relative marker here.
 - option: B
   error: unpaired-comma-after-restrictive-clause
-  note: The identifying clause takes no commas; the closing comma is unpaired.
+  note: The comma before “while” is stray and separates the main clause from its following while clause.
