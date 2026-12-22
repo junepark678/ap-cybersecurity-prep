@@ -24,48 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: find-circle-area-from-equation
-  concept: standard-circle-form
-  evidence_kind: equation-parameters
+  task_shape: find-circle-area-from-center-and-point
+  concept: distance-and-circle-area
+  evidence_kind: coordinates
   direction: calculate-area
 stem:
 - type: paragraph
-  text: A circle is defined by (x − 2)^2 + (y + 1)^2 = 49. What is its area?
+  text: A circle has center (2, −1) and passes through the point (5, 3). What is its area?
 rationale:
 - type: paragraph
-  text: Choice C is correct. In standard form, the constant 49 is r², so the radius is 7 and the area
-    is π(7)² = 49π. Independently, the circle equation gives radius squared directly as 49; area is π
-    times radius squared, again 49π.
+  text: "Choice C is correct. The radius is the distance from the center to the given point: √((5 − 2)² + (3 − (−1))²) = √(9 + 16) = 5. The area is π(5)² = 25π."
 - type: paragraph
-  text: 'Choice A is incorrect. Takes r = 7, subtracts the center-coordinate magnitudes 2 and 1, then
-    uses π(7 − 2 − 1)² = 16π.'
+  text: Choice A is incorrect. Uses only the horizontal separation, 5 − 2 = 3, as the radius and gets 9π.
 - type: paragraph
-  text: 'Choice B is incorrect. Subtracts the x-coordinate magnitude 2 from the radius 7, then squares:
-    (7 − 2)²π = 25π.'
+  text: Choice B is incorrect. Uses only the vertical separation, 3 − (−1) = 4, as the radius and gets 16π.
 - type: paragraph
-  text: Choice D is incorrect. Adds 1 to the radius 7 before squaring, giving (7 + 1)²π = 64π.
+  text: Choice D is incorrect. Adds the horizontal and vertical separations, 3 + 4 = 7, as if they formed a straight-line distance, and gets 49π.
 distractors:
 - option: A
-  error: subtracts-center-coordinates
-  note: 'Takes r = 7, subtracts the center-coordinate magnitudes 2 and 1, then uses π(7 − 2 − 1)² = 16π.'
+  error: horizontal-distance-only
+  note: Uses only the horizontal separation, 5 − 2 = 3, as the radius and gets 9π.
 - option: B
-  error: subtracts-one-center-coordinate
-  note: 'Subtracts the x-coordinate magnitude 2 from the radius 7, then squares: (7 − 2)²π = 25π.'
+  error: vertical-distance-only
+  note: Uses only the vertical separation, 3 − (−1) = 4, as the radius and gets 16π.
 - option: D
-  error: adds-one-to-radius
-  note: Adds 1 to the radius 7 before squaring, giving (7 + 1)²π = 64π.
-skeleton: Read the squared radius from a circle equation and use the area formula.
+  error: adds-coordinate-separations
+  note: Adds the horizontal and vertical separations, 3 + 4 = 7, as if they formed a straight-line distance, and gets 49π.
+skeleton: Find the distance from a circle's center to a point on it, then use the area formula.
 params:
   h: 2
   k: 1
-  r2: 49
+  px: 5
+  py: 3
 task: What is its area?
 bindings:
 - in: stem
-  text: A circle is defined by (x − <<h>>)^2 + (y + <<k>>)^2 = <<r2>>. What is its area?
+  text: A circle has center (<<h>>, −<<k>>) and passes through the point (<<px>>, <<py>>). What is its area?
 options:
-  A: 16π
-  B: 25π
-  C: 49π
-  D: 64π
+  A: 9π
+  B: 16π
+  C: 25π
+  D: 49π
 key: C

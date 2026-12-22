@@ -118,7 +118,7 @@ def check_q08() -> dict:
         "c",
         "d",
         "e",
-        task="Which inequality is equivalent to 3(2x − 1) ≤ 4x + 7?",
+        task="Which inequality is equivalent to −3(2x − 1) ≤ 4x + 7?",
         bindings=[
             c.bound(
                 "stem", "Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?"
@@ -126,52 +126,62 @@ def check_q08() -> dict:
         ],
     )
     threshold = F(a * cc + e, a * b - d)
-    c.need(threshold == 5 and a * (b * threshold - cc) == d * threshold + e, "boundary differs")
-    c.need(F(a * (b * (threshold - 1) - cc)) <= d * (threshold - 1) + e, "lower-side check differs")
-    c.need(F(a * (b * (threshold + 1) - cc)) > d * (threshold + 1) + e, "upper-side check differs")
+    c.need(
+        threshold == F(-2, 5) and a * (b * threshold - cc) == d * threshold + e,
+        "boundary differs",
+    )
+    c.need(F(a * (b * (threshold - 1) - cc)) > d * (threshold - 1) + e, "lower-side check differs")
+    c.need(F(a * (b * (threshold + 1) - cc)) <= d * (threshold + 1) + e, "upper-side check differs")
     c.need(
         {k: bc_items.plain_option(v) for k, v in i["options"].items()}
-        == {"A": "x ≥ -8", "B": "x ≥ 5", "C": "x ≤ 5", "D": "x ≤ 10"},
+        == {"A": "x ≥ -1", "B": "x ≤ -2/5", "C": "x ≥ -2/5", "D": "x ≥ 2/5"},
         "options differ",
     )
-    c.keyed(i, ["C"] if threshold == 5 else [])
+    c.keyed(i, ["C"] if threshold == F(-2, 5) else [])
+    wrong_distribution = F(e - a * cc, a * b - d)
+    wrong_constant_sign = F(-(a * cc + e), a * b - d)
     c.need(
-        (F(-8), F(5), F(10)) == (-(cc + e), threshold, a * cc + e),
+        [wrong_distribution, threshold, wrong_constant_sign]
+        == [F(-1), F(-2, 5), F(2, 5)],
         "distractor errors do not reproduce",
     )
     return c.record(
-        "exact", "linear inequality", ["algebraic isolation", "boundary and interval checks"]
+        "exact",
+        "linear inequality",
+        ["negative-factor distribution", "sign reversal and interval checks"],
     )
 
 
 def check_q09() -> dict:
     i = c.load("sat-3-m2-upper-q09")
-    h, k, r2 = c.inputs(
+    h, k, px, py = c.inputs(
         i,
         "h",
         "k",
-        "r2",
+        "px",
+        "py",
         task="What is its area?",
         bindings=[
             c.bound(
                 "stem",
-                "A circle is defined by (x − <<h>>)^2 + (y + <<k>>)^2 = <<r2>>. What is its area?",
+                "A circle has center (<<h>>, −<<k>>) and passes through the point "
+                "(<<px>>, <<py>>). What is its area?",
             )
         ],
     )
-    area = F(r2)
-    c.need(F(r2) == (F(r2, 1) ** 1) and area == 49, "radius-squared area differs")
-    radius = F(7)
-    c.need(radius * radius == area and (h, k) == (2, 1), "standard-form radius differs")
+    dx, dy = px - h, py + k
+    radius_squared = dx * dx + dy * dy
+    area = radius_squared
+    c.need((dx, dy, radius_squared, area) == (3, 4, 25, 25), "distance or area differs")
     opts = {letter: bc_items.plain_option(value) for letter, value in i["options"].items()}
-    c.need(opts == {"A": "16π", "B": "25π", "C": "49π", "D": "64π"}, "options differ")
+    c.need(opts == {"A": "9π", "B": "16π", "C": "25π", "D": "49π"}, "options differ")
     c.keyed(i, [letter for letter, value in opts.items() if value == f"{area}π"])
     c.need(
-        [F((7 - 2 - 1) ** 2), F((7 - 2) ** 2), F((7 + 1) ** 2)] == [16, 25, 64],
+        [F(dx**2), F(dy**2), F((dx + dy) ** 2)] == [9, 16, 49],
         "distractors do not reproduce",
     )
     return c.record(
-        "exact", "standard circle equation", ["radius from equation", "area from radius squared"]
+        "exact", "circle center and point", ["distance from coordinates", "area from radius"]
     )
 
 
@@ -239,7 +249,7 @@ def test_all_five_assigned_items_pass() -> None:
         ("sat-3-m2-upper-q06.yaml", "total_points: 30", "total_points: 31"),
         ("sat-3-m2-upper-q07.yaml", "vertex_x: 2", "vertex_x: 3"),
         ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
-        ("sat-3-m2-upper-q09.yaml", "r2: 49", "r2: 50"),
+        ("sat-3-m2-upper-q09.yaml", "px: 5", "px: 6"),
         ("sat-3-m2-upper-q10.yaml", "product: 153", "product: 154"),
     ],
 )
