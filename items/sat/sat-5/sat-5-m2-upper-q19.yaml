@@ -1,0 +1,121 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 110
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: corrected-frequency-mean
+  concept: weighted-arithmetic-mean
+  evidence_kind: value-frequency-table
+  direction: correct-one-observation
+stem:
+- type: paragraph
+  text: A technician records the number of measurements at each listed value. One measurement listed as
+    23 was later found to be 17. The table shows the original counts.
+- type: table
+  columns:
+  - Measurement value
+  - Number of measurements
+  rows:
+  - - '8'
+    - '2'
+  - - '12'
+    - '3'
+  - - '17'
+    - '4'
+  - - '23'
+    - '3'
+  alt: Measurement value 8, Number of measurements 2. Measurement value 12, Number of measurements 3.
+    Measurement value 17, Number of measurements 4. Measurement value 23, Number of measurements 3.
+- type: paragraph
+  text: Using the corrected data, what is the mean measurement value?
+rationale:
+- type: paragraph
+  text: The original weighted total is 8(2)+12(3)+17(4)+23(3)=189, and there are 2+3+4+3=12 measurements.
+    Replacing one 23 by 17 reduces the total by 6, so the corrected total is 183 and its mean is 183/12=15.25.
+    As a check, the original mean is 189/12=15.75, and changing one value by −6 changes the mean by −6/12=−0.5,
+    giving 15.25.
+distractors:
+- value: '15.75'
+  error: ignores-correction
+  note: 'Uses the original total 189 and count 12 without changing the misreported value: 189/12=15.75.'
+- value: '15.00'
+  error: unweighted-value-mean
+  note: 'Averages the four distinct values without their frequencies: (8+12+17+23)/4=15.'
+- value: '14.75'
+  error: applies-correction-twice
+  note: Subtracts the 6-unit correction twice, giving (189−12)/12=14.75.
+skeleton: Compute a weighted mean from a frequency table, adjust one recorded value, and divide by the
+  total frequency.
+params:
+  v1: 8
+  n1: 2
+  v2: 12
+  n2: 3
+  v3: 17
+  n3: 4
+  high: 23
+  n4: 3
+  corrected: 17
+task: Using the corrected data, what is the mean measurement value?
+bindings:
+- in: stem
+  at: '0'
+  text: A technician records the number of measurements at each listed value. One measurement listed as
+    <<high>> was later found to be <<corrected>>. The table shows the original counts.
+- in: stem
+  at: 1.columns.0
+  text: Measurement value
+- in: stem
+  at: 1.columns.1
+  text: Number of measurements
+- in: stem
+  at: 1.rows.0.0
+  text: <<v1>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<n1>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<v2>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<n2>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<v3>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<n3>>
+- in: stem
+  at: 1.rows.3.0
+  text: <<high>>
+- in: stem
+  at: 1.rows.3.1
+  text: <<n4>>
+key:
+- '15.25'
+calculator_path:
+- op: evaluate
+  expr: (8*2+12*3+17*4+23*3-6)/(2+3+4+3)
+  reads: the corrected weighted mean from the table

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: circle-equation-from-center-point
+  concept: standard-form-circle
+  evidence_kind: center-and-point
+  direction: write-equation
+stem:
+- type: paragraph
+  text: A circle has center \((-2,3)\) and passes through \((4,8)\). What is the equation of the circle?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The center is \((-2,3)\), so the standard form is \((x+2)^2+(y-3)^2=r^2\).
+    The point \((4,8)\) is 6 units horizontally and 5 units vertically from the center, so \(r^2=6^2+5^2=36+25=61\).
+    Thus the equation is \((x+2)^2+(y-3)^2=61\). Substituting \((4,8)\) gives \(36+25=61\), confirming
+    that the point lies on the circle.
+- type: paragraph
+  text: Choice A is incorrect. Uses 2 instead of −2 as the horizontal center, reversing the sign in the
+    first binomial.
+- type: paragraph
+  text: Choice C is incorrect. Adds the coordinate differences 6+5=11 instead of using the sum of their
+    squares.
+- type: paragraph
+  text: Choice D is incorrect. Squares the sum of the coordinate differences, (6+5)^2=121, rather than
+    adding their squares.
+distractors:
+- option: A
+  error: reverses-horizontal-center
+  note: Uses 2 instead of −2 as the horizontal center, reversing the sign in the first binomial.
+- option: C
+  error: adds-coordinate-differences
+  note: Adds the coordinate differences 6+5=11 instead of using the sum of their squares.
+- option: D
+  error: squares-sum
+  note: Squares the sum of the coordinate differences, (6+5)^2=121, rather than adding their squares.
+skeleton: Use the center and a point on a circle to find the squared radius, then write its standard-form
+  equation.
+params:
+  h: -2
+  k: 3
+  x: 4
+  y: 8
+task: What is the equation of the circle?
+bindings:
+- in: stem
+  text: A circle has center \((<<h>>,<<k>>)\) and passes through \((<<x>>,<<y>>)\). What is the equation
+    of the circle?
+options:
+  A: (x-2)^2+(y-3)^2=61
+  B: (x+2)^2+(y-3)^2=61
+  C: (x+2)^2+(y-3)^2=11
+  D: (x+2)^2+(y-3)^2=121
+key: B
