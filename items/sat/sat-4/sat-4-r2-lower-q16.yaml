@@ -23,16 +23,16 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: singular-noun
-  evidence_kind: present-tense
-  direction: determiner-number
+  task_shape: pronoun-case
+  concept: object-pronoun
+  evidence_kind: verb-complement
+  direction: pronoun-form
 passage:
   kind: text
   paragraphs:
   - A field team studying tide pools records temperatures at dawn and midday. Because a shallow
-    pool absorbs sunlight quickly, the later measurement ______ often warmer; cloud cover and wind
-    can affect the difference. Researchers use the same thermometer model at each site and wait
+    pool absorbs sunlight quickly, the field team records each reading and files ______ in a log;
+    cloud cover and wind can affect the difference. Researchers use the same thermometer model at each site and wait
     for its display to stabilize. They also record pool depth, since deeper water may heat more
     slowly. After several weeks, the team compares patterns across locations instead of treating
     one unusual day as typical. A brief log entry explains any missing reading. Consistent procedures
@@ -41,34 +41,32 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: are
-  B: were
-  C: these measurement is
-  D: is
-key: D
+  A: them
+  B: it
+  C: their
+  D: they
+key: B
 support:
   quotes:
-  - the later measurement ______ often warmer
-  convention: subject-verb-agreement
+  - the field team records each reading and files ______ in a log
+  convention: pronoun-case
 rationale:
 - type: paragraph
-  text: Choice D is correct. The singular subject ‘the later measurement’ takes ‘is’ in this present-tense
-    statement.
+  text: Choice B is correct. ‘Each reading’ is singular, and ‘it’ is the object pronoun needed after
+    the verb ‘files.’
 - type: paragraph
-  text: Choice A is incorrect. ‘Measurement’ is singular, so it cannot take plural ‘are.’
+  text: Choice A is incorrect. ‘Them’ is plural, but it refers here to the singular noun ‘each reading.’
 - type: paragraph
-  text: Choice B is incorrect. The sentence states a general pattern in the present; ‘were’ shifts
-    it to a hypothetical or past frame.
+  text: Choice C is incorrect. ‘Their’ is possessive and cannot serve as the object of ‘files.’
 - type: paragraph
-  text: Choice C is incorrect. ‘These’ requires the plural noun ‘measurements.’
+  text: Choice D is incorrect. ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
 distractors:
 - option: A
-  error: agreement-number
-  note: ‘Measurement’ is singular, so it cannot take plural ‘are.’
-- option: B
-  error: tense-mood
-  note: The sentence states a general pattern in the present; ‘were’ shifts it to a hypothetical
-    or past frame.
+  error: pronoun-number
+  note: ‘Them’ is plural, but it refers here to the singular noun ‘each reading.’
 - option: C
-  error: determiner-number
-  note: ‘These’ requires the plural noun ‘measurements.’
+  error: possessive-pronoun
+  note: ‘Their’ is possessive and cannot serve as the object of ‘files.’
+- option: D
+  error: pronoun-case
+  note: ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
