@@ -24,50 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-punctuation-boundary
-  concept: independent-clauses-conjunctive-adverb
+  concept: procedural-consequence-between-independent-clauses
   evidence_kind: independent-clause-boundary
   direction: join-clauses-with-conjunctive-adverb
 passage:
   kind: text
   paragraphs:
   - A county records office is digitizing two decades of council minutes. Each volume has a catalog
-    card with the meeting dates, index terms, and a short note about missing pages. A first clerk
-    checks the card against the scanned file and marks the volume complete ______ a second clerk
-    verifies the sequence against the index.
+    card with the meeting dates, index terms, and a short note about missing pages. Office procedure
+    requires an independent second check after a volume is marked complete. A first clerk checks
+    the card against the scanned file and marks the volume complete ______ the second clerk verifies
+    the sequence against the index.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ', therefore,'
   B: ; therefore,
-  C: ; therefore
-  D: . Therefore,
+  C: ; therefore;
+  D: . therefore,
 key: B
 support:
   quotes:
-  - A first clerk checks the card against the scanned file
-  - a second clerk verifies the sequence against the index
+  - Office procedure requires an independent second check after a volume is marked complete. A first
+    clerk checks the card against the scanned file and marks the volume complete
+  - the second clerk verifies the sequence against the index
   convention: paired-punctuation
 rationale:
 - type: paragraph
-  text: Choice B is correct. A semicolon joins the two independent clauses, and the conjunctive
-    adverb “therefore” appropriately signals that the second clerk’s verification follows completion
-    of the first check.
+  text: 'Choice B is correct. The semicolon joins the two independent clauses, and “therefore” signals
+    the required consequence: office procedure calls for a second verification once the first clerk
+    marks the volume complete.'
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. The conjunctive adverb “therefore” needs a comma after it in this
-    construction.
+  text: Choice C is incorrect. A semicolon after “therefore” does not correctly separate the adverb
+    from the independent clause that follows.
 - type: paragraph
-  text: Choice D is incorrect. After a period the next word must begin with a capital, but “a second
-    clerk” remains lowercase.
+  text: Choice D is incorrect. A period ends the first sentence, so the following word must be capitalized;
+    “therefore” is lowercase.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join these two independent clauses.
 - option: C
-  error: missing-adverb-comma
-  note: The conjunctive adverb “therefore” needs a comma after it in this construction.
+  error: invalid-adverb-boundary
+  note: A semicolon after “therefore” does not correctly separate the adverb from the independent
+    clause that follows.
 - option: D
-  error: capitalization-after-period
-  note: After a period the next word must begin with a capital, but “a second clerk” remains lowercase.
+  error: lowercase-after-period
+  note: A period ends the first sentence, so the following word must be capitalized; “therefore”
+    is lowercase.
