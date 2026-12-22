@@ -36,22 +36,21 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The marked points (2, 71) and (8, 53) give a rate of (53−71)/(8−2)=−3 °C per minute. Extrapolating from (8, 53) to minute 10 gives 53−3(10−8)=47 °C. Equivalently, the intercept is 71−(−3)(2)=77, so 77−3(10)=47 °C.
 - type: paragraph
-  text: Choice B is incorrect. Using the graph’s top tick, 80 °C, as the starting temperature gives 80−3(10)=50 °C.
+  text: Choice B is incorrect. Subtracting 71 from 53 incorrectly as −15 gives a rate of −15/6 = −2.5 °C per minute; extending that rate from (8, 53) gives 53−2.5(2)=48 °C.
 - type: paragraph
-  text: Choice C is incorrect. Reporting the temperature at the second reference point, x=8, gives 53
-    °C instead of evaluating at x=10.
+  text: Choice C is incorrect. Using a decrease of 2 °C per minute from (8, 53) gives 53−2(10−8)=49 °C.
 - type: paragraph
-  text: Choice D is incorrect. Using a decrease of 2 °C per minute instead gives 77−2(10)=57 °C.
+  text: Choice D is incorrect. Using the graph’s top tick, 80 °C, as the starting temperature gives 80−3(10)=50 °C.
 distractors:
 - option: B
-  error: misreads-intercept
-  note: Uses 80 °C as the starting temperature; 80−3(10)=50 °C.
+  error: subtraction-error-in-slope
+  note: Treats 53−71 as −15, giving rate −2.5 and then 53−2.5(2)=48 °C.
 - option: C
-  error: uses-reference-input
-  note: 'Reports the value at the reference input x=8: 53 °C.'
-- option: D
   error: uses-decrease-two
-  note: Uses a decrease of 2 °C per minute; 77−2(10)=57 °C.
+  note: "Uses a decrease of 2 °C per minute from x=8: 53−2(2)=49 °C."
+- option: D
+  error: misreads-intercept
+  note: Uses 80 °C as the starting value; 80−3(10)=50 °C.
 skeleton: Infer the linear rate of temperature change and starting temperature from the contextual graph, then evaluate
   the function at a later time.
 params:
@@ -75,9 +74,9 @@ bindings:
   text: Model
 options:
   A: '47'
-  B: '50'
-  C: '53'
-  D: '57'
+  B: '48'
+  C: '49'
+  D: '50'
 key: A
 figure:
   spec: figures/sat-4-m2-upper-q11.fig.yaml
