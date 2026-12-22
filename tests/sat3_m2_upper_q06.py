@@ -1,0 +1,241 @@
+"""Exact machine checks for SAT-3 Math module 2 upper questions 6–10."""
+
+from __future__ import annotations
+
+import shutil
+from fractions import Fraction as F
+from pathlib import Path
+
+import pytest
+import sat_form_checks as c
+from apcy import bc_calc_expr, bc_items, sat_figures
+from apcy.yamlio import load_yaml
+
+
+def check_q06() -> dict:
+    i = c.load("sat-3-m2-upper-q06")
+    adult, student, count, revenue = c.inputs(
+        i,
+        "adult",
+        "student",
+        "count",
+        "revenue",
+        task="How many adult tickets were sold?",
+        bindings=[
+            c.bound(
+                "stem",
+                r"At a school event, each adult ticket costs \(<<adult>>\) dollars "
+                r"and each student ticket costs \(<<student>>\) dollars. "
+                r"A total of \(<<count>>\) tickets are sold for \(<<revenue>>\) dollars.",
+            )
+        ],
+    )
+    adults = F(revenue - student * count, adult - student)
+    students = F(count) - adults
+    c.need(adults == 8 and students == 9, "ticket counts differ")
+    c.need((F(revenue) - student * count) / (adult - student) == adults, "elimination differs")
+    c.need(student * students + adult * adults == revenue, "substitution check differs")
+    key = c.entry_checks(i, [adults])
+    c.need(
+        [2 * adults, students, F((revenue - 3 * 15) / 2)] == [16, 9, 11],
+        "distractors do not reproduce",
+    )
+    return c.record("exact", "two-ticket system", ["elimination", "substitution"], key)
+
+
+def check_q07() -> dict:
+    i = c.load("sat-3-m2-upper-q07")
+    x1, y1, x2, y2, vertex, shift = c.inputs(
+        i,
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        "vertex",
+        "shift",
+        task="What is the value of f(1) × f(4)?",
+        bindings=[
+            c.bound(
+                "stem", "The graph of f has marked points P(<<x1>>, <<y1>>) and Q(<<x2>>, <<y2>>)."
+            ),
+            c.bound("stem", "What is the value of f(<<x1>>) × f(<<x2>>)?"),
+            c.bound("figure", "abs(x-<<vertex>>)+<<shift>>", "curves.f.expr"),
+            c.bound("figure", "f", "curves.f.label"),
+        ],
+    )
+    spec = load_yaml(c.ITEMS_ROOT / "sat-3" / i["figure"]["spec"])
+    svg = (c.ITEMS_ROOT / "sat-3" / i["figure"]["svg"]).read_text(encoding="utf-8")
+    c.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from source graphic")
+    expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
+    v1, v2 = expr(F(x1)), expr(F(x2))
+    product = v1 * v2
+    c.need((v1, v2) == (y1, y2) == (3, 2), "marked points differ from source curve")
+    c.need(
+        (F(abs(x1 - vertex) + shift), F(abs(x2 - vertex) + shift)) == (v1, v2),
+        "absolute-distance calculation differs",
+    )
+    c.need(
+        product == 6 and y1 + y2 == 5 and y1 == 3 and x1 * x2 == 4, "answers or distractors differ"
+    )
+    key = c.entry_checks(i, [product])
+    return c.record(
+        "exact", "source graph and curve", ["marked-coordinate product", "curve evaluation"], key
+    )
+
+
+def check_q08() -> dict:
+    i = c.load("sat-3-m2-upper-q08")
+    a, b, cc, d, e = c.inputs(
+        i,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        task="Which inequality is equivalent to 3(2x − 1) ≤ 4x + 7?",
+        bindings=[
+            c.bound(
+                "stem", "Which inequality is equivalent to <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>>?"
+            )
+        ],
+    )
+    threshold = F(a * cc + e, a * b - d)
+    c.need(threshold == 5 and a * (b * threshold - cc) == d * threshold + e, "boundary differs")
+    c.need(F(a * (b * (threshold - 1) - cc)) <= d * (threshold - 1) + e, "lower-side check differs")
+    c.need(F(a * (b * (threshold + 1) - cc)) > d * (threshold + 1) + e, "upper-side check differs")
+    c.need(
+        {k: bc_items.plain_option(v) for k, v in i["options"].items()}
+        == {"A": "x ≥ -8", "B": "x ≥ 5", "C": "x ≤ 5", "D": "x ≤ 10"},
+        "options differ",
+    )
+    c.keyed(i, ["C"] if threshold == 5 else [])
+    c.need(
+        (F(-8), F(5), F(10)) == (-(cc + e), threshold, a * cc + e),
+        "distractor errors do not reproduce",
+    )
+    return c.record(
+        "exact", "linear inequality", ["algebraic isolation", "boundary and interval checks"]
+    )
+
+
+def check_q09() -> dict:
+    i = c.load("sat-3-m2-upper-q09")
+    h, k, r2 = c.inputs(
+        i,
+        "h",
+        "k",
+        "r2",
+        task="What is its area?",
+        bindings=[
+            c.bound(
+                "stem",
+                "A circle is defined by (x − <<h>>)^2 + (y + <<k>>)^2 = <<r2>>. What is its area?",
+            )
+        ],
+    )
+    area = F(r2)
+    c.need(F(r2) == (F(r2, 1) ** 1) and area == 49, "radius-squared area differs")
+    radius = F(7)
+    c.need(radius * radius == area and (h, k) == (2, 1), "standard-form radius differs")
+    opts = {letter: bc_items.plain_option(value) for letter, value in i["options"].items()}
+    c.need(opts == {"A": "16π", "B": "25π", "C": "49π", "D": "64π"}, "options differ")
+    c.keyed(i, [letter for letter, value in opts.items() if value == f"{area}π"])
+    c.need(
+        [F((7 - 2 - 1) ** 2), F((7 - 2) ** 2), F((7 + 1) ** 2)] == [16, 25, 64],
+        "distractors do not reproduce",
+    )
+    return c.record(
+        "exact", "standard circle equation", ["radius from equation", "area from radius squared"]
+    )
+
+
+def check_q10() -> dict:
+    i = c.load("sat-3-m2-upper-q10")
+    power, total, product, zero = c.inputs(
+        i,
+        "power",
+        "sum",
+        "product",
+        "zero",
+        task="What is the greater solution?",
+        bindings=[
+            c.bound(
+                "stem",
+                r"The equation \(x^{<<power>>} - <<sum>>x + <<product>> = "
+                r"<<zero>>\) has two real solutions. What is the greater solution?",
+            )
+        ],
+    )
+    c.need(power == 2 and zero == 0, "quadratic form differs")
+    disc = total * total - 4 * product
+    roots = (F(total) - F(disc) ** F(1, 2)) / 2, (F(total) + F(disc) ** F(1, 2)) / 2
+    c.need(disc == 64 and roots == (9, 17), "quadratic formula differs")
+    c.need((F(9 * 17), F(9 + 17)) == (product, total), "factored roots differ")
+    opts = c.numeric_options(i)
+    c.keyed(i, [letter for letter, value in opts.items() if value == roots[1]])
+    c.need(opts == {"A": F(9), "B": F(13), "C": F(15), "D": F(17)}, "options differ")
+    c.need(
+        (roots[0], (roots[0] + roots[1]) / 2, total / 2 + (roots[1] - roots[0]) / 4)
+        == (opts["A"], opts["B"], opts["C"]),
+        "distractor errors do not reproduce",
+    )
+    return c.record("exact", "quadratic roots", ["factorization", "quadratic formula"])
+
+
+def records() -> dict[str, dict]:
+    return {
+        f"sat-3-m2-upper-q{n:02d}": fn()
+        for n, fn in [
+            (6, check_q06),
+            (7, check_q07),
+            (8, check_q08),
+            (9, check_q09),
+            (10, check_q10),
+        ]
+    }
+
+
+@pytest.fixture
+def copied_items(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    target = tmp_path / "sat"
+    shutil.copytree(c.ITEMS_ROOT, target)
+    monkeypatch.setattr(c, "ITEMS_ROOT", target)
+    return target
+
+
+def test_all_five_assigned_items_pass() -> None:
+    assert len(records()) == 5
+
+
+@pytest.mark.parametrize(
+    "item,old,new",
+    [
+        ("sat-3-m2-upper-q06.yaml", "revenue: 67", "revenue: 68"),
+        ("sat-3-m2-upper-q07.yaml", "shift: 1", "shift: 2"),
+        ("sat-3-m2-upper-q08.yaml", "e: 7", "e: 8"),
+        ("sat-3-m2-upper-q09.yaml", "r2: 49", "r2: 50"),
+        ("sat-3-m2-upper-q10.yaml", "product: 153", "product: 154"),
+    ],
+)
+def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) -> None:
+    path = copied_items / "sat-3" / item
+    path.write_text(path.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+    with pytest.raises(c.CheckFailure):
+        records()
+
+
+@pytest.mark.parametrize(
+    "item,old,new",
+    [
+        ("sat-3-m2-upper-q06.yaml", "- '8'", "- '7'"),
+        ("sat-3-m2-upper-q07.yaml", "- '6'", "- '5'"),
+        ("sat-3-m2-upper-q08.yaml", "key: C", "key: B"),
+        ("sat-3-m2-upper-q09.yaml", "key: C", "key: B"),
+        ("sat-3-m2-upper-q10.yaml", "key: D", "key: A"),
+    ],
+)
+def test_changed_key_fails(copied_items: Path, item: str, old: str, new: str) -> None:
+    path = copied_items / "sat-3" / item
+    path.write_text(path.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+    with pytest.raises(c.CheckFailure):
+        records()
