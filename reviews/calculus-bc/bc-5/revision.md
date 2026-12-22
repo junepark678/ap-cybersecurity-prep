@@ -1,5 +1,8 @@
 # Calculus BC Form 5 review and assembly
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 The [ledger](checks.yaml) covers all 48 [frozen slots](../../../blueprints/calculus-bc/bc-5.yaml)
 at revision `bc-2027-r1`. Each row binds a question or part to its slot,
 response format, source hash, author, machine checks, solutions and scores.

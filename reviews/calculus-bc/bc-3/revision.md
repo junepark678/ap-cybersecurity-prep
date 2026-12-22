@@ -1,5 +1,8 @@
 # Calculus BC Form 3 review and assembly
 
+> This is the pre-comparison record available at `740f86ab`. See the
+> [bank review](../batch/bank.md) for current hashes, decisions and print proofs.
+
 All 48 [slots](../../../blueprints/calculus-bc/bc-3.yaml) are checked at
 revision `bc-2027-r1`. The [ledger](checks.yaml) joins the slot, question
 or part hash, response format, original author, two responses and machine
