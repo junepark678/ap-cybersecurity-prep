@@ -30,47 +30,42 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A touring theater replaced bulky painted scenery with hinged frames covered in reversible cloth. The
-    frames folded flat and traveled with the costumes, and turning them around changed an interior scene
-    into a grove. The company had room for only one wagon, so the set’s small travel footprint mattered as
+  - A touring theater replaced bulky painted scenery with reversible cloth panels wound around light
+    poles. The panels traveled with the costumes, and reversing them changed an interior scene into a
+    grove. The company had room for only one wagon, so the set’s small travel footprint mattered as
     much as its quick changes. With that wagon, the company could add performances in towns a second wagon
-    could not reach. ______ the compact design expanded the company’s practical touring range.
+    could not reach. ______ its crew could schedule more stops without seeking another freight allowance.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition, given the relationship between the set’s portability and the new venues?
 options:
   A: For example,
-  B: Instead,
-  C: As a result,
-  D: At the same time,
-key: C
+  B: Even so,
+  C: In other words,
+  D: Consequently,
+key: D
 support:
   quotes:
   - The company had room for only one wagon
-  - could not reach. ______ the compact design expanded the company’s practical touring range
+  - could not reach. ______ its crew could schedule more stops without seeking another freight allowance.
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The one-wagon limit makes the set’s portability consequential: carrying it leaves room to reach towns
-    inaccessible to a second wagon, so the final claim states the broader result.'
+  text: 'Choice D is correct. Because the company can carry the compact set on its sole wagon, it can add towns that a second-wagon arrangement could not serve; the final claim gives that practical consequence for scheduling.'
 - type: paragraph
   text: Choice A is incorrect. The final claim generalizes how portability and the one-wagon limit jointly expand the route; it does not
     provide another instance.
 - type: paragraph
-  text: Choice B is incorrect. The added performances extend the company’s reach; they do not replace
-    the set design or transport method.
+  text: Choice B is incorrect. The added towns follow from the transport constraint; the sentence does not concede an obstacle before making an opposing point.
 - type: paragraph
-  text: Choice D is incorrect. The sentence states an effect of the transport change, not a separate event
-    occurring alongside it.
+  text: Choice C is incorrect. The final sentence draws a practical consequence for scheduling rather than restating the compact design.
 distractors:
 - option: A
   error: example-for-implication
   note: The final claim generalizes the chain of consequences rather than giving another instance of the
     compact design.
 - option: B
-  error: replacement-without-replacement
-  note: The added performances extend the company’s reach; they do not replace the set design or transport
-    method.
-- option: D
-  error: simultaneity-for-result
-  note: The sentence states an effect of the transport change, not a separate event occurring alongside
-    it.
+  error: concession-for-consequence
+  note: The added towns follow from the transport constraint; the sentence does not concede an obstacle before making an opposing point.
+- option: C
+  error: restatement-for-consequence
+  note: The final sentence draws a practical implication for scheduling rather than restating the compact design.
