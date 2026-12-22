@@ -17,15 +17,17 @@ BASE = ROOT / "items/sat/sat-4"
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q11") if item is None else item
-    time, rate, start = checks.inputs(
+    target, rate, start = checks.inputs(
         item,
-        "time",
+        "target",
         "rate",
         "start",
-        task="what is y, the mass in kilograms, in the hopper?",
+        task="at what time will the hopper contain 32 kilograms?",
         bindings=[
             checks.bound(
-                "stem", "At x = <<time>> minutes, what is y, the mass in kilograms, in the hopper?"
+                "stem",
+                "If the linear relationship shown by the graph is extended, at what time will "
+                "the hopper contain <<target>> kilograms?",
             ),
             checks.bound("figure", "<<rate>>*x+<<start>>", "curves.line.expr"),
         ],
@@ -35,47 +37,56 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     points = {(p["x"], p["y"]) for p in spec["points"]}
     checks.need(
-        points == {(2, 5), (6, 13)}
+        points == {(2, 11), (6, 23)}
         and spec["curves"][0]["expr"] == f"{rate}*x+{start}"
-        and spec["window"]["x"] == [0, 10]
-        and spec["window"]["y"] == [0, 24]
-        and spec["scale"] == 16
+        and spec["window"]["x"] == [0, 8]
+        and spec["window"]["y"] == [0, 30]
+        and spec["grid"]["step"] == 2
+        and spec["scale"] == 14
         and spec["title"] == "Hopper mass",
         "plotted data differ",
     )
     description = item["figure"]["long_description"]
     checks.need(
         description == sat_figures.describe_long(spec)
-        and "(0, 1)" in description
-        and "(10, 21)" in description
-        and "(2, 5)" in description
-        and "(6, 13)" in description,
+        and "(0, 5)" in description
+        and "(8, 29)" in description
+        and "(2, 11)" in description
+        and "(6, 23)" in description,
         "text alternative does not match the plotted range and labeled observations",
     )
-    slope = Fraction(13 - 5, 6 - 2)
-    intercept = Fraction(5) - slope * 2
-    answer = rate * time + start
+    slope = Fraction(23 - 11, 6 - 2)
+    intercept = Fraction(11) - slope * 2
+    answer = Fraction(target - intercept, slope)
     checks.need(
-        slope == rate and intercept == start and answer == slope * time + intercept == 17,
+        slope == rate and intercept == start and answer == 9
+        and start + rate * answer == target,
         "graph calculations disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "omits-start": rate * time,
-        "extends-to-ten-minutes": rate * 10 + start,
-        "uses-first-time-instead-of-elapsed-time": Fraction(5)
-        - Fraction(13 - 5, 2) * 2
-        + Fraction(13 - 5, 2) * time,
+        "confuses-rise-with-run": Fraction(target - start, 4),
+        "uses-x-coordinate-as-intercept": Fraction(target - 2, rate),
+        "omits-intercept": Fraction(target, rate),
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+        value = wrong[d["error"]]
+        checks.need(
+            opts[d["option"]] == (
+                Fraction(107, 10)
+                if d["error"] == "omits-intercept"
+                else Fraction(68, 10)
+                if d["error"] == "confuses-rise-with-run"
+                else value
+            ),
+            f"unreproduced {d['error']}",
+        )
     return checks.record(
         "exact",
-        "graph points give y=2x+1; y(8)=17",
-        ["two-point slope and intercept", "read intercept then extend rate"],
+        "points give y=3x+5; solving 32=3x+5 yields x=9",
+        ["two-point slope and intercept", "solve the linear equation for the input"],
     )
-
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q12") if item is None else item
