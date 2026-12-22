@@ -1,8 +1,0 @@
-- line: gpt-astra
-  model: gpt-6.3-astra
-  date: '2026-12-22'
-  sha256: f0570f4967ffe8818d3448610cfa06cefc67cd51beb19b6e65d1c8e554f5f7bc
-- line: gpt-terra
-  model: gpt-6.1-terra
-  date: '2026-12-22'
-  sha256: f44f28f4a087141807e9974e40a2d29c46d6e85a8f0f4ab48bb6d43285560f49
