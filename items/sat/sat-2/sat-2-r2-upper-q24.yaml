@@ -32,14 +32,14 @@ passage:
   paragraphs:
   - Researchers tagged native seeds in a grassland. Wind carried some beyond release plots, though most
     seedlings appeared nearby. Small mammals may have moved seeds farther, but too few tags tested this.
-    ______ researchers defined a seed as beyond its plot only when recovered more than 30 meters away.
-    One wind-carried seed was found 34 meters away; mammal movement remained untested.
+    Researchers defined a seed as beyond its plot only when recovered more than 30 meters away. ______
+    one wind-carried seed recovered 34 meters away met that rule; mammal movement remained untested.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Specifically,
-  B: For example,
+  A: For example,
+  B: Specifically,
   C: Conversely,
   D: As a result,
 key: A
@@ -50,20 +50,20 @@ support:
   - defined a seed as beyond its plot only when recovered more than 30 meters away
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. “Specifically” introduces the operational definition of the distance claim. The next sentence gives a qualifying wind-carried case, while mammal movement remains untested.'
+  text: 'Choice A is correct. “For example” introduces the one wind-carried seed recovered 34 meters away, an instance that meets the previously stated rule of more than 30 meters. The passage still says mammal movement remains untested.'
 - type: paragraph
-  text: Choice B is incorrect. The next sentence supplies an example, but the sentence after the blank defines the threshold used to classify any recovery as beyond the plot.
+  text: Choice B is incorrect. The sentence after the blank gives one qualifying recovery, so it is an example of the threshold stated immediately before the blank; “Specifically” would introduce a clarification or detail, not mark this instance as an example.
 - type: paragraph
-  text: Choice C is incorrect. The definition does not oppose the earlier observations; it makes the distance claim precise, while the following example retains uncertainty about mammal movement.
+  text: Choice C is incorrect. A seed recovered 34 meters away illustrates the threshold rather than opposing it; the caveat about untested mammal movement does not reverse the example.
 - type: paragraph
-  text: Choice D is incorrect. The definition is a classification rule, not an outcome caused by the preceding observations.
+  text: Choice D is incorrect. The recovery is an instance that meets the defined threshold, not an outcome caused by stating the rule.
 distractors:
 - option: B
-  error: instance-for-scope-clarification
-  note: The sentence after the blank defines the distance rule; the separate following sentence supplies the 34-meter example.
+  error: scope-clarification-for-instance
+  note: The sentence before the blank already defines the distance rule; the sentence after it gives a particular 34-meter recovery as an instance.
 - option: C
-  error: contrast-for-evidence-boundary
-  note: The distance threshold and qualifying wind-carried seed do not oppose the earlier observation; the mammal limitation remains a caveat within the specification.
+  error: contrast-for-instance
+  note: The 34-meter recovery meets the stated rule and illustrates it; the note that mammal movement remains untested does not create an opposing relationship.
 - option: D
-  error: consequence-for-scope-clarification
-  note: The classification threshold and 34-meter recovery are reported as a definition and an observation, not as consequences caused by the earlier evidence.
+  error: consequence-for-instance
+  note: The 34-meter recovery is an example of the prior threshold, not a consequence caused by stating that threshold.
