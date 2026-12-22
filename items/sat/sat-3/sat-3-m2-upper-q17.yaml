@@ -46,8 +46,7 @@ distractors:
   note: Finds \((7,-3)\) but adds magnitudes, \(7+3=10\), rather than the signed coordinates.
 - value: '-4'
   error: reverses-coordinate-order
-  note: Finds \((7,-3)\) but reverses the subtraction implicit in the signed sum, calculating \(-3-7=-10\)
-    would not match; instead reports the negated sum \(-[7+(-3)]=-4\).
+  note: Finds \((7,-3)\) but reports the negative of the requested sum, \(-[7+(-3)]=-4\).
 skeleton: Solve a two-equation linear system by elimination, then combine its coordinates.
 params:
   a: 7
