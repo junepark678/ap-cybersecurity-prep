@@ -9,11 +9,11 @@ points:
   y: 0
   label: A
 - id: B
-  x: 8
-  y: 6
+  x: 6
+  y: 8
   label: B
 - id: C
-  x: 8
+  x: 6
   y: 0
   label: C
 segments:
