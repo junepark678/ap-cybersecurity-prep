@@ -247,7 +247,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "line_slope",
         task=(
             "For which x-interval is the quadratic graph below the line? "
-            "Give the interval boundaries to the nearest tenth."
+            "Use the signs to show whether the actual crossings are included; "
+            "give boundaries to the nearest tenth."
         ),
         bindings=[
             checks.bound(
@@ -255,7 +256,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 r"The graphs of \(y=x^{2}−<<quadratic_linear>>x+<<quadratic_constant>>\) and "
                 r"\(y=<<line_slope>>x\) intersect at two points. "
                 r"For which x-interval is the quadratic "
-                r"graph below the line? Give the interval boundaries to the nearest tenth.",
+                r"graph below the line? Use the signs to show whether the actual crossings "
+                r"are included; give boundaries to the nearest tenth.",
             )
         ],
     )
@@ -320,19 +322,21 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "quadratic roots and between-roots sign check disagree",
     )
     checks.need(
-        (Decimal("0.2") - low) > 0
-        and (Decimal("0.2") - high) < 0
-        and (Decimal("10.8") - low) > 0
-        and (Decimal("10.8") - high) < 0
+        low < Decimal("0.2") < Decimal("10.8") < high
         and Decimal("0.2") ** 2 - 11 * Decimal("0.2") + 2 < 0
-        and Decimal("10.8") ** 2 - 11 * Decimal("10.8") + 2 < 0,
-        "rounded boundaries were mistaken for exact equality crossings",
+        and Decimal("10.8") ** 2 - 11 * Decimal("10.8") + 2 < 0
+        and low ** 2 - 11 * low + 2 == 0
+        and high ** 2 - 11 * high + 2 == 0,
+        "rounded labels must be inside the below-line interval, while exact crossings are excluded",
     )
     rationale = " ".join(block["text"] for block in item["rationale"])
     checks.need(
-        all(token in rationale for token in ("0.1849", "10.8151", "not equality", "rounded"))
+        all(
+            token in rationale
+            for token in ("0.1849", "10.8151", "strict", "rounded labels", "inside")
+        )
         and "Choice A" in rationale and "Choice D" in rationale,
-        "worked solutions must distinguish exact crossings from rounded boundaries",
+        "worked solutions must distinguish excluded exact crossings from interior rounded labels",
     )
     return checks.record(
         "exact",
