@@ -30,27 +30,25 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In her novel, Sora gives the retired cartographer a habit of straightening every picture frame
-    in the rooms he visits. After his daughter leaves home, he begins leaving one frame slightly
-    crooked. When she returns, he asks her to choose where to hang a new family photograph. “You
-    know this wall better than I do,” he says, setting down the level he had brought.
+  - In Sora’s novel, a father has always arranged the pictures in his home himself. When his daughter
+    returns for a visit, he asks her where to hang a new family photograph and sets aside the level
+    he had brought to position it.
 stem:
 - type: paragraph
   text: Which choice best describes the main purpose of the text?
 options:
   A: To argue that household photographs should be arranged symmetrically
   B: To compare the daughter’s preferred rooms with her father’s
-  C: To show a character gradually sharing control with his daughter
+  C: To show a father inviting his daughter to share a household decision
   D: To explain why the cartographer left his profession
 key: C
 support:
   quotes:
-  - begins leaving one frame slightly crooked
-  - asks her to choose where to hang a new family photograph
+  - he asks her where to hang a new family photograph
 rationale:
 - type: paragraph
-  text: Choice C is correct. The framing habit shifts from exact correction to inviting his daughter’s
-    choice, showing a change in how he relates to her.
+  text: Choice C is correct. By asking his daughter where the photograph should go, the father
+    invites her to share a household decision.
 - type: paragraph
   text: Choice A is incorrect. Sora uses the frames to reveal a character’s behavior; the passage
     makes no recommendation about arranging photographs.
