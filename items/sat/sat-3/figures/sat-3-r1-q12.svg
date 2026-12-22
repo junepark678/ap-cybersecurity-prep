@@ -38,17 +38,17 @@
 <text x="258" y="620">Three</text>
 <text x="314" y="620">Four</text>
 </g>
-<polyline class="series" data-series="north" fill="none" stroke="#111111" stroke-width="2.2" points="90,122 146,170 202,272 258,326 314,422"/>
+<polyline class="series" data-series="north" fill="none" stroke="#111111" stroke-width="2.2" points="90,122 146,170 202,242 258,326 314,392"/>
 <circle class="mark" data-series="north" data-category="Start" data-value="80" cx="90" cy="122" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="90" y="113" text-anchor="middle" fill="#111111">80</text>
 <circle class="mark" data-series="north" data-category="One" data-value="72" cx="146" cy="170" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="146" y="161" text-anchor="middle" fill="#111111">72</text>
-<circle class="mark" data-series="north" data-category="Two" data-value="55" cx="202" cy="272" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="202" y="263" text-anchor="middle" fill="#111111">55</text>
+<circle class="mark" data-series="north" data-category="Two" data-value="60" cx="202" cy="242" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="202" y="233" text-anchor="middle" fill="#111111">60</text>
 <circle class="mark" data-series="north" data-category="Three" data-value="46" cx="258" cy="326" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="258" y="317" text-anchor="middle" fill="#111111">46</text>
-<circle class="mark" data-series="north" data-category="Four" data-value="30" cx="314" cy="422" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="value-label" x="314" y="413" text-anchor="middle" fill="#111111">30</text>
+<circle class="mark" data-series="north" data-category="Four" data-value="35" cx="314" cy="392" r="4" fill="#111111" stroke="#111111" stroke-width="1.6"/>
+<text class="value-label" x="314" y="383" text-anchor="middle" fill="#111111">35</text>
 <polyline class="series" data-series="south" fill="none" stroke="#111111" stroke-width="2.2" stroke-dasharray="7 4" points="90,266 146,302 202,362 258,392 314,440"/>
 <circle class="mark" data-series="south" data-category="Start" data-value="56" cx="90" cy="266" r="4" fill="none" stroke="#111111" stroke-width="1.6"/>
 <text class="value-label" x="90" y="257" text-anchor="middle" fill="#111111">56</text>

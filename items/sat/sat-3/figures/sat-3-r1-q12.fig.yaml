@@ -16,9 +16,9 @@ series:
   values:
   - 80
   - 72
-  - 55
+  - 60
   - 46
-  - 30
+  - 35
 - id: south
   label: South Ward
   values:
