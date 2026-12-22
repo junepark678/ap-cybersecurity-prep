@@ -20,56 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: conclusion-from-details
-  concept: plant-care
-  evidence_kind: environmental-observation
-  direction: reduced-moisture-exposure
+  task_shape: inference-from-narrative-details
+  concept: rehearsal-notebook-coordination
+  evidence_kind: character-actions-and-results
+  direction: shared-use-reduces-mismatches
 passage:
   kind: text
   paragraphs:
-  - In the conservatory’s winter log, Mara notes that the west window fogged each morning, even after
-    the watering schedule was cut in half. She moved the ferns to a shelf across the room and left a paper
-    strip beside them. By noon, the strip was dry, and the leaves no longer carried beads of water. The
-    next week brought colder nights, but the same routine produced the same result. Mara added the new
-    shelf location to the care chart, though she did not change the watering instructions.
+  - In the short story, Niko kept a notebook beside the rehearsal room’s piano. Whenever the accompanist
+    changed a phrase, he marked the measure and asked the singers to try it again. At first, the
+    cast waited for him to explain each mark. By the final rehearsal, they began comparing the notes
+    with one another before Niko arrived. He found fewer mismatches in the next run-through and
+    left the notebook open on the piano for the cast to use.
 stem:
 - type: paragraph
-  text: Which conclusion about Mara’s move is best supported by the passage?
+  text: Which conclusion about Niko’s notebook is best supported by the passage?
 options:
-  A: The ferns were moved closer to the fogging window, increasing their moisture exposure.
-  B: The same shelf routine will keep the ferns dry through every season.
-  C: Mara changed the watering instructions to reduce moisture on the leaves.
-  D: Moving the ferns reduced their exposure to the damp conditions near the west window.
+  A: It preserved only the accompanist’s original version of each phrase.
+  B: It caused Niko to miss the cast’s final rehearsal.
+  C: It kept the singers dependent on Niko for every correction.
+  D: The notebook let the cast check changes together before Niko arrived.
 key: D
 support:
   quotes:
-  - the west window fogged each morning
-  - By noon, the strip was dry, and the leaves no longer carried beads of water
+  - they began comparing the notes with one another before Niko arrived
+  - He found fewer mismatches in the next run-through
 rationale:
 - type: paragraph
-  text: Choice D is correct. The dry paper and bead-free leaves after the move suggest that the shelf
-    was less damp than the window area.
+  text: Choice D is correct. The cast began comparing the notes before he arrived, and Niko later
+    found fewer mismatches.
 - type: paragraph
-  text: Choice A is incorrect. The passage links the improvement to moving the ferns away from the fogging
-    window, not to putting them nearer it.
+  text: Choice A is incorrect. Niko marked changes when the accompanist altered phrases.
 - type: paragraph
-  text: Choice B is incorrect. The routine worked the following week, but the passage does not establish
-    that the ferns will remain dry in all future conditions.
+  text: Choice B is incorrect. The passage says the cast checked the notes before Niko arrived,
+    not that he missed rehearsal.
 - type: paragraph
-  text: Choice C is incorrect. Mara updated the chart with the new location but explicitly left watering
-    instructions unchanged.
+  text: Choice C is incorrect. By the final rehearsal, the singers compared the notes with one another
+    before Niko arrived.
 distractors:
 - option: A
-  error: reverses-cause
-  note: The passage links the improvement to moving the ferns away from the fogging window, not to putting
-    them nearer it.
+  error: misstates-content
+  note: Niko marked changes when the accompanist altered phrases.
 - option: B
-  error: overstates-duration
-  note: The routine worked the following week, but the passage does not establish that the ferns will
-    remain dry in all future conditions.
+  error: unsupported-absence
+  note: The passage says the cast checked the notes before Niko arrived, not that he missed rehearsal.
 - option: C
-  error: unsupported-change
-  note: Mara updated the chart with the new location but explicitly left watering instructions unchanged.
+  error: reverses-independence
+  note: By the final rehearsal, the singers compared the notes with one another before Niko arrived.
