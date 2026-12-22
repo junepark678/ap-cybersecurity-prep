@@ -30,7 +30,7 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: A positive real number (x) satisfies (x^{2} + 3x - 28 = 0). What is the value of (x)?
+  text: A positive real number \(x\) satisfies \(x^{2} + 3x - 28 = 0\). What is the value of \(x\)?
 rationale:
 - type: paragraph
   text: Move all terms to one side to get x² + 3x − 28 = 0, which factors as (x + 7)(x − 4) = 0. The roots
@@ -56,7 +56,7 @@ params:
 task: positive real number
 bindings:
 - in: stem
-  text: A positive real number (x) satisfies (x^{<<power>>} + <<a>>x - <<b>> = <<c>>). What is the value
-    of (x)?
+  text: A positive real number \(x\) satisfies \(x^{<<power>>} + <<a>>x - <<b>> = <<c>>\). What is the
+    value of \(x\)?
 key:
 - '4'

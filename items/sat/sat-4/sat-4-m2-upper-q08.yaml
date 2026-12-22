@@ -30,7 +30,7 @@ fingerprint:
   direction: solve-variable
 stem:
 - type: paragraph
-  text: "What value of (x) satisfies (\frac{3x + 2}{4} - \frac{x - 1}{6} = \frac{x + 8}{3})?"
+  text: What value of \(x\) satisfies \(\frac{3x + 2}{4} - \frac{x - 1}{6} = \frac{x + 8}{3}\)?
 rationale:
 - type: paragraph
   text: Multiplying by 12 gives 9x + 6 − 2(x − 1) = 4(x + 8), so 7x + 8 = 4x + 32 and x = 8. Alternatively,
@@ -60,7 +60,7 @@ params:
 task: satisfies
 bindings:
 - in: stem
-  text: "What value of (x) satisfies (\frac{<<a>>x + <<b>>}{<<c>>} - \frac{x - <<d>>}{<<e>>} = \frac{x\
-    \ + <<f>>}{<<g>>})?"
+  text: What value of \(x\) satisfies \(\frac{<<a>>x + <<b>>}{<<c>>} - \frac{x - <<d>>}{<<e>>} = \frac{x
+    + <<f>>}{<<g>>}\)?
 key:
 - '8'

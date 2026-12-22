@@ -72,29 +72,26 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A positive real number (x) satisfies (x^{<<power>>} + <<a>>x - <<b>> = <<c>>). "
-                "What is the value of (x)?",
-            )
+                r"A positive real number \(x\) satisfies "
+                r"\(x^{<<power>>} + <<a>>x - <<b>> = <<c>>\). "
+                r"What is the value of \(x\)?",
+            ),
         ],
     )
     disc = a * a + 4 * (b + c)
     root = isqrt(disc.numerator)
-    checks.need(root * root == disc and (root - a) / 2 == 4, "positive quadratic root differs")
-    x = (root - a) / 2
+    checks.need(
+        root * root == disc and (-a + root) / 2 == 4 and (-a - root) / 2 == -7,
+        "quadratic roots differ",
+    )
+    x = (-a + root) / 2
     checks.need((x + 7) * (x - 4) == 0 and x > 0, "factor/root verification failed")
     key = checks.entry_checks(item, [x])
-    wrong = {
-        "selects-negative-root": -(a + root) / 2,
-        "reports-square-of-root": x * x,
-        "reports-constant": b,
-    }
+    wrong = {"selects-negative-root": -7, "reports-square-of-root": x * x, "reports-constant": b}
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact",
-        f"roots 4,-7; positive root={x}",
-        ["factor and select positive", "quadratic formula"],
-        key,
+        "exact", f"roots 4,-7; positive root={x}", ["factor", "quadratic formula"], key
     )
 
 
@@ -113,9 +110,9 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "What value of (x) satisfies (\x0crac{<<a>>x + <<b>>}{<<c>>} - "
-                "\x0crac{x - <<d>>}{<<e>>} = \x0crac{x + <<f>>}{<<g>>})?",
-            )
+                r"What value of \(x\) satisfies \(\frac{<<a>>x + <<b>>}{<<c>>} - "
+                r"\frac{x - <<d>>}{<<e>>} = \frac{x + <<f>>}{<<g>>}\)?",
+            ),
         ],
     )
     x = (4 * f - 3 * b - 2 * d) / (3 * a - 6)
@@ -129,10 +126,9 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "divides-by-wrong-coefficient": 6,
         "distributes-negative-incorrectly": Fraction(28, 3),
     }
-    for distractor in item["distractors"]:
+    for dstr in item["distractors"]:
         checks.need(
-            Fraction(distractor["value"]) == wrong[distractor["error"]],
-            f"unreproduced {distractor['error']}",
+            Fraction(dstr["value"]) == wrong[dstr["error"]], f"unreproduced {dstr['error']}"
         )
     return checks.record(
         "exact",
@@ -144,80 +140,101 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q09") if item is None else item
-    w, h = checks.inputs(
+    perimeter, width = checks.inputs(
         item,
+        "p",
         "w",
-        "h",
         task="area, in square centimeters",
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular panel is (<<w>>) centimeters wide and (<<h>>) centimeters long. "
-                "What is its area, in square centimeters?",
+                "A rectangular panel has a perimeter of (<<p>>) centimeters and a width of "
+                "(<<w>>) centimeters. What is its area, in square centimeters?",
             ),
-            checks.bound("path", "<<w>>*<<h>>"),
+            checks.bound("path", "<<p>>/2-<<w>>"),
+            checks.bound("path", "<<w>>*(<<p>>/2-<<w>>)"),
         ],
     )
-    area = w * h
-    checks.need(area == 102 and sum(w for _ in range(int(h))) == area, "area methods disagree")
+    length = perimeter / 2 - width
+    area = width * length
+    checks.need(
+        length == 15 and area == 105 and 2 * (width + length) == perimeter,
+        "perimeter/area calculation differs",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == area])
     wrong = {
-        "adds-side-lengths": w + h,
-        "uses-shortened-width": 12 * h,
-        "adds-one-to-width": w * (h + 1),
+        "assumes-square": width * width,
+        "halves-half-perimeter": width * (perimeter / 4),
+        "adds-one-to-length": width * (length + 1),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        item["calculator_path"] == [{"op": "evaluate", "expr": f"{w}*{h}", "reads": str(area)}],
+        item["calculator_path"]
+        == [
+            {"op": "evaluate", "expr": f"{perimeter}/2-{width}", "reads": str(length)},
+            {"op": "evaluate", "expr": f"{width}*({perimeter}/2-{width})", "reads": str(area)},
+        ],
         "calculator path differs",
     )
     return checks.record(
-        "exact", f"{w}×{h}={area}", ["multiply side lengths", "sum equal rows"], [area]
+        "exact",
+        f"length={length}; area={area}",
+        ["derive side from perimeter", "multiply dimensions"],
+        [area],
     )
 
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q10") if item is None else item
-    a, b, c = checks.inputs(
+    a, m, b = checks.inputs(
         item,
         "a",
+        "m",
         "b",
-        "c",
-        task="intersect",
+        task="positive",
         bindings=[
             checks.bound(
                 "stem",
-                "The graphs of (<<a>>x + y = <<b>>) and (x - y = <<c>>) intersect at ((x,y)). "
-                "What is the (x)-coordinate of their intersection?",
+                r"The graphs of \(y = x^{<<a>>}\) and "
+                r"\(y = <<m>>x + <<b>>\) intersect at two points. "
+                r"What is the positive \(x\)-coordinate of an intersection?",
             ),
-            checks.bound("path", "<<b>>-<<a>>*x"),
-            checks.bound("path", "x-<<c>>"),
-            checks.bound("path", "(<<b>>+<<c>>)/(<<a>>+1)"),
+            checks.bound("path", "x^2"),
+            checks.bound("path", "<<m>>*x+<<b>>"),
+            checks.bound("path", "(<<m>>+sqrt(<<m>>^2+4*<<b>>))/2"),
         ],
     )
-    x = (b + c) / (a + 1)
-    y = x - c
-    checks.need(x == 20 and a * x + y == b and x - y == c, "system solution differs")
-    checks.need(b - a * x == x - c, "graph intersection values differ")
+    disc = m * m + 4 * b
+    root = isqrt(disc.numerator)
+    x = (m + root) / 2
+    other = (m - root) / 2
+    y = x * x
+    checks.need(
+        root * root == disc and x == 6 and other == -2 and y == 36 and y == m * x + b,
+        "nonlinear intersection differs",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
-        "reports-coefficient": a,
-        "reports-y-coordinate": y,
-        "subtracts-constants": (b - c) / (a + 1),
+        "reports-line-x-intercept": -b / m,
+        "selects-negative-root": other,
+        "reports-axis-of-symmetry": (x + other) / 2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     expected = [
-        {"op": "plot", "expr": f"{b}-{a}*x", "reads": f"line y = {b} − {a}x"},
-        {"op": "plot", "expr": f"x-{c}", "reads": f"line y = x − {c}"},
-        {"op": "evaluate", "expr": f"({b}+{c})/({a}+1)", "reads": str(x)},
+        {"op": "plot", "expr": f"x^{a}", "reads": "parabola y = x²"},
+        {"op": "plot", "expr": f"{m}*x+{b}", "reads": f"line y = {m}x + {b}"},
+        {"op": "evaluate", "expr": f"({m}+sqrt({m}^2+4*{b}))/2", "reads": str(x)},
     ]
     checks.need(item["calculator_path"] == expected, "graph calculator path differs")
     return checks.record(
-        "exact", f"intersection ({x},{y})", ["eliminate y", "equate graph outputs"], [x]
+        "exact",
+        f"positive intersection ({x},{y})",
+        ["solve equal outputs", "substitute in both graphs"],
+        [x],
     )
 
 
