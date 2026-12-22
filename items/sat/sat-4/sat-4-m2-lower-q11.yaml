@@ -38,15 +38,15 @@ rationale:
 - type: paragraph
   text: Choice B is correct. Between (2, 11) and (6, 23), the mass rises 12 kilograms in 4 minutes, so the rate is 3 kilograms per minute. The starting mass is 11 − 3·2 = 5 kilograms. Set 32 = 3x + 5; subtracting 5 and dividing by 3 gives x = 9 minutes.
 - type: paragraph
-  text: Choice A is incorrect. Using the rise of 12 kilograms as the run of 3 minutes gives a rate of 4 kilograms per minute. Then (32 − 5) ÷ 4 = 6.75 minutes.
+  text: Choice A is incorrect. From the marked point (2, 11), the mass must increase by 32 − 11 = 21 kilograms. At 3 kilograms per minute, that takes 21 ÷ 3 = 7 minutes after x = 2. This is elapsed time, so add 2 minutes to get the requested time x = 9 minutes; reporting only the elapsed time gives 7 minutes.
 - type: paragraph
   text: Choice C is incorrect. Using 2 kilograms as the starting mass instead of finding the y-intercept gives (32 − 2) ÷ 3 = 10 minutes.
 - type: paragraph
   text: Choice D is incorrect. Ignoring the starting mass gives 32 ÷ 3 = 10.67 minutes, which rounds to 10.7 minutes.
 distractors:
 - option: A
-  error: confuses-rise-with-run
-  note: Uses the 12-kilogram rise as a 3-kilogram-per-minute rate; (32 − 5) ÷ 4 = 6.75.
+  error: reports-elapsed-time-from-marked-point
+  note: Computes (32 − 11) ÷ 3 = 7 minutes after x = 2 but omits the 2-minute starting time.
 - option: C
   error: uses-x-coordinate-as-intercept
   note: Uses 2 as the starting mass; (32 − 2) ÷ 3 = 10.
@@ -66,7 +66,7 @@ bindings:
   at: curves.line.expr
   text: <<rate>>*x+<<start>>
 options:
-  A: '6.8'
+  A: '7.0'
   B: '9.0'
   C: '10.0'
   D: '10.7'
