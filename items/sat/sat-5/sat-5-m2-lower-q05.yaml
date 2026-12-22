@@ -30,25 +30,25 @@ fingerprint:
   direction: find-variable
 stem:
 - type: paragraph
-  text: A square sign has an area of 121 square inches. Its side length is x + three inches, where x is positive. What is the value of x?
+  text: A square sign has an area of 121 square inches. Its side length is three inches longer than x inches, where x is positive. What is the value of x?
 rationale:
 - type: paragraph
   text: Choice A is correct. The side length is the positive square root of 121, or 11 inches. Thus x + 3 = 11, so x = 8.
 - type: paragraph
-  text: 'Choice B is incorrect. Adds 1 after isolating x, giving 9 instead of 8.'
+  text: 'Choice B is incorrect. Reports the side length 11 instead of subtracting the offset.'
 - type: paragraph
-  text: 'Choice C is incorrect. Subtracts only 2 from the side length 11 instead of the stated offset 3.'
+  text: 'Choice C is incorrect. Adds the offset to the side length, giving 14 instead of 8.'
 - type: paragraph
-  text: Choice D is incorrect. Reports the side length 11 instead of subtracting the offset.
+  text: Choice D is incorrect. Treats 121 as the perimeter of the square sign, then computes 121 ÷ 4 − 3 = 27.25.
 distractors:
-- option: B
-  error: guesses-root-one-too-high
-  note: Adds 1 after isolating x, giving 9 instead of 8.
 - option: C
-  error: reports-adjacent-lower-square
-  note: Subtracts only 2 from the side length 11 instead of the stated offset 3.
+  error: adds-offset-to-side-length
+  note: Adds the offset to the side length, giving 14 instead of 8.
 - option: D
-  error: reports-radicand
+  error: treats-area-as-perimeter
+  note: Treats 121 as the perimeter of the square sign, then computes 121 ÷ 4 − 3 = 27.25.
+- option: B
+  error: reports-side-length
   note: Reports the side length 11 instead of subtracting the offset.
 skeleton: Solve a one-variable nonlinear equation and apply the stated positive-value condition.
 params:
@@ -57,10 +57,10 @@ task: What is the value of x?
 bindings:
 - in: stem
   at: '0'
-  text: A square sign has an area of <<square>> square inches. Its side length is x + three inches, where x is positive. What is the value of x?
+  text: A square sign has an area of <<square>> square inches. Its side length is three inches longer than x inches, where x is positive. What is the value of x?
 options:
-  A: '8'
-  B: '9'
-  C: '10'
-  D: '11'
+  A: '8.00'
+  B: '11.00'
+  C: '14.00'
+  D: '27.25'
 key: A

@@ -154,8 +154,8 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "What is the reciprocal of the cosine of angle A?",
             ),
             checks.bound("figure", "Right triangle ABC", "title"),
-            checks.bound("figure", "35", "segments.ca.label"),
-            checks.bound("figure", "12", "segments.cb.label"),
+            checks.bound("figure", "56", "segments.ca.label"),
+            checks.bound("figure", "33", "segments.cb.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
@@ -164,18 +164,18 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         spec["segments"]
         == [
-            {"from": "C", "to": "A", "label": "35"},
-            {"from": "C", "to": "B", "label": "12"},
+            {"from": "C", "to": "A", "label": "56"},
+            {"from": "C", "to": "B", "label": "33"},
             {"from": "A", "to": "B"},
         ]
         and spec["angles"][0]["right"],
         "figure side labels or right angle differ",
     )
-    hyp = 37
+    hyp = 65
     ans = Fraction(hyp, h)
     checks.need(
-        v * v + h * h == hyp * hyp and (v, h, hyp) == (12, 35, 37)
-        and ans == Fraction(37, 35) and Fraction(h, hyp) * ans == 1,
+        v * v + h * h == hyp * hyp and (v, h, hyp) == (33, 56, 65)
+        and ans == Fraction(65, 56) and Fraction(h, hyp) * ans == 1,
         "triangle and reciprocal cosine disagree",
     )
     opts = {
@@ -192,7 +192,7 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "structural",
-        "CA=35, CB=12; AB=37 by the Pythagorean theorem; reciprocal cosine=37/35",
+        "CA=56, CB=33; AB=65 by the Pythagorean theorem; reciprocal cosine=65/56",
         ["find the unlabelled hypotenuse", "take reciprocal of adjacent/hypotenuse"],
     )
 

@@ -234,7 +234,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound(
                 "stem",
                 "A square sign has an area of <<square>> square inches. "
-                "Its side length is x + three inches, where x is positive. "
+                "Its side length is three inches longer than x inches, where x is positive. "
                 "What is the value of x?",
                 "0",
             )
@@ -256,9 +256,9 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(answer == 8 and answer + 3 == root, "shifted side length was not isolated")
     checks.keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "guesses-root-one-too-high": Fraction(9),
-        "reports-adjacent-lower-square": Fraction(10),
-        "reports-radicand": Fraction(root),
+        "adds-offset-to-side-length": Fraction(14),
+        "treats-area-as-perimeter": Fraction(109, 4),
+        "reports-side-length": Fraction(root),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
