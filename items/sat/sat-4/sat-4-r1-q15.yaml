@@ -41,8 +41,8 @@ stem:
 options:
   A: The rise during the warnings may reflect temporary relief-seeking, and the later decline likely
     counts many of those same households leaving.
-  B: The rise during warnings may reflect temporary relief-seeking, but totals cannot track the
-    same households later.
+  B: The rise during warnings may reflect temporary relief-seeking, but unnamed totals cannot establish
+    which households later stayed or left.
   C: The rise likely began after the warnings ended, since the records compare only monthly totals.
   D: The rise may reflect households moving east permanently, because the later total remains above
     its earlier level.
@@ -51,32 +51,31 @@ support:
   quotes:
   - During the weeks when officials warned of flooding along the western bank, the eastern office
     counted more households than it had earlier.
-  - The registers give totals by district, not names.
-  - A clerk noted that some families sought beds with relatives until water levels fell.
+  - some families sought beds with relatives until water levels fell.
   - In later months, the eastern totals moved back toward their earlier level.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The clerk’s note that families stayed with relatives until water levels
-    fell makes temporary relief-seeking a plausible explanation for the increase. The return toward
-    earlier totals suggests a temporary pattern, but unnamed monthly totals cannot establish how
-    long any particular household moved or whether the same households later left.
+  text: Choice B is correct. The clerk notes families sought beds with relatives until water levels
+    fell, and the later totals move back toward their earlier level. Because the registers give
+    district totals rather than names, they cannot show what happened to particular households.
 - type: paragraph
-  text: Choice A is incorrect. Unnamed district totals cannot establish that the later decline consists
-    of the same households.
+  text: Choice A is incorrect. The later decline is consistent with a temporary pattern, but unnamed
+    district totals cannot identify households or establish that the same families left.
 - type: paragraph
-  text: Choice C is incorrect. The passage places the increase during the weeks when officials issued
-    the warnings.
+  text: Choice C is incorrect. The passage places the higher eastern count during the weeks when
+    officials warned of flooding.
 - type: paragraph
-  text: Choice D is incorrect. The passage says later totals moved back toward their earlier level,
-    not that they stayed substantially higher.
+  text: Choice D is incorrect. A later total can remain above its earlier level while declining;
+    unnamed monthly totals do not establish permanent moves.
 distractors:
 - option: A
-  error: identity-from-aggregate
-  note: Unnamed district totals cannot establish that the later decline consists of the same households.
+  error: unsupported-household-tracking
+  note: The later decline is consistent with a temporary pattern, but unnamed district totals cannot
+    identify households or establish that the same families left.
 - option: C
-  error: misreads-timing
-  note: The passage places the increase during the weeks when officials issued the warnings.
+  error: contradicts-timing
+  note: The passage places the higher eastern count during the weeks when officials warned of flooding.
 - option: D
-  error: misreads-endpoint
-  note: The passage says later totals moved back toward their earlier level, not that they stayed
-    substantially higher.
+  error: unsupported-permanence
+  note: A later total can remain above its earlier level while declining; unnamed monthly totals
+    do not establish permanent moves.

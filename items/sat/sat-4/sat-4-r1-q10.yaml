@@ -39,8 +39,8 @@ stem:
   text: Which statement best captures the study’s result and the limit on what the researchers can
     conclude?
 options:
-  A: Violet traps caught more moths in both habitats, but unequal lamp reach leaves the cause of
-    that pattern unresolved.
+  A: Violet traps caught more moths in both habitats, but the lamps’ unmeasured reach leaves the
+    cause of that pattern unresolved.
   B: Violet traps caught more moths in both habitats, and alternating positions shows that wavelength
     caused the difference.
   C: Forest edges produced more moths than clearings, while lamp color had no consistent relation
@@ -49,30 +49,31 @@ options:
 key: A
 support:
   quotes:
-  - Violet traps caught more moths at each habitat
-  - the lamps' reach was not measured
+  - Violet traps caught more moths at each habitat.
+  - the researchers could not tell whether wavelength or illuminated area explained the pattern.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The passage reports a violet advantage at each habitat, while noting
-    that lamp reach was not measured; the position switching does not resolve that alternative.
+  text: Choice A is correct. The passage reports more moths in violet traps at each habitat but
+    says lamp reach was not measured, so it leaves wavelength and illuminated area as competing
+    explanations.
 - type: paragraph
-  text: Choice B is incorrect. Switching positions addresses a fixed location advantage, but the
-    passage says the lamps’ reach was not measured.
+  text: Choice B is incorrect. Switching positions addresses location, but unmeasured lamp reach
+    still prevents attributing the catch difference to wavelength.
 - type: paragraph
-  text: Choice C is incorrect. The reported comparison is violet versus white within each habitat,
-    and violet caught more at both.
+  text: Choice C is incorrect. The passage compares lamp catches within each habitat and reports
+    more moths in violet traps at both.
 - type: paragraph
-  text: Choice D is incorrect. The passage says violet traps caught more moths at each habitat,
-    not white traps.
+  text: Choice D is incorrect. The passage explicitly reports more moths in violet traps at each
+    habitat.
 distractors:
 - option: B
-  error: overstates-control
-  note: Switching positions addresses a fixed location advantage, but the passage says the lamps’
-    reach was not measured.
+  error: causal-overreach
+  note: Switching positions addresses location, but unmeasured lamp reach still prevents attributing
+    the catch difference to wavelength.
 - option: C
-  error: substitutes-habitat
-  note: The reported comparison is violet versus white within each habitat, and violet caught more
+  error: wrong-comparison
+  note: The passage compares lamp catches within each habitat and reports more moths in violet traps
     at both.
 - option: D
   error: reverses-result
-  note: The passage says violet traps caught more moths at each habitat, not white traps.
+  note: The passage explicitly reports more moths in violet traps at each habitat.

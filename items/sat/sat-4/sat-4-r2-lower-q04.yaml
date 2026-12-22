@@ -33,7 +33,7 @@ passage:
   - At a university greenhouse, a controller opens a roof vent when a heat sensor crosses a set
     point. On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees.
     The technician has not compared the sensor with a reference thermometer, and wind pushed the
-    door to different widths. The technician calls the temperature trigger ______, while noting
+    vent open to different widths. The technician calls the temperature trigger ______, while noting
     that the opening’s size depends on other conditions.
 stem:
 - type: paragraph
@@ -46,32 +46,32 @@ options:
 key: D
 support:
   quotes:
-  - On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees
-  - has not compared the sensor with a reference thermometer
+  - On six sunny days, the vent opened when the sensor read between 23.5 and 24.5 degrees.
+  - The technician has not compared the sensor with a reference thermometer
+  - wind pushed the vent open to different widths.
 rationale:
 - type: paragraph
-  text: Choice D is correct. Across six sunny trials, the vent opened within a narrow temperature
-    range, which supports a dependable, repeatable trigger. The changing wind affected the opening
-    width, not whether the vent responded.
+  text: Choice D is correct. On six sunny days, the vent opened at sensor readings between 23.5
+    and 24.5 degrees, supporting a dependable trigger. The passage says the vent’s opening width
+    varied with wind and does not report a reference thermometer comparison.
 - type: paragraph
-  text: Choice A is incorrect. The vent opened within nearly the same temperature range on all six
-    sunny days, so the observed response was not occasional or erratic.
+  text: Choice A is incorrect. Wind changed how far the vent opened, but the reported activation
+    readings stayed within a narrow range.
 - type: paragraph
-  text: Choice B is incorrect. A narrow range of readings shows consistency, but without comparison
-    to a reference thermometer the passage cannot establish that the sensor is calibrated accurately.
+  text: Choice B is incorrect. No reference thermometer comparison was made, so the passage does
+    not establish calibration.
 - type: paragraph
-  text: Choice C is incorrect. The controller opens the vent when the heat sensor crosses its set
-    point, so the trigger is explicitly dependent on that sensor.
+  text: Choice C is incorrect. The controller opens the vent when the heat sensor crosses a set
+    point, so the trigger depends on the sensor.
 distractors:
 - option: A
-  error: confuses-repeatability-with-frequency
-  note: The vent opened within nearly the same temperature range on all six sunny days, so the observed
-    response was not occasional or erratic.
+  error: confuses-output-variation
+  note: Wind changed how far the vent opened, but the reported activation readings stayed within
+    a narrow range.
 - option: B
-  error: confuses-repeatability-with-accuracy
-  note: A narrow range of readings shows consistency, but without comparison to a reference thermometer
-    the passage cannot establish that the sensor is calibrated accurately.
+  error: calibration-not-tested
+  note: No reference thermometer comparison was made, so the passage does not establish calibration.
 - option: C
-  error: contradicts-stated-trigger
-  note: The controller opens the vent when the heat sensor crosses its set point, so the trigger
-    is explicitly dependent on that sensor.
+  error: contradicts-trigger
+  note: The controller opens the vent when the heat sensor crosses a set point, so the trigger depends
+    on the sensor.

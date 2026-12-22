@@ -45,32 +45,32 @@ options:
 key: B
 support:
   quotes:
-  - names the painter and gives the exact year established by pigment analysis
-  - uses specialist terms that several visitors have asked staff to explain
+  - The label names the painter and gives the exact year
+  - it uses specialist terms that several visitors have asked staff to explain.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The label gives specific, evidence-based details, but visitors need
-    staff to explain its specialist terms. It is precise in content yet difficult for many readers
-    to understand.
+  text: Choice B is correct. The label names the painter and gives a precise year, while visitors
+    have asked staff to explain its specialist terms. That evidence supports calling the label opaque
+    to many visitors.
 - type: paragraph
-  text: Choice A is incorrect. The painter attribution and year are presented as established by
-    pigment analysis; the concern described is visitors’ difficulty with the terminology.
+  text: Choice A is incorrect. The label names the painter and supplies an exact year; the stated
+    concern is that visitors struggle with specialist terms.
 - type: paragraph
-  text: Choice C is incorrect. The passage says the label is short and identifies a particular painter
-    and year; its problem is the specialist language, not excessive coverage.
+  text: Choice C is incorrect. The passage gives no claim that the label covers too many topics;
+    it says several visitors asked for explanations of specialist terms.
 - type: paragraph
-  text: Choice D is incorrect. The label identifies the mural’s painter and date, details directly
-    about the work; visitors’ requests concern understanding its terms.
+  text: Choice D is incorrect. The label names the painter and gives the mural’s year, so the passage
+    does not suggest it is irrelevant.
 distractors:
 - option: A
-  error: confuses-precision-with-support
-  note: The painter attribution and year are presented as established by pigment analysis; the concern
-    described is visitors’ difficulty with the terminology.
+  error: misstates-supported-detail
+  note: The label names the painter and supplies an exact year; the stated concern is that visitors
+    struggle with specialist terms.
 - option: C
-  error: confuses-readability-with-scope
-  note: The passage says the label is short and identifies a particular painter and year; its problem
-    is the specialist language, not excessive coverage.
+  error: unsupported-scope
+  note: The passage gives no claim that the label covers too many topics; it says several visitors
+    asked for explanations of specialist terms.
 - option: D
-  error: contradicts-topic-relevance
-  note: The label identifies the mural’s painter and date, details directly about the work; visitors’
-    requests concern understanding its terms.
+  error: irrelevant-content
+  note: The label names the painter and gives the mural’s year, so the passage does not suggest
+    it is irrelevant.

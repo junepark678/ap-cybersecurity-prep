@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: track-detail-development
-  concept: stationmaster-shares-discontinued-line-history
+  task_shape: track-repeated-object-development
+  concept: timetable-progresses-from-withholding-to-public-sharing
   evidence_kind: repeated-object-changing-treatment
-  direction: concealment-to-public-display
+  direction: withheld-then-shared-with-child-then-displayed-publicly
 passage:
   kind: text
   paragraphs:
@@ -36,13 +36,15 @@ passage:
     in the station’s public waiting room beside photographs of the town.
 stem:
 - type: paragraph
-  text: Which choice best describes the stationmaster’s changing attitude toward the discontinued
-    line?
+  text: How do the timetable’s three appearances develop the passage?
 options:
-  A: He sees little value in preserving objects from the closed line.
-  B: He wants to use the timetable to teach children about maps.
-  C: He is becoming willing to share the line’s history with the town.
-  D: He considers the line’s closure too painful to discuss publicly.
+  A: The three appearances show that he keeps the timetable private even as he uses it to teach
+    a child.
+  B: The timetable’s three appearances show that it becomes less useful as the story progresses.
+  C: The timetable’s appearances move from being withheld, to being shared with one child, to being
+    displayed for the town.
+  D: The final display replaces the earlier scenes, making the child’s map exercise irrelevant to
+    the passage.
 key: C
 support:
   quotes:
@@ -51,28 +53,27 @@ support:
   - he pins the timetable in the station’s public waiting room beside photographs of the town
 rationale:
 - type: paragraph
-  text: Choice C is correct. He first hides the timetable, then uses it to help someone, and finally
-    displays it beside town photographs. This progression shows a shift from avoiding the line’s
-    history to sharing it publicly.
+  text: Choice C is correct. The first scene has the stationmaster fold the timetable away, the
+    next has him use it with a child, and the last places it in a public waiting room. Across the
+    three scenes, the object’s role expands from private withholding to public sharing.
 - type: paragraph
-  text: Choice A is incorrect. He ends by pinning the timetable in a public room beside town photographs,
-    which shows that he values sharing it rather than discarding its history.
+  text: Choice A is incorrect. The last scene places the timetable in the station’s public waiting
+    room, so it is no longer kept private.
 - type: paragraph
-  text: Choice B is incorrect. The timetable does help a child trace a route, but the stationmaster
-    first hides it and later displays it for the town, so its role extends beyond instruction.
+  text: Choice B is incorrect. Its use expands from being folded away to helping a child and then
+    being displayed for visitors.
 - type: paragraph
-  text: Choice D is incorrect. The final scene shows him displaying the timetable in a public room,
-    which contradicts the claim that he considers the closure too painful to discuss publicly.
+  text: Choice D is incorrect. The passage presents all three appearances as a sequence; the child’s
+    use is an intermediate step before the public display.
 distractors:
 - option: A
-  error: ignores-final-display
-  note: He ends by pinning the timetable in a public room beside town photographs, which shows that
-    he values sharing it rather than discarding its history.
+  error: misses-public-final-scene
+  note: The last scene places the timetable in the station’s public waiting room, so it is no longer
+    kept private.
 - option: B
-  error: partial-reading-of-sequence
-  note: The timetable does help a child trace a route, but the stationmaster first hides it and
-    later displays it for the town, so its role extends beyond instruction.
+  error: reverses-development
+  note: Its use expands from being folded away to helping a child and then being displayed for visitors.
 - option: D
-  error: contradicted-by-public-display
-  note: The final scene shows him displaying the timetable in a public room, which contradicts the
-    claim that he considers the closure too painful to discuss publicly.
+  error: misreads-scene-relationship
+  note: The passage presents all three appearances as a sequence; the child’s use is an intermediate
+    step before the public display.
