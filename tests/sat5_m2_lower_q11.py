@@ -87,7 +87,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
         "subtracts-margin-twice": p - 2 * moe,
-        "uses-count-as-percent": (p - 3) - moe,
+        "uses-margin-of-9": p - 9,
         "subtracts-one-extra-point": p - (moe + 1),
     }
     for d in item["distractors"]:
@@ -101,39 +101,41 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q13") if item is None else item
-    power, s, p, z = checks.inputs(
+    power, s, p = checks.inputs(
         item,
         "power",
         "sum",
         "product",
-        "zero",
-        task="Which value is the greater solution to the equation",
+        task="which value is the greater zero?",
         bindings=[
             checks.bound(
                 "stem",
-                r"Which value is the greater solution to the equation \(x^<<power>>-<<sum>>x+<<product>>=<<zero>>\)?",  # noqa: E501
+                r"For the function "
+                r"\(f(x)=x^<<power>>-<<sum>>x+<<product>>\), which value is the greater zero?",
             )
         ],
     )
-    checks.need(power == 2 and s * s - 4 * p == 49, "quadratic discriminant differs")
-    root = Fraction(s + int((s * s - 4 * p) ** Fraction(1, 2)), 2)
+    checks.need(power == 2 and s * s - 4 * p == 49, "function coefficients or discriminant differ")
+    roots = (Fraction(5), Fraction(12))
     checks.need(
-        root == 12 and (5 + 12, 5 * 12) == (s, p) and 12**2 - s * 12 + p == 0,
-        "factored roots and formula disagree",
+        (roots[0] + roots[1], roots[0] * roots[1]) == (s, p)
+        and all(r * r - s * r + p == 0 for r in roots)
+        and Fraction(s + 7, 2) == roots[1],
+        "factoring and quadratic formula disagree on the function zeros",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == root])
+    checks.keyed(item, [k for k, v in opts.items() if v == roots[1]])
     wrong = {
-        "selects-smaller-root": Fraction(5),
-        "uses-sum-minus-nine": s - 9,
-        "reports-miscomputed-discriminant": Fraction(s + 21, 2),
+        "selects-smaller-root": roots[0],
+        "uses-vertex-x-coordinate": Fraction(s, 2),
+        "reports-discriminant-as-zero": Fraction(s * s - 4 * p),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "roots 5 and 12 by factoring and formula",
-        ["factor from sum and product", "quadratic formula"],
+        "function zeros are 5 and 12",
+        ["factor from sum and product", "quadratic formula and substitution"],
     )
 
 
@@ -181,7 +183,7 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [k for k, val in opts.items() if val == ans])
     wrong = {
         "uses-opposite-over-hypotenuse": Fraction(v, hyp),
-        "uses-opposite-over-adjacent": Fraction(v, h),
+        "uses-hypotenuse-over-opposite": Fraction(hyp, v),
         "gives-cosine-not-secant": Fraction(h, hyp),
     }
     for d in item["distractors"]:
