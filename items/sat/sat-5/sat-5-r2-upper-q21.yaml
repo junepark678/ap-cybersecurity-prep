@@ -20,58 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuate-independent-clauses
-  concept: coordinating-conjunction
-  evidence_kind: clause-boundary
-  direction: join-with-comma
+  task_shape: sentence-completion
+  concept: parallel-base-form-verbs
+  evidence_kind: parallel-structure
+  direction: series-completion
 passage:
   kind: text
   paragraphs:
-  - In a discussion of local archives, a curator explains why a collection of handwritten ferry schedules
-    is useful. The schedules list departures from several piers, and marginal notes record delays caused
-    by fog or mechanical trouble. Because the entries were made during each trip rather than reconstructed
-    later, they let researchers compare routine service with interruptions as riders experienced them.
-    ______
+  - A marine ecology course asks students to compare field notes from several kelp beds. Before
+    drawing conclusions, volunteers need to identify each species, record its location, and ______
+    observations consistently across sites.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The schedules are valuable records their marginal notes document delays that official summaries often
-    omit.
-  B: The schedules are valuable records, their marginal notes document delays that official summaries
-    often omit.
-  C: The schedules are valuable records, and their marginal notes document delays that official summaries
-    often omit.
-  D: The schedules are valuable records, their marginal notes, document delays that official summaries
-    often omit.
+  A: compared
+  B: comparison
+  C: compare
+  D: comparing
 key: C
 support:
   quotes:
-  - The schedules list departures from several piers, and marginal notes record delays caused by fog or
-    mechanical trouble.
-  convention: comma-before-coordinating-conjunction
+  - need to identify each species, record its location, and
+  - observations consistently across sites.
+  convention: parallel-verb-forms
 rationale:
 - type: paragraph
-  text: Choice C is correct. The choice directly fulfills the stated goal or completes the sentence using
-    the evidence and convention described.
+  text: Choice C is correct. Compare completes the third verb in a parallel series with identify
+    and record, all governed by need to.
 - type: paragraph
-  text: Choice A is incorrect. The two independent clauses need punctuation or a conjunction between them.
+  text: Choice A is incorrect. Compared is past tense and does not parallel the base-form verbs
+    identify and record.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice B is incorrect. Comparison is a noun, but the series requires a verb parallel to
+    identify and record.
 - type: paragraph
-  text: Choice D is incorrect. The comma after notes incorrectly separates the subject from its verb and
-    still leaves a comma splice.
+  text: Choice D is incorrect. Comparing is not parallel to the base-form verbs identify and record
+    in this coordinated series.
 distractors:
 - option: A
-  error: missing-clause-boundary
-  note: The two independent clauses need punctuation or a conjunction between them.
+  error: tense-mismatch
+  note: Compared is past tense and does not parallel the base-form verbs identify and record.
 - option: B
-  error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  error: noun-breaks-parallelism
+  note: Comparison is a noun, but the series requires a verb parallel to identify and record.
 - option: D
-  error: misplaced-comma
-  note: The comma after notes incorrectly separates the subject from its verb and still leaves a comma
-    splice.
+  error: participle-breaks-parallelism
+  note: Comparing is not parallel to the base-form verbs identify and record in this coordinated
+    series.

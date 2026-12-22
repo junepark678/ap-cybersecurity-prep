@@ -20,51 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: qualified-evidence
-  evidence_kind: passage-detail
-  direction: logical-fit
+  task_shape: relative-clause-completion
+  concept: nonessential-relative-clause-boundaries
+  evidence_kind: clause-boundary
+  direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - A conservator studying a mural found that its blue pigment contained grains from two mineral sources.
-    Earlier restorers had assumed the painter used only local stone, but chemical tests detected a second
-    mineral uncommon in the valley. The pigment's layered application also suggests deliberate mixing
-    rather than later contamination. No surviving ledger identifies the supplier, and the conservator
-    cautions that mineral origin alone cannot establish a trade route.
+  - A mural-restoration team tested three cleaning solutions on small samples. The mildest solution,
+    ______, removed surface dust without changing the underlying paint. The team selected it for
+    the larger trial.
 stem:
 - type: paragraph
-  text: The pigment is ______ evidence that the painter had access to materials from beyond the valley.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: conclusive
-  B: suggestive
-  C: irrelevant
-  D: contradictory
+  A: that the team tested first
+  B: which the team tested first
+  C: the team tested first
+  D: testing first by the team
 key: B
 support:
   quotes:
-  - A rare mineral is detected, but origin alone cannot prove a route.
-  convention: predicative-complement
+  - The mildest solution,
+  - removed surface dust without changing the underlying paint.
+  convention: commas-around-nonessential-relative-clause
 rationale:
 - type: paragraph
-  text: Choice B is correct. The unusual mineral supports that possibility, while the conservator explicitly
-    limits what it can prove.
+  text: Choice B is correct. The nonessential relative clause adds information about the mildest
+    solution and is correctly enclosed by the commas already printed around the blank.
 - type: paragraph
-  text: Choice A is incorrect. The passage warns that mineral origin alone cannot establish a trade route.
+  text: Choice A is incorrect. A restrictive that-clause should not be enclosed by commas.
 - type: paragraph
-  text: Choice C is incorrect. The second mineral bears directly on whether nonlocal materials were available.
+  text: Choice C is incorrect. This finite clause cannot be inserted between the subject and the
+    verb removed.
 - type: paragraph
-  text: Choice D is incorrect. The tests add evidence; they do not conflict with the pigment analysis.
+  text: Choice D is incorrect. This participial phrase does not form a grammatical modifier for
+    the subject solution in the printed sentence.
 distractors:
 - option: A
-  error: overclaim
-  note: The passage warns that mineral origin alone cannot establish a trade route.
+  error: restrictive-clause-punctuation
+  note: A restrictive that-clause should not be enclosed by commas.
 - option: C
-  error: wrong-scope
-  note: The second mineral bears directly on whether nonlocal materials were available.
+  error: independent-clause-fragment
+  note: This finite clause cannot be inserted between the subject and the verb removed.
 - option: D
-  error: mischaracterization
-  note: The tests add evidence; they do not conflict with the pigment analysis.
+  error: misplaced-participial-phrase
+  note: This participial phrase does not form a grammatical modifier for the subject solution in
+    the printed sentence.
