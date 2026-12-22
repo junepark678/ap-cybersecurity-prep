@@ -55,7 +55,10 @@ def test_bc3_current_reviews_cover_each_part_and_the_same_inventory() -> None:
     assert {event["author"]["model"] for event in events} == {
         row["author"]["model"] for row in ledger["rows"]
     }
-    assert {event["reviewer"]["model"] for event in events} == {"gpt-6.1-terra"}
+    assert {event["reviewer"]["model"] for event in events} == {
+        "gpt-6.1-terra",
+        "gpt-6.3-astra",
+    }
     assert {event["source_sha256"] for event in events} == {
         hashlib.sha256(yaml.safe_dump(hashes).encode()).hexdigest()
     }
@@ -63,3 +66,28 @@ def test_bc3_current_reviews_cover_each_part_and_the_same_inventory() -> None:
     assert set(checks.draft_screens(ledger, hashes)) == set(hashes)
     hashes["bc-3-frq-b-q04/c"] = "0" * 64
     assert checks.draft_screens(ledger, hashes) == {}
+
+
+def test_bc3_displacement_retains_the_dissent_and_independent_revision_review() -> None:
+    ledger = load_yaml(checks.LEDGER)
+    row = next(
+        r
+        for r in ledger["rows"]
+        if r["item"] == "bc-3-frq-a-q01" and r.get("part") == "b"
+    )
+    ruling = row["adjudication"]
+    assert ruling["outcome"] == "item-revised"
+    assert ruling["superseded_dissenting_lines"] == ["gpt-terra"]
+    assert ruling["supersedes_hash"] == (
+        "096a5b3f0a9ee6638048f2fb8f3849db66590850c8eca3daeffffd78e27452ca"
+    )
+    # Luna and Sol authored the motion problem. Terra supplied the dissent.
+    assert ruling["by"] == ["gpt-6.3-astra"]
+    event = next(
+        e for e in ledger["events"] if str(e.get("report")).endswith("/astra-bank3-displacement.md")
+    )
+    assert event["reviewer"]["model"] in ruling["by"] and event["verdict"] == "pass"
+    report = (checks.LEDGER.parent / "editorial/astra-bank3-displacement.md").read_text()
+    assert ruling["id"] == "bc-3-A005"
+    for value in ("bc-3-frq-a-q01/b", "A005", ruling["supersedes_hash"], row["item_hash"]):
+        assert value in report
