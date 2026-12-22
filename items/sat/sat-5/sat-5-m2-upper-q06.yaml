@@ -51,7 +51,7 @@ distractors:
     5x = 15 and x = 3.
 - option: C
   error: moves-negative-constant-as-positive
-  note: Incorrectly changes 8x − 7 = 3x + 20 to 5x = 20 + 7 = 34, giving 34/5 = 6.8.
+  note: Correctly gets 5x = 20 + 7, then incorrectly calculates 20 + 7 as 34, giving 34/5 = 6.8.
 - option: D
   error: miscombines-variable-coefficients
   note: 'After correctly obtaining 5x = 27, miscalculates 8 − 3 as 10/3 and then divides: 27 ÷ (10/3)
