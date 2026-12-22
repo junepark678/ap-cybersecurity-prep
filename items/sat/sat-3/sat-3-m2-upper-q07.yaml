@@ -30,11 +30,11 @@ fingerprint:
   direction: compare-absolute-changes
 stem:
 - type: paragraph
-  text: What is the difference between the absolute changes in f over the intervals from x = 0 to x = 2 and from x = 2 to x = 6?
+  text: How much greater is the absolute change in f from x = 2 to x = 6 than the absolute change from x = 0 to x = 2?
 - type: figure
 rationale:
 - type: paragraph
-  text: From the graph, f(0) = 3, f(2) = 1, and f(6) = 5. The absolute changes are |1 − 3| = 2 and |5 − 1| = 4. Their difference is |4 − 2| = 2.
+  text: From the graph, f(0) = 3, f(2) = 1, and f(6) = 5. The absolute change from x = 0 to x = 2 is |1 − 3| = 2, and from x = 2 to x = 6 it is |5 − 1| = 4. The latter change is greater by 4 − 2 = 2.
 distractors:
 - value: '6'
   error: adds-absolute-changes
@@ -52,10 +52,10 @@ params:
   right_x: 6
   vertex: 2
   shift: 1
-task: What is the difference between the absolute changes in f over the intervals from x = 0 to x = 2 and from x = 2 to x = 6?
+task: How much greater is the absolute change in f from x = 2 to x = 6 than the absolute change from x = 0 to x = 2?
 bindings:
 - in: stem
-  text: What is the difference between the absolute changes in f over the intervals from x = <<left_x>> to x = <<vertex_x>> and from x = <<vertex_x>> to x = <<right_x>>?
+  text: How much greater is the absolute change in f from x = <<vertex_x>> to x = <<right_x>> than the absolute change from x = <<left_x>> to x = <<vertex_x>>?
 - in: figure
   at: curves.f.expr
   text: abs(x-<<vertex>>)+<<shift>>
