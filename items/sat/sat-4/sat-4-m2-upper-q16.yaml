@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q16
+slot:
+  number: 16
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-from-symmetric-values
+  concept: vertex-form
+  evidence_kind: three-point-numeric
+  direction: evaluate-function
+stem:
+- type: paragraph
+  text: A function is defined by (f(x)=a(x-h)^2+k), where (a> 0). Its graph passes through ((1,11)), ((5,11)),
+    and ((3,3)). What is (f(7))?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The equal outputs at x=1 and x=5 put the axis of symmetry halfway between
+    them, at x=3. Since f(3)=3, the vertex is (3,3). Using (1,11), 11=a(1−3)^2+3, so a=2. Thus f(7)=2(7−3)^2+3=35.
+    Independently, f(x)=2(x−3)^2+3 expands to 2x²−12x+21, and f(7)=98−84+21=35.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses the correct a and vertex but subtracts k: 2(7−3)^2−3=29.'
+- type: paragraph
+  text: 'Choice C is incorrect. Uses the side-point output 11 in place of the vertex output 3: 2(4)^2+11=43.'
+- type: paragraph
+  text: Choice D is incorrect. Uses 5 instead of the correct horizontal distance 4, giving 2(5)^2+3=53.
+distractors:
+- option: A
+  error: subtracts-vertical-offset
+  note: 'Uses the correct a and vertex but subtracts k: 2(7−3)^2−3=29.'
+- option: C
+  error: uses-side-output-as-offset
+  note: 'Uses the side-point output 11 in place of the vertex output 3: 2(4)^2+11=43.'
+- option: D
+  error: uses-distance-five
+  note: Uses 5 instead of the correct horizontal distance 4, giving 2(5)^2+3=53.
+skeleton: Use symmetry to locate the vertex, determine a vertical scale factor, then evaluate the quadratic
+  function at another input.
+params:
+  xleft: 1
+  xright: 5
+  xmid: 3
+  yside: 11
+  yvertex: 3
+  xquery: 7
+  zero: 0
+  power: 2
+task: What is
+bindings:
+- in: stem
+  text: A function is defined by (f(x)=a(x-h)^<<power>>+k), where (a> <<zero>>). Its graph passes through
+    ((<<xleft>>,<<yside>>)), ((<<xright>>,<<yside>>)), and ((<<xmid>>,<<yvertex>>)). What is (f(<<xquery>>))?
+options:
+  A: '29'
+  B: '35'
+  C: '43'
+  D: '53'
+key: B
