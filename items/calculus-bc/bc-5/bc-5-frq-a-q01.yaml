@@ -186,9 +186,9 @@ parts:
       - type: paragraph
         text: >-
           Find the global maximum and global minimum kiln temperatures on the full trial interval.
-          Justify both extrema by comparing the endpoint temperatures and the temperatures at all
-          interior critical times. Give each temperature and the time when it occurs to three
-          decimal places with units.
+          Prove that your list includes every interior critical time, then justify both extrema by
+          comparing the endpoint temperatures and the temperatures at all interior critical times.
+          Give each temperature and the time when it occurs to three decimal places with units.
     task: 'Find the global maximum and global minimum kiln temperatures on the full trial interval.'
     skeleton: Find every interior zero of the temperature rate, evaluate the temperature at those times and both endpoints, and compare all candidate values.
     bindings:
@@ -268,9 +268,10 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Compares temperatures at both endpoints and both interior critical times, identifying the
-          global maximum \(738.466\) °C at \(t=7.435\) min and minimum \(690.348\) °C at \(t=14.000\)
-          min. Accept 690.348 rounded or 690.347 truncated for the minimum. Longer decimal
+          Shows the temperature setup, such as \(T(t)=720+\int_0^t r(s)\,ds\), and compares
+          both endpoints and both interior critical times. Identifies the global maximum
+          \(738.466\) °C at \(t=7.435\) min and minimum \(690.348\) °C at \(t=14.000\) min.
+          Accept 690.348 rounded or 690.347 truncated for the minimum. Longer decimal
           temperatures and times earn credit when they match the unrounded values in their first
           three decimal places; rounding and truncation are both accepted. Require units and times.
         not_earned: Compares rates instead of temperatures, omits a required candidate, or gives either global extremum or its time incorrectly.
@@ -279,10 +280,11 @@ parts:
         examples:
           earning:
             response: >-
-              At \(t=0,0.780236,7.435252,14\), the temperatures are \(720.000,719.303,
-              738.466,690.348\) °C (the last value truncates to 690.347). Therefore the global
-              maximum is \(738.466\) °C at \(7.435\) min and the global minimum is \(690.348\) °C
-              at \(14.000\) min.
+              \(r''<0\) on \((0,\pi/0.36)\); \(r(0)<0<r(4),r(8)<0\): concavity, two
+              roots; \(r<0\) on \([\pi/0.36,14]\). \(T'=r=0\) at
+              \(0.780,7.435\). \(T(t)=720+\int_0^t r(s)\,ds\):
+              \((t,T)=(0,720.000),(0.780,719.303),(7.435,738.466),(14,690.348)\).
+              Max \(738.466\) °C, \(t=7.435\); min \(690.348\) °C, \(t=14\).
             verdict: >-
               Earned: compares all endpoint and critical-point temperatures to establish both global extrema.
           not_earning:

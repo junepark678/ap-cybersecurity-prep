@@ -297,6 +297,13 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "zeros" in c2["earns"] and "endpoints" in c2["earns"] and "monotonic" in str(c2["methods"]),
         "c: require a complete set of candidates, including equivalent arguments",
     )
+    prompt = " ".join(block.get("text", "") for block in c["stem"])
+    need(
+        "Prove that your list includes every interior critical time" in prompt
+        and "Shows the temperature setup" in c3["earns"]
+        and r"T(t)=720+\int_0^t r(s)\,ds" in c3["earns"],
+        "c: prompt and scoring criterion must require completeness and temperature setup",
+    )
     need(
         minimum["truncated"] in c3["earns"]
         and "Longer decimal" in c3["earns"]
@@ -306,8 +313,14 @@ def check(item: dict[str, Any]) -> dict[str, dict[str, Any]]:
     example = c3["examples"]["earning"]["response"]
     need(
         all(rounded_text(t) in example for t in analytic)
-        and all(f"{t:.6f}" in example for t in (first, second)),
+        and all(f"{t:.3f}" in example for t in (first, second)),
         "c: scoring example must compare the four candidate temperatures at the correct times",
+    )
+    need(
+        r"r''<0" in example
+        and r"T'=r=0" in example
+        and r"T(t)=720+\int_0^t r(s)\,ds" in example,
+        "c: earning example must prove completeness and show the temperature setup",
     )
 
     # Part (d): compare analytic slopes against a numerical derivative and its average integral.
