@@ -38,31 +38,30 @@ stem:
   text: Which statement correctly describes the change in the fitted line?
 rationale:
 - type: paragraph
-  text: Choice A is correct. For all five points, x̄=3 and ȳ=8. The sums give Sxx=10 and Sxy=42, so the
-    slope is 4.2 and the intercept is 8−4.2(3)=−4.6. For the first four points, the pattern is y=2x, so
+  text: Choice A is correct. For all five points, x̄=3 and ȳ=8. The sums give Sxx=10 and Sxy=40, so the
+    slope is 4 and the intercept is 8−4(3)=−4. For the first four points, the pattern is y=2x, so
     the refitted slope is 2 and the intercept is 0. Removing the last observation therefore lowers the
     slope and raises the intercept.
 - type: paragraph
-  text: Choice B is incorrect. Gets the slope change right but treats the original negative intercept
-    as the new intercept, reversing which fitted line is being removed.
+  text: Choice B is incorrect. Gets the slope change right but reverses the intercept comparison, claiming
+    it decreases from 0 to −4.
 - type: paragraph
   text: Choice C is incorrect. Computes both lines correctly but describes adding the endpoint rather
     than removing it.
 - type: paragraph
   text: Choice D is incorrect. Uses the first-four model's zero intercept for both fits, overlooking that
-    the full-data least-squares line has intercept −4.6.
+    the full-data least-squares line has intercept −4.
 distractors:
 - option: B
   error: hold-intercept-fixed-direction
-  note: Gets the slope change right but treats the original negative intercept as the new intercept, reversing
-    which fitted line is being removed.
+  note: Gets the slope change right but reverses the intercept comparison, claiming it decreases from 0 to −4.
 - option: C
   error: reverse-refit-comparison
   note: Computes both lines correctly but describes adding the endpoint rather than removing it.
 - option: D
   error: assume-origin-intercept
   note: Uses the first-four model's zero intercept for both fits, overlooking that the full-data least-squares
-    line has intercept −4.6.
+    line has intercept −4.
 skeleton: Compare the least-squares slope and intercept with and without the endpoint, using all paired
   values and the regression calculation.
 params:
@@ -99,10 +98,10 @@ bindings:
   at: points.y
   text: <<y1>>, <<y2>>, <<y3>>, <<y4>>, <<y5>>
 options:
-  A: The slope decreases from 4.2 to 2, and the intercept increases from −4.6 to 0.
-  B: The slope decreases from 4.2 to 2, and the intercept decreases from 0 to −4.6.
-  C: The slope increases from 2 to 4.2, and the intercept decreases from 0 to −4.6.
-  D: The slope decreases from 4.2 to 2, while the intercept remains 0.
+  A: The slope decreases from 4 to 2, and the intercept increases from −4 to 0.
+  B: The slope decreases from 4 to 2, and the intercept decreases from 0 to −4.
+  C: The slope increases from 2 to 4, and the intercept decreases from 0 to −4.
+  D: The slope decreases from 4 to 2, while the intercept remains 0.
 key: A
 figure:
   spec: figures/sat-3-m1-q20.fig.yaml
@@ -119,10 +118,10 @@ calculator_path:
   reads: '8'
 - op: evaluate
   expr: (5*(1*2+2*4+3*6+4*8+5*20)-15*40)/(5*(1+4+9+16+25)-15^2)
-  reads: '4.2'
+  reads: '4'
 - op: evaluate
-  expr: 8-4.2*3
-  reads: '-4.6'
+  expr: 8-4*3
+  reads: '-4'
 - op: evaluate
   expr: (4*(1*2+2*4+3*6+4*8)-10*20)/(4*(1+4+9+16)-10^2)
   reads: '2'

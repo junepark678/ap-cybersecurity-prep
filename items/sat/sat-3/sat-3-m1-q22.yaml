@@ -46,8 +46,7 @@ rationale:
 distractors:
 - option: B
   error: slope-sign
-  note: Using a positive slope of 3/2 across the input increase of 8 gives 11+(3/2)(8)=23; subtracting
-    the full input increase instead gives 11−8−1=2.
+  note: Subtracts the full input increase from the first output, then subtracts 1 again, giving 11−8−1=2.
 - option: C
   error: intercept-as-value
   note: Using the correct intercept 8 and subtracting only one unit for the input change gives 8−1=7.

@@ -37,10 +37,9 @@ rationale:
     \(a=3\). The target −1 is 3 units from \(h=2\), so \(g(-1)=3(3^2)-4=23\). In vertex form, the offset
     of 2 gives \(4a=12\), and the target offset of 3 gives \(9a-4=23\).
 distractors:
-- value: '5'
+- value: '-1'
   error: wrong-distance
-  note: Uses the offset 1 instead of 3 at the target and computes \(3(1)^2-4=-1\), then takes its absolute
-    value and adds 4.
+  note: Uses the offset 1 instead of 3 at the target and computes \(3(1)^2-4=-1\).
 - value: '27'
   error: omits-vertical-shift
   note: Computes \(3(3^2)=27\) but omits the vertical shift −4.
