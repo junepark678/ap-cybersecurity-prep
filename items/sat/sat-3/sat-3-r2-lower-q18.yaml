@@ -38,10 +38,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors
-  B: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors,
+  A: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors
+  B: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors,
   C: although; the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors,
-  D: although the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors.
+  D: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors.
 key: B
 support:
   quotes:
@@ -61,7 +61,7 @@ rationale:
   text: Choice C is incorrect. A semicolon cannot separate “although” from the dependent clause
       it introduces; the coordinated clauses inside that clause do not change its dependent status.
 - type: paragraph
-  text: Choice D is incorrect. The period ends the sentence before the main predicate “still heard”; “even though” then begins a dependent clause with no main clause.
+  text: Choice D is incorrect. The period ends the sentence after “visitors,” stranding the subject “The ridge listeners” without its predicate. The remaining words “still heard” have no subject, and the later even-though clause contrasts the courtyard’s muffled sound with the ridge listeners’ experience.
 distractors:
 - option: A
   error: missing-closing-comma
@@ -73,5 +73,6 @@ distractors:
       clause does not make it independent.
 - option: D
   error: period-breaks-main-clause
-  note: The period ends the sentence before “still heard”; the remaining even-though clause would
-      be dependent on its own.
+  note: The period strands “The ridge listeners” without a predicate and leaves “still heard”
+      without its subject. The even-though clause contrasts the muffled courtyard sound with the
+      ridge listeners’ experience.

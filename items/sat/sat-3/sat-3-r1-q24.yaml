@@ -32,9 +32,9 @@ passage:
   paragraphs:
   - A microbiology group compared two nutrient mixtures in sealed dishes. The mixture with less
     phosphate produced fewer bacterial colonies after five days, and a fresh batch showed the same
-    pattern. However, the mixtures also differed slightly in acidity, which can affect bacterial
-    growth. ______ the team is testing new mixtures with acidity held constant before attributing
-    the difference to phosphate.
+    pattern. The mixtures also differed slightly in acidity, which can affect bacterial growth.
+    Because acidity could explain the difference, ______ the team is testing new mixtures with
+    acidity held constant before attributing the result to phosphate.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -43,35 +43,36 @@ options:
   B: Even so,
   C: Therefore,
   D: For example,
-key: B
+key: C
 support:
   quotes:
   - a fresh batch showed the same pattern
-  - the mixtures also differed slightly in acidity, which can affect bacterial growth.
+  - The mixtures also differed slightly in acidity, which can affect bacterial growth.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The fresh batch strengthens the observed pattern, but the acidity
-      difference leaves a competing explanation. “Even so” connects the consistent result to a
-      follow-up that controls that unresolved variable.
+  text: Choice C is correct. Because acidity can affect bacterial growth and differed between the
+      mixtures, it could explain the colony difference. “Therefore” introduces the team’s logical
+      next step by recommending that the team hold acidity constant before attributing the result
+      to phosphate.
 - type: paragraph
-  text: Choice A is incorrect. The team is not contrasting the pattern with the acidity issue; it
-      is responding to the issue while retaining the pattern as evidence.
+  text: Choice A is incorrect. “By contrast” signals opposition, but the team’s test follows from
+      the unresolved acidity difference rather than opposing it.
 - type: paragraph
-  text: Choice C is incorrect. The consistent pattern alone does not establish phosphate as its
-      cause because acidity also differed, so “Therefore” overstates what the evidence licenses.
+  text: Choice B is incorrect. “Even so” signals a concession, while the passage gives a reason for
+      the controlled test because the acidity difference could explain the colony difference.
 - type: paragraph
-  text: Choice D is incorrect. The controlled comparison is the planned next step, not an example
-      of the earlier observation.
+  text: Choice D is incorrect. “For example” would introduce an instance of a general claim, but the
+      controlled comparison is a next step prompted by the acidity confound.
 distractors:
 - option: A
   error: unsupported-contrast
-  note: The follow-up addresses an alternative explanation for the pattern rather than contrasting
-      with that pattern.
-- option: C
-  error: causal-overreach
-  note: The consistent pattern alone does not establish phosphate as its cause because acidity also
-    differed, so “Therefore” overstates what the evidence licenses.
+  note: “By contrast” signals opposition, but the controlled test follows from the unresolved
+      acidity difference.
+- option: B
+  error: concession-without-concession
+  note: “Even so” signals a concession, while the acidity difference gives the reason for the
+      controlled test.
 - option: D
   error: example-without-instance
-  note: The controlled comparison is the planned next step, not an example of the earlier
-      observation.
+  note: The controlled comparison is a next step prompted by the acidity confound, not an
+      example of a general claim.
