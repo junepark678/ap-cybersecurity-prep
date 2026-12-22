@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: estimate-plus-margin-interval
+  concept: inference-from-sample-statistic
+  evidence_kind: percentage-point-margin
+  direction: find-upper-endpoint
+stem:
+- type: paragraph
+  text: A survey of \(625\) randomly selected residents estimates that \(43\) percent support a proposal.
+- type: paragraph
+  text: The estimate has a margin of error of \(6\) percentage points.
+- type: paragraph
+  text: Using the estimate plus or minus its margin of error, what is the upper endpoint of the interval,
+    in percent?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The interval extends 6 percentage points above the 43 percent sample estimate,
+    so its upper endpoint is 43 + 6 = 49 percent. Equivalently, the interval is 37 percent to 49 percent,
+    centered at 43 percent with endpoints 6 percentage points away.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts the margin of error from the estimate, finding the lower endpoint
+    instead of the upper endpoint.
+- type: paragraph
+  text: Choice B is incorrect. Reports the sample estimate without extending it by the margin of error.
+- type: paragraph
+  text: Choice C is incorrect. Adds half of the 6-point margin, rather than the full margin, to the 43
+    percent estimate.
+distractors:
+- option: A
+  error: reports-lower-endpoint
+  note: Subtracts the margin of error from the estimate, finding the lower endpoint instead of the upper
+    endpoint.
+- option: B
+  error: reports-point-estimate
+  note: Reports the sample estimate without extending it by the margin of error.
+- option: C
+  error: uses-half-margin
+  note: Adds half of the 6-point margin, rather than the full margin, to the 43 percent estimate.
+skeleton: Interpret a sample estimate with a stated margin of error and calculate the upper endpoint.
+params:
+  sample_size: 625
+  estimate: 43
+  margin: 6
+task: what is the upper endpoint of the interval
+bindings:
+- in: stem
+  text: A survey of \(<<sample_size>>\) randomly selected residents estimates that \(<<estimate>>\) percent
+    support a proposal.
+- in: stem
+  text: The estimate has a margin of error of \(<<margin>>\) percentage points.
+- in: path
+  text: <<estimate>>+<<margin>>
+options:
+  A: '37'
+  B: '43'
+  C: '46'
+  D: '49'
+key: D
+calculator_path:
+- op: evaluate
+  expr: 43+6
+  reads: Add the margin of error in percentage points to the sample estimate to find the upper endpoint.
