@@ -33,14 +33,13 @@ stem:
   text: A value \(x\) and the known value \(y=2\) satisfy \(5x+3y=51\). What is \(x\)?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Substitute y = 3: 5x + 3(3) = 49, so 5x + 9 = 49. Subtracting 9 gives 5x
-    = 40, and dividing by 5 gives x = 8. Checking, 5(8) + 3(3) = 40 + 9 = 49.'
+  text: 'Choice D is correct. Substitute y = 2: 5x + 3(2) = 51, so 5x + 6 = 51. Subtracting 6 gives 5x = 45, and dividing by 5 gives x = 9. Checking, 5(9) + 3(2) = 45 + 6 = 51.'
 - type: paragraph
-  text: 'Choice A is incorrect. Subtracts 51 from 6 instead of subtracting 6 from 51, then divides: (6 − 51)/5 = −9.'
+  text: 'Choice A is incorrect. Reverses the subtraction after combining the known term: (6 − 51)/5 = −9.'
 - type: paragraph
-  text: Choice B is incorrect. Reports the given y-coordinate, 2, as the value of x instead of solving for x.
+  text: Choice B is incorrect. Reports the given y-coordinate, 2, as x instead of solving.
 - type: paragraph
-  text: Choice C is incorrect. Reports the coefficient of x, 5, as the value of x without solving the equation.
+  text: Choice C is incorrect. Reports the coefficient of x, 5, as the value of x.
 distractors:
 - option: A
   error: reverses-subtraction

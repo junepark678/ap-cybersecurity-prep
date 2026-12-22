@@ -30,47 +30,47 @@ fingerprint:
   direction: sum-intersection-inputs
 stem:
 - type: paragraph
-  text: The graphs of \(y=|x-2|\) and \(y=3\) intersect at two points. What is the sum of their \(x\)-coordinates?
+  text: The graphs of \(y=|x-5|\) and \(y=2\) intersect at two points. What is the sum of their \(x\)-coordinates?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The horizontal line y = 3 meets the graph of y = |x − 2| where |x − 2| = 3, at x = −1 and x = 5. Their sum is −1 + 5 = 4. The symmetry about x = 2 also gives the sum as 2 × 2 = 4.
+  text: Choice B is correct. The horizontal line y = 2 meets the graph of y = |x − 5| where |x − 5| = 2, at x = 3 and x = 7. Their sum is 3 + 7 = 10. The symmetry about x = 5 also gives the sum as 2 × 5 = 10.
 - type: paragraph
-  text: Choice A is incorrect. Reports the vertex's x-coordinate, 2, minus the unit magnitude of the negative intersection, 1, instead of adding both intersection inputs.
+  text: Choice A is incorrect. Reports the positive intersection input, 7, instead of adding both intersection inputs.
 - type: paragraph
-  text: Choice C is incorrect. Squares the horizontal line's height, 3, rather than adding the two intersection inputs.
+  text: "Choice C is incorrect. Adds the line height twice to the positive intersection input: 7 + 2 + 2 = 11."
 - type: paragraph
-  text: Choice D is incorrect. Doubles the positive intersection input, 5, and adds the vertex input, 2, rather than adding the two intersection inputs.
+  text: Choice D is incorrect. Adds the line height, 2, to the correct input sum, 10.
 distractors:
 - option: A
-  error: counts-only-right-branch
-  note: "Reports the vertex x-coordinate minus the magnitude of the negative input: 2 − 1 = 1."
+  error: reports-right-intersection-only
+  note: "Reports only the positive intersection input: 7."
 - option: C
-  error: adds-positive-input-and-height
-  note: "Squares the line height: 3² = 9."
+  error: adds-line-height-twice-to-right-input
+  note: "Adds the line height twice to the positive intersection input: 7 + 2 + 2 = 11."
 - option: D
-  error: adds-vertex-and-positive-input-and-height
-  note: "Doubles the positive input and adds the vertex input: 2 × 5 + 2 × 2 = 14."
+  error: adds-line-height-to-input-sum
+  note: "Adds the line height to the input sum: 10 + 2 = 12."
 skeleton: Graph an absolute-value function and a horizontal line, then add the inputs of the two intersections.
 params:
-  h: 2
-  k: 3
+  h: 5
+  k: 2
 task: What is the sum of their \(x\)-coordinates?
 bindings:
 - in: stem
   text: The graphs of \(y=|x-<<h>>|\) and \(y=<<k>>\) intersect at two points. What is the sum of their \(x\)-coordinates?
 options:
-  A: '1'
-  B: '4'
-  C: '9'
-  D: '14'
+  A: '7'
+  B: '10'
+  C: '11'
+  D: '12'
 key: B
 calculator_path:
 - op: plot
-  expr: abs(x-2)
-  reads: absolute-value graph y = |x − 2|
+  expr: abs(x-5)
+  reads: absolute-value graph y = |x − 5|
 - op: plot
-  expr: '3'
-  reads: horizontal line y = 3
+  expr: '2'
+  reads: horizontal line y = 2
 - op: evaluate
-  expr: (2-3)+(2+3)
-  reads: 'sum of intersection inputs: (2 − 3) + (2 + 3) = 4'
+  expr: (5-2)+(5+2)
+  reads: 'sum of intersection inputs: (5 − 2) + (5 + 2) = 10'
