@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-inequality-integer-bound
+  concept: distributive-property
+  evidence_kind: symbolic
+  direction: find-greatest-integer
+stem:
+- type: paragraph
+  text: What is the greatest integer value of \(x\) that satisfies \(2(3x-4) < 4x+6\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Expanding gives \(6x-8<4x+6\), so \(2x<14\) and \(x<7\). The greatest integer
+    less than 7 is 6. Checking directly, at 6 the sides are 28 and 30, while at 7 they are 34 and 34,
+    which fails the strict inequality.
+- type: paragraph
+  text: Choice A is incorrect. Solves to a boundary of 7 but incorrectly takes the integer immediately
+    below twice, reporting 5.
+- type: paragraph
+  text: Choice C is incorrect. Finds the boundary 7 but includes equality even though the inequality is
+    strict.
+- type: paragraph
+  text: Choice D is incorrect. Finds the boundary 7 and selects an integer above it, as if the inequality
+    allowed values greater than 7.
+distractors:
+- option: A
+  error: subtracts-one-extra
+  note: Solves to a boundary of 7 but incorrectly takes the integer immediately below twice, reporting
+    5.
+- option: C
+  error: includes-strict-boundary
+  note: Finds the boundary 7 but includes equality even though the inequality is strict.
+- option: D
+  error: reverses-comparison
+  note: Finds the boundary 7 and selects an integer above it, as if the inequality allowed values greater
+    than 7.
+skeleton: Solve a linear inequality and use its strict boundary to identify the greatest integer solution.
+params:
+  a: 2
+  b: 3
+  c: 4
+  d: 4
+  e: 6
+task: What is the greatest integer value of
+bindings:
+- in: stem
+  text: What is the greatest integer value of \(x\) that satisfies \(<<a>>(<<b>>x-<<c>>) < <<d>>x+<<e>>\)?
+options:
+  A: '5'
+  B: '6'
+  C: '7'
+  D: '8'
+key: B
