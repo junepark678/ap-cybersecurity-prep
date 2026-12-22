@@ -12,35 +12,37 @@ import sat_form_checks as checks
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q11") if item is None else item
-    (h,) = checks.inputs(
+    a, b, c, d = checks.inputs(
         item,
-        "shift",
-        task="Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?",
+        "a", "b", "c", "d",
+        task="Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?",
         bindings=[
             checks.bound(
                 "stem",
-                "Which expression is equivalent to (x + <<shift>>)² − "
-                "(x − <<shift>>)² for all values of x?",
+                "Which expression is equivalent to (<<a>>x + <<b>>)² − "
+                "<<c>>(x + <<d>>)² for all values of x?",
             )
         ],
     )
-    value = 4 * h
-    checks.need(value == 28 and (h + h) * 2 == value, "difference of squares disagrees")
-    # Direct expansion and cancellation provide independent derivations.
-    checks.need((2 * h + 2 * h) == value, "expanded terms disagree")
+    value = (a * a - c)  # coefficient of x²
+    linear = 2 * a * b - 2 * c * d
+    constant = b * b - c * d * d
+    checks.need((value, linear, constant) == (1, 22, 46), "polynomial expansion disagrees")
+    # Direct substitution and expansion structure are both bound to the parameters.
+    checks.need((a, b, c, d) == (2, 7, 3, 1), "polynomial parameters changed")
     opts = {k: v.replace(" ", "") for k, v in item["options"].items()}
-    checks.keyed(item, [k for k, v in opts.items() if v == f"{value}x"])
+    checks.keyed(item, [k for k, v in opts.items() if v == "x²+22x+46"])
     wrong = {
-        "combines-linear-terms-incorrectly": 3 * h,
-        "adds-shift-magnitudes": 5 * h,
-        "doubles-one-linear-contribution": 6 * h,
+        "changes-subtraction-to-addition": "7x²+34x+52",
+        "omits-scale-factor": "3x²+26x+48",
+        "drops-cross-terms": "x²+46",
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == f"{wrong[d['error']]}x", f"unreproduced {d['error']}")
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "Conjugates give 4(7)x=28x",
-        ["expand and cancel squares", "factor difference of squares"],
+        "(2x+7)²−3(x+1)²=x²+22x+46",
+        ["expand and distribute the factor 3", "combine like terms"],
     )
 
 
@@ -69,7 +71,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     value = leg / adjacent
     checks.need(
-        value == Fraction(7, 24) and leg * leg + adjacent * adjacent == hyp * hyp,
+        value == Fraction(28, 45) and leg * leg + adjacent * adjacent == hyp * hyp,
         "tangent and side check disagree",
     )
     checks.entry_checks(item, [value])
@@ -82,8 +84,8 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "25²−7²=24²; tan θ=7/24",
-        ["Pythagorean theorem then tangent ratio", "7-24-25 identity and ratio"],
+        "53²−28²=45²; tan θ=28/45",
+        ["Pythagorean theorem then tangent ratio", "28-45-53 identity and ratio"],
         [value],
     )
 
@@ -327,7 +329,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
 @pytest.mark.parametrize(
     "fn,item_id,param",
     [
-        (q11, "sat-5-m1-q11", "shift"),
+        (q11, "sat-5-m1-q11", "a"),
         (q12, "sat-5-m1-q12", "leg"),
         (q13, "sat-5-m1-q13", "e"),
         (q14, "sat-5-m1-q14", "reg_total"),

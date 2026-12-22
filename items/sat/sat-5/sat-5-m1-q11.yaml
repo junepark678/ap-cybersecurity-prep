@@ -24,45 +24,48 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: difference-of-squared-binomial-conjugates-new-shift
+  task_shape: expansion-with-scaled-subtracted-square
   concept: equivalent-expressions
   evidence_kind: symbolic-expansion
-  direction: find-linear-coefficient
+  direction: find-equivalent-polynomial
 stem:
 - type: paragraph
-  text: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
+  text: Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding gives (x² + 14x + 49) − (x² − 14x + 49) = 28x. Factoring independently
-    gives 14·2x = 28x.
+  text: Choice B is correct. Expanding gives (4x² + 28x + 49) − (3x² + 6x + 3) = x² + 22x + 46.
+    This combines the x² terms, the x terms, and the constants after distributing the factor 3.
 - type: paragraph
-  text: Choice A is incorrect. Incorrectly combines the two linear contributions as three times the shift,
-    giving 3(7)x = 21x.
+  text: Choice A is incorrect. Changing subtraction to addition gives (4x² + 28x + 49) + (3x² + 6x + 3)
+    = 7x² + 34x + 52.
 - type: paragraph
-  text: Choice C is incorrect. Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
+  text: Choice C is incorrect. Omitting the factor 3 on (x + 1)² gives (4x² + 28x + 49) −
+    (x² + 2x + 1) = 3x² + 26x + 48.
 - type: paragraph
-  text: Choice D is incorrect. Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
+  text: Choice D is incorrect. Dropping both cross terms leaves 4x² + 49 − 3x² − 3 = x² + 46.
 distractors:
 - option: A
-  error: combines-linear-terms-incorrectly
-  note: Incorrectly combines the two linear contributions as three times the shift, giving 3(7)x = 21x.
+  error: changes-subtraction-to-addition
+  note: Changing subtraction to addition gives (4x²+28x+49)+(3x²+6x+3)=7x²+34x+52.
 - option: C
-  error: adds-shift-magnitudes
-  note: Adds the two shift magnitudes instead of deriving the linear terms, giving 5(7)x = 35x.
+  error: omits-scale-factor
+  note: Omitting factor 3 gives (4x²+28x+49)−(x²+2x+1)=3x²+26x+48.
 - option: D
-  error: doubles-one-linear-contribution
-  note: Doubles one +14x contribution instead of adding two +14x contributions, giving 42x.
-skeleton: Expand the two squared binomials, combine like terms, and verify the resulting coefficient by
-  factoring the difference of squares.
+  error: drops-cross-terms
+  note: Dropping both cross terms leaves 4x²+49−3x²−3=x²+46.
+skeleton: Expand each squared binomial, distribute the outside factor, and combine like terms.
 params:
-  shift: 7
-task: Which expression is equivalent to (x + 7)² − (x − 7)² for all values of x?
+  a: 2
+  b: 7
+  c: 3
+  d: 1
+task: Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?
 bindings:
 - in: stem
-  text: Which expression is equivalent to (x + <<shift>>)² − (x − <<shift>>)² for all values of x?
+  text: Which expression is equivalent to (<<a>>x + <<b>>)² − <<c>>(x + <<d>>)² for all values of x?
 options:
-  A: 21x
-  B: 28x
-  C: 35x
-  D: 42x
+  A: 7x² + 34x + 52
+  B: x² + 22x + 46
+  C: 3x² + 26x + 48
+  D: x² + 46
 key: B
