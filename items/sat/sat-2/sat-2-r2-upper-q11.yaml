@@ -33,7 +33,9 @@ passage:
   - A botanist compared two watering schedules at two placements. At each placement, 20 seedlings
     were assigned to each schedule and received the same total water over 12 days; watering timing
     was the intended difference. The table reports survivors. Light and temperature were not separately
-    controlled, so placement could affect survival as well as schedule.
+    controlled, so placement could affect survival as well as schedule. The assignment method was not
+    specified. Near the window, the counts were 20 daily and 18 every third day; away from the window,
+    they were 5 daily and 13 every third day.
   table:
     columns:
     - Placement
@@ -62,18 +64,24 @@ key: A
 support:
   quotes:
   - 'At each placement, 20 seedlings were assigned to each schedule'
-  - received the same total water over 12 days
+  - 'Light and temperature were not separately controlled, so placement could affect survival as well as schedule.'
+  - 'Near the window, the counts were 20 daily and 18 every third day'
+  - 'away from the window, they were 5 daily and 13 every third day.'
 rationale:
 - type: paragraph
-  text: Choice A is correct. The totals are 31 survivors with every-third-day watering and 25 with daily
-    watering. Yet daily watering leads by two near the window while every-third-day watering leads by
-    eight away from it; uncontrolled placement conditions prevent isolating schedule as the cause.
+  text: Choice A is correct. The totals are 31 survivors with every-third-day watering (18 + 13) and 25
+    with daily watering (20 + 5). Daily watering leads by two near the window, while every-third-day
+    watering leads by eight away from it. These results are compatible with a schedule effect that varies
+    by placement. Uncontrolled light and temperature limit explanations for the reversal, and the
+    unspecified assignment method limits causal claims about the pooled difference.
 - type: paragraph
   text: Choice B is incorrect. The near-window counts are 20 and 18, but they do not establish that daily
     watering was more successful overall; the away-from-window counts favor the other schedule by eight.
 - type: paragraph
   text: Choice C is incorrect. The away-from-window counts favor every-third-day watering by eight, but
-    the near-window counts favor daily watering by two; this reversal prevents the causal conclusion.
+    the near-window counts favor daily watering by two. One within-placement difference cannot establish
+    causation for the pooled result; the assignment method is unspecified and light and temperature were
+    not separately controlled. The reversal is compatible with a schedule effect that varies by placement.
 - type: paragraph
   text: "Choice D is incorrect. The differences do not cancel: daily leads by two near the window, while
     every-third-day leads by eight away from it, producing a six-survivor pooled difference."
