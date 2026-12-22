@@ -37,25 +37,23 @@ rationale:
     The greatest integer is 4; it satisfies both original inequalities, and the next integer 5 fails the
     strict upper bound.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts 3 from the right side 6 but fails to apply the resulting bound
-    x ≥ 3 when combining the inequalities, reporting 0.
+  text: Choice A is incorrect. Reverses the subtraction in 6 − 3 and reports −3 as the lower bound.
 - type: paragraph
-  text: Choice B is incorrect. Treats the strict bound x < 5 as x ≤ −3 after moving the endpoint across
-    zero, then reports −3.
+  text: Choice B is incorrect. Reverses the subtraction in 6 − 3 and then subtracts the offset once
+    more, reporting −4.
 - type: paragraph
-  text: Choice C is incorrect. Finds the correct interval 3 ≤ x < 5 but reports its lower endpoint rather
-    than its greatest integer.
+  text: Choice C is incorrect. Subtracts the offset twice from 6, obtaining the false lower bound x ≥ 0,
+    then makes an additional one-unit subtraction and reports 1.
 distractors:
 - option: A
-  error: subtracts-offset-only
-  note: Subtracts 3 from the right side 6 but fails to apply the resulting bound x ≥ 3 when combining
-    the inequalities, reporting 0.
-- option: B
   error: reverses-isolation-order
-  note: Incorrectly subtracts 6 from 3 when isolating x in x + 3 ≥ 6, obtaining the false lower bound x ≥ −3, then reports that bound.
+  note: Reverses the subtraction in 6 − 3 and reports −9 as the lower bound.
+- option: B
+  error: over-subtracts-offset
+  note: Reverses 6 − 3 and subtracts the offset again, reporting −4 as the lower bound.
 - option: C
-  error: reports-lower-endpoint
-  note: Finds the correct interval 3 ≤ x < 5 but reports its lower endpoint rather than its greatest integer.
+  error: subtracts-offset-twice
+  note: Subtracts the offset twice from 6, then makes an additional one-unit subtraction and reports 1.
 skeleton: Find the greatest integer in the overlap of two linear inequalities.
 params:
   offset: 3
@@ -67,8 +65,8 @@ bindings:
   text: Which value is the greatest integer x that satisfies both x + <<offset>> ≥ <<minimum>> and x <
     <<upper>>?
 options:
-  A: −8
-  B: −3
-  C: '3'
+  A: −9
+  B: −4
+  C: '1'
   D: '4'
 key: D

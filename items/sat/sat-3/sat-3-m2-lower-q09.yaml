@@ -40,8 +40,8 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Reports the given circumference instead of calculating area.
 - type: paragraph
-  text: Choice D is incorrect. Uses a radius whose square is 40 after confusing the circumference coefficient
-    with a squared radius, giving 100π.
+  text: Choice D is incorrect. Treats the coefficient 10 in the circumference 10π as the radius, then
+    calculates π(10)² = 100π.
 distractors:
 - option: A
   error: uses-linear-radius
@@ -51,8 +51,7 @@ distractors:
   note: Reports the given circumference instead of calculating area.
 - option: D
   error: uses-diameter-in-radius-step
-  note: Uses a radius whose square is 40 after confusing the circumference coefficient with a squared
-    radius, giving 100π.
+  note: Treats the coefficient 10 in the circumference 10π as the radius, then calculates π(10)² = 100π.
 skeleton: Use circumference to determine a circle's radius, then calculate its area.
 params:
   circumference: 10
