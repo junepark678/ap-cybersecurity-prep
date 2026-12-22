@@ -56,8 +56,8 @@ rationale:
     moisture.
 - type: paragraph
   text: Choice A is incorrect. The printed comma introduces a supplementary relative clause, which
-    cannot begin with that here. Also, explains fails singular agreement under the proposed seal
-    reading.
+    cannot begin with that here. Also, the plural verb explain does not agree with the singular
+    antecedent under the proposed seal reading.
 - type: paragraph
   text: Choice C is incorrect. Which is followed by the nonfinite form explaining, leaving the supplementary
     clause without a finite verb.
@@ -68,7 +68,8 @@ distractors:
 - option: A
   error: supplementary-that-and-agreement
   note: The printed comma introduces a supplementary relative clause, which cannot begin with that
-    here. Also, explains fails singular agreement under the proposed seal reading.
+    here. Also, the plural verb explain does not agree with the singular antecedent under the proposed
+    seal reading.
 - option: C
   error: nonfinite-relative-clause
   note: Which is followed by the nonfinite form explaining, leaving the supplementary clause without
