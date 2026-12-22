@@ -1,0 +1,64 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-and-sum-coordinates
+  concept: linear-elimination
+  evidence_kind: two-linear-equations
+  direction: evaluate-coordinate-sum
+stem:
+- type: paragraph
+  text: The system \(7x+4y=37\) and \(3x−5y=36\) has solution \((x,y)\). What is \(x+y\)?
+rationale:
+- type: paragraph
+  text: 'Multiply the first equation by 5 and the second by 4, then add: \(47x=329\), so \(x=7\). Substitution
+    into \(7x+4y=37\) gives \(y=-3\), hence \(x+y=4\). For an independent route, solve the first equation
+    as \(y=(37-7x)/4\), substitute into \(3x-5y=36\), and obtain \(47x=329\), again giving \(x=7,y=-3\)
+    and sum 4.'
+distractors:
+- value: '-10'
+  error: subtracts-coordinates
+  note: Finds \((7,-3)\) but calculates \(y-x=-3-7=-10\) instead of \(x+y\).
+- value: '10'
+  error: adds-coordinate-magnitudes
+  note: Finds \((7,-3)\) but adds magnitudes, \(7+3=10\), rather than the signed coordinates.
+- value: '-4'
+  error: reverses-coordinate-order
+  note: Finds \((7,-3)\) but reports the negative of the requested sum, \(-[7+(-3)]=-4\).
+skeleton: Solve a two-equation linear system by elimination, then combine its coordinates.
+params:
+  a: 7
+  b: 4
+  c: 37
+  d: 3
+  e: -5
+  f: 36
+task: What is \(x+y\)?
+bindings:
+- in: stem
+  text: The system \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x<<e>>y=<<f>>\) has solution \((x,y)\). What is
+    \(x+y\)?
+key:
+- '4'
