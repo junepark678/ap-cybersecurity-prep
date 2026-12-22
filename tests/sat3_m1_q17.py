@@ -277,42 +277,55 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-3-m1-q22") if item is None else item
-    x1, y1, x2, y2, target = checks.inputs(
+    comp_slope, comp_intercept, target = checks.inputs(
         item,
-        "x1",
-        "y1",
-        "x2",
-        "y2",
+        "composition_slope",
+        "composition_intercept",
         "target",
-        task="What is \\(f(6)\\)?",
+        task="What is \\(f(2)\\)?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is \(f(<<target>>)\)?",  # noqa: E501
+                r"A decreasing linear function \(f\) satisfies "
+                r"\(f(f(x))=<<composition_slope>>x+<<composition_intercept>>\) "
+                r"for all real \(x\). What is \(f(<<target>>)\)?",
             )
         ],
     )
-    slope = (y2 - y1) / (x2 - x1)
-    intercept = y1 - slope * x1
-    v1 = slope * target + intercept
-    v2 = y1 + (y2 - y1) * (target - x1) / (x2 - x1)
+    checks.need(comp_slope > 0, "composition slope must be positive")
+    import math
+
+    root = math.isqrt(comp_slope.numerator)
     checks.need(
-        v1 == v2 == y2 and target == x2,
-        "line evaluation methods disagree with the directly supplied pair",
+        comp_slope.denominator == 1 and root**2 == comp_slope,
+        "composition slope is not a square",
     )
+    slope = Fraction(-root)
+    intercept = comp_intercept / (slope + 1)
+    value = slope * target + intercept
+    # Expand f(f(x)) at the requested input as an independent direct check.
+    direct_composition = slope * value + intercept
+    expected_composition = comp_slope * target + comp_intercept
+    checks.need(
+        slope**2 == comp_slope
+        and intercept * (slope + 1) == comp_intercept
+        and direct_composition == expected_composition,
+        "coefficient comparison and direct composition disagree",
+    )
+    checks.need(value == -10, "function evaluation differs from intended answer")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, v in opts.items() if v == v1])
+    checks.keyed(item, [letter for letter, v in opts.items() if v == value])
     wrong = {
-        "slope-sign": Fraction(2),
-        "intercept-as-value": intercept - 1,
-        "copies-first-output": y1,
+        "multiplies-intercept-by-input": intercept * target,
+        "reports-slope": slope,
+        "ignores-decreasing-condition": root * target + comp_intercept / (root + 1),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"line slope {slope}, intercept {intercept}, f({target})={v1}",
-        ["slope-intercept equation", "point-to-point change"],
+        f"line slope {slope}, intercept {intercept}, f({target})={value}",
+        ["coefficient comparison in f(f(x))", "direct substitution into the composition"],
     )
 
 
@@ -343,3 +356,21 @@ def test_changed_q17_param_fails() -> None:
 
     with pytest.raises(checks.CheckFailure):
         q17(item)
+
+
+def test_changed_q22_key_fails() -> None:
+    item = checks.load("sat-3-m1-q22")
+    item["key"] = "B"
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q22(item)
+
+
+def test_changed_q22_composition_fails() -> None:
+    item = checks.load("sat-3-m1-q22")
+    item["params"]["composition_intercept"] = 10
+    import pytest
+
+    with pytest.raises(checks.CheckFailure):
+        q22(item)
