@@ -163,7 +163,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 "Fit a least-squares line to the plotted data. What depth does the model "
                 "predict for day <<day>>?",
             ),
-            checks.bound("figure", "Monitoring well depth by day", "title"),
+            checks.bound("figure", "Monitoring well depth", "title"),
             checks.bound("figure", "Day", "x_label"),
             checks.bound("figure", "Depth (m)", "y_label"),
             checks.bound("figure", "<<x1>>, <<x2>>, <<x3>>, <<x4>>", "points.x"),
@@ -197,9 +197,16 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "3.3*x+1.5",
-                "reads": "least-squares regression line from the plotted points",
+                "reads": (
+                    "after entering the four paired observations in the calculator data table "
+                    "and selecting a linear fit, graph its fitted line"
+                ),
             },
-            {"op": "evaluate", "expr": "3.3*5+1.5", "reads": "18"},
+            {
+                "op": "evaluate",
+                "expr": "3.3*5+1.5",
+                "reads": "substitute day 5 into the fitted line to predict 18 meters",
+            },
         ],
         "calculator path does not fit and evaluate the model",
     )

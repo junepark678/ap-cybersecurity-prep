@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="226" height="422" viewBox="0 0 226 422" role="img" font-family="sans-serif" font-size="12">
-<title>Monitoring well depth by day</title>
+<title>Monitoring well depth</title>
 <rect width="226" height="422" fill="#ffffff"/>
 <g id="frame" data-kind="scatterplot" data-ymin="0" data-ymax="20" data-left="62" data-top="40" data-scale="16" data-xmin="0" data-xmax="5" data-xscale="28">
-<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Monitoring well depth by day</text>
+<text class="title" x="62" y="22" font-weight="bold" fill="#111111">Monitoring well depth</text>
 <g class="grid" stroke="#d0d0d0" stroke-width="0.6">
 <line x1="62" y1="360" x2="202" y2="360"/>
 <line x1="62" y1="344" x2="202" y2="344"/>
