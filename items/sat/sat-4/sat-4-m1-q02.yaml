@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-squares-linearization
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expression
+  direction: simplify-square-difference
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \((x+6)^{2}-(x-6)^{2}\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Using the difference of squares, the expression is ((x + 6) − (x − 6))((x
+    + 6) + (x − 6)) = 12 · 2x = 24x. Expanding separately also gives x² + 12x + 36 − (x² − 12x + 36) =
+    24x.
+- type: paragraph
+  text: Choice A is incorrect. Keeps the 12x term from the first square but drops the subtraction of the
+    second square.
+- type: paragraph
+  text: Choice B is incorrect. Combines the two linear contributions as 12x + 6x rather than 12x + 12x.
+- type: paragraph
+  text: Choice C is incorrect. Uses 10x as the combined linear contribution, then doubles it to obtain
+    20x.
+distractors:
+- option: A
+  error: half-linear-coefficient
+  note: Keeps the 12x term from the first square but drops the subtraction of the second square.
+- option: B
+  error: adds-instead-of-doubling
+  note: Combines the two linear contributions as 12x + 6x rather than 12x + 12x.
+- option: C
+  error: uses-shift-as-factor
+  note: Uses 10x as the combined linear contribution, then doubles it to obtain 20x.
+skeleton: Expand the two squared binomials and combine like terms, or use the difference of squares.
+params:
+  shift: 6
+  power: 2
+task: Which expression is equivalent to
+bindings:
+- in: stem
+  text: Which expression is equivalent to \((x+<<shift>>)^{<<power>>}-(x-<<shift>>)^{<<power>>}\)?
+options:
+  A: 12x
+  B: 18x
+  C: 20x
+  D: 24x
+key: D
