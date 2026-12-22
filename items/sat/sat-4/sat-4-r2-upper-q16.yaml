@@ -54,7 +54,9 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. An opening em dash is not paired with the closing comma.
 - type: paragraph
-  text: Choice C is incorrect. An opening parenthesis must close with a parenthesis, not a comma.
+  text: Choice C is incorrect. The parenthesis is correctly closed, but the comma immediately after
+    it improperly separates the full subject “The lead researcher (who coordinates the technicians’
+    sampling schedule)” from the verb “considers.”
 - type: paragraph
   text: Choice D is incorrect. The closing comma has no matching opening punctuation for the supplementary
     clause.
@@ -63,8 +65,10 @@ distractors:
   error: em-dash-comma-mismatch
   note: An opening em dash is not paired with the closing comma.
 - option: C
-  error: parenthesis-comma-mismatch
-  note: An opening parenthesis must close with a parenthesis, not a comma.
+  error: comma-after-closed-parenthesis
+  note: The parenthesis is correctly closed, but the comma immediately after it improperly separates
+    the full subject “The lead researcher (who coordinates the technicians’ sampling schedule)”
+    from the verb “considers.”
 - option: D
   error: missing-opener
   note: The closing comma has no matching opening punctuation for the supplementary clause.
