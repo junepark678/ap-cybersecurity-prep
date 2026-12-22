@@ -27,11 +27,11 @@ fingerprint:
   task_shape: corrected-frequency-mean
   concept: weighted-arithmetic-mean
   evidence_kind: value-frequency-table
-  direction: correct-one-observation
+  direction: infer-correction-count
 stem:
 - type: paragraph
-  text: A technician records the number of measurements at each listed value. One measurement listed as
-    23 was later found to be 17. The table shows the original counts.
+  text: A technician records measurements using the frequency table. An audit finds that some values listed
+    as 23 should be 17. After correction, the mean is 14.75.
 - type: table
   columns:
   - Measurement value
@@ -48,25 +48,24 @@ stem:
   alt: Measurement value 8, Number of measurements 2. Measurement value 12, Number of measurements 3.
     Measurement value 17, Number of measurements 4. Measurement value 23, Number of measurements 3.
 - type: paragraph
-  text: Using the corrected data, what is the mean measurement value?
+  text: What fraction of measurements originally listed as 23 are still listed as 23?
 rationale:
 - type: paragraph
-  text: The original weighted total is 8(2)+12(3)+17(4)+23(3)=189, and there are 2+3+4+3=12 measurements.
-    Replacing one 23 by 17 reduces the total by 6, so the corrected total is 183 and its mean is 183/12=15.25.
-    As a check, the original mean is 189/12=15.75, and changing one value by −6 changes the mean by −6/12=−0.5,
-    giving 15.25.
+  text: The original weighted total is 8(2)+12(3)+17(4)+23(3)=189, with 12 measurements. A mean of 14.75
+    implies a corrected total of 14.75(12)=177, a decrease of 12. Each changed value lowers the total by
+    23−17=6, so 12/6=2 of the 3 original 23s were changed. One remains, so the fraction is 1/3.
 distractors:
-- value: '15.75'
-  error: ignores-correction
-  note: 'Uses the original total 189 and count 12 without changing the misreported value: 189/12=15.75.'
-- value: '15.00'
-  error: unweighted-value-mean
-  note: 'Averages the four distinct values without their frequencies: (8+12+17+23)/4=15.'
-- value: '14.75'
-  error: applies-correction-twice
-  note: Subtracts the 6-unit correction twice, giving (189−12)/12=14.75.
-skeleton: Compute a weighted mean from a frequency table, adjust one recorded value, and divide by the
-  total frequency.
+- value: '2/3'
+  error: reports-changed-fraction
+  note: 'Two of the three original 23s were changed, so 2/3 is the fraction changed, not remaining.'
+- value: '1/6'
+  error: divides-remaining-count-by-total
+  note: 'One 23 remains, but divides by all 6 measurements at 17 or 23 rather than the original three 23s.'
+- value: '1/4'
+  error: divides-remaining-count-by-all
+  note: 'One 23 remains, but divides by all 4 distinct values listed in the table.'
+skeleton: Infer the count of corrected observations from a weighted total change, then form the remaining
+  fraction within the original frequency.
 params:
   v1: 8
   n1: 2
@@ -77,12 +76,16 @@ params:
   high: 23
   n4: 3
   corrected: 17
-task: Using the corrected data, what is the mean measurement value?
+  observed_mean: 14.75
+task: What fraction of measurements originally listed as 23 are still listed as 23?
 bindings:
 - in: stem
   at: '0'
-  text: A technician records the number of measurements at each listed value. One measurement listed as
-    <<high>> was later found to be <<corrected>>. The table shows the original counts.
+  text: A technician records measurements using the frequency table. An audit finds that some values listed
+    as <<high>> should be <<corrected>>. After correction, the mean is <<observed_mean>>.
+- in: stem
+  at: '2'
+  text: What fraction of measurements originally listed as <<high>> are still listed as <<high>>?
 - in: stem
   at: 1.columns.0
   text: Measurement value
@@ -114,8 +117,8 @@ bindings:
   at: 1.rows.3.1
   text: <<n4>>
 key:
-- '15.25'
+- '1/3'
 calculator_path:
 - op: evaluate
-  expr: (8*2+12*3+17*4+23*3-6)/(2+3+4+3)
-  reads: the corrected weighted mean from the table
+  expr: (3-(189-14.75*12)/(23-17))/3
+  reads: the fraction of the original 23s that remain unchanged
