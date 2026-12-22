@@ -30,56 +30,47 @@ fingerprint:
   direction: find-expression-value
 stem:
 - type: paragraph
-  text: Solve the equation \(3(2x-5)+4(x+1)=2(3x+2)+14\). What is the value of \(4x+9\)?
+  text: Find r and then evaluate the expression. Find r such that \(3(2x-5)+4(x+1)=r(3x+2)+14\) has no solution. Then, when \(r=4\), what is the value of \(4x+9\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Distributing gives \(6x-15+4x+4=6x+4+14\), so \(10x-11=6x+18\) and \(4x=29\).
-    Thus \(x=29/4\), and \(4x+9=29+9=38\). As a check, substituting \(x=29/4\) in the original equation
-    gives \(61.5=61.5\), and the requested expression is therefore 38.
+  text: >-
+    Choice D is correct. Distributing gives \(10x-11=3rx+2r+14\). For the equation to have no solution, the coefficients of \(x\) must match, so \(10=3r\) and \(r=10/3\). The constants are then \(-11\) and \(20/3+14=62/3\), which are unequal, confirming there is no solution. For the requested second equation, set \(r=4\): \(10x-11=12x+22\), so \(-33=2x\) and \(x=-33/2\). Therefore \(4x+9=-66+9=-57\).
 - type: paragraph
-  text: Choice A is incorrect. A sign error while moving constants can produce \(4x=-1\), or \(x=-1/4\).
-    Substitution into the requested expression then gives \(4(-1/4)+9=8\).
+  text: Choice A is incorrect. It omits the final \(+9\) when evaluating \(4x+9\), reporting \(4x=-66\).
 - type: paragraph
-  text: Choice B is incorrect. After correctly finding \(4x=29\), using 2 instead of the given 9 in the
-    final expression gives \(29+2=31\).
+  text: Choice B is incorrect. An arithmetic error that changes the right-side constant 22 to 25 leads to \(x=-18\); substituting gives \(-63\).
 - type: paragraph
-  text: Choice C is incorrect. After correctly finding \(4x=29\), an addition error of one gives \(29+8=37\)
-    instead of adding 9.
+  text: Choice C is incorrect. Using 6 instead of 9 in the requested expression gives \(4(-33/2)+6=-60\).
 distractors:
 - option: A
-  error: constant-transfer-sign
-  note: A sign error while moving constants can produce \(4x=-1\), or \(x=-1/4\). Substitution into the
-    requested expression then gives \(4(-1/4)+9=8\).
+  error: omits-target-constant
+  note: Reporting \(4x=-66\) without adding 9 gives \(-66\).
 - option: B
-  error: misreads-expression-constant
-  note: After correctly finding \(4x=29\), using 2 instead of the given 9 in the final expression gives
-    \(29+2=31\).
+  error: right-constant-arithmetic-error
+  note: Changing the right-side constant 22 to 25 leads to \(x=-18\), which gives \(-63\) in the target expression.
 - option: C
-  error: final-addition-error
-  note: After correctly finding \(4x=29\), an addition error of one gives \(29+8=37\) instead of adding
-    9.
-skeleton: Distribute and combine terms, isolate the variable, then evaluate a linear expression at the
-  solution.
+  error: misreads-target-constant
+  note: Using 6 instead of 9 in the requested expression gives \(-60\).
+skeleton: Identify the multiplier that makes the linear coefficients equal and verify the constants differ; then solve a different nonzero instance and evaluate the expression.
 params:
   a: 3
   b: 2
   c: 5
   d: 4
   e: 1
-  f: 2
+  f: 4
   g: 3
   h: 2
   j: 14
   k: 4
   m: 9
-task: What is the value of \(4x+9\)?
+task: Find r and then evaluate the expression.
 bindings:
 - in: stem
-  text: Solve the equation \(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=<<f>>(<<g>>x+<<h>>)+<<j>>\). What is the
-    value of \(<<k>>x+<<m>>\)?
+  text: Find r and then evaluate the expression. Find r such that \(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\) has no solution. Then, when \(r=<<f>>\), what is the value of \(<<k>>x+<<m>>\)?
 options:
-  A: '8'
-  B: '31'
-  C: '37'
-  D: '38'
+  A: '-66'
+  B: '-63'
+  C: '-60'
+  D: '-57'
 key: D

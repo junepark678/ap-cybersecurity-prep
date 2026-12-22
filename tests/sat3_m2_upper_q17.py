@@ -186,42 +186,49 @@ def q20(item):
 def q21(item):
     a, b, c, d, e, f, g, h, j, k, m = inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        "h",
-        "j",
-        "k",
-        "m",
-        task="What is the value of \\(4x+9\\)?",
+        "a", "b", "c", "d", "e", "f", "g", "h", "j", "k", "m",
+        task="Find r and then evaluate the expression.",
         bindings=[
             bound(
                 "stem",
-                "Solve the equation \\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=<<f>>(<<g>>x+<<h>>)+<<j>>\\). What is the value of \\(<<k>>x+<<m>>\\)?",  # noqa: E501
+                "Find r and then evaluate the expression. Find r such that "
+                "\\(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\\) "
+                "has no solution. Then, when \\(r=<<f>>\\), what is the value of "
+                "\\(<<k>>x+<<m>>\\)?",
             )
         ],
     )
-    coeff = a * b + d - f * g
-    rhs = f * h + j + a * c - d * e
+    expected_params = (3, 2, 5, 4, 1, 4, 3, 2, 14, 4, 9)
+    need((a, b, c, d, e, f, g, h, j, k, m) == expected_params, "q21 parameters differ")
+    lhs_x = a * b + d
+    calibrated_r = lhs_x / g
+    lhs_constant = -a * c + d * e
+    rhs_constant = calibrated_r * h + j
+    need(lhs_x == calibrated_r * g, "calibration does not equate coefficients")
+    need(lhs_constant != rhs_constant, "calibrated equation does not have unequal constants")
+    need(calibrated_r == Fraction(10, 3), "calibrated multiplier differs")
+    coeff = lhs_x - f * g
+    rhs = f * h + j - lhs_constant
     x = rhs / coeff
-    need(a * (b * x - c) + d * (x + e) == f * (g * x + h) + j, "solution fails original equation")
+    need(a * (b * x - c) + d * (x + e) == f * (g * x + h) + j, "solution fails specified equation")
     answer = k * x + m
     need(answer == ((k * rhs) + m * coeff) / coeff, "direct expression computation disagrees")
+    need((x, answer) == (Fraction(-33, 2), Fraction(-57)), "q21 solved instance differs")
+    arithmetic_error_x = (25 - lhs_constant) / (lhs_x - f * g)
+    need(arithmetic_error_x == -18, "q21 constant-arithmetic distractor differs")
     opts = numeric_options(item)
-    keyed(item, [L for L, v in opts.items() if v == answer])
+    keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "constant-transfer-sign": k * Fraction(-1, 4) + m,
-        "misreads-expression-constant": k * x + 2,
-        "final-addition-error": k * x + 8,
+        "omits-target-constant": k * x,
+        "right-constant-arithmetic-error": k * arithmetic_error_x + m,
+        "misreads-target-constant": k * x + 6,
     }
     for d0 in item["distractors"]:
         need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
     return record(
-        "exact", f"x={x}; target={answer}", ["expand and solve", "substitute solution into target"]
+        "exact",
+        f"no-solution coefficient r={calibrated_r}; specified instance x={x}, target={answer}",
+        ["match coefficients and compare constants", "solve the separate equation and evaluate"],
     )
 
 
