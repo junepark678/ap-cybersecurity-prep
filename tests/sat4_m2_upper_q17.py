@@ -82,37 +82,25 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     checks.need(item["slot"]["calculator_use"] == "graph", "calculator policy changed")
-    checks.need(
-        item["calculator_path"]
-        == [
-            {"op": "plot", "expr": "2*x^2-9*x+1", "reads": "The quadratic function."},
-            {"op": "plot", "expr": "x+13", "reads": "The line."},
-            {
-                "op": "plot",
-                "expr": "2*x^2-9*x+1-(x+13)",
-                "reads": (
-                    "Set the functions equal: 2x^2-10x-12=0. The zeros are (−1,0) and (6,0), "
-                    "so their midpoint input is 2.5."
-                ),
-            },
-            {
-                "op": "evaluate",
-                "expr": "abs((2.5+13)-(2*2.5^2-9*2.5+1))",
-                "reads": (
-                    "At x=2.5, the line gives 15.5 and the quadratic gives −9, so the vertical "
-                    "distance is |15.5−(−9)|=24.5."
-                ),
-            },
-        ],
-        "graph evidence mismatch",
-    )
+    checks.need(item["calculator_path"] == [
+        {"op": "plot", "expr": "2*x^2-9*x+1", "reads": "The quadratic function."},
+        {"op": "plot", "expr": "3*x+33", "reads": "The line."},
+        {"op": "plot", "expr": "2*x^2-9*x+1-(3*x+33)", "reads": (
+            "Set the functions equal: 2x^2-12x-32=0. The zeros are (−2,0) and (8,0), "
+            "so their midpoint input is 3."
+        )},
+        {"op": "evaluate", "expr": "abs((3*3+33)-(2*3^2-9*3+1))", "reads": (
+            "At x=3, the line gives 42 and the quadratic gives −8, so the vertical "
+            "distance is |42−(−8)|=50."
+        )},
+    ], "graph evidence mismatch")
     disc = (a + m) ** 2 - 4 * lead * (b - n)
     root_disc = isqrt(int(disc))
     roots = ((a + m - root_disc) // (2 * lead), (a + m + root_disc) // (2 * lead))
     checks.need(
         root_disc * root_disc == disc
-        and (lead, a, b, m, n) == (2, 9, 1, 1, 13)
-        and roots == (-1, 6),
+        and (lead, a, b, m, n) == (2, 9, 1, 3, 33)
+        and roots == (-2, 8),
         "intersection inputs changed",
     )
     midpoint = Fraction(sum(roots), 2)
@@ -120,10 +108,10 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     y_quad = lead * midpoint**2 - a * midpoint + b
     gap = abs(y_line - y_quad)
     checks.need(
-        (y_line, y_quad, gap) == (Fraction(31, 2), -9, Fraction(49, 2)),
+        (midpoint, y_line, y_quad, gap) == (3, 42, -8, 50),
         "midpoint gap calculation changed",
     )
-    checks.need(item["key"] == ["24.5"], "SPR key changed")
+    checks.need(item["key"] == ["50"], "SPR key changed")
     wrong = {
         "reports-line-value": y_line,
         "absolute-quadratic-value": abs(y_quad),
@@ -134,13 +122,11 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "distractor calculations changed",
     )
     return checks.record(
-        "49/2", "roots −1 and 6; midpoint 2.5; outputs 15.5 and −9; gap 24.5", [
-            "solve the quadratic for both crossings, average their x-coordinates, "
-            "evaluate both curves, and subtract",
-            "compute vertical distance from the absolute difference of the two outputs",
-        ]
+        "exact", "roots −2 and 8; midpoint 3; outputs 42 and −8; gap 50",
+        ["solve for crossings, average inputs, and evaluate both curves",
+         "find the vertical gap from the absolute difference of outputs"],
+        [Fraction(50)],
     )
-
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q19") if item is None else item

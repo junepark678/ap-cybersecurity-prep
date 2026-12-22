@@ -30,50 +30,50 @@ fingerprint:
   direction: midpoint-vertical-gap
 stem:
 - type: paragraph
-  text: The graphs of \(y=2x^2-9x+1\) and \(y=1x+13\) intersect twice. Find the midpoint of the intersection x-coordinates. What is the vertical distance between the graphs at that x-coordinate?
+  text: The graphs of \(y=2x^2-9x+1\) and \(y=3x+33\) intersect twice. Find the midpoint of the intersection x-coordinates. What is the vertical distance between the graphs at that x-coordinate?
 
 rationale:
 - type: paragraph
   text: >-
-    Set the expressions equal: \(2x^2-9x+1=x+13\), so \(2x^2-10x-12=0=2(x+1)(x-6)\).
-    The intersection x-coordinates are \(-1\) and \(6\), whose midpoint is \(2.5\).
-    At \(x=2.5\), the quadratic gives \(2(2.5)^2-9(2.5)+1=-9\), while the line gives
-    \(2.5+13=15.5\). Their vertical distance is \(15.5-(-9)=24.5\).
+    Set the expressions equal: \(2x^2-9x+1=3x+33\), so \(2x^2-12x-32=0=2(x+2)(x-8)\).
+    The intersection x-coordinates are \(-2\) and \(8\), whose midpoint is \(3\).
+    At \(x=3\), the quadratic gives \(2(3)^2-9(3)+1=-8\), while the line gives
+    \(3(3)+33=42\). Their vertical distance is \(42-(-8)=50\).
 distractors:
-- value: '15.5'
+- value: '42'
   error: reports-line-value
   note: Reports the line's value at the midpoint and does not subtract the quadratic's value.
-- value: '9'
+- value: '8'
   error: absolute-quadratic-value
   note: Reports the absolute value of the quadratic's output alone.
-- value: '6.5'
+- value: '34'
   error: adds-signed-outputs
-  note: Adds the outputs 15.5 and −9 instead of finding their vertical distance.
+  note: Adds the outputs 42 and −8 instead of finding their vertical distance.
 skeleton: Equate a quadratic and a line, find the midpoint of their two intersection inputs, then
   calculate the vertical distance between their outputs there.
 params:
   quad_lead: 2
   quad_linear: 9
   quad_const: 1
-  line_slope: 1
-  line_intercept: 13
+  line_slope: 3
+  line_intercept: 33
 task: What is the vertical distance between the graphs at that x-coordinate?
 bindings:
 - in: stem
   text: The graphs of \(y=<<quad_lead>>x^2-<<quad_linear>>x+<<quad_const>>\) and \(y=<<line_slope>>x+<<line_intercept>>\) intersect twice. Find the midpoint of the intersection x-coordinates. What is the vertical distance between the graphs at that x-coordinate?
 
 key:
-- '24.5'
+- '50'
 calculator_path:
 - op: plot
   expr: 2*x^2-9*x+1
   reads: The quadratic function.
 - op: plot
-  expr: x+13
+  expr: 3*x+33
   reads: The line.
 - op: plot
-  expr: 2*x^2-9*x+1-(x+13)
-  reads: 'Set the functions equal: 2x^2-10x-12=0. The zeros are (−1,0) and (6,0), so their midpoint input is 2.5.'
+  expr: 2*x^2-9*x+1-(3*x+33)
+  reads: 'Set the functions equal: 2x^2-12x-32=0. The zeros are (−2,0) and (8,0), so their midpoint input is 3.'
 - op: evaluate
-  expr: abs((2.5+13)-(2*2.5^2-9*2.5+1))
-  reads: At x=2.5, the line gives 15.5 and the quadratic gives −9, so the vertical distance is |15.5−(−9)|=24.5.
+  expr: abs((3*3+33)-(2*3^2-9*3+1))
+  reads: At x=3, the line gives 42 and the quadratic gives −8, so the vertical distance is |42−(−8)|=50.
