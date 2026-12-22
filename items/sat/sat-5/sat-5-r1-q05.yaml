@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: grouped-savings-contrast
+  concept: pooled-and-subgroup-results
   evidence_kind: qualified-comparison
   direction: precision
 passage:
@@ -32,45 +32,45 @@ passage:
   paragraphs:
   - A regional survey combined household energy bills into one average before comparing neighborhoods.
     When analysts sorted the records by building age, they found that older homes showed larger
-    savings after insulation upgrades, while newer homes showed little change. The overall average
-    still described the sample, but it concealed this contrast between groups. The revised comparison
-    is more ______ because it retains both patterns instead of letting one obscure the other.
+    savings after insulation upgrades, while newer homes showed little change. The revised display
+    places the overall average beside the results for each age group. Placed together, these figures
+    offer a more ______ view of the survey.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
 options:
   A: nuanced
   B: conclusive
-  C: uniform
-  D: predictive
+  C: generalizable
+  D: replicable
 key: A
 support:
   quotes:
   - older homes showed larger savings after insulation upgrades, while newer homes showed little
     change
-  - it concealed this contrast between groups
+  - The revised display places the overall average beside the results for each age group
 rationale:
 - type: paragraph
-  text: Choice A is correct. Retaining the distinct savings patterns for older and newer homes preserves
-    meaningful differences that the single overall average concealed.
+  text: Choice A is correct. The overall average and the contrasting age-group outcomes present
+    more than one meaningful aspect of the survey, making the revised comparison nuanced.
 - type: paragraph
-  text: Choice B is incorrect. The age-group breakdown describes different observed patterns, but
-    it does not establish a definitive cause or conclusion.
+  text: Choice B is incorrect. The breakdown presents additional views of the same survey but does
+    not make its findings more definitive.
 - type: paragraph
-  text: Choice C is incorrect. The comparison retains the contrast between larger savings in older
-    homes and little change in newer homes; it does not make those results uniform.
+  text: Choice C is incorrect. Showing age groups within this survey does not establish that the
+    results apply to other populations.
 - type: paragraph
-  text: Choice D is incorrect. The revised comparison describes observed savings patterns and makes
-    no prediction.
+  text: Choice D is incorrect. Displaying subgroup results does not provide a procedure for repeating
+    the survey.
 distractors:
 - option: B
-  error: overstated-certainty
-  note: The age-group breakdown describes different observed patterns, but it does not establish
-    a definitive cause or conclusion.
+  error: certainty
+  note: The breakdown presents additional views of the same survey but does not make its findings
+    more definitive.
 - option: C
-  error: erases-contrast
-  note: The comparison retains the contrast between larger savings in older homes and little change
-    in newer homes; it does not make those results uniform.
+  error: scope-overreach
+  note: Showing age groups within this survey does not establish that the results apply to other
+    populations.
 - option: D
-  error: unsupported-forecast
-  note: The revised comparison describes observed savings patterns and makes no prediction.
+  error: method-confusion
+  note: Displaying subgroup results does not provide a procedure for repeating the survey.

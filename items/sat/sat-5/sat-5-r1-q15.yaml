@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: historical-organization-records
-  concept: guest-attendance-and-unresolved-use
+  concept: attendance-and-position-record-limits
   evidence_kind: attendance-and-minutes
   direction: qualified-inference
 passage:
@@ -43,39 +43,35 @@ stem:
 options:
   A: All guests supported keeping the bathhouse public, while all voting members favored a private
     club.
-  B: The guest entries establish that the tenants and shopkeepers favored keeping the bathhouse
-    open to the public.
+  B: The guest entries establish that tenants and shopkeepers favored keeping the bathhouse open
+    to the public.
   C: The association had decided to make the bathhouse a private club before the recorded debates.
-  D: The records show broader interest and disagreement about use, but do not link positions to
-    particular attendees.
+  D: The records show broader interest and disagreement about use, but the minutes rarely identify
+    individual positions.
 key: D
 support:
   quotes:
-  - listed voting members in one column and guests in another
   - several tenants and nearby shopkeepers appear under guests
-  - disagreement over whether it should remain open to the public or become a private club
   - They rarely identify which attendees took either position
 rationale:
 - type: paragraph
-  text: Choice D is correct. Guests are listed separately from voting members, and the minutes record
-    disagreement without assigning positions to individuals.
+  text: Choice D is correct. The attendance sheets include tenants and shopkeepers as guests, and
+    the minutes report both support for keeping the bathhouse and disagreement about its use. Because
+    the minutes rarely identify which attendees took either position, the records do not reliably
+    connect positions to particular people.
 - type: paragraph
-  text: Choice A is incorrect. The minutes report disagreement but rarely identify which attendees
-    held either position.
+  text: Choice A is incorrect. The records do not assign either position to guests or voting members.
 - type: paragraph
-  text: Choice B is incorrect. The guest entries show attendance, but the minutes rarely identify
-    which attendees supported either proposed use.
+  text: Choice B is incorrect. Guest listings establish attendance, not the guests’ views.
 - type: paragraph
-  text: Choice C is incorrect. The minutes report disagreement about future use and do not record
-    a final decision.
+  text: Choice C is incorrect. The passage describes debate and disagreement, not an earlier decision.
 distractors:
 - option: A
   error: invented-alignment
-  note: The minutes report disagreement but rarely identify which attendees held either position.
+  note: The records do not assign either position to guests or voting members.
 - option: B
-  error: attendance-as-position
-  note: The guest entries show attendance, but the minutes rarely identify which attendees supported
-    either proposed use.
+  error: guest-position-inference
+  note: Guest listings establish attendance, not the guests’ views.
 - option: C
-  error: unsupported-decision
-  note: The minutes report disagreement about future use and do not record a final decision.
+  error: invented-prior-decision
+  note: The passage describes debate and disagreement, not an earlier decision.

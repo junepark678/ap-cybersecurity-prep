@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: purpose-structure
-  concept: attendance-and-open-agenda
+  concept: absence-qualifies-plan-scope
   evidence_kind: supporting-detail
   direction: recommendation
 passage:
@@ -40,10 +40,10 @@ stem:
   text: Which choice best describes the function of the detail that the two neighborhood groups
     missed the final meeting?
 options:
-  A: It identifies groups with proposals who were absent when the plan was finalized.
-  B: It establishes that the delegates had already reached agreement before the meeting began.
-  C: It shifts attention from the negotiations to the biographies of the delegates.
-  D: It demonstrates that the final agreement was rejected by every group represented.
+  A: 'It marks a limit of the signed plan: absent groups had proposals on its unresolved use.'
+  B: It shows that repair and event provisions were settled before delegates gathered.
+  C: It redirects the report from the plan to delegates’ personal histories.
+  D: It indicates that every group represented at the meeting rejected the signed provisions.
 key: A
 support:
   quotes:
@@ -51,28 +51,28 @@ support:
   - it leaves the theater’s future use for another session
 rationale:
 - type: paragraph
-  text: Choice A is correct. The detail names two groups with proposals about future use and says
-    they missed the final meeting; the plan leaves that question for another session. Together,
-    these facts show why the report mentions their attendance without establishing that their absence
-    caused the open issue or that their views were never considered.
+  text: Choice A is correct. The report says the groups had proposals on future use and missed the
+    final meeting, while the signed plan leaves that question for another session. Their absence
+    marks a limit on the plan’s scope without showing that they had never participated.
 - type: paragraph
-  text: Choice B is incorrect. The report gives no timing for when agreement was reached; it says
-    only that delegates agreed on the listed provisions and signed a plan.
+  text: Choice B is incorrect. The report says delegates agreed on those provisions; it does not
+    say when the agreement was reached.
 - type: paragraph
-  text: Choice C is incorrect. The detail concerns two groups’ attendance and proposals, not the
-    delegates’ personal histories.
+  text: Choice C is incorrect. The attendance detail concerns groups’ proposals and the plan’s unresolved
+    use, not delegates’ biographies.
 - type: paragraph
-  text: Choice D is incorrect. The report says the delegates signed provisions on repairs and events;
-    it does not say any group rejected them.
+  text: Choice D is incorrect. The report says two groups missed the final meeting and that delegates
+    signed the agreed provisions.
 distractors:
 - option: B
-  error: false-timing
-  note: The report gives no timing for when agreement was reached; it says only that delegates agreed
-    on the listed provisions and signed a plan.
+  error: timing-inference
+  note: The report says delegates agreed on those provisions; it does not say when the agreement
+    was reached.
 - option: C
-  error: wrong-topic
-  note: The detail concerns two groups’ attendance and proposals, not the delegates’ personal histories.
+  error: topic-shift
+  note: The attendance detail concerns groups’ proposals and the plan’s unresolved use, not delegates’
+    biographies.
 - option: D
-  error: unsupported-rejection
-  note: The report says the delegates signed provisions on repairs and events; it does not say any
-    group rejected them.
+  error: rejection-inference
+  note: The report says two groups missed the final meeting and that delegates signed the agreed
+    provisions.

@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: controlled-materials-test
-  concept: sound-and-herb-germination
+  concept: within-trial-germination-association
   evidence_kind: comparative-measurement
   direction: support-specific-treatment
 passage:
@@ -51,24 +51,22 @@ support:
   - a larger share of seeds on the sound-exposed trays had sprouted
 rationale:
 - type: paragraph
-  text: Choice A is correct. The greater share sprouting on tone-exposed trays is the measured outcome
-    supporting an effect on germination.
+  text: Choice A is correct. The larger share sprouting on tone-exposed trays after ten days supports
+    an association with tone exposure in this trial.
 - type: paragraph
-  text: Choice B is incorrect. This describes how the trays were set up, but gives no germination
-    outcome.
+  text: Choice B is incorrect. This describes the setup, not a difference in germination.
 - type: paragraph
-  text: Choice C is incorrect. This limits how broadly the finding can be applied; it does not report
-    the result for the tested seeds.
+  text: Choice C is incorrect. This limits generalization and does not report which trays had more
+    seeds sprout.
 - type: paragraph
-  text: Choice D is incorrect. The passage reports a larger share sprouting on tone-exposed trays.
+  text: Choice D is incorrect. The passage reports a larger share on tone-exposed trays.
 distractors:
 - option: B
-  error: method-not-result
-  note: This describes how the trays were set up, but gives no germination outcome.
+  error: matched-setup
+  note: This describes the setup, not a difference in germination.
 - option: C
   error: scope-limit
-  note: This limits how broadly the finding can be applied; it does not report the result for the
-    tested seeds.
+  note: This limits generalization and does not report which trays had more seeds sprout.
 - option: D
-  error: reversed-result
-  note: The passage reports a larger share sprouting on tone-exposed trays.
+  error: reversed-outcome
+  note: The passage reports a larger share on tone-exposed trays.
