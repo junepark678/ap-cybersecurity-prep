@@ -46,9 +46,9 @@ distractors:
 - value: '3'
   error: subtracts-vertex-height
   note: Finds the squared distance 4 from the vertex but subtracts the minimum depth 1.
-- value: '9'
+- value: '17'
   error: uses-distance-from-origin
-  note: Squares the input 4 and adds the minimum depth 1, without measuring from the vertex.
+  note: Squares the input 4 and adds the minimum depth 1, without measuring from the vertex, giving 17.
 skeleton: Read a function value from a plotted nonlinear model and verify it from its vertex form.
 params:
   dist: 4
