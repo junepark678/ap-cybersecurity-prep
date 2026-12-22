@@ -30,12 +30,12 @@ fingerprint:
   direction: solve-for-input
 stem:
 - type: paragraph
-  text: A machine has 12 pages queued and adds 6 pages for each batch. To keep the total below 60 pages,
-    which condition must the number x of batches satisfy?
+  text: A machine has 12 pages queued and adds 6 pages for each batch. The number x of batches is a nonnegative
+    integer. Which inequality describes exactly the batch counts that keep the total below 60 pages?
 rationale:
 - type: paragraph
   text: Choice B is correct. The total is 6x + 12, so 6x + 12 < 60. Subtracting 12 gives 6x < 48, and
-    dividing by 6 gives x < 8.
+    dividing by 6 gives x < 8. Since x is a nonnegative integer, this describes exactly 0 through 7 batches.
 - type: paragraph
   text: Choice A is incorrect. Subtracting 18 instead of 12 gives 6x < 42, so x < 7.
 - type: paragraph
@@ -57,11 +57,12 @@ params:
   start: 12
   rate: 6
   limit: 60
-task: which condition must the number x of batches satisfy?
+task: Which inequality describes exactly the batch counts that keep the total below 60 pages?
 bindings:
 - in: stem
-  text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. To keep the total
-    below <<limit>> pages, which condition must the number x of batches satisfy?
+  text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. The number x of batches
+    is a nonnegative integer. Which inequality describes exactly the batch counts that keep the total below
+    <<limit>> pages?
 options:
   A: x < 7
   B: x < 8

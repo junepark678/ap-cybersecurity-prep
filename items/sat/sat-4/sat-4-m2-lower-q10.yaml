@@ -30,36 +30,34 @@ fingerprint:
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^{2}\) and \(y=3x+40\) intersect at two points. What is the positive x-coordinate
+  text: The graphs of \(y=x^{2}\) and \(y=4x+45\) intersect at two points. What is the positive x-coordinate
     of an intersection?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The intersections satisfy x²=3x+40, so x²−3x−40=0=(x−8)(x+5). Thus the x-coordinates
-    are 8 and −5, and the positive one is 8. Substitution checks: at x=8 both y-values are 64.'
+  text: 'Choice D is correct. The intersections satisfy x²=4x+45, so x²−4x−45=0=(x−9)(x+5). Thus the x-coordinates
+    are 9 and −5, and the positive one is 9. Substitution checks: at x=9 both y-values are 81.'
 - type: paragraph
-  text: Choice A is incorrect. Divides the slope 3 by an assumed adjustment to get a small coordinate;
-    not supported.
+  text: Choice A is incorrect. Selects the negative intersection instead of the positive one; solving the
+    same equation gives x=−5.
 - type: paragraph
-  text: Choice B is incorrect. Drops the line’s constant term and solves x²=3x, whose positive solution
-    is 3.
+  text: Choice B is incorrect. Ignores the slope and estimates the positive solution of x²=45 as 6.7.
 - type: paragraph
-  text: Choice C is incorrect. Reads the positive crossing one unit to the left of its actual location
-    at 8.
+  text: Choice C is incorrect. Reads the positive crossing as 6.8 instead of at 9.
 distractors:
 - option: A
-  error: uses-intercept-slope-ratio
-  note: Treats the intercept 40 as though it were 4 and then solves x²=4 by taking a square root, giving 2.
+  error: selects-negative-intersection
+  note: Solving x²=4x+45 gives intersections x=9 and x=−5; selecting the negative one gives −5.
 - option: B
-  error: omits-intercept
-  note: Drops the line’s constant term and solves x²=3x, whose positive solution is 3.
+  error: ignores-slope
+  note: Ignores the slope and estimates √45 as 6.7.
 - option: C
   error: graph-reading-error
-  note: Reads the positive crossing one unit to the left of its actual location at 8.
+  note: Estimates the positive crossing as 6.8 rather than reading its x-coordinate at 9.
 skeleton: Graph a quadratic and a line, then identify the positive x-coordinate where their y-values agree.
 params:
   power: 2
-  slope: 3
-  intercept: 40
+  slope: 4
+  intercept: 45
 task: What is the positive x-coordinate of an intersection?
 bindings:
 - in: stem
@@ -70,15 +68,15 @@ bindings:
 - in: path
   text: <<slope>>*x+<<intercept>>
 options:
-  A: '2'
-  B: '3'
-  C: '7'
-  D: '8'
+  A: '-5.0'
+  B: '6.7'
+  C: '6.8'
+  D: '9.0'
 key: D
 calculator_path:
 - op: plot
   expr: x^2
   reads: Plot the quadratic function.
 - op: plot
-  expr: 3*x+40
+  expr: 4*x+45
   reads: Plot the linear function and locate the positive intersection.

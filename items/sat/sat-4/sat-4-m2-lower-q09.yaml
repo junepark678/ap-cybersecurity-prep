@@ -39,8 +39,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Calculates 2(8+11)=38, the perimeter, rather than the area.
 - type: paragraph
-  text: Choice C is incorrect. Adds one square centimeter to the correct product, as if including an extra
-    boundary square.
+  text: Choice C is incorrect. Adds one column of 8 unit squares, giving 8(11+1)=88+8=96.
 - type: paragraph
   text: 'Choice D is incorrect. Uses 14 instead of the stated width: 8(14)=112.'
 distractors:
