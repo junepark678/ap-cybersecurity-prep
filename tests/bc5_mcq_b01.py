@@ -18,11 +18,7 @@ TASK02 = (
     r"At what time in \([0,2]\) does the instantaneous rate of change of \(Q\) equal its "
     r"average rate of change over \([0,2]\)?"
 )
-TASK03 = (
-    r"For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), find one mean of five vertical "
-    r"distances from the horizontal asymptote as \(x\to+\infty\), x="
-    r"0,1,2,3,4; round to the nearest thousandth. Use radians."
-)
+TASK03 = "the arithmetic mean"
 
 
 def _check_q01(item: dict[str, Any]) -> dict[str, Any]:
@@ -187,10 +183,37 @@ def _check_q03(item: dict[str, Any]) -> dict[str, Any]:
     )
     stem_text = item["stem"][0]["text"]
     need(
-        "one mean of five vertical distances" in stem_text
-        and r"horizontal asymptote as \(x\to+\infty\)" in stem_text
-        and "x=0,1,2,3,4" in stem_text,
-        "q03 asks for one mean of five graph-point distances from the positive-infinity asymptote",
+        stem_text
+        == (
+            r"For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), what is the arithmetic mean of the "
+            r"vertical distances from its horizontal asymptote at the five x-values "
+            r"\(0,1,2,3,4\), as x approaches positive infinity? Give your answer to the "
+            r"nearest thousandth. Use radians."
+        ),
+        "q03 prints a complete arithmetic-mean question with five inputs and "
+        "positive-infinity direction",
+    )
+    need(
+        item["bindings"][:2]
+        == [
+            {
+                "in": "stem",
+                "at": "0",
+                "text": (
+                    r"For \(f(x)=(<<quadratic_coefficient>>x^2+"
+                    r"<<cosine_coefficient>>\cos x)/(x^2+<<denominator_constant>>)\)"
+                ),
+            },
+            {
+                "in": "stem",
+                "at": "0",
+                "text": (
+                    r"the five x-values \(<<first_x>>,<<one_x>>,<<two_x>>,"
+                    r"<<three_x>>,<<last_x>>\)"
+                ),
+            },
+        ],
+        "q03 binds its formula and five x-values to the marked stem text",
     )
     asymptote = quadratic
     # Leading-term ratio gives the limit in the explicitly stated +infinity direction.

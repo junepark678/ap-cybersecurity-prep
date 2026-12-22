@@ -6,7 +6,7 @@ slot: {number: 32, module: mcq-b, unit: 1, strand: u1-asymptotes, skill_group: '
 stem:
 - type: paragraph
   text: >-
-    For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), find one mean of five vertical distances from the horizontal asymptote as \(x\to+\infty\), x=0,1,2,3,4; round to the nearest thousandth. Use radians.
+    For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), what is the arithmetic mean of the vertical distances from its horizontal asymptote at the five x-values \(0,1,2,3,4\), as x approaches positive infinity? Give your answer to the nearest thousandth. Use radians.
 options:
   A: '\(0.080\)'
   B: '\(0.844\)'
@@ -36,6 +36,7 @@ calculator_path:
 skeleton: Divide a rational trigonometric function by its dominant power, then average calculator-table distances from the limit.
 params: {quadratic_coefficient: 2, cosine_coefficient: 12, denominator_constant: 5, first_x: 0, one_x: 1, two_x: 2, three_x: 3, last_x: 4}
 bindings:
-  - {in: stem, at: '0', text: 'For \(f(x)=(<<quadratic_coefficient>>x^2+<<cosine_coefficient>>\cos x)/(x^2+<<denominator_constant>>)\), find one mean of five vertical distances from the horizontal asymptote as \(x\to+\infty\), x=<<first_x>>,<<one_x>>,<<two_x>>,<<three_x>>,<<last_x>>; round to the nearest thousandth. Use radians.'}
+  - {in: stem, at: '0', text: 'For \(f(x)=(<<quadratic_coefficient>>x^2+<<cosine_coefficient>>\cos x)/(x^2+<<denominator_constant>>)\)'}
+  - {in: stem, at: '0', text: 'the five x-values \(<<first_x>>,<<one_x>>,<<two_x>>,<<three_x>>,<<last_x>>\)'}
   - {in: path, text: 'abs((2*x^2+12*cos(x))/(x^2+5)-2)'}
-task: For \(f(x)=(2x^2+12\cos x)/(x^2+5)\), find one mean of five vertical distances from the horizontal asymptote as \(x\to+\infty\), x=0,1,2,3,4; round to the nearest thousandth. Use radians.
+task: the arithmetic mean
