@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: compare-with-confound
-  concept: seedling-watering
+  concept: pooled-and-near-window-seedling-survival
   evidence_kind: table-counts
-  direction: association-caution
+  direction: pooled-versus-stratified-count-comparison
 passage:
   kind: text
   paragraphs:
@@ -85,8 +85,9 @@ rationale:
     had the lead, so the near-window direction is reversed.
 distractors:
   - option: B
-    error: reverses-both-comparisons
-    note: The near-window direction is reversed; the daily schedule has the observed lead there.
+    error: reverses-near-window-and-adds-unsigned-margins
+    note: It reverses the near-window winner, then adds the unsigned margins 2 and 8 to get 10. The
+      signed every-third-day differences are −2 and +8, which sum to +6.
   - option: C
     error: adds-opposing-margins
     note: The near-window and away-from-window margins favor opposite schedules, so the margins offset rather than add.

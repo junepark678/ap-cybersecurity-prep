@@ -37,7 +37,7 @@ passage:
     not document types, but many letters in that language still lacked them.
 stem:
 - type: paragraph
-  text: Which inference about the coordinator’s response is best supported?
+  text: Which inference best explains both why the coordinator hired specialist reviewers and how the catalog presents their work?
 options:
   A: She treated the growth in volunteer activity as evidence that specialist review was no longer
     needed.
@@ -52,7 +52,7 @@ support:
   quotes:
   - Few could read one language
   - topic-specific labels, not document types
-  - unchecked entries carried a badge
+  - In the catalog, volunteer wording appeared beside specialist revisions, and unchecked entries carried a badge
 rationale:
 - type: paragraph
   text: Choice D is correct. Since many letters still lack the promised topic labels, the specialist

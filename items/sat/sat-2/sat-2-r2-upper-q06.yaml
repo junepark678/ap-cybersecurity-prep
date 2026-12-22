@@ -24,9 +24,9 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: overall-structure
-  concept: display-trial-result-with-partial-goal-support
+  concept: display-debate-trial-outcome
   evidence_kind: problem-debate-trial-response
-  direction: measured-result-supports-one-goal
+  direction: debate-trial-result-and-decision
 passage:
   kind: text
   paragraphs:
@@ -34,14 +34,14 @@ passage:
     disagreed: some said it oriented newcomers; others said crowding hid changes across the full set.
     Staff tried a row display for a week and recorded whether first-time visitors located the river
     district. More did so than with the single map, and the archive kept the row display on weekends.
-    The trial recorded no changes visitors noticed across the full set.'
+    Staff did not track whether visitors noticed changes across the map set.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
   A: It explains how flood maps were made, then compares the accuracy of two mapping methods.
-  B: It introduces a display problem, presents opposing views, then reports evidence that resolves
-    the disagreement.
+  B: It introduces a display problem and two proposed changes, then reports the staff’s choice to
+    test one of them.
   C: It presents a display problem, explains competing views, then describes a trial and a response
     to its outcome.
   D: It describes a successful display change, then presents staff arguments for returning to the
@@ -52,7 +52,7 @@ support:
   - some said it oriented newcomers
   - crowding hid changes across the full set
   - More did so than with the single map
-  - The trial recorded no changes visitors noticed across the full set
+  - Staff did not track whether visitors noticed changes across the map set
 rationale:
 - type: paragraph
   text: Choice C is correct. The text moves from crowding to competing views, then reports a row trial
@@ -63,8 +63,8 @@ rationale:
   text: Choice A is incorrect. The passage concerns visitor display and consultation; it gives no
     mapmaking process or accuracy comparison.
 - type: paragraph
-  text: Choice B is incorrect. The trial supports the orientation goal for first-time visitors, but reports no result about whether
-    visitors noticed changes across the full set; it therefore does not resolve both staff concerns.
+  text: Choice B is incorrect. It substitutes two proposed changes for the staff members’ opposing views and
+    describes the decision to run a trial, not the trial’s measured result and the archive’s response.
 - type: paragraph
   text: Choice D is incorrect. The passage reports a favorable navigation result and keeps the row display on weekends; it does not
     call the change wholly successful or place the staff arguments after it.
@@ -74,9 +74,9 @@ distractors:
   note: The passage concerns visitor display and consultation; it gives no mapmaking process or accuracy
     comparison.
 - option: B
-  error: overstates-resolution
-  note: The trial supports the orientation goal for first-time visitors, but reports no result about
-    whether visitors noticed changes across the full set; it therefore does not resolve both staff concerns.
+  error: confuses-debate-with-proposals
+  note: The passage gives opposing views about the existing display, not two proposed changes; it then
+    reports what the trial measured and the archive’s response to its outcome.
 - option: D
   error: reverses-outcome
   note: The passage reports a favorable navigation result and keeps the row display on weekends; it
