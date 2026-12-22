@@ -39,9 +39,8 @@ passage:
   - A small visitor center opened nearby in 1998.
 stem:
 - type: paragraph
-  text: The student wants to introduce the lighthouse and explain how its light helped approaching
-    ships. Which choice most effectively uses relevant information from the notes to accomplish
-    this goal?
+  text: The student wants to describe how far the lighthouse’s signal could be seen on a clear night.
+    Which choice most effectively uses the notes to accomplish this goal?
 options:
   A: Completed in 1884, the Bell Shoal Lighthouse still operates automatically on a low island at
     the mouth of a busy bay.
@@ -58,26 +57,24 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice B is correct. This names the lighthouse and combines its location, lens, and documented
-    visibility to explain its signal to approaching ships.
+  text: Choice B is correct. It gives the documented distance at which the lighthouse’s beam could
+    be seen on a clear night.
 - type: paragraph
-  text: Choice A is incorrect. This introduces the lighthouse and gives its history, but does not
-    explain how its light served approaching ships.
+  text: Choice A is incorrect. It gives the lighthouse’s operating status but not the signal’s
+    documented visibility distance.
 - type: paragraph
-  text: Choice C is incorrect. This identifies the lighthouse and combines two setting details,
-    but omits how its light signaled ships.
+  text: Choice C is incorrect. It gives the tower’s height and visitor center location, not the
+    signal’s documented visibility distance.
 - type: paragraph
   text: Choice D is incorrect. The notes report visibility on clear nights, not safe navigation
     during storms or poor visibility.
 distractors:
 - option: A
   error: irrelevant-milestones
-  note: This introduces the lighthouse and gives its history, but does not explain how its light
-    served approaching ships.
+  note: It gives the lighthouse’s operating status but not the signal’s documented visibility distance.
 - option: C
   error: setting-without-function
-  note: This identifies the lighthouse and combines two setting details, but omits how its light
-    signaled ships.
+  note: It gives the tower’s height and visitor center location, not the signal’s documented visibility distance.
 - option: D
   error: overstated-conditions
   note: The notes report visibility on clear nights, not safe navigation during storms or poor visibility.

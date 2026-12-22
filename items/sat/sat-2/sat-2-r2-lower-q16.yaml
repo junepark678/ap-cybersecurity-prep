@@ -31,7 +31,7 @@ passage:
   kind: text
   paragraphs:
   - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
-    report separates observations from interpretations ______ its pages are numbered in blue ink.
+    report separates observations from interpretations ______ it also lists the samples by room.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,29 +45,28 @@ support:
   quotes:
   - For a public exhibit, a conservator summarized the pigment analysis in a short report.
   - The conservator’s report separates observations from interpretations ______ its pages are numbered
-    in blue ink.
+    it also lists the samples by room.
   convention: independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice C is correct. Both sides are independent clauses, and the semicolon joins the report’s
-    two related statements without adding a conjunction.
+  text: Choice C is correct. Both sides are independent clauses, so a semicolon joins the two statements.
 - type: paragraph
   text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. The second clause does not explain or enumerate the first; it adds
-    a separate statement, so the colon misstates the relationship.
+  text: Choice B is incorrect. The second clause adds a related statement rather than explaining or
+    enumerating the first, so a colon does not fit.
 - type: paragraph
-  text: Choice D is incorrect. Because makes the blue-ink page numbering a cause of the report’s
-    separation of observations from interpretations, a relationship the sentence does not establish.
+  text: Choice D is incorrect. Because incorrectly makes the room list a cause of the report’s
+    separation of observations from interpretations.
 distractors:
 - option: A
   error: comma-splice
   note: A comma alone cannot join these two independent clauses.
 - option: B
   error: unsupported-explanation-colon
-  note: The second clause does not explain or enumerate the first; it adds a separate statement,
-    so the colon misstates the relationship.
+  note: The second clause adds a related statement rather than explaining or enumerating the first,
+    so a colon does not fit.
 - option: D
   error: causal-subordinator
-  note: Because makes the blue-ink page numbering a cause of the report’s separation of observations
-    from interpretations, a relationship the sentence does not establish.
+  note: Because incorrectly makes the room list a cause of the report’s separation of observations
+    from interpretations.
