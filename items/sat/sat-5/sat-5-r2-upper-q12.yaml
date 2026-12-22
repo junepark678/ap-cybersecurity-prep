@@ -36,16 +36,16 @@ passage:
     people came or why.
 stem:
 - type: paragraph
-  text: Which choice accurately combines the change in total attendance with the change in the gap
+  text: Which choice accurately combines the change in combined session attendance with the change in the gap
     between sessions, without claiming what caused either change?
 options:
-  A: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts became 12 farther
+  A: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts became 12 farther
     apart.
-  B: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts went from 16 apart
+  B: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 16 apart
     to 4 apart.
-  C: The sessions drew 80 residents in Year 1 and 104 in Year 2; their counts went from 22 apart
+  C: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 22 apart
     to 4 apart.
-  D: Moving the evening session later raised attendance from 80 to 104; the counts went from 16
+  D: Moving the evening session later raised combined session attendance from 80 to 104; the counts went from 16
     apart to 4 apart.
 key: B
 support:
@@ -54,8 +54,9 @@ support:
   - not whether the same people came or why
 rationale:
 - type: paragraph
-  text: Choice B is correct. The Year 1 total is 48 + 32 = 80 and the Year 2 total is 54 + 50 =
-    104. The gap falls from 48 - 32 = 16 to 54 - 50 = 4. The counts show both changes, but do not
+  text: Choice B is correct. Combined session attendance in Year 1 is 48 + 32 = 80 and in Year 2 is 54 + 50 =
+    104. The gap falls from 48 - 32 = 16 to 54 - 50 = 4. These are session attendances, not necessarily
+    unique residents; the counts show both changes, but do not
     establish a cause.
 - type: paragraph
   text: 'Choice A is incorrect. It gets the totals right but reverses the gap: it is 16 in Year 1
@@ -64,7 +65,7 @@ rationale:
   text: Choice C is incorrect. It gets the totals and direction right, but the Year 1 gap is
     48 - 32 = 16, not 22; the Year 2 gap is 54 - 50 = 4.
 - type: paragraph
-  text: Choice D is incorrect. The counts show a higher total and smaller gap, but cannot establish
+  text: Choice D is incorrect. Combined session attendance is higher and the gap is smaller, but the counts cannot establish
     that the later hour caused the increase.
 distractors:
 - option: A
