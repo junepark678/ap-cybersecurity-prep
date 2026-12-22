@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: exterior-angle-triangle-measure
+  concept: linear-pair-and-triangle-sum
+  evidence_kind: labeled-geometry-figure
+  direction: find-remote-interior-angle
+stem:
+- type: paragraph
+  text: The figure shows triangle ABC with side AC extended through A to D. The measure of angle DAB is
+    100°, and the measure of angle ABC is 35°. What is the measure of angle BCA, in degrees?
+- type: figure
+rationale:
+- type: paragraph
+  text: The exterior angle is 100°. By the exterior-angle theorem, it equals the sum of the two remote
+    interior angles, so angle BCA is 100° − 35° = 65°. Alternatively, angle BAC and angle DAB form a linear
+    pair, so angle BAC is 180° − 100° = 80°. The triangle angle sum then gives angle BCA = 180° − 80°
+    − 35° = 65°. The answer may be entered as 65.
+distractors:
+- value: '45'
+  error: subtracts-from-supplement
+  note: 'First finds the adjacent interior angle, 180 − 100 = 80, then subtracts it from the known 35°
+    angle: 80 − 35 = 45.'
+- value: '80'
+  error: reports-adjacent-angle
+  note: Finds angle BAC from the linear pair, 180 − 100 = 80, and reports that angle instead of angle
+    BCA.
+- value: '135'
+  error: adds-remote-angle
+  note: 'Adds the given remote interior angle to the exterior angle: 100 + 35 = 135.'
+skeleton: Use a linear pair to find the triangle angle adjacent to the exterior angle, then use the triangle
+  angle sum to determine the remaining angle.
+params:
+  ext_angle: 100
+  known_angle: 35
+task: What is the measure of angle BCA, in degrees?
+bindings:
+- in: stem
+  text: The figure shows triangle ABC with side AC extended through A to D. The measure of angle DAB is
+    <<ext_angle>>°, and the measure of angle ABC is <<known_angle>>°. What is the measure of angle BCA,
+    in degrees?
+- in: figure
+  at: title
+  text: Triangle exterior angle
+- in: figure
+  at: angles.dab.label
+  text: 100°
+- in: figure
+  at: angles.abc.label
+  text: 35°
+key:
+- '65'
+figure:
+  spec: figures/sat-4-m2-upper-q14.fig.yaml
+  svg: figures/sat-4-m2-upper-q14.svg
+  alt: 'Diagram: Triangle exterior angle. It shows 4 labelled points, 4 segments and 3 marked angles.'
+  long_description: The labelled points are A, B, C and D. Segment DA has no label. Segment AB has no
+    label. Segment BC has no label. Segment CA has no label. Angle DAB is labelled 100°. Angle ABC is
+    labelled 35°. Angle BCA is marked with an arc.
