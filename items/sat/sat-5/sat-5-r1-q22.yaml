@@ -24,55 +24,55 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: verb-tense
-  concept: dated-public-health-pilot-timing
+  concept: ongoing-coding-before-past-presentation
   evidence_kind: completed-time-period
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
   - 'A city health department compared three ways of collecting residents’ reports of nighttime
-    noise exposure: a phone line, a mailed form, and an online survey. The phone line received the
-    most reports from older residents, while the survey drew more responses from people under thirty.
-    The department completed its 2018 pilot and published the findings in 2019. During the pilot,
-    the three methods ______ different groups of residents.'
+    noise exposure: a phone line, a mailed form, and an online survey. After the mailed forms arrived,
+    analysts began coding them and comparing the groups reached by each method. By the time the
+    department presented its findings at a 2020 meeting, analysts ______ the paper responses for
+    several months.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: reach
-  B: will be reaching
-  C: have reached
-  D: reached
+  A: coded
+  B: have coded
+  C: were coding
+  D: had been coding
 key: D
 support:
   quotes:
-  - reports of nighttime noise exposure
-  - completed its 2018 pilot and published the findings in 2019
-  - During the pilot
+  - After the mailed forms arrived, analysts began coding them
+  - By the time the department presented its findings at a 2020 meeting
+  - for several months
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. Reached is simple past and correctly reports what the three methods
-    did during the completed 2018 pilot.
+  text: Choice D is correct. Had been coding marks an activity that began earlier and continued
+    for several months up to the past presentation.
 - type: paragraph
-  text: Choice A is incorrect. Reach is present tense, but the sentence locates the methods’ results
-    in the completed 2018 pilot.
+  text: Choice A is incorrect. Coded does not convey that the activity had continued for several
+    months before the later past event.
 - type: paragraph
-  text: Choice B is incorrect. Will be reaching is future progressive; the pilot occurred in 2018
-    and its findings were published in 2019, so no future reaching is described.
+  text: Choice B is incorrect. Have coded links the activity to the present, but the sentence anchors
+    the presentation in the past.
 - type: paragraph
-  text: Choice C is incorrect. Have reached is present perfect, which does not fit the specifically
-    dated, completed pilot whose findings were published in 2019.
+  text: Choice C is incorrect. Were coding does not establish that the activity began before the
+    presentation and had continued for several months.
 distractors:
 - option: A
-  error: present-tense
-  note: Reach is present tense, but the sentence locates the methods’ results in the completed 2018
-    pilot.
+  error: simple-past-duration
+  note: Coded does not convey that the activity had continued for several months before the later
+    past event.
 - option: B
-  error: past-progressive
-  note: Will be reaching is future progressive; the pilot occurred in 2018 and its findings were
-    published in 2019, so no future reaching is described.
-- option: C
   error: present-perfect
-  note: Have reached is present perfect, which does not fit the specifically dated, completed pilot
-    whose findings were published in 2019.
+  note: Have coded links the activity to the present, but the sentence anchors the presentation
+    in the past.
+- option: C
+  error: past-progressive-duration
+  note: Were coding does not establish that the activity began before the presentation and had continued
+    for several months.

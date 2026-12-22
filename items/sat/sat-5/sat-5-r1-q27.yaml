@@ -24,7 +24,7 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-advice
-  concept: heritage-site-preparation-and-documentation
+  concept: underwater-site-visit-advice
   evidence_kind: preparation-and-in-visit-documentation
   direction: advise-before-and-during
 passage:
@@ -45,7 +45,7 @@ options:
   A: After surfacing, compare photographs and record each feature’s location; during the visit,
     keep a steady distance from the structures.
   B: Set a route, depth limit, and return time before entering the water; at the site, photograph
-    structures from a distance and check a partner’s air supply.
+    structures from a steady distance and check a partner’s air supply.
   C: Plan a route and return time, then photograph artifacts closely so their carved details are
     clear while a partner checks the air supply.
   D: Photograph structures from a distance and check a partner’s air supply, using the planned route
@@ -63,28 +63,25 @@ support:
     the visit.
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. This gives the supported preparation steps and two in-visit actions:
-    photographing structures from a distance and checking a partner’s air supply.'
+  text: Choice B is correct. B combines the advance route, depth, and return plan with the onsite
+    steady-distance photography and buddy air check.
 - type: paragraph
-  text: Choice A is incorrect. This includes supported documentation and observation, but it puts
-    the post-visit comparison first and omits preparation of the route, depth limit, and return
-    time.
+  text: Choice A is incorrect. A gives post-visit documentation and steady-distance advice but omits
+    the required advance route, depth limit, and return time.
 - type: paragraph
-  text: Choice C is incorrect. This includes some preparation and an air check, but close photography
-    conflicts with the instruction to keep a steady distance from site structures.
+  text: Choice C is incorrect. C omits the depth limit, and the notes do not say artifacts have
+    carved details.
 - type: paragraph
-  text: Choice D is incorrect. This includes two supported in-visit actions, but it omits the return
-    time and wrongly advises touching artifacts.
+  text: Choice D is incorrect. D adds touching artifacts, which the notes explicitly advise visitors
+    to avoid.
 distractors:
 - option: A
-  error: post-dive-omission
-  note: This includes supported documentation and observation, but it puts the post-visit comparison
-    first and omits preparation of the route, depth limit, and return time.
+  error: sequence-omission
+  note: A gives post-visit documentation and steady-distance advice but omits the required advance
+    route, depth limit, and return time.
 - option: C
-  error: contradicts-no-touch
-  note: This includes some preparation and an air check, but close photography conflicts with the
-    instruction to keep a steady distance from site structures.
+  error: unsupported-detail-and-omission
+  note: C omits the depth limit, and the notes do not say artifacts have carved details.
 - option: D
-  error: incomplete-preparation
-  note: This includes two supported in-visit actions, but it omits the return time and wrongly advises
-    touching artifacts.
+  error: contradicts-safety-note
+  note: D adds touching artifacts, which the notes explicitly advise visitors to avoid.
