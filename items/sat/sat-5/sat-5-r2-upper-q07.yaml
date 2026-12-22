@@ -50,8 +50,8 @@ stem:
 options:
   A: The second text shows that lower surface temperatures alone explain the water difference and
     rules out reduced evaporation.
-  B: The second text supports both proposed effects, while noting limits that leave the gravel’s
-    wider usefulness unresolved.
+  B: The results fit both proposed effects but cannot separate them; sheltered trays and one
+    variety leave wider usefulness uncertain.
   C: The first text reports a completed field trial, and the second disputes it with a different
     plant variety.
   D: The second text confirms that gravel works in windy gardens for many kinds of plants.
@@ -65,11 +65,12 @@ support:
   - the trays were sheltered from wind and that only one seedling variety was tested
 rationale:
 - type: paragraph
-  text: Choice B is correct. Cooler surfaces and greater water retention fit the two proposed effects,
-    but the sheltered trays and single variety limit the conclusion.
+  text: Choice B is correct. Cooler surfaces fit reflection of afternoon heat, and greater water
+    retention fits slower evaporation. Because the team tested both effects together, the results
+    cannot separate their contributions; sheltered trays and one variety also limit wider claims.
 - type: paragraph
-  text: Choice A is incorrect. The test reports cooler surfaces and greater water retention but
-    does not isolate one cause.
+  text: Choice A is incorrect. Both outcomes are reported, but the trial does not show that lower
+    temperatures alone caused the water difference or rule out reduced evaporation.
 - type: paragraph
   text: Choice C is incorrect. Text 1 proposes mechanisms; Text 2 reports a tray trial using one
     variety.
@@ -78,7 +79,8 @@ rationale:
 distractors:
 - option: A
   error: single-mechanism-claim
-  note: The test reports cooler surfaces and greater water retention but does not isolate one cause.
+  note: Both outcomes are reported, but the trial does not show that lower temperatures alone caused
+    the water difference or rule out reduced evaporation.
 - option: C
   error: proposal-result-confusion
   note: Text 1 proposes mechanisms; Text 2 reports a tray trial using one variety.
