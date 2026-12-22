@@ -177,7 +177,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
-        "subtracts-one-degree-too-few": Fraction(60),
+        "rounds-both-angles-to-60": Fraction(60),
         "omits-angle-a": Fraction(118),
         "reports-exterior-angle": a + b,
     }

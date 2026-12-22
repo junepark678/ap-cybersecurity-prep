@@ -41,7 +41,7 @@ rationale:
 - type: paragraph
   text: 'Choice B is incorrect. Uses 9 beds per row instead of 3: (113 − 5) ÷ 9 = 12.'
 - type: paragraph
-  text: 'Choice C is incorrect. Subtracts the reserve to find 108 beds, then mistakenly removes 3 more beds before dividing: (108 − 9) ÷ 3 = 33 rows.'
+  text: 'Choice C is incorrect. Subtracts the reserve to find 108 beds, then mistakenly removes three additional rows’ worth of beds, 9 beds, and divides the 99 remaining beds by 3: (108 − 9) ÷ 3 = 33 rows.'
 distractors:
 - option: A
   error: reports-reserved-beds
