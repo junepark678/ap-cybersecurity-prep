@@ -24,55 +24,60 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: multistage-volume-conversion
-  concept: fractions-and-units
+  task_shape: two-stage-rate-and-volume-conversion
+  concept: combined-rates-fractions-and-units
   evidence_kind: contextual-numeric
   direction: find-volume-after-drain
 stem:
 - type: paragraph
-  text: A tank starts empty. A dispenser fills it at 5 liters per minute for 7 minutes. One quarter of the liquid is then
-    drained. If 4 liters make one gallon, how many gallons remain?
+  text: An empty tank is filled at 5 liters per minute for 5 minutes and then at 14 liters per minute for 5 minutes. Then 3/5 of the liquid is drained. If 4 liters make one gallon, how many gallons remain?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The tank receives 5×7=35 liters. Draining one quarter leaves 35×(3/4)=26.25
-    liters. At 4 liters per gallon, 26.25÷4=6.5625 gallons remain. Converting before the drain gives (5÷4)×7×(3/4)=6.5625
-    as well.
+  text: Choice A is correct. The first dispenser adds 5×5=25 liters and the second adds 14×5=70 liters, for 95 liters total. Draining 3/5 leaves 2/5, so 95×(2/5)=38 liters remain. Since 4 liters make a gallon, 38÷4=9.5 gallons. Converting each interval first gives (5×5/4 + 14×5/4)×(2/5)=9.5 as well.
 - type: paragraph
-  text: Choice B is incorrect. Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
+  text: >-
+    Choice B is incorrect. Omits the first dispenser's 25 liters but converts the second dispenser's full
+    70 liters: 70÷4=17.5 gallons.
 - type: paragraph
-  text: Choice C is incorrect. Reports the 26.25 liters remaining as gallons without converting the units.
+  text: >-
+    Choice C is incorrect. Does not drain any liquid, so converts all 95 liters: 95÷4=23.75 gallons.
 - type: paragraph
-  text: Choice D is incorrect. After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
+  text: >-
+    Choice D is incorrect. After draining, multiplies the 38 liters by 4 instead of dividing by 4, giving 152.
 distractors:
 - option: B
-  error: skips-drain
-  note: Skips the drain and converts all 35 liters, giving 35÷4=8.75 gallons.
+  error: omits-first-fill-interval
+  note: >-
+    Omits the first dispenser's 25 liters and the drain, then converts the second dispenser's full 70
+    liters: 70÷4=17.5 gallons.
 - option: C
-  error: skips-conversion
-  note: Reports the 26.25 liters remaining as gallons without converting the units.
+  error: skips-drain
+  note: >-
+    Does not drain any liquid, so converts all 95 liters: 95÷4=23.75 gallons.
 - option: D
   error: reverses-conversion-after-drain
-  note: After draining, multiplies 26.25 by 4 instead of dividing by 4, giving 105.
-skeleton: Multiply rate by time to find the total liters, retain the fraction left after draining one quarter,
-  then divide by liters per gallon.
+  note: After draining, multiplies the 38 liters by 4 instead of dividing by 4, giving 152.
+skeleton: Find each fill volume and combine them, retain the fraction left after draining, then convert the remaining volume to gallons.
 params:
-  rate: 5
-  mins: 7
+  rate1: 5
+  rate2: 14
+  mins: 5
+  drained: 3
+  drain_denominator: 5
   liters_per_gallon: 4
 task: how many gallons remain?
 bindings:
 - in: stem
-  text: A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the
-    liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?
+  text: An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes and then at <<rate2>> liters per minute for <<mins>> minutes. Then <<drained>>/<<drain_denominator>> of the liquid is drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?
 - in: path
-  text: <<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>
+  text: (<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>
 options:
-  A: '6.5625'
-  B: '8.7500'
-  C: '26.2500'
-  D: '105.0000'
+  A: '9.5000'
+  B: '17.5000'
+  C: '23.7500'
+  D: '152.0000'
 key: A
 calculator_path:
 - op: evaluate
-  expr: 5*7*(3/4)/4
-  reads: '6.5625'
+  expr: (5*5+14*5)*(1-3/5)/4
+  reads: '9.5'
