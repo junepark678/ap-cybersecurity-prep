@@ -32,39 +32,42 @@ passage:
   paragraphs:
   - 'A regional transit board is evaluating a pilot bus lane on the city’s central corridor. During
     the trial, buses completed the corridor more quickly, while average car travel times on nearby
-    streets changed little. The board tracked several outcomes during the trial. ______, buses
-    completed the central corridor more quickly during the trial.'
+    streets changed little. The board tracked travel time to measure how efficiently buses and cars moved through the
+    corridor and nearby streets. ______, buses completed the central corridor more quickly during
+    the trial.'
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: therefore
-  B: for example
-  C: similarly
-  D: however
+  A: Therefore
+  B: For example
+  C: Similarly
+  D: However
 key: B
 support:
   quotes:
-  - The board tracked several outcomes during the trial.
-  - buses completed the corridor more quickly
+  - The board tracked travel time to measure how efficiently buses and cars moved through the
+    corridor and nearby streets.
+  - buses completed the central corridor more quickly during the trial
 rationale:
 - type: paragraph
-  text: Choice B is correct. The sentence gives a specific measured outcome from the trial, so for
-    example properly introduces it as an instance of the outcomes the board tracked.
+  text: Choice B is correct. The sentence gives a specific measured outcome from the trial, so For
+    example properly introduces it as an instance of the travel-time outcomes the board tracked.
 - type: paragraph
   text: Choice C is incorrect. Similarly signals a parallel outcome, but this sentence supplies a
     specific instance of the tracked outcomes rather than another general parallel claim.
 - type: paragraph
-  text: Choice D is incorrect. However signals a contrast, but the sentence gives an example of
-    the outcomes tracked rather than a contrasting qualification.
+  text: Choice D is incorrect. However signals a contrast, but the sentence gives an example of the travel-time outcomes tracked rather than a contrasting
+    qualification.
 - type: paragraph
   text: Choice A is incorrect. Therefore presents the faster corridor trips as a consequence of
-    the broad statement about tracking outcomes, rather than identifying a specific example.
+    the broad statement about tracking travel-time outcomes, rather than identifying a specific
+    example.
 distractors:
 - option: A
   error: result-mismatch
-  note: Therefore presents the faster corridor trips as a consequence of the broad statement about
-    tracking outcomes, rather than identifying a specific example.
+  note: Therefore presents the faster corridor trips as a consequence of the broad statement about tracking travel-time outcomes, rather than identifying a specific
+    example.
 - option: C
   error: false-parallel
   note: Similarly signals a parallel outcome, but this sentence supplies a specific instance of the
