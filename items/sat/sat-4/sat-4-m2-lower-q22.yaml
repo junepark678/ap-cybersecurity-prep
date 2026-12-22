@@ -37,8 +37,7 @@ rationale:
     Equivalently, the inner expression factors as \((x+4)(x-2)\), giving \((x-2)^2(x+4)\), which expands
     to the same polynomial.
 - type: paragraph
-  text: Choice A is incorrect. Uses \((x+1)^2-9=x^2+2x-10\), subtracting 9 from the constant 1 rather
-    than from the constant term 1 in the expanded square; multiplying by \(x-2\) yields \(x^3-14x+20\).
+  text: Choice A is incorrect. Omits −9 entirely, so (x−2)(x+1)² expands to x³−3x−2.
 - type: paragraph
   text: Choice B is incorrect. Expands \((x-2)(x^2+2x-8)\) but omits the product \((-2)(-8)=16\), giving
     \(x^3-12x\).
@@ -46,9 +45,8 @@ rationale:
   text: Choice C is incorrect. Uses \((x+1)^2=x^2+1\), omitting the cross term \(2x\); then \((x-2)(x^2-8)=x^3-2x^2-8x+16\).
 distractors:
 - option: A
-  error: square-constant-error
-  note: Uses \((x+1)^2-9=x^2+2x-10\), subtracting 9 from the constant 1 rather than from the constant
-    term 1 in the expanded square; multiplying by \(x-2\) yields \(x^3-14x+20\).
+  error: omits-subtracted-nine
+  note: Omits −9 entirely, so (x−2)(x+1)² expands to x³−3x−2.
 - option: B
   error: omits-product-constant
   note: Expands \((x-2)(x^2+2x-8)\) but omits the product \((-2)(-8)=16\), giving \(x^3-12x\).
@@ -66,7 +64,7 @@ bindings:
 - in: stem
   text: Which expression is equivalent to \((x-<<a>>)((x+<<b>>)^<<c>>-<<d>>)\)?
 options:
-  A: \(x^3-14x+20\)
+  A: \(x^3-3x-2\)
   B: \(x^3-12x\)
   C: \(x^3-2x^2-8x+16\)
   D: \(x^3-12x+16\)

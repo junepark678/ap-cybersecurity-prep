@@ -36,27 +36,21 @@ rationale:
   text: 'Choice C is correct. Expand the numerators: the left side is \((6x-6)/3\), and the right side
     is \((3x+1)/2\). Multiplying by 6 gives \(12x-12=9x+3\), so \(3x=15\) and \(x=5\).'
 - type: paragraph
-  text: Choice A is incorrect. Combines the right numerator as 3x − 5 by subtracting 2 twice from the
-    constant contribution 3; solving 2(6x − 6) = 3(3x − 5) gives x = 1.
+  text: Choice A is incorrect. Omits the net constant −6 on the left numerator, then solves 2(6x)=3(3x+1), giving x=1.
 - type: paragraph
-  text: Choice B is incorrect. Combines the right numerator as 3x − 1 instead of 3x + 1; solving 2(6x
-    − 6) = 3(3x − 1) gives x = 3.
+  text: Choice B is incorrect. Reverses the sign of the right numerator’s net constant, using 3x−1 instead of 3x+1; solving 2(6x−6)=3(3x−1) gives x=3.
 - type: paragraph
-  text: Choice D is incorrect. Expands −2(x − 3) as −2x − 6 instead of −2x + 6, making the left numerator
-    6x − 18; solving 2(6x − 18) = 3(3x + 1) gives x = 7.
+  text: Choice D is incorrect. Expands −2(x−3) as −2x+3, making the left numerator 6x−9; solving 2(6x−9)=3(3x+1) gives x=7.
 distractors:
 - option: A
-  error: subtracts-constant-twice
-  note: Combines the right numerator as 3x − 5 by subtracting 2 twice from the constant contribution 3;
-    solving 2(6x − 6) = 3(3x − 5) gives x = 1.
+  error: omits-left-net-constant
+  note: Omits the net constant −6 on the left numerator, then solves 2(6x)=3(3x+1), giving x=1.
 - option: B
-  error: drops-subtracted-term
-  note: Combines the right numerator as 3x − 1 instead of 3x + 1; solving 2(6x − 6) = 3(3x − 1) gives
-    x = 3.
+  error: reverses-right-net-constant
+  note: Uses 3x−1 instead of 3x+1; solving 2(6x−6)=3(3x−1) gives x=3.
 - option: D
   error: misdistributes-negative-product
-  note: Expands −2(x − 3) as −2x − 6 instead of −2x + 6, making the left numerator 6x − 18; solving 2(6x
-    − 18) = 3(3x + 1) gives x = 7.
+  note: Expands −2(x−3) as −2x+3, making the left numerator 6x−9; solving 2(6x−9)=3(3x+1) gives x=7.
 skeleton: Solve an equation with distributed linear expressions over different denominators.
 params:
   a: 4

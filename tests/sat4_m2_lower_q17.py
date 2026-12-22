@@ -202,9 +202,9 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == cable])
     wrong = {
-        "rounded-height-before-pythagorean": 21,
         "copies-line-of-sight-length": 24,
         "adds-perpendicular-legs": 28,
+        "reverses-sine-ratio": 51,
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -249,8 +249,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in options.items() if v == x])
     wrong = {
-        "subtracts-constant-twice": 1,
-        "drops-subtracted-term": 3,
+        "omits-left-net-constant": 1,
+        "reverses-right-net-constant": 3,
         "misdistributes-negative-product": 7,
     }
     for distractor in item["distractors"]:
@@ -288,7 +288,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     options = item["options"]
     checks.need(options[item["key"]] == r"\(x^3-12x+16\)", "keyed polynomial changed")
     wrong = {
-        "square-constant-error": r"\(x^3-14x+20\)",
+        "omits-subtracted-nine": r"\(x^3-3x-2\)",
         "omits-product-constant": r"\(x^3-12x\)",
         "omits-square-cross-term": r"\(x^3-2x^2-8x+16\)",
     }
