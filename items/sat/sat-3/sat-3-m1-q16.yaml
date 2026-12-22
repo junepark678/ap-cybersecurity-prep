@@ -35,15 +35,15 @@ rationale:
 - type: paragraph
   text: Choice A is correct. Rewriting \(2x+3y=12\) gives slope \(-2/3\), so a perpendicular line has slope \(3/2\). Substituting \((9,17)\) into \(y=mx+b\) gives \(17=(3/2)(9)+b\), hence \(b=7/2\). Equivalently, the perpendicular line has standard form \(3x-2y=c\); the point gives \(c=-7\), and rewriting that equation gives \(y=(3/2)x+7/2\).
 - type: paragraph
-  text: Choice B is incorrect. Taking the reciprocal of \(-2/3\) but omitting the negative sign gives slope \(2/3\); then \(b=17-(2/3)(9)=11\).
+  text: Choice B is incorrect. Changes the sign of the original slope but forgets to take its reciprocal, using slope \(2/3\); then \(b=17-(2/3)(9)=11\).
 - type: paragraph
   text: Choice C is incorrect. Treating the point's y-coordinate as the y-intercept gives \(b=17\), without accounting for the nonzero x-coordinate.
 - type: paragraph
   text: Choice D is incorrect. Using slope \(-3/2\) instead of \(3/2\), the point gives \(b=17-(-3/2)(9)=61/2\).
 distractors:
 - option: B
-  error: omits-negative-reciprocal-sign
-  note: Uses slope \(2/3\), yielding \(b=17-(2/3)(9)=11\).
+  error: changes-sign-without-reciprocal
+  note: Changes the sign of the original slope but forgets the reciprocal, then calculates \(17-(2/3)(9)=11\).
 - option: C
   error: treats-point-y-coordinate-as-intercept
   note: Reports the point's y-coordinate 17 as the intercept.
