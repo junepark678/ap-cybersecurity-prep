@@ -45,20 +45,23 @@ def check_q06() -> dict:
 
 def check_q07() -> dict:
     i = c.load("sat-3-m2-upper-q07")
-    x1, y1, x2, y2, vertex, shift = c.inputs(
+    left_x, vertex_x, right_x, vertex, shift = c.inputs(
         i,
-        "x1",
-        "y1",
-        "x2",
-        "y2",
+        "left_x",
+        "vertex_x",
+        "right_x",
         "vertex",
         "shift",
-        task="What is the value of f(1) × f(4)?",
+        task=(
+            "How much greater is the absolute change in f from x = 0 to x = 3 "
+            "than from x = 3 to x = 6?"
+        ),
         bindings=[
             c.bound(
-                "stem", "The graph of f has marked points P(<<x1>>, <<y1>>) and Q(<<x2>>, <<y2>>)."
+                "stem",
+                "How much greater is the absolute change in f from x = <<left_x>> "
+                "to x = <<vertex_x>> than from x = <<vertex_x>> to x = <<right_x>>?",
             ),
-            c.bound("stem", "What is the value of f(<<x1>>) × f(<<x2>>)?"),
             c.bound("figure", "abs(x-<<vertex>>)+<<shift>>", "curves.f.expr"),
             c.bound("figure", "f", "curves.f.label"),
         ],
@@ -67,19 +70,27 @@ def check_q07() -> dict:
     svg = (c.ITEMS_ROOT / "sat-3" / i["figure"]["svg"]).read_text(encoding="utf-8")
     c.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from source graphic")
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
-    v1, v2 = expr(F(x1)), expr(F(x2))
-    product = v1 * v2
-    c.need((v1, v2) == (y1, y2) == (3, 2), "marked points differ from source curve")
+    y_left, y_vertex, y_right = expr(F(left_x)), expr(F(vertex_x)), expr(F(right_x))
+    left_change, right_change = abs(y_vertex - y_left), abs(y_right - y_vertex)
+    difference = left_change - right_change
+    c.need((y_left, y_vertex, y_right) == (4, 1, 4), "marked points differ from source curve")
     c.need(
-        (F(abs(x1 - vertex) + shift), F(abs(x2 - vertex) + shift)) == (v1, v2),
+        (
+            F(abs(left_x - vertex) + shift),
+            F(abs(vertex_x - vertex) + shift),
+            F(abs(right_x - vertex) + shift),
+        )
+        == (y_left, y_vertex, y_right),
         "absolute-distance calculation differs",
     )
+    c.need((left_change, right_change, difference) == (3, 3, 0), "absolute changes differ")
     c.need(
-        product == 6 and y1 + y2 == 5 and y1 == 3 and x1 * x2 == 4, "answers or distractors differ"
+        (left_change + right_change, left_change, y_left) == (6, 3, 4),
+        "distractors do not reproduce",
     )
-    key = c.entry_checks(i, [product])
+    key = c.entry_checks(i, [difference])
     return c.record(
-        "exact", "source graph and curve", ["marked-coordinate product", "curve evaluation"], key
+        "exact", "source graph and curve", ["marked-coordinate changes", "curve evaluation"], key
     )
 
 
@@ -228,7 +239,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
     "item,old,new",
     [
         ("sat-3-m2-upper-q06.yaml", "- '8'", "- '7'"),
-        ("sat-3-m2-upper-q07.yaml", "- '6'", "- '5'"),
+        ("sat-3-m2-upper-q07.yaml", "- '0'", "- '1'"),
         ("sat-3-m2-upper-q08.yaml", "key: C", "key: B"),
         ("sat-3-m2-upper-q09.yaml", "key: C", "key: B"),
         ("sat-3-m2-upper-q10.yaml", "key: D", "key: A"),
