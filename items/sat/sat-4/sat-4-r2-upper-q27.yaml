@@ -49,6 +49,7 @@ options:
 key: A
 support:
   notes:
+  - 1
   - 2
   - 3
   - 4
@@ -70,8 +71,9 @@ distractors:
   error: distinctive-design-omitted
   note: It captures the character and habitat stories but leaves out the diagrams and their role in understanding.
 - option: C
-  error: placement-reversed
-  note: It loses the defining placement beside relevant scenes and the stated learning link.
+  error: placement-and-learning-link-omitted
+  note: It does not say that each diagram sits beside the scene where its process matters or explain
+    how that placement helps readers connect processes with story events.
 - option: D
-  error: unsupported-audience-claim
+  error: reader-benefit-omitted
   note: It includes scene-specific placement and varied habitats but omits the stated learning benefit.

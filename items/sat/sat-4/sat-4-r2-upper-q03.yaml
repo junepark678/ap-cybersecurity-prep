@@ -53,8 +53,9 @@ rationale:
     requests for help with specialist terms show that precision has not made it accessible to readers
     without that knowledge.
 - type: paragraph
-  text: Choice B is incorrect. The director describes the attribution as precise, not tentative; the
-    difficulty lies in the specialist terminology.
+  text: Choice B is incorrect. Although the label is precise, the passage gives no evidence that the
+    attribution is so cautious that it becomes unhelpful. The reported problem is that visitors need
+    help with specialist terms.
 - type: paragraph
   text: Choice C is incorrect. The label gives an exact year, so the evidence does not suggest it fails
     to establish when the mural was made.
@@ -64,8 +65,8 @@ rationale:
 distractors:
 - option: B
   error: misstates-supported-detail
-  note: The director describes the attribution as precise, not tentative; the difficulty lies in
-    the specialist terminology.
+  note: The text does not indicate that the attribution is excessively cautious; it reports difficulty
+    with the specialist terminology instead.
 - option: C
   error: contradicts-explicit-detail
   note: The label gives an exact year, so the evidence does not suggest it fails to establish when
