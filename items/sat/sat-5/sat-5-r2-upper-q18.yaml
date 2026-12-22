@@ -31,45 +31,43 @@ passage:
   kind: text
   paragraphs:
   - 'To compare readings from three marsh stations, a survey crew entered each station’s location
-    and exposure in a field log. At North inlet, readings rose after dusk______ the East cut station,
-    however, showed little change. In later visits, crews used the same fixed stakes to relocate all
+    and exposure in a field log. At North inlet, readings rose after dusk______ showed little change.
+    In later visits, crews used the same fixed stakes to relocate all
     three stations.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', however,'
-  B: ': however,'
-  C: '. However,'
-  D: '; however,'
+  A: ', the East cut station, however,'
+  B: '; the East cut station however,'
+  C: '; the East cut station, however'
+  D: '; the East cut station, however,'
 key: D
 support:
   quotes:
-  - 'At North inlet, readings rose after dusk'
-  - 'the East cut station, however, showed little change.'
+  - 'At North inlet, readings rose after dusk; the East cut station, however, showed little change.'
   convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The text before the blank is an independent clause, and the text after it
-    is another independent clause. A semicolon can join them; however is an interrupter within the
-    second clause and is set off by commas.
+  text: Choice D is correct. The text before the blank is an independent clause, and “the East cut
+    station showed little change” is another independent clause. A semicolon joins them, and the
+    medial however is set off by commas.
 - type: paragraph
-  text: Choice A is incorrect. The comma before however cannot join the two independent clauses.
+  text: Choice A is incorrect. The comma before “the East cut station” creates a comma splice between
+    the independent clauses, even though however has its paired commas.
 - type: paragraph
-  text: Choice B is incorrect. A colon does not introduce an explanation or list here; the second clause
-    directly contrasts with the first.
+  text: Choice B is incorrect. The semicolon joins the independent clauses, but the medial however
+    needs a comma before it as well as after it.
 - type: paragraph
-  text: Choice C is incorrect. A period would end the sentence, so the lowercase continuation “however”
-    would be incorrectly capitalized.
+  text: Choice C is incorrect. The semicolon joins the independent clauses, but the medial however
+    needs a comma after it as well as before it.
 distractors:
 - option: A
   error: comma-splice
-  note: The comma before however cannot join the two independent clauses.
+  note: The comma before “the East cut station” creates a comma splice between the independent clauses.
 - option: B
-  error: wrong-clause-boundary
-  note: A colon does not introduce an explanation or list here; the second clause directly contrasts
-    with the first.
+  error: missing-opening-interrupter-comma
+  note: The medial however needs a comma before it as well as after it.
 - option: C
-  error: capitalization-after-period
-  note: A period would end the sentence, so the lowercase continuation “however” would be incorrectly
-    capitalized.
+  error: missing-closing-interrupter-comma
+  note: The medial however needs a comma after it as well as before it.
