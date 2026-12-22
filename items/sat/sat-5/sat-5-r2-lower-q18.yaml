@@ -24,54 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: clause-boundary
-  concept: breakwater-trial-contrast
+  concept: breakwater-pass-versus-required-test
   evidence_kind: preplanned-test-protocol
   direction: contrast
 passage:
   kind: text
   paragraphs:
-  - 'A coastal engineering team sets a pass criterion before testing a porous breakwater: it must
-    reduce wave force by a specified margin at every tested setting. The completed flume trials
-    met the criterion at every setting______ the protocol requires a separate series with stronger
-    waves before any recommendation. The team has scheduled those tests for winter.'
+  - 'A coastal engineering team tests a porous breakwater in a flume, measuring wave force at several
+    heights and periods. Before testing, the team sets a pass criterion: the structure must reduce
+    force by a specified margin at every setting. It met that criterion in the completed trials______
+    the protocol still calls for a separate series with stronger waves before the team recommends
+    the design. Those trials are scheduled for winter.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: ', because'
   B: ', so'
-  C: ', and'
+  C: ', however,'
   D: ', but'
 key: D
 support:
   quotes:
-  - The completed flume trials met the criterion at every setting
-  - the protocol requires a separate series with stronger waves before any recommendation.
+  - It met that criterion in the completed trials
+  - the protocol still calls for a separate series with stronger waves before the team recommends
+    the design.
   convention: comma-before-coordinating-conjunction
 rationale:
 - type: paragraph
-  text: Choice D is correct. The comma joins the two independent clauses, and but signals that meeting
-    the criterion in the completed trials contrasts with the protocol’s requirement for stronger-wave
-    tests.
+  text: Choice D is correct. The comma and coordinating conjunction but correctly join the independent
+    clauses and mark the contrast between passing the tested settings and the protocol’s remaining
+    requirement.
 - type: paragraph
-  text: Choice A is incorrect. Because presents the stronger-wave requirement as the reason the
-    completed trials met the criterion, a relationship the passage does not state.
+  text: Choice A is incorrect. Because wrongly makes the future stronger-wave series the reason
+    the breakwater met the criterion in the completed trials.
 - type: paragraph
-  text: Choice B is incorrect. So presents the stronger-wave requirement as a consequence of meeting
-    the criterion, a relationship the passage does not state.
+  text: Choice B is incorrect. So wrongly presents the protocol’s remaining test requirement as
+    a consequence of passing the completed trials.
 - type: paragraph
-  text: Choice C is incorrect. And presents the requirement as an additional fact without marking
-    its contrast with the successful trials.
+  text: Choice C is incorrect. However is a conjunctive adverb, not a coordinating conjunction;
+    a comma alone cannot join these independent clauses.
 distractors:
 - option: A
   error: unsupported-cause
-  note: Because presents the stronger-wave requirement as the reason the completed trials met the
-    criterion, a relationship the passage does not state.
+  note: Because wrongly makes the future stronger-wave series the reason the breakwater met the
+    criterion in the completed trials.
 - option: B
   error: unsupported-consequence
-  note: So presents the stronger-wave requirement as a consequence of meeting the criterion, a relationship
-    the passage does not state.
+  note: So wrongly presents the protocol’s remaining test requirement as a consequence of passing
+    the completed trials.
 - option: C
-  error: additive-transition
-  note: And presents the requirement as an additional fact without marking its contrast with the
-    successful trials.
+  error: comma-splice
+  note: However is a conjunctive adverb, not a coordinating conjunction; a comma alone cannot join
+    these independent clauses.

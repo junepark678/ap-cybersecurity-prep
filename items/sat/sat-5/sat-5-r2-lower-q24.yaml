@@ -24,54 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition
-  concept: plot-moisture-examples
-  evidence_kind: plot-specific-moisture-duration
-  direction: introduce-specific-examples
+  concept: one-plot-limit-on-texture-inference
+  evidence_kind: plot-specific-duration-and-sample-size
+  direction: qualify-generalization
 passage:
   kind: text
   paragraphs:
-  - An ecology team found that leaf litter improved water retention in two restoration plots, though
-    the amount varied with soil texture. In the clay-rich plot, soil stayed moist for four days
-    after rain. In the sandy plot, it stayed moist for only one day.
+  - An ecology team compared how long leaf-litter plots retained moisture after rain. Its clay-rich
+    plot stayed moist for four days; its sandy plot, for one. Because each soil type was represented
+    by only one plot, the team said the apparent difference might not hold elsewhere. The plots
+    showed different moisture-retention periods______ the observations suggest a possible role for
+    soil texture, but they cannot establish a general pattern.
 stem:
 - type: paragraph
-  text: The team observed different moisture-retention periods across the plots. ______ the clay-rich
-    plot remained moist for four days, whereas the sandy plot remained moist for one day.
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: As a result,
-  B: In contrast,
-  C: For example,
-  D: In the meantime,
+  A: Therefore,
+  B: For example,
+  C: Still,
+  D: In addition,
 key: C
 support:
   quotes:
-  - leaf litter improved water retention in two restoration plots, though the amount varied with
-    soil texture.
-  - In the clay-rich plot, soil stayed moist for four days after rain
-  - In the sandy plot, it stayed moist for only one day.
+  - Its clay-rich plot stayed moist for four days; its sandy plot, for one.
+  - each soil type was represented by only one plot
 rationale:
 - type: paragraph
-  text: Choice C is correct. For example introduces the clay-rich and sandy plots as instances of
-    the different moisture-retention periods stated in the preceding sentence.
+  text: 'Choice C is correct. Still qualifies the tentative inference: two plots show a difference,
+    but one plot per soil type cannot establish a general pattern.'
 - type: paragraph
-  text: Choice A is incorrect. As a result signals a causal consequence, but the sentence reports
-    the two observed plot results as examples.
+  text: Choice A is incorrect. Therefore makes the measurements establish the effect despite the
+    stated one-plot limit.
 - type: paragraph
-  text: Choice B is incorrect. In contrast signals opposition to the preceding claim, but the two
-    measurements illustrate it.
+  text: Choice B is incorrect. For example introduces an illustration, but the sentence qualifies
+    the reach of the inference.
 - type: paragraph
-  text: Choice D is incorrect. In the meantime requires another event occurring during the plot
-    measurements; no such event is mentioned.
+  text: Choice D is incorrect. In addition adds a point without signaling that the sample limits
+    the inference.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: As a result signals a causal consequence, but the sentence reports the two observed plot
-    results as examples.
+  error: overstated-conclusion
+  note: Therefore makes the measurements establish the effect despite the stated one-plot limit.
 - option: B
-  error: false-contrast
-  note: In contrast signals opposition to the preceding claim, but the two measurements illustrate
-    it.
+  error: example-mismatch
+  note: For example introduces an illustration, but the sentence qualifies the reach of the inference.
 - option: D
-  error: unrelated-concurrent-event
-  note: In the meantime requires another event occurring during the plot measurements; no such event
-    is mentioned.
+  error: unqualified-addition
+  note: In addition adds a point without signaling that the sample limits the inference.
