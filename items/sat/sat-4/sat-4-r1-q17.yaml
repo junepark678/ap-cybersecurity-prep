@@ -23,8 +23,8 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: join-independent-clauses
-  concept: greenhouse-leaf-count-area-contrast
+  task_shape: dependent-clause-boundary
+  concept: dependent-concessive-clause-boundary
   evidence_kind: sentence-boundary
   direction: mark-contrast
 passage:
@@ -37,10 +37,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; however,
+  A: ', however,'
   B: ', although'
-  C: ; therefore,
-  D: ', and'
+  C: . Although
+  D: ; although
 key: B
 support:
   convention: subordinating-conjunction
@@ -49,25 +49,26 @@ support:
   - the average leaf area in the two groups remained nearly equal
 rationale:
 - type: paragraph
-  text: Choice B is correct. Although introduces the contrast between the greater leaf count and
-    the nearly equal average leaf area.
+  text: Choice B is correct. The comma followed by “although” correctly joins the main clause to
+    a dependent clause that presents a contrast.
 - type: paragraph
-  text: Choice A is incorrect. The semicolon and conjunctive adverb form a valid boundary, but however
-    does not express the stated contrast as precisely as although.
+  text: Choice A is incorrect. The preceding clause is complete, and “however” cannot join it to
+    another complete clause with commas alone; a period or semicolon is needed.
 - type: paragraph
-  text: Choice C is incorrect. Therefore presents the similar leaf areas as a consequence of the
-    leaf-count difference.
+  text: Choice C is incorrect. “Although the average leaf area … remained nearly equal” is dependent,
+    so placing a period before it leaves a fragment.
 - type: paragraph
-  text: Choice D is incorrect. And treats the two measurements as an unqualified addition, obscuring
-    their contrast.
+  text: Choice D is incorrect. A semicolon must join independent clauses; the clause beginning with
+    “although” is dependent.
 distractors:
 - option: A
-  error: semicolon-adverb
-  note: The semicolon and conjunctive adverb form a valid boundary, but however does not express
-    the stated contrast as precisely as although.
+  error: comma-splice
+  note: The preceding clause is complete, and “however” cannot join it to another complete clause
+    with commas alone; a period or semicolon is needed.
 - option: C
-  error: result-transition
-  note: Therefore presents the similar leaf areas as a consequence of the leaf-count difference.
+  error: detached-dependent-clause
+  note: “Although the average leaf area … remained nearly equal” is dependent, so placing a period
+    before it leaves a fragment.
 - option: D
-  error: coordination
-  note: And treats the two measurements as an unqualified addition, obscuring their contrast.
+  error: semicolon-before-dependent-clause
+  note: A semicolon must join independent clauses; the clause beginning with “although” is dependent.
