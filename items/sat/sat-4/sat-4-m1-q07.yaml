@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q07
+slot:
+  number: 7
+  module: m1
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-context-linear-equation
+  concept: fixed-plus-rate
+  evidence_kind: symbolic-equation
+  direction: find-count
+stem:
+- type: paragraph
+  text: A community workshop charges a registration fee of 7 credits plus 6 credits per session. A participant
+    paid 61 credits in all. How many sessions did the participant attend?
+rationale:
+- type: paragraph
+  text: If n is the number of sessions, 7 + 6n = 61. Subtracting 7 gives 6n = 54, so n = 9. Checking,
+    7 + 6(9) = 61.
+distractors:
+- value: '8'
+  error: subtracts-fee-and-rate
+  note: 'Subtracts the fee plus one session charge, 13, instead of only the fee: (61 − 13) ÷ 6 = 8.'
+- value: '10'
+  error: double-counts-first-session
+  note: Finds 9 sessions, then counts the first session once in the fee and again as an additional session.
+- value: '7'
+  error: reports-fixed-fee
+  note: Reports the fixed fee amount as the session count.
+skeleton: Translate a fixed fee and constant per-session charge into a linear equation and solve for the
+  number of sessions.
+params:
+  fee: 7
+  rate: 6
+  total: 61
+task: How many sessions did the participant attend?
+bindings:
+- in: stem
+  text: A community workshop charges a registration fee of <<fee>> credits plus <<rate>> credits per session.
+    A participant paid <<total>> credits in all. How many sessions did the participant attend?
+key:
+- '9'

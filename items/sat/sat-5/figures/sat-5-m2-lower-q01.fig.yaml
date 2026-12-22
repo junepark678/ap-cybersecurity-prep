@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-5-m2-lower-q01
+kind: function-graph
+title: Graph of y = f(x)
+window:
+  x:
+  - -2
+  - 5
+  y:
+  - -6
+  - 6
+grid:
+  step: 1
+label_every: 1
+scale: 26
+curves:
+- id: f
+  expr: (x-2)^2-4
+  domain:
+  - -1
+  - 4
+  label:
+    text: y = f(x)
+    x: '1.5'
+    y: '2'
+points:
+- curve: f
+  x: 2
+  y: -4
+  mark: filled
+  label:
+    text: (2, −4)

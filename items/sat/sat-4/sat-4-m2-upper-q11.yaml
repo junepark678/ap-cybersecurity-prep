@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q11
+slot:
+  number: 11
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-contextual-linear-function-from-graph
+  concept: slope-and-intercept
+  evidence_kind: coordinate-graph
+  direction: predict-output
+stem:
+- type: paragraph
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute 10. The y-axis is marked from 50 to 80 °C in increments of 5 °C. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = 10 minutes?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The marked points (2, 71) and (8, 53) give a rate of (53−71)/(8−2)=−3 °C per minute. Extrapolating from (8, 53) to minute 10 gives 53−3(10−8)=47 °C. Equivalently, the intercept is 71−(−3)(2)=77, so 77−3(10)=47 °C.
+- type: paragraph
+  text: Choice B is incorrect. Subtracting 71 from 53 incorrectly as −15 gives a rate of −15/6 = −2.5 °C per minute; extending that rate from (8, 53) gives 53−2.5(2)=48 °C.
+- type: paragraph
+  text: Choice C is incorrect. Using a decrease of 2 °C per minute from (8, 53) gives 53−2(10−8)=49 °C.
+- type: paragraph
+  text: Choice D is incorrect. Using the graph’s top tick, 80 °C, as the starting temperature gives 80−3(10)=50 °C.
+distractors:
+- option: B
+  error: subtraction-error-in-slope
+  note: Treats 53−71 as −15, giving rate −2.5 and then 53−2.5(2)=48 °C.
+- option: C
+  error: uses-decrease-two
+  note: "Uses a decrease of 2 °C per minute from x=8: 53−2(2)=49 °C."
+- option: D
+  error: misreads-intercept
+  note: Uses 80 °C as the starting value; 80−3(10)=50 °C.
+skeleton: Infer the linear rate of temperature change and starting temperature from the contextual graph, then evaluate
+  the function at a later time.
+params:
+  time: 10
+  slope: -3
+  intercept: 77
+  ymin: 50
+  ymax: 80
+  ystep: 5
+task: What temperature does the model predict
+bindings:
+- in: stem
+  text: After a greenhouse heater is switched off, the graph shows the air temperature model through the second marked point. The same rate applies through minute <<time>>.
+- in: stem
+  text: The y-axis is marked from <<ymin>> to <<ymax>> °C in increments of <<ystep>> °C. Here, x is minutes after shutoff and y is temperature in °C. What temperature does the model predict at x = <<time>> minutes?
+- in: figure
+  at: curves.f.expr
+  text: <<slope>>*x+<<intercept>>
+- in: figure
+  at: curves.f.label
+  text: Model
+options:
+  A: '47'
+  B: '48'
+  C: '49'
+  D: '50'
+key: A
+figure:
+  spec: figures/sat-4-m2-upper-q11.fig.yaml
+  svg: figures/sat-4-m2-upper-q11.svg
+  alt: Graph of the curve Model on the interval from x = 0 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve Model starts at (0, 77), falls to (8, 53). The curve Model has the marked points (2, 71) (labelled) and (8, 53) (labelled).

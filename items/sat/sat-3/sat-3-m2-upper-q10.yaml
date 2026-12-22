@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-equation
+  concept: factoring-and-quadratic-formula
+  evidence_kind: equation-parameters
+  direction: greater-solution
+stem:
+- type: paragraph
+  text: The equation \((x - 5)^2 - 26(x - 5) + 153 = 0\) has two real solutions. What is the greater solution?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Let u = x − 5. Factoring gives (u − 9)(u − 17) = 0, so u = 9 or 17. Since
+    x = u + 5, the solutions are 14 and 22; the greater is 22.
+- type: paragraph
+  text: Choice A is incorrect. It converts the lesser factored root, u = 9, back to x = 14.
+- type: paragraph
+  text: Choice B is incorrect. It selects the greater root u = 17 of the expression but does not convert
+    back to x by adding 5.
+- type: paragraph
+  text: Choice C is incorrect. It averages the solutions 14 and 22, giving 18, instead of selecting the
+    greater solution.
+distractors:
+- option: A
+  error: selects-lesser-root
+  note: It converts the lesser factored root, u = 9, back to x = 14.
+- option: B
+  error: omits-variable-shift
+  note: It selects the greater root u = 17 of the expression but does not convert back to x by adding 5.
+- option: C
+  error: reports-average-of-solutions
+  note: It averages the solutions 14 and 22, giving 18, instead of selecting the greater solution.
+skeleton: Solve a quadratic equation with two real solutions and select the greater solution.
+params:
+  power: 2
+  shift: 5
+  sum: 26
+  product: 153
+  zero: 0
+task: What is the greater solution?
+bindings:
+- in: stem
+  text: The equation \((x - <<shift>>)^<<power>> - <<sum>>(x - <<shift>>) + <<product>> = <<zero>>\)
+    has two real solutions. What is the greater solution?
+options:
+  A: '14'
+  B: '17'
+  C: '18'
+  D: '22'
+key: D

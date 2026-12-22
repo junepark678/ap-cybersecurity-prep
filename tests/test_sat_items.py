@@ -342,6 +342,34 @@ def test_a_param_changed_in_one_place_is_found(
     assert rules(check(record, item)) & {"item param", "item binding", "item math"}
 
 
+def test_unresolved_parameters_in_student_and_answer_text_are_found(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    edits = [
+        lambda item: item["stem"][0].update(text="Find the value of <<missing>>."),
+        lambda item: item["rationale"][0].update(text="The answer is <<missing>>."),
+        lambda item: item["options"].update(A=r"\(<<missing>>\)"),
+        lambda item: item.update(
+            calculator_path=[{"op": "evaluate", "expr": "x", "reads": "The result is <<missing>>."}]
+        ),
+    ]
+    for edit in edits:
+        item = mutate(items, "sat-1-m1-q16", edit)
+        assert I._unresolved_parameter_rules(item)
+
+
+def test_parameter_templates_and_literal_inequality_are_not_item_errors(
+    items: dict[str, dict[str, Any]],
+) -> None:
+    item = mutate(
+        items,
+        "sat-1-m1-q16",
+        lambda i: i["stem"][0].update(text="Use x << y as the literal comparison."),
+    )
+    item["bindings"] = [{"in": "stem", "text": "Use <<x>> and <<y>>."}]
+    assert I._unresolved_parameter_rules(item) == []
+
+
 def test_a_digit_in_the_skeleton_is_found(
     record: dict[str, Any], items: dict[str, dict[str, Any]]
 ) -> None:

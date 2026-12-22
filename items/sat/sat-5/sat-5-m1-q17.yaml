@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q17
+slot:
+  number: 17
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: nonlinear-linear-plan-intersection-selection
+  concept: nonlinear-system-intersection
+  evidence_kind: two-contextual-cost-rules-and-constraint
+  direction: select-valid-intersection-and-evaluate
+stem:
+- type: paragraph
+  text: Plan A costs \(50+2x^2\) dollars and Plan B costs \(30+14x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?
+
+rationale:
+- type: paragraph
+  text: 'Set the costs equal: \(50+2x^2=30+14x\), so \(2x^2-14x+20=0\), or \((x-2)(x-5)=0\). Both intersections have positive whole-number session counts, and the smaller is \(x=2\). At that input, Plan A costs \(50+2(2^2)=58\) dollars; Plan B gives \(30+14(2)=58\) dollars as well.'
+distractors:
+- value: '54'
+  error: treats-squared-input-as-linear
+  note: Substitutes x=2 into Plan A as 50+2(2), omitting the square on the input.
+- value: '100'
+  error: selects-larger-intersection
+  note: Uses the other valid intersection x=5 and reports the shared charge 30+14(5)=100 dollars.
+- value: '28'
+  error: drops-linear-plan-fee
+  note: At x=2, reports only Plan B's session charge, 14(2), omitting its 30-dollar fixed fee.
+skeleton: Solve a nonlinear and linear cost equality, select a valid intersection using a stated constraint, then evaluate the shared cost.
+params:
+  a_fixed: 50
+  a_quadratic: 2
+  b_fixed: 30
+  b_rate: 14
+task: what is either plan’s cost?
+bindings:
+- in: stem
+  text: Plan A costs \(<<a_fixed>>+<<a_quadratic>>x^2\) dollars and Plan B costs \(<<b_fixed>>+<<b_rate>>x\) dollars for x sessions. Only positive whole-number session counts are allowed. At the smaller count when costs are equal, what is either plan’s cost?
+key:
+- '58'
+calculator_path:
+- op: plot
+  expr: 50+2*x^2
+  reads: This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2.
+- op: plot
+  expr: 30+14*x
+  reads: At the selected intersection x = 2, both plans cost 58 dollars.

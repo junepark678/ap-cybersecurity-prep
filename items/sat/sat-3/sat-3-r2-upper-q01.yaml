@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: early-leaf-response
+  evidence_kind: trial-outcome
+  direction: qualified-positive
+passage:
+  kind: text
+  paragraphs:
+  - A plant physiologist grew two sets of bean seedlings under identical lamps, except that one
+    set received a brief pulse of blue light each morning. By day ten, those seedlings had unfolded
+    more leaves, although both sets stood about the same height. Because leaf development can respond
+    to light signals before a stem visibly lengthens, the team described the pulse as ______ for
+    studying early changes in plant development.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: incidental
+  B: harmful
+  C: routine
+  D: promising
+key: D
+support:
+  quotes:
+  - had unfolded more leaves
+rationale:
+- type: paragraph
+  text: Choice D is correct. The earlier leaf unfolding is an encouraging result, though the unchanged
+    height leaves other effects unresolved.
+- type: paragraph
+  text: Choice A is incorrect. The difference in leaf count is relevant to development, so it was
+    not incidental.
+- type: paragraph
+  text: Choice B is incorrect. The exposed seedlings developed more leaves, with no reported damage.
+- type: paragraph
+  text: Choice C is incorrect. The pulse was a deliberate experimental condition, not an established
+    everyday practice.
+distractors:
+- option: A
+  error: reversal
+  note: The difference in leaf count is relevant to development, so it was not incidental.
+- option: B
+  error: opposite
+  note: The exposed seedlings developed more leaves, with no reported damage.
+- option: C
+  error: overstatement
+  note: The pulse was a deliberate experimental condition, not an established everyday practice.

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: possessive-apostrophe
+  concept: singular-owner-possessive
+  evidence_kind: apostrophe-placement
+  direction: attribute-ownership
+passage:
+  kind: text
+  paragraphs:
+  - 'A municipal archive held duplicate zoning amendments from three neighboring towns. Each copy bore
+    the same clerk’s date stamp, so the archivist used the council minutes to identify which town’s document
+    had been retained: only the minutes of Alder Bay describe keeping the stamped version. The archivist
+    then compared that version’s handwriting with signatures in the minutes and checked the ______ own
+    copy.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Alder Bay councils’
+  B: Alder Bay council
+  C: Alder Bay council’s
+  D: Alder Bay councils
+key: C
+support:
+  quotes:
+  - duplicate zoning amendments from three neighboring towns
+  - only the minutes of Alder Bay describe keeping the stamped version
+  - the ______ own copy
+  convention: singular-possessive-noun
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage first distinguishes among three towns and then identifies Alder
+    Bay as the one whose council kept the stamped version. The copy therefore belongs to one council;
+    the singular noun council takes ’s before “own copy.”
+- type: paragraph
+  text: Choice A is incorrect. The possessive ending is attached to plural councils, although the minutes
+    identify only Alder Bay council as the owner.
+- type: paragraph
+  text: Choice B is incorrect. “Council” is singular but lacks the possessive ending required before
+    “own copy.”
+- type: paragraph
+  text: Choice D is incorrect. “Councils” is plural and lacks a possessive ending; the passage identifies
+    one council as the owner.
+distractors:
+- option: A
+  error: plural-possessive
+  note: The possessive is plural even though the passage identifies the one Alder Bay council as owner.
+- option: B
+  error: missing-possessive
+  note: The singular noun lacks the possessive ending required before “own copy.”
+- option: D
+  error: plural-noun
+  note: A bare plural neither marks ownership nor agrees with the one council identified in the passage.

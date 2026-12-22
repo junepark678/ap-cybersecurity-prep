@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-audience-response-from-narrative-details
+  concept: audience-weighs-character-options
+  evidence_kind: audience-debates-character-actions
+  direction: interest-in-unresolved-character-choice
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a traveling theater company, a storm damages the scenery before a performance,
+    and the actors skip the final scene, ending with an earlier exchange. Afterward, audience members
+    debate whether the heroine would keep her promise by returning to the village or by sending
+    help from the city. One listener favors the return; another points out that the heroine had
+    promised to stay away. The stage manager’s ledger records the shortened ending, while the printed
+    program lists the full play.
+stem:
+- type: paragraph
+  text: What is the best-supported inference about the audience’s response to the shortened performance?
+options:
+  A: The audience likely understood the shortened ending as proof that the heroine had broken her
+    promise.
+  B: The audience likely preferred the city setting to the village setting.
+  C: The audience likely regarded the missing final scene as a deliberate change by the company.
+  D: The ending likely left some audience members weighing how the heroine could honor her promise.
+key: D
+support:
+  quotes:
+  - audience members debate whether the heroine would keep her promise
+  - One listener favors the return; another points out
+rationale:
+- type: paragraph
+  text: Choice D is correct. The listeners compare two possible actions and disagree about the promise,
+    showing that the shortened ending left its outcome open for them to consider.
+- type: paragraph
+  text: Choice A is incorrect. The listeners debate what she might do; their discussion does not
+    establish that she broke the promise.
+- type: paragraph
+  text: Choice B is incorrect. The listeners compare actions related to the two places, but express
+    no preference for either setting.
+- type: paragraph
+  text: Choice C is incorrect. The ledger records a shortened ending after storm damage; the audience
+    discussion concerns the heroine’s unresolved choice.
+distractors:
+- option: A
+  error: overstates-conclusion
+  note: The listeners debate what she might do; their discussion does not establish that she broke
+    the promise.
+- option: B
+  error: mistakes-setting-preference
+  note: The listeners compare actions related to the two places, but express no preference for either
+    setting.
+- option: C
+  error: misattributes-stage-choice
+  note: The ledger records a shortened ending after storm damage; the audience discussion concerns
+    the heroine’s unresolved choice.

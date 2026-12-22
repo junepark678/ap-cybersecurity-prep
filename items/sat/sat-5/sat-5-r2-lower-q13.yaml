@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-procedure-priority
+  concept: letter-display-cautious-treatment
+  evidence_kind: consultation-and-trial-sequence
+  direction: test-before-fragile-display
+passage:
+  kind: text
+  paragraphs:
+  - While preparing a small exhibition of her grandmother’s letters, Elian first chose the pages
+    with the clearest handwriting. One letter had a torn fold, so she set it aside and asked the
+    paper conservator to examine it. After the conservator recommended a thin support sheet, Elian
+    tested the method on a less fragile letter. Only then did she place the torn page in a sleeve
+    for display. In her notes, she marked the test and consultation beside that letter.
+stem:
+- type: paragraph
+  text: Which conclusion about Elian’s approach is best supported?
+options:
+  A: She displayed the torn letter before asking anyone to examine it.
+  B: She tested a preservation method and sought advice before displaying a fragile letter.
+  C: She assumed the support sheet would work equally well on every letter.
+  D: She decided the torn letter was too damaged to include in the exhibition.
+key: B
+support:
+  quotes:
+  - asked the paper conservator to examine it
+  - tested the method on a less fragile letter
+  - place the torn page in a sleeve for display
+rationale:
+- type: paragraph
+  text: Choice B is correct. Elian consulted a conservator, tried the support method on a less fragile
+    page, and then prepared the torn letter for display.
+- type: paragraph
+  text: Choice A is incorrect. She asked the conservator to examine the letter before testing the
+    method or displaying it.
+- type: paragraph
+  text: Choice C is incorrect. She tested the method on a less fragile letter; no universal result
+    is reported.
+- type: paragraph
+  text: Choice D is incorrect. She placed the letter in a sleeve for display.
+distractors:
+- option: A
+  error: reverses-sequence
+  note: She asked the conservator to examine the letter before testing the method or displaying
+    it.
+- option: C
+  error: generalizes-trial
+  note: She tested the method on a less fragile letter; no universal result is reported.
+- option: D
+  error: unsupported-rejection
+  note: She placed the letter in a sleeve for display.

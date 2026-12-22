@@ -1,0 +1,185 @@
+[
+  {
+    "item": "sat-2-m1-q02",
+    "item_hash": "d8943232584aeba2e482d845820282f9c519c4dd65353272023d865a46a6b789",
+    "slot_hash": "0761cef4ca0c4bebefa8d415b9e3fe65f3651fd421fc63813aa6f7f352789041",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "D is 13 by the zero-product property. −7 is the other root, 7 drops its sign, and 10 is the mean of the factor-constant magnitudes.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q06",
+    "item_hash": "fbe1ee62e2ed10f5958d3fa9f585a0a8e8dea8a12eb48e51130e9b99cfcf0fd5",
+    "slot_hash": "1bd28337b94173c67a732fc094b92480d35bf5326af3c25ac506375038952ff4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "The positive intersection is (2, 0). Plotting x²−4 against the built-in x-axis confirms it. The errors give 0, 4, and −2 as described.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q09",
+    "item_hash": "b076e28dd39e363f99549b4b0a91281d946493f0e06d92e7d2b0f89660727eb7",
+    "slot_hash": "d2d8ca7385c4b77f46712229152806d27922a1e0348d345ff0f30eefe66ed858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "revise",
+    "note": "57 of 96 trays qualify. The SVG and description agree. sat-1-m2-lower-q04 repeats the four-bar, two-category union with the same full calculation and fresh counts.",
+    "findings": [
+      "The orchestra peer duplicates the response format, data display, numerator construction and denominator construction. Change the display and event structure, such as asking for an overlapping union from a two-way table under the same probability skill.",
+      "The key lists 19/32 and the rationale also derives 57/96. Verify that the scorer credits the unreduced fraction, or add 57/96 if equivalent fractions require explicit entries."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q10",
+    "item_hash": "16bf3be39321eb549540965e742cd576c7573febcf5b1e338105e4dde46a9121",
+    "slot_hash": "bbf0be5265230934387348db776e0631a81c02ea00aac9462638af0b05eb3699",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "revise",
+    "note": "A and D visibly fail the request for a pair. Both remaining choices already give n≥2, so the single budget-bound decision transfers from sat-2-m2-lower-q12.",
+    "findings": [
+      "Writing A as an equation and D as a single inequality gives away two eliminations. Make every option a pair and vary the direction or location of each bound so both matter.",
+      "The lower-module workshop item supplies the exact fee-plus-unit-cost upper-bound template that decides B versus C. Use a different source for the upper bound, such as a production limit plus a comparison of two pricing plans."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q11",
+    "item_hash": "aaa0ecca0b204df1c34d5be60380d9f3422c4e77eee7ee4f5d7bbabb77bf7753",
+    "slot_hash": "6e6e4ea8e95432c3a1053a03d0e7e66bb1ddf3271ce52bb4c4a5bb5bb98cba4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "revise",
+    "note": "A is −5. The description labels the exact low point, the rationale uses an unprinted rule, and sat-2-m2-upper-q10 shows the same curve shifted left with the same minimum.",
+    "findings": [
+      "The long description singles out (4,−5) as the low point while the SVG leaves the vertex unmarked. Give ordered coordinate samples spanning the turn without identifying which point is the minimum.",
+      "The rule in the rationale appears only in SVG metadata. Explain A by reading the y-coordinate of the lowest plotted point and explain D by reading where the curve crosses the y-axis.",
+      "sat-2-m2-upper-q10 gives the same minimum (−5) in its description and from its printed equation. Regenerate this plot with a distinct vertex height and graph profile, then update the options, key and descriptions."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q12",
+    "item_hash": "4b9438656f579790b55707ae19fdb6e02e3c56c297b33565969affbbf2da2999",
+    "slot_hash": "5876963eb5d36746cada1fc47f20884fbb883f35aa3b57c95fc990149a47d28e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "(r+2)²−r²=32 gives r=7 and the stipulated π gives 44 m. The three error calculations give 22, 396/7 and 154 as documented.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q15",
+    "item_hash": "9279e12d1528f07e89acd655b67bca1f206701227825cd45634a1d0a19d7dc10",
+    "slot_hash": "c95f08903376f851539a13ef574f20570367740b7fc6ccf5873ab48ca657acf1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "B is 7. Factoring or plotting the supplied quadratic gives zeros −1 and 7. The other distractor calculations give √64+6/2=11 and 7²=49.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q16",
+    "item_hash": "284239c524d7bfd73266b7b57e6c6cb7318af33dabaf077bff4b93c549acd5df",
+    "slot_hash": "88bd1bfd7ad62366303824f7d9d0edbfe5bc2145fc31313bfd567100b6e2c008",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "D is 45. The line is f(x)=3x+1, so f(13)+5=45. The stated mistakes produce 23, 40 and 43.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q17",
+    "item_hash": "9c6c1808f2918aed072c82a97a1d247d5a62af5b9d943da16e9b82ecf02ebe2f",
+    "slot_hash": "b65a4313becd1ccb3e1d7dd72898cede2ae21e6d14a7d89e7b4340d06a34626c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "The constant match gives 3m+2n=20, hence m=6 and n=1, then 2m−n=11. The three errors give 12, −11 and 20 as stated.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q18",
+    "item_hash": "21da03ebd379e1d7510b00540fc20f84d4ecfe88298e5bb7275a15fe85a3e43b",
+    "slot_hash": "f3785de00ba605fc69cd89677b933924f7469f15857ba8b896214d17192cc28a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "The point gives b=4 and the intercept values are 6 and 9/2. Their difference is 1.5 or 3/2. The errors produce 6, 4.5 and 10.5.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q20",
+    "item_hash": "bba936a5ba2c408f61ccd6ef388982ccc21f77829de3e3ba078d007c38773517",
+    "slot_hash": "920114332c819d868b7600fc603e7503c8c742ebf80c478abb485e63031dfc54",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "pass",
+    "note": "C is 10%. Out of $2,400 earned, $1,800 came from the $18,000 account. The calculator expression returns 10 and the alternatives give 6%, 8% and 11%.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q21",
+    "item_hash": "e4ed606762b3cfb0f8beb51ea9c606f99c5ae3c17ed6f726ecbc297d9cf7be47",
+    "slot_hash": "6cff71384789c61145967188a68612140218db51ba777859d3632c98708c86a2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "revise",
+    "note": "B is 405. sat-1-m2-upper-q22 uses the same two-unit extrapolation and the same multiplier 9 toward the target, with a known-output distractor in both.",
+    "findings": [
+      "The peer solves by multiplying the nearer output by 9 over one additional two-unit interval, the same shortcut that yields 405 here. Use a target at a different interval length from the known gap, and regenerate distractors around the per-unit factor."
+    ]
+  },
+  {
+    "item": "sat-2-m1-q22",
+    "item_hash": "b78280cb4584ddb9121a0e410d3bd822b984024a3dfe2dc560bf7c184d9df6ce",
+    "slot_hash": "44b3e6ec2c33108291fbb39eaca665ed6fd8d95ca641d212680d431236ca2865",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "330ae21c6a87946ee12bb82b2a11cb089833e67e",
+    "verdict": "revise",
+    "note": "A is 15. sat-1-m1-q22 has the same missing coefficient and constant; the given y-coefficients expose the scale and the first right side is 10 in both.",
+    "findings": [
+      "The peer uses the same direct coefficient-ratio solution for k and c, followed by one operation. To support the hard slot and differentiate the solution, make the multiplier depend on an additional relation that must be solved before finding the product."
+    ]
+  }
+]

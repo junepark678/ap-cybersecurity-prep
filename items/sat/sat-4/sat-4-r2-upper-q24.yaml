@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-synthesis
+  concept: ledger-and-diary-convergent-evidence-with-sample-limit
+  evidence_kind: convergent-records-and-limited-sample
+  direction: integrate-evidence-and-qualify-scope
+passage:
+  kind: text
+  paragraphs:
+  - 'A historian compared two records of a town’s market day: a council ledger listing stall fees
+    and a set of merchants’ diaries describing which streets drew the largest crowds. The ledger
+    shows that fees were highest on the east road, while several diaries describe the busiest activity
+    there. Both records cover the same market season, though only a few diaries survive. ______'
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Because the diaries describe crowds on the east road, the ledger’s fee totals can be set aside
+    as unrelated to market activity.
+  B: The merchants’ diaries establish that the east road was always the town’s busiest street in
+    every market season.
+  C: The matching records point to the east road as a market hub, though the few surviving diaries
+    leave the pattern beyond that season uncertain.
+  D: The higher fees on the east road prove that merchants deliberately moved their stalls there
+    to attract the crowds.
+key: C
+support:
+  quotes:
+  - fees were highest on the east road
+  - several diaries describe the busiest activity there
+  - only a few diaries survive
+rationale:
+- type: paragraph
+  text: Choice C is correct. This combines the higher fees and crowd reports, while the few surviving diaries limit how far
+    the pattern can be generalized.
+- type: paragraph
+  text: Choice A is incorrect. The two records point to the same road, so the passage does not support
+    dismissing the ledger as unrelated.
+- type: paragraph
+  text: Choice B is incorrect. Only a few diaries from one market season are described; they cannot
+    establish an all-season pattern.
+- type: paragraph
+  text: Choice D is incorrect. The records show higher fees and crowd reports but do not explain
+    why the fees were higher or whether merchants moved stalls.
+distractors:
+- option: A
+  error: discards-convergent-evidence
+  note: The two records point to the same road, so the passage does not support dismissing the ledger
+    as unrelated.
+- option: B
+  error: overgeneralizes-sample-and-time
+  note: Only a few diaries from one market season are described; they cannot establish an all-season
+    pattern.
+- option: D
+  error: unsupported-causal-mechanism
+  note: The records show higher fees and crowd reports but do not explain why the fees were higher
+    or whether merchants moved stalls.

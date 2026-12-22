@@ -1,0 +1,123 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q19
+slot:
+  number: 19
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: conditional-probability-restricted-groups
+  concept: conditional-probability
+  evidence_kind: two-way-frequency-table
+  direction: find-proportion
+stem:
+- type: paragraph
+  text: A training center recorded whether participants in each workshop completed a certification. The
+    table shows the counts. For a randomly selected participant who completed the certification and attended
+    Workshop A or Workshop B, what is the probability that the participant attended Workshop A?
+- type: table
+  columns:
+  - Workshop
+  - Completed
+  - Did not complete
+  rows:
+  - - A
+    - '14'
+    - '16'
+  - - B
+    - '26'
+    - '14'
+  - - C
+    - '10'
+    - '30'
+  alt: Workshop A, Completed 14, Did not complete 16. Workshop B, Completed 26, Did not complete 14. Workshop C, Completed 10, Did not complete 30.
+rationale:
+- type: paragraph
+  text: "Choice B is correct. Restricting to completed participants in A or B gives 14+26=40 people; 14 attended A, so the probability is 14/40=0.350=7/20. The A-to-B count ratio is 14:26, giving the same share 14/(14+26)=7/20."
+- type: paragraph
+  text: "Choice A is incorrect. Including completed participants from C gives 14/(14+26+10)=0.280."
+- type: paragraph
+  text: "Choice C is incorrect. The completion rate within A is 14/(14+16)≈0.467, but that is not the requested condition."
+- type: paragraph
+  text: "Choice D is incorrect. Reversing the condition within A/B gives 16/(16+14)≈0.533 among participants who did not complete."
+distractors:
+- option: A
+  error: includes-workshop-c
+  note: "Includes C among completed A/B/C participants: 14/(14+26+10)=0.280."
+- option: C
+  error: uses-a-row-rate
+  note: "Uses the A completion rate: 14/(14+16)≈0.467."
+- option: D
+  error: reverses-conditional-counts
+  note: "Conditions on noncompletion within A/B: 16/(16+14)≈0.533."
+skeleton: Restrict a two-way frequency table to specified groups and outcome, then form a conditional
+  probability.
+params:
+  ac: 14
+  an: 16
+  bc: 26
+  bn: 14
+  cc: 10
+  cn: 30
+task: what is the probability that the participant attended Workshop A?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Workshop
+- in: stem
+  at: 1.columns.1
+  text: Completed
+- in: stem
+  at: 1.columns.2
+  text: Did not complete
+- in: stem
+  at: 1.rows.0.0
+  text: A
+- in: stem
+  at: 1.rows.0.1
+  text: <<ac>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<an>>
+- in: stem
+  at: 1.rows.1.0
+  text: B
+- in: stem
+  at: 1.rows.1.1
+  text: <<bc>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<bn>>
+- in: stem
+  at: 1.rows.2.0
+  text: C
+- in: stem
+  at: 1.rows.2.1
+  text: <<cc>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<cn>>
+options:
+  A: '0.280'
+  B: '0.350'
+  C: '0.467'
+  D: '0.533'
+key: B

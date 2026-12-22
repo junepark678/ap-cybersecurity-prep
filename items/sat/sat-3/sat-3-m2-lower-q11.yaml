@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: recover-original-after-adjustments
+  concept: successive-percentages
+  evidence_kind: contextual-water-use
+  direction: reverse-adjustments
+stem:
+- type: paragraph
+  text: A greenhouse's weekly water use increased by 20% after an irrigation change, then decreased
+    by 10% after a repair. After these changes, it used 2700 liters per week. What was its
+    weekly water use before the irrigation change, in liters?
+rationale:
+- type: paragraph
+  text: "Choice B is correct. Undo the 10% decrease first, giving 2,700 ÷ 0.90 = 3,000 liters. Then undo the
+    20% increase: 3,000 ÷ 1.20 = 2,500 liters. Equivalently, the changes leave 1.20 × 0.90 = 1.08 of
+    the original use, and 2,700 ÷ 1.08 = 2,500."
+- type: paragraph
+  text: Choice A is incorrect. Undoing only the 20% increase gives 2,700 ÷ 1.20 = 2,250, so the later
+    decrease has not also been reversed.
+- type: paragraph
+  text: Choice C is incorrect. Reports the final weekly use, 2,700 liters, without reversing either change.
+- type: paragraph
+  text: Choice D is incorrect. Undoing only the 10% decrease gives 2,700 ÷ 0.90 = 3,000, so the earlier
+    increase has not also been reversed.
+distractors:
+- option: A
+  error: reverses-only-increase
+  note: Undoing only the 20% increase gives 2,700 ÷ 1.20 = 2,250.
+- option: C
+  error: reports-final-use
+  note: Reports 2,700 liters without reversing either change.
+- option: D
+  error: reverses-only-decrease
+  note: Undoing only the 10% decrease gives 2,700 ÷ 0.90 = 3,000.
+skeleton: Reverse two successive percentage adjustments to recover an original quantity.
+params:
+  increase: 20
+  decrease: 10
+  final: 2700
+task: What was its weekly water use before the irrigation change, in liters?
+bindings:
+- in: stem
+  text: A greenhouse's weekly water use increased by <<increase>>% after an irrigation change, then decreased by <<decrease>>% after a repair. After these changes, it used <<final>> liters per week. What was its weekly water use before the irrigation change, in liters?
+- in: path
+  text: <<final>>/(1-<<decrease>>/100)/(1+<<increase>>/100)
+options:
+  A: '2250'
+  B: '2500'
+  C: '2700'
+  D: '3000'
+key: B
+calculator_path:
+- op: evaluate
+  expr: 2700/(1-10/100)/(1+20/100)
+  reads: the original weekly water use is 2,500 liters

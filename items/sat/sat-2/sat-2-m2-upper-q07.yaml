@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: polynomial-equivalent-expression
+  concept: equivalent-expressions
+  evidence_kind: polynomial-identity
+  direction: find-coefficient
+stem:
+- type: paragraph
+  text: For all values of x, (2x-1)(3x+4)+kx is equivalent to 6x^2+2x-4. What is the value of k?
+rationale:
+- type: paragraph
+  text: Expanding the product gives 6x²+5x−4, so the full left side has x-coefficient 5+k. Matching coefficients with the right side gives 5+k=2, hence k=−3. The quadratic and constant terms already match. Enter −3.
+distractors:
+- value: '2'
+  error: omits-product-linear-term
+  note: Uses the target x-coefficient as k and overlooks the 5x contributed by multiplying the binomials.
+- value: '3'
+  error: reverses-coefficient-adjustment
+  note: Reverses the subtraction and reports 5−2 instead of 2−5.
+- value: '-2'
+  error: negates-target-coefficient
+  note: Negates the target coefficient and assumes the product contributes no x-term, reporting −2.
+skeleton: Use a polynomial identity and coefficient matching to determine a constant.
+params:
+  a: 2
+  b: 1
+  c: 3
+  d: 4
+  target_quad: 6
+  exponent: 2
+  target_linear: 2
+  target_constant: 4
+task: What is the value of k?
+bindings:
+- in: stem
+  text: For all values of x, (<<a>>x−<<b>>)(<<c>>x+<<d>>)+kx is equivalent to <<target_quad>>x^<<exponent>>+<<target_linear>>x−<<target_constant>>. What is the value of k?
+key:
+- '-3'

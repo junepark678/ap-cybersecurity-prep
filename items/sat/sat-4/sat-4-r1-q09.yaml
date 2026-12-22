@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q09
+slot:
+  number: 9
+  module: r1
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-shift-in-tone
+  concept: impression-shifts-after-social-visit
+  evidence_kind: contrasting-setting-impressions
+  direction: sheltered-becomes-confining
+passage:
+  kind: text
+  paragraphs:
+  - Before her cousins arrived that afternoon, Mara set her book beside the green-shaded lamp. Its
+    small pool of light made the sitting room seem private, almost protective. After the crowded
+    visit, she returned to the same chair. The lamp still lit the same pages, but the close walls
+    now seemed to press inward, and the hush felt airless. She opened the window and listened to
+    the street.
+stem:
+- type: paragraph
+  text: Which conclusion about Mara is best supported by the passage?
+options:
+  A: Mara discovers the lamp no longer lights her book.
+  B: Mara welcomes the silence and settles back into reading.
+  C: Mara decides to leave the house for good.
+  D: After the visit, Mara finds her protective room confining.
+key: D
+support:
+  quotes:
+  - private, almost protective
+  - the close walls now seemed to press inward, and the hush felt airless
+rationale:
+- type: paragraph
+  text: Choice D is correct. The room first feels protective; afterward its walls press inward and
+    its hush feels airless.
+- type: paragraph
+  text: Choice A is incorrect. The passage says the lamp still lights the same pages.
+- type: paragraph
+  text: Choice B is incorrect. She opens the window and listens outside after finding the hush airless.
+- type: paragraph
+  text: Choice C is incorrect. Opening a window does not establish a decision to move away.
+distractors:
+- option: A
+  error: contradicted-detail
+  note: The passage says the lamp still lights the same pages.
+- option: B
+  error: reverses-response
+  note: She opens the window and listens outside after finding the hush airless.
+- option: C
+  error: unsupported-decision
+  note: Opening a window does not establish a decision to move away.

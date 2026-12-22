@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-r1-q21",
+  "item_hash": "763dbe7112566df2a6243bb46665cc1b0ac4e484e11a2761bd3cf9c033604aeb",
+  "slot_hash": "fbaeb1aadebc3a91b4b315b169c28ab1e2fa248b3ec98b4896e72feac9f60e02",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f2884ea3c78a501295ec03a46b24319fe5d447b1",
+  "verdict": "pass",
+  "note": "A agrees with the postverbal plural subject “two interviews.” B and C are singular, and D leaves a fragment. The closest peer adds a second, singular agreement decision.",
+  "findings": []
+ }
+]

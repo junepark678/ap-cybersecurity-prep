@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-inequality-context
+  concept: distribute-and-isolate
+  evidence_kind: quantity-bound
+  direction: solve-for-input
+stem:
+- type: paragraph
+  text: A machine has 12 pages queued and adds 6 pages for each batch. Which inequality represents a total of fewer than 72 pages after x batches?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The initial 12 pages and 6 additional pages per batch give a total of 12 + 6x. Fewer than 72 pages is represented by 12 + 6x < 72.
+- type: paragraph
+  text: Choice A is incorrect. It omits the initial 12 pages, representing only the added pages with 6x < 72.
+- type: paragraph
+  text: Choice C is incorrect. It adds the queued pages to the limit, giving 12 + 6x < 84.
+- type: paragraph
+  text: Choice D is incorrect. It reverses the strict limit, using 12 + 6x > 72.
+distractors:
+- option: A
+  error: omits-fixed-amount
+  note: Omitting the initial 12 pages gives 6x < 72.
+- option: C
+  error: adds-fixed-amount-to-limit
+  note: Adding 12 to 72 gives 12 + 6x < 84.
+- option: D
+  error: reverses-inequality
+  note: Reversing “fewer than” gives 12 + 6x > 72.
+skeleton: Translate a contextual upper bound into a linear inequality.
+params:
+  start: 12
+  rate: 6
+  limit: 72
+task: Which inequality represents a total of fewer than 72 pages after x batches?
+bindings:
+- in: stem
+  text: A machine has <<start>> pages queued and adds <<rate>> pages for each batch. Which inequality represents a total of fewer than <<limit>> pages after x batches?
+options:
+  A: 6x < 72
+  B: 12 + 6x < 72
+  C: 12 + 6x < 84
+  D: 12 + 6x > 72
+key: B

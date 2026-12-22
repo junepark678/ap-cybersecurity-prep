@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-purpose
+  concept: fictional-character-shared-choice
+  evidence_kind: character-actions
+  direction: character-change
+passage:
+  kind: text
+  paragraphs:
+  - In her novel, Sora gives the retired cartographer a habit of straightening every picture frame
+    in the rooms he visits. After his daughter leaves home, he begins leaving one frame slightly
+    crooked. When she returns, he asks her to choose where to hang a new family photograph. “You
+    know this wall better than I do,” he says, setting down the level he had brought.
+stem:
+- type: paragraph
+  text: Which choice best describes the main purpose of the text?
+options:
+  A: To argue that household photographs should be arranged symmetrically
+  B: To compare the daughter’s preferred rooms with her father’s
+  C: To show a character gradually sharing control with his daughter
+  D: To explain why the cartographer left his profession
+key: C
+support:
+  quotes:
+  - begins leaving one frame slightly crooked
+  - asks her to choose where to hang a new family photograph
+rationale:
+- type: paragraph
+  text: Choice C is correct. The framing habit shifts from exact correction to inviting his daughter’s
+    choice, showing a change in how he relates to her.
+- type: paragraph
+  text: Choice A is incorrect. Sora uses the frames to reveal a character’s behavior; the passage
+    makes no recommendation about arranging photographs.
+- type: paragraph
+  text: Choice B is incorrect. No room preferences are compared; the change concerns how the father
+    responds to his daughter.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes his habits at home and says nothing about why
+    he retired.
+distractors:
+- option: A
+  error: general-prescription
+  note: Sora uses the frames to reveal a character’s behavior; the passage makes no recommendation
+    about arranging photographs.
+- option: B
+  error: unsupported-comparison
+  note: No room preferences are compared; the change concerns how the father responds to his daughter.
+- option: D
+  error: wrong-event
+  note: The passage describes his habits at home and says nothing about why he retired.

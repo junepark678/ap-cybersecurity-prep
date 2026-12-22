@@ -72,6 +72,7 @@ DIRECTIONS = {
     ],
 }
 CITED = re.compile(r"\bChoices?\s+((?:[A-D](?:,\s+(?:and\s+)?|\s+and\s+)?)+)")
+UNRESOLVED_PARAMETER = re.compile(r"<<[A-Za-z_][A-Za-z0-9_]*>>")
 
 
 # -- reading ------------------------------------------------------------------------------------
@@ -216,6 +217,45 @@ def item_strings(item: dict[str, Any]) -> list[tuple[str, str]]:
     return strings
 
 
+def _payload_strings(value: Any, path: str) -> list[tuple[str, str]]:
+    """Text visible to a student or used as an answer, with its item-relative path."""
+    if isinstance(value, str):
+        return [(path, value)]
+    if isinstance(value, list):
+        return [
+            entry
+            for index, child in enumerate(value)
+            for entry in _payload_strings(child, f"{path}[{index}]")
+        ]
+    if isinstance(value, dict):
+        return [
+            entry
+            for name, child in value.items()
+            for entry in _payload_strings(child, f"{path}.{name}")
+        ]
+    return []
+
+
+def _unresolved_parameter_rules(item: dict[str, Any]) -> list[Violation]:
+    """Reject template markers in authored content while allowing bindings and comparisons."""
+    fields = (
+        "passage", "stem", "rationale", "options", "key", "support", "calculator_path", "figure"
+    )
+    found = []
+    for field in fields:
+        for path, text in _payload_strings(item.get(field), field):
+            for marker in UNRESOLVED_PARAMETER.findall(text):
+                found.append(
+                    Violation(
+                        "item unresolved parameter",
+                        f"{item['id']} {path}",
+                        marker,
+                        "resolved student and answer text",
+                    )
+                )
+    return found
+
+
 # -- the rules of one item ----------------------------------------------------------------------
 
 
@@ -230,6 +270,7 @@ def check_item(
     if slot is None or module is None:
         return [Violation("item slot", where, "no slot", "a slot id of the form")]
     found = _slot_rules(item, module, slot)
+    found += _unresolved_parameter_rules(item)
     section = K.MODULE_SECTION[module["id"]]
     found += _answer_rules(item, slot)
     found += _rationale_rules(item, slot)

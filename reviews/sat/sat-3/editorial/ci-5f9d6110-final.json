@@ -1,0 +1,45 @@
+[
+  {
+    "item": "sat-3-r1-q12",
+    "item_hash": "c8a0f987d6bdc5dbe750cfeb278b45cba3b38982455e01148e8ba7789d886985",
+    "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "revise",
+    "note": "B gives both first crossings. The ceramic 30 label is occluded at trial 1, and a materials-lab test does not fit the frozen history/social-studies slot.",
+    "findings": [
+      "The ceramic label for trial 1 is drawn at x=146, y=173 over the filled wax marker at x=146, y=170. Offset the ceramic label to the left and down, then verify both values at normal size and against the long description.",
+      "The passage is a materials-science experiment in a frozen history/social-studies slot. Recast it as a municipal outreach study comparing when two wards’ shares of unresolved cases first fell below 20%, and preserve the graph structure and evidence-selection skill.",
+      "Use the same term for each observation in the passage, options, axis, and descriptions. State that the benchmark applies to the plotted average or share so the graph and claim refer to the same unit of analysis."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q03",
+    "item_hash": "977974dd0498615f7ee301dc7039ebf2f8a30709028ae6a2640c1f3d731163bf",
+    "slot_hash": "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "C characterizes the gaps in firsthand accounts despite citywide delivery data. The sources add distinct evidence. The passage supports the history/social-studies classification and contextual word-choice skill.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q04",
+    "item_hash": "71ad885068d93e1772140a5e9db04b0fb8f6dcae3b1c88fd195d54defe4e4934",
+    "slot_hash": "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+    "verdict": "pass",
+    "note": "B follows from the commission and each prop’s production-specific form. Rearranging tags does not make the two pieces interchangeable. The theater context fits the humanities word-choice slot.",
+    "findings": []
+  }
+]

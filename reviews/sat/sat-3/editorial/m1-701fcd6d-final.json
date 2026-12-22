@@ -1,0 +1,17 @@
+[
+ {
+  "item": "sat-3-m1-q21",
+  "item_hash": "0336226deca5dccf1b1ae16d38437c60f7655bde99fda944280ab78bb0578fbc",
+  "slot_hash": "014f203850ed8c55d2262740e13fd6472a17ff33eb533c6c8b5fdf5e4bcf6c36",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+  "verdict": "revise",
+  "note": "B is correct under the stem’s rounding convention. The D rationale treats 0.2 and 10.8 as literal cutoffs, a reading that also invalidates B. Explain that D’s ≤ signs include the actual crossings, where the graphs are equal.",
+  "findings": [
+   "The choice D rationale and distractor note say D is wrong because its rounded labels omit portions of the actual interval. That explanation applies to B under the same literal reading. Rewrite both to say that D’s ≤ signs include the exact crossings (11 ± √113)/2 under the stem’s convention, but the graphs are equal at both. Use the same convention in A’s explanation and describe its closed exterior rays."
+  ]
+ }
+]

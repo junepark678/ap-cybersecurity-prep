@@ -1,0 +1,55 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: recover-fixed-fee-from-linear-total
+  concept: two-variable-linear-equation
+  evidence_kind: contextual-values
+  direction: solve-for-intercept
+stem:
+- type: paragraph
+  text: A delivery service charges a fixed fee plus 3 dollars per mile. The total charge for a trip of 8 miles was 31 dollars. What was the fixed fee?
+rationale:
+- type: paragraph
+  text: Let f be the fixed fee. The total is f + rate × miles, so f = total − rate × miles = 31 − 3 × 8 = 7 dollars. Checking, 7 + 3 × 8 = 31 dollars. Enter 7.
+distractors:
+- value: '24'
+  error: reports-mileage-charge
+  note: Multiplies 3 dollars per mile by 8 miles and reports the variable mileage charge as the fixed fee.
+- value: '28'
+  error: subtracts-rate-once
+  note: Subtracts the rate once from the total, 31 − 3, instead of subtracting the charge for all 8 miles.
+- value: '31'
+  error: reports-total
+  note: Reports the entire trip charge without removing the mileage charge.
+skeleton: Use a linear equation in two variables to find a fixed charge from a total and a per-unit rate.
+params:
+  rate: 3
+  miles: 8
+  total: 31
+task: What was the fixed fee?
+bindings:
+- in: stem
+  text: A delivery service charges a fixed fee plus <<rate>> dollars per mile. The total charge for a trip of <<miles>> miles was <<total>> dollars. What was the fixed fee?
+key:
+- '7'

@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q27
+slot:
+  number: 27
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: notes-synthesis
+  concept: ecosystem-story-side-diagrams
+  evidence_kind: editorial-design-notes
+  direction: introduce-distinction-and-benefit
+passage:
+  kind: notes
+  lead: 'A children''s publisher is introducing a series. Explain its distinctive design and how it supports readers:'
+  notes:
+  - Each volume follows a character in a different ecosystem.
+  - Diagrams show how water, nutrients, or energy move there.
+  - Each diagram sits beside the scene where its process matters, not in a separate section.
+  - Editors say placement helps readers connect processes with story events, while scenes give the diagrams context.
+stem:
+- type: paragraph
+  text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
+options:
+  A: The series places ecosystem diagrams beside relevant scenes, helping readers connect scientific processes
+    with events in each distinct habitat.
+  B: Each volume follows a character through a different ecosystem, whose local conditions shape the story's events.
+  C: The series explains how water, nutrients, and energy move through ecosystems, giving readers scientific
+    information alongside illustrated stories.
+  D: The diagrams appear beside story scenes so readers can connect ecosystem processes to events, and each
+    volume follows a character in a different habitat.
+key: A
+support:
+  notes:
+  - 2
+  - 3
+  - 4
+rationale:
+- type: paragraph
+  text: Choice A is correct. It combines the distinct habitats and scene-specific diagram placement with the two-way
+    link the editors describe, with scenes grounding the diagrams and processes clarifying events.
+- type: paragraph
+  text: Choice B is incorrect. It captures the character and habitat stories but leaves out the diagrams and their
+    role in readers' understanding.
+- type: paragraph
+  text: Choice C is incorrect. It mentions scientific information and stories but loses the defining placement
+    beside the relevant scenes and the stated learning link.
+- type: paragraph
+  text: Choice D is incorrect. It includes the scene placement and varied habitats but says nothing about how the
+    diagrams help readers understand processes and events together.
+distractors:
+- option: B
+  error: distinctive-design-omitted
+  note: It captures the character and habitat stories but leaves out the diagrams and their role in understanding.
+- option: C
+  error: placement-reversed
+  note: It loses the defining placement beside relevant scenes and the stated learning link.
+- option: D
+  error: unsupported-audience-claim
+  note: It includes scene placement and varied habitats but omits how diagrams connect processes with events.

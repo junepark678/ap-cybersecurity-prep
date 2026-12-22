@@ -1,0 +1,101 @@
+[
+  {
+    "item": "sat-2-r1-q03",
+    "item_hash": "8ce65cff96702a80571c7009fa1f2cbbcba3527ed20b7249c64a5a7dd612ee79",
+    "slot_hash": "e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "B precisely names the measured reduction. The filter peer asks about trial limits, and the corrosion peer uses partial slowing with different choices. Neither determines an answer here.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r1-q12",
+    "item_hash": "f1e3bccd2052286986e09c4aef379877c97931f0f439afad32b5187aaf5e2048",
+    "slot_hash": "8949f3120134edea507b3a246f3ecac5a1cb42132d2c4f8b0257323c1a5cab66",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "B’s 14, 14, 12, 14 mL sequence matches the markers and long description. The seedling-water and two-series peers use different endpoints or comparisons.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "a99688aaeef3b185656c05cae18d389b58a7db1c061a972374409f81ffdb558e",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "revise",
+    "note": "D is intended, but the rationale treats maintenance acceptance as a voting condition the passage never sets. State the conditions explicitly and replace A, which repeats the pending-approval cue from sat-4-r2-upper-q03.",
+    "findings": [
+      "The passage says the model assumes annual clearing and Public Works has not accepted it. It never says the council conditions approval on Public Works accepting. The key rationale and the B/C explanations treat that connection as established.",
+      "sat-4-r2-upper-q03 also describes approval pending further work and places “settled” at A. The same evidence directly rules out A in both items, although the peer does not supply the key here.",
+      "Make the council’s approval contingent on acceptable surge analysis and a maintenance commitment, and replace A with a distinct, plausible misconception."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q02",
+    "item_hash": "5508f83861f03d371e91c5b621691e843cd70543c3850b40df2dd9cefa322d70",
+    "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "revise",
+    "note": "D fits the matching names. A’s rationale mistakes “supplementary” for illustrative, and C’s calls the ledger former. Explain added detail versus confirmation and say the dates are unstated.",
+    "findings": [
+      "The A rationale answers whether the mural illustrates the ledger. “Supplementary” instead means adding to it. The passage stresses confirmation of information shared by the two records.",
+      "The C rationale attributes “former” to the ledger. The adjective describes the chandlery. Neither source is dated.",
+      "Base D and A on the shared place names, and reject C because contemporaneity is unestablished."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "fc3a15e0f9a571f607166070f81b3bad2dd22ebf8697176e2b06e5f218e56b73",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "D follows from listeners debating two ways to honor the promise. The staging peer asks how pauses shape a scene and gives no evidence about these listeners’ conclusions.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q09",
+    "item_hash": "8e2a5ee469a27a04e25027498360381d304da79e1cbfaacb8514ae08ec96d5dd",
+    "slot_hash": "b7f663c6922149ab44599cbc5ca844be57e4e167e5dbb7ae4da261fe40c26aaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "B preserves the recorded vote scope and the clerk’s report. The price-posting ledger peer addresses a sales claim with different missing evidence.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q12",
+    "item_hash": "159ff9e9222dacdf1590808d1759c2a744af84e9640d304fe6bf380f7e77cb01",
+    "slot_hash": "4733c611132f72556b0069c1abdfa0185cc0d33e7662850d6731f4475614a9c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b0c2302db1168bc299e1ff19b90111c77a04b9d",
+    "verdict": "pass",
+    "note": "C combines two 36-percentage-point gains with the concurrent form change. The grouped bars, alt text and description agree. The bus peer asks for unequal relative gains.",
+    "findings": []
+  }
+]

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: identify-evidence
+  concept: archival-records
+  evidence_kind: marking-convention
+  direction: digitization-enables-comparison
+passage:
+  kind: text
+  paragraphs:
+  - A city archive recently digitized thousands of handwritten ferry schedules. Early researchers had
+    assumed that a canceled trip would be marked with a large cross, but the scanned pages show that clerks
+    usually drew a narrow line through the departure time and wrote a short note in the margin. Some notes
+    cite fog; others mention a mechanical inspection. Because the archive preserves the pages at high
+    resolution, researchers can now distinguish those faint marks and compare the reasons recorded across
+    decades.
+stem:
+- type: paragraph
+  text: What does the passage indicate about the digitized schedules?
+options:
+  A: High-resolution scans reveal faint cancellation marks and help compare recorded reasons over time.
+  B: The notes show that fog was the cause of every canceled trip in the archive.
+  C: The scans confirm that clerks marked each canceled departure with a large cross.
+  D: The scans make original schedules unnecessary for every kind of historical research.
+key: A
+support:
+  quotes:
+  - high resolution, researchers can now distinguish those faint marks
+rationale:
+- type: paragraph
+  text: Choice A is correct. The high-resolution scans make faint marks distinguishable and allow researchers
+    to compare recorded reasons over time.
+- type: paragraph
+  text: Choice B is incorrect. Fog is only one of the reasons noted; some notes mention mechanical inspections.
+- type: paragraph
+  text: Choice C is incorrect. Clerks usually drew a narrow line through the departure time, not a large
+    cross.
+- type: paragraph
+  text: Choice D is incorrect. The passage explains what scans enable, not that originals are unnecessary
+    for every question.
+distractors:
+- option: B
+  error: overgeneralizes-examples
+  note: Fog is only one of the reasons noted; some notes mention mechanical inspections.
+- option: C
+  error: contradicts-evidence
+  note: Clerks usually drew a narrow line through the departure time, not a large cross.
+- option: D
+  error: overstates-access
+  note: The passage explains what scans enable, not that originals are unnecessary for every question.

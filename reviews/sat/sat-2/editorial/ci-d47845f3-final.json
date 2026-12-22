@@ -1,0 +1,19 @@
+[
+  {
+    "item": "sat-2-r2-lower-q04",
+    "item_hash": "6d4786bc3b9d43d827b38317df6376fd83f48a2798a922043f7760cead1bda07",
+    "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d47845f35f9dcee6ad4f79be388d0012623bd63b",
+    "verdict": "revise",
+    "note": "D is best. The adopted motion and permit rule suffice, so the rationale should drop its claim that both motions are needed. Explain that reopening may await a permit date even though the council has granted conditional authorization.",
+    "findings": [
+      "D rationale: Delete the claim that readers must connect both motions. Explain that the adopted motion grants authorization and permits reopening on the date printed on the permit. A failed inspection leaves the permit undated, so the reopening condition is unmet.",
+      "B rationale and distractor note: Address the ordinary reading of “pending” as awaiting a permit date. Reopening may still await that date, while the council has already granted conditional authorization. The blank describes the authorization itself.",
+      "C rationale and distractor note: Explain that the permit-date requirement prevents the vote itself from allowing immediate reopening. The rejected July 1 date supplies background, and a fixed date may itself be in the future."
+    ]
+  }
+]

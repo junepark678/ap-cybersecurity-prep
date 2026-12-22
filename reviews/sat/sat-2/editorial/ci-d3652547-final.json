@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r1-q03",
+    "item_hash": "814dfeb3059625d866c8f2642f60ac0896c3597428aa766cdaa84ddbec64d83d",
+    "slot_hash": "e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "pass",
+    "note": "B names a measured reduction in hiss strength (18 versus 4 units). A reverses the change, C implies movement between bands, and D describes masking. The other filter item asks about the scope of findings.",
+    "findings": []
+  }
+]

@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense
+  concept: singular-set-in-completed-study
+  evidence_kind: completed-time-period
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - A marine biology team placed temperature sensors at several depths in a sheltered inlet. At
+    each depth, the daily difference between afternoon and midnight temperatures was measured. During
+    the completed six-week study, the set of readings from the deepest sensor ______ less over the
+    course of each day.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: change
+  B: has been changing
+  C: changed
+  D: will have changed
+key: C
+support:
+  quotes:
+  - During the completed six-week study
+  - the set of readings from the deepest sensor
+  convention: verb-tense
+rationale:
+- type: paragraph
+  text: Choice C is correct. The simple past changed agrees with the singular subject set and reports
+    what occurred during the completed six-week study.
+- type: paragraph
+  text: Choice A is incorrect. The set is a singular subject, so the bare present form change does
+    not agree; it also fails to place this completed study in the past.
+- type: paragraph
+  text: Choice B is incorrect. Has been changing is present perfect progressive, which suggests
+    a process extending toward now rather than reporting the bounded, completed study.
+- type: paragraph
+  text: Choice D is incorrect. Will have changed places the change in the future, but the passage
+    describes a study that has already ended.
+distractors:
+- option: A
+  error: present-tense
+  note: The set is a singular subject, so the bare present form change does not agree; it also fails
+    to place this completed study in the past.
+- option: B
+  error: present-perfect
+  note: Has been changing is present perfect progressive, which suggests a process extending toward
+    now rather than reporting the bounded, completed study.
+- option: D
+  error: future-perfect
+  note: Will have changed places the change in the future, but the passage describes a study that
+    has already ended.

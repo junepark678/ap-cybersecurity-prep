@@ -1,0 +1,33 @@
+schema_version: 1
+id: sat-5-m2-upper-q14
+kind: geometry
+title: Right triangle with side lengths in units
+scale: 20
+points:
+- id: C
+  x: 0
+  y: 0
+  label: C
+- id: A
+  x: 15
+  y: 0
+  label: A
+- id: B
+  x: 0
+  y: 8
+  label: B
+segments:
+- from: C
+  to: A
+  label: '15'
+- from: C
+  to: B
+  label: '8'
+- from: A
+  to: B
+  label: '17'
+angles:
+- at: C
+  from: A
+  to: B
+  right: true

@@ -1,0 +1,88 @@
+[
+ {
+  "item": "sat-2-m2-upper-q10",
+  "item_hash": "5cffd35fdaa01e2d6cf9ddc26f824c67aa5fe42beb17f725b8ecbfa3e1bac997",
+  "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "revise",
+  "note": "B = 4. This repeats Form 1 upper q01’s read-two-inputs-and-subtract task. The right label clips with DejaVu Sans, the singular prompt conflicts with two roots, and the skeleton describes a different task.",
+  "findings": [
+   "Form 1 upper q01 transfers the whole solution: read two inputs at a shared output, then take their difference. Here both inputs are printed and one equals the key. For the frozen medium slot, ask students to infer a missing input from graph symmetry with a nonzero vertex x-coordinate and give that task a matching stem.",
+   "The label (4, −1) has just 2 px of right padding in a local default render and clips with DejaVu Sans. Move it inboard or expand the SVG viewport, then verify the coordinates remain fully visible and the text description matches.",
+   "The metadata skeleton calls for a product of roots from coefficients. Replace it with the actual graph reasoning and update it alongside the revised prompt. If temporarily keeping the distance task, introduce the two solutions directly without the singular question."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q13",
+  "item_hash": "470a2d512ac2c060010406ebaf742ddbbe6916f8b8c73db61990fd8bc4202ade",
+  "slot_hash": "f4a1fe79120599fea6c99b7b1d4265ef2a6410cfd96d5bf8c4f7619c83476a3f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "pass",
+  "note": "D = 121. The plot gives the stated approximate roots, and the unrounded y-product is exact. A gives x-product −1, B gives y-sum 31, and C gives squared horizontal separation 53.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q14",
+  "item_hash": "084a57fa47c474355a591396734ca4d31789a5a26a3cc39c98b3af0414a1543a",
+  "slot_hash": "1e5b10d6257903f020c37a095fd10c62f7f19c3aba5b45759d496be55b56cc92",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "pass",
+  "note": "8. The chord is bisected into 6s and √(100−36)=8. The stem and description convey the right angle and length data. Modeled entries 4, 6, and 11.66 follow the stated errors.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q19",
+  "item_hash": "6fdf635b3b4a4d64576c7ad9574d17bd7af0bcd689522ae1600bf063b5313ac9",
+  "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "revise",
+  "note": "A = 6.5625. Form 2 lower q19 supplies the same rate × quantity × 3/4 calculation, leaving one direct unit conversion in the upper item. B, C and D reflect the stated errors.",
+  "findings": [
+   "The alternate 25%-off item transfers both substantive choices: multiply rate by quantity and retain three quarters. Replace the single drain stage with two intervals at different flow rates and a different retained fraction, then regenerate the key, distractors and arithmetic path."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q20",
+  "item_hash": "8bea549367939933de1960f7620978238939284b657396c43bc5538cff4357fd",
+  "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "pass",
+  "note": "B = 93. The clearances imply r = 5 and the calculator expression gives 168−75. A uses r = 7, C omits the opening, and D adds the opening.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q21",
+  "item_hash": "673da3e6c960db72c8d21894a46ff107ca484143d5967e1bef24bcb10fd6f5f2",
+  "slot_hash": "5f934b8a778e41aed1d70a30d8cd4e3eb3f714111128152c7f686335fd40ba92",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c8149a499f724d03fcd45f38ea0c29937ef992f0",
+  "verdict": "revise",
+  "note": "B = 7 for −2.5 ≤ x < 5. D correctly counts nine integers from −3 through 5, but −3 is a rounded-down lower bound, not an endpoint of the intersection.",
+  "findings": [
+   "For D, change the rationale and distractor metadata to say the solver rounds −2.5 down to −3 and includes the excluded upper endpoint 5. This gives nine integers and accurately identifies both errors."
+  ]
+ }
+]

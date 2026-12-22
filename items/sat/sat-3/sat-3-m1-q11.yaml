@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: subtract-triangle-from-rectangle-area
+  concept: area-of-composite-figure
+  evidence_kind: dimensions-in-context
+  direction: rectangle-minus-triangle
+stem:
+- type: paragraph
+  text: A rectangular panel is 15 centimeters wide and 12 centimeters tall. A triangular opening with
+    base 6 centimeters and perpendicular height 5 centimeters is cut out of the panel. What is the area,
+    in square centimeters, of the remaining panel?
+rationale:
+- type: paragraph
+  text: The rectangle has area 15 × 12 = 180 square centimeters. The triangular opening has area (1/2)
+    × 6 × 5 = 15 square centimeters. The remaining area is 180 − 15 = 165 square centimeters. Equivalently,
+    a 6-by-5 rectangle has area 30, so the triangle is half of 30, or 15; subtracting this from 180 again
+    gives 165. Enter 165; 165.0 is also accepted.
+distractors:
+- value: '15'
+  error: reports-opening-area
+  note: Calculates the triangular opening as (1/2) × 6 × 5 = 15 but reports the removed area instead of
+    the remaining panel area.
+- value: '150'
+  error: omits-triangle-half
+  note: 'Uses 6 × 5 = 30 as the opening area without taking half, then subtracts 30 from the panel area:
+    180 − 30 = 150.'
+- value: '180'
+  error: does-not-remove-opening
+  note: Calculates the rectangle area as 15 × 12 = 180 but does not subtract the triangular opening.
+skeleton: Find a rectangle area and subtract the area of a triangular opening using its base and perpendicular
+  height.
+params:
+  width: 15
+  height: 12
+  base: 6
+  triangle_height: 5
+task: What is the area, in square centimeters, of the remaining panel?
+bindings:
+- in: stem
+  text: A rectangular panel is <<width>> centimeters wide and <<height>> centimeters tall. A triangular
+    opening with base <<base>> centimeters and perpendicular height <<triangle_height>> centimeters is
+    cut out of the panel. What is the area, in square centimeters, of the remaining panel?
+- in: path
+  text: <<width>>*<<height>>
+- in: path
+  text: 0.5*<<base>>*<<triangle_height>>
+- in: path
+  text: <<width>>*<<height>>-0.5*<<base>>*<<triangle_height>>
+key:
+- '165'
+calculator_path:
+- op: evaluate
+  expr: 15*12
+  reads: '180'
+- op: evaluate
+  expr: 0.5*6*5
+  reads: '15'
+- op: evaluate
+  expr: 15*12-0.5*6*5
+  reads: '165'

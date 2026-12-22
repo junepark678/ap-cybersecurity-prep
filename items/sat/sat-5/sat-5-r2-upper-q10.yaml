@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-study-outcome
+  concept: label-correct-identification-count
+  evidence_kind: measured-identification
+  direction: state-association-with-limit
+passage:
+  kind: text
+  paragraphs:
+  - A museum tested two labels beside a fragile ceramic bowl. The first label used a long paragraph;
+    the second used three short sentences and a small diagram. During a brief visitor study, more
+    people who read the second label correctly identified the bowl's repaired handle. The museum's
+    educator cautioned that the study tracked identification, not how long visitors looked at either
+    label or what they remembered a week later.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the study?
+options:
+  A: Visitors spent more time studying the second label during the visit.
+  B: Readers remembered the repaired handle one week after the visit.
+  C: The diagram alone caused a higher rate of correct identification.
+  D: More readers of the second label correctly identified the repaired handle.
+key: D
+support:
+  quotes:
+  - more people who read the second label correctly identified the bowl's repaired handle
+  - not how long visitors looked at either label or what they remembered a week later
+rationale:
+- type: paragraph
+  text: Choice D is correct. The report says more readers of that label correctly identified the
+    handle; it gives a count comparison without group sizes.
+- type: paragraph
+  text: Choice A is incorrect. The study did not record how long visitors looked at either label.
+- type: paragraph
+  text: Choice B is incorrect. The educator says the study did not track what visitors remembered
+    a week later.
+- type: paragraph
+  text: Choice C is incorrect. The labels also differed in sentence structure, so the study cannot
+    isolate the diagram's contribution.
+distractors:
+- option: A
+  error: unmeasured-duration
+  note: The study did not record how long visitors looked at either label.
+- option: B
+  error: unmeasured-memory
+  note: The educator says the study did not track what visitors remembered a week later.
+- option: C
+  error: isolates-diagram
+  note: The labels also differed in sentence structure, so the study cannot isolate the diagram's
+    contribution.

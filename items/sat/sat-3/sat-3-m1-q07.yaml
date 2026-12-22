@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q07
+slot:
+  number: 7
+  module: m1
+  domain: M-A
+  skill: M-A-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-two-linear-inequalities
+  concept: compound-solution-set
+  evidence_kind: symbolic-boundary
+  direction: find-greatest-integer
+stem:
+- type: paragraph
+  text: What is the greatest integer that satisfies both inequalities \(3x-5< 16\) and \(x+2\geq 4\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. From 3x − 5 < 16, x < 7. From x + 2 ≥ 4, x ≥ 2. Thus the greatest integer
+    satisfying both is 6.
+- type: paragraph
+  text: Choice A is incorrect. Drops the subtraction of 5 and takes the greatest integer below 16/3.
+- type: paragraph
+  text: Choice C is incorrect. Treats x < 7 as x ≤ 7.
+- type: paragraph
+  text: Choice D is incorrect. Uses a value above the strict upper limit after isolating x.
+distractors:
+- option: A
+  error: drops-offset
+  note: Drops the subtraction of 5 and takes the greatest integer below 16/3.
+- option: C
+  error: includes-strict-boundary
+  note: Treats x < 7 as x ≤ 7.
+- option: D
+  error: ignores-strict-upper-bound
+  note: Uses a value above the strict upper limit after isolating x.
+skeleton: Solve two linear inequalities, intersect their solution sets, and identify the greatest integer
+  in the intersection.
+params:
+  coef: 3
+  offset: 5
+  bound: 16
+  shift: 2
+  minimum: 4
+task: greatest integer that satisfies both inequalities
+bindings:
+- in: stem
+  text: What is the greatest integer that satisfies both inequalities \(<<coef>>x-<<offset>>< <<bound>>\)
+    and \(x+<<shift>>\geq <<minimum>>\)?
+options:
+  A: '5'
+  B: '6'
+  C: '7'
+  D: '8'
+key: B

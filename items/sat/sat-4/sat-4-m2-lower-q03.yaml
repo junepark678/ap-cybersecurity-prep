@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q03
+slot:
+  number: 3
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: context-diameter-circumference
+  concept: circle-circumference
+  evidence_kind: figure-length
+  direction: find-boundary-length
+stem:
+- type: paragraph
+  text: A circular flower bed has center O. In the figure, PQ is a diameter of the bed with length 22 meters.
+- type: figure
+- type: paragraph
+  text: What is the length, in meters, of the bed’s circular boundary?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The figure gives a diameter of 22 meters. The circumference is π(22)=22π meters. Since the radius is 11 meters, 2π(11)=22π as a check.
+- type: paragraph
+  text: >-
+    Choice A is incorrect. Uses π times the radius: π(11)=11π.
+- type: paragraph
+  text: >-
+    Choice C is incorrect. Doubles the given diameter to 44, then multiplies by π, yielding 44π.
+- type: paragraph
+  text: >-
+    Choice D is incorrect. Computes the area using the radius 11: π(11²)=121π instead of circumference.
+distractors:
+- option: A
+  error: multiplies-pi-by-radius
+  note: >-
+    Uses π times the radius: π(11)=11π.
+- option: C
+  error: doubles-given-diameter
+  note: >-
+    Doubles the given diameter to 44, then multiplies by π, yielding 44π.
+- option: D
+  error: uses-area-formula
+  note: >-
+    Computes area π(11²)=121π instead of circumference.
+skeleton: Use the diameter shown in the circle diagram to find the circumference.
+params:
+  diameter: 22
+task: What is the length, in meters, of the bed’s circular boundary?
+bindings:
+- in: stem
+  text: A circular flower bed has center O. In the figure, PQ is a diameter of the bed with length <<diameter>>
+    meters.
+- in: figure
+  at: title
+  text: Circular bed, diameter 22 m
+options:
+  A: \(11\pi\)
+  B: \(22\pi\)
+  C: \(44\pi\)
+  D: \(121\pi\)
+key: B
+figure:
+  spec: figures/sat-4-m2-lower-q03.fig.yaml
+  svg: figures/sat-4-m2-lower-q03.svg
+  alt: 'Diagram: Circular bed, diameter 22 m. It shows 3 labelled points, 1 segment and 1 circle.'
+  long_description: The labelled points are P, O and Q. Segment PQ has no label. A circle has its center at O.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: verb-tense
+  concept: ongoing-coding-before-past-presentation
+  evidence_kind: completed-time-period
+  direction: select-verb-form
+passage:
+  kind: text
+  paragraphs:
+  - 'A city health department compared three ways of collecting residents’ reports of nighttime
+    noise exposure: a phone line, a mailed form, and an online survey. After the mailed forms arrived,
+    analysts began coding them and comparing the groups reached by each method. By the time the
+    department presented its findings at a 2020 meeting, analysts ______ the paper responses for
+    several months.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: coded
+  B: have coded
+  C: were coding
+  D: had been coding
+key: D
+support:
+  quotes:
+  - After the mailed forms arrived, analysts began coding them
+  - By the time the department presented its findings at a 2020 meeting
+  - for several months
+  convention: verb-tense
+rationale:
+- type: paragraph
+  text: Choice D is correct. Had been coding marks an activity that began earlier and continued
+    for several months up to the past presentation.
+- type: paragraph
+  text: Choice A is incorrect. Coded does not convey that the activity had continued for several
+    months before the later past event.
+- type: paragraph
+  text: Choice B is incorrect. Have coded links the activity to the present, but the sentence anchors
+    the presentation in the past.
+- type: paragraph
+  text: Choice C is incorrect. Were coding does not establish that the activity began before the
+    presentation and had continued for several months.
+distractors:
+- option: A
+  error: simple-past-duration
+  note: Coded does not convey that the activity had continued for several months before the later
+    past event.
+- option: B
+  error: present-perfect
+  note: Have coded links the activity to the present, but the sentence anchors the presentation
+    in the past.
+- option: C
+  error: past-progressive-duration
+  note: Were coding does not establish that the activity began before the presentation and had continued
+    for several months.

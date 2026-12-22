@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: introductory-dependent-clause-comma
+  evidence_kind: syntax-and-clause-structure
+  direction: dependent-introductory-clause-to-main-clause
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive is cataloging a collection of neighborhood maps. Although volunteers have
+    scanned every map from the eastern district______ staff have not yet entered those scans into
+    the public database.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ','
+  B: ;
+  C: ':'
+  D: ', and'
+key: A
+support:
+  quotes:
+  - Although volunteers have scanned every map from the eastern district
+  - staff have not yet entered those scans into the public database
+  convention: introductory-dependent-clause
+rationale:
+- type: paragraph
+  text: Choice A is correct. “Although volunteers have scanned every map from the eastern district”
+    is a dependent clause, so a comma correctly separates it from the main clause.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from
+    its main clause.
+- type: paragraph
+  text: Choice C is incorrect. A colon cannot separate an introductory dependent clause from its
+    main clause.
+- type: paragraph
+  text: Choice D is incorrect. The dependent clause already joins to the main clause; adding “and”
+    creates an unnecessary coordinator in this construction.
+distractors:
+- option: B
+  error: semicolon-after-dependent-clause
+  note: A semicolon cannot separate an introductory dependent clause from its main clause.
+- option: C
+  error: colon-after-dependent-clause
+  note: A colon cannot separate an introductory dependent clause from its main clause.
+- option: D
+  error: unneeded-coordinator
+  note: The dependent clause already joins to the main clause; adding “and” creates an unnecessary
+    coordinator in this construction.

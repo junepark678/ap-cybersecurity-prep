@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-2-r1-q20",
+    "item_hash": "cd519fb0e40e2c7a71f341d5f0e07e595de3c2f8d5f747377471e638e41a3a6e",
+    "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4075f00114c62e50a5ef963066696443798cb76b",
+    "verdict": "revise",
+    "note": "A sets off concessive “still.” D can read “still” temporally, and sat-5-r2-upper-q20 repeats the colon, comma splice, and missing-comma traps around the same keyed punctuation pattern.",
+    "findings": [
+      "D keeps two complete clauses and permits “still” to mark a continuing state in “still many volumes remain.” The rationale assumes only the concessive reading.",
+      "Sat-5-r2-upper-q20 B transfers the answer structure directly to this item's A. Its A, C, and D reproduce this item's C, B, and D boundary errors respectively. Replace the option architecture and update the keyed evidence. For example, use “Although the archive has indexed that decade______ many volumes remain too fragile for researchers to consult in person.” Contrast the comma with a semicolon, colon, and comma plus “and.”"
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q25",
+    "item_hash": "f76861cc92e432115d154f64f3a0aa683ad801833237016116f6f3413b80f38c",
+    "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4075f00114c62e50a5ef963066696443798cb76b",
+    "verdict": "revise",
+    "note": "The text dates installation to 2023, after winter curing, with no spring date. A and the B rationale assume spring. D can read installation as a result of making and weatherproofing the gauge.",
+    "findings": [
+      "Move the dates into the label sentence, with installation dated to 2023 and public display to 2024. Key “The following year” after the 2022 fabrication sentence and remove the duplicate 2023 at the end of the installation sentence.",
+      "Replace D “As a result” with a transition that the revised timeline excludes, such as “Earlier that year.” Update the key and all affected rationales to cite the installation year from the label, the fabrication year, and the explicit order of curing and installation."
+    ]
+  }
+]

@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q02
+slot:
+  number: 2
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: word-in-context
+  concept: fictional-photo-display-adjustable-layout
+  evidence_kind: contrast-and-result
+  direction: layout-flexibility
+passage:
+  kind: text
+  paragraphs:
+  - 'In a story set during a museum installation, curator Nia moves a sequence of photographs on
+    hinged panels from a narrow gallery to a community hall. In the gallery, she sets the panels
+    in a zigzag; in the hall, she opens them into a long row. In both venues, visitors see the photographs
+    in the same order, with each caption beside its photograph. The display is ______: its layout
+    can change to suit the room while preserving the sequence.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: flexible
+  B: permanent
+  C: ornamental
+  D: unclear
+key: A
+support:
+  quotes:
+  - sets the panels in a zigzag
+  - opens them into a long row
+  - visitors see the photographs in the same order
+  - each caption beside its photograph
+rationale:
+- type: paragraph
+  text: Choice A is correct. The curator changes the layout for two differently shaped venues. Visitors
+    see the display’s photographs in the same order in both venues, with each caption beside its
+    photograph, so “flexible” precisely describes the adjustable layout.
+- type: paragraph
+  text: Choice B is incorrect. The layout changes between venues, so it is not fixed or permanent.
+- type: paragraph
+  text: Choice C is incorrect. The panels organize photographs and captions; the passage does not
+    describe ornament as their purpose.
+- type: paragraph
+  text: Choice D is incorrect. The photographs remain in sequence and their captions stay beside
+    them, so the described display is not unclear.
+distractors:
+- option: B
+  error: duration-confusion
+  note: The layout changes between venues, so it is not fixed or permanent.
+- option: C
+  error: purpose-confusion
+  note: The panels organize photographs and captions; the passage does not describe ornament as
+    their purpose.
+- option: D
+  error: meaning-confusion
+  note: The photographs remain in sequence and their captions stay beside them, so the described
+    display is not unclear.

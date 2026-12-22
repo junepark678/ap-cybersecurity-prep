@@ -1,0 +1,30 @@
+[
+ {
+  "item": "sat-3-r1-q17",
+  "item_hash": "4508d8ccbb32355ff975da94967a52141e266c3eab1859a32c66f653258a3dde",
+  "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "695eb15e6f93ad55d6d6c8d36d84fe08e6a18e4c",
+  "verdict": "revise",
+  "note": "D correctly marks all five cooks as possessors, but the literal completion says “records” immediately after “one shared record.” The rationale also shifts between singular and plural.",
+  "findings": [
+   "Change “records” to “record” in all four options. Preserve each option’s existing punctuation and the key D. Update all rationale and distractor notes to distinguish five possessors from the single jointly maintained record."
+  ]
+ },
+ {
+  "item": "sat-3-r1-q21",
+  "item_hash": "cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271",
+  "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "695eb15e6f93ad55d6d6c8d36d84fe08e6a18e4c",
+  "verdict": "pass",
+  "note": "D coordinates “enter” and “identify” under the same “to.” Insertion makes A a mismatched verb form, leaves the station phrase unattached in B, and switches to a finite clause in C.",
+  "findings": []
+ }
+]

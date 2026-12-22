@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-dual-purpose-from-display-design
+  concept: shared-date-comparison-with-route-index-link
+  evidence_kind: proposal-survey-and-display-details
+  direction: characterize-dual-purpose
+passage:
+  kind: text
+  paragraphs:
+  - A conservator compared two plans for displaying field notebooks. One opened each to a page its expedition leader had chosen; the other opened every notebook to the same date. Letters show leaders chose pages from different stages of their work, and a visitor survey found comparisons difficult when notebooks covered different periods. The curator chose the shared date and added labels naming each leader. The museum index files each expedition route under its leader’s name.
+stem:
+- type: paragraph
+  text: Which conclusion about the curator’s display choice is best supported by the text?
+options:
+  A: It aligns pages for comparison and identifies which leader selected each one.
+  B: It aligns the notebooks chronologically so visitors can follow each expedition’s stages.
+  C: It makes the teams’ work easier to compare while letting visitors connect each notebook to its expedition.
+  D: It lets visitors compare the teams while indicating which expedition covered the greatest distance.
+key: C
+support:
+  quotes:
+  - visitor survey found comparisons difficult when notebooks covered different periods
+  - added labels naming each leader
+  - index files each expedition route under its leader’s name
+rationale:
+- type: paragraph
+  text: Choice C is correct. The shared date addresses the survey’s comparison problem. Since the index files routes by leader,
+    the labels let visitors connect each notebook to its expedition.
+- type: paragraph
+  text: Choice A is incorrect. The curator selected pages by date, not by leader. Labels identify leaders, but the text does not
+    say they identify who selected a displayed page.
+- type: paragraph
+  text: Choice B is incorrect. A shared date aligns one point across notebooks; it does not present each expedition’s stages in
+    sequence.
+- type: paragraph
+  text: Choice D is incorrect. The index connects routes to leaders, but nothing compares route lengths.
+distractors:
+- option: A
+  error: misreads-label-purpose
+  note: Pages are selected by date, not by leader; the text does not say the labels identify who
+    selected a displayed page.
+- option: B
+  error: misreads-common-date
+  note: A shared date aligns one point across notebooks; it does not present each expedition’s stages
+    in sequence.
+- option: D
+  error: unsupported-route-comparison
+  note: The index connects routes to leaders, but nothing compares route lengths.

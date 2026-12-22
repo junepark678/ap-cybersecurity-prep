@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: center-to-chord-distance
+  concept: circle-chord-bisector-and-pythagorean-theorem
+  evidence_kind: geometric-figure
+  direction: find-perpendicular-distance
+stem:
+- type: paragraph
+  text: The figure shows a circle centered at \(O\), chord \(AB\), and the segment from \(O\) to \(M\) is perpendicular to \(AB\). Point \(M\) is the intersection of \(OM\) and \(AB\).
+- type: figure
+- type: paragraph
+  text: If \(OA=10\) and \(AB=12\), what is the length of \(OM\)?
+rationale:
+- type: paragraph
+  text: Since a perpendicular from a circle’s center to a chord bisects the chord, \(AM=AB/2=6\). In right
+    triangle \(OMA\), \(OA=10\), so \(OM^2=10^2−6^2=100−36=64\), and the positive length is 8. Also,
+    \(6^2+8^2=10^2\).
+distractors:
+- value: '4'
+  error: subtracts-half-chord
+  note: 'Subtracts \(AB/2=6\) directly from the radius: \(10−6=4\).'
+- value: '6'
+  error: reports-half-chord
+  note: Reports the half-chord length, 6, as the perpendicular distance.
+- value: '11.66'
+  error: adds-squares
+  note: 'Adds the squared radius and half-chord instead of subtracting: √(10²+6²)=√136≈11.66.'
+skeleton: Use the perpendicular from a circle’s center to a chord to bisect the chord, then apply the
+  Pythagorean theorem.
+params:
+  radius: 10
+  chord: 12
+task: what is the length of
+bindings:
+- in: stem
+  text: If \(OA=<<radius>>\) and \(AB=<<chord>>\), what is the length of \(OM\)?
+- in: figure
+  at: title
+  text: Circle chord and center distance
+- in: figure
+  at: segments.oa.label
+  text: <<radius>>
+key:
+- '8'
+figure:
+  spec: figures/sat-2-m2-upper-q14.fig.yaml
+  svg: figures/sat-2-m2-upper-q14.svg
+  alt: 'Diagram: Circle chord and center distance. It shows 4 labelled points, 3 segments, 1 marked
+    angle and 1 circle. It is not drawn to scale.'
+  long_description: The labelled points are O, M, A and B. Segment AB has no label. Segment OA is labelled
+    10. Segment OM has no label. Angle AMO is marked as a right angle. A circle has its center at O. The
+    figure is not drawn to scale.

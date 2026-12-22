@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-2-r1-q21",
+    "item_hash": "9e1451ff35ec9829bd9d37e4d2c24d0607bee95792259291dd08f4ff03955548",
+    "slot_hash": "fbaeb1aadebc3a91b4b315b169c28ab1e2fa248b3ec98b4896e72feac9f60e02",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "revise",
+    "note": "A alone agrees with “set,” but sat-5-r2-upper-q19 uses the same three distractor structures, and “In a recent review” does not establish the current review cited for present tense.",
+    "findings": [
+      "With sat-5-r2-upper-q19, a singular head, an intervening plural and the same three plural verb forms let students eliminate B, C and D the same way. Keep agreement and test a plural head across a singular interruption. For example, “The recordings from the northern marsh, along with the surveyor’s field log, ______ seasonal changes in bird calls” with document, documents, has documented and documenting.",
+      "The key rationale treats the recent review as current. The opening “In a recent review” instead invites a reading tied to a past event. Remove that opener, let the cataloging context establish present relevance, and explain agreement without assuming an ongoing review. For the example rewrite, explain that the singular field log leaves the plural subject unchanged and that documenting leaves the main clause without a finite verb."
+    ]
+  }
+]

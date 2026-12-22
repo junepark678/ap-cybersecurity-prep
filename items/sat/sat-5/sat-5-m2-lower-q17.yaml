@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: greatest-integer-in-linear-interval
+  concept: solve-and-intersect-linear-inequalities
+  evidence_kind: symbolic-inequalities
+  direction: find-greatest-integer
+stem:
+- type: paragraph
+  text: What is the greatest integer solution to the system \(2x+3<15\) and \(x-4\geq-9\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The first inequality gives 2x<12, so x<6. The second gives x≥−5. Thus the
+    greatest integer solution is 5; 6 fails the strict upper bound.
+- type: paragraph
+  text: Choice B is incorrect. Treats 2x+3<15 as 2x+3≤15, incorrectly allowing x=6.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the coefficient 2 from 15 and reports 13 instead of solving the
+    inequality.
+- type: paragraph
+  text: Choice D is incorrect. Reports the right side 15 of the first inequality without solving.
+distractors:
+- option: B
+  error: includes-strict-upper-bound
+  note: Treats 2x+3<15 as 2x+3≤15, incorrectly allowing x=6.
+- option: C
+  error: subtracts-coefficient-from-right-side
+  note: Subtracts the coefficient 2 from 15 and reports 13 instead of solving the inequality.
+- option: D
+  error: reports-right-side
+  note: Reports the right side 15 of the first inequality without solving.
+skeleton: Solve both linear inequalities, intersect their solution sets, and identify the greatest integer
+  in the interval.
+params:
+  a: 2
+  b: 3
+  c: 15
+  d: 4
+  e: 9
+task: What is the greatest integer solution to the system
+bindings:
+- in: stem
+  text: What is the greatest integer solution to the system \(<<a>>x+<<b>><<<c>>\) and \(x-<<d>>\geq-<<e>>\)?
+options:
+  A: '5'
+  B: '6'
+  C: '13'
+  D: '15'
+key: A

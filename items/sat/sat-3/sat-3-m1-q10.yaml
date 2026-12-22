@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q10
+slot:
+  number: 10
+  module: m1
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-fixed-plus-rate-equation
+  concept: linear-equation-one-variable
+  evidence_kind: total-cost-context
+  direction: isolate-count
+stem:
+- type: paragraph
+  text: A workshop charges a fixed setup fee of 20 dollars plus 5 dollars per printed poster. If the total
+    charge for an order is 65 dollars, how many posters were printed?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Let n be the number of posters. The total is 20 + 5n = 65. Subtracting 20
+    gives 5n = 45, so n = 9 posters. Equivalently, the amount beyond the setup fee is 65 − 20 = 45 dollars,
+    and 45 ÷ 5 = 9 posters.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts an extra 15 dollars along with the 20-dollar setup fee, then
+    computes (65 − 20 − 15) ÷ 5 = 6.
+- type: paragraph
+  text: Choice C is incorrect. Divides the full total by the per-poster charge, calculating 65 ÷ 5 = 13
+    and ignoring the setup fee.
+- type: paragraph
+  text: Choice D is incorrect. Subtracts the setup fee correctly but reports the remaining 45 dollars
+    as the number of posters without dividing by 5.
+distractors:
+- option: A
+  error: subtracts-extra-fee
+  note: Subtracts an extra 15 dollars along with the 20-dollar setup fee, then computes (65 − 20 − 15)
+    ÷ 5 = 6.
+- option: C
+  error: ignores-fixed-fee
+  note: Divides the full total by the per-poster charge, calculating 65 ÷ 5 = 13 and ignoring the setup
+    fee.
+- option: D
+  error: reports-remaining-charge
+  note: Subtracts the setup fee correctly but reports the remaining 45 dollars as the number of posters
+    without dividing by 5.
+skeleton: Use a fixed fee and a per-item charge to form and solve a one-variable linear equation.
+params:
+  fee: 20
+  rate: 5
+  total: 65
+task: how many posters were printed?
+bindings:
+- in: stem
+  text: A workshop charges a fixed setup fee of <<fee>> dollars plus <<rate>> dollars per printed poster.
+    If the total charge for an order is <<total>> dollars, how many posters were printed?
+options:
+  A: '6'
+  B: '9'
+  C: '13'
+  D: '45'
+key: B

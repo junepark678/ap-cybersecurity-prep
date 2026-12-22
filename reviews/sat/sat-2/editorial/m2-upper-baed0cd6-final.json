@@ -1,0 +1,250 @@
+[
+  {
+    "item": "sat-2-m2-upper-q03",
+    "item_hash": "13ddb62a1f841cf835142d5b0400fb86c8627d84594aedc66d62099575abca3e",
+    "slot_hash": "9878ae568626307b95cc9689d4a05d36fca1e9306223072f7ed4a972fc4b363b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "D. The equal base angles each take half of 180−44. The SVG and actual text alternative agree on angle ACB, and the stem establishes the equal sides.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q05",
+    "item_hash": "01ce276cea4cc3f1c681c71ffaadb560b8a7c117e245d9a9f56880955182e5f9",
+    "slot_hash": "cdd41c4d60b3c13d054b06812a0eec4972994e15c6c9691fee8608322d3ddd53",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "B. Both graph intersections, (1,1) and (7,13), satisfy the domain. Their y-values average to 7, and each distractor matches its calculation. Resolve the shared intersection midpoint in q13.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q06",
+    "item_hash": "871b9ac233af662cb50b9105597ca6d10a052f673e8157628faaf440d2be0439",
+    "slot_hash": "35c187218368310aae2bc50f38b9268e900ec30bc570d686e89b6b606340ed05",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "79. The two six-minute intervals have the same 24-liter increase. The linear model gives the same entry and the three documented wrong entries recompute.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q07",
+    "item_hash": "126c122bfbeb370dbc843a85eef7b2ac19067825060cd3106c0ea394a4478a53",
+    "slot_hash": "98e6679a8ecda49e0f3211a4c154abedd2c037953fc23be478ce61bd2882e01e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "7. The identity reduces to −9+k=−2, and evaluating at x=0 independently checks the response. The documented sign and constant errors produce 9, 11 and −7.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q08",
+    "item_hash": "8693a9c25914fd5826e92483861e4f6de43a872d9d15b29e2077e30394d8758b",
+    "slot_hash": "821442b113932ea066e15e3d5f4ccc7c501b22c3df94effdab3607b1ace5303e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "D is correct. Every distractor comes from substituting a different unsupported intercept for 36, so none tests a distinct sign, coefficient or isolation error.",
+    "findings": [
+      "Replace A–C with results of specific errors, such as 13 from adding the intercepts, 16.5 from dropping the −x term, and 33 from omitting the final division by 3. Update both explanations and support."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q09",
+    "item_hash": "98feb31aa816e59d14284aa5c5682cca0f314b0c783ce5df941a18074214aa62",
+    "slot_hash": "37d23a497123b05c5be60c104e09b6cdf184f81e1afcdb723cbbb6a9ad3b885e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "C is correct. A and B use unrelated subtraction of the ratio terms, including an arbitrary adjustment after obtaining 15. D correctly represents the hypotenuse error.",
+    "findings": [
+      "Use 5 for reporting the scale factor 20/4 and replace 14 with 80/3 for reversing the tangent ratio. Keep 25 as the hypotenuse error and align the distractor codes and notes with the calculations."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "e5bf3d48fbd588c84a44cab31b687c91ed3b22bc8111db9870ce3b26f88e1ee9",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "B is correct. Form 2 module 1 q11 asks for the same graph feature, with the same minimum −5 and shared distractor 11. The SVG also places the g label on the x-axis.",
+    "findings": [
+      "Change the vertical offset or use a different graph-based interpretation under the same skill. Regenerate the options, SVG and text alternative together so q11’s −5 cannot answer q10.",
+      "Move the curve label next to a branch and clear of the axes. Keep the text alternative’s numerical precision at the level readable from the plot."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q13",
+    "item_hash": "545f63bed11f4c984f91a28512878a131f40e9f0e2aeb6a3ee0936aa888f72d5",
+    "slot_hash": "f4a1fe79120599fea6c99b7b1d4265ef2a6410cfd96d5bf8c4f7619c83476a3f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "D is correct. B’s note claims 2(8)−8=8 for option 24. The graph path leaves its readings implicit, and q05 supplies the same intersection midpoint x=4.",
+    "findings": [
+      "Correct B’s support to 2(8)+8=24 for the current parameters. Include the actual intersection readings in the calculator path, approximately (0.6834, 5.3668) and (7.3166, 18.6332), and use algebra for the exact product.",
+      "Change the vertex shift or line slope to move the intersection midpoint away from q05’s x=4. Recompute the key, distractors and graph readings."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q14",
+    "item_hash": "ac46c8919a6853a6cfcabe04c5347c7f6c20a2624866a3484e2f9f6c40ec169a",
+    "slot_hash": "1e5b10d6257903f020c37a095fd10c62f7f19c3aba5b45759d496be55b56cc92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "8 is correct. The SVG’s chord label 12 overlaps the perpendicular OM and right-angle marker. Its text alternative assigns 12 to AB. The 6–8–10 triangle also gives q20’s scaled radius.",
+    "findings": [
+      "Move 12 away from OM and the right-angle marker, or place AB=12 in clear space with an unambiguous association with the full chord. Retain the text alternative’s explicit segment assignments.",
+      "Resolve the shared chord-triangle numbers in q20, whose 3–4–5 triangle is exactly half of this item’s 6–8–10 triangle."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q15",
+    "item_hash": "d6c313f5d0c2d36b6dd15e3835be659bbd8a9133298d1f12829b37fc032bac48",
+    "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "40. The charges simplify to 6x−8.5 and 5x+31.5 and each equals 231.5 at 40. The three documented wrong responses follow their numerical explanations.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q16",
+    "item_hash": "6b2df621cbcd4491272656add7e4cabd178d8163569e77a6397f13b236f4ed11",
+    "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "B is correct. The check uses the wrong polynomial, A’s stated omission produces x²−2x−15, and D’s addition is printed with 7x² in the rationale but 9x² in the option.",
+    "findings": [
+      "Use x²−15 in the numerical check and present expansion and collection as proof of the identity.",
+      "Change A to x²−2x−15 for omitting subtraction of the second product’s −2x term, or supply a valid derivation for the current choice.",
+      "Correct D’s rationale to 4x³+9x²−4x−15, the sum of the two correctly expanded products."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "c89d8e5c36d98e304d7e5d45d18bc94a7b770cdc5ba891d708912b56a09bcfd1",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "A. The signed inputs give slope 5, and extending f(2)=17 by three units gives 32. The three distractors follow their stated errors. The direct extrapolation has modest demand for the hard slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q18",
+    "item_hash": "ad287cd52b6000b20028f1a791597285f0d4e339aa7f664ba301cdd0e2f5a60f",
+    "slot_hash": "9f173128e0fb89142136db70533e8a00df7863a5360fa0c23c40a162b3ae95f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "pass",
+    "note": "42. Substitution gives k=1 and g(4)=7²−7. The expanded polynomial verifies the result. The closest lower-route item changes both the role of the unknown coefficient and the computation.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "1aeb5879c664b844e130165b7533b788f60c7a07575d2fe2d377ae73144d3f31",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "A and the calculator expression give 6.5625. The support skeleton omits the quarter drained, while the distractors largely bypass the drain and conversion instead of testing either step.",
+    "findings": [
+      "Add the remaining fraction 3/4 to the support skeleton. Use distractors such as 8.75 for skipping the drain, 2.1875 for converting the drained liquid, and 105 for reversing the conversion after draining."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q20",
+    "item_hash": "3fbdf005079b10a900c865709b02c424abfd129b85efb9349e182c43d91e2a88",
+    "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "B and the calculator expression give 165. The panel’s chord triangle is exactly half of q14’s, supplying the radius 5. The skeleton skips how the radius is inferred.",
+    "findings": [
+      "Use a different chord-distance pair, such as chord 4 and distance 4, for radius squared 20 and remaining area 180. Recompute the choices, rationale and calculator expression.",
+      "Add chord bisection and the Pythagorean calculation of the radius squared to the support skeleton."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q21",
+    "item_hash": "96abbd923e33938527c5260524db2e773c85bc9103f5dc437b4feae04ed202c3",
+    "slot_hash": "5f934b8a778e41aed1d70a30d8cd4e3eb3f714111128152c7f686335fd40ba92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "B is correct. The support says to identify the greatest integer (9), though the task counts five integers. Two direct isolations and a short count give limited demand for the hard slot.",
+    "findings": [
+      "Change the skeleton to count the integers satisfying the intersection. Replace 16 with a traceable wrong answer such as 9 for reporting the upper endpoint.",
+      "Use at least one negative coefficient and a noninteger endpoint to require sign reversal and an explicit integer-bound decision in the frozen hard slot."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q22",
+    "item_hash": "35602eaae0534b906e75b3a6d9b59326c2e02108baad95d2b793d09ba5ecaa36",
+    "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "baed0cd63df445c7422997a519bce9baabce47d2",
+    "verdict": "revise",
+    "note": "C is correct. The expanded quadratic is the reflection of Form 1 lower q10’s polynomial. Its factored roots transfer by negation (8, −3 to −8, 3), preserving product −24.",
+    "findings": [
+      "Change the inner shift or polynomial constants so the root pair and product no longer transfer from sat-1-m2-lower-q10. For example, using x+1 produces roots 4 and −7 and product −28. Recompute the distractors."
+    ]
+  }
+]

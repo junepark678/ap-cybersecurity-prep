@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-word
+  concept: familiar-setting-dislocation
+  evidence_kind: specific-anomalies
+  direction: recognition-to-unease
+passage:
+  kind: text
+  paragraphs:
+  - 'In her stories, a writer often places a character at a familiar bus stop but changes one small feature:
+    the timetable lists a route that no longer exists, or a bench faces a blank wall instead of the street.
+    These departures are not mistakes; they create a setting that feels recognizable while remaining slightly
+    ______, as if ordinary routines have slipped out of alignment.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: predictable
+  B: celebratory
+  C: uncanny
+  D: inaccessible
+key: C
+support:
+  quotes:
+  - 'In her stories, a writer often places a character at a familiar bus stop but changes one small feature:
+    the timetable lists a route that no longer exists, or a bench faces a blank wall instead of the street.'
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The ordinary bus stop is recognizable, yet its inexplicable deviations make
+    it feel strangely unsettling: uncanny.'
+- type: paragraph
+  text: Choice A is incorrect. The altered details disrupt the reader’s expectations rather than making
+    the setting predictable.
+- type: paragraph
+  text: Choice B is incorrect. No festive event or joyful response is described; the mood comes from subtle
+    dislocation.
+- type: paragraph
+  text: Choice D is incorrect. The passage describes a familiar place, not a location that cannot be reached
+    or understood.
+distractors:
+- option: A
+  error: opposite-effect
+  note: The altered details disrupt the reader’s expectations rather than making the setting predictable.
+- option: B
+  error: unsupported-tone
+  note: No festive event or joyful response is described; the mood comes from subtle dislocation.
+- option: D
+  error: confuses-strangeness-with-access
+  note: The passage describes a familiar place, not a location that cannot be reached or understood.
