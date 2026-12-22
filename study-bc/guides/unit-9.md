@@ -71,10 +71,13 @@ in the parameter before integrating.
 
 ### Worked example
 
-Find the length of \(x=e^{2t}\cos t,\ y=e^{2t}\sin t\) for \(0\le t\le\pi/4\).
-The derivative components are \(e^{2t}(2\cos t-\sin t)\) and
-\(e^{2t}(2\sin t+\cos t)\), so the speed is \(\sqrt5e^{2t}\). Thus
-\[L=\int_0^{\pi/4}\sqrt5e^{2t}\,dt=\frac{\sqrt5}{2}(e^{\pi/2}-1).\]
+Find the length of \(x=t-\sin t,\ y=1-\cos t\) for \(0\le t\le\pi\).
+The derivative components are \(1-\cos t\) and \(\sin t\). Therefore
+\[v=\sqrt{(1-\cos t)^2+\sin^2t}=\sqrt{2-2\cos t}.\]
+Using \(1-\cos t=2\sin^2(t/2)\), this becomes
+\(v=2|\sin(t/2)|=2\sin(t/2)\), since \(0\le t/2\le\pi/2\).
+Thus
+\[L=\int_0^\pi 2\sin(t/2)\,dt=4.\]
 
 ### Why it works
 
@@ -84,9 +87,9 @@ so the Pythagorean theorem gives the length integrand \(\sqrt{(x')^2+(y')^2}\).
 
 ### Error check
 
-The endpoints are \((1,0)\) and \((e^{\pi/2}/\sqrt2,e^{\pi/2}/\sqrt2)\), so their
-straight-line distance is \(\sqrt{1+e^\pi-\sqrt2e^{\pi/2}}\), about \(4.16\).
-This is less than the arc length, about \(4.26\), as expected.
+The endpoints are \((0,0)\) and \((\pi,2)\), so their straight-line distance is
+\(\sqrt{\pi^2+4}\), about \(3.72\). This chord is shorter than the arc length, 4,
+as expected.
 
 [Practice parametric arc length](../practice/unit-9.md#arc-length-of-a-parametric-curve)
 
