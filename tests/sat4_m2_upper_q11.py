@@ -22,15 +22,16 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "time",
         "slope",
         "intercept",
-        task="What water level, in liters",
+        task="What temperature does the model predict",
         bindings=[
             checks.bound(
                 "stem",
-                "A reserve tank’s water level follows the linear function shown in the graph. "
-                "What water level, in liters, does the graph predict after <<time>> hours?",
+                "After a small greenhouse heater is switched off, the air temperature follows the "
+                "linear model shown. Here, x is minutes after shutoff and y is temperature in °C. "
+                "What temperature does the model predict at x = <<time>> minutes?",
             ),
             checks.bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
-            checks.bound("figure", "Level L(t)", "curves.f.label"),
+            checks.bound("figure", "Air temperature", "curves.f.label"),
         ],
     )
     spec = load_yaml(BASE / item["figure"]["spec"])
@@ -38,30 +39,34 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     checks.need(
         spec["curves"][0]["expr"] == f"{slope}*x+{intercept}"
-        and spec["curves"][0]["domain"] == [0, 9],
+        and spec["curves"][0]["domain"] == [0, 12]
+        and spec["window"] == {"x": [0, 12], "y": [40, 80]},
         "graph data differ",
     )
-    y2, y6 = slope * 2 + intercept, slope * 6 + intercept
-    rate = Fraction(y6 - y2, 6 - 2)
-    start = y2 - rate * 2
-    answer = slope * time + intercept
+    # The two stated reference coordinates determine the slope and intercept independently.
+    x1, y1, x2, y2 = 2, 71, 8, 53
+    rate = Fraction(y2 - y1, x2 - x1)
+    start = y1 - rate * x1
+    answer_from_points = start + rate * time
+    answer_from_model = slope * time + intercept
     checks.need(
-        (y2, y6, rate, start, answer) == (42, 26, -4, 50, 18) and answer == start + rate * time,
-        "graph methods disagree",
+        (rate, start, answer_from_points, answer_from_model) == (-3, 77, 47, 47)
+        and answer_from_points == answer_from_model,
+        "coordinate and function methods disagree",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.keyed(item, [k for k, v in opts.items() if v == answer_from_points])
     wrong = {
-        "uses-drain-rate-three": start - 3 * time,
-        "uses-drain-rate-two": start - 2 * time,
-        "uses-drain-rate-one": start - time,
+        "uses-decrease-two": start - 2 * time,
+        "uses-reference-input": y2,
+        "misreads-intercept": 80 + rate * time,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "L(2)=42 and L(6)=26; L(8)=18",
-        ["read two graph values for slope", "extend slope from intercept"],
+        "(2,71) and (8,53) give rate −3 and intercept 77; at x=10, y=47",
+        ["derive slope and intercept from coordinates", "extend the rate from the second point"],
     )
 
 
