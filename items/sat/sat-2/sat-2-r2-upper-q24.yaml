@@ -31,9 +31,9 @@ passage:
   kind: text
   paragraphs:
   - Researchers tagged native seeds in a grassland. Wind carried some beyond release plots, though most
-    seedlings appeared nearby. Small mammals may have moved seeds farther, but too few tags tested this.
-    Researchers defined a seed as beyond its plot only when recovered more than 30 meters away. ______
-    one wind-carried seed recovered 34 meters away met that rule; mammal movement remained untested.
+    seedlings appeared nearby. Small mammals may have moved seeds farther, but mammal transport was
+    not tested. Researchers defined a seed as beyond its plot only when recovered more than 30 meters
+    away. ______ one wind-carried seed was recovered 34 meters away; mammal movement remained untested.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
@@ -46,8 +46,8 @@ key: A
 support:
   quotes:
   - Wind carried some beyond release plots
-  - too few tags tested this
   - defined a seed as beyond its plot only when recovered more than 30 meters away
+  - one wind-carried seed was recovered 34 meters away
 rationale:
 - type: paragraph
   text: 'Choice A is correct. “For example” introduces the one wind-carried seed recovered 34 meters away, an instance that meets the previously stated rule of more than 30 meters. The passage still says mammal movement remains untested.'
@@ -56,7 +56,7 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. A seed recovered 34 meters away illustrates the threshold rather than opposing it; the caveat about untested mammal movement does not reverse the example.
 - type: paragraph
-  text: Choice D is incorrect. The preceding sentence supplies the rule before the first instance; “By the same token” requires a prior parallel instance, which is absent.
+  text: Choice D is incorrect. “By the same token” signals parallel reasoning, but the text has not established a prior case whose reasoning can be extended. The distance rule is followed by its first concrete recovery, which “For example” introduces directly.
 distractors:
 - option: B
   error: restatement-for-instance
@@ -65,5 +65,5 @@ distractors:
   error: contrast-for-instance
   note: The 34-meter recovery meets the stated rule and illustrates it; the note that mammal movement remains untested does not create an opposing relationship.
 - option: D
-  error: parallel-instance-without-prior-instance
-  note: The preceding sentence states a rule, not a parallel instance; the 34-meter recovery is the first instance given.
+  error: parallel-reasoning-without-prior-case
+  note: The preceding sentence states a distance rule, not a prior case with parallel reasoning. The 34-meter recovery is the first concrete instance of that rule.
