@@ -20,21 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: archival-evidence
-  evidence_kind: access-effect
+  concept: sediment-sequence
+  evidence_kind: cross-record-corroboration
   direction: verb-precision
 passage:
   kind: text
   paragraphs:
-  - 'When a museum digitized its handwritten shipping ledgers, staff expected the searchable database
-    to settle disagreements about where objects had traveled. Instead, scans exposed gaps: a crate might
-    appear in one port''s records and vanish from the next port''s books. Researchers could now identify
-    these missing links, but the images could not supply them. The archive''s new access thus ______ the
-    limits of the surviving evidence.'
+  - Geologists mapped sediment along a riverbank after a flood exposed a fresh cut through the soil.
+    Thin bands of sand lay between darker layers, and radiocarbon dates from buried leaves showed
+    that several bands came from floods centuries apart. The dates matched records of unusually
+    wet periods found in nearby lake cores. The exposed bank thus ______ a sequence of past floods
+    that had not been apparent from the surface.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
@@ -46,24 +46,25 @@ options:
 key: C
 support:
   quotes:
-  - exposed gaps
+  - Thin bands of sand lay between darker layers
+  - The dates matched records of unusually wet periods found in nearby lake cores
 rationale:
 - type: paragraph
-  text: Choice C is correct. The scans made gaps in the record visible, so “revealed” describes their
-    effect precisely.
+  text: 'Choice C is correct. The sediment layers made an existing sequence visible: the older flood
+    deposits were beneath the newer ones.'
 - type: paragraph
-  text: Choice A is incorrect. The database exposed missing links but did not fill them.
+  text: Choice A is incorrect. The excavation exposed the layers but did not restore or alter them.
 - type: paragraph
-  text: Choice B is incorrect. Nothing suggests the digitization damaged the evidence or its quality.
+  text: Choice B is incorrect. Nothing indicates that the researchers damaged the soil record.
 - type: paragraph
-  text: Choice D is incorrect. The scans showed existing limitations rather than forecasting them.
+  text: Choice D is incorrect. The layers record past floods rather than predict future ones.
 distractors:
 - option: A
-  error: reversal
-  note: The database exposed missing links but did not fill them.
+  error: restoration
+  note: The excavation exposed the layers but did not restore or alter them.
 - option: B
-  error: unsupported
-  note: Nothing suggests the digitization damaged the evidence or its quality.
+  error: damage
+  note: Nothing indicates that the researchers damaged the soil record.
 - option: D
-  error: wrong-time
-  note: The scans showed existing limitations rather than forecasting them.
+  error: forecast
+  note: The layers record past floods rather than predict future ones.

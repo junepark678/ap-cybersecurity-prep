@@ -20,51 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: grouped-data
+  concept: heterogeneous-effects
   evidence_kind: qualified-comparison
   direction: precision
 passage:
   kind: text
   paragraphs:
-  - A regional survey once treated every household's energy use as comparable, although the sample included
-    apartments and detached homes. A new team separated the results by building type and found that insulation
-    upgrades had different effects in the two groups. The earlier average was not false; it simply obscured
-    a meaningful distinction. The revised analysis makes the comparison more ______ by accounting for
-    that difference.
+  - A regional survey combined household energy bills into one average before comparing neighborhoods.
+    When analysts sorted the records by building age, they found that older homes showed larger
+    savings after insulation upgrades, while newer homes showed little change. The overall average
+    still described the sample, but it concealed this contrast between groups. The revised comparison
+    is more ______ because it retains both patterns instead of letting one obscure the other.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
 options:
   A: nuanced
-  B: absolute
-  C: brief
-  D: uniform
+  B: conclusive
+  C: representative
+  D: predictive
 key: A
 support:
   quotes:
-  - accounting for that difference
+  - older homes showed larger savings after insulation upgrades, while newer homes showed little
+    change
+  - it concealed this contrast between groups
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Nuanced” fits because separating building types preserves complexity that
-    the single average hid.
+  text: Choice A is correct. Separating the groups shows that the broad average concealed differing
+    effects, so the revised comparison preserves meaningful distinctions within the overall result.
 - type: paragraph
-  text: Choice B is incorrect. The analysis recognizes differences instead of making an unconditional
-    claim.
+  text: Choice B is incorrect. The split results identify variation but do not establish a single
+    cause or final verdict.
 - type: paragraph
-  text: Choice C is incorrect. The passage concerns the comparison's detail, not its length.
+  text: Choice C is incorrect. The passage does not say whether the surveyed homes represent the
+    wider population.
 - type: paragraph
-  text: Choice D is incorrect. The revision highlights variation between building types rather than uniformity.
+  text: Choice D is incorrect. The reanalysis describes observed differences and makes no forecast.
 distractors:
 - option: B
-  error: overstatement
-  note: The analysis recognizes differences instead of making an unconditional claim.
+  error: certainty
+  note: The split results identify variation but do not establish a single cause or final verdict.
 - option: C
-  error: irrelevant
-  note: The passage concerns the comparison's detail, not its length.
+  error: sampling
+  note: The passage does not say whether the surveyed homes represent the wider population.
 - option: D
-  error: reversal
-  note: The revision highlights variation between building types rather than uniformity.
+  error: forecast
+  note: The reanalysis describes observed differences and makes no forecast.
