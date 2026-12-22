@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q01
+slot:
+  number: 1
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-graph-intersection
+  concept: two-variable-system
+  evidence_kind: calculator-plots
+  direction: find-y-coordinate
+stem:
+- type: paragraph
+  text: The graphs of \(y=2x+1\) and \(y=-1x+7\) intersect at one point. What is the \(y\)-coordinate
+    of that point?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The lines meet where 2x + 1 = −x + 7, so 3x = 6 and x = 2. Substituting gives
+    y = 2(2) + 1 = 5. The different slopes ensure there is exactly one intersection. Plotting both lines
+    confirms the point (2, 5).
+- type: paragraph
+  text: Choice A is incorrect. Reports the first line’s y-intercept, 1, instead of evaluating the line at the intersection.
+- type: paragraph
+  text: Choice C is incorrect. Uses the second line’s intercept and adds the intersection’s x-coordinate, 7 + 2 = 9, without evaluating the slope term.
+- type: paragraph
+  text: Choice D is incorrect. Doubles the correct y-coordinate and then adds the x-coordinate, 2(5) + 2 = 12, confusing a scaled output with the requested coordinate.
+distractors:
+- option: A
+  error: subtracts-intercepts
+  note: Subtracts the first line’s intercept from the second, 7 − 1 = 6, then reports the complementary
+    difference 7 − 6 = 1 as the coordinate.
+- option: C
+  error: adds-intercepts
+  note: Adds the intercepts 1 and 7 to get 8, then adds the unit x-value found from the slope difference,
+    reporting 9.
+- option: D
+  error: squares-x-and-adds-intercept
+  note: 'Finds x = 2 but substitutes x² + 1, using a square instead of the first line’s linear term: 2²
+    + 1 = 5—then mistakenly adds the other intercept 11 to get 16.'
+skeleton: Graph two linear equations, locate their unique intersection, and report its y-coordinate.
+params:
+  m: 2
+  b: 1
+  n: -1
+  c: 7
+task: What is the \(y\)-coordinate of that point?
+bindings:
+- in: stem
+  text: The graphs of \(y=<<m>>x+<<b>>\) and \(y=<<n>>x+<<c>>\) intersect at one point. What is the \(y\)-coordinate
+    of that point?
+options:
+  A: '1'
+  B: '5'
+  C: '9'
+  D: '12'
+key: B
+calculator_path:
+- op: plot
+  expr: 2*x+1
+  reads: line y = 2x + 1
+- op: plot
+  expr: -x+7
+  reads: line y = −x + 7
+- op: evaluate
+  expr: (7-1)/(2-(-1))
+  reads: '2'
+- op: evaluate
+  expr: 2*2+1
+  reads: '5'

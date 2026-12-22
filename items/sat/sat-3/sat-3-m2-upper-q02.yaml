@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q02
+slot:
+  number: 2
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitute-and-isolate
+  concept: linear-equation-two-variables
+  evidence_kind: symbolic-coefficients
+  direction: find-x
+stem:
+- type: paragraph
+  text: A value \(x\) and the known value \(y=3\) satisfy \(5x+3y=49\). What is \(x\)?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Substitute y = 3: 5x + 3(3) = 49, so 5x + 9 = 49. Subtracting 9 gives 5x
+    = 40, and dividing by 5 gives x = 8. Checking, 5(8) + 3(3) = 40 + 9 = 49.'
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts 49 from 9 instead of subtracting 9 from 49, then divides: (9 − 49)/5 = −8.'
+- type: paragraph
+  text: Choice B is incorrect. Subtracts correctly to get 5x = 40 but divides by 20, the product 5·4,
+    instead of the coefficient 5, giving 2.
+- type: paragraph
+  text: Choice C is incorrect. Reports the coefficient of x, 5, as the value of x without solving the equation.
+distractors:
+- option: A
+  error: reverses-subtraction
+  note: 'Subtracts 49 from 9 instead of subtracting 9 from 49, then divides: (9 − 49)/5 = −8.'
+- option: B
+  error: divides-by-total
+  note: Subtracts correctly to get 5x = 40 but divides by 20, the product 5·4, instead of the coefficient
+    5, giving 2.
+- option: C
+  error: uses-y-as-x
+  note: Reports the coefficient of x, 5, as the value of x without solving the equation.
+skeleton: Substitute the specified y-value into a linear equation in two variables, then isolate x.
+params:
+  y: 3
+  a: 5
+  b: 3
+  total: 49
+task: What is \(x\)?
+bindings:
+- in: stem
+  text: A value \(x\) and the known value \(y=<<y>>\) satisfy \(<<a>>x+<<b>>y=<<total>>\). What is \(x\)?
+options:
+  A: −8
+  B: '2'
+  C: '5'
+  D: '8'
+key: D
