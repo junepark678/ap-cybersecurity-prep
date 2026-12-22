@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -163,52 +162,45 @@ def q14(i: dict[str, Any] | None = None) -> dict[str, Any]:
                 "units, and AB = <<hyp>> units. What is the value of cosine A?",
             ),
             checks.bound("figure", "Right triangle and altitude to hypotenuse", "title"),
-            checks.bound("figure", "16", "segments.ad.label"),
+            checks.bound("figure", "4", "segments.ad.label"),
             checks.bound("figure", "9", "segments.db.label"),
-            checks.bound("figure", "<<hyp>>", "segments.ab.label"),
+            checks.bound("figure", "<<hyp>>", "segments.ef.label"),
         ],
     )
-    checks.need((left, right, hyp) == (16, 9, 25), "hypotenuse segments changed")
+    checks.need((left, right, hyp) == (4, 9, 13), "hypotenuse segments changed")
     spec = checks.load_yaml(BASE / i["figure"]["spec"])
     svg = (BASE / i["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure spec")
     checks.need(
         spec["segments"] == [
-            {"from": "A", "to": "D", "label": "16"},
+            {"from": "A", "to": "D", "label": "4"},
             {"from": "D", "to": "B", "label": "9"},
-            {"from": "A", "to": "B", "label": "25"},
-            {"from": "C", "to": "A"}, {"from": "C", "to": "B"}, {"from": "C", "to": "D"},
-        ], "figure sides changed",
+            {"from": "C", "to": "A"}, {"from": "C", "to": "B"},
+            {"from": "C", "to": "D"}, {"from": "E", "to": "F", "label": "13"},
+        ], "figure sides and separate full-length dimension changed",
     )
     checks.need(hyp == left + right, "hypotenuse segment sum differs")
-    hyp = left + right
-    adjacent = isqrt(int(hyp * left))
-    opposite = isqrt(int(hyp * right))
+    adjacent_sq, opposite_sq, altitude_sq = hyp * left, hyp * right, left * right
     checks.need(
-        hyp == 25 and adjacent == 20 and opposite == 15
-        and adjacent**2 + opposite**2 == hyp**2
-        and Fraction(adjacent, hyp) == Fraction(4, 5),
-        "altitude projection/Pythagorean/cosine calculation differs",
+        hyp == 13 and adjacent_sq == 52 and opposite_sq == 117 and altitude_sq == 36
+        and adjacent_sq + opposite_sq == hyp**2,
+        "altitude projection/Pythagorean calculation differs",
     )
-    opts = {k: Fraction(v) for k, v in i["options"].items()}
-    checks.need(
-        opts == {
-            "A": Fraction(3, 5), "B": Fraction(3, 4),
-            "C": Fraction(20, 25), "D": Fraction(5, 4),
-        },
-        "options changed",
-    )
-    checks.keyed(i, [key for key, value in opts.items() if value == Fraction(adjacent, hyp)])
+    opts = i["options"]
+    checks.need(opts == {
+        "A": "3√13/13", "B": "3/2", "C": "2√13/13", "D": "√13/2",
+    }, "options changed")
+    checks.keyed(i, ["C"])
     wrong = {
-        "uses-opposite-leg": Fraction(opposite, hyp),
-        "uses-altitude-and-hypotenuse-segment": Fraction(isqrt(int(left * right)), left),
-        "inverts-cosine-ratio": Fraction(hyp, adjacent),
+        "uses-opposite-leg": "3√13/13",
+        "uses-altitude-and-hypotenuse-segment": "3/2",
+        "inverts-cosine-ratio": "√13/2",
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "structural",
-        "AB=16+9; AC²=AB·AD; cos A=AC/AB=4/5",
+        "AB=4+9=13; AC²=AB·AD=52; cos A=2√13/13",
         ["altitude projection theorem", "Pythagorean theorem and cosine definition"],
     )
 
