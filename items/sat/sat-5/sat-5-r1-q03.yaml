@@ -20,21 +20,21 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: contextual-word-choice
-  concept: conditional-comparison
+  concept: competing-public-priorities
   evidence_kind: trade-off
   direction: logical-effect
 passage:
   kind: text
   paragraphs:
-  - In a coastal study, researchers found that a marsh grass grew slowly in salty water but survived brief
-    flooding. A related inland species grew faster in fresh water yet wilted after even short salt exposure.
-    The team cautioned that neither pattern alone establishes which grass is more successful; each result
-    depends on the conditions in which the plants are measured. The findings ______ a simple ranking of
-    the two species.
+  - A city council compared two proposals for redesigning a public square. One would add shaded
+    seating, which residents requested during summer meetings; the other would keep more open space
+    for weekend markets, a priority in vendor surveys. The council’s review found strong support
+    for both goals, but the square could not accommodate all the proposed seating and market stalls.
+    The findings ______ a simple ranking of the two plans.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word?
@@ -46,24 +46,27 @@ options:
 key: A
 support:
   quotes:
-  - neither pattern alone establishes which grass is more successful
+  - strong support for both goals
+  - could not accommodate all the proposed seating and market stalls
 rationale:
 - type: paragraph
-  text: Choice A is correct. The contrasting trade-offs make a straightforward ranking harder, so “complicate”
-    accurately describes the findings' effect.
+  text: Choice A is correct. The proposals prioritize different uses of the square, and the limited
+    space prevents the council from fully accommodating both.
 - type: paragraph
-  text: Choice B is incorrect. The passage explicitly says neither pattern establishes a simple ranking.
+  text: Choice B is incorrect. The evidence presents different strengths and does not establish
+    one overall winner.
 - type: paragraph
-  text: Choice C is incorrect. The findings affect a ranking but do not substitute for one.
+  text: Choice C is incorrect. The results qualify a ranking rather than provide a new ranking in
+    its place.
 - type: paragraph
-  text: Choice D is incorrect. The results are reported openly; they do not hide a ranking.
+  text: Choice D is incorrect. The survey makes the differences visible instead of hiding them.
 distractors:
 - option: B
-  error: reversal
-  note: The passage explicitly says neither pattern establishes a simple ranking.
+  error: affirmation
+  note: The evidence presents different strengths and does not establish one overall winner.
 - option: C
-  error: wrong-relation
-  note: The findings affect a ranking but do not substitute for one.
+  error: substitution
+  note: The results qualify a ranking rather than provide a new ranking in its place.
 - option: D
-  error: misdirection
-  note: The results are reported openly; they do not hide a ranking.
+  error: concealment
+  note: The survey makes the differences visible instead of hiding them.

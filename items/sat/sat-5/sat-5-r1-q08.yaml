@@ -20,11 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: paired-response
-  concept: qualified-agreement
+  concept: access-with-use-support
   evidence_kind: claim-and-caveat
   direction: combined-evidence
 passage:
@@ -32,49 +32,55 @@ passage:
   texts:
   - label: Text 1
     paragraphs:
-    - 'Text 1: Some libraries have begun lending household tools alongside books. Supporters argue that
-      a shared drill or sewing machine can serve many residents, reducing the need for each household
-      to buy and store an infrequently used item. They also note that staff can teach borrowers safe operation
-      during pickup.'
+    - Research institutes sometimes maintain shared instrument rooms. Supporters say a centrifuge
+      or spectrometer can serve many labs, reducing duplicate purchases and freeing space for other
+      equipment. They also note that technicians can explain safe operation when researchers book
+      an instrument.
   - label: Text 2
     paragraphs:
-    - 'Text 2: Tool-lending programs can widen access, but a library should not assume that checkout alone
-      makes equipment usable. In a survey of borrowers, some people avoided unfamiliar tools even when
-      they were available. The library''s short demonstrations increased use, suggesting that instruction
-      is part of the service rather than an optional extra.'
+    - Shared instruments can widen access, but availability alone may not make equipment usable.
+      In a survey of researchers, some avoided unfamiliar instruments even when booking was possible.
+      Short demonstrations increased use, suggesting that instruction is part of effective equipment
+      access.
 stem:
 - type: paragraph
-  text: How would the author of Text 2 most likely respond to the claim in Text 1 that shared tools reduce
-    the need for individual ownership?
+  text: How would the author of Text 2 most likely respond to the claim in Text 1 that shared instruments
+    reduce the need for individual ownership?
 options:
-  A: The author would reject tool lending because staff cannot teach safe operation in every case.
-  B: The author would argue that some borrowers may prefer owning tools to sharing them.
-  C: The author would agree sharing can improve access and add that instruction can help borrowers use
-    tools.
-  D: The author would claim that demonstrations reduce tool use by making checkout slower.
+  A: The author would oppose lending because a shared tool cannot be maintained as carefully as
+    a privately owned one.
+  B: The author would argue that borrowers avoid unfamiliar tools because they would rather own
+    equipment themselves.
+  C: The author would agree sharing reduces duplicate purchases and add that guidance helps researchers
+    use unfamiliar instruments.
+  D: The author would claim that demonstrations matter only when an institute has a very large instrument
+    collection.
 key: C
 support:
   quotes:
-  - demonstrations increased use
+  - reducing duplicate purchases and freeing space for other equipment
+  - Short demonstrations increased use
 rationale:
 - type: paragraph
-  text: Choice C is correct. Text 2 accepts that tool lending can widen access but adds that availability
-    alone may not lead people to use unfamiliar equipment; demonstrations helped.
+  text: Choice C is correct. Text 2 reports that sharing widens access, while its survey shows that
+    demonstrations increase use of unfamiliar instruments.
 - type: paragraph
-  text: Choice A is incorrect. Text 2 supports lending's potential and reports that demonstrations increased
-    use.
+  text: Choice A is incorrect. Text 2 raises unfamiliarity and instruction, not maintenance or opposition
+    to sharing.
 - type: paragraph
-  text: Choice B is incorrect. The survey concerns some borrowers' hesitation, not a universal preference
-    for ownership.
+  text: Choice B is incorrect. Avoidance of unfamiliar instruments is reported, but no ownership
+    preference is given as its cause.
 - type: paragraph
-  text: Choice D is incorrect. Text 2 says demonstrations increased use, not reduced it.
+  text: Choice D is incorrect. Text 2 discusses demonstrations without tying their value to collection
+    size.
 distractors:
 - option: A
-  error: overstatement
-  note: Text 2 supports lending's potential and reports that demonstrations increased use.
+  error: unsupported-objection
+  note: Text 2 raises unfamiliarity and instruction, not maintenance or opposition to sharing.
 - option: B
-  error: unsupported
-  note: The survey concerns some borrowers' hesitation, not a universal preference for ownership.
+  error: unsupported-motive
+  note: Avoidance of unfamiliar instruments is reported, but no ownership preference is given as
+    its cause.
 - option: D
-  error: reversal
-  note: Text 2 says demonstrations increased use, not reduced it.
+  error: invented-condition
+  note: Text 2 discusses demonstrations without tying their value to collection size.

@@ -20,51 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: purpose-structure
-  concept: example-to-claim
+  concept: reconsidered-maxim
   evidence_kind: sequence
   direction: interpretive-conclusion
 passage:
   kind: text
   paragraphs:
-  - The first section of Mira Sen's essay recounts how a neighborhood's evening market moved indoors after
-    repeated storms. She then describes vendors rearranging their stalls so customers could still move
-    easily through the narrower aisles. In the final section, Sen argues that the market's success depended
-    less on preserving its old layout than on preserving the relationships among vendors and shoppers.
-    The sequence moves from a change in setting to an example of adaptation and then to a broader claim.
+  - 'In her essay, Lila remembers her mother saying that a train station reveals a city’s character
+    only on ordinary days, when people are unhurried. Years later, during a night of heavy rain,
+    Lila watched strangers share umbrellas and guide one another across a flooded platform. She
+    had expected the station to feel hostile in a crisis; instead, she saw small acts of care. She
+    now thinks her mother’s rule missed something: a city can show its character most clearly when
+    routine breaks down.'
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It introduces a broad claim, lists evidence against it, and ends by rejecting the claim.
-  B: It describes a change, gives an example of adaptation, and states a broader conclusion.
-  C: It compares two markets and explains why one attracted more customers.
-  D: It describes a sequence of events without offering an interpretation of them.
+  A: It presents a disagreement between two characters, then resolves it through a third person’s
+    account.
+  B: It recalls a maxim, tests it against a later episode, and closes with a revised view.
+  C: It describes a setting in detail before explaining how the setting was built.
+  D: It recounts several events in chronological order without showing a change in the narrator’s
+    thinking.
 key: B
 support:
   quotes:
-  - from a change in setting to an example of adaptation
+  - during a night of heavy rain, Lila watched strangers share umbrellas and guide one another across
+    a flooded platform
+  - She now thinks her mother’s rule missed something
 rationale:
 - type: paragraph
-  text: Choice B is correct. The passage first gives the move indoors, then a specific response to the
-    new constraints, and finally Sen's broader argument about what made the market successful.
+  text: Choice B is correct. The narrator first recalls her mother’s warning, recounts the storm-night
+    event that challenges it, and closes with a more qualified interpretation.
 - type: paragraph
-  text: Choice A is incorrect. The broad claim comes at the end and is supported by the preceding example.
+  text: Choice A is incorrect. No second character disputes the narrator and no third-person account
+    appears.
 - type: paragraph
-  text: Choice C is incorrect. Only one market is discussed, and no attendance comparison appears.
+  text: Choice C is incorrect. The rain-soaked station is part of an episode; its construction is
+    not discussed.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence reports Sen's interpretation, so the essay goes beyond
-    chronology.
+  text: Choice D is incorrect. The ending explicitly changes how the narrator understands her mother’s
+    warning.
 distractors:
 - option: A
-  error: reversed-structure
-  note: The broad claim comes at the end and is supported by the preceding example.
+  error: invented-speaker
+  note: No second character disputes the narrator and no third-person account appears.
 - option: C
-  error: wrong-task
-  note: Only one market is discussed, and no attendance comparison appears.
+  error: wrong-focus
+  note: The rain-soaked station is part of an episode; its construction is not discussed.
 - option: D
-  error: missed-purpose
-  note: The final sentence reports Sen's interpretation, so the essay goes beyond chronology.
+  error: missed-development
+  note: The ending explicitly changes how the narrator understands her mother’s warning.
