@@ -71,36 +71,36 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "x^2",
-                "reads": "the parabola passes through (−1, 1) and (3, 9)",
+                "reads": "the parabola passes through (−2, 4) and (4, 16)",
             },
             {
                 "op": "plot",
-                "expr": "2*x+3",
+                "expr": "2*x+8",
                 "reads": "the line and parabola intersect at the observed coordinates "
-                "(−1, 1) and (3, 9)",
+                "(−2, 4) and (4, 16)",
             },
         ],
         "graph path differs",
     )
     checks.need(power == 2, "quadratic power changed")
-    roots = [Fraction(-1), Fraction(3)]
+    roots = [Fraction(-2), Fraction(4)]
     checks.need(
-        (roots[0] ** 2, slope * roots[0] + intercept) == (1, 1)
-        and (roots[1] ** 2, slope * roots[1] + intercept) == (9, 9),
+        (roots[0] ** 2, slope * roots[0] + intercept) == (4, 4)
+        and (roots[1] ** 2, slope * roots[1] + intercept) == (16, 16),
         "intersection substitutions differ",
     )
-    checks.need((roots[1] + 1) * (roots[1] - 3) == 0, "factored equation differs")
+    checks.need((roots[1] + 2) * (roots[1] - 4) == 0, "factored equation differs")
     checks.entry_checks(item, [roots[1]])
     wrong = {
         "selects-negative-intersection": roots[0],
-        "uses-negative-point-y": Fraction(1),
-        "reports-positive-point-y": Fraction(9),
+        "reports-positive-point-y": Fraction(16),
+        "reports-line-slope": slope,
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "x²=2x+3 gives x=−1 or 3",
+        "x²=2x+8 gives x=−2 or 4",
         ["factor the intersection equation", "substitute both points"],
         [roots[1]],
     )
@@ -113,7 +113,7 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "slope",
         "intercept",
         "target_x",
-        task="What is the value of f(3)?",
+        task="What is the value of f(2)?",
         bindings=[
             checks.bound(
                 "stem", "The graph shows a linear function f. What is the value of f(<<target_x>>)?"
@@ -127,19 +127,19 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph equation differs")
     points = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"]]
     checks.need(
-        points == [(0, 2), (4, 14)] and all(y == slope * x + intercept for x, y in points),
+        points == [(0, 17), (2, 13), (4, 9)] and all(y == slope * x + intercept for x, y in points),
         "source points differ",
     )
     value = slope * target + intercept
     checks.need(
-        value == 11 and Fraction(2) + (Fraction(14 - 2, 4)) * target == value,
+        value == 13 and Fraction(17) + (Fraction(9 - 17, 4)) * target == value,
         "function evaluations differ",
     )
     checks.entry_checks(item, [value])
     wrong = {
-        "uses-half-slope": Fraction(8),
-        "uses-slope-as-value": slope * target,
-        "uses-endpoint-value": Fraction(14),
+        "reads-neighboring-point": Fraction(9),
+        "uses-unit-slope": Fraction(15),
+        "reports-intercept": Fraction(17),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -149,8 +149,8 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact",
-        "f(x)=3x+2 gives f(3)=11",
-        ["evaluate slope-intercept rule", "interpolate from marked points"],
+        "f(x)=−2x+17 gives f(2)=13",
+        ["evaluate slope-intercept rule", "read the marked point"],
         [value],
     )
 
@@ -170,21 +170,21 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     x = 180 - a - b
-    checks.need(x == 77 and a + b + x == 180, "triangle angle sum differs")
+    checks.need(x == 57 and a + b + x == 180, "triangle angle sum differs")
     checks.need(
         (180 - (a + b)) == x and (180 - (180 - x)) == x, "supplementary-angle check differs"
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == x])
     wrong = {
-        "subtracts-one-degree-too-few": Fraction(78),
-        "subtracts-one-degree-too-many": Fraction(79),
+        "subtracts-one-degree-too-few": Fraction(60),
+        "omits-angle-a": Fraction(118),
         "reports-exterior-angle": a + b,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact", "180−41−62=77°", ["triangle angle sum", "supplementary exterior angle"]
+        "exact", "180−61−62=57°", ["triangle angle sum", "supplementary exterior angle"]
     )
 
 

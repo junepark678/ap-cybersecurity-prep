@@ -30,39 +30,40 @@ fingerprint:
   direction: select-positive-x
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2\) and \(y=2x+3\) intersect at two points. What is the x-coordinate of the intersection in the first quadrant?
+  text: The graphs of \(y=x^2\) and \(y=2x+8\) intersect at two points. What is the x-coordinate of the
+    intersection in the first quadrant?
 rationale:
 - type: paragraph
-  text: The system is y=x² and y=2x+3. Equating the expressions gives x²=2x+3, or (x−3)(x+1)=0. The two
-    intersections are (−1, 1) and (3, 9), so the point with positive x-coordinate has x=3. A graphing
-    calculator confirms these observed coordinates when both equations are plotted.
+  text: Equating the expressions gives x²=2x+8, or (x−4)(x+2)=0. The intersections are (−2, 4) and (4,
+    16), so the point in the first quadrant has x=4. A graphing calculator confirms the intersection when
+    both equations are plotted.
 distractors:
-- value: '-1'
+- value: '-2'
   error: selects-negative-intersection
-  note: Selects the other intersection, whose x-coordinate is −1.
-- value: '1'
-  error: uses-negative-point-y
-  note: Selects the y-coordinate 1 from the intersection (−1, 1).
-- value: '9'
+  note: Selects the other intersection, whose x-coordinate is −2.
+- value: '2'
+  error: reports-line-slope
+  note: Reports the line’s slope 2 instead of the requested x-coordinate.
+- value: '16'
   error: reports-positive-point-y
-  note: Reads the y-coordinate 9 from the positive-x intersection (3, 9).
+  note: Reads the y-coordinate 16 from the positive-x intersection (4, 16).
 skeleton: Set the quadratic and linear expressions equal, solve the resulting quadratic for both intersection
-  coordinates, and select the positive coordinate.
+  coordinates, and select the first-quadrant crossing.
 params:
   quad_power: 2
   line_slope: 2
-  line_intercept: 3
+  line_intercept: 8
 task: What is the x-coordinate of the intersection in the first quadrant?
 bindings:
 - in: stem
   text: The graphs of \(y=x^<<quad_power>>\) and \(y=<<line_slope>>x+<<line_intercept>>\) intersect at
     two points. What is the x-coordinate of the intersection in the first quadrant?
 key:
-- '3'
+- '4'
 calculator_path:
 - op: plot
   expr: x^2
-  reads: the parabola passes through (−1, 1) and (3, 9)
+  reads: the parabola passes through (−2, 4) and (4, 16)
 - op: plot
-  expr: 2*x+3
-  reads: the line and parabola intersect at the observed coordinates (−1, 1) and (3, 9)
+  expr: 2*x+8
+  reads: the line and parabola intersect at the observed coordinates (−2, 4) and (4, 16)
