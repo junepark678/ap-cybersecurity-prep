@@ -24,49 +24,56 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: quadratic-line-intersection-and-coordinate
+  task_shape: quadratic-line-intersection-and-midpoint-gap
   concept: intersection-of-functions
   evidence_kind: graphical-numeric
-  direction: larger-input-output
+  direction: midpoint-vertical-gap
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^2-8x+10\) and \(y=2x-6\) intersect. Form an equation for the intersection x-coordinates, then graph to identify the greater one. What y-coordinate should be entered for that intersection?
+  text: The graphs of \(y=2x^2-9x+1\) and \(y=1x+13\) intersect twice. Find the midpoint of the intersection x-coordinates. What is the vertical distance between the graphs at that x-coordinate?
+
 rationale:
 - type: paragraph
-  text: At an intersection the expressions for y are equal, so \(x^2-8x+10=2x-6\), or \(x^2-10x+16=0\). Its roots are 2 and 8. The graph identifies 8 as the greater x-coordinate. Substituting into the line gives \(y=2(8)-6=10\); the quadratic also gives \(64-64+10=10\), confirming the coordinate. The answer is 10.
+  text: >-
+    Set the expressions equal: \(2x^2-9x+1=x+13\), so \(2x^2-10x-12=0=2(x+1)(x-6)\).
+    The intersection x-coordinates are \(-1\) and \(6\), whose midpoint is \(2.5\).
+    At \(x=2.5\), the quadratic gives \(2(2.5)^2-9(2.5)+1=-9\), while the line gives
+    \(2.5+13=15.5\). Their vertical distance is \(15.5-(-9)=24.5\).
 distractors:
-- value: '8'
-  error: reports-x-coordinate
-  note: Reports the greater x-coordinate rather than its y-coordinate.
-- value: '-2'
-  error: uses-smaller-intersection
-  note: Selects x=2 rather than the greater root x=8, then evaluates 2(2)−6=−2.
-- value: '14'
-  error: misreads-line-intercept
-  note: Uses an intercept of −2 instead of the stated −6 at x=8, obtaining 2(8)−2=14.
-skeleton: Form a nonlinear equation by equating a quadratic and a line, use a graph to identify the greater
-  intersection input, then infer its output.
+- value: '15.5'
+  error: reports-line-value
+  note: Reports the line's value at the midpoint and does not subtract the quadratic's value.
+- value: '9'
+  error: absolute-quadratic-value
+  note: Reports the absolute value of the quadratic's output alone.
+- value: '6.5'
+  error: adds-signed-outputs
+  note: Adds the outputs 15.5 and −9 instead of finding their vertical distance.
+skeleton: Equate a quadratic and a line, find the midpoint of their two intersection inputs, then
+  calculate the vertical distance between their outputs there.
 params:
-  quad_linear: 8
-  quad_const: 10
-  line_slope: 2
-  line_intercept: 6
-task: What y-coordinate should be entered for that intersection?
+  quad_lead: 2
+  quad_linear: 9
+  quad_const: 1
+  line_slope: 1
+  line_intercept: 13
+task: What is the vertical distance between the graphs at that x-coordinate?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and \(y=<<line_slope>>x-<<line_intercept>>\) intersect. Form an equation for the intersection x-coordinates, then graph to identify the greater one. What y-coordinate should be entered for that intersection?
+  text: The graphs of \(y=<<quad_lead>>x^2-<<quad_linear>>x+<<quad_const>>\) and \(y=<<line_slope>>x+<<line_intercept>>\) intersect twice. Find the midpoint of the intersection x-coordinates. What is the vertical distance between the graphs at that x-coordinate?
+
 key:
-- '10'
+- '24.5'
 calculator_path:
 - op: plot
-  expr: x^2-8*x+10
+  expr: 2*x^2-9*x+1
   reads: The quadratic function.
 - op: plot
-  expr: 2*x-6
+  expr: x+13
   reads: The line.
 - op: plot
-  expr: x^2-8*x+10-(2*x-6)
-  reads: 'Set the functions equal: x^2-10*x+16=0. The zeros are (2,0) and (8,0).'
+  expr: 2*x^2-9*x+1-(x+13)
+  reads: 'Set the functions equal: 2x^2-10x-12=0. The zeros are (−1,0) and (6,0), so their midpoint input is 2.5.'
 - op: evaluate
-  expr: 2*8-6
-  reads: At the greater intersection input x=8, the line gives y=2(8)-6=10.
+  expr: abs((2.5+13)-(2*2.5^2-9*2.5+1))
+  reads: At x=2.5, the line gives 15.5 and the quadratic gives −9, so the vertical distance is |15.5−(−9)|=24.5.

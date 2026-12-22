@@ -60,21 +60,23 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q18") if item is None else item
-    a, b, m, n = checks.inputs(
+    lead, a, b, m, n = checks.inputs(
         item,
+        "quad_lead",
         "quad_linear",
         "quad_const",
         "line_slope",
         "line_intercept",
-        task="What y-coordinate should be entered for that intersection?",
+        task="What is the vertical distance between the graphs at that x-coordinate?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    r"The graphs of \(y=x^2-<<quad_linear>>x+<<quad_const>>\) and "
-                    r"\(y=<<line_slope>>x-<<line_intercept>>\) intersect. Form an equation "
-                    "for the intersection x-coordinates, then graph to identify the greater "
-                    "one. What y-coordinate should be entered for that intersection?"
+                    r"The graphs of \(y=<<quad_lead>>x^2-<<quad_linear>>x+<<quad_const>>\) and "
+                    r"\(y=<<line_slope>>x+<<line_intercept>>\) intersect twice. "
+                    "Find the midpoint of the intersection x-coordinates. "
+                    "What is the vertical distance "
+                    "between the graphs at that x-coordinate?"
                 ),
             )
         ],
@@ -83,56 +85,60 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         item["calculator_path"]
         == [
-            {"op": "plot", "expr": "x^2-8*x+10", "reads": "The quadratic function."},
-            {"op": "plot", "expr": "2*x-6", "reads": "The line."},
+            {"op": "plot", "expr": "2*x^2-9*x+1", "reads": "The quadratic function."},
+            {"op": "plot", "expr": "x+13", "reads": "The line."},
             {
                 "op": "plot",
-                "expr": "x^2-8*x+10-(2*x-6)",
-                "reads": "Set the functions equal: x^2-10*x+16=0. The zeros are (2,0) and (8,0).",
+                "expr": "2*x^2-9*x+1-(x+13)",
+                "reads": (
+                    "Set the functions equal: 2x^2-10x-12=0. The zeros are (−1,0) and (6,0), "
+                    "so their midpoint input is 2.5."
+                ),
             },
             {
                 "op": "evaluate",
-                "expr": "2*8-6",
-                "reads": "At the greater intersection input x=8, the line gives y=2(8)-6=10.",
+                "expr": "abs((2.5+13)-(2*2.5^2-9*2.5+1))",
+                "reads": (
+                    "At x=2.5, the line gives 15.5 and the quadratic gives −9, so the vertical "
+                    "distance is |15.5−(−9)|=24.5."
+                ),
             },
         ],
         "graph evidence mismatch",
     )
-    disc = (a + m) ** 2 - 4 * (b + n)
+    disc = (a + m) ** 2 - 4 * lead * (b - n)
     root_disc = isqrt(int(disc))
-    roots = ((a + m - root_disc) // 2, (a + m + root_disc) // 2)
+    roots = ((a + m - root_disc) // (2 * lead), (a + m + root_disc) // (2 * lead))
     checks.need(
         root_disc * root_disc == disc
-        and a == 8
-        and b == 10
-        and m == 2
-        and n == 6
-        and roots == (2, 8),
+        and (lead, a, b, m, n) == (2, 9, 1, 1, 13)
+        and roots == (-1, 6),
         "intersection inputs changed",
     )
-    y_line = m * roots[1] - n
-    y_quad = roots[1] ** 2 - a * roots[1] + b
-    checks.need(y_line == y_quad == 10, "intersection y calculations disagree")
-    checks.need(item["key"] == ["10"], "SPR key changed")
+    midpoint = Fraction(sum(roots), 2)
+    y_line = m * midpoint + n
+    y_quad = lead * midpoint**2 - a * midpoint + b
+    gap = abs(y_line - y_quad)
     checks.need(
-        all(checks.lib.parse(d["value"]) != 10 for d in item["distractors"]),
-        "distractor collides with key",
+        (y_line, y_quad, gap) == (Fraction(31, 2), -9, Fraction(49, 2)),
+        "midpoint gap calculation changed",
     )
+    checks.need(item["key"] == ["24.5"], "SPR key changed")
     wrong = {
-        "reports-x-coordinate": Fraction(8),
-        "uses-smaller-intersection": Fraction(-2),
-        "misreads-line-intercept": Fraction(14),
+        "reports-line-value": y_line,
+        "absolute-quadratic-value": abs(y_quad),
+        "adds-signed-outputs": y_line + y_quad,
     }
-    for dis in item["distractors"]:
-        checks.need(Fraction(dis["value"]) == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    checks.need(
+        {d["error"]: checks.lib.parse(d["value"]) for d in item["distractors"]} == wrong,
+        "distractor calculations changed",
+    )
     return checks.record(
-        "exact",
-        (
-            "equating functions gives x²−10x+16=0 with zero points (2,0),(8,0); "
-            "evaluating 2(8)−6 gives y=10"
-        ),
-        ["factor intersection equation", "evaluate both plotted functions"],
-        [Fraction(10)],
+        "49/2", "roots −1 and 6; midpoint 2.5; outputs 15.5 and −9; gap 24.5", [
+            "solve the quadratic for both crossings, average their x-coordinates, "
+            "evaluate both curves, and subtract",
+            "compute vertical distance from the absolute difference of the two outputs",
+        ]
     )
 
 
