@@ -32,60 +32,53 @@ stem:
 - type: paragraph
   text: A trail marker divides a straight path. Signed position \(x\) measures distance
     from the marker in meters, with negative values on one side and positive values
-    on the other. The graph shows \(y=g(x)\) for positions along the path.
+    on the other. The graph shows one parabola, \(y=g(x)\), for positions along the path.
 - type: figure
 - type: paragraph
-  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
+  text: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
 rationale:
 - type: paragraph
   text: >-
-    Choice C is correct. The marked points \((-3,1)\) and \((5,1)\) have the same output,
-    so they are equally far from the parabola's axis. The axis is halfway between their
-    x-coordinates: \((-3+5)/2=1\). Equivalently, the displayed equation has vertex
-    \((1,-15)\), so its axis is \(x=1\).
+    Choice C is correct. The marked points \((-5,-4)\) and \((-1,-4)\) have the same output, so their midpoint gives the axis x-coordinate: \((-5-1)/2=-3\). The point with x-coordinate −6 is 3 units to the left of this axis, so the other point with the same output is 3 units to the right, at x=0.
 - type: paragraph
-  text: Choice A is incorrect. Reports the vertex's y-coordinate instead of the axis's x-coordinate.
+  text: Choice A is incorrect. Reports a marked point's x-coordinate instead of the reflected input.
 - type: paragraph
-  text: Choice B is incorrect. Reports the x-coordinate of the origin, not the axis of symmetry.
+  text: Choice B is incorrect. Reports the axis coordinate instead of reflecting the given input.
 - type: paragraph
-  text: Choice D is incorrect. Reports a marked point's x-coordinate instead of the midpoint of the
-    two marked points.
+  text: Choice D is incorrect. Changes the sign of the given input instead of reflecting it across the axis.
 distractors:
 - option: A
-  error: reports-vertex-output
-  note: Reports the vertex's y-coordinate instead of the axis's x-coordinate.
-- option: B
-  error: reports-axis-origin
-  note: Reports the x-coordinate of the origin, not the axis of symmetry.
-- option: D
   error: reports-marked-point
-  note: Reports a marked point's x-coordinate instead of the midpoint of the two marked points.
+  note: Reports a marked point's x-coordinate instead of the reflected input.
+- option: B
+  error: reports-axis
+  note: Reports the axis coordinate instead of reflecting the given input.
+- option: D
+  error: sign-error
+  note: Changes the sign of the given input instead of reflecting it across the axis.
 skeleton: Infer a parabola's axis of symmetry from two marked points with equal outputs.
 params:
-  h: 1
-  k: 15
+  h: 3
   power: 2
-task: What is the \(x\)-coordinate of its axis of symmetry?
+  t: -6
+task: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
 bindings:
 - in: stem
-  text: The graph is a parabola. What is the \(x\)-coordinate of its axis of symmetry?
+  text: A point on the parabola has x-coordinate −6. What is the x-coordinate of the other point on the parabola with the same y-coordinate?
 - in: figure
   at: curves.g.expr
-  text: (x-<<h>>)^<<power>>-<<k>>
+  text: (x+<<h>>)^<<power>>+(<<t>>)-2
 - in: figure
   at: curves.g.label
   text: y = g(x)
 options:
-  A: '-15'
-  B: '0'
-  C: '1'
-  D: '5'
+  A: '-5'
+  B: '-3'
+  C: '0'
+  D: '6'
 key: C
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
   svg: figures/sat-4-m2-upper-q05.svg
-  alt: Graph of the curve y = g(x) on the interval from x = −4 to 5, with 2 marked points.
-  long_description: Reading from left to right, the curve y = g(x) starts at (−4, 10), falls to a low
-    point at (1, −15) and rises to (5, 1). The curve y = g(x) crosses the x-axis from above to below at
-    x = about −2.87 and crosses the x-axis from below to above at x = about 4.87. The curve y = g(x) has
-    the marked points (−3, 1) and (5, 1).
+  alt: Graph of the curve y = g(x) on the interval from x = −7 to 1, with 2 marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−7, 8), falls to a low point at (−3, −8) and rises to (1, 8). The curve y = g(x) crosses the x-axis from above to below at x = about −5.83 and crosses the x-axis from below to above at x = about −0.17. The curve y = g(x) has the marked points (−5, −4) and (−1, −4).
