@@ -58,8 +58,9 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. The nonessential clause must close with a comma before “frames.”
 - type: paragraph
-  text: Choice D is incorrect. “That” introduces an integrated relative clause, but the following comma
-      incorrectly separates that clause from its head noun before the main verb.
+  text: Choice D is incorrect. The integrated “that” clause remains part of the subject “the window
+    that the speaker has left ajar”; the trailing comma wrongly separates that whole subject from
+    the verb “frames.”
 distractors:
 - option: B
   error: missing-opening-comma
@@ -69,4 +70,4 @@ distractors:
   note: The nonessential clause must close with a comma before “frames.”
 - option: D
   error: comma-after-integrated-relative
-  note: “That” introduces an integrated relative clause, but the comma wrongly separates it from the main verb.
+  note: The integrated “that” clause remains part of the subject; the trailing comma wrongly separates the whole subject from “frames.”
