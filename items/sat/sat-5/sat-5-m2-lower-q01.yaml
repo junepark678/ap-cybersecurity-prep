@@ -37,7 +37,8 @@ rationale:
   text: Choice B is correct. The parabola opens upward, and its marked vertex is (1, −4). The smallest
     output of f is therefore −4.
 - type: paragraph
-  text: Choice A is incorrect. Uses the next lower y-axis tick instead of the plotted vertex.
+  text: Choice A is incorrect. It chooses the grid tick immediately below the vertex rather than the vertex
+    height.
 - type: paragraph
   text: Choice C is incorrect. Reports the x-coordinate of the vertex rather than its y-coordinate.
 - type: paragraph
@@ -45,7 +46,7 @@ rationale:
 distractors:
 - option: A
   error: confuses-axis-tick
-  note: Uses the next lower y-axis tick instead of the plotted vertex.
+  note: Chooses the grid tick immediately below the vertex rather than its y-coordinate.
 - option: C
   error: reports-vertex-input
   note: Reports the x-coordinate of the vertex rather than its y-coordinate.
@@ -66,10 +67,10 @@ bindings:
   at: curves.f.label
   text: y = f(x)
 options:
-  A: −7
+  A: −5
   B: −4
-  C: '1'
-  D: '4'
+  C: '0'
+  D: '3'
 key: B
 figure:
   spec: figures/sat-5-m2-lower-q01.fig.yaml

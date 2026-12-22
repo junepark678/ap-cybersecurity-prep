@@ -30,39 +30,41 @@ fingerprint:
   direction: find-largest-integer
 stem:
 - type: paragraph
-  text: For the inequality 4x + 3 ≤ 27, what is the greatest integer x that satisfies it?
+  text: For the inequality 3x + 4 ≤ 28, what is the greatest integer x that satisfies it?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Subtracting 3 and dividing by 4 gives x ≤ 6. Equality is included, so 6 is
+  text: Choice C is correct. Subtracting 4 and dividing by 3 gives x ≤ 8. Equality is included, so 8 is
     the greatest integer that satisfies the inequality.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts 4 rather than 3 and then misidentifies the endpoint.
+  text: Choice A is incorrect. Dividing 28−4 by the constant 4 instead of the coefficient 3 gives 6.
 - type: paragraph
-  text: Choice B is incorrect. Treats the inclusive endpoint as strict and selects a smaller integer.
+  text: Choice B is incorrect. Treating the inclusive bound as strict leads to the next lower integer,
+    7.
 - type: paragraph
-  text: Choice D is incorrect. Adds 3 to 27 before dividing by 4.
+  text: Choice D is incorrect. Adding 4 instead of subtracting it gives (28+4)/3, whose greatest integer
+    is 10.
 distractors:
 - option: A
-  error: subtracts-coefficient
-  note: Subtracts 4 rather than 3 and then misidentifies the endpoint.
+  error: divides-by-constant
+  note: Divides 28−4 by the constant 4 instead of the coefficient 3, giving 6.
 - option: B
   error: strict-endpoint
-  note: Treats the inclusive endpoint as strict and selects a smaller integer.
+  note: Treats the inclusive endpoint as strict and selects the next lower integer, 7.
 - option: D
   error: adds-constant
-  note: Adds 3 to 27 before dividing by 4.
+  note: Adds 4 instead of subtracting it, giving floor((28+4)/3) = 10.
 skeleton: Solve a linear inequality and identify its inclusive integer endpoint.
 params:
-  a: 4
-  b: 3
-  c: 27
+  a: 3
+  b: 4
+  c: 28
 task: greatest integer x
 bindings:
 - in: stem
   text: For the inequality <<a>>x + <<b>> ≤ <<c>>, what is the greatest integer x that satisfies it?
 options:
-  A: '1'
-  B: '4'
-  C: '6'
-  D: '11'
+  A: '6'
+  B: '7'
+  C: '8'
+  D: '10'
 key: C
