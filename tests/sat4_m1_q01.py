@@ -42,8 +42,8 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, keyed)
     wrong = {
         "coordinates-reversed": f"({y},{x})",
-        "division-arithmetic-slip": "(5,2)",
-        "coefficient-read-as-one": "(6,5)",
+        "sum-arithmetic-slip": f"({x + 1},{y + 1})",
+        "coefficient-read-as-one": f"({Fraction(b + c, 2)},{Fraction(b - c, 2)})",
     }
     for d in item["distractors"]:
         checks.need(
@@ -55,6 +55,7 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
             == wrong[d["error"]].replace("(", "").replace(")", "").replace(" ", ""),
             f"unreproduced {d['error']}",
         )
+    checks.need((a, b, c) == (3, 17, 3), "assigned system changed")
     return checks.record("exact", f"solution ({x},{y})", ["substitution", "elimination"])
 
 
@@ -116,41 +117,43 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "practice_total",
         "comparison_pass",
         "comparison_total",
-        task="By how many percentage points was the pass rate higher in the practice group?",
+        task="Which conclusion about the program is best supported by the study?",
         bindings=[
             checks.bound(
                 "stem",
                 "In a randomized study, <<practice_pass>> of <<practice_total>> "
                 "participants assigned to a "
                 "practice program passed a skills check. In a comparison group, "
-                "<<comparison_pass>> of <<comparison_total>> passed. By how many percentage points "
-                "was the pass rate higher in the practice group?",
+                "<<comparison_pass>> of <<comparison_total>> passed. "
+                "Which conclusion about the program "
+                "is best supported by the study?",
             )
         ],
     )
-    answer = 100 * (Fraction(pp, pt) - Fraction(cp, ct))
+    practice_rate, comparison_rate = Fraction(pp, pt), Fraction(cp, ct)
+    answer = 100 * (practice_rate - comparison_rate)
     checks.need(
         answer == Fraction(100 * pp, pt) - Fraction(100 * cp, ct),
         "percentage-point calculation differs",
     )
     checks.need(pp * ct - cp * pt == answer * pt * ct / 100, "cross-product difference disagrees")
-    opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {
-        "uses-wrong-denominator": round(float(100 * Fraction(pp - cp, pt + ct))),
-        "uses-failure-denominator": 38
-        if 100 * Fraction(pp - cp, ct - cp) == Fraction(75, 2)
-        else round(float(100 * Fraction(pp - cp, ct - cp))),
-        "misstates-comparison-rate": 100 * Fraction(pp, pt)
-        - 100 * Fraction(cp, 100 * Fraction(pp, pt)),
-    }
-    for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(answer == 15, "frozen rate difference changed")
+    checks.need(
+        practice_rate == Fraction(3, 4) and comparison_rate == Fraction(3, 5), "rates differ"
+    )
+    checks.keyed(item, ["B"])
+    choices = item["options"]
+    checks.need("equal pass rates" in choices["A"], "A no longer represents equal rates")
+    checks.need("participants chose" in choices["C"], "C no longer misreads random assignment")
+    checks.need("all populations" in choices["D"], "D no longer overgeneralizes")
+    checks.need("randomized study" in item["stem"][0]["text"], "study is not randomized")
+    checks.need(
+        "larger than chance" in item["rationale"][0]["text"],
+        "causal evidence rationale is missing",
+    )
     return checks.record(
         "exact",
-        f"100({pp}/{pt}−{cp}/{ct})={answer} points",
-        ["subtract group rates", "cross-multiply rates"],
+        f"{pp}/{pt}={practice_rate}; {cp}/{ct}={comparison_rate}; difference={answer} points",
+        ["compute each group rate", "use random assignment to assess causation"],
     )
 
 
