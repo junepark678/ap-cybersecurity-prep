@@ -39,9 +39,9 @@ stem:
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example,
-  B: Specifically,
+  B: In other words,
   C: Conversely,
-  D: As a result,
+  D: By the same token,
 key: A
 support:
   quotes:
@@ -52,18 +52,18 @@ rationale:
 - type: paragraph
   text: 'Choice A is correct. “For example” introduces the one wind-carried seed recovered 34 meters away, an instance that meets the previously stated rule of more than 30 meters. The passage still says mammal movement remains untested.'
 - type: paragraph
-  text: Choice B is incorrect. The sentence after the blank gives one qualifying recovery, so it is an example of the threshold stated immediately before the blank; “Specifically” would introduce a clarification or detail, not mark this instance as an example.
+  text: Choice B is incorrect. The preceding sentence states the 30-meter rule, while the next gives one 34-meter observation. “In other words” would restate the rule, but the observation is an instance rather than a rephrasing of its definition.
 - type: paragraph
   text: Choice C is incorrect. A seed recovered 34 meters away illustrates the threshold rather than opposing it; the caveat about untested mammal movement does not reverse the example.
 - type: paragraph
-  text: Choice D is incorrect. The recovery is an instance that meets the defined threshold, not an outcome caused by stating the rule.
+  text: Choice D is incorrect. The preceding sentence supplies the rule before the first instance; “By the same token” requires a prior parallel instance, which is absent.
 distractors:
 - option: B
-  error: scope-clarification-for-instance
-  note: The sentence before the blank already defines the distance rule; the sentence after it gives a particular 34-meter recovery as an instance.
+  error: restatement-for-instance
+  note: The sentence before the blank already defines the distance rule; the sentence after it gives one 34-meter observation as an instance, not a rephrasing of the definition.
 - option: C
   error: contrast-for-instance
   note: The 34-meter recovery meets the stated rule and illustrates it; the note that mammal movement remains untested does not create an opposing relationship.
 - option: D
-  error: consequence-for-instance
-  note: The 34-meter recovery is an example of the prior threshold, not a consequence caused by stating that threshold.
+  error: parallel-instance-without-prior-instance
+  note: The preceding sentence states a rule, not a parallel instance; the 34-meter recovery is the first instance given.
