@@ -22,46 +22,45 @@ provenance:
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-exponential-base-and-extrapolate
+  task_shape: first-integer-exponential-model-crossover
   concept: exponential-functions
-  evidence_kind: paired-function-values
-  direction: evaluate-at-new-input
+  evidence_kind: paired-model-values
+  direction: compare-growth-rates-at-integer-inputs
 stem:
 - type: paragraph
-  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(0)=4\) and \(f(3)=108\), what is \(f(5)\)?
+  text: For integer values of t, two models are defined by f(t)=2·2ᵗ and g(t)=9·1.5ᵗ. What is the least integer t for which f(t)>g(t)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Since \(f(0)=a=4\), the second output gives \(4r^3=108\), so \(r^3=27\) and, because \(r>0\), \(r=3\). Thus \(f(5)=4\cdot3^5=972\). Alternatively, the factor over 3 input units is \(108/4=27\); the remaining 2 units multiply the output by \(27^{2/3}=9\), so \(f(5)=108\cdot9=972\).
+  text: Choice B is correct. Dividing both positive models gives f(t)/g(t)=(2/9)(4/3)ᵗ, so f(t)>g(t) exactly when (4/3)ᵗ>9/2. At t=5, this ratio is 2048/2187, which is less than 1; at t=6, it is 8192/6561, which is greater than 1. Since 4/3>1, the ratio increases with integer t, so 6 is the first integer that works.
 - type: paragraph
-  text: 'Choice A is incorrect. The output at input 3 is 108; stopping at the known input instead of extending 2 more units gives 108.'
+  text: Choice A is incorrect. At t=5, the ratio is 2048/2187<1, so f(5) is still less than g(5); this is the last integer before the crossover, not a value satisfying the inequality.
 - type: paragraph
-  text: 'Choice C is incorrect. Uses the three-unit factor 27 for the two-unit remaining gap: \(108\times27=2916\).'
+  text: Choice C is incorrect. This is one integer later than needed. The ratio is already 8192/6561>1 at t=6, so t=7 cannot be the least integer.
 - type: paragraph
-  text: 'Choice D is incorrect. Uses the known output 108 as the scale at input 0, then applies the five-unit growth: \(108\times3^5=26244\).'
+  text: Choice D is incorrect. This waits two extra integer steps after the first successful input; because the ratio already exceeds 1 at t=6, t=8 is not least.
 distractors:
 - option: A
-  error: stops-at-known-input
-  note: \(108\) is the output at 3; the two additional input units still need to be accounted for.
+  error: selects-last-integer-before-crossover
+  note: At t=5, f(t)/g(t)=2048/2187<1, so this input does not satisfy f(t)>g(t).
 - option: C
-  error: uses-three-unit-factor-for-two-units
-  note: 'Applies the 3-unit growth factor as though the 2-unit gap were 3 units: \(108\times27=2916\).'
+  error: waits-one-integer-after-crossover
+  note: At t=6 the ratio already exceeds 1, so 7 is not the least qualifying integer.
 - option: D
-  error: uses-output-as-scale-at-zero
-  note: 'Uses 108 as the scale at input 0 instead of 4, then computes \(108\times3^5=26244\).'
-skeleton: Infer the scale and growth factor of an exponential function from two outputs, then evaluate it at a new input.
+  error: waits-two-integers-after-crossover
+  note: At t=6 the ratio already exceeds 1, so 8 is not the least qualifying integer.
+skeleton: Compare two exponential models and identify their first integer crossover.
 params:
-  input0: 0
-  output0: 4
-  input1: 3
-  output1: 108
-  target: 5
-task: what is
+  f_scale: 2
+  f_base: 2
+  g_scale: 9
+  g_base: 1.5
+task: What is the least integer t for which f(t)>g(t)?
 bindings:
 - in: stem
-  text: An exponential function has the form \(f(t)=a\cdot r^t\), where \(a\) and \(r\) are positive constants. If \(f(<<input0>>)=<<output0>>\) and \(f(<<input1>>)=<<output1>>\), what is \(f(<<target>>)\)?
+  text: For integer values of t, two models are defined by f(t)=<<f_scale>>·<<f_base>>ᵗ and g(t)=<<g_scale>>·<<g_base>>ᵗ. What is the least integer t for which f(t)>g(t)?
 options:
-  A: '108'
-  B: '972'
-  C: '2916'
-  D: '26244'
+  A: '5'
+  B: '6'
+  C: '7'
+  D: '8'
 key: B
