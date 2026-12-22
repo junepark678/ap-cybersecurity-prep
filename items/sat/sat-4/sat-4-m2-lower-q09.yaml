@@ -30,46 +30,47 @@ fingerprint:
   direction: find-area
 stem:
 - type: paragraph
-  text: A rectangular panel has a length of 8 centimeters and a width of 11 centimeters. What is its area,
-    in square centimeters?
+  text: A rectangular panel has a length of 1 cm and a width of 11 cm. What is its area, in square centimeters?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The area is 8(11)=88 square centimeters. Splitting the length as 10+1 gives
-    8(10)+8(1)=80+8=88.
+  text: Choice B is correct. The area is 1(11)=11 square centimeters. Splitting the width as 10+1 gives
+    1(10)+1(1)=10+1=11.
 - type: paragraph
-  text: Choice A is incorrect. Calculates 2(8+11)=38, the perimeter, rather than the area.
+  text: Choice A is incorrect. Treats the 1-centimeter side as zero width, so the calculated area is 0
+    square centimeters.
 - type: paragraph
-  text: Choice C is incorrect. Adds one column of 8 unit squares, giving 8(11+1)=88+8=96.
+  text: 'Choice C is incorrect. Adds the stated dimensions instead of multiplying them: 1+11=12.'
 - type: paragraph
-  text: 'Choice D is incorrect. Uses 14 instead of the stated width: 8(14)=112.'
+  text: 'Choice D is incorrect. Calculates the perimeter, then counts one extra unit along the boundary:
+    2(1+11)+1=25.'
 distractors:
 - option: A
-  error: reports-perimeter
-  note: Calculates 2(8+11)=38, the perimeter, rather than the area.
+  error: treats-side-as-zero-width
+  note: Treats the 1-centimeter side as zero width and reports 0 square centimeters.
 - option: C
-  error: adds-one-unit
-  note: Counts one extra column of unit squares, using 8(11+1)=96.
+  error: adds-side-lengths
+  note: 'Adds the side lengths instead of multiplying: 1+11=12.'
 - option: D
-  error: misreads-width
-  note: 'Uses 14 instead of the stated width: 8(14)=112.'
+  error: perimeter-extra-boundary-unit
+  note: 'Uses the perimeter and counts one extra boundary unit: 2(1+11)+1=25.'
 skeleton: Multiply the perpendicular side lengths of a rectangle to find its area.
 params:
-  length: 8
+  length: 1
   width: 11
 task: What is its area, in square centimeters?
 bindings:
 - in: stem
-  text: A rectangular panel has a length of <<length>> centimeters and a width of <<width>> centimeters.
-    What is its area, in square centimeters?
+  text: A rectangular panel has a length of <<length>> cm and a width of <<width>> cm. What is its area,
+    in square centimeters?
 - in: path
   text: <<length>>*<<width>>
 options:
-  A: '38'
-  B: '88'
-  C: '96'
-  D: '112'
+  A: '0'
+  B: '11'
+  C: '12'
+  D: '25'
 key: B
 calculator_path:
 - op: evaluate
-  expr: 8*11
+  expr: 1*11
   reads: Multiply the rectangle side lengths.

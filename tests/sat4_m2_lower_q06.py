@@ -134,80 +134,95 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular panel has a length of <<length>> centimeters and a width of "
-                "<<width>> centimeters. What is its area, in square centimeters?",
+                (
+                    "A rectangular panel has a length of <<length>> cm "
+                    "and a width of <<width>> cm. "
+                    "What is its area, in square centimeters?"
+                ),
             ),
             checks.bound("path", "<<length>>*<<width>>"),
         ],
     )
     area = length * width
     checks.need(
-        area == 88 and sum(length for _ in range(int(width))) == area, "area computations differ"
+        area == 11 and sum(length for _ in range(int(width))) == area, "area methods differ"
     )
     opts = checks.numeric_options(item)
+    checks.need(list(opts.values()) == sorted(opts.values()), "numeric options are not increasing")
     checks.keyed(item, [k for k, v in opts.items() if v == area])
     wrong = {
-        "reports-perimeter": 2 * (length + width),
-        "adds-one-unit": length * (width + 1),
-        "misreads-width": length * 14,
+        "treats-side-as-zero-width": Fraction(0),
+        "adds-side-lengths": length + width,
+        "perimeter-extra-boundary-unit": 2 * (length + width) + 1,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    checks.need(
-        "8(11+1)=88+8=96" in item["rationale"][2]["text"],
-        "extra-column explanation does not compute the displayed distractor",
-    )
+    checks.need("1(10)+1(1)=10+1=11" in item["rationale"][0]["text"], "width split is not shown")
     checks.need(
         item["calculator_path"][0]["expr"] == f"{length}*{width}", "calculator path differs"
     )
     return checks.record(
-        "exact", f"{length}×{width}={area}", ["multiply side lengths", "count equal rows"], [area]
+        "exact",
+        f"{length}×{width}={area}",
+        ["multiply side lengths", "sum unit-square rows"],
+        [area],
     )
 
 
 def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q10") if item is None else item
-    power, slope, intercept = checks.inputs(
+    power, slope, intercept, shift = checks.inputs(
         item,
         "power",
         "slope",
         "intercept",
+        "shift",
         task="What is the positive x-coordinate of an intersection?",
         bindings=[
             checks.bound(
                 "stem",
-                r"The graphs of \(y=x^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) "
-                r"intersect at two points. What is the positive x-coordinate of an intersection?",
+                (
+                    r"The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and "
+                    r"\(y=<<slope>>x+<<intercept>>\) intersect at two points. "
+                    "What is the positive x-coordinate of an intersection?"
+                ),
             ),
-            checks.bound("path", "x^<<power>>"),
+            checks.bound("path", "(x-<<shift>>)^<<power>>"),
             checks.bound("path", "<<slope>>*x+<<intercept>>"),
         ],
     )
-    disc = slope**2 + 4 * intercept
-    positive = (slope + int(disc ** Fraction(1, 2))) / 2
+    # Solve the equal-y equation and verify both candidate intersections in each function.
+    # For these inputs (x-2)^2=x+28 -> x²-5x-24=(x-8)(x+3).
+    disc = (2 * shift + slope) ** 2 - 4 * (shift**2 - intercept)
+    root = int(disc ** Fraction(1, 2))
+    roots = ((2 * shift + slope + root) / 2, (2 * shift + slope - root) / 2)
+    checks.need(disc == 121 and roots == (8, -3), "intersection roots differ")
     checks.need(
-        disc == 196 and positive == 9 and positive**power == slope * positive + intercept,
-        "positive intersection differs",
+        (roots[0] - shift) ** power == slope * roots[0] + intercept,
+        "positive intersection fails substitution",
     )
-    checks.need((positive - 9) * (positive + 5) == 0, "factored intersection equation differs")
+    checks.need(
+        (roots[1] - shift) ** power == slope * roots[1] + intercept,
+        "negative intersection fails substitution",
+    )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == positive])
+    checks.need(list(opts.values()) == sorted(opts.values()), "numeric options are not increasing")
+    checks.keyed(item, [k for k, v in opts.items() if v == roots[0]])
     wrong = {
-        "selects-negative-intersection": -5,
-        "ignores-slope": Fraction(67, 10),
-        "graph-reading-error": Fraction(68, 10),
+        "selects-negative-intersection": roots[1],
+        "drops-intercept-selects-smaller-positive-root": Fraction(1),
+        "graph-reading-error": roots[0] - 2,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     checks.need(
-        [p["expr"] for p in item["calculator_path"]] == ["x^2", "4*x+45"], "graph paths differ"
+        [p["expr"] for p in item["calculator_path"]] == ["(x-2)^2", "1*x+28"], "graph paths differ"
     )
-    checks.need(opts["A"] == -5, "A must be the negative intersection")
     return checks.record(
         "exact",
-        f"x²={slope}x+{intercept}; x={positive}",
-        ["solve intersection quadratic", "substitute into both functions"],
-        [positive],
+        f"intersection x-values {roots}",
+        ["solve factored equal-y equation", "substitute both roots in both functions"],
+        [roots[0]],
     )
 
 

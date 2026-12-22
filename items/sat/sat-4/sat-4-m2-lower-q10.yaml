@@ -30,53 +30,55 @@ fingerprint:
   direction: find-coordinate
 stem:
 - type: paragraph
-  text: The graphs of \(y=x^{2}\) and \(y=4x+45\) intersect at two points. What is the positive x-coordinate
+  text: The graphs of \(y=(x-2)^{2}\) and \(y=1x+28\) intersect at two points. What is the positive x-coordinate
     of an intersection?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. The intersections satisfy x²=4x+45, so x²−4x−45=0=(x−9)(x+5). Thus the x-coordinates
-    are 9 and −5, and the positive one is 9. Substitution checks: at x=9 both y-values are 81.'
+  text: 'Choice D is correct. The positive crossing of the two graphs is at x=8. Algebra confirms it:
+    (x−2)²=x+28 gives x²−5x−24=0=(x−8)(x+3), so the intersections have x-coordinates 8 and −3. At x=8,
+    both functions equal 36.'
 - type: paragraph
-  text: Choice A is incorrect. Selects the negative intersection instead of the positive one; solving the
-    same equation gives x=−5.
+  text: Choice A is incorrect. Selects the negative intersection; substituting x=−3 gives 25 on both sides.
 - type: paragraph
-  text: Choice B is incorrect. Ignores the slope and estimates the positive solution of x²=45 as 6.7.
+  text: Choice B is incorrect. Drops the constant 28, solving (x−2)²=x; this gives (x−1)(x−4)=0, and selecting
+    the smaller positive solution gives 1.
 - type: paragraph
-  text: Choice C is incorrect. Reads the positive crossing as 6.8 instead of at 9.
+  text: Choice C is incorrect. Reads the positive crossing as x=6, two units to the left of its x-coordinate.
 distractors:
 - option: A
   error: selects-negative-intersection
-  note: Solving x²=4x+45 gives intersections x=9 and x=−5; selecting the negative one gives −5.
+  note: The two intersections are −3 and 8; selecting the negative one gives −3.
 - option: B
-  error: ignores-slope
-  note: Ignores the slope and estimates √45 as 6.7.
+  error: drops-intercept-selects-smaller-positive-root
+  note: Dropping 28 gives (x−2)²=x, or (x−1)(x−4)=0; selecting the smaller positive root gives 1.
 - option: C
   error: graph-reading-error
-  note: Estimates the positive crossing as 6.8 rather than reading its x-coordinate at 9.
+  note: Reads the positive crossing at x=6 rather than x=8.
 skeleton: Graph a quadratic and a line, then identify the positive x-coordinate where their y-values agree.
 params:
   power: 2
-  slope: 4
-  intercept: 45
+  slope: 1
+  intercept: 28
+  shift: 2
 task: What is the positive x-coordinate of an intersection?
 bindings:
 - in: stem
-  text: The graphs of \(y=x^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) intersect at two points.
-    What is the positive x-coordinate of an intersection?
+  text: The graphs of \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\) intersect at
+    two points. What is the positive x-coordinate of an intersection?
 - in: path
-  text: x^<<power>>
+  text: (x-<<shift>>)^<<power>>
 - in: path
   text: <<slope>>*x+<<intercept>>
 options:
-  A: '-5.0'
-  B: '6.7'
-  C: '6.8'
-  D: '9.0'
+  A: '-3.0'
+  B: '1.0'
+  C: '6.0'
+  D: '8.0'
 key: D
 calculator_path:
 - op: plot
-  expr: x^2
-  reads: Plot the quadratic function.
+  expr: (x-2)^2
+  reads: Plot the shifted quadratic function.
 - op: plot
-  expr: 4*x+45
-  reads: Plot the linear function and locate the positive intersection.
+  expr: 1*x+28
+  reads: Plot the linear function and locate their positive intersection.
