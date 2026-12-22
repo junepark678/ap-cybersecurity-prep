@@ -1,0 +1,118 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q19
+slot:
+  number: 19
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: conditional-probability-from-two-way-table
+  concept: conditional-probability
+  evidence_kind: frequency-table
+  direction: find-proportion
+stem:
+- type: paragraph
+  text: A program records whether each participant received a reminder and whether the participant attended.
+    The table shows the counts.
+- type: table
+  columns:
+  - Group
+  - Attended
+  - Did not attend
+  rows:
+  - - Reminder
+    - '6'
+    - '14'
+  - - No reminder
+    - '9'
+    - '11'
+  alt: Group Reminder, Attended 6, Did not attend 14. Group No reminder, Attended 9, Did not attend 11.
+- type: paragraph
+  text: Among the participants who received a reminder, what fraction attended?
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. Restrict attention to the reminder row: it contains 6 participants who attended
+    and 14 who did not, so 20 participants received a reminder. The requested conditional probability
+    is 6/20=0.3. As a check, 30% of the reminder row is 6, matching the attended count.'
+- type: paragraph
+  text: 'Choice B is incorrect. Uses all participants as the denominator: 15 attended out of 40 total,
+    so 15/40=0.375.'
+- type: paragraph
+  text: Choice C is incorrect. Finds the fraction of attendees who received a reminder, 6/(6+9)=0.4, reversing
+    the condition.
+- type: paragraph
+  text: Choice D is incorrect. Finds the attendance fraction among participants without a reminder, 9/(9+11)=0.45.
+distractors:
+- option: B
+  error: uses-marginal-proportion
+  note: 'Uses all participants as the denominator: 15 attended out of 40 total, so 15/40=0.375.'
+- option: C
+  error: reverses-conditional-event
+  note: Finds the fraction of attendees who received a reminder, 6/(6+9)=0.4, reversing the condition.
+- option: D
+  error: uses-other-row
+  note: Finds the attendance fraction among participants without a reminder, 9/(9+11)=0.45.
+skeleton: Find a conditional probability from the relevant row of a two-way frequency table.
+params:
+  ra: 6
+  rn: 14
+  na: 9
+  nn: 11
+task: Among the participants who received a reminder, what fraction attended?
+bindings:
+- in: stem
+  text: A program records whether each participant received a reminder and whether the participant attended.
+    The table shows the counts.
+- in: stem
+  at: 1.columns.0
+  text: Group
+- in: stem
+  at: 1.columns.1
+  text: Attended
+- in: stem
+  at: 1.columns.2
+  text: Did not attend
+- in: stem
+  at: 1.rows.0.0
+  text: Reminder
+- in: stem
+  at: 1.rows.0.1
+  text: <<ra>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<rn>>
+- in: stem
+  at: 1.rows.1.0
+  text: No reminder
+- in: stem
+  at: 1.rows.1.1
+  text: <<na>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<nn>>
+- in: stem
+  text: Among the participants who received a reminder, what fraction attended?
+options:
+  A: '0.300'
+  B: '0.375'
+  C: '0.400'
+  D: '0.450'
+key: A

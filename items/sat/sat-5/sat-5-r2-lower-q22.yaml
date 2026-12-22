@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: local-measurement-limits-broad-claim
+  evidence_kind: pilot-outcomes
+  direction: scope-limitation
+passage:
+  kind: text
+  paragraphs:
+  - 'A regional transit board is evaluating a pilot bus lane on the city’s central corridor. During
+    the trial, buses completed the corridor more quickly, while average car travel times on nearby
+    streets changed little. The board’s summary must distinguish that measured improvement from
+    a broader claim: the pilot did not test whether congestion fell across the entire region.'
+stem:
+- type: paragraph
+  text: The pilot improved bus travel along one corridor; ______, it provides no evidence of a regionwide
+    decline in congestion.
+options:
+  A: therefore
+  B: for example
+  C: similarly
+  D: however
+key: D
+support:
+  quotes:
+  - buses completed the corridor more quickly, while average car travel times on nearby streets
+    changed little
+  - the pilot did not test whether congestion fell across the entire region
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The semicolon and comma frame two independent clauses, and the second
+    limits the scope of the first: a local bus improvement does not show a regional congestion decline.'
+- type: paragraph
+  text: Choice A is incorrect. This signals a consequence, but the local bus result cannot establish
+    what happened to regionwide congestion.
+- type: paragraph
+  text: Choice B is incorrect. The second clause is a limitation on the first claim, not an instance
+    of improved bus travel.
+- type: paragraph
+  text: Choice C is incorrect. The clauses do not report comparable outcomes; the second marks a
+    limit on the first.
+distractors:
+- option: A
+  error: unsupported-inference
+  note: This signals a consequence, but the local bus result cannot establish what happened to regionwide
+    congestion.
+- option: B
+  error: example-mismatch
+  note: The second clause is a limitation on the first claim, not an instance of improved bus travel.
+- option: C
+  error: false-parallel
+  note: The clauses do not report comparable outcomes; the second marks a limit on the first.

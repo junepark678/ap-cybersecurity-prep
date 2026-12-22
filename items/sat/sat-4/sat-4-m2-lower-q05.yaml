@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-graph-reading
+  concept: function-input-output
+  evidence_kind: marked-coordinate
+  direction: read-output
+stem:
+- type: paragraph
+  text: A sensor response is represented by the graph of f. What is the output when x equals 3?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. At the marked input x = 3, the plotted point on the curve has height 8, so
+    f(3) = 8.
+- type: paragraph
+  text: Choice A is incorrect. Reports the input value instead of the corresponding output.
+- type: paragraph
+  text: Choice B is incorrect. Uses the minimum height of the parabola rather than its height at x = 3.
+- type: paragraph
+  text: Choice D is incorrect. Counts one grid interval above the marked height of 8.
+distractors:
+- option: A
+  error: reports-input
+  note: Reports the input value instead of the corresponding output.
+- option: B
+  error: reads-vertex-height
+  note: Uses the minimum height of the parabola rather than its height at x = 3.
+- option: D
+  error: misreads-grid-step
+  note: Counts one grid interval above the marked height of 8.
+skeleton: Read the output of a nonlinear function from its graph at a marked input.
+params:
+  h: 2
+  k: 7
+  xq: 3
+task: What is the output when x equals 3?
+bindings:
+- in: stem
+  text: A sensor response is represented by the graph of f. What is the output when x equals <<xq>>?
+- in: figure
+  at: curves.f.expr
+  text: (x-<<h>>)^2+<<k>>
+- in: figure
+  at: curves.f.label
+  text: y = f(x)
+options:
+  A: '3'
+  B: '7'
+  C: '8'
+  D: '9'
+key: C
+figure:
+  spec: figures/sat-4-m2-lower-q05.fig.yaml
+  svg: figures/sat-4-m2-lower-q05.svg
+  alt: Graph of the curve y = f(x) on the interval from x = 0 to 5, with 1 marked point.
+  long_description: Reading from left to right, the curve y = f(x) starts at (0, 11), falls to a low point
+    at (2, 7) and rises to (5, 16). The curve y = f(x) has the marked points (3, 8) (labelled).

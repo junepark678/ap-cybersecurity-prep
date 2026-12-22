@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q06
+slot:
+  number: 6
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: difference-of-products-coefficient
+  concept: expand-and-collect-like-terms
+  evidence_kind: symbolic-equivalence
+  direction: find-linear-coefficient
+stem:
+- type: paragraph
+  text: For \(x>4\), the first bed has side lengths \(x+3\) and \(x-2\), and the second has side lengths \(2x+1\) and \(x-4\). The first bed’s area minus the second bed’s area is \((x+3)(x-2)-(2x+1)(x-4)\). What is the coefficient of \(x\)?
+rationale:
+- type: paragraph
+  text: The first bed’s area is \(x^2+x-6\), and the second bed’s area is \(2x^2-7x-4\). Subtracting the second bed’s area from the first gives \(x^2+x-6-(2x^2-7x-4)=-x^2+8x-2\), so the coefficient of
+    \(x\) is 8. Equivalently, the first product contributes 1 to the linear coefficient,
+    and subtracting the second product's coefficient of −7 contributes 7 more.
+distractors:
+- value: '1'
+  error: uses-only-first-product
+  note: Expands the first product and reports its linear coefficient, 1, without including the second product.
+- value: '-6'
+  error: adds-linear-coefficients-across-subtraction
+  note: Adds the products' linear coefficients, 1 + (−7), instead of subtracting the second coefficient.
+- value: '-2'
+  error: reports-constant-term-difference
+  note: Subtracts the constant terms, −6 − (−4) = −2, instead of finding the coefficient of x.
+skeleton: Find a linear coefficient by expanding products and combining like terms.
+params:
+  a: 3
+  b: 2
+  c: 2
+  d: 1
+  e: 4
+task: coefficient of
+bindings:
+- in: stem
+  text: For \(x>4\), the first bed has side lengths \(x+<<a>>\) and \(x-<<b>>\), and the second has side lengths \(<<c>>x+<<d>>\) and \(x-<<e>>\). The first bed’s area minus the second bed’s area is \((x+<<a>>)(x-<<b>>)-(<<c>>x+<<d>>)(x-<<e>>)\). What is the coefficient of \(x\)?
+key:
+- '8'

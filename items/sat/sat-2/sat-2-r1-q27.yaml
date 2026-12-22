@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q27
+slot:
+  number: 27
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: goal-directed-synthesis
+  concept: restoration-reveals-fragile-historical-evidence
+  evidence_kind: selected-notes
+  direction: historical-interpretation
+passage:
+  kind: notes
+  lead: 'A student is preparing a paragraph for a humanities seminar on the interpretation of historic
+    buildings:'
+  notes:
+  - North Quay Assembly Hall opened in 1908 and hosted neighborhood meetings for decades.
+  - A 1970s renovation covered its painted timber ceiling with plain panels.
+  - During recent restoration, conservators removed panels in sections, photographed each area,
+    and found layers of hand-painted symbols and dates.
+  - On public tours, guides explain that some markings remain uncertain because later repairs obscured
+    their original arrangement.
+stem:
+- type: paragraph
+  text: The student wants to explain how the restoration changed what visitors can learn about the
+    hall's past. Which choice best uses relevant information from the notes to accomplish this goal?
+options:
+  A: The hall opened in 1908 and hosted neighborhood meetings for decades before a renovation covered
+    its painted ceiling.
+  B: Conservators removed panels in sections and photographed each exposed area as they completed
+    the restoration.
+  C: Guides explain that repairs obscured some markings, leaving their original arrangement uncertain
+    to visitors.
+  D: Restoration exposed painted symbols and dates; guides note that repairs left some markings'
+    original arrangement uncertain.
+key: D
+support:
+  notes:
+  - 3
+  - 4
+  quotes:
+  - During recent restoration, conservators removed panels in sections, photographed each area,
+    and found layers of hand-painted symbols and dates.
+  - On public tours, guides explain that some markings remain uncertain because later repairs obscured
+    their original arrangement.
+rationale:
+- type: paragraph
+  text: Choice D is correct. This links the newly visible historical evidence with the uncertainty
+    guides explain on tours.
+- type: paragraph
+  text: Choice A is incorrect. This gives the hall’s earlier history but omits what the restoration
+    revealed to visitors.
+- type: paragraph
+  text: Choice B is incorrect. This describes the conservators’ method but omits the historical
+    evidence the work uncovered.
+- type: paragraph
+  text: Choice C is incorrect. This explains an interpretive limit but omits the markings newly
+    visible after restoration.
+distractors:
+- option: A
+  error: building-history-only
+  note: This gives the hall’s earlier history but omits what the restoration revealed to visitors.
+- option: B
+  error: method-without-finding
+  note: This describes the conservators’ method but omits the historical evidence the work uncovered.
+- option: C
+  error: uncertainty-without-finding
+  note: This explains an interpretive limit but omits the markings newly visible after restoration.

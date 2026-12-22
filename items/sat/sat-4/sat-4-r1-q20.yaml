@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-verb-form
+  concept: future-inversion-outdoor-phase
+  evidence_kind: time-cue-and-subject
+  direction: match-number-and-time
+passage:
+  kind: text
+  paragraphs:
+  - Materials engineer Nia Patel has finished the heat-lamp comparison of coated and untreated rooftop
+    panels. The outdoor phase begins next spring, after the current report is filed; only then ______
+    the researchers evaluate the coating under wind and cloud conditions.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: did
+  B: will
+  C: have
+  D: had
+key: B
+support:
+  convention: verb-tense
+  quotes:
+  - The outdoor phase begins next spring
+  - only then
+  - the researchers evaluate the coating
+rationale:
+- type: paragraph
+  text: Choice B is correct. Will forms the future-tense inversion required after the fronted phrase
+    only then.
+- type: paragraph
+  text: Choice A is incorrect. Did places the evaluation in the past, though the outdoor phase begins
+    next spring.
+- type: paragraph
+  text: Choice C is incorrect. Have requires a past participle, not the base verb evaluate.
+- type: paragraph
+  text: Choice D is incorrect. Had requires a past participle, not the base verb evaluate.
+distractors:
+- option: A
+  error: tense-mismatch
+  note: Did places the evaluation in the past, though the outdoor phase begins next spring.
+- option: C
+  error: present-perfect-form
+  note: Have requires a past participle, not the base verb evaluate.
+- option: D
+  error: past-perfect-form
+  note: Had requires a past participle, not the base verb evaluate.

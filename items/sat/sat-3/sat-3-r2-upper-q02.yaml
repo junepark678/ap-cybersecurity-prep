@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: unspoken-characterization-through-gesture
+  evidence_kind: repeated-action-and-narrator-contrast
+  direction: infer-quality-from-indirect-character-evidence
+passage:
+  kind: text
+  paragraphs:
+  - 'In a novel about a lighthouse keeper who has inherited a box of letters, the narrator first
+    presents the keeper as impatient with the island’s old customs. Yet whenever a storm interrupts
+    the supply boat, she quietly leaves a lantern burning in the window for families returning from
+    the mainland. She never explains the gesture, and she dismisses it as a habit when asked. This
+    recurring, unexplained act makes her characterization ______: readers must infer a care she
+    does not openly acknowledge.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: explicit
+  B: erratic
+  C: subtle
+  D: detached
+key: C
+support:
+  quotes:
+  - She never explains the gesture
+  - leaves a lantern burning in the window for families returning
+rationale:
+- type: paragraph
+  text: Choice C is correct. The repeated gesture communicates concern indirectly, while the keeper’s
+    words conceal rather than announce that concern.
+- type: paragraph
+  text: Choice A is incorrect. The keeper never openly states the concern; readers infer it from
+    her repeated action.
+- type: paragraph
+  text: Choice B is incorrect. The gesture recurs in the same circumstance, so it is not unpredictable.
+- type: paragraph
+  text: Choice D is incorrect. Leaving a light for returning families indicates attention to their
+    welfare, not indifference.
+distractors:
+- option: A
+  error: overstatement
+  note: The keeper never openly states the concern; readers infer it from her repeated action.
+- option: B
+  error: wrong-pattern
+  note: The gesture recurs in the same circumstance, so it is not unpredictable.
+- option: D
+  error: reversed-meaning
+  note: Leaving a light for returning families indicates attention to their welfare, not indifference.

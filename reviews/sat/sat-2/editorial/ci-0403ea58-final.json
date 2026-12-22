@@ -1,0 +1,18 @@
+[
+ {
+  "item": "sat-2-r2-lower-q04",
+  "item_hash": "1782a0a4dc12eca27a331fc858225252912558a7b207a063176d0b6bf559ae25",
+  "slot_hash": "45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0403ea585c79912bfd18acd434aa37d262475a29",
+  "verdict": "revise",
+  "note": "D is uniquely supported by the vote’s anchor-bolt inspection condition. The keyed explanation substitutes the chief’s separate permit sign-off, and the B explanation discusses withdrawing a permit instead of revoking the council’s authorization.",
+  "findings": [
+   "Ground D in the recorded vote’s requirement that the bolts pass inspection before the bridge may open. Describe the chief’s sign-off as the separate permit requirement. Update the A and C rationales and distractor notes to refer to the vote’s permission to open after inspection.",
+   "For B, say the passage provides no evidence that the council can withdraw its authorization. Apply the same correction to the distractor note."
+  ]
+ }
+]

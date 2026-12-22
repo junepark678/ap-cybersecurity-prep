@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q04
+slot:
+  number: 4
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-06
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sample-estimate-interval-endpoint
+  concept: margin-of-error
+  evidence_kind: numeric-context
+  direction: upper-bound
+stem:
+- type: paragraph
+  text: A survey estimates that 69 percent of a population supports a proposal. The margin of error is
+    8 percentage points. According to the estimate and margin of error, what is the upper endpoint of
+    the interval for the population proportion, in percent?
+rationale:
+- type: paragraph
+  text: Choice D is correct. The margin of error extends the estimate in either direction. The upper endpoint
+    is 69 + 8 = 77 percent. Equivalently, the interval endpoints are 69 − 8 = 61 and 69 + 8 = 77, so the
+    upper endpoint is 77 percent.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts the margin from the estimate: 69 − 8 = 61, which is the lower
+    endpoint.'
+- type: paragraph
+  text: Choice B is incorrect. Uses the sample estimate itself without extending it by the margin of error.
+- type: paragraph
+  text: 'Choice C is incorrect. Adds only half the margin: 69 + 8/2 = 73, rather than the full margin
+    for the upper endpoint.'
+distractors:
+- option: A
+  error: uses-lower-endpoint
+  note: 'Subtracts the margin from the estimate: 69 − 8 = 61, which is the lower endpoint.'
+- option: B
+  error: omits-margin
+  note: Uses the sample estimate itself without extending it by the margin of error.
+- option: C
+  error: uses-half-margin
+  note: 'Adds only half the margin: 69 + 8/2 = 73, rather than the full margin for the upper endpoint.'
+skeleton: Use a sample estimate and its margin of error to calculate the upper endpoint of a plausible
+  interval for a population proportion.
+params:
+  estimate: 69
+  margin: 8
+task: what is the upper endpoint of the interval for the population proportion, in percent?
+bindings:
+- in: stem
+  text: A survey estimates that <<estimate>> percent of a population supports a proposal. The margin of
+    error is <<margin>> percentage points. According to the estimate and margin of error, what is the
+    upper endpoint of the interval for the population proportion, in percent?
+- in: path
+  text: <<estimate>>+<<margin>>
+options:
+  A: '61'
+  B: '69'
+  C: '73'
+  D: '77'
+key: D
+calculator_path:
+- op: evaluate
+  expr: 69+8
+  reads: '77'

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: track-repeated-object-development
+  concept: timetable-progresses-from-withholding-to-public-sharing
+  evidence_kind: repeated-object-changing-treatment
+  direction: withheld-then-shared-with-child-then-displayed-publicly
+passage:
+  kind: text
+  paragraphs:
+  - In a story about a retired stationmaster, a faded timetable from a discontinued rail line appears
+    in three scenes. At first, he folds it away when a visitor asks about the line. Later, he uses
+    its printed stops to help a child trace a route on a map. Near the end, he pins the timetable
+    in the station’s public waiting room beside photographs of the town.
+stem:
+- type: paragraph
+  text: How do the timetable’s three appearances develop the passage?
+options:
+  A: The three appearances show that he keeps the timetable private even as he uses it to teach
+    a child.
+  B: The timetable’s three appearances show that it becomes less useful as the story progresses.
+  C: The timetable’s appearances move from being withheld, to being shared with one child, to being
+    displayed for the town.
+  D: The final display replaces the earlier scenes, making the child’s map exercise irrelevant to
+    the passage.
+key: C
+support:
+  quotes:
+  - he folds it away when a visitor asks about the line
+  - he uses its printed stops to help a child trace a route on a map
+  - he pins the timetable in the station’s public waiting room beside photographs of the town
+rationale:
+- type: paragraph
+  text: Choice C is correct. The first scene has the stationmaster fold the timetable away, the
+    next has him use it with a child, and the last places it in a public waiting room. Across the
+    three scenes, the object’s role expands from private withholding to public sharing.
+- type: paragraph
+  text: Choice A is incorrect. The last scene places the timetable in the station’s public waiting
+    room, so it is no longer kept private.
+- type: paragraph
+  text: Choice B is incorrect. Its use expands from being folded away to helping a child and then
+    being displayed for visitors.
+- type: paragraph
+  text: Choice D is incorrect. The passage presents all three appearances as a sequence; the child’s
+    use is an intermediate step before the public display.
+distractors:
+- option: A
+  error: misses-public-final-scene
+  note: The last scene places the timetable in the station’s public waiting room, so it is no longer
+    kept private.
+- option: B
+  error: reverses-development
+  note: Its use expands from being folded away to helping a child and then being displayed for visitors.
+- option: D
+  error: misreads-scene-relationship
+  note: The passage presents all three appearances as a sequence; the child’s use is an intermediate
+    step before the public display.

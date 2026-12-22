@@ -1,0 +1,41 @@
+schema_version: 1
+id: sat-2-m2-lower-q03
+kind: geometry
+to_scale: false
+title: Triangle ABC with side AC extended to D
+scale: 24
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: C
+  x: 10
+  y: 0
+  label: C
+- id: D
+  x: 14
+  y: 0
+  label: D
+- id: B
+  x: 5.93
+  y: 3.42
+  label: B
+segments:
+- from: A
+  to: B
+- from: B
+  to: C
+- from: A
+  to: C
+- from: C
+  to: D
+angles:
+- at: A
+  from: C
+  to: B
+  label: 23°
+- at: B
+  from: A
+  to: C
+  label: 34°

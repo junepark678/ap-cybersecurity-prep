@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 95
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: paired-text-response
+  concept: fossil-pigment-preservation-comparison
+  evidence_kind: opponents-stated-method
+  direction: qualified-agreement-with-controls
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - Paleontologist Mira Sen studies fossil feathers that retain traces of pigment-producing structures.
+      She argues that the structures in one newly uncovered specimen resemble those associated with
+      dark feathers in several living bird species. Sen proposes comparing the fossil with a larger
+      set of well-preserved specimens before describing the animal’s coloring in the museum display.
+  - label: Text 2
+    paragraphs:
+    - Paleontologist Tomas Vale agrees that the structures may preserve clues about color, but notes
+      that fossilization can alter their shape. He argues that comparisons should include specimens
+      from different rock layers, where preservation conditions vary. Vale would first ask whether
+      the apparent similarity persists across those samples; only then, he says, should researchers
+      make a claim about the animal’s coloring.
+stem:
+- type: paragraph
+  text: How would Vale most likely respond to Sen’s suggestion that the specimen’s structures indicate
+    dark feathers?
+options:
+  A: He would say the current specimen proves the animal had dark feathers.
+  B: He would postpone a color claim until preservation differences are compared.
+  C: He would reject comparisons because fossils cannot preserve color clues.
+  D: He would compare only specimens from a single rock layer.
+key: B
+support:
+  quotes:
+  - fossilization can alter their shape
+  - comparisons should include specimens from different rock layers
+rationale:
+- type: paragraph
+  text: Choice B is correct. Vale says fossilization can alter the structures and recommends comparisons
+    across rock layers with different preservation conditions.
+- type: paragraph
+  text: Choice A is incorrect. Vale says fossilization can alter the structures and calls for comparisons
+    across samples.
+- type: paragraph
+  text: Choice C is incorrect. Vale agrees that the structures may preserve clues about color.
+- type: paragraph
+  text: Choice D is incorrect. Vale specifically calls for specimens from different rock layers.
+distractors:
+- option: A
+  error: overstates-evidence
+  note: Vale says fossilization can alter the structures and calls for comparisons across samples.
+- option: C
+  error: opposite-position
+  note: Vale agrees that the structures may preserve clues about color.
+- option: D
+  error: reverses-method
+  note: Vale specifically calls for specimens from different rock layers.

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q22
+slot:
+  number: 22
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: modifier-placement
+  concept: modifier-attachment
+  evidence_kind: syntax
+  direction: modifier-attachment
+passage:
+  kind: text
+  paragraphs:
+  - A local museum cataloged oral histories from workers at a riverside market that had operated
+    for generations. One vendor described moving her stall twice in a season, and another speaker
+    recalled the flood that prompted the second move. The archive team indexed recordings by date
+    and stall location; the index contained no vendor names. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Using the location index, archivists located two permit files that listed the vendor’s stall
+    under different spellings of her name.
+  B: Using the location index, two permit files listing the vendor’s stall under different spellings
+    of her name were located by archivists.
+  C: Archivists located two permit files using the location index that listed the vendor’s stall
+    under different spellings of her name.
+  D: Intent on locating two permit files, the location index was available to the archivists.
+key: A
+support:
+  convention: modifier-attachment
+  quotes:
+  - The archive team indexed recordings by date and stall location; the index contained no vendor
+    names.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The introductory phrase correctly modifies “archivists,” and the relative
+    clause says what the permit files listed.
+- type: paragraph
+  text: Choice B is incorrect. As written, the opening phrase attaches to “two permit files,” making
+    the files appear to use the index.
+- type: paragraph
+  text: Choice C is incorrect. The clause “that listed…” attaches to “location index,” but the passage
+    says the index contains no vendor names.
+- type: paragraph
+  text: Choice D is incorrect. “Intent on locating” describes the index, which cannot have that
+    intention.
+distractors:
+- option: B
+  error: misattached-introductory-modifier
+  note: As written, the opening phrase attaches to “two permit files,” making the files appear to
+    use the index.
+- option: C
+  error: misattached-relative-clause
+  note: The clause “that listed…” attaches to “location index,” but the passage says the index contains
+    no vendor names.
+- option: D
+  error: modifier-without-agent
+  note: “Intent on locating” describes the index, which cannot have that intention.

@@ -24,7 +24,7 @@ packages = ["tools/apcy"]
 [tool.pytest.ini_options]
 pythonpath = ["tools"]
 testpaths = ["tests"]
-python_files = ["test_*.py", "*_test.py", "bc5_*.py"]
+python_files = ["test_*.py", "*_test.py", "bc5_*.py", "sat[2-5]_m*_q*.py"]
 
 [tool.ruff]
 line-length = 100

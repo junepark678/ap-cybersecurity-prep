@@ -1,0 +1,85 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-and-evaluate-linear-expression
+  concept: linear-equation
+  evidence_kind: symbolic
+  direction: find-expression-value
+stem:
+- type: paragraph
+  text: Solve the equation \(3(2x-5)+4(x+1)=2(3x+2)+14\). What is the value of \(4x+9\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Distributing gives \(6x-15+4x+4=6x+4+14\), so \(10x-11=6x+18\) and \(4x=29\).
+    Thus \(x=29/4\), and \(4x+9=29+9=38\). As a check, substituting \(x=29/4\) in the original equation
+    gives \(61.5=61.5\), and the requested expression is therefore 38.
+- type: paragraph
+  text: Choice A is incorrect. A sign error while moving constants can produce \(4x=-1\), or \(x=-1/4\).
+    Substitution into the requested expression then gives \(4(-1/4)+9=8\).
+- type: paragraph
+  text: Choice B is incorrect. After correctly finding \(4x=29\), using 2 instead of the given 9 in the
+    final expression gives \(29+2=31\).
+- type: paragraph
+  text: Choice C is incorrect. After correctly finding \(4x=29\), an addition error of one gives \(29+8=37\)
+    instead of adding 9.
+distractors:
+- option: A
+  error: constant-transfer-sign
+  note: A sign error while moving constants can produce \(4x=-1\), or \(x=-1/4\). Substitution into the
+    requested expression then gives \(4(-1/4)+9=8\).
+- option: B
+  error: misreads-expression-constant
+  note: After correctly finding \(4x=29\), using 2 instead of the given 9 in the final expression gives
+    \(29+2=31\).
+- option: C
+  error: final-addition-error
+  note: After correctly finding \(4x=29\), an addition error of one gives \(29+8=37\) instead of adding
+    9.
+skeleton: Distribute and combine terms, isolate the variable, then evaluate a linear expression at the
+  solution.
+params:
+  a: 3
+  b: 2
+  c: 5
+  d: 4
+  e: 1
+  f: 2
+  g: 3
+  h: 2
+  j: 14
+  k: 4
+  m: 9
+task: What is the value of \(4x+9\)?
+bindings:
+- in: stem
+  text: Solve the equation \(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=<<f>>(<<g>>x+<<h>>)+<<j>>\). What is the
+    value of \(<<k>>x+<<m>>\)?
+options:
+  A: '8'
+  B: '31'
+  C: '37'
+  D: '38'
+key: D

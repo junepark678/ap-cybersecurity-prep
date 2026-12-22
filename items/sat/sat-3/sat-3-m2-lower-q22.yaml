@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q22
+slot:
+  number: 22
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: expanded-cubic-intersection-product
+  concept: nonlinear-functions-and-interval-constraints
+  evidence_kind: graph-intersection-reads
+  direction: product-of-eligible-intersection-coordinates
+stem:
+- type: paragraph
+  text: >-
+    For \(h(x)=x^3-21x^2+131x-231\), what is the product of all solutions to \(h(x)=0\) that satisfy \(1<x<9\)?
+
+rationale:
+- type: paragraph
+  text: >-
+    Choice D is correct. The zeros are \(x=3,7,11\), since \(x^3-21x^2+131x-231=(x-3)(x-7)(x-11)\). The graph intersects the x-axis at \((3,0)\), \((7,0)\), and \((11,0)\). Only 3 and 7 satisfy \(1<x<9\), so the product is \(3\cdot7=21\).
+- type: paragraph
+  text: >-
+    Choice A is incorrect. It reports the smaller eligible position, 3, and omits the other intersection.
+- type: paragraph
+  text: >-
+    Choice B is incorrect. It subtracts the smaller eligible position from the larger, 7−3=4, instead of multiplying them.
+- type: paragraph
+  text: >-
+    Choice C is incorrect. It adds the two eligible positions, 3+7=10, instead of multiplying them.
+distractors:
+- option: A
+  error: selects-smaller-eligible-root
+  note: Reports the smaller eligible position, 3.
+- option: B
+  error: subtracts-eligible-roots
+  note: "Subtracts the smaller eligible position from the larger: 7−3=4."
+- option: C
+  error: adds-eligible-roots
+  note: "Adds the eligible positions: 3+7=10, instead of multiplying them."
+skeleton: Graph a cubic and zero, filter intersections by an interval, then multiply the eligible positions.
+params:
+  cubic_degree: 3
+  quadratic_degree: 2
+  quadratic_coefficient: -21
+  linear_coefficient: 131
+  constant: -231
+  lower: 1
+  upper: 9
+  zero_level: 0
+task: what is the product of all solutions to
+bindings:
+- in: stem
+  text: >-
+    For \(h(x)=x^<<cubic_degree>><<quadratic_coefficient>>x^<<quadratic_degree>>+<<linear_coefficient>>x<<constant>>\),
+    what is the product of all solutions to \(h(x)=<<zero_level>>\) that satisfy \(<<lower>><x<<<upper>>\)?
+- in: path
+  text: x^<<cubic_degree>><<quadratic_coefficient>>*x^<<quadratic_degree>>+<<linear_coefficient>>*x<<constant>>
+- in: path
+  text: '<<zero_level>>'
+options:
+  A: '3'
+  B: '4'
+  C: '10'
+  D: '21'
+key: D
+calculator_path:
+- op: plot
+  expr: x^3-21*x^2+131*x-231
+  reads: Intersections at (3, 0), (7, 0), and (11, 0); eligible positions 3 and 7
+- op: plot
+  expr: '0'
+  reads: Horizontal zero line through the intersections (3, 0), (7, 0), and (11, 0)

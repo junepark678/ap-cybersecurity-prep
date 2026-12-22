@@ -1,0 +1,44 @@
+schema_version: 1
+id: sat-3-m1-q08
+kind: function-graph
+title: Function graph
+window:
+  x:
+  - 0
+  - 5
+  y:
+  - 0
+  - 20
+grid:
+  step: 1
+label_every: 1
+scale: 30
+points:
+- x: 0
+  y: 4
+  curve: f
+- x: 1
+  y: 3
+  curve: f
+- x: 2
+  y: 4
+  curve: f
+- x: 3
+  y: 7
+  curve: f
+- x: 4
+  y: 12
+  curve: f
+- x: 5
+  y: 19
+  curve: f
+curves:
+- id: f
+  expr: x*x-2*x+4
+  domain:
+  - 0
+  - 5
+  label:
+    text: f
+    x: 4.5
+    y: 16

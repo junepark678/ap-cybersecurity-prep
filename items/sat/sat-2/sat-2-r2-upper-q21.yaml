@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: correlative-conjunction-agreement
+  concept: agreement-with-nearest-singular-subject
+  evidence_kind: intervening-noun-phrase
+  direction: match-verb-to-nearest-subject
+passage:
+  kind: text
+  paragraphs:
+  - A marine science team compared two maps of a protected cove drawn twenty years apart. The newer
+    map shows a wider band of eelgrass along the eastern shore, while the western edge remains nearly
+    unchanged. Neither the survey notes nor the map label ______ when the expansion began. The team
+    will publish both maps with their survey dates for later comparison.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: show
+  B: have shown
+  C: were showing
+  D: shows
+key: D
+support:
+  quotes:
+  - Neither the survey notes nor the map label
+  - when the expansion began
+  convention: subject-verb-agreement
+rationale:
+- type: paragraph
+  text: Choice D is correct. With “neither … nor,” the verb agrees with the nearer subject, singular
+    “map label”; “shows” is singular.
+- type: paragraph
+  text: Choice A is incorrect. The nearer subject, “map label,” is singular, so the plural verb
+    does not agree.
+- type: paragraph
+  text: Choice B is incorrect. The nearer subject is singular “map label,” which requires “has,”
+    not “have.”
+- type: paragraph
+  text: Choice C is incorrect. The nearer subject is singular “map label,” and the sentence states
+    what the label indicates rather than describing an ongoing past action.
+distractors:
+- option: A
+  error: plural-verb-with-nearest-singular
+  note: The nearer subject, “map label,” is singular, so the plural verb does not agree.
+- option: B
+  error: plural-auxiliary-with-nearest-singular
+  note: The nearer subject is singular “map label,” which requires “has,” not “have.”
+- option: C
+  error: plural-verb-and-aspect-mismatch
+  note: The nearer subject is singular “map label,” and the sentence states what the label indicates
+    rather than describing an ongoing past action.

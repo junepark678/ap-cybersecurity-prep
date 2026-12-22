@@ -1,0 +1,34 @@
+schema_version: 1
+id: sat-3-m2-upper-q03
+kind: geometry
+title: Right triangle ABC
+scale: 18
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 6
+  y: 8
+  label: B
+- id: C
+  x: 6
+  y: 0
+  label: C
+segments:
+- from: A
+  to: B
+  label: '10'
+- from: A
+  to: C
+- from: B
+  to: C
+angles:
+- at: C
+  from: A
+  to: B
+  right: true
+- at: A
+  from: B
+  to: C

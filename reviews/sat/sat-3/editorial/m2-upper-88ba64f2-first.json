@@ -1,0 +1,12 @@
+{
+  "sat-3-m2-upper-q01": "B (10). |x−5|=2 gives x=3 and x=7. The two intersections are stated and the requested sum is unique.",
+  "sat-3-m2-upper-q02": "D (9). The known y contributes 6, leaving 5x=45.",
+  "sat-3-m2-upper-q07": "2 as the positive gap. The SVG and description agree on f(0)=3, f(2)=1 and f(6)=5, giving absolute changes 2 and 4. Subtracting in the order listed gives −2. Ask how much greater the second interval’s absolute change is.",
+  "sat-3-m2-upper-q12": "C (6). The tank must lose 44−20=24 liters, which takes 24/4 minutes at the stated rate.",
+  "sat-3-m2-upper-q13": "C (5x−32). The variable coefficients sum to 10−8+3=5 and the constants to −15−14−3=−32.",
+  "sat-3-m2-upper-q14": "A (240). SVG and description both show perpendicular legs 6 and 8. The base area is 24, hypotenuse 10 and perimeter 24. The prism length is (288−48)/24=10, giving volume 240.",
+  "sat-3-m2-upper-q15": "C (3.00). The plotted portion runs from (−4,−10) to (0,2), in agreement with the description, so the slope is 3. An output increase of 21 is an input increase of 7 from −4. The all-real domain permits the extrapolation.",
+  "sat-3-m2-upper-q16": "B (7). Completing the square gives (x+3)^2+7, with the minimum reached at x=−3.",
+  "sat-3-m2-upper-q19": "5/3. The SVG and description agree on 2 hours twice, 5 hours three times and 8 hours once. The mean is 4.5 and the weighted absolute deviations total 10 over 6 units.",
+  "sat-3-m2-upper-q22": "D (41). Equating the two expressions gives x^2+3x−10=(x+5)(x−2)=0. The intersections are (−5,41) and (2,6). A graph must show both, including the point at y=41."
+}

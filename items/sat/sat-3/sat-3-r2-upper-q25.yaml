@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes
+  concept: fixed-block-occupancy-pattern
+  evidence_kind: repeated-occupancy-counts-by-location
+  direction: reports-method-and-spatial-pattern
+passage:
+  kind: notes
+  lead: 'A historical society wants a short sign explaining how its volunteer survey documented
+    changes in storefront occupancy:'
+  notes:
+  - Volunteers counted occupied storefronts along the same marked blocks each May for six years.
+  - Storefront counts fell on four blocks near a new transit plaza and stayed about level on two
+    distant blocks.
+  - The survey recorded storefront counts but did not measure rents or lease terms.
+  - The historical society plans to add the blocks to a public map and repeat the count next spring.
+stem:
+- type: paragraph
+  text: Which choice best uses the notes to meet the historical society’s goal?
+options:
+  A: 'Each May for six years, volunteers counted occupied storefronts on fixed blocks: counts fell
+    on four near the plaza and held steady on two farther away.'
+  B: For six years, volunteers counted occupied storefronts each May, but the notes do not identify
+    whether the blocks were the same from year to year.
+  C: The six-year survey found fewer occupied storefronts near the plaza, showing that the new transit
+    plaza caused nearby businesses to close.
+  D: The map will track rents and lease terms on the four blocks where occupied storefronts declined.
+key: A
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  quotes:
+  - Volunteers counted occupied storefronts along the same marked blocks each May for six years.
+  - Storefront counts fell on four blocks near a new transit plaza and stayed about level on two
+    distant blocks.
+  - The survey recorded storefront counts but did not measure rents or lease terms.
+rationale:
+- type: paragraph
+  text: Choice A is correct. This reports the measured variable, the repeated fixed-block method,
+    and the contrasting pattern without assigning a cause.
+- type: paragraph
+  text: Choice B is incorrect. This omits the fixed-block method that makes the repeated counts
+    comparable.
+- type: paragraph
+  text: Choice C is incorrect. The counts show a spatial pattern, but the notes do not establish
+    that the plaza caused it.
+- type: paragraph
+  text: Choice D is incorrect. The notes say the survey measured storefront occupancy, not rents
+    or lease terms.
+distractors:
+- option: B
+  error: method-omission
+  note: This omits the fixed-block method that makes the repeated counts comparable.
+- option: C
+  error: unsupported-cause
+  note: The counts show a spatial pattern, but the notes do not establish that the plaza caused
+    it.
+- option: D
+  error: invented-measurement
+  note: The notes say the survey measured storefront occupancy, not rents or lease terms.

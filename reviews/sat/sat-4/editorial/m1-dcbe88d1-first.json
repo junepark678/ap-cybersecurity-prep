@@ -1,0 +1,90 @@
+{
+  "sat-4-m1-q01": {
+    "observation": "Add the equations to get 3x = 12. Then x = 4 and y = 3. D satisfies only x − y = 1. Q13 shares that exact equation and the solution (4, 3), so solving either supplies the other's answer.",
+    "selected_letter": "B"
+  },
+  "sat-4-m1-q02": {
+    "observation": "Distribute 3 to get 3x + 12, then combine 3x + 2x = 5x. Only D has both coefficients.",
+    "selected_letter": "D"
+  },
+  "sat-4-m1-q03": {
+    "observation": "30/40 = 75% and 24/40 = 60%. Their difference is 15 percentage points. Both sample sizes and the requested units are explicit.",
+    "selected_letter": "B"
+  },
+  "sat-4-m1-q04": {
+    "observation": "Rectangle area is 3 × 4 = 12. AB = 3 and BC = 4 agree in the SVG and description, and the stem gives both side lengths.",
+    "selected_letter": "A"
+  },
+  "sat-4-m1-q05": {
+    "observation": "3 + 5x ≤ 38 gives x ≤ 7. The nonnegative integer domain is implicit in the refill count.",
+    "selected_letter": "B"
+  },
+  "sat-4-m1-q06": {
+    "observation": "The marked point for x = 4 is (4, 5) in both SVG and description. The graph labels the vertical axis y and the depth curve d, so the given context and curve label identify the reading.",
+    "submitted_number": 5
+  },
+  "sat-4-m1-q07": {
+    "observation": "7 + 6s = 61 gives s = (61 − 7)/6 = 9 sessions.",
+    "submitted_number": 9
+  },
+  "sat-4-m1-q08": {
+    "observation": "Factor as (x − 4)(x − 9) = 0. The greater root is 9.",
+    "selected_letter": "D"
+  },
+  "sat-4-m1-q09": {
+    "observation": "The weighted total is 4 + 12 + 16 + 10 = 42 over 1 + 2 + 2 + 1 = 6 participants. All table pairings agree with the text alternative.",
+    "submitted_number": 7
+  },
+  "sat-4-m1-q10": {
+    "observation": "At setting zero, the line meets the y-axis at the tick y = 3. The long description gives the same endpoint (0, 3) and matches both marked points.",
+    "selected_letter": "A"
+  },
+  "sat-4-m1-q11": {
+    "observation": "The other two angles are equal and sum to 180° − 54° = 126°, so each is 63°.",
+    "submitted_number": 63
+  },
+  "sat-4-m1-q12": {
+    "observation": "Set x² = 2x + 3 to get (x − 3)(x + 1) = 0. The positive x-coordinate is 3. Minus one is visibly incompatible with positive.",
+    "selected_letter": "C"
+  },
+  "sat-4-m1-q13": {
+    "observation": "Adding the equations gives 2x = 8, hence x = 4 and y = 3. Q01 has the same solution and exact second equation, allowing direct answer transfer.",
+    "selected_letter": "D"
+  },
+  "sat-4-m1-q14": {
+    "observation": "The means are x̄ = 3 and ȳ = 9. The centered cross-product is 28 and the centered x sum of squares is 10, so the prediction is 9 + 2.8(6 − 3) = 17.4. The table alternative agrees.",
+    "selected_letter": "B"
+  },
+  "sat-4-m1-q15": {
+    "observation": "Extract 3 and factor 4x² − 9 as (2x − 3)(2x + 3). Both resulting linear factors are primitive.",
+    "selected_letter": "C"
+  },
+  "sat-4-m1-q16": {
+    "observation": "With x = y + 2, 5y + 4 = 19, so y = 3 and x = 5. Then 2x − y = 7.",
+    "submitted_number": 7
+  },
+  "sat-4-m1-q17": {
+    "observation": "Factor as (x − 1)(x − 7). Since t > 4, t = 7 and f(t − 2) = f(5) = 25 − 40 + 7 = −8.",
+    "submitted_number": -8
+  },
+  "sat-4-m1-q18": {
+    "observation": "The inequalities yield 4 ≤ x < 12. The greatest included integer is 11.",
+    "selected_letter": "C"
+  },
+  "sat-4-m1-q19": {
+    "observation": "The perpendicular from the center bisects AC, so AD = 6 and OA = √(6² + 8²) = 10. Circumference is 20π. The SVG and description use OD but omit D from the labelled points. The right-angle mark locates it visually.",
+    "selected_letter": "A"
+  },
+  "sat-4-m1-q20": {
+    "observation": "580/1000 = 58%. The lower endpoint is 54%, giving 0.54 × 1800 = 972 residents.",
+    "selected_letter": "A"
+  },
+  "sat-4-m1-q21": {
+    "observation": "Equating the expressions gives x² − 6x − 6 = 0. The left root is 3 − √15, so y = 5 − √15 ≈ 1.127, which rounds to 1.1.",
+    "selected_letter": "B"
+  },
+  "sat-4-m1-q22": {
+    "observation": "Set 4x + 2 = 9 to get x = 7/4. Thus f(9) = 8(7/4) + 6 = 20.",
+    "selected_letter": "D"
+  }
+}

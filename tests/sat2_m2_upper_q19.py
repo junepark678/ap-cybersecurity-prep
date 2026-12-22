@@ -1,0 +1,287 @@
+"""Independent mathematical checks for SAT-2 module 2 upper questions 19–22."""
+
+from fractions import Fraction
+from math import isqrt
+
+import pytest
+import sat_form_checks as checks
+from sat_form_checks import bound, inputs, keyed, load, need, numeric_options, record
+
+
+def q19():
+    item = load("sat-2-m2-upper-q19")
+    rate1, rate2, mins, drained, drain_denominator, lpg = inputs(
+        item,
+        "rate1",
+        "rate2",
+        "mins",
+        "drained",
+        "drain_denominator",
+        "liters_per_gallon",
+        task="how many gallons remain?",
+        bindings=[
+            bound(
+                "stem",
+                "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
+                "and then "
+                "at <<rate2>> liters per minute for <<mins>> minutes. Then "
+                "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
+                "<<liters_per_gallon>> liters per gallon as an estimate, how many gallons remain?",
+            ),
+            bound(
+                "path",
+                "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+            ),
+        ],
+    )
+    first_fill = rate1 * mins
+    second_fill = rate2 * mins
+    delivered = first_fill + second_fill
+    remaining = delivered * (1 - Fraction(drained, drain_denominator))
+    answer = remaining / lpg
+    alternate = (first_fill / lpg + second_fill / lpg) * (
+        1 - Fraction(drained, drain_denominator)
+    )
+    need(answer == alternate, "convert-first and drain-first methods disagree")
+    need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "B": Fraction(delivered - Fraction(drained, drain_denominator), lpg),
+        "C": Fraction(delivered, lpg),
+        "D": remaining * lpg,
+    }
+    for letter, value in wrong.items():
+        need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
+    need(
+        {d["option"]: d["error"] for d in item["distractors"]}["B"]
+        == "subtracts-drained-fraction-as-fixed-volume",
+        "q19 B error tag does not match its calculation",
+    )
+    need(answer < opts["B"] < opts["C"] < opts["D"], "q19 options are not strictly ascending")
+    return record(
+        "exact",
+        f"({rate1}×{mins}+{rate2}×{mins})×(1−{drained}/{drain_denominator})÷{lpg}={answer}",
+        ["combine fills, drain, then convert", "convert each fill, combine, then retain"],
+        [answer],
+    )
+
+
+def q20():
+    item = load("sat-2-m2-upper-q20")
+    panel_width, panel_height, clearance, pi = inputs(
+        item,
+        "panel_width",
+        "panel_height",
+        "clearance",
+        "pi",
+        task="what is the panel area left after the opening is cut?",
+        bindings=[
+            bound(
+                "stem",
+                "A rectangular panel is <<panel_width>> inches wide and "
+                "<<panel_height>> inches tall. A circular opening is centered horizontally in the "
+                "panel, with <<clearance>> inches "
+                "between the opening and each vertical edge. Using <<pi>> for π, what is the panel "
+                "area left after the opening is cut?",
+            ),
+            bound(
+                "path",
+                "<<panel_width>>*<<panel_height>>-<<pi>>*((<<panel_width>>-2*<<clearance>>)/2)^2",
+            ),
+        ],
+    )
+    diameter = panel_width - 2 * clearance
+    radius = diameter / 2
+    panel_area = panel_width * panel_height
+    opening_area = pi * radius**2
+    answer = panel_area - opening_area
+    need(diameter == 10 and radius == 5 and answer == 93, "clearance-derived area changed")
+    need(
+        answer == panel_width * (panel_height - pi * radius**2 / panel_width),
+        "area decomposition disagrees",
+    )
+    need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "A": panel_area - pi * (radius + clearance) ** 2,
+        "C": panel_area,
+        "D": panel_area + opening_area,
+    }
+    for letter, value in wrong.items():
+        need(opts[letter] == value, f"q20 distractor {letter} does not reproduce")
+    return record(
+        "exact",
+        f"d={panel_width}-2×{clearance}={diameter}; r={radius}; remaining area={answer}",
+        ["infer diameter then subtract opening", "calculate panel and opening areas separately"],
+        [answer],
+    )
+
+def q21():
+    item = load("sat-2-m2-upper-q21")
+    a, b, c, d, e, f = inputs(
+        item,
+        "coef1",
+        "const1",
+        "bound1",
+        "coef2",
+        "const2",
+        "bound2",
+        task="Which value is the number of integers x that satisfy both −2x + 3 ≤ 8 and −3x − 2 > −17?",  # noqa: E501
+        bindings=[
+            bound(
+                "stem",
+                "Which value is the number of integers x that satisfy both <<coef1>>x + <<const1>> ≤ <<bound1>> and <<coef2>>x − <<const2>> > <<bound2>>?",  # noqa: E501
+            )
+        ],
+    )
+    first = (c - b) / a
+    second = (f + e) / d
+    lower, upper = (first, second) if a < 0 else (second, first)
+    integers = [
+        x
+        for x in range(
+            lower.numerator // lower.denominator - 1, upper.numerator // upper.denominator + 2
+        )
+        if lower <= x < upper
+    ]
+    answer = Fraction(len(integers))
+    need(integers == [-2, -1, 0, 1, 2, 3, 4], "inequality intersection has changed")
+    need(
+        all(a * x + b <= c and d * x - e > f for x in integers), "count includes an invalid integer"
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "A": Fraction(len(integers) - 1),
+        "C": Fraction(len(integers) + 1),
+        "D": Fraction(
+            upper.numerator // upper.denominator
+            - lower.numerator // lower.denominator
+            + 1
+        ),
+    }
+    for letter, value in wrong.items():
+        need(opts[letter] == value, f"q21 distractor {letter} does not reproduce")
+    d_rationale = item["rationale"][3]["text"]
+    need(
+        "Rounds the lower bound −2.5 down to −3" in d_rationale,
+        "q21 D rationale omits lower-bound rounding",
+    )
+    need(
+        "excluded upper endpoint 5" in d_rationale,
+        "q21 D rationale omits the strict endpoint error",
+    )
+    return record(
+        "exact",
+        f"{lower}≤x<{upper}; integers={integers}; count={answer}",
+        ["solve both bounds then count", "test the inclusive and strict endpoints"],
+        [answer],
+    )
+
+
+def q22():
+    item = load("sat-2-m2-upper-q22")
+    shift, power, constant, zero = inputs(
+        item,
+        "shift",
+        "power",
+        "constant",
+        "zero",
+        task="the product of all values of x for which f(x)=0?",
+        bindings=[
+            bound(
+                "stem",
+                "A function is defined by f(x)=(x+<<shift>>)^<<power>>+(x+<<shift>>)−<<constant>>. What is the product of all values of x for which f(x)=<<zero>>?",  # noqa: E501
+            )
+        ],
+    )
+    need(power == 2, "function is not quadratic")
+    discriminant = 1 + 4 * constant
+    root_discriminant = Fraction(isqrt(discriminant.numerator), isqrt(discriminant.denominator))
+    need(root_discriminant**2 == discriminant, "discriminant is not a rational square")
+    u_roots = [(-1 + root_discriminant) / 2, (-1 - root_discriminant) / 2]
+    roots = [u - shift for u in u_roots]
+    answer = roots[0] * roots[1]
+    expanded_product = shift**2 + shift - constant
+    need(
+        roots == [4, -7] and answer == expanded_product,
+        "substitution and expanded quadratic disagree",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {"A": u_roots[0] * (u_roots[1] - shift), "B": u_roots[0] * u_roots[1], "D": sum(roots)}
+    for letter, value in wrong.items():
+        need(opts[letter] == value, f"q22 distractor {letter} does not reproduce")
+    return record(
+        "exact",
+        f"u=x+{shift}, u roots {', '.join(map(str, u_roots))}, "
+        f"x roots {', '.join(map(str, roots))}, product {answer}",
+        ["substitute then shift both roots", "expand and use constant-to-leading ratio"],
+        [answer],
+    )
+
+
+def records():
+    return {
+        f"sat-2-m2-upper-q{i:02}": fn()
+        for i, fn in zip(range(19, 23), (q19, q20, q21, q22), strict=True)
+    }
+
+
+def test_real_items():
+    assert len(records()) == 4
+
+
+def test_changed_key_is_rejected():
+    item = load("sat-2-m2-upper-q20")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        keyed(item, ["B"])
+
+
+def test_changed_parameter_is_rejected():
+    item = load("sat-2-m2-upper-q19")
+    item["params"]["mins"] += 1
+    with pytest.raises(checks.CheckFailure):
+        inputs(
+            item,
+            "rate1",
+            "rate2",
+            "mins",
+            "drained",
+            "drain_denominator",
+            "liters_per_gallon",
+            task="how many gallons remain?",
+            bindings=[
+                bound(
+                    "stem",
+                    "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
+                    "and then "
+                    "at <<rate2>> liters per minute for <<mins>> minutes. Then "
+                    "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
+                    "<<liters_per_gallon>> liters per gallon as an estimate, "
+                    "how many gallons remain?",
+                ),
+                bound(
+                    "path",
+                    "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+                ),
+            ],
+        )
+
+
+@pytest.mark.parametrize(
+    ("item_id", "parameter"),
+    [
+        ("sat-2-m2-upper-q20", "clearance"),
+        ("sat-2-m2-upper-q21", "coef1"),
+        ("sat-2-m2-upper-q22", "shift"),
+    ],
+)
+def test_changed_item_parameter_is_rejected(item_id, parameter):
+    item = load(item_id)
+    item["params"][parameter] += 1
+    with pytest.raises(checks.CheckFailure):
+        keyed(item, ["impossible-key"])

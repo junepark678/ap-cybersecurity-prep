@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-distinct-causes
+  concept: repeated-questioning-signals-uncertainty
+  evidence_kind: dramatic-dialogue-and-stage-direction
+  direction: hesitation-at-departure
+passage:
+  kind: text
+  paragraphs:
+  - In the final scene of the fictional verse drama The Lantern Room, Ivo stands at a station just
+    before dawn. “The train is here. Is it?” he asks, then folds a letter and opens it again. “You
+    said tomorrow. Which tomorrow?” The stage direction gives no reply from the empty platform.
+    He steps aboard only after the bell sounds, still holding the letter.
+stem:
+- type: paragraph
+  text: What does Ivo’s language suggest about his farewell?
+options:
+  A: His brief statements make the farewell sound decisive, as if he has already settled the letter’s
+    meaning.
+  B: His repeated questions make the farewell sound playful, as if he is teasing someone who is
+    present.
+  C: His short statements and repeated questions make the farewell sound hesitant, as if he cannot
+    settle what the letter means.
+  D: His clipped statements make the farewell sound routine, as if the letter has no bearing on
+    his departure.
+key: C
+support:
+  quotes:
+  - “You said tomorrow. Which tomorrow?”
+rationale:
+- type: paragraph
+  text: Choice C is correct. The clipped questions “Is it?” and “Which tomorrow?” reveal uncertainty;
+    his repeated handling of the letter reinforces that hesitation.
+- type: paragraph
+  text: Choice A is incorrect. The questions and reopening of the letter show unresolved uncertainty
+    rather than a settled decision.
+- type: paragraph
+  text: Choice B is incorrect. The empty platform gives no reply, and no teasing exchange occurs.
+- type: paragraph
+  text: Choice D is incorrect. The passage never states exactly what the letter says, but Ivo reopens
+    it, questions “Which tomorrow?” and still holds it as he boards. Those linked actions make the
+    letter relevant to his departure, so calling the farewell routine and the letter immaterial
+    is unsupported.
+distractors:
+- option: A
+  error: opposite-inference
+  note: The questions and reopening of the letter show unresolved uncertainty rather than a settled
+    decision.
+- option: B
+  error: unsupported-tone
+  note: The empty platform gives no reply, and no teasing exchange occurs.
+- option: D
+  error: ignores-letter
+  note: The passage never states exactly what the letter says, but Ivo reopens it, questions “Which
+    tomorrow?” and still holds it as he boards. Those linked actions make the letter relevant to
+    his departure, so calling the farewell routine and the letter immaterial is unsupported.

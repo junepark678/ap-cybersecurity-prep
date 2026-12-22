@@ -1,0 +1,149 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q03
+slot:
+  number: 3
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: conditional-probability-from-two-way-table
+  concept: conditional-probability
+  evidence_kind: table-counts
+  direction: passed-given-workshop
+stem:
+- type: paragraph
+  text: A program records whether each participant completed a safety workshop and whether the participant
+    passed a later assessment.
+- type: table
+  columns:
+  - Workshop status
+  - Passed
+  - Did not pass
+  - Total
+  rows:
+  - - Completed
+    - '21'
+    - '14'
+    - '35'
+  - - Not completed
+    - '19'
+    - '11'
+    - '30'
+  - - Total
+    - '40'
+    - '25'
+    - '65'
+  alt: Workshop status Completed, Passed 21, Did not pass 14, Total 35. Workshop status Not completed,
+    Passed 19, Did not pass 11, Total 30. Workshop status Total, Passed 40, Did not pass 25, Total 65.
+- type: paragraph
+  text: For participants who completed the workshop, what fraction passed the assessment?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Among the 35 participants who completed the workshop, 21 passed, so the conditional
+    pass fraction is 21/35 = 0.60. Dividing the joint probability by the probability of completion gives
+    (21/65)/(35/65) = 21/35.
+- type: paragraph
+  text: 'Choice A is incorrect. Uses the conditional failure rate, 14 participants who did not pass out
+    of 35 who completed: 14/35 = 0.40.'
+- type: paragraph
+  text: 'Choice B is incorrect. Averages the complementary conditional rates: (21/35 + 14/35)/2 = (0.60
+    + 0.40)/2 = 0.50.'
+- type: paragraph
+  text: 'Choice C is incorrect. Reverses the condition and divides the joint count by all 40 participants
+    who passed: 21/40 = 0.525, which rounds to 0.53.'
+distractors:
+- option: A
+  error: conditional-failure-rate
+  note: 'Uses the conditional failure rate: 14/35 = 0.40.'
+- option: B
+  error: averages-complementary-rates
+  note: Averages 21/35 and 14/35, obtaining 0.50.
+- option: C
+  error: reverses-conditioning
+  note: 'Divides the joint count by all who passed: 21/40 = 0.525, which rounds to 0.53.'
+skeleton: Compute a conditional probability by restricting the denominator to the stated condition in
+  a two-way frequency table.
+params:
+  completed_passed: 21
+  completed_not_passed: 14
+  not_completed_passed: 19
+  not_completed_not_passed: 11
+  completed_total: 35
+  not_completed_total: 30
+  passed_total: 40
+  failed_total: 25
+  overall_total: 65
+task: For participants who completed the workshop, what fraction passed the assessment?
+bindings:
+- in: stem
+  at: 1.columns.0
+  text: Workshop status
+- in: stem
+  at: 1.columns.1
+  text: Passed
+- in: stem
+  at: 1.columns.2
+  text: Did not pass
+- in: stem
+  at: 1.columns.3
+  text: Total
+- in: stem
+  at: 1.rows.0.0
+  text: Completed
+- in: stem
+  at: 1.rows.0.1
+  text: <<completed_passed>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<completed_not_passed>>
+- in: stem
+  at: 1.rows.0.3
+  text: <<completed_total>>
+- in: stem
+  at: 1.rows.1.0
+  text: Not completed
+- in: stem
+  at: 1.rows.1.1
+  text: <<not_completed_passed>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<not_completed_not_passed>>
+- in: stem
+  at: 1.rows.1.3
+  text: <<not_completed_total>>
+- in: stem
+  at: 1.rows.2.0
+  text: Total
+- in: stem
+  at: 1.rows.2.1
+  text: <<passed_total>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<failed_total>>
+- in: stem
+  at: 1.rows.2.3
+  text: <<overall_total>>
+options:
+  A: '0.40'
+  B: '0.50'
+  C: '0.53'
+  D: '0.60'
+key: D

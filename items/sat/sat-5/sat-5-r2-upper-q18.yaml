@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-complex-series
+  concept: field-log-series-with-internal-commas
+  evidence_kind: station-descriptions-with-internal-commas
+  direction: separate-items-with-internal-commas
+passage:
+  kind: text
+  paragraphs:
+  - 'To compare readings from three marsh stations, a survey crew entered each station’s location
+    and exposure in a field log. The entries read: North inlet, behind a reed bank______ East cut,
+    open to prevailing wind; and South pool, bordered by sedges. In later visits, crews used the
+    same fixed stakes to relocate all three stations.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ','
+  B: ':'
+  C: .
+  D: ;
+key: D
+support:
+  quotes:
+  - 'The entries read: North inlet, behind a reed bank'
+  - East cut, open to prevailing wind; and South pool, bordered by sedges.
+  convention: semicolons-in-series-with-internal-commas
+rationale:
+- type: paragraph
+  text: Choice D is correct. Semicolons separate the three list entries because each entry already
+    contains an internal comma; the colon introduces the list, and and correctly precedes its final
+    item.
+- type: paragraph
+  text: Choice A is incorrect. Commas would not clearly separate the station entries from the commas
+    within their descriptions.
+- type: paragraph
+  text: Choice B is incorrect. A colon cannot serve as the separator between these list entries
+    and would interrupt the series after its introduction.
+- type: paragraph
+  text: Choice C is incorrect. A period would break the series and leave “East cut, open to prevailing
+    wind; and South pool, bordered by sedges” as a fragment.
+distractors:
+- option: A
+  error: comma-crowding
+  note: Commas would not clearly separate the station entries from the commas within their descriptions.
+- option: B
+  error: colon-in-list-item
+  note: A colon cannot serve as the separator between these list entries and would interrupt the
+    series after its introduction.
+- option: C
+  error: inconsistent-series-separator
+  note: A period would break the series and leave “East cut, open to prevailing wind; and South
+    pool, bordered by sedges” as a fragment.
