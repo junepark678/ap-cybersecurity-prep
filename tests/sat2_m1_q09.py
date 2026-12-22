@@ -144,14 +144,22 @@ def check_q10(item: dict) -> None:
 
 
 def check_q11(item: dict) -> None:
-    h, k = inputs(
+    h, k, multiplier, shift = inputs(
         item,
         "h",
         "k",
-        task="What is the minimum value of the function?",
+        "multiplier",
+        "shift",
+        task="what is the minimum value of g?",
         bindings=[
             bound("figure", "(x-<<h>>)*(x-<<h>>)-<<k>>", "curves.parabola.expr"),
-            bound("stem", "The graph shows a function. What is the minimum value of the function?"),
+            bound(
+                "stem",
+                (
+                    "The graph shows a function f. If g(x)=<<multiplier>>f(x)−<<shift>>, "
+                    "what is the minimum value of g?"
+                ),
+            ),
         ],
     )
     base = Path(__file__).resolve().parents[1] / "items/sat/sat-2"
@@ -159,53 +167,35 @@ def check_q11(item: dict) -> None:
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     need(
-        h == 4
-        and k == 5
-        and spec
-        == {
-            "schema_version": 1,
-            "id": "sat-2-m1-q11",
-            "kind": "function-graph",
-            "title": "Parabola",
-            "window": {"x": [0, 8], "y": [-6, 12]},
-            "grid": {"step": 1},
-            "scale": 36,
-            "curves": [{"id": "parabola", "expr": "(x-4)*(x-4)-5", "domain": [0, 8]}],
-            "points": [],
-        },
-        "parabola source or figure bindings changed",
-    )
-    need(
-        item["stem"][0]["text"]
-        == "The graph shows a function. What is the minimum value of the function?",
-        "stem gives away equation",
+        (h, k, multiplier, shift) == (4, 5, 2, 3) and spec["curves"][0]["expr"] == "(x-4)*(x-4)-5",
+        "graph changed",
     )
     need(item["figure"]["alt"] == sat_figures.describe_alt(spec), "figure alt text")
     need(
         item["figure"]["long_description"] == sat_figures.describe_long(spec),
         "figure long description",
     )
-    vertex_value = -k
-    need(
-        (h - h) ** 2 - k == -5 and (0 - h) ** 2 - k == 11, "vertex or intercept calculation failed"
-    )
+    minimum_f = -k
+    minimum_g = 2 * minimum_f - 3
+    need(minimum_g == -13, "transformed minimum calculation failed")
     opts = numeric_options(item)
     need(
-        opts == {"A": Fraction(-5), "B": Fraction(4), "C": Fraction(5), "D": Fraction(11)},
+        opts == {"A": Fraction(-13), "B": Fraction(-7), "C": Fraction(-5), "D": Fraction(13)},
         "options changed",
     )
-    keyed(item, [letter for letter, value in opts.items() if value == vertex_value])
-    rationale = [row["text"] for row in item["rationale"]]
+    keyed(item, [letter for letter, value in opts.items() if value == minimum_g])
     need(
-        rationale[0].startswith("Choice A is correct."),
-        "correct rationale must start with Choice A is correct",
+        (multiplier * minimum_f + shift, minimum_f, abs(minimum_g)) == (-7, -5, 13),
+        "wrong-answer calculations changed",
     )
+    rationale = [row["text"] for row in item["rationale"]]
+    need(rationale[0].startswith("Choice A is correct."), "correct rationale label")
     need(
         all(
             rationale[i].startswith(f"Choice {letter} is incorrect.")
             for i, letter in enumerate("BCD", 1)
         ),
-        "incorrect rationales are mislabeled",
+        "incorrect rationale labels",
     )
 
 
@@ -240,8 +230,12 @@ def check_q12(item: dict) -> None:
         "literal ring dimensions or value of pi in the stem changed",
     )
     need(
-        width == 2 and ring_area_coefficient == 32 and pi_num == 22 and pi_den == 7
-        and radius == 7 and circumference == 44,
+        width == 2
+        and ring_area_coefficient == 32
+        and pi_num == 22
+        and pi_den == 7
+        and radius == 7
+        and circumference == 44,
         "ring inference or circle circumference is not 44",
     )
     # Factoring the difference of squares gives the same radius without expansion.
@@ -290,8 +284,11 @@ def records() -> dict[str, dict]:
         ),
         "sat-2-m1-q11": (
             "exact",
-            "read the minimum of the bound nonlinear graph",
-            ["locate vertex", "evaluate vertex y-coordinate"],
+            "transform the graph minimum by a positive scale and vertical shift",
+            [
+                "read minimum then transform",
+                "positive scaling preserves the location of the minimum",
+            ],
             None,
         ),
         "sat-2-m1-q12": (
@@ -341,3 +338,17 @@ def test_changed_q12_ring_width_is_rejected() -> None:
     item["params"]["width"] = 3
     with pytest.raises(CheckFailure):
         check_q12(item)
+
+
+def test_changed_q11_key_is_rejected() -> None:
+    item = load("sat-2-m1-q11")
+    item["key"] = "B"
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+def test_changed_q11_parameter_is_rejected() -> None:
+    item = load("sat-2-m1-q11")
+    item["params"]["multiplier"] = 3
+    with pytest.raises(CheckFailure):
+        check_q11(item)

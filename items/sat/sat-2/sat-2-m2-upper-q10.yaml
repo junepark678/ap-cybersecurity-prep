@@ -24,62 +24,67 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: read-quadratic-intercepts
-  concept: vieta-product-of-roots
+  task_shape: horizontal-distance-at-nonzero-output
+  concept: quadratic-level-set
   evidence_kind: coordinate-graph
-  direction: interpret-graph-roots
+  direction: distance-between-inputs
 stem:
 - type: paragraph
-  text: The graph shows the function \(g(x)=x^{2}-6x+4\).
+  text: The graph shows the function g.
 - type: figure
 - type: paragraph
-  text: What is the product of the x-coordinates of the x-intercepts?
+  text: For what value of x is g(x)=−1? The two solutions are x₁ and x₂. What is the horizontal distance
+    |x₂−x₁|?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The x-intercepts are the roots of \(x^2−6x+4=0\). By Vieta’s
-    relationship, their product is the constant term divided by the leading coefficient, or 4. The graph
-    shows two intercepts, consistent with the positive discriminant \(36−16=20\).
+  text: Choice B is correct. The graph shows g(x)=−1 at x=0 and x=4. Their horizontal distance is |4−0|=4.
 - type: paragraph
-  text: Choice A is incorrect. Reverses the sign in the product-of-roots relationship and reports −4.
+  text: Choice A is incorrect. It reports the absolute value of the requested output, |−1|=1, instead
+    of the horizontal distance.
 - type: paragraph
-  text: Choice C is incorrect. Adds the roots using their sum, 6, instead of multiplying them.
+  text: Choice C is incorrect. It adds the vertex output 7 to the horizontal offset 2 from the vertex
+    to either solution, giving 7+2=9.
 - type: paragraph
-  text: Choice D is incorrect. Reports the discriminant, \(36−16=20\), as the product of the roots.
+  text: Choice D is incorrect. It doubles the vertex output, 2(7)=14, instead of finding the separation
+    of the inputs.
 distractors:
 - option: A
-  error: reverses-product-sign
-  note: Reverses the sign in the product-of-roots relationship and reports −4.
+  error: reports-target-output-magnitude
+  note: Reports |−1|=1, the magnitude of the target output.
 - option: C
-  error: reports-root-sum
-  note: Adds the roots using their sum, 6, instead of multiplying them.
+  error: adds-vertex-output-and-offset
+  note: 'Adds the vertex output 7 and the offset 2: 7+2=9.'
 - option: D
-  error: reports-discriminant
-  note: Reports the discriminant, 36−16=20, as the product of the roots.
+  error: doubles-vertex-output
+  note: 'Doubles the vertex output: 2(7)=14.'
 skeleton: Interpret graph intersections as roots, then use the quadratic coefficients to find their product.
 params:
-  linear: 6
-  power: 2
-  depth: 4
-task: What is the product of the x-coordinates of the x-intercepts?
+  a: 2
+  h: 2
+  k: 7
+  level: -1
+task: What is the horizontal distance |x₂−x₁|?
 bindings:
 - in: stem
-  text: The graph shows the function \(g(x)=x^{<<power>>}−<<linear>>x+<<depth>>\).
+  text: For what value of x is g(x)=<<level>>? The two solutions are x₁ and x₂. What is the horizontal
+    distance |x₂−x₁|?
 - in: figure
   at: curves.g.expr
-  text: x^<<power>>-<<linear>>*x+<<depth>>
+  text: -<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>
 - in: figure
   at: curves.g.label
   text: g
 options:
-  A: −4
+  A: '1'
   B: '4'
-  C: '6'
-  D: '20'
+  C: '9'
+  D: '14'
 key: B
 figure:
   spec: figures/sat-2-m2-upper-q10.fig.yaml
   svg: figures/sat-2-m2-upper-q10.svg
-  alt: Graph of the curve g on the interval from x = −1 to 7, with no marked points.
-  long_description: Reading from left to right, the curve g starts at (−1, 11), falls to a low point at
-    (3, −5) and rises to (7, 11). The curve g crosses the x-axis from above to below at x = about 0.76
-    and crosses the x-axis from below to above at x = about 5.24.
+  alt: Graph of the curve g on the interval from x = −1 to 5, with 2 marked points.
+  long_description: Reading from left to right, the curve g starts at (−1, −11), rises to a high point
+    at (2, 7) and falls to (5, −11). The curve g crosses the x-axis from below to above at x = about 0.13
+    and crosses the x-axis from above to below at x = about 3.87. The curve g has the marked points (0,
+    −1) (labelled) and (4, −1) (labelled).
