@@ -15,49 +15,48 @@ ITEMS = Path("items/sat/sat-4")
 
 
 def q01(i: dict[str, Any]) -> dict[str, Any]:
-    outer, c1, n1, outer2, c2, n2 = inputs(
+    outer, c1, n1, outer2, n2 = inputs(
         i,
         "outer",
         "coef1",
         "const1",
         "outer2",
-        "coef2",
         "const2",
         task="Which expression",
         bindings=[
             bound(
                 "stem",
                 r"Which expression is equivalent to "
-                r"\(<<outer>>(<<coef1>>x+<<const1>>)-<<outer2>>(<<coef2>>x-<<const2>>)\)?",
+                r"\(<<outer>>(<<coef1>>x-<<const1>>)+<<outer2>>(x+<<const2>>)\)?",
             )
         ],
     )
-    xcoef, const = outer * c1 - outer2 * c2, outer * n1 + outer2 * n2
-    need(
-        (xcoef, const) == (4, 23) and outer * (c1 + n1) - outer2 * (c2 - n2) == xcoef + const,
-        "distribution differs",
-    )
-    need(
-        (outer * c1, outer * n1, -outer2 * c2, outer2 * n2) == (10, 15, -6, 8),
-        "term contributions differ",
-    )
+    coef = outer * c1 + outer2
+    const = -outer * n1 + outer2 * n2
+    expected_values = (3, 2, 5, 4, 2, 10, -7)
+    need((outer, c1, n1, outer2, n2, coef, const) == expected_values, "distribution differs")
+    expanded = outer * (c1 * 2 - n1) + outer2 * (2 + n2)
+    need(expanded == coef * 2 + const, "substitution check differs")
     opts = i["options"]
-    need(
-        opts == {"A": r"\(4x+15\)", "B": r"\(16x+23\)", "C": r"\(4x+7\)", "D": r"\(4x+23\)"},
-        "options differ",
-    )
-    keyed(i, [k for k, v in opts.items() if v == r"\(4x+23\)"])
-    wrong = {
-        "omits-second-constant": r"\(4x+15\)",
-        "adds-x-coefficients": r"\(16x+23\)",
-        "subtracts-distributed-constant": r"\(4x+7\)",
+    expected = {
+        "A": r"\(10x-15\)",
+        "B": r"\(10x+7\)",
+        "C": r"\(9x-7\)",
+        "D": r"\(10x-7\)",
     }
-    for d in i["distractors"]:
-        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} differs")
+    need(opts == expected, "options differ")
+    keyed(i, [key for key, value in opts.items() if value == r"\(10x-7\)"])
+    wrong = {
+        "omits-second-constant": r"\(10x-15\)",
+        "constant-sign-error": r"\(10x+7\)",
+        "coefficient-minus-one": r"\(9x-7\)",
+    }
+    for distractor in i["distractors"]:
+        need(opts[distractor["option"]] == wrong[distractor["error"]], "distractor differs")
     return record(
         "exact",
         "distribute and combine like terms",
-        ["termwise distribution", "evaluate at x=0 and x=1"],
+        ["termwise distribution", "evaluate both expressions at x=2"],
     )
 
 
@@ -81,21 +80,21 @@ def q02(i: dict[str, Any]) -> dict[str, Any]:
     x = Fraction(c + b * d, a + b)
     y = x - d
     total = x + y
-    need((a, b, c, d, x, y, total) == (2, 1, 10, -1, 3, 4, 7), "system solution differs")
+    need((a, b, c, d, x, y, total) == (2, 1, -7, 1, -2, -3, -5), "system solution differs")
     need(
         a * x + b * y == c and x - y == d and (a + b) * x == c + b * d,
         "system verification differs",
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(7), "B": Fraction(8), "C": Fraction(10), "D": Fraction(13)},
+        opts == {"A": Fraction(-5), "B": Fraction(-2), "C": Fraction(1), "D": Fraction(5)},
         "options differ",
     )
     keyed(i, [k for k, v in opts.items() if v == total])
     wrong = {
-        "adds-instead-of-substituting": c - 2,
-        "reports-equation-total": c,
-        "adds-right-side-and-difference": c + 3,
+        "adds-instead-of-substituting": x,
+        "reports-equation-total": abs(x-y),
+        "adds-right-side-and-difference": abs(x)+abs(y),
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
@@ -235,14 +234,14 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(-3), "B": Fraction(0), "C": Fraction(4), "D": Fraction(9)},
+        opts == {"A": Fraction(-3), "B": Fraction(0), "C": Fraction(4), "D": Fraction(5)},
         "options differ",
     )
     keyed(i, [z for z, v in opts.items() if v == left])
     wrong = {
         "reports-axis-origin": Fraction(0),
         "reports-horizontal-distance": Fraction(4),
-        "selects-right-intersection": right + 4,
+        "selects-right-intersection": right,
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")

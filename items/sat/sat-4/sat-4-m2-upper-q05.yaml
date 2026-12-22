@@ -47,8 +47,7 @@ rationale:
   text: Choice C is incorrect. Reports the 4-unit horizontal displacement from the axis of symmetry, not
     the x-coordinate.
 - type: paragraph
-  text: Choice D is incorrect. Uses the far endpoint of the displayed domain rather than the smaller intersection
-    instead of the smaller one.
+  text: Choice D is incorrect. Reports the greater x-coordinate, 5, rather than the smaller coordinate.
 distractors:
 - option: B
   error: reports-axis-origin
@@ -59,8 +58,7 @@ distractors:
   note: Reports the 4-unit horizontal displacement from the axis of symmetry, not the x-coordinate.
 - option: D
   error: selects-right-intersection
-  note: Uses the far endpoint of the displayed domain rather than the smaller intersection instead of
-    the smaller one.
+  note: Reports the greater x-coordinate, 5.
 skeleton: Use a displayed nonlinear graph to locate intersections with a horizontal level and select the
   smaller horizontal coordinate.
 params:
@@ -82,7 +80,7 @@ options:
   A: −3
   B: '0'
   C: '4'
-  D: '9'
+  D: '5'
 key: A
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
