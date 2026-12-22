@@ -10,35 +10,49 @@ from sat_form_checks import bound, inputs, keyed, load, need, numeric_options, r
 
 def q19():
     item = load("sat-2-m2-upper-q19")
-    rate, mins, lpg = inputs(
+    rate1, rate2, mins, drained, drain_denominator, lpg = inputs(
         item,
-        "rate",
+        "rate1",
+        "rate2",
         "mins",
+        "drained",
+        "drain_denominator",
         "liters_per_gallon",
         task="how many gallons remain?",
         bindings=[
             bound(
                 "stem",
-                "A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
+                "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
+                "and then "
+                "at <<rate2>> liters per minute for <<mins>> minutes. Then "
+                "<<drained>>/<<drain_denominator>> of the liquid is drained. If "
+                "<<liters_per_gallon>> liters make one gallon, how many gallons remain?",
             ),
-            bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
+            bound(
+                "path",
+                "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+            ),
         ],
     )
-    delivered = rate * mins
-    remaining = delivered * Fraction(3, 4)
+    first_fill = rate1 * mins
+    second_fill = rate2 * mins
+    delivered = first_fill + second_fill
+    remaining = delivered * (1 - Fraction(drained, drain_denominator))
     answer = remaining / lpg
-    alternate = (rate / lpg) * mins * Fraction(3, 4)
+    alternate = (first_fill / lpg + second_fill / lpg) * (
+        1 - Fraction(drained, drain_denominator)
+    )
     need(answer == alternate, "convert-first and drain-first methods disagree")
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"B": Fraction(delivered, lpg), "C": remaining, "D": remaining * lpg}
+    wrong = {"B": Fraction(second_fill, lpg), "C": Fraction(delivered, lpg), "D": remaining * lpg}
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
     return record(
         "exact",
-        f"{rate}×{mins}×3/4÷{lpg}={answer}",
-        ["drain then convert", "convert rate then retain three quarters"],
+        f"({rate1}×{mins}+{rate2}×{mins})×(1−{drained}/{drain_denominator})÷{lpg}={answer}",
+        ["combine fills, drain, then convert", "convert each fill, combine, then retain"],
         [answer],
     )
 
@@ -132,10 +146,23 @@ def q21():
     wrong = {
         "A": Fraction(len(integers) - 1),
         "C": Fraction(len(integers) + 1),
-        "D": Fraction(len(integers) + 2),
+        "D": Fraction(
+            upper.numerator // upper.denominator
+            - lower.numerator // lower.denominator
+            + 1
+        ),
     }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q21 distractor {letter} does not reproduce")
+    d_rationale = item["rationale"][3]["text"]
+    need(
+        "Rounds the lower bound −2.5 down to −3" in d_rationale,
+        "q21 D rationale omits lower-bound rounding",
+    )
+    need(
+        "excluded upper endpoint 5" in d_rationale,
+        "q21 D rationale omits the strict endpoint error",
+    )
     return record(
         "exact",
         f"{lower}≤x<{upper}; integers={integers}; count={answer}",
@@ -209,16 +236,26 @@ def test_changed_parameter_is_rejected():
     with pytest.raises(checks.CheckFailure):
         inputs(
             item,
-            "rate",
+            "rate1",
+            "rate2",
             "mins",
+            "drained",
+            "drain_denominator",
             "liters_per_gallon",
             task="how many gallons remain?",
             bindings=[
                 bound(
                     "stem",
-                    "A tank starts empty. A dispenser fills it at <<rate>> liters per minute for <<mins>> minutes. One quarter of the liquid is then drained. If <<liters_per_gallon>> liters make one gallon, how many gallons remain?",  # noqa: E501
+                    "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
+                    "and then "
+                    "at <<rate2>> liters per minute for <<mins>> minutes. Then "
+                    "<<drained>>/<<drain_denominator>> of the liquid is drained. If "
+                    "<<liters_per_gallon>> liters make one gallon, how many gallons remain?",
                 ),
-                bound("path", "<<rate>>*<<mins>>*(3/4)/<<liters_per_gallon>>"),
+                bound(
+                    "path",
+                    "(<<rate1>>*<<mins>>+<<rate2>>*<<mins>>)*(1-<<drained>>/<<drain_denominator>>)/<<liters_per_gallon>>",
+                ),
             ],
         )
 
