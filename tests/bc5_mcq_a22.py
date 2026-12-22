@@ -45,8 +45,7 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     need(
-        (inner, constant, amplitude, frequency, lower, upper_den)
-        == (4, 16, 18, 3, 0, 3),
+        (inner, constant, amplitude, frequency, lower, upper_den) == (4, 16, 18, 3, 0, 3),
         "frozen polar radii and angular interval",
     )
     # The half-difference of squared radii is 9 sin(3 theta).
@@ -62,8 +61,10 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         "frozen slot identity",
     )
     rationale = item["solution"][0]["text"]
-    need("9\\int_0^{\\pi/3}\\sin(3\\theta)d\\theta" in rationale and "=6" in rationale,
-         "rationale shows the chain factor and both endpoint evaluations")
+    need(
+        "9\\int_0^{\\pi/3}\\sin(3\\theta)d\\theta" in rationale and "=6" in rationale,
+        "rationale shows the chain factor and both endpoint evaluations",
+    )
     need(
         {d["option"]: d["error"] for d in item["distractors"]}
         == {
@@ -78,16 +79,17 @@ def check_q22(item: dict[str, Any]) -> dict[str, Any]:
         r"\sin(3\theta)/3" in notes["A"] and "=0" in notes["A"],
         "A shows the incorrect antiderivative and endpoint calculation",
     )
-    need(r"[-9\cos(3\theta)]_0^{\pi/3}=18" in notes["C"],
-         "C shows the missing chain divisor calculation")
+    need(
+        r"[-9\cos(3\theta)]_0^{\pi/3}=18" in notes["C"],
+        "C shows the missing chain divisor calculation",
+    )
     need(
         "frequency instead of dividing" in notes["D"] and "=54" in notes["D"],
         "D shows multiplication by frequency",
     )
     need(item["slot"]["check"] == "exact", "frozen exact check type")
-    return record(
-        "exact", "6", ["polar-area-between-curves", "exact-trigonometric-integral"]
-    )
+    return record("exact", "6", ["polar-area-between-curves", "exact-trigonometric-integral"])
+
 
 def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["id"] == Q23, "q23 full item ID")
@@ -98,7 +100,7 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
         "lower_endpoint",
         "upper_numerator",
         "upper_denominator",
-        task="derive and apply the degree-3 Lagrange remainder bound",
+        task="Derive and apply the degree-3 Lagrange remainder bound",
         bindings=[
             bound(
                 "stem",
@@ -106,9 +108,10 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
                     "For \\(f(x)=\\sin x\\), use "
                     "\\(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\\) on "
                     "\\(<<lower_endpoint>>\\le x\\le "
-                    "<<upper_numerator>>/<<upper_denominator>>\\), derive and apply the "
+                    "<<upper_numerator>>/<<upper_denominator>>\\). Derive and apply the "
                     "degree-<<degree>> Lagrange remainder bound with "
-                    "\\(M=<<maximum>>\\) for \\(|f(x)-P_<<degree>>(x)|\\)."
+                    "\\(M=<<maximum>>\\) to find the uniform bound on "
+                    "\\(|f(x)-P_<<degree>>(x)|\\)."
                 ),
                 "0",
             )
@@ -133,15 +136,13 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     need(item["key"] == item["slot"]["planned_key"] == "D", "key and frozen plan")
     rationale = item["solution"][0]["text"]
     need(
-        "M=1" in rationale
-        and "(3/4)^4/4!" in rationale
-        and "27/2048" in rationale,
+        "M=1" in rationale and "(3/4)^4/4!" in rationale and "27/2048" in rationale,
         "rationale retains the nondecimal endpoint and factorial reference while evaluating it",
     )
     stem_text = item["stem"][0]["text"]
     need(
-        "\\sin x" in stem_text and "derive and apply" in stem_text,
-        "stem identifies sine and requires deriving the bound",
+        "\\sin x" in stem_text and "uniform bound" in stem_text and "M=1" in stem_text,
+        "stem asks for the uniform bound using M=1",
     )
     need(
         "M|x|" not in stem_text and "4!" not in stem_text,
@@ -160,9 +161,7 @@ def check_q23(item: dict[str, Any]) -> dict[str, Any]:
     for option, calculation in (("A", "1/6144"), ("B", "27/10240"), ("C", "9/2048")):
         need(calculation in notes[option], f"{option} shows its substituted-M calculation")
     need(item["slot"]["check"] == "exact" and item["slot"]["number"] == 23, "frozen exact slot")
-    return record(
-        "exact", str(lagrange), ["lagrange-remainder-bound", "integral-remainder"]
-    )
+    return record("exact", str(lagrange), ["lagrange-remainder-bound", "integral-remainder"])
 
 
 def check_q24(item: dict[str, Any]) -> dict[str, Any]:

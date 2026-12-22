@@ -22,7 +22,7 @@ slot:
   fingerprint: {task_shape: bound-error, given: formula, concept: lagrange-bound-maclaurin-trig}
 stem:
   - type: paragraph
-    text: 'For \(f(x)=\sin x\), use \(P_3(x)=x-x^3/3!\) on \(0\le x\le 3/4\), derive and apply the degree-3 Lagrange remainder bound with \(M=1\) for \(|f(x)-P_3(x)|\).'
+    text: 'For \(f(x)=\sin x\), use \(P_3(x)=x-x^3/3!\) on \(0\le x\le 3/4\). Derive and apply the degree-3 Lagrange remainder bound with \(M=1\) to find the uniform bound on \(|f(x)-P_3(x)|\).'
 
 options:
   A: '\(1/6144\)'
@@ -35,7 +35,7 @@ solution:
     text: 'For the degree-three Taylor polynomial, the Lagrange remainder satisfies \(|R_3(x)|\le M|x|^4/4!\), where \(M\) bounds \(|f^{(4)}|\) on the interval. Since \(f^{(4)}(x)=\sin x\), \(|f^{(4)}(x)|\le1\), so take \(M=1\). Then \(|R_3(x)|\le(3/4)^4/4!=27/2048\) throughout the interval.'
 methods:
   - name: lagrange-remainder-bound
-    summary: Use the fourth derivative maximum on the interval in the Lagrange remainder formula.
+    summary: Use the supplied upper bound on the absolute fourth derivative in the Lagrange remainder formula.
   - name: derivative-cycle
     summary: Identify the fourth derivative of sine and bound its absolute value by one.
 distractors:
@@ -48,7 +48,7 @@ distractors:
   - option: C
     error: use-wrong-maximum
     note: 'Uses \(M=1/3\) instead of the stated \(M=1\): \((1/3)(3/4)^4/4!=9/2048\).'
-skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the derivative maximum used.
+skeleton: Apply the Lagrange remainder bound to a Maclaurin polynomial and state the uniform error bound obtained using the supplied upper bound on the absolute fourth derivative.
 params:
   degree: 3
   maximum: 1
@@ -56,5 +56,5 @@ params:
   upper_numerator: 3
   upper_denominator: 4
 bindings:
-  - {in: stem, at: '0', text: 'For \(f(x)=\sin x\), use \(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\) on \(<<lower_endpoint>>\le x\le <<upper_numerator>>/<<upper_denominator>>\), derive and apply the degree-<<degree>> Lagrange remainder bound with \(M=<<maximum>>\) for \(|f(x)-P_<<degree>>(x)|\).'}
-task: derive and apply the degree-3 Lagrange remainder bound
+  - {in: stem, at: '0', text: 'For \(f(x)=\sin x\), use \(P_<<degree>>(x)=x-x^<<degree>>/<<degree>>!\) on \(<<lower_endpoint>>\le x\le <<upper_numerator>>/<<upper_denominator>>\). Derive and apply the degree-<<degree>> Lagrange remainder bound with \(M=<<maximum>>\) to find the uniform bound on \(|f(x)-P_<<degree>>(x)|\).'}
+task: Derive and apply the degree-3 Lagrange remainder bound
