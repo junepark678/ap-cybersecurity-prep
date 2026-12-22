@@ -271,42 +271,56 @@ def check_q15(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q16(item: dict[str, Any]) -> dict[str, Any]:
-    h, p, c, power = inputs(
+    h, c, x1, x2, y1, y2, power = inputs(
         item,
         "h",
-        "p",
         "c",
+        "x1",
+        "x2",
+        "y1",
+        "y2",
         "pow",
-        task=r"What is the minimum value of \(f(x)\)?",
+        task=r"If \(f(4)=56\) and \(f(6)=88\), what is the minimum value of \(f(x)\)?",
         bindings=[
             bound(
                 "stem",
-                r"A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+<<p>>(x-<<h>>)+<<c>>\). "
-                r"What is the minimum value of \(f(x)\)?",
+                r"A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+k(x-<<h>>)+<<c>>\), "
+                r"where \(k\) is a constant. If \(f(<<x1>>)=<<y1>>\) and "
+                r"\(f(<<x2>>)=<<y2>>\), what is the minimum value of \(f(x)\)?",
             )
         ],
     )
     need(power == 2, "minimum requires the quadratic rule")
-    answer = c - p * p / 4
     need(
-        answer == 7
-        and answer == (-p / 2) ** 2 + p * (-p / 2) + c
-        and (h - p / 2 - h) ** 2 + p * (h - p / 2 - h) + c == answer,
-        "vertex and completed-square minima disagree",
+        x1 != x2 and x1 != h and x2 != h,
+        "function readings must be distinct and away from shift origin",
+    )
+    delta_square = (x2 - h) ** 2 - (x1 - h) ** 2
+    delta_linear = (x2 - h) - (x1 - h)
+    need(delta_linear != 0, "distinct inputs must give a nonzero linear-term difference")
+    k = (y2 - y1 - delta_square) / delta_linear
+    vertex_x = h - k / 2
+    need(x1 != vertex_x and x2 != vertex_x, "function readings must not be at the minimum")
+    answer = c - k * k / 4
+    need(
+        (k, delta_square, delta_linear, answer) == (12, 8, 2, 7)
+        and y2 - y1 == delta_square + k * delta_linear
+        and answer == (vertex_x - h) ** 2 + k * (vertex_x - h) + c,
+        "difference-derived coefficient and vertex minimum disagree",
     )
     opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == answer])
+    keyed(item, [letter for letter, value in opts.items() if value == answer])
     wrong = {
-        "overstates-square-correction": c - p * p / 2,
+        "overstates-square-correction": c - k * k / 2,
         "reports-shift-origin-value": c,
-        "adds-square-correction": c + p * p / 4,
+        "adds-square-correction": c + k * k / 4,
     }
     for d in item["distractors"]:
         need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     return record(
         "exact",
-        "complete square and evaluate at vertex",
-        ["vertex-form", "minimum-by-substitution"],
+        "infer the shifted linear coefficient from two function readings, then complete the square",
+        ["difference-of-function-values", "solve-for-coefficient", "minimum-by-completing-square"],
     )
 
 
@@ -383,6 +397,14 @@ def test_q15_changed_param_fails() -> None:
 def test_q16_changed_key_fails() -> None:
     item = load("sat-3-m2-upper-q16")
     item["key"] = "D"
+    with pytest.raises(CheckFailure):
+        check_q16(item)
+
+
+@pytest.mark.parametrize(("field", "value"), [("x1", 5), ("y2", 89)])
+def test_q16_changed_reading_fails(field, value) -> None:
+    item = load("sat-3-m2-upper-q16")
+    item["params"][field] = value
     with pytest.raises(CheckFailure):
         check_q16(item)
 
