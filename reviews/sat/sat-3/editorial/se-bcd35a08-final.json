@@ -1,0 +1,628 @@
+[
+  {
+    "item": "sat-3-r1-q16",
+    "item_hash": "379d1507aa4ca91263e987a5c535bc79ce724a5cca96522c4619593b183b9dcb",
+    "slot_hash": "68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D correctly encloses the relative clause. The A explanation mislocates the missing comma, and the closely matched punctuation drills give away the same answer pattern.",
+    "findings": [
+      "A already has the opening comma after plans. The missing comma belongs after blocks, before the main predicate.",
+      "C is tagged meaning even though the semicolon causes a punctuation error.",
+      "The same which-clause drill recurs in sat-3-r1-q18 and sat-2-r1-q18, sat-2-r1-q20, and sat-2-r1-q22 with closely matched one-comma and semicolon alternatives."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q17",
+    "item_hash": "03bf9a9ea41d28d328613821d5e2df35220b27e57c1413f5c05520a8278a7e2b",
+    "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is intended, but the team context allows B if one cook took the readings. The A rationale puts the plural apostrophe on the wrong side of the s.",
+    "findings": [
+      "The corrective apostrophe in cooks’ belongs after s. The supplied A rationale says before s.",
+      "Specify that the cooks took the readings jointly so B cannot describe an individual cook.",
+      "The passage reports the cabinet’s energy advantage. Temperature readings alone cannot measure the energy consumed.",
+      "The passage’s focus is a measured food-cooling and energy trial. The humanities subject label is a weak fit.",
+      "The nearby sat-3-r1-q19 uses the same answer positions for the unmarked form, the competing possessive, the stray comma, and the key."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q18",
+    "item_hash": "ced167fdc23b283604c2a898ae66c6130e72b5ba64a34b419a58314931725f38",
+    "slot_hash": "8565a7b329ff7698ea0b90b8958a33afd2544e40d56a3ebd29674b9674c4b445",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A fits the supplementary reading. B is grammatical if the which clause selects the same-ridge photographs. A, C, and D repeat the punctuation patterns in sat-2-r1-q18.",
+    "findings": [
+      "The rationale assumes the clause is supplementary. The wording of B also permits a restrictive reading that selects the same-ridge subset.",
+      "The sat-2-r1-q18 options use the same correct A, missing closing comma C, and paired semicolons D.",
+      "D is tagged meaning despite being an improper use of semicolons."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q19",
+    "item_hash": "594d800d8e02828e5e17e26f5b5004c0664a69e624346b69d2cd8f59933819ff",
+    "slot_hash": "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is the only contextual possessive. One explicitly introduced report makes the frozen hard slot easy to resolve, and C’s explanation misidentifies the subject and possessor.",
+    "findings": [
+      "The explanation for C should identify report as the possessor and findings as the subject noun. The comma fails to mark the possessive.",
+      "A, B, C, and D mirror sat-3-r1-q17’s option positions, including D as key and C as the stray comma, with only singular versus plural reversed.",
+      "The sentence tests one visible referent and one apostrophe. The wrong comma and missing apostrophe provide little competition at the frozen hard level."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q20",
+    "item_hash": "ad1e913456a459215ebc74bb516c43a2917655d69d87bdf2e2a12884a9d1cf89",
+    "slot_hash": "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B correctly signals a consequence of cataloging. The slot assigns RW-S-02, while all four choices are grammatically formed transitions that differ in rhetorical function.",
+    "findings": [
+      "This stem and choice set assess transition logic, corresponding to the RW-E-02 pattern in the supplied peers.",
+      "A and C are tagged punctuation and grammar despite both being structurally sound. They fail through contrast and example relationships, respectively."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q21",
+    "item_hash": "249dc96eb4af07b65e55a11da9eb1b4ba8615a8b968b41cb041ee4ded390d25c",
+    "slot_hash": "bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D best links the equal-size repeat to the unequal trays. The transition-only prompt fits the RW-E-02 peer pattern, while the slot assigns RW-S-02.",
+    "findings": [
+      "All choices fit the sentence grammatically. A and B are mislabeled punctuation and grammar even though the supplied rationale rejects them by rhetorical function.",
+      "Clarify which tray size changed between trials and that the pan treatment stayed comparable. The current description introduces one shallow-tray method and later refers to two differently sized trays."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q22",
+    "item_hash": "df31530fc93a507658e5497962ab0a59b12007cc7410218a42186f0dd571c80d",
+    "slot_hash": "d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A best accounts for the morning program move. B can frame keeping earlier hours as a concession to flat total visits. The stem tests transition logic in an RW-S-02 slot.",
+    "findings": [
+      "Option B can legitimately pivot from the near-flat daily total to the library keeping the earlier opening. The final observation strengthens A without ruling out that earlier antecedent.",
+      "A’s cited support quotes the visit distribution but omits the immediately preceding observation about use before work.",
+      "B and C are mislabeled punctuation and grammar. All four choices are structurally valid and test rhetorical relationships."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q23",
+    "item_hash": "d7dfbf4f3a15885e73e407456ba4178f9aa3ea4c4fbd1d60f0a4e3591e3fcb5d",
+    "slot_hash": "9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C and D both conform. The photographs can explain why documentation was careful. The granite weathering study fits science, and the punctuation prompt conflicts with RW-E-02.",
+    "findings": [
+      "D provides a plausible method-based explanation for careful recording. The stem asks only for Standard English and the passage does not rule out the causal reading.",
+      "B creates an unnecessary semicolon with and between two simple coordinated independent clauses. The rationale generalizes this into a categorical prohibition.",
+      "The subject is an empirical weathering study, while the slot assigns humanities.",
+      "Punctuation and clause structure are tested here, despite the RW-E-02 assignment."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q24",
+    "item_hash": "4b0e53d97d7042327f835590d61987952ca4c469d6501649e9d201a64ae02798",
+    "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C correctly closes the introductory although clause with a comma. The item tests clause boundaries in RW-E-02, and the three visibly broken alternatives underfill the hard slot.",
+    "findings": [
+      "A strands the dependent clause, B adds the incompatible but, and D straddles the clause boundary with a semicolon. D is tagged meaning instead of punctuation.",
+      "The choices test Standard English clause attachment. RW-E-02 peers chiefly test transitions or logical completion.",
+      "The conjunction and punctuation are exposed in every full-sentence option, and the passage already gives the substance of the key."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q25",
+    "item_hash": "fcd68a0797984c41f827d5e9278d5feb72659419d2caef45d17e8dcb6b3114a4",
+    "slot_hash": "84bdc4661cef4b8a4ab97642d5694434242358fac6c389dd782a4cd351adda8a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A best spans the before-and-after evidence but claims the canal replaced the wagon route. D’s explanation mentions buyers, while D claims access to other routes.",
+    "findings": [
+      "The notes establish the earlier wagon hauling and later canal shipping. They supply no evidence that wagon hauling ceased.",
+      "D speculates about connecting to other routes. Its rationale incorrectly describes an assertion about finding buyers.",
+      "The lead repeats the instructions in the stem and ends with a colon. Let the lead state the exhibit goal once.",
+      "sat-4-r2-lower-q26 also combines an inland canal, grain shipment to a transport hub, and towpath and lock notes. Its A closely parallels the trade portion of this item’s A."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q26",
+    "item_hash": "391a161c6e34a73beccedace3af8e8d046301a48193ef25b5a105b11c659b1c2",
+    "slot_hash": "ad904c593b95c1eb838944d5111a9c85f15da8c249eeb569843e7962ffb64c4b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A uniquely links donated fabric and the weekly circle to representation for contributing households. The lead repeats the stem, and B and C have inaccurate error labels.",
+    "findings": [
+      "Present the museum goal once. The lead currently asks which choice best uses the notes, and the stem immediately asks the same question.",
+      "B’s problem is omission of the household representation and C’s problem is omission of significance. Their punctuation and grammar tags misdescribe those omissions."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q27",
+    "item_hash": "fe7bd792f74dcdec1edbb89b92412e2c2a6dd5681c63207c2491db14d015ee8b",
+    "slot_hash": "7f0211e1910cb4777a83502eab0aae588d95b87ede8815d7ced8e38963bdc708",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C covers the directional reversal and future monitoring, but uses snowfall for snow accumulation. The 11-meter retreat leaves a 7-meter net advance, so the goal needs precision.",
+    "findings": [
+      "Distinguish a temporary period of forward movement from a fully reversed change in the glacier’s position. B currently says the recent movement did not last without that distinction.",
+      "Preserve snow accumulation, which measures snow retained and differs from the amount that fell.",
+      "The lead repeats the instruction in the stem. A and B also have punctuation and grammar tags that do not describe their omissions."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q15",
+    "item_hash": "69b9da253ae563ef7df51ebfef3a02e32928ffa8d867aa327cffdecf5be32dbe",
+    "slot_hash": "9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A correctly agrees with the compound subject. The support quote cuts off at “The council’s de” before either coordinated noun is fully stated.",
+    "findings": [
+      "Cite the compound subject decision and reporting requirement, along with the dated action if the rationale mentions tense.",
+      "The passage comma in “approved …, but required” unnecessarily marks a break within a simple shared-subject predicate in a conventions item."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q16",
+    "item_hash": "c8e200beecbcbbc17b2b2712e262abe0624acf30880f0b9570767a02f8a800b5",
+    "slot_hash": "c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "D agrees with plural annotations and provides the finite predicate. The surrounding past narrative can introduce a current handling requirement.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "819b01304a5deb03750e7baee0b4634ef6af0d52328f1a0b57ca1640e2cf3e87",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B correctly introduces the reason. A repeats “the grasses,” so the supplied comma-splice explanation describes a different sentence from the one displayed.",
+    "findings": [
+      "Inserting A yields “the grasses the grasses.” Remove the duplicate words if the distractor is meant to test a comma splice.",
+      "The same construction fault recurs in sat-3-r2-lower-q19 A and sat-3-r2-lower-q21 D, giving a repeated surface cue for elimination."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "0f62a96d51790f75b2e86c4de0dfdfeaf155b4afe329e4245aafc3f1a3fec0b0",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B modifies the buoy. A and D both make the device anchor the crew, while C has an incomplete crew construction. The technical test is labeled history-social studies.",
+    "findings": [
+      "Use distinct modifier errors for A and D. Both versions currently make the same implausible agent-object assignment, reducing challenge in the hard slot.",
+      "The text describes an acoustic device field test. It gives no historical or social inquiry to support the subject assignment."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q19",
+    "item_hash": "b41e1481c95969cda845e3ab0d7be5e7589abc03c863f8452494a3db1768de1e",
+    "slot_hash": "3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is the clean causal join. A produces “they they,” which the comma-splice rationale ignores. C risks a defensible emphatic colon after a complete clause.",
+    "findings": [
+      "A yields “the journals are useful to historians, they they include…” rather than two grammatical independent clauses.",
+      "The fact that a following construction is dependent does not by itself preclude a colon after a complete sentence. Use a clearly invalid delimiter if testing that distinction.",
+      "sat-2-r1-q16 tests the same semicolon-because and colon-because alternatives. The nearby sat-3-r2-lower-q17 also repeats the causal join and a duplicated continuation."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q20",
+    "item_hash": "60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5",
+    "slot_hash": "f57debd19c52fc6d764d43602f94f8e3a0d16c096deac3195612d2cd30b506fb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A presents both orchard actions as complete before the 2016 reopening. The explicit past-time frame and alternatives fit an easy tense item.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q21",
+    "item_hash": "0073248e890744d59885c68708011a4a790437f1aa2ab241046e33d0fb5d527d",
+    "slot_hash": "d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C correctly punctuates the contrasting whereas clause. D repeats “earlier,” while the rationale analyzes a simple splice. The marine sensor topic is labeled history-social studies.",
+    "findings": [
+      "D produces “earlier earlier tests.” The displayed option is defective before its intended comma-splice error is considered.",
+      "sat-3-r1-q23 already supplies the exact “, whereas” construction in its passage. The form also repeats the duplicated-word cue from sat-3-r2-lower-q17 and sat-3-r2-lower-q19.",
+      "The subject concerns marine lab instrumentation and sample processing."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q22",
+    "item_hash": "a9389d52644b9b506ac795a8fc7a61f4a9f495811d5616a7c2fff66c7a092519",
+    "slot_hash": "5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C signals a drawback, but B also works because using the slower schedule increased energy costs. The rationale denies causation that the very next clause explicitly states.",
+    "findings": [
+      "The sentence says the longer firing time “has increased” energy costs. That directly supports B, As a result.",
+      "The support quote cuts off before naming the cost, which is necessary to establish either relationship.",
+      "sat-2-r2-lower-q22 shares A For example and B As a result. Even so is the key there as D and the intended key here as C, where B gains direct support."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q23",
+    "item_hash": "b7cb349bf7d391a7dbcd34179532f09e82544e722c61d91551fdc01b9ee0b1b8",
+    "slot_hash": "153ad44ea03c90d2a084b06d72a083b37969b556389ed1c28b44a6e0d8d46ba9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A marks a caution despite suggestive evidence. The B rationale treats Therefore as asserting noise causation, even though the resulting sentence draws a limitation.",
+    "findings": [
+      "Therefore connects the evidence to the caution, rather than affirming the claim negated by the caution. Distinguish the weaker causal link from the intended concessive relationship.",
+      "The sole support quote stops mid-word before the lab result, and omits the final limitation. Cite both the suggestive pattern and the evidence limit."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "29ea18dd1acacd197ff9de3c49b6845ba05cf7ebddc1f81041e92ccbe8042540",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B correctly draws the recommendation. The item closely repeats sat-2-r2-lower-q23’s museum conservation test, ceramic samples, risk-reducing recommendation, and distractor relations.",
+    "findings": [
+      "Both passages use the conservation team to recommend the lower-risk method for fragile ceramic artifacts, and both offer an example and an opposition distractor.",
+      "The support quote breaks off at “which lowe,” before the fact connecting less handling to reduced damage or the resulting recommendation."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q25",
+    "item_hash": "3e313b248343ea91cd3a7efa22ba2c5cfd19412c5cd44f41b5f197ef5b0baccf",
+    "slot_hash": "6aafb05afcacd967f9b9c1b79c2e5090e3b16a0d6a9b021a4c970096f8ac293a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A alone combines the opening, original site, and initial donated collection. B, C, and D give later milestones and do not supply the first collection.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q26",
+    "item_hash": "27de8cedd13766d545ce3c2a899dbbe3e6423e302877688b12583d00fe322ca6",
+    "slot_hash": "9188ecba96561542c29e42883524de4ec0fcb99b31c1a796574e22d6515feef5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B directly repeats the only stem-function note. C and D repeat the wave and crab details used in sat-4-r2-lower-q25, and the single-note lookup is weak for a medium slot.",
+    "findings": [
+      "The stem repeats the flooding condition from note 2, which B closely restates. The distractors do not offer other ways the plant survives flooding.",
+      "The seagrass peer also uses water slowing and crab shelter, including them together in option B. The repeated facts do not answer the cordgrass item’s distinct air-channel question.",
+      "D adds “often” to the note stating that marsh crabs shelter among the roots."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q27",
+    "item_hash": "4e98520901c9c0604e0a79555696d21f9f726f740e2e43fb2bedc7f600298904",
+    "slot_hash": "08ede90d4dd993269a3f57eb87c41fd9b142eae0bfcaa620cd8a76695a594511",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D correctly combines the ridge location with the steam pump. The frozen hard slot has one obvious two-part match, and every distractor misses both requested facts.",
+    "findings": [
+      "A gives formation of the board, B gives homes served, and C gives pump replacement. Add credible partial matches if the slot requires more discrimination.",
+      "Notes 2 and 3 fully support the key. The support metadata also selects note 1 despite its irrelevance to the requested location and delivery."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q15",
+    "item_hash": "55e8e083cf371277b2fce72ad9298132e78e19372be4eda777918d7c5f7af9c0",
+    "slot_hash": "9fa40de21a28de9631362acd49f108939524a24c6c5d3c06ac426862ab7d2e93",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A has correct agreement. The prompt gives no cargo-frequency data, the support stops mid-word, and D’s main error is plural goods paired with singular travels.",
+    "findings": [
+      "The passage introduces toll charges and location records. Include entries that distinguish cargo or change the statement about goods traveling most often.",
+      "The support quote stops at “an old c” and omits the agreement construction.",
+      "D is labeled inconsistent tense despite its clear embedded subject–verb disagreement. The plural goods would require travel in a present-tense version."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "cdb3a45aa33b0c75a1844206b06e67036d25c01f9c5d66ef55babaf4f1da64b4",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D correctly pairs seating plan with shows despite the intervening reviews. The support quote ends mid-word in the introduction and supplies no evidence about the tested construction.",
+    "findings": [
+      "Replace the truncated theater-opening excerpt with the seating-plan predicate and intervening phrase.",
+      "B introduces a redundant pronominal subject in a formal sentence. Explain the doubled subject directly instead of relying on a generic pronoun-agreement tag."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "bd920d6e544bdd38cf56b5bf1a09bdfb63d54ffc746ca09788d62775a7418cac",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C supplies an acting subject and finite verb. The support quote ends before the tested modifier, and “across the tide” makes the comparison interval unclear.",
+    "findings": [
+      "Cite the recording modifier and the technicians who perform the action. The current excerpt ends at “sensors fro.”",
+      "Clarify whether the comparison is over one tidal cycle or across multiple tides.",
+      "A dangles, B shows elementary agreement failure, and D is a fragment. Compare sat-3-r2-lower-q18 and sat-1-r1-q21 when calibrating the hard slot."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "b210ae7d48977aa6df1675e945d22511473e72f12febc549bbd9dd32b128f086",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D correctly separates independent clauses. The rationale and error tag call C a colon error, although C contains a misplaced semicolon. The support quote ends mid-word.",
+    "findings": [
+      "C has a comma splice and places a semicolon between therefore and the clause it modifies. The separate distractor note already describes this accurately.",
+      "The support excerpt ends at “restore a ston” and omits the tested independent clauses.",
+      "sat-3-r2-upper-q19 gives a worked semicolon-plus-adverb example in its passage, and sat-5-r2-upper-q20 uses closely related alternatives with therefore."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q19",
+    "item_hash": "2a7bc25b59343aae236e7540aadb97036f209b8000e499980784508dbb5e03cc",
+    "slot_hash": "d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B uses “prevents residue from collecting.” The C rationale discusses a passive and being, which occur only in D. The support quote omits the tested complement.",
+    "findings": [
+      "C reads “from collect.” After from, the intended form is the gerund collecting.",
+      "D reads “from being collect,” which requires a past participle after being. Keep that explanation for D.",
+      "The support ends in the printmaking introduction. Cite the complete prevent X from doing Y construction."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q20",
+    "item_hash": "5328b93851551fa560f8141273af028c08864691e28a2305b14da53df2f7bc7b",
+    "slot_hash": "63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D gives a finite singular verb. Both neither…nor subjects are singular, so nearest-subject resolution is unnecessary. The hard slot and truncated support need review.",
+    "findings": [
+      "The distractors use a plural verb, a fragment, and a plural auxiliary. With two overtly singular nouns, these are readily eliminated without comparing near and distant agreement.",
+      "The support ends at “compares seed,” before the tested subjects or predicate."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q21",
+    "item_hash": "962d7aa221665473c2e92f171f3369ea8a507f7b38248c9387321ca79738a03f",
+    "slot_hash": "5c4efe0812fb211f3f2753963be2c088f4d2844d8b6f3ee4664ea63661ef49af",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B is the only structurally correct option. The support ends mid-word. A’s rationale omits category/complicate disagreement, and B has an ambiguous they.",
+    "findings": [
+      "A uses a singular possessive for contextually plural ledgers and pairs singular category with plural complicate.",
+      "In B, “they” can refer to categories or comparisons. State which requires interpretation.",
+      "Remove the stray comma before and note in the passage’s simple compound predicate and cite the possessive and agreement construction as support."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "d6737172de7ccbf8cfdccf71c37d89c4015d16ecbf590d7941ce355173d0b571",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B logically tests complementary methods. C and D accurately restate the passage, but the keyed explanations and tags describe both as reversing results. The task is inference.",
+    "findings": [
+      "C correctly restates which material each method removed. D correctly restates the risk of binder softening. Their weakness is that neither advances the conclusion to a next step.",
+      "A adds a claim that wood provided test stability. The rationale should identify the unsupported claim along with its failure to address the cleaning problem.",
+      "The stem and options test an inferred course of action. The choose-transition fingerprint misdescribes this construction."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q23",
+    "item_hash": "cf9d1fa716051803c6252499264f8a2f98d5fb411151e5c0813f8d0610195b74",
+    "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C accurately summarizes the contrasting growth responses. The item tests an inference with a single visibly accurate result, although it is tagged choose-transition and frozen hard.",
+    "findings": [
+      "A contradicts the stem response, B compares a factor held constant, and D turns smaller leaves into stopped growth. Strengthen competing interpretations for the hard slot.",
+      "All options change the proposed conclusion. The fingerprint should describe inference from a controlled comparison."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "a63c45e6ea4a0309a893ef5caabc40f69efbab8e16892b73d13588b1e41fa7dd",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C integrates both evidence types, but A is also true and gives a plausible closing inference about the attribution. The rationale misstates A as overclaiming authorship.",
+    "findings": [
+      "A explicitly says the material match cannot establish the shipbuilder’s authorship. Explain the need to integrate both clues or replace A so the key is distinct.",
+      "D makes physical evidence more informative, while its rationale rejects it as though it favored the donor’s label. Its unsupported link is that the label prompted the comparison.",
+      "The office match supports a possible office source. It is not exclusive proof of origin. The fingerprint should describe inference rather than a transition choice."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q25",
+    "item_hash": "afc82bd5231799862bf8afb6616483e1b7ee8c83d6c127b4b292fb27af0b0a8f",
+    "slot_hash": "63e47b508caa45a3022c6655441c2da4330982aab6ed2c6cc5076b0b112a94c1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A addresses waste and useful trials, but it turns a plan into completed retention. B and D also claim past retention. Several rationales describe assertions absent from their choices.",
+    "findings": [
+      "Note 4 says the museum plans to collect impressions in a folder. A, B, and D claim they were already kept, and support omits note 4.",
+      "B explicitly says errors were not eliminated. Its rationale rejects an elimination claim. C says some trials were useful, which its rationale repeats as if correcting C.",
+      "D assigns the correct functions to the folder and the sheet. Its weaknesses are unsupported completed retention and omission of the waste-reduction result."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q26",
+    "item_hash": "464eb2c8171ce6106513ed82c0becdce0ac72ef288172d6ecdbaa28bd375afb8",
+    "slot_hash": "728aa220c79417d2d0595789f95a22775ce76da4c8ed4034538a021482058e30",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B explains repeated, matched sampling. The lead calls the schedule staggered, although both ponds were sampled on the same mornings. The explanations for A, C, and D misread them.",
+    "findings": [
+      "A explicitly rejects a universal claim. Its weakness is omitting the matched time course and observed contrast.",
+      "C explicitly says the two ponds were sampled on the same mornings. Its unsupported “rather than waiting” premise and omission of the result are the actual issues.",
+      "D states the trends correctly and leaves out the repeated matched schedule. Replace the staggered label with a description of the schedule actually used."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "e0191e97b654347a09fc8a6bbc4dfdc9274eebe8ca5e8c1e62da9152b0aa5574",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A and C both give the same supported individual benefit and unchanged weekly total. The rationale wrongly claims A generalizes, and support omits the weekly-total note.",
+    "findings": [
+      "Both A and C restrict the benefit to one morning-shift worker and report the unchanged total, so there is no unique key.",
+      "B asserts the resident actually used the trip and did not use the removed crossing. The notes report that the new trip made her visit possible.",
+      "D accurately reports the unchanged total and does not claim market attendance. It lacks the required individual account. Add note 4 to support for any key retaining the total."
+    ]
+  }
+]

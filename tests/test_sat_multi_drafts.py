@@ -71,7 +71,7 @@ def _review_history(ledger: dict[str, Any], directory: Path) -> None:
         ), item
 
 
-@pytest.mark.parametrize("form", ["sat-2"])
+@pytest.mark.parametrize("form", ["sat-2", "sat-3"])
 def test_current_draft_and_review_history(form: str) -> None:
     base = Path("reviews/sat") / form
     ledger = load_yaml(base / "drafts.yaml")

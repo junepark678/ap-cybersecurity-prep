@@ -290,8 +290,8 @@ def q22(item):
     )
     return record(
         "exact",
-        f"original left y={y0}; shifted left x={left1f:.9f}, y={y1:.9f}; "
-        f"left y-change={increase:.9f}; right y-change={right_y1 - right_y0:.9f}",
+        f"Left y={y0}, shifted x={left1f:.9f}, y={y1:.9f}; "
+        f"Change in y: L={increase:.9f}, R={right_y1 - right_y0:.9f}",
         ["solve both equality quadratics", "compare left graph intersections"],
         None,
     )

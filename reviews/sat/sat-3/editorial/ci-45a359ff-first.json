@@ -1,0 +1,74 @@
+{
+  "sat-3-r1-q01": {
+    "letter": "D",
+    "observation": "Interruptions and audience reactions make the second transcript more informative about residents’ reactions. No claim of conclusive or misleading evidence."
+  },
+  "sat-3-r1-q07": {
+    "letter": "D",
+    "observation": "Differing readings lead to a possible source of measurement error and a catalog note. The dangling final fragment ‘This arrangement mainly’ gives the item two competing prompt structures."
+  },
+  "sat-3-r1-q10": {
+    "letter": "C",
+    "observation": "The actors’ read-through spurs revisions, and published notes explain trade-offs between rhythm and literal meaning. No evidence actors chose the wording or that line breaks were discarded."
+  },
+  "sat-3-r1-q12": {
+    "letter": "B",
+    "observation": "The camera series is below 40 through trial 3 (38), then reaches 50 on trial 4. Both series are distinguishable through line style and marker; shared zero and textual data are clear."
+  },
+  "sat-3-r1-q15": {
+    "letter": "C",
+    "observation": "The calibrated comparison and fixed setting support unreliability. B turns possible overstatement into certainty. The question is printed in both passage and stem."
+  },
+  "sat-3-r2-lower-q04": {
+    "letter": "C",
+    "observation": "Repeated shapes give visually varied tiles unity. ‘Decorative’ could describe an installation generally, but misses what the deliberate arrangement does."
+  },
+  "sat-3-r2-lower-q08": {
+    "letter": "A",
+    "observation": "The bell sounds as vendors emerge with protected bundles while rain continues. The reason is inferred; the request’s source is unspecified and a request is weaker than an order."
+  },
+  "sat-3-r2-lower-q11": {
+    "letter": "A",
+    "observation": "7.1 minus 6.4 tens is seven residents; the passage limits causal claims. Bars and decimal labels are readable, and the textual alternative includes the tens unit."
+  },
+  "sat-3-r2-lower-q12": {
+    "letter": "B",
+    "observation": "Day 12 ends at 7 versus 5.4 cm with one variety indoors. At day 6 the dashed 3.5 label lies over the solid 4 marker; the day 4 dashed label also crowds the solid marker. Full data appear in the long description."
+  },
+  "sat-3-r2-lower-q13": {
+    "letter": "A",
+    "observation": "The irregular clicks, the visitor’s pause and question, and the absence of another person support an uneasy effect. No textual link makes the orange smell a cause of departure."
+  },
+  "sat-3-r2-upper-q02": {
+    "letter": "C",
+    "observation": "A hinge entry gains significance when a hinge threatens to jam the wagon. The retrospective cue supports foreshadowing; the other actions conflict with the scene."
+  },
+  "sat-3-r2-upper-q03": {
+    "letter": "B",
+    "observation": "Indirect records and unequal road networks warrant a tentative conclusion. ‘Defensible’ is compatible with some future triangulation but does not express the stated limitation."
+  },
+  "sat-3-r2-upper-q04": {
+    "letter": "B",
+    "observation": "The Saturday schedule adds date-based access alongside linked artist pages. The passage states both parts nearly verbatim, and A/D each contradict the retained pages."
+  },
+  "sat-3-r2-upper-q05": {
+    "letter": "C",
+    "observation": "The narrative introduces an inherited key, then returns to it after a flood and discloses its use on the chart cabinet. Comparisons, unrelated chartmaking, and rejection lack evidence."
+  },
+  "sat-3-r2-upper-q08": {
+    "letter": "B",
+    "observation": "The passage directly says he turns the unfinished bird to keep its shadow off the smallest carving. B nearly repeats that sentence; motives in A/C/D lack evidence."
+  },
+  "sat-3-r2-upper-q09": {
+    "letter": "C",
+    "observation": "The ending adds map instruction while leaving a later expedition’s destination open. The last sentence repeats both relevant ideas in compressed form, giving a near-direct cue."
+  },
+  "sat-3-r2-upper-q11": {
+    "letter": "B",
+    "observation": "Readable labeled bars give 42, 55, 50, 54, a rise, dip, and rise. D has the correct net change but asserts cause. Textual data match. The evening context resolves the h-format labels."
+  },
+  "sat-3-r2-upper-q12": {
+    "letter": "D",
+    "observation": "Successive drops are 2, 5, 1, 3 NTU. The graph and accessible text agree and are readable. The passage lists all plotted values, bypassing the figure despite the stem."
+  }
+}

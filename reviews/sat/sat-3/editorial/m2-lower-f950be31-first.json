@@ -1,0 +1,14 @@
+{
+  "sat-3-m2-lower-q01": "A (3). Equating the two y-expressions gives (x−3)(x−8)=0. The other intersection is at x=8.",
+  "sat-3-m2-lower-q03": "B (0.47). BC is opposite angle A and AB is the hypotenuse, so sin A=8/17≈0.4706. The SVG and long description agree.",
+  "sat-3-m2-lower-q07": "231. The SVG and integer-output list agree that f(0)=11 and f(5)=21. The printed list bypasses graph reading once the starting x is known. The SVG is 276×1470 with 41 y-tick labels. The long description omits (5,21), and text-only use of the list depends on the separate alt text stating x starts at 0.",
+  "sat-3-m2-lower-q08": "D (4). The intersection is 3≤x<5, containing exactly integers 3 and 4.",
+  "sat-3-m2-lower-q10": "C (16). Expanding and subtracting 4 gives x²−6x+5=0, so b²−4c=36−20=16.",
+  "sat-3-m2-lower-q11": "B (2500). The original use times 1.20×0.90=1.08 equals 2700, so divide by 1.08. The changes apply sequentially.",
+  "sat-3-m2-lower-q14": "A (120). The other leg is √(26²−10²)=24, so the area is 10×24/2. The diagram, long description and stem agree.",
+  "sat-3-m2-lower-q15": "D (16). The given points imply a rise of 6 per 2 x-units, so g(5)=10+6. The stem and marked points agree, and the prompt explicitly requests extrapolation beyond the plot.",
+  "sat-3-m2-lower-q18": "2. Dividing by 2 and factoring gives (x−2)(x+1)=0. The greater root is 2.",
+  "sat-3-m2-lower-q19": "20.25. The sample sum is 12×3+18×4+27×5=243 and the total count is 12, so the mean is 243/12=81/4=20.25. The table alt text preserves every row.",
+  "sat-3-m2-lower-q21": "A (15). Substituting x=5 gives 3p+3=18, so p=5 and the second equation yields x=15.",
+  "sat-3-m2-lower-q22": "D (7). The three real zeros are −2, 1 and 7. The greatest of 1 and 7 in the interval is 7."
+}
