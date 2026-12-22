@@ -39,8 +39,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Subtracts f(2) from f(5), giving 6 − 3 = 3.
 - type: paragraph
-  text: Choice C is incorrect. Uses the minimum f(3) = 2 in place of f(2) = 3, giving f(3) − f(5)
-    = 2 − 6 = −4.
+  text: Choice C is incorrect. Adds the two outputs instead of subtracting them, giving 3 + 6 = 9.
 - type: paragraph
   text: Choice D is incorrect. Evaluates the graph at x = 0, where the y-intercept is 11.
 distractors:
@@ -48,8 +47,8 @@ distractors:
   error: reverses-output-order
   note: Subtracts f(2) from f(5), giving 6 − 3 = 3.
 - option: C
-  error: uses-minimum-instead-of-requested-output
-  note: Uses the minimum f(3) = 2 in place of f(2) = 3, giving 2 − 6 = −4.
+  error: adds-instead-of-subtracting
+  note: Adds f(2) and f(5), giving 3 + 6 = 9.
 - option: D
   error: reports-y-intercept
   note: Evaluates the graph at x = 0, where the y-intercept is 11.
@@ -72,7 +71,7 @@ bindings:
 options:
   A: −3
   B: '3'
-  C: −4
+  C: '9'
   D: '11'
 key: A
 figure:

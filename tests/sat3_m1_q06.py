@@ -127,14 +127,16 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need((fl, fr, difference) == (3, 6, -3), "graph evaluations or difference disagree")
     opts = item["options"]
     checks.keyed(item, [k for k, v in opts.items() if Fraction(v.replace("−", "-")) == difference])
+    opts = checks.numeric_options(item)
+    checks.need(list(opts.values()) == sorted(opts.values()), "numeric choices are not increasing")
     wrong = {
         "reverses-output-order": fr - fl,
-        "uses-minimum-instead-of-requested-output": ((3 - axis) ** 2 + 2) - fr,
+        "adds-instead-of-subtracting": fl + fr,
         "reports-y-intercept": axis**2 + 2,
     }
     for d in item["distractors"]:
         checks.need(
-            Fraction(opts[d["option"]].replace("−", "-")) == wrong[d["error"]],
+            opts[d["option"]] == wrong[d["error"]],
             f"unreproduced {d['error']}",
         )
     return checks.record(
