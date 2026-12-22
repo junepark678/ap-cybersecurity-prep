@@ -38,8 +38,7 @@ rationale:
     y = 2(2) + 1 = 5. The different slopes ensure there is exactly one intersection. Plotting both lines
     confirms the point (2, 5).
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the first line’s intercept from the second, 7 − 1 = 6, then reports
-    the complementary difference 7 − 6 = 1 as the coordinate.
+  text: Choice A is incorrect. Reports the first line’s y-intercept, 1, instead of evaluating the line at the intersection.
 - type: paragraph
   text: Choice C is incorrect. Uses the second line’s intercept and adds the intersection’s x-coordinate, 7 + 2 = 9, without evaluating the slope term.
 - type: paragraph
