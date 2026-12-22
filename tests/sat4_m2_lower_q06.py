@@ -12,28 +12,40 @@ import sat_form_checks as checks
 
 def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q06") if item is None else item
-    start, rate, limit = checks.inputs(
+    amount_a, drain_a, amount_b, gain_b = checks.inputs(
         item,
-        "start",
-        "rate",
-        "limit",
-        task="Which inequality represents a total of fewer than 72 pages after x batches?",
+        "amount_a",
+        "drain_a",
+        "amount_b",
+        "gain_b",
+        task=(
+            "Which inequality represents the amount in Tank A being less than the amount "
+            "in Tank B after x minutes?"
+        ),
         bindings=[
             checks.bound(
                 "stem",
-                "A machine has <<start>> pages queued and adds <<rate>> pages for each batch. "
-                "Which inequality represents a total of fewer than <<limit>> pages "
-                "after x batches?",
+                "Tank A contains <<amount_a>> liters and drains <<drain_a>> liters per minute. "
+                "Tank B contains <<amount_b>> liters and gains <<gain_b>> liters per minute. "
+                "Which inequality represents the amount in Tank A being less than the amount "
+                "in Tank B after x minutes?",
             )
         ],
     )
-    correct = f"{start} + {rate}x < {limit}"
-    checks.need(start + rate * 10 == limit, "boundary check differs")
+    def left(x: int) -> int:
+        return amount_a - drain_a * x
+
+    def right(x: int) -> int:
+        return amount_b + gain_b * x
+
+    correct = f"{amount_a} - {drain_a}x < {amount_b} + {gain_b}x"
+    checks.need(left(9) == right(9), "equality boundary differs")
+    checks.need(left(8) > right(8) and left(10) < right(10), "comparison direction differs")
     checks.keyed(item, [letter for letter, text in item["options"].items() if text == correct])
     wrong = {
-        "omits-fixed-amount": f"{rate}x < {limit}",
-        "adds-fixed-amount-to-limit": f"{start} + {rate}x < {limit + start}",
-        "reverses-inequality": f"{start} + {rate}x > {limit}",
+        "reverses-drain-rate": f"{amount_a} + {drain_a}x < {amount_b} + {gain_b}x",
+        "includes-equality": f"{amount_a} - {drain_a}x ≤ {amount_b} + {gain_b}x",
+        "reverses-inequality": f"{amount_a} - {drain_a}x > {amount_b} + {gain_b}x",
     }
     for d in item["distractors"]:
         checks.need(
@@ -41,9 +53,13 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"{start}+{rate}x<{limit}",
-        ["translate fixed amount", "translate per-batch amount", "preserve strict upper bound"],
-        [limit],
+        f"{amount_a}-{drain_a}x<{amount_b}+{gain_b}x",
+        [
+            "translate decreasing quantity",
+            "translate increasing quantity",
+            "preserve strict comparison",
+        ],
+        [9],
     )
 
 
