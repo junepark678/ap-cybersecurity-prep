@@ -24,52 +24,50 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-completion
-  concept: subject-agreement-and-present-perfect
-  evidence_kind: agreement-and-time-marker
-  direction: singular-subject-with-since-clause
+  concept: subject-agreement-in-inverted-past-clause
+  evidence_kind: inversion-and-completed-event
+  direction: singular-subject-after-locative-phrase
 passage:
   kind: text
   paragraphs:
-  - A historian compares two versions of a town ordinance. Since its discovery in 1912, the later
-    transcript, along with two annotations, ______ the only copy to preserve a clause omitted from
-    the earlier version.
+  - A historian compares two versions of a town ordinance. After the archivist checked the 1912
+    register against the later transcript, on the shelf beside two annotations ______ the only
+    copy containing a clause omitted from the earlier version.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: has remained
-  B: have remained
-  C: remained
-  D: is remaining
+  A: was
+  B: were
+  C: is
+  D: are
 key: A
 support:
   quotes:
-  - Since its discovery in 1912, the later transcript, along with two annotations,
-  - the only copy to preserve a clause omitted from the earlier version.
+  - After the archivist checked the 1912 register against the later transcript, on the shelf beside
+    two annotations
+  - the only copy containing a clause omitted from the earlier version.
   convention: subject-verb-agreement-and-tense
 rationale:
 - type: paragraph
-  text: Choice A is correct. Transcript is singular; along with two annotations does not make it
-    plural. Since marks a period continuing to the present, so has remained is the appropriate tense.
+  text: Choice A is correct. The sentence places its subject after the locative phrase “on the shelf
+    beside two annotations.” Copy is singular, so was agrees with it; the completed check calls for
+    the simple past.
 - type: paragraph
-  text: Choice B is incorrect. Have remained agrees with the nearby plural noun annotations, but
-    the subject is the singular transcript.
+  text: Choice B is incorrect. Were is plural and does not agree with the singular subject copy.
 - type: paragraph
-  text: Choice C is incorrect. Remained has the right subject agreement, but simple past does not
-    express the continuing period marked by Since its discovery.
+  text: Choice C is incorrect. Is has the right singular agreement, but the archivist's check is a
+    completed past event, so the present tense is not appropriate.
 - type: paragraph
-  text: Choice D is incorrect. Is remaining agrees with transcript, but the progressive form does
-    not fit the continuing state expressed with since.
+  text: Choice D is incorrect. Are is plural and does not agree with the singular subject copy.
 distractors:
 - option: B
-  error: subject-verb-agreement
-  note: Have remained agrees with the nearby plural noun annotations, but the subject is the singular
-    transcript.
+  error: proximity-agreement
+  note: Were is plural and does not agree with the singular subject copy.
 - option: C
-  error: subject-verb-and-form
-  note: Remained has the right subject agreement, but simple past does not express the continuing
-    period marked by Since its discovery.
+  error: tense-mismatch
+  note: Is has the right singular agreement, but the archivist's check is a completed past event, so
+    the present tense is not appropriate.
 - option: D
-  error: plural-auxiliary
-  note: Is remaining agrees with transcript, but the progressive form does not fit the continuing
-    state expressed with since.
+  error: plural-subject-misidentification
+  note: Are is plural and does not agree with the singular subject copy.
