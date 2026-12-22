@@ -46,7 +46,7 @@ distractors:
   note: Subtracts 54 from 180 but reports the combined measure of both base angles.
 - value: '72'
   error: subtracts-from-90
-  note: Calculates 90 − 18 after incorrectly halving the vertex angle first.
+  note: Subtracts one-third of the vertex angle from 90, giving 72.
 skeleton: Use the angle sum of a triangle and the equality of two angles to determine each base angle.
 params:
   vertex: 54
