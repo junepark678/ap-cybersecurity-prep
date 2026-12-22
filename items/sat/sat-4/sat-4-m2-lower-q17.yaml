@@ -30,47 +30,41 @@ fingerprint:
   direction: find-greatest-integer
 stem:
 - type: paragraph
-  text: What is the greatest integer value of \(x\) that satisfies \(2(3x-4) < 4x+6\)?
+  text: What is the greatest integer value of \(x\) that satisfies \(3(2x-5) < 2x+25\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Expanding gives \(6x-8<4x+6\), so \(2x<14\) and \(x<7\). The greatest integer
-    less than 7 is 6. Checking directly, at 6 the sides are 28 and 30, while at 7 they are 34 and 34,
-    which fails the strict inequality.
+  text: Choice B is correct. Expanding gives \(6x-15<2x+25\), so \(4x<40\) and \(x<10\). The greatest integer
+    less than 10 is 9. At 9 the sides are 39 and 43, so it works; at 10 both sides are 45, so the strict inequality fails.
 - type: paragraph
-  text: Choice A is incorrect. Solves to a boundary of 7 but incorrectly takes the integer immediately
-    below twice, reporting 5.
+  text: Choice A is incorrect. Distributes 3 to the x-term but not the constant, writing \(6x-5<2x+25\). This gives \(x<7.5\), whose greatest integer solution is 7.
 - type: paragraph
-  text: Choice C is incorrect. Finds the boundary 7 but includes equality even though the inequality is
-    strict.
+  text: Choice C is incorrect. Includes the boundary 10 even though the inequality is strict.
 - type: paragraph
-  text: Choice D is incorrect. Finds the boundary 7 and selects an integer above it, as if the inequality
-    allowed values greater than 7.
+  text: Choice D is incorrect. After obtaining \(4x<40\), divides by 3 instead of 4 and reports 13.
 distractors:
 - option: A
-  error: subtracts-one-extra
-  note: Solves to a boundary of 7 but incorrectly takes the integer immediately below twice, reporting
-    5.
+  error: incomplete-distribution
+  note: Distributes 3 to the x-term but not the constant, giving \(6x-5<2x+25\) and a greatest integer solution of 7.
 - option: C
   error: includes-strict-boundary
-  note: Finds the boundary 7 but includes equality even though the inequality is strict.
+  note: Includes the boundary 10 even though the inequality is strict.
 - option: D
-  error: reverses-comparison
-  note: Finds the boundary 7 and selects an integer above it, as if the inequality allowed values greater
-    than 7.
+  error: divides-by-half-coefficient
+  note: After obtaining \(4x<40\), divides by 3 instead of 4 and reports 13.
 skeleton: Solve a linear inequality and use its strict boundary to identify the greatest integer solution.
 params:
-  a: 2
-  b: 3
-  c: 4
-  d: 4
-  e: 6
+  a: 3
+  b: 2
+  c: 5
+  d: 2
+  e: 25
 task: What is the greatest integer value of
 bindings:
 - in: stem
   text: What is the greatest integer value of \(x\) that satisfies \(<<a>>(<<b>>x-<<c>>) < <<d>>x+<<e>>\)?
 options:
-  A: '5'
-  B: '6'
-  C: '7'
-  D: '8'
+  A: '7'
+  B: '9'
+  C: '10'
+  D: '13'
 key: B
