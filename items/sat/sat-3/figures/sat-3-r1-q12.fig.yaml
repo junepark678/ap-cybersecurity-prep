@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-3-r1-q12
+kind: line-graph
+title: Unresolved permit cases by ward
+x_label: Review
+y_label: Unresolved cases (%)
+categories:
+- Start
+- One
+- Two
+- Three
+- Four
+series:
+- id: north
+  label: North Ward
+  values:
+  - 80
+  - 72
+  - 60
+  - 46
+  - 35
+- id: south
+  label: South Ward
+  values:
+  - 56
+  - 50
+  - 40
+  - 35
+  - 27
+y:
+  min: 0
+  max: 90
+  step: 10
+scale: 6
+value_labels: true

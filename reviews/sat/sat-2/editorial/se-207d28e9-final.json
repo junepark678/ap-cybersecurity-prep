@@ -1,0 +1,154 @@
+[
+ {
+  "item": "sat-2-r1-q16",
+  "item_hash": "c6941fcc8249711a84a3209fbdee0de1ed967b1e7b93c48ea7f6b737af61b67e",
+  "slot_hash": "d88ac6db7ee8461d2987ec82058cf49b9ab287826ff157fd240d9b57d01d4cd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "B is grammatical. Form 3 q19 repeats the same semicolon key and all three distractor mechanisms after a letter shuffle.",
+  "findings": [
+   "sat-3-r1-q19 has the same decision and distractors as this item: a semicolon between independent clauses, a comma splice, a fused sentence, and a semicolon before because. The punctuation-only solution transfers in full.",
+   "sat-4-r2-upper-q15 repeats the same four boundary mechanisms with although in place of because. sat-3-r2-upper-q18 repeats B, A, and D's mechanisms and uses a misplaced conjunctive adverb for the fourth option.",
+   "Keep the easy boundary slot and rebuild the sentence and option set around a different boundary decision, such as closing an introductory dependent clause."
+  ]
+ },
+ {
+  "item": "sat-2-r1-q18",
+  "item_hash": "01ff45b181bba63ad27aaee980d8fd5fd421661659bc44e028198f70ccddf3c8",
+  "slot_hash": "919a5acb300c8a2e627696129b60d5a55da422fa80bbcee58f540bcdb82c8501",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "pass",
+  "note": "A pairs commas around the supplementary which clause. B and C each omit one comma, and D interrupts the subject and verb with semicolons.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q20",
+  "item_hash": "ac1af2b0faf0f2a5ef6e13c7a02689077840207a6b31d0d2dc65ac664f985dbb",
+  "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "A works, but sat-3-r2-upper-q16 repeats the full option pattern with and in place of but. Every choice here can be adjudicated by boundary punctuation.",
+  "findings": [
+   "sat-3-r2-upper-q16 reuses A's comma-before-coordinator key and all three distractor mechanisms: bare comma, semicolon before the coordinator, and comma after it. Exchanging but for and leaves the entire solution intact.",
+   "The punctuation alone resolves the item. In the frozen RW-S-02 slot, recast the answer choices so that grammatical clause structure or the sense of the connector determines the answer, with punctuation held constant.",
+   "If the semicolon distractor survives revision, explain why it is unwarranted between these short coordinated clauses. The current wording can be read as a general ban on semicolons before but."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q15",
+  "item_hash": "6b85b64c05ba5f282349528d0f1472d1e1191efe900839ece00b32023683dc4c",
+  "slot_hash": "b53c3e8e1225c073c0acc48afbb7a4a16ed4a8defa98c58455c6fa1e639ecdf8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "pass",
+  "note": "B separates three simple list items with commas. A and C mix in one semicolon, and D omits the separator between pH and moisture level.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q18",
+  "item_hash": "9ac34a5b59137d916c4696e4fcd3c73fabe8a714bbdaed1d4b57d1233967192b",
+  "slot_hash": "a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "pass",
+  "note": "B gives the time clause its own subject. A and D direct equilibration at the team, and C leaves the initial noun phrase without a main predicate.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q25",
+  "item_hash": "1a306b7137b33acd6eed98a3478e1329cab0b2fbcaf436be655d51b1c4730f12",
+  "slot_hash": "2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "A expresses concession. The explicit cannot/can pivot and A as the sole concession undercut the hard slot. Form 5 upper q22 also pairs a municipal-record gap with a surviving inference.",
+  "findings": [
+   "C provides an ordering phrase although the text sets up no sequence, and D proposes identifying passengers immediately after readers learn that the registers do not name them. Neither makes a competitive hard distractor.",
+   "C's wrong-example label misidentifies chronological order, and D's wrong-sequence label misidentifies an unsupported method.",
+   "Shift the passage away from an archive limitation followed by a surviving inference. Offer two locally plausible discourse relations and make a specific passage detail resolve them. Align C and D's labels and explanations with the revised relationships."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q27",
+  "item_hash": "97e11dd2168524232cc8038c545b02f1134836cd207d9794f8fc2688d468988a",
+  "slot_hash": "249f85144751b98ed2e296e2a1d86dc7b23036668cd0e94a3a1517c3dc440e90",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "D alone combines schedule and motive, but it turns what respondents said into a claim about why they joined. A adds an unsupported duty, B widens the survey population, and C's error label is inaccurate.",
+  "findings": [
+   "D says 81 percent of surveyed participants joined for the stated reason. The notes and task ask for their self-reported reason. Put 'survey respondents said they joined' in D and keep the monthly summer schedule.",
+   "A invents a volunteer-organizing duty. Remove that clause so A fails through omission of motive.",
+   "B's '81 percent of residents' broadens the denominator, and its rationale names 'what the volunteers do' instead of the missing schedule. Limit the percentage to respondents and have the rationale identify the schedule omission.",
+   "C reports team size, districts and schedule from the notes, so its invented-outcome label is inaccurate. Use a label for the stated-motivation omission."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q16",
+  "item_hash": "fd435d4c158d755a916cb93cd41021c41e6ee2029aea47103db25f0592796887",
+  "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "pass",
+  "note": "C is the singular possessive required by one town council and its own copy. A marks plural possession. B and D omit possession.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q18",
+  "item_hash": "cce89da04acaa5066eb028e3918db550472fbaf8aacaa6d390d3eb6165b9e2b5",
+  "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "D supplies the required colon and list, but literal insertion yields 'protocol : cooling'. A, B and C likewise inherit a space before their leading punctuation.",
+  "findings": [
+   "The passage contains a space before the blank and every option starts with punctuation. Delete the space before the blank to produce 'protocol: cooling' for D and the intended boundary errors in A, B and C."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q20",
+  "item_hash": "d47bc6566792b21d956c47ccd5ecebb8dda615bf4061e7b5b5c8c51437e549e5",
+  "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "207d28e9d2dea04d9c77d03dabe8081d55e0fecc",
+  "verdict": "revise",
+  "note": "A and B are both standard. With present-tense 'writes', simple past completed reports the finished event, whose order is established by the dates. The rationale does not eliminate B.",
+  "findings": [
+   "The 1940 and 1941 dates already establish event order, so B's simple past is defensible. Anchor the target sentence directly to the past conversion and replace B with a tense that conflicts with the chronology.",
+   "The distractor tags describe the wrong verb forms. B is simple past, C is past progressive, and D is future in the past. Correct the tags and recheck each rationale after rewriting the options."
+  ]
+ }
+]

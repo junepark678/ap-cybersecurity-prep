@@ -1,0 +1,63 @@
+[
+  {
+    "item": "sat-2-m2-upper-q02",
+    "item_hash": "4d5e81fc949a90e980f2609134ba0eca5b39fa746b466356820f7b67913fb8f6",
+    "slot_hash": "1a30e36b8353f260097aaa0d44e177ef6a041f58758b0a2bbae3029ec34c35f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+    "verdict": "revise",
+    "note": "D is correct. The description singles out x=3 as the zero, A’s error tag is false, and sat-3-m1-q13 repeats the same descending-line lookup with 0 and −2 swapping correct and distractor roles.",
+    "findings": [
+      "The long description identifies the exact target as the x-intercept while the SVG requires locating x=3 between labeled ticks. Describe the straight line using neighboring plotted coordinates such as (2, 2) and (4, −2), so the reader can locate the midpoint.",
+      "A’s reads-one-unit-late tag contradicts its explanation and value. One unit late means f(4)=−2 (C). Rename A’s error to reading the right endpoint, where f(8)=−10.",
+      "The nearest peer, sat-3-m1-q13, repeats the descending-line ordinate lookup with nearly the same prompt and −2 and 0 in exchanged key and distractor roles. Change the direction and target of the lookup and regenerate the options, for example by using an increasing line with a nonzero target output."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "f1e00cf1b5ff1973f8ef87ddd82b6b65e63b2ec5aa6ca00665d7fbfcc74cb5ef",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+    "verdict": "revise",
+    "note": "B is correct by symmetry about x=2. C and D are ruled out by the visible right branch, and C’s explanation omits the coefficient 2 from the offset calculation.",
+    "findings": [
+      "The SVG shows the other crossing of y=−1 before x=5, so C=10 and D=11 do not compete with A or B. Replace C and D with plausible inputs inside the plotted interval and describe which graph-reading or reflection errors produce them.",
+      "C’s rationale implies that a square root alone turns the vertical difference 8 into the horizontal offset. The quadratic requires √(8/2)=2. If retaining a worked discussion of this error, state the division as well, or explain directly that a vertical drop is not a horizontal distance."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "7a8783bf9067a9bae87974ef6b9ccafe736a30033a1d3c0766fa8d211f1ee919",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+    "verdict": "revise",
+    "note": "A and the calculator expression give 9.5 gallons. B=17.5 requires skipping both the first fill and the drain, though its error tag names only the first fill.",
+    "findings": [
+      "Omitting only the first fill gives 70×(2/5)÷4=7 gallons. Replace B with 7.0000 and update its rationale to isolate that error, or explicitly name both omissions in the existing key explanation and error tag."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q21",
+    "item_hash": "eaf1a0979c702af8e3fc11cf615ddd5753caed9bfd168b225a46f0254bb493e6",
+    "slot_hash": "5f934b8a778e41aed1d70a30d8cd4e3eb3f714111128152c7f686335fd40ba92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+    "verdict": "pass",
+    "note": "B follows from −2.5≤x<5, giving seven integers. A is an off-by-one count, C includes 5, and D includes both −3 and 5. The closest peer asks for an extremum and has different endpoint reasoning.",
+    "findings": []
+  }
+]

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: partial-coverage-across-records
+  evidence_kind: contrasting-record-reach
+  direction: characterize-evidence-completeness
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian studies a century-old flood-relief effort. Supply ledgers list deliveries
+    for every ward, while surviving interviews with residents come from just three riverside blocks;
+    no interviews were collected elsewhere. The ledgers track where aid went, and the interviews
+    preserve how some recipients described the process. Any account built from both sources would
+    remain ______, even though the delivery totals span the full city.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: comprehensive
+  B: systematic
+  C: piecemeal
+  D: redundant
+key: C
+support:
+  quotes:
+  - Supply ledgers list deliveries for every ward
+  - surviving interviews with residents come from just three riverside blocks
+rationale:
+- type: paragraph
+  text: Choice C is correct. The delivery records are citywide, but firsthand accounts survive from
+    just three blocks, leaving the account assembled from evidence that is incomplete in coverage.
+- type: paragraph
+  text: Choice A is incorrect. The interviews do not extend beyond three blocks, so firsthand perspectives
+    are not comprehensive.
+- type: paragraph
+  text: Choice B is incorrect. The records may be organized, but the passage stresses the limited
+    reach of the surviving interviews.
+- type: paragraph
+  text: Choice D is incorrect. The ledgers report delivery locations and the interviews preserve
+    recipients’ descriptions, so they contribute different evidence.
+distractors:
+- option: A
+  error: mistakes-breadth
+  note: The interviews do not extend beyond three blocks, so firsthand perspectives are not comprehensive.
+- option: B
+  error: confuses-organization
+  note: The records may be organized, but the passage stresses the limited reach of the surviving
+    interviews.
+- option: D
+  error: mistakes-overlap
+  note: The ledgers report delivery locations and the interviews preserve recipients’ descriptions,
+    so they contribute different evidence.

@@ -1,0 +1,138 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-05
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general
+    mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: overlapping-two-way-union-probability
+  concept: probability-union
+  evidence_kind: two-way-table
+  direction: add-overlap-subtract-once
+stem:
+- type: paragraph
+  text: A club surveyed members about whether they attended a workshop and whether they borrowed a book. One member
+    is selected at random. What is the probability that the member attended the workshop or borrowed a book? Give
+    your answer as a fraction.
+- type: table
+  columns:
+  - Group
+  - Borrowed a book
+  - Did not borrow a book
+  - Total
+  rows:
+  - - Attended workshop
+    - '18'
+    - '12'
+    - '30'
+  - - Did not attend workshop
+    - '10'
+    - '20'
+    - '30'
+  - - Total
+    - '28'
+    - '32'
+    - '60'
+  alt: Group Attended workshop, Borrowed a book 18, Did not borrow a book 12, Total 30. Group Did not attend workshop,
+    Borrowed a book 10, Did not borrow a book 20, Total 30. Group Total, Borrowed a book 28, Did not borrow a book
+    32, Total 60.
+rationale:
+- type: paragraph
+  text: The union includes everyone who attended (30) and everyone who borrowed (28), but the 18 members in both
+    groups are counted twice. So the favorable count is 30 + 28 − 18 = 40, and the probability is 40/60 = 2/3. Equivalently,
+    the union is everyone except the 20 who neither attended nor borrowed, so (60 − 20)/60 = 2/3.
+distractors:
+- value: 29/30
+  error: double-counts-intersection
+  note: 'Adds the row and column totals without removing their overlap: (30 + 28)/60 = 29/30.'
+- value: 3/10
+  error: counts-intersection-only
+  note: 'Counts only members who did both activities: 18/60 = 3/10.'
+- value: 1/3
+  error: counts-neither-instead-of-union
+  note: 'Counts the 20 members who did neither: 20/60 = 1/3.'
+skeleton: Combine two event totals and remove the shared group once, then divide by the full population.
+params:
+  both: 18
+  attended_only: 12
+  borrowed_only: 10
+  neither: 20
+  attended_total: 30
+  borrowed_total: 28
+  not_borrowed: 32
+  not_attended: 30
+  all: 60
+task: What is the probability that the member attended the workshop or borrowed a book? Give your answer as a fraction.
+bindings:
+- in: stem
+  text: A club surveyed members about whether they attended a workshop and whether they borrowed a book. One member
+    is selected at random. What is the probability that the member attended the workshop or borrowed a book? Give
+    your answer as a fraction.
+- in: stem
+  at: 1.rows.0.0
+  text: Attended workshop
+- in: stem
+  at: 1.rows.0.1
+  text: <<both>>
+- in: stem
+  at: 1.rows.0.2
+  text: <<attended_only>>
+- in: stem
+  at: 1.rows.0.3
+  text: <<attended_total>>
+- in: stem
+  at: 1.rows.1.0
+  text: Did not attend workshop
+- in: stem
+  at: 1.rows.1.1
+  text: <<borrowed_only>>
+- in: stem
+  at: 1.rows.1.2
+  text: <<neither>>
+- in: stem
+  at: 1.rows.1.3
+  text: <<not_attended>>
+- in: stem
+  at: 1.rows.2.0
+  text: Total
+- in: stem
+  at: 1.rows.2.1
+  text: <<borrowed_total>>
+- in: stem
+  at: 1.rows.2.2
+  text: <<not_borrowed>>
+- in: stem
+  at: 1.rows.2.3
+  text: <<all>>
+- in: stem
+  at: 1.columns.0
+  text: Group
+- in: stem
+  at: 1.columns.1
+  text: Borrowed a book
+- in: stem
+  at: 1.columns.2
+  text: Did not borrow a book
+- in: stem
+  at: 1.columns.3
+  text: Total
+key:
+- 2/3

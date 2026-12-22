@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-transition
+  concept: dated-maps-route-reclassification
+  evidence_kind: map-sequence
+  direction: conclude-pattern
+passage:
+  kind: text
+  paragraphs:
+  - An archive digitized two maps of the same market district, one published before a streetcar
+    line opened and another published decades later. The earlier map labels a lane beside the station
+    as a service road; the later map labels the same route as a public street. The archive catalog
+    identifies the publication year of each map. ______
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Consequently, the maps document a change in how the route was classified.
+  B: In contrast, the maps document a change in how the route was classified.
+  C: Nevertheless, the maps document a change in how the route was classified.
+  D: Similarly, the maps document a change in how the route was classified.
+key: A
+support:
+  quotes:
+  - The earlier map labels a lane beside the station as a service road; the later map labels the
+    same route as a public street.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The publication years and different labels establish that the same
+    route was classified differently at two points in time; consequently states that direct inference.
+- type: paragraph
+  text: Choice B is incorrect. The two dated labels build one comparison; the completion does not
+    set opposing claims against each other.
+- type: paragraph
+  text: Choice C is incorrect. The passage gives no obstacle or counterclaim that the map comparison
+    must overcome.
+- type: paragraph
+  text: Choice D is incorrect. No second route or comparable case is introduced for a parallel claim.
+distractors:
+- option: B
+  error: contrast-without-opposition
+  note: The two dated labels build one comparison; the completion does not set opposing claims against
+    each other.
+- option: C
+  error: concession-without-obstacle
+  note: The passage gives no obstacle or counterclaim that the map comparison must overcome.
+- option: D
+  error: parallel-without-second-case
+  note: No second route or comparable case is introduced for a parallel claim.

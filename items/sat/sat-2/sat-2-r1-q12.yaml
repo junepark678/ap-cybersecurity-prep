@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q12
+slot:
+  number: 12
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-series-and-variable-gap-over-time
+  concept: irrigation-schedule-water-gap-over-time
+  evidence_kind: paired-medium-water-measurements
+  direction: compare-baseline-and-later-values
+passage:
+  kind: text
+  paragraphs:
+  - An agricultural lab compared two irrigation schedules for seedlings in identical trays. Both
+    schedules delivered the same weekly volume of water, but one supplied it in small daily amounts
+    and the other in two larger doses. Researchers weighed the trays at the end of each week to
+    estimate water remaining in the growing medium. The graph reports the mean remaining water for
+    each schedule; it does not measure plant growth.
+stem:
+- type: paragraph
+  text: Which statement about the results is best supported by the graph?
+options:
+  A: From week 1 onward, the gap narrowed at every measurement.
+  B: At weeks 1–4, the daily schedule left more water by 14, 14, 12, and 14 mL, respectively.
+  C: The larger-dose schedule left more water after week 1, although both series declined.
+  D: The daily schedule’s advantage changed by the same amount from one week to the next.
+key: B
+support:
+  quotes:
+  - weighed the trays at the end of each week to estimate water remaining
+rationale:
+- type: paragraph
+  text: Choice B is correct. At weeks 1, 2, 3, and 4, subtracting the larger-dose values from the
+    daily-dose values gives 14, 14, 12, and 14 mL, respectively.
+- type: paragraph
+  text: Choice A is incorrect. The gaps are 14, 14, 12, and 14 mL at weeks 1–4; the gap is unchanged
+    from week 1 to week 2 and widens from week 3 to week 4.
+- type: paragraph
+  text: Choice C is incorrect. At weeks 1–4, each daily-dose value is greater than the corresponding
+    larger-dose value.
+- type: paragraph
+  text: Choice D is incorrect. The advantage changes by 0 mL from week 1 to 2, −2 mL from week 2
+    to 3, and +2 mL from week 3 to 4, so the changes are not the same.
+distractors:
+- option: A
+  error: misreads-trend
+  note: The gaps are 14, 14, 12, and 14 mL at weeks 1–4; the gap is unchanged from week 1 to week
+    2 and widens from week 3 to week 4.
+- option: C
+  error: reverses-series
+  note: At weeks 1–4, each daily-dose value is greater than the corresponding larger-dose value.
+- option: D
+  error: false-constant-change
+  note: The advantage changes by 0 mL from week 1 to 2, −2 mL from week 2 to 3, and +2 mL from week
+    3 to 4, so the changes are not the same.
+figure:
+  spec: figures/sat-2-r1-q12.fig.yaml
+  svg: figures/sat-2-r1-q12.svg
+  alt: 'Line graph: Water remaining under two irrigation schedules. The horizontal axis shows Week,
+    with the categories 0, 1, 2, 3 and 4; the vertical axis shows Water remaining (mL) from 0 to
+    120. It shows Small daily doses and Two larger doses.'
+  long_description: 'Small daily doses by week: 0: 100; 1: 82; 2: 68; 3: 55; 4: 46. Two larger doses
+    by week: 0: 100; 1: 68; 2: 54; 3: 43; 4: 32.'

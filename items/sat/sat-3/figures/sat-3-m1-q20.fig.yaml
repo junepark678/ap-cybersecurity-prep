@@ -1,0 +1,28 @@
+schema_version: 1
+id: sat-3-m1-q20
+kind: scatterplot
+title: Output by operating time
+x_label: Time (hours)
+y_label: Output (units)
+x:
+  min: 0
+  max: 6
+  step: 1
+y:
+  min: 0
+  max: 22
+  step: 2
+scale: 16
+x_scale: 30
+label_every: 3
+points:
+- x: 1
+  y: 2
+- x: 2
+  y: 4
+- x: 3
+  y: 6
+- x: 4
+  y: 8
+- x: 5
+  y: 20

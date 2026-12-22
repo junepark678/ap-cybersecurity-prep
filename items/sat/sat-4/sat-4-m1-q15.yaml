@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: factor-quadratic-difference-of-squares
+  concept: equivalent-expressions
+  evidence_kind: symbolic-polynomial
+  direction: factor-completely
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(12x²−27\) and is factored completely over the integers?
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. The greatest common factor is 3, so \(12x²−27=3(4x²−9)\). The expression
+    in parentheses is a difference of squares: \((2x)²−3²=(2x−3)(2x+3)\), giving \(3(2x−3)(2x+3)\). As
+    a separate check, the zeros satisfy \(12x²−27=0\), so \(x=±3/2\); the factors \((2x−3)\) and \((2x+3)\)
+    have exactly those zeros, and the outside factor 3 gives leading coefficient 12. Expanding the result
+    returns \(12x²−27\).'
+- type: paragraph
+  text: Choice A is incorrect. Squares the binomial after taking out 3; expansion gives \(12x²−36x+27\),
+    which has a nonzero middle term.
+- type: paragraph
+  text: Choice B is incorrect. Keeps the 3 and the positive factor but uses 9 instead of 3 in one binomial;
+    the product is \(12x²−36x−81\).
+- type: paragraph
+  text: Choice D is incorrect. The factors have the right leading and constant products, but expansion
+    gives \(12x²−15x−27\), with an unwanted linear term.
+distractors:
+- option: A
+  error: uses-square-instead-of-difference
+  note: Squares the binomial after taking out 3; expansion gives \(12x²−36x+27\), which has a nonzero
+    middle term.
+- option: B
+  error: miscomputes-difference-square-factor
+  note: Keeps the 3 and the positive factor but uses 9 instead of 3 in one binomial; the product is \(12x²−36x−81\).
+- option: D
+  error: chooses-unmatched-linear-factors
+  note: The factors have the right leading and constant products, but expansion gives \(12x²−15x−27\),
+    with an unwanted linear term.
+skeleton: Factor out the greatest common factor, then apply the difference-of-squares identity and check
+  the factorization by expansion.
+params:
+  coef: 12
+  constant: 27
+task: is factored completely over the integers
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<coef>>x²−<<constant>>\) and is factored completely over
+    the integers?
+options:
+  A: \(3(2x−3)²\)
+  B: \(3(2x−9)(2x+3)\)
+  C: \(3(2x−3)(2x+3)\)
+  D: \((4x−9)(3x+3)\)
+key: C

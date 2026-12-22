@@ -1,0 +1,47 @@
+[
+ {
+  "item": "sat-3-r2-lower-q17",
+  "item_hash": "762246862116187fa1b682f3beb0699784a0b711c65e14cc066533d689e1e021",
+  "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+  "verdict": "revise",
+  "note": "B is the sole grammatical completion. The rationale and distractor note for A say “explains” fails singular agreement, but A prints “that explain why.”",
+  "findings": [
+   "In both the choice A rationale and distractor note, replace “explains” with “explain.” State that the plural verb form does not agree with the singular antecedent under the seal reading. Retain the independent objection to supplementary “that” after the printed comma."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q24",
+  "item_hash": "81a0c08901a3f74d567d722fc279a7889401138224686bbe151cc646396f9295",
+  "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+  "verdict": "revise",
+  "note": "B is uniquely correct in isolation. Immediately preceding sat-3-r2-lower-q23 uses the same broad finding → named local instance pattern with the synonymous key “For instance” and a parallel contrast distractor.",
+  "findings": [
+   "Revise q24 to test a different sentence relation within RW-E-02. For example, follow the interior-door improvement with a remaining bottleneck at the exterior entrance and key a concession such as “Even so.” Rebuild the other choices around distinct relations and update the evidence and rationales."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q17",
+  "item_hash": "66338b86b78a1e5583ac69f7f7c5fc81328f8e6170fb66fcc6f4764975e52123",
+  "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "a9f50f5fd5b449d63f36e03ed93ececcac209903",
+  "verdict": "revise",
+  "note": "C is uniquely correct, but its rationale calls the proportion “the numerical measure in the list.” The survival rate and mean root length are also numerical, and the length rules out reading A as modifying all three.",
+  "findings": [
+   "In C’s rationale, call the proportion “the final measure in the list,” and explain why it is singular and can be rounded in percentage points. In A’s rationale and distractor note, exclude both the nearby plural nouns and the full three-measure list, because mean root length is measured in units of length."
+  ]
+ }
+]

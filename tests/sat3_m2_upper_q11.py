@@ -1,0 +1,396 @@
+"""Exact and structural checks for SAT-3 m2-upper q11–q16."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+from apcy import sat_figures
+from apcy.yamlio import load_yaml
+from sat_form_checks import CheckFailure, bound, inputs, keyed, load, need, numeric_options, record
+
+ITEMS = Path("items/sat/sat-3")
+
+
+def check_q11(item: dict[str, Any]) -> dict[str, Any]:
+    price, inc, dec = inputs(
+        item,
+        "price",
+        "increase",
+        "decrease",
+        task="What is the final price, in dollars?",
+        bindings=[
+            bound(
+                "stem",
+                "A device costs <<price>> dollars. Its price is increased by "
+                "<<increase>> percent and then "
+                "decreased by <<decrease>> percent. What is the final price, in dollars?",
+            ),
+            bound("path", "<<price>>*(1+<<increase>>/100)*(1-<<decrease>>/100)"),
+        ],
+    )
+    after = price * (1 + inc / 100)
+    answer = after * (1 - dec / 100)
+    need(
+        answer == price + price * inc / 100 - after * dec / 100 == 80, "successive changes disagree"
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "applies-decrease-only": price * (1 - dec / 100),
+        "adds-percentage-rates": price * (1 + (inc - dec) / 100),
+        "stops-after-increase": after,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "successive multipliers and dollar-change calculation",
+        ["multiply-rates", "calculate-each-dollar-change"],
+    )
+
+
+def check_q12(item: dict[str, Any]) -> dict[str, Any]:
+    initial, elapsed, observed, target = inputs(
+        item,
+        "initial",
+        "elapsed",
+        "observed",
+        "target",
+        task="After how many minutes",
+        bindings=[
+            bound(
+                "stem",
+                "A water tank contains <<initial>> liters. After <<elapsed>> minutes of draining "
+                "at a constant rate, it contains <<observed>> liters. After how many minutes "
+                "from the start will it contain <<target>> liters?",
+            )
+        ],
+    )
+    rate = (initial - observed) / elapsed
+    answer = elapsed + (observed - target) / rate
+    need(
+        rate == 4 and answer == 12
+        and initial - rate * answer == target
+        and (observed - target) / rate + elapsed == answer,
+        "inferred drain rate or elapsed-time equation fails",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "treats-observed-amount-as-rate": (initial - target) / observed,
+        "measures-only-after-observation": (observed - target) / rate,
+        "double-counts-observed-time": initial / rate + elapsed,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "infer constant rate from timed readings, then add remaining interval to elapsed time",
+        ["rate-from-two-readings", "solve-remaining-amount-and-check"],
+    )
+
+
+def check_q13(item: dict[str, Any]) -> dict[str, Any]:
+    a, b, c, d, e, g, h, coefficient = inputs(
+        item,
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "g",
+        "h",
+        "coefficient",
+        task="Which expression is equivalent",
+        bindings=[
+            bound(
+                "stem",
+                r"The expression \(<<a>>(<<b>>x - <<c>>) - k(<<d>>x - <<e>>) + "
+                r"<<g>>(x - <<h>>)\) has an x-coefficient of <<coefficient>> after it is "
+                r"expanded and simplified. Which expression is equivalent to it for every "
+                r"value of \(x\)?",
+            )
+        ],
+    )
+    multiplier = (a * b + g - coefficient) / d
+    constant = -a * c + multiplier * e - g * h
+    omitted_multiplier = (b + g - coefficient) / d
+    omitted_constant = -a * c + omitted_multiplier * e - g * h
+    reversed_sign_constant = -a * c - multiplier * e - g * h
+    dropped_last_constant = -a * c + multiplier * e
+    opts = item["options"]
+    need(
+        multiplier == 1 and constant == 4 and omitted_multiplier == -2
+        and omitted_constant == -20 and reversed_sign_constant == -12
+        and dropped_last_constant == 5
+        and opts == {
+            "A": "8x - 20",
+            "B": "8x - 12",
+            "C": "8x + 4",
+            "D": "8x + 5",
+        },
+        "coefficient inference or full equivalent-expression choices are incorrect",
+    )
+    for x in (0, 2):
+        direct = a * (b * x - c) - multiplier * (d * x - e) + g * (x - h)
+        need(direct == coefficient * x + constant, "substituted expression identity fails")
+    need(
+        a * b + g - multiplier * d == coefficient
+        and a * (b * 0 - c) - multiplier * (d * 0 - e) + g * (0 - h) == constant,
+        "coefficient equation or independently collected constant disagrees",
+    )
+    keyed(item, [k for k, v in opts.items() if v == f"{coefficient}x + 4"])
+
+    def expression(value: float) -> str:
+        sign = "+" if value >= 0 else "-"
+        return f"{coefficient}x {sign} {abs(value):g}"
+
+    wrong = {
+        "first-product-arithmetic-slip": expression(omitted_constant),
+        "constant-arithmetic-slip": expression(reversed_sign_constant),
+        "final-product-arithmetic-slip": expression(dropped_last_constant),
+    }
+    for z in item["distractors"]:
+        need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} does not reproduce")
+    return record(
+        "exact",
+        "infer unknown multiplier from the variable coefficient, then expand and collect",
+        ["solve-coefficient-equation", "substitute-and-collect-constant"],
+    )
+
+
+def check_q14(item: dict[str, Any]) -> dict[str, Any]:
+    base, height, surface = inputs(
+        item,
+        "base",
+        "height",
+        "surface_area",
+        task="What is its volume, in cubic units?",
+        bindings=[
+            bound(
+                "stem",
+                "The figure shows a triangular base of a right prism. The total surface area "
+                "of the prism is "
+                "<<surface_area>> square units. What is its volume, in cubic units?",
+            ),
+            bound(
+                "path",
+                "(1/2)*<<base>>*<<height>>*((<<surface_area>>-<<base>>*<<height>>)/(<<base>>+<<height>>+10))",
+            ),
+            bound("figure", "Right-triangular cross section", "title"),
+            bound("figure", "<<base>>", "segments.ab.label"),
+            bound("figure", "<<height>>", "segments.ac.label"),
+        ],
+    )
+    spec = load_yaml(ITEMS / item["figure"]["spec"])
+    svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(sat_figures.check_svg(spec, svg) == [], "triangle SVG disagrees with spec")
+    need(
+        spec["segments"][0]["label"] == str(base)
+        and spec["segments"][1]["label"] == str(height)
+        and spec["angles"][0]["right"],
+        "figure dimensions or right angle disagree",
+    )
+    hyp = (base**2 + height**2) ** 0.5
+    cross_area = base * height / 2
+    length = (surface - 2 * cross_area) / (base + height + hyp)
+    answer = cross_area * length
+    need(
+        hyp == 10
+        and length == 10
+        and 2 * cross_area + length * (base + height + hyp) == surface
+        and answer == 240,
+        "surface-area length derivation or volume fails",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "omits-triangular-ends": cross_area * (surface / (base + height + hyp)),
+        "treats-surface-area-as-length": cross_area * surface,
+        "counts-one-triangle": cross_area * ((surface - cross_area) / (base + height + hyp)),
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "structural",
+        "right-triangle hypotenuse, surface-area equation and prism volume",
+        ["pythagorean-theorem", "solve-surface-area-for-length", "cross-section-area-times-length"],
+    )
+
+
+def check_q15(item: dict[str, Any]) -> dict[str, Any]:
+    x, change, m, b = inputs(
+        item,
+        "input",
+        "output_change",
+        "slope",
+        "intercept",
+        task="At what input is its output 32 greater than f(−4)?",
+        bindings=[
+            bound(
+                "stem",
+                "A linear function f is defined for every real input. At what input is its output "
+                "<<output_change>> greater than f(−<<input>>)?",
+            ),
+            bound("figure", "<<slope>>*x+<<intercept>>", "curves.f.expr"),
+            bound("figure", "y = f(x)", "curves.f.label"),
+        ],
+    )
+    spec = load_yaml(ITEMS / item["figure"]["spec"])
+    svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
+    need(
+        sat_figures.check_svg(spec, svg) == [] and spec["curves"][0]["expr"] == f"{m}*x+{b}",
+        "graph source differs from bound rule",
+    )
+    y0, y1 = m * (-x) + b, b
+    rate = (y1 - y0) / x
+    target_y = y0 + change
+    answer = (target_y - b) / m
+    need(
+        (y0, y1, rate, target_y, answer) == (-15, 1, 4, 17, 4)
+        and -x + change / rate == answer
+        and m * answer + b == target_y,
+        "graph rate and output-change inference disagree",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "adds-output-change-to-input": -x + change,
+        "uses-wrong-rate": -x + change / (m + 1),
+        "reverses-input-direction": -x - change / rate,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "structural",
+        "infer graph rate and extrapolate a target output to its input",
+        ["read-two-graph-values", "calculate-rate", "solve-for-input"],
+    )
+
+
+def check_q16(item: dict[str, Any]) -> dict[str, Any]:
+    h, p, c, power = inputs(
+        item,
+        "h",
+        "p",
+        "c",
+        "pow",
+        task=r"What is the minimum value of \(f(x)\)?",
+        bindings=[
+            bound(
+                "stem",
+                r"A function is defined by \(f(x)=(x-<<h>>)^{<<pow>>}+<<p>>(x-<<h>>)+<<c>>\). "
+                r"What is the minimum value of \(f(x)\)?",
+            )
+        ],
+    )
+    need(power == 2, "minimum requires the quadratic rule")
+    answer = c - p * p / 4
+    need(
+        answer == 7
+        and answer == (-p / 2) ** 2 + p * (-p / 2) + c
+        and (h - p / 2 - h) ** 2 + p * (h - p / 2 - h) + c == answer,
+        "vertex and completed-square minima disagree",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    wrong = {
+        "overstates-square-correction": c - p * p / 2,
+        "reports-shift-origin-value": c,
+        "adds-square-correction": c + p * p / 4,
+    }
+    for d in item["distractors"]:
+        need(opts[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
+    return record(
+        "exact",
+        "complete square and evaluate at vertex",
+        ["vertex-form", "minimum-by-substitution"],
+    )
+
+
+CHECKS = {
+    f"sat-3-m2-upper-q{n:02d}": fn
+    for n, fn in [
+        (11, check_q11),
+        (12, check_q12),
+        (13, check_q13),
+        (14, check_q14),
+        (15, check_q15),
+        (16, check_q16),
+    ]
+}
+
+
+def records() -> dict[str, dict[str, Any]]:
+    return {item_id: fn(load(item_id)) for item_id, fn in CHECKS.items()}
+
+
+def test_real_items_pass() -> None:
+    assert set(records()) == set(CHECKS)
+
+
+def test_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q11")
+    item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+def test_changed_param_fails() -> None:
+    item = load("sat-3-m2-upper-q11")
+    item["params"]["price"] = 200
+    with pytest.raises(CheckFailure):
+        check_q11(item)
+
+
+@pytest.mark.parametrize(
+    ("item_id", "checker", "field", "value"),
+    [
+        ("sat-3-m2-upper-q12", check_q12, "target", 17),
+        ("sat-3-m2-upper-q13", check_q13, "e", 7),
+    ],
+)
+def test_changed_assigned_params_fail(item_id, checker, field, value) -> None:
+    item = load(item_id)
+    item["params"][field] = value
+    with pytest.raises(CheckFailure):
+        checker(item)
+
+
+def test_q13_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q13")
+    item["key"] = "A"
+    with pytest.raises(CheckFailure):
+        check_q13(item)
+
+
+def test_q14_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q14")
+    item["key"] = "D"
+    with pytest.raises(CheckFailure):
+        check_q14(item)
+
+
+def test_q15_changed_param_fails() -> None:
+    item = load("sat-3-m2-upper-q15")
+    item["params"]["slope"] = 5
+    with pytest.raises(CheckFailure):
+        check_q15(item)
+
+
+def test_q16_changed_key_fails() -> None:
+    item = load("sat-3-m2-upper-q16")
+    item["key"] = "D"
+    with pytest.raises(CheckFailure):
+        check_q16(item)
+
+
+def test_q13_missing_coefficient_in_all_options_fails() -> None:
+    item = load("sat-3-m2-upper-q13")
+    item["options"] = {
+        letter: option.replace("8x", "x") for letter, option in item["options"].items()
+    }
+    with pytest.raises(CheckFailure):
+        check_q13(item)

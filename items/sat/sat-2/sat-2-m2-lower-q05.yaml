@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: nonlinear-linear-cost-intersection
+  concept: systems-with-quadratic-model
+  evidence_kind: contextual-cost-functions
+  direction: find-nonnegative-intersection
+stem:
+- type: paragraph
+  text: Plan A costs 8 dollars plus 2 dollars per poster and a 1-dollar charge times
+    the square of the poster count. Plan B costs 89 dollars plus 2 dollars per poster.
+    What is the common total cost when the plans cost the same?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Equating 8 + 2n + n² and 89 + 2n cancels 2n and gives
+    n² = 81, so the nonnegative poster count is n = 9. Substitution gives 8 + 2(9)
+    + 9² = 107 dollars for Plan A and 89 + 2(9) = 107 dollars for Plan B. Choice A
+    reports the poster count instead of its cost. Choice B stops after solving for
+    n², before taking the square root and evaluating either plan. Choice C reports
+    Plan B’s fixed charge without adding its per-poster charge.
+distractors:
+- option: A
+  error: reports-count-as-cost
+  note: Reports the count n = 9 instead of the common cost.
+- option: B
+  error: stops-at-squared-count
+  note: Stops at n² = 81 instead of finding the count and evaluating the cost.
+- option: C
+  error: reports-fixed-charge
+  note: Reports Plan B’s fixed charge and omits 2 dollars per poster.
+skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
+  count.
+params:
+  fixed_a: 8
+  linear_a: 2
+  quadratic_a: 1
+  fixed_b: 89
+  linear_b: 2
+task: What is the common total cost when the plans cost the same?
+bindings:
+- in: stem
+  text: Plan A costs <<fixed_a>> dollars plus <<linear_a>> dollars per poster and
+    a <<quadratic_a>>-dollar charge times the square of the poster count. Plan B costs <<fixed_b>> dollars plus <<linear_b>> dollars per poster. What is the common
+    total cost when the plans cost the same?
+options:
+  A: '9'
+  B: '81'
+  C: '89'
+  D: '107'
+key: D
+calculator_path:
+- op: plot
+  expr: x^2-81
+  reads: the two cost curves intersect at the nonnegative count x = 9
+- op: evaluate
+  expr: 8+2*9+9^2
+  reads: the common total cost is 107 dollars

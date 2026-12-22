@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q18
+slot:
+  number: 18
+  module: m1
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-linear-equation-coefficient-from-point
+  concept: linear-intercepts
+  evidence_kind: point-on-line
+  direction: compare-axis-intercepts
+stem:
+- type: paragraph
+  text: A line with equation \(3x+by=18\) passes through the point \((2,3)\). What is the x-intercept minus the y-intercept of the line?
+rationale:
+- type: paragraph
+  text: 'Substitute the given point into 3x+by=18: 3(2)+3b=18, so b=4. For the x-intercept set
+    y=0, giving 3x=18 and x=6. For the y-intercept set x=0, giving 4y=18 and y=9/2. Therefore
+    the x-intercept minus the y-intercept is 6−9/2=3/2. Equivalently, the intercepts are 18/3 and
+    18/4, whose difference is 3/2.'
+distractors:
+  - value: '6'
+    error: reports-x-intercept
+    note: Finds the x-intercept correctly but reports 6 instead of subtracting the y-intercept.
+  - value: '4.5'
+    error: reports-y-intercept
+    note: Finds the y-intercept 9/2 correctly but reports it without taking the requested difference.
+  - value: '10.5'
+    error: adds-intercepts
+    note: Adds the intercepts, 6+9/2=21/2, instead of subtracting the y-intercept from the x-intercept.
+skeleton: Infer a coefficient from a point on a line, then calculate and compare its intercepts.
+params:
+  a: 3
+  c: 18
+  x0: 2
+  y0: 3
+task: What is the x-intercept minus the y-intercept of the line?
+bindings:
+- in: stem
+  text: A line with equation \(<<a>>x+by=<<c>>\) passes through the point \((<<x0>>,<<y0>>)\). What is the
+    x-intercept minus the y-intercept of the line?
+key:
+- '1.5'

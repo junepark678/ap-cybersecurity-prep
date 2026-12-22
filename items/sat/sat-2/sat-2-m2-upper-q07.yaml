@@ -1,0 +1,54 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q07
+slot:
+  number: 7
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: nonlinear-equivalent-expression
+  concept: equivalent-expressions
+  evidence_kind: polynomial-identity
+  direction: find-coefficient
+stem:
+- type: paragraph
+  text: For all values of x, (x+3)(x−3)+k is equivalent to x²−2. What is the value of k?
+rationale:
+- type: paragraph
+  text: The difference of squares gives (x+3)(x−3)=x²−9, so matching x²−9+k with x²−2 gives −9+k=−2 and k=7. Alternatively, evaluating at x=0 gives the left side is −9+k and the right side is −2, again giving k=7. Enter 7.
+distractors:
+- value: '9'
+  error: ignores-target-constant
+  note: Sets −9+k=0, matching to x² rather than the specified x²−2.
+- value: '11'
+  error: adds-constant-magnitudes
+  note: Adds 9 and 2 instead of solving −9+k=−2.
+- value: '-7'
+  error: reverses-compensation-sign
+  note: Uses k=−(9−2), reversing the sign needed to raise −9 to −2.
+skeleton: Use a nonlinear identity and coefficient matching to determine a constant.
+params:
+  offset: 3
+  target_constant: 2
+task: What is the value of k?
+bindings:
+- in: stem
+  text: For all values of x, (x+<<offset>>)(x−<<offset>>)+k is equivalent to x²−<<target_constant>>. What is the value of k?
+key:
+- '7'

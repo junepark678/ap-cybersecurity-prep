@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q04
+slot:
+  number: 4
+  module: m1
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: rectangle-area-from-side-lengths
+  concept: area-formula
+  evidence_kind: labeled-figure
+  direction: find-area
+stem:
+- type: paragraph
+  text: The figure shows a rectangular panel with side lengths 3 units and 4 units. What is the area of
+    the panel, in square units?
+- type: figure
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. A rectangle’s area is the product of its side lengths: 3 × 4 = 12 square
+    units. The same result comes from 4 rows of 3 unit squares.'
+- type: paragraph
+  text: "Choice B is incorrect. Adds the length to the area: 3 × 4 + 3 = 15."
+- type: paragraph
+  text: "Choice C is incorrect. Adds four widths to the area: 3 × 4 + 4 × 4 = 28."
+- type: paragraph
+  text: "Choice D is incorrect. Triples the perimeter, then subtracts 3: 3 × 2(3 + 4) − 3 = 39."
+distractors:
+- option: B
+  error: adds-length-to-area
+  note: "Adds the length to the area: 3 × 4 + 3 = 15."
+- option: C
+  error: adds-four-widths-to-area
+  note: "Adds four widths to the area: 3 × 4 + 4 × 4 = 28."
+- option: D
+  error: triples-perimeter-minus-three
+  note: "Triples the perimeter, then subtracts 3: 3 × 2(3 + 4) − 3 = 39."
+skeleton: Multiply the two perpendicular side lengths of a rectangle to find its area.
+params:
+  length: 3
+  width: 4
+task: What is the area of the panel, in square units?
+bindings:
+- in: stem
+  text: The figure shows a rectangular panel with side lengths <<length>> units and <<width>> units. What
+    is the area of the panel, in square units?
+- in: figure
+  at: title
+  text: Rectangular panel
+- in: figure
+  at: segments.ab.label
+  text: '3'
+- in: figure
+  at: segments.bc.label
+  text: '4'
+options:
+  A: '12'
+  B: '15'
+  C: '28'
+  D: '39'
+key: A
+figure:
+  spec: figures/sat-4-m1-q04.fig.yaml
+  svg: figures/sat-4-m1-q04.svg
+  alt: 'Diagram: Rectangular panel. It shows 4 labelled points, 4 segments and 1 marked angle.'
+  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD.
+    Segment AB is labelled 3. Segment BC is labelled 4. Segment CD has no label. Segment DA has no label.
+    Angle DAB is marked as a right angle.
+calculator_path:
+- op: evaluate
+  expr: 3*4
+  reads: '12'

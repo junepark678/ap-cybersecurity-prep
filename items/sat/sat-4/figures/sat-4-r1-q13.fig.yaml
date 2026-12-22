@@ -1,0 +1,26 @@
+schema_version: 1
+id: sat-4-r1-q13
+kind: bar-graph
+title: Water lost from trays
+x_label: Plot condition
+y_label: Water lost (mL)
+categories:
+- Dry
+- Moist
+series:
+- id: covered
+  label: Covered
+  values:
+  - 18
+  - 12
+- id: uncovered
+  label: Uncovered
+  values:
+  - 42
+  - 20
+y:
+  min: 0
+  max: 50
+  step: 10
+scale: 4
+value_labels: true

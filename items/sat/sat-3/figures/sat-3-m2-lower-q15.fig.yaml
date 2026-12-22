@@ -1,0 +1,27 @@
+schema_version: 1
+id: sat-3-m2-lower-q15
+kind: function-graph
+title: Linear function
+window:
+  x:
+  - 0
+  - 3
+  y:
+  - 0
+  - 16
+grid:
+  step: 1
+scale: 28
+curves:
+- id: g
+  expr: 3*x+2
+  domain:
+  - 0
+  - 3
+points:
+- curve: g
+  x: 1
+  y: 5
+- curve: g
+  x: 3
+  y: 11

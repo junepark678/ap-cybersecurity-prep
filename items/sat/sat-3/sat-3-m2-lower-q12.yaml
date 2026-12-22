@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q12
+slot:
+  number: 12
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-initial-value-rate-model
+  concept: linear-equation-one-variable
+  evidence_kind: contextual-elevation
+  direction: find-initial-value
+stem:
+- type: paragraph
+  text: A weather sensor is at an elevation of 7 meters after rising at a constant rate of 5 meters per
+    hour for 6 hours. What was its elevation, in meters, before it began rising?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Let b be the initial elevation. The relationship is b + 5(6) = 7, so b +
+    30 = 7 and b = −23 meters. Checking, −23 + 30 = 7, the stated final elevation. Equivalently, the total
+    rise is 30 meters, so the initial elevation is 7 − 30 = −23 meters.
+- type: paragraph
+  text: 'Choice B is incorrect. Uses 5 hours instead of 6: 7 − 5(5) = −18.'
+- type: paragraph
+  text: 'Choice C is incorrect. Uses 4 meters per hour instead of 5: 7 − 4(6) = −17.'
+- type: paragraph
+  text: Choice D is incorrect. Reports the final elevation and does not subtract the rise.
+distractors:
+- option: B
+  error: uses-five-hours
+  note: 'Uses 5 hours instead of 6: 7 − 5(5) = −18.'
+- option: C
+  error: uses-four-meter-rate
+  note: 'Uses 4 meters per hour instead of 5: 7 − 4(6) = −17.'
+- option: D
+  error: reports-final-value
+  note: Reports the final elevation and does not subtract the rise.
+skeleton: Use a linear relationship between an initial value, a constant rate, and elapsed time to find
+  the initial value.
+params:
+  final: 7
+  rate: 5
+  hours: 6
+task: What was its elevation, in meters, before it began rising?
+bindings:
+- in: stem
+  text: A weather sensor is at an elevation of <<final>> meters after rising at a constant rate of <<rate>>
+    meters per hour for <<hours>> hours. What was its elevation, in meters, before it began rising?
+options:
+  A: '-23'
+  B: '-18'
+  C: '-17'
+  D: '7'
+key: A

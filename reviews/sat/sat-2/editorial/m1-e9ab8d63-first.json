@@ -1,0 +1,6 @@
+{
+  "sat-2-m1-q21": {
+    "answer": "B",
+    "observations": "The exponential model has initial value 5 and positive base 3 from 5b²=45. The ratio f(t)/g(t)=(5/64)2ᵗ increases, is below 1 at t=3 and above 1 at t=4. The positive-growth-factor clause reads as describing g, whose base is already printed. Standard exponential-model usage still gives a unique answer. The expression and choices are readable."
+  }
+}

@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: solve-contextual-linear-equation
+  concept: linear-equation-one-variable
+  evidence_kind: symbolic-and-numeric
+  direction: find-elapsed-time
+stem:
+- type: paragraph
+  text: A water tank contains 60 liters. After 5 minutes of draining at a constant rate, it contains 40 liters. After how many minutes from the start will it contain 12 liters?
+rationale:
+- type: paragraph
+  text: "Choice C is correct. In 5 minutes the tank loses 60 − 40 = 20 liters, so its drain rate is 20 ÷ 5 = 4 liters per minute. From the observed reading, it must lose 40 − 12 = 28 more liters, which takes 28 ÷ 4 = 7 minutes. Thus the total time is 5 + 7 = 12 minutes. Checking, 60 − 4(12) = 12."
+- type: paragraph
+  text: "Choice A is incorrect. Treats the observed amount, 40 liters, as the drain rate and divides the 48-liter total loss by 40, obtaining 1.2 minutes. Liters remaining are not liters drained per minute."
+- type: paragraph
+  text: "Choice B is incorrect. Calculates only the time after the 5-minute reading: (40 − 12) ÷ 4 = 7 minutes. The question asks for time from the start, so the initial 5 minutes must also be included."
+- type: paragraph
+  text: "Choice D is incorrect. Adds the initial amount divided by the rate to the observed 5 minutes: 60 ÷ 4 + 5 = 20 minutes, counting the first 5 minutes twice."
+distractors:
+- option: A
+  error: treats-observed-amount-as-rate
+  note: "Treats the observed 40 liters as a rate and computes (60 − 12) ÷ 40 = 1.2 minutes."
+- option: B
+  error: measures-only-after-observation
+  note: "Computes (40 − 12) ÷ 4 = 7 minutes after the observed reading, omitting the first 5 minutes."
+- option: D
+  error: double-counts-observed-time
+  note: "Computes 60 ÷ 4 + 5 = 20 minutes, adding the observed 5 minutes after already counting from the initial amount."
+skeleton: Set an initial amount minus a constant rate times elapsed time equal to a target amount.
+params:
+  initial: 60
+  observed: 40
+  elapsed: 5
+  target: 12
+task: After how many minutes
+bindings:
+- in: stem
+  text: A water tank contains <<initial>> liters. After <<elapsed>> minutes of draining at a constant rate, it contains <<observed>> liters. After how many minutes from the start will it contain <<target>> liters?
+options:
+  A: '1.2'
+  B: '7.0'
+  C: '12.0'
+  D: '20.0'
+key: C

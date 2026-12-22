@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-left-intersection-ordinates-after-translation
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: compare-ordinates-at-left-intersections
+stem:
+- type: paragraph
+  text: The graphs of \(y=(x-1)^2+5\) and \(y=−5x+16\) intersect at two points. A third graph is the line shifted up 2 units, \(y=−5x+16+2\). Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+rationale:
+- type: paragraph
+  text: >-
+    Choice D is correct. For the original line, set \( (x-1)^2+5=−5x+16 \), giving \(x^2+3x−10=0=(x+5)(x−2)\); its smaller solution is \(x=−5\), and its y-coordinate is 41. For the shifted line, \( (x-1)^2+5=−5x+18 \) gives \(x^2+3x−12=0\), whose smaller solution is \(x=(−3−\sqrt{57})/2≈−5.274917\). Substitution into \(−5x+18\) gives approximately 44.374586. Subtracting the original left ordinate without rounding gives 44.374586…−41=3.374586…, which rounds to 3.37.
+- type: paragraph
+  text: Choice A is incorrect. It reports the change in the left intersection's x-coordinate, about 0.274917, rounded to 0.27, instead of the change in y.
+- type: paragraph
+  text: "Choice B is incorrect. It compares the right intersections: the shifted system's right y-coordinate is about 6.625414, and 6.625414…−6=0.625414…, which rounds to 0.63."
+- type: paragraph
+  text: Choice C is incorrect. It reports the line's 2-unit vertical shift as 2.00, without accounting for the changed x-coordinate.
+distractors:
+- option: A
+  error: reports-left-x-change
+  note: The left x-coordinate changes by about |−5.274917−(−5)|=0.274917, which rounds to 0.27.
+- option: B
+  error: compares-right-intersections
+  note: The right y-coordinate changes from 6 to about 6.625414, so 6.625414…−6=0.625414… rounds to 0.63.
+- option: C
+  error: reports-line-translation
+  note: Reports the line's 2-unit vertical translation as the intersection ordinate change.
+skeleton: Solve each quadratic-line intersection, select the smaller x-coordinate in each system, evaluate both ordinates, and compare.
+params:
+  p: 1
+  a: 5
+  m: 5
+  b: 16
+  t: 2
+task: To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+bindings:
+- in: stem
+  text: The graphs of \(y=(x-<<p>>)^2+<<a>>\) and \(y=−<<m>>x+<<b>>\) intersect at two points. A third graph is the line shifted up <<t>> units, \(y=−<<m>>x+<<b>>+<<t>>\).
+- in: stem
+  text: Use a graphing tool to find the left intersection for each line. To the nearest hundredth, how much greater is the y-coordinate of the left intersection with the shifted line?
+- in: path
+  text: (x-<<p>>)^2+<<a>>
+- in: path
+  text: -<<m>>*x+<<b>>
+- in: path
+  text: -<<m>>*x+<<b>>+<<t>>
+options:
+  A: '0.27'
+  B: '0.63'
+  C: '2.00'
+  D: '3.37'
+key: D
+calculator_path:
+- op: plot
+  expr: (x-1)^2+5
+  reads: The parabola has vertex (1, 5).
+- op: plot
+  expr: -5*x+16
+  reads: In the window x=[−8,3], y=[0,50], the intersections are (−5,41) and (2,6); the left intersection is (−5,41).
+- op: plot
+  expr: -5*x+16+2
+  reads: In the same window, the intersections are approximately (−5.274917,44.374586) and (2.274917,6.625414); the left ordinate increase is 44.374586…−41=3.374586…, which rounds to 3.37.

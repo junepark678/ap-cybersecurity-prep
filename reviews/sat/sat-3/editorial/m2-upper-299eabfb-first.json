@@ -1,0 +1,70 @@
+{
+  "sat-3-m2-upper-q01": {
+    "answer": "B",
+    "note": "The intersections occur at x = 2 − 3 = −1 and x = 2 + 3 = 5. Their sum is 4."
+  },
+  "sat-3-m2-upper-q02": {
+    "answer": "D",
+    "note": "Substituting y = 2 leaves 5x = 45, so x = 9."
+  },
+  "sat-3-m2-upper-q03": {
+    "answer": "C",
+    "note": "The opposite side BC has length 10(4/5) = 8. The arcs, labels and sides in the SVG match the text alternative."
+  },
+  "sat-3-m2-upper-q05": {
+    "answer": "A",
+    "note": "Expanding gives x² + 9x + 14 minus x² + 8x + 15, which is x − 1."
+  },
+  "sat-3-m2-upper-q06": {
+    "answer": 6,
+    "note": "With b blue tokens, 4(b + 3) + 2b = 30 gives b = 3 and 6 red tokens."
+  },
+  "sat-3-m2-upper-q07": {
+    "answer": 0,
+    "note": "Both absolute changes are 3 from the three consistent SVG and text coordinates. 'How much greater' presupposes a strictly larger first change. Ask for the difference between the absolute changes."
+  },
+  "sat-3-m2-upper-q09": {
+    "answer": "C",
+    "note": "The right side is r² = 49, so the area is 49π."
+  },
+  "sat-3-m2-upper-q12": {
+    "answer": "C",
+    "note": "Removing 44 − 20 = 24 liters at 4 liters per minute takes 6 minutes."
+  },
+  "sat-3-m2-upper-q13": {
+    "answer": "C",
+    "note": "The coefficient is 12 − 6 + 2 = 8, and the constant is −8 − 15 − 8 = −31."
+  },
+  "sat-3-m2-upper-q14": {
+    "answer": "A",
+    "note": "For a right prism with the pictured triangle as base, base area is 24, hypotenuse 10, perimeter 24, height (288 − 48)/24 = 10 and volume 240. The SVG and text agree. State explicitly that it is a right prism and the triangle is its base."
+  },
+  "sat-3-m2-upper-q15": {
+    "answer": "C",
+    "note": "The SVG and text place the endpoints at (−4, −10) and (0, 2). The output −4 is midway, at x = −2, where the line crosses a grid intersection."
+  },
+  "sat-3-m2-upper-q16": {
+    "answer": "B",
+    "note": "Completing the square gives (x + 1)² + 4, minimized at x = −1."
+  },
+  "sat-3-m2-upper-q17": {
+    "answer": 4,
+    "note": "Elimination gives 47x = 329, so x = 7 and y = −3. The sum is 4."
+  },
+  "sat-3-m2-upper-q18": {
+    "answer": 3,
+    "note": "x² − 5 = ±4 gives x² = 9 or 1. Only x = 3 exceeds 2."
+  },
+  "sat-3-m2-upper-q19": {
+    "answer": "5/3",
+    "note": "SVG and text frequencies give 2, 2, 5, 5, 5, 8. The mean is 4.5 and the absolute deviations sum to 2(2.5) + 3(0.5) + 3.5 = 10, yielding 5/3 hours."
+  },
+  "sat-3-m2-upper-q20": {
+    "answer": "A",
+    "note": "The exterior angle gives P + Q = 132. Since Q = P + 28, Q = (132 + 28)/2 = 80."
+  },
+  "sat-3-m2-upper-q22": {
+    "answer": "D",
+    "note": "Equating the functions gives (x − 5)(x + 1) = 0. The graph intersections must be (−1, 21) and (5, 9), so the requested y is 21."
+  }
+}

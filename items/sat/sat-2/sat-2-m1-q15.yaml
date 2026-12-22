@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-quadratic-by-graph
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: find-positive-root
+stem:
+- type: paragraph
+  text: A machine's operating values are modeled by the equation \(x^2-6x=7\). A graphing calculator
+    displays the graph of \(y=x^2-6x-7\). What is the positive value of x at an x-intercept of the graph?
+rationale:
+- type: paragraph
+  text: Choice B is correct. At an x-intercept, \(x^2-6x-7=0\), so \((x-7)(x+1)=0\). The intercepts
+    are 7 and −1, so the positive x-intercept is 7. The graph confirms both crossings.
+- type: paragraph
+  text: Choice A is incorrect. Selects the negative x-intercept even though the question asks for the
+    positive value.
+- type: paragraph
+  text: Choice C is incorrect. Misreads the quadratic formula as \(\sqrt{64}+6/2=11\), leaving the
+    numerator ungrouped instead of dividing both terms by 2.
+- type: paragraph
+  text: Choice D is incorrect. Squares the correct positive root, reporting \(7^2=49\) instead of the root itself.
+distractors:
+- option: A
+  error: chooses-negative-root
+  note: Selects the negative x-intercept even though the question asks for the positive value.
+- option: C
+  error: inflates-root
+  note: Misreads the quadratic formula as \(\sqrt{64}+6/2=11\), leaving the numerator ungrouped.
+- option: D
+  error: squares-positive-root
+  note: Squares the correct positive root, reporting 7² = 49 instead of the root itself.
+skeleton: Graph the difference between the two sides of the equation and identify its positive zero.
+params:
+  b: 6
+  c: 7
+  power: 2
+task: What is the positive value of x at an x-intercept of the graph?
+bindings:
+- in: stem
+  text: A machine's operating values are modeled by the equation \(x^<<power>>-<<b>>x=<<c>>\). A graphing
+    calculator displays the graph of \(y=x^<<power>>-<<b>>x-<<c>>\). What is the positive value of x at
+    an x-intercept of the graph?
+- in: path
+  text: x^<<power>>-<<b>>*x-<<c>>
+options:
+  A: '-1'
+  B: '7'
+  C: '11'
+  D: '49'
+key: B
+calculator_path:
+- op: plot
+  expr: x^2-6*x-7
+  reads: the curve crosses the x-axis at x=-1 and x=7; the positive x-intercept is 7

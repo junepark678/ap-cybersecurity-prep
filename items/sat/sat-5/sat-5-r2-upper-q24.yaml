@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-trial-against-two-part-prediction
+  concept: flood-guide-prediction-partially-met
+  evidence_kind: trial-result
+  direction: identify-supported-and-unsupported-prediction-parts
+passage:
+  kind: text
+  paragraphs:
+  - A usability team compared two versions of a flood-preparation guide. Readers of the revised
+    guide found evacuation routes faster, but their next-day recall of warning signs matched that
+    of readers of the original. Before the trial, the team predicted that the revision would improve
+    both lookup speed and warning recall. The results therefore show that the revision ______.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: improved route lookup and warning recall, as predicted
+  B: worked equally well for every reader, although recall stayed unchanged
+  C: met its lookup prediction, but not its prediction for warning recall
+  D: increased recall by helping readers remember warning signs while navigating
+key: C
+support:
+  quotes:
+  - Readers of the revised guide found evacuation routes faster, but their next-day recall of warning
+    signs matched that of readers of the original.
+  - the team predicted that the revision would improve both lookup speed and warning recall.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The results meet the prediction for faster lookup but not the prediction
+    for improved next-day recall.
+- type: paragraph
+  text: Choice A is incorrect. The trial found no improvement in next-day recall, contrary to the
+    option’s claim that both predicted outcomes occurred.
+- type: paragraph
+  text: Choice B is incorrect. The passage does not report equal benefit for every reader; it reports
+    the overall lookup and recall results.
+- type: paragraph
+  text: Choice D is incorrect. Recall matched the original guide, and the trial does not establish
+    that route lookup caused any change in remembering.
+distractors:
+- option: A
+  error: overstates-prediction
+  note: The trial found no improvement in next-day recall, contrary to the option’s claim that both
+    predicted outcomes occurred.
+- option: B
+  error: unsupported-group-claim
+  note: The passage does not report equal benefit for every reader; it reports the overall lookup
+    and recall results.
+- option: D
+  error: unsupported-cause
+  note: Recall matched the original guide, and the trial does not establish that route lookup caused
+    any change in remembering.

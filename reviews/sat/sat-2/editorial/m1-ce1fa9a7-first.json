@@ -1,0 +1,5 @@
+{
+  "sat-2-m1-q10": "B. The total is 12+8b and the bounds are inclusive, so 36 ≤ 12+8b ≤ 76. A double inequality is exactly what the question asks to identify.",
+  "sat-2-m1-q21": "B. The positive growth factor is sqrt(24/6)=2, so f(t)=3·2^t. The ratio f/g=(4/3)^t/3 increases, is below 1 at t=3, and exceeds 1 at t=4.",
+  "sat-2-m1-q22": "A. Coincident lines have c=(10/6)k. Combining with c=2k−1 gives k=3 and c=5, hence kc=15. An all-zero second equation is excluded by c=2k−1."
+}

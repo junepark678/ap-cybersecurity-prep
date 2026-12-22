@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: embedded-dependent-clause
+  concept: embedded-concession-boundaries
+  evidence_kind: interrupted-main-clause
+  direction: close-concession
+passage:
+  kind: text
+  paragraphs:
+  - The conservator compared recordings from several positions around the old fort. The ridge listeners,
+    ______ still heard the recovered signal bell clearly. Visitors beside the lower courtyard wall
+    often missed its notes because a stone passage muffled the sound there. Open ground carried
+    the bell beyond the outer wall.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: although they stood farther from the bell than the courtyard visitors
+  B: although they stood farther from the bell than the courtyard visitors,
+  C: although; they stood farther from the bell than the courtyard visitors,
+  D: although they stood farther from the bell than the courtyard visitors.
+key: B
+support:
+  quotes:
+  - The ridge listeners, ______ still heard the recovered signal bell clearly.
+  convention: dependent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The opening comma and comma after the concessive although-clause enclose
+    it within the subject and predicate; the main clause then continues with “still heard.”
+- type: paragraph
+  text: Choice A is incorrect. Without a comma after the dependent although-clause, it runs into
+    the main predicate.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot follow although to separate it from the clause
+    it introduces.
+- type: paragraph
+  text: Choice D is incorrect. The period ends the sentence before its main predicate “still heard.”
+distractors:
+- option: A
+  error: missing-closing-comma
+  note: Without a comma after the dependent although-clause, it runs into the main predicate.
+- option: C
+  error: semicolon-after-subordinator
+  note: A semicolon cannot follow although to separate it from the clause it introduces.
+- option: D
+  error: period-breaks-main-clause
+  note: The period ends the sentence before its main predicate “still heard.”
