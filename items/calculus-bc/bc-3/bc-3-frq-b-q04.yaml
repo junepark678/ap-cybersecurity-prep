@@ -99,7 +99,7 @@ parts:
         methods: [ratio-test-endpoints, root-test-endpoints]
         examples:
           earning: {response: '\(1-3<x<1+3\), hence \(-2<x<4\).', verdict: 'Earned: center and radius give the open interval.'}
-          not_earning: {response: '\(-2≤x≤4\) since the ratio is at most one.', verdict: 'Not earned: the Ratio Test is inconclusive at endpoints.'}
+          not_earning: {response: '\(-2\le x\le 4\) since the ratio is at most one.', verdict: 'Not earned: the Ratio Test is inconclusive at endpoints.'}
       - id: b3
         skill_group: '3.B-3.D'
         kind: justification

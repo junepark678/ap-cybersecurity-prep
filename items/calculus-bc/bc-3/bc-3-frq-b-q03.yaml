@@ -118,9 +118,9 @@ parts:
     bindings: [{in: stem, text: 'Determine whether the improper integral \(\int_0^<<c_upper>> \frac{<<c_numerator>>}{\sqrt{x}(2+\sqrt{x})}\,dx\) converges or diverges. Justify your conclusion.'}]
     answer: {text: 'The integral converges.'}
     solution:
-      - {type: math-display, tex: '\int_0^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx=\lim_{a\to0^+}\int_a^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx'}
+      - {type: math-display, tex: '\int_0^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx=\lim_{a\to0^{+}}\int_a^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx'}
       - {type: math-display, tex: 'u=\sqrt{x},\quad dx=2u\,du,\quad \int_a^4\frac{dx}{\sqrt{x}(2+\sqrt{x})}=\int_{\sqrt{a}}^2\frac{2}{2+u}\,du'}
-      - {type: math-display, tex: '\lim_{a\to0^+}\int_{\sqrt{a}}^2\frac{2}{2+u}\,du=\left[2\ln(2+u)\right]_0^2=2\ln 2'}
+      - {type: math-display, tex: '\lim_{a\to0^{+}}\int_{\sqrt{a}}^2\frac{2}{2+u}\,du=\left[2\ln(2+u)\right]_0^2=2\ln 2'}
       - {type: paragraph, text: 'The finite one-sided limit shows that the improper integral converges. Alternatively, for \(x>0\), \(0<\frac{1}{\sqrt{x}(2+\sqrt{x})}\leq\frac{1}{2\sqrt{x}}\), and \(\int_0^4\frac{1}{2\sqrt{x}}\,dx\) converges.'}
     methods:
       - {name: truncated-integral-limit, summary: 'Replace the singular endpoint by a positive lower bound, evaluate after u=sqrt(x), and take the one-sided limit.'}
@@ -136,7 +136,7 @@ parts:
         not_earned: 'Treats 0 as an ordinary endpoint, reverses the one-sided limit, or gives a comparison that cannot establish convergence.'
         methods: [truncated-integral-limit, direct-comparison, limit-comparison]
         examples:
-          earning: {response: '\(\lim_{a\to0^+}\int_a^4 \frac{dx}{\sqrt{x}(2+\sqrt{x})}\)', verdict: 'Earned: the finite singular endpoint is represented by the correct one-sided limit.'}
+          earning: {response: '\(\lim_{a\to0^{+}}\int_a^4 \frac{dx}{\sqrt{x}(2+\sqrt{x})}\)', verdict: 'Earned: the finite singular endpoint is represented by the correct one-sided limit.'}
           not_earning: {response: '\(\int_0^4 \frac{dx}{\sqrt{x}(2+\sqrt{x})}\) with zero treated as an ordinary endpoint.', verdict: 'Not earned: zero is not an ordinary endpoint for this integrand.'}
       - id: c2
         skill_group: '3.B-3.D'

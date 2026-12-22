@@ -1052,7 +1052,7 @@ rows:
     solvers: []
 - item: bc-3-frq-b-q03
   response_format: paper
-  item_hash: 5adb99c9eca112bf06487639b1a1f44ce36f2b7f8347c543c20fc5a048b6499c
+  item_hash: 4e24c2fdeddb89cc08be18d15c2561fca05b0128de536515c004941c0a7ec079
   author:
     model: gpt-6-luna
     family: openai
@@ -1147,7 +1147,7 @@ rows:
     solvers: []
 - item: bc-3-frq-b-q04
   response_format: paper
-  item_hash: b30d41c3eaa411137e3493c99c1c77e331cc3e83fa2053e56c918d46c1bfdfb2
+  item_hash: 15e581be4eebe9e47a20fdf105f423ab420bf8b521b14ae15b847dbd726b60ae
   author:
     model: gpt-6-luna
     family: openai

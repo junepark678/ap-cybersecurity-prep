@@ -189,12 +189,12 @@ def _check_convergent_root(part: dict[str, Any], values: dict[str, Fraction]) ->
     need(
         solution[0]["tex"]
         == (r"\int_0^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx="
-            r"\lim_{a\to0^+}\int_a^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx")
+            r"\lim_{a\to0^{+}}\int_a^4\frac{1}{\sqrt{x}(2+\sqrt{x})}\,dx")
         and solution[1]["tex"]
         == (r"u=\sqrt{x},\quad dx=2u\,du,\quad "
             r"\int_a^4\frac{dx}{\sqrt{x}(2+\sqrt{x})}=\int_{\sqrt{a}}^2\frac{2}{2+u}\,du")
         and solution[2]["tex"]
-        == r"\lim_{a\to0^+}\int_{\sqrt{a}}^2\frac{2}{2+u}\,du=\left[2\ln(2+u)\right]_0^2=2\ln 2"
+        == r"\lim_{a\to0^{+}}\int_{\sqrt{a}}^2\frac{2}{2+u}\,du=\left[2\ln(2+u)\right]_0^2=2\ln 2"
         and r"0<\frac{1}{\sqrt{x}(2+\sqrt{x})}\leq\frac{1}{2\sqrt{x}}" in solution[3]["text"],
         "c: solution gives the one-sided substitution evaluation and integrable upper bound",
     )
