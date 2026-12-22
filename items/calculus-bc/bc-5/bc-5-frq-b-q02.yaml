@@ -101,32 +101,34 @@ parts:
   tags: {unit: 7, skill_groups: [1.C-1.D, 1.E-1.F]}
   stem:
   - type: paragraph
-    text: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the observed time. Give an exact expression with units.
-  task: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the observed time. Give an exact expression with units.
-  skeleton: Differentiate the fitted exponential model and evaluate its derivative at twice the observation time.
+    text: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the time of the later observation. Show how you set up the instantaneous rate, and give an exact expression with units.
+  task: Use the exponential model implied by the observations to find the instantaneous rate of change of the pigment mass at twice the time of the later observation. Show how you set up the instantaneous rate, and give an exact expression with units.
+  skeleton: Differentiate the fitted exponential model or use the proportional-rate equation, then evaluate the instantaneous rate at twice the time of the later observation.
   params: {}
   bindings: []
   answer: {text: '\(-\frac{128\ln(5/4)}{5}\) milligrams per hour.'}
   solution:
   - type: paragraph
     text: >-
-      The model is \(A(t)=120e^{-t\ln(5/4)/3}\), so
-      \(A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\). At twice the observed time,
-      \(t=6\), this is \(-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{128\ln(5/4)}{5}\)
+      The model is \(A(t)=120e^{-t\ln(5/4)/3}\), so the proportional-rate equation is
+      \(A'(t)=-\frac{\ln(5/4)}{3}A(t)\). Equivalently, differentiating the model gives
+      \(A'(t)=-\frac{\ln(5/4)}{3}120e^{-t\ln(5/4)/3}\). The later observation is at
+      \(t=3\), so twice its time is \(t=6\). Thus
+      \(A'(6)=-\frac{120\ln(5/4)}{3}(4/5)^2=-\frac{128\ln(5/4)}{5}\)
       milligrams per hour.
   methods:
-  - {name: exponential-instantaneous-rate, summary: Differentiate the fitted exponential model and evaluate at twice the observation time.}
+  - {name: exponential-instantaneous-rate, summary: Differentiate the fitted exponential model or use its proportional-rate equation and evaluate at twice the time of the later observation.}
   space: {pages: 1, fits: The derivative and exact substitution fit in a short sequence of equations.}
   rubric:
   - id: b1
     skill_group: 1.C-1.D
     kind: setup
-    earns: Differentiates the exponential model determined by the observations and sets up its derivative evaluated at twice the observed time, or an equivalent expression using the model's decay constant and mass at that time.
-    not_earned: Uses an average-rate quotient, evaluates at the wrong time, or gives no derivative setup.
+    earns: Sets up the instantaneous rate by differentiating the exponential model determined by the observations, or by using the proportional-rate equation with its decay constant, and evaluates that rate at twice the time of the later observation.
+    not_earned: Uses an average-rate quotient, evaluates at the wrong time, or gives no instantaneous-rate setup.
     methods: [exponential-instantaneous-rate]
-    setup: Differentiate the fitted model and evaluate at twice the observed time.
+    setup: Differentiate the fitted model or use its proportional-rate equation, then evaluate at twice the time of the later observation.
     examples:
-      earning: {response: "\\(A'(6)=-\\frac{\\ln(5/4)}{3}A(6)\\)", verdict: 'Earned: the derivative of the fitted model is evaluated at twice the observed time.'}
+      earning: {response: "\\(A'(t)=-\\frac{\\ln(5/4)}{3}A(t)\\), so \\(A'(6)=-\\frac{\\ln(5/4)}{3}A(6)\\)", verdict: 'Earned: the proportional-rate equation is evaluated at twice the time of the later observation.'}
       not_earning: {response: '\(\frac{96-120}{3}\)', verdict: 'Not earned: this is an average rate, not the requested instantaneous rate.'}
   - id: b2
     skill_group: 1.E-1.F
