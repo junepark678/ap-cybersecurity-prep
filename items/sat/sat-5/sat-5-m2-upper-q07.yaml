@@ -30,18 +30,18 @@ fingerprint:
   direction: sum-abscissas
 stem:
 - type: paragraph
-  text: Consider the system of equations \(y=x^{2}-6x+7\) and \(y=2x-3\). What is the sum of the \(x\)-coordinates
+  text: Consider the system of equations \(y=x^{2}-6x+7\) and \(y=3x-3\). What is the sum of the \(x\)-coordinates
     of the points where the graphs intersect?
 rationale:
 - type: paragraph
-  text: At an intersection, x²−6x+7=2x−3, so x²−8x+10=0. The sum of the roots is −(−8)/1=8. The quadratic formula gives 4−√6 and 4+√6, whose sum is also 8.
+  text: At an intersection, x²−6x+7=3x−3, so x²−9x+10=0. The quadratic formula gives x=(9−√41)/2 and x=(9+√41)/2, whose sum is 9; this also follows from the root-sum relationship −(−9)/1=9.
 distractors:
 - value: '4'
   error: halves-root-sum
-  note: Reports half of the sum of the two intersection abscissas.
+  note: Reports the mean of the two intersection abscissas instead of their sum.
 - value: '6'
   error: copies-parabola-coefficient
-  note: Uses the parabola coefficient magnitude before accounting for the line's 2x term.
+  note: Uses the parabola coefficient magnitude before accounting for the line's 3x term.
 - value: '10'
   error: uses-product-as-sum
   note: Uses the constant term of the rearranged quadratic as the root sum.
@@ -50,7 +50,7 @@ params:
   power: 2
   coef: 6
   constant: 7
-  line_slope: 2
+  line_slope: 3
   line_intercept: -3
 task: the sum of the
 bindings:
@@ -62,11 +62,11 @@ bindings:
 - in: path
   text: <<line_slope>>*x<<line_intercept>>
 key:
-- '8'
+- '9'
 calculator_path:
 - op: plot
   expr: x^2-6*x+7
   reads: The parabola.
 - op: plot
-  expr: 2*x-3
-  reads: The horizontal line; their intersections are read from the graph.
+  expr: 3*x-3
+  reads: The sloped line, not a horizontal line. Use a viewing window that includes both crossings, locate each intersection, read its x-coordinate as (9−√41)/2 and (9+√41)/2, and add them to get 9.

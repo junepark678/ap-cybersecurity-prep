@@ -33,24 +33,24 @@ stem:
   text: Which expression is equivalent to \(4x(3x-5) + 7x(2-x)\)?
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Distributing gives 12x² − 6x + 5x, which combines to 12x² − x. Substitution
-    checks: at x=1 both the original and simplified expressions equal 11; at x=2 both equal 46.'
+  text: 'Choice B is correct. Distributing gives 12x² − 20x + 14x − 7x², which combines to 5x² − 6x. Substitution
+    checks: at x=1 both the original and simplified expressions equal −1; at x=2 both equal 8.'
 - type: paragraph
   text: Choice A is incorrect. Combines −20x and 14x as −34x rather than −6x.
 - type: paragraph
-  text: Choice C is incorrect. Adds 4 and 3 instead of multiplying for the first quadratic coefficient, then leaves the second quadratic term out.
+  text: Choice C is incorrect. Adds 4 and 3 instead of multiplying for the first quadratic coefficient, and drops the entire second product, giving 7x² − 20x.
 - type: paragraph
-  text: Choice D is incorrect. Combines the linear terms correctly but omits the −7x² term from the second product.
+  text: Choice D is incorrect. Keeps the first product and drops the entire second product, including its +14x and −7x² terms, giving 12x² − 20x.
 distractors:
 - option: A
   error: adds-linear-terms
   note: Combines −20x and 14x as −34x rather than −6x.
 - option: C
   error: adds-coefficients-omits-term
-  note: Adds 4 and 3 instead of multiplying for the first quadratic coefficient, then leaves the second quadratic term out.
+  note: Adds 4 and 3 instead of multiplying for the first quadratic coefficient, and drops the entire second product, giving 7x² − 20x.
 - option: D
   error: omits-final-term
-  note: Combines the linear terms correctly but omits the −7x² term from the second product.
+  note: Keeps the first product and drops the entire second product, including its +14x and −7x² terms, giving 12x² − 20x.
 skeleton: Distribute a monomial across a binomial, then combine like terms.
 params:
   outer: 4
