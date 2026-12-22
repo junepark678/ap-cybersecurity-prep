@@ -25,8 +25,8 @@ def q19():
                 "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
                 "and then "
                 "at <<rate2>> liters per minute for <<mins>> minutes. Then "
-                "<<drained>>/<<drain_denominator>> of the liquid is drained. If "
-                "<<liters_per_gallon>> liters make one gallon, how many gallons remain?",
+                "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
+                "<<liters_per_gallon>> liters per gallon as an estimate, how many gallons remain?",
             ),
             bound(
                 "path",
@@ -46,9 +46,14 @@ def q19():
     need(Fraction(item["calculator_path"][0]["reads"]) == answer, "calculator result is inaccurate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == answer])
-    wrong = {"B": Fraction(second_fill, lpg), "C": Fraction(delivered, lpg), "D": remaining * lpg}
+    wrong = {
+        "B": Fraction(delivered - Fraction(drained, drain_denominator), lpg),
+        "C": Fraction(delivered, lpg),
+        "D": remaining * lpg,
+    }
     for letter, value in wrong.items():
         need(opts[letter] == value, f"q19 distractor {letter} does not reproduce")
+    need(answer < opts["B"] < opts["C"] < opts["D"], "q19 options are not strictly ascending")
     return record(
         "exact",
         f"({rate1}×{mins}+{rate2}×{mins})×(1−{drained}/{drain_denominator})÷{lpg}={answer}",
@@ -249,8 +254,9 @@ def test_changed_parameter_is_rejected():
                     "An empty tank is filled at <<rate1>> liters per minute for <<mins>> minutes "
                     "and then "
                     "at <<rate2>> liters per minute for <<mins>> minutes. Then "
-                    "<<drained>>/<<drain_denominator>> of the liquid is drained. If "
-                    "<<liters_per_gallon>> liters make one gallon, how many gallons remain?",
+                    "<<drained>>/<<drain_denominator>> of the liquid is drained. Using "
+                    "<<liters_per_gallon>> liters per gallon as an estimate, "
+                    "how many gallons remain?",
                 ),
                 bound(
                     "path",
