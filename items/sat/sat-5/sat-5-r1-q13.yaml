@@ -24,17 +24,21 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: choose-data-to-support-claim
-  concept: end-to-end-point-and-relative-change
+  concept: endpoint-and-relative-change-comparison
   evidence_kind: bar-graph
-  direction: compare-absolute-and-relative-decreases
+  direction: compare-endpoint-and-relative-decreases
 passage:
   kind: text
   paragraphs:
-  - A regional council compared the share of eligible homes joining an insulation-grant program
-    with the percentage decline in average monthly electricity use in three districts. Each district
-    had 100 eligible homes. The graph shows both measures for Alder, Juniper, and Rowan; building
-    ages varied, so the council treats the comparison as descriptive. To assess whether the program
-    contributed to changes, it plans to compare household participation with weather records.
+  - A regional council tracked enrollment in an insulation-grant program and changes in household
+    electricity use in three districts. Each district had 100 eligible homes, and the council recorded
+    the share that joined the program. Separately, it estimated the percentage decline in average
+    monthly electricity use after insulation work. Alder, Juniper, and Rowan differed in building
+    age and winter exposure, so the council describes the figures as a comparison rather than proof
+    that the grants caused the changes. The bars report both measures for each district. Council
+    members want to summarize how the two measures changed from the first district to the last and
+    compare each change with its own starting value. They plan to examine weather records and building
+    ages in a later analysis before drawing conclusions about the program.
 stem:
 - type: paragraph
   text: Which choice correctly gives the two end-to-end decreases and identifies which measure had
@@ -51,42 +55,36 @@ options:
 key: A
 support:
   quotes:
-  - The graph shows both measures for Alder, Juniper, and Rowan; building ages varied, so the council
-    treats the comparison as descriptive.
+  - The bars report both measures for each district.
 rationale:
 - type: paragraph
-  text: Choice A is correct. From Alder to Rowan, participation decreases from 68% to 20% (48 percentage
-    points) and electricity-use decline from 18% to 4% (14 percentage points). Relative to Alder,
-    these are 48/68, about 71%, and 14/18, about 78%, respectively; electricity-use decline has
-    the larger relative decrease.
+  text: Choice A is correct. From Alder to Rowan, participation decreases from 68% to 20% (48 points)
+    and electricity-use decline from 18% to 4% (14 points). Relative to Alder, the decreases are
+    48/68, about 71%, and 14/18, about 78%; electricity-use decline has the larger relative decrease.
 - type: paragraph
-  text: Choice B is incorrect. The absolute decreases are 68% − 20% = 48 percentage points and 18%
-    − 4% = 14 percentage points. But the relative decreases are about 71% for participation (48/68)
-    and 78% for electricity-use decline (14/18), so participation is not larger.
+  text: Choice B is incorrect. The point changes are correct, but the relative decreases are about
+    71% for participation and 78% for electricity-use decline.
 - type: paragraph
-  text: 'Choice C is incorrect. The figures 24 and 7 percentage points are the Alder-to-Juniper
-    changes (68% − 44% and 18% − 11%), not the end-to-end changes. The relative decrease comparison
-    also favors electricity-use decline: about 78% versus about 71%.'
+  text: Choice C is incorrect. Both single adjacent steps have changes of 24 participation points
+    and 7 electricity-use-decline points; the requested Alder-to-Rowan changes are 48 and 14.
 - type: paragraph
-  text: Choice D is incorrect. The 24- and 7-percentage-point values describe only Alder to Juniper,
-    not Alder to Rowan. And participation’s relative decrease is about 71% (48/68), below electricity-use
-    decline’s about 78% (14/18).
+  text: Choice D is incorrect. Both single adjacent steps have changes of 24 and 7 points, while
+    the full Alder-to-Rowan changes are 48 and 14. The relative decrease is also larger for electricity-use
+    decline (about 78%) than for participation (about 71%).
 distractors:
 - option: B
-  error: second-decline-subtraction
-  note: The absolute decreases are 68% − 20% = 48 percentage points and 18% − 4% = 14 percentage
-    points. But the relative decreases are about 71% for participation (48/68) and 78% for electricity-use
-    decline (14/18), so participation is not larger.
+  error: reversed-relative-ranking
+  note: The point changes are correct, but the relative decreases are about 71% for participation
+    and 78% for electricity-use decline.
 - option: C
-  error: first-decline-level
-  note: 'The figures 24 and 7 percentage points are the Alder-to-Juniper changes (68% − 44% and
-    18% − 11%), not the end-to-end changes. The relative decrease comparison also favors electricity-use
-    decline: about 78% versus about 71%.'
+  error: adjacent-step-values
+  note: Both single adjacent steps have changes of 24 participation points and 7 electricity-use-decline
+    points; the requested Alder-to-Rowan changes are 48 and 14.
 - option: D
-  error: second-participation-level
-  note: The 24- and 7-percentage-point values describe only Alder to Juniper, not Alder to Rowan.
-    And participation’s relative decrease is about 71% (48/68), below electricity-use decline’s
-    about 78% (14/18).
+  error: adjacent-step-and-ranking
+  note: Both single adjacent steps have changes of 24 and 7 points, while the full Alder-to-Rowan
+    changes are 48 and 14. The relative decrease is also larger for electricity-use decline (about
+    78%) than for participation (about 71%).
 figure:
   spec: figures/sat-5-r1-q13.fig.yaml
   svg: figures/sat-5-r1-q13.svg
