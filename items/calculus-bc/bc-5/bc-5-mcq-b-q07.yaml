@@ -21,37 +21,37 @@ slot:
   planned_key: C
   fingerprint: {task_shape: estimate, given: table, concept: accumulated-amount-from-rate-table}
 stem:
-  - {type: paragraph, text: 'A reservoir starts with 20 liters. Its signed rate R(t), in liters per minute, is listed at unequal intervals. Estimate the reservoir amount at t=6 minutes using the trapezoidal rule.'}
+  - {type: paragraph, text: 'A basin starts with 20 liters. Its signed net flow rate R(t), in liters per minute, is listed at unequal intervals. Estimate the basin amount at t=6 minutes using the trapezoidal rule.'}
   - type: table
-    columns: ['Time t (minutes)', 'Signed rate R(t) (liters per minute)']
+    columns: ['Time t (minutes)', 'Signed net flow rate R(t) (liters per minute)']
     rows:
       - ['0', '4']
       - ['1', '−2']
       - ['3', '3']
-      - ['6', '−1']
-    alt: 'Table of values. Time t (minutes) = 0, Signed rate R(t) (liters per minute) = 4; Time t (minutes) = 1, Signed rate R(t) (liters per minute) = −2; Time t (minutes) = 3, Signed rate R(t) (liters per minute) = 3; Time t (minutes) = 6, Signed rate R(t) (liters per minute) = −1.'
+      - ['6', '1']
+    alt: 'Table of values. Time t (minutes) = 0, Signed net flow rate R(t) (liters per minute) = 4; Time t (minutes) = 1, Signed net flow rate R(t) (liters per minute) = −2; Time t (minutes) = 3, Signed net flow rate R(t) (liters per minute) = 3; Time t (minutes) = 6, Signed net flow rate R(t) (liters per minute) = 1.'
 options:
   A: '\(22\)'
-  B: '\(24\)'
-  C: '\(25\)'
+  B: '\(27\)'
+  C: '\(28\)'
   D: '\(29\)'
 key: C
 solution:
-  - {type: paragraph, text: 'Estimate the signed change on each unequal interval, then add those changes to the starting amount: (1)(4+(−2))/2 + (2)((−2)+3)/2 + (3)(3+(−1))/2 = 1 + 1 + 3 = 5 liters. The reservoir therefore contains about 20 + 5 = 25 liters at t=6.'}
+  - {type: paragraph, text: 'Estimate the signed change on each unequal interval, then add those changes to the starting amount: (1)(4+(−2))/2 + (2)((−2)+3)/2 + (3)(3+1)/2 = 1 + 1 + 6 = 8 liters. The basin therefore contains about 20 + 8 = 28 liters at t=6.'}
 methods:
   - {name: trapezoidal-rule-from-table, summary: 'For each unequal interval, multiply the average of its endpoint signed rates by the interval width, add the signed changes, and add the result to the initial amount.'}
 distractors:
   - {option: A, error: omit-final-interval, note: 'Omits the final interval: 20 + 1(4+(−2))/2 + 2((−2)+3)/2 = 22.'}
-  - {option: B, error: omit-first-interval, note: 'Omits the first interval: 20 + 2((−2)+3)/2 + 3(3+(−1))/2 = 24.'}
+  - {option: B, error: use-common-interval-width, note: 'Uses the average width 2 for all three intervals: 20 + 2(4+(−2))/2 + 2((−2)+3)/2 + 2(3+1)/2 = 27.'}
   - {option: D, error: left-endpoint-sum, note: 'Uses left-endpoint rectangles: 20 + 1(4) + 2(-2) + 3(3) = 29.'}
 skeleton: 'Estimate the final amount from a starting amount and signed rate-table values using trapezoids on unequal intervals.'
-params: {initial: 20, start: 0, mid1: 1, mid2: 3, end: 6, r0: 4, r1: -2, r2: 3, r3: -1}
+params: {initial: 20, start: 0, mid1: 1, mid2: 3, end: 6, r0: 4, r1: -2, r2: 3, r3: 1}
 scenario: {setting: basin inflow monitoring, objects: [basin, inflow sensor, water]}
 bindings:
-  - {in: stem, at: '0', text: 'A reservoir starts with 20 liters. Its signed rate R(t), in liters per minute, is listed at unequal intervals. Estimate the reservoir amount at t=<<end>> minutes using the trapezoidal rule.'}
-  - {in: stem, at: '0', text: 'A reservoir starts with <<initial>> liters.'}
+  - {in: stem, at: '0', text: 'A basin starts with 20 liters. Its signed net flow rate R(t), in liters per minute, is listed at unequal intervals. Estimate the basin amount at t=<<end>> minutes using the trapezoidal rule.'}
+  - {in: stem, at: '0', text: 'A basin starts with <<initial>> liters.'}
   - {in: stem, at: '1.columns.0', text: 'Time t (minutes)'}
-  - {in: stem, at: '1.columns.1', text: 'Signed rate R(t) (liters per minute)'}
+  - {in: stem, at: '1.columns.1', text: 'Signed net flow rate R(t) (liters per minute)'}
   - {in: stem, at: '1.rows.0.0', text: '<<start>>'}
   - {in: stem, at: '1.rows.0.1', text: '<<r0>>'}
   - {in: stem, at: '1.rows.1.0', text: '<<mid1>>'}
@@ -60,4 +60,4 @@ bindings:
   - {in: stem, at: '1.rows.2.1', text: '<<r2>>'}
   - {in: stem, at: '1.rows.3.0', text: '<<end>>'}
   - {in: stem, at: '1.rows.3.1', text: '<<r3>>'}
-task: 'Estimate the reservoir amount at t=6 minutes using the trapezoidal rule.'
+task: 'Estimate the basin amount at t=6 minutes using the trapezoidal rule.'

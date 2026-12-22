@@ -35,15 +35,15 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
             bound(
                 "stem",
                 (
-                    "A reservoir starts with 20 liters. Its signed rate R(t), in "
-                    "liters per minute, is listed at unequal intervals. Estimate the reservoir "
+                    "A basin starts with 20 liters. Its signed net flow rate R(t), in "
+                    "liters per minute, is listed at unequal intervals. Estimate the basin "
                     "amount at t=<<end>> minutes using the trapezoidal rule."
                 ),
                 "0",
             ),
-            bound("stem", "A reservoir starts with <<initial>> liters.", "0"),
+            bound("stem", "A basin starts with <<initial>> liters.", "0"),
             bound("stem", "Time t (minutes)", "1.columns.0"),
-            bound("stem", "Signed rate R(t) (liters per minute)", "1.columns.1"),
+            bound("stem", "Signed net flow rate R(t) (liters per minute)", "1.columns.1"),
             *[
                 bound("stem", f"<<{name}>>", f"1.rows.{row}.{col}")
                 for row, pair in enumerate(
@@ -54,7 +54,7 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     need(
-        (start, mid1, mid2, end, r0, r1, r2, r3) == (0, 1, 3, 6, 4, -2, 3, -1),
+        (start, mid1, mid2, end, r0, r1, r2, r3) == (0, 1, 3, 6, 4, -2, 3, 1),
         "frozen bound inputs",
     )
     need(initial == 20, "starting amount")
@@ -70,18 +70,20 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     trapezoids = sum(changes)
     final_amount = initial + trapezoids
     need(
-        changes == [1, 1, 3] and trapezoids == 5 and final_amount == 25,
+        changes == [1, 1, 6] and trapezoids == 8 and final_amount == 28,
         "signed interval changes and final amount",
     )
     options = {k: float(bc_items.plain_option(v)) for k, v in item["options"].items()}
-    need(options == {"A": 22, "B": 24, "C": 25, "D": 29}, "all choices")
+    need(options == {"A": 22, "B": 27, "C": 28, "D": 29}, "all choices")
     keyed(item, [letter for letter, value in options.items() if value == final_amount])
     need(item["key"] == item["slot"]["planned_key"] == "C", "key agrees with frozen plan")
+    common_width = initial + 2 * sum((a + b) / 2 for a, b in zip(values, values[1:]))
     distractor_values = {
         "A": initial + changes[0] + changes[1],
-        "B": initial + changes[1] + changes[2],
+        "B": common_width,
         "D": initial + sum(float(w) * v for w, v in zip(widths, values[:-1])),
     }
+    need(common_width == 27, "common-width calculation is a distinct wrong answer")
     need(
         all(options[k] == v for k, v in distractor_values.items()),
         "each distractor reproduces its named error",
@@ -89,13 +91,17 @@ def check_q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
     errors = {d["option"]: d["error"] for d in item["distractors"]}
     need(
         errors
-        == {"A": "omit-final-interval", "B": "omit-first-interval", "D": "left-endpoint-sum"},
+        == {
+            "A": "omit-final-interval",
+            "B": "use-common-interval-width",
+            "D": "left-endpoint-sum",
+        },
         "distractor labels identify the computed errors",
     )
     need(item["slot"]["check"] == "exact", "frozen check type")
     return record(
         "exact",
-        "25",
+        "28",
         ["sum-of-unequal-interval-trapezoids", "add-signed-change-to-initial-amount"],
     )
 
