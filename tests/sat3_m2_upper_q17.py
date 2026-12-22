@@ -150,7 +150,7 @@ def q19(item):
 
 
 def q20(item):
-    e, k = inputs(
+    base, k = inputs(
         item,
         "e",
         "k",
@@ -158,28 +158,36 @@ def q20(item):
         bindings=[
             bound(
                 "stem",
-                "In triangle \\(PQR\\), the interior angle at \\(Q\\) is <<k>> degrees greater than the interior angle at \\(P\\). The exterior angle at \\(R\\) measures \\(<<e>>\\) degrees. What is the measure, in degrees, of the interior angle at Q?",  # noqa: E501
+                "In triangle \\(PQR\\), segments \\(PR\\) and \\(QR\\) extend past \\(R\\) to "
+                "\\(S\\) and \\(T\\). In triangle \\(RST\\), \\(RS=RT\\) and angle RST "
+                "measures <<e>> "
+                "degrees. In triangle \\(PQR\\), angle \\(Q\\) is <<k>> degrees greater than "
+                "angle \\(P\\). "
+                "What is the measure, in degrees, of the interior angle at Q?",
             )
         ],
     )
-    p = (e - k) / 2
+    need((base, k) == (66, 28), "q20 extension angle or difference changed")
+    r = 180 - 2 * base
+    need(r == 48, "isosceles extension triangle vertex angle differs")
+    remote_sum = 180 - r
+    p = (remote_sum - k) / 2
     q = p + k
-    r = 180 - e
-    need(p + q == e and p + q + r == 180, "angle relations fail")
+    need(p + q + r == 180 and q - p == k, "triangle sum or angle difference fails")
     need((p, q, r) == (Fraction(52), Fraction(80), Fraction(48)), "angle solution changed")
     opts = numeric_options(item)
     keyed(item, [letter for letter, value in opts.items() if value == q])
     wrong = {
-        "adds-full-difference-after-halving": e / 2 + k,
-        "subtracts-half-difference-from-exterior": e - k / 2,
-        "reports-exterior-angle": e,
+        "reports-p-angle": p,
+        "uses-base-angle-for-q": base,
+        "adds-difference-to-base-angle": base + k,
     }
     for d0 in item["distractors"]:
         need(opts[d0["option"]] == wrong[d0["error"]], f"{d0['error']} does not reproduce")
     return record(
         "exact",
-        f"remote angles {p},{q}; linear pair gives R={r}",
-        ["exterior angle theorem and difference", "triangle angle sum after linear pair"],
+        f"isosceles vertex angle={r}; vertical angle={r}; remote angles {p},{q}",
+        ["isosceles triangle and vertical angles", "triangle sum and difference"],
     )
 
 
@@ -332,7 +340,7 @@ def test_changed_param_fails():
 )
 def test_changed_assigned_keys_fail(item_id, fn):
     item = load(item_id)
-    item["key"] = "D" if item_id.endswith("q20") else "A"
+    item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         fn(item)
 
