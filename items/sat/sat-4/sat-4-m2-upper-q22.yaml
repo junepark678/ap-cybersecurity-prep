@@ -24,51 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: common-factor-polynomial-simplification
+  task_shape: cancellation-condition-polynomial-simplification
   concept: equivalent-expressions
   evidence_kind: symbolic
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \((2x-5)^2-(2x+5)(2x-5)\)?
+  text: In the polynomial \(P(x)=(2x-3)^2+cx+5\), the coefficient of \(x\) is 0. Which expression is equivalent to \(P(x)-(2x+3)(2x-3)\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Let the common factor be (2x − 5). Factoring gives (2x − 5)[(2x − 5) − (2x
-    + 5)] = (2x − 5)(−10) = −20x + 50. By expansion, the first square is 4x² − 20x + 25 and the product
-    is 4x² − 25; subtracting also gives −20x + 50.
+  text: Choice C is correct. Expanding \((2x-3)^2\) gives \(4x^2-12x+9\), so the zero coefficient condition is \(-12+c=0\), hence \(c=12\). Thus \(P(x)=4x^2+14\). Since \((2x+3)(2x-3)=4x^2-9\), the requested difference is 23.
 - type: paragraph
-  text: 'Choice A is incorrect. Reverses the order inside the bracket: (2x − 5)[(2x + 5) − (2x − 5)] =
-    (2x − 5)(10) = 20x − 50.'
+  text: Choice A is incorrect. Expands the product as \(4x^2+9\) instead of using the difference of squares, resulting in 5.
 - type: paragraph
-  text: Choice B is incorrect. Finds the correct coefficient from multiplying by −10 but changes (−10)(−5)
-    to −50, giving −20x − 50.
+  text: Choice B is incorrect. Determines \(c=12\) but subtracts \(P(x)\) from the product in the reverse order, giving \(-23\).
 - type: paragraph
-  text: Choice D is incorrect. After factoring to (2x − 5)(−10), multiplies −10 by the constant correctly
-    but multiplies the x term by −2 instead, giving −4x + 50.
+  text: Choice D is incorrect. Omits the added constant 5 when forming \(P(x)\), so it uses \(P(x)=4x^2+9\); subtracting \(4x^2-9\) then gives 18.
 distractors:
 - option: A
-  error: reverses-subtraction-order
-  note: 'Reverses the order inside the bracket: (2x − 5)[(2x + 5) − (2x − 5)] = (2x − 5)(10) = 20x − 50.'
+  error: product-sign-error
+  note: Expands the product as \(4x^2+9\) instead of using the difference of squares, resulting in 5.
 - option: B
-  error: sign-error-constant
-  note: Finds the correct coefficient from multiplying by −10 but changes (−10)(−5) to −50, giving −20x
-    − 50.
+  error: reverses-subtraction-order
+  note: Determines \(c=12\) but subtracts \(P(x)\) from the product in the reverse order, giving \(-23\).
 - option: D
-  error: fails-to-multiply-leading-term
-  note: After factoring to (2x − 5)(−10), multiplies −10 by the constant correctly but multiplies the
-    x term by −2 instead, giving −4x + 50.
-skeleton: Recognize a common factor, use a difference of squares or distribute, and simplify the resulting
-  polynomial.
+  error: omits-added-constant
+  note: Uses \(P(x)=4x^2+9\), omitting the added constant 5; subtracting \(4x^2-9\) then gives 18.
+skeleton: Use a cancellation condition to determine a missing polynomial coefficient, then simplify a difference involving a related product.
 params:
-  a: 2
-  b: 5
+  binomial_coefficient: 2
+  constant: 3
+  added_constant: 5
+  zero_linear_coefficient: 0
 task: Which expression is equivalent to
 bindings:
 - in: stem
-  text: Which expression is equivalent to \((<<a>>x-<<b>>)^2-(<<a>>x+<<b>>)(<<a>>x-<<b>>)\)?
+  text: In the polynomial \(P(x)=(<<binomial_coefficient>>x-<<constant>>)^2+cx+<<added_constant>>\), the coefficient of \(x\) is <<zero_linear_coefficient>>. Which expression is equivalent to \(P(x)-(<<binomial_coefficient>>x+<<constant>>)(<<binomial_coefficient>>x-<<constant>>)\)?
 options:
-  A: \(20x-50\)
-  B: \(-20x-50\)
-  C: \(-20x+50\)
-  D: \(-4x+50\)
+  A: 5
+  B: -23
+  C: 23
+  D: 18
 key: C
