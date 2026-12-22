@@ -36,9 +36,9 @@ passage:
     home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
 stem:
 - type: paragraph
-  text: Which choice is the best inference about the novelist's approach?
+  text: Which detail most directly shows that the visitor felt uneasy in the room?
 options:
-  A: The novelist uses ordinary details and the visitor’s response to create unease.
+  A: The visitor pauses by the radiator and asks whether anyone else is home.
   B: The novelist planned to reveal a visible danger hidden in the room.
   C: The visitor leaves because the hallway carries a smell of oranges.
   D: The novelist removed every sensory detail from the finished chapter.
@@ -50,9 +50,8 @@ support:
   - the visitor leaves before dusk
 rationale:
 - type: paragraph
-  text: Choice A is correct. The visitor pauses by the radiator, asks if anyone else is home, and
-    leaves before dusk; these actions make the familiar room feel unsettling without confirming
-    a threat.
+  text: Choice A is correct. Pausing and asking whether anyone else is home directly show the visitor's
+    unease; the passage does not confirm a threat.
 - type: paragraph
   text: Choice B is incorrect. The visitor’s question raises uncertainty, but no danger is revealed
     and no other person appears.
