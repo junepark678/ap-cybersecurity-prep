@@ -75,7 +75,7 @@ bindings:
     program passed a skills check. In a comparison group, <<comparison_pass>> of <<comparison_total>>
     passed. By how many percentage points was the pass rate higher in the practice group?
 options:
-  A: '10'
+  A: '8'
   B: '15'
   C: '38'
   D: '43'

@@ -24,47 +24,44 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: difference-of-squares-linearization
+  task_shape: distribute-and-combine-like-terms
   concept: equivalent-expressions
   evidence_kind: symbolic-expression
-  direction: simplify-square-difference
+  direction: simplify-linear-expression
 stem:
 - type: paragraph
-  text: Which expression is equivalent to \((x+6)^{2}-(x-6)^{2}\)?
+  text: Which expression is equivalent to \(3(x+4)+2x\)?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Using the difference of squares, the expression is ((x + 6) − (x − 6))((x
-    + 6) + (x − 6)) = 12 · 2x = 24x. Expanding separately also gives x² + 12x + 36 − (x² − 12x + 36) =
-    24x.
+  text: "Choice D is correct. Distribute 3 to get 3x + 12, then combine like terms: 3x + 12 + 2x = 5x + 12."
 - type: paragraph
-  text: Choice A is incorrect. Keeps the 12x term from the first square but drops the subtraction of the
-    second square.
+  text: Choice A is incorrect. Distributes 3 to x but omits its contribution of 12.
 - type: paragraph
-  text: Choice B is incorrect. Combines the two linear contributions as 12x + 6x rather than 12x + 12x.
+  text: Choice B is incorrect. Adds 3 and 4 to get 7 for the constant instead of multiplying them to get 12.
 - type: paragraph
-  text: Choice C is incorrect. Uses 10x as the combined linear contribution, then doubles it to obtain
-    20x.
+  text: Choice C is incorrect. Combines 3x and 2x as 6x instead of 5x.
 distractors:
 - option: A
-  error: half-linear-coefficient
-  note: Keeps the 12x term from the first square but drops the subtraction of the second square.
+  error: omits-distributed-constant
+  note: Distributes 3 to x but omits its contribution of 12.
 - option: B
-  error: adds-instead-of-doubling
-  note: Combines the two linear contributions as 12x + 6x rather than 12x + 12x.
+  error: adds-constant-factors
+  note: Adds 3 and 4 to get 7 for the constant instead of multiplying them to get 12.
 - option: C
-  error: uses-shift-as-factor
-  note: Uses 10x as the combined linear contribution, then doubles it to obtain 20x.
-skeleton: Expand the two squared binomials and combine like terms, or use the difference of squares.
+  error: misadds-x-coefficients
+  note: Combines 3x and 2x as 6x instead of 5x.
+skeleton: Distribute the coefficient across the parentheses, then combine like terms.
 params:
-  shift: 6
-  power: 2
+  coefficient: 3
+  addend: 4
+  extra_x: 2
 task: Which expression is equivalent to
 bindings:
 - in: stem
-  text: Which expression is equivalent to \((x+<<shift>>)^{<<power>>}-(x-<<shift>>)^{<<power>>}\)?
+  text: Which expression is equivalent to \(<<coefficient>>(x+<<addend>>)+<<extra_x>>x\)?
 options:
-  A: 12x
-  B: 18x
-  C: 20x
-  D: 24x
+  A: 5x + 4
+  B: 5x + 7
+  C: 6x + 12
+  D: 5x + 12
 key: D
