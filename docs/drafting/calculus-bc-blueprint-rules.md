@@ -203,9 +203,9 @@ So both solvers dissenting with outcome `agree`, a revised item with the old has
 
 [`bc-checks/3`](review-model-lines.md) is the explicit review protocol for new
 draft evidence on frozen forms 2–5. The [BC-1 replacement decision](review-model-lines.md#bc-1-series-replacement)
-on #336 reserves `bc-checks/4` for the new #516 series investigation. It adds
-a required `predecessor_sha256` and enforces the three revision links, original
-slot and retained history. Earlier BC-1 evidence stays under version 2.
+on #336 reserves `bc-checks/4` for the #516 series investigation and required Euler retest. It adds
+a required `predecessor_sha256` and enforces the five revision links, original
+slots and retained history, including the prior Euler decision. Earlier BC-1 evidence stays under version 2.
 All three protocols share the row layout below.
 
 `reviews/calculus-bc/<form>/checks.yaml` has `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256` (the SHA-256 of the form file's bytes), and four lists.

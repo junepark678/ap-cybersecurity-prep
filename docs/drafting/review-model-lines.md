@@ -63,22 +63,31 @@ ready for completion.
 The historical BC-1 pilot at `81f5369f` retains its original `bc-checks/2`
 cross-provider requirement. The decision on [#336](https://github.com/junepark678/ap-cybersecurity-prep/issues/336)
 allows `bc-checks/4` only for the [#516](https://github.com/junepark678/ap-cybersecurity-prep/issues/516)
-replacement of all three parts of `bc-1-frq-b-q04`. It carries forward
-the frozen slot, historical decisions and the other 62 response identities.
-The original seals, answers, ledger and scores remain available in Git at
-that revision. The draft for this replacement starts with no solves.
+replacement of all three parts of `bc-1-frq-b-q04` and its mandatory
+Euler retest. The first attempt preserved the other 62 response identities
+but failed on parts (a) and (b) of `bc-1-frq-b-q03`. Part (b) is editorial.
+An agreeing third answer cannot resolve the disagreement on that slot.
+The #336 follow-up requires both linked prompts to be revised. The rejected
+ledger, scores and returns remain in Git at `1ea62031`.
 
-The predecessor ledger digest, unchanged history and the three old and new
+The current ledger preserves the frozen slots, all 60 other responses,
+historical decisions and both prior Euler hashes. Both new decisions must
+list Terra as the original dissenter. The older A008 decision remains
+intact under `prior_adjudication`. The original pilot seals, ledger and
+scores are preserved at `81f5369f`. Both drafts start with no solves.
+
+The predecessor ledger digest, retained history and the five old and new
 hash pairs are pinned in `tools/apcy/bc_recheck.py`. Use the version 3
 independence, count and dissent rules, plus separate fresh student-only
 packets for Astra and Terra covering every response. Neither line authored or
 edited the items. Commit both complete tables and their seals before Luna
-scores the written work independently. In case of dissent, a fresh,
-isolated Luna session may supply a third blind whole-form return. Commit
-that table and its seal before a separate Astra session scores it. No
-line scores its own work. The solver, scorer and adjudicator for any
-dissent must be distinct. Retain the original decision for each unchanged
-response with new dissent in `prior_adjudication`, including a null value
+scores the written work independently. The rejected sitting also included a
+supplemental Luna return scored by a separate Astra session. That return
+remains in the rejected history. Completion checks accept only the new
+pair at their recorded seals. No line scores its own work. The solver,
+scorer and adjudicator for any dissent must be distinct.
+Retain the original decision for each newly
+revised Euler response in `prior_adjudication`, including a null value
 where no earlier decision existed. All solvers must agree on all
 revised parts. Retain any dissent elsewhere and require two eligible
 agreeing lines before attributing a solver error. Run completion with the

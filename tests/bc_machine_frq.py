@@ -1128,7 +1128,7 @@ B03_PARTS: PartConstants = {
         [bound("stem", r"\(x = <<x_init>>\)"), bound("stem", r"\(f(<<a_end>>)\)")],
     ),
     "b": (
-        r"Is the approximation less than \(f(1)\) or greater than \(f(1)\)",
+        r"State and justify an inequality between the final Euler estimate and \(f(1)\)",
         [
             bound(
                 "stem",
@@ -1137,7 +1137,7 @@ B03_PARTS: PartConstants = {
             ),
             bound(
                 "stem",
-                r"Is the approximation less than \(f(<<b_end>>)\) or greater than \(f(<<b_end>>)\)",
+                r"between the final Euler estimate and \(f(<<b_end>>)\)",
             ),
         ],
     ),

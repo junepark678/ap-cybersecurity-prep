@@ -1,6 +1,6 @@
 """The one BC-1 series replacement authorized by #336 for #516.
 
-All pins below refer to 81f5369f (the last /2 ledger) and c38b75bf (new source).
+All pins below refer to 81f5369f (the last /2 ledger) with c38b75bf and 2697261e.
 Validation also runs in source archives, without a Git history.
 """
 
@@ -27,15 +27,24 @@ REPLACEMENT = {
     "b": "ba64fc1ca168db0f68358a02c1db6a4a5e15abed0c24bead1c02cfd9f0188d71",
     "c": "5dd63458a36765b8c69c4fd6bd0c28dc1efa973b7055c6009ddc707d53f37040",
 }
-HISTORY = "3347b0142e7992e7ee6a2d7d9a3acbaf629877656d9c2f46ab119b0ddefc817b"
-OLD_SEALS = {
-    "6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a",
-    "147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256",
+EULER = "bc-1-frq-b-q03"
+EULER_EDITS = {
+    "a": (
+        "7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f",
+        "a13a77ef7378f518f068aab2235dc40c4bbb67ad9f6f3ac875f54104e5690568",
+        ["gpt-terra"],
+    ),
+    "b": (
+        "c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70",
+        "8ae847aa64f4f595fb1c2f74c1242efcd476d1ac51cecee8ae0b543290ec30b8",
+        ["gpt-terra"],
+    ),
 }
-# The two replacement tables were committed before scoring in 0e6081bb.
+HISTORY = "3347b0142e7992e7ee6a2d7d9a3acbaf629877656d9c2f46ab119b0ddefc817b"
+# The two replacement tables were committed before scoring in 1d981393.
 SOLVER_SEALS = {
-    "gpt-astra": "c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a",
-    "gpt-terra": "8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8",
+    "gpt-astra": "804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274",
+    "gpt-terra": "9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9",
 }
 
 
@@ -45,7 +54,9 @@ def history_digest(ledger: dict[str, Any]) -> str:
         [
             row["item"],
             row.get("part"),
-            row["item_hash"],
+            row["adjudication"]["supersedes_hash"]
+            if "prior_adjudication" in row and row["adjudication"]
+            else row["item_hash"],
             row["author"],
             row.get("prior_adjudication", row["adjudication"]),
         ]
@@ -70,15 +81,38 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
         "bc-1",
         "the approved BC-1 predecessor ledger",
     )
-    require(history_digest(ledger) == HISTORY, "bc-1", "the 62 retained rows and their history")
+    require(
+        history_digest(ledger) == HISTORY,
+        "bc-1",
+        "the 62 original non-series identities and their history",
+    )
+    euler_slots = [entry["slot_sha256"] for entry in ledger["inventory"] if entry["id"] == EULER]
+    require(
+        euler_slots == ["e06352ec146b10c47d0c75230226759c0595c1dc709036c0f909e5e0902d6e2d"],
+        EULER,
+        "the frozen Euler slot",
+    )
     for row in ledger["rows"]:
-        if "prior_adjudication" in row:
+        edit = EULER_EDITS.get(row.get("part")) if row["item"] == EULER else None
+        if edit is None:
             require(
-                row["item"] != SERIES
-                and (row["adjudication"] or {}).get("outcome") == "solver-error",
+                "prior_adjudication" not in row,
                 row["item"],
-                "a preserved decision only on an unchanged response with new dissent",
+                "only the two Euler rows have earlier decisions",
             )
+            continue
+        old, new, dissent = edit
+        decision = row["adjudication"] or {}
+        require(
+            "prior_adjudication" in row
+            and row["item_hash"] == new
+            and decision.get("by") == ["gpt-6.3-astra"]
+            and decision.get("outcome") == "item-revised"
+            and decision.get("supersedes_hash") == old
+            and decision.get("superseded_dissenting_lines") == dissent,
+            EULER,
+            "the approved Euler revision with the full original dissent",
+        )
     slots = [entry["slot_sha256"] for entry in ledger["inventory"] if entry["id"] == SERIES]
     require(slots == [SLOT], SERIES, "the frozen series slot")
     rows = [row for row in ledger["rows"] if row["item"] == SERIES]
@@ -95,7 +129,8 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
             "the accepted replacement content and author",
         )
         require(
-            decision.get("outcome") == "item-revised"
+            decision.get("by") == ["gpt-6.3-astra"]
+            and decision.get("outcome") == "item-revised"
             and decision.get("supersedes_hash") == ORIGINAL[part]
             and decision.get("superseded_dissenting_lines") == [],
             location,
@@ -106,12 +141,11 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
 
 def check_returns(ledger: dict[str, Any]) -> list[Violation]:
     """A form-wide seal identifies one whole student table, including the new parts."""
-    seals = SOLVER_SEALS.copy()
     problems = []
     for row in ledger["rows"]:
         solves = row["solves"]
         lines = {actor_line(solve["solver"]) for solve in solves}
-        if not SOLVER_SEALS.keys() <= lines:
+        if lines != SOLVER_SEALS.keys() or len(lines) != len(solves):
             problems.append(
                 Violation(
                     "ledger replacement",
@@ -124,7 +158,7 @@ def check_returns(ledger: dict[str, Any]) -> list[Violation]:
             line = actor_line(solve["solver"])
             if line is not None:
                 digest = solve["sealed_sha256"]
-                if digest in OLD_SEALS or seals.setdefault(line, digest) != digest:
+                if SOLVER_SEALS.get(line) != digest:
                     problems.append(
                         Violation(
                             "ledger replacement",
@@ -133,17 +167,15 @@ def check_returns(ledger: dict[str, Any]) -> list[Violation]:
                             "one new whole-form seal per line",
                         )
                     )
-            # The original pair was scored by Luna before the additional sitting.
-            expected = "gpt-astra" if line == "gpt-luna" else "gpt-luna"
             if "part" in row and (
-                not solve.get("scorer") or actor_line(solve["scorer"]) != expected
+                not solve.get("scorer") or actor_line(solve["scorer"]) != "gpt-luna"
             ):
                 problems.append(
                     Violation(
                         "ledger replacement",
                         row["item"],
                         "invalid scorer",
-                        f"independent scoring by {expected}",
+                        "independent Luna scoring",
                     )
                 )
     return problems

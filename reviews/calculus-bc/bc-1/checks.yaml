@@ -147,7 +147,7 @@ inventory:
   state: checked
 - id: bc-1-frq-b-q04
   slot_sha256: 30d8d09342b61fd74fbcebc1f6a5b6ccc6bab4419deb3664f9f78ff0d417b559
-  state: drafted
+  state: checked
 events:
 - id: bc-1-E001
   phase: plan
@@ -190,35 +190,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
     answer: D
     value: null
-    method: Product rule gives (3x^2-2)cos x + (x^3-2x)(-sin x).
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
-    answer: D
-    value: null
-    method: 'Product rule: derivative of x^3−2x is 3x^2−2; derivative of cos x is
-      −sin x.'
+    method: The product rule gives (3x^2-2)cos x + (x^3-2x)(-sin x), since the derivative
+      of cos x is -sin x.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
     answer: D
     value: null
-    method: 'Product rule: derivative of x^3-2x is 3x^2-2 and derivative of cos x
-      is -sin x.'
+    method: 'Product rule: derivative is (3x^2-2)cos x -(x^3-2x)sin x.'
     seconds: 3
     agrees: true
   machine:
@@ -253,8 +241,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q02
@@ -270,33 +258,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
     answer: A
     value: null
-    method: Rationalize to get 8/(sqrt(25+24x)+5), which tends to 8/10.
+    method: Multiplying by the conjugate and canceling 3x gives 8/(sqrt(25+24x)+5)
+      for x nonzero. At the limit this is 8/10 = 0.80.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
-    answer: A
-    value: null
-    method: 'Rationalize: 24x/[3x(√(25+24x)+5)] → 8/10 = 0.80.'
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
     answer: A
     value: null
-    method: Rationalizing gives 24/[3(sqrt(25+24x)+5)], which tends to 24/30=0.8.
+    method: Rationalizing gives 24/[3(sqrt(25+24x)+5)], tending to 24/30=0.80.
     seconds: 3
     agrees: true
   machine:
@@ -327,8 +305,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q03
@@ -344,33 +322,22 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
     answer: B
     value: null
-    method: The antiderivative 2e^(3x) gives 2(4^3-1)=126.
-    seconds: 2
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
-    answer: B
-    value: null
-    method: Antiderivative is 2e^(3x); evaluate 2(4^3−1)=126.
+    method: The antiderivative 2e^(3x) gives 2(4^3-1)=2(63)=126.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
     answer: B
     value: null
-    method: An antiderivative is 2e^(3x); evaluation gives 2(4^3-1)=126.
+    method: An antiderivative is 2e^(3x); the bounds give 2(4^3-1)=126.
     seconds: 3
     agrees: true
   machine:
@@ -401,8 +368,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 2, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q04
@@ -418,29 +385,19 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
     answer: B
     value: null
-    method: First term 140(0.09)=12.6 and ratio 0.3, so the sum is 12.6/(1-0.3)=18.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
-    answer: B
-    value: null
-    method: First term is 140(0.3)^2=12.6 and ratio 0.3, so sum is 12.6/(1−0.3)=18.
+    method: The geometric series starts at 140(0.3)^2=12.6 and has ratio 0.3 with
+      absolute value less than 1. Its sum is 12.6/(1-0.3)=18.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
     answer: B
     value: null
@@ -476,8 +433,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q05
@@ -493,36 +450,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
     answer: C
     value: null
-    method: At x=3, f' changes from positive to negative, so f has a relative maximum
-      there.
-    seconds: 9
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
-    answer: C
-    value: null
-    method: At x=3, f′ changes from positive to negative, so f has a relative maximum.
-    seconds: 9
+    method: Only at x=3 does f' change from positive to negative, so f goes from increasing
+      to decreasing there. At 0 the change is reversed, and at 5 the sign stays negative.
+    seconds: 8
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
     answer: C
     value: null
-    method: At x=3 the derivative changes from positive to negative, so f has a relative
-      maximum.
-    seconds: 3
+    method: The graph of f prime changes from positive to negative at x=3, giving
+      a relative maximum.
+    seconds: 9
     agrees: true
   machine:
     kind: exact
@@ -558,8 +504,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 9, gpt-6-luna 9, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 8 s and Terra recorded 9 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A001
@@ -587,34 +533,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
     answer: C
     value: null
-    method: By the chain rule g'(3)=f'(f(3))f'(3)=f'(8)7=11(7)=77.
+    method: By the chain rule g'(3)=f'(f(3))f'(3)=f'(8)f'(3)=11*7=77.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
-    answer: C
-    value: null
-    method: 'Chain rule: g′(3)=f′(f(3))f′(3)=f′(8)·7=11·7=77.'
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
     answer: C
     value: null
-    method: Chain rule gives f-prime(f(3)) times f-prime(3) = f-prime(8) times 7 =
-      77.
+    method: The chain rule gives g prime(3)=f prime(f(3)) f prime(3)=f prime(8) times
+      7=77.
     seconds: 3
     agrees: true
   machine:
@@ -645,8 +580,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q07
@@ -661,35 +596,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
     answer: B
     value: null
-    method: The segments are horizontal along x=0 and y=1, with positive slope for
-      x>0 and y>1, as for x(y-1).
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
-    answer: B
-    value: null
-    method: Slopes are zero along x=0 and y=1, matching x(y−1); signs also match.
-    seconds: 8
+    method: The segments are horizontal all along x=0 and y=1. Only x(y-1) vanishes
+      on both lines, and its negative slope at (1,0) matches the field.
+    seconds: 7
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
     answer: B
     value: null
-    method: Slopes vanish throughout x=0 and y=1, and the sign agrees with x(y-1).
-    seconds: 3
+    method: Slopes vanish on x=0 and y=1, and are positive at (1,2), matching x(y-1).
+    seconds: 8
     agrees: true
   machine:
     kind: structural
@@ -723,8 +647,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 8, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 7 s and Terra recorded 8 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q08
@@ -740,33 +664,22 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
     answer: D
     value: null
-    method: dy/dx=(7 cos t+13)/(2 cos t+3)=20/5=4 at t=0.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
-    answer: D
-    value: null
-    method: dy/dt=7cos t+13 and dx/dt=2cos t+3; at 0 their ratio is 20/5=4.
+    method: dy/dx=(7cos t+13)/(2cos t+3). At t=0 this gives 20/5=4.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
     answer: D
     value: null
-    method: dy/dx=(7cos t+13)/(2cos t+3), which equals 20/5=4 at t=0.
+    method: dy/dx=(7 cos t+13)/(2 cos t+3), which equals 20/5=4 at t=0.
     seconds: 3
     agrees: true
   machine:
@@ -797,8 +710,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q09
@@ -813,34 +726,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
     answer: B
     value: null
-    method: With u=1-3x^2 and du=-6x dx, the antiderivative is -(1/6)ln|u|+C.
+    method: Let u=1-3x^2, so du=-6x dx. Integrating gives -(1/6) integral du/u=-(1/6)ln|1-3x^2|+C.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
-    answer: B
-    value: null
-    method: With u=1−3x², du=−6x dx, so the antiderivative is −(1/6)ln|u|.
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
     answer: B
     value: null
-    method: Substitute u=1-3x^2, so du=-6x dx; the integral is -ln|u|/6.
-    seconds: 3
+    method: With u=1-3x^2, du=-6x dx, so the integral is -ln|1-3x^2|/6+C.
+    seconds: 4
     agrees: true
   machine:
     kind: structural
@@ -875,8 +777,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q10
@@ -891,36 +793,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
     answer: D
     value: null
-    method: The magnitudes decrease for n>2 to 0, so the alternating series converges.
-      Their ratio to 1/n tends to 1, so absolute convergence fails by limit comparison.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
-    answer: D
-    value: null
-    method: Terms approach zero and decrease for n>2, so the alternating series converges;
-      absolute terms are asymptotic to 1/n and diverge.
+    method: For b(x)=x/(x^2+4), b'(x)=(4-x^2)/(x^2+4)^2<0 for x>2, and b tends to
+      0, so the alternating series converges. Since b(n)/(1/n) tends to 1, limit comparison
+      with the harmonic series shows absolute divergence.
     seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
     answer: D
     value: null
-    method: n/(n^2+4) tends to zero and eventually decreases, while it is asymptotic
-      to 1/n; thus convergence is conditional.
+    method: n/(n^2+4) tends to 0 and decreases for n>2, so the alternating series
+      converges; limit comparison with 1/n proves absolute divergence.
     seconds: 3
     agrees: true
   machine:
@@ -953,8 +844,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 4 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q11
@@ -970,35 +861,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
     answer: C
     value: null
-    method: The quadratic term of e^(10x) is 50x^2 and the constant and linear terms
-      cancel, leaving limit 50/5=10.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
-    answer: C
-    value: null
-    method: The quadratic term of e^(10x) is (10x)^2/2=50x², and 50x²/(5x²)=10.
-    seconds: 5
+    method: The Maclaurin series e^(10x)=1+10x+50x^2+O(x^3) leaves 50x^2+O(x^3) in
+      the numerator. Division by 5x^2 gives a limit of 10.
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
     answer: C
     value: null
-    method: The exponential expansion has e^(10x)-1-10x = 50x^2+o(x^2), giving limit
-      10.
+    method: The exponential expansion gives e^(10x)-1-10x=50x^2+O(x^3), so the limit
+      is 10.
     seconds: 3
     agrees: true
   machine:
@@ -1029,8 +909,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 5, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 4 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q12
@@ -1045,37 +925,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
     answer: D
     value: null
-    method: The left limit is 3 while the right limit is 1. The two-sided limit does
-      not exist.
-    seconds: 19
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
-    answer: D
-    value: null
-    method: The left-hand limit is 3 and the right-hand limit is 1, so the two-sided
-      limit does not exist.
-    seconds: 8
+    method: The left limit is 3 at the hollow point, while the right limit is 1 at
+      the filled point. The unequal one-sided limits rule out a two-sided limit and
+      thus continuity.
+    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
     answer: D
     value: null
-    method: The left limit is 3 and the right limit is 1, so the two-sided limit does
-      not exist.
-    seconds: 3
+    method: The left-hand limit is 3 and the right-hand limit is 1, so the two-sided
+      limit does not exist.
+    seconds: 9
     agrees: true
   machine:
     kind: none
@@ -1109,8 +978,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 19, gpt-6-luna 8,
-        gpt-6.1-terra 3.
+      detail: 'Astra recorded 6 s and Terra recorded 9 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q13
@@ -1126,35 +995,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
     answer: D
     value: null
-    method: Each squared trig function averages 1/2 over three full periods, so the
-      mean is 9+14/2+22/2=27.
-    seconds: 8
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
-    answer: D
-    value: null
-    method: Over one full number of periods, each squared trig function averages 1/2;
-      average is 9+7+11=27.
+    method: Power reduction gives f(x)=27-4cos(6pi x). Its integral over [0,1] is
+      27 since sin(6pi)=sin(0)=0, and the interval length is 1.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
     answer: D
     value: null
-    method: Both squared trigonometric functions average 1/2 over three half-periods,
+    method: Over [0,1], both sin squared and cos squared average 1/2 over three periods,
       so the average is 9+7+11=27.
     seconds: 3
     agrees: true
@@ -1186,8 +1043,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 8, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q14
@@ -1203,34 +1060,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
     answer: B
     value: null
-    method: f'=(x-6)e^x and f''=(x-5)e^x, which is positive for x>5.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
-    answer: B
-    value: null
-    method: f′=e^x(x−6), so f″=e^x(x−5); since e^x>0, concave up for x>5.
-    seconds: 4
+    method: The product rule gives f'=(x-6)e^x and f''=(x-5)e^x. Since e^x>0 everywhere,
+      f'' is positive exactly when x>5.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
     answer: B
     value: null
-    method: f double-prime is (x-5)e^x, which is positive precisely for x>5.
-    seconds: 3
+    method: f prime=(x-6)e^x and f double prime=(x-5)e^x; the latter is positive exactly
+      when x>5.
+    seconds: 5
     agrees: true
   machine:
     kind: exact
@@ -1260,8 +1108,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A002
@@ -1286,36 +1134,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
     answer: C
     value: null
-    method: Integrating from 0 to t and adding (1,5) yields x=1+3(e^(2t)-1)/2, y=5+2t^2.
-    seconds: 21
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
-    answer: C
-    value: null
-    method: Integrating velocity gives x=(3/2)e^(2t)+C and y=2t²+C₂; initial position
-      yields C=−1/2 and C₂=5.
-    seconds: 4
+    method: Integrating the components gives x=(3/2)e^(2t)+C and y=2t^2+D. From (x(0),y(0))=(1,5),
+      C=1-3/2=-1/2 and D=5.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
     answer: C
     value: null
-    method: Integrating velocity yields (3/2)e^(2t)+C and 2t^2+D; initial position
-      gives C=-1/2 and D=5.
-    seconds: 15
+    method: Integrating velocity and applying x(0)=1, y(0)=5 gives x=(3/2)e^(2t)-1/2
+      and y=2t^2+5.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -1349,8 +1186,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 21, gpt-6-luna 4,
-        gpt-6.1-terra 15.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q16
@@ -1366,34 +1203,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
     answer: C
     value: null
-    method: This is (12/5) times the derivative of ln x at 8, so the limit is 12/(5*8)=0.3.
+    method: With k=12h the limit is (12/5) times the derivative of ln x at x=8. This
+      is (12/5)(1/8)=3/10.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
-    answer: C
-    value: null
-    method: The numerator’s first-order change is (12/8)h; dividing by 5h gives 12/40=0.300.
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
     answer: C
     value: null
-    method: The numerator has derivative 12/8 at h=0; dividing by 5 gives 3/10.
-    seconds: 8
+    method: The numerator has derivative 12/8 at h=0; dividing by 5 yields 12/40=0.300.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1423,8 +1250,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        8.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q17
@@ -1439,36 +1266,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
     answer: A
     value: null
-    method: Integrate by parts with u=x and v=-cos(3x)/3 to get -x cos(3x)/3 + sin(3x)/9
-      + C.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
-    answer: A
-    value: null
-    method: Integration by parts with u=x and dv=sin(3x)dx gives −x cos(3x)/3 + sin(3x)/9
-      + C.
-    seconds: 4
+    method: Integrate by parts with u=x, dv=sin(3x)dx, v=-cos(3x)/3. This gives -x
+      cos(3x)/3 + (1/3) integral cos(3x)dx = -x cos(3x)/3+sin(3x)/9+C.
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
     answer: A
     value: null
-    method: Integration by parts with u=x and dv=sin(3x)dx gives -x cos(3x)/3+sin(3x)/9+C.
-    seconds: 4
+    method: Integration by parts with u=x and dv=sin(3x)dx yields -x cos(3x)/3+sin(3x)/9+C.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -1502,8 +1317,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 5 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q18
@@ -1518,36 +1333,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
     answer: B
     value: null
-    method: Ratio test gives |2x+1|<3, or -2<x<1. At -2 the alternating harmonic series
-      converges, while at 1 the harmonic series diverges.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
-    answer: B
-    value: null
-    method: Let z=(2x+1)/3. Σzⁿ/n converges for −1≤z<1, which gives −2≤x<1.
-    seconds: 6
+    method: The root test gives |2x+1|/3, below 1 for -2<x<1 and above 1 outside the
+      closed interval. At -2 the alternating harmonic series converges, and at 1 the
+      harmonic series diverges.
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
     answer: B
     value: null
-    method: Absolute convergence holds when |2x+1|<3; at x=-2 the alternating harmonic
-      series converges, while at x=1 the harmonic series diverges.
-    seconds: 21
+    method: Absolute convergence holds for |2x+1|<3. At x=-2 the series is alternating
+      harmonic and converges; at x=1 it is harmonic and diverges.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1580,8 +1385,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 6, gpt-6.1-terra
-        21.
+      detail: 'Astra recorded 4 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q19
@@ -1597,34 +1402,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
     answer: A
     value: null
-    method: Implicit differentiation gives 2x+10y y'+7=0, so y'=-(6+7)/20=-0.65.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
-    answer: A
-    value: null
-    method: 'Differentiate implicitly: (2x+7)+10y y′=0; at (3,2), y′=−13/20=−0.65.'
-    seconds: 4
+    method: Implicit differentiation gives 2x+10y y'+7=0. At (3,2), y'=-(6+7)/20=-13/20=-0.65.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
     answer: A
     value: null
-    method: Implicit differentiation gives 2x+10y y-prime+7=0, hence y-prime=-13/20=-0.65.
-    seconds: 3
+    method: Implicit differentiation gives 2x+10y y prime+7=0, so at (3,2), y prime=-(6+7)/20=-0.65.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -1654,8 +1448,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q20
@@ -1670,35 +1464,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
     answer: B
     value: null
-    method: By the mean value theorem on [2,6], some c in (2,6) has f'(c)=(16-10)/(6-2)=3/2.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
-    answer: B
-    value: null
-    method: By the Mean Value Theorem on [2,6], some c∈(2,6) has f′(c)=(16−10)/(6−2)=3/2.
-    seconds: 4
+    method: Differentiability ensures continuity on [2,6] and differentiability on
+      (2,6), so by the mean value theorem some c in (2,6) has f'(c)=(16-10)/(6-2)=3/2.
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
     answer: B
     value: null
-    method: By the mean value theorem on [2,6], f-prime(c)=(16-10)/(6-2)=3/2 for some
-      interior c.
-    seconds: 3
+    method: By the mean value theorem on [2,6], some c in (2,6) has f prime(c)=(16-10)/(6-2)=3/2.
+    seconds: 6
     agrees: true
   machine:
     kind: none
@@ -1731,8 +1514,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 5 s and Terra recorded 6 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q21
@@ -1748,34 +1531,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
     answer: D
     value: null
-    method: Evaluate -500/(x+5)^3 from 0 to b and take b to infinity to get 0+500/125=4.
-    seconds: 17
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
-    answer: D
-    value: null
-    method: An antiderivative is −500/(x+5)^3; from 0 to ∞ this is 500/125=4.
+    method: Integrating to b gives [-500/(x+5)^3] from 0 to b = -500/(b+5)^3 + 500/125.
+      Taking b to infinity gives 4.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
     answer: D
     value: null
-    method: An antiderivative is -500/(x+5)^3; its improper limit gives 500/125=4.
-    seconds: 3
+    method: An antiderivative is -500/(x+5)^3. Its limit at infinity is 0, giving
+      500/125=4.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -1805,8 +1579,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 17, gpt-6-luna 3,
-        gpt-6.1-terra 3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q22
@@ -1821,34 +1595,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
     answer: A
     value: null
-    method: Separating and integrating gives ln(P/3)=sin(2t)/2, so P=3 exp(sin(2t)/2).
+    method: Separate variables as dP/P=cos(2t)dt. Integration using P(0)=3 on the
+      positive branch gives ln(P/3)=sin(2t)/2, hence P=3e^(sin(2t)/2).
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
-    answer: A
-    value: null
-    method: 'Separate variables: ln P=(1/2)sin(2t)+C; P(0)=3 gives P=3e^((1/2)sin(2t)).'
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
     answer: A
     value: null
-    method: Separating variables gives ln P = (1/2)sin(2t)+C; P(0)=3 gives P=3 exp((1/2)sin(2t)).
-    seconds: 3
+    method: Separating variables gives ln P=(1/2)sin(2t)+C; P(0)=3 gives P=3e^((1/2)sin(2t)).
+    seconds: 4
     agrees: true
   machine:
     kind: structural
@@ -1881,8 +1645,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q23
@@ -1898,37 +1662,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
     answer: A
     value: null
-    method: Cable length L=20 gives 12h'=LL'=-30. Dolly-to-light distance d=15 satisfies
-      15d'=9(7)+12h'=63-30=33, hence d'=2.2 ft/s.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
-    answer: A
-    value: null
-    method: 'Cable: L²=16²+y² gives y′=(20/12)(−1.5)=−2.5. Dolly-to-light distance
-      s=√(9²+y²)=15, so s′=(9·7+12·(−2.5))/15=2.2.'
-    seconds: 6
+    method: Cable L satisfies L^2=16^2+h^2 so L=20 and h'=LL'/h=20(-1.5)/12=-2.5.
+      Dolly distance d obeys d^2=x^2+h^2, giving d=15 and d'=(9*7+12*(-2.5))/15=33/15=2.2
+      ft/s.
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
     answer: A
     value: null
-    method: Cable length is 20, so 12y-prime=20(-1.5)=-30. Distance to dolly is 15,
-      with rate (9(7)+12(-2.5))/15=2.2.
-    seconds: 3
+    method: Cable length is 20, so 12 h prime=20(-1.5), giving h prime=-2.5. The dolly
+      distance is 15 and its rate is (9(7)+12(-2.5))/15=2.2 ft/s.
+    seconds: 5
     agrees: true
   machine:
     kind: exact
@@ -1961,8 +1714,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 6, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 5 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q24
@@ -1977,37 +1730,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
     answer: C
     value: null
-    method: Substitute -3t^2 into the exponential series, then integrate each (-3)^n
-      t^(2n)/n! from 0 to x to get (-3)^n x^(2n+1)/(n!(2n+1)).
+    method: Substitute -3t^2 in the exponential series to get terms (-3)^n t^(2n)/n!.
+      Its infinite radius permits termwise integration from 0 to x, yielding (-3)^n
+      x^(2n+1)/(n!(2n+1)).
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
-    answer: C
-    value: null
-    method: Expand e^(−3t²)=Σ(−3)^n t^(2n)/n! and integrate termwise from 0 to x,
-      introducing factor x^(2n+1)/(2n+1).
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
     answer: C
     value: null
     method: Expand e^(-3t^2) as sum (-3)^n t^(2n)/n! and integrate term by term from
       0 to x.
-    seconds: 17
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -2041,8 +1783,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        17.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q25
@@ -2057,37 +1799,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
     answer: A
     value: null
-    method: Horizontal slices extend from x=y^2 to x=3y for 0<=y<=3. Integrate the
-      width 3y-y^2 over those bounds.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
-    answer: A
-    value: null
-    method: Using horizontal slices, x=3y on the right and x=y² on the left for 0≤y≤3;
-      area is ∫₀³(3y−y²)dy.
-    seconds: 9
+    method: Inverting gives x=y^2 and x=3y, equal at y=0 and 3. For 0<y<3, y^2<3y,
+      so the horizontal slice width is 3y-y^2 and its integral from 0 to 3 gives the
+      area.
+    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
     answer: A
     value: null
-    method: Using horizontal slices, the right boundary is x=3y and the left is x=y^2,
-      for 0<=y<=3.
-    seconds: 4
+    method: Horizontal slices run from x=y^2 to x=3y for 0<=y<=3, so area is the integral
+      of 3y-y^2.
+    seconds: 9
     agrees: true
   machine:
     kind: structural
@@ -2124,8 +1855,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 9, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 6 s and Terra recorded 9 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A003
@@ -2153,36 +1884,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
     answer: C
     value: null
-    method: The ratio to 1/n^2 is n^3/(n^3-2), which tends to 1. The p-series with
-      p=2 converges, so limit comparison gives convergence.
-    seconds: 19
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
-    answer: C
-    value: null
-    method: The ratio to 1/n² is n³/(n³−2)→1, so limit comparison gives convergence.
-    seconds: 4
+    method: The terms are positive for n>=2. Dividing by 1/n^2 gives n^3/(n^3-2),
+      tending to 1. Limit comparison with the convergent p-series with p=2 gives convergence.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
     answer: C
     value: null
-    method: The ratio to 1/n^2 is n^3/(n^3-2), which tends to 1; the p-series with
-      p=2 converges.
-    seconds: 3
+    method: The ratio to 1/n^2 is n^3/(n^3-2), which tends to 1; the p-series converges,
+      so limit comparison applies.
+    seconds: 5
     agrees: true
   machine:
     kind: none
@@ -2214,8 +1934,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 19, gpt-6-luna 4,
-        gpt-6.1-terra 3.
+      detail: 'Astra recorded 3 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q27
@@ -2231,37 +1951,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
     answer: A
     value: null
-    method: From -3 to 8 the triangles give 5(4)/2-6(2)/2=4. Adding 2 over length
-      11 gives 26, and reversing bounds gives -26.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
-    answer: A
-    value: null
-    method: From −3 to 8, signed area under f is 6+4−1−5=4; adding ∫2 dx=22 gives
-      26. Reverse limits yield −26.
-    seconds: 9
+    method: From -3 to 8 the signed triangle areas for f are 5*4/2=10 and -6*2/2=-6.
+      The constant adds 2*11=22. Reversing the limits gives -(10-6+22)=-26.
+    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
     answer: A
     value: null
-    method: From -3 to 8, signed area under f is 6+4-1-5=4; adding 2 over width 11
-      gives 26, then reverse bounds.
-    seconds: 3
+    method: On [-3,8], signed triangular areas for f total 6+4-1-5=4; adding 2 over
+      length 11 gives 26, and reversing bounds gives -26.
+    seconds: 10
     agrees: true
   machine:
     kind: exact
@@ -2292,8 +2000,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 9, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 6 s and Terra recorded 10 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q28
@@ -2308,34 +2016,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
     answer: D
     value: null
-    method: Divide the nth derivative by n! to obtain (-1)^n(n+1)/3^n and multiply
-      by (x-2)^n.
-    seconds: 5
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
-    answer: D
-    value: null
-    method: Taylor coefficients are f⁽ⁿ⁾(2)/n!=(-1)^n(n+1)/3^n, multiplying (x−2)^n.
-    seconds: 4
+    method: The Taylor coefficient of (x-2)^n is f^(n)(2)/n! = (-1)^n(n+1)!/(3^n n!)
+      = (-1)^n(n+1)/3^n.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
     answer: D
     value: null
-    method: Taylor coefficients are f^(n)(2)/n! = (-1)^n(n+1)/3^n, multiplying (x-2)^n.
+    method: The Taylor coefficient is f^(n)(2)/n!=(-1)^n(n+1)/3^n and powers are (x-2)^n.
     seconds: 3
     agrees: true
   machine:
@@ -2370,8 +2067,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q29
@@ -2387,36 +2084,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
     answer: A
     value: null
-    method: At pi/4, r=13/sqrt(2) and r'=3/sqrt(2). Thus (r' sin theta+r cos theta)/(r'
-      cos theta-r sin theta)=(3+13)/(3-13)=-1.6.
+    method: At pi/4, r=13/sqrt(2), r'=3/sqrt(2). Differentiating x=r cos(theta) and
+      y=r sin(theta) gives x'=(3-13)/2=-5 and y'=(3+13)/2=8, so dy/dx=-8/5=-1.6.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
-    answer: A
-    value: null
-    method: dy/dx=(r′sinθ+r cosθ)/(r′cosθ−r sinθ); at π/4 this is 8/(−5)=−1.6.
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
     answer: A
     value: null
-    method: dy/dx=(r-prime sin theta+r cos theta)/(r-prime cos theta-r sin theta).
-      At pi/4 this is 16/(-10)=-1.6.
-    seconds: 3
+    method: At pi/4, r=13/sqrt(2), r prime=3/sqrt(2); dy/dtheta=8 and dx/dtheta=-5,
+      so dy/dx=-8/5.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -2446,8 +2132,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q01
@@ -2463,34 +2149,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
     answer: A
-    value: '3.704750029072181'
-    method: Product rule gives f'(3)=(1+3/4)e^(3/4), about 3.705.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
-    answer: A
-    value: null
-    method: Product rule gives f′=e^(x/4)(1+x/4); at x=3 this is 1.75e^0.75≈3.705.
-    seconds: 4
+    value: '3.704750029'
+    method: By the product rule f'(x)=(1+x/4)e^(x/4). Thus f'(3)=1.75e^0.75=3.704750...,
+      which rounds to 3.705.
+    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
     answer: A
     value: null
-    method: f-prime(x)=e^(x/4)(1+x/4), so f-prime(3)=1.75e^0.75 approximately 3.705.
-    seconds: 18
+    method: f prime(x)=e^(x/4)(1+x/4), so f prime(3)=1.75e^0.75 approximately 3.705.
+    seconds: 4
     agrees: true
   machine:
     kind: numeric
@@ -2524,8 +2200,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        18.
+      detail: 'Astra recorded 6 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q02
@@ -2541,35 +2217,24 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
     answer: D
     value: '111.5'
-    method: The trapezoidal sum is 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2 = 111.5 L.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
-    answer: D
-    value: null
-    method: 'Trapezoids: 4(18+13)/2=62, 2(13+11)/2=24, 3(11+6)/2=25.5; total 111.5
-      L.'
+    method: The trapezoidal sum is 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2 = 62+24+25.5=111.5
+      liters.
     seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
     answer: D
     value: null
-    method: The trapezoids give 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2 = 111.5 liters.
-    seconds: 3
+    method: The trapezoidal estimate is 4(18+13)/2+2(13+11)/2+3(11+6)/2=111.5 liters.
+    seconds: 5
     agrees: true
   machine:
     kind: exact
@@ -2599,8 +2264,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 4 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q03
@@ -2616,38 +2281,27 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
     answer: D
     value: '9'
-    method: Numerically f' changes from negative to positive at about 1.033, 3.098,
-      5.164, 7.228, 9.292, 11.355, 13.416, 15.474, 17.529. This gives 9 minima.
-    seconds: 16
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
-    answer: D
-    value: null
-    method: Each of the 9 complete positive lobes of sin(3x) creates one negative-to-positive
-      zero of f′; the final partial positive lobe does not reach x/24, so there are
-      9 minima.
-    seconds: 10
+    method: Numerically locating the zeros of x/6-4sin(3x) and checking signs on (0,19),
+      the negative-to-positive crossings occur at x near 1.033, 3.098, 5.164, 7.228,
+      9.292, 11.355, 13.416, 15.474 and 17.529. These give 9 relative minima.
+    seconds: 12
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
     answer: D
     value: null
-    method: The first nine positive sine lobes each give a negative-to-positive crossing;
-      the partial tenth lobe stays positive for f-prime, giving 9 minima.
-    seconds: 5
+    method: On each of the first nine positive sine lobes, f prime crosses from negative
+      to positive once; in the final partial lobe through x=19 it stays positive.
+      Hence there are 9 minima.
+    seconds: 6
     agrees: true
   machine:
     kind: numeric
@@ -2681,8 +2335,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 16, gpt-6-luna 10,
-        gpt-6.1-terra 5.
+      detail: 'Astra recorded 12 s and Terra recorded 6 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q04
@@ -2697,37 +2351,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
     answer: A
     value: null
-    method: The intermediate value theorem forces zeros in (0,2), (4,6), and (6,8).
-      Straight segments suffice for three, while additional oscillations can add more.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
-    answer: A
-    value: null
-    method: By IVT, sign changes on (0,2), (4,6), and (6,8) force at least one zero
-      in each disjoint interval.
-    seconds: 4
+    method: Continuity and opposite signs give a zero in each of (0,2), (4,6) and
+      (6,8) by the IVT. Straight segments joining the data give exactly three, but
+      a dip below zero between 2 and 4 could add two more.
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
     answer: A
     value: null
-    method: Continuity and sign changes on (0,2), (4,6), and (6,8) guarantee three
-      distinct zeros; more are possible.
-    seconds: 3
+    method: Continuity and sign changes guarantee distinct zeros in (0,2), (4,6),
+      and (6,8); the table does not exclude further zeros.
+    seconds: 5
     agrees: true
   machine:
     kind: none
@@ -2759,8 +2402,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 5 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q05
@@ -2776,36 +2419,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
     answer: B
-    value: '14.052223652309936'
-    method: Integrating speed sqrt(4t^2+25cos^2(t)) from 0 to 3 yields about 14.052.
-    seconds: 4
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
-    answer: B
-    value: null
-    method: Distance is ∫₀³√((2t)²+(5cos t)²)dt; numerical evaluation gives approximately
-      14.052.
-    seconds: 7
+    value: '14.052223652'
+    method: Velocity is (2t,5cos t), so integrating its magnitude gives the distance.
+      Numerical integration of sqrt(4t^2+25cos^2 t) from t=0 to 3 gives 14.052224.
+    seconds: 8
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
     answer: B
     value: null
-    method: Distance is integral from 0 to 3 of sqrt(4t^2+25cos^2 t) dt, numerically
-      14.052.
-    seconds: 10
+    method: Integrate speed sqrt((2t)^2+(5 cos t)^2) from 0 to 3; numerical integration
+      gives 14.052.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -2838,8 +2470,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 7, gpt-6.1-terra
-        10.
+      detail: 'Astra recorded 8 s and Terra recorded 7 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q06
@@ -2854,37 +2486,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
     answer: D
     value: null
-    method: R' measures instantaneous change in drainage rate in thousands of gallons
-      per hour per hour. The negative sign means the rate decreases at t=3.
-    seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
-    answer: D
-    value: null
-    method: R′(3)=−2.4 means the drainage rate is decreasing at 2.4 thousand gallons
-      per hour per hour at t=3.
+    method: R' measures the instantaneous change in the drainage rate per hour. Its
+      negative value at t=3 means the rate is decreasing then by 2.4 thousand gallons
+      per hour per hour.
     seconds: 3
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
     answer: D
     value: null
-    method: R-prime is the instantaneous change in the drainage rate; its negative
-      value means a decrease of 2.4 thousand gallons per hour per hour.
-    seconds: 10
+    method: R prime measures instantaneous change in the draining rate, and its negative
+      value means that rate is decreasing by 2.4 thousand gallons per hour per hour.
+    seconds: 4
     agrees: true
   machine:
     kind: none
@@ -2917,8 +2538,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 3, gpt-6.1-terra
-        10.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q07
@@ -2934,37 +2555,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
     answer: C
-    value: '6.4518445511'
-    method: Compare F=3+4sin x-x^2/4 at endpoints and zeros of 4cos x-x/2. Values
-      in x order are 3, 6.452, -7.386, -6.582, -24.176. Maximum occurs at x≈1.395.
-    seconds: 7
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
-    answer: C
-    value: null
-    method: F=3+4sin x−x²/4. Critical points solve 4cos x−x/2=0; the first (local
-      maximum) is near x=1.35 and gives F≈6.452, the largest endpoint/interior value.
-    seconds: 7
+    value: '6.451844551'
+    method: F'=4cos x-x/2 vanishes near 1.39547, 5.46430 and 6.83067. F=3+4sin x-x^2/4
+      is about 6.452, -7.386, -6.582 there. Endpoint values are 3 and -24.176, so
+      the largest value is 6.452.
+    seconds: 8
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
     answer: C
     value: null
-    method: F(x)=3+4sin x-x^2/4. Checking endpoints and stationary points where 4cos
-      x=x/2 gives maximum 6.452 at x approximately 1.395.
-    seconds: 9
+    method: F=3+4 sin x-x^2/4. Critical points solve 4 cos x=x/2; comparing their
+      values and endpoints gives maximum F(1.395...) approximately 6.452.
+    seconds: 12
     agrees: true
   machine:
     kind: numeric
@@ -2998,8 +2608,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 7, gpt-6.1-terra
-        9.
+      detail: 'Astra recorded 8 s and Terra recorded 12 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q08
@@ -3015,37 +2625,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
     answer: A
     value: '18'
-    method: The downward quadratic in A for the growth rate peaks at 130/2=65. The
-      increase to that point is 65-47=18 square millimeters.
+    method: The rate is a downward-opening quadratic in A with zeros 0 and 130. It
+      peaks at their midpoint A=65, reached since the colony grows from 47 toward
+      130. The increase is 65-47=18 square millimeters.
     seconds: 3
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
-    answer: A
-    value: null
-    method: For logistic growth, dA/dt is maximal at A=130/2=65; increase from 47
-      is 65−47=18 mm².
-    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
     answer: A
     value: null
-    method: The logistic growth rate is largest at half the carrying capacity, A=65,
-      so the increase is 65-47=18 square millimeters.
-    seconds: 3
+    method: The logistic growth rate is maximized at half the carrying capacity, A=65.
+      From the starting area 47, the increase is 18 square millimeters.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -3075,8 +2674,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 3 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q09
@@ -3092,37 +2691,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
     answer: C
-    value: '232.8023274037'
-    method: Intersection solves 6-b=e^(b/2), b≈2.503516. Integrate washer area pi[(8-x)^2-(2+e^(x/2))^2]
-      from 0 to b for 232.802 cubic units.
-    seconds: 7
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
-    answer: C
-    value: null
-    method: 'Washers: V=π∫₀ᵃ[(8−x)²−(e^(x/2)+2)²]dx, where e^(a/2)=6−a (a≈2.5); evaluation
-      gives 232.802.'
+    value: '232.802327404'
+    method: The intersection solves 6-a=e^(a/2), giving a=2.503516 approximately.
+      About y=-2 the outer radius is 8-x and the inner radius is e^(x/2)+2, so V=pi
+      integral_0^a [(8-x)^2-(e^(x/2)+2)^2]dx = 232.802 approximately.
     seconds: 12
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
     answer: C
     value: null
-    method: With intersection a approximately 2.503516, the washer volume is pi integral_0^a
-      [(8-x)^2-(2+e^(x/2))^2]dx = 232.802.
-    seconds: 8
+    method: The intersection is x=2.503516. Washers give pi integral from 0 to 2.503516
+      of [(8-x)^2-(e^(x/2)+2)^2] dx, approximately 232.802.
+    seconds: 20
     agrees: true
   machine:
     kind: numeric
@@ -3157,8 +2745,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 12,
-        gpt-6.1-terra 8.
+      detail: 'Astra recorded 12 s and Terra recorded 20 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A004
@@ -3187,37 +2775,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
     answer: B
-    value: '6.7326055244'
-    method: f'=2x-4ln x-4 vanishes at 5.356694. The critical value 6.732606 is below
-      f(3)≈9.817 and f(8)≈11.458.
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
-    answer: B
-    value: null
-    method: f′=2x−4ln x−4 changes from negative to positive near x≈5.4; evaluating
-      f there gives about 6.733, below endpoint values.
-    seconds: 6
+    value: '6.732605524'
+    method: f'=2x-4ln x-4 is strictly increasing on [3,8] since f''=2-4/x>0. Its sole
+      zero is about 5.356694. There f=6.732606, below the endpoint values 9.816653
+      and 11.457871.
+    seconds: 7
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
     answer: B
     value: null
-    method: Solve f-prime=2x-4ln x-4=0 to get x approximately 5.357. Comparing that
-      value with the endpoints gives minimum 6.733.
-    seconds: 7
+    method: f prime=2x-4 ln x-4 has its root at x=5.356694 in the interval. Comparing
+      f there with f(3) and f(8) gives minimum 6.733.
+    seconds: 8
     agrees: true
   machine:
     kind: numeric
@@ -3251,8 +2828,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 6, gpt-6.1-terra
-        7.
+      detail: 'Astra recorded 7 s and Terra recorded 8 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q11
@@ -3268,36 +2845,27 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
     answer: C
-    value: '26.2626577882'
-    method: The outer loop spans -a to a for a=acos(-2/3), so its area is half the
-      integral of (2+3cos theta)^2 between those bounds, about 26.263.
-    seconds: 6
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
-    answer: C
-    value: null
-    method: The large loop is traced for θ∈[−α,α], α=arccos(−2/3). Its area ½∫(2+3cosθ)²dθ=8.5α+12sinα+2.25sin(2α)≈26.263.
-    seconds: 16
+    value: '26.262657788'
+    method: Let a=arccos(-2/3). The outer loop runs from -a to a where r>=0, closing
+      at the pole. Its entire interior has area (1/2) integral from -a to a of (2+3cos
+      t)^2 dt = 26.262658 approximately, counting the inner region once.
+    seconds: 9
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
     answer: C
     value: null
-    method: The outer loop is traced for -a<=theta<=a, where a=arccos(-2/3). Its area
-      is half the integral of (2+3cos theta)^2 there, or 26.263.
-    seconds: 6
+    method: The large loop is traced for -alpha<=theta<=alpha, where alpha=arccos(-2/3).
+      Its area is (1/2) integral of (2+3 cos theta)^2 over those bounds, approximately
+      26.263.
+    seconds: 13
     agrees: true
   machine:
     kind: numeric
@@ -3332,8 +2900,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 16,
-        gpt-6.1-terra 6.
+      detail: 'Astra recorded 9 s and Terra recorded 13 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A005
@@ -3360,33 +2928,23 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
     answer: C
-    value: '0.23527575295'
-    method: Solve 3x+e^(x/2)=8 to get g(8)≈1.833112. Then g'(8)=1/(3+e^(g(8)/2)/2)≈0.235.
+    value: '0.235275753'
+    method: Solving 3a+e^(a/2)=8 gives g(8)=a approximately 1.833112. Since f'(a)=3+e^(a/2)/2>0,
+      the inverse derivative g'(8)=1/f'(a) is approximately 0.235276.
     seconds: 7
-    agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
-    answer: C
-    value: null
-    method: 'Solve f(x)=8 numerically: x≈1.833. Then g′(8)=1/f′(x)=1/(3+½e^(x/2))≈1/4.25≈0.235.'
-    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
     answer: C
     value: null
-    method: Solve 3x+e^(x/2)=8 to find x approximately 1.8331, then g-prime(8)=1/(3+0.5e^(x/2))
+    method: Solving 3x+e^(x/2)=8 gives x=1.833112; the inverse derivative is 1/(3+e^(x/2)/2),
       approximately 0.235.
     seconds: 7
     agrees: true
@@ -3422,8 +2980,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 6, gpt-6.1-terra
-        7.
+      detail: 'Astra recorded 7 s and Terra recorded 7 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q13
@@ -3439,35 +2997,25 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
     answer: B
-    value: '0.3831630704862572'
-    method: P(x)=2x-(2x)^3/6, so the error is |sin(2.2)-2.2+2.2^3/6|≈0.383.
-    seconds: 4
+    value: '0.3831630705'
+    method: Using the sine series, P(x)=2x-(2x)^3/6. At x=1.1 the absolute error is
+      |sin(2.2)-(2.2-2.2^3/6)|=|0.8084964...-0.4253333...|=0.383163... .
+    seconds: 7
     agrees: true
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
-    answer: A
-    value: null
-    method: P(1.1)=2.2−(2.2)^3/6≈0.7333; sin(2.2)≈0.8085, so absolute error≈0.075,
-      closest listed value 0.070.
-    seconds: 5
-    agrees: false
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
     answer: B
     value: null
-    method: P(x)=2x-(2x)^3/6, so |sin(2.2)-(2.2-2.2^3/6)|=0.383163.
-    seconds: 6
+    method: P(x)=2x-(2x)^3/6, so |sin(2.2)-(2.2-2.2^3/6)|=0.383163..., approximately
+      0.383.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -3501,20 +3049,10 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 5, gpt-6.1-terra
-        6.
-  status: adjudicated
-  adjudication:
-    id: bc-1-A014
-    by:
-    - gpt-6.3-astra
-    date: '2026-12-24'
-    outcome: solver-error
-    supersedes_hash: null
-    rationale: Luna evaluated the correct polynomial expression incorrectly. Direct
-      subtraction and the omitted series tail agree with the two independent choices
-      B. Preserve A in the supplementary table.
-  prior_adjudication: null
+      detail: 'Astra recorded 7 s and Terra recorded 7 s in the #516 replacement sitting.
+        Both are within the time limit.'
+  status: agree
+  adjudication: null
 - item: bc-1-frq-a-q01
   part: a
   response_format: paper
@@ -3529,11 +3067,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -3541,40 +3077,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
-    answer: Increase of 106.472 tons.
+    answer: The amount of grain increases by 106.472 tons.
     value: null
     method: Written solution in sealed answer table
-    seconds: 7
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
-    answer: 106.472 tons
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
     answer: 106.472 tons
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 9
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -3612,8 +3134,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 6, gpt-6.1-terra
-        6.
+      detail: 'Astra recorded 8 s and Terra recorded 9 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3630,53 +3152,37 @@ rows:
     reference: true
     solvers:
     - true
-    - false
     - true
   - id: b2
     reference: true
     solvers:
     - true
-    - false
     - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
     answer: Increasing at t=7.7 hours.
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
-    answer: Increasing
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
     answer: Increasing
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -3718,8 +3224,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 5, gpt-6.1-terra
-        6.
+      detail: 'Astra recorded 7 s and Terra recorded 8 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3736,11 +3242,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: c3
@@ -3748,15 +3252,14 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-    answer: 268.213 tons at t≈7.785 hours.
+    answer: The maximum is 268.213 tons at t ≈ 7.785 hours.
     value: null
     method: Written solution in sealed answer table
     seconds: 10
@@ -3765,29 +3268,15 @@ rows:
       model: gpt-6-luna
       family: openai
   - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-    answer: 268.213 tons
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 14
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
-  - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-    answer: 268.213 tons
+    answer: 268.213 tons at t=7.785 hours
     value: null
     method: Written solution in sealed answer table
-    seconds: 9
+    seconds: 16
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -3825,8 +3314,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 10, gpt-6-luna 14,
-        gpt-6.1-terra 9.
+      detail: 'Astra recorded 10 s and Terra recorded 16 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3843,11 +3332,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: d2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -3855,40 +3342,27 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
-    answer: 2.728 tons per hour per hour.
+    answer: Over the first 6 hours, the loading rate increased on average by 2.728
+      tons per hour each hour.
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
-    answer: 2.728 tons per hour per hour
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
     answer: 2.728 tons per hour per hour
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -3926,8 +3400,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 5, gpt-6.1-terra
-        6.
+      detail: 'Astra recorded 7 s and Terra recorded 7 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -3944,11 +3418,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -3956,40 +3428,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
-    answer: dy/dx ≈ 5.210
+    answer: dy/dx ≈ 5.210 at t=4.
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
-    answer: '5.210'
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
     answer: '5.210'
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4024,8 +3482,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 8, gpt-6.1-terra
-        6.
+      detail: 'Astra recorded 7 s and Terra recorded 8 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -4043,11 +3501,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: b2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4055,35 +3511,21 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
-    answer: The robot's speed is decreasing.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 10
-    agrees: true
-    scorer:
-      model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
-    answer: Decreasing
+    answer: The speed is decreasing at t=2 minutes.
     value: null
     method: Written solution in sealed answer table
     seconds: 9
     agrees: true
     scorer:
-      model: gpt-6.3-astra
+      model: gpt-6-luna
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
     answer: Decreasing
     value: null
@@ -4127,8 +3569,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 10, gpt-6-luna 9,
-        gpt-6.1-terra 9.
+      detail: 'Astra recorded 9 s and Terra recorded 9 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -4145,11 +3587,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4157,40 +3597,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
-    answer: 22.367 meters.
+    answer: The robot travels 22.367 meters.
     value: null
     method: Written solution in sealed answer table
-    seconds: 7
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
-    answer: 22.367 meters
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 9
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
     answer: 22.367 meters
     value: null
     method: Written solution in sealed answer table
-    seconds: 9
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4226,8 +3652,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 9, gpt-6.1-terra
-        9.
+      detail: 'Astra recorded 8 s and Terra recorded 8 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -4244,11 +3670,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: d2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: d3
@@ -4256,15 +3680,14 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-    answer: y(6)≈28.745 meters, above the guard rail.
+    answer: y(6) ≈ 28.745 meters, above the guard rail.
     value: null
     method: Written solution in sealed answer table
     seconds: 7
@@ -4273,29 +3696,15 @@ rows:
       model: gpt-6-luna
       family: openai
   - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-    answer: 28.745 m, above
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
-      family: openai
-  - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-    answer: y=28.745 meters; above
+    answer: 28.745 meters; above
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4332,8 +3741,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 5, gpt-6.1-terra
-        6.
+      detail: 'Astra recorded 7 s and Terra recorded 7 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -4350,11 +3759,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4362,40 +3769,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
     answer: g(-3)=-2 and g(4)=-4.
     value: null
     method: Written solution in sealed answer table
-    seconds: 7
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
-    answer: g(−3)=−2 and g(4)=−4
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 12
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
     answer: g(-3)=-2; g(4)=-4
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 10
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4438,8 +3831,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 12,
-        gpt-6.1-terra 4.
+      detail: 'Astra recorded 8 s and Terra recorded 10 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -4457,11 +3850,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: b2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4469,40 +3860,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
-    answer: x=3.
+    answer: The relative minimum occurs at x=3.
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
-    answer: x=3
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
     answer: x=3
     value: null
     method: Written solution in sealed answer table
-    seconds: 3
+    seconds: 4
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4545,8 +3922,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 8 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -4564,11 +3941,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4576,35 +3951,21 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
-    answer: (-2,0)
+    answer: The graph of f is concave down on (-2,0).
     value: null
     method: Written solution in sealed answer table
-    seconds: 3
+    seconds: 8
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
-    answer: (−2, 0)
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
     answer: (-2,0)
     value: null
@@ -4652,8 +4013,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 8 s and Terra recorded 3 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -4670,11 +4031,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: d2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: d3
@@ -4682,46 +4041,31 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-    answer: The absolute minimum is -2, attained at x=3.
+    answer: The absolute minimum is f(3)=-2.
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 9
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-    answer: −2 at x=3
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 8
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-    answer: f(3)=-2
+    answer: Absolute minimum value -2 at x=3
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4763,8 +4107,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 8, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 9 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4781,11 +4125,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4793,40 +4135,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
     answer: dy/dx=(x-y)/(x-3y) for x≠3y.
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 6
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
-    answer: (dy/dx)=(y−x)/(3y−x)
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 18
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
     answer: dy/dx=(y-x)/(3y-x)
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4863,8 +4191,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 18,
-        gpt-6.1-terra 4.
+      detail: 'Astra recorded 6 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4881,11 +4209,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: b2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -4893,40 +4219,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-    answer: y-2=2(x-10), with y(9.9)≈1.8.
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-    answer: y−2=2(x−10); at x=9.9, y≈1.8
+    answer: Tangent line y-2=2(x-10). The estimated y-coordinate is 1.8.
     value: null
     method: Written solution in sealed answer table
     seconds: 5
     agrees: true
     scorer:
-      model: gpt-6.3-astra
+      model: gpt-6-luna
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-    answer: y-2=2(x-10); y approximately 1.8
+    answer: y-2=2(x-10); y(9.9) approximately 1.8
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -4964,8 +4276,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 5, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 5 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4982,58 +4294,41 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: c3
     reference: true
     solvers:
     - true
-    - false
     - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
     answer: x=6.
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 6
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
-    answer: x=6
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 4
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
     answer: x=6
     value: null
     method: Written solution in sealed answer table
-    seconds: 3
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5071,8 +4366,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 4, gpt-6-luna 4, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 6 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -5089,11 +4384,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: d2
     reference: true
     solvers:
-    - true
     - true
     - true
   solves:
@@ -5101,40 +4394,26 @@ rows:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
-    answer: Concave up at (10,2).
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
-    answer: Concave up
+    answer: The curve is concave up at (10,2).
     value: null
     method: Written solution in sealed answer table
     seconds: 6
     agrees: true
     scorer:
-      model: gpt-6.3-astra
+      model: gpt-6-luna
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
     answer: Concave up
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 6
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5170,8 +4449,8 @@ rows:
         idea.'
     time:
       result: adjudicated
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 6, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 6 s and Terra recorded 6 s in the #516 replacement sitting.
+        Both are within the time limit. See the prior timing adjudication.'
   status: adjudicated
   adjudication:
     id: bc-1-A007
@@ -5188,7 +4467,7 @@ rows:
 - item: bc-1-frq-b-q03
   part: a
   response_format: paper
-  item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+  item_hash: a13a77ef7378f518f068aab2235dc40c4bbb67ad9f6f3ac875f54104e5690568
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -5199,53 +4478,37 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
     - true
     - true
-    - false
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
-    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-    answer: f(1)≈255/64.
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
+    item_hash: a13a77ef7378f518f068aab2235dc40c4bbb67ad9f6f3ac875f54104e5690568
+    answer: Euler's approximation is f(1)≈255/64.
     value: null
     method: Written solution in sealed answer table
-    seconds: 5
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-    answer: f(1)≈3.984375
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
-    item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-    answer: '3.8671875'
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
+    item_hash: a13a77ef7378f518f068aab2235dc40c4bbb67ad9f6f3ac875f54104e5690568
+    answer: f(1) approximately 255/64
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
-    agrees: false
+    seconds: 6
+    agrees: true
     scorer:
       model: gpt-6-luna
       family: openai
@@ -5269,9 +4532,8 @@ rows:
         answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: The stem gives the differential equation and the initial value; the
-        step count and size are in the part. The value 255/64 and the middle value
-        15/4 are not stated elsewhere in the form.
+      detail: The prompts require both slopes and estimates. No slope or update is
+        given.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5280,14 +4542,26 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 5, gpt-6.1-terra
-        4.
-  status: disputed
-  adjudication: null
+      detail: 'Astra recorded 7 s and Terra recorded 6 s in the #516 replacement sitting.
+        Both are within the time limit.'
+  status: adjudicated
+  adjudication:
+    id: bc-1-A012
+    outcome: item-revised
+    by:
+    - gpt-6.3-astra
+    date: '2026-12-24'
+    supersedes_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
+    superseded_dissenting_lines:
+    - gpt-terra
+    rationale: 'Sol clarified the prompt after the #516 retest. The reported second
+      update was wrong. The new prompt requires each slope and estimate before giving
+      the exact final approximation. The key and rubric remain unchanged.'
+  prior_adjudication: null
 - item: bc-1-frq-b-q03
   part: b
   response_format: paper
-  item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
+  item_hash: 8ae847aa64f4f595fb1c2f74c1242efcd476d1ac51cecee8ae0b543290ec30b8
   author:
     model: claude-sonnet-5-5
     family: claude
@@ -5301,53 +4575,37 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: b2
     reference: true
     solvers:
     - true
-    - false
-    - false
+    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
-    item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-    answer: The two-step approximation is greater than f(1).
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
+    item_hash: 8ae847aa64f4f595fb1c2f74c1242efcd476d1ac51cecee8ae0b543290ec30b8
+    answer: The final Euler estimate is an overestimate, so f(1)<255/64.
     value: null
     method: Written solution in sealed answer table
-    seconds: 8
+    seconds: 11
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-    answer: Greater than f(1)
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
-    item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-    answer: Less than f(1)
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
+    item_hash: 8ae847aa64f4f595fb1c2f74c1242efcd476d1ac51cecee8ae0b543290ec30b8
+    answer: 255/64 > f(1)
     value: null
     method: Written solution in sealed answer table
-    seconds: 5
-    agrees: false
+    seconds: 8
+    agrees: true
     scorer:
       model: gpt-6-luna
       family: openai
@@ -5369,9 +4627,8 @@ rows:
         answer number is in any other stem, option or figure text.'
     clues:
       result: clear
-      detail: Over or under is a two-way guess, but the point needs a reason for each
-        step (concave down, and why the second step, which starts above the graph,
-        still ends above f(1)); the stem asks for both steps and gives neither reason.
+      detail: The inequality direction is withheld. The comparison needs either a
+        complete two-step argument or a direct endpoint proof.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5380,10 +4637,23 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 8, gpt-6-luna 6, gpt-6.1-terra
-        5.
-  status: disputed
+      detail: 'Astra recorded 11 s and Terra recorded 8 s in the #516 replacement
+        sitting. Both are within the time limit.'
+  status: adjudicated
   adjudication:
+    id: bc-1-A013
+    outcome: item-revised
+    by:
+    - gpt-6.3-astra
+    date: '2026-12-24'
+    supersedes_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
+    superseded_dissenting_lines:
+    - gpt-terra
+    rationale: 'Sol clarified the prompt after the #516 retest. The comparison was
+      reversed. The editorial slot requires revision on dissent. Compare both estimates
+      explicitly and justify the direction of the final inequality. The key and rubric
+      remain unchanged.'
+  prior_adjudication:
     id: bc-1-A008
     outcome: item-revised
     by: *id001
@@ -5410,17 +4680,14 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
     - true
-    - false
     - true
   - id: c3
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: c4
@@ -5428,46 +4695,31 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
     answer: f(x)=12/(3+e^(-2x)).
     value: null
     method: Written solution in sealed answer table
-    seconds: 5
+    seconds: 6
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
-    answer: f(x)=4/(1+(1/3)e^(−2x))
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 5
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
-    answer: f(x)=4/(1+e^(-2x)/3)
+    answer: f(x)=4/(1+(1/3)e^(-2x))
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5502,8 +4754,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 5, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 6 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q03
@@ -5521,46 +4773,31 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
-    answer: '4'
+    answer: The limit is 4.
     value: null
     method: Written solution in sealed answer table
-    seconds: 3
+    seconds: 4
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
-    answer: '4'
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 3
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
     answer: '4'
     value: null
     method: Written solution in sealed answer table
-    seconds: 3
+    seconds: 4
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5594,8 +4831,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 3, gpt-6-luna 3, gpt-6.1-terra
-        3.
+      detail: 'Astra recorded 4 s and Terra recorded 4 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q04
@@ -5612,11 +4849,9 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: a2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: a3
@@ -5624,46 +4859,31 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 607e22e34cee84163777f1cbb2dfa59e7bc84094e0d837c467c3f5147c745e17
-    answer: xH'(x)=∑_{k=1}^∞ x^(2k)/(2k) for |x|<1.
+    answer: xH'(x)=Σ_{k=1}^∞ x^(2k)/(2k) for |x|<1.
     value: null
     method: Written solution in sealed answer table
-    seconds: 5
+    seconds: 9
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 607e22e34cee84163777f1cbb2dfa59e7bc84094e0d837c467c3f5147c745e17
-    answer: xH′(x)=Σₖ₌₁∞ x^(2k)/(2k)
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 607e22e34cee84163777f1cbb2dfa59e7bc84094e0d837c467c3f5147c745e17
-    answer: sum from k=1 to infinity of x^(2k)/(2k)
+    answer: xH prime(x)=sum from k=1 to infinity of x^(2k)/(2k), for |x|<1
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 5
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5683,13 +4903,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: The five-form scan found no pair above the reporting threshold. MCQ
-        A24 option D has similar integrated powers but a different coefficient sequence
-        from an exponential series.
+      detail: Five-form scan and Unit 10 check. No reported duplicate or matching
+        study passage. The other series questions use different inputs and decisions.
+        See batch/comparison/series-astra.md.
     clues:
       result: clear
-      detail: The proposed term gives the power but omits the required divisor. Students
-        must identify the error and justify the corrected coefficient and constant.
+      detail: The two reflected inputs do not disclose which coefficients survive
+        or the effect of differentiation. A24 integrates an exponential series.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5698,8 +4918,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 5, gpt-6-luna 6, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 9 s and Terra recorded 5 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A009
@@ -5725,12 +4945,10 @@ rows:
     reference: true
     solvers:
     - true
-    - false
     - true
   - id: b2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: b3
@@ -5738,46 +4956,31 @@ rows:
     solvers:
     - true
     - true
-    - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: ba64fc1ca168db0f68358a02c1db6a4a5e15abed0c24bead1c02cfd9f0188d71
-    answer: 0<t<1. Neither endpoint is included.
+    answer: The set is 0<t<1, excluding both endpoints.
     value: null
     method: Written solution in sealed answer table
-    seconds: 6
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: ba64fc1ca168db0f68358a02c1db6a4a5e15abed0c24bead1c02cfd9f0188d71
-    answer: 0<t<1
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 6
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: ba64fc1ca168db0f68358a02c1db6a4a5e15abed0c24bead1c02cfd9f0188d71
     answer: 0<t<1
     value: null
     method: Written solution in sealed answer table
-    seconds: 4
+    seconds: 6
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5797,13 +5000,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: The five-form scan found no pair above the reporting threshold. MCQ
-        A24 option D has similar integrated powers but a different coefficient sequence
-        from an exponential series.
+      detail: Five-form scan and Unit 10 check. No reported duplicate or matching
+        study passage. The other series questions use different inputs and decisions.
+        See batch/comparison/series-astra.md.
     clues:
       result: clear
-      detail: The substitution supplies the new center and scale. Neither the absolute
-        interval nor the endpoint classifications are given.
+      detail: The input shift does not give the intersection. Both boundary exclusions
+        require a harmonic divergence argument. A18 uses a single shifted series with
+        different endpoint behavior.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5812,8 +5016,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 6, gpt-6-luna 6, gpt-6.1-terra
-        4.
+      detail: 'Astra recorded 7 s and Terra recorded 6 s in the #516 replacement sitting.
+        Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A010
@@ -5840,58 +5044,41 @@ rows:
     solvers:
     - true
     - true
-    - true
   - id: c2
     reference: true
     solvers:
-    - true
     - true
     - true
   - id: c3
     reference: true
     solvers:
     - true
-    - false
     - true
   solves:
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+    sealed_sha256: 804f19546e2b5b515bfffdd947c28b9f2c6401e6d3397cbc8e269bee66602274
     item_hash: 5dd63458a36765b8c69c4fd6bd0c28dc1efa973b7055c6009ddc707d53f37040
     answer: k=-31, so -31/100 < F(-1/3) < -30/100.
     value: null
     method: Written solution in sealed answer table
-    seconds: 7
+    seconds: 10
     agrees: true
     scorer:
       model: gpt-6-luna
-      family: openai
-  - solver:
-      model: gpt-6-luna
-      family: openai
-    blind: true
-    sealed_sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
-    item_hash: 5dd63458a36765b8c69c4fd6bd0c28dc1efa973b7055c6009ddc707d53f37040
-    answer: k=−31
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 11
-    agrees: true
-    scorer:
-      model: gpt-6.3-astra
       family: openai
   - solver:
       model: gpt-6.1-terra
       family: openai
     blind: true
-    sealed_sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
+    sealed_sha256: 9597e35b5fb049f8fbcfd0255a5599e09b0c3f455f28fc8d0ba0d771fb27efe9
     item_hash: 5dd63458a36765b8c69c4fd6bd0c28dc1efa973b7055c6009ddc707d53f37040
     answer: k=-31
     value: null
     method: Written solution in sealed answer table
-    seconds: 5
+    seconds: 7
     agrees: true
     scorer:
       model: gpt-6-luna
@@ -5911,13 +5098,14 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: The five-form scan found no pair above the reporting threshold. MCQ
-        A24 option D has similar integrated powers but a different coefficient sequence
-        from an exponential series.
+      detail: Five-form scan and Unit 10 check. No reported duplicate or matching
+        study passage. The other series questions use different inputs and decisions.
+        See batch/comparison/series-astra.md.
     clues:
       result: clear
-      detail: The specified argument and tolerance do not reveal the term count. The
-        solution compares consecutive remainder bounds and establishes monotonicity.
+      detail: The hundredth comparison requires the omitted magnitude and two strict
+        inequalities. No other question pairs this input with the required interval
+        or integer.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5926,8 +5114,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Rejected sitting, measured seconds. gpt-6.3-astra 7, gpt-6-luna 11,
-        gpt-6.1-terra 5.
+      detail: 'Astra recorded 10 s and Terra recorded 7 s in the #516 replacement
+        sitting. Both are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A011

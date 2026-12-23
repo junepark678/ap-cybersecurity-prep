@@ -21,28 +21,69 @@ and the [final rubric decision](../bc-1/rubric-516.md). The
 cleared the new task structure before the rubric refinement.
 
 The #336 decision authorizes [a single replacement ledger](../../../docs/drafting/review-model-lines.md#bc-1-series-replacement).
-The frozen predecessor is `81f5369f`. The 62 other response hashes and the
+The frozen predecessor is `81f5369f`. In the first recheck, the 62 other response hashes and the
 historical plan, finding and adjudication records remain unchanged. The
 three new revision decisions name their predecessors. The former solves
 and scores stay in Git with the original pilot policy.
 
-Astra and Terra took 377 and 348 measured seconds in separate student-only
-sessions. [Both signed tables](../bc-1/solves) and [their seals](../bc-1/seals.yaml)
-were committed at `0e6081bb` before scoring. Both matched 42/42 keys.
+In the rejected sitting Astra and Terra took 377 and 348 measured seconds in separate student-only
+sessions. The tables and seals were committed at `0e6081bb` before scoring. Both matched 42/42 keys.
 Terra used descriptions in the timed run. A [separate visual check](../bc-1/figures-516.md)
 covered all eight figures. The two model lines share a provider and may
 make correlated errors. Their times do not estimate human pacing.
+
+### Euler retest and retained dissent
+
+[Luna's score report](../bc-1/scoring-luna.md) awarded Astra 54/54 and
+Terra 52/54. The latter missed the second Euler update and reversed
+the comparison. [Sol confirmed the calculations](../bc-1/euler-sol.md).
+The comparison is an editorial slot. Its dissent requires revision.
+The additional isolated Luna sitting at `ba70a077` took 390 seconds.
+Astra independently awarded [47/54](../bc-1/scoring-astra.md).
+[Sol](../bc-1/reasons-sol.md) and [Terra](../bc-1/reasons-terra.md) checked
+the seven missing points. The final answers agreed but the written
+work lacked required reasoning or contained calculation errors.
+[The Taylor question](../bc-1/taylor-astra.md) also retains Luna's A
+against the two B responses and the numeric check. The rejected ledger
+at `1ea6203149b5f83fedd677509727ea4f4c8fbf94` has SHA-256
+`80f73888706d9f363f3d4b7fad8d6b3b4723e4023f13454d38b205d301df3a4c`.
+No result from that sitting counts for the new form.
+
+Under the follow-up decision on #336, Sol edited just the two linked
+prompts at `4d76c2e4` and `2697261e`. Part (a) asks for both updates
+and an exact value. Part (b) accepts a direct proof or a justification
+that accounts for both steps. The key, rubric, authorship and slot did
+not change. [Astra's review](../bc-1/euler-initial.md) led to a
+[clarification and approval](../bc-1/euler-accepted.md). Both revised
+rows retain the prior hash and Terra dissent. Part (b) also retains
+A008. Sixty other response hashes remain identical to the original pilot.
+
+The fresh [Astra and Terra tables](../bc-1/solves) and [seals](../bc-1/seals.yaml)
+were committed at `1d9813938d094fe45ca7c0f667de27030d5f8c6e` before
+independent scoring. Each solver completed 65 responses in a separate
+student-only session and inspected all eight figures. Astra recorded
+378 seconds and Terra 389 seconds. Both matched all 42 multiple-choice
+keys. These measurements describe model sessions only.
+
+[Luna independently scored](../bc-1/scoring-final.md) 46 written responses.
+Both solvers earned 54/54. Each solution met the requirements for the
+two revised Euler parts and the three replacement series parts. The
+complete ledger passed all 65 current response checks. The identifiers
+in the scoring template use the canonical per-part input defined by
+[`part_hash`](../../../tools/apcy/bc_frq.py). A whole YAML document
+contains multiple parts and additional metadata, which explains the
+different raw file hashes noted by the scorer.
 
 The five-form duplicate scan reported zero pairs, failures or waivers.
 The 45 phrase candidates exclude this question. The five numeric screens
 contain 36,463 directed hits. Astra examined the 1,111 involving this
 question. The study screen covered 1,433 passages with 278 candidate
 pairs and none involving the replacement. The eight screen outputs were
-byte-identical before and after the rubric change. Retain the partial
+byte-identical across both the rubric and Euler changes. Retain the partial
 study exposure for other questions documented below. The BC-1 plan hash
-is `c53b2cb238a99685b34de6d57a45b62b5825598e01d1235a5cbdbb14d72eadcc`.
-The [paper check](../bc-1/print-516.md) supplements the automated checks
-in A4 and Letter.
+is `078a9bc049ba012a0e778510e228de3d51104052206d92b3b2ec7eeed5aea073`.
+The [series proof](../bc-1/print-516.md) and [final print review](../bc-1/euler-print.md)
+supplement the automated checks in A4 and Letter.
 
 ## Earlier attempt at #516 (historical)
 
@@ -251,8 +292,8 @@ Scores after study can reflect exposure to those particular results.
 The original [BC-3](../bc-3/revision.md) and [BC-5](../bc-5/revision.md)
 reports apply at the baseline. Relative links in those reports resolve to
 the latest files on the current branch. Use `git show 740f86ab:<path>` to
-read a pre-comparison ledger or return. No item changed on BC-1, BC-2 or
-BC-4. BC-3 E003–E004 and BC-5 E003–E006 retain their original event
+read a pre-comparison ledger or return. During that comparison, no item changed on
+BC-1, BC-2 or BC-4. The later BC-1 changes are recorded above. BC-3 E003–E004 and BC-5 E003–E006 retain their original event
 records and inventory digests at `740f86ab`. Their approvals carry over
 only for unchanged answers. The [replacement map](replacements.yaml)
 lists each new event's scope and the affected baseline hashes. Substitute
