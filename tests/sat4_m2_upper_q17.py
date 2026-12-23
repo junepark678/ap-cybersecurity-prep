@@ -15,46 +15,44 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q17") if item is None else item
-    a, b, c, d, e, f, g = checks.inputs(
-        item,
-        "coef_left",
-        "mult_left",
-        "shift_left",
-        "subtract_left",
-        "coef_right",
-        "shift_right",
-        "subtract_right",
-        task="For what values of x is the following inequality true?",
-        bindings=[
-            checks.bound(
-                "stem",
-                (
-                    "For what values of x is the following inequality true? "
-                    r"\(<<coef_left>>(<<mult_left>>x−<<shift_left>>)−<<subtract_left>>"
-                    r"\leq <<coef_right>>(x+<<shift_right>>)−<<subtract_right>>\)?"
-                ),
-            )
-        ],
+    a, b, c, d, e, coef, shift, bound = checks.inputs(
+        item, "a", "b", "c", "d", "e", "second_coef", "second_shift", "second_bound",
+        task=(
+            "Which interval represents the solution set of the system "
+            "−2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?"
+        ),
+        bindings=[checks.bound(
+            "stem",
+            "Which interval represents the solution set of the system "
+            "<<a>>(<<b>>x + <<c>>) < <<d>>x + <<e>> and "
+            "<<second_coef>>x + <<second_shift>> ≤ <<second_bound>>?",
+        )],
     )
-    lhs_x, lhs_const = a * b, -a * c - d
-    rhs_x, rhs_const = e, e * f - g
-    boundary = (rhs_const - lhs_const) / (lhs_x - rhs_x)
-    checks.need(boundary == 8 and lhs_x - rhs_x > 0, "inequality boundary or direction changed")
+    left_coefficient, left_constant = a * b, a * c
+    first_boundary = Fraction(e - left_constant, left_coefficient - d)
+    second_boundary = Fraction(bound - shift, coef)
     checks.need(
-        3 * (2 * 8 - 5) - 4 <= 2 * (8 + 7) - 1 and not (3 * (2 * 9 - 5) - 4 <= 2 * (9 + 7) - 1),
-        "boundary substitution failed",
+        (a, b, c, d, e, coef, shift, bound) == (-2, 3, 4, 5, 1, 3, 2, 11)
+        and first_boundary == Fraction(-9, 11) and second_boundary == 3,
+        "inequality boundaries changed",
+    )
+    checks.need(
+        -2 * (3 * Fraction(-9, 11) + 4) == 5 * Fraction(-9, 11) + 1
+        and 3 * 3 + 2 == 11,
+        "endpoint equality check failed",
     )
     options = item["options"]
-    checks.keyed(item, [k for k, v in options.items() if v == "x ≤ 8"])
+    checks.keyed(item, [k for k, v in options.items() if v == "(−9/11, 3]"])
     wrong = {
-        "reverses-direction-without-negative-division": "x ≥ 8",
-        "constant-arithmetic-error": "x ≤ 7",
-        "fails-to-divide-coefficient": "x ≤ 16",
+        "includes-strict-boundary": "[−9/11, 3]",
+        "excludes-allowed-equality": "(−9/11, 3)",
+        "fails-to-reverse-on-negative-division": "(−∞, −9/11)",
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact", "4x≤32, hence x≤8", ["expand and isolate", "test boundary and adjacent values"]
+        "exact", "x>−9/11 and x≤3; intersection (−9/11, 3]",
+        ["solve both constraints", "check endpoint inclusion"],
     )
 
 
@@ -393,7 +391,7 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [(q17, "coef_left"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
+    [(q17, "a"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
