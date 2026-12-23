@@ -30,39 +30,37 @@ fingerprint:
   direction: subtract-combined-margin
 stem:
 - type: paragraph
-  text: A study estimates a difference of 30 percentage points between two groups. The margins of error
-    are 5 and 12 percentage points.
+  text: A study estimates a difference of 40 percentage points between two groups. The margins of error
+    are 7 and 24 percentage points.
 - type: paragraph
   text: Use the square root of the sum of the squared margins as the margin of error for the difference.
     What is the lower endpoint?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The combined margin is sqrt(5^2 + 12^2) = 13. The lower endpoint is 30 −
-    13 = 17. By the 5-12-13 right triangle relationship, the combined margin is also 13, giving 30 − 13
-    = 17.
+  text: Choice A is correct. The combined margin is \(\sqrt{7^2+24^2}=25\). The lower endpoint is \(40-25=15\).
 - type: paragraph
-  text: 'Choice B is incorrect. Subtracts only the larger individual margin: 30 − 12 = 18.'
+  text: 'Choice B is incorrect. Subtracts only the larger individual margin: 40 − 24 = 16.'
 - type: paragraph
-  text: 'Choice C is incorrect. Subtracts only the smaller individual margin: 30 − 5 = 25.'
+  text: 'Choice C is incorrect. Subtracts only the smaller individual margin: 40 − 7 = 33.'
 - type: paragraph
-  text: Choice D is incorrect. Reports the estimated difference, 30, without subtracting any margin of
+  text: Choice D is incorrect. Reports the estimated difference, 40, without subtracting any margin of
     error.
 distractors:
 - option: B
   error: subtracts-larger-margin
-  note: 'Subtracts only the larger individual margin: 30 − 12 = 18.'
+  note: 'Subtracts only the larger individual margin: 40 − 24 = 16.'
 - option: C
   error: subtracts-smaller-margin
-  note: 'Subtracts only the smaller individual margin: 30 − 5 = 25.'
+  note: 'Subtracts only the smaller individual margin: 40 − 7 = 33.'
 - option: D
   error: reports-estimate
-  note: Reports the estimated difference, 30, without subtracting any margin of error.
+  note: Reports the estimated difference, 40, without subtracting any margin of error.
 skeleton: Combine two independent margins of error by the square root of the sum of their squares, then
   subtract that combined margin from the estimated difference.
 params:
-  diff: 30
-  moe_a: 5
-  moe_b: 12
+  diff: 40
+  moe_a: 7
+  moe_b: 24
 task: What is the lower endpoint?
 bindings:
 - in: stem
@@ -73,15 +71,15 @@ bindings:
 - in: path
   text: <<diff>>-sqrt(<<moe_a>>^2+<<moe_b>>^2)
 options:
-  A: '17'
-  B: '18'
-  C: '25'
-  D: '30'
+  A: '15'
+  B: '16'
+  C: '33'
+  D: '40'
 key: A
 calculator_path:
 - op: evaluate
-  expr: sqrt(5^2+12^2)
-  reads: '13'
+  expr: sqrt(7^2+24^2)
+  reads: '25'
 - op: evaluate
-  expr: 30-sqrt(5^2+12^2)
-  reads: '17'
+  expr: 40-sqrt(7^2+24^2)
+  reads: '15'

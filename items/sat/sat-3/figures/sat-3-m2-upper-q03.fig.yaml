@@ -9,17 +9,17 @@ points:
   y: 0
   label: A
 - id: B
-  x: 6
-  y: 8
+  x: 12
+  y: 16
   label: B
 - id: C
-  x: 6
+  x: 12
   y: 0
   label: C
 segments:
 - from: A
   to: B
-  label: '10'
+  label: '20'
 - from: A
   to: C
 - from: B
