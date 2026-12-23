@@ -58,7 +58,7 @@
 <circle class="mark" data-curve="f" data-x="-6.0" data-y="18.0" cx="46" cy="62" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="point-label" x="58" y="52" fill="#111111">(−6, 18)</text>
 <circle class="mark" data-curve="f" data-x="-2.0" data-y="10.0" cx="110" cy="190" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="point-label" x="122" y="180" fill="#111111">(−2, 10)</text>
+<text class="point-label" x="65" y="232" fill="#111111">(−2, 10)</text>
 <circle class="mark" data-curve="f" data-x="4.0" data-y="-2.0" cx="206" cy="382" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
 <text class="point-label" x="158" y="372" fill="#111111">(4, −2)</text>
 </g>

@@ -27,8 +27,8 @@ points:
   mark: filled
   label:
     text: (−2, 10)
-    dx: 12
-    dy: -10
+    dx: -45
+    dy: 42
 - curve: f
   x: 4
   y: -2

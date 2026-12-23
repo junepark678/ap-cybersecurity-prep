@@ -149,6 +149,8 @@ def check_q08():
     need(
         len(pts) == 3 and all(y == intercept - slope * x for x, y in pts), "point readings disagree"
     )
+    label = next(p["label"] for p in spec["points"] if (p["x"], p["y"]) == (rx, ry))
+    need((label["dx"], label["dy"]) == (-45, 42), "reference point label placement changed")
     target = ry + increase
     change = -increase / slope
     answer = rx + change

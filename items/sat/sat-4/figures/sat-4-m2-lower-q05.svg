@@ -54,6 +54,6 @@
 </g>
 <text class="curve-label" x="51.6" y="170" text-anchor="start" fill="#111111" font-style="italic">y = f(x)</text>
 <circle class="mark" data-curve="f" data-x="-2.5" data-y="9.0" cx="116" cy="114" r="4.5" fill="#111111" stroke="#111111" stroke-width="1.6"/>
-<text class="point-label" x="124" y="106" fill="#111111">(−2.5, 9)</text>
+<text class="point-label" x="81" y="72" fill="#111111">(−2.5, 9)</text>
 </g>
 </svg>
