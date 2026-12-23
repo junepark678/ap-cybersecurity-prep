@@ -20,10 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna revised the direction, scenario and explanations for issue 517.
-    The integrator clarified that other visitors entered elsewhere.
+  statement: 'GPT-6 Luna composed the original item. For #517 Luna revised the direction, replaced the
+    restoration task with an incomplete count and then set it at a poetry festival. Luna rewrote the support
+    and explanations. GPT-6 clarified the earlier partial count.'
 fingerprint:
   task_shape: complete-with-context
   concept: incomplete-entrance-count-understates-total
@@ -32,9 +31,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A daily attendance report for a public venue lists 184 people who entered through the east entrance.
-    Other visitors entered through the west entrance that day, but the report omits them. The figure in the report
-    would therefore ______ total attendance.
+  - A poetry festival's attendance report lists 184 people whose wristbands were scanned at the main entrance.
+    Several readers and visitors entered through an unstaffed side door without being counted. The figure
+    in the report would therefore ______ the festival's total attendance.
 stem:
 - type: paragraph
   text: Choose the single word or phrase that fits the context and completes the text.
@@ -46,27 +45,30 @@ options:
 key: D
 support:
   quotes:
-  - A daily attendance report for a public venue lists 184 people who entered through the east entrance.
-  - Other visitors entered through the west entrance that day, but the report omits them.
+  - A poetry festival's attendance report lists 184 people whose wristbands were scanned at the main entrance.
+  - Several readers and visitors entered through an unstaffed side door without being counted.
 rationale:
 - type: paragraph
   text: Choice D is correct. The report includes only the east entrance count and omits people who entered
-    elsewhere, so its figure is lower than total attendance.
+    through the unstaffed side door, so its figure is lower than the poetry festival's actual attendance.
 - type: paragraph
-  text: Choice A is incorrect. Omitting the count from the west entrance makes the reported figure lower,
-    not higher, than total attendance.
+  text: Choice A is incorrect. Omitting the side-door entrants makes the reported figure lower, not higher,
+    than total attendance.
 - type: paragraph
-  text: Choice B is incorrect. The report gives one entrance count, which cannot verify the total
-    without a count from the west entrance.
+  text: Choice B is incorrect. The report gives only scanned wristbands at the main entrance, which cannot
+    verify full festival attendance.
 - type: paragraph
-  text: Choice C is incorrect. The issue is whether a partial count represents the total, not whether the count can be calculated.
+  text: Choice C is incorrect. The issue is whether a partial count represents the festival's total attendance,
+    not whether the count can be calculated.
 distractors:
 - option: A
   error: direction-reversal
-  note: Omitting the count from the west entrance makes the reported figure lower, not higher, than total attendance.
+  note: Omitting the side-door entrants makes the reported figure lower, not higher, than total attendance.
 - option: B
   error: evidence-confusion
-  note: The report gives one entrance count, which cannot verify the total without counts from the others.
+  note: The report gives only scanned wristbands at the main entrance, which cannot verify full festival
+    attendance.
 - option: C
   error: imprecise-action
-  note: The issue is whether a partial count represents the total, not whether the count can be calculated.
+  note: The issue is whether a partial count represents the festival's total attendance, not whether the
+    count can be calculated.

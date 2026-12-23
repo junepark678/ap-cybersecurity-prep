@@ -20,21 +20,20 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna wrote shared directions (#517).
+  statement: 'GPT-6 Luna wrote the original item. For #517 Luna wrote the common direction and revised
+    the passage and explanations to compare two map editions. GPT-6 updated the task description.'
 fingerprint:
   task_shape: chronology-in-context
-  concept: material-stratigraphy
-  evidence_kind: layering-and-records
+  concept: relative-chronology-of-map-symbol
+  evidence_kind: dated-map-editions
   direction: later
 passage:
   kind: text
   paragraphs:
   - A surveyor comparing two editions of a city map found that a footbridge appeared only in the second
-    edition, printed twelve years after the first. The earlier map shows an empty riverbank, while the later
-    edition labels the bridge beside a newly opened park. The surveyor classified the bridge symbol as ______
-    to the first map, noting that it records a later change to the neighborhood.
+    edition, printed twelve years after the first. The earlier map shows an empty riverbank, while the
+    later edition labels the bridge beside a newly opened park. The surveyor classified the bridge symbol
+    as ______ to the first map, noting that it records a later change to the neighborhood.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
@@ -49,14 +48,16 @@ support:
   - appeared only in the second edition, printed twelve years after the first
 rationale:
 - type: paragraph
-  text: Choice C is correct. The earlier map lacks the bridge, and the second edition was printed twelve years later. “Subsequent
-    to the first map” expresses that chronology without claiming the bridge is unrelated or harmful.
+  text: Choice C is correct. The earlier map lacks the bridge, and the second edition was printed twelve
+    years later. “Subsequent to the first map” expresses that chronology without claiming the bridge is
+    unrelated or harmful.
 - type: paragraph
   text: Choice A is incorrect. The bridge symbol appears in a later edition rather than in the first map.
 - type: paragraph
   text: Choice B is incorrect. The two editions show different riverbank details.
 - type: paragraph
-  text: Choice D is incorrect. Nothing says the bridge symbol harmed the map; the surveyor classifies it by when it first appeared.
+  text: Choice D is incorrect. Nothing says the bridge symbol harmed the map; the surveyor classifies
+    it by when it first appeared.
 distractors:
 - option: A
   error: chronology-reversal

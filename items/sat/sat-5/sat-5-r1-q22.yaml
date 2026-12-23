@@ -26,8 +26,8 @@ provenance:
     explanations (e1225a9e1).'
 fingerprint:
   task_shape: verb-tense
-  concept: ongoing-coding-before-past-presentation
-  evidence_kind: completed-time-period
+  concept: repeated-weighing-before-report
+  evidence_kind: repeated-measurements-over-time
   direction: select-verb-form
 passage:
   kind: text
