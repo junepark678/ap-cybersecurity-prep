@@ -24,61 +24,50 @@ provenance:
     form from general mathematical knowledge; no published, practice or public-domain item was consulted,
     quoted or adapted.
 fingerprint:
-  task_shape: convert-bundle-rate-and-model-total-budget
-  concept: two-variable-linear-equation
-  evidence_kind: contextual-linear-models
-  direction: identify-budget-equation
+  task_shape: count-positive-integer-solutions-of-two-rate-total
+  concept: linear-diophantine-equation
+  evidence_kind: contextual-integer-solutions
+  direction: count-ordered-pairs
 stem:
 - type: paragraph
-  text: A courier charges 12 dollars per order plus 4 dollars per standard delivery. A bundle of 3 express
-    deliveries costs 15 dollars. Let x and y count standard and express deliveries, respectively. Which
-    equation gives a total of 102 dollars?
+  text: Courier makes x standard and y express deliveries, at least one each, no other types. Rates are
+    4 dollars and 7 dollars. Earns 84 dollars, with no other charges; \(4x+7y=84\). How many ordered pairs (x,y) are possible?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Each of the y/3 express bundles costs 15 dollars, so the express charge
-    is 15(y/3) = 5y dollars. The fixed fee leaves 102 − 12 = 90 dollars for deliveries. This gives 4x
-    + 5y = 90. As a check, 15 standard deliveries and 6 express deliveries cost 12 + 60 + 30 = 102 dollars.
-    Only choice D holds for (15, 6).
+  text: Choice D is correct. Since 7y is divisible by 4 and 84 is divisible by 4, y must be divisible
+    by 4. With x and y positive, 7y<84, so y can only be 4 or 8. These give (x,y)=(14,4) and (7,8),
+    so there are 2 ordered pairs.
 - type: paragraph
-  text: Choice A is incorrect. The coefficient 15 counts the full bundle price for each express delivery.
-    Three express deliveries cost 15 dollars in total.
+  text: Choice A is incorrect. It allows y=0 while still requiring x>0; this adds (21,0) to the two
+    valid pairs, giving 3.
 - type: paragraph
-  text: Choice B is incorrect. The variables are reversed. The standard rate of 4 dollars applies to
-    x and the express rate of 5 dollars per delivery applies to y.
+  text: Choice B is incorrect. It includes both zero-coordinate endpoints (21,0) and (0,12), giving 4.
 - type: paragraph
-  text: Choice C is incorrect. The equation allocates all 102 dollars to deliveries, leaving nothing
-    for the fixed fee of 12 dollars.
+  text: Choice C is incorrect. It counts every integer y from 1 through 11 without checking that x=(84−7y)/4 is an integer.
 distractors:
 - option: A
-  error: bundle-as-unit
-  note: The coefficient 15 counts the full bundle price for each express delivery. Three express deliveries
-    cost 15 dollars in total.
+  error: allows-y-zero
+  note: Allows y=0 while requiring x>0; adds (21,0).
 - option: B
-  error: swapped-rates
-  note: The variables are reversed. The standard rate of 4 dollars applies to x and the express rate
-    of 5 dollars per delivery applies to y.
+  error: includes-endpoints
+  note: Includes both zero-coordinate endpoints (21,0) and (0,12).
 - option: C
-  error: omitted-fee
-  note: The equation allocates all 102 dollars to deliveries, leaving nothing for the fixed fee of 12
-    dollars.
-skeleton: Convert a bundle price to a per-item rate, then represent a fixed-fee budget with a linear
-  equation in two independent counts.
+  error: skips-integrality
+  note: Counts each y from 1 through 11 without requiring integral x.
+skeleton: Count positive integer pairs satisfying a delivery earnings equation.
 params:
-  rate: 4
-  bundle_size: 3
-  bundle_price: 15
-  fee: 12
-  budget: 102
-task: Which equation gives a total of 102 dollars?
+  standard_rate: 4
+  express_rate: 7
+  earnings: 84
+task: How many ordered pairs (x,y) are possible?
 bindings:
 - in: stem
-  text: A courier charges <<fee>> dollars per order plus <<rate>> dollars per standard
-    delivery. A bundle of <<bundle_size>> express deliveries costs <<bundle_price>>
-    dollars. Let x and y count standard and express deliveries, respectively. Which equation gives a
-    total of <<budget>> dollars?
+  text: Courier makes x standard and y express deliveries, at least one each, no other types. Rates are
+    <<standard_rate>> dollars and <<express_rate>> dollars. Earns <<earnings>> dollars, with no other charges;
+    \(<<standard_rate>>x+<<express_rate>>y=<<earnings>>\). How many ordered pairs (x,y) are possible?
 options:
-  A: 4x+15y=90
-  B: 5x+4y=90
-  C: 4x+5y=102
-  D: 4x+5y=90
+  A: three pairs
+  B: four pairs
+  C: eleven pairs
+  D: two pairs
 key: D

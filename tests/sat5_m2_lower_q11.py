@@ -17,52 +17,57 @@ BASE = Path(__file__).resolve().parents[1] / "items/sat/sat-5"
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q11") if item is None else item
-    standard, bundle_size, bundle_price, fee, budget = checks.inputs(
+    standard, express, earnings = checks.inputs(
         item,
-        "rate",
-        "bundle_size",
-        "bundle_price",
-        "fee",
-        "budget",
-        task="Which equation gives a total of 102 dollars?",
+        "standard_rate",
+        "express_rate",
+        "earnings",
+        task="How many ordered pairs (x,y) are possible?",
         bindings=[
             checks.bound(
                 "stem",
-                "A courier charges <<fee>> dollars per order plus <<rate>> "
-                "dollars per standard delivery. A bundle of <<bundle_size>> express "
-                "deliveries costs <<bundle_price>> dollars. Let x and y count "
-                "standard and express deliveries, respectively. Which equation gives a total "
-                "of <<budget>> dollars?",
+                "Courier makes x standard and y express deliveries, at least one each, "
+                "no other types. Rates are <<standard_rate>> dollars and <<express_rate>> dollars. "
+                "Earns <<earnings>> dollars, with no other charges; "
+                r"\(<<standard_rate>>x+<<express_rate>>y=<<earnings>>\). "
+                "How many ordered pairs (x,y) are possible?",
             )
         ],
     )
-    express_rate = Fraction(bundle_price, bundle_size)
-    variable_budget = budget - fee
-    checks.need(
-        (standard, bundle_size, bundle_price, fee, budget, express_rate, variable_budget)
-        == (4, 3, 15, 12, 102, 5, 90),
-        "delivery rates, fee, or budget differ",
-    )
-    # Model the rates and three distinct errors, then test against actual bundle purchases.
+    checks.need((standard, express, earnings) == (4, 7, 84), "delivery values differ")
+    bound_y = (earnings - 1) // express
+    positive = [(x, y) for y in range(1, bound_y + 1)
+                if (earnings - express * y) % standard == 0
+                and (x := (earnings - express * y) // standard) > 0]
+    allow_y_zero = [
+        (x, y) for y in range(0, bound_y + 1)
+        if (earnings - express * y) % standard == 0
+        and (x := (earnings - express * y) // standard) > 0
+    ]
+    include_endpoints = [
+        (x, y) for y in range(0, earnings // express + 1)
+        if (earnings - express * y) % standard == 0
+        and (x := (earnings - express * y) // standard) >= 0
+    ]
+    skip_integrality = (earnings - 1) // express
+    checks.need(positive == [(14, 4), (7, 8)], "valid pairs differ")
     models = {
-        "A": (standard, bundle_price, variable_budget),
-        "B": (express_rate, standard, variable_budget),
-        "C": (standard, express_rate, budget),
-        "D": (standard, express_rate, variable_budget),
+        "A": len(allow_y_zero),
+        "B": len(include_endpoints),
+        "C": skip_integrality,
+        "D": len(positive),
     }
-    for letter, (a, b, c) in models.items():
-        checks.need(item["options"][letter] == f"{a}x+{b}y={c}", f"{letter} differs from model")
-    checks.need(len({(a / c, b / c) for a, b, c in models.values()}) == 4, "equivalent choices")
-    x, bundles = 15, 2
-    y = bundles * bundle_size
-    checks.need(fee + standard * x + bundle_price * bundles == budget, "test order cost differs")
-    checks.keyed(item, [k for k, (a, b, c) in models.items() if a * x + b * y == c])
+    checks.need(models == {"A": 3, "B": 4, "C": 11, "D": 2}, "error models differ")
+    labels = {"A": "three pairs", "B": "four pairs", "C": "eleven pairs", "D": "two pairs"}
+    for letter, answer in models.items():
+        checks.need(item["options"][letter] == labels[letter], f"{letter} differs from model")
+    checks.keyed(item, [k for k, answer in models.items() if answer == len(positive)])
     return checks.record(
         "structural",
-        "4x+5y+12=102, so 4x+5y=90",
+        "7y divisible by 4; y=4,8 give (14,4),(7,8)",
         [
-            "convert bundle price then model total",
-            "test all options with 15 standard and 2 express bundles",
+            "use divisibility to bound positive integer y",
+            "enumerate valid pairs and three error counts",
         ],
     )
 
