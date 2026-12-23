@@ -31,7 +31,7 @@ passage:
   kind: text
   paragraphs:
   - A county’s oldest surviving tax rolls contain an entry for each property. The entries mention three
-    people in a fixed order, with each person’s occupation immediately following the name. One entry
+    people in a fixed order, with each person’s occupation immediately following the role. One entry
     lists the owner, a ______ and the tenant, a carpenter.
 stem:
 - type: paragraph

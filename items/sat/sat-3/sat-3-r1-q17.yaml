@@ -24,52 +24,51 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: indirect-question-boundary
-  concept: unbroken-indirect-question-after-why
+  concept: how-plus-infinitive
   evidence_kind: syntax
-  direction: join-question-word-to-subject
+  direction: connect-question-word-to-infinitive
 passage:
   kind: text
   paragraphs:
-  - A theater archivist reviewed notes from a touring production that had traveled between several small
-    venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The
-    archivist compared the dated notes with the stage diagrams before writing a summary. The archivist
-    wanted to know ______ the lighting plan had survived so many changes to the set.
+  - A theater archivist studied notes from a touring production that had traveled between several small
+    venues. At every stop the crew had adapted the set to fit a different stage. Now a new company planned
+    to revive the production in an even smaller space. The archivist wanted to know ______ to reproduce
+    the original lighting effects on that stage.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: why,
-  B: why
-  C: 'why:'
-  D: why;
+  A: how,
+  B: how
+  C: 'how:'
+  D: how;
 key: B
 support:
-  convention: integrated-indirect-question
+  convention: question-word-with-infinitive
   quotes:
-  - wanted to know ______ the lighting plan had survived so many changes to the set.
+  - wanted to know ______ to reproduce the original lighting effects on that stage.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The word “why” introduces an indirect question that completes “wanted to
-    know.” It connects directly to “the lighting plan had survived” without intervening punctuation.
+  text: Choice B is correct. The words “how to reproduce the original lighting effects on that stage”
+    complete “wanted to know.” The question word “how” leads directly into the infinitive “to reproduce.”
 - type: paragraph
-  text: Choice A is incorrect. A comma after “why” would interrupt the indirect question immediately
-    before its subject, “the lighting plan.”
+  text: Choice A is incorrect. A comma after “how” would separate it from “to reproduce” within a single
+    phrase.
 - type: paragraph
-  text: Choice C is incorrect. The text ending in “wanted to know why” does not introduce a list or
-    an explanation. The clause that follows is part of the question itself.
+  text: Choice C is incorrect. The infinitive completes the phrase beginning with “how.” It is not a
+    separate explanation introduced by a colon.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon would detach the words that specify what the archivist was
-    asking about and turn them into a separate assertion.
+  text: Choice D is incorrect. A semicolon cannot join the infinitive phrase beginning with “to reproduce”
+    to the preceding words as an independent clause.
 distractors:
 - option: A
-  error: comma-after-why
-  note: A comma after “why” would interrupt the indirect question immediately before its subject, “the
-    lighting plan.”
+  error: comma-after-how
+  note: A comma after “how” would separate it from “to reproduce” within a single phrase.
 - option: C
-  error: colon-after-why
-  note: The text ending in “wanted to know why” does not introduce a list or an explanation. The clause
-    that follows is part of the question itself.
+  error: colon-after-how
+  note: The infinitive completes the phrase beginning with “how.” It is not a separate explanation introduced
+    by a colon.
 - option: D
-  error: semicolon-after-why
-  note: A semicolon would detach the words that specify what the archivist was asking about and turn
-    them into a separate assertion.
+  error: semicolon-before-infinitive
+  note: A semicolon cannot join the infinitive phrase beginning with “to reproduce” to the preceding
+    words as an independent clause.
