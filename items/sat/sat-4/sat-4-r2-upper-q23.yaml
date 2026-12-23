@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-synthesis
   concept: qualify-two-outcomes-with-distinct-confounds
@@ -30,51 +30,50 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A museum compared maps stored flat in drawers with maps displayed upright in frames. After six
-    months, staff used baseline photos to count new edge bends in one end-point assessment. Framed
-    maps had fewer bends but began in better condition. Adjustments were logged only during scheduled
-    inspections, monthly for framed maps and weekly for drawer maps. Fewer adjustments were logged for
-    framed maps. ______ Starting condition confounds the bend comparison, and fewer inspections may
-    explain the lower adjustment count.
+  - A museum tracked new bends and recorded adjustments to maps displayed in frames or kept in drawers.
+    Framed maps started in better condition and were inspected monthly, drawer maps weekly. Adjustments
+    were logged only at inspections. After six months, framed maps had fewer new bends and fewer recorded
+    adjustments. Both outcomes seem to favor framing. ______ starting condition complicates the bend
+    comparison, and fewer inspections could explain the lower adjustment count.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: Therefore,
+  A: In other words,
   B: For instance,
   C: Similarly,
   D: Even so,
 key: D
 support:
   quotes:
-  - used baseline photos to count new edge bends in one end-point assessment
-  - Framed maps had fewer bends but began in better condition
-  - Fewer adjustments were logged for framed maps
-  - monthly for framed maps and weekly for drawer maps
+  - Framed maps started in better condition
+  - Adjustments were logged only at inspections.
+  - Both outcomes seem to favor framing.
+  - starting condition complicates the bend comparison
 rationale:
 - type: paragraph
-  text: Choice D is correct. Even so marks the qualification after apparently favorable results;
-    starting condition and inspection frequency weaken what those results establish.
+  text: Choice D is correct. “Even so” introduces a qualification. The results look favorable, but the
+    initial condition of the maps and the unequal inspection schedules each weaken a different part
+    of the comparison.
 - type: paragraph
-  text: Choice A is incorrect. Therefore signals a conclusion derived from the results, but the
-    sentence qualifies both outcomes because the groups differed at baseline and in inspection
-    frequency.
+  text: Choice A is incorrect. The last sentence identifies two reasons to question an apparent advantage.
+    It does not restate that advantage.
 - type: paragraph
-  text: Choice B is incorrect. For instance introduces an example, but the sentence interprets the
-    limitations of the reported findings.
+  text: Choice B is incorrect. The starting conditions and inspection schedules are possible alternative
+    explanations, not examples of benefits of framing.
 - type: paragraph
-  text: Choice C is incorrect. Similarly signals a parallel finding, whereas the sentence narrows
-    what can be inferred from both results.
+  text: Choice C is incorrect. The last sentence questions both comparisons instead of giving another
+    outcome favorable to framing.
 distractors:
 - option: A
-  error: signals-conclusion
-  note: Therefore signals a conclusion derived from the results, but the sentence qualifies both
-    outcomes because the groups differed at baseline and in inspection frequency.
+  error: restatement-for-qualification
+  note: The last sentence identifies two reasons to question an apparent advantage. It does not restate
+    that advantage.
 - option: B
-  error: signals-example
-  note: For instance introduces an example, but the sentence interprets the limitations of the
-    reported findings.
+  error: example-for-qualification
+  note: The starting conditions and inspection schedules are possible alternative explanations, not
+    examples of benefits of framing.
 - option: C
-  error: signals-parallel
-  note: Similarly signals a parallel finding, whereas the sentence narrows what can be inferred from
-    both results.
+  error: parallel-for-qualification
+  note: The last sentence questions both comparisons instead of giving another outcome favorable to
+    framing.

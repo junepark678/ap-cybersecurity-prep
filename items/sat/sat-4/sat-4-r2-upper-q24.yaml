@@ -20,55 +20,58 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: evidence-synthesis
-  concept: signal-convergence-of-independent-market-records
+  task_shape: select-transition
+  concept: limit-historical-duration
   evidence_kind: fee-ledger-and-crowd-diaries-with-limited-surviving-sample
-  direction: synthesize-agreement-then-qualify-scope
+  direction: shift-from-corroboration-to-longer-term-limit
 passage:
   kind: text
   paragraphs:
-  - 'A historian compared a council ledger of market stall fees with merchants’ diaries about crowds.
-    Fees were highest on the east road, where several diaries describe the busiest activity. Both
-    records cover one market season, but few diaries survive. ______ The records together suggest
-    the east road was a market hub, though the small diary sample limits the inference to that season.'
+  - For one market season, a council ledger lists the highest stall fees on the east road. Several merchants’
+    diaries from that season describe the east road as the busiest part of the market. The two sources
+    support the historian’s view that the road was then a center of trade. ______ a claim that it held
+    that position for decades would require records from other seasons.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: By contrast,
-  B: For instance,
-  C: Taken together,
-  D: Instead,
+  A: Earlier,
+  B: More specifically,
+  C: However,
+  D: Likewise,
 key: C
 support:
   quotes:
-  - Fees were highest on the east road
-  - diaries about crowds
-  - few diaries survive
+  - For one market season
+  - diaries from that season
+  - the road was then a center of trade
+  - a claim that it held that position for decades would require records from other seasons.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Taken together signals that the ledger and diaries jointly support the
-    market-hub inference, which the sentence then limits to the documented season.
+  text: Choice C is correct. “However” marks the limit of the agreement. Both sources support the claim
+    for a single season, but neither establishes that the pattern lasted for decades.
 - type: paragraph
-  text: Choice A is incorrect. By contrast signals disagreement, but the ledger and diaries converge
-    on the east road.
+  text: Choice A is incorrect. The historian discusses how much evidence a broader claim would require.
+    No earlier event is described.
 - type: paragraph
-  text: Choice B is incorrect. For instance introduces an example, but the sentence combines two
-    sources into a shared inference.
+  text: Choice B is incorrect. The final sentence considers a much longer period, expanding the scope
+    instead of supplying a detail about the first season.
 - type: paragraph
-  text: Choice D is incorrect. Instead signals replacement or correction, whereas the sentence
-    synthesizes agreeing records.
+  text: Choice D is incorrect. The first claim has corroboration. The longer-term claim lacks the necessary
+    evidence, so the two claims are not in parallel positions.
 distractors:
 - option: A
-  error: signals-contrast
-  note: By contrast signals disagreement, but the ledger and diaries converge on the east road.
+  error: time-shift-for-limitation
+  note: The historian discusses how much evidence a broader claim would require. No earlier event is
+    described.
 - option: B
-  error: signals-example
-  note: For instance introduces an example, but the sentence combines two sources into a shared
-    inference.
+  error: specificity-for-expansion
+  note: The final sentence considers a much longer period, expanding the scope instead of supplying
+    a detail about the first season.
 - option: D
-  error: signals-replacement
-  note: Instead signals replacement or correction, whereas the sentence synthesizes agreeing records.
+  error: parallel-for-contrast
+  note: The first claim has corroboration. The longer-term claim lacks the necessary evidence, so the
+    two claims are not in parallel positions.

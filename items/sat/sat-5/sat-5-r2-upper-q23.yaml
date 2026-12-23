@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition-before-conclusion
   concept: reprise-link-with-open-interpretation
@@ -30,12 +30,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a stage adaptation of a nineteenth-century novel, the director gives a short melody to a
-    character who appears only briefly. The melody returns later when the protagonist faces a similar
-    choice, but its rhythm is slower and its final note is omitted. Reviewers note that audiences
-    may recognize the recurrence before they can name its meaning. In interviews, some viewers describe
-    the tune as a warning, while others associate it with hesitation. ______ the reprise links the
-    scenes while resisting a single settled meaning.
+  - In a stage adaptation of a nineteenth-century novel, the director gives a short melody to a character
+    who appears only briefly. The melody returns later when the protagonist faces a similar choice,
+    but its rhythm is slower and its final note is omitted. Reviewers note that audiences may recognize
+    the recurrence before they can name its meaning. In interviews, some viewers describe the tune as
+    a warning, while others associate it with hesitation. ______ these details suggest that the reprise
+    links the scenes while resisting a single settled meaning.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -49,7 +49,7 @@ support:
   quotes:
   - its rhythm is slower and its final note is omitted.
   - some viewers describe the tune as a warning, while others associate it with hesitation.
-  - the reprise links the scenes while resisting a single settled meaning.
+  - these details suggest that the reprise links the scenes while resisting a single settled meaning.
 rationale:
 - type: paragraph
   text: Choice C is correct. Taken together signals a synthesis of the returning melody, its altered
@@ -59,11 +59,11 @@ rationale:
   text: Choice A is incorrect. For example introduces an instance, but the final sentence synthesizes
     several details into a conclusion.
 - type: paragraph
-  text: Choice B is incorrect. By contrast requires an opposing idea, while the conclusion gathers
-    details that support one combined reading.
+  text: Choice B is incorrect. By contrast requires an opposing idea, while the conclusion gathers details
+    that support one combined reading.
 - type: paragraph
-  text: Choice D is incorrect. In addition signals another supporting point, but the conclusion
-    draws together the passage’s evidence rather than adding a separate point.
+  text: Choice D is incorrect. In addition signals another supporting point, but the conclusion draws
+    together the passage’s evidence rather than adding a separate point.
 distractors:
 - option: A
   error: example-transition

@@ -54,8 +54,9 @@ rationale:
   text: Choice B is correct. A period ends the first complete sentence, and The begins a new sentence
     with a capital letter.
 - type: paragraph
-  text: Choice A is incorrect. A comma between these independent clauses creates a comma splice, and
-    the second sentence begins without a capital.
+  text: Choice A is incorrect. A comma alone joins “The technicians packed their instruments” and “the
+    team will return when the next rainy season begins.” Both are independent clauses, so the result
+    is a comma splice.
 - type: paragraph
   text: Choice C is incorrect. A semicolon can join the clauses, but the word after it must begin with
     lowercase the.
@@ -65,7 +66,8 @@ rationale:
 distractors:
 - option: A
   error: comma-splice
-  note: A comma between independent clauses creates a comma splice; the second sentence also needs capitalization.
+  note: A comma alone joins “The technicians packed their instruments” and “the team will return when
+    the next rainy season begins.” Both are independent clauses, so the result is a comma splice.
 - option: C
   error: capitalization-after-semicolon
   note: A semicolon joins the clauses, so the following word stays lowercase.

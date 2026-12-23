@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: transition-choice
-  concept: observations-support-recovery-conclusion
-  evidence_kind: repeated-field-records
+  concept: compare-surviving-seedling-counts
+  evidence_kind: time-submerged-and-survival
   direction: evidence-to-result
 passage:
   kind: text
   paragraphs:
-  - A coastal ecology class monitored a salt marsh over three spring tides. Students counted young
-    plants in marked squares and noted how long each square stayed underwater. Some seedlings
-    disappeared after the highest tide, while others remained rooted. Returning to the same points
-    each week let the class compare plant counts over time. ______ the later records show that plant
-    cover recovered in most squares, although two low areas remained sparse.
+  - A coastal ecology class tracked seedling losses in a salt marsh after an unusually high tide. The
+    class counted young plants in the same marked squares once a week. Two squares were submerged for
+    hours, far longer than the rest. In those two squares the students counted just four surviving seedlings.
+    In each of the other squares, at least twelve survived. ______ the two squares that spent the longest
+    time underwater had the fewest surviving seedlings.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
   A: For example,
-  B: Even so,
-  C: In addition,
-  D: Therefore,
+  B: In contrast,
+  C: Previously,
+  D: Thus,
 key: D
 support:
   quotes:
-  - Returning to the same points each week let the class compare plant counts over time.
-  - the later records show that plant cover recovered in most squares
-  - although two low areas remained sparse
+  - In those two squares the students counted just four surviving seedlings.
+  - In each of the other squares, at least twelve survived.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The repeated counts provide evidence from which the later recovery
-    pattern follows, so “Therefore” introduces the result of the monitoring.
+  text: Choice D is correct. “Thus” introduces a conclusion from the counts. The two squares submerged
+    for hours had fewer survivors than any other square.
 - type: paragraph
-  text: Choice A is incorrect. The recovery pattern is a finding from the later records, not an
-    example of a preceding general statement.
+  text: Choice A is incorrect. The final comparison summarizes the counts for all the squares. It gives
+    no particular instance of a broader claim.
 - type: paragraph
-  text: Choice B is incorrect. The sentence reports what the counts revealed and does not introduce
-    a result that conflicts with the repeated monitoring.
+  text: Choice B is incorrect. The comparison follows from the counts and does not oppose them.
 - type: paragraph
-  text: Choice C is incorrect. The later records state the outcome of comparing counts, rather than
-    adding another separate monitoring action.
+  text: Choice C is incorrect. The final sentence interprets the counts taken after the tide. It does
+    not shift to an earlier observation.
 distractors:
 - option: A
-  error: finding-miscast-as-example
-  note: The recovery pattern is a result revealed by the records, not an illustrative instance.
+  error: example-for-summary
+  note: The final comparison summarizes the counts for all the squares. It gives no particular instance
+    of a broader claim.
 - option: B
-  error: result-miscast-as-contrast
-  note: The later finding follows from the monitoring and does not oppose it.
+  error: contrast-for-conclusion
+  note: The comparison follows from the counts and does not oppose them.
 - option: C
-  error: outcome-miscast-as-addition
-  note: The records give the monitoring's outcome rather than an additional action.
+  error: unsupported-time-shift
+  note: The final sentence interprets the counts taken after the tide. It does not shift to an earlier
+    observation.

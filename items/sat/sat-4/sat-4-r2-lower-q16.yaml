@@ -50,8 +50,9 @@ rationale:
   text: Choice B is correct. The clause ending in “these three details” is complete. The colon introduces
     the list that names those details.
 - type: paragraph
-  text: Choice A is incorrect. “And” would treat the three details and the list that names them as separate
-    entries. It also leaves a second “and” inside the list without a proper introduction.
+  text: Choice A is incorrect. “And” would present “these three details” and the temperature, time,
+    and instrument number as separate entries. Those three measurements and identifiers are the details
+    themselves.
 - type: paragraph
   text: Choice C is incorrect. The three noun phrases do not form an independent clause that could follow
     a semicolon here.
@@ -60,8 +61,8 @@ rationale:
 distractors:
 - option: A
   error: conjunction-before-list
-  note: “And” would treat the three details and the list that names them as separate entries. It also
-    leaves a second “and” inside the list without a proper introduction.
+  note: “And” would present “these three details” and the temperature, time, and instrument number as
+    separate entries. Those three measurements and identifiers are the details themselves.
 - option: C
   error: semicolon-before-list
   note: The three noun phrases do not form an independent clause that could follow a semicolon here.

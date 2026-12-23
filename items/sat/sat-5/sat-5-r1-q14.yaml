@@ -20,10 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    people: [Clara]
+    people:
+    - Clara
 fingerprint:
   task_shape: character-behavior-inference
   concept: audience-use-of-theater-programs
@@ -32,12 +33,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a novel, a conservator lends Clara a box of old theater programs while she researches how
-    audiences followed a long-running play. Clara notices that early programs list the scenes without
-    summaries, while later ones include blank margins beside each scene. A review from that season
-    says spectators had begun bringing the programs back each week, annotating them with questions
-    and passing them along to newcomers. Clara infers that the theater changed the program’s layout
-    as audiences started using it to discuss the play together, not just to follow the evening’s order.
+  - In a novel, a conservator lends Clara a box of old theater programs while she researches how audiences
+    followed a long-running play. Clara notices that early programs list the scenes without summaries,
+    while later ones include blank margins beside each scene. A review from that season says spectators
+    had begun bringing the programs back each week, annotating them with questions and passing them
+    along to newcomers.
 stem:
 - type: paragraph
   text: Which choice is the most logical inference from the passage?
@@ -45,36 +45,35 @@ options:
   A: The later programs show that the theater expected every spectator to write a review for publication.
   B: The blank margins suggest that the actors needed extra space to memorize their lines.
   C: The revised layout proves that the theater had planned the play’s ending before its first performance.
-  D: The change indicates that spectators began using the programs to exchange thoughts about the play.
+  D: The new margins would have helped spectators share comments about particular scenes.
 key: D
 support:
   quotes:
   - later ones include blank margins beside each scene
-  - spectators had begun bringing the programs back each week, annotating them with questions and
-    passing them along to newcomers
+  - spectators had begun bringing the programs back each week, annotating them with questions and passing
+    them along to newcomers
 rationale:
 - type: paragraph
-  text: Choice D is correct. The review says spectators annotated and shared programs, and later
-    programs provide margins beside scenes; Clara reasonably infers that the layout served this
-    emerging discussion among audience members.
+  text: Choice D is correct. The review describes spectators writing questions in the programs and passing
+    them on. Space beside each scene would let the next reader see which scene a question concerned.
 - type: paragraph
-  text: Choice A is incorrect. Spectators annotate and share the programs, but the passage never
-    says they submit reviews for publication.
+  text: Choice A is incorrect. Spectators annotate and share the programs, but the passage never says
+    they submit reviews for publication.
 - type: paragraph
-  text: Choice B is incorrect. The margins appear in audience programs, and the passage does not
-    connect them to actors memorizing lines.
+  text: Choice B is incorrect. The margins appear in audience programs, and the passage does not connect
+    them to actors memorizing lines.
 - type: paragraph
-  text: Choice C is incorrect. The layout change and audience practice provide no evidence about
-    when the ending was planned.
+  text: Choice C is incorrect. The layout change and audience practice provide no evidence about when
+    the ending was planned.
 distractors:
 - option: A
   error: overgeneralized-purpose
-  note: Spectators annotate and share the programs, but the passage never says they submit reviews
-    for publication.
+  note: Spectators annotate and share the programs, but the passage never says they submit reviews for
+    publication.
 - option: B
   error: misassigned-user
-  note: The margins appear in audience programs, and the passage does not connect them to actors
-    memorizing lines.
+  note: The margins appear in audience programs, and the passage does not connect them to actors memorizing
+    lines.
 - option: C
   error: unsupported-timing
   note: The layout change and audience practice provide no evidence about when the ending was planned.
