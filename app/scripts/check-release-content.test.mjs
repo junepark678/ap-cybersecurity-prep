@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -81,24 +81,30 @@ test('allows a non-release profile id used only in a string comparison', async t
 
 test('derives newly registered profiles from source and rejects a directly imported profile JSON', async t => {
   const root = await mkdtemp(path.join(os.tmpdir(), 'release profile source-'));
-  const registered = fileURLToPath(new URL('../../profiles/lab', import.meta.url));
+  const dist = path.join(root, 'dist');
+  const isolated = path.join(root, 'app', 'scripts');
+  const registered = path.join(root, 'profiles', 'lab');
+  await mkdir(isolated, { recursive: true });
+  await mkdir(path.join(root, 'app', 'src', 'content', 'generated'), { recursive: true });
+  await copyFile(script, path.join(isolated, 'check-release-content.mjs'));
+  await copyFile(fileURLToPath(new URL('./check-no-python-files.mjs', import.meta.url)), path.join(isolated, 'check-no-python-files.mjs'));
+  await copyFile(fileURLToPath(new URL('../src/content/generated/profiles.ts', import.meta.url)), path.join(root, 'app', 'src', 'content', 'generated', 'profiles.ts'));
   // Registration follows profiles/<id>.json; use the slash ID path expected by the generator.
   const profilePath = path.join(registered, '1.json');
   const existing = fileURLToPath(new URL('../../profiles/fixture-branch/1.json', import.meta.url));
   const profile = JSON.parse(await readFile(existing, 'utf8'));
   profile.id = 'lab/1';
   await mkdir(registered, { recursive: true });
+  await mkdir(path.join(root, 'profiles', 'fixture-branch'), { recursive: true });
+  await copyFile(existing, path.join(root, 'profiles', 'fixture-branch', '1.json'));
   await writeFile(profilePath, JSON.stringify(profile));
-  t.after(async () => {
-    await rm(profilePath, { force: true });
-    await rm(registered, { recursive: true, force: true });
-  });
   t.after(() => rm(root, { recursive: true, force: true }));
-  await writeFile(path.join(root, 'index.html'), '<script src="./app.js"></script>');
-  const entry = path.join(root, 'entry.js');
+  await mkdir(dist);
+  await writeFile(path.join(dist, 'index.html'), '<script src="./app.js"></script>');
+  const entry = path.join(dist, 'entry.js');
   await writeFile(entry, `import profile from ${JSON.stringify(profilePath)} with { type: 'json' };\nconsole.log(profile);\n`);
-  await build({ entryPoints: [entry], outfile: path.join(root, 'app.js'), bundle: true, format: 'iife', target: 'es2020', minify: true });
-  const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
+  await build({ entryPoints: [entry], outfile: path.join(dist, 'app.js'), bundle: true, format: 'iife', target: 'es2020', minify: true });
+  const result = spawnSync(process.execPath, [path.join(isolated, 'check-release-content.mjs'), dist], { encoding: 'utf8' });
   assert.equal(result.status, 1, result.stdout);
   assert.match(result.stderr, /development profile in release: lab\/1/);
 });

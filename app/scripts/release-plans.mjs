@@ -55,11 +55,13 @@ export async function releasePlans(root) {
     if (!Array.isArray(moduleIds) || moduleIds.join('\n') !== expectedModules.join('\n'))
       throw new Error(`${form} has unexpected module inventory`);
     const payload = envelope.payload;
+    const assets = {};
     const kinds = ['questions', 'answers', 'route-keys'];
     const expectedTop = [...kinds, 'plan.js', ...(payload.figures ? ['figures'] : [])];
     if (!matches(await readdir(directory), expectedTop)) throw new Error(`${form} has extra or missing package files`);
     if (!matches(Object.keys(payload.asset_hashes ?? {}), kinds)) throw new Error(`${form} has malformed asset hashes`);
     for (const kind of kinds) {
+      assets[kind] = {};
       const inventory = payload.asset_hashes[kind];
       const routes = form.startsWith('sat-') ? ['m1', 'r1'] : [];
       const expectedIds = kind === 'route-keys' ? routes : expectedModules;
@@ -75,8 +77,11 @@ export async function releasePlans(root) {
           throw new Error(`${file} does not belong to ${entry.id}/${kind}`);
         const digest = createHash('sha256').update(canonical(asset.payload)).digest('hex');
         if (inventory[id] !== digest) throw new Error(`${form} ${kind}/${id}.js has an unexpected SHA-256`);
+        assets[kind][id] = asset.payload;
       }
     }
+    const planHash = createHash('sha256').update(canonical({ plan: payload.plan, profile: payload.profile, assets })).digest('hex');
+    if (envelope.exam_hash !== planHash) throw new Error(`${form} has a mismatched plan identity`);
     const { manifest_hash: manifestHash, ...body } = payload;
     if (createHash('sha256').update(canonical(body)).digest('hex') !== manifestHash)
       throw new Error(`${form} has a mismatched manifest hash`);
