@@ -22,18 +22,18 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna #517 revised the scenario and explanations.
 fingerprint:
   task_shape: complete-with-context
-  concept: restoration-layer-age-bias
-  evidence_kind: buried-layer-evidence
-  direction: younger-appearance-to-lower-age
+  concept: incomplete-entrance-count-understates-total
+  evidence_kind: partial-count
+  direction: omitted-count-to-lower-total
 passage:
   kind: text
   paragraphs:
-  - A conservator examined a painted panel whose surface had been restored centuries after the original
-    work. The newer pigment covered parts of the first layer, making the visible design seem younger
-    than the painting beneath it. An estimate based only on the exposed pigment would therefore
-    ______ the age of the original work.
+  - A daily attendance report for a public venue lists 184 people who entered through the east entrance.
+    The venue has several entrances, but the report omits counts from the others. The figure in the report
+    would therefore ______ total attendance.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
@@ -45,28 +45,27 @@ options:
 key: D
 support:
   quotes:
-  - The newer pigment covered parts of the first layer, making the visible design seem younger than
-    the painting beneath it.
+  - A daily attendance report for a public venue lists 184 people who entered through the east entrance.
+  - The venue has several entrances, but the report omits counts from the others.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The exposed pigment belongs to a later restoration, so dating only
-    that layer would make the original painting seem younger than it is.
+  text: Choice D is correct. The report includes only the east entrance count and omits people who entered
+    elsewhere, so its figure is lower than total attendance.
 - type: paragraph
-  text: Choice A is incorrect. The later pigment would make the original work seem younger, not
-    older.
+  text: Choice A is incorrect. Omitting counts from other entrances makes the reported figure lower,
+    not higher, than total attendance.
 - type: paragraph
-  text: Choice B is incorrect. A date for the restoration layer would not confirm the age of the
-    original painting.
+  text: Choice B is incorrect. The report gives one entrance count, which cannot verify the total
+    without counts from the other entrances.
 - type: paragraph
-  text: Choice C is incorrect. The issue is the direction of the age estimate’s bias, not whether
-    an estimate can be calculated.
+  text: Choice C is incorrect. The issue is whether a partial count represents the total, not whether the count can be calculated.
 distractors:
 - option: A
   error: direction-reversal
-  note: The later pigment would make the original work seem younger, not older.
+  note: Omitting counts from other entrances makes the reported figure lower, not higher, than total attendance.
 - option: B
   error: evidence-confusion
-  note: A date for the restoration layer would not confirm the age of the original painting.
+  note: The report gives one entrance count, which cannot verify the total without counts from the others.
 - option: C
   error: imprecise-action
-  note: The issue is the direction of the age estimate’s bias, not whether an estimate can be calculated.
+  note: The issue is whether a partial count represents the total, not whether the count can be calculated.

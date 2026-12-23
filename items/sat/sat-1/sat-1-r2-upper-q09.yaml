@@ -23,7 +23,7 @@ provenance:
   statement: 'The experiment, the Maddox Memory Laboratory and every figure in the passage are invented
     for this form and written from the author''s own ideas; no published study, data set or text was consulted,
     quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial
-    review. Editorial revision: gpt-6-luna (openai).'
+    review. GPT-6 Luna #517 revised the distractor error labels.'
   registered:
     objects:
     - Maddox Memory Laboratory
@@ -69,8 +69,8 @@ distractors:
   error: reverses-groups
   note: The marked shares are equal, but the sleep group has the higher unmarked share (150/200 versus 90/180).
 - option: B
-  error: aggregate-overgeneralized
+  error: incorrect-between-group-comparisons
   note: The marked shares are equal and the sleep group has the higher unmarked share.
 - option: C
-  error: within-group-comparison
+  error: confuses-rate-with-count
   note: Treats equal marked rates as equal counts, overlooking the 30-pair and 50-pair denominators.
