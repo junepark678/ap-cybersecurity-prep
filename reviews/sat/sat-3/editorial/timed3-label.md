@@ -1,0 +1,15 @@
+# SAT-3 Math Module 2 lower-route timed adjudication
+
+Reviewed offline by OpenAI GPT-6.2 Sol (`gpt-6.2-sol`) on 2026-12-22. Source commit `a58a6a4283ea34a827fdc5bb2c3eb7ad783bf08f`. The signed tables and seals are under `reviews/sat/sat-3/timed/m2-lower/53797e2d3d1a258a3e8ff58c350e1cc11260ccde72c4586438869ebc052bbb3b/`. I checked each answer-file SHA-256, solver and packet binding against its seal. Both tables match all 22 keys. The q07 canonical item SHA-256 is `117d4be15a075065a5fd9d63eaae01549804557a2915fd5798eb09dd4213e7de`. Its SVG SHA-256 is `3a3eda0ab139fe4dd62d8b9733756367fe0998e3273a663adc84dc33e67e51a7`.
+
+## q07 — revise label placement
+
+Astra (`gpt-6.3-astra`) returned 231 in 6 s, easy, and reported “The curve crosses the right edge of the (0, 11) label, and the f label is crowded against the upper marker. The text description is clear.” Terra (`gpt-6.1-terra`) returned 231 in 10 s, easy, with no issue. Preserve Astra's figure finding in the signed record even though both answers match.
+
+The native-size librsvg render confirms both collisions in a 60 × 400 plot on a 126 × 470 canvas. The rising branch cuts through the closing portion of `(0, 11)`. The small italic `f` almost touches the mark at `(5, 21)`. The upper coordinate label itself is readable. The figure spec, plotted marks and long description give the same ordinates, 11 and 21, and establish the unique response 231. The long description provides both coordinate pairs. The visual defect affects sighted readers, particularly when the figure is reduced.
+
+Update `items/sat/sat-3/figures/sat-3-m2-lower-q07.fig.yaml` and regenerate the SVG. In the current frame, put the `(0, 11)` label to the left of its marker with `dx: -44` and `dy: -7`, put `(5, 21)` above-left with `dx: -46` and `dy: -11`, and move the curve label to graph coordinates `x: 3.7`, `y: 28`. An in-memory render with those positions cleared the curve, points and tick labels at native size. Keep the plot data, markers, stem, key and equivalent description. Check the regenerated SVG at the actual print and web sizes, including the left margin and clearance from y-axis numerals. If reduction still impairs legibility, give the plot more horizontal space while preserving its visible domain and exact marked values. Refresh the item and module hashes before any fresh blind review.
+
+The matching Sol editorial pass at `e38247734b4ac5227ebaf0971c69199b479e6bc7` on 2026-12-22 verified the two ordinates, the key, and the easy no-calculator task. An earlier pass at `de773595703941f874af7da942ec7aa4963b2eef`, item hash `f950a4e5787a0030b5e2ebc85edfa99aa617cba764e806af34ce728f885e450e`, confirmed the text equivalent on the preceding revision. Terra's earlier difficulty reading the exact ordinate led to the introduction of coordinate labels. The current finding concerns their placement.
+
+This was a keyed adjudication with **zero new blind solves**. The prior Sol records are editorial screening. The candidate placements were rendered in memory and remain to be verified in the regenerated figure at actual delivery sizes.

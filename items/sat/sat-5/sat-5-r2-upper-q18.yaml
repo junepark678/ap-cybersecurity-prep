@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [North inlet, East cut]
+fingerprint:
+  task_shape: clause-boundary-with-conjunctive-adverb
+  concept: independent-clause-boundary
+  evidence_kind: clause-boundary-with-interrupter
+  direction: punctuate-independent-clauses
+passage:
+  kind: text
+  paragraphs:
+  - 'To compare readings from three marsh stations, a survey crew entered each station’s location
+    and exposure in a field log. At North inlet, readings rose after dusk______ showed little change.
+    In later visits, crews used the same fixed stakes to relocate all
+    three stations.'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', the East cut station, however,'
+  B: '; the East cut station however,'
+  C: '; the East cut station, however'
+  D: '; the East cut station, however,'
+key: D
+support:
+  quotes:
+  - 'At North inlet, readings rose after dusk; the East cut station, however, showed little change.'
+  convention: semicolon-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice D is correct. The text before the blank is an independent clause, and “the East cut
+    station showed little change” is another independent clause. A semicolon joins them, and the
+    medial however is set off by commas.
+- type: paragraph
+  text: Choice A is incorrect. The comma before “the East cut station” creates a comma splice between
+    the independent clauses, even though however has its paired commas.
+- type: paragraph
+  text: Choice B is incorrect. The semicolon joins the independent clauses, but the medial however
+    needs a comma before it as well as after it.
+- type: paragraph
+  text: Choice C is incorrect. The semicolon joins the independent clauses, but the medial however
+    needs a comma after it as well as before it.
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma before “the East cut station” creates a comma splice between the independent clauses.
+- option: B
+  error: missing-opening-interrupter-comma
+  note: The medial however needs a comma before it as well as after it.
+- option: C
+  error: missing-closing-interrupter-comma
+  note: The medial however needs a comma after it as well as before it.

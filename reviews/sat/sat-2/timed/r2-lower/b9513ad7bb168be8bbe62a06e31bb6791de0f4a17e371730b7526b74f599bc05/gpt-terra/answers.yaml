@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 577e654dd4e08c63f31461ba6ec585a1f47e658f93a82de424f1b1c73ade849a
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "The entry documents established facts without speculating about motives."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The station is nearly empty and described with few details, making it sparse."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Missed blooms could make the observed earliest date misrepresent the true beginning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Opening depends on a permit date, which requires passing inspection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The last sentence interprets the revision as valuing accuracy over appearance."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The talk investigates the wide doors using plans and records, then explains their uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Reaching cover through clear gaps supports the connection between open channels and juvenile movement."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The passage emphasizes the harbor setting as part of the room’s experience and usefulness."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The observed association may reflect preexisting differences rather than a causal effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Less salt after repeated rinses than in dry controls supports an effect emerging over cycles."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same day-eight measurement C retained 91% while A retained 84%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The center increase is 2/12, about 17%; outlying rides rise from 4 to 12, tripling."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Learning the altered family tune suggests she chooses a revised way to continue the tradition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Human review of uncertain entries indicates remaining accuracy concerns."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Commas separate the three simple items in the list."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "Direct address is set off by commas on both sides."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "A restrictive relative clause beginning with that identifies which tiles were grouped."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The introductory phrase takes a comma, and the two independent clauses take a semicolon."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular and the pilot is in the past."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The introductory infinitive phrase expresses the historian’s purpose and fits the sentence."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Recorded parallels the past-tense verb checked."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so introduces the market accommodation despite choosing the design without central market space."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Therefore introduces the tentative inference supported by the observed comparison."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together connects the combined contrasts to the interpretation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The following spring after November 2022 is in 2023, one year before the 2024 exhibition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "It states the beam was visible up to 27 kilometers away on clear nights."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "It reports monthly summer readings and correctly limits the 81% to participating survey respondents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

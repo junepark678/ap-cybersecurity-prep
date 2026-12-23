@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r1-q14",
+    "item_hash": "1a702399c0d41952519c71b326a178edbdb7535710d5d827463d4e635815a1bb",
+    "slot_hash": "8f50c727b60c0f75471938f9ec73a4e41347789a71ee378eb2e75e06399b748f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "D draws a modest inference from scene-side margins and spectators sharing annotated programs. A invents publication, B assigns the margins to actors, and C invents advance planning.",
+    "findings": []
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-lower-q06",
+    "item_hash": "cfe98dd3b6af25935348792b38cc7e02d15cfd85ba57a70c39fbfff8fb2e36b6",
+    "slot_hash": "664ac69b927c575de51eebf5a308b3c2eb966277b98187e1e404f973c041c186",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "pass",
+    "note": "B models 87 − 5x < 24 + 2x. A reverses the drain sign, C admits equality at x = 9 when each tank has 42 L, and D reverses the comparison. Translation requires no calculator.",
+    "findings": []
+  }
+]

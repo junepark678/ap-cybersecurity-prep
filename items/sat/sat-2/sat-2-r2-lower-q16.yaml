@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Mara Venn, Captain Ruiz]
+fingerprint:
+  task_shape: direct-address-punctuation
+  concept: comma-around-direct-address
+  evidence_kind: recorded-interview
+  direction: vocative-comma
+passage:
+  kind: text
+  paragraphs:
+  - >-
+    In a recorded interview, former harbor pilot Captain Ruiz recalls guiding vessels through channels before the harbor entrance was widened. Interviewer Mara Venn asks about a landmark in an old log: “Can you tell us, ______ where the old pier stood?”
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Captain Ruiz
+  B: Captain Ruiz;
+  C: Captain Ruiz,
+  D: "Captain Ruiz:"
+key: C
+support:
+  quotes:
+  - Can you tell us, ______ where the old pier stood?
+  convention: comma-around-direct-address
+rationale:
+- type: paragraph
+  text: >-
+    Choice C is correct. Mara Venn addresses Captain Ruiz directly. The comma after “us” begins the interruption, and the comma after “Ruiz” closes it. The completed question reads “Can you tell us, Captain Ruiz, where the old pier stood?”
+- type: paragraph
+  text: Choice A is incorrect. Without a comma, the directly addressed name runs into “where,” obscuring the boundary between the address and the question.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon cannot mark a direct-address boundary within a question.
+- type: paragraph
+  text: Choice D is incorrect. A colon cannot mark a direct-address boundary within a question.
+distractors:
+- option: A
+  error: missing-direct-address-comma
+  note: Without a comma, the directly addressed name runs into “where,” obscuring the boundary between the address and the question.
+- option: B
+  error: semicolon-at-direct-address
+  note: A semicolon cannot mark a direct-address boundary within a question.
+- option: D
+  error: colon-at-direct-address
+  note: A colon cannot mark a direct-address boundary within a question.

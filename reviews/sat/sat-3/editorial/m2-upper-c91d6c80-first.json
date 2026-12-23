@@ -1,0 +1,14 @@
+{
+  "sat-3-m2-upper-q16": {
+    "answer": "B",
+    "observation": "At x=4 and x=6 the equations give k+c=55 and 3k+c=79. Thus k=12 and c=43, so f(x)=(x+3)^2+7 and its minimum is 7. The quantity requested is clear."
+  },
+  "sat-3-m2-upper-q21": {
+    "answer": "B",
+    "observation": "The left side is 10x-11. The slopes match only at t=10/3, where the constants differ. Then r=4 gives 10x-11=12x+22, so x=-33/2 and 4x+9=-57. Both stages are specified."
+  },
+  "sat-3-m2-upper-q22": {
+    "answer": "D",
+    "observation": "The crossings satisfy x^2+3x-10-c=0. The original roots are -5 and 2. A gap of 8 gives discriminant 64, hence c=15/4 and the new left root is -11/2. The y-coordinate changes from 41 to 47.25, an increase of 6.25. The functions specify both graphs without a figure."
+  }
+}

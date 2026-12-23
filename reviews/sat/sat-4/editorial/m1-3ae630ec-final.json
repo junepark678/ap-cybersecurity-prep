@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-4-m1-q10",
+    "item_hash": "db639516dff2a8037e8f8a6d9ddcb0124a6de6a5329cd1561aac4e068c6d142b",
+    "slot_hash": "e0a78e897f8bc26cc7a252d567c3272c2a08ff73bbec2fd5de0447990c641228",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3ae630ec0682d13a47795631c32535c57d3e7d3c",
+    "verdict": "pass",
+    "note": "D. The labeled points give slope 3 and an increase of 10.5 from 7 to 17.5. A, B and C give the anchor output, proportional estimate and full rise. The stem and SVG give the same exact coordinates.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q19",
+    "item_hash": "ef97d919e23e269960b271466f8f4146dd006e2fa74325224a77d56d871e7a53",
+    "slot_hash": "badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3ae630ec0682d13a47795631c32535c57d3e7d3c",
+    "verdict": "pass",
+    "note": "A. The perpendicular bisects the chord, giving legs 8 and 15, radius 17 and circumference 34π. The diameter check and all distractor calculations hold. The later reuse of the triple is addressed at upper q20.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q22",
+    "item_hash": "fc36c34901ae7f58b8745ac82c056b58e4f96f02109c287422ef8cceb5f8ac90",
+    "slot_hash": "39804b0235acdd50b6d3ef8b1fd529cf229dae31b7716a651af1d2bf05214e6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3ae630ec0682d13a47795631c32535c57d3e7d3c",
+    "verdict": "pass",
+    "note": "D. The given values imply slope 3/2 and f(11)−f(1)=15. The distractors compute a shorter interval, preserve the anchor rise or count nine input units. The repeated slope skill does not supply this difference.",
+    "findings": []
+  }
+]

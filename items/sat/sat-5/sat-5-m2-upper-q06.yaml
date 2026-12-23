@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q06
+slot:
+  number: 6
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distributive-linear-equation
+  concept: combine-like-terms
+  evidence_kind: symbolic-equation
+  direction: solve-for-variable
+stem:
+- type: paragraph
+  text: A sensor's calculated reading and its target reading are equal when \(4(2x−3) + 5 = 3x + 20\). What is the value of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distributing gives 8x − 12 + 5 = 3x + 20, so 8x − 7 = 3x + 20. Subtracting
+    3x and adding 7 gives 5x = 27, hence x = 27/5 = 5.4. Substitution gives 36.2 on each side.
+- type: paragraph
+  text: Choice A is incorrect. After expanding, drops the −12 and treats the left constant as 5, then gets
+    5x = 15 and x = 3.
+- type: paragraph
+  text: Choice D is incorrect. Drops the outside +5 when moving constants, obtaining 5x = 32 and x = 6.4.
+- type: paragraph
+  text: 'Choice B is incorrect. Distributes 4 to 2x but not to −3, yielding 8x − 3 + 5 = 3x + 20,
+    so 5x = 18 and x = 3.6.'
+distractors:
+- option: A
+  error: uses-unrelated-constant
+  note: After simplifying, incorrectly subtracts the external constant 5 from 20 and ignores the −7, getting
+    5x = 15 and x = 3.
+- option: D
+  error: drops-outside-constant
+  note: Drops the outside +5 when moving constants, obtaining 5x = 32 and x = 6.4.
+- option: B
+  error: incomplete-distribution
+  note: Distributes 4 to 2x but not to −3, yielding 8x − 3 + 5 = 3x + 20, so 5x = 18 and x = 3.6.
+skeleton: Distribute a coefficient, combine like terms, and solve the resulting one-variable linear equation.
+params:
+  m: 4
+  n: 2
+  p: 3
+  q: 5
+  r: 3
+  s: 20
+task: sensor's calculated reading and its target reading are equal
+bindings:
+- in: stem
+  text: A sensor's calculated reading and its target reading are equal when \(<<m>>(<<n>>x−<<p>>) + <<q>> = <<r>>x + <<s>>\). What is the value of \(x\)?
+options:
+  A: '3.0'
+  B: '3.6'
+  C: '5.4'
+  D: '6.4'
+key: C

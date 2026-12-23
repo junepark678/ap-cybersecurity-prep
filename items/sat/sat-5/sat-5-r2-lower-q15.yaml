@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-direct-question
+  concept: greenhouse-ventilation-outage
+  evidence_kind: sentence-syntax
+  direction: distinguish-question-from-statement
+passage:
+  kind: text
+  paragraphs:
+  - A power failure stopped the ventilation fans in a university greenhouse. How long could the plants
+    safely go without ______ A technician consulted a chart of temperature limits for the different
+    species.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ventilation.
+  B: ventilation,
+  C: 'ventilation:'
+  D: ventilation?
+key: D
+support:
+  quotes:
+  - How long could the plants safely go without ______
+  convention: question-mark-after-direct-question
+rationale:
+- type: paragraph
+  text: Choice D is correct. The word order “could the plants” makes this a direct question about duration.
+    A question mark ends it before the next statement begins.
+- type: paragraph
+  text: Choice A is incorrect. The words “How long could the plants” ask a question directly. A period
+    would suit a statement such as “The technician wondered how long the plants could go without ventilation.”
+- type: paragraph
+  text: Choice B is incorrect. A comma cannot end the question before the separate statement about the
+    technician.
+- type: paragraph
+  text: Choice C is incorrect. The sentence about consulting a chart reports an action. It neither gives
+    the length of time nor completes a statement introducing that information.
+distractors:
+- option: A
+  error: declarative-period
+  note: The words “How long could the plants” ask a question directly. A period would suit a statement
+    such as “The technician wondered how long the plants could go without ventilation.”
+- option: B
+  error: comma-between-sentences
+  note: A comma cannot end the question before the separate statement about the technician.
+- option: C
+  error: colon-after-question
+  note: The sentence about consulting a chart reports an action. It neither gives the length of time
+    nor completes a statement introducing that information.

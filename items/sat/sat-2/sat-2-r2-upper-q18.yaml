@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-clause-colon
+  concept: colon-before-protocol-sequence
+  evidence_kind: list-structure
+  direction: general-to-specific
+passage:
+  kind: text
+  paragraphs:
+  - To separate concentration from handling, researchers used one protocol______ each solution to the
+    same temperature before adding mineral, recording crystals after cooling, and repeating trials
+    three times unless none appeared.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ', which cooling'
+  B: ; cooling
+  C: . Cooling
+  D: ': cooling'
+key: D
+support:
+  quotes:
+  - researchers used one protocol
+  - cooling each solution to the same temperature before adding mineral, recording crystals after cooling,
+    and repeating trials three times unless none appeared
+  convention: colon-introduces-list
+rationale:
+- type: paragraph
+  text: Choice D is correct. “Researchers used one protocol” is a complete clause, so a colon introduces the three parallel protocol actions, whose embedded time and condition clauses do not change the list structure.
+- type: paragraph
+  text: Choice A is incorrect. The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon cannot join this complete clause to the following list
+    of phrases, which lacks a finite main verb.
+- type: paragraph
+  text: Choice C is incorrect. The capitalized “Cooling” begins a list fragment, not a sentence
+    with an independent clause.
+distractors:
+- option: A
+  error: missing-finite-relative-predicate
+  note: The relative clause beginning with “which” has no finite predicate; the following participles cannot complete it.
+- option: B
+  error: semicolon-before-fragment
+  note: A semicolon cannot join this complete clause to the following list of phrases, which lacks
+    a finite main verb.
+- option: C
+  error: period-before-fragment
+  note: The period makes “Cooling each solution…” a fragment because its participles have no finite main verb.

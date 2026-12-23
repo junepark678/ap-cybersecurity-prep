@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: choose-transition
+  concept: follow-up-despite-replicated-pattern-and-confound
+  evidence_kind: repeat-result-and-uncontrolled-variable
+  direction: evidence-to-cautious-next-step
+passage:
+  kind: text
+  paragraphs:
+  - A microbiology group compared two nutrient mixtures in sealed dishes. The mixture with less
+    phosphate produced fewer bacterial colonies after five days, and a fresh batch showed the same
+    pattern. The mixtures also differed slightly in acidity, which can affect bacterial growth.
+    That acidity difference could explain the result. ______ the team is testing new mixtures with
+    acidity held constant before attributing the result to phosphate.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: By contrast,
+  B: Even so,
+  C: Therefore,
+  D: For example,
+key: C
+support:
+  quotes:
+  - a fresh batch showed the same pattern
+  - The mixtures also differed slightly in acidity, which can affect bacterial growth.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The possible acidity confound gives a reason for the follow-up already
+      underway. “Therefore” connects that concern to the team’s decision to test mixtures with
+      acidity held constant before attributing the result to phosphate.
+- type: paragraph
+  text: Choice A is incorrect. “By contrast” signals opposition, but the team’s test follows from
+      the unresolved acidity difference rather than opposing it.
+- type: paragraph
+  text: Choice B is incorrect. “Even so” signals a concession, while the passage gives a reason for
+      the controlled test because the acidity difference could explain the colony difference.
+- type: paragraph
+  text: Choice D is incorrect. “For example” would introduce an instance of a general claim, but the
+      controlled comparison is a next step prompted by the acidity confound.
+distractors:
+- option: A
+  error: unsupported-contrast
+  note: “By contrast” signals opposition, but the controlled test follows from the unresolved
+      acidity difference.
+- option: B
+  error: concession-without-concession
+  note: “Even so” signals a concession, while the acidity difference gives the reason for the
+      controlled test.
+- option: D
+  error: example-without-instance
+  note: The controlled comparison is a next step prompted by the acidity confound, not an
+      example of a general claim.

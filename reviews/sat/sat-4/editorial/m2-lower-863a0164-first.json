@@ -1,0 +1,7 @@
+{
+  "sat-4-m2-lower-q10": {
+    "selected": "D",
+    "why": "Equating the graphs gives x²−5x−24=(x−8)(x+3)=0, so the intersections are at −3 and 8, with only 8 positive.",
+    "observations": "The positive qualifier excludes A immediately. The unit coefficient in 1x and the trailing .0 are stylistic."
+  }
+}

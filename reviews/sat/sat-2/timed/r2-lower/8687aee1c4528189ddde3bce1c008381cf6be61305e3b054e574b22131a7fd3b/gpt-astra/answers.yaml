@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 40c66d0edb46718c32420e26bdc2e8de473f3d350b395ac03be26c617b11616f
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Documentary describes a factual entry based on records that leaves unknown motives open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The nearly empty station and few descriptive details make the setting sparse."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "A missed early flower could make the recorded onset misleadingly late, so the schedule may misrepresent the true onset."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Opening depends on a dated permit following inspection, making the authorization conditional."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The sentence interprets the change as evidence that accuracy matters more to her than polish."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The educator frames a question about wide doors, cites plans and a council record, then explains how the doors served both uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Juveniles reaching cover through clear gaps directly supports the suggestion that open channels aid their movement."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The views, nautical information and visitors who stay to read all show how the harbor contributes to the reading room."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Participants had a higher survival rate, but initial differences in finances or commitment could explain the association."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Less residue in the rinsed group than in matched controls after three cycles would show a removal effect missing at first."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same eight-day mark, C retained 91% of mass and A retained 84%, indicating lower loss under C."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Center rides increased by 2/12, about 17%. Outlying rides rose from 4 to 12 tens, tripling the original count."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "She learns and practices a version she chooses after refusing the expected tune, showing she can adapt the tradition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The revised software makes fewer errors, but the archive still needs people to verify uncertain entries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Commas separate the three simple list items pH, moisture level, and shade."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "Captain Ruiz is a direct address within the question, so it must be enclosed in commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The clause identifies which tiles were grouped separately, so restrictive that fits without punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "A comma follows the introduction, and a semicolon joins the independent clauses about checking the gauge and recording the level."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular and the pilot occurred in the past, requiring was."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The introductory infinitive phrase gives the purpose of the historian turning to diaries and modifies the historian correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The coordinated verbs checked and recorded share the same subject and past tense."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so signals that the market remains possible despite favoring the weekday design that uses the central space for seating."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "The observation that listeners located the map independently supports the tentative conclusion introduced by Therefore."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together combines the differences by audience and the persistence across decades into evidence for a single interpretation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The spring after the winter that began in 2022 falls in 2023, the following year."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B states the clear-night visibility range of up to 27 kilometers for approaching ships."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D summarizes monthly summer readings and accurately attributes the reported motivation to 81 percent of participating residents."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

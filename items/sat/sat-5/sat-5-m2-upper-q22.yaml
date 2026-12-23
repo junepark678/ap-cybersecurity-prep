@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-exponential-parameters
+  concept: exponential-function-values
+  evidence_kind: three-function-values
+  direction: infer-growth-and-offset
+stem:
+- type: paragraph
+  text: A function is defined by \(f(x)=a b^x+c\), where \(a\), \(b\), and \(c\) are positive constants. If \(f(0)=7\), \(f(1)=13\), and \(f(2)=31\), what is \(f(3)\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Successive differences are 13−7=6 and 31−13=18, so the growth factor is 18/6=3. Since f(0)=a+c=7 and f(1)−f(0)=a(b−1)=6, a=3 and c=4. Thus f(3)=3·3³+4=85.
+- type: paragraph
+  text: Choice A is incorrect. Adds the latest difference, 18, to f(2)=31 rather than multiplying the difference by 3; this gives 49.
+- type: paragraph
+  text: Choice C is incorrect. Triples the entire f(2)=31 to get 93, which also triples the included 4 instead of keeping the additive constant fixed.
+- type: paragraph
+  text: Choice D is incorrect. Multiplies f(2)=31 by 3 and adds c=4, rather than applying the exponential factor to a alone; this gives 97.
+distractors:
+- option: A
+  error: adds-latest-difference
+  note: Adds the latest difference, 18, to 31 instead of multiplying it by 3, giving 49.
+- option: C
+  error: triples-entire-value-including-offset
+  note: Triples the entire f(2)=31 to get 93, which also triples the included 4 instead of keeping the additive constant fixed.
+- option: D
+  error: multiplies-whole-output-and-adds-offset
+  note: Multiplies the whole f(2) value by 3 and adds 4, giving 97.
+skeleton: Infer the growth factor and vertical offset from three successive function values, then evaluate the next value.
+params:
+  x_zero: 0
+  x_one: 1
+  x_two: 2
+  x_target: 3
+  y_zero: 7
+  y_one: 13
+  y_two: 31
+task: what is \(f(3)\)?
+bindings:
+- in: stem
+  text: A function is defined by \(f(x)=a b^x+c\), where \(a\), \(b\), and \(c\) are positive constants. If \(f(<<x_zero>>)=<<y_zero>>\), \(f(<<x_one>>)=<<y_one>>\), and \(f(<<x_two>>)=<<y_two>>\), what is \(f(<<x_target>>)\)?
+options:
+  A: '49'
+  B: '85'
+  C: '93'
+  D: '97'
+key: B

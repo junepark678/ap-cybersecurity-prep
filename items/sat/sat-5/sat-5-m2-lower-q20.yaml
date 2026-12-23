@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q20
+slot:
+  number: 20
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: compare-circle-and-tangent-square-areas
+  concept: tangent-radius-and-composite-area
+  evidence_kind: tangent-length-and-center-distance
+  direction: find-area-difference
+stem:
+- type: paragraph
+  text: A circle has center O, and P is outside the circle. Segment PT is tangent to the circle at T. If OP=17 and PT=11, a square has side PT. What is the circle’s area minus the square’s area?
+rationale:
+- type: paragraph
+  text: Choice C is correct. A radius to the point of tangency is perpendicular to the tangent, so triangle OTP is right at T. By the Pythagorean theorem, OT²=OP²−PT²=17²−11²=289−121=168. The circle’s area is 168π, and the square’s area is 11²=121. Their difference is 168π−121.
+- type: paragraph
+  text: Choice A is incorrect. Treats PT=11 as the circle’s radius and subtracts the square’s area, giving 121π−121.
+- type: paragraph
+  text: Choice B is incorrect. Uses OP=17 as the square’s side, while finding the circle’s radius squared correctly, giving 168π−289.
+- type: paragraph
+  text: Choice D is incorrect. Treats OP=17 as the circle’s radius and subtracts the correct square area, giving 289π−121.
+distractors:
+- option: A
+  error: tangent-as-radius
+  note: Uses tangent PT=11 as the radius, giving 121π−121.
+- option: B
+  error: center-distance-as-square-side
+  note: Uses OP=17 as the square side, giving 168π−289.
+- option: D
+  error: center-distance-as-radius
+  note: Uses OP=17 as the radius, giving 289π−121.
+skeleton: Use the right triangle formed by the center, external point, and tangency point to find the radius, then subtract the square’s area.
+params:
+  op: 17
+  pt: 11
+task: What is the circle’s area minus the square’s area?
+bindings:
+- in: stem
+  text: A circle has center O, and P is outside the circle. Segment PT is tangent to the circle at T. If OP=<<op>> and PT=<<pt>>, a square has side PT. What is the circle’s area minus the square’s area?
+options:
+  A: \(121\pi-121\)
+  B: \(168\pi-289\)
+  C: \(168\pi-121\)
+  D: \(289\pi-121\)
+key: C

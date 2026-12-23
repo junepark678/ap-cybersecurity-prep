@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q10
+slot:
+  number: 10
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-hypothetical-study
+  concept: mineral-treatment-leaf-count
+  evidence_kind: controlled-group-outcome
+  direction: treatment-higher-average
+passage:
+  kind: text
+  paragraphs:
+  - A botanist randomly divided 80 seedlings of one species into two equal groups. The groups grew under
+    identical conditions except that the botanist added a moderate amount of mineral X to the soil of
+    one group. The botanist predicted that over three weeks, seedlings given mineral X would produce
+    more new leaves per plant, on average, than the other seedlings would.
+stem:
+- type: paragraph
+  text: Which finding, if true, would most directly support the botanist’s prediction?
+options:
+  A: Over three weeks, the seedlings given mineral X grew taller on average than those in the other
+    group.
+  B: Over three weeks, the seedlings given mineral X averaged six new leaves each and the others averaged
+    four.
+  C: After three weeks, the six tallest seedlings in each group had produced an average of five new
+    leaves each.
+  D: After three weeks, the number of new leaves per seedling ranged from two to eight in both groups.
+key: B
+support:
+  quotes:
+  - seedlings given mineral X would produce more new leaves per plant, on average
+  - over three weeks
+rationale:
+- type: paragraph
+  text: Choice B is correct. The average of six new leaves per treated seedling exceeds the comparison
+    group’s average of four over the same three weeks, just as predicted.
+- type: paragraph
+  text: Choice A is incorrect. The prediction concerns the number of new leaves. A difference in height
+    does not establish a difference in leaf production.
+- type: paragraph
+  text: Choice C is incorrect. The comparison covers only the tallest seedlings. Their equal averages
+    do not show how the two groups as a whole compared.
+- type: paragraph
+  text: Choice D is incorrect. The same minimum and maximum can occur with many different averages.
+    The ranges do not tell which group had the higher mean.
+distractors:
+- option: A
+  error: different-outcome
+  note: The prediction concerns the number of new leaves. A difference in height does not establish
+    a difference in leaf production.
+- option: C
+  error: selected-subset
+  note: The comparison covers only the tallest seedlings. Their equal averages do not show how the two
+    groups as a whole compared.
+- option: D
+  error: range-for-average
+  note: The same minimum and maximum can occur with many different averages. The ranges do not tell
+    which group had the higher mean.

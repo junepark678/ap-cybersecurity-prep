@@ -1,0 +1,89 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Riverton]
+fingerprint:
+  task_shape: overall-structure
+  concept: reconciling-conflicting-historical-accounts
+  evidence_kind: testimony-and-dated-records
+  direction: conflicting-memory-to-documented-resolution
+passage:
+  kind: text
+  paragraphs:
+  - Two former workers gave a historian different accounts of when the Riverton ferry service
+    closed. One remembered the last crossing as occurring before the autumn festival; the other
+    recalled ferries still running after it. The autumn festival was held on October 21. The historian
+    then examined dated notices posted at the landing. One notice scheduled the final crossing for
+    October 18; another, dated October 19, announced that service had ended the previous evening.
+
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It presents two conflicting recollections, then uses the notices to show that neither account
+    accurately places the final crossing.
+  B: It presents differing accounts, then gives evidence that favors one recollection while leaving
+    the date of the final crossing unresolved.
+  C: It presents conflicting recollections, then explains why the workers remember the closing
+    differently by describing the notices' sequence.
+  D: It presents conflicting recollections, then consults dated notices to establish when the
+    service ended and evaluate the accounts.
+
+key: D
+support:
+  quotes:
+  - Two former workers gave a historian different accounts of when the Riverton ferry service
+    closed.
+  - The autumn festival was held on October 21.
+  - One notice scheduled the final crossing for October 18; another, dated October 19, announced
+    that service had ended the previous evening.
+rationale:
+- type: paragraph
+  text: "Choice D is correct. The passage first presents the workers' conflicting memories, then gives two
+    dated notices: one schedules the final crossing for October 18, and the October 19 notice confirms
+    service ended the previous evening. Because the festival was October 21, the notices place the
+    final crossing before it, supporting the first worker’s recollection and contradicting the second. Together, the notices
+    establish the final crossing date and let the historian evaluate both accounts."
+- type: paragraph
+  text: "Choice A is incorrect. The October 18 notice schedules the final crossing, and the October 19
+    notice says service ended the previous evening. The notices therefore support the first worker's
+    account rather than showing that neither account accurately places the crossing."
+- type: paragraph
+  text: "Choice B is incorrect. The October 18 notice schedules the crossing, and the October 19 notice
+    confirms that service ended the previous evening. Together, they resolve the date instead of
+    leaving it unresolved."
+- type: paragraph
+  text: Choice C is incorrect. The two notices establish when service ended relative to the festival;
+    they do not explain why the workers remember the closing differently.
+distractors:
+- option: A
+  error: misstates-how-notices-resolve-accounts
+  note: Both notices place the final crossing on October 18, before the October 21 festival, so they support the first recollection and contradict the second.
+- option: B
+  error: misstates-whether-evidence-resolves-date
+  note: The October 19 notice confirms service ended the previous evening, so the notices resolve the final crossing date instead of leaving it open.
+- option: C
+  error: infers-unsupported-explanation
+  note: The notices establish the final crossing date but do not explain why the workers remember it differently.

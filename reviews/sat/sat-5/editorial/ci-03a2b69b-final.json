@@ -1,0 +1,47 @@
+[
+ {
+  "item": "sat-5-r1-q13",
+  "item_hash": "879046bf72e81ba31cc83a4f07629e1549e228fb8fad6e80247a480d004dca99",
+  "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "03a2b69bb90759dc194b78330ffa93b9ea50e587",
+  "verdict": "revise",
+  "note": "A matches the SVG and text alternative. Alder→Juniper alone eliminates B–D, so Juniper→Rowan need never be checked. B’s rationale and distractor note also mislabel Juniper’s 11% decline as its electricity-use level.",
+  "findings": [
+   "Every wrong option fails the first district transition, which lets students skip the second transition in the frozen hard graph task. Rewrite at least one distractor to match both Alder–Juniper decreases and differ by a plausible computed value for Juniper–Rowan. Use plausible computed differences in the other distractors so printed levels do not consistently mark wrong answers.",
+   "Choice B’s rationale and distractor note call 11% Juniper’s electricity-use level. Call it Juniper’s electricity-use decline, identify 4% as Rowan’s decline, and express the change between them as 7 percentage points."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q03",
+  "item_hash": "2db1f76cd7d7dcbcfde4106abf3b2e7b5158eedc45a7f3ddece8164a8a41d02d",
+  "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "03a2b69bb90759dc194b78330ffa93b9ea50e587",
+  "verdict": "revise",
+  "note": "C is unique because the gap falls from 12 to 8 kg/m. Two direct subtractions and plain outcome labels carry the item, leaving the frozen hard RW-C-01 slot without a substantive word or phrase choice. D’s rationale drops “per meter” from 12.",
+  "findings": [
+   "The options enumerate factual outcomes for two computed gaps. Preserve hard RW-C-01 by stating both gaps in the passage and making the completion turn on a nuanced contextual distinction, such as whether the storm eroded, erased, obscured, or reversed the advantage. Refine the surrounding evidence and distractors so hard difficulty comes from interpreting the wording.",
+   "Choice D’s rationale calls the original gap a 12-kilogram advantage. Use 12 kilograms per meter and 8 kilograms per meter throughout the comparison."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q13",
+  "item_hash": "e736fb2842147038b0e9bbafd31dc0ae3eac9fc6ff7e3218ee33d9c661bd1ad2",
+  "slot_hash": "91d12eaf88273c46b691dd9d4cf491a9d145ad9e09f5e9e6bbb758df05276113",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "03a2b69bb90759dc194b78330ffa93b9ea50e587",
+  "verdict": "pass",
+  "note": "B connects the visible scratches from the detour with the surveyor’s account of getting home and the planned display. A treats the wear as proof, C projects the fixed needle back to intake, and D assigns navigation value to damage. None is supported.",
+  "findings": []
+ }
+]

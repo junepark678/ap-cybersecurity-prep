@@ -1,0 +1,15 @@
+{
+  "sat-4-m2-upper-q01": "D. Expanding gives 6x−15+4x+8=10x−7.",
+  "sat-4-m2-upper-q02": "A. x=y+1, so 3y+2=−7, y=−3, x=−2 and x+y=−5. The coefficient 1 is redundant and the second equation uses a Unicode minus in TeX; the equations are intelligible.",
+  "sat-4-m2-upper-q05": "A. The SVG marks (−3,1) and (5,1), so −3 is smaller. The description identifies the same two points, and the other ticks and zeros are distinguishable.",
+  "sat-4-m2-upper-q07": "4. Factor as (x+7)(x−4)=0 and keep the positive root.",
+  "sat-4-m2-upper-q08": "8. Multiplication by 12 gives 9x+6−2x+2=4x+32, so 3x=24.",
+  "sat-4-m2-upper-q09": "C. Half the perimeter is 22, length is 22−7=15, and area is 15×7=105. Parentheses around the given values do not affect interpretation.",
+  "sat-4-m2-upper-q10": "D. Equating the functions gives x²−4x−12=(x−6)(x+2)=0, so 6 is the positive root.",
+  "sat-4-m2-upper-q11": "A. Endpoints (0,77) and (12,41) in the description give slope −3 and y(10)=47. The SVG shows x=10 and the line between 45 and 50 there. Exact endpoint values are available via text; the SVG uses a 5-unit y grid and leaves the right endpoint unlabelled.",
+  "sat-4-m2-upper-q14": "62. The interior angle at A is 180−124=56°, so either base angle is (180−56)/2=62°. The SVG shows the extension clearly; the stem supplies AB=AC.",
+  "sat-4-m2-upper-q15": "−6 as a signed change: 6(5)+5Δy=0. The phrase “by how much” also supports the magnitude 6, which matters in a numeric response.",
+  "sat-4-m2-upper-q16": "B. x=−1 and x=5 are both 3 units from 2, so f(5)=f(−1)=28. An unspecified transformation is extraneous and explicitly presents the requested coordinate pair in the stem.",
+  "sat-4-m2-upper-q19": "B. The condition selects the 14+26=40 completers in A or B; 14/40=0.350. The text alternative includes all table counts and column meanings.",
+  "sat-4-m2-upper-q20": "D. With opposite 15 and adjacent 8, the hypotenuse is 17, giving 15/17≈0.882 to the nearest thousandth."
+}

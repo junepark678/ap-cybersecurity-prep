@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: embedded-dependent-clause
+  concept: embedded-concession-boundaries
+  evidence_kind: interrupted-main-clause
+  direction: close-concession
+passage:
+  kind: text
+  paragraphs:
+  - The conservator compared recordings from several positions around the old fort. The ridge
+    listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    muffled the notes for visitors beside the lower courtyard wall. Recordings from open ground
+    confirmed that the bell carried beyond the outer wall.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors
+  B: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors,
+  C: although; the signal was faint at the ridge and they stood farther from the bell than the courtyard visitors,
+  D: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors.
+key: B
+support:
+  quotes:
+  - The ridge listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    muffled the notes for visitors beside the lower courtyard wall.
+  convention: dependent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The introductory comma opens an interruption after the subject. The
+      although-clause contains two coordinated complete clauses (“the signal was faint” and “they
+      stood farther”), and its closing comma lets the main predicate “still heard” resume. The
+      later even-though clause independently explains the courtyard recordings.
+- type: paragraph
+  text: Choice A is incorrect. Without the closing comma, the long although-clause is not marked
+      as an interruption and runs into “still heard,” obscuring where the main predicate resumes.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot separate “although” from the dependent clause
+      it introduces; the coordinated clauses inside that clause do not change its dependent status.
+- type: paragraph
+  text: Choice D is incorrect. The period ends the sentence after “visitors,” stranding the subject “The ridge listeners” without its predicate. The remaining words “still heard” have no subject, and the later even-though clause contrasts the courtyard’s muffled sound with the ridge listeners’ experience.
+distractors:
+- option: A
+  error: missing-closing-comma
+  note: Without the closing comma, the extended although-clause runs into “still heard,” obscuring
+      where the interrupted main clause resumes.
+- option: C
+  error: semicolon-after-subordinator
+  note: A semicolon cannot separate “although” from its dependent clause; coordination inside the
+      clause does not make it independent.
+- option: D
+  error: period-breaks-main-clause
+  note: The period strands “The ridge listeners” without a predicate and leaves “still heard”
+      without its subject. The even-though clause contrasts the muffled courtyard sound with the
+      ridge listeners’ experience.

@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "bc35d8885d5d5742a819af3dec28536aea379a6965536c19873c0f354f524a0a",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2588e591c78ab54a4da18aeac0c41bf51da909ab",
+    "verdict": "pass",
+    "note": "A fits substantial water loss followed by resumed growth after gradual rewatering. Cell rupture after sudden soaking excludes B, water loss excludes C, and the trial supplies no evidence of drought dependence (D).",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "067b965e5b2b0222df88514ebeb348ae367e1533c2fc667b4894427445b320ae",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2588e591c78ab54a4da18aeac0c41bf51da909ab",
+    "verdict": "revise",
+    "note": "A is correct (31 vs. 25), but the passage alone rules out B (20 per schedule at each placement) and C/D (unreported assignment). Students can select A without using the table, bypassing the quantitative-evidence skill.",
+    "findings": [
+      "Cover the table and the passage still eliminates all three distractors. B contradicts the stated 20-per-schedule allocation at both placements. C and D assert causation that the unreported within-placement assignment cannot establish. A is the only remaining choice.",
+      "Include a distractor that respects equal allocation and the limits on causal inference but misreads the pooled survival result, so identifying the key requires the table."
+    ]
+  }
+]

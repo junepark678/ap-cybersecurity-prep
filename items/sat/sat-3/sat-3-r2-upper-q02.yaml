@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q02
+slot:
+  number: 2
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: unspoken-characterization-through-gesture
+  evidence_kind: repeated-action-and-narrator-contrast
+  direction: infer-quality-from-indirect-character-evidence
+passage:
+  kind: text
+  paragraphs:
+  - 'In a novel about a lighthouse keeper who has inherited a box of letters, the narrator first
+    presents the keeper as impatient with the island’s old customs. Yet whenever a storm interrupts
+    the supply boat, she quietly leaves a lantern burning in the window for families returning from
+    the mainland. She never explains the gesture, and she dismisses it as a habit when asked. This
+    recurring act, set against her dismissive account of it, makes her characterization ______.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: explicit
+  B: erratic
+  C: subtle
+  D: detached
+key: C
+support:
+  quotes:
+  - she dismisses it as a habit when asked
+  - leaves a lantern burning in the window for families returning
+rationale:
+- type: paragraph
+  text: Choice C is correct. Her recurring action suggests concern for the families, while her
+    dismissive explanation keeps that quality understated.
+- type: paragraph
+  text: Choice A is incorrect. She dismisses the gesture instead of openly naming the concern it
+    suggests.
+- type: paragraph
+  text: Choice B is incorrect. The same gesture recurs in the same circumstance, rather than
+    contradicting itself.
+- type: paragraph
+  text: Choice D is incorrect. Leaving a light for returning families indicates attention to their
+    welfare, not indifference.
+distractors:
+- option: A
+  error: overstatement
+  note: She dismisses the gesture instead of openly naming the concern it suggests.
+- option: B
+  error: wrong-pattern
+  note: The same gesture recurs in the same circumstance, rather than contradicting itself.
+- option: D
+  error: reversed-meaning
+  note: Leaving a light for returning families indicates attention to their welfare, not indifference.

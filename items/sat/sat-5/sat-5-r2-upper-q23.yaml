@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-transition-before-conclusion
+  concept: recognition-with-divergent-interpretations
+  evidence_kind: recurring-melody-and-divergent-readings
+  direction: contrast-outcome-with-prediction
+passage:
+  kind: text
+  paragraphs:
+  - In a stage adaptation of a novel, a brief melody accompanies a minor character’s refusal to betray
+    a friend. The melody returns at a slower tempo when the protagonist faces a similar choice. A critic
+    argues that viewers who recognize the connection between the scenes will agree about what the music
+    conveys. At a discussion, all twelve viewers who spoke identified the earlier scene on hearing the
+    reprise. ______ six heard the altered melody as a warning against betrayal and six heard it as an
+    expression of indecision.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For this reason,
+  B: To put it another way,
+  C: Even so,
+  D: For instance,
+key: C
+support:
+  quotes:
+  - viewers who recognize the connection between the scenes will agree about what the music conveys
+  - all twelve viewers who spoke identified the earlier scene
+  - six heard the altered melody as a warning against betrayal and six heard it as an expression of
+    indecision.
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Even so” marks a departure from the critic’s prediction. The viewers all
+    recognized the link between the scenes, yet their interpretations of the music were evenly divided.
+- type: paragraph
+  text: Choice A is incorrect. Nothing indicates that recognition of the scene caused the split in interpretation.
+- type: paragraph
+  text: Choice B is incorrect. The last sentence reports what viewers thought the music meant, a different
+    question from which scene they recognized.
+- type: paragraph
+  text: Choice D is incorrect. The two interpretations do not illustrate agreement on the music’s meaning
+    or identify which earlier scene the viewers recalled.
+distractors:
+- option: A
+  error: causal-link
+  note: Nothing indicates that recognition of the scene caused the split in interpretation.
+- option: B
+  error: restatement
+  note: The last sentence reports what viewers thought the music meant, a different question from which
+    scene they recognized.
+- option: D
+  error: example-for-counterevidence
+  note: The two interpretations do not illustrate agreement on the music’s meaning or identify which
+    earlier scene the viewers recalled.

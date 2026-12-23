@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 032cdf3b0898660e9dfd72b85d7e609b336e863206f21fc6435623deddbe9ae8
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distribute 4 and collect terms to get 8x+12−2x=6x+12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations eliminates y and gives 3x=18, so x=6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The circumference equals π times the diameter PQ, or 22π meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "Each meter contains 1000 millimeters, so 3500/1000=3.5 meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The marked point is (−2.5,9), so the output is its y-coordinate, 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "A loses 5x and B gains 2x. A being strictly smaller means 87−5x<24+2x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "The equation is (x−7)(x+2)=0, so the positive solution is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtracting 5 gives 3x=24, so x=8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Area is length times width, or 3×11=33 square centimeters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The graph shows crossings at x=−0.5 and 4.5. At the positive crossing both outputs are 12.25."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The slope is (23−11)/(6−2)=3 kg/min and the graph starts at 5 kg. Solving 5+3x=50 gives x=15 minutes."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The reduced price is 80(0.85)=68. Tax brings it to 68(1.08)=73.44 dollars."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Expansion gives 6x−8+5x+10, which simplifies to 11x+2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles. Thus angle QPR is 125°−40°=85°."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "The slope is −4/7, so increasing x by 7 lowers y by 4. The y-coordinate of Q is 11−4=7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substitution gives f(5)=3(9)+4=31 and f(0)=3(4)+4=16. Their difference is 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Rearranging 8x−12<3x+28 gives 5x<40, so x<8. The largest integer below 8 is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "Graphing y=x² and y=4x+9 shows the positive crossing at x≈5.606, which rounds to 5.6."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Of the 6+14=20 who got a reminder, 6 attended. The fraction is 6/20=0.300."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The mast height is 24 sin(30°)=12 meters. The cable is the hypotenuse of a triangle with legs 12 and 16, so it measures sqrt(12²+16²)=20 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Simplifying gives (6x−6)/3=(3x+1)/2. Multiplying by 2 gives 4x−4=3x+1, so x=5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The second factor expands to x²+2x−8. Distributing x−2 cancels the x² terms and gives x³−12x+16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

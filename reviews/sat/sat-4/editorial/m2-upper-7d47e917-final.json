@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "304bdde135d98a94846ad829683441639439b1b53c7599998a65f9b6637b107c",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "7d47e917988999cc75fa8ce23fe66d5c8c546e02",
+    "verdict": "revise",
+    "note": "B is correct. Form 3 lower q07 has the same axis and scale and gives outputs 11 and 21 at x=0 and 5. Subtract 12 from both to get this item’s −1 and 9. Its vertex also shifts to distractor A. Change the model and query inputs.",
+    "findings": [
+      "sat-3-m2-lower-q07 transfers the numerical solution. Its outputs at 0 and 5 are 11 and 21. The supplied f(5)=9 fixes a shift of −12, which maps 11 to keyed B (−1) and the peer vertex value 3 to distractor A (−9). Change the axis, scale, and reference/query inputs, then regenerate and verify all choices.",
+      "The worked solution to sat-3-m1-q17 finds the same axis x=2 by averaging equal-output inputs. The form’s lower-route q16 also supplies that axis and the same squared-distance difference for x=0 and 5. Give the revised upper item a different symmetry center and input pair to remove both shared intermediates."
+    ]
+  }
+]

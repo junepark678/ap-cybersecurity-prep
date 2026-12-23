@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q26
+slot:
+  number: 26
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: exhibit-introduction-varied-practical-reuse
+  evidence_kind: curatorial-notes
+  direction: introduce-with-varied-examples
+passage:
+  kind: notes
+  lead: 'While researching a proposed exhibition, a student has taken the following notes:'
+  notes:
+  - A coastal history center is planning an exhibit about how fishing communities reused materials
+    from boats and docks.
+  - A retired net maker wove torn fishing net into a flexible basket for carrying shellfish.
+  - A boat mechanic turned a cracked oar into a wall-mounted rack for drying gloves.
+  - The exhibit will pair photographs of each original material with the finished object.
+  - Curators want visitors to notice how practical needs led to different forms of reuse.
+stem:
+- type: paragraph
+  text: The student wants to introduce the exhibit and emphasize the variety of practical ways coastal
+    workers reused materials. Which choice most effectively uses relevant information from the notes
+    to accomplish this goal?
+options:
+  A: The exhibit pairs photos of torn net and a cracked oar with finished objects, showing the materials
+    before and after they were reused.
+  B: 'The exhibit shows practical reuse: a net maker wove torn net into a shellfish basket, while
+    a mechanic made a glove rack from a cracked oar.'
+  C: A net maker wove torn fishing net into a flexible basket for carrying shellfish.
+  D: At the history center, visitors will see photos of reused boat and dock materials next to the
+    finished objects in the exhibition.
+key: B
+support:
+  quotes:
+  - A retired net maker wove torn fishing net into a flexible basket for carrying shellfish.
+  notes:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+rationale:
+- type: paragraph
+  text: Choice B is correct. This introduces the exhibit and supports its focus on varied reuse
+    with two distinct transformations tied to different practical needs.
+- type: paragraph
+  text: Choice A is incorrect. This introduces the display method and materials but does not identify
+    the different useful objects made from them.
+- type: paragraph
+  text: Choice C is incorrect. This gives one relevant transformation but omits the exhibit and
+    the variety of reuse the student must emphasize.
+- type: paragraph
+  text: Choice D is incorrect. This introduces the venue and how objects will be shown, but leaves
+    out examples that demonstrate varied practical reuse.
+distractors:
+- option: A
+  error: display-process-only
+  note: This introduces the display method and materials but does not identify the different useful
+    objects made from them.
+- option: C
+  error: single-example-only
+  note: This gives one relevant transformation but omits the exhibit and the variety of reuse the
+    student must emphasize.
+- option: D
+  error: venue-and-display-only
+  note: This introduces the venue and how objects will be shown, but leaves out examples that demonstrate
+    varied practical reuse.

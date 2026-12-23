@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-2-m1-q01",
+    "item_hash": "831277af00f8b0f3e2888ec776b3e16b6db5587c75101fd2c25d84d21477d22c",
+    "slot_hash": "1b811ff5a5a28428054cd08bcd8845dc531585c537a034d63a9b93932fb5490e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "pass",
+    "note": "A = 5 at x = 0. B, C and D read x = 1, 2 and 4. Graph and description agree. The easy linear-graph item needs no calculator.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m1-q04",
+    "item_hash": "0e0efc056d888e0b62d649eedc6f8b2b3810414fedfb1d09578579877b161f94",
+    "slot_hash": "b3a9e7ca713ddd38a8f43ca30575553a3bd514f61aec7774ca176f7190f9e627",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "B = 20/29. A is cosine, C tangent, D reciprocal sine. The 20–21–29 diagram supplies the missing leg needed by sat-4-m2-upper-q20.",
+    "findings": [
+      "Use a different right-triangle triple and regenerate the SVG, description, options and rationale. This diagram gives 21 outright, the missing leg in sat-4-m2-upper-q20, and offers both ratios that become upper-route choices A and D."
+    ]
+  }
+]

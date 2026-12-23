@@ -1,0 +1,11 @@
+{
+  "sat-2-m2-upper-q07": "Submit −3. Expanding the product gives 6x²+5x−4, so matching the coefficient of x gives 5+k=2. The caret on the plain-text exponent is intelligible.",
+  "sat-2-m2-upper-q09": "C (27). The opposite, adjacent and hypotenuse are proportional to 9, 40, 41 by the Pythagorean theorem. Since 123=3×41, the opposite side is 27.",
+  "sat-2-m2-upper-q10": "B (−3). The SVG gives vertex x=−1 and the left input −4 at height −1. Reflecting across x=−1 gives the right input 2, so −1−4+2=−3. The plotted data and text alternative agree; the visible right crossing can also be read from the grid.",
+  "sat-2-m2-upper-q11": "A. A one-time survey supports the reported association, with sleep a possible alternative explanation. B gives co-variation as grounds for a causal interpretation, C overstates what is known about sleep, and D has no sampling basis for generalization.",
+  "sat-2-m2-upper-q15": "Submit 16. Each additional unit widens A−B by 1 dollar because the slopes are 6 and 5. With difference 0 at x=10, it reaches 6 at x=16.",
+  "sat-2-m2-upper-q16": "B (x²−15). At x=1, −10−2k=−14 gives k=2. Subtract 2x³+4x²−2x from 2x³+5x²−2x−15. A also has value −14 at x=1, so the supplied check alone cannot distinguish A and B.",
+  "sat-2-m2-upper-q19": "A (8.6000). Taking 10 minutes as the combined duration, 14(10−t)−5t=26 gives first-pump duration 6; volumes 30 and 56. The remainder is 86×(2/5)/4=8.6 gallons. “For a total of 10 minutes” would make the intended duration explicit.",
+  "sat-2-m2-upper-q20": "B (93). Rectangle dimensions are 14 by 12. Both pairs of edge clearances give diameter 10. Subtract 3×5² from 168; “distance from the circle’s edge” could make the clearances more explicit.",
+  "sat-2-m2-upper-q22": "C (−9). s²+s−20=(s−4)(s+5)=0, so positive s=4. Setting u=x+4 gives (u+6)(u−5)=0, hence x=−10 and 1, with sum −9."
+}

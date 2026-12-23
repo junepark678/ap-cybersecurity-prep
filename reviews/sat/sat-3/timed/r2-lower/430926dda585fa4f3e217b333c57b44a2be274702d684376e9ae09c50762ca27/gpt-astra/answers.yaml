@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 92d01e80647d5545c4b92523786207b1b74eb8d03b3bae47f5fb8622b3b9b361
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Herons chose the site with continuous reeds, suggesting the cover made it more attractive to them."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The routine gives the pianist freedom to explore the city, so she finds it liberating."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The clerk recorded both sides without taking a position, which makes the account impartial."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The repeated shapes visually link the varied pieces into a cohesive whole."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The return shifts attention from rushing commuters to the child's quiet observation in the same setting."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The observatory missed distant fog, added sensors, then saw forecasts agree more often with local reports."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "A says members could borrow small amounts, and B explicitly agrees that the circles offered small loans."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The last two sentences say the bell rang once and vendors emerged with bundles wrapped in dry cloth."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The historian attributes the conflicting labels to the use of residents' directions versus property documents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The treated pots gained less weight in water, and the team has yet to test them in moving soil."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The difference is 7.1 minus 6.4, or 0.7 tens of residents, which equals 7 residents."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Both measured 2 cm on day 2. The long-light group led 3.4 to 2.6 cm on day 4 and remained taller through day 12."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Holding the doorknob while asking who is there suggests the visitor is ready to leave quickly."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "With soil and moisture fixed, warmer jars showed faster softening. The test gives no direct evidence on outdoor rates or soil differences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The decision and the requirement form a plural subject. The past-tense account calls for were."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The main clause needs a finite verb agreeing with the plural subject annotations, so require fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma and which introduce a supplementary clause referring to the preceding result. This or that would create a comma splice."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The inserted although clause needs a closing comma before the main predicate still heard."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "Index is singular and controls the verb despite the intervening phrase about lists, so places agrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Planting was complete before the station reopened in the past, so the past perfect had planted fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "By comparing parallels by checking and supplies the gerund required after the preposition by."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Finding records under either name is a direct result of tagging them with both names, so Consequently fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "The inlet pair gives a specific example of the greater growth found in all cleared plots."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "Even so signals that a problem persisted at the entrance despite the improvement at the storeroom."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A gives the opening date and location along with the size and source of the first collection."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B directly connects flooding with the open air channels inside cordgrass stems."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "Only D includes the ridge east of town, the uphill route from the river, and the steam pump."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

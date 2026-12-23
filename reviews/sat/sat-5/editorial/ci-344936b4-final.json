@@ -1,0 +1,54 @@
+[
+ {
+  "item": "sat-5-r2-upper-q03",
+  "item_hash": "2da07ea9db53f3b60cd11d6f688f952cd7ad0073f6f0425405e6e0145d49f948",
+  "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "D verified: relative lead 12/18 to 12/10. \"Relative to\" excludes A (absolute gap); B and C contradict data. Rationales and arithmetic correct; no peer transfer.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q05",
+  "item_hash": "6f2f98543dab4cd9b5774a438b861b141012fd7785d3a3c63e46d0f45880257b",
+  "slot_hash": "1b749b835b72a9cad254fb6cb361dda56840c4d33f6cde9bf5f82c634baeab37",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "D verified: notices put the last crossing on Oct 18, before the Oct 21 festival. A/B deny this resolution; C adds an unsupported explanation. Rationales correct; no peer transfer.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q12",
+  "item_hash": "ae6ace8a6bb1bad8f41ac72d7106d32650fdde513dc22994b22d9da61659d6ba",
+  "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "A verified: increases 6+18=24, share 3/4, gap 16 to 4. B-D fail on gap, share or causation. SVG matches long description and reads in grayscale. \"Visits\" wording and hedge cue are minor.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q14",
+  "item_hash": "1736fed6508d80819bbe99623a5e358d4b06f01f3b52049fe9dabfcf0254a753",
+  "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "C verified: log shows only what aired; reused label and undated note cannot identify reel. A, B, D overclaim; rationales hold. C being the only hedged choice is a mild cue, not material.",
+  "findings": []
+ }
+]

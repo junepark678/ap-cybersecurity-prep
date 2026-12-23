@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-upper-q01",
+    "item_hash": "8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19",
+    "slot_hash": "dc528e9b65de30899d3294851db6becc9fe59406d850ffc73dfc72ed09984ee3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "604bf776bd80d4be83a2fa4223516c65d84eb8bb",
+    "verdict": "pass",
+    "note": "D is uniquely supported by faster ice release, no visible damage, and the explicit need for full-size outdoor tests. A misses the direct relevance of ice release, B lacks evidence of harm, and C implies established use. The straightforward distractors fit the easy slot. Peer similarities do not supply the target answer or a specific elimination.",
+    "findings": []
+  }
+]

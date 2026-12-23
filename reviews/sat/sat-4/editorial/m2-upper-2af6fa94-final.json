@@ -1,0 +1,188 @@
+[
+  {
+    "item": "sat-4-m2-upper-q01",
+    "item_hash": "cc1dac0d28b69a1193de757999329b2dc85a81379a282ab6b329f8faa0775f68",
+    "slot_hash": "6e5db848a1b91664134fcca4658698da34f98084bb1c71a2620d0832167d1c41",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "D is correct. B’s stated sign error gives 10x+23, and the expression differs by only +4 from the expanded left side of sat-3-m2-upper-q21.",
+    "findings": [
+      "B is 10x+7. In both the rationale and distractor metadata, explain that B takes the absolute value of the combined constant −7. Reversing −15 while retaining +8 would give +23.",
+      "sat-3-m2-upper-q21 already uses 3(2x−5)+4(x+1), and replacing +1 with +2 only adds 4 to that expansion. Change the outer factors and binomial terms while retaining two distributions, then rebuild the key and option error calculations."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q02",
+    "item_hash": "c4066ca79f9b3109913ebbcbab813a7dd660d0c3a866dd860cbef40a3265c54e",
+    "slot_hash": "f2a5769ef279c4e98eb934b0bcc32f46ebb9497153a163ada2d2351942f0f994",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "A is correct, with x=−2 and y=−3. Choice D is +5, but its distractor note says to report x=−3. The rationale has the right explanation.",
+    "findings": [
+      "In the distractor metadata, give B the error “reports x only,” C “reports x−y instead of x+y,” and D “adds the coordinate magnitudes.” D computes |−2|+|−3|=5 and the note should agree with the rationale."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q05",
+    "item_hash": "18fe871fa3bd408618f7198a53a536b5f23537f367cb9bca68102ef5fa9447b9",
+    "slot_hash": "b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "A. The SVG marks (−3,1) and (5,1), and the description gives both coordinates. The incorrect options give the origin, the horizontal displacement from x=1, or the greater x-coordinate.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q07",
+    "item_hash": "a99dcc3c35c54bf9ab5f589ecf9c764e34658823bce379c059951234d0a47cb5",
+    "slot_hash": "67c6feded0c27117120137b0001408771bd95847e00fd4790752ba0fe5c3db75",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "4. The factors (x+7)(x−4) and the quadratic formula agree. The proposed wrong entries are the negative root, the positive root squared and the constant magnitude. The lower-route counterpart supplies no root here.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q08",
+    "item_hash": "27ff020d0b5edce1c63390053bc355a331107cdfeaf330ad2f06231b3ac9093b",
+    "slot_hash": "cadb0a1ae3d352cf42cfdf36e708c26a7d7595ba8a5f5e78b77f4f9c7a720483",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "8. Clearing denominators gives 7x+8=4x+32. The error paths yield 5, 24/4 and 28/3 as stated. Other fraction equations in the packet use a different cleared equation.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q09",
+    "item_hash": "f548bed9ae0935322c54127aefc5eb2c074e09fe801e399e4c047f939efc0d7c",
+    "slot_hash": "eb847e4d5d6017e97b141d06a9a04d9fc7cb4afda902eae5541184d5413fa5d2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "C. Length 44/2−7=15 gives area 105. The distractor lengths 7, 11 and 16 yield 49, 77 and 112. Both calculator expressions give the stated values.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "fbcf8313889a5b9e7be7dbeb78bb2ea02d3aaa7e391b39d362d0dcad47ca5e77",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "D is correct. Both roots in sat-3-m1-q02 scale exactly by 2 here. The calculator path plots the curves but obtains 6 solely by evaluating the quadratic formula.",
+    "findings": [
+      "The equations of sat-3-m1-q02 become this exact pair under (x,y) → (2x,4y), so the earlier rightmost x=3 doubles to 6. The lower route also repeats the positive-intersection task at q10 and preserves x²−4x at q18. Change the nonlinear model and intersection data enough to break the rescaling, then recalculate all choices and error paths.",
+      "For the graph calculator path, read the positive intersection from the plotted curves in a view containing it. Keep the quadratic formula as an independent check. If retaining choice C’s error model, specify that its axis belongs to the difference parabola x²−4x−12, whose zeros are the intersections."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q11",
+    "item_hash": "dde935461c93c770ee58ad2cc5c30a31cc42e2bec0610ff9f4fc345553c99dc2",
+    "slot_hash": "274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "A is correct from the endpoints (0,77) and (12,41), but the rationale uses exact points at x=2 and x=8 that the SVG neither marks nor labels.",
+    "findings": [
+      "Label two exact anchors in the SVG and identify the same points in the text alternative. Marking (2,71) and (8,53) would support both the keyed slope calculation and the reference-point distractor C. Update the internal skeleton from drainage to temperature."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q14",
+    "item_hash": "9320bda9a54261473858e55834aab45e5bd19309ee2e6f9245b9da5a58b9ea03",
+    "slot_hash": "04f16c5a5de75bf1161e7a4c9e53eb55d26d516b1203ad153e97e0548647e8a6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "62. The adjacent interior angle is 56°, so the equal base angles split 124°. Both rationale methods and all three proposed wrong entries check. The stem supplies the extension and side equality.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q15",
+    "item_hash": "f1d2b15858571f15fa30c97b2a7d91110d85e818b8c0985512142dbc1a94a918",
+    "slot_hash": "8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "The signed change is −6 and its magnitude is 6. “By how much” allows a magnitude reading in a numeric entry. Module 1 q13 already asks the same equation-change question.",
+    "findings": [
+      "Ask explicitly for the signed change, such as “What is the new value of y minus its original value?” If asking how many units y decreases, key +6.",
+      "sat-4-m1-q13 repeats the same requested operation with different coefficients, and sat-4-m2-lower-q15 preserves Δx equal to the y coefficient, giving the same cancellation. Revise the upper item to infer a missing coefficient or change from a different set of givens, while keeping the linear-equation skill. Rebuild the wrong entries."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "1c0d9f598e175ce5acb0935e88fa43ee943b09a31370ffe803c2c96b83f00c31",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "B is correct, but the stem explicitly gives (5,28) and symmetry gives 28 without fitting a. The lower-route counterpart also supplies the same scale and horizontal shift.",
+    "findings": [
+      "Remove the supplied target point and the unspecified transformation. Use a query input with a different distance from the vertex so the solver must infer a. Choose a different scale and horizontal shift from sat-4-m2-lower-q16, then recompute the key and distractors."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q19",
+    "item_hash": "96a2baeb2631620f5d6f9dc0145dadcbd69e65993f01d300dfe4649084c877b4",
+    "slot_hash": "1bc3540ed81108efc5bb2d12fcf3f5d85ac108a3bcd6ae5d15b52901c48eb7c2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "pass",
+    "note": "B. Conditioning on completers from A or B gives 14/40=0.350. The other option calculations give 14/50, 14/30 and 16/30. The table alternative supplies all six counts.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "b05c64b730738b648aa1c2c2f70d2ac2f5e3ccef4d2827e4a0e3bbe6bbbf6b16",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2af6fa94b4db1bd95a1afaaac0d203bb75fe4f99",
+    "verdict": "revise",
+    "note": "D is correct. Module 1 q19 already derives the 8–15–17 triangle, and sat-2-m1-q04 presents both sine ratios and the reciprocal tangent used in these options.",
+    "findings": [
+      "Use a different leg ratio that does not reuse the 8–15–17 triangle. For tan θ=21/20, key sin θ=21/29≈0.724. Recompute the three error paths as 20/29≈0.690, 20/21≈0.952 and 21/41≈0.512."
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q15",
+    "item_hash": "02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366",
+    "slot_hash": "2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "2c1615f97089390731a2134e2051ea51b90dd540",
+    "verdict": "pass",
+    "note": "B uniquely closes the dialogue attribution with a comma before the same quotation resumes. A strands the infinitive, C cannot join it with a semicolon, and D cannot introduce it with a colon. Easy conventions placement fits.",
+    "findings": []
+  }
+]

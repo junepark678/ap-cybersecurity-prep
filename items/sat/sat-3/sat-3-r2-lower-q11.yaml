@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q11
+slot:
+  number: 11
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 80
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: graph-supported-comparison
+  concept: attendance-count-difference
+  evidence_kind: bar-value-and-study-caveat
+  direction: compare-and-convert-units
+passage:
+  kind: text
+  paragraphs:
+  - >-
+    A researcher compared four neighborhood assemblies. The researcher cautions that meetings were not randomly scheduled, so the counts cannot establish why residents chose to attend.
+stem:
+- type: paragraph
+  text: According to the graph, how many more residents attended the evening meeting than the weekend meeting?
+options:
+  A: 7 residents
+  B: 16 residents
+  C: 19 residents
+  D: 10 residents
+key: A
+support:
+  quotes:
+  - A researcher compared four neighborhood assemblies.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The graph shows 7.1 tens for the evening meeting and 6.4 tens for the weekend meeting. Their difference is 0.7 tens, or 7 residents.
+- type: paragraph
+  text: Choice B is incorrect. Sixteen is the difference between afternoon attendance (52) and morning
+    attendance (36), not between evening and weekend attendance.
+- type: paragraph
+  text: Choice C is incorrect. Nineteen is the difference between evening attendance (71) and afternoon
+    attendance (52), not between evening and weekend attendance.
+- type: paragraph
+  text: Choice D is incorrect. Rounding 7.1 tens and 6.4 tens to 7 tens and 6 tens before subtracting gives 1 ten, or 10 residents. The graph's unrounded values give a difference of 0.7 tens, or 7 residents.
+distractors:
+- option: B
+  error: misread-value
+  note: Sixteen is the difference between afternoon attendance (52) and morning attendance (36), not
+    between evening and weekend attendance.
+- option: C
+  error: wrong-category-comparison
+  note: Nineteen comes from comparing the evening and afternoon bars, rather than the evening and
+    weekend bars asked about.
+- option: D
+  error: premature-rounding
+  note: Rounding the bar values to 7 tens and 6 tens before subtraction gives 1 ten, or 10 residents; subtracting the displayed values without rounding gives 7 residents.
+figure:
+  spec: figures/sat-3-r2-lower-q11.fig.yaml
+  svg: figures/sat-3-r2-lower-q11.svg
+  alt: 'Bar graph: Assembly attendance. The horizontal axis shows Meeting format, with the categories
+    Morning, Afternoon, Evening and Weekend; the vertical axis shows Residents (tens) from 0 to 8. It shows Residents.'
+  long_description: 'Residents by meeting format: Morning: 3.6; Afternoon: 5.2; Evening: 7.1; Weekend: 6.4.'

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 4cbf0577e3e4cd4ab6b796f7bbdf990acb52ac0080704056ebee54a0eb4cf98f
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The added interruptions and responses provide more information about reactions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Its changing roles and preserved cuff make it a meaningful record of continuity and change."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The apparent effect vanished after accounting for thickness, so an independent coating effect is uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The grouping could reflect payment administration rather than priorities, so it is inconclusive evidence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The familiar early routine contrasts with the later circumstances and acquires emotional meaning as the story unfolds."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The chess games and radios show that quiet streets can contain activity and intermittent local sound."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The readings are grouped by method, and the camera section flags heavy spray as a potential limitation."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The planner already favors a pilot before usage is known, which is compatible with monitoring use and safety."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Her repair of the bell rope illustrates how routine care keeps the warning system dependable."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "She revised using actors’ readings and documented choices where rhythm and literal meaning conflicted."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "The direct comparison between calm and windy conditions demonstrates weather-dependent detection."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "North fell from 60 to 35 (25 points); South fell from 40 to 27 (13 points)."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The advantage reverses from L by 6 in gravel to M by 6 in leaf litter."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She kept the bowls overnight to refire them and improve their color."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Its reading climbed across runs despite a constant chamber setting, indicating variable readings under constant pressure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "A comma and coordinating conjunction correctly join the two independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "No punctuation separates how from the infinitive phrase it introduces."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "A second em dash closes the parenthetical list before the sentence continues."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The semicolon joins two complete independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The singular object pronoun it refers to the map."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Identify is parallel to enter after the shared infinitive marker to."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The introductory phrase correctly modifies archivists, and the relative clause describes the permit files."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The shift to movement results from adding the departing train."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The possible confounding effect of acidity motivates holding it constant in further tests."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "It contrasts the former wagon route with canal transport of goods to the port."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "It describes the donated fabric and stitching circle as well as one square per contributing household."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "It reports both 18-meter changes and names both quantities for annual monitoring."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

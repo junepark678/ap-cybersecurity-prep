@@ -1,0 +1,94 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-area
+  concept: pythagorean-theorem-and-area
+  evidence_kind: diagram-labels
+  direction: find-missing-leg-then-area
+stem:
+- type: paragraph
+  text: The figure shows a right triangle with a leg of 10 units and a hypotenuse of 26 units. What is
+    the area of the triangle?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice B is correct. Let h be the missing leg. By the Pythagorean theorem, h² + 10² = 26², so
+    h = √(676 − 100) = 24. The area is (10 × 24) ÷ 2 = 120 square units. As a check, the two perpendicular
+    legs are 10 and 24, and the diagonal is √(10² + 24²) = 26, matching the labeled hypotenuse.
+- type: paragraph
+  text: 'Choice A is incorrect. Subtracts the leg from the hypotenuse to estimate the other leg, 26 − 10 = 16, then finds (10 × 16) ÷ 2 = 80.'
+- type: paragraph
+  text: 'Choice C is incorrect. Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
+- type: paragraph
+  text: 'Choice D is incorrect. Adds the squares instead of subtracting them: √(26² + 10²) = √776 ≈ 27.9. Rounding the missing leg to 28 gives (10 × 28) ÷ 2 = 140.'
+distractors:
+- option: A
+  error: subtracts-leg-from-hypotenuse
+  note: 'Subtracts the leg from the hypotenuse to estimate the other leg, 26 − 10 = 16, then finds (10 × 16) ÷ 2 = 80.'
+- option: D
+  error: rounds-sqrt-of-sum-of-squares
+  note: 'Adds the squares instead of subtracting: √(26² + 10²) ≈ 27.9, rounds to 28, and finds (10 × 28)
+    ÷ 2 = 140.'
+- option: C
+  error: uses-hypotenuse-as-height
+  note: 'Uses the hypotenuse as the height: (10 × 26) ÷ 2 = 130.'
+skeleton: Use a right triangle leg and hypotenuse to find its other leg, then find the area.
+params:
+  leg: 10
+  hypotenuse: 26
+task: What is the area of the triangle?
+bindings:
+- in: stem
+  text: The figure shows a right triangle with a leg of <<leg>> units and a hypotenuse of <<hypotenuse>>
+    units. What is the area of the triangle?
+- in: path
+  text: <<leg>>*sqrt(<<hypotenuse>>^2-<<leg>>^2)/2
+- in: figure
+  at: title
+  text: Right triangle
+- in: figure
+  at: segments.ab.label
+  text: <<leg>>
+- in: figure
+  at: segments.bc.label
+  text: <<hypotenuse>>
+options:
+  A: '80'
+  B: '120'
+  C: '130'
+  D: '140'
+key: B
+figure:
+  spec: figures/sat-3-m2-lower-q14.fig.yaml
+  svg: figures/sat-3-m2-lower-q14.svg
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
+    AB is labelled 10. Segment AC has no label. Segment BC is labelled 26. Angle BAC is marked as a right
+    angle.
+calculator_path:
+- op: evaluate
+  expr: 10*sqrt(26^2-10^2)/2
+  reads: '120'

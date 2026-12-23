@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Niko]
+fingerprint:
+  task_shape: inference-from-narrative-details
+  concept: rehearsal-notebook-coordination
+  evidence_kind: character-actions-and-results
+  direction: shared-use-reduces-mismatches
+passage:
+  kind: text
+  paragraphs:
+  - In the short story, Niko kept a notebook beside the rehearsal room’s piano. Whenever the accompanist
+    changed a phrase, he marked the measure and asked the singers to try it again. At first, the
+    cast waited for him to explain each mark. By the final rehearsal, they began comparing the notes
+    with one another before Niko arrived. He found fewer mismatches in the next run-through and
+    left the notebook open on the piano for the cast to use.
+stem:
+- type: paragraph
+  text: According to the passage, how did the cast use the notebook by the final rehearsal?
+options:
+  A: The cast used the notebook to preserve only the accompanist’s original version of each phrase.
+  B: The cast waited until Niko arrived before consulting the notes about changed phrases.
+  C: The cast continued relying on Niko to explain every marked correction.
+  D: The cast compared the marked notes together before Niko arrived at rehearsal.
+key: D
+support:
+  quotes:
+  - they began comparing the notes with one another before Niko arrived
+  - He found fewer mismatches in the next run-through
+rationale:
+- type: paragraph
+  text: Choice D is correct. The cast began comparing the notes with one another before Niko arrived,
+    and he later found fewer mismatches.
+- type: paragraph
+  text: Choice A is incorrect. Niko marked changed measures when the accompanist altered a phrase;
+    the notebook did not preserve only the original version.
+- type: paragraph
+  text: Choice B is incorrect. The cast compared the notes before Niko arrived, rather than waiting
+    until he arrived to consult them.
+- type: paragraph
+  text: Choice C is incorrect. By the final rehearsal, the singers compared the notes with one another
+    before Niko arrived, so they were not waiting for him to explain every correction.
+distractors:
+- option: A
+  error: narrows-content
+  note: Niko marked changed measures when the accompanist altered a phrase; the notebook did not
+    preserve only the original version.
+- option: B
+  error: reverses-timing
+  note: The cast compared the notes before Niko arrived, rather than waiting until he arrived to
+    consult them.
+- option: C
+  error: overstates-dependence
+  note: By the final rehearsal, the singers compared the notes with one another before Niko arrived,
+    so they were not waiting for him to explain every correction.

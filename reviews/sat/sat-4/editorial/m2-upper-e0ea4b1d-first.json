@@ -1,0 +1,7 @@
+{
+  "sat-4-m2-upper-q10": "D (9). Equating the two expressions gives x² − 6x − 27 = (x − 9)(x + 3) = 0, so 9 is the positive root.",
+  "sat-4-m2-upper-q11": "A (47). The SVG and description agree on (2,71) and (8,53). The slope is −3 °C/min, so extending two minutes gives 53 − 6 = 47. Both points are labeled; the stem authorizes extending the model. The text alternative describes the straight segment as a curve.",
+  "sat-4-m2-upper-q15": "2. Substituting (4,3) yields 8 + 3c = 20, hence c = 4. At x = 6, 12 + 4y = 20, so y = 2.",
+  "sat-4-m2-upper-q16": "B (29). The equal values at 0 and 4 put the axis at x = 2. In f(x) = a(x − 2)² + 2, f(0) = 14 gives a = 3, so f(5) = 29.",
+  "sat-4-m2-upper-q20": "D (0.800). In right triangle ABD, angle A is shared and AD/AB = 18/30 = 0.6 is its cosine. BD = √(30² − 18²) = 24, so the sine is 24/30 = 0.800."
+}

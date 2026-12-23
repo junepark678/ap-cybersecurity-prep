@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-experiment
+  concept: coating-warming-cooling
+  evidence_kind: comparative-result
+  direction: warming-versus-cooling
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tests a thin coating meant to limit heat entering small greenhouses. Researchers
+    apply the coating to half of a set of identical panels and leave the other half untreated. They
+    place all panels under the same lamp for twenty minutes. Both groups start at 20°C.
+    When the lamp is switched off, untreated panels are at 31°C and coated panels are at 26°C. Ten
+    minutes later, both groups have lost about 3°C.
+stem:
+- type: paragraph
+  text: Which choice best states the main finding of the experiment?
+options:
+  A: Coated panels reached a lower final temperature because they cooled faster after the lamp was switched off.
+  B: The coating limited warming under the lamp, while the groups showed no clear difference in average cooling after shutoff.
+  C: The coating limited temperature changes about equally during the lamp interval and the interval after shutoff.
+  D: The temperature gap at shutoff disappeared as untreated panels cooled more than coated panels.
+key: B
+support:
+  quotes:
+  - Both groups start at 20°C
+  - They place all panels under the same lamp for twenty minutes. Both groups start at 20°C.
+  - When the lamp is switched off, untreated panels are at 31°C and coated panels are at 26°C.
+  - Ten minutes later, both groups have lost about 3°C.
+rationale:
+- type: paragraph
+  text: Choice B is correct. Both groups started at 20°C and were under the lamp for 20 minutes;
+    untreated panels reached 31°C and coated panels 26°C, showing less warming with the coating.
+    During the 10 minutes after shutoff, both groups lost about 3°C, so there was no clear difference
+    in average cooling.
+- type: paragraph
+  text: Choice A is incorrect. The panels lost about 3°C each during the 10-minute interval after shutoff, so the passage does not show faster cooling for coated panels.
+- type: paragraph
+  text: Choice C is incorrect. During the 20-minute lamp interval the coated panels warmed less, but the groups lost about the same amount during the following 10 minutes.
+- type: paragraph
+  text: Choice D is incorrect. Both groups lost about 3°C during the 10 minutes after shutoff, so the temperature gap did not disappear.
+distractors:
+- option: A
+  error: confuses-final-level-with-rate
+  note: Both groups lost about 3°C during the 10-minute post-shutoff interval, so faster cooling by coated panels is unsupported.
+- option: C
+  error: reverses-comparison
+  note: During the 20-minute lamp interval the coated panels warmed less; during the following 10 minutes both groups lost about 3°C.
+- option: D
+  error: misreads-warming-rate
+  note: The 20-minute lamp interval showed different warming, while both groups lost about 3°C during the following 10 minutes.

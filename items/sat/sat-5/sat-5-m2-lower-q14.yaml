@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q14
+slot:
+  number: 14
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: medium
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: right-triangle-reciprocal-cosine
+  concept: reciprocal-cosine-ratio
+  evidence_kind: diagram-side-lengths
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In right triangle ABC, angle C is a right angle. The figure shows legs of 33 and 56 units. What is the reciprocal of the cosine of angle A?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. For angle A, the adjacent leg is CA=56 and the opposite leg is CB=33. The hypotenuse is AB=65 because 33²+56²=65². Cosine of A is 56/65, so its reciprocal is 65/56.
+- type: paragraph
+  text: Choice A is incorrect. Uses the opposite leg over the adjacent leg, 33/56, which is the tangent of A.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two legs to estimate the hypotenuse as 89, then divides by the adjacent leg 56.
+- type: paragraph
+  text: Choice B is incorrect. Gives cosine of A, 56/65, without taking its reciprocal.
+distractors:
+- option: A
+  error: uses-opposite-over-adjacent
+  note: Uses the opposite leg over the adjacent leg, 33/56, which is the tangent of A.
+- option: D
+  error: adds-legs-for-hypotenuse
+  note: Adds the two legs to estimate the hypotenuse as 89, then divides by the adjacent leg 56.
+- option: B
+  error: gives-cosine-not-reciprocal
+  note: Gives cosine of A, 56/65, without taking its reciprocal.
+skeleton: Find an unlabelled hypotenuse, then take the reciprocal of a right-triangle cosine ratio.
+params:
+  vertical: 33
+  horizontal: 56
+task: What is the reciprocal of the cosine of angle A?
+bindings:
+- in: stem
+  text: In right triangle ABC, angle C is a right angle. The figure shows legs of <<vertical>> and <<horizontal>> units. What is the reciprocal of the cosine of angle A?
+- in: figure
+  at: title
+  text: Right triangle ABC
+- in: figure
+  at: segments.ca.label
+  text: '56'
+- in: figure
+  at: segments.cb.label
+  text: '33'
+options:
+  A: \(\frac{33}{56}\)
+  B: \(\frac{56}{65}\)
+  C: \(\frac{65}{56}\)
+  D: \(\frac{89}{56}\)
+key: C
+figure:
+  spec: figures/sat-5-m2-lower-q14.fig.yaml
+  svg: figures/sat-5-m2-lower-q14.svg
+  alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and 1 marked angle. It is not drawn to scale.'
+  long_description: The labelled points are C, A and B. The segments form the closed outline CAB. Segment
+    CA is labelled 56. Segment CB is labelled 33. Segment AB has no label. Angle ACB is marked as a right
+    angle. The figure is not drawn to scale.

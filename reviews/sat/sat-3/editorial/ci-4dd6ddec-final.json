@@ -1,0 +1,87 @@
+[
+ {
+  "item": "sat-3-r2-lower-q07",
+  "item_hash": "9389de04b02167ec783beb81f71cdc0a6c5e0cb4b13ada51e5614c52f64dd5cb",
+  "slot_hash": "1c1a9396dd8766fd1e4f90a673dfc22ec6639e0983ce0d869e56a255b3008765",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "revise",
+  "note": "Key D summarizes two distinct claims and gives no conclusion both historians support. The shared claim that circles offered small loans is missing from the options.",
+  "findings": [
+   "Keep the shared-conclusion stem and replace D with “Members could obtain small loans through the lending circles.” Cite the explicit small-loan statements from both texts in the key and support.",
+   "Replace the stale A–C distractor notes. A invents a prior-bank-borrowing requirement, B invents an only-after-default condition, and C contradicts the explicit contribution requirement in Text 2."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q11",
+  "item_hash": "544f0202599cfb969cb95d8b38e3c1b3ac66ac7a320d1d3780515aba2327d67b",
+  "slot_hash": "6da81d65f6503c27acee6b9e1383fd06fc6afe6112ec65922efb355ab3252e73",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "revise",
+  "note": "A is correct (71 − 64 = 7), but the passage supplies both bar values, bypassing RW-I-03. D is 9 residents, whereas its explanation computes 0.7 resident.",
+  "findings": [
+   "Remove the two attendance values from the prose. Keep the labeled bars and matching text alternative, and cite Evening 7.1 tens and Weekend 6.4 tens from the figure in support.",
+   "Replace D with “10 residents” and explain that rounding 7.1 and 6.4 to whole tens before subtracting produces 1 ten. Update both rationale and distractor metadata. B and C compute the wrong pair of bars, so describe C as a wrong-category comparison.",
+   "Update the fingerprint direction to the requested comparison and unit conversion. The stem does not ask for the maximum or an inference about the study caveat."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q13",
+  "item_hash": "ce2ece42128affdde874ab18eb4302e18fbde0c3b9150995cbeba4e599b72ba6",
+  "slot_hash": "7d979591adca19549867f7ae490ee187b42f55bf5c5190e643c3479161c4b8de",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "pass",
+  "note": "A ties the visitor’s hand on the doorknob to the question about who is home. B and C are setting details, and leaving before dusk alone is weaker evidence.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q03",
+  "item_hash": "8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4",
+  "slot_hash": "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "pass",
+  "note": "B describes the unequal geographic reach of the ledgers and interviews. D suggests evidence selection, while the passage establishes a difference in available coverage.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q06",
+  "item_hash": "7a9eae11ef4dffe759fb716a448036beb0bd450fa190c9295c14fe0538e53873",
+  "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "pass",
+  "note": "A identifies the post-adjustment check of the combined track against performance notes. B and C are earlier steps, and D attributes success to the abandoned whole-track increase.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q07",
+  "item_hash": "2e487c646df5bb95c79bded7681a1db5888dd2a09514e734e6a05874e65dad49",
+  "slot_hash": "8fac03aedf9f2c837c4f4a47a639fdcf686da6d7a141b5d7b83b4d885f06a26e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "4dd6ddec8c6b82bf0adebb486ce41a4c0d74ec0c",
+  "verdict": "pass",
+  "note": "D captures the proposed display of originals versus facsimiles. B repeats a benefit claimed by Text 2, and C assumes a handling policy Text 1 never states.",
+  "findings": []
+ }
+]

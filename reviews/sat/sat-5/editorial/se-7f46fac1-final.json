@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-5-r2-lower-q20",
+    "item_hash": "7084dcc368de9e7aa65d28110afe5005cc7db41c547f08f18b5020c4f27bc244",
+    "slot_hash": "be15a1ebb733de5a7e538ac7f7b5d26257858afc6bd56f68bf0ef402d0dc5f26",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "7f46fac106606e4f75a6ac5246e99a50e205a824",
+    "verdict": "pass",
+    "note": "B is the finite simple past required by the completed 2018 event. A is present, C is nonfinite and D is present perfect.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "55339b9a4942046a8709b15486aacea95acc3297849f7f45708f4ebcd62097fa",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "7f46fac106606e4f75a6ac5246e99a50e205a824",
+    "verdict": "pass",
+    "note": "B supplies plural passive agreement for the two records. A and D are singular, and C assigns the filing action to the records.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q23",
+    "item_hash": "c9ad9db27b335128556f9301474d8e92878144b2cfe55043735d1f9fa09b037a",
+    "slot_hash": "e780e3d90219005cd044dda079dabbefb0916fbc4dd70a4e3e8ac60ef25619e5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "7f46fac106606e4f75a6ac5246e99a50e205a824",
+    "verdict": "pass",
+    "note": "A connects parallel increases during the same January–February interval. The figures supply neither causation, sequence, nor an example of the first increase.",
+    "findings": []
+  }
+]

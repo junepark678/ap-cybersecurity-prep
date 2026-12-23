@@ -1,0 +1,19 @@
+{
+  "sat-5-m1-q01": "D. Subtract 6, then divide by positive 3 to get x ≤ 5. The boundary is included and direction is unchanged.",
+  "sat-5-m1-q02": "C. The black mark and label (2, 6) agree with both axis ticks and the text alternative. The supplied ordered pair turns this into a direct coordinate read.",
+  "sat-5-m1-q04": "C. 360 ÷ 4 = 90. AB and BC meet at B with a discernible square marker. Both the stem and alternative explicitly describe that mark.",
+  "sat-5-m1-q06": "5. Solving x² = 25 gives ±5 and the positive restriction picks 5.",
+  "sat-5-m1-q07": "9. The black mark at (4, 9), its label, the ticks and the text alternative agree. Like q02, it hands the reader the target pair, with a different x, y and curve type.",
+  "sat-5-m1-q08": "A. Equating the functions gives (x − 5)(x + 2) = 0. The left point uses x = −2 and has y = −1. A literal multiplication asterisk is intelligible but unusual in displayed mathematics.",
+  "sat-5-m1-q09": "116.60. A 12% decrease gives 125(0.88) = 110, then the 6% tax yields 110(1.06) = 116.60. The numerically identical entry 116.6 should work.",
+  "sat-5-m1-q10": "D. At x = 4 the soil contributes 12 kg, so compost contributes 46 − 12 = 34 kg and y = 17 bags.",
+  "sat-5-m1-q11": "B. Factoring the difference of squares gives (14)(2x) = 28x. The claim is an identity even at x = 0, where all choices happen to coincide.",
+  "sat-5-m1-q12": "7/24. The adjacent leg is √(625 − 49) = 24. The requested exact fraction is already reduced.",
+  "sat-5-m1-q15": "C. Completing the square gives 3(x − 3)² + 4, with minimum 4. At x = 1 the value is 16, so the product is 64.",
+  "sat-5-m1-q16": "D. The points (2, 3) and (6, 31) give a rate of 7 per input unit. An increase of 21 from output 31 takes 3 units, making the input 9. Parenthesized numbers are readable.",
+  "sat-5-m1-q17": "58. Equal costs imply x² − 7x + 10 = 0 with roots 2 and 5. The smaller allowed count is 2 and both plans cost 58 there.",
+  "sat-5-m1-q18": "−6. The line has slope −2 and y = −2x + 3, so x + y = 3 − x = 9 gives x = −6, y = 15.",
+  "sat-5-m1-q19": "A. The 16×12 exterior loses a 10×5 notch (12 − 7); 8(192 − 50) = 1,136. The artwork shows an isolated D at the removed corner, while the description lists points and lengths without describing their spatial layout.",
+  "sat-5-m1-q20": "B. With 60 per group, 39/60 = 65% and 30/60 = 50%. Random assignment supports a causal comparison within the study and volunteer recruitment limits population inference.",
+  "sat-5-m1-q21": "B. (p − q)² = (p + q)² − 4pq = 196 − 180 = 16. The givens are consistent with 5 and 9."
+}

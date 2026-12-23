@@ -1,0 +1,243 @@
+[
+  {
+    "item": "sat-5-m1-q01",
+    "item_hash": "ed24f6145ab0a13930d955c6a885497ea65c4d835075ea301fe5a717d2df1580",
+    "slot_hash": "7251386c3b3bc9550a7be01aefd0619c1a3ddfb4ec2215211c20a0b61d9af00d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "D. Inverse operations produce x ≤ 5. All three wrong paths reach their displayed bounds, and the closest peers ask for a greatest integer or just the boundary.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q02",
+    "item_hash": "f9d49de2c38db43610ae6967d9587c3bd4486b91e288fd4d19e148cbb94cd101",
+    "slot_hash": "acf93f2ad03664bb7fb16e9170e43942e6adf2f68875a8ba93eae543f25654b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "C follows from the printed point (2, 6). The explanation invokes an unavailable equation, and B relies on omitting a term in that same equation.",
+    "findings": [
+      "Explain C by locating x = 2 and reading the marked ordinate 6. Replace B = 4 with B = 2, and describe reading the marked input or the minimum ordinate instead of the requested output."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q04",
+    "item_hash": "0fd0391c05f9faa7f691a7b8ede66f488a8dc9228bbe44b5d9e7625bad685b23",
+    "slot_hash": "bad437a9455701536c68e37b2e44dd9453fd1de0a487f114bef474ef0c8f4522",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "C. The square at B is distinct and agrees with the text description. 360/4 = 90, while 360/6, 360/5 and 360 − 90 yield the three distractors.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q06",
+    "item_hash": "c76e829f2894ea72a081f7f25deb0b880d1bd00df2910f48f3317567b17842d9",
+    "slot_hash": "05215c7b9e579896d0159727e9c1d7bfda0a2b672c2c73a885d859aae1cd33a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "5. The plotted expressions cross at (−5, 25) and (5, 25). The other entries each follow from a stated error. The positive square root recurs with fresh data.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q07",
+    "item_hash": "2d549226ee06f3ace8182390c83260eb5d1a00d6acf90e30d180f2548f9c1343",
+    "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "9. The Form 5 upper route uses the identical line and prints (4, 9). This item’s graph also gives the upper-route answer f(2) = 5.",
+    "findings": [
+      "Use a different linear rule and target pair to break transfer with sat-5-m2-upper-q08. For example, plot y = 3x − 2 on the same x-range, mark (4, 10), key 10 and regenerate the alternative, explanation and wrong entries."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q08",
+    "item_hash": "fcf74b782a84cf4823d5e799196acde21c3b3984faeae0e5f20aaabdcb29f4f6",
+    "slot_hash": "e706fde34400e6cfe7ab8f5624575025ec33b4ab1207348dd03634a2e45ab402",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "A. Form 1 shares the exact quadratic, (5, 20), and D = 20 as its key. Form 2 reuses the whole calculator lead-in and line. Both of this item’s plotted readings are correct.",
+    "findings": [
+      "Replace both graph rules and regenerate the choices and graphing path. Use y = x² − 2 and y = x + 10, for example, with left point (−3, 7), right point (4, 14), and 7 keyed. Plausible wrong choices are 10, 11 and 14 from reading the line intercept, adding 2 at x = −3, and choosing the right intersection."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q09",
+    "item_hash": "2b2e1329dc11f90e624c05d176314346b6084594bdbf96282e874439e7737ff3",
+    "slot_hash": "c9b7c329a4d2b60971250f07d58613f6eef78a2cd2cbdba6a2b8ea86b1094a7a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "116.6. The Form 4 lower route repeats the workshop/tool setup and the full discount-then-tax task with new constants. The supplied canonical entry 116.60 uses six characters.",
+    "findings": [
+      "Change the setup and requested quantity. One option is to give the tax-inclusive selling price and ask for the pre-discount price, with new values and corresponding calculator and wrong-entry paths.",
+      "If the current price calculation stays, use 116.6 as the canonical entry. Both 116.60 and 583/5 are exact equivalents for scoring when the entry format permits them."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q10",
+    "item_hash": "4af79408ab8517498c482c5cdc640226ac737eb982d0b792e91e1721c5998cd0",
+    "slot_hash": "a7af8f6b1163e33a3925da192beaaa5a277c3b8950413d42a0bf7b4564ad598a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "D. Substituting four yields 2y = 34. The 3, 4 and 15 errors reproduce. Peers use the same substitution skill with their own equation or ask for a model, pair or change.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q11",
+    "item_hash": "05f81416ff95ba93209dea913a254321c0f71afa3b9db1365a698355a9c6d885",
+    "slot_hash": "de58c24ee40223da197f0a5b0f017f519a29a32885d5918412cbb08f68139152",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "B. Form 2 lower uses the identical symmetric-square cancellation with a different shift. The C explanation describes adding two shifts, which gives 14x, and D leaves its extra 14x implicit.",
+    "findings": [
+      "Use a different equivalence construction. For example, (2x + 7)² − 3(x + 1)² simplifies to x² + 22x + 46 while retaining expansion and combining like terms without the shared cancellation.",
+      "Rebuild the wrong paths from actual calculations. For the proposed expression, changing subtraction to addition gives 7x² + 34x + 52, omitting the factor 3 gives 3x² + 26x + 48, and dropping both cross terms gives x² + 46."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q12",
+    "item_hash": "f1b4178a810a94edcd2f6f6f7257141dafec67571b95bfd6b9e087837c9d7fb5",
+    "slot_hash": "1dd57313e6e48eac1f43a5ce818b4c189c1e53d156d83adb9be5b2b268213d8f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "7/24. Form 3 supplies the same triangle and asks for the reciprocal tangent. Form 5 lower gives the missing leg directly and prints the keyed ratio as a distractor.",
+    "findings": [
+      "Use a different triangle, such as a 29-unit hypotenuse and a 20-unit opposite leg. This yields 20/21 with wrong-ratio entries 20/29, 21/20 and 21/29. Keep the exact-fraction instruction."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q15",
+    "item_hash": "6f145e539ffee9b8c6ecde005fc342cff33db73ce8b9b86dec0425b0fb9c6aa9",
+    "slot_hash": "e9399229546b12c3cfacf6adf08ca4a884d095190c1b97f60d3923cd681c3ecb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "C. The vertex output is 4 and g(1) is 16. The three wrong choices reproduce. Peers find minima or multiply graph readings with different inputs and data.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q16",
+    "item_hash": "b9de98729a2976b6cf8a84793399ef580e70e84d252a4e3fc8eabd07db9d2a85",
+    "slot_hash": "ea1f90a627724012be7a1af86b4247bb4d2827a5c4e215d2bd456dfe8beff2e8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "D. The slope is 7, the offset is −11, and 52 gives input 9. The three erroneous offsets or changes yield 3, 5 and 7. Peer calibrations use different evidence or targets.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q17",
+    "item_hash": "6fd79e6c173a3e7fffad1c5e75fffd1a566d02094a14cc4f07bbb9dd918ab3a9",
+    "slot_hash": "8cedc967d1a105824fc76eee209dfb5f5acbde019eef33d7111047c27c4e1101",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "58. The graph rules meet at (2, 58) and (5, 100). Each wrong entry follows as stated. The poster-plan peer asks for a count and has only one eligible crossing.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q18",
+    "item_hash": "4d9bbf9fae6faf3ee17d1d90844ac4b90a817ed21588a70e2ba5667a67746843",
+    "slot_hash": "9b9ece2a784d20a0abb6b6f7351f0a24695f6ea5d5c1f4773003db68e8773f46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "−6. The inferred line gives (−6, 15) under the sum condition, and the three described errors yield −4, 2/3 and −3. The additional linear constraint is distinct.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q19",
+    "item_hash": "c28b91851e1648b165ba2d5acd0c9a8893291fb916e321c54496bdae5a451531",
+    "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "A. The area and all four coating amounts check. The SVG title overruns its canvas, D floats in the removed corner, and the long description omits the notch orientation.",
+    "findings": [
+      "Shorten or wrap the SVG heading within its 408-unit canvas and remove the unused point D and its dot.",
+      "Describe the arrangement in the long alternative. State that the notch is at upper left, the bottom is 16 cm, the full right edge is 12 cm, the top horizontal edge is 6 cm, the inward horizontal edge is 10 cm, and the left lower vertical edge is 7 cm. Leave the missing vertical length to be inferred."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q20",
+    "item_hash": "1f7908d6bea51c97f2c8787eff135e53b554225dc47ecb83548aa85f6ae0a956",
+    "slot_hash": "e79a36b2751b2f0582b59af193912a1a9bc54b01b78f92bf4c991a8fee9b59de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "B gives the correct 15-point gap and scope. It is the only tally-style choice and the only choice with both rates. The D explanation attributes the scope limit to the wrong feature.",
+    "findings": [
+      "Use parallel complete sentences, put the group rates or a point gap into multiple choices, and give one wrong-rate distractor the appropriate study scope so the numerical comparison contributes to selecting the answer.",
+      "In the explanation of D, attribute support for a causal comparison to random assignment and limited population inference to volunteer recruitment."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q21",
+    "item_hash": "45b9e480c943de15f8f2fd6309c161ce6f2b71c924761c475409a54ac558133b",
+    "slot_hash": "668507ccc7bc2127c1b4773a85cb827f0a0e3651548d248de4be4d4c7d333e32",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "pass",
+    "note": "B. 14² − 4(45) = 16. The 9 and 5 check yields all stated values, including 106 for the sum of squares. The matched skill peers simplify different structures.",
+    "findings": []
+  }
+]

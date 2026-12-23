@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-2-m2-lower-q09",
+    "item_hash": "bc5e747fe270019c39b74430521cd3380f7a593b8869dc9faf105f79b542870e",
+    "slot_hash": "fd0d7d4b8dbefd5a8d9aa4767d810ccb0958c97eef2045d6a99a9039a894e56a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "B = 41. A subtracts, C adds, D omits the square root. The 9–40–41 calculation is the exact intermediate needed by sat-2-m2-upper-q09.",
+    "findings": [
+      "Change the legs to a different triple and recompute all options and the rationale. The lower item supplies 41, which the upper alternative needs to scale 9 to 27 using 123 = 3 × 41."
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: circle-center-from-line-and-two-points
+  concept: perpendicular-bisector-and-intersection
+  evidence_kind: line-and-two-points-on-circle
+  direction: infer-center
+stem:
+- type: paragraph
+  text: The center of a circle lies on the line \(y=2x+7\), and the circle contains \((4,8)\) and \((3,9)\). What is the center of the circle?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Equal distances to (4,8) and (3,9) give (x−4)^2+(y−8)^2=(x−3)^2+(y−9)^2.
+    Expanding and canceling yields y=x+5. Intersecting with y=2x+7 gives x=−2 and y=3.
+- type: paragraph
+  text: Choice A results from using 3, the x-coordinate of the second circle point, as the line's intercept. Intersecting y=2x+3 with y=x+5 gives (2,7).
+- type: paragraph
+  text: Choice C is the midpoint (3.5,8.5) of the two circle points; it ignores the line constraint.
+- type: paragraph
+  text: Choice D results from a sign error when moving constants while solving 2x+7=x+5, giving x=2; substituting in the given line gives y=11.
+distractors:
+- option: A
+  error: substitutes-point-coordinate-for-intercept
+  note: Uses 3, the x-coordinate of the second point, as the intercept; intersecting y=2x+3 with y=x+5 gives (2,7).
+- option: C
+  error: uses-midpoint-only
+  note: Uses the midpoint (3.5,8.5), ignoring the given line constraint.
+- option: D
+  error: sign-error-solving-intersection
+  note: A sign error in 2x+7=x+5 gives x=2; substituting in y=2x+7 gives (2,11).
+skeleton: Infer the perpendicular bisector from equal distances to two circle points, then intersect it with
+  a line containing the center.
+params:
+  a: 2
+  b: 7
+  x1: 4
+  y1: 8
+  x2: 3
+  y2: 9
+task: What is the center of the circle?
+bindings:
+- in: stem
+  text: The center of a circle lies on the line \(y=<<a>>x+<<b>>\), and the circle contains \((<<x1>>,<<y1>>)\) and \((<<x2>>,<<y2>>)\). What is the center of the circle?
+options:
+  A: (2,7)
+  B: (-2,3)
+  C: (3.5,8.5)
+  D: (2,11)
+key: B

@@ -1,0 +1,116 @@
+[
+ {
+  "item": "sat-3-m2-lower-q01",
+  "item_hash": "337aa2e07580c953ac6a4716c664cc4a590100756bfa139cb54d899f662c16d3",
+  "slot_hash": "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "pass",
+  "note": "The plots yield (4,16) and (11,121). Factoring gives x=4 and 11, so A is correct. Choices B, C and D match the larger root, smaller point’s y-value and 15+4.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q03",
+  "item_hash": "6907074a0e45503e9a5da2cd86d9658f754ff4da42756bb04422cdf8473c4a50",
+  "slot_hash": "624200045688b42ed334c0f0d1cf8ca76ecc1dfc7b30877286dc09253dc92b7f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "pass",
+  "note": "BC/AB=12/37 rounds to 0.32 (B). The other rounded ratios match 2/37, 12/35 and 35/37. The drawing and long description identify each side and the right angle consistently.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q07",
+  "item_hash": "f950a4e5787a0030b5e2ebc85edfa99aa617cba764e806af34ce728f885e450e",
+  "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "pass",
+  "note": "The graph and long description give f(0)=11 and f(5)=21, so the single exact value is 231. The recorded wrong responses match 11+21, f(0) alone and 2²×3².",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q14",
+  "item_hash": "62613a4d69dca1c736290fb7557717cb4c4b6b2675164ab064a722bd341c6f8f",
+  "slot_hash": "e908206c8fb003edaee38cd63032d708d2431b3d5dfe9c751b080b32189158db",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "revise",
+  "note": "The area is 120, but every distractor is at least 130. The missing leg is shorter than 26, so area < 10×26/2 = 130 immediately singles out A.",
+  "findings": [
+   "Replace at least one distractor with a plausible area below 130 so the hypotenuse bound cannot identify the key by itself. For example, replace D with 80 and explain the error as subtracting the lengths and using (10×(26−10))/2."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q15",
+  "item_hash": "2a41102a50f8f06bab2e44eb778c3db0cff4dd09c0d08a28d6fbec354f4f3fa6",
+  "slot_hash": "58dba462b38179d9fb90ec71615bb67bb6d4e34930736c9463a0c1fbfc94e49f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "revise",
+  "note": "The key D (15) is correct. sat-2-m1-q01 presents the same plotted segment and asks for its intercept, 3. The earlier graph’s full rule y=2x+3 carries over directly.",
+  "findings": [
+   "Change both slope and intercept and use new marked points. Regenerate the graph, coordinates in the stem and long description, key, and output, endpoint and omitted-intercept distractors for the new line.",
+   "When regenerating, attach the display qualification to the input. For example, say that x=6 lies beyond the part of the graph shown, then ask for g(6)."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q18",
+  "item_hash": "5534d0ffd73c5f51e739c418366a326afbdd0e61370604741aea9e10cff1ef4c",
+  "slot_hash": "68e2728043fe7e6488664c26e079ba7b68beef510ed83d97096e2ac2d99d8870",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "pass",
+  "note": "Dividing by 2 gives (x−2)(x+1)=0 and the greater root is 2. The quadratic formula confirms it. The response 8 comes from omitting the entire denominator 4 in the original formula.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q21",
+  "item_hash": "ecaed685faa50215135387ad72fe6c3fddd4a56908bbf9fa28439b8c3a400fc9",
+  "slot_hash": "380bf62198acec2ac566d73cfaa522f9b83a5332c8288667cd6d74c05b97f652",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "revise",
+  "note": "The key A (8) and all distractor calculations are correct. The frozen hard slot gives the substitution explicitly and reduces to two directly cued two-step equations with small integers.",
+  "findings": [
+   "Keep the one-variable equation skill and frozen hard slot. Use the inferred parameter in the second equation and put x-terms on both sides so students must collect like terms. For example, give x=6 as a solution of p(x−2)+3=2p+10 and ask for the solution of p(2x−3)+4=3x+11. This gives p=7/2 and x=35/8. Rebuild the options and explanations for the revised equations."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q22",
+  "item_hash": "5d8d8b066b8ce7be19bc7c7b977a99a1afa76f539c94329803e4ea4c6f57796d",
+  "slot_hash": "036dcc5db7ee2c3cc9c819a0d097eafe357cee15fea85f07741ccdc93533eb87",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "de773595703941f874af7da942ec7aa4963b2eef",
+  "verdict": "revise",
+  "note": "The roots are 3, 7 and 11, so D (21) and the calculator path are correct. The rationale instead lists 2, 4 and 9. The stem invokes undefined paths and does not clearly restrict the product to zeros.",
+  "findings": [
+   "Replace the erroneous graph intersections in the rationale with (3,0), (7,0) and (11,0), then show that 3 and 7 are the only roots in the open interval.",
+   "Remove the undefined paths. After defining h, ask 'What is the product of all solutions to h(x)=0 that satisfy 1<x<9?'"
+  ]
+ }
+]

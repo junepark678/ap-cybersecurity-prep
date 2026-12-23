@@ -1,0 +1,14 @@
+# Independent editorial review
+
+OpenAI GPT-6.2 Sol · 2026-12-22 · Decision 0009
+
+I reviewed two math items and 38 supplied peers across Forms 1–5, including the upper Module 2 alternatives. I rederived each key and checked each distractor calculation, printed values, slot fit, frozen difficulty, tools, and accessibility. Both items are four-choice, with switchable calculator and reference available. The queue item needs no calculator and the graph item’s equations are supplied as text. Neither item has a supplied graphic or a numerical-response entry. The room-clean student pass was sealed before the keyed comparison. This is editorial screening with no timing, blind-solve evidence, or calculator UI attestation.
+
+## Peer comparisons
+
+- **sat-4-m2-lower-q06** has a close match in **sat-2-m2-lower-q12**. In both, the stem gives an initial amount and 6 per unit, then asks for an upper-bound inequality with 60 units of headroom. The queue item’s 12 and 72 are each 6 less than the workshop item’s 18 and 78. A and D repeat the peer’s fixed-amount omission and sign reversal, which occur there in C and A. A worked version of that peer maps directly to this item by shifting both constants and changing the bound from inclusive to strict. That combination is more specific than ordinary reuse of linear inequalities. Sat-2-m1-q10 adds a two-sided bound, sat-4-m1-q05 asks for the isolated bound, and sat-4-m2-upper-q06 asks for a whole-number maximum from two production rates. These share the curriculum without carrying the same task and error pattern. Independently, the target’s A and C both simplify to x < 12, while B is x < 10 and D is x > 10. Replace the equivalent distractor with a distinct misconception and vary the model enough that the Form 2 solution no longer maps directly.
+- **sat-4-m2-lower-q10** shares the routine of finding one crossing with sat-2-m2-lower-q05, sat-3-m1-q02, and sat-5-m2-lower-q07. The Form 2 item places a quadratic and a line in a poster-cost problem and yields 21. The Forms 3 and 5 peers use the same pair of equations as each other and yield 3 at the rightmost or first-quadrant crossing. That peer-to-peer overlap does not supply this item’s crossing. The Form 4 upper alternative sat-4-m2-upper-q10 asks for a vertical distance from two y-values. The target’s equations yield x = 8 and x = −3. A is the actual negative root, B = 1 works with the altered line y = x, and C = 6 gives 16 and 34. Plotting the two supplied expressions and inspecting the positive intersection at (8, 36) is valid. A suitable viewport must include that point. The printed coefficient 1 is stylistic, and different numeric inputs and distractor logic keep the closest peers from transferring an answer.
+
+## Scope limits
+
+Only the supplied peer versions were compared. Calculator operations were assessed from the expressions, with no live UI check. No score calibration was available.

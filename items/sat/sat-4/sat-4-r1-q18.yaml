@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: nested-appositive-and-dependent-main-clause-boundaries
+  concept: clause-boundary-and-introductory-dependent-clause
+  evidence_kind: appositive-and-dependent-clause-structure
+  direction: close-and-connect-clauses
+passage:
+  kind: text
+  paragraphs:
+  - The old canal bridge carried farm wagons along the eastern road. Because its central pier,
+    an iron support installed when the nearby mill was still in ______ the council voted to
+    close the crossing for repairs.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: "operation had shifted,"
+  B: "operation, had shifted;"
+  C: "operation had shifted;"
+  D: "operation, had shifted,"
+key: D
+support:
+  convention: appositive-comma-and-dependent-clause-boundary
+  quotes:
+  - its central pier, an iron support installed when the nearby mill was still in
+  - the council voted to close the crossing for repairs
+rationale:
+- type: paragraph
+  text: Choice D is correct. “An iron support installed when the nearby mill was still in
+    operation” renames “its central pier,” so commas must enclose that appositive. The clause
+    beginning “Because” is dependent, and the comma after “had shifted” separates it from the
+    main clause “the council voted to close the crossing for repairs.”
+- type: paragraph
+  text: Choice A is incorrect. It omits the comma that must close the appositive after
+    “operation,” leaving the opening comma after “its central pier” unmatched.
+- type: paragraph
+  text: Choice B is incorrect. Although it closes the appositive, its semicolon separates the
+    dependent “Because” clause from the main clause; those clauses require a comma here.
+- type: paragraph
+  text: Choice C is incorrect. It omits the comma closing the appositive and uses a semicolon
+    between the dependent “Because” clause and its main clause.
+distractors:
+- option: A
+  error: missing-appositive-comma
+  note: The opening comma before “an iron support” must be paired with a comma after “operation” to close the nonrestrictive appositive.
+- option: B
+  error: semicolon-after-dependent-clause
+  note: The clause beginning “Because” is dependent, so the semicolon after “had shifted” cannot separate it from the main clause.
+- option: C
+  error: missing-appositive-comma-and-semicolon
+  note: This choice fails to close the appositive after “operation” and uses a semicolon between the dependent “Because” clause and its main clause.

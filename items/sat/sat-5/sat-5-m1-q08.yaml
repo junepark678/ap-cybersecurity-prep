@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q08
+slot:
+  number: 8
+  module: m1
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: nonlinear-system-intersection
+  concept: quadratic-and-linear-system
+  evidence_kind: graphing-calculator
+  direction: locate-interval-containing-both-crossings
+stem:
+- type: paragraph
+  text: A graphing calculator displays the graphs of \(y=x^2-4\) and \(y=x+16\). Which open interval contains the x-coordinates of both intersections?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Equating the expressions gives x² − x − 20 = (x + 4)(x − 5) = 0, so the crossing inputs are −4 and 5. Both lie strictly inside (−5, 6).
+- type: paragraph
+  text: Choice B ends at 4 and therefore misses the crossing at x = 5.
+- type: paragraph
+  text: Choice C starts at −3 and therefore misses the crossing at x = −4.
+- type: paragraph
+  text: Choice D starts at −3 and ends at 4, so it excludes both crossings.
+distractors:
+- option: B
+  error: upper-bound-too-low
+  note: The interval ends at 4, below the crossing at x = 5.
+- option: C
+  error: lower-bound-too-high
+  note: The interval starts at −3, above the crossing at x = −4.
+- option: D
+  error: excludes-both-crossings
+  note: The interval starts above x = −4 and ends below x = 5, so it excludes both crossings.
+skeleton: Graph a quadratic and a line, then identify an interval containing both intersection inputs.
+params:
+  quadratic_constant: 4
+  quadratic_power: 2
+  line_intercept: 16
+task: Which open interval contains the x-coordinates of both intersections?
+bindings:
+- in: stem
+  text: A graphing calculator displays the graphs of \(y=x^<<quadratic_power>>-<<quadratic_constant>>\) and \(y=x+<<line_intercept>>\). Which open interval contains the x-coordinates of both intersections?
+- in: path
+  text: x*x-<<quadratic_constant>>
+- in: path
+  text: x+<<line_intercept>>
+options:
+  A: '(-5, 6)'
+  B: '(-6, 4)'
+  C: '(-3, 7)'
+  D: '(-3, 4)'
+key: A
+calculator_path:
+- op: plot
+  expr: x*x-4
+  reads: quadratic graph plotted; set a window that includes x = −4 and x = 5 and y = 12 and y = 21
+- op: plot
+  expr: x+16
+  reads: with both graphs displayed in the window, intersections are (-4, 12) and (5, 21)

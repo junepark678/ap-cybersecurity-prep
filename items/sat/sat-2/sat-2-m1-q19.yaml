@@ -1,0 +1,42 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus: {kind: none, graphic: figure}
+  seconds: 105
+  calculator_use: none
+provenance:
+  author: {model: gpt-6-luna, family: openai}
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint: {task_shape: parallel-lines-triangle-angle, concept: corresponding-and-triangle-sum, evidence_kind: geometry-figure, direction: infer-remote-interior-angle}
+stem:
+- {type: paragraph, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle BDE measures 112°. Angle BAC is 7° more than half the measure of angle ACB.'}
+- {type: figure}
+- {type: paragraph, text: 'What is the measure, in degrees, of angle ACB?'}
+rationale:
+- {type: paragraph, text: 'Choice B is correct. Angles ADE and BDE form a linear pair, so angle ADE is \(180-112=68\) degrees. Since DE is parallel to BC, corresponding angles ADE and ABC are equal, so angle ABC is 68 degrees. Let angle ACB be \(x\). Then angle BAC is \(x/2+7\), and the triangle angle sum gives \(x+(x/2+7)+68=180\), so \(x=70\).'}
+- {type: paragraph, text: 'Choice A is incorrect. It reports angle ABC, which corresponds to angle ADE and measures 68 degrees.'}
+- {type: paragraph, text: 'Choice C is incorrect. It omits the half of angle ACB in the triangle sum and solves \(x+7+68=180\), giving 105 degrees.'}
+- {type: paragraph, text: 'Choice D is incorrect. It reports the given exterior angle BDE, 112 degrees, instead of angle ACB.'}
+distractors:
+- {option: A, error: reports-corresponding-angle, note: 'Reports angle ABC, which equals angle ADE.'}
+- {option: C, error: omits-half-angle-term, note: 'Leaves out the half of angle ACB when applying the triangle angle sum.'}
+- {option: D, error: reports-exterior-angle, note: 'Reports the given exterior angle BDE instead of angle ACB.'}
+skeleton: Use the linear pair, parallel-line angle equality, and triangle angle sum with the apex relation.
+params: {exterior: 112, increment: 7}
+task: What is the measure, in degrees, of angle ACB?
+bindings:
+- {in: stem, text: 'In the figure, D lies on side AB and E lies on side AC of triangle ABC. Segment DE is parallel to BC. Angle BDE measures <<exterior>>°. Angle BAC is <<increment>>° more than half the measure of angle ACB.'}
+- {in: figure, at: title, text: Triangle ABC with DE parallel to BC}
+options: {A: '68', B: '70', C: '105', D: '112'}
+key: B
+figure: {spec: figures/sat-2-m1-q19.fig.yaml, svg: figures/sat-2-m1-q19.svg, alt: 'Diagram: Triangle ABC with DE parallel to BC. It shows 5 labelled points and 4 segments. It is not drawn to scale.', long_description: 'The labelled points are A, B, C, D and E. Segment AB has no label. Segment BC has no label. Segment CA has no label. Segment DE has no label. The figure is not drawn to scale.'}

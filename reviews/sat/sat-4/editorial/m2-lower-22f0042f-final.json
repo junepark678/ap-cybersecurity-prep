@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-lower-q05",
+    "item_hash": "6c4ec121ad531054693f4c5a285ecacca741a233e1f8db1f23a2c8a421ad866c",
+    "slot_hash": "4fcfc85faa91a3d1d197cb264188eefac7b3477c3fc6b19cf2922a384c46048c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "22f0042f721f2832db9087decbcb483ef7696c39",
+    "verdict": "pass",
+    "note": "C (9) is the readable marked ordinate on the decreasing branch. The description agrees and the distractors map to input, vertex height, and a one-grid-step misread.",
+    "findings": []
+  }
+]

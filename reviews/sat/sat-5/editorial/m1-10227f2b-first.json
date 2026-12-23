@@ -1,0 +1,7 @@
+{
+  "sat-5-m1-q02": {
+    "answer": "B (3)",
+    "reasoning": "The labels give f(2) = 6 and f(1) = 3, whose difference is 3.",
+    "concerns": []
+  }
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-5-r1-q16",
+    "item_hash": "aca69ac18d469234bb547b7a32f1d28d6fe5877e7118c75c12409ea8bd4ff3cf",
+    "slot_hash": "93f5f3fb6d2cc6f1bec2cad2216ab8b9456b281837f114ab878dd667435873da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "B correctly starts a new sentence. A leaves a comma splice. C and D capitalize a common article mid-sentence, a conspicuous cue that still leaves A to eliminate using clause boundaries.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q23",
+    "item_hash": "d8c1527ef6c733e8da84617d3734e8532d25cc279dd27b9c2408591aec39612a",
+    "slot_hash": "5a568b8329cb06f495bcd8945e225935fa7d44c40b40ceca9ebca3562a6f8dfe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "B connects the watering benefit and staffing cost to a recommendation limited to orchards able to maintain the checks. The other choices do not mark an evidence-based recommendation.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q23",
+    "item_hash": "b269dba6dbbf69a3bafb3808796764cdc13b93517184a9766f1cce289d9c69a5",
+    "slot_hash": "ab53d672a530d5d60e808e6722bdc17ea4e40fff69d00bc9220d29bf535a5b2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "revise",
+    "note": "C fits, but “Taken together, these details suggest” echoes the conclusion and paired example distractor in sat-2-r2-lower-q24 and sat-4-r1-q23, cueing synthesis before readers weigh the evidence.",
+    "findings": [
+      "The shared “Taken together” key immediately before a collective demonstrative inference, paired with “For example” as A, reproduces the answer cue used in sat-2-r2-lower-q24 and sat-4-r1-q23. Recast the conclusion without “these details suggest” and rebuild the transition options so the solution depends on the scene link and divergent interpretations."
+    ]
+  }
+]

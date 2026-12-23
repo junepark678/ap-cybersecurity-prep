@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q05
+slot:
+  number: 5
+  module: m1
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-cost-equation
+  concept: linear-equation-one-variable
+  evidence_kind: contextual-values
+  direction: find-session-count
+stem:
+- type: paragraph
+  text: A workshop charges a fixed fee of 12 dollars plus 4 dollars per session. The total charge was
+    68 dollars. How many sessions were attended?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Subtract the fixed fee: 68 − 12 = 56. Divide by 4 dollars per session to
+    get 14 sessions; substituting gives 12 + 4(14) = 68.'
+- type: paragraph
+  text: Choice A is incorrect. Reports the fixed fee as the number of sessions.
+- type: paragraph
+  text: 'Choice C is incorrect. Divides the total charge by 4 without first subtracting the fixed fee:
+    68 ÷ 4 = 17.'
+- type: paragraph
+  text: Choice D is incorrect. Subtracts the fixed fee correctly but reports the remaining dollars, 56,
+    as the number of sessions.
+distractors:
+- option: A
+  error: reports-fixed-fee
+  note: Reports the fixed fee as the number of sessions.
+- option: C
+  error: divides-total-directly
+  note: 'Divides the total charge by 4 without first subtracting the fixed fee: 68 ÷ 4 = 17.'
+- option: D
+  error: stops-after-subtraction
+  note: Subtracts the fixed fee correctly but reports the remaining dollars, 56, as the number of sessions.
+skeleton: Subtract a fixed fee from a total charge, then divide by the per-session rate.
+params:
+  fee: 12
+  rate: 4
+  total: 68
+task: How many sessions were attended?
+bindings:
+- in: stem
+  text: A workshop charges a fixed fee of <<fee>> dollars plus <<rate>> dollars per session. The total
+    charge was <<total>> dollars. How many sessions were attended?
+options:
+  A: '12'
+  B: '14'
+  C: '17'
+  D: '56'
+key: B

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-structure
+  concept: museum-specimen-access
+  evidence_kind: access-problem-and-two-fixes
+  direction: distinguish-tray-comparison-from-record-purpose
+passage:
+  kind: text
+  paragraphs:
+  - A natural history museum stored bird specimens in tightly packed cabinets, making it difficult to
+    compare wing patterns across related species. Staff first reorganized labels, which made specimens
+    easier to find but left comparison dependent on opening separate cabinets. They then arranged selected
+    specimens on sliding trays by family and linked each tray to its records in a catalog. While tracing
+    a feathered wing on a tray to its collection record, a curator could compare it with nearby wings;
+    the record established where the specimen came from, not whether it resembled those beside it.
+stem:
+- type: paragraph
+  text: Which choice best describes the structure of the text?
+options:
+  A: 'The museum first relabeled specimens, then grouped selected wings on trays for side-by-side study; catalog links supplied provenance, and the records also determined which wings looked alike.'
+  B: 'The museum first relabeled specimens, then grouped selected wings on trays for side-by-side study; catalog links supplied provenance, while the curator made the visual comparisons.'
+  C: 'Because catalog links supplied provenance, staff replaced the trays with record searches; each search let the curator compare wings stored in separate cabinets.'
+  D: 'The museum first relabeled specimens to repair missing provenance, then grouped all wings by appearance; catalog links confirmed the curator’s comparisons with neighboring specimens.'
+key: B
+support:
+  quotes:
+  - left comparison dependent on opening separate cabinets
+  - arranged selected specimens on sliding trays
+  - tracing a feathered wing on a tray to its collection record
+  - not whether it resembled those beside it
+rationale:
+- type: paragraph
+  text: Choice B is correct. Labels improve retrieval but leave comparisons split across cabinets.
+    Trays put selected specimens side by side. The curator's example shows that the record establishes
+    origin, while comparison of neighboring wings remains a separate task.
+- type: paragraph
+  text: Choice A is incorrect. The catalog establishes origin, but the curator compares neighboring
+    wings on the tray; the record does not determine which wings look alike.
+- type: paragraph
+  text: Choice C is incorrect. The passage uses trays for comparison and catalog links for provenance;
+    it does not replace trays with searches across cabinets.
+- type: paragraph
+  text: "Choice D is incorrect. The passage identifies difficult comparison, not missing provenance,
+    as the original problem. It also describes selected specimens on trays, not all wings grouped by
+    appearance."
+distractors:
+- option: A
+  error: attributes-visual-judgment-to-record
+  note: The catalog gives provenance; the curator compares the wings on the tray.
+- option: C
+  error: reverses-catalog-and-tray-functions
+  note: The passage says trays support comparison and the catalog links each specimen to its record.
+- option: D
+  error: invents-missing-provenance-and-universal-grouping
+  note: The passage describes difficult comparison, selected specimens, and no missing-origin records.

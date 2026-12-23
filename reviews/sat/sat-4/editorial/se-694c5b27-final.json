@@ -1,0 +1,34 @@
+[
+ {
+  "item": "sat-4-r2-upper-q17",
+  "item_hash": "96bbda02e4f18c83cd2c3a67926297b4b600ef7c9a016405cca012a7a4fa41dd",
+  "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "694c5b27e5ccb5298cb2cb2f02469069b541b3b1",
+  "verdict": "revise",
+  "note": "B joins two independent clauses. Form 4 R1 q17 already rejects the exact completions A and C, while D is visibly malformed. The key rationale also treats the order of sign-off and verification as explicitly stated.",
+  "findings": [
+   "Replace A and C, which recur verbatim as rejected choices A and D in sat-4-r1-q17. Replace D’s obvious “, and;” with a credible error that requires parsing the sentence. Consider moving the blank to a different clause-boundary construction within RW-S-01 and verify that exactly one literal completion works.",
+   "Keep the rationale focused on the comma and coordinating “and” joining two independent clauses. Remove “preserve the stated sequence: sign-off, then verification” unless the passage explicitly specifies that order."
+  ]
+ },
+ {
+  "item": "sat-4-r2-upper-q23",
+  "item_hash": "2f78202625f6247a45899f0f9db354970fda7a7e14ad52f18b8f68d1048db04b",
+  "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "694c5b27e5ccb5298cb2cb2f02469069b541b3b1",
+  "verdict": "revise",
+  "note": "D assigns the baseline difference to the bend inference and the inspection schedule to the adjustment logs. The support omits the baseline comparison, and A’s rationale overstates what the common bend assessment controls.",
+  "findings": [
+   "Add “Framed maps had fewer new bends, but they had started in better condition.” to the support quotes so they include the observation and its baseline limitation.",
+   "In both the A rationale and its distractor note, explain that the shared six-month assessment gave both groups the same opportunity to have new bends counted. Limit the explanation to recording opportunity."
+  ]
+ }
+]

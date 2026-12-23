@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: linear-model-from-coordinate-graph
+  concept: slope-and-intercept
+  evidence_kind: plotted-coordinate-pairs
+  direction: solve-for-input
+stem:
+- type: paragraph
+  text: A hopper gains material at a constant rate. The graph shows the mass y, in kilograms, over time x, in minutes.
+- type: figure
+- type: paragraph
+  text: If the linear relationship shown by the graph is extended, at what time will the hopper contain 50 kilograms?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Between (2, 11) and (6, 23), the mass rises 12 kilograms in 4 minutes, so the rate is 3 kilograms per minute. The starting mass is 11 − 3·2 = 5 kilograms. Set 50 = 3x + 5; subtracting 5 and dividing by 3 gives x = 15 minutes.
+- type: paragraph
+  text: Choice A is incorrect. From the marked point (2, 11), the mass must increase by 50 − 11 = 39 kilograms. At 3 kilograms per minute, that takes 39 ÷ 3 = 13 minutes after x = 2. This is elapsed time, so add 2 minutes to get the requested time x = 15 minutes; reporting only the elapsed time gives 13 minutes.
+- type: paragraph
+  text: Choice C is incorrect. Using 2 kilograms as the starting mass instead of finding the y-intercept gives (50 − 2) ÷ 3 = 16 minutes.
+- type: paragraph
+  text: Choice D is incorrect. Ignoring the starting mass gives 50 ÷ 3 = 16.67 minutes, which rounds to 16.7 minutes.
+distractors:
+- option: A
+  error: reports-elapsed-time-from-marked-point
+  note: Computes (50 − 11) ÷ 3 = 13 minutes after x = 2 but omits the 2-minute starting time.
+- option: C
+  error: uses-x-coordinate-as-intercept
+  note: Uses 2 as the starting mass; (50 − 2) ÷ 3 = 16.
+- option: D
+  error: omits-intercept
+  note: Ignores the starting mass and calculates 50 ÷ 3 = 16.67, rounded to 16.7.
+skeleton: Read two plotted values to determine the constant rate and starting amount, then solve a linear equation for an unplotted time.
+params:
+  target: 50
+  rate: 3
+  start: 5
+task: at what time will the hopper contain 50 kilograms?
+bindings:
+- in: stem
+  text: If the linear relationship shown by the graph is extended, at what time will the hopper contain <<target>> kilograms?
+- in: figure
+  at: curves.line.expr
+  text: <<rate>>*x+<<start>>
+options:
+  A: '13.0'
+  B: '15.0'
+  C: '16.0'
+  D: '16.7'
+key: B
+figure:
+  spec: figures/sat-4-m2-lower-q11.fig.yaml
+  svg: figures/sat-4-m2-lower-q11.svg
+  alt: Graph of the curve line on the interval from x = 0 to 8, with 2 marked points.
+  long_description: Reading from left to right, the curve line starts at (0, 5), rises to (8, 29). The curve line has the marked points (2, 11) (labelled) and (6, 23) (labelled).

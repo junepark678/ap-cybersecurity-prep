@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m1-q13
+slot:
+  number: 13
+  module: m1
+  domain: M-A
+  skill: M-A-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-linear-equation
+  concept: one-variable-equation
+  evidence_kind: symbolic
+  direction: find-variable
+stem:
+- type: paragraph
+  text: A technician uses the equation \(4(x-3)=28\) to relate two readings. What value of x satisfies
+    the equation?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Dividing by 4 gives \(x-3=7\), so \(x=10\). Expanding gives \(4x-12=28\),
+    and adding 12 then dividing by 4 also gives 10.
+- type: paragraph
+  text: Choice A is incorrect. Reports the coefficient as the solution without isolating x.
+- type: paragraph
+  text: Choice B is incorrect. Divides both sides by 4 but does not add 3 to isolate x.
+- type: paragraph
+  text: Choice C is incorrect. Adds 2 rather than 3 to 7 when isolating x.
+distractors:
+- option: A
+  error: reports-coefficient
+  note: Reports the coefficient as the solution without isolating x.
+- option: B
+  error: stops-after-division
+  note: Divides both sides by 4 but does not add 3 to isolate x.
+- option: C
+  error: arithmetic-slip
+  note: Adds 2 rather than 3 to 7 when isolating x.
+skeleton: Undo multiplication by a nonzero coefficient, then undo subtraction to isolate the variable.
+params:
+  a: 4
+  b: 3
+  c: 28
+task: What value of x satisfies the equation?
+bindings:
+- in: stem
+  text: A technician uses the equation \(<<a>>(x-<<b>>)=<<c>>\) to relate two readings. What value of
+    x satisfies the equation?
+options:
+  A: '4'
+  B: '7'
+  C: '9'
+  D: '10'
+key: D

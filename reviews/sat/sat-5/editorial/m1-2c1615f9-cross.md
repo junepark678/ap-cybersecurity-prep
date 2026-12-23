@@ -1,0 +1,7 @@
+# Cross-form editorial review
+
+OpenAI gpt-6.2-sol (gpt-sol), 2026-12-23. Independent nonauthor editorial screening under decision 0009.
+
+Reviewed sat-5-m1-q22 against the supplied M-A-04 peer stems and options across forms and modules. Sat-2-m1-q07 uses the sums and differences directly as equations and asks only for x. It shares the coordinate-recovery identity and the numeral 8, but 8 is a supplied difference there and distractor A (twice y) here. It does not supply either intermediate value here. Sat-5-m2-upper-q15 asks for the same product, but the given sum first determines the unknown coefficient by adding equations. It gives no reusable coefficient or intermediate result for this item. Sat-3-m1-q18, sat-4-m1-q16, sat-4-m2-upper-q02, sat-5-m1-q13, and sat-5-m2-lower-q15 also ask for expressions after a system is solved. Their requested expressions are linear, and their equations do not supply this item’s nested system or projected-coordinate distractors. No material paraphrase, reused solution, or giveaway in the supplied peers.
+
+The item is abstract algebra with no graphic or numerical entry. The worked route uses only algebra and exact arithmetic. No calculator procedure is claimed, and optional calculator and reference tools are consistent with the slot. Difficulty was assessed editorially against the frozen slot. Scope is the supplied files, with no timing, blind-solve, or UI evidence.

@@ -1,0 +1,11 @@
+# Cross-form editorial screen
+
+OpenAI GPT-6.2 Sol · 2026-12-22 · decision 0009.
+
+I reviewed `sat-3-m2-lower-q07` (M-AM-01) against 35 supplied same-skill peers across Forms 1–5, including the lower and upper Module 2 alternatives. This is a context-free coordinate-graph SPR. Reading two labeled outputs and multiplying them fits nonlinear functions and the frozen easy level.
+
+- The graph and its long description give (0, 11) and (5, 21). They agree with the bindings for f(x) = 2(x − 2)² + 3, including the vertex (2, 3) and endpoint (6, 35). The coordinate labels have matching text alternatives. The exact entry 231 needs neither rounding nor a second numerical value. The modeled errors check out. Adding gives 32, reporting only f(0) gives 11, and multiplying the unscaled squared horizontal distances gives 2² × 3² = 36. The last is a less direct route because the stem supplies a graph with labeled outputs. The solution needs no calculator or reference, consistent with the slot’s calculator-use designation and available switchable calculator and reference settings.
+- `sat-3-m2-upper-q07` also presents a curve on x = 0 to 6 with a minimum at x = 2. Its marked outputs are 3, 1, and 5 at x = 0, 2, and 6. It compares absolute changes and gives 2, while the reviewed item multiplies two different outputs. `sat-3-m1-q08` also reads two outputs from a graph but uses their difference to solve a shift, giving −9. The shared graph-reading skill transfers, while the values and operations do not.
+- `sat-4-m2-lower-q16` shares the inputs 0 and 5 and vertex input 2. Its printed rule has scale 3 and minimum 4, and the requested difference is 15. Its squared offsets of 4 and 9 are also used to derive the reviewed item’s error value 36, but that shortcut cannot give the correct product. `sat-5-m1-q15` also asks for a product of outputs, using a specified input and a minimum derived from a formula. `sat-4-m2-lower-q05` and `sat-5-m1-q02` use single-point graph lookups. These are ordinary uses of function evaluation. None supplies the reviewed item’s two operands or its answer.
+
+The screen used the supplied peer text and figure descriptions and inspected the target SVG. Calculator suitability was evaluated from the operations. No entry-parser, calculator-interface, timing, or blind-solve evidence was collected.

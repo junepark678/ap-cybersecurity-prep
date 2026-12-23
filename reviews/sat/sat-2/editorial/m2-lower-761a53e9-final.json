@@ -1,0 +1,44 @@
+[
+ {
+  "item": "sat-2-m2-lower-q02",
+  "item_hash": "754dd3c22e8221e79e312d4eaa82ab3cb5aeeb92ba2e8cf197ee9aaa593be0c8",
+  "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "C gives (21−1)/8=2.5 L/min. A inverts the slope, B reads the intercept, and D omits it from the rise. Both graphic versions provide the same coordinates. The closest water and hopper peers ask for a different quantity.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q04",
+  "item_hash": "f48fcb180983cc06d93dd1a156776588e86381ca6721f48719ae51408247f6ed",
+  "slot_hash": "4ef496265c81c66c378b74ee4f22ccfcd1c2ff907f0c4b24e82c3436f03ff826",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "revise",
+  "note": "C is 18.0 from y=3.3x+1.5. The calculator path plots a precomputed line and never fits the four plotted observations. Add paired-data entry and regression before evaluating at day 5.",
+  "findings": [
+   "The calculator path begins with a plot of y=3.3x+1.5 and labels it as a fit. Enter (1,5), (2,8), (3,11), (4,15) in paired columns, fit y₁ ~ mx₁+b, then evaluate the fitted 3.3x+1.5 at x=5. Keep the independent algebraic check.",
+   "The scatterplot title runs into the right SVG edge at intrinsic size. Shorten it to “Monitoring well depth” or widen the viewport to give the complete title padding. Keep the existing axis labels and four plotted data pairs."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q05",
+  "item_hash": "326dbe4db1ce09c878bc50635b05eefb24b5772a51eb5335a5b3e511b710ac46",
+  "slot_hash": "87918ab2af12f233e204722da2aaed54c69a41942d8d82851735380667828209",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+  "verdict": "pass",
+  "note": "D is the only nonnegative root of (n−21)(n+8)=0. A, B and C satisfy their stated error equations. The graph method supports an intersection at (21,496). The nearest intersection peers supply different equations and roots.",
+  "findings": []
+ }
+]

@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: essential-quoted-word
+  evidence_kind: sentence-syntax
+  direction: attach-word-to-subject
+passage:
+  kind: text
+  paragraphs:
+  - A historian searched a town’s early ordinances for two words associated with collective decision
+    making. In the first ordinance she found “vote.” The word ______ appeared only in later ordinances.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: “ballot”
+  B: “ballot,”
+  C: ': “ballot”'
+  D: “ballot”;
+key: A
+support:
+  convention: identifying-quotation-in-subject
+  quotes:
+  - two words associated with collective decision making
+  - The word ______ appeared only in later ordinances.
+rationale:
+- type: paragraph
+  text: Choice A is correct. “Ballot” identifies which word is meant. The subject ends with the quoted
+    word and connects directly to “appeared” without a separator.
+- type: paragraph
+  text: Choice B is incorrect. The comma would separate the complete subject from its verb “appeared.”
+- type: paragraph
+  text: Choice C is incorrect. “The word” is not an independent clause that can introduce the quoted
+    term with a colon.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot stand between the subject and “appeared.” Neither
+    part would form a complete sentence.
+distractors:
+- option: B
+  error: comma-after-subject
+  note: The comma would separate the complete subject from its verb “appeared.”
+- option: C
+  error: colon-before-identifying-word
+  note: “The word” is not an independent clause that can introduce the quoted term with a colon.
+- option: D
+  error: semicolon-before-verb
+  note: A semicolon cannot stand between the subject and “appeared.” Neither part would form a complete
+    sentence.

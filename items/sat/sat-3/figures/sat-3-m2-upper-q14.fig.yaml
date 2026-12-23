@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-3-m2-upper-q14
+kind: geometry
+title: Right-triangular cross section
+scale: 24
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 8
+  y: 0
+  label: B
+- id: C
+  x: 0
+  y: 6
+  label: C
+segments:
+- from: A
+  to: B
+  label: '8'
+- from: A
+  to: C
+  label: '6'
+- from: B
+  to: C
+angles:
+- at: A
+  from: B
+  to: C
+  right: true

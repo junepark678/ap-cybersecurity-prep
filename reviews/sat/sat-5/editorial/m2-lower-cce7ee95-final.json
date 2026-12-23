@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m2-lower-q08",
+    "item_hash": "845797e54a390d6aabee8525e40e37e2971362b8d1df53eab0c416bf96a405d0",
+    "slot_hash": "a23c1e7d2d8dfa6f1568e771180fe5d1ccdebfddb6ef372a3dc7e304b2cb91a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cce7ee9559d83a61b4456c1595aac9979352c7ad",
+    "verdict": "pass",
+    "note": "The labeled point gives 13 directly, and the other two points verify it with f(x)=17−2x. The graph and long description convey equivalent data. The alternative error values 9, 15 and 17 all follow as stated.",
+    "findings": []
+  }
+]

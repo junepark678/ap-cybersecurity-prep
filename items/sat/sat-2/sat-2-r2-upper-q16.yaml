@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q16
+slot:
+  number: 16
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings:
+    - Alder Bay
+fingerprint:
+  task_shape: punctuate-embedded-date
+  concept: commas-around-year
+  evidence_kind: month-day-year
+  direction: mark-year-in-continuing-sentence
+passage:
+  kind: text
+  paragraphs:
+  - Archivists at the Alder Bay historical society found a collection of unsigned letters about the
+    founding of a public library. They used references to local events to arrange the letters in chronological
+    order. One writer described the dedication on October ______ as the largest gathering held in the
+    town that year.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 12 1895,
+  B: 12, 1895
+  C: 12, 1895,
+  D: 12; 1895,
+key: C
+support:
+  quotes:
+  - the dedication on October ______ as the largest gathering
+  convention: commas-around-year-in-month-day-year-date
+rationale:
+- type: paragraph
+  text: Choice C is correct. In the month-day-year format, the year is set off with commas when the
+    date occurs in the middle of the sentence. The date reads “October 12, 1895,” before “as.”
+- type: paragraph
+  text: Choice A is incorrect. In a month-day-year date, a comma separates the day of the month from
+    the year.
+- type: paragraph
+  text: Choice B is incorrect. The sentence continues after the year. A second comma should follow “1895”
+    before the phrase beginning with “as.”
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate the day and year within a date.
+distractors:
+- option: A
+  error: missing-comma-after-day
+  note: In a month-day-year date, a comma separates the day of the month from the year.
+- option: B
+  error: missing-comma-after-year
+  note: The sentence continues after the year. A second comma should follow “1895” before the phrase
+    beginning with “as.”
+- option: D
+  error: semicolon-within-date
+  note: A semicolon cannot separate the day and year within a date.

@@ -1,0 +1,92 @@
+[
+ {
+  "item": "sat-5-r1-q07",
+  "item_hash": "e58c88976a2ab2769e758982bed4040a4fcd0dacb79a87f99aa32dd200652fe5",
+  "slot_hash": "09560fb64727e42f94ceaf8deaa9a16b3269ea4ad04cfb40f532d6afb4121866",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "pass",
+  "note": "A connects the two absent groups’ proposals to the question of future use left open by the signed plan. The explanation correctly avoids making absence the cause of deferral.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r1-q13",
+  "item_hash": "4b434ca031b62bfc0806acaa154005f99b9d4c692f3745cb74b5e34ec6d5f95a",
+  "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "revise",
+  "note": "A is correct and the figure agrees with its descriptions. All options agree on the first interval, and the 11%→4% change alone eliminates B, C and D. The hard item can be solved without comparing both measures across both steps.",
+  "findings": [
+   "Keep the data and A. Rewrite B with only the second decline change wrong (24 and 4), C with only the second participation change wrong (20 and 7), and D with the first changes wrong (44 and 11) and the second changes correct (24 and 7). State both intervals explicitly and update all corresponding explanations and distractor notes. These errors use a plotted level in place of a change."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q03",
+  "item_hash": "362857c8d726d390fbb8b89588bcea3e6ee8b97d3db4718a34ae6d00a27e69be",
+  "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "revise",
+  "note": "C is correct. The planted strip’s lead falls from 12 to 8 kg per meter. The D explanation and distractor note call the first lead 12 kilograms, dropping the per-meter unit from the comparison.",
+  "findings": [
+   "In the D explanation and distractor note, write that the planted strip held 8 kilograms per meter more sediment after the storm, compared with 12 kilograms per meter more after ordinary tides. Keep C."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q04",
+  "item_hash": "22ed3e18090a38490301497ad153849262be30f42667eb2e0a7c83246d352b6f",
+  "slot_hash": "56986c479f058a693f6372f3f67897e17ceacf1815d2fdef6bb3dc3a01a983ea",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "revise",
+  "note": "B is supported, but the closing phrase “now attending to what they mean to her” gives it away. The final sentence alone rules out A’s neighborhood changes, C’s fact-checking and D’s topic summary, bypassing the whole-text contrast.",
+  "findings": [
+   "Make the closing action concrete, such as “She set the gallery pages aside and began again at the lines about their old street.” Keep the earlier dismissal and the unanswered reply as evidence. Replace a remote distractor with a plausible alternative function, such as suggesting that Irene rereads to understand why Saira stopped replying. Explain why the switch in attention, supported by her earlier skimming, is the better reading."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q09",
+  "item_hash": "5658df3465ad09ad6a08f63df39dd295fc25c37a23e70e52a365eb3c45f57841",
+  "slot_hash": "02bd345dfbb9ceb5a5925bfcbe6e25459fdffe5b24276125582dcdd25fcacc6b",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "revise",
+  "note": "A’s “passholder use rose by 25” leaves the counting unit unstated and can mean rides. The records establish 25 more distinct passholders riding, while passholder trips and change in overall distinct riders are unknown.",
+  "findings": [
+   "In A, say “Ticket sales rose by 26, and 25 more distinct passholders rode; the change in total distinct riders remains unknown.” Clarify in the C explanation that subtracting the two monthly counts gives a net increase and does not identify which riders overlapped.",
+   "Update the C distractor error tag to describe an unsupported assumption about overlap across months. Update D’s to describe confusing the extra sailing with uncertainty about an observed count."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q13",
+  "item_hash": "dcbeae8eefe8959ffe71f10fc5ee1103a6d64e3318f916bcf74a7d74f3839300",
+  "slot_hash": "91d12eaf88273c46b691dd9d4cf491a9d145ad9e09f5e9e6bbb758df05276113",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "6c1d2dcf1c63d78314d861bca00a5d9bea086d54",
+  "verdict": "revise",
+  "note": "B overstates what the scratches record: they date to the detour, and the surveyor recounts his return, but the compass’s role in the return is unstated. A’s rationale rejects identifying a specific route even though A claims only a route change.",
+  "findings": [
+   "Revise B to say she wants visitors to see the scratches as a reminder of the surveyor’s story of losing his way and getting home. Update B’s explanation to connect the detour marks and the surveyor’s account to her choice to preserve and display the compass.",
+   "Revise the A explanation and distractor note to say that the surveyor’s account establishes the detour, the scratches are consistent with striking rock, and the story does not suggest that she wants visitors to treat the wear as independent proof that he changed routes."
+  ]
+ }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "92549c4f725c0bcaa3a829d08bb8d25782b8d90d20bdb23b2b0da7f36ca58a5a",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+    "verdict": "revise",
+    "note": "A fits substantial water loss and resumed growth. The B rationale says cells ruptured after sudden soaking, but the passage only identifies their assigned treatment. Clarify when rewatering and microscopy occurred.",
+    "findings": [
+      "The passage's 'After drying' establishes only when drying ended. It never states that either assigned treatment had been administered by the time of microscopy. State that the team carried out the rewatering treatments, then report when it observed the intact and ruptured cells and when growth resumed.",
+      "Align the B rationale and cited evidence with the clarified timeline. B overgeneralizes recovery across rewatering conditions. Keep C tied to actual water loss and D tied to the lack of any evidence that drought was required."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "6b3672a9b824644daee5296b2e9d89bfafb1e900d7fb2f236e8e5ac67b656b71",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "761a53e9fcde91f3bfbaf1661e94f733f02cf9ec",
+    "verdict": "revise",
+    "note": "A follows from 31 versus 25 and opposite within-placement leads of 2 and 8. Cite the uncontrolled placement conditions stated in A and distinguish them from unknown schedule assignment. The reversal step closely matches sat-3-r1-q13.",
+    "findings": [
+      "The support cites the table and unspecified assignment but omits the sentence about uncontrolled light and temperature, which supports A's final clause. Add that evidence and say directly that uncontrolled placement conditions could affect survival.",
+      "Clarify that unknown assignment within placements limits causal inference about watering. Uncontrolled light and temperature limit explanations for the difference between placements. Each placement has 20 seedlings on each schedule, so unequal placement representation cannot account for the pooled schedule difference.",
+      "Sat-3-r1-q13 choice D already models the same opposite-leader comparison on a seedling survival table. That reasoning transfers directly to rejecting this item's D, although the pooled total and assignment caveat still require separate work. Revise the target comparison and corresponding distractors if retaining both items across forms."
+    ]
+  }
+]

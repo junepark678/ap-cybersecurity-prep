@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q13
+slot:
+  number: 13
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: use-solved-equation-in-linear-system
+  concept: linear-system-addition
+  evidence_kind: symbolic
+  direction: find-variable
+stem:
+- type: paragraph
+  text: Solve the system \(y=2x+1\) and \(3x+y=21\). What is the value of \(x-2y\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Substitute y = 2x + 1 into 3x + y = 21 to get 5x + 1 = 21, so x = 4 and y = 9. Thus x − 2y = 4 − 18 = −14. Substitution verifies both equations.
+- type: paragraph
+  text: Choice B is incorrect. Finds x = 4 but reports x rather than evaluating x − 2y.
+- type: paragraph
+  text: Choice C is incorrect. Reverses the subtraction and calculates 2y − x = 14.
+- type: paragraph
+  text: Choice D is incorrect. Reports the value 21 from the second equation instead of finding the requested expression.
+distractors:
+- option: D
+  error: copies-equation-constant
+  note: Reports the value 21 from the second equation instead of finding the requested expression.
+- option: B
+  error: reports-x-only
+  note: Finds x = 4 but reports x rather than evaluating x − 2y.
+- option: C
+  error: reverses-expression-order
+  note: Reverses the subtraction and calculates 2y − x = 14.
+skeleton: Substitute the equation already solved for y into the other equation, then evaluate the requested expression.
+params:
+  a: 2
+  b: 1
+  c: 3
+  d: 21
+task: What is the value of \(x-2y\)?
+bindings:
+- in: stem
+  text: Solve the system \(y=<<a>>x+<<b>>\) and \(<<c>>x+y=<<d>>\). What is the value of \(x-2y\)?
+options:
+  A: −14
+  B: '4'
+  C: '14'
+  D: '21'
+key: A

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "af368eaa41b6252051d0089e9660ba7713c39ae91996fe0de6e50646f4ae1d3c",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "D links the newly reachable towns to newly booked stops and advance deposits. The last sentence adds that financial consequence to the travel benefit.",
+    "findings": []
+  }
+]

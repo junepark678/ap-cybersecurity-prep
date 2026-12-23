@@ -1,0 +1,9 @@
+# Cross-form review
+
+OpenAI gpt-6.2-sol (gpt-sol), 2026-12-23. Offline nonauthor editorial screening under decision 0009 for sat-4-r2-upper-q09. Reviewed the supplied RW-I-01 peers across Forms 1–5 and both supplied Module 2 routes.
+
+- sat-4-r1-q10 is the closest structural match. Its result repeats across habitats and its C substitutes a cross-habitat comparison, as the reviewed item's B substitutes a cross-soil comparison. The moth item requires retaining causal uncertainty about two lamp properties. It supplies neither the soil-specific root result nor the replication needed here.
+- sat-1-r1-q10 and sat-4-r2-lower-q09 also distinguish a common pattern from a condition-dependent result. The warbler item's D omits the mixed exposure outcome, while the reviewed item's D omits a replicated effect. The panel item requires interpreting temperatures in two time intervals. Neither provides the salt trial's evidence.
+- sat-1-r2-upper-q09, sat-2-r2-upper-q09, sat-3-r2-upper-q09, and sat-5-r2-upper-q09 also require preserving distinctions between comparisons or records. Their evidence and distractor mechanics differ. sat-5-r2-upper-q08 shares a seedling setting and asks about a proposed airflow test. It offers no outcome that resolves A, B, C, or D here. The remaining same-skill peers share the broad reading task without material transfer.
+
+A and its rationale match the passage. The three distractor rationales correctly identify their respective errors. The text-only science setup fits the assigned skill and tool settings. The hard classification rests on tracking three independent claims across closely related choices, although the passage states the comparison scope explicitly. Difficulty was reviewed editorially without timing or performance evidence. No figure or alternative text is needed.

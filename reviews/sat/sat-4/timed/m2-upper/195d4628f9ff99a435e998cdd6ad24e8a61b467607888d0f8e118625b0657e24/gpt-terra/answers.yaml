@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 7b19eca6b3d7478237cf5f3df1e351a23c7184f08a75fbc3e965e96e260db8e4
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Distribute and combine: 15x-20+4x+14=19x-6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Adding the equations gives 3x=-6, so x=-2 and y=-3; their sum is -5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The 120-degree sector is one third of the circle: (1/3)π(12²)=48π."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The rate is 7 liters per minute, and the tank needs 798-168=630 liters: 630/7=90."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The graph decreases to the right of x=2 and is below the axis to the right of x=6."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Three large kits take 9 hours, leaving 13 hours, enough for 6 whole small kits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "5"
+  reasoning: "Factoring x²-2x-15=(x-5)(x+3) gives the positive solution x=5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Multiplying by 12 gives 9x+6-2x+2=4x+32, so 3x=24."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The length plus width is 22, so the length is 15 and area is 15×7=105."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Equating gives x²-5x-14=0, with x=-2 and 7. The line’s slope is 3, so the y difference is 27."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The rate is (53-71)/(8-2)=-3 degrees per minute, so at minute 10 it is 47."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Last year had 50,000 visitors; next year projects 52,500, which is 7,500/60,000=12.5% lower."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "The difference of squares is 24x, and (x-4)(x+4)-x²=-16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "62"
+  reasoning: "The angle at A is 180-124=56 degrees; equal base angles are (180-56)/2=62 degrees."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7/3"
+  reasoning: "Substituting (4,3) gives c=4. With x=y+3, 2(y+3)+4y=20, so y=7/3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Equal values at -11 and -1 give axis x=-6. Using f(-8) and f(-11) gives a=3 and vertex value -14; f(-3)=13."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "For (3,15), the inequality becomes x+15<3x+7, equivalent to x>4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "81"
+  reasoning: "The difference is 4x²+20x-56, whose roots have midpoint x=-20/8=-2.5. There the difference is -81, so distance is 81."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Corrected completions are 22 for A and 26 for B; the conditional probability is 22/48≈0.458."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "In right triangle ABD, cos A=20/29 and BD=21, so sin A=21/29≈0.724."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The first equation gives 9a-13=5, so a=2. The second then gives 4x=11."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The x coefficient is c-12, so c=12. Then P=4x²+14 and the product is 4x²+18x-36."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

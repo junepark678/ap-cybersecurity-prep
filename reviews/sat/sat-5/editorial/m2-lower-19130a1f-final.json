@@ -1,0 +1,33 @@
+[
+  {
+    "item": "sat-5-m2-lower-q05",
+    "item_hash": "ac5526e54104c3da44c10619cb375a945cf232a15ca1ab05e2603d98bd706bc2",
+    "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "A is correct. The direct model 14x=154 is linear, so the item misses M-AM-02. C depends on two unrequested rounding steps.",
+    "findings": [
+      "Require a genuinely nonlinear model for the frozen skill. For example, use two 24-mile bicycle legs at x and x+4 mph with a total time of 3.5 hours. Ask for x and key 12 mph.",
+      "Replace the two-rounding distractor with a value from a single identifiable setup error. For the two-leg version, a student who assumes the trip average is the arithmetic mean of the two speeds gets 48 ÷ 3.5 − 2 = 82/7 mph. Use that result as a distractor and verify the other options against the revised stem."
+    ]
+  },
+  {
+    "item": "sat-5-m2-lower-q14",
+    "item_hash": "1ce0c398efcb888864386f25582718663cc80c847fe9279f9cf747ba7ff0fd6d",
+    "slot_hash": "099bc42249a715212ef204376faca18004c010491bbcd52a1d8555051e6ecf6c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "C and the text alternative are correct. Critical side and vertex labels are 14 px in a 1,096 px-wide SVG, about 5.7 px when fit to 450 px. Regenerate the figure with readable labels at fit width.",
+    "findings": [
+      "Make the graphically supplied assignments CA=56 and CB=33 legible when the diagram is fit to a question column. Use a compact viewBox with larger side and vertex labels or preserve label size separately from the scaled triangle. Keep both side assignments in the text alternative."
+    ]
+  }
+]

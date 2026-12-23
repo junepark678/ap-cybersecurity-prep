@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-lower-q08",
+    "item_hash": "b551f9d8197cd8c715a92097b828e5a7b7619cbcdd2f4a67317a9c87b563e041",
+    "slot_hash": "4ae0f20bb79cbdd6ea7d2afe1a8d2a462a35161a27884a9c17b30fc658cc1cde",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fad0355ce6661d0b4eb79cd6c13b58ffbd8e1db4",
+    "verdict": "pass",
+    "note": "A matches both explicit final-morning events. B imports an unidentified request, C conflicts with continuing rain, and D applies earlier silence to the final morning.",
+    "findings": []
+  }
+]

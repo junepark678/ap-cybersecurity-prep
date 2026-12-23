@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q24
+slot:
+  number: 24
+  module: r1
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: synthesize-matched-change-comparisons
+  evidence_kind: three-group-before-after-comparison
+  direction: infer-adjusted-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - A county library system extended evening hours at four branches in September. At those branches,
+    average monthly visits rose from 8,200 in the preceding six months to 9,600 in the following six
+    months; all four branches also began free tutoring. At two branches where hours stayed the same
+    but tutoring began, visits rose from 8,100 to 8,700. At two branches where neither changed, visits
+    remained near 7,900. The rise at the extended-hours branches was larger than the rise at the
+    tutoring-only branches, while the unchanged branches showed little movement. ______ the
+    comparison suggests that extended hours may have contributed to a further increase in visits,
+    although it cannot rule out other differences between the branches.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: In other words,
+  B: For instance,
+  C: By contrast,
+  D: As a result,
+key: D
+support:
+  quotes:
+  - visits rose from 8,200 in the preceding six months to 9,600 in the following six months
+  - visits rose from 8,100 to 8,700
+  - visits remained near 7,900
+  - The rise at the extended-hours branches was larger than the rise at the tutoring-only branches
+rationale:
+- type: paragraph
+  text: Choice D is correct. The comparison of all three groups supports the qualified conclusion
+    that extended hours may have contributed to additional visits; “As a result” marks that inference
+    from the findings.
+- type: paragraph
+  text: Choice A is incorrect. The final claim draws a cautious implication from the comparisons,
+    rather than restating the preceding sentences in different words.
+- type: paragraph
+  text: Choice B is incorrect. The claim is an inference from multiple results, not a specific example
+    of the preceding comparison.
+- type: paragraph
+  text: Choice C is incorrect. The final claim interprets how the groups’ changes fit together; it
+    does not introduce a contrasting result.
+distractors:
+- option: A
+  error: paraphrase-instead-of-inference
+  note: The final claim interprets the multi-group comparison instead of restating it.
+- option: B
+  error: example-instead-of-synthesis
+  note: The sentence draws a qualified inference from several findings rather than naming an instance.
+- option: C
+  error: contrast-instead-of-conclusion
+  note: The three findings are combined to support a cautious implication, not set against one another.

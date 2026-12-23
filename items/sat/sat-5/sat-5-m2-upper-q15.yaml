@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: parameterized-linear-system-product
+  concept: linear-system
+  evidence_kind: paired-equations-and-sum-condition
+  direction: find-coordinate-product
+stem:
+- type: paragraph
+  text: The system below has a constant \(a\), and its solution satisfies \(x+y=8\).
+- type: paragraph
+  text: \(ax+2y=23\)
+- type: paragraph
+  text: \(2x+ay=17\)
+- type: paragraph
+  text: What is the value of \(xy\)?
+rationale:
+- type: paragraph
+  text: Adding the equations gives \((a+2)(x+y)=40\). Since \(x+y=8\), \(a+2=5\), so \(a=3\). Subtracting the second equation from the first then gives \(x-y=6\). Solving \(x+y=8\) and \(x-y=6\) gives \(x=7\) and \(y=1\), so \(xy=7\). Substitution checks \(3(7)+2(1)=23\) and \(2(7)+3(1)=17\). Alternatively, rewrite the left sides as \((a-2)x+2(x+y)\) and \((a-2)y+2(x+y)\). Subtracting 16 from each right side gives \((a-2)x=7\) and \((a-2)y=1\). Since \(a-2=1\ne0\), \(x=7y\); the given sum then gives \(y=1\) and \(x=7\), so \(xy=7\). These values force \(a=3\) and satisfy both equations.
+distractors:
+- value: '8'
+  error: reports-given-sum
+  note: Uses the given sum \(x+y=8\) as the requested product \(xy\).
+- value: '6'
+  error: reports-difference
+  note: Finds \(x-y=6\) but reports that difference as the product.
+- value: '48'
+  error: multiplies-sum-and-difference
+  note: Uses \((x+y)(x-y)=8\cdot6=48\) as \(xy\), confusing that product of expressions with the product of the variables.
+skeleton: Find the constant from the sum condition, solve the resulting system, and multiply its coordinates.
+params:
+  sum: 8
+  rhs1: 23
+  ay: 2
+  bx: 2
+  rhs2: 17
+task: What is the value of \(xy\)?
+bindings:
+- in: stem
+  text: The system below has a constant \(a\), and its solution satisfies \(x+y=<<sum>>\).
+- in: stem
+  text: \(ax+<<ay>>y=<<rhs1>>\)
+- in: stem
+  text: \(<<bx>>x+ay=<<rhs2>>\)
+key:
+- '7'

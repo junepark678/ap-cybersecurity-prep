@@ -1,0 +1,107 @@
+[
+  {
+    "item": "sat-5-m1-q02",
+    "item_hash": "ad1d76761b0ea9728aa77a86f2d993e370f21ee07f54f5bd46852fb5d1faa4ad",
+    "slot_hash": "acf93f2ad03664bb7fb16e9170e43942e6adf2f68875a8ba93eae543f25654b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "pass",
+    "note": "B: both point labels and the text alternative give 6 − 3 = 3. Reading 1, subtracting 6 − 1, and adding 6 + 3 account for A, C, and D. Peers use different points or targets.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q07",
+    "item_hash": "24c3f3c4ed35ffebeae202dffd5d79e0932aa3a5094c8aa39a1c903ece9e685d",
+    "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "Slope 3 and the graph agree. The 4 distractor is labeled as a one-unit run, which gives 12, and the fingerprint describes finding an output. Correct the error entry and slope fingerprint.",
+    "findings": [
+      "Replace the 4 distractor entry with 1/3 and label it as dividing horizontal change by vertical change, (5 − 1)/(13 − 1) = 4/12 = 1/3. The existing one-unit-run label would produce 12, which is already listed.",
+      "Update the fingerprint to identify finding slope from two plotted points. The current evaluate-graphed-line and find-output descriptors describe a different task."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q08",
+    "item_hash": "2999982de2ada581bba69fb6d409586a27af298a2b120153c9e0e5007266404a",
+    "slot_hash": "e706fde34400e6cfe7ab8f5624575025ec33b4ab1207348dd03634a2e45ab402",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "A contains roots −4 and 5, but it also contains every other offered interval, revealing the unique answer without the graph. Use crossing bounds and read intersections after both curves are plotted.",
+    "findings": [
+      "Replace the intervals with A (−5, 6), B (−6, 4), C (−3, 7), and D (−3, 4). Then B excludes 5, C excludes −4, and D excludes both. Update the distractor labels and explanations to match.",
+      "Move the intersection readout after both plot operations and specify a window showing x = −4 and 5 and y = 12 and 21. The first plot alone cannot provide the stated intersections."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q09",
+    "item_hash": "f6a2382025e3c1ced831a527c3349560e4a0ea4157eebe8971825992a9640e22",
+    "slot_hash": "c9b7c329a4d2b60971250f07d58613f6eef78a2cd2cbdba6a2b8ea86b1094a7a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "pass",
+    "note": "The discounted base is 120 and the tax is 6, so the entry is 5. The calculator expression returns 5 and the three alternative error calculations give 10, 4, and 6. Peers ask for different unknowns.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q12",
+    "item_hash": "0ce1b9f67c888d76519ab48bed432a69a7888e823de7c718707fd808579e899a",
+    "slot_hash": "1dd57313e6e48eac1f43a5ce818b4c189c1e53d156d83adb9be5b2b268213d8f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "The reduced answer 16/65 is correct. Swapping the legs and completing the sine calculation gives 63/65, so the stated reasoning for the 63/16 distractor is incomplete. Use inverted sine 65/16.",
+    "findings": [
+      "Replace 63/16 with 65/16 and explain that it comes from finding the hypotenuse correctly but dividing hypotenuse by opposite. Swapping legs and continuing the sine method yields the already-listed 63/65."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q19",
+    "item_hash": "795f011b6ada27fcec4e6666bd4f2c5bd12a0641943e65404bce6b858c51c67e",
+    "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "A gives 1,050 mL. The SVG shows edge cutouts, while the terse stem and vertex-list alternative leave their placement and dimensions implicit. Name both cutouts and describe their geometry in text.",
+    "findings": [
+      "Replace the “Top” and “Right” fragments with complete sentences naming two separate rectangular cutouts. Give the original panel as 18 cm wide and 14 cm tall, the top cutout as 6 cm wide with its lower edge 9 cm above the panel bottom, and the right cutout as 4 cm wide by 3 cm tall.",
+      "Revise the figure title, alt and long description to identify the top and right edge cutouts and describe the rectangle and their placement. Include the top cutout’s lower edge relative to the panel bottom and keep its derived 5 cm depth for the solution."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q20",
+    "item_hash": "12367a91b7882718d3651d76e424203b2a28063964a128aa2c216a645f50eed4",
+    "slot_hash": "e79a36b2751b2f0582b59af193912a1a9bc54b01b78f92bf4c991a8fee9b59de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "The sample says 200 adults total and 100 usual-reminder users, yet 110 new-reminder users completed shifts. B’s 55% lacks a valid denominator. State 300 total, with 110 of 200 new and 50 of 100 usual.",
+    "findings": [
+      "State that a separate random sample of 300 adults scheduled for shifts had 200 new-reminder users (110 completed) and 100 usual-reminder users (50 completed). Update the sample bindings to distinguish total N from the new-reminder denominator.",
+      "Update B and the rationale to report 55% and 50% from the explicit group denominators and describe the comparison as an observed association. Scope generalization to the population sampled, with sampling variability, and keep the randomized volunteer comparison scoped to those volunteers."
+    ]
+  }
+]

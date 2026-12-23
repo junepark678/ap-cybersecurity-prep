@@ -1,0 +1,60 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q18
+slot:
+  number: 18
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-combined-product-sum
+  concept: equivalent-polynomial-expressions
+  evidence_kind: symbolic-expansion
+  direction: evaluate-expression
+stem:
+- type: paragraph
+  text: The identity (x+a)(x−2)+(bx+1)(x+3)=4x²+13x−7 holds for every value of x, where a and b are constants. What is the value of 2a+3b?
+rationale:
+- type: paragraph
+  text: 'Expanding the left side gives (1+b)x²+(a+3b−1)x+(3−2a). Matching coefficients with 4x²+13x−7 gives b=3 from the x² coefficients and a=5 from the constants; the x coefficients agree because 5+9−1=13. Therefore 2a+3b=2(5)+3(3)=19.'
+distractors:
+- value: '5'
+  error: reverses-constant-sign
+  note: Setting 3−2a=7 instead of −7 gives a=−2; with b=3 this produces 2a+3b=5.
+- value: '31'
+  error: omits-b-factor-in-linear-coefficient
+  note: Using a+3−1=13 after replacing 3b with 3 gives a=11; with b=3, 2a+3b=31.
+- value: '22'
+  error: uses-leading-coefficient-as-b
+  note: Setting b=4 instead of 3 from 1+b=4, while using a=5 from the constant terms, gives 2a+3b=22.
+skeleton: Expand, match coefficients in an identity, and combine the two determined parameters.
+params:
+  c: 2
+  d: 1
+  e: 3
+  f: 4
+  g: 13
+  h: 7
+task: What is the value of 2a+3b?
+bindings:
+- in: stem
+  text: The identity (x+a)(x−<<c>>)+(bx+<<d>>)(x+<<e>>)=<<f>>x²+<<g>>x−<<h>> holds for every value of x, where a and b are constants. What is the value of 2a+3b?
+key:
+- '19'

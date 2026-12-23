@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "ec34344ea0d033f4904403cabe3d6e3a17580e6eb688b5bdb7ed421a29325a17",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "87e6d8dd1fa2ca88fa4eb0409d90e731d729380a",
+    "verdict": "revise",
+    "note": "A is uniquely correct. The rationale and distractor note for C misdescribe “which plants” as a relative-clause opener. Explain that the interrogative clause has no grammatical link to “recorded a clear pattern.”",
+    "findings": [
+      "Replace C’s rationale and distractor note and update its error label. In “which plants under the longest exposure had produced the most new leaves,” which modifies plants in an interrogative clause. Without a boundary or a construction that licenses the question, it cannot attach to the preceding complete clause."
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: embedded-list-closing-dash
+  concept: paired-dash-around-interruption
+  evidence_kind: syntax
+  direction: embedded-list-boundary
+passage:
+  kind: text
+  paragraphs:
+  - Researchers compared two kinds of seed trays during a controlled greenhouse trial. Trays with narrow
+    drainage slots retained more moisture overnight, while broad slots let excess water escape more quickly.
+    The team marked each tray before weighing it at the same hour on four consecutive days. The team recorded
+    three properties of each tray—slot width, rim height, and ______ before the first watering.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: depth,
+  B: depth;
+  C: depth—
+  D: 'depth:'
+key: C
+support:
+  convention: paired-dash-boundary-around-interruption
+  quotes:
+  - The team recorded three properties of each tray
+  - before the first watering
+rationale:
+- type: paragraph
+  text: Choice C is correct. The dash after “depth” pairs with the dash before the list, setting the complete
+    three-part list off as an interruption.
+- type: paragraph
+  text: Choice A is incorrect. A comma does not close the interruption marked by the opening dash.
+- type: paragraph
+  text: Choice B is incorrect. A semicolon separates independent clauses; it cannot close this embedded
+    list.
+- type: paragraph
+  text: Choice D is incorrect. A colon cannot close a list already introduced and opened by a dash.
+distractors:
+- option: A
+  error: comma-does-not-close-dash-interruption
+  note: The opening dash requires a matching closing dash; a comma does not close this interruption.
+- option: B
+  error: semicolon-inside-interrupted-sentence
+  note: A semicolon separates independent clauses, and this embedded list is not an independent clause.
+- option: D
+  error: colon-mismatched-with-opening-dash
+  note: The list has already been introduced by an opening dash, so a colon cannot serve as its closing
+    mark.

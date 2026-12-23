@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 16e7620c8a2ccdc60d2e48f73c3a6df12408568a0e005804073a2c6e91ea90e5
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The planner proposes a trial before deciding on a second ferry, so the proposal should be deferred."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She anticipates and recognizes the repeated passage and misses it when it stops, showing familiarity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The matching signed sketch supports the designer’s identity, while the painter is not identified."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The local time series and broad spatial map provide different, complementary information."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from hiding the timetable to using it with a child and displaying it publicly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Weekend hikers comprise most recreational traffic, so the detail identifies who is affected by the closure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers, but booked work sessions still disadvantage people with unpredictable schedules."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "She first repairs smaller interruptions to the arcs and delays the large gap to protect original brushwork."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The induced increase without salt did not slow growth, showing insufficiency but leaving necessity untested."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Seasonal changes in flow tracked dredging costs, directly supporting a seasonal fee."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without untreated comparison maps, the observations do not establish what would have happened without the case."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reaches the overall minimum of 25°C at 10 minutes; both finish at 28°C."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "31/17 is greater than 12/9, 46/30, and 28/18."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Keeping one pause and removing the other creates a contrast that adjacent scenes can make visible."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins two independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Paired commas enclose the supplementary clause modifying researcher."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The compound verb compared and then checked has a shared subject and does not join clauses with a comma splice."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "When read describes the summaries being read side by side."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The recommendation takes the base-form subjunctive apply."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular subject clause What an oral-history transcript preserves takes depends."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Future perfect passive expresses an action completed by the future departure date."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Accordingly connects the observed advantage in one test to a sensible broader comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Even so introduces limitations despite the apparently favorable outcomes for framed maps."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together introduces the joint inference from the ledger and diaries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "It states the close resemblance and correctly says it does not establish a recent shared ancestor."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "The bowl accommodates visitors moving between stalls while the customary leaf-wrapped parcel remains available."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "The notes say the bowl allows a smaller sample, not necessarily that every bowl is sample-sized."}]
+- number: 27
+  answer: "A"
+  reasoning: "It states the placement beside relevant scenes and explains how that placement supports readers."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

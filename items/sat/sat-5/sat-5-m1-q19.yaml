@@ -1,0 +1,105 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q19
+slot:
+  number: 19
+  module: m1
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: panel-area-with-two-openings-and-rate
+  concept: rectangle-subtraction-and-unit-rate
+  evidence_kind: geometry-figure-and-context
+  direction: infer-dimension-from-area-and-rate
+stem:
+- type: paragraph
+  text: A rectangular panel is 18 cm wide and 14 cm high. Two separate rectangular cutouts extend inward from its edges. The top cutout is 6 cm wide. The right cutout is 4 cm wide and 3 cm high. Coating is applied at a constant rate of 35 mL per 7 cm². After both cutouts are removed, coating one entire face of the panel takes 1050 mL.
+- type: figure
+- type: paragraph
+  text: How far does the top cutout extend down into the panel, in centimeters?
+rationale:
+- type: paragraph
+  text: "Choice A is correct. The coating rate is 35÷7=5 mL per cm², so 1,050 mL covers 1,050÷5=210 cm². The panel area is 18×14=252 cm², and the right cutout area is 4×3=12 cm². Thus the top cutout area is 252−210−12=30 cm². Since it is 6 cm wide, its depth is 30÷6=5 cm."
+- type: paragraph
+  text: "Choice B is incorrect. It omits the right cutout, assigning all 252−210=42 cm² of missing area to the 6 cm-wide top cutout: 42÷6=7 cm."
+- type: paragraph
+  text: "Choice C is incorrect. It uses the right cutout's width, 4 cm, instead of the top cutout's width: (252−210−12)÷4=7.5 cm."
+- type: paragraph
+  text: "Choice D is incorrect. Subtracting the 5 cm depth from the 14 cm panel height gives 9 cm. This measures how far the base of the cutout is above the bottom edge. The question asks for the depth measured from the top edge."
+distractors:
+- option: B
+  error: omits-side-opening
+  note: "Assigns the whole 42 cm² missing area to the top opening: (252−210)÷6=7 cm."
+- option: C
+  error: uses-wrong-width
+  note: "Uses the 4 cm side-opening width for the 30 cm² top-opening area: 30÷4=7.5 cm."
+- option: D
+  error: returns-bottom-clearance
+  note: "Reports the distance from the bottom edge to the base of the cutout, 14 − 5 = 9 cm."
+skeleton: Infer the remaining area from the coating rate, then use the panel and side-opening areas to determine the top-opening area and depth.
+params:
+  w: 18
+  h: 14
+  tw: 6
+  sw: 4
+  sh: 3
+  area: 7
+  ml: 35
+  coated: 1050
+task: How far does the top cutout extend down into the panel, in centimeters?
+bindings:
+- in: stem
+  text: A rectangular panel is <<w>> cm wide and <<h>> cm high. Two separate rectangular cutouts extend inward from its edges.
+- in: stem
+  text: The top cutout is <<tw>> cm wide.
+- in: stem
+  text: The right cutout is <<sw>> cm wide and <<sh>> cm high.
+- in: stem
+  text: Coating is applied at a constant rate of <<ml>> mL per <<area>> cm². After both cutouts are removed, coating one entire face of the panel takes <<coated>> mL.
+- in: figure
+  at: title
+  text: Panel with two cutouts
+- in: figure
+  at: segments.ab.label
+  text: <<w>>
+- in: figure
+  at: segments.cd.label
+  text: <<sw>>
+- in: figure
+  at: segments.ij.label
+  text: <<tw>>
+options:
+  A: '5.0'
+  B: '7.0'
+  C: '7.5'
+  D: '9.0'
+key: A
+calculator_path:
+- op: evaluate
+  expr: 1050/(35/7)
+  reads: '210 cm² of remaining panel area'
+- op: evaluate
+  expr: (18*14-210-4*3)/6
+  reads: '5 cm'
+figure:
+  spec: figures/sat-5-m1-q19.fig.yaml
+  svg: figures/sat-5-m1-q19.svg
+  alt: 'Diagram: Panel with two cutouts. It shows 12 labelled points and 12 segments. It is not drawn to scale.'
+  long_description: The labelled points are A, B, C, D, E, F, G, H, I, J, K and L. The segments form the closed outline ABCDEFGHIJKL. The outline turns inward at D, E, I and J. Segment AB is labelled 18. Segment BC has no label. Segment CD is labelled 4. Segment DE has no label. Segment EF has no label. Segment FG has no label. Segment GH has no label. Segment HI has no label. Segment IJ is labelled 6. Segment JK has no label. Segment KL has no label. Segment LA has no label. The figure is not drawn to scale.

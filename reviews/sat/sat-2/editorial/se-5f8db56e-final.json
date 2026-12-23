@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r1-q19",
+    "item_hash": "0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c",
+    "slot_hash": "3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "5f8db56eb17afccad9799679fdc979fce2842753",
+    "verdict": "pass",
+    "note": "C supplies nominative I in a compound subject. A is objective, B is reflexive without a first-person antecedent, and D is possessive. Easy RW-S-02 fits the direct case choice.",
+    "findings": []
+  }
+]

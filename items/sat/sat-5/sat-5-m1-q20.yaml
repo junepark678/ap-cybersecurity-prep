@@ -1,0 +1,105 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q20
+slot:
+  number: 20
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: compare-experiment-with-random-sample
+  concept: proportions-and-causal-inference
+  evidence_kind: study-design-and-counts
+  direction: evaluate-supported-claim
+stem:
+- type: paragraph
+  text: A community center randomly assigns 120 adult volunteers, all of whom agreed to take part, to
+    one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the
+    usual reminder.
+- type: paragraph
+  text: After a month, 39 of the volunteers assigned the new reminder and 30 of those assigned the usual
+    reminder completed all scheduled shifts.
+- type: paragraph
+  text: "A separate random sample included 300 adults scheduled for shifts: 110 of the 200 adults using the new reminder completed all shifts, and 50 of the 100 adults using the usual reminder did so. Researchers assigned no reminders."
+- type: paragraph
+  text: Which conclusion about the two studies is best supported?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Each experimental group has 60 volunteers. Of these volunteers, 39/60=65% assigned
+    the new reminder and 30/60=50% assigned the usual reminder completed all scheduled shifts, an observed
+    difference of 15 percentage points. Random assignment allows a causal effect to be estimated for these
+    participants, but the observed difference remains subject to chance and does not by itself establish a nonzero effect.
+    Volunteer recruitment does not support generalizing that causal estimate to all adults scheduled for shifts.
+    In the separate random sample, 110/200=55% using the new reminder and 50/100=50% using the usual reminder
+    completed all shifts. Random sampling permits estimating an association among adults scheduled for shifts;
+    because researchers assigned no reminders, that association cannot establish a causal effect.
+- type: paragraph
+  text: Choice A is incorrect. The rates are correct, and the random sample can estimate an association among
+    adults scheduled for shifts without establishing causation. But the 65% versus 50% result came from
+    volunteers, so random assignment permits a causal estimate for those participants, not a causal estimate
+    generalized to all adults scheduled for shifts.
+- type: paragraph
+  text: Choice C is incorrect. The volunteer experiment permits estimating a causal effect among its participants,
+    with uncertainty about the observed 15-point difference. In the random sample, the 55% versus 50% rates
+    estimate an association among adults scheduled for shifts; because reminder use was not assigned, those
+    rates do not permit a causal conclusion.
+- type: paragraph
+  text: Choice D is incorrect. The reported rates are correct and the random sample permits estimating an
+    association among adults scheduled for shifts. However, random assignment does not remove uncertainty
+    about the volunteer experiment's observed difference; it permits a causal estimate for its participants
+    while chance variation remains.
+distractors:
+- option: A
+  error: volunteer-causal-effect-generalized
+  note: Correctly distinguishes the random sample's association from causation but extends the volunteer experiment's causal estimate to all scheduled adults.
+- option: C
+  error: observational-association-treated-as-causal
+  note: Correctly describes the volunteer experiment but treats the random sample's observed association as a causal effect.
+- option: D
+  error: assignment-treated-as-certainty
+  note: Correctly limits the causal estimate to the volunteers but wrongly treats random assignment as removing uncertainty about the observed difference.
+skeleton: Compare completion rates, then match each study design to what it permits estimating and for which
+  population. Retain uncertainty about the observed differences.
+params:
+  n: 120
+  success_t: 39
+  success_c: 30
+  sample_n: 300
+  sample_new_n: 200
+  sample_t: 110
+  sample_c: 50
+  sample_usual_n: 100
+task: Which conclusion about the two studies is best supported?
+bindings:
+- in: stem
+  text: A community center randomly assigns <<n>> adult volunteers, all of whom agreed to take part, to
+    one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the
+    usual reminder.
+- in: stem
+  text: After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of
+    those assigned the usual reminder completed all scheduled shifts.
+- in: stem
+  text: "A separate random sample included <<sample_n>> adults scheduled for shifts: <<sample_t>> of the <<sample_new_n>> adults using the new reminder completed all shifts, and <<sample_c>> of the <<sample_usual_n>> adults using the usual reminder did so. Researchers assigned no reminders."
+options:
+  A: Among volunteers, 65% assigned the new reminder completed all shifts, compared with 50% assigned the usual reminder. Random assignment permits estimating a causal effect for these volunteers, with uncertainty. This estimate also applies to all adults scheduled for shifts; the random sample's 55% versus 50% estimates an association among those adults, not a causal effect.
+  B: Among volunteers, 65% assigned the new reminder completed all shifts, compared with 50% assigned the usual reminder. Random assignment allows estimating a causal effect for these volunteers; uncertainty remains because of chance. The separate random sample's 55% versus 50% permits estimating an association among adults scheduled for shifts, but not a causal effect.
+  C: Among volunteers, 65% assigned the new reminder completed all shifts, compared with 50% assigned the usual reminder. Random assignment permits estimating a causal effect for these volunteers, with uncertainty. The separate random sample's 55% versus 50% permits estimating an association among adults scheduled for shifts; despite chance variation, this association supports a causal conclusion.
+  D: Among volunteers, 65% assigned the new reminder completed all shifts, compared with 50% assigned the usual reminder. Random assignment permits estimating a causal effect for these volunteers and removes uncertainty about chance. The separate random sample's 55% versus 50% permits estimating an association among adults scheduled for shifts, but not a causal effect.
+key: B

@@ -1,0 +1,63 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: reverse-sequential-percent-change
+  concept: percentages
+  evidence_kind: context-values
+  direction: find-tax-rate-after-discount
+stem:
+- type: paragraph
+  text: A jacket originally costs 150 dollars. After a 20% discount, sales tax is added to the discounted price, and the final cost is 126 dollars. What is the sales tax rate, in percent?
+rationale:
+- type: paragraph
+  text: The 20% discount reduces the 150-dollar price to 0.80 × 150 = 120 dollars. The tax adds 126 − 120 = 6 dollars, so the tax rate is (6/120) × 100 = 5%. The tax percentage is based on the discounted price.
+distractors:
+- value: '10'
+  error: doubles-tax-amount
+  note: Doubles the 6-dollar tax amount before dividing by the discounted price, giving 10%.
+- value: '4'
+  error: uses-original-price-base
+  note: Divides the 6-dollar tax by the original 150-dollar price and reports 4%.
+- value: '6'
+  error: reports-tax-amount
+  note: Reports the 6-dollar tax amount as a percentage without dividing by the discounted price.
+skeleton: Find a sales-tax percentage from the original price, discount rate, and final price.
+params:
+  original: 150
+  final: 126
+  discount: 20
+task: What is the sales tax rate, in percent?
+bindings:
+- in: stem
+  text: A jacket originally costs <<original>> dollars. After a <<discount>>% discount, sales tax is added to the discounted price, and the final cost is <<final>> dollars. What is the sales tax rate, in percent?
+- in: path
+  text: ((<<final>>-<<original>>*(1-<<discount>>/100))/(<<original>>*(1-<<discount>>/100)))*100
+key:
+- '5'
+calculator_path:
+- op: evaluate
+  expr: ((126-150*(1-20/100))/(150*(1-20/100)))*100
+  reads: the tax rate on the discounted price, in percent

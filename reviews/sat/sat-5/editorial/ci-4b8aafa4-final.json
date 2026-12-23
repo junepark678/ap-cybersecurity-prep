@@ -1,0 +1,152 @@
+[
+  {
+    "item": "sat-5-r2-lower-q01",
+    "item_hash": "4df04c29d2af731c170e90b5aa26e41c26fe1261676a56dc2e11af029310f3f4",
+    "slot_hash": "c4869f22673622225403fb8a51f0f56e49f4c1f8c1a60d38ef629e0c3caffca5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "C matches “easier to understand.” The D explanation invents marginal notes. Common-module sat-5-r1-q01 also supplies the clarity-versus-uniformity elimination for A.",
+    "findings": [
+      "In the D rationale and distractor note, replace “marginal notes” with the well, closing day, and lane name. Explain that these details document everyday life rather than describe its appearance.",
+      "Replace A with a map-based misreading such as “orderly” and explain why combining the evidence helps readers understand the past without implying that neighborhood life was orderly."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q04",
+    "item_hash": "30cf202562481eda3b4465a85c8006c00ad58eda780d18a5a59ee62c4d5d4127",
+    "slot_hash": "e8bb5cea36ae8863d90cdfb63bfcb191fa72d372ce60f94a43bbe68d1d5530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "C follows from the father asking his daughter where to hang the photo. D introduces an absent cartographer, and the D explanation treats retirement as an event tied to this character.",
+    "findings": [
+      "Replace D with a scene-based misreading, such as “To show a father teaching his daughter how to position a photograph.” Update D’s rationale and distractor note to explain that he asks for her judgment and sets the level aside."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q02",
+    "item_hash": "af2673059c1286d5e68a435886b583cc1033ba0827db1f1fa1c6bd724637788c",
+    "slot_hash": "de6dae7759c199849cab692fafee627729489dbd72835126bae18003a1bc4577",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "C captures the uncanny deviations. A and B both repeat the baseline that the setting is recognizable, so the contrast removes two choices together at the frozen medium level.",
+    "findings": [
+      "Replace A and B with different interpretations of the anomalies, such as “nostalgic” and “ominous.” Explain that the old route and odd bench arrangement suggest neither fond recollection nor a threat."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "b4e11d6017bee564fae4178118c03225fb0943a4230c3a0caf82eeaa2aa334d5",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "Both margins are 12 kg/m, confirming C. A uses “overall” for per-meter data, and the key explanation quotes “invariant,” which is absent from C. The hard Words in Context slot is currently settled by two subtractions.",
+    "findings": [
+      "Replace “lost more sediment overall” in A with a competing interpretation tied to the measured rates. For example, base one distractor on the planted-to-bare ratio increasing while both absolute gaps remain 12 kg/m.",
+      "Use parallel completions that distinguish absolute, relative, and directional change, so reading the terms in context matters at the frozen hard level. Align the rationale and distractor notes with the displayed choices and report the units as kg/m."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q05",
+    "item_hash": "d4a9d1763f96faa309e80c48c36b3c0120e3328c87114f111066db52f8f134aa",
+    "slot_hash": "1b749b835b72a9cad254fb6cb361dda56840c4d33f6cde9bf5f82c634baeab37",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "D fits the sequence. sat-1-r2-upper-q05 previews the insight about businesses missing from plans, and common-module sat-5-r1-q11 repeats the missing-places reasoning and the completeness trap in B.",
+    "findings": [
+      "Keep the overall-structure question and replace the map-omission argument with a different evidence sequence, such as initially conflicting accounts of a closure reconciled with dated notices. Rebuild A–D and the support to test the new transitions and conclusion."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q07",
+    "item_hash": "f270b4a78db841e560808c466e25a0c1eaa936620ec8be968d02dde358ae4e12",
+    "slot_hash": "39899cbbad8aaf2881ab1b6286c993340ecea7092ff053bf35b76082f81d963a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "pass",
+    "note": "B integrates cooler trays, higher retained water, the bundled gravel treatment, and the limited sample. The proposed mechanisms are consistent with the observations, while their individual contributions remain unresolved.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q08",
+    "item_hash": "dededcb5934863876067a0648482943b3a1a8759d2c71b87d8be982bf7859911",
+    "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "D integrates the watering checks, ribbon movement, and proposed test. A–C are all unsupported reports of completed actions, so D is identifiable by its form as the sole inference.",
+    "findings": [
+      "Replace A–C with competing inferences anchored in actual checks. For example, overread the ribbon as proof that airflow caused curling, or overread the proposed closure as a way to distinguish leaf cooling from soil drying without measuring either."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q11",
+    "item_hash": "b40d7bd8a334d768d4e1afa521e5852738baaade1c662d73740cc6e28eb3c53e",
+    "slot_hash": "3b087dd44e900ee9505cda5570558d97cbf445cb3d60b4f6efc421163373d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "D matches 3 vs. 8 breaks and 18% vs. 11% moisture. It is the sole choice that acknowledges the trial limit explicitly requested by the stem, so a reader can answer without using the table.",
+    "findings": [
+      "Give A and B the correct one-week limitation while retaining their table errors. Give C both data comparisons accurately and let its season-long claim remain the error. The reader then needs both the table and the duration limit."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q12",
+    "item_hash": "5ef2f4b5b982b3107ac81f6419a96edf176ab71bac3f1d33a4372367b87bbe65",
+    "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "B has the intended totals of 80 and 104 and gaps of 16 and 4. A–C say the sessions drew that many residents, which can imply unique people even though repeat attendance is unknown.",
+    "findings": [
+      "Change A–C to “Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2.” Use “combined session attendance” in the stem and the corresponding wording in D and the rationale. Keep the single-session chart counts."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q14",
+    "item_hash": "bb3647e991885f33b363df5f77fadd7041b8db75f3e9523cba1386260a8540ec",
+    "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4b8aafa450916095f5d20e6f44e5ceb43bbd00ec",
+    "verdict": "revise",
+    "note": "C is supported, but the last sentence spells it out. Common-module sat-5-r1-q14 repeats the penciled theater-record match and an authorship overclaim that cues C and helps rule out B and D.",
+    "findings": [
+      "Replace the penciled theater-record match with a different provenance problem, such as a retrospective attribution of a civic recording that conflicts with a dated broadcast log. Use the curator’s concrete handling of the records to imply the conclusion, and rebuild B and D around errors specific to the new evidence."
+    ]
+  }
+]

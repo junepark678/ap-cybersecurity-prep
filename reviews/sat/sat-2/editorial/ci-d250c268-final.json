@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-r2-upper-q04",
+  "item_hash": "2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1",
+  "slot_hash": "85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "d250c2688f592672ac2efee66977f8b93284cfd4",
+  "verdict": "pass",
+  "note": "D describes reconstructing the documented earlier balcony. A describes surface work, B conflicts with the design evidence, and C implies adaptation to a new use.",
+  "findings": []
+ }
+]

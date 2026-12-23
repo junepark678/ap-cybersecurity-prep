@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-m2-upper-q01",
+    "item_hash": "58ed423a9c8f7a4d218f752a7e78cf0e456311e7072af1abdcd1cc5b8d24509a",
+    "slot_hash": "9d9620b08eee96082db3e2db1fbb09da844be2071d20c6c34abc3c3b78989f2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cce7ee9559d83a61b4456c1595aac9979352c7ad",
+    "verdict": "revise",
+    "note": "A is correct: p(0)=−1. C and D match p(1)=6 and p(2)=15. B reports the vertical value of an x-intercept, but its error tag calls it a horizontal coordinate.",
+    "findings": [
+      "Relabel distractor B as confusing the x-intercept with the point at x=0, or as reporting an x-intercept’s y-value. Its value of 0 and its rationale both describe a vertical coordinate."
+    ]
+  }
+]

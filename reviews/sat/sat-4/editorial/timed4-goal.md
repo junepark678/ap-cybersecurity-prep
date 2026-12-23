@@ -1,0 +1,11 @@
+# SAT-4 R2 upper Q25 keyed review
+
+- Reviewer gpt-6.2-sol, 2026-12-22 (Asia/Seoul)
+- Item `sat-4-r2-upper-q25` at commit `4ca93da74607a554ed051040ce7ed5a7b98f80d8`
+- Item SHA-256 `8737ed4a665f5211b734107d39da8dcf74b1f85ffd11b424f46bb3b8376b37fd` over the committed YAML bytes
+
+**Verdict. Material cue as written.** The lead gives the two-part writing goal before the notes and the stem repeats it. The phrase “what the resemblance does not prove” makes the direction of the necessary qualification explicit. B is the only option that offers any limit on the inference. C claims proof, and A and D offer no qualification. A reader can therefore isolate B from the goal and options alone, without checking the ancestry caveat in note 4 or using notes 1 and 2 to evaluate the strength of the resemblance. B remains factually supported and uniquely keyed. The repetition reinforces the cue. The same shortcut would survive deleting the duplicate lead because the stem and options still supply it.
+
+**Dissent and prior observations.** In the signed table, Astra (gpt-6.3-astra) selected B in 3 measured seconds, rated the item easy, and explicitly flagged the duplicated writing goal. Terra (gpt-6.1-terra) also selected B in 3 measured seconds and rated it easy, with no issue recorded. Neither table attributes the response or its timing to the duplication. The admissible-orientation reading is that the goal defines what the label must accomplish and leaves the specific ancestry caveat to the notes. That reading explains why the prompt is legitimate on its face. The option set makes the distinction consequential because it contains just one candidate that expresses the requested limit.
+
+**Exposure and limits.** Offline ROOM-CLEAN, keyed review only. Sol had prior screening exposure. The scope of that exposure is unspecified in the review brief. This review contributed **zero blind solves**. The two historical records are labeled blind in their own tables. Each table’s SHA-256, packet identifier, and solver model match its seal, and both seals point to module source SHA-256 `b36afc94d82a105538d44d9adf87b6129a3e38233418e94164d93639bb26eace`. The packets were outside this review’s scope. The verdict is an item-design judgment. The recorded timings do not establish how much the repetition affected performance.

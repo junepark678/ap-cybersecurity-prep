@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r1-q04",
+    "item_hash": "f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46",
+    "slot_hash": "b1e69a257d01e601f9f9142816d88d9d9c5f38bfd56b13ddab3ca36c46c52b3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "B fits the alternative explanation for the ledger category. The evidence may bear on policy, but cannot establish it. A overstates, C dismisses, and D concerns uniformity.",
+    "findings": []
+  }
+]

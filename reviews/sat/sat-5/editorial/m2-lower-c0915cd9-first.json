@@ -1,0 +1,18 @@
+{
+  "sat-5-m2-lower-q01": "B (−4). The lowest plotted point is (2, −4), correctly labelled and described. Read the ordinate, while 2 is the abscissa. The bounded trace and turning point are clear.",
+  "sat-5-m2-lower-q03": "B (48). The indicated perpendicular height is 6 and the two parallel bases are 12 and 4, so their mean times the height is 48. Labels, right-angle mark and equivalent description are legible.",
+  "sat-5-m2-lower-q04": "D (24.5). The data means are (3, 17) and the centered cross-product and x square sums are 25 and 10, so the fit at 6 is 17 + 2.5(6 − 3). The table and text alternative agree.",
+  "sat-5-m2-lower-q05": "A (13). 13² = 169 and positivity selects the positive root. Each choice is distinct.",
+  "sat-5-m2-lower-q06": "D (36). Subtract 5 to get 108 beds, then divide by 3. The stipulations give an exact integer row count.",
+  "sat-5-m2-lower-q07": "Submit 4. Equating y-values gives (x − 4)(x + 2) = 0, with intersections (4, 16) and (−2, 4). The first quadrant uniquely selects 4.",
+  "sat-5-m2-lower-q08": "Submit 13. The plotted point (2, 13) is labelled and conveyed in the text alternative. The narrow panel still fits the label. Calling the straight graph a curve in the alternative is a wording preference.",
+  "sat-5-m2-lower-q09": "A (57). A triangle’s angles total 180°, and 180 − 61 − 62 = 57. Units and unknown are clear.",
+  "sat-5-m2-lower-q12": "D (39). The sample percentage is 46%, and subtracting 7 percentage points gives 39%. The requested endpoint and units are explicit.",
+  "sat-5-m2-lower-q13": "C (12.0). The factors are (x − 5)(x − 12), so the greater zero is 12. The decimals are equivalent to their integer values.",
+  "sat-5-m2-lower-q14": "C (25/24). Relative to A the adjacent leg CA is 24 and hypotenuse AB is 25. The segment labels and right-angle mark agree with the description.",
+  "sat-5-m2-lower-q16": "B (−2). (x − 8)(x + 2) = 0 and −2 is smaller than 8. The answer signs are clear.",
+  "sat-5-m2-lower-q17": "C (12). The inequalities give −8 ≤ x < 4, hence 4 − (−8) = 12 integers. The strict and inclusive signs are legible.",
+  "sat-5-m2-lower-q20": "C (106π). The perpendicular from the center bisects the chord, giving r² = 9² + 5² = 106. The radius and area are uniquely determined by the text.",
+  "sat-5-m2-lower-q21": "D (5.00). The sides simplify to 10x − 18 and 2x + 22, so 8x = 40. The common decimal display keeps the correct option from standing out.",
+  "sat-5-m2-lower-q22": "A (29). Substitution gives p + q = 7 and 3p + q = 11, so p = 2, q = 5, and f(4) = 16 + 8 + 5. The leading coefficient and both constraints are explicit."
+}

@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-m2-lower-q09",
+  "item_hash": "f2ff1293d66e307f0715aa1414ee484d3ea9a01f83ae9d13ddfe66a2f62fd4cb",
+  "slot_hash": "fd0d7d4b8dbefd5a8d9aa4767d810ccb0958c97eef2045d6a99a9039a894e56a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "e4986fc33f7d8c119b0cfc28acb8cb9b81828710",
+  "verdict": "pass",
+  "note": "B is the positive square root of 10201. A subtracts the legs, C adds them, and D leaves the squared length. No calculator is required.",
+  "findings": []
+ }
+]

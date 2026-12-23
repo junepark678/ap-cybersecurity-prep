@@ -30,6 +30,7 @@ from apcy import bc_items as bc
 from apcy import sat_blueprint_constants as K
 from apcy import sat_clues, sat_figures
 from apcy.blueprint import schema_violations
+from apcy.mathtex import MathProblem, split_math
 from apcy.package import canonical_json
 from apcy.rulelib import Violation
 from apcy.versioned import enterable_numeric_key, numeric_key_value
@@ -72,6 +73,7 @@ DIRECTIONS = {
     ],
 }
 CITED = re.compile(r"\bChoices?\s+((?:[A-D](?:,\s+(?:and\s+)?|\s+and\s+)?)+)")
+UNRESOLVED_PARAMETER = re.compile(r"<<[A-Za-z_][A-Za-z0-9_]*>>")
 
 
 # -- reading ------------------------------------------------------------------------------------
@@ -216,6 +218,52 @@ def item_strings(item: dict[str, Any]) -> list[tuple[str, str]]:
     return strings
 
 
+def _payload_strings(value: Any, path: str) -> list[tuple[str, str]]:
+    """Text visible to a student or used as an answer, with its item-relative path."""
+    if isinstance(value, str):
+        return [(path, value)]
+    if isinstance(value, list):
+        return [
+            entry
+            for index, child in enumerate(value)
+            for entry in _payload_strings(child, f"{path}[{index}]")
+        ]
+    if isinstance(value, dict):
+        return [
+            entry
+            for name, child in value.items()
+            for entry in _payload_strings(child, f"{path}.{name}")
+        ]
+    return []
+
+
+def _unresolved_parameter_rules(item: dict[str, Any]) -> list[Violation]:
+    """Reject template markers in authored content while allowing bindings and comparisons."""
+    fields = (
+        "passage",
+        "stem",
+        "rationale",
+        "options",
+        "key",
+        "support",
+        "calculator_path",
+        "figure",
+    )
+    found = []
+    for field in fields:
+        for path, text in _payload_strings(item.get(field), field):
+            for marker in UNRESOLVED_PARAMETER.findall(text):
+                found.append(
+                    Violation(
+                        "item unresolved parameter",
+                        f"{item['id']} {path}",
+                        marker,
+                        "resolved student and answer text",
+                    )
+                )
+    return found
+
+
 # -- the rules of one item ----------------------------------------------------------------------
 
 
@@ -230,6 +278,7 @@ def check_item(
     if slot is None or module is None:
         return [Violation("item slot", where, "no slot", "a slot id of the form")]
     found = _slot_rules(item, module, slot)
+    found += _unresolved_parameter_rules(item)
     section = K.MODULE_SECTION[module["id"]]
     found += _answer_rules(item, slot)
     found += _rationale_rules(item, slot)
@@ -1191,6 +1240,55 @@ def stem_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     return blocks
 
 
+_PLAN_MATH_CHARS = str.maketrans(
+    {"−": "-", "²": "^2", "°": r"^{\circ}", "±": r"\pm{}", "*": r"\times{}"}
+)
+_PLAN_TEXT_LITERAL = re.compile(r"(\\text\s*\{[^{}]*\})")
+_PLAN_NUMERIC_CUBE_ROOT = re.compile(r"∛([0-9]+(?:\.[0-9]+)?)(?!\w|[.,][0-9])")
+
+
+def _project_plain_math(text: str) -> str:
+    """Render numeric cube roots with supported inline math in exported prose."""
+    return _PLAN_NUMERIC_CUBE_ROOT.sub(r"\\(\\sqrt[3]{\1}\\)", text)
+
+
+def _project_math_formula(tex: str) -> str:
+    """Map equivalent operator spellings without translating literal text in a formula."""
+    parts = _PLAN_TEXT_LITERAL.split(tex)
+    parts[::2] = [part.translate(_PLAN_MATH_CHARS) for part in parts[::2]]
+    return "".join(parts)
+
+
+def _project_math_text(text: str) -> str:
+    """Preserve prose, delimiters and any malformed spans for the compiler's diagnostics."""
+    spans = split_math(text)
+    if isinstance(spans, MathProblem):
+        return text
+    if not spans:
+        return _project_plain_math(text)
+    pieces = []
+    previous = 0
+    for _, tex, start in spans:
+        pieces.append(_project_plain_math(text[previous : start]))
+        pieces.append(text[start : start + 2])
+        pieces.append(_project_math_formula(tex))
+        previous = start + 2 + len(tex)
+    return "".join(pieces) + _project_plain_math(text[previous:])
+
+
+def _project_plan_value(value: Any) -> Any:
+    """Translate math only on export. Sealed student packets use the original blocks."""
+    if isinstance(value, str):
+        return _project_math_text(value)
+    if isinstance(value, list):
+        return [_project_plan_value(child) for child in value]
+    if isinstance(value, dict):
+        if value.get("type") in ("math-inline", "math-display"):
+            return {**value, "tex": _project_math_formula(value["tex"])}
+        return {name: _project_plan_value(child) for name, child in value.items()}
+    return value
+
+
 def write_json(path: Path, value: Any) -> None:
     path.write_text(
         json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8"
@@ -1299,12 +1397,15 @@ def plan_source(
                 key: Any = item["key"]
             else:
                 key = item["key"][0] if len(item["key"]) == 1 else list(item["key"])
-            entries.append(entry)
+            entries.append(_project_plan_value(entry))
             if not slot["pretest"]:
                 # A pretest question is presented and not scored: the package carries no key for
                 # it (the compiler's `keys.mismatch` rule), while the record keeps its key and
                 # rationale for review.
-                keys[item["id"]] = {"key": key, "rationale": rationale_text(item)}
+                keys[item["id"]] = {
+                    "key": key,
+                    "rationale": _project_math_text(rationale_text(item)),
+                }
             if "figure" in item:
                 target = out / item["figure"]["svg"]
                 target.parent.mkdir(exist_ok=True)

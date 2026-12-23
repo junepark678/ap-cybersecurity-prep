@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-lower-q05",
+    "item_hash": "a71c599c7ab2106c422e99a164ae170dc02f20bd5d94f7b4695d61438067f8ae",
+    "slot_hash": "4fcfc85faa91a3d1d197cb264188eefac7b3477c3fc6b19cf2922a384c46048c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "a38f3b491f3e8fe3f5f5e8a53b9d8bf9f2f25c61",
+    "verdict": "pass",
+    "note": "C follows directly from the marked point (−2.5, 9), supplied visually and in the text alternative. A repeats the input, B is one unit low, and D is the vertex height.",
+    "findings": []
+  }
+]

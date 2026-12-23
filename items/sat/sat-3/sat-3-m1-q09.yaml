@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q09
+slot:
+  number: 9
+  module: m1
+  domain: M-PDA
+  skill: M-PDA-07
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: choose-design-change-for-causal-inference
+  concept: random-assignment
+  evidence_kind: proposed-experiment
+  direction: identify-causal-design
+stem:
+- type: paragraph
+  text: For 6 weeks, students may choose either a new reading app or the district's usual reading program.
+    The district will compare their reading scores afterward. Which change to its study design would
+    best support a causal conclusion about the app?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Randomly assigning students to the app or the usual reading program makes
+    the groups more comparable before the district compares their later scores, supporting a causal
+    conclusion about the app.
+- type: paragraph
+  text: Choice A is incorrect. A larger self-selected sample may improve precision but does not remove
+    confounding between students who choose different conditions.
+- type: paragraph
+  text: Choice B is incorrect. Measuring scores for longer does not prevent preexisting differences
+    between students from explaining a score gap.
+- type: paragraph
+  text: Choice C is incorrect. A longer, more detailed reading test may improve test quality, but it
+    does not change the fact that students chose their programs, so other differences may explain a
+    score gap.
+distractors:
+- option: A
+  error: larger-self-selected-sample
+  note: A larger self-selected sample may improve precision but does not remove confounding between groups.
+- option: B
+  error: longer-observation-only
+  note: Longer observation does not prevent preexisting differences from explaining a score gap.
+- option: C
+  error: improves-measurement-only
+  note: A longer, more detailed test may improve measurement quality, but it leaves students' choice of
+    program and the resulting confounding unresolved.
+skeleton: Select an experimental design change that supports a causal conclusion about an intervention.
+params:
+  weeks: 6
+task: Which change to its study design would best support a causal conclusion about the app?
+bindings:
+- in: stem
+  text: For <<weeks>> weeks, students may choose either a new reading app or the district's usual reading
+    program. The district will compare their reading scores afterward. Which change to its study design
+    would best support a causal conclusion about the app?
+options:
+  A: Recruit more students and let each student choose whether to use the app.
+  B: Keep the groups as they are and measure their scores for a longer period.
+  C: Use a longer, more detailed reading test for both groups.
+  D: Randomly assign students to the app or usual reading program, then compare scores.
+key: D

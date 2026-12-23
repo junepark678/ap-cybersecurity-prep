@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: graph-linear-quadratic-system
+  concept: positive-intersection
+  evidence_kind: two-function-plots
+  direction: find-coordinate
+stem:
+- type: paragraph
+  text: Use a graphing calculator to graph \(y=(x-1)^{2}\) and \(y=2x+3.25\). At which positive x-coordinate do the graphs cross?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The graphs cross at x=−0.5 and x=4.5, so the positive crossing is x=4.5. At x=4.5, the quadratic gives (4.5−1)²=12.25 and the line gives 2(4.5)+3.25=12.25. Expand the calculator view to include y=13 so the positive crossing is visible.'
+- type: paragraph
+  text: Choice A is incorrect. It selects the other crossing, at x=−0.5; both expressions give 2.25 there.
+- type: paragraph
+  text: Choice B is incorrect. It gives the quadratic's vertex x-coordinate, 1. The quadratic gives 0 and the line gives 5.25 there, so the graphs do not cross.
+- type: paragraph
+  text: Choice C is incorrect. The line's y-intercept is the point (0, 3.25), so 3.25 is its y-value when x=0. Choice C mistakes that y-value for the x-coordinate of an intersection. At x=3.25, the quadratic gives 5.0625 and the line gives 9.75, so the graphs do not cross there.
+distractors:
+- option: A
+  error: selects-negative-intersection
+  note: At the other crossing x=−0.5, both plotted functions give y=2.25.
+- option: B
+  error: selects-nonintersection
+  note: At the quadratic's vertex x=1, the plotted y-values are 0 and 5.25, so the graphs do not cross there.
+- option: C
+  error: graph-reading-error
+  note: The line's y-intercept is (0, 3.25), so 3.25 is a y-value at x=0, not an intersection's x-coordinate. At x=3.25, the plotted y-values are 5.0625 and 9.75, so the graphs do not cross there.
+skeleton: Read the positive intersection of a quadratic graph and a line graph.
+params:
+  power: 2
+  slope: 2
+  intercept: 3.25
+  shift: 1
+task: At which positive x-coordinate do the graphs cross?
+bindings:
+- in: stem
+  text: Use a graphing calculator to graph \(y=(x-<<shift>>)^{<<power>>}\) and \(y=<<slope>>x+<<intercept>>\). At which positive x-coordinate do the graphs cross?
+- in: path
+  text: (x-<<shift>>)^<<power>>
+- in: path
+  text: <<slope>>*x+<<intercept>>
+options:
+  A: '-0.50'
+  B: '1.00'
+  C: '3.25'
+  D: '4.50'
+key: D
+calculator_path:
+- op: plot
+  expr: (x-1)^2
+  reads: Plot the shifted quadratic function.
+- op: plot
+  expr: 2*x+3.25
+  reads: Plot the linear function, expand the view to include y=13, and locate their positive intersection.

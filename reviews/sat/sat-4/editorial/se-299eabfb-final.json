@@ -1,0 +1,31 @@
+[
+ {
+  "item": "sat-4-r2-upper-q17",
+  "item_hash": "4ad3de7c080e88f957898cdc85bc350b345919bfc7b182edbc80505208ed80c4",
+  "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+  "verdict": "revise",
+  "note": "B literally produces “port registersand then checked those dates.” Add a leading space to B and correct its rationale to quote “and then checked those dates” and explain the shared subject.",
+  "findings": [
+   "B is the intended compound predicate, but literal substitution fuses registers and and. Add one leading space to B and preserve it through rendering and substitution. Leave the comma and semicolon in the other choices adjacent to registers.",
+   "The B rationale quotes “And then checked the dates,” which differs from the option. Quote “and then checked those dates” and explain that both past-tense verbs share “One clerk” and that “those dates” refers back to “the dates in each log.”"
+  ]
+ },
+ {
+  "item": "sat-4-r2-upper-q23",
+  "item_hash": "5e9043d724646f0d5d3067fcb2ade88934f6e3eb787966d4bcc63a1838f2955e",
+  "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+  "verdict": "pass",
+  "note": "D correctly ties the bend comparison to unequal starting condition and adjustment logs to unequal inspection frequency. A conflicts with the common end-point count. B and C overstate what the data establish.",
+  "findings": []
+ }
+]

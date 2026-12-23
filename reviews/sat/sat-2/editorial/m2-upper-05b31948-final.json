@@ -1,0 +1,72 @@
+[
+ {
+  "item": "sat-2-m2-upper-q10",
+  "item_hash": "2c2e34e364876a7f0ef459bdc090a976b9e44842760e0680d9a681bbbcc7b26e",
+  "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "revise",
+  "note": "B. The visual gives −4, −1, and 2, summing to −3. The student text alternative omits the right-hand y=−1 crossing and gives neither the quadratic shape nor the symmetry needed to recover it.",
+  "findings": [
+   "Identify g as a downward-opening parabola in the student long description and retain the marked vertex (−1, 8) and level point (−4, −1). The reader can then reflect the marked point about the vertex axis to recover the unmarked input."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q15",
+  "item_hash": "c8818c1f613890ba389dd1bcac465157baa4e5991b8dd1b4725c8b428816e5df",
+  "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "revise",
+  "note": "16 is correct. The check at x=16 gives both quotes $36 too high. The distractor note for 6 describes treating $24 as the order size, which would give 24.",
+  "findings": [
+   "Replace the check values at x=16 with A=271/2 dollars and B=223/2 dollars. Their difference is 24 dollars.",
+   "Explain 6 by omitting the $40 fixed-price difference and solving 4x=24 after correctly finding the $4-per-unit difference."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q16",
+  "item_hash": "41a0ebb1a9a10a7d20de9f7d69dfd62a04ecaededddcdc0e64afd9c1a097bf36",
+  "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "pass",
+  "note": "B. At x=1, −10−2k=−14 gives k=2. Expanding and subtracting gives x²−15. All alternatives agree at x=1, and each keyed exponent error expands to its stated option.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q20",
+  "item_hash": "4268403bea9bc902ff8aca4bc3d598a155b2a0c44cf30d5d3400f1f4a258862b",
+  "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "pass",
+  "note": "B. Perimeter and width difference give 14×12, and either clearance pair gives radius 5. The keyed calculator expression gives 93. The stated extra strip, wrong clearance, and circumference errors give 81, 120, and 138.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q22",
+  "item_hash": "37388cc22c7868e702f2f47e62b00c0e1aa66830a4ccf503b3f4672588834f6b",
+  "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "pass",
+  "note": "C. Positivity selects s=4. The x-zeros 1 and −10 sum to −9. A is the shifted product, B repeats f(0), and D reports the intermediate shift.",
+  "findings": []
+ }
+]

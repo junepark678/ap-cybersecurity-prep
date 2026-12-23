@@ -1,0 +1,5 @@
+{
+  "sat-2-m2-lower-q02": "C. The rate is (21 − 1)/(8 − 0) = 2.5 liters per minute. The rendered labels (0, 1) and (8, 21) are legible next to their dots, and both points are also given in the long description. ‘Curve line’ is awkward wording but does not impede the calculation.",
+  "sat-2-m2-lower-q10": "C. Factoring gives (x − 8)(x − 15), and 8 is the smaller zero. The rendered labels (8, 0) and (15, 0) sit above and to the right of their respective intercept dots, with no overlap. The long description identifies both crossings, just as the drawing labels them.",
+  "sat-2-m2-lower-q14": "7. External tangency puts P between O and Q, so PQ = OQ − OP = 10 − 3 = 7. In the render the OQ = 10 label is centered over the full center-to-center segment, and 3 is centered over OP. SVG centers are 240 px apart and the two radii are 72 px and 168 px, consistent with the stem. The stem and the text alternative identify the segments and centers."
+}

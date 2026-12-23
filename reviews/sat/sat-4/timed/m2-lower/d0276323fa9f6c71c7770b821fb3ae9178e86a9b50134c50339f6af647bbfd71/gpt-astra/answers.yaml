@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 7c867ad7fda57c4a4e4cad0c1d27734150d20785a2a0465c04ddf00fc30017ae
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distributing 4 gives 8x + 12. Subtracting 2x gives 6x + 12."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations eliminates y, giving 3x = 18 and x = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The circumference is π times diameter PQ, or 22π meters."
+  elapsed_seconds: 17
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "Divide 3,500 by the 1,000 millimeters per meter to get 3.5 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The marked point is (−2.5, 9), so its output is 9."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "A loses 5x liters while B gains 2x. Strictly less gives 87 − 5x < 24 + 2x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Factoring gives (x − 7)(x + 2) = 0. The positive root is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtract 5 to get 3x = 24, then divide by 3 to get 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Multiply length and width to find 3 × 11 = 33 square centimeters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The graphs cross at x = −0.5 and x = 4.5. The positive crossing is (4.5, 12.25)."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The rate is (23 − 11)/(6 − 2) = 3 kg per minute. Starting at 5 kg, the hopper reaches 50 after (50 − 5)/3 = 15 minutes."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "After the discount the price is 80 × 0.85 = 68 dollars. Tax brings the total to 68 × 1.08 = 73.44 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Distributing gives 6x − 8 + 5x + 10, which combines to 11x + 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "By the exterior angle theorem, angle QPR plus 40° equals 125°, so angle QPR is 85°."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "The slope is −4/7. Increasing x by 7 decreases y by 4, so Q has y-coordinate 11 − 4 = 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substituting gives f(5) = 31 and f(0) = 16. Their difference is 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Expanding and collecting terms gives 5x < 40, so x < 8. The greatest integer below 8 is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "The graphs of y = x² and y = 4x + 9 cross at a positive x just above 5.60, which rounds to 5.6."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Among the 6 + 14 = 20 reminder recipients, 6 attended, so the fraction is 6/20 = 0.300."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The mast height is 24 sin(30°) = 12 meters. The cable is the hypotenuse of a right triangle with legs 12 and 16, so its length is √(144 + 256) = 20 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Simplifying gives 2x − 2 = (3x + 1)/2. Multiplying by 2 gives 4x − 4 = 3x + 1, so x = 5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The inner expression is x² + 2x − 8. Multiplying by x − 2 cancels the quadratic terms, leaving x³ − 12x + 16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

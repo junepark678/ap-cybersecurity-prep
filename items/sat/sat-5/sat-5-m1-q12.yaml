@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q12
+slot:
+  number: 12
+  module: m1
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: derive-hypotenuse-then-sine-from-tangent
+  concept: right-triangle-trigonometry
+  evidence_kind: side-lengths
+  direction: find-exact-sine
+stem:
+- type: paragraph
+  text: In a right triangle, the tangent of an acute angle is 16/63. What is the sine of the angle?
+rationale:
+- type: paragraph
+  text: Tangent is opposite divided by adjacent, so the legs can be represented as 16 and 63. The hypotenuse
+    is √(16² + 63²) = √4,225 = 65. Sine is opposite divided by hypotenuse, so sin θ = 16/65, already
+    in lowest terms.
+distractors:
+- value: 16/63
+  error: uses-adjacent-as-hypotenuse
+  note: Uses the adjacent leg as the hypotenuse in the sine ratio.
+- value: 63/65
+  error: uses-adjacent-as-opposite
+  note: Uses the adjacent leg, rather than the opposite leg, in the sine numerator.
+- value: 65/16
+  error: reverses-sine-ratio
+  note: Finds the hypotenuse correctly, then divides the hypotenuse by the opposite leg instead of dividing the opposite leg by the hypotenuse.
+params:
+  opp: 16
+  adj: 63
+skeleton: Represent the legs using the tangent ratio, find the hypotenuse with the Pythagorean theorem,
+  then form sine as opposite divided by hypotenuse.
+task: What is the sine of the angle?
+bindings:
+- in: stem
+  text: In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. What is the sine of the angle?
+key:
+- 16/65

@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-4-m2-upper-q18",
+    "item_hash": "7c117d5634f79402cb804f9d7e5583fd12bce295567e72010496f710fc93e9c3",
+    "slot_hash": "b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "The key 50 and all three modeled errors check out. The quadratic-line difference is exactly twice the equation in sat-5-m2-lower-q16, so that peer supplies both roots and the midpoint input.",
+    "findings": [
+      "Change the coefficients so the reduced difference equation and its roots differ from the peer. Recompute the midpoint, gap, accepted response, three modeled errors and every calculator step."
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people:
+    - Leena Ortiz
+fingerprint:
+  task_shape: sentence-conventions
+  concept: infinitive-purpose
+  evidence_kind: sentence-syntax
+  direction: connect-action-to-purpose
+passage:
+  kind: text
+  paragraphs:
+  - At a mountain weather station, technician Leena Ortiz prepared a display of a handwritten snow log
+    and the brass gauge used to take the measurements. Visitors can check the ______ see which marks
+    on the gauge correspond to the numbers in the log.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: label to
+  B: label; to
+  C: 'label: to'
+  D: label. To
+key: A
+support:
+  convention: infinitive-of-purpose
+  quotes:
+  - Visitors can check the ______ see which marks on the gauge correspond to the numbers in the log.
+rationale:
+- type: paragraph
+  text: Choice A is correct. The infinitive “to see” explains the purpose of checking the label and
+    continues the clause without punctuation.
+- type: paragraph
+  text: Choice B is incorrect. “To see which marks on the gauge correspond to the numbers in the log”
+    cannot stand as an independent clause after a semicolon.
+- type: paragraph
+  text: Choice C is incorrect. The infinitive gives the purpose of checking the label. A colon would
+    separate that closely connected phrase as if it were an independent explanation or list.
+- type: paragraph
+  text: Choice D is incorrect. A period would leave the infinitive phrase beginning “To see” as a fragment.
+distractors:
+- option: B
+  error: semicolon-before-infinitive
+  note: “To see which marks on the gauge correspond to the numbers in the log” cannot stand as an independent
+    clause after a semicolon.
+- option: C
+  error: colon-within-purpose-phrase
+  note: The infinitive gives the purpose of checking the label. A colon would separate that closely
+    connected phrase as if it were an independent explanation or list.
+- option: D
+  error: infinitive-fragment
+  note: A period would leave the infinitive phrase beginning “To see” as a fragment.

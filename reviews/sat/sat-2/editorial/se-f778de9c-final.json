@@ -1,0 +1,228 @@
+[
+  {
+    "item": "sat-2-r1-q18",
+    "item_hash": "5bbcb74577812c94a598d098007553e7be5c3a4a3514760089b1062f77809923",
+    "slot_hash": "919a5acb300c8a2e627696129b60d5a55da422fa80bbcee58f540bcdb82c8501",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "A is uniquely correct. The D rationale puts the comma between the relative clause and its head noun, but the comma actually separates the complete subject from frames.",
+    "findings": [
+      "Correct the D rationale to say that the integrated that-clause remains part of the subject and the trailing comma wrongly separates that whole subject from frames. The distractor note already gives the correct explanation."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q22",
+    "item_hash": "e686c44ecc6f21e4d7ff5aa9e8503939d7fc831806d721ae3f2b029226a833ec",
+    "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "C gives the only valid boundary after the first clause and its although modifier. The choices test RW-S-01 punctuation, creating a mismatch with the frozen RW-S-02 skill.",
+    "findings": [
+      "Keep the frozen RW-S-02 skill and recast the blank to test form or structure. An example would fix the punctuation and place the blank at the changing sediment measure’s finite verb, with tense or agreement distractors that compete in context.",
+      "Refresh the supporting evidence after the rewrite. For the current punctuation task, cite ‘the light readings remained stable’ as the second independent clause and identify the first clause’s although modifier."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q24",
+    "item_hash": "209439bc281a4c7908e096eaa2cd8785e4c580fe37c4d86931ce3c4d37ec73fd",
+    "slot_hash": "fc66a9c21f27e0f7b788847cf3758154d9894589f404c703e5d5ccaaa74b1d24",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "C chooses the only adhesive shown to lift cleanly and meet the trial’s bond minimum. A misstates the relation as reversal, while B and D choose the residue-leaving adhesive.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q16",
+    "item_hash": "df7a556213878ee21d748d9caba2346c931f94c036904a65362e6f49f87df086",
+    "slot_hash": "524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "Literal C leaves a space before the semicolon. D supplies a grammatical because-clause once spacing is fixed, and the support quote includes the absent phrase ‘its pages are numbered.’",
+    "findings": [
+      "Remove the space before the blank so C inserts directly after ‘interpretations.’",
+      "Replace D with a grammar-based distractor, such as a period with the lowercase ‘it’ fixed in the passage. The current because-clause is grammatical and relies on a semantic objection under a conventions stem.",
+      "Replace the stale support with the two actual independent clauses and update D’s rationale and distractor note to match the new choice."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q22",
+    "item_hash": "3a46da23781ca1a136f36fdb97764105c5f904f3aeb5db40047becb9c9073d26",
+    "slot_hash": "1ad02523311420d71af8b096206c23c79a77e93bd4f413f4853a334e999f263f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "D correctly concedes that Saturday market use is still possible. The support quote stops at ‘more use’ and omits both the weekday qualifier and the Saturday workaround.",
+    "findings": [
+      "Replace the truncated quote with exact excerpts covering the weekday design preference and the Saturday street closure. Both are needed to substantiate the keyed concession."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q23",
+    "item_hash": "eaf4368dc7c1616cf03570a23ec88146cf1cc10139c209b4196e038b552434cb",
+    "slot_hash": "268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "B cautiously connects the recorded orientation to finding the map. The floor plan and staffing stayed constant, and the other options infer a replacement, staffing change, or attendance effect absent from the comparison.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q26",
+    "item_hash": "8b96d0e9e39ad929232edd8dda8e39c03ef98aa7d68da3ccd37da705aa59f0be",
+    "slot_hash": "339379c7e3c206de22525509db7de6dcdd379202d97e1f49b26577245af212b1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "B reports visibility up to 27 kilometers on clear nights, as note 3 specifies. A and C report other features, and D adds storm performance absent from the notes.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q16",
+    "item_hash": "516e69cfb477ce48c684ab08a63fd491e5ad2f9ea16a174e7e9491a3a9ccc382",
+    "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "C marks the singular council as possessor. The minutes identify one council, and A denotes plural owners while B and D omit the possessive marker.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q18",
+    "item_hash": "3c754698e11b9665ab9953871a4515a2dad7ed5d0270a4c5561d67faf3c982fe",
+    "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "D introduces three parallel protocol actions after a complete clause. A leaves which without a finite predicate, and B/C detach the list as a fragment.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q19",
+    "item_hash": "d9efe1b3f3751a7dfb44574b7abf128f248a19b3c90e893b3fc9111e05ebdbb8",
+    "slot_hash": "00e5f41a9b81eea755a60c3d0cb786257d8175411e4128140c02781e560797ee",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "C pairs had run with might have moved for the unreal condition of the finished shuttle trial. The other forms fail to express that past counterfactual.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "4e0ed5a9062995a9807abc0c0b83217ecf82d0832063bbb31509dc71ba0cc12a",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "A correctly places completion before the 1941 opening. Two support entries quote absent wording about a ‘last surviving program’ and ‘When the clinic opened in 1941.’",
+    "findings": [
+      "Replace both stale entries with literal excerpts from ‘a program dated 1940 identifies that season as the organizers’ fifth and final one’ and ‘by the time the clinic opened in 1941.’"
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "8f22c2152a211191aa7710202f1ca01f77b488c1782abf91961b1b4eb686ddd0",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "D agrees with the nearer singular subject label. The rationale incorrectly locates notes inside the relative clause even though notes is the first coordinated subject and antecedent of which.",
+    "findings": [
+      "Correct the D rationale to distinguish the more distant plural subject ‘survey notes’ from ‘observers’ inside the relative clause and explain that ‘label’ is the nearer coordinated subject."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "9760a9db6520fba5679fb0d173f4ef4fe97e8f81426aa11610f9eb0f8636b6da",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "C marks the touring consequence of carrying the compact set in one wagon. The final sentence draws a broader conclusion from the added performances.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "4e5d019b2240ff67c54715172c251a4e543466eda1be2fad400c630fb5508eb2",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "revise",
+    "note": "D can express the consequence of too few tags to test mammal dispersal. Keyed A also repeats sat-2-r2-upper-q22’s same-module ‘Specifically’ pattern for a documented result plus an unresolved question.",
+    "findings": [
+      "Rewrite the final link so it specifies an actual detail introduced only after the blank. For example, introduce the study’s distance categories and then define the exact threshold for a seed to count as beyond the plots. A recovery shortfall must no longer cause the final claim.",
+      "Change the neighboring items’ repeated evidence-question structure and overlapping distractors. Keep the new keyed A only if the definition clearly requires specification, and retest the replacements for B and D against the rewritten context."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q25",
+    "item_hash": "3129f522e544969d7463aedb5acbebe9f785ee6d24bf4380bc03d41bf2bd8b91",
+    "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "D draws a recommendation from the same-width bells’ differing sustain and the limits of isolating alloy or thickness. The final sentence gives neither an example, a contrast, nor an intervening event.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q27",
+    "item_hash": "3acaa30aeaec1fe84594c8a7ed825b36ffae328efd093957d673aff389b0c71a",
+    "slot_hash": "6e5259138d7e7a71721e6990d9edf9a28432d9c602707d728d154ecfd2f99a8b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f778de9c4c39b72c0ce5f421265b5a9935c35a4e",
+    "verdict": "pass",
+    "note": "C combines the 18% count decrease and changed species mix with the common survey setup and explicit causal limit. A infers a cause, B contradicts the count, and D reverses the rain counts.",
+    "findings": []
+  }
+]

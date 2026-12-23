@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: contextual-cubic-equation
+  concept: cube-root-volume-equation
+  evidence_kind: contextual-equation
+  direction: find-variable
+stem:
+- type: paragraph
+  text: A cube-shaped container has an interior volume of 729 cubic centimeters. Its interior edge length, \(x\), satisfies \(x^3=729\). What is the interior edge length, in centimeters?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Since the container is a cube, its volume is x³. Solving x³ = 729 gives x = ∛729 = 9 centimeters.
+- type: paragraph
+  text: 'Choice B is incorrect. Takes the square root of 729, giving 27, instead of taking its cube root.'
+- type: paragraph
+  text: 'Choice C is incorrect. Reports x², the area of a square base, as the edge length; 9² = 81.'
+- type: paragraph
+  text: 'Choice D is incorrect. Divides the volume by 3 instead of taking a cube root: 729 ÷ 3 = 243.'
+distractors:
+- option: C
+  error: reports-square-base-area
+  note: 'Reports x², the area of a square base, as the edge length; 9² = 81.'
+- option: D
+  error: divides-volume-by-three
+  note: 'Divides the volume by 3 instead of taking a cube root: 729 ÷ 3 = 243.'
+- option: B
+  error: reports-square-root
+  note: 'Takes the square root of 729, giving 27, instead of taking its cube root.'
+skeleton: Model the volume of a cube with a nonlinear equation and find its positive interior edge length.
+params:
+  volume: 729
+  power: 3
+task: What is the interior edge length, in centimeters?
+bindings:
+- in: stem
+  at: '0'
+  text: A cube-shaped container has an interior volume of <<volume>> cubic centimeters. Its interior edge length, \(x\), satisfies \(x^<<power>>=<<volume>>\). What is the interior edge length, in centimeters?
+options:
+  A: '9.0'
+  B: '27.0'
+  C: '81.0'
+  D: '243.0'
+key: A

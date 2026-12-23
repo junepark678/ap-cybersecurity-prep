@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: relative-and-main-verb-agreement
+  concept: identifying-a-defect-in-a-print
+  evidence_kind: plural-antecedent-and-singular-head
+  direction: agree-two-verbs-with-distinct-subjects
+passage:
+  kind: text
+  paragraphs:
+  - A printmaker is trying to determine whether a faint double line in a series of prints came from
+    a defect in the press. The spacing of the two grooves that ______ exactly the distance between the
+    two lines on each print.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: runs across the underside of the block matches
+  B: run across the underside of the block matches
+  C: run across the underside of the block match
+  D: runs across the underside of the block match
+key: B
+support:
+  quotes:
+  - The spacing of the two grooves that ______ exactly the distance
+  - a faint double line
+  convention: subject-verb-agreement-in-restrictive-and-main-clauses
+rationale:
+- type: paragraph
+  text: Choice B is correct. The relative clause describes the two grooves, so its verb is “run.” The
+    subject of the main clause is the singular “spacing,” which takes “matches.”
+- type: paragraph
+  text: Choice A is incorrect. The two grooves run across the block. The singular “runs” fails to agree
+    with the plural antecedent of “that.”
+- type: paragraph
+  text: Choice C is incorrect. “Run” agrees with the grooves, but it is their spacing that matches the
+    distance. The singular subject requires “matches.”
+- type: paragraph
+  text: Choice D is incorrect. “Runs” treats the grooves as singular, and “match” treats their spacing
+    as plural. Both forms reverse the required agreement.
+distractors:
+- option: A
+  error: singular-relative-verb
+  note: The two grooves run across the block. The singular “runs” fails to agree with the plural antecedent
+    of “that.”
+- option: C
+  error: plural-main-verb
+  note: “Run” agrees with the grooves, but it is their spacing that matches the distance. The singular
+    subject requires “matches.”
+- option: D
+  error: switched-agreement
+  note: “Runs” treats the grooves as singular, and “match” treats their spacing as plural. Both forms
+    reverse the required agreement.

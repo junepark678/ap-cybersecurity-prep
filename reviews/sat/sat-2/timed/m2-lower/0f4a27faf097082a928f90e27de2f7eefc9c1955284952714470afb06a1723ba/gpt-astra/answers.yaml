@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 3132c8d476d613f6dc4976ba8bbaea7c6b2582551d268c293d64b883c7b4e4fb
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Factoring gives (x-1)(x-4)=0. The larger root is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The labeled points give a slope of (21-1)/(8-0)=2.5 liters per minute."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The exterior angle equals the sum of the remote interior angles, 23°+34°=57°."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares slope is 16.5/5=3.3. Using the means (2.5,9.75), the predicted depth is 9.75+3.3(5-2.5)=18 meters."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The two cost graphs intersect at (21,496) for n≥0, so both plans cost $496 for 21 posters."
+  elapsed_seconds: 13
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "7"
+  reasoning: "Subtract the mileage charge from the total to get 31-3(8)=7 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "20"
+  reasoning: "By the difference of squares, the expression equals 10(2x)=20x, so a=20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Equating the two expressions for y gives 2x+1=-x+10, hence 3x=9 and x=3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The Pythagorean theorem gives √(9²+12²)=√225=15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The labeled x-intercepts are (8,0) and (15,0), so the smaller zero is 8."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Comparing volunteers with similar starting scores reduces the influence of baseline differences on the treatment comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The total cost is 18+6n dollars. At most 78 means 18+6n≤78."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The equation is (x-7/2)²=0, so x=3.5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "7"
+  reasoning: "External tangency gives OP+PQ=OQ, so the second radius is 10-3=7."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "19"
+  reasoning: "Multiplying by 4 gives 3x-5=2x+14, so x=19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Distributing and collecting terms gives (10-6+4)x-6-12-7=8x-25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "In f(x)=3x+b, the given point yields b=17-3(6)=-1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "9"
+  reasoning: "Completing the square gives y=(x+4)²-9. The minimum is -9, so a shift up 9 units brings the vertex to the x-axis."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The customer pays 75% of 3×4 dollars, or 0.75×12=$9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The width is 30/2-9=6 cm and the height is 810/(9×6)=15 cm. Both bases and the four sides total 2(9×6)+30×15=558 cm²."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "A feasible y requires 3x+8<k-x, so k>4x+8≥16. The smallest possible integer is 17, attained with x=2 and y=15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Substituting (2,-6) in y=a(x-4)²-10 gives a=1. At y=-3 the x-values are 4±√7, so the horizontal distance is 2√7≈5.3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

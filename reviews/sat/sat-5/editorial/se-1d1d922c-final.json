@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q23",
+    "item_hash": "4019bf43fd3d03f3b8e6b0ea4e6aa4f79f70b9e1345181a47a637e668f1b0348",
+    "slot_hash": "ab53d672a530d5d60e808e6722bdc17ea4e40fff69d00bc9220d29bf535a5b2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "C signals that unanimous recognition was followed by a split in interpretation. A falsely implies causation, B suggests restatement, and D suggests illustration.",
+    "findings": []
+  }
+]

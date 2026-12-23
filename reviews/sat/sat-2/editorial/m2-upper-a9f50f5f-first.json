@@ -1,0 +1,6 @@
+{
+  "sat-2-m2-upper-q02": "D (0). The line crosses the horizontal axis halfway between the x = 2 and x = 4 ticks, so its ordinate at x = 3 is 0. The exact crossing is already identified in the long description, which removes the graph-location step. The single plotted line is identifiable, although it has no f label.",
+  "sat-2-m2-upper-q10": "B (4). The SVG and description give vertex (2, 7) and marked point (0, −1). Reflecting that point across x = 2 gives (4, −1). The description's roots refer to y = 0, a different level, and leave the symmetry inference intact.",
+  "sat-2-m2-upper-q19": "A (9.5000). The two fills add 25 + 70 = 95 liters. Two fifths remain, giving 38 liters or 9.5 gallons using the stated conversion.",
+  "sat-2-m2-upper-q21": "B (7). Dividing by each negative coefficient gives x ≥ −2.5 and x < 5. The integers from −2 through 4 inclusive satisfy both."
+}

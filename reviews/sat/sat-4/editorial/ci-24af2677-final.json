@@ -1,0 +1,83 @@
+[
+  {
+    "item": "sat-4-r1-q10",
+    "item_hash": "9d7fd70657ef0a1dd061e67b817c3d390064a73a7693ac10cce4a566b4b08602",
+    "slot_hash": "a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "A preserves the violet catch advantage in both habitats and the unresolved wavelength-versus-area explanation. Switching positions does not measure reach.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "13487bb78f7628538396b2f2b140f72da0e624f2a2bbd132cfc5ba48f288c6d3",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "B is correct and the SVG agrees with the descriptions. A’s 4 mL is not explained by a covered denominator, and D wrongly says 18−12 is 12 mL.",
+    "findings": [
+      "In A’s rationale and distractor record, explain that 4 mL results if 20 mL of uncovered moist loss is subtracted from the dry reduction of 24 mL, instead of subtracting the moist reduction of 8 mL. Update the error category to match.",
+      "In D, change the choice to “Dry plots; 6 mL” and explain in both records that 18−12 compares covered losses across plots instead of comparing the two within-plot cover reductions. Keep B keyed at 16 mL."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q15",
+    "item_hash": "bf14ca2063b0db5030ced5f702f50c5c9a12431035519fb3c7f42bfbf4cfe314",
+    "slot_hash": "49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "B connects the temporary rise to possible relief-seeking and respects the limit of unnamed district totals. The later decline cannot identify the households involved.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q04",
+    "item_hash": "dd87ce1229e0445350a09caa9ce36abffccd5013c633f19a63b435dcf9950c21",
+    "slot_hash": "839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "D describes repeatable activation readings. The missing reference check rules out an established calibration, and wind affects the opening width rather than the trigger reading.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "f49f2f5a302528edb0e7e14d78d7a13cc4c1706c0538fd89164bca330c3fdd4a",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "B captures the accessibility problem signaled by visitors’ requests to explain the specialist terms. The painter attribution and analysis-based date make the label precise.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "6b3d20ddbb5fd8b872d7e02b563649f4b75adcf6b7347fa9b1c1354fa0aff384",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "pass",
+    "note": "C tracks the timetable through all three scenes, from being put away, to helping one child, to being displayed for the town.",
+    "findings": []
+  }
+]

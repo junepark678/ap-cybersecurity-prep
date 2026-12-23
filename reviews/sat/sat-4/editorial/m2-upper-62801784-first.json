@@ -1,0 +1,6 @@
+{
+  "sat-4-m2-upper-q10": "D (8). Equating the expressions gives x² − 2x − 48 = (x − 8)(x + 6) = 0. The roots are 8 and −6, and the stem specifies the positive root. Two choices are positive, so sign alone does not identify the key.",
+  "sat-4-m2-upper-q11": "A (47 °C). From (2, 71) and (8, 53), the rate is −18/6 = −3 °C per minute. Continue from 53 for two minutes to get 47. The SVG ends at minute 8 and matches the description. The stem explicitly extends the same rate through minute 10, so the answer can fall below the plotted scale.",
+  "sat-4-m2-upper-q16": "B (13). Equal values at −3 and 5 put the axis of symmetry at 1. Then f(x) = a(x − 1)² + 9 and 25 = 16a + 9, so a = 1 and f(−1) = 13. The three values determine a unique quadratic.",
+  "sat-4-m2-upper-q20": "D (0.724). In right triangle ADB, AB = 29 is the hypotenuse and AD = 20 is adjacent to angle A. Thus BD = √(29² − 20²) = 21 and sin A = 21/29 ≈ 0.7241379. D lies on AC, so angle BAD is angle A of ABC."
+}

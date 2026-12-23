@@ -1,0 +1,100 @@
+[
+ {
+  "item": "sat-5-r2-lower-q15",
+  "item_hash": "c20bb916bc6a001b252707fe98a609237ed7178a263ade28b9bbaeb4393ec091",
+  "slot_hash": "d4b50e671812f2e9a52de61c02147b3f619cb1ac26ae0909ddd60335dcd73d3e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "revise",
+  "note": "D uniquely ends the sentence. Fixed capitalized The cues D, and the rationale mislocates and after few.",
+  "findings": [
+   "Move the following subject into the alternatives and give each alternative capitalization appropriate to its attempted construction.",
+   "Rewrite the B explanation to identify the fused clauses and the C explanation to say that and follows minutes and lacks the comma expected before the second independent clause."
+  ]
+ },
+ {
+  "item": "sat-5-r2-lower-q16",
+  "item_hash": "2bb2c65d4b3c91bba17b8b15282279a3680ecd2c1613a37ddf43d1777208132d",
+  "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "revise",
+  "note": "A preserves the prepositional phrase. Each scanned map is the object of of, which the D rationale and distractor note misidentify.",
+  "findings": [
+   "In both explanations for D, say the comma separates of from its object, each scanned map."
+  ]
+ },
+ {
+  "item": "sat-5-r2-lower-q18",
+  "item_hash": "8ed6acf2413a1ac078d1fe9f19903e602665480b2d7ed5b1b6f8b709f850ea42",
+  "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "pass",
+  "note": "D closes the sensor description after barrier and marks the end of the introductory purpose phrase after reliable.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-lower-q25",
+  "item_hash": "06cc3bbecc1753c8b2d112cd718af496ebd8393fd6132fa51a8b9841233bba15",
+  "slot_hash": "62a04a43d2dfaf6038161958d59aa79487a1566a6ad1384fe5ec3dc805199046",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "pass",
+  "note": "A combines the landing access problem with bus access to the square. B and C omit required details and overstate the awnings note. D omits the cause of the move.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q16",
+  "item_hash": "0f39d8ccb28835d5b7bc726656bae49bc7c56a50748f10fc26b189e646e93b93",
+  "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "revise",
+  "note": "A is correct, but adjacent sat-5-r2-upper-q15 uses the same recorded-result noun plus lowercase explanatory clause, the same key position, and overlapping errors.",
+  "findings": [
+   "Replace the tested boundary in q16 with a different medium-demand punctuation construction. Its colon, comma splice and unusable lowercase continuation duplicate the reasoning immediately rehearsed by q15."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q20",
+  "item_hash": "06a45f19c1b85f9d977ef8151c276bfe8963fb9635280d7b16103f1d770947e8",
+  "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "pass",
+  "note": "B agrees with postposed two brass pins and then singular one. A, C and D represent the other three combinations.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q25",
+  "item_hash": "9d5f156ae0bb8bb7d0233885389de9860e19e71a34e68124c179ac8b1dc81beb",
+  "slot_hash": "b5c52a12c7faf155fba0e2f763bd669f3a44b94fc50c3cfc2087e34857e5698a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "184d61620d5896dadbc8c527f4c94f14ba45c299",
+  "verdict": "pass",
+  "note": "A connects transcription and tagging to the stated cross-occupation comparison. B, C and D each substitute an unsupported detail.",
+  "findings": []
+ }
+]

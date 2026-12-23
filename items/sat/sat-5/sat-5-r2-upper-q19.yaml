@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: subject-agreement-in-inverted-past-clause
+  evidence_kind: inversion-and-completed-event
+  direction: singular-subject-after-locative-phrase
+passage:
+  kind: text
+  paragraphs:
+  - In a 1996 account, an archivist checked the 1912 register against a later transcript. During
+    that inspection, on the shelf beside nearby labeled boxes ______ the only copy containing a
+    clause omitted from the earlier version; it was moved into storage afterward.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: was
+  B: were
+  C: is
+  D: are
+key: A
+support:
+  quotes:
+  - In a 1996 account, an archivist checked the 1912 register against a later transcript. During
+    that inspection, on the shelf beside nearby labeled boxes
+  - the only copy containing a clause omitted from the earlier version.
+  convention: subject-verb-agreement-and-tense
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sentence places its subject after the locative phrase “on the shelf
+    beside nearby labeled boxes.” Copy is singular, so was agrees with it. The 1996 account and the
+    statement that the copy was later moved into storage bound its location to that past inspection.
+- type: paragraph
+  text: Choice B is incorrect. Were is plural and does not agree with the singular subject copy.
+- type: paragraph
+  text: Choice C is incorrect. Is has the right singular agreement, but the account limits the copy's
+    presence on the shelf to the 1996 inspection and says it was later moved into storage, so the
+    present tense is not appropriate.
+- type: paragraph
+  text: Choice D is incorrect. Are is plural and does not agree with the singular subject copy.
+distractors:
+- option: B
+  error: proximity-agreement
+  note: Were is plural and does not agree with the singular subject copy.
+- option: C
+  error: tense-mismatch
+  note: Is has the right singular agreement, but the account limits the copy's presence on the shelf
+    to the 1996 inspection and says it was later moved into storage, so the present tense is not
+    appropriate.
+- option: D
+  error: plural-subject-misidentification
+  note: Are is plural and does not agree with the singular subject copy.

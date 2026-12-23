@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q17
+slot:
+  number: 17
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: connect-two-teams-actions
+  concept: compound-predicate-and-independent-clause
+  evidence_kind: dual-action-and-new-subject
+  direction: mark-change-of-subject
+passage:
+  kind: text
+  paragraphs:
+  - At a community garden, volunteers mapped twelve rows of bean plants. They divided the work of documenting
+    insect damage between two teams. One team examined the leaves in every row and counted the damaged
+    ______ the other marked the location of each affected plant on the map. At the end of the day, the
+    teams compared the marks with photographs of the leaves.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: leaves, and
+  B: leaves,
+  C: leaves
+  D: leaves. Although
+key: A
+support:
+  quotes:
+  - One team examined the leaves in every row and counted the damaged ______ the other marked the location
+    of each affected plant on the map.
+  convention: coordinator-between-independent-clauses
+rationale:
+- type: paragraph
+  text: Choice A is correct. “One team” performs both “examined” and “counted.” The words “the other”
+    introduce a new subject with its own verb, “marked.” A comma and “and” join the two clauses.
+- type: paragraph
+  text: Choice B is incorrect. A comma alone cannot join the independent clauses about the two teams.
+- type: paragraph
+  text: Choice C is incorrect. Without punctuation or a conjunction, the clause beginning with “the
+    other” runs into the preceding clause.
+- type: paragraph
+  text: Choice D is incorrect. The words “Although the other marked the location of each affected plant
+    on the map” would form a dependent clause standing alone.
+distractors:
+- option: B
+  error: comma-splice
+  note: A comma alone cannot join the independent clauses about the two teams.
+- option: C
+  error: fused-clauses
+  note: Without punctuation or a conjunction, the clause beginning with “the other” runs into the preceding
+    clause.
+- option: D
+  error: detached-dependent-clause
+  note: The words “Although the other marked the location of each affected plant on the map” would form
+    a dependent clause standing alone.

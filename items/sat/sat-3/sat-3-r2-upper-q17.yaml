@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: supplementary-modifier-punctuation
+  concept: paired-comma-modifier-and-unit-attachment
+  evidence_kind: mixed-measure-list
+  direction: punctuate-modifier-for-proportion
+passage:
+  kind: text
+  paragraphs:
+  - At a coastal station, botanists compare eelgrass trays at different temperatures, holding light and
+    salinity constant. For each tray, the proportion of seedlings with new leaves______ appears beside
+    survival rate and mean root length in the report. The team will repeat the trial.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: ' a measure reported as a percentage,'
+  B: ', a measure reported as a percentage'
+  C: ', a measure reported as a percentage,'
+  D: ', measures reported as percentages,'
+key: C
+support:
+  quotes:
+  - For each tray, the proportion of seedlings with new leaves______ appears beside survival rate and mean root length in the report.
+  convention: supplementary-modifier-punctuation-and-attachment
+rationale:
+- type: paragraph
+  text: Choice C is correct. “A measure reported as a percentage” renames the singular proportion, and
+    paired commas set off that supplementary appositive before the sentence continues with what appears
+    beside it in the report.
+- type: paragraph
+  text: Choice A is incorrect. It has a closing comma but no opening comma after “leaves,” so the
+    supplementary appositive is not properly set off.
+- type: paragraph
+  text: Choice B is incorrect. It has an opening comma but no closing comma before “appears,” so the
+    supplementary appositive is not properly set off.
+- type: paragraph
+  text: Choice D is incorrect. “Measures” and “percentages” are plural, but the appositive refers to the singular “proportion.”
+distractors:
+- option: A
+  error: missing-opening-comma
+  note: The appositive needs an opening comma after “leaves” as well as its closing comma.
+- option: B
+  error: missing-closing-comma
+  note: The appositive needs a closing comma before “appears” as well as its opening comma.
+- option: D
+  error: plural-renaming-phrase
+  note: Plural “measures” cannot rename the singular “proportion,” and the appositive must be singular.

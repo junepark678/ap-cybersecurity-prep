@@ -1,0 +1,50 @@
+[
+  {
+    "item": "sat-2-m2-lower-q02",
+    "item_hash": "a12ed61673406124611591c71aa19359e55d9aa67dca9a541efb389897ba8f1e",
+    "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f54478c0c3e080b46ec2c3eb25f61b9233b709d6",
+    "verdict": "revise",
+    "note": "D is 24/6 = 4. A–C imply unsupported rises of 7.2, 15.6, and 21 L. The SVG labels time x while the stem uses t, and the alternative text calls the line a curve.",
+    "findings": [
+      "Replace A–C and their rationales with errors that can be reproduced from the graph. For example, reverse rise/run for 0.25, use the starting amount as a rate for 5.00, or divide the full rise by one 3-minute tick interval for 8.00. Use matching precision throughout.",
+      "Use t (minutes) consistently on the horizontal axis and label the vertical axis Water (liters). Describe it as a straight line and retain the same marked pairs in both presentations."
+    ]
+  },
+  {
+    "item": "sat-2-m2-lower-q04",
+    "item_hash": "94b1c5f8740723bb4185c04f2e8a84b9bc6548158d376d57f5f7192e9bb17440",
+    "slot_hash": "4ef496265c81c66c378b74ee4f22ccfcd1c2ff907f0c4b24e82c3436f03ff826",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f54478c0c3e080b46ec2c3eb25f61b9233b709d6",
+    "verdict": "revise",
+    "note": "C is 16.0 m and A/B/D compute as stated. The supplied equation bypasses the frozen fit operation, and its slope 2.8 is the exact slope needed for sat-4-m1-q14.",
+    "findings": [
+      "Make the student fit a least-squares line from the plotted points and give a regression-then-evaluation calculator path. Keep the exact point pairs in the text alternative, and update the key, rationale and distractor derivations.",
+      "Change the observations to break the shared slope. For example, (1, 5), (2, 8), (3, 11), (4, 15) fit y = 3.3x + 1.5 and predict 18 at day 5. The same distractor errors then give 14.7, 16.5 and 19.0. Change the wrong-input error label from week to day."
+    ]
+  },
+  {
+    "item": "sat-2-m2-lower-q05",
+    "item_hash": "c63b58997a50532a52364ab261b218a76e9cd8a174c50e28b14633444d08e105",
+    "slot_hash": "87918ab2af12f233e204722da2aaed54c69a41942d8d82851735380667828209",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f54478c0c3e080b46ec2c3eb25f61b9233b709d6",
+    "verdict": "revise",
+    "note": "D is 9 after canceling 2n. A–C are unexplained square-root guesses. The one difference curve in the calculator path crosses the x-axis, while its readout describes two plotted curves intersecting.",
+    "findings": [
+      "Keep the keyed derivation and fix the graphing readout to identify the positive x-intercept of y = x² − 81, or plot both original cost functions and read their intersection’s x-coordinate.",
+      "Build reproducible distractors from costing or algebra errors. One coherent reset uses 13 and 49 as fixed charges and 5 per poster on each plan, retaining the 1-dollar square term on A. Then the key is 6, and treating the square charge as linear gives 36, omitting A’s fixed charge gives 7, and omitting B’s linear charge gives 4. Regenerate the calculator expressions and all keyed support if changing the costs."
+    ]
+  }
+]

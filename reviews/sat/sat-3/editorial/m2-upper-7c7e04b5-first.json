@@ -1,0 +1,7 @@
+{
+  "sat-3-m2-upper-q08": "C. Distribution gives −6x + 3 ≤ 4x + 13, hence −10x ≤ 10 and x ≥ −1. The printed signs and endpoints give a unique choice.",
+  "sat-3-m2-upper-q09": "C (52π). The horizontal and vertical changes are 4 and 6, so r² = 4² + 6² = 52 and the area is 52π. The quantities and requested measure are clear.",
+  "sat-3-m2-upper-q13": "C (8x − 2). Matching coefficients gives p + 2q = 6 and 2p − q = 2, so p = q = 2. Substitute into the requested expression. The options share a constant, so the choice hinges on the coefficient of x.",
+  "sat-3-m2-upper-q15": "C (1.75). The SVG and coordinates in the description yield f(x) = 4x + 1. Since g(1) = 13 and f(2) = 9, k = 4. Then 8x + 5 = −15 + 34 = 19. Both endpoints fall on visible grid intersections. “Line” would be clearer in the text alternative than “curve.”",
+  "sat-3-m2-upper-q21": "D (−57). Equal x-coefficients give 3r = 10 with unequal constants. With r = 4, solve 10x − 11 = 12x + 22 to get x = −33/2 and 4x + 9 = −57. The parenthetical gives r = 4 directly, allowing the requested first step to be skipped."
+}

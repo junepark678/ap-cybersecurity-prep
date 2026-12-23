@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q21
+slot:
+  number: 21
+  module: m2-upper
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-and-evaluate-linear-expression
+  concept: linear-equation
+  evidence_kind: symbolic
+  direction: find-expression-value
+stem:
+- type: paragraph
+  text: Find r such that \(3(2x-5)+4(x+1)=r(3x+2)+14\) has no solution, and call this value t. When \(r=t+2/3\), what is the value of \(4x+9\) at the solution?
+rationale:
+- type: paragraph
+  text: >-
+    Choice B is correct. Distributing gives \(10x-11=3rx+2r+14\). For the equation to have no solution, the coefficients of \(x\) must match, so \(10=3r\) and \(t=10/3\). The constants are then \(-11\) and \(20/3+14=62/3\), which are unequal, confirming there is no solution. The second value is \(t+2/3=10/3+2/3=4\). Then \(10x-11=12x+22\), so \(-33=2x\) and \(x=-33/2\). Therefore \(4x+9=-66+9=-57\).
+- type: paragraph
+  text: Choice A is incorrect. It omits the final \(+9\) when evaluating \(4x+9\), reporting \(4x=-66\).
+- type: paragraph
+  text: Choice C is incorrect. Omitting \(2r\) from the right side gives \(10x-11=12x+14\), so \(x=−25/2\) and \(4x+9=−41\).
+- type: paragraph
+  text: Choice D is incorrect. Omitting the outer \(+14\) from the right side gives \(10x-11=12x+8\), so \(x=−19/2\) and \(4x+9=−29\).
+distractors:
+- option: A
+  error: omits-target-constant
+  note: Reporting \(4x=−66\) without adding 9 gives \(−66\).
+- option: C
+  error: omits-2r
+  note: Omitting \(2r\) gives \(10x-11=12x+14\), so \(x=−25/2\) and the target is \(−41\).
+- option: D
+  error: omits-outer-constant
+  note: Omitting the outer \(+14\) gives \(10x-11=12x+8\), so \(x=−19/2\) and the target is \(−29\).
+skeleton: Identify the multiplier that makes the linear coefficients equal and verify the constants differ; then solve a different nonzero instance and evaluate the expression.
+params:
+  a: 3
+  b: 2
+  c: 5
+  d: 4
+  e: 1
+  g: 3
+  h: 2
+  j: 14
+  k: 4
+  m: 9
+  n: 2
+  o: 3
+task: Find r such that
+bindings:
+- in: stem
+  text: Find r such that \(<<a>>(<<b>>x-<<c>>)+<<d>>(x+<<e>>)=r(<<g>>x+<<h>>)+<<j>>\) has no solution, and call this value t. When \(r=t+<<n>>/<<o>>\), what is the value of \(<<k>>x+<<m>>\) at the solution?
+options:
+  A: '-66'
+  B: '-57'
+  C: '-41'
+  D: '-29'
+key: B

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r1-q06",
+    "item_hash": "2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2",
+    "slot_hash": "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "de01512493b4ea46f85677c593a116298b19bbf3",
+    "verdict": "pass",
+    "note": "A connects the intermittent chess and radio sounds to occupied quiet streets. B contradicts intermittence, C invents a response, and D omits the link to the opening claim. The function question fits RW-C-02 at medium.",
+    "findings": []
+  }
+]

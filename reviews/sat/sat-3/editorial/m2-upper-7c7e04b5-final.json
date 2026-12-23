@@ -1,0 +1,69 @@
+[
+ {
+  "item": "sat-3-m2-upper-q08",
+  "item_hash": "efa52f12607bf407f5c9503031255b206f917c91cf37ada90810fc06e0c38a39",
+  "slot_hash": "b2bd64dc5cf70849c5bb2ef50b5f7e9c67caaf2b5d2c2fb1bd9b607878baac81",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C. Distribution gives −10x ≤ 10, so x ≥ −1. All three error paths reproduce their options. sat-1-m2-lower-q15 shares the boundary and a flip check, with a strict inequality and the opposite solution ray.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q09",
+  "item_hash": "ad5947df591d03e3f28ce19b22c70ae48936107fae64996cf02e2e2f997597bf",
+  "slot_hash": "302e08c1203b2b4e219c1fc7a06f25c735fa848e1880f2fc4bf18ebf7cd3a33d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C = 52π from coordinate differences 4 and 6. The three stated errors give 16π, 36π and 100π. sat-5-m2-upper-q20 uses different coordinates and asks for the equation.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q13",
+  "item_hash": "8008aee2696e5342dbeea49040e00584063f40cc65c6e1851aa91f58c5abf344",
+  "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C = 8x − 2. The identity gives p + 2q = 6 and 2p − q = 2. All distractor slopes check. The closest peers use different constraints or targets, so their worked solutions do not supply this slope.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q15",
+  "item_hash": "3b22840f820487563bca243668e04a16c70b0ade8e1850b5a6b7672a241ff709",
+  "slot_hash": "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C = 1.75. SVG and text give slope 4 and intercept 1. Calibration gives k = 4, and the listed shifts give all three distractors. sat-2-m1-q16 supplies its shift and asks for an output.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q21",
+  "item_hash": "feffd30a99dbe36c28c1e448f51f9447cc462d1675f22e6633712026dd5cfd25",
+  "slot_hash": "7a66b23e03514d7a9eb5183a1fdeab2e93bd13914ad342d71954e93235a53707",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "revise",
+  "note": "D = −57. Printing “so r = 4” supplies the second parameter and bypasses the no-solution condition, reducing the demand of the frozen hard slot.",
+  "findings": [
+   "Remove “(so r = 4)” from the student stem and its binding. Define r₀ as the value that gives no solution, then ask for 4x + 9 at the solution when r = r₀ + 2/3. This restores the coefficient-matching step and states the offset explicitly."
+  ]
+ }
+]

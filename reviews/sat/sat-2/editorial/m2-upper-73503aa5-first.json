@@ -1,0 +1,12 @@
+{
+  "sat-2-m2-upper-q07": "Submitted 3. Expanding gives x²+(4+k)x+(4+2k). Both coefficient comparisons give k=3. Either comparison is an exact route and the identity is consistent.",
+  "sat-2-m2-upper-q09": "C. The legs are 5t and 12t, so the hypotenuse is 13t. With t=3 the opposite side is 15. The acute angle and choice of side are clear.",
+  "sat-2-m2-upper-q10": "B. The SVG marks (0,−1) and vertex (2,7), so reflection across x=2 gives the other input 4 and the sum is 6. The long description preserves the two exact marked coordinates, and its intercepts and endpoints agree with the SVG.",
+  "sat-2-m2-upper-q11": "A. The single observational survey supports an association and leaves sleep as a possible explanation. B overreads covariation, C goes beyond the data about the relationship after accounting for sleep, and D lacks sampling support.",
+  "sat-2-m2-upper-q12": "A. The 6 hours used and 8 planned leave 16 of 30 hours, so five necklaces fit at 3 hours each. 'Plan 8 more' is elliptical, but the nearest stated quantity is hours for bracelets.",
+  "sat-2-m2-upper-q15": "Submitted 16. The charge difference simplifies to x+F−40. The match at x=10 gives F=30, and then x−10=6. The target is the number of units.",
+  "sat-2-m2-upper-q16": "B. At x=1 the value is −10−2k=−14, hence k=2. The first product is 2x³+5x²−2x−15, and subtracting 2x³+4x²−2x yields x²−15. Only B has the supplied value at x=1, so an option check bypasses expansion.",
+  "sat-2-m2-upper-q19": "A. If the second pump runs t minutes, 14t−5(10−t)=45 gives t=5 and total volume 95 L. Keeping 2/5 leaves 38 L, or 9.5 gal. The stated rates and difference resolve the combined 10-minute duration.",
+  "sat-2-m2-upper-q20": "B. Width 14 and height 12 follow from w+h=26 and w=h+2. Both clearances imply diameter 10 and radius 5, so 168−3(25)=93. The distances naturally refer to the circle's edge.",
+  "sat-2-m2-upper-q22": "C. The polynomial is monic and has constant term f(0)=−10, so Vieta gives product −10. Explicitly s=4 gives roots 1 and −10. C repeats a given number, but this is the correct constant-term shortcut."
+}

@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 9b0aaa58aeed214c782f91f7af0c80b106cfa715214847c3c07748391bb04790
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Factor as (x-1)(x-4)=0; the larger root is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The initial amount is 5 and the slope is (23-5)/6=3 liters per minute."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles: 23+34=57 degrees."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The means are 2.5 and 9, and the least-squares slope is 14/5=2.8. At day 5 the prediction is 9+2.8(2.5)=16."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "Equating 8+2n+n^2 and 89+2n gives n=9 posters, hence cost 89+18=107 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "7"
+  reasoning: "Subtract the mileage charge: 31-3(8)=7 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "20"
+  reasoning: "Subtracting the expansions gives (x²+10x+25)-(x²-10x+25)=20x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Equating the expressions gives 2x+1=-x+10, so 3x=9 and x=3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The Pythagorean theorem gives sqrt(9²+12²)=sqrt(225)=15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The graph and factorization (x-8)(x-15) show zeros 8 and 15; the smaller is 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Matching similar baseline scores reduces their influence on within-pair treatment comparisons."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The total charge is 18+6n, which must be at most 78."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The polynomial is (x-7/2)², whose sole zero is 3.50."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "7"
+  reasoning: "Externally tangent circles have center distance equal to the sum of their radii, so the unknown radius is 10-3=7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "19"
+  reasoning: "Multiplying by 4 gives 3x-5=2x+14, so x=19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Distribute and combine: 10x-6-6x-12+4x-7=8x-25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "With f(x)=3x+b, f(6)=18+b=17 gives b=-1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "9"
+  reasoning: "Completing the square gives y=(x+4)²-9, so raising the vertex to zero requires 9 units."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The original cost is 3×4=12 dollars; paying 75% yields 9 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The width is 15-9=6 cm and the height is 810/(9×6)=15 cm. The six-face area is 2(9×6+9×15+6×15)=558."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Feasibility requires 3x+8<k-x, or k>4x+8. Since x≥2, k>16; k=17 works at x=2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The vertex form is y=(x-4)²-10. At y=-3, x=4±√7, so the distance is 2√7≈5.3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

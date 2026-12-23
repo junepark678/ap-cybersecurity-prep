@@ -1,0 +1,32 @@
+[
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "57597975821069f2092f18ab1670930ee0c8f1fdf24edc7e1a42f0e2f5e25d70",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b82e00685907f1a28e19f8e18ce8cf3cf468e733",
+    "verdict": "revise",
+    "note": "A is supported. The rationale for C assigns resumed growth to most cells, but the passage measured resumed growth in most samples. Keep cell integrity and sample recovery distinct.",
+    "findings": [
+      "The C rationale attributes resumed growth to most cells. The experiment reports cell integrity after drying and resumed growth in most gradually rehydrated samples. Explain C with the substantial water loss alone, or state those two endpoints separately as the A rationale does. Keep A."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "917a2d71bb69cca68e2f90d91994e3619caf0cd877ec54189750a40c97699252",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b82e00685907f1a28e19f8e18ce8cf3cf468e733",
+    "verdict": "revise",
+    "note": "A is correct. B and C supply the opposing two- and eight-survivor margins, which reconstruct A’s six-survivor lead and reversal. D contradicts its own unequal margins. Rewrite the choices to require the counts.",
+    "findings": [
+      "B and C together give the signed margins needed to derive A without looking at the data. D says the two- and eight-survivor differences cancel, although unequal magnitudes cannot cancel. Replace B and D with plausible but incorrect pooled or placement summaries that do not reveal both margins. For example, use a six-survivor lead at both placements or an eight-survivor pooled lead with a reversal. Give another option the same appropriate causal caution so it cannot be used as a shortcut. Keep the accessible table and verify the revised distractors against all four counts."
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+schema_version: 1
+id: sat-5-m1-q02
+kind: function-graph
+title: A quadratic function
+window:
+  x:
+  - -3
+  - 3
+  y:
+  - 1
+  - 11
+grid:
+  step: 1
+curves:
+- id: parabola
+  expr: x^2+2
+  domain:
+  - -3
+  - 3
+points:
+- curve: parabola
+  x: 1
+  y: 3
+  mark: filled
+  label:
+    text: (1, 3)
+- curve: parabola
+  x: 2
+  y: 6
+  mark: filled
+  label:
+    text: (2, 6)
+    dx: -42
+    dy: -12
+scale: 24

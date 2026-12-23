@@ -1,0 +1,67 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q13
+slot:
+  number: 13
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: shifted-vertex-quadratic-inversion
+  concept: quadratic-equation-roots
+  evidence_kind: function-values
+  direction: solve-for-greater-input
+stem:
+- type: paragraph
+  text: For constants a and h, \(f(x)=a(x-h)^2+7\). If \(f(2)=79\) and \(f(14)=79\), what is the greater value of x for which \(f(x)=169\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Since the two inputs 2 and 14 give the same value, they are equally distant from the axis of symmetry, so the axis is halfway between them at x=8. Using f(2)=79 gives a(2-8)²+7=79, so a=2. Then f(x)=169 gives 2(x-8)²+7=169, hence (x-8)²=81 and x=−1 or 17. The greater value is 17.
+- type: paragraph
+  text: Choice A is incorrect. It is the smaller solution, 8−9=−1.
+- type: paragraph
+  text: Choice B is incorrect. It reports the positive displacement 9 as the input and omits adding the horizontal shift 8.
+- type: paragraph
+  text: Choice C is incorrect. It reuses 14, an input already shown to give 79, rather than solving for an input that gives 169.
+distractors:
+- option: A
+  error: selects-smaller-preimage
+  note: It is the smaller solution, 8−9=−1.
+- option: B
+  error: omits-horizontal-shift
+  note: It reports the positive displacement 9 as the input and omits adding the horizontal shift 8.
+- option: C
+  error: reuses-known-input
+  note: It reuses 14, an input already shown to give 79, rather than solving for an input that gives 169.
+skeleton: Invert a shifted quadratic by deriving and solving a quadratic equation.
+params:
+  k: 7
+  left: 2
+  right: 14
+  known: 79
+  target: 169
+task: what is the greater value of x
+bindings:
+- in: stem
+  text: For constants a and h, \(f(x)=a(x-h)^2+<<k>>\). If \(f(<<left>>)=<<known>>\) and \(f(<<right>>)=<<known>>\), what is the greater value of x for which \(f(x)=<<target>>\)?
+options:
+  A: −1
+  B: '9'
+  C: '14'
+  D: '17'
+key: D

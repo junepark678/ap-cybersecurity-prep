@@ -1,0 +1,327 @@
+[
+  {
+    "item": "sat-5-m1-q01",
+    "item_hash": "46345a55f8d0f581de9c6809dc5a862f8facf9c242e2d19795fcfca4ef4383be",
+    "slot_hash": "7251386c3b3bc9550a7be01aefd0619c1a3ddfb4ec2215211c20a0b61d9af00d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "D is correct. A's stated error gives x ≤ 15, the printed C. B's reversed inequality and C's omitted division check out.",
+    "findings": [
+      "Make A describe reporting the coefficient 3 as the bound after subtraction, or replace A with x ≤ 9 for adding 6 before dividing. Synchronize the rationale and distractor metadata."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q02",
+    "item_hash": "f0b365d3a18b52bd5d42dc779058f29d0164dbb07ea982acffb580fbc9858b1f",
+    "slot_hash": "acf93f2ad03664bb7fb16e9170e43942e6adf2f68875a8ba93eae543f25654b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "C is correct at (2,6). The text alternative omits the interior grid values. B assumes an equation the student never sees, and A's code names the wrong axis edge.",
+    "findings": [
+      "Add an accessible table of the plotted outputs at all displayed integer inputs so students using text can read the graph data directly.",
+      "Explain C by reading the curve at x = 2. Replace B with 2 for reading the y-intercept or 3 for reading x = 1, and change A's error code to identify the lower y-window boundary."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q03",
+    "item_hash": "c8a7424b397401b9653ed3fb77a06936392150760099bc9853ccc127b2a05a7b",
+    "slot_hash": "4e2ddcd44738268e4fc497a922b0746b7c454b9b0cf07d8c77723e30668bd17c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "pass",
+    "note": "A is correct at 16.8 dollars. The calculator expression evaluates directly. B uses 2.5×7, C adds one more unit cost, and D rounds up to 3 and multiplies by 7.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q04",
+    "item_hash": "ccd4139c0ffe68d8ac8c5d3148fe2dfa167b97567993e0dcaff81212a7251c3f",
+    "slot_hash": "bad437a9455701536c68e37b2e44dd9453fd1de0a487f114bef474ef0c8f4522",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "C is correct at 90°. Halving 90° gives 45°, so A's 38° is unsupported. No labelled angle or identified turn gives the 71° or 146° distractor.",
+    "findings": [
+      "Use distractors 45°, 180°, and 270° for halving the angle, reading a straight angle, and measuring the reflex angle. Describe those exact errors in the explanation and metadata."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q05",
+    "item_hash": "a6dd69eb40179ddf1988fec6844e324f4f22f5161f235b1b62d40b240825067c",
+    "slot_hash": "2c688ee982501095deb441769dc4be298ab0ecd0c036b3866a4126728fe7ae34",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "pass",
+    "note": "B is correct at 14. A copies the fee, C computes 68/4, and D stops at 68−12. Similar fee questions use different amounts and session counts.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q06",
+    "item_hash": "783c9a476082b5fa7e76a43c784a5cfe67aa66e2d88f4b32a4bda7cf01aaf143",
+    "slot_hash": "05215c7b9e579896d0159727e9c1d7bfda0a2b672c2c73a885d859aae1cd33a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "The positive root is 5. The submitted values 25, −5 and 0 follow their stated errors. The exponent markup is raw and the calculator path plots only x².",
+    "findings": [
+      "Typeset the model as inline math, e.g. a sensor reports y = x² for input x, using the same math delimiters as the other items.",
+      "Plot y = 25 as well as y = x², set the view to include both crossings, and explicitly read the positive x-coordinate."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q07",
+    "item_hash": "8176ad4eddfdac608987b86c31b27250ddc0618af3689406d183661d4e8758c7",
+    "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "The graph gives 9. The endpoint-only alternative requires interpolation. sat-5-m1-q08 prints the exact equation of this graph.",
+    "findings": [
+      "Provide a text table for the graph at all displayed integer inputs. This makes the task a direct lookup in both formats.",
+      "Keep this graph only if q08's shared line is replaced, or change this line and regenerate its graph, alternate text, key, rationale, and numeric distractors. Describe the 8 distractor as omitting the intercept."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q08",
+    "item_hash": "9f91bc496c3f316ae2a623068e8c5337b9b458efccc9d9a979da36d9d1bed461",
+    "slot_hash": "e706fde34400e6cfe7ab8f5624575025ec33b4ab1207348dd03634a2e45ab402",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "A is correct at (3,7). sat-2-m2-lower-q08 has this exact intersection. The L1 intercept error yields 22/3, not 8. Two linear equations fit M-A-04.",
+    "findings": [
+      "Use a fresh nonlinear system for M-AM-03 and retain the request for a specific intersection coordinate. Avoid reusing q07's plotted line or the lines and crossing in sat-2-m2-lower-q08.",
+      "Regenerate distractors from the new data and check each result exactly. Finish the calculator path by locating the requested crossing and reading its y-coordinate."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q09",
+    "item_hash": "2a0fa4e790f79fc6028aa7a0bbc74dc35e4043951f059f5f406dd45d86e47b53",
+    "slot_hash": "c9b7c329a4d2b60971250f07d58613f6eef78a2cd2cbdba6a2b8ea86b1094a7a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "73.44 is correct and all three error values and the calculator expression check out. sat-4-m2-lower-q12 has the same context, inputs, operation order, and exact answer.",
+    "findings": [
+      "Use a different base amount and different rates, or ask for an inverse calculation at medium difficulty. Include dollars in the listed price and update the accepted entry, error values, and calculator expression."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q10",
+    "item_hash": "d0e5cd29660515370251f1c597a01d037530682dd1c3e3541de0e69f937b47af",
+    "slot_hash": "a7af8f6b1163e33a3925da192beaaa5a277c3b8950413d42a0bf7b4564ad598a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "D is correct at y = 7. A copies x and C computes (28−4)/4. B's arithmetic gives 5, but the substituted x-term 4×5 has no basis in the given data.",
+    "findings": [
+      "Replace B with 9 for treating the x-term as x alone: (40−4)/4=9. Update the explanation and error code together."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q11",
+    "item_hash": "526ae5cd3e99e3c8f13d8234c5b792f9a6ed94c69ac58baccbed13c1ab1cf245",
+    "slot_hash": "de58c24ee40223da197f0a5b0f017f519a29a32885d5918412cbb08f68139152",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "B is correct at 20x. sat-2-m2-lower-q07 asks for the coefficient of the identical expression. A assumes 3×5 and D's wording omits retaining the other 10x term.",
+    "findings": [
+      "Change the conjugates and regenerate the coefficient and options. Use exact error routes such as dropping one linear term, reversing the subtraction, or adding the two constant terms."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q12",
+    "item_hash": "72ee4a896515033005eb5318abe22245587c7e9fdd5ce33003ed74fffb7d6104",
+    "slot_hash": "1dd57313e6e48eac1f43a5ce818b4c189c1e53d156d83adb9be5b2b268213d8f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "5/12 is correct and the three wrong ratios check out. sat-1-m2-lower-q14 has the same triangle, target tangent and answer, with all three errors printed as choices.",
+    "findings": [
+      "Use a different Pythagorean triple and angle orientation, then regenerate the accepted answer and wrong ratios. Specify an exact fraction or explicitly align allowed decimal entries with the response format."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q13",
+    "item_hash": "3aa0ad220e94a43afdace94965d500948a151bdf49d073362c229fb889d24824",
+    "slot_hash": "dd371330024b723cdc3345e05b67e1f064acde20139a434ef14db04837943626",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "pass",
+    "note": "A is correct at x = −5. B copies the first constant, C subtracts the right sides and divides by 4, and D reports y = 11. The two derivations agree.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q14",
+    "item_hash": "a4f39f804a19d8cc8efaf79930f6e4c510b8bb45067dd795b2ab3ab2d7cf5097",
+    "slot_hash": "8c4a6360cb700bf4ed66676f628b4c261558f89845e65229a5bd6bcf945e7375",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "pass",
+    "note": "C is correct at 19/40. All table totals and the text alternative agree. The other fractions use the grand total, the other row, and the complement respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q15",
+    "item_hash": "22b8538803011de8a0678e9afbbca4753942e8a5a34e74f84565d7f5431d1fff",
+    "slot_hash": "e9399229546b12c3cfacf6adf08ca4a884d095190c1b97f60d3923cd681c3ecb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "C is correct at 35, and 5, 7 and 65 follow the stated errors. sat-1-m1-q15 has the same quadratic and linear terms, so its solved vertex transfers by a vertical shift.",
+    "findings": [
+      "Change the quadratic and linear terms so the vertex location and minimum calculation differ from sat-1-m1-q15. Recompute the requested output, minimum, product, and neighboring-input distractor."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q16",
+    "item_hash": "451bfb18f2f90260b2143b59e8dd41e728acf25868236f0b8019e2b586de8912",
+    "slot_hash": "ea1f90a627724012be7a1af86b4247bb4d2827a5c4e215d2bd456dfe8beff2e8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "D is correct at 13. All wrong inputs follow their stated errors. sat-3-m2-lower-q15 uses the identical rule f(x)=3x+2, so its inferred slope and intercept carry over.",
+    "findings": [
+      "Choose new calibration pairs that change both the slope and intercept, then recompute the target and distractors. Use normal inline math delimiters in the two escaped distractor equations."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q17",
+    "item_hash": "9923d0f53112716df04a4151f23af21bc5c4ba958fc0bbb6f3a0b5f687606c30",
+    "slot_hash": "8cedc967d1a105824fc76eee209dfb5f5acbde019eef33d7111047c27c4e1101",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "102 is correct. All wrong charges check out. The item is a routine linear break-even calculation in a hard M-AM-03 slot. The graph needs a view containing (12,102).",
+    "findings": [
+      "Keep the shared-cost question, but use a fresh nonlinear plan or another constraint that requires selecting a valid intersection. Recompute the numeric entry and distractors and give graph instructions that show and identify the relevant crossing."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q18",
+    "item_hash": "7fdb722139e2842ed4e3abc45ea36d3428d9a44bb56a34fd19b2281deecff6fd",
+    "slot_hash": "9b9ece2a784d20a0abb6b6f7351f0a24695f6ea5d5c1f4773003db68e8773f46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "−14 is correct and the three error values follow their notes. Two given points and a single evaluation make this a routine slope calculation for a hard slot.",
+    "findings": [
+      "Ask for a coordinate subject to an additional condition on this line, such as a specified sum of the coordinates. Retain the linear-equation target and recompute the key and distractors."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q19",
+    "item_hash": "82c089be07c79e5d17bc7f4fef52e656bdce4deba81f0d7096ee4da114cc17c7",
+    "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "A is correct at 1,136 mL and all wrong values compute. The solid AD guide crosses the notch, the title clips, and B's tag calls 7 a width. All key dimensions are given for a hard slot.",
+    "findings": [
+      "Draw only the six-edge panel outline in solid strokes. Show the full 12 cm as an offset dimension or dashed guide. Shorten or remove the clipped title and keep the text alternative aligned.",
+      "Require a meaningful dimension inference for the hard slot, for example give the lower height and total height so the notch height must be found. Update the B error label and all computations to fit the revised diagram."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q20",
+    "item_hash": "ac5f0b7e5cdfad26c8658c1b1c8edd8cb2161355c6eac8eaa95795975e876f75",
+    "slot_hash": "e79a36b2751b2f0582b59af193912a1a9bc54b01b78f92bf4c991a8fee9b59de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "B is best. The observed rates are 65% and 50%, but B states a 15-point causal effect as established. The item gives no indication of uncertainty or chance variation.",
+    "findings": [
+      "Say completion was 15 percentage points higher in the new-reminder group and that random assignment supports a causal interpretation within the study. If B retains a definitive causal claim, state that the observed difference was larger than chance variation would reasonably explain."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q21",
+    "item_hash": "c19c06e646d3fa9c417d39a08e1a39829b961eaa5de848cdb59495204764cc20",
+    "slot_hash": "668507ccc7bc2127c1b4773a85cb827f0a0e3651548d248de4be4d4c7d333e32",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "revise",
+    "note": "B is correct at 25. sat-4-m1-q08 solves x²−13x+36=0, whose roots are the same 9 and 4. The peer's solved roots carry over. The stem also exposes raw exponent markup.",
+    "findings": [
+      "Change the sum and product so the pair of roots differs, recompute all options, and typeset the conditions and squared difference using inline math delimiters."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q22",
+    "item_hash": "88d5d6e929579fdf573dcbde7062baaa34579782cc0cfc54eeecc0eb1320b380",
+    "slot_hash": "56f4a8c55fca3749385a78cc2114939f156b54c4e22e8702e2925b2c96ebee6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2a84bbfaabb9b63447b30449fb17b6f7d59f66e5",
+    "verdict": "pass",
+    "note": "D is correct at 29. A takes the coordinate difference, B reports x alone, and C explicitly uses 13 for 48−31. Both printed equations hold at (12,17).",
+    "findings": []
+  }
+]

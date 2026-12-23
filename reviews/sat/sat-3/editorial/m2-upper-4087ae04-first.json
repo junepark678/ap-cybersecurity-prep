@@ -1,0 +1,3 @@
+{
+  "sat-3-m2-upper-q08": "C. The first constraint becomes −10x ≤ 10, so x ≥ −1. The second becomes 2x < 9, so x < 9/2. Both must hold, giving [−1, 9/2). A and D move the lower endpoint, while B keeps the wrong side of −1. The two endpoints have clearly distinct inclusion rules."
+}

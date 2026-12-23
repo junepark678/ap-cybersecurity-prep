@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-m1-q22",
+    "item_hash": "ec5a60fe491d0d8c2d7480fc36cf27b17d6031eb6a5ed507175e12d78b068a2d",
+    "slot_hash": "56f4a8c55fca3749385a78cc2114939f156b54c4e22e8702e2925b2c96ebee6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "5514b406f46735686d6ce68d421882dd117a426f",
+    "verdict": "revise",
+    "note": "D is correct: x=7 and y=4. Option A's explanation can read as multiplying by x after skipping division, which gives 56. State that the student reports u−v=8 directly as xy.",
+    "findings": [
+      "Rewrite the rationale and distractor note for A to say that the student stops at u−v=8 and reports it as xy, skipping both division by 2 and multiplication by x. Skipping only division and then multiplying by x gives 56, not 8."
+    ]
+  }
+]

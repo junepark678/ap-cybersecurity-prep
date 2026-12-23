@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q01
+slot:
+  number: 1
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: ice-shedding-coating
+  evidence_kind: comparative-trial-outcome
+  direction: qualified-positive
+passage:
+  kind: text
+  paragraphs:
+  - Engineers coated six aluminum plates with a new film and left six bare. They froze equal amounts
+    of water on each, then tilted the plates in a cold chamber. Ice slid off coated plates sooner,
+    and inspection found no visible damage. Since the trial used small plates in controlled conditions,
+    the team called the film ______ for protecting radio telescope dishes from ice; full-size
+    outdoor tests remain necessary.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: incidental
+  B: harmful
+  C: routine
+  D: promising
+key: D
+support:
+  quotes:
+  - Ice slid off coated plates sooner
+  - no visible damage
+rationale:
+- type: paragraph
+  text: Choice D is correct. Ice left the coated plates sooner, and inspection found no visible
+    damage, supporting cautious optimism. The small plates and controlled chamber leave full-size
+    outdoor performance untested.
+- type: paragraph
+  text: Choice A is incorrect. Earlier ice release is directly relevant to the coating’s purpose,
+    so the result is not incidental.
+- type: paragraph
+  text: Choice B is incorrect. The coated plates shed ice sooner, and inspection found no visible
+    metal damage.
+- type: paragraph
+  text: Choice C is incorrect. The film is a new material under trial, not an established routine
+    treatment.
+distractors:
+- option: A
+  error: reversal
+  note: Earlier ice release is directly relevant to the coating’s purpose, so the result is not
+    incidental.
+- option: B
+  error: opposite
+  note: The coated plates shed ice sooner, and inspection found no visible metal damage.
+- option: C
+  error: overstatement
+  note: The film is a new material under trial, not an established routine treatment.

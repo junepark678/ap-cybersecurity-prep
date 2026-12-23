@@ -1,0 +1,62 @@
+{
+  "sat-4-m2-lower-q01": {
+    "answer": "B",
+    "observations": "Distribute 4 to get 8x + 12, then subtract 2x to get 6x + 12. Only B is equivalent."
+  },
+  "sat-4-m2-lower-q02": {
+    "answer": "C",
+    "observations": "Adding the equations cancels y and gives 3x = 15, so x = 5. The second equation uses two styles of minus sign but is readable."
+  },
+  "sat-4-m2-lower-q03": {
+    "answer": "B",
+    "observations": "Circumference is π times diameter, or 22π m. The SVG shows P–O–Q on the diameter and the stem and alternative text communicate the given diameter."
+  },
+  "sat-4-m2-lower-q06": {
+    "answer": "B",
+    "observations": "12 + 6x < 60 implies x < 8, with the nonnegative integer domain stated in the stem. Eight batches reach exactly 60 pages."
+  },
+  "sat-4-m2-lower-q09": {
+    "answer": "B",
+    "observations": "Area is 8 × 11 = 88 square centimeters. The given dimensions suffice and B is unique."
+  },
+  "sat-4-m2-lower-q10": {
+    "answer": "D",
+    "observations": "Equating the graphs gives (x−9)(x+5)=0. The roots are 9 and −5, and the requested positive root is 9.0."
+  },
+  "sat-4-m2-lower-q11": {
+    "answer": "B",
+    "observations": "The marked points (2,11) and (5,23) give a slope of 4 L/min, so W(8) = 23 + 3×4 = 35. In the SVG the axes say x and y while the stem says t and W. The alternatives convey the coordinates but call the line a curve line and do not identify labeled axes with variables or units."
+  },
+  "sat-4-m2-lower-q14": {
+    "answer": "85",
+    "observations": "The exterior angle equals the sum of the two remote interior angles, so 125 − 40 = 85. The SVG marks the intended angles and its alternative text names both angles. The stem establishes the side extension."
+  },
+  "sat-4-m2-lower-q15": {
+    "answer": "7",
+    "observations": "A change of +7 in x requires 4×7 + 7Δy = 0, so y drops from 11 to 7. Substituting also gives P = (−3,11) and Q = (4,7)."
+  },
+  "sat-4-m2-lower-q16": {
+    "answer": "C",
+    "observations": "Substitute x = 1 to obtain 2(−2)² + 5 = 13. The exponent and parentheses are clear."
+  },
+  "sat-4-m2-lower-q17": {
+    "answer": "B",
+    "observations": "Expansion and rearrangement give 4x < 40, or x < 10. The greatest integer satisfying the strict inequality is 9."
+  },
+  "sat-4-m2-lower-q18": {
+    "answer": "5.6",
+    "observations": "The intersection of y = x² and y = 4x + 9 on the positive side has x = 2 + √13 ≈ 5.60555, which rounds to 5.6."
+  },
+  "sat-4-m2-lower-q20": {
+    "answer": "A",
+    "observations": "The mast height is 24 sin 30° = 12 m. The anchor leg is 16 m, so the cable measures √(12² + 16²) = 20 m. Explicitly identifying the mast as vertical and the anchor as on level ground would clarify the two right triangles."
+  },
+  "sat-4-m2-lower-q21": {
+    "answer": "C",
+    "observations": "The left side simplifies to 2x − 2 and the right side to (3x + 1)/2. Multiplying by two gives 4x − 4 = 3x + 1, so x = 5."
+  },
+  "sat-4-m2-lower-q22": {
+    "answer": "D",
+    "observations": "The difference of squares is (x − 2)(x + 4), making the full expression (x − 2)²(x + 4) = x³ − 12x + 16."
+  }
+}

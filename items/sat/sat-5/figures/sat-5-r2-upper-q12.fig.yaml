@@ -1,0 +1,26 @@
+schema_version: 1
+id: sat-5-r2-upper-q12
+kind: bar-graph
+title: Residents attending council sessions
+x_label: Year
+y_label: Residents
+categories:
+- Y1
+- Y2
+series:
+- id: day
+  label: Day session
+  values:
+  - 48
+  - 54
+- id: evening
+  label: Evening session
+  values:
+  - 32
+  - 50
+y:
+  min: 0
+  max: 60
+  step: 10
+scale: 5
+value_labels: true

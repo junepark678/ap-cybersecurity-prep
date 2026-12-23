@@ -1,0 +1,75 @@
+[
+ {
+  "item": "sat-3-r2-lower-q17",
+  "item_hash": "32d89595191dd44c190c493ef3a4cffde4fa82b3b468afde30f0cfdd80ace4ff",
+  "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "revise",
+  "note": "B is unique. Its rationale calls which singular, and A’s explanation omits that the printed comma requires a supplementary relative clause. Changing A to explains would still leave it incorrect.",
+  "findings": [
+   "In the B rationale, say that which refers to the preceding clause about the coating forming a seal, so the verb takes singular agreement. The form which itself carries no singular marking.",
+   "In the rationale and distractor note for A, explain that the comma introduces a supplementary relative, which cannot begin with that here. Explain also fails singular agreement under the proposed seal reading. Keep B as the key."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q18",
+  "item_hash": "720323061b8c2a4589225bf300e71d7cdea08643a75f9142663138b3692af582",
+  "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "pass",
+  "note": "B closes the embedded although-clause before still heard. A leaves the clause unclosed, C separates although from its clause, and D splits the subject from its predicate.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-lower-q24",
+  "item_hash": "1adc495b1ab227647bdd084b545d31c06ad67cef433bdca44d68bc8d76195f46",
+  "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "revise",
+  "note": "B is unique. The C rationale denies an event sequence even though after explicitly orders the lever installation and later use. The issue is the relation to the preceding general finding.",
+  "findings": [
+   "Replace the rationale and distractor note for C with an explanation that after orders events inside the example. In sequence would signal the next stage of an account, but the preceding sentence gives a general finding that the example illustrates. Keep B as the key."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q17",
+  "item_hash": "b5d28d89bb3dc7607f1569fb3c39019824f51a0d33a64942130fe18f9c1eda4a",
+  "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "revise",
+  "note": "C agrees with proportion, but A is grammatical if which refers to new leaves, which can plausibly be noted during inspection. The series structure leaves that reading available.",
+  "findings": [
+   "Use a predicate that applies only to the numerical proportion. For example, change noted during the final inspection to rounded to the nearest tenth of a percentage point in A, B and C, and use which rounding to the nearest tenth of a percentage point in D. The plural leaves and seedlings cannot be rounded to a tenth of a percentage point.",
+   "Update the key rationale and A note to explain the now-unambiguous numerical antecedent, and the B rationale and note to identify the invalid supplementary that after the printed comma. Set the support convention to the relative-clause attachment and agreement being tested."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q24",
+  "item_hash": "e83cc413a0a95a28d1fe8537d719a5088721d807843685989c074a7e47e8029e",
+  "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "89cc8b135b7cd0fcd3a2398b8d3779dfb6cb5ab2",
+  "verdict": "pass",
+  "note": "C joins the directory’s identification of locations to the cards’ stop sequence. Parallel work, chronology and comparison do not express how the two records establish the ordered locations.",
+  "findings": []
+ }
+]

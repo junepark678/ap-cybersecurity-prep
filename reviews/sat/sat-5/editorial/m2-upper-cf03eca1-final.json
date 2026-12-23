@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-5-m2-upper-q01",
+    "item_hash": "bcae3c7970ffe69ee2c9439c3904aca0ff8d386799d6c7ee8a413bf0063efc69",
+    "slot_hash": "9d9620b08eee96082db3e2db1fbb09da844be2071d20c6c34abc3c3b78989f2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cf03eca11cb0e8a53a581d8bc74917a75f97146a",
+    "verdict": "pass",
+    "note": "A: p(0)=−1. B can come from reading the x-axis crossing, while C and D are p(1)=6 and p(2)=15. The printed equation gives an exact result with either figure presentation.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "17d4b321ef477af1fd5138ea3eecaca61af134c9a9c5fa6cdb405b15ca93ada9",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cf03eca11cb0e8a53a581d8bc74917a75f97146a",
+    "verdict": "revise",
+    "note": "The graph gives slope −2, so a clearance increase of 4 requires a signed input change of −2 and a final position of −4. The note for response −2 confuses its signed change with a magnitude of 2.",
+    "findings": [
+      "Correct the −2 response explanation to say the student reports the signed input change Δx=−2 instead of adding it to the reference input −2. Update its error tag to match that mechanism, or retain the existing tag and explain that the student copied the reference position."
+    ]
+  }
+]

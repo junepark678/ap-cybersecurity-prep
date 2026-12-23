@@ -1,0 +1,24 @@
+schema_version: 1
+id: sat-4-m2-lower-q03
+kind: geometry
+title: Circular bed, diameter 22 m
+scale: 28
+points:
+- id: P
+  x: -11
+  y: 0
+  label: P
+- id: O
+  x: 0
+  y: 0
+  label: O
+- id: Q
+  x: 11
+  y: 0
+  label: Q
+circles:
+- center: O
+  radius: 11
+segments:
+- from: P
+  to: Q

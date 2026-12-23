@@ -1,0 +1,16 @@
+{
+  "sat-3-m2-upper-q08": {
+    "selected": "C",
+    "ambiguous_options": [
+      "A",
+      "C"
+    ],
+    "why": "The first inequality reduces to −10x≤10 and hence x≥−1. The second gives x<9/2. C equals the solution set, but A is a strict superset and also contains all solutions.",
+    "observations": "Require exactly the satisfying values in the question to exclude A."
+  },
+  "sat-3-m2-upper-q09": {
+    "selected": "C",
+    "why": "The diameter squared is 8²+12²=208, so the radius squared is 52 and the area is 52π.",
+    "observations": "The endpoints unambiguously name a diameter. A and B coincide with the areas of circles using one coordinate displacement as the diameter."
+  }
+}

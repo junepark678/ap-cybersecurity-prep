@@ -1,0 +1,11 @@
+# Lower Math review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol), independent non-author editor, 2026-12-22. Decision 0009, revision 5eba6e292e36a5c13cac7f1e589d1f13fe698520.
+
+Reviewed sat-4-m2-lower-q10 and all 15 supplied M-AM-03 peers across Forms 1–5, including both routing alternatives. Also compared the reviewed Form 4 upper item and close graphing peers from its M-AM-02 packet. The student response was sealed before keyed or peer access.
+
+- sat-2-m2-upper-q13 plots the identical parabola and the parallel line y = 3x + 5, just one unit above this item's line. Reading its right crossing gives x ≈ 7.14, which cues 7.0 over 0.0, 3.0 and 5.0 before graphing the new pair. The peer asks for a product of output coordinates, so its reported answer alone does not transfer. Rebuild the equation pair and update the answer choices and calculator path.
+- sat-3-m1-q02 asks for the right crossing and sat-5-m2-lower-q07 asks for the crossing in quadrant I. sat-4-m2-lower-q18 from the M-AM-02 packet graphs another nonlinear equation to find a positive input. Those rehearse the required positive-branch reading and supply different values. sat-2-m1-q15, also in that packet, happens to have answer 7 but uses a different quadratic and the x-axis. The coincidence alone supplies no item-specific evidence. sat-4-m2-upper-q10 and sat-4-m2-upper-q18 use a line with slope 3 and a quadratic, but their numerical data and their requested vertical measurements differ.
+- Equating the printed expressions yields x(x − 7) = 0. A is (0,4) and its diagnostic must say zero, since the rationale and note correctly identify the other crossing. At B the two outputs are 1 and 13. At C they are 9 and 19. D is (7,25), with a uniquely positive x-coordinate. The stem bindings and both calculator expressions agree. A graphing window that includes y = 25 supports the specified read. The direct graph read suits the easy M-AM-03 slot. The item is context-free, has no supplied figure or text alternative, and declares a switchable calculator and a reference sheet.
+
+The review checks the supplied operations and written mathematics offline. Difficulty is a qualitative judgment. Timing, empirical difficulty and interface behavior were outside the evidence.

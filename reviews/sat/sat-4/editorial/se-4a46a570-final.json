@@ -1,0 +1,157 @@
+[
+  {
+    "item": "sat-4-r1-q16",
+    "item_hash": "5b4ba3d44dca4ed5c6e1afee5d00fad32c1948c6d3a297b72c7d374110261e98",
+    "slot_hash": "dae35e1aed7ff065c3c96be06ecb77e4435056625d4aea2b241e91456feff2a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "A closes the opening participial phrase modifying visitors. B, C, and D require a complete clause before the mark here.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "b6c00f6da2293ebb220babfe3476d7497f83effd6dfeb9c6ef494c90a1aed022",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "D draws a qualified inference from the 1,400 vs. 600 increase and the steady comparison group. A restates, B exemplifies, and C contrasts, none of which captures the inference.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q15",
+    "item_hash": "4b8a4e90ac6d8fff92220364113cf7b43bb4130495233240f2bd9a33bfe40552",
+    "slot_hash": "db6b37ea8add212430bb048215f6bf0d932fe2bc2660014b49af9a7cb26a01d5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "A keeps the paired objects of between joined and the subject intact. B through D break the phrase before the main verb indicates.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q16",
+    "item_hash": "97458af9d94606ebe80a5eca27c72af0979a38d2d55ff1eb1a7ad21f6d7ec082",
+    "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "B correctly introduces the explanatory list. The explanation for A incorrectly treats a second and in a nested list as a grammatical defect.",
+    "findings": [
+      "Remove the claim in A's rationale and distractor note that the second ‘and’ needs a proper introduction. Explain that additive coordination presents ‘these three details’ and their names as separate entries."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q17",
+    "item_hash": "68cf81db420c6615627324816e37af2b828d4943ae5b16fa1ca8cced9be4588f",
+    "slot_hash": "6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "A joins independent clauses about the two teams. B splices, C fuses, and D isolates an although-clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q22",
+    "item_hash": "2f4e0a04400d3c726f82da74dc4e9a97d7da5f8650b2a6a469d206cff7c22bd0",
+    "slot_hash": "d1062a5e1fbe8bbcd462cad693dc4eca0f8090cd6e672b99eafe4971cb3fdfac",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "D treats a method as evidence of recovery. A can illustrate what the comparison revealed and B can contrast recovery with initial losses. C can simply add a finding.",
+    "findings": [
+      "Supply actual earlier and later counts immediately before the blank and frame the final sentence as an inference from those counts. Recheck A, B and C against the revised passage."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q23",
+    "item_hash": "7d7075904912b6f622140f1fc23b4310015eb567011a4383930763fba6dc0e6f",
+    "slot_hash": "09ba436d106e978bd727bf522047cdaed3c98bdf4eeb7e07cdb2a7ecca32dd91",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "B links the cradle's support to reduced strain and flat pages. A requires a reversal, C an instance, and D a separate comparison.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q24",
+    "item_hash": "503f0903190e161bd9a69ffe358a8e9ca7f3b0101685842f33d921937db588e0",
+    "slot_hash": "373669d0b13507c4f461d0a7a5f7537a57c4c8235df42f8a902de34d02133b17",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "C conveys concession, but A, B and D all create a comma splice later in the sentence. Syntax alone gives away the answer in a transitions item.",
+    "findings": [
+      "Split the two claims into separate sentences and use parallel sentence adverbials, such as ‘Nevertheless,’ for the concession, so each completion is grammatical. Update the choice explanations to match."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "19fe7f22adf12fd1cc6b217f5b9c5f759849568d3c1218ccfae9cd3c751c639a",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "B logically marks a follow-up test motivated by the original result, but all four options leave capitalized Comparing after an introductory comma.",
+    "findings": [
+      "Change ‘Comparing’ to ‘comparing’ in the fixed text and support quotation. Keep the initial study’s single thickness clear so the follow-up rationale remains explicit."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "135c71e41b4a7f78755b84729d707a48f5fc1ca85052c713fd0bdd62698eea36",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "D can qualify apparent advantages, but A also introduces the limitations as deductions from baseline and inspection facts already stated. All choices leave capitalized Starting after a comma.",
+    "findings": [
+      "Lowercase ‘starting’. Explicitly state the tempting favorable interpretation immediately before the blank and replace A with a grammatically parallel transition that does not also accurately signal the inference."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "e76d234228e14657659197fd9006340d1a0bb19ce0d36a7caaababc9efb48ad6",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "C repeats ‘together’ from the fixed text, echoing the synthesis cue in sat-4-r1-q23. All choices also leave capitalized The after a comma. The small diary sample limits confidence, while the one-season coverage limits time scope.",
+    "findings": [
+      "Rewrite the continuation with a lowercase opening and remove the echoed ‘together’. Distinguish confidence from time scope. Change the choice set or the discourse relation to avoid handing the same synthesis answer from sat-4-r1-q23 to this item."
+    ]
+  }
+]

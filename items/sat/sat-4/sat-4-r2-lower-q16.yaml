@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: colon-before-explanation
+  concept: colon-introducing-explanatory-list
+  evidence_kind: independent-clause-to-list-boundary
+  direction: introduce-specifics
+passage:
+  kind: text
+  paragraphs:
+  - Researchers monitor temperature changes at a field station. The log for each midday reading includes
+    these three ______ the temperature, the time, and the instrument number.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: details and
+  B: 'details:'
+  C: details;
+  D: details.
+key: B
+support:
+  quotes:
+  - includes these three ______ the temperature, the time, and the instrument number.
+  convention: colon-before-explanatory-list
+rationale:
+- type: paragraph
+  text: Choice B is correct. The clause ending in “these three details” is complete. The colon introduces
+    the list that names those details.
+- type: paragraph
+  text: Choice A is incorrect. “And” would present “these three details” and the temperature, time,
+    and instrument number as separate entries. Those three measurements and identifiers are the details
+    themselves.
+- type: paragraph
+  text: Choice C is incorrect. The three noun phrases do not form an independent clause that could follow
+    a semicolon here.
+- type: paragraph
+  text: Choice D is incorrect. A period would leave the list as a sentence fragment.
+distractors:
+- option: A
+  error: conjunction-before-list
+  note: “And” would present “these three details” and the temperature, time, and instrument number as
+    separate entries. Those three measurements and identifiers are the details themselves.
+- option: C
+  error: semicolon-before-list
+  note: The three noun phrases do not form an independent clause that could follow a semicolon here.
+- option: D
+  error: period-before-list
+  note: A period would leave the list as a sentence fragment.

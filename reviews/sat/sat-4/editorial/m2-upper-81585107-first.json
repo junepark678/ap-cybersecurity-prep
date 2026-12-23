@@ -1,0 +1,5 @@
+{
+  "sat-4-m2-upper-q10": "D (27). Equating the expressions gives x²−5x−14=(x−7)(x+2)=0. The line gives y=22 and y=−5, a vertical gap of 27. The equations and requested distance are clear. A gives the horizontal gap, while C gives only the higher y-coordinate.",
+  "sat-4-m2-upper-q16": "B (−1). Equal outputs at −4 and 8 put the axis at x=2. Then 63−9=a(36−9), so a=2 and the vertex value is −9. Thus f(0)=2(0−2)²−9=−1. The three distinct inputs determine the quadratic. A is the vertex value and D is the f(0) value produced by centering the squared term at zero.",
+  "sat-4-m2-upper-q20": "D (0.724). Triangle ADB is right at D and shares angle A. Its hypotenuse is AB=29, and BD=√(29²−20²)=21. Hence sin(A)=21/29≈0.7241379. The shared angle and right angle are stated clearly enough to solve without a diagram. A is cos(A)."
+}

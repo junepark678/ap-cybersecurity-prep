@@ -1,0 +1,260 @@
+[
+  {
+    "item": "sat-4-r1-q16",
+    "item_hash": "39ac0a1778b919f6a2fd94bd38d41a632767857093baf81625749d8864ea3846",
+    "slot_hash": "dae35e1aed7ff065c3c96be06ecb77e4435056625d4aea2b241e91456feff2a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "Comma + and correctly joins two complete clauses, so D remains acceptable under the conventions stem. A is the intended purpose reading. C can also be read as giving the reason for the placement.",
+    "findings": [
+      "Delete the fixed comma and retain A as the finite purpose connector. Replace B–D with purpose constructions that require an infinitive or a different clause form, such as “in order for,” “in order to,” and “for comparing.” Update the rationales for the literal insertions."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q17",
+    "item_hash": "070d71882c9c84a9a981139a765b706c08eecf04fe5c5f69f59d6d603afb690d",
+    "slot_hash": "84caef31b1628a576549d8278d5bdb477c45c92fa2417477e84fc1d8db86b1a0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "A and B both express the contrast with valid punctuation, and D gives a grammatical additive reading. The keyed claim that “however” marks the contrast less precisely fails to distinguish the live answers.",
+    "findings": [
+      "Keep B and rebuild the distractors around clause boundaries. For example, use “, however,” for a comma splice, “. Although” for a detached dependent clause, and “; although” for a semicolon before a dependent clause. Explain the punctuation in every rationale."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q20",
+    "item_hash": "1d7b43f2424c91c0222164fd618cc9611174f3becb8297142cca7c320732fa97",
+    "slot_hash": "9b19145be80d8dbddd12dfdcb179eee3ce1057c54a917ec2700a258d81809ab0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "B supplies the future auxiliary after “only then” and takes bare “evaluate.” The outdoor phase rules out past “did,” and the two perfect auxiliaries would require “evaluated.”",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q21",
+    "item_hash": "a886bc0acdbd5345409e3b029e7098385ef545e7b3c47195688a2f310238781f",
+    "slot_hash": "a329929d7451a668848130c53e5130783c9cf9121308c406134cd6d3f0c37ed0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "C makes the intended causal link, but D is a grammatical concurrent reading. Both fit the conventions stem. The preceding sentence already gives the limitation, as in sat-4-r1-q18’s evidence-led Because answer.",
+    "findings": [
+      "Keep the historical cause and the finite clause. Replace “while” and the other meaning-only options with plausible connector forms that cannot introduce the supplied finite clause, or redesign the sentence around a syntactic distinction. Refresh the rationale and test the new literal completions."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q22",
+    "item_hash": "41a7ec9592b6a3217dda4cef6982a45cae10ea3ed1d14432c9dacf4ef26c02de",
+    "slot_hash": "d84b5fe6b270c9dcb340865ae9d97ad32bd787bfd81b90fdf8921af2ed2b8592",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B and C both work. “Without having erased” denies a completed erasure. D also fails because passive “being erased” cannot take “the uncertainty” as its direct object.",
+    "findings": [
+      "Replace B with a form that cannot license the complement after “without,” then check that the rebuilt alternatives still require the hard-slot verb-form distinction. Explain D’s stranded direct object in the rationale and distractor note."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q23",
+    "item_hash": "ebc04c45c4dc80564cc727cfb4427bc05a8f82a8eeadb44d105d781c073e737b",
+    "slot_hash": "8f9aed2a7af7e79c925bc1872af87cd55d8a54583efa75f90ed245ad0ac41561",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "D synthesizes the speed and low help-request rate. The example, replacement, and simultaneous-event transitions do not fit. Retain this easy item as the anchor and rebuild sat-4-r2-upper-q22 and q23.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "5b779f316a2bcd8d666930a9b3ad2bbbe2a342fab55f3c8b2b0558f043fa6393",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "The key is D, but sat-2-r2-upper-q24 uses the same summary of a measured finding plus an unresolved explanation and all four transition roles, including the key “Overall.” The option shuffle leaves the solution intact.",
+    "findings": [
+      "Rewrite the final sentence around the housing confound, for example, “Even with that comparison, the historian cannot separate the route’s effect from the housing growth.” Replace the matched distractor roles and use alternatives that require interpreting the limitation."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q15",
+    "item_hash": "6f02fd45cab0ff6769418fb448daf54f0ec398c4e94573e393b398a5cbac9f37",
+    "slot_hash": "db6b37ea8add212430bb048215f6bf0d932fe2bc2660014b49af9a7cb26a01d5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "A agrees with singular “lump” and fits the present-tense statement. B and C fail agreement in this clause, and D cannot link the subject to “easier to shape.”",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q21",
+    "item_hash": "b932cdd1f9789278022d068436f8e2a37979fbec260d3ad4fe970ccef179ffcc",
+    "slot_hash": "f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "C works as a report of prior handling, but D works if handlers use the mesh during the follow-up. The passage leaves this open. The key’s support labels agreement even though the live options differ in aspect.",
+    "findings": [
+      "Make the follow-up an explicit report about an already completed earlier handling test and replace D with a form that cannot describe the prior result. Label support as tense/aspect, quote the new time anchor, and revise the C and D explanations."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q23",
+    "item_hash": "966dc64eeb2f5e76276819b29618e785e4d31b37fd51a7ff8b4cf5b3a0e4c8e0",
+    "slot_hash": "09ba436d106e978bd727bf522047cdaed3c98bdf4eeb7e07cdb2a7ecca32dd91",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "D explains how the cradle holds the diary open and makes “The position” clear. Cataloging, diary subjects, and the scanner each fail to connect the support angle to the binding and image benefits.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q25",
+    "item_hash": "84dcf70fec1e2f5f0000b1521cdba58108e11777f6e250bc31cb70be53739e6c",
+    "slot_hash": "b582f556c0ae145fd86647458b3fa20bba3af58fd5046440c12d53813016cc0e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "B alone addresses both rain management and cooler pavement, drawing on the interception, root, and shade notes. A, C, and D all omit the pavement effect.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "6a3f75af04eaece48c80c7d9940f2c79d57bce76ed1a0281d1c2f0696c782c16",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "A alone includes the required direct object “the field log.” That shortcut eliminates B–D before agreement or tense matters, and the past-tense rationale for C overlooks the earlier past-tense narration.",
+    "findings": [
+      "Place “the field log” after the blank for every choice, use a singular subject with an intervening plural noun, and make the alternatives compete in agreement and tense. Supply an explicit time anchor if a simple past form remains, and update each explanation."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "4d070cc9ce79823ae7c383361d4577c9cf843ecfb13a458996ec7db4f92e8883",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B refers to each archive as an institution. “Their requires a plural antecedent” is false as a general rule, and “his” and “her” are conspicuous throwaways for the hard slot.",
+    "findings": [
+      "Explain A by reference to the singular nonhuman archive and its own institutional needs. Rebuild the hard item so a plausible nearby plural antecedent competes with the singular institutional possessor, then use other credible reference or form errors in place of both gendered distractors."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q18",
+    "item_hash": "2dd92064fe1c1465d3d25a4a4fe5076a3c2b579f3d576c791449091c3f6a524a",
+    "slot_hash": "2d8dfbed2f5a545f25079a97a1d3e099b028c1b53cdcf99294fb99600eacc0c0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "C and D literally produce “questionbecause” and “questionwhich,” giving away their elimination. The semicolon before an introductory modifier also echoes sat-4-r2-upper-q15. A remains the correct boundary.",
+    "findings": [
+      "Rebuild C and D so their literal spacing is valid and their clause errors are deliberate. For example, use a space-only fused sentence and a spaced “; which ” relative fragment. Recheck the item against upper q15 and explain the exact completed text."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q21",
+    "item_hash": "ac642dfceef4f4c595ee1ecd7cb906d819bd9c9157fdf2dc572633173739b661",
+    "slot_hash": "0b3c0d8a5d9e437cb7520849d98867db1b2665a2be3db5e9f64a7e3480ace693",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B supplies future-perfect passive and shares the passive auxiliary with “assigned.” A is present-progressive passive and the metadata mislabels it future simple. D also incorrectly casts the costume as the cataloging agent.",
+    "findings": [
+      "Relabel A as present-progressive passive and explain its ongoing, incomplete action at the deadline. Add D’s active-agent mismatch to both the rationale and distractor note. Keep the deadline and passive parallelism in the supporting explanation."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "33ec02468d943ccfc1c41172acfa748a2e07625b20eac76c9373f3e89730e7aa",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "The two-finding setup and all four transitions repeat sat-4-r1-q23 with the choices reordered. The passage also leaves starting temperatures unspecified and calls the wrapped film a coating in the options.",
+    "findings": [
+      "State a common starting water temperature and refer to the film consistently. Rewrite the final relationship around a new inference, such as a measurement needed before extending the result to other wrapping designs, and replace the whole matched transition set. Align the rationale to the actual sentence and measurements."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "6496b9960e99029cd25fe4918da6969a32dee6012a63546f00709d38e8abc6c7",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "A and D replay the example-versus-synthesis choice from sat-4-r1-q23 and upper q22. All options effectively offer the same conclusion, so “Together” after two concordant findings bypasses the hard-slot evidence.",
+    "findings": [
+      "Give the trial a meaningful qualification, such as unequal starting conditions or different inspection methods, and offer competing conclusions that differ in what each finding supports. Require the answer to integrate both findings and the qualification."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "28ca1151bbb24b5833199d15127b20200b602a815ccad826dcd11a9a445b6ffe",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "C combines the fee and crowd records and confines the inference to their season. A dismisses corroborating evidence, B overgeneralizes beyond the only season, and D invents a stall move and motive.",
+    "findings": []
+  }
+]

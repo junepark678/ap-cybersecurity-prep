@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 5b853f88bd7d7e4d6c736d1ac6d4f6bf7f76893d42169b1786f2d0f62d41d19b
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The lowest point has y-coordinate -2."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Subtract 4 and divide by 3 to get x ≤ 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Area is half the sum of the parallel sides times the height: (12+4)6/2=48."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The means are x=3 and y=17; the least-squares slope is 25/10=2.5, giving 17+2.5(6-3)=24.5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Since 9 cubed is 729, the edge length is 9 cm."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "There are (113-5)/3=36 rows."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "4"
+  reasoning: "Solving x²=2x+8 gives (x-4)(x+2)=0; the first-quadrant intersection has x=4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "13"
+  reasoning: "The labeled point (2,13) gives f(2)=13."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Triangle angles sum to 180°, so x=180-61-62=57."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Distribute and combine like terms: 12x+15-7x=5x+15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Set 4m+6=2m+24; then 2m=18 and m=9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The sample proportion is 92/200=46%; subtracting 7 percentage points gives 39%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Factor f(x)=(x-5)(x-12), so the greater zero is 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The hypotenuse is √(33²+56²)=65; cosine A is 56/65, whose reciprocal is 65/56."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "5"
+  reasoning: "Use y=x-1 in the first equation: 5x=15, so x=3, y=2, and x+y=5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Factoring gives (x-8)(x+2)=0, so the smaller solution is -2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The inequalities give -8 ≤ x < 4; the integers -8 through 3 total 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "1"
+  reasoning: "Exponent rules give n=3·4-5-2·3=1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "7"
+  reasoning: "There are 10 trays; the fifth ordered value is 5 and the sixth is 9, so the median is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The radius is perpendicular to the tangent, so r²=17²-11²=168. Subtract the square area 121 from 168π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Equating 1.1(20+0.1m)=13+0.15m gives 9=0.04m, hence m=225."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "From p+q=7 and 3p+q=11, p=2 and q=5; thus f(4)=16+8+5=29."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

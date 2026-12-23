@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q09
+slot:
+  number: 9
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: find-circle-area-from-diameter-endpoints
+  concept: distance-and-circle-area
+  evidence_kind: coordinates
+  direction: calculate-area
+stem:
+- type: paragraph
+  text: The endpoints of a circle's diameter are (−2, −7) and (6, 5). What is the area of the circle?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The diameter length is √((6 − (−2))² + (5 − (−7))²) = √(8² + 12²) = √208 = 4√13. The radius is 2√13, so the area is π(2√13)² = 52π.
+- type: paragraph
+  text: Choice A is incorrect. It uses only the horizontal separation, 8, as the diameter, giving radius 4 and area 16π.
+- type: paragraph
+  text: Choice B is incorrect. It uses only the vertical separation, 12, as the diameter, giving radius 6 and area 36π.
+- type: paragraph
+  text: Choice D is incorrect. It adds the horizontal and vertical separations, 8 + 12 = 20, as the diameter, giving radius 10 and area 100π.
+distractors:
+- option: A
+  error: horizontal-distance-only
+  note: Uses only the horizontal separation, 8, as the diameter, giving radius 4 and area 16π.
+- option: B
+  error: vertical-distance-only
+  note: Uses only the vertical separation, 12, as the diameter, giving radius 6 and area 36π.
+- option: D
+  error: adds-coordinate-separations
+  note: Adds the horizontal and vertical separations, 8 + 12 = 20, as the diameter, giving radius 10 and area 100π.
+skeleton: Find a circle's diameter from its endpoints, halve it, then use the area formula.
+params:
+  x1: -2
+  y1: -7
+  px: 6
+  py: 5
+task: What is the area of the circle?
+bindings:
+- in: stem
+  text: The endpoints of a circle's diameter are (<<x1>>, <<y1>>) and (<<px>>, <<py>>). What is the area of the circle?
+options:
+  A: 16π
+  B: 36π
+  C: 52π
+  D: 100π
+key: C

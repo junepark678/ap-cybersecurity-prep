@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q11
+slot:
+  number: 11
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: expansion-with-scaled-subtracted-square
+  concept: equivalent-expressions
+  evidence_kind: symbolic-expansion
+  direction: find-equivalent-polynomial
+stem:
+- type: paragraph
+  text: Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Expanding gives (4x² + 28x + 49) − (3x² + 6x + 3) = x² + 22x + 46.
+    This combines the x² terms, the x terms, and the constants after distributing the factor 3.
+- type: paragraph
+  text: Choice A is incorrect. Changing subtraction to addition gives (4x² + 28x + 49) + (3x² + 6x + 3)
+    = 7x² + 34x + 52.
+- type: paragraph
+  text: Choice C is incorrect. Omitting the factor 3 on (x + 1)² gives (4x² + 28x + 49) −
+    (x² + 2x + 1) = 3x² + 26x + 48.
+- type: paragraph
+  text: Choice D is incorrect. Dropping both cross terms leaves 4x² + 49 − 3x² − 3 = x² + 46.
+distractors:
+- option: A
+  error: changes-subtraction-to-addition
+  note: Changing subtraction to addition gives (4x²+28x+49)+(3x²+6x+3)=7x²+34x+52.
+- option: C
+  error: omits-scale-factor
+  note: Omitting factor 3 gives (4x²+28x+49)−(x²+2x+1)=3x²+26x+48.
+- option: D
+  error: drops-cross-terms
+  note: Dropping both cross terms leaves 4x²+49−3x²−3=x²+46.
+skeleton: Expand each squared binomial, distribute the outside factor, and combine like terms.
+params:
+  a: 2
+  b: 7
+  c: 3
+  d: 1
+task: Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?
+bindings:
+- in: stem
+  text: Which expression is equivalent to (<<a>>x + <<b>>)² − <<c>>(x + <<d>>)² for all values of x?
+options:
+  A: 7x² + 34x + 52
+  B: x² + 22x + 46
+  C: 3x² + 26x + 48
+  D: x² + 46
+key: B

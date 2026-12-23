@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "afe8c3a6b9dc8d4b11d4468675e231bf05326466ef4609ce9d0079917921c495",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bf424094e941bb7bc30d53648d747c563d5f8140",
+    "verdict": "revise",
+    "note": "C best introduces the definition. “Exact age at emergence” introduces an unrelated quantity, and all three distractor labels misstate the tested relationships. Name actual emergence time and align the labels.",
+    "findings": [
+      "The contrast between a check-to-sighting duration and “the hatchling’s exact age at emergence” shifts to organism age, which observers never tried to estimate. Replace the contrast with “not the elapsed time from that check to the hatchling’s actual emergence” so both quantities share a start point and the distinction is first sighting versus actual emergence.",
+      "The distractor labels for A, B and D describe an overstated conclusion, an example mismatch and an unqualified addition. The options actually introduce contrast, consequence and simultaneity, respectively. Assign the corresponding accepted labels and explain that merely listing the durations does not cause their definition."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "cff5564d2c853385f7de6890a4a73626de58525024b07fe1111a713fdfcb79c5",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bf424094e941bb7bc30d53648d747c563d5f8140",
+    "verdict": "revise",
+    "note": "D completes the parallel list, but the fixed semicolon before “and South pool” reveals the required mark at the blank. Test both boundaries in the options for the frozen hard slot.",
+    "findings": [
+      "The visible separator in “prevailing wind; and South pool” gives away D by punctuation matching. The other three options all use one different mark, so no parsing of internal commas is needed. Put both list boundaries in the options and include alternatives that share one correct semicolon but differ at the other boundary.",
+      "Sat-1-r2-lower-q18 has the closest parallel structure: an introduced series of three named locations with comma-set descriptions. When covering both boundaries, vary the list structure as well, such as by using a clause or multi-part description within an entry, so the rewrite does not reuse the stage-list layout."
+    ]
+  }
+]

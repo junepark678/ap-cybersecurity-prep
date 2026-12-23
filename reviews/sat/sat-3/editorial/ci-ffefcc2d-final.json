@@ -1,0 +1,47 @@
+[
+  {
+    "item": "sat-3-r2-upper-q06",
+    "item_hash": "22e1c6285a3bd4349d31275c41c00b7baeb95a9c62416c921f7afacc51c2b81d",
+    "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ffefcc2defd5b4ab1ba6ddd7f98fba55ad5fd863",
+    "verdict": "revise",
+    "note": "A is supported, but “Thus, both details support targeted changes” supplies the sentence’s function and repeats A’s phrasing. “Only” and “solely” make C and D easy to discard in the hard slot.",
+    "findings": [
+      "A repeats “targeted changes” and the harm to loud passages, while “Thus, both details support” explicitly labels the concluding function. Write the final sentence as a concrete result of the selective adjustment and ask readers to infer how it resolves the engineer’s original problem.",
+      "B describes the second sentence, and C and D advertise unsupported exclusivity with “only” and “solely.” Rebuild the distractors as parallel descriptions of plausible roles, such as reporting an outcome, explaining why the bands were separated, and drawing together the two constraints. Check that one role requires reading both earlier details."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q07",
+    "item_hash": "5eb0b3b72e662c345c26184ebf454a237c9807abf058b16005baf2a0e98a9af1",
+    "slot_hash": "8fac03aedf9f2c837c4f4a47a639fdcf686da6d7a141b5d7b83b4d885f06a26e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ffefcc2defd5b4ab1ba6ddd7f98fba55ad5fd863",
+    "verdict": "pass",
+    "note": "D correctly pairs viewing original handwriting with handling and comparing facsimiles. The source responses support each half, and A–C misassign at least one access method.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "5f817d9fb27a431b4751db58f7bdac65e91462b961b406c9fc80faeacd1efc43",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ffefcc2defd5b4ab1ba6ddd7f98fba55ad5fd863",
+    "verdict": "revise",
+    "note": "C alone invokes the survey and index, while A, B, and D share the same opening. Form 2’s specimen item also pairs a comparison-friendly arrangement with an index lookup for each object.",
+    "findings": [
+      "C is the only choice that links both the survey and the index. All three distractors repeat “It aligns pages from one date,” exposing the key’s different structure. Give all four choices comparable length and two plausible evidence links, with one specific inference error in each distractor.",
+      "Form 2’s sat-2-r1-q07 already models separating comparison by arrangement from object-specific identification by catalog. Its A and this item’s D both turn lookup into support for a comparison. Replace the index mechanism with a different second inference, such as using departure dates to establish that entries on the same calendar date fall at different expedition stages, and rebuild the options around that evidence."
+    ]
+  }
+]

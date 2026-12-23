@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sum-vertex-axis-and-symmetric-level-inputs
+  concept: quadratic-symmetry
+  evidence_kind: coordinate-graph
+  direction: infer-missing-input
+stem:
+- type: paragraph
+  text: The graph shows part of the function g, a downward-opening parabola. The full quadratic function continues beyond the displayed curve.
+- type: figure
+- type: paragraph
+  text: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1? The graph marks one such input and the vertex; use the parabola's symmetry to determine the other input.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The vertex gives the symmetry axis x=−1. The marked input −4 is 3 units left of this axis, so reflecting it across the axis gives the other input x=2. Then −1+(−4)+2=−3. Equivalently, the two inputs sum to twice the axis value, 2(−1), so adding the vertex x-coordinate gives 3(−1)=−3.
+- type: paragraph
+  text: Choice A is incorrect. It adds only the x-coordinates of the two marked points, −4 and −1, and leaves out the other level input, giving −5.
+- type: paragraph
+  text: Choice C is incorrect. It finds the other input, 2, but omits the marked input, giving −1+2=1.
+- type: paragraph
+  text: Choice D is incorrect. It adds the magnitudes of the three x-coordinates, 1+4+2=7.
+distractors:
+- option: A
+  error: omits-unmarked-level-input
+  note: Adds only the x-coordinates of the two marked points, −4 and −1, giving −5.
+- option: C
+  error: omits-known-input
+  note: Finds the other input, 2, but omits the marked input, giving −1+2=1.
+- option: D
+  error: adds-coordinate-magnitudes
+  note: Adds the magnitudes of the three x-coordinates, 1+4+2=7.
+skeleton: Reflect the known level input across the vertex axis, then combine both inputs with the vertex coordinate.
+params:
+  a: 1
+  h: -1
+  k: 8
+  level: -1
+task: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=−1?
+bindings:
+- in: stem
+  text: What is the sum of the x-coordinate of the vertex and the two inputs where g(x)=<<level>>? The graph marks one such input and the vertex; use the parabola's symmetry to determine the other input.
+- in: figure
+  at: curves.g.expr
+  text: -<<a>>*(x-<<h>>)*(x-<<h>>)+<<k>>
+- in: figure
+  at: curves.g.label
+  text: g
+options:
+  A: '-5.0000'
+  B: '-3.0000'
+  C: '1.0000'
+  D: '7.0000'
+key: B
+figure:
+  spec: figures/sat-2-m2-upper-q10.fig.yaml
+  svg: figures/sat-2-m2-upper-q10.svg
+  alt: Graph of the curve g on the interval from x = −5 to 1, with 2 marked points.
+  long_description: Reading from left to right, the curve g starts at (−5, −8), rises to a high point at (−1, 8) and falls to (1, 4). The curve g crosses the x-axis from below to above at x = about −3.83. The curve g has the marked points (−4, −1) (labelled) and (−1, 8) (labelled).

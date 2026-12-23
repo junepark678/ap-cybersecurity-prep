@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "2908a26b21e8161216099778e65fbd8be8a531cdb2cfb405a7af5bf84d97e22e",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "revise",
+    "note": "B is 16 mL. After asking about 50%, the stem leaves the comparison unit implicit, and D’s rationale describes the within-plot subtractions without stating the final comparison. Specify mL and show 24 − 8.",
+    "findings": [
+      "Ask “by how many milliliters do the two reductions differ?” after the 50% threshold question. All four options already use mL.",
+      "In D’s explanation, distinguish the gap between covered losses (18 − 12 = 6 mL) from the gap between reductions ((42 − 18) − (20 − 12) = 16 mL)."
+    ]
+  }
+]

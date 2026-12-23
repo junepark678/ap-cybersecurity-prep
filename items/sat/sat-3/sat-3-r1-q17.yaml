@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: indirect-question-boundary
+  concept: how-plus-infinitive
+  evidence_kind: syntax
+  direction: connect-question-word-to-infinitive
+passage:
+  kind: text
+  paragraphs:
+  - A theater archivist studied notes from a touring production that had traveled between several small
+    venues. At every stop the crew had adapted the set to fit a different stage. Now a new company planned
+    to revive the production in an even smaller space. The archivist wanted to know ______ to reproduce
+    the original lighting effects on that stage.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: how,
+  B: how
+  C: 'how:'
+  D: how;
+key: B
+support:
+  convention: question-word-with-infinitive
+  quotes:
+  - wanted to know ______ to reproduce the original lighting effects on that stage.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The words “how to reproduce the original lighting effects on that stage”
+    complete “wanted to know.” The question word “how” leads directly into the infinitive “to reproduce.”
+- type: paragraph
+  text: Choice A is incorrect. A comma after “how” would separate it from “to reproduce” within a single
+    phrase.
+- type: paragraph
+  text: Choice C is incorrect. The infinitive completes the phrase beginning with “how.” It is not a
+    separate explanation introduced by a colon.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot join the infinitive phrase beginning with “to reproduce”
+    to the preceding words as an independent clause.
+distractors:
+- option: A
+  error: comma-after-how
+  note: A comma after “how” would separate it from “to reproduce” within a single phrase.
+- option: C
+  error: colon-after-how
+  note: The infinitive completes the phrase beginning with “how.” It is not a separate explanation introduced
+    by a colon.
+- option: D
+  error: semicolon-before-infinitive
+  note: A semicolon cannot join the infinitive phrase beginning with “to reproduce” to the preceding
+    words as an independent clause.

@@ -1,0 +1,4 @@
+{
+  "sat-5-m2-lower-q11": "D. Positive integer delivery counts imply y is a multiple of 4 and y<12. The two pairs are (14,4) and (7,8). The wording establishes both integer counts and exclusion of zero.",
+  "sat-5-m2-lower-q16": "B. Equal absolute values give 2x-1=x+4 or 2x-1=-x-4, yielding 5 and -1, whose sum is 4. The requested sum and signs are clear."
+}

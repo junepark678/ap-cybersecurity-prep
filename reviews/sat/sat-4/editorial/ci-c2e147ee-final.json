@@ -1,0 +1,96 @@
+[
+ {
+  "item": "sat-4-r1-q09",
+  "item_hash": "541e5c6417dfa5e6f82053ae5851a25cfa109f912ff5002bffba7d2da82ed035",
+  "slot_hash": "3783e32beebee8e1488ae701807a5865267ac70f9d1018f17a6f6b39495d59f5",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "D captures the contrast between protective quiet and confinement. Both quoted details support the shift, and A–C contradict or go beyond the text.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r1-q14",
+  "item_hash": "74c7e12510e0bcb67c5c4e61e3b9bb130956a457db104d7713c3943a09f6d9bb",
+  "slot_hash": "042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "C follows from Emil’s clipped questions and repeated handling of the letter. The setting and his actions rule out the decisive, playful, and routine readings.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-lower-q08",
+  "item_hash": "077d3013b62eb2484ddf63e7afb199729afcc320d625d0c7bd8cab09fbcba6c7",
+  "slot_hash": "1864d3763a221a8bbe1374335f759f036e2d16e59b8be6c9a8b221ae7086f25e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "B joins the daily lighting routine and Vera’s response to the outage. A, C, and D invent an electrical duty, a cause, and a plan respectively.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-lower-q12",
+  "item_hash": "f85c2a2e2c863ab83a7f16f6f3881fc364b96c8354e6ffd6e22a5baecc115a84",
+  "slot_hash": "e85e6b5535b9786810bd3dee199fae3e3c19477c09f4c26d55f867ed183e1a22",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "C gives Alder’s gain of 9 versus Birch’s 7. A is true but smaller, B claims a tie, and D assigns Alder’s gain to Birch. SVG labels and text alternative agree.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-lower-q13",
+  "item_hash": "6539007904e25d3a082fec429fc34844d748b042113c29cdc7c1b68bee66bebe",
+  "slot_hash": "65453cac1d11f8491baa2555753109fc74b7020caba420feb0fe20c65d7f1d46",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "revise",
+  "note": "C is correct at 90%, ahead of Glenwood’s 80% and Maple’s 75%. B and D have error tags inconsistent with the printed counts.",
+  "findings": [
+   "B’s ignores-denominators tag does not explain a tie because the raw on-time counts are unequal. Use assumes-equal-proportions or replace B with a choice that reflects the intended calculation.",
+   "D’s compares-late-count tag does not select Glenwood: Bayview has the lowest late count and Maple the highest. Use selects-second-highest-proportion or replace D with the outcome of a specified erroneous comparison."
+  ]
+ },
+ {
+  "item": "sat-4-r2-upper-q08",
+  "item_hash": "8cc9b63271baf75b86be4e7683ee0198dbdd6719ad9024b6a2af342f6840f2d9",
+  "slot_hash": "9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "C captures both the interrupted arcs and preservation of the original brushwork. A reverses the priority, B broadens the delay, and D invents a depth test.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-upper-q10",
+  "item_hash": "9e15ad99160bbc06bf68f004bbf4bc45fafd90477319dae564f3ad2acdd12273",
+  "slot_hash": "d29b8271295ffbebd599e0626d10c4d9c015d5ea6725d4c116408dcd4a9f3581",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+  "verdict": "pass",
+  "note": "C links seasonal flow to the expense the fee would fund. A repeats the proposal, B gives an owners’ objection, and D states existing policy.",
+  "findings": []
+ }
+]

@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q23
+slot:
+  number: 23
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concurrent-shifts-without-causal-claim
+  evidence_kind: workshop-assignment-logs
+  direction: parallel-development
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive cataloged workshop assignments from a clock-repair cooperative. Its logs
+    list monthly assignments for apprentices and senior repairers. A historian compares the January
+    and February records.
+  - Apprentices’ routine-cleaning assignments rose from 12 in January to 18 in February; ______,
+    senior repairers’ complex-repair assignments rose from 4 to 7.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: likewise
+  B: as a result
+  C: afterward
+  D: for example
+key: A
+support:
+  quotes:
+  - Its logs list monthly assignments for apprentices and senior repairers.
+rationale:
+- type: paragraph
+  text: Choice A is correct. Likewise connects the increases over the same months for the two groups.
+- type: paragraph
+  text: Choice B is incorrect. The records show parallel increases, not that one assignment change caused the other.
+- type: paragraph
+  text: Choice C is incorrect. The second clause describes the same months, not an event that happened afterward.
+- type: paragraph
+  text: Choice D is incorrect. The senior repair assignments are a second comparison, not an example of the apprentices’ assignments.
+distractors:
+- option: B
+  error: causal-claim
+  note: The records show parallel increases, not that one assignment change caused the other.
+- option: C
+  error: restatement-mismatch
+  note: The second clause describes the same months, not an event that happened afterward.
+- option: D
+  error: example-mismatch
+  note: The senior repair assignments are a second comparison, not an example of the apprentices’ assignments.

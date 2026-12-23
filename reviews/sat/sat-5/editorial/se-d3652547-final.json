@@ -1,0 +1,90 @@
+[
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "60acb1c632105c476352e4a54caffb0b7fd3bc02587877a02e372a4499cea56a",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "pass",
+    "note": "D gives coding already underway for months at the past presentation. A and C lack that elapsed-duration relationship in this construction, and B links coding to the present.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q27",
+    "item_hash": "3bca8ebcb33657cbb32e8eabbe872e1c5f53bc407715d31071e6d4c9a78b50fe",
+    "slot_hash": "1924df30a4f78483f664186732e4fc1a66d12dd8c2b71b37e00f5da87712adb5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "pass",
+    "note": "B gives advance route, depth and return planning plus supported photography from a steady distance. A omits preparation, C adds unsupported close-up detail, and D contradicts the no-touch note.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q18",
+    "item_hash": "52d30368ce7917dca9dadc0447be89c674c08ccefbd4db469515a2dbc8646d04",
+    "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "revise",
+    "note": "D gives the intended contrast with the pending tests. C puts the semicolon at a valid clause boundary when however looks back to sediment flow despite reduced wave force. Form 5 R1 q18 supplies the exact keyed punctuation.",
+    "findings": [
+      "C can read “sediment continued to pass through the structure, however” as a concession to the reduced wave force. The semicolon then joins two independent clauses. The rationale incorrectly treats C as a comma-only boundary.",
+      "sat-5-r1-q18 B produces the same “; however,” completion as this item’s D, and its A produces the same comma splice as this item’s A. sat-1-r1-q16 also uses the identical key and tests comma omission after however.",
+      "Move the sediment observation into its own sentence and recast the constraint with a coordinating contrast. For example, test the comma in “The completed trials met the criterion at every setting, but the protocol requires a separate series with stronger waves.” Rebuild the distractors and update the rationale for the new boundary."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "995e359a6d7bc3bd284b3fa8ed5ed236cfaa2bf87a50c54bf538c11e3087e3bb",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "revise",
+    "note": "C illustrates the general observation and D specifies it. Both connect the same four-day and one-day results to the opening statement, which covers exactly these two plots.",
+    "findings": [
+      "“For example” and “In particular” both fit before the whole sentence comparing the two plots. D’s ability to specify the general observation is a valid reading. sat-2-r2-upper-q22 presents the same distinction with Specifically and For example.",
+      "Keep C and replace D with a transition that signals an unsupported relationship, such as “In the meantime,” which would require a separate concurrent event. Update the rationale to explain the relationship each transition signals."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "052a62dd8a75f746118985b7224f1c3153447067074dee7f058105f3a2d0fe70",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "revise",
+    "note": "C and D both have a valid semicolon boundary. D highlights different survey methods, while C links two survey crews whose fieldwork used the same fixed stakes.",
+    "findings": [
+      "The final sentence gives similarly in C an explicit basis. Similarity can be limited to shared survey practice. The rationale assumes it requires identical methods.",
+      "Replace C with “; as a result,” and explain that the text gives no causal link from the May edge estimate to the September depth readings. The distractor would still require students to evaluate the relationship after accepting its punctuation."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "655359c28585a1e68f8db0819a8431f2d41d7fbc71e8205bc41a521a77044f71",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "d3652547537bdced1b37be7b6738c47796cd33c9",
+    "verdict": "pass",
+    "note": "C pairs diaries and inventories for both years and contrasts brocade with the later plain cotton outfit. A gives background, B uses only diaries, and D pairs records for only 1928.",
+    "findings": []
+  }
+]

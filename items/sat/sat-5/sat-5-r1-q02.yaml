@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q02
+slot:
+  number: 2
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: connotation
+  evidence_kind: draft-revision
+  direction: nuance
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist''s notebook records that she first described a character as “silent.” In a later draft,
+    she replaced that word with “reticent.” The character still speaks rarely, but the revised adjective
+    suggests a deliberate reserve rather than an inability to speak. The change therefore ______ the portrait:
+    it gives the character''s quietness a more intentional quality.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word?
+options:
+  A: erases
+  B: contradicts
+  C: refines
+  D: repeats
+key: C
+support:
+  quotes:
+  - a deliberate reserve
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Refines” fits because the replacement preserves the basic idea while adding
+    a more deliberate quality.
+- type: paragraph
+  text: Choice A is incorrect. The character remains quiet; the revision does not remove that trait.
+- type: paragraph
+  text: Choice B is incorrect. The revision sharpens the portrayal rather than opposing it.
+- type: paragraph
+  text: Choice D is incorrect. The new adjective adds a nuance beyond simply restating “silent.”
+distractors:
+- option: A
+  error: overstatement
+  note: The character remains quiet; the revision does not remove that trait.
+- option: B
+  error: reversal
+  note: The revision sharpens the portrayal rather than opposing it.
+- option: D
+  error: imprecision
+  note: The new adjective adds a nuance beyond simply restating “silent.”

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-two-part-claim-with-graph-evidence
+  concept: identify-largest-decline-and-test-successive-decline-pattern
+  evidence_kind: line-graph
+  direction: support-one-claim-part-and-challenge-another
+passage:
+  kind: text
+  paragraphs:
+  - After a storm, a field team tracked turbidity in a shallow lake as suspended soil settled. The
+    team expected the largest one-day decline before Thursday, followed by a smaller decline on each
+    successive day. It plotted readings across five consecutive days to assess both parts of that
+    expectation.
+stem:
+- type: paragraph
+  text: Which choice best uses the graph to evaluate the two parts of the team’s prediction?
+options:
+  A: The largest drop ended on Wednesday, as predicted, but the drop ending on Friday exceeded the one ending on Thursday.
+  B: The largest drop ended on Wednesday, as predicted, and each subsequent reading was lower, confirming the predicted pattern of declines.
+  C: The smallest reading occurred on Friday, placing the largest drop later than predicted, and the last drop was larger than the preceding one.
+  D: The first drop was smaller than the second, contradicting the predicted timing, and the drop ending on Friday exceeded the one ending on Thursday.
+key: A
+support:
+  quotes:
+  - expected the largest one-day decline before Thursday
+  - a smaller decline on each successive day
+rationale:
+- type: paragraph
+  text: Choice A is correct. The largest decline was 5 NTU, from 16 on Tuesday to 11 on Wednesday. That supports the timing prediction. The next declines were 1 NTU and 3 NTU. The increase from 1 to 3 contradicts the prediction of successively smaller declines.
+- type: paragraph
+  text: Choice B is incorrect. The readings fell each day, but the size of the drop increased from Thursday to Friday.
+- type: paragraph
+  text: Choice C is incorrect. Friday had the lowest reading, but the fall from 10 to 7 NTU was smaller than the fall from 16 to 11 NTU. The lowest reading does not locate the largest decline.
+- type: paragraph
+  text: Choice D is incorrect. The first drop was 2 NTU and the second was 5 NTU. Both occurred before Thursday, so the second being larger is consistent with the predicted timing.
+distractors:
+- option: B
+  error: confuses-level-with-change
+  note: Falling readings can reflect larger or smaller daily declines.
+- option: C
+  error: treats-minimum-as-largest-decline
+  note: The lowest level on Friday follows a 3-NTU drop, smaller than Wednesday’s 5-NTU drop.
+- option: D
+  error: misreads-predicted-window
+  note: The team allowed the largest drop to end on either Tuesday or Wednesday.
+figure:
+  spec: figures/sat-3-r2-upper-q12.fig.yaml
+  svg: figures/sat-3-r2-upper-q12.svg
+  alt: 'Line graph: Turbidity in shallow lake after rain. The horizontal axis shows Day, with the
+    categories Mon, Tue, Wed, Thu and Fri; the vertical axis shows Turbidity (NTU) from 0 to 20.
+    It shows Turbidity.'
+  long_description: 'Turbidity by day: Mon: 18; Tue: 16; Wed: 11; Thu: 10; Fri: 7.'

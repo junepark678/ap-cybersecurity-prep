@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q11
+slot:
+  number: 11
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this
+    form from general mathematical knowledge; no published, practice or public-domain item was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: count-positive-integer-solutions-of-two-rate-total
+  concept: linear-diophantine-equation
+  evidence_kind: contextual-integer-solutions
+  direction: count-ordered-pairs
+stem:
+- type: paragraph
+  text: One order includes x standard deliveries at 4 dollars each and y express deliveries at 7 dollars
+    each. Both counts are positive and \(4x+7y=84\). How many ordered pairs (x,y) are possible?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Since 7y=84−4x, the product 7y is divisible by 4. As 7 and 4 have no common
+    factor greater than 1, y must be divisible by 4. With x and y positive, 7y<84, so y can only be
+    4 or 8. These give (x,y)=(14,4) and (7,8), so there are 2 ordered pairs.
+- type: paragraph
+  text: Choice A is incorrect. It allows y=0 while still requiring x>0; this adds (21,0) to the two
+    valid pairs, giving 3.
+- type: paragraph
+  text: Choice B is incorrect. It includes both zero-coordinate endpoints (21,0) and (0,12), giving
+    4.
+- type: paragraph
+  text: Choice C is incorrect. It counts every integer y from 1 through 11 without checking that x=(84−7y)/4
+    is an integer.
+distractors:
+- option: A
+  error: allows-y-zero
+  note: Allows y=0 while requiring x>0; adds (21,0).
+- option: B
+  error: includes-endpoints
+  note: Includes both zero-coordinate endpoints (21,0) and (0,12).
+- option: C
+  error: skips-integrality
+  note: Counts each y from 1 through 11 without requiring integral x.
+skeleton: Count positive integer pairs satisfying a delivery earnings equation.
+params:
+  standard_rate: 4
+  express_rate: 7
+  earnings: 84
+task: How many ordered pairs (x,y) are possible?
+bindings:
+- in: stem
+  text: One order includes x standard deliveries at <<standard_rate>> dollars each and y express deliveries
+    at <<express_rate>> dollars each. Both counts are positive and \(<<standard_rate>>x+<<express_rate>>y=<<earnings>>\).
+    How many ordered pairs (x,y) are possible?
+options:
+  A: three pairs
+  B: four pairs
+  C: eleven pairs
+  D: two pairs
+key: D

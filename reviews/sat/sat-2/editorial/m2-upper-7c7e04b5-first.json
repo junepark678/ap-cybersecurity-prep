@@ -1,0 +1,4 @@
+{
+  "sat-2-m2-upper-q12": "A (5). The two bracelet commitments leave 30 − 6 − 8 = 16 hours, so 3n ≤ 16 and n is a whole number. “Additional” could be simplified to “necklaces” because the stem gives no prior necklace count.",
+  "sat-2-m2-upper-q20": "B (93). The perimeter and difference give width 14 and height 12. Both sets of edge gaps give diameter 10, hence 14·12 − 3·5² = 93. Explicitly naming the gaps as distances from the cutout edge would smooth the compressed wording."
+}

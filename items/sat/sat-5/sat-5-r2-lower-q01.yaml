@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q01
+slot:
+  number: 1
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Reva Dalton]
+fingerprint:
+  task_shape: word-in-context
+  concept: annotated-maps-interpretive-clarity
+  evidence_kind: combined-details
+  direction: interpretive-clarity
+passage:
+  kind: text
+  paragraphs:
+  - Curator Reva Dalton compares three early maps of a neighborhood. One marks a public well, another
+    gives the market’s weekly closing day, and a third records a local name for a lane. Together,
+    the maps make the neighborhood’s past easier to understand than any one map does. Dalton says
+    their combined details make that past more ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: orderly
+  B: recent
+  C: legible
+  D: decorative
+key: C
+support:
+  quotes:
+  - the maps make the neighborhood’s past easier to understand than any one map does
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Legible” means understandable, matching the statement that the maps
+    make the neighborhood’s past easier to understand.
+- type: paragraph
+  text: Choice A is incorrect. “Orderly” would suggest that neighborhood life followed a neat
+    arrangement. The maps make the past easier to understand by recording everyday details; they
+    do not show that life itself was orderly.
+- type: paragraph
+  text: Choice B is incorrect. “Recent” concerns when events occurred, while the maps provide evidence
+    about earlier neighborhood life.
+- type: paragraph
+  text: Choice D is incorrect. “Decorative” describes appearance, but the well, closing day, and
+    lane name document everyday life rather than describe how the neighborhood looked.
+distractors:
+- option: A
+  error: wrong-dimension
+  note: “Orderly” would suggest that neighborhood life followed a neat arrangement. The maps make
+    the past easier to understand, but do not show that life itself was orderly.
+- option: B
+  error: time-confusion
+  note: “Recent” concerns when events occurred, while the maps provide evidence about earlier neighborhood
+    life.
+- option: D
+  error: appearance-confusion
+  note: “Decorative” describes appearance, but the well, closing day, and lane name document everyday
+    life rather than describe how the neighborhood looked.

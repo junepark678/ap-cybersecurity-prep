@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 4b507890d6c453ff1b9648e3e6f38772318b00d20565e2042d0a7eb58cd1353a
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking both square roots gives x+3 = ±4. The smaller solution is −4−3 = −7."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "On the line, x = 9 is halfway from 8 to 10, so f(9) = (15+19)/2 = 17."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The equal base angles split the remaining 180°−44° = 136° evenly, giving 68° each."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The fitted line passes through the means (3, 70/5) = (3, 14). At x = 3 the residual is 18−14 = 4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Graphing both models shows intersections at (1, 1) and (7, 13). The mean of the y-values is (1+13)/2 = 7."
+  elapsed_seconds: 19
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "Each 6-minute interval adds 55−31 = 24 liters. After another 6 minutes the volume is 55+24 = 79 liters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "-3"
+  reasoning: "Expanding gives 6x²+(8−3+k)x−4. Matching the linear term requires 5+k = 2, so k = −3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Setting 2x+3 = −x+36 gives 3x = 33, so x = 11. Then y = 2(11)+3 = 25."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The leg ratio is 9 to 40, with corresponding hypotenuse √(9²+40²) = 41. Scaling by 123/41 = 3 gives opposite side 27."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The vertex is at x = −1. Reflecting −4 across −1 gives 2. The sum is −1−4+2 = −3."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The survey shows an association. Sleep is a possible confounder, and the observational design cannot establish causation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Four necklaces and one bracelet take 4(3)+2 = 14 hours and meet the minimum. B and D exceed 16 hours, and C has too few necklaces."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Substitute x = (y−5)/3 into the parabola to get 9y = (y−11)², or y²−31y+121 = 0. The product of its roots is 121."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM = 6. In right triangle AMO, OM = √(10²−6²) = 8."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "16"
+  reasoning: "Subtracting B from A gives (1+F)x−40. A tie at x = 10 gives 1+F = 4. Solving 4x−40 = 24 yields x = 16."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "At x = 1, −10−2k = −14, so k = 2. Expanding gives 2x³+5x²−2x−15−2x³−4x²+2x = x²−15."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Adding the equations gives 3f(2) = 69, hence f(2) = 23. The slope is 15/3 = 5, so f(4) = 23+2(5) = 33."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "Since g(−2) = 0, g(0) = 4−2k = 2 gives k = 1. Then g(3) = 5²−5 = 20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Let t be the first pump's minutes. Then 14(10−t)−5t = 26 gives t = 6. They supply 30+56 = 86 L, leaving 86(2/5)/4 = 8.6 gallons."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Width and height sum to 26 and differ by 2, giving 14 and 12. The diameter is 14−4 = 10, so the area left is 14(12)−3(5²) = 93."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Dividing by negatives reverses the inequalities, yielding x ≥ −2.5 and x < 5. The integers from −2 through 4 total 7."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "At x = 0, s²+s−20 = (s−4)(s+5) = 0, so positive s is 4. Then f(x) = (x−1)(x+10), whose zeros sum to −9."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q06
+slot:
+  number: 6
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: purpose
+  concept: listening-session-as-baseline-for-adjustment
+  evidence_kind: paired-problem-and-drawback
+  direction: woodwind-audibility-and-whole-track-loudness
+passage:
+  kind: text
+  paragraphs:
+  - An engineer found woodwinds hard to hear in a concert recording. Raising the whole track made loud
+    passages harsh, so she separated it into bands; woodwinds were clearer in a higher band. Before
+    adjusting the bands independently, she played the original mix in a listening session. Listeners could not identify woodwinds
+    in the ensemble and turned down playback during loud passages. After the adjustments, they identified
+    the woodwinds at the same volume and no longer turned it down.
+stem:
+- type: paragraph
+  text: "What is the main function of the description of the listening session before the engineer adjusted the bands independently?"
+options:
+  A: "It establishes a basis for evaluating two effects of the later adjustment."
+  B: It establishes which band the engineer should adjust to bring out the woodwinds.
+  C: It records the effect of separating the bands before changing their levels.
+  D: It compares two ways of controlling harshness while preserving the woodwind sound.
+key: A
+support:
+  quotes:
+  - she played the original mix in a listening session
+  - Listeners could not identify woodwinds in the ensemble and turned down playback during loud passages
+  - they identified the woodwinds at the same volume
+rationale:
+- type: paragraph
+  text: >-
+    Choice A is correct. The session records the original mix’s two problems: woodwinds were not identifiable, and listeners turned down loud passages. The later adjustment can be judged against both.
+- type: paragraph
+  text: Choice B is incorrect. The engineer had already located a band in which the woodwinds were
+    clearer. Listeners heard the original mix and did not compare individual bands.
+- type: paragraph
+  text: Choice C is incorrect. The session used the original mix. No separate listening result is
+    reported for a recording with the bands separated but their levels unchanged.
+- type: paragraph
+  text: Choice D is incorrect. The engineer tried different adjustments, but listeners heard only
+    the original mix in this session. Comparing the methods was not the session’s function.
+distractors:
+- option: B
+  error: attributes-band-identification-to-listeners
+  note: The engineer identified the higher band before the listeners heard the original mix.
+- option: C
+  error: mistakes-original-mix-for-intermediate-test
+  note: No comparison isolates the effect of separating the bands.
+- option: D
+  error: mistakes-baseline-for-method-comparison
+  note: The session describes responses to one mix, so it cannot compare two adjustments.

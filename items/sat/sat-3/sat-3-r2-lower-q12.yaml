@@ -1,0 +1,84 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q12
+slot:
+  number: 12
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: line-graph
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: two-series-trend-comparison
+  concept: relative-growth-trend
+  evidence_kind: two-series-time-comparison
+  direction: compare-series-over-time
+passage:
+  kind: text
+  paragraphs:
+  - A greenhouse team tracked mean seedling height under two daily light schedules. Both groups
+    began at the same height and received equal water and soil; the longer schedule provided more
+    hours of light each day. The line graph shows measurements every two days. The team notes that
+    it studied only one plant variety in a controlled room, leaving open whether the pattern would
+    hold for other varieties or outdoor conditions.
+stem:
+- type: paragraph
+  text: Which choice best describes how the two groups compare over the measurement period?
+options:
+  A: The short-light group caught up with the long-light group by day 12.
+  B: The long-light group pulled ahead by day 4 and stayed higher at every later measurement.
+  C: The long-light group grew by the same amount in every two-day interval.
+  D: The short-light group gained more height than the long-light group after day 6.
+key: B
+support:
+  quotes:
+  - Both groups began at the same height
+  - The line graph shows measurements every two days
+rationale:
+- type: paragraph
+  text: Choice B is correct. The two series are tied at day 2; at each later plotted day, the solid
+    long-light series is above the dashed short-light series.
+- type: paragraph
+  text: Choice A is incorrect. The day-12 markers are separated, with the short-light series still
+    below the long-light series.
+- type: paragraph
+  text: Choice C is incorrect. The vertical gains between successive solid-series markers differ
+    across intervals.
+- type: paragraph
+  text: Choice D is incorrect. From day 6 onward, the solid series has larger increases over the
+    plotted intervals than the dashed series.
+distractors:
+- option: A
+  error: reversed-series-gap
+  note: The day-12 markers are separated, with the short-light series still below the long-light
+    series.
+- option: C
+  error: constant-increment
+  note: The vertical gains between successive solid-series markers differ across intervals.
+- option: D
+  error: miscompared-interval-growth
+  note: From day 6 onward, the solid series has larger increases over the plotted intervals than
+    the dashed series.
+figure:
+  spec: figures/sat-3-r2-lower-q12.fig.yaml
+  svg: figures/sat-3-r2-lower-q12.svg
+  alt: 'Line graph: Seedling height under two light schedules. The horizontal axis shows Day after
+    planting, with the categories 2, 4, 6, 8, 10 and 12; the vertical axis shows Mean height (cm)
+    from 0 to 8. It shows Long light period and Short light period.'
+  long_description: 'Long light period by day after planting: 2: 2; 4: 3.4; 6: 4; 8: 5.2; 10: 6.1;
+    12: 7. Short light period by day after planting: 2: 2; 4: 2.6; 6: 3.5; 8: 4.1; 10: 4.8; 12:
+    5.4.'

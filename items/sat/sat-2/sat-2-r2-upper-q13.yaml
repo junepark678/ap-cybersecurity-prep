@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q13
+slot:
+  number: 13
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-calibrated-editorial-judgment
+  concept: revision-with-uncertain-performance-scope
+  evidence_kind: variant-document-and-copyist-note
+  direction: probable-revision-uncertain-scope
+passage:
+  kind: text
+  paragraphs:
+  - A conservator cataloging a composer’s papers found two versions of a short prelude. In the first,
+    the final measure bears the word “hold”; in a later copy, “hold” is crossed out and replaced
+    by “release.” A copyist’s note says the composer wanted the ending to sound less suspended,
+    but does not say whether the change applied to every performance or only to this version. The
+    conservator labels the later instruction “possibly final” in the catalog and keeps both copies
+    in the archive.
+stem:
+- type: paragraph
+  text: What is the most reasonable inference about the conservator’s decision to label the later
+    instruction “possibly final”?
+options:
+  A: The composer required “release” at every future performance.
+  B: The conservator judged “hold” to be the final instruction.
+  C: The conservator discarded the earlier copy as unusable.
+  D: The conservator sees a likely revision but is unsure of its scope.
+key: D
+support:
+  quotes:
+  - the final measure bears the word “hold”
+  - A copyist’s note says the composer wanted the ending to sound less suspended
+  - labels the later instruction “possibly final”
+rationale:
+- type: paragraph
+  text: Choice D is correct. The later copy replaces “hold” with “release,” but the note leaves
+    uncertain whether that change applied beyond this version.
+- type: paragraph
+  text: Choice A is incorrect. The note does not establish that the revision applied to every performance.
+- type: paragraph
+  text: Choice B is incorrect. The catalog labels the later instruction possibly final, not the
+    earlier one.
+- type: paragraph
+  text: Choice C is incorrect. The conservator keeps both copies in the archive, so the earlier
+    version was not discarded.
+distractors:
+- option: A
+  error: overstates-scope
+  note: The note does not establish that the revision applied to every performance.
+- option: B
+  error: reverses-revision
+  note: The catalog labels the later instruction possibly final, not the earlier one.
+- option: C
+  error: misreads-retention
+  note: The conservator keeps both copies in the archive, so the earlier version was not discarded.

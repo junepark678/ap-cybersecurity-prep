@@ -1,0 +1,20 @@
+{
+  "sat-5-m2-upper-q01": "A (−15). Substitution gives (2−1)²−16=−15. SVG has the matching vertex, intercepts and grid point at (2,−15). Both text descriptions agree with the displayed curve.",
+  "sat-5-m2-upper-q02": "D (30). Adding 12 and dividing by 6 gives x>30, so 30 is the single boundary even though it is excluded.",
+  "sat-5-m2-upper-q03": "C (40). Rectangle area is 8×5. The stem, adjacent SVG labels and text alternatives give the same lengths.",
+  "sat-5-m2-upper-q04": "A (18.1). The means are (2.5,9), the cross-deviation sum is 13 and the squared input-deviation sum is 5. The fit is 2.6x+2.5. The table has all four pairs in its text alternative.",
+  "sat-5-m2-upper-q05": "B (5). Rearranging gives (x+3)(x−5)=0, so the positive root is 5.",
+  "sat-5-m2-upper-q06": "C (5.4). Expand to 8x−7=3x+20 and solve 5x=27.",
+  "sat-5-m2-upper-q07": "8. Equating the expressions gives x²−8x+10=0. Distinct roots 4±√6 sum to 8.",
+  "sat-5-m2-upper-q08": "8. The two labeled endpoints (−2,−7) and (2,5) give slope 3, so advance one unit from output 5 to 8. The SVG and text alternative both supply the points. Calling the segment a curve in the alternative is a wording preference given the explicit straight-line stem.",
+  "sat-5-m2-upper-q10": "B (5x²−6x). The distributed terms are 12x²−20x+14x−7x².",
+  "sat-5-m2-upper-q11": "A. There are 59 usable sheets and the two categories contribute 3x and 7y sheets. Feasible integer counts exist, for instance x=15 and y=2.",
+  "sat-5-m2-upper-q12": "D (49). 258/600=0.43, and 43+6=49 percentage points on the percent scale.",
+  "sat-5-m2-upper-q13": "D (7). Set u=x−4, so u²+2u−15=(u+5)(u−3)=0. The two inputs are −1 and 7, and 7 is greater.",
+  "sat-5-m2-upper-q14": "C (20/25). Similarity gives AC²=AD·AB=400, so AC/AB=20/25. SVG and description give AD, DB, AB and the right angle at C, and the stem identifies the altitude.",
+  "sat-5-m2-upper-q16": "C (7). The equation reduces to x²−8x+7=(x−1)(x−7)=0. The larger root is 7.",
+  "sat-5-m2-upper-q17": "C (19). Isolating x gives −23/6<x≤46/3. The integers are −3 through 15 inclusive.",
+  "sat-5-m2-upper-q18": "Indeterminate. The printed equality expands correctly to 4x²+13x−7, but a and b do not occur in the identity or have any definitions. No uniquely justified numerical entry.",
+  "sat-5-m2-upper-q21": "A (−2). With x=4 and c=2, 3k+3=18 so k=5. Then 10x−22=4x−34 and x=−2.",
+  "sat-5-m2-upper-q22": "B (20). a=4 and b²=25. Positivity gives b=5 and f(1)=20."
+}

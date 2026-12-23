@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "a6468ee08ba238d2b8502200996560c6711854d90d1efa5a24a868c037733590",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b22a8b259df48cdb5772a394bd00a96a2138fd67",
+    "verdict": "revise",
+    "note": "A is best, but the rationale claims growth resumed only with gradual rewatering. The passage reports cell rupture after soaking and gives no growth result for that condition. It also leaves the two groups undefined.",
+    "findings": [
+      "Remove “only” from the keyed rationale. Report resumed growth in most gradually rewatered samples and cell rupture after soaking as distinct outcomes. Use exclusive wording only if the passage supplies comparable growth data for both treatments.",
+      "Define the two groups and make clear which samples were examined after drying and how they were assigned to gradual rewatering or soaking. Tie the inference to the samples with demonstrated recovery."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "b0a3fa8753933233c9ccb394ae0851f3c6f4b35321af560c43b4c98fa66d1757",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b22a8b259df48cdb5772a394bd00a96a2138fd67",
+    "verdict": "revise",
+    "note": "A correctly gives pooled survival of 31 vs. 25 and opposite winners by placement. The prose duplicates all four counts, so the required table can be skipped. Keep the counts in the accessible table and update keyed support.",
+    "findings": [
+      "Remove the sentence listing all four cell values from the passage. Keep the setup and design caveats in prose and all four counts in the table with the labeled accessible equivalent.",
+      "Update keyed support to identify the table cells for 20, 18, 5, and 13, plus the assignment-method sentence for causal caution. Keep A and the existing arithmetic."
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-r2-upper-q12",
+  "item_hash": "0e4c24139a99b6b33bf39591b5b8cf729183689ee771a4a261a54843aac547bf",
+  "slot_hash": "a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "d250c2688f592672ac2efee66977f8b93284cfd4",
+  "verdict": "pass",
+  "note": "A matches the 2, 5, 1, and 3 NTU drops. The 5 NTU drop ends before Thursday, and 3 exceeds 1. The rendered line and text alternative agree.",
+  "findings": []
+ }
+]

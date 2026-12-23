@@ -1,0 +1,147 @@
+[
+  {
+    "item": "sat-4-m2-upper-q04",
+    "item_hash": "cffb3a0a91a95d77b4fac1801c34ee80d1b8b88e8c720b599f034033046bcb8f",
+    "slot_hash": "edd50ef0a0ac6de09368bd443055dc7130c28e3e8844da626c2737bc426607f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "C is 630 and the distractors compute as stated. Form 1 M1 q03 repeats the full liters/minutes-to-hours solution and two error paths, with the same correct choice position.",
+    "findings": [
+      "sat-1-m1-q03 also gives liters per fixed minute interval and asks for total liters after a duration expressed in hours. Both key C, put the unconverted-hours error in A, and put volume times converted minutes without dividing by the interval in D. Change the unknown and the operation, then regenerate options and support. For example, give a starting volume and a target and ask how many minutes are needed at the stated rate."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q05",
+    "item_hash": "4a33b1e308b4204f3e26a27a693048a991d67c934c0e9bd1698b018d626f61af",
+    "slot_hash": "b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "C is 1. The rationale cites a displayed vertex equation, while the SVG supplies only a function label. The unmarked minimum is visible and its exact x is stated in the description, bypassing the intended equal-output inference.",
+    "findings": [
+      "Replace the reference to a displayed equation with the plotted marked points and midpoint calculation. The label y = g(x) does not supply a formula for g.",
+      "To require the midpoint inference, show both marked equal-height points with the turning point below the plot window. Explain in the stem that the shown segments belong to one parabola, and describe the two marked points and truncation in the figure alternative. Choose a replacement for the vertex-output distractor. Change the marked x-values when redrawing to avoid reusing the center and x-pair from sat-5-m2-upper-q01."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q07",
+    "item_hash": "4d3baa4ee02251769e0d09c77f63c41cff09c5aba1199993da2b0f36acadc591",
+    "slot_hash": "67c6feded0c27117120137b0001408771bd95847e00fd4790752ba0fe5c3db75",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "pass",
+    "note": "The rearranged equation factors as (x−5)(x+3). The positive root is 5, and −3, 25 and 15 are traceable errors. Peer items recur on root selection with independent coefficients and answers.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q12",
+    "item_hash": "ba82bfc4899c00569cffefc4012b812b3ec21084fd14f5580d65c0f2a25e4da5",
+    "slot_hash": "d3a712069c2526df2ba7a301dd45d8b93b480d486ed68f882dd04e0736ac1139",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "B is 8%. Form 3 lower q11 supplies the identical +20% and −10% sequence. Its 1.08 multiplier immediately gives this answer, regardless of the change in context or the given count.",
+    "findings": [
+      "Break the exact numerical and reasoning transfer from sat-3-m2-lower-q11. For example, give the current count, its 20% increase over last year, and a projection 5% above last year, then ask for the percentage decrease from this year to the projection. The revised result is 12.5%. Regenerate the distractors and calculator path around the new comparison base."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q15",
+    "item_hash": "1b3f0522ca6177d7f8c57f7ff8deae13355d340608f9ea37bb5282b5fa23ca7f",
+    "slot_hash": "8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "The key 7/3 is correct. The reversed coordinate relation in the 4/3 alternative actually gives 13/3. The other error values 5 and 10/3 agree with their explanations.",
+    "findings": [
+      "Replace the anticipated 4/3 response with 13/3. Reversing the comparison means y=x+3, so substitution of x=y−3 gives 6y=26. Retain the correct exact entry 7/3."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "68aeeca917b1cf479707ae93590ee4f31eebc9ed88c352c1e9bd684358aca66d",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "pass",
+    "note": "Equal outputs locate x=−6. Fitting 25a+k=61 and 4a+k=−2 gives a=3 and k=−14, so B is 13. Related peers share symmetry or evaluation, while the joint fit here has independent data.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q18",
+    "item_hash": "8f8a345212a66d23b2fc1bd08fb67de82b810099c1c669ef0a80c4ddee1c7a98",
+    "slot_hash": "b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "The larger root is 8 and its y-coordinate is 10. The stem directs students to find multiple intermediate results without explicitly naming what the one response should contain.",
+    "findings": [
+      "Add an explicit final question asking what y-coordinate to enter for the intersection with greater x-coordinate. Keep the equation and graphing directions as guidance for reaching that single response.",
+      "Give the difference graph's zero points as (2,0) and (8,0) in the plot step, then record a separate evaluation of 2(8)−6=10, or give the two original graphs' intersections as (2,−2) and (8,10). This keeps each calculator read tied to its expression."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q19",
+    "item_hash": "4992b6d10dc544adef08ad484b3a1f73b8169455d34be442d2632a1092e12db0",
+    "slot_hash": "1bc3540ed81108efc5bb2d12fcf3f5d85ac108a3bcd6ae5d15b52901c48eb7c2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "revise",
+    "note": "The printed audit gives A=26 and B=26 completers, so the answer is 0.500, absent from the choices. Key B (0.458) is what ignoring the audit yields on the printed table.",
+    "findings": [
+      "Restore the keyed table's Workshop A recorded row of 14 completed and 16 did not complete in both the table and its text alternative. The audit then gives A=22, keeping B=0.458 correct and all three distractors supported.",
+      "If the printed A row of 22 and 8 is intended, synchronize all four options, key and rationale to it. At thousandth precision the correct result is 0.500, ignoring the audit gives 0.458, updating only the numerator gives 0.542, and reversing the condition within A gives 0.867."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q21",
+    "item_hash": "049dd335caa8e39818118b959c1fc999092cb6142f631938ef7ea0f6c7e4eb12",
+    "slot_hash": "4f1589de9f188440d646ef93aab720656083c440e64c20dcd7fae8fc8df68418",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "pass",
+    "note": "The first equation gives a=2. Clearing denominators in the second gives 4x=11, so B is 11/4. All distractors reproduce their stated errors. Peers share stages but supply no target coefficient or partial result.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q22",
+    "item_hash": "89255e757ed65f6262882fcbbb53026a51e09fa53428ce10cc94edcad5affd91",
+    "slot_hash": "63656b3f8485b80dbff275082bfa1acc8870f921faaa3429b6dbfd91e3762da4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "0e73b553876b249bab043f2c920a030a89a77df6",
+    "verdict": "pass",
+    "note": "The zero linear coefficient gives c=12. Subtracting the product from 4x²+14 gives C, −18x+50. Each alternate follows its stated expansion or subtraction error. A same-module square recurs as a subexpression.",
+    "findings": []
+  }
+]

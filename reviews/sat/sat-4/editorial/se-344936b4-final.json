@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-r2-lower-q16",
+  "item_hash": "9f7c879c44aabaed85dd12ea1a802ae87d57341066bdcb3e1023d4cd62b9a67c",
+  "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "B verified: \"it\" agrees with \"a single temperature reading\". \"Them\", \"their\", \"they\" fail number or case; no realistic competing antecedent. Rationales and easy level fit.",
+  "findings": []
+ }
+]

@@ -752,7 +752,8 @@ def check_screen(screen: Any, label: str = "reviews/sat/batch/screen") -> list[V
         return sort_violations(problems)
     out: list[Violation] = []
     _ascending(label, screen["rounds"], out)
-    seen: list[str] = []
+    seen: set[str] = set()
+    last_id_number: int | None = None
     earlier: dict[str, dict[str, Any]] = {}
     superseded: dict[str, str] = {}
     for number, entry in enumerate(screen["rounds"], start=1):
@@ -782,7 +783,8 @@ def check_screen(screen: Any, label: str = "reviews/sat/batch/screen") -> list[V
                 out.append(
                     Violation("screen integrity", here, "id repeated", "unique, never reused")
                 )
-            elif seen and row["id"] < seen[-1]:
+            id_number = int(row["id"][6:])
+            if row["id"] not in seen and last_id_number is not None and id_number < last_id_number:
                 out.append(Violation("screen integrity", here, "id out of order", "ascending ids"))
             if row["decision"] not in PAIRED[row["status"]]:
                 out.append(
@@ -901,6 +903,7 @@ def check_screen(screen: Any, label: str = "reviews/sat/batch/screen") -> list[V
                         "screen integrity", here, "no score_ppm", "a score for a similarity rule"
                     )
                 )
-            seen.append(row["id"])
+            seen.add(row["id"])
+            last_id_number = id_number
             earlier.setdefault(row["id"], row)
     return sort_violations(out)

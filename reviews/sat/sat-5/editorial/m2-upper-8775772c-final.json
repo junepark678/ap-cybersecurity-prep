@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m2-upper-q15",
+    "item_hash": "cc07ff2a2a9860124c049b966afd86aa94c2b2d784d30888d79278cfe1bc64dd",
+    "slot_hash": "b8cee0c10d04a651b1b59786903d5a6e4ff357b829d809fe91f64a63a1e39ee1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "8775772cc43171f862dd5daae90a245cbd31b59c",
+    "verdict": "pass",
+    "note": "Adding gives a=3, and subtracting gives x−y=6. The sum then gives (7, 1), so the key 7 and both rationale paths are valid. The modeled errors produce 8, 6, and 48. The closest peer shares the final sum/difference step only.",
+    "findings": []
+  }
+]

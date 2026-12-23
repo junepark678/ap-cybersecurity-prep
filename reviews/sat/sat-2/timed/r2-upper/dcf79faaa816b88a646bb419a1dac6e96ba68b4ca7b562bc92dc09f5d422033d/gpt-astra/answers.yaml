@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 0e3b402cf28f482f1a58af4a2ca987f056df22a3bfe98ec9b0ee5bbe94dbe9c7
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment would clean the border while protecting the softened pigment."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The matching names confirm a specific detail in the ledger, making the mural corroborative."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Most gradually rewatered samples grew again after severe water loss. The ruptures after soaking show that the moss can still be sensitive to rapid rehydration."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Rebuilding a lost architectural feature from surviving records is specifically restorative. Retaining the wing limits the extent of the restoration."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "Conservation-minded also fits the documented reconstruction and protection of the later wing. Restorative is more specific to the balcony work."}]
+- number: 5
+  answer: "B"
+  reasoning: "The alternate route gets the courier to town, but the poem leaves open whether the letter arrived in time for the meeting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The archive faces crowding, staff debate its effects, and a trial leads to weekend use of the row display."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "The ecologists recognize a benefit in some ponds and require monitoring of effects on other insects, which rules out blanket approval."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The listeners debate two ways the heroine might fulfill her promise, showing that the shortened ending left the question open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Two delegates missed the vote, so the minutes establish only that no voter dissented. The note reports opposition without identifying petitioners or dates."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment balances differences among letters, and consistent handling removes the shift difference that confounded the original study."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Near the window daily watering led 20 to 18. Across both placements every-third-day watering had 31 survivors and daily watering had 25, a difference of six."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both 68 minus 32 and 71 minus 35 give 36 percentage points. The form changed at the same time, so the graph cannot separate its effect from the program’s."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The correction and copyist’s note support a revision, but the note leaves its application to other performances uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Specialists could supply missing topic labels. The catalog preserved searchable volunteer wording alongside revisions and marked unchecked entries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The test results contradict the prediction. The conjunctive adverb “however” fits between the semicolon and comma."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "The copy belongs to a single council, so the singular possessive “council’s” is needed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "“Who” is the subject of “had traced,” and paired commas set off the intervening phrase about examining the panels."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A colon after the complete clause introduces the parallel steps of the protocol, beginning with cooling, recording, and repeating."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The sentence imagines a different past outcome, so the if-clause takes the past perfect “had run” with “might have moved.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "A hypothetical talk in progress now calls for “would be presenting.” The verb after “neither … nor” agrees with the nearer plural subject “two nurses,” so “are” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "In each neither/nor construction the nearer subject controls agreement. Singular “label” takes “records,” and plural “plots” takes “show.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The last sentence specifies what is clear and what remains uncertain by naming the basin’s location and the channel’s navigability."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The affordable additional stops made it possible to collect more deposits, so the final sentence gives a consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The seed recovered 34 meters away is a concrete example of a seed meeting the more-than-30-meter criterion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The sentence draws a conclusion from both observations about width and sustain. “Accordingly” signals that inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B preserves the frequency of each design and distinguishes the possible lower tone demonstrated in reconstructions from Mara’s unknown intention."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports the standardized equipment and duration, the 18% decline, and the change in species mix while leaving both causes open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

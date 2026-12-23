@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-5-m2-upper-q03",
+  "item_hash": "7dc37efaab2008b2ffd70d505e776503722450a4602dc1b2592f99c29475ec74",
+  "slot_hash": "4345c714d10e2b34dc6dde827f221aabefdff8c7953df03de4e32171e5cebd50",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "4a87cf3162f3facf018afc92cdec6e819b69bf89",
+  "verdict": "pass",
+  "note": "A = 12 from 2(30)/5. All distractor calculations match. sat-4-m1-q04 shares A = 12 and B = 15, but solves rectangle area via 3 × 4. Different givens and operations provide no transferred solution.",
+  "findings": []
+ }
+]

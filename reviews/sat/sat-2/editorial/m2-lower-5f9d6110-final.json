@@ -1,0 +1,218 @@
+[
+ {
+  "item": "sat-2-m2-lower-q02",
+  "item_hash": "fbda0678ad17c13dd458fd8a93344b52623c0076a1f2c976b16a9faaf6696fd0",
+  "slot_hash": "446bf85c9490c66a82c0cab7ee2e54f7818844bb9f7c779a18fd0adbd9511be1",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "D is correct. sat-1-m1-q05 supplies the identical line W = 2t + 4. The visible options isolate D by intercept alone, and the SVG embeds the answer equation.",
+  "findings": [
+   "The graph in sat-1-m1-q05 yields the same starting amount 4 and rate 2 in another water-filling scenario. Replace the dataset and rate/start pair so that the earlier model cannot be reused.",
+   "Only D has the visible intercept 4, so the constant rate need never be read. Include a distractor with the correct intercept and a wrong rate, and update its explanation. If retaining B, explain its zero intercept as well as its wrong rate.",
+   "The SVG contains the correct equation in data-expr. Omit the generating expression from the student SVG. Label the axes t and W with units and describe the straight line and its endpoints with the same variables in the figure alternative."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q04",
+  "item_hash": "4a313e7aa1e9ec7e35cd795c4d978aaddda0c3d9b7ff40f2c2a67e728ec93e70",
+  "slot_hash": "4ef496265c81c66c378b74ee4f22ccfcd1c2ff907f0c4b24e82c3436f03ff826",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "C is correct. The plot, text and calculator arithmetic give 2.8x + 2. D gets 18.0 only by inserting 3.2 without deriving it from the data.",
+  "findings": [
+   "The rationale assigns slope 3.2 without a reproducible fitting or reading error. Replace D with 19.0 for projecting the last observed rise, 14 + (14 − 9), and explain that this uses only the last interval."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q05",
+  "item_hash": "3a103f39a6fe0bf2b7803e9747b591350b3db67b191b9bdc2760f314cbb4358e",
+  "slot_hash": "87918ab2af12f233e204722da2aaed54c69a41942d8d82851735380667828209",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "D is correct because n² = 81. A, B and C all rely on replacing the printed fixed cost of 89 with unrelated values chosen to produce the options.",
+  "findings": [
+   "A, B and C reverse-engineer costs of 44, 57 and 72 from the wrong counts. Replace them with outcomes of specific setup or solution errors, such as 81 for stopping at n² = 81, and rederive all three from the printed data."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q06",
+  "item_hash": "b7c718f6bf6c367a032e115e9b9f74b95128fc9ac7197d9614817296d4b9120e",
+  "slot_hash": "3c2dc716db53faee7b260f1a4f014e2058d63d745970280b32c99040024c1e8f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "7 dollars from 31 − 3(8). The modeled wrong entries 24, 28 and 31 are the mileage charge, subtraction of one mile’s charge, and the total.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q07",
+  "item_hash": "861477760dc52888936cda91ea9cc5e6ab19352538e5b98565451f7122202279",
+  "slot_hash": "92092b10a0fd4151e665e6378964ae96808f4509f062290a3644c28e7a1d6636",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "20 is correct. The expansion reuses a for the given offset 5 and the unknown coefficient, asserting a = 4a in that notation.",
+  "findings": [
+   "The first rationale method expands (x ± a)² even though the stem fixes the offsets at ±5 and uses a for the unknown coefficient. Write x² + 10x + 25 − (x² − 10x + 25) = 20x and use those same coefficients in the zero-error note."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q10",
+  "item_hash": "2f8c3f1bc171b5d74d5e3329bf909d45f198174494cbdc346d787bb3a595070b",
+  "slot_hash": "0026f6508d58233f686dc432762f520600635f34cf4f8e22322e8c3ff8dbedd2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "C is correct. Both roots are provided in the text alternative, but the right edge of the SVG clips part of the (15, 0) label.",
+  "findings": [
+   "The right intercept label starts at x = 144. Its rendered width is 34 pixels in a 176-pixel viewport. Move the label inward or widen the SVG, then confirm that both labels and the text alternative agree."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q11",
+  "item_hash": "dc5e63ea9be8b2d013af336f6071258980d747c7409855610a5c396045b509b1",
+  "slot_hash": "00973a1769a7f4de382effc1952c3135a4985034fc024bad93d6d4a45c9388fb",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "B is correct. sat-1-m2-lower-q19 has the same volunteer experiment logic, B key, A overgeneralization and D sampling objection. D calls the adults students.",
+  "findings": [
+   "The worked conclusion from sat-1-m2-lower-q19 transfers directly and rules out the same A and D. Retain experimental design but use a materially different decision, such as evaluating why randomly assigning the treatment within volunteer pairs supports a specific claim. Rebuild and reorder the options.",
+   "D refers to students even though the participants are adults from a recreation center. Refer to the volunteers if retaining that distractor in a revised set."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q13",
+  "item_hash": "cc1d27f037cbf2731cdd881da57d67f3766d47f877bc392f9b52f6f430c6f888",
+  "slot_hash": "86ab520c3768f57433dd6f679e5a3b38220c012c0fe577f2211a69d01b149976",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "A follows from (x − 3.5)² = 0. The plotted quadratic touches at x = 3.5. B, C and D match the stated misuses of the coefficients and constant.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q14",
+  "item_hash": "f1fe87c162e3307aebc4a0ec7054e8823b9d744e79f991f37f78dc5d2217575c",
+  "slot_hash": "3c596630611748076d31aeeecbc548858ea498e29f43348f4bd31f299037cb87",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "7 units from OQ = OP + PQ. The SVG shows O, P and Q on the same segment, and the stem supplies the contact at P and both given lengths.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q16",
+  "item_hash": "12b946b06a4455ed3200a8028e1dc486cc858780a4188451d25cb03de2a5b5d9",
+  "slot_hash": "893528a3bb5521f8ddf8d6e1dea3894fc243ce004da844864197cd5f28d7b236",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "B follows from 10x − 6 − 6x − 12 + 4x − 7. Dropping +4x, flipping −12, or canceling the variable terms incorrectly yields A, C, or D.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q17",
+  "item_hash": "3aa2843c9843d84c9fc30ad421ddb6689027c61eeb3e06b39a8975bc3cd04b20",
+  "slot_hash": "1b469c5d5b69de0d1992c9110ebf76babbf7e68ad5ce30f110d0316bc30960fc",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "B follows from b = 17 − 3(6) = −1. A reverses the intercept sign. C and D pass through (6, 17) with the wrong slopes 17 and 6.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q18",
+  "item_hash": "777a518d5926d4e7caa0df96291a7f1ec4c81ff5bf8fd68cc0ce56cb86a6dbd4",
+  "slot_hash": "176812111a36c1100ee87c7a6fdfc4cd2ee87688edfdec0e0d777202c92ffced",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "9 is correct. The unshifted graph has real zeros −7 and −1, contrary to the rationale. The shifted graph has the single repeated zero −4.",
+  "findings": [
+   "Replace the claim that the original has no real zeros with the minimum −9 at x = −4. If discussing zeros, distinguish the original roots −7 and −1 from the repeated root −4 after shifting up 9."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q20",
+  "item_hash": "00448298d4d9726be9f7a755784a8e88caeedc256d9c5ca25d5b99cdc8a40dcc",
+  "slot_hash": "d3ddb51a6a2f4fcfaee0a9a79f7070494e78bd241e66fbd93268db9bf17e05ef",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "B follows from a 9-by-6 interior base. The stem specifies interior volume and faces but leaves the base measurements unqualified.",
+  "findings": [
+   "A physical container can have different interior and exterior base dimensions. State that the interior rectangular base has perimeter 30 cm and length 9 cm so the volume and all face areas use the same dimensions."
+  ]
+ },
+ {
+  "item": "sat-2-m2-lower-q21",
+  "item_hash": "721e31555ded19e545ab65a240a90188996befc45b12b994f01b60d731f5e2fb",
+  "slot_hash": "23e589d13cfddbf67fcb83928d2ddc35b2d63c90afdd427681c57dc842b88cbb",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "pass",
+  "note": "D follows from k > 4x + 8 ≥ 16. At x = 2, y = 14.5 works for k = 17. A, B and C reproduce the stated endpoint, sign and strictness errors.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-lower-q22",
+  "item_hash": "539b43707aacaa8b64af0c7846a987558cd4fe9ff59e4ef41e056e2eae4976e7",
+  "slot_hash": "313d1bc7fc8545b39472cb9db49e2c6b7d7fad4edff01f7cc3e94dfc5c78fa6b",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5f9d6110cdb7096e32e34aaf35b3f978f741999f",
+  "verdict": "revise",
+  "note": "B is correct. The entire point-to-scale-to-output computation is reused from sat-1-m2-lower-q22. The given vertex adds no required reasoning for the hard slot.",
+  "findings": [
+   "Both items substitute a point into a fully factored quadratic to find a scale and then substitute an input. Both also offer the given output and the unscaled result. For a distinct hard item, give just one zero and the vertex abscissa so finding the second zero is required. Rebuild the distractors around symmetry and the new calculation."
+  ]
+ }
+]

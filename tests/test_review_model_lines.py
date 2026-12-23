@@ -50,6 +50,25 @@ def test_model_registry_binds_family_line_and_version() -> None:
         assert model_identity(model) is None
 
 
+@pytest.mark.parametrize(
+    ("line", "versions"),
+    [
+        (
+            "claude-sonnet",
+            ("claude-sonnet-5-5", "claude-sonnet-5.5", "claude-sonnet-5-6", "claude-sonnet-5.6"),
+        ),
+        (
+            "claude-opus",
+            ("claude-opus-5-5", "claude-opus-5.5", "claude-opus-5-6", "claude-opus-5.6"),
+        ),
+    ],
+)
+def test_claude_review_versions_share_line(line: str, versions: tuple[str, ...]) -> None:
+    assert MODEL_LINES[line] == (f"{line}-5.6", "claude")
+    assert {model_identity(version) for version in versions} == {(line, "claude")}
+    assert model_identity(f"{line}-5.7") is None
+
+
 def test_bc_ledger_reexports_model_identity_for_sat_blind_solves() -> None:
     assert bc_ledger.model_identity is model_identity
     assert bc_ledger.model_identity("gpt-6-1-terra") == ("gpt-terra", "openai")
@@ -266,18 +285,20 @@ def test_bc_v3_committed_seals_need_a_scorer_other_than_the_solver(bc_review, tm
 
 
 def test_sat_initialize_frozen_form(tmp_path: Path, capsys) -> None:
+    empty = tmp_path / "items"
+    empty.mkdir()
     cmd = ["ledger-init", "sat-2", "--protocol", "sat-review-drafts/2"]
-    assert items_main(cmd) == 0
+    assert items_main([*cmd, "--items", str(empty)]) == 0
     output = capsys.readouterr().out
     ledger = load_yaml_text(output)
     assert ledger["protocol"] == "sat-review-drafts/2"
     assert ledger["rows"] == ledger["editorial"] == ledger["findings"] == []
     (tmp_path / "sat-2").mkdir()
     (tmp_path / "sat-2/drafts.yaml").write_text(output)
-    empty = tmp_path / "items"
-    empty.mkdir()
     assert items_main(["ledger", "sat-2", "--reviews", str(tmp_path), "--items", str(empty)]) == 0
-    assert items_main(["ledger-init", "sat-1", *cmd[2:]]) == 2
+    assert items_main(["ledger-init", "sat-1", *cmd[2:], "--items", str(empty)]) == 2
+    assert items_main(cmd) == 2
+    assert "once items exist" in capsys.readouterr().err
 
 
 @pytest.fixture

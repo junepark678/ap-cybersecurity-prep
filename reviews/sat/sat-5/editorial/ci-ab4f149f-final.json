@@ -1,0 +1,93 @@
+[
+ {
+  "item": "sat-5-r2-upper-q03",
+  "item_hash": "b6fa938994330e634ce287fa0c50acf99299e06f62461ece0266e411f11a7885",
+  "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "D is arithmetically right (gap 12 both times; gap/bare 0.67 to 1.2), but this RW-C-01 Words in Context slot tests gap-versus-ratio arithmetic with full data statements, not word or phrase meaning. B also defeats itself.",
+  "findings": [
+   "Assigned skill mismatch: RW-C-01 peers test a word or short phrase in context; all four options here are numerical claims solved by subtraction and ratios. Rewrite so the blank takes a precise word or short phrase fixed by context (e.g. persisted vs. narrowed/reversed), with the numbers kept as light evidence, or move the data task to an evidence slot.",
+   "B ('shrank relative to bare retention; ratio rose') contradicts itself and can be rejected without the passage. Replace it with an internally coherent misreading."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q05",
+  "item_hash": "74263a8f22b4b623912729b4d341e901376e8cb96702722890d70237f242d71a",
+  "slot_hash": "1b749b835b72a9cad254fb6cb361dda56840c4d33f6cde9bf5f82c634baeab37",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "D is the only structural fit, but the passage never dates the autumn festival, so the notices cannot adjudicate the before/after-festival recollections that D and the rationale say they evaluate.",
+  "findings": [
+   "Missing information: both recollections are relative to the autumn festival, whose date is not given. The notices date the last crossing but cannot show which worker was right. Add the festival date (e.g. 'the autumn festival, held October 12') or recast both memories as calendar dates."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q08",
+  "item_hash": "7cf2e138b8a148a44cc255fb03283dc8630827c88e8078daa503e751d87a1540",
+  "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "D follows from matched irrigation, moist trays and ribbon movement, with a hedged claim about the planned test; A and C overclaim. B turns on the unqualified 'will show'. Airflow concept is not reused in the reviewed peers.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q11",
+  "item_hash": "0c47e6179d4f534e421bf7d349ea4b5171a6a6e8b5637102098b78ba181b8311",
+  "slot_hash": "3b087dd44e900ee9505cda5570558d97cbf445cb3d60b4f6efc421163373d527",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "D matches the table (3 vs 8 breaks; 18% vs 11%), but A, B and C each fail on a cell lookup and every option carries the same season-length limit, so the limit the stem asks students to respect never discriminates.",
+  "findings": [
+   "All four options state the same one-week limit, leaving the stem's 'respecting the trial's limit' untested. Make at least one distractor report the table correctly but overclaim (season-long protection, or the wall or moisture as proven cause).",
+   "B ('Both sides had 3 broken stems and 18% moisture') is implausible against a two-row table with visibly different values. Replace it with a plausible integration error."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q12",
+  "item_hash": "c384ed6d831d00771280f120619026550d70462af81b2b04b024c03b4a9a6e0d",
+  "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "B is correct (totals 80, 104; gaps 16, 4) and the graph is accessible. For a hard slot, though, it is two sums and two differences of printed labels, and the stem itself removes D, the only option with a reasoning error.",
+  "findings": [
+   "Difficulty unsupported for 'hard': values are printed on the bars; A and C are single arithmetic slips and the stem's 'without claiming what caused' disqualifies D outright. Ask which conclusion the data support (e.g. how much each session contributed to the rise and the narrowing), with arithmetically correct distractors that differ in inference, and drop the stem warning."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q14",
+  "item_hash": "45c9269c7f1c6100f210206a4a5469a659f7aa728a7f6be23cb2132630627d29",
+  "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "C is the only defensible choice, but it nearly repeats the passage's last two sentences (records the two-day discrepancy; requests the transcript before revising), so no inference is needed. 'She' has no antecedent.",
+  "findings": [
+   "Answer is stated in the text: C paraphrases 'records the two-day discrepancy ... and requests the station's transcript before revising the entry'. End the passage at the conflicting evidence and intake steps, and ask what conclusion or next step the evidence warrants.",
+   "Every option begins 'She' (or 'She identifies/concludes'), but the passage never assigns a pronoun to the archivist or the clerk. Write 'The archivist'."
+  ]
+ }
+]

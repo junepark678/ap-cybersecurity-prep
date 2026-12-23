@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: da78819e6010836cd5cab7b3ca91bb7b2c05ea9ff8b3e5763e8a6dc13c528ac7
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distribute and combine like terms: 8x + 12 - 2x = 6x + 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations gives 3x = 18, so x = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Circumference equals pi times the diameter, giving 22 pi meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "There are 1000 millimeters per meter, so 3500 mm is 3.5 m."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The marked point (3, 8) shows f(3) = 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "A has 87 - 5x liters and B has 24 + 2x; less than requires <."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Factor as (x - 7)(x + 2) = 0; the positive root is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtract 5 and divide by 3: x = 24/3 = 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The area of a rectangle is length times width: 3 times 11 = 33."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Equating the expressions gives x² - 5x - 24 = (x - 8)(x + 3) = 0; the positive root is 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The line has slope 3 and intercept 5, so 50 = 3x + 5 and x = 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "Apply the discount then tax: 80(0.85)(1.08) = 73.44."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Distribute and combine: 6x - 8 + 5x + 10 = 11x + 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle equals the sum of the remote interior angles, so angle P = 125 - 40 = 85 degrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "For P, 4x + 77 = 65 gives x = -3. Thus Q has x = 4, and 16 + 7y = 65 gives y = 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "f(5) = 31 and f(0) = 16, so their difference is 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Simplify to 5x < 40, so x < 8 and the greatest integer is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "The graphs y = x² and y = 4x + 9 cross positively near x = 5.6; solving gives 2 + sqrt(13), approximately 5.606."
+  elapsed_seconds: 15
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Among 20 participants who received reminders, 6 attended: 6/20 = 0.300."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The height is 24 sin(30°) = 12 m. The cable is the hypotenuse of a 12-16-20 right triangle."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Simplify to 2x - 2 = (3x + 1)/2. Multiplying by 2 gives x = 5."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Expand (x - 2)(x² + 2x - 8) to obtain x³ - 12x + 16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

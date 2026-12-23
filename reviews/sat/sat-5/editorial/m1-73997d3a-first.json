@@ -1,0 +1,6 @@
+{
+ "sat-5-m1-q08": "A. x^2-x-20=0 gives x=5 and -4; only (-5,6) holds both ((-6,4) misses 5, (-3,7) misses -4, (-3,4) misses both). Unambiguous.",
+ "sat-5-m1-q12": "Entry 16/65: legs 16 and 63, hypotenuse 65. Acute angle named, unambiguous.",
+ "sat-5-m1-q19": "A (1,050). Top cutout depth 14-9=5, area 30; right cutout 12; 252-42=210 cm^2, times 5 mL/cm^2. SVG rendered locally: legible, consistent with stem. Heights 14, 9, 3 appear only in stem; stem plus long description suffice.",
+ "sat-5-m1-q20": "B. 65% vs 50% randomized (causal for volunteers, with uncertainty); 55% vs 50% random sample (association only). A overgeneralizes, C claims causation from observational data, D removes chance uncertainty. Long parallel options; readable."
+}

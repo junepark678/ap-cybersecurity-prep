@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "b7cbfd052a323e0dad5a6039eb59164affac8f7da2967ce02fd60b5a92aad9c5",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "22f0042f721f2832db9087decbcb483ef7696c39",
+    "verdict": "pass",
+    "note": "B (−3) follows from reflecting −4 across x = −1 and summing all three inputs. Labels, description, rationale, and three omission or sign errors agree with the medium graph task.",
+    "findings": []
+  }
+]

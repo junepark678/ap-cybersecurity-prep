@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-lower-q10",
+    "item_hash": "47c207ce8197c110246aabdbf5f6c9615f5796d1e064bc71eb27a6cbf769aa7c",
+    "slot_hash": "e159ead9ebc859a245bb84962c1c2e94a6b6079abab7ed7901772935e9eea239",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "ea477885aec4b04c8bc8cd55e585cfc2aa97d9c5",
+    "verdict": "pass",
+    "note": "A gives an inspection note for a sailing, a counterexample to the only-when rule. B concerns fog, C reverses the condition, and D concerns notation. The text-only evidence task fits easy RW-I-03.",
+    "findings": []
+  }
+]

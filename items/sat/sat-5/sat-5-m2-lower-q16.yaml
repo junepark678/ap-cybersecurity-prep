@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q16
+slot:
+  number: 16
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-absolute-value-equation-sum-solutions
+  concept: equal-absolute-values
+  evidence_kind: symbolic-equation
+  direction: sum-solutions
+stem:
+- type: paragraph
+  text: What is the sum of the solutions of \(\lvert 2x-1\rvert=\lvert x+4\rvert\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. Squaring both sides gives (2x−1)²=(x+4)², so 3x²−12x−15=0 and then
+    x²−4x−5=0. Its roots are 5 and −1, so their sum is 4. Plotting y=|2x−1|−|x+4| shows zeros at −1
+    and 5, confirming both solutions.
+- type: paragraph
+  text: Choice A is incorrect. Multiplies the two solutions, (−1)(5)=−5, instead of adding them.
+- type: paragraph
+  text: Choice C is incorrect. Gives only the positive solution, 5, and omits −1.
+- type: paragraph
+  text: Choice D is incorrect. Adds the magnitudes of the solutions, |−1|+|5|=6, instead of their signed values.
+distractors:
+- option: A
+  error: multiplies-solutions
+  note: Multiplies the two solutions, (−1)(5)=−5, instead of adding them.
+- option: C
+  error: omits-negative-solution
+  note: Gives only the positive solution, 5, and omits −1.
+- option: D
+  error: adds-solution-magnitudes
+  note: Adds the magnitudes of the solutions, |−1|+|5|=6, instead of their signed values.
+skeleton: Square both sides to obtain a quadratic, find both roots, and add their signed values; plot the
+  difference of the absolute-value expressions to confirm the zeros.
+params:
+  a: 2
+  b: 1
+  d: 4
+task: What is the sum of the solutions of \(\lvert 2x-1\rvert=\lvert x+4\rvert\)?
+bindings:
+- in: stem
+  text: What is the sum of the solutions of \(\lvert <<a>>x-<<b>>\rvert=\lvert x+<<d>>\rvert\)?
+options:
+  A: '-5'
+  B: '4'
+  C: '5'
+  D: '6'
+key: B
+calculator_path:
+- op: plot
+  expr: abs(2*x-1)-abs(x+4)
+  reads: The zeros are −1 and 5; their sum is 4.

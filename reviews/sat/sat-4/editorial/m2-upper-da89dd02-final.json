@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-upper-q09",
+    "item_hash": "1e020e00e7b37df752bcb004e5c11fb2950d817308215cade1872ed09be82c2d",
+    "slot_hash": "eb847e4d5d6017e97b141d06a9a04d9fc7cb4afda902eae5541184d5413fa5d2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "da89dd025bd72707e51c370b3f9d5f9915e0ab78",
+    "verdict": "pass",
+    "note": "44/2 − 7 = 15 and 7 × 15 = 105 (C). The calculator expressions return 15 and 105. The stated error operations yield 49, 77 and 112. Inferring the missing side adds a step to direct area.",
+    "findings": []
+  }
+]

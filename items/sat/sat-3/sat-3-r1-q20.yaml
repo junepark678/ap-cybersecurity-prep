@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: singular-pronoun-antecedent-agreement
+  concept: pronoun-number-and-form
+  evidence_kind: syntax
+  direction: pronoun-antecedent-agreement
+passage:
+  kind: text
+  paragraphs:
+  - A museum educator was preparing a handout for a walking tour. A historical map was to fill the center
+    of the page, with a brief introduction printed above it. In a trial print, the map was too small
+    to read. To make the entire map legible, the educator enlarged ______ to twice its original size.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: them
+  B: these
+  C: its
+  D: it
+key: D
+support:
+  convention: singular-object-pronoun
+  quotes:
+  - the map was too small to read
+  - To make the entire map legible, the educator enlarged ______ to twice its original size.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The singular object pronoun “it” refers to the entire map and supplies
+    the direct object of “enlarged.”
+- type: paragraph
+  text: Choice A is incorrect. “Them” is plural here. The educator enlarged a single map.
+- type: paragraph
+  text: Choice B is incorrect. “These” points to multiple things, but the sentence refers to the entire
+    map as one object.
+- type: paragraph
+  text: Choice C is incorrect. “Its” would require a noun to specify what part or feature of the map
+    the educator enlarged.
+distractors:
+- option: A
+  error: plural-object
+  note: “Them” is plural here. The educator enlarged a single map.
+- option: B
+  error: plural-demonstrative
+  note: “These” points to multiple things, but the sentence refers to the entire map as one object.
+- option: C
+  error: possessive-form
+  note: “Its” would require a noun to specify what part or feature of the map the educator enlarged.

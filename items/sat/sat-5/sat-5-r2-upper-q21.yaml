@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q21
+slot:
+  number: 21
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-completion
+  concept: inverted-third-conditional-passive
+  evidence_kind: counterfactual-time-and-voice
+  direction: omitted-if-clause-perfect-passive
+passage:
+  kind: text
+  paragraphs:
+  - The archivist found that the negatives had faded in warm storage. In the report she wrote,
+    “Had the negatives ______ below 10°C, their dye layer would have remained stable.”
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: kept
+  B: were kept
+  C: been kept
+  D: keeping
+key: C
+support:
+  quotes:
+  - Had the negatives
+  - below 10°C, their dye layer would have remained stable.
+  convention: inverted-third-conditional-and-passive-voice
+rationale:
+- type: paragraph
+  text: Choice C is correct. Had the negatives begins an inverted past counterfactual (equivalent
+    to if the negatives had been kept). The passive perfect been kept supplies the required verb
+    phrase before the result clause would have remained.
+- type: paragraph
+  text: Choice A is incorrect. Kept lacks the auxiliary been required for the passive perfect
+    construction had the negatives been kept.
+- type: paragraph
+  text: Choice B is incorrect. Were would be a second finite auxiliary after Had; the perfect Had
+    must instead take the participial complement been kept.
+- type: paragraph
+  text: Choice D is incorrect. Keeping is a participle without the auxiliary phrase needed to form
+    the passive perfect verb after Had the negatives.
+distractors:
+- option: A
+  error: incomplete-passive-perfect
+  note: Kept lacks the auxiliary been required for the passive perfect construction had the negatives
+    been kept.
+- option: B
+  error: conditional-tense-mismatch
+  note: Were is a second finite auxiliary after Had. Perfect Had takes the participial complement
+    been kept.
+- option: D
+  error: missing-auxiliaries
+  note: Keeping is a participle without the auxiliary phrase needed to form the passive perfect verb
+    after Had the negatives.

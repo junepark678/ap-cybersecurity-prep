@@ -1,0 +1,147 @@
+[
+  {
+    "item": "sat-4-r1-q03",
+    "item_hash": "1ffc027d3490ff78f8822f67677fc3d98c271033d25e041d5f15b3f38682fc5d",
+    "slot_hash": "b377029a733caadaa95b0059f0b849579ce1853e6ee175087ae9d2be567f9fad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "D. The explanatory legend adds information to the first map, which makes “annotate” precise. The distractors name removal, copying, or verification.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q10",
+    "item_hash": "a4e2f383c776ba0c8723c14f4763dd84ebcf83a6bb5c633a90a082f07fa4df0f",
+    "slot_hash": "a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "A captures both catches, but “unequal lamp reach” asserts an unmeasured difference. The rationale correctly describes reach as unknown.",
+    "findings": [
+      "Change A to “Violet traps caught more moths in both habitats, but the lamps’ unmeasured reach leaves the cause of that pattern unresolved.” Keep B as the inference that switching positions established the wavelength effect."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "49a2562fda11ee69c6ee58b49f6f1f07abf4ab9afd94422a463528bfe7360968",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "B gives 24 mL dry and 8 mL moist. The graph and descriptions agree. The prediction cues B, and D uses ‘more’ without a comparator, weakening the frozen hard task.",
+    "findings": [
+      "Drop the directional prediction. Ask which condition shows at least a 50% reduction and by how many more milliliters the cover reduces loss there. Dry meets the threshold (24/42 versus 8/20) and the difference between reductions is 16 mL.",
+      "Use parallel distractors based on the covered instead of uncovered denominator, switching the conditions, or subtracting across conditions within a series. Preserve the SVG and its equivalent textual values."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q14",
+    "item_hash": "3b6e269638a7e770e022964c8589db908b3dce3b3212490aeb3b368c591d821d",
+    "slot_hash": "042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "C. Ivo twice questions what just seemed settled and reopens the letter. The questions and actions support hesitation about the farewell.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q15",
+    "item_hash": "39b603035cfa54f6634fcb1cd29159914ffe1b463ed87b11f48d7602839f2c69",
+    "slot_hash": "49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "B is supported. The rationale upgrades ‘sought beds’ to ‘stayed’ and answers D’s ‘above’ with ‘substantially higher.’ A return toward baseline can leave the total above it.",
+    "findings": [
+      "Say that the clerk records families seeking lodging until water levels fell. Explain that the later decline supports a temporary pattern, but unnamed totals cannot establish who stayed, who left, or whether anyone moved permanently.",
+      "Revise the rationale and distractor note for D to acknowledge that totals could remain above baseline while falling. A residual increase cannot establish that families moved east permanently."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q01",
+    "item_hash": "a3e781805d21aba14b576b563183a9600ad820e8d08c2e3fa40fea3db9a888e4",
+    "slot_hash": "5faa171a0a1d5708fde119ac2daf2fce7c6efe1589e8c4ce06e958de040ae2c7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "D. Printed ledgers and handwritten copies coexist, then the archive stops copying. “Did not immediately supplant” fits both stages.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q04",
+    "item_hash": "663c78cc62d84210bf3e958ba55fff4610c2b0f21342785c10feac396f432489",
+    "slot_hash": "839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "D distinguishes repeatability from calibration. The passage calls the moving part a ‘door’ after introducing only a roof vent, leaving the wind’s effect unclear.",
+    "findings": [
+      "Replace ‘wind pushed the door to different widths’ with ‘wind pushed the vent open to different widths.’ This keeps the variation in opening width separate from the repeatability of the sensor reading at activation."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "b136b1df1c09cec8e80b682e0fd4605d873343c7a72edfe5ed25d61ff9efce7a",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "B fits the visitors’ difficulty. The rationale and distractor note for A say pigment analysis established the painter’s identity, while the passage links it only to the year.",
+    "findings": [
+      "Base the rejection of A on the supported year and on visitors asking about specialist terminology. Describe the artist as named on the label without assigning a method of attribution."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "65e4adeb9e2e2f3e69a1702ce1cbc8ce69d2f23e7ef98992562c1a5ed02ecdbf",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "C fits the stationmaster’s changing attitude, but the stem asks for a character inference rather than RW-C-02 structure or function. Displaying an object also need not contradict reluctance to discuss it.",
+    "findings": [
+      "Ask how the timetable’s three appearances develop the passage. Make C trace the movement from withholding the timetable, to sharing it with one child, to displaying it publicly.",
+      "Use distractors that misread the role of one appearance or the relationship among scenes. Describe the final action as public sharing without claiming that the stationmaster discusses the closure."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q06",
+    "item_hash": "571845f4360b25a5632b1ef5426faaced4c0bed685ece43f22374721febcc37a",
+    "slot_hash": "ce6177c85c5bd6f3284695e7f7bdcc5ef80897069510c3e581539f8551806bb9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "D. Inspection staffing explains why the closure falls on weekends. The hiker detail identifies the recreational group most affected.",
+    "findings": []
+  }
+]

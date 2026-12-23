@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 1ae4eea59df13881eb59d852b27a1590b1363d2a77b387d57cf224cdd374fdc1
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "At x=0 the graph has y=5."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The roots are 13 and -7, so the positive root is 13."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The middle two values are 9 and 11, averaging 10."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The opposite side QR is 65 and hypotenuse PR is 97."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "2"
+  reasoning: "Substitution gives 12+3y=18, so y=2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "2"
+  reasoning: "Setting x squared equal to 4 gives positive x=2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Adding the equations gives 2x=38."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Distributing and collecting terms gives 6x-3-x-3=5x-6."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "2/3"
+  reasoning: "There are 30+28-18=40 members in the union, out of 60."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The total 12+8b must lie between 36 and 76 inclusive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The minimum of f is -5, so the minimum of 2f-3 is -13."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "44"
+  reasoning: "For radius r, (r+2)^2-r^2=32, so r=7 and circumference is 14π=44."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Divide by 4 to get x-3=7, hence x=10."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Subtract the 4 percentage point margin from 58 to get 54."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The expression factors as (x-7)(x+1), giving positive root 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope of f is 3, so f(x)=3x+1 and g(7)=f(13)+5=45."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "11"
+  reasoning: "Matching constants gives 3m+2n=20; with m+n=7, m=6 and n=1, so k=2m-n=11."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "1.5"
+  reasoning: "Substitution gives b=4; the intercepts are 6 and 18/4, and their difference is 1.5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Angle B is 180-112=68 degrees. Thus C+C/2+7=112, giving C=70."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Total return is 2400; the first account earns 600, leaving 1800 on 18000, or 10%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The positive growth factor is 3, so f/g=(9/64)2^t. This first exceeds 1 at t=3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Proportional equations give c=5k/3; with c=2k-1, k=3 and c=5, so kc=15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

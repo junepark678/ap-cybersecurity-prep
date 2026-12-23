@@ -1,0 +1,33 @@
+schema_version: 1
+id: sat-4-m2-lower-q05
+kind: function-graph
+title: Sensor response
+window:
+  x:
+  - -5
+  - -1
+  y:
+  - 0
+  - 12
+grid:
+  step: 1
+scale: 28
+curves:
+- id: f
+  expr: -(x+3.5)^2+10
+  domain:
+  - -5
+  - -1
+  label:
+    text: y = f(x)
+    x: '-4.8'
+    y: '7'
+points:
+- curve: f
+  x: -2.5
+  y: 9
+  mark: filled
+  label:
+    text: (−2.5, 9)
+    dx: -35
+    dy: -42

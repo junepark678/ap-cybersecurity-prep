@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q03
+slot:
+  number: 3
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: confounded-comparison
+  evidence_kind: corrected-measurement
+  direction: withhold-conclusion
+passage:
+  kind: text
+  paragraphs:
+  - 'A materials lab tests a thin coating intended to reduce glare on greenhouse panels. In a first trial,
+    panels with the coating passed slightly less light than untreated panels, but the difference disappeared
+    after researchers corrected for the panels'' varied thicknesses. The team described the coating''s
+    effect on light transmission as ______: the apparent reduction could not be separated from a feature
+    of the panels themselves.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: substantial
+  B: beneficial
+  C: uncertain
+  D: permanent
+key: C
+support:
+  quotes:
+  - the difference disappeared after researchers corrected for the panels' varied thicknesses
+rationale:
+- type: paragraph
+  text: Choice C is correct. Once thickness differences were accounted for, the trial no longer established
+    that the coating itself reduced transmission.
+- type: paragraph
+  text: Choice A is incorrect. The corrected comparison did not establish a reduction, much less a large
+    one.
+- type: paragraph
+  text: Choice B is incorrect. The passage gives no evidence that the coating improved transmission or
+    any other outcome.
+- type: paragraph
+  text: Choice D is incorrect. The trial does not examine how long any effect lasts; its result is confounded
+    by panel thickness.
+distractors:
+- option: A
+  error: unsupported-degree
+  note: The corrected comparison did not establish a reduction, much less a large one.
+- option: B
+  error: unsupported-evaluation
+  note: The passage gives no evidence that the coating improved transmission or any other outcome.
+- option: D
+  error: unsupported-duration
+  note: The trial does not examine how long any effect lasts; its result is confounded by panel thickness.

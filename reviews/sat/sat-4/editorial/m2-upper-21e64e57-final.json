@@ -1,0 +1,87 @@
+[
+  {
+    "item": "sat-4-m2-upper-q04",
+    "item_hash": "942c4d7cb0bcd7983f7b507d46fe94d8f659307bd380df610a400cc2bcac4023",
+    "slot_hash": "edd50ef0a0ac6de09368bd443055dc7130c28e3e8844da626c2737bc426607f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "pass",
+    "note": "C (90 min): (798−168)/(42/6). A, B and D evaluate to 15, 19 and 108 via the stated errors. The water-pump peer asks for volume over a given time and shares the standard rate conversion.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q05",
+    "item_hash": "ec9ffc05ce1be57f79ccd66cc01c16c7e88cd76d4a49b02d88872e14908c9347",
+    "slot_hash": "b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "revise",
+    "note": "C (0). The Form 2 upper q10 parabola, vertex, supplied input and reflected point map exactly to this subproblem by shifting left 2 and reversing y. The SVG and text give equivalent evidence.",
+    "findings": [
+      "sat-2-m2-upper-q10 transfers the reflected point (2,−1) to (0,1) under (x,y)→(x−2,−y), using the same 3-unit offset. Keep a medium graph task and replace the reflection prompt with a different inference, such as identifying an interval where the curve is both decreasing and below the x-axis on a new graph. Update the key, rationale and figure descriptions.",
+      "Once the axis is identified, C is the only option on the opposite branch within the plotted window. D is outside that window. For the revised interval task, include plausible intervals that each satisfy only one of the two conditions."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q12",
+    "item_hash": "3557b462d0ecf2f175bee08f356fe1b2027daa67afe5a1137ec847725106adc6",
+    "slot_hash": "d3a712069c2526df2ba7a301dd45d8b93b480d486ed68f882dd04e0736ac1139",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "revise",
+    "note": "B (12.5%). The stem gives 50,000, which the support treats as a quantity to recover. All options and calculator results check out, but the printed givens bypass the specified reverse-percentage step.",
+    "findings": [
+      "Remove the supplied 50,000 count. Say that this year the museum had 60,000 visitors, 20% more than last year. Keep the 5% projection relative to last year and the comparison to this year. This preserves the reverse step, the key and the three distractor calculations."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q15",
+    "item_hash": "1b3f0522ca6177d7f8c57f7ff8deae13355d340608f9ea37bb5282b5fa23ca7f",
+    "slot_hash": "8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "pass",
+    "note": "7/3. The given point yields c=4. Substituting x=y+3 gives 6y=14. The modeled errors yield 5, 10/3 and 13/3. Peers share point substitution or a second constraint, with different unknowns and operations.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q18",
+    "item_hash": "c989f12db1cfc7f5f9fa963ea934b54bf7c5c04691c963fd5a629ab9f6273f29",
+    "slot_hash": "b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "revise",
+    "note": "10. The crossings are (2,−2) and (8,10). Both curves are exactly the Form 5 upper q16 pair shifted right 1 and down 8. Its larger-root answer and y-coordinate distractor transfer together.",
+    "findings": [
+      "The larger crossing of sat-5-m2-upper-q16 is (7,18). Its correct x=7 and distractor y=18 translate directly to this item’s modeled x=8 error and correct y=10. Use a different parabola and line, and ask for the vertical gap halfway between the crossings. Rebuild the entry, error models and graphing steps around that calculation."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q19",
+    "item_hash": "6a14a0121892720dc319e98d6d8d926dad1bfd641620fb51d7a5e24d87c09b91",
+    "slot_hash": "1bc3540ed81108efc5bb2d12fcf3f5d85ac108a3bcd6ae5d15b52901c48eb7c2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "21e64e57767ae554987c46d6650289615ac31716",
+    "verdict": "pass",
+    "note": "B (0.458). Correcting A gives 22 completions among 48 in A/B. A, C and D are 14/40, 22/40 and 22/30. The table text has every cell, and the audit and restriction distinguish the task from the peers.",
+    "findings": []
+  }
+]

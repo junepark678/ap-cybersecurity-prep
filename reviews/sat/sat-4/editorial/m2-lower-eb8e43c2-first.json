@@ -1,0 +1,4 @@
+{
+  "sat-4-m2-lower-q06": "B. Start with 12 and add 6x; fewer than 72 makes the inequality strict. A omits the initial 12, C raises the cap to 84, and D reverses the sign. A and C define the same incorrect bound x < 12.",
+  "sat-4-m2-lower-q10": "D (8.0). Equating the expressions gives x² − 5x − 24 = (x − 8)(x + 3) = 0, so −3 is the other intersection and 8 is the only positive one. The equations alone suffice; 1x is readable though nonstandard."
+}

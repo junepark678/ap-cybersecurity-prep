@@ -167,8 +167,8 @@ student could complete); hand-editing `plan.json`.
   digits to the five characters that fit, and integer arithmetic at the places each written form
   leaves) and requires them to agree and to equal the TypeScript grader's verdict when node is
   available. Carry cases are in the tests: 9.99996 accepts `10`, `10.00` and `9.999` but not `9.99`;
-  4.37682 accepts `4.376` and `4.377` but not `4.37`; 2/3 accepts `.6666`, `.6667`, `0.667` and
-  `2/3` but not `.666` and not `0.6667`; 1234.56 accepts `1234` and `1235`. Every named wrong value
+  4.37682 accepts `4.376` and `4.377` but not `4.37`; 5/7 accepts `.7142`, `.7143`, `0.714` and
+  `5/7` but not `.714` and not `0.7143`; 1234.56 accepts `1234` and `1235`. Every named wrong value
   of an spr item is shown not to earn the key.
 * *Reading and Writing, mechanical.* The rules `item passage` (kind equals the slot; length band;
   both texts and both labels; a notes lead ending in a colon and at least two notes; exactly one

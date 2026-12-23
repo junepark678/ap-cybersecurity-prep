@@ -1,0 +1,152 @@
+[
+ {
+  "item": "sat-2-m2-upper-q07",
+  "item_hash": "0c43808c58e79d72584b2aed02b1aa0bbb847147761a0453db6fc19dbdd0e015",
+  "slot_hash": "98e6679a8ecda49e0f3211a4c154abedd2c037953fc23be478ce61bd2882e01e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key 3 is correct. Same-module q18 reuses (x+2)²±k(x+2) and exposes the 4±2k evaluation at x=0, which solves q07 directly from the target constant.",
+  "findings": [
+   "Replace the shared shifted family with a different coefficient-matching identity. For example, use (2x−1)(3x+4)+kx=6x²+2x−4 for all x, key −3, and regenerate the rationale and SPR error examples."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q09",
+  "item_hash": "429d04a671f0720833af75890f39ebe82693bbfd300db43abfe66cb00ff2b898",
+  "slot_hash": "37d23a497123b05c5be60c104e09b6cdf184f81e1afcdb723cbbb6a9ad3b885e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key C (15) is correct. sat-1-m2-lower-q14 and sat-5-m1-q12 supply the exact 5–12–13 triangle underlying the scale factor. The evidence tag also names the wrong given side.",
+  "findings": [
+   "Use a different base triangle, such as tangent 9/40 and hypotenuse 123, so the student has to infer the 41-part hypotenuse. Rebuild the key (27), alternatives, and support.",
+   "Change the fingerprint’s evidence kind to given tangent and hypotenuse. The 12 in the current tangent is a ratio part."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q10",
+  "item_hash": "269f464bc00619c8335d25ec905f6ca3e02a518a42bac6e7ae4c6ea2c190065e",
+  "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key B (6) and the graph descriptions agree. sat-4-m1-q06 and sat-3-m1-q17 reuse the exact x=0,2,4 symmetry relation, supplying the missing reflected input needed here.",
+  "findings": [
+   "Change the horizontal coordinates and regenerate the SVG, descriptions, options, and support together. For example, use g(x)=−(x+1)²+8 with vertex (−1,8) and marked point (−4,−1). The other input is 2 and the requested sum is −3."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q11",
+  "item_hash": "6e1e8471d03c03c33299ecf762a159aed6324f03496691c38ce3c6708c30f2b5",
+  "slot_hash": "d557afe33aec81f907b518b5b402d8d4cab535aa626f5be81f366e173dd70683",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "A is best supported. The keyed B explanation treats “may have caused” as proof, and the C explanation ignores its conditional claim about what sleep could explain.",
+  "findings": [
+   "Rewrite both rationale paragraphs and distractor notes. For B, explain that covariation alone cannot favor outdoor time as the cause. For C, explain that the survey cannot establish that accounting for sleep would remove the association."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q12",
+  "item_hash": "1be2f0e7467af8f5118b2584a68f201ce837c1d88e8a56a8ad2385bcb7038672",
+  "slot_hash": "d8875338289f96ce96146e3a497be983a383c812ce5d1abc5bce6402f4f099ad",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "pass",
+  "note": "A (5) follows from 30−6−8=16 and 3n≤16. B is rounding up, C follows from ignoring the 6 spent hours, and D follows from ignoring the 8 planned hours.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-m2-upper-q15",
+  "item_hash": "ae8f9704625339ec5b6559a2222eac867b17cbad942d5eea2b79593d43a9797b",
+  "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "SPR 16 is correct with F=30. The support for 17 invents an increment of 7, although the stem and equations supply only the requested 6-dollar gap.",
+  "findings": [
+   "Replace the SPR error example 17 with 4, obtained by reversing the gap: x−10=−6. Update the example’s error label and explanation to match that calculation."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q16",
+  "item_hash": "c110b2f343b38cc2f7b8ec0fc2421271c21dd8bb014e23b4b89552245e1f4a73",
+  "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key B is correct, but A–D evaluate to −16, −14, −12, and −6 at x=1. The given value alone identifies B and bypasses the polynomial work in this hard slot.",
+  "findings": [
+   "Keep the key and give every distractor value −14 at x=1 and −15 at x=0. Examples are 3x²−2x−15, −4x³+5x²−15, and 2x³−x²−15, from shifting one exponent in the subtracted expansion. Rebuild support for those errors."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q19",
+  "item_hash": "a3d62fe775192de0535fd97af3b67a4d2a3411d1b3a77d00f6aa08e79e05c287",
+  "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key A (9.5) and the calculator expression are correct. Even 10 minutes at the fastest rate gives at most 14 gal after draining. The existing choices make A the only feasible answer.",
+  "findings": [
+   "Change the delivery gap to 26 L to break the equal-time coincidence. Key 8.6 gal. Use plausible choices inside the coarse rate bounds, such as 9.5 for an equal split, 10.4 for swapping durations, and 5.6 for counting only pump two. Update the calculator expression and all support."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q20",
+  "item_hash": "26e5811f30105be2ad860b164e032676d3cca3048f5e24ce0f29ef83a3f78d72",
+  "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key B (93) and the calculator expression are correct. An opening with 0<r≤6 forces 60≤area<168 and leaves only B. The rationale also assigns inches without a stated unit.",
+  "findings": [
+   "Use square units throughout the rationale or give the stem explicit units.",
+   "Replace A, C, and D with plausible values within the geometric bounds, such as 77.25 from removing only one horizontal clearance, 120 from subtracting both given gaps from half the width, and 138 from subtracting circumference as area. Update the support."
+  ]
+ },
+ {
+  "item": "sat-2-m2-upper-q22",
+  "item_hash": "87226343fcee987ae83ffc4824d67441a27cb51cfd55737b495ce19de6d96550",
+  "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "73503aa5253db8be9a88dac14a6fb2236aad8a94",
+  "verdict": "revise",
+  "note": "Key C (−10) is correct. The monic polynomial’s constant term is the supplied f(0)=−10, so the intended shift inference is unnecessary and the given value appears verbatim among the options.",
+  "findings": [
+   "Ask for the sum of zeros. Infer s=4 from f(0), then use −(2s+1)=−9 as the key. Rebuild the alternatives and rationale, keeping the supplied −10 as a distractor for confusing sum and product."
+  ]
+ }
+]

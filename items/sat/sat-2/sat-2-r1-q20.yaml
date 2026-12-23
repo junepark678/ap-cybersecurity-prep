@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q20
+slot:
+  number: 20
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: introductory-modifier-must-modify-subject
+  evidence_kind: modifier-attachment
+  direction: attach-participial-phrase-to-doer
+passage:
+  kind: text
+  paragraphs:
+  - A municipal archive is cataloging a collection of neighborhood maps. The curator compares each
+    new map with an earlier inventory and notes any changes in its condition. While checking the
+    inventory against the latest map, ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: the curator noticed a newly recorded footpath along the river.
+  B: a newly recorded footpath along the river was noticed by the curator.
+  C: noticing a newly recorded footpath along the river.
+  D: the curator noticed the footpath, it appeared on the inventory.
+key: A
+support:
+  quotes:
+  - While checking the inventory against the latest map
+  - the curator noticed
+  convention: dangling-modifier
+rationale:
+- type: paragraph
+  text: Choice A is correct. The curator is the understood subject of “checking,” and “the curator”
+    is also the subject of the main clause, so the introductory phrase is properly attached.
+- type: paragraph
+  text: Choice B is incorrect. The main clause’s subject is “a newly recorded footpath,” which could
+    not check the inventory; the introductory phrase dangles.
+- type: paragraph
+  text: Choice C is incorrect. The choice supplies no independent main clause, leaving the sentence
+    fragmentary after “While checking.”
+- type: paragraph
+  text: Choice D is incorrect. The comma joins two independent clauses without a coordinating conjunction
+    or semicolon.
+distractors:
+- option: B
+  error: dangling-modifier
+  note: The footpath is the grammatical subject and cannot be the one checking the inventory.
+- option: C
+  error: sentence-fragment
+  note: The choice supplies no independent main clause after the introductory phrase.
+- option: D
+  error: comma-splice
+  note: The comma joins “the curator noticed the footpath” and “it appeared on the inventory” without a conjunction or semicolon.

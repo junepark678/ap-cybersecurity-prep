@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q14
+slot:
+  number: 14
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 90
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-evidence-standard
+  concept: reused-box-and-recording-attribution
+  evidence_kind: dated-log-reused-label-and-undated-note
+  direction: distinguish-broadcast-evidence-from-reel-identity
+passage:
+  kind: text
+  paragraphs:
+  - A city archive received a reel that a retired council clerk identified as the mayor’s address
+    after the 1968 river flood. The station often reused boxes without removing their old labels; this box
+    carries a station label dated October 3 at 8 p.m. Its handwritten “mayor” note has no date or named
+    writer. The station’s broadcast log for October 3 lists a river warning at 8 p.m. and places the
+    mayor’s address two days later. The intake note preserves the clerk’s attribution alongside the
+    reel’s undated handwritten note.
+stem:
+- type: paragraph
+  text: Which conclusion is best supported by the dated log and the intake note about what aired and the reel’s identity?
+options:
+  A: The archivist can provisionally identify the recording as the river warning because the dated station label and log agree on what aired at 8 p.m.
+  B: The archivist can provisionally identify it as the mayor’s address because the clerk’s familiarity with council records
+    makes the undated note reliable.
+  C: The log supports an 8 p.m. warning, but neither the date on a potentially reused box nor the undated “mayor” note settles what the reel contains.
+  D: The archivist can conclude that the station mislabeled the reel because the clerk names the mayor but the
+    log places the address later.
+key: C
+support:
+  quotes:
+  - The station often reused boxes without removing their old labels
+  - this box carries a station label dated October 3 at 8 p.m.
+  - Its handwritten “mayor” note has no date or named writer
+  - lists a river warning at 8 p.m.
+rationale:
+- type: paragraph
+  text: Choice C is correct. The log supports that a river warning aired at 8 p.m. on October 3, but that evidence about the broadcast does not identify what is on this reel. Because the station often reused boxes, the October 3, 8 p.m. label may be old; the undated “mayor” note and the clerk’s attribution do not resolve the reel’s identity. The attribution therefore remains provisional.
+- type: paragraph
+  text: Choice A is incorrect. The label gives a time, not a program. The log identifies what aired then, but a reused box can bear a date unrelated to the reel inside it. The intake note preserves the clerk’s identification, and the reel’s identity remains unresolved.
+- type: paragraph
+  text: Choice B is incorrect. The clerk’s experience does not date the handwritten “mayor” note or establish the reel’s identity. The log places the mayor’s address two days after the river warning, but the box label may be old because boxes were often reused.
+- type: paragraph
+  text: Choice D is incorrect. The log’s later listing of the mayor’s address and the box’s October 3 label create uncertainty, but reused boxes could retain old labels; these records do not establish that the station mislabeled the reel.
+distractors:
+- option: A
+  error: overweights-dated-label
+  note: Only the log names the warning. A time on a reused box need not match the recording inside.
+- option: B
+  error: treats-credential-as-proof
+  note: Familiarity does not date the handwritten “mayor” note or identify the reel; the log places the address two days after the warning, and a reused box may carry an old label.
+- option: D
+  error: infers-mislabel-from-conflict
+  note: The later address listing and October 3 box label leave uncertainty, especially because boxes were often reused; they do not establish that the station mislabeled the reel.

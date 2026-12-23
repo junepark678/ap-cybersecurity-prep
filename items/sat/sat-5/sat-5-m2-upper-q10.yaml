@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: distribute-combine-monomials
+  concept: equivalent-expressions
+  evidence_kind: symbolic-coefficients
+  direction: simplify-expression
+stem:
+- type: paragraph
+  text: Which expression is equivalent to \(4x(3x-5) + 7x(2-x)\)?
+rationale:
+- type: paragraph
+  text: 'Choice B is correct. Distributing gives 12x² − 20x + 14x − 7x², which combines to 5x² − 6x. Substitution
+    checks: at x=1 both the original and simplified expressions equal −1; at x=2 both equal 8.'
+- type: paragraph
+  text: Choice A is incorrect. Combines −20x and 14x as −34x rather than −6x.
+- type: paragraph
+  text: Choice C is incorrect. Adds 4 and 3 instead of multiplying for the first quadratic coefficient, and drops the entire second product, giving 7x² − 20x.
+- type: paragraph
+  text: Choice D is incorrect. Keeps the first product and drops the entire second product, including its +14x and −7x² terms, giving 12x² − 20x.
+distractors:
+- option: A
+  error: adds-linear-terms
+  note: Combines −20x and 14x as −34x rather than −6x.
+- option: C
+  error: adds-coefficients-omits-term
+  note: Adds 4 and 3 instead of multiplying for the first quadratic coefficient, and drops the entire second product, giving 7x² − 20x.
+- option: D
+  error: omits-final-term
+  note: Keeps the first product and drops the entire second product, including its +14x and −7x² terms, giving 12x² − 20x.
+skeleton: Distribute a monomial across a binomial, then combine like terms.
+params:
+  outer: 4
+  inner: 3
+  constant: 5
+  linear: 7
+  extra: 2
+task: Which expression is equivalent
+bindings:
+- in: stem
+  text: Which expression is equivalent to \(<<outer>>x(<<inner>>x-<<constant>>) + <<linear>>x(<<extra>>-x)\)?
+options:
+  A: 5x² − 34x
+  B: 5x² − 6x
+  C: 7x² − 20x
+  D: 12x² − 20x
+key: B

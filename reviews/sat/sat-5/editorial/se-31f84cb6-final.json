@@ -1,0 +1,48 @@
+[
+ {
+  "item": "sat-5-r2-lower-q18",
+  "item_hash": "1dd8baad7417a6bad0b38ae5cef89069efa14d5666aa2880040cab988a1569cd",
+  "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "31f84cb61315a124a5ee1e0a97564f3ca75dd96b",
+  "verdict": "revise",
+  "note": "D marks the contrast, but C also creates a grammatical and coherent sentence. The rationale gives a stylistic reason to prefer D under a conventions-only stem.",
+  "findings": [
+   "C’s comma plus “and” validly joins the two facts. Replace C with “, however,” to preserve the intended contrast while creating a comma splice, then revise its rationale and distractor tag to identify the splice."
+  ]
+ },
+ {
+  "item": "sat-5-r2-lower-q24",
+  "item_hash": "707fb885aefd5d745064727aa4f4ebbdfa52b3399d67b53f47e5af8c3ec3fcf5",
+  "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "31f84cb61315a124a5ee1e0a97564f3ca75dd96b",
+  "verdict": "revise",
+  "note": "C introduces the two durations as an example. The printed stem omits a task direction and repeats both facts from the passage, leaving little reasoning for the frozen hard slot.",
+  "findings": [
+   "Append “Which choice completes the text with the most logical transition?” after the completed-text prompt so the student copy supplies the task.",
+   "Replace the repeated result with a two-sentence conclusion that tests a limit on what the observations support. For example, state the four-day and one-day durations, then qualify the comparison by saying that one plot per soil type cannot establish a general pattern. Build the choices around qualification, result, restatement, and example, and update the support and rationales."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q18",
+  "item_hash": "9353aee5423545897fa94efc23062f45a3b7cd6e7e712ac319220411f66fadcd",
+  "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "31f84cb61315a124a5ee1e0a97564f3ca75dd96b",
+  "verdict": "revise",
+  "note": "D is locally sound. Form 5 r1 q18 uses the same pair of methods, contrast-versus-cause decision, and parallel comma-splice and semicolon options. The elimination carries over.",
+  "findings": [
+   "Sat-5-r1-q18 supplies the same contrast-and-boundary solution: its A, C, and B correspond to this item's A, C, and D. Replace the two-method comparison and transition choices with another clause-boundary problem, such as punctuating a list of measurement stations whose descriptions contain internal commas."
+  ]
+ }
+]

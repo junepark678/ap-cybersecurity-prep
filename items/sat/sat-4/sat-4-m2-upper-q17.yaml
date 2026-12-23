@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-linear-inequality-parameters
+  concept: linear-inequality
+  evidence_kind: symbolic
+  direction: infer-coefficient-and-bound
+stem:
+- type: paragraph
+  text: For constants a and b, the solution set of \((a-2)x+b < 3x+7\) is exactly \(x>4\). Which of the following could be the ordered pair \((a,b)\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. The coefficient of x after collecting terms is a−5. For the solution to extend to the right, a−5 must be negative, so a<5. The boundary is x=(7−b)/(a−5); setting it equal to 4 gives b=27−4a. The pair (3,15) satisfies both conditions, and the strict inequality gives exactly x>4.
+- type: paragraph
+  text: Choice B is incorrect. It has the same boundary x=4, but a−5 is positive, so the solution is x<4.
+- type: paragraph
+  text: Choice C is incorrect. With a=5 and b=7, both sides are identical, so the strict inequality has no solutions.
+- type: paragraph
+  text: Choice D is incorrect. For a=3, the boundary condition requires b=15; b=−1 instead uses the wrong offset sign and gives x>−4.
+distractors:
+- option: B
+  error: coefficient-sign-reversed
+  note: The boundary is 4, but the positive coefficient gives x<4.
+- option: C
+  error: zero-coefficient-identical-sides
+  note: Both sides match, making the strict inequality false for every x.
+- option: D
+  error: offset-sign-error
+  note: Uses the wrong sign for the offset when solving for b.
+skeleton: Match the boundary and direction of the solution set after collecting the x-terms.
+params:
+  left_shift: 2
+  right_coef: 3
+  right_const: 7
+  boundary: 4
+task: For constants a and b, the solution set of \((a-2)x+b < 3x+7\) is exactly \(x>4\). Which of the following could be the ordered pair \((a,b)\)?
+bindings:
+- in: stem
+  text: For constants a and b, the solution set of \((a-<<left_shift>>)x+b < <<right_coef>>x+<<right_const>>\) is exactly \(x><<boundary>>\). Which of the following could be the ordered pair \((a,b)\)?
+options:
+  A: '(3,15)'
+  B: '(6,3)'
+  C: '(5,7)'
+  D: '(3,−1)'
+key: A

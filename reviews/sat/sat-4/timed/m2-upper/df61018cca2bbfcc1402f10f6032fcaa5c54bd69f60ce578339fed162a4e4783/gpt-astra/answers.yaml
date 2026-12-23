@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 9bb518595271cf177166e4cbc6d0b47dfdb41c69d9884cdf9670fef8e7fad787
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Distributing gives 15x - 20 + 4x + 14, which combines to 19x - 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Adding the equations gives 3x = -6, so x = -2. Then y = x - 1 = -3 and x + y = -5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The sector occupies 120/360 of the circle, so its area is (1/3)π(12²) = 48π."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The rate is 42/6 = 7 liters per minute. Adding the needed 798 - 168 = 630 liters takes 630/7 = 90 minutes."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The curve decreases to the right of x = 2 and drops below zero after x = 6. All of (7,8) lies in that region."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Three large kits take 9 hours, leaving 13. At 2 hours each, 6 whole small kits fit with 1 hour left."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "5"
+  reasoning: "Factoring gives (x - 5)(x + 3) = 0. Only 5 is positive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Multiplying by 12 gives 9x + 6 - 2x + 2 = 4x + 32. Thus 3x = 24 and x = 8."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Length plus width equals 44/2 = 22, so the length is 15. The area is 15 × 7 = 105."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The parentheses around 44 and 7 appear unnecessary and look like stray formatting."}]
+- number: 10
+  answer: "D"
+  reasoning: "Equating the expressions gives x² - 5x - 14 = (x - 7)(x + 2) = 0. On the line, the change in y is 3 times the x separation, or 3(7 + 2) = 27."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The rate is (53 - 71)/(8 - 2) = -3°C per minute. Two minutes after minute 8, the temperature is 53 - 6 = 47°C."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Relative to last year, this year is 1.20 and next year is 1.05. The decrease relative to this year is (1.20 - 1.05)/1.20 = 12.5%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "The difference of the two squares is (6)(4x) = 24x. The remaining terms simplify to x² - 16 - x² = -16, giving 24x - 16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "62"
+  reasoning: "The exterior angle at A equals the sum of the two equal base angles at B and C. Each measures 124°/2 = 62°."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "7/3"
+  reasoning: "Substituting (4,3) gives 8 + 3c = 20, so c = 4. Then 2(y + 3) + 4y = 20 gives 6y = 14 and y = 7/3."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The equal outputs put the axis at x = -6. Write f(x) = a(x + 6)² + k. Subtracting the known outputs gives 63 = (25 - 4)a, so a = 3. Then f(-3) = -2 + 3(9 - 4) = 13."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "For (3,15), the inequality becomes x + 15 < 3x + 7, equivalent to 8 < 2x or x > 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "81"
+  reasoning: "Subtracting the line from the parabola gives 4x² + 20x - 56 = 4(x + 7)(x - 2). The roots have midpoint -2.5, where the difference is 4(4.5)(-4.5) = -81, so the distance is 81."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "After the audit, A has 14 + 16/2 = 22 completions. Of the 22 + 26 completions in A or B, 22/48 ≈ 0.458 are from A."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "In right triangle ABD, angle A is unchanged and AB is the hypotenuse. BD = √(29² - 20²) = 21, so sin A = 21/29 ≈ 0.724."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Multiplying the first equation by 12 gives 9a - 13 = 5, so a = 2. Multiplying the second by 12 gives 6x - 3 - 2x - 4 = 4, or x = 11/4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "P(x) = 4x² + (c - 12)x + 14, so c = 12. Subtracting (2x + 12)(2x - 3) = 4x² + 18x - 36 from 4x² + 14 gives -18x + 50."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

@@ -1,0 +1,99 @@
+[
+  {
+    "item": "sat-5-r1-q14",
+    "item_hash": "c31c7a62aa0a6b7f3127c465174c85aa01417f1c09d41df9162e0a2dd0590fc0",
+    "slot_hash": "8f50c727b60c0f75471938f9ec73a4e41347789a71ee378eb2e75e06399b748f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "D is supported, but the archive-clue sequence and unsupported authorship distractor closely mirror sat-3-r2-upper-q08.",
+    "findings": [
+      "Replace the matching archival clue with a different inference mechanism and replace A. Both items resolve an odd clue through a repair record while rejecting an unsupported authorship leap."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q01",
+    "item_hash": "4bcad8f3ce3d94e75c86ef884f066fa8eb98c33a1353c7be5ec1222dcb6ac639",
+    "slot_hash": "c4869f22673622225403fb8a51f0f56e49f4c1f8c1a60d38ef629e0c3caffca5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "pass",
+    "note": "C fits the explicit sense of easier to understand. A concerns order, B chronology, and D decoration. The direct gloss is consistent with the easy slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q02",
+    "item_hash": "a799d040411aa24dca0792cdae29a9751ad7d94a5e46191fcaace275c4efec19",
+    "slot_hash": "33bfd210fcbf99f5ab92dba542f7bb6e05ad6f2cb72758f44284457ec6fa4ab5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "A fits the changed layout, but the explanation rejects B by claiming that a rearrangeable display cannot be permanent.",
+    "findings": [
+      "Explain that duration is unspecified and does not describe the layout's adaptability. Avoid inferring the hall's shape from the arrangements."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q08",
+    "item_hash": "f7332dbb5733dec59613f975c3c3868e5448e48cb7ca50372432ceb0593bce65",
+    "slot_hash": "fd4978d8e68ec01fcf962de6a156267f4c1e08973a8c2f2ee6eb5f90b3e41fa2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "D correctly gives the cast's action. A–C begin with ‘It’ and describe the notebook, while D alone directly answers how the cast used it.",
+    "findings": [
+      "Rewrite each option with the cast as the acting subject. Replace B with a plausible misreading of how or when the cast consulted the notes."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q09",
+    "item_hash": "75dabb53f2209eff746d339bb6ae615f185971dde6a4396488041f7802c7c95b",
+    "slot_hash": "9259249dc7dfbe8c94a46dca7f0132d0b3659778a694c582d5d667182be2a6b1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "pass",
+    "note": "C captures increased borrowing and fewer damaged returns. A overgeneralizes across seasons, B isolates one untested cause, and D reverses the damage trend.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q08",
+    "item_hash": "7f0a3e3dac62ef2c0d2eca897b4a824a79fc22479afd0c07ada31905db733d81",
+    "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "pass",
+    "note": "B combines the watering check, airflow observation and planned test. A declares causation too early, C reverses the ribbon's behavior, and D invents a different test.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q09",
+    "item_hash": "796fe4ad6f1504762835d66575937b0219e6d6acedab9f4039c5d03a5b978e34",
+    "slot_hash": "02bd345dfbb9ceb5a5925bfcbe6e25459fdffe5b24276125582dcdd25fcacc6b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "pass",
+    "note": "A gives the rises of 26 tickets and 25 distinct passholders while preserving uncertainty about total distinct riders. B–D misuse coverage, overlap or the extra sailing.",
+    "findings": []
+  }
+]

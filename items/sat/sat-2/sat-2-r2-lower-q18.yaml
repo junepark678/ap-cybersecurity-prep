@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: introductory-and-clause-boundaries
+  concept: semicolon-between-independent-clauses
+  evidence_kind: sentence-punctuation
+  direction: preserve-verb-object-and-separate-clauses
+passage:
+  kind: text
+  paragraphs:
+  - A coastal field team monitored a tidal inlet during a week of unusually high water, when several
+    roads near the marsh were closed. The technicians logged readings at dawn and again before sunset.
+    ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: Before the first reading the team checked the gauge, the technician recorded the water level.
+  B: Before the first reading, the team checked the gauge; the technician recorded the water level.
+  C: Before the first reading, the team checked, the gauge the technician recorded the water level.
+  D: Before the first reading; the team checked the gauge, the technician recorded the water level.
+key: B
+support:
+  quotes:
+  - Before the first reading, the team checked the gauge
+  - the technician recorded the water level
+  convention: introductory-comma-and-independent-clause-boundary
+rationale:
+- type: paragraph
+  text: Choice B is correct. The semicolon after “gauge” separates two complete clauses. The comma after
+    the short introductory phrase is acceptable here, and “checked” leads directly into its object “the
+    gauge.”
+- type: paragraph
+  text: Choice A is incorrect. The comma between “the team checked the gauge” and “the technician recorded
+    the water level” joins two independent clauses, creating a comma splice. The short introductory
+    phrase may appear with or without a comma.
+- type: paragraph
+  text: Choice C is incorrect. The comma after “checked” interrupts the verb and its object, and no
+    separator follows “gauge” before the next independent clause.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate the introductory phrase from its main clause,
+    and the comma between the independent clauses creates a comma splice.
+distractors:
+- option: A
+  error: comma-splice
+  note: A comma alone joins two independent clauses. The short introductory phrase may appear with or
+    without a comma.
+- option: C
+  error: verb-object-comma-and-missing-clause-separator
+  note: The comma splits “checked” from its object “the gauge,” and no separator marks the next independent
+    clause.
+- option: D
+  error: semicolon-after-introductory-phrase-and-comma-splice
+  note: A semicolon wrongly follows the introductory phrase, while a comma wrongly joins the independent
+    clauses.

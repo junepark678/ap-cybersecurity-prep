@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "d6b65f3053cdeddfa2f2dc55b06454e84f8278b48b81f4e88c3b646a13c8d8de",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "B connects the one-thickness result to a follow-up experiment. A suggests overlap, C an illustration, and D a restatement. The 7°C gap supports testing the advantage at other thicknesses.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q26",
+    "item_hash": "c2d5392566dbb807c0c6532c3a2ca697266921a8abd9b521bcd2015b7e90bf79",
+    "slot_hash": "1e4129cbc2dde7ce6076d4e16ca1cadca7a94eee5be7b825c61f9adbd80c9fcf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "A covers the bowl, smaller samples while walking, and the retained parcel. B falsely removes the parcel, C misassigns the customary preference, and D omits the requested details.",
+    "findings": []
+  }
+]

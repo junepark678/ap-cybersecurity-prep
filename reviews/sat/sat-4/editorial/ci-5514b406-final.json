@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "640c30a610ab810aaa803aca5b6bf81b71c81422bc36f56a896efbfe269d2626",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "5514b406f46735686d6ce68d421882dd117a426f",
+    "verdict": "pass",
+    "note": "B captures 11°C versus 6°C warming and about 3°C cooling in both groups. A and D invent rate differences, while C incorrectly treats the coating's effect as similar across intervals.",
+    "findings": []
+  }
+]

@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q04
+slot:
+  number: 4
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Sora]
+fingerprint:
+  task_shape: text-purpose
+  concept: fictional-character-shared-choice
+  evidence_kind: character-actions
+  direction: character-change
+passage:
+  kind: text
+  paragraphs:
+  - In Sora’s novel, a father has always arranged the pictures in his home himself. When his daughter
+    returns for a visit, he asks her where to hang a new family photograph and sets aside the level
+    he had brought to position it.
+stem:
+- type: paragraph
+  text: Which choice best describes the main purpose of the text?
+options:
+  A: To argue that household photographs should be arranged symmetrically
+  B: To compare the daughter’s preferred rooms with her father’s
+  C: To show a father inviting his daughter to share a household decision
+  D: To show a father teaching his daughter how to position a photograph
+key: C
+support:
+  quotes:
+  - he asks her where to hang a new family photograph
+rationale:
+- type: paragraph
+  text: Choice C is correct. By asking his daughter where the photograph should go, the father
+    invites her to share a household decision.
+- type: paragraph
+  text: Choice A is incorrect. Sora uses the frames to reveal a character’s behavior; the passage
+    makes no recommendation about arranging photographs.
+- type: paragraph
+  text: Choice B is incorrect. No room preferences are compared; the change concerns how the father
+    responds to his daughter.
+- type: paragraph
+  text: Choice D is incorrect. The father sets the level aside and asks his daughter where the
+    photograph should go, inviting her judgment rather than teaching her how to position it.
+distractors:
+- option: A
+  error: general-prescription
+  note: Sora uses the frames to reveal a character’s behavior; the passage makes no recommendation
+    about arranging photographs.
+- option: B
+  error: unsupported-comparison
+  note: No room preferences are compared; the change concerns how the father responds to his daughter.
+- option: D
+  error: misreads-character-action
+  note: He sets the level aside and asks his daughter for her judgment; he is not teaching her how
+    to position the photograph.

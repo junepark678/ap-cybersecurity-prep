@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: observatory-filter-trial
+  evidence_kind: study-limitation
+  direction: restrict-generalization
+passage:
+  kind: text
+  paragraphs:
+  - At a mountain observatory, engineers tested a filter intended to reduce glare in images of faint stars.
+    It also dimmed some nearby stars, so technicians compared images with and without it and adjusted
+    exposure time. Revised images showed faint targets more clearly, but the trial covered only a narrow
+    range of atmospheric conditions. The trial’s narrow conditions ______ how broadly its results could
+    be applied.
+stem:
+- type: paragraph
+  text: Which choice best completes the text?
+options:
+  A: expanded
+  B: concealed
+  C: limited
+  D: confirmed
+key: C
+support:
+  quotes:
+  - trial covered only a narrow range
+  - how broadly its results could be applied
+rationale:
+- type: paragraph
+  text: Choice C is correct. Few atmospheric conditions were sampled, limiting how broadly the result
+    applies.
+- type: paragraph
+  text: Choice A is incorrect. A narrow range restricts the scope of application.
+- type: paragraph
+  text: Choice B is incorrect. The conditions affect scope; they do not hide the result.
+- type: paragraph
+  text: Choice D is incorrect. A limited trial cannot confirm results across conditions.
+distractors:
+- option: A
+  error: opposite-effect
+  note: A narrow range restricts the scope of application.
+- option: B
+  error: wrong-relation
+  note: The conditions affect scope; they do not hide the result.
+- option: D
+  error: too-strong
+  note: A limited trial cannot confirm results across conditions.

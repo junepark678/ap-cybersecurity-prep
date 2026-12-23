@@ -1,0 +1,52 @@
+[
+  {
+    "item": "sat-2-r1-q07",
+    "item_hash": "22458b2c6db38d95654311480945d1abb7e2e7f54afa6ebe9442a1f9fa2272f7",
+    "slot_hash": "14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "revise",
+    "note": "B tracks the label, tray, and catalog roles. The final line repeats two roles almost verbatim and only B includes the first fix’s limit. Imply the catalog’s separate role through an example and make every option cover the first fix and its limit.",
+    "findings": [
+      "B reproduces the final sentence’s trays enable and catalog preserves wording. Only B includes a limitation of the label change, making it the conspicuously comprehensive option.",
+      "A swaps label and tray functions, C reverses their order, and D invents an initial provenance problem. These distractors can each be discarded by a single explicit detail.",
+      "Keep the museum setting and show a curator tracing a tray specimen to its collection record in place of the final summary. Give all four options parallel accounts of both interventions and what they leave unresolved, varying the scope assigned to the catalog."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q03",
+    "item_hash": "38dd26eb34338310204264c43950201b5b31fffec538213c4575e86a0218c557",
+    "slot_hash": "047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "revise",
+    "note": "A fits all observations, but the post-blank gloss defines it directly. Replace the gloss with measured water loss and recovery observations, then use close terms that distinguish preventing dehydration, surviving it, and tolerating rapid rewetting.",
+    "findings": [
+      "The post-blank clause states survival during dehydration and conditional recovery, directly decoding desiccation-tolerant. B is contradicted by sudden-soak damage, C offers avoidance despite exposure, and D invents a requirement for drought.",
+      "Remove the gloss. Describe comparable measured water loss and distinct recovery outcomes, then use equally natural terms for resisting water loss, tolerating dehydration, and tolerating rehydration so the trial results do the work."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "b3ef14d7b74b55d35cfbaa4cbfeba8b29b533d061f9264ff77cea76395124e70",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "revise",
+    "note": "A correctly gives 31 minus 25 and limits causal attribution. The two-row table and explicit confound make the hard item a direction check. Cross both schedules with both placements and compare within-placement results using numerically valid distractors.",
+    "findings": [
+      "B mistakes equal water for a causal control, C throws out the observed ranking, and D simply reverses the only pair of counts. The keyed answer needs one subtraction and an explicitly supplied qualification.",
+      "The warm afternoon adds a possible background condition without establishing a different temperature exposure by group. Remove it unless the trial documents a placement-specific temperature effect.",
+      "Show both schedules at both placements with equal starts within each placement and opposite survival differences. Use distractors that accurately quote some cells but misread the pooled versus within-placement comparison or overstate what the design supports."
+    ]
+  }
+]

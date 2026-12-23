@@ -1,0 +1,19 @@
+[
+ {
+  "item": "sat-3-r2-upper-q06",
+  "item_hash": "339baaacbeec7d0fc017fa07a4df24046ea7c2bd76245da8687ace2aa39d3fe5",
+  "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "Slot is RW-C-02 (all 30 peers test structure/purpose; fingerprint says overall-structure), but the stem asks only what the results show. Key A restates the last sentence, so 'hard' is unsupported.",
+  "findings": [
+   "Assigned skill not tested: the stem asks for a reported result, not structure, purpose or function. Rewrite to ask how the text is organized or what a specific sentence does, or move the item to a detail/central-idea slot.",
+   "Key A is a near-verbatim restatement of the final sentence and B-D each contradict or add to it, so frozen 'hard' is unsupported. Make the correct choice require relating the failed full-track boost, the separation and the band adjustment.",
+   "'Second adjustment' is ambiguous: raising the whole track, separating into bands and adjusting bands are three interventions. Name it, e.g. 'the independent band adjustments'."
+  ]
+ }
+]

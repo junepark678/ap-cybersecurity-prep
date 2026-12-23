@@ -1,0 +1,62 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: two-equation-count-and-weighted-total
+  concept: linear-system
+  evidence_kind: numeric-context
+  direction: solve-second-variable
+stem:
+- type: paragraph
+  text: 'A shop sold 8 packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=8\).
+    Revenue was 22 units, with 2 units per X package and 3 per Y package: \(2x+3y=22\). How many Y packages
+    were sold?'
+rationale:
+- type: paragraph
+  text: 'Subtract twice the total equation from the revenue equation: \((2x+3y)-2(x+y)=22-16\), so \(y=6\).'
+distractors:
+- value: '2'
+  error: reports-first-variable
+  note: It reports the X count, found by subtracting 6 from the total of 8.
+- value: '-6'
+  error: reverses-right-subtraction-only
+  note: It simplifies the left side to y but reverses only the right-side subtraction, calculating 16 − 22 and obtaining −6.
+- value: '3'
+  error: divides-by-x-price
+  note: It divides the surplus 22 − 2(8) = 6 by the X price 2 instead of by the price difference 3 − 2 = 1.
+skeleton: Subtract the all-X baseline from the revenue to isolate the second package count.
+params:
+  total: 8
+  cx: 2
+  cy: 3
+  revenue: 22
+task: How many Y packages were sold?
+bindings:
+- in: stem
+  text: 'A shop sold <<total>> packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=<<total>>\).
+    Revenue was <<revenue>> units, with <<cx>> units per X package and <<cy>> per Y package: \(<<cx>>x+<<cy>>y=<<revenue>>\).
+    How many Y packages were sold?'
+key:
+- '6'

@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 699e6ff1c0a6c5d95a49cd0380f21914fa526486ed08b390a21c5c2d0fac4fa9
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Solving x-5 = ±2 gives 3 and 7, whose sum is 10."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Substitute y=2 to get 5x+6=51, so x=45/5=9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "Sine is opposite over hypotenuse, so BC=10(4/5)=8."
+  elapsed_seconds: 13
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The combined margin is sqrt(25+144)=13 points. The lower endpoint is 30-13=17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Expanding gives (x²+9x+14)-(x²+8x+15)=x-1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "6"
+  reasoning: "With r red tokens there are r-3 blue tokens, so 4r+2(r-3)=30. Thus 6r=36 and r=6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "2"
+  reasoning: "The absolute changes are |5-1|=4 and |1-3|=2. The difference is 2."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The first inequality gives -10x ≤ 10 or x ≥ -1. The second gives x < 9/2. Their intersection is [-1,9/2)."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The diameter squared is 8²+12²=208. The radius squared is 208/4=52, so the area is 52π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "With t=x-5, the equation factors as (t-9)(t-17)=0. The larger x is 17+5=22."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Successive percentage changes give 80(1.25)(0.8)=100(0.8)=80."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "The tank loses (60-40)/5=4 liters each minute. Losing 60-12=48 liters takes 48/4=12 minutes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Matching coefficients gives p+2q=6 and 2p-q=2, so p=q=2. Then 2(x-2)+2(3x+1)=8x-2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "BC=10 by the Pythagorean theorem. The base area is 24 and perimeter is 24. Surface area gives 48+24h=288, so h=10 and volume is 24(10)=240."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The line has slope 16/4=4 and intercept 1. Thus g(x)=8x+1+k. Since g(1)=13, k=4. The target is -15+34=19, so 8x+5=19 gives x=1.75."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The given values imply k+c=55 and 3k+c=79. Hence k=12 and c=43. Completing the square gives f(x)=(x-3+6)²+7, with minimum 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 17
+  answer: "-5/16"
+  reasoning: "Eliminating y gives 19x=76, so x=4 and y=-3. Substitute (4k,-3k) for (u,v) to get 16k=-5, or k=-5/16."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "3"
+  reasoning: "For u=4, x²=9 and the positive root 3 satisfies x+u>0. For u=-4, the positive root 1 gives x+u=-3, which fails."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "1"
+  reasoning: "Six units must total 30 hours. The five unchanged values total 2+3(5)+8=25, so the corrected value is 5. Only 2 and 8 deviate from 5, giving (3+3)/6=1."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The equal base angles of RST are 66° each, so its angle at R is 48°. The vertical angle in PQR is also 48°. Thus Q+P=132° and Q-P=28°, giving Q=80°."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The equation is 10x-11=3rx+2r+14. Matching slopes gives t=10/3 with unequal constants. Then r=4 gives 10x-11=12x+22, so 2x=-33 and 4x+9=-57."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The original crossings solve (x+5)(x-2)=0. Shifting gives x²+3x-10-c=0, so the roots still average -1.5. With gap 8 the left root is -5.5. The increase is f(-5.5)-f(-5)=47.25-41=6.25."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []

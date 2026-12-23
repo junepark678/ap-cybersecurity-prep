@@ -1,0 +1,155 @@
+[
+ {
+  "item": "sat-5-m2-upper-q05",
+  "item_hash": "6f57a433bbb6f9ff74f66892bfe70e628c126fd06462ce8b4ba1291a514ce557",
+  "slot_hash": "9363ec925f3b952adf084e88b493c82b707dad45be54ea2d0cfed80034e4b065",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "Key B (13) correct, but the item reduces to (x-13)(x+7)=0, printed outright in sat-2-m1-q02 with -7 also a distractor. Rationale says both readings are 120 (actually 150); C's error path does not produce a mistake.",
+  "findings": [
+   "Cross-form repeat: x^2-6x-91=0 is exactly sat-2-m1-q02's (x-13)(x+7)=0, with the same answer 13 and distractor -7. Change to (x+2)(x-3)=5x+129: roots 15 and -9, common reading 204; rebuild options and rationale.",
+   "Rationale says substitution gives 120 on each instrument; (15)(10)=150 and 5(13)+85=150. Correct to 150 (204 if the numbers are changed).",
+   "Choice C's explanation (2sqrt400=40 'without dividing by 2') is not a coherent solution error. Use the quadratic formula without the final division: 6+20=26 (30 with the replacement numbers)."
+  ]
+ },
+ {
+  "item": "sat-5-m2-upper-q07",
+  "item_hash": "d1e4c4493254277f1f38b11926ae59d7f89f2bd2bb88fd12fafaebdc603bddec",
+  "slot_hash": "e5da7129bf4ebe2ef7bbc8a5096759339dd5b7d5f380789b175f0aa5ce3fe934",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "9 verified: x^2-9x+10=0, D=41. Roots, graph readings and distractors 4.5, 6, 10 check. Same skill as sat-1-m2-lower-q07 with different numbers and answer. Graph path valid.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q08",
+  "item_hash": "848e5ca0d3ac58dde6908ca6fe89fe311d8626ca65bad79c9a7bc037e6c3d8e0",
+  "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "16 verified from (-2,-9), (1,6), f=5x+1; SVG plot is straight and matches. Distractors 3, 6, 21 check. Stem states linearity, so the text alternative's 'curve' wording does not block solving.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q13",
+  "item_hash": "a605d54d1785d01f13bd706e605a34cf3e9450d30c4e26fe2e966cf4fa931f22",
+  "slot_hash": "fc3425bc58d2e492e85e0034b7bd4c1195b1ba531911e936776bf5a2e6c540f7",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "D (17) verified: h=8, a=2, roots -1 and 17. A -1, B 9, C 14 match stated errors. Symmetry step recurs in peers but the inverse target and numbers differ.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q14",
+  "item_hash": "d159d5cf3da0ab73732d9b7d97f458f8bd04564e7a1a60c47e8c350409755eb2",
+  "slot_hash": "3af737e47e97e36179277cfe4c609905741e70ec854771dd845b95442033c58a",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "C verified: AC^2=4*13=52, cos A=2sqrt13/13. A is sin A, B is AD/AB, D is CD/AB; all check. Figure and text alternative give the needed data. Projection relation recurs in sat-1-m1-q19 with another ratio and numbers.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q15",
+  "item_hash": "a23711ae50a945f8ca91d15231fc20776b95bf8a4e3ec5d9b10f14ee1ca4e337",
+  "slot_hash": "b8cee0c10d04a651b1b59786903d5a6e4ff357b829d809fe91f64a63a1e39ee1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "7 verified: (a+2)8=40 gives a=3, then x=7, y=1. Unique solution; distractors 8, 6, 48 match their computations. No same-skill peer supplies the constant or the answer.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q16",
+  "item_hash": "cf1271d00dba8f7672e2df05c6304f0b56b921a22e3e496dd102625ea2a0ea37",
+  "slot_hash": "7cb93311174449c76082b100e61bf615759de08b24af647ca75dd87218078416",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "k=16 and roots 3, 13 verified, but the question 'larger solution when 25 is subtracted from k' does not say the equation is solved again with k-25, and it follows a one-solution premise.",
+  "findings": [
+   "The final question is garbled: 'What is the larger solution when 25 is subtracted from k?' Replace with: 'If k is replaced by k - 25 in the equation, what is the greater solution of the resulting equation?'"
+  ]
+ },
+ {
+  "item": "sat-5-m2-upper-q17",
+  "item_hash": "2dadf800934c4cad41c9bd5d553d86780e735be050bf33aac96f669f03292b55",
+  "slot_hash": "0b60f064f25d554501a7efd81a3da1ba7d6e9efdd3fcea4bbfa18c06ad69c558",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "B (44) verified: x from -3 to 15, 44<=k<47. C (45) and D (47) errors check. A's rationale does not yield 41: treating 15-(-3) as the count would not stop at 14.",
+  "findings": [
+   "Choice A rationale and distractor note are invalid: believing the count is last minus first would lead to last=16, not 14. Replace with: rounds -23/6 down to -4, so 19 integers run from -4 to 14, giving least k=41. Update the error tag."
+  ]
+ },
+ {
+  "item": "sat-5-m2-upper-q19",
+  "item_hash": "782494069a2ae895a04f5c4c2a5b510a2641b62861fbc1850b8ff94f006b79f1",
+  "slot_hash": "6e3d22fb0d8426cc52e45a1a473c9448578d4195ce22bc496de1b55d20834b76",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "1/3 verified: 189 to 177 is two changes of 6, leaving one of three 23s. Table and text alternative agree; distractors 2/3, 1/12, 1/4 and calculator expression check.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q20",
+  "item_hash": "084fe79aa004595972f0231eb61b9ac5a68bc27d38eacc437b9ae0393a9bdfb7",
+  "slot_hash": "0e686353a3f9916378b4f24fa75c5e7e3191c7718f46e341c845b2f3368265ef",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "B (-2,3) verified: bisector y=x+5 meets y=2x+7. A (2,7), C midpoint and D (2,11) reproduce their stated computations. No same-skill peer reuses this construction.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q22",
+  "item_hash": "8bf32d4318c9673a36089d4d29c0ced7a0c6943f335501a7b14bd6a8d9b34a43",
+  "slot_hash": "240b4f30ad457f35bc6546b78dcf25bba1a3404eec62d62aeb6ab4fb7f2c99c1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "B (85) verified: b=3, a=3, c=4. Distractors 49, 93, 97 compute, but the choice C rationale paragraph describes an arithmetic midpoint of 52, which is not choice C (93).",
+  "findings": [
+   "Choice C rationale says '(4+100)/2=52, arithmetic midpoint', unrelated to choice C=93. Replace with the distractor note: multiplies f(2)=31 by 3 but omits the adjustment for the constant 4, giving 93."
+  ]
+ }
+]

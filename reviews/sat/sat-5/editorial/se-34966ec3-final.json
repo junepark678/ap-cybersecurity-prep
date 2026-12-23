@@ -1,0 +1,32 @@
+[
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "5b79086dd21c6ebda4f674a6ac83fcc57eed4db63f640dd984b3f6460fe3f5ff",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34966ec32d6cd3f019c19c66d977dc9a304fb91d",
+    "verdict": "pass",
+    "note": "C specifies what the listed durations measure. A mistakes the contrast within the definition for a contrast with the prior sentence. Literal spacing is correct. Peers do not resolve the local transition.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "12a85c8d23ce1380c800a8d3534750e16df33d15ee2a225891d046d5cfe91d4a",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34966ec32d6cd3f019c19c66d977dc9a304fb91d",
+    "verdict": "revise",
+    "note": "D gives the intended semicolons, but sat-1-r2-lower-q18 shares both tested boundaries and the pre-and cue. The C error tag names the wrong boundary. Give the list a complete lead-in and move the blank.",
+    "findings": [
+      "The same three-entry coastal list scaffold appears in sat-1-r2-lower-q18. In both items the blank crosses exactly the first two list boundaries, and the visible “and” immediately follows the second tested mark. The earlier key's two separator positions transfer directly to D. Rebuild the series with a different blank placement and a different boundary decision, such as contrasting a comma inside one entry with a semicolon between entries.",
+      "Choice C uses a comma at the first entry boundary and a semicolon before the final entry. Replace the ‘comma-before-final-item’ error tag with ‘comma-between-first-two-entries’ and verify the descriptions against the revised option letters.",
+      "‘The entries read:’ relies on direct-transcription punctuation. Use a self-contained list lead-in such as ‘The field log contains the following entries:’ so the colon is unambiguous in a conventions item. Update the support quote and keyed rationale after the rewrite."
+    ]
+  }
+]

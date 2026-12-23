@@ -1,0 +1,112 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q19
+slot:
+  number: 19
+  module: m2-lower
+  domain: M-PDA
+  skill: M-PDA-03
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: context
+    graphic: data-display
+  seconds: 95
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: frequency-weighted-mean-from-table
+  concept: weighted-arithmetic-mean
+  evidence_kind: value-frequency-data
+  direction: compute-mean
+stem:
+- type: paragraph
+  text: A laboratory records the number of samples with each measured concentration. The table shows the
+    results.
+- type: table
+  columns:
+  - Concentration (units)
+  - Number of samples
+  rows:
+  - - '12'
+    - '3'
+  - - '18'
+    - '4'
+  - - '27'
+    - '5'
+  alt: Concentration (units) 12, Number of samples 3. Concentration (units) 18, Number of samples 4. Concentration
+    (units) 27, Number of samples 5.
+- type: paragraph
+  text: What is the mean concentration, in units?
+rationale:
+- type: paragraph
+  text: The total concentration across all samples is 12(3)+18(4)+27(5)=36+72+135=243, and there are 3+4+5=12
+    samples. Thus the mean is 243/12=20.25 units. As a second check, relative to 18 units, the weighted
+    deviations total (12−18)(3)+(18−18)(4)+(27−18)(5)=−18+0+45=27; dividing by 12 gives an average deviation
+    of 2.25, so the mean is 18+2.25=20.25 units. Enter 20.25.
+distractors:
+- value: '19.00'
+  error: unweighted-category-mean
+  note: Treats the three listed concentration levels as equally frequent and calculates (12+18+27)/3=19.
+- value: '16.71'
+  error: weights-by-concentration
+  note: Uses 12 in place of the first row’s frequency 3 while keeping the other two frequencies 4 and 5, obtaining (12·12+18·4+27·5)/(12+4+5)=351/21≈16.71.
+- value: '19.25'
+  error: drops-one-low-sample
+  note: 'Subtracts one low-concentration sample from the total but leaves the sample count at 12: (243−12)/12=19.25.'
+skeleton: Find the mean of a discrete distribution from its values and their frequencies.
+params:
+  low: 12
+  low_n: 3
+  middle: 18
+  middle_n: 4
+  high: 27
+  high_n: 5
+task: What is the mean concentration, in units?
+bindings:
+- in: stem
+  text: A laboratory records the number of samples with each measured concentration. The table shows the
+    results.
+- in: stem
+  at: 1.columns.0
+  text: Concentration (units)
+- in: stem
+  at: 1.columns.1
+  text: Number of samples
+- in: stem
+  at: 1.rows.0.0
+  text: <<low>>
+- in: stem
+  at: 1.rows.0.1
+  text: <<low_n>>
+- in: stem
+  at: 1.rows.1.0
+  text: <<middle>>
+- in: stem
+  at: 1.rows.1.1
+  text: <<middle_n>>
+- in: stem
+  at: 1.rows.2.0
+  text: <<high>>
+- in: stem
+  at: 1.rows.2.1
+  text: <<high_n>>
+- in: stem
+  text: What is the mean concentration, in units?
+- in: path
+  text: ((<<low>>*<<low_n>>)+(<<middle>>*<<middle_n>>)+(<<high>>*<<high_n>>))/(<<low_n>>+<<middle_n>>+<<high_n>>)
+key:
+- '20.25'
+calculator_path:
+- op: evaluate
+  expr: ((12*3)+(18*4)+(27*5))/(3+4+5)
+  reads: '20.25'

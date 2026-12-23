@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "976b12e881215883aa72d18192f962c627d1ad7a99ad4744ae5fb9346649a70d",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "A draws on the visitors’ requests for help with specialist terms. The passage gives an exact year and a named painter, and supplies no evidence of undue caution or vague evidence.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "dc558407706f39cbef8e726af5e285c5f631430176fd67c9cd4f5d1f2286103a",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "A accounts for the timetable moving from concealment to one-on-one sharing to public display. B and C conflict with the final scene, and D assigns a primary motive the story leaves unstated.",
+    "findings": []
+  }
+]

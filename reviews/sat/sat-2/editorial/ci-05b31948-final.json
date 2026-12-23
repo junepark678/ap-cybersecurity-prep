@@ -1,0 +1,17 @@
+[
+ {
+  "item": "sat-2-r2-upper-q11",
+  "item_hash": "d998c656e7200851782ec2e51d3240846bc66168111ec480da9ef51c9b9b267a",
+  "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "revise",
+  "note": "A is correct (near 20 vs 18, pooled 31 vs 25). C and D can be eliminated without the table because their own stated leads contradict their pooled arithmetic, leaving a near-window lookup to select A.",
+  "findings": [
+   "Rewrite all four choices to give only the near-window leader by 2 and the pooled every-third-day lead, omitting the away-window margin and parenthetical arithmetic. Use A daily/6, B every third day/10, C daily/10, D every third day/6. Update D’s rationale and distractor note to describe a reversed near-window comparison with a correct pooled result, and explain the signed margin in A–C as applicable."
+  ]
+ }
+]

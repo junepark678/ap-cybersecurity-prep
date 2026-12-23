@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q05
+slot:
+  number: 5
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: text-organization
+  concept: inherited-key-protects-records
+  evidence_kind: paragraph-progression
+  direction: object-links-crisis-and-continuity
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a family-run observatory, the narrator first describes a brass key passed from
+    one generation to the next. Years later, a flood damages the observatory. The youngest sibling
+    returns carrying the key. Though the main door is unusable, the sibling uses it to unlock a
+    cabinet containing the original star charts.
+stem:
+- type: paragraph
+  text: Which choice best describes the organization of the text?
+options:
+  A: It moves from the inherited key to an explanation of the sibling’s motives for repairing the building.
+  B: It moves from the flood damage to an account of how the observatory’s charts were made.
+  C: It follows the inherited key to its later use reaching records after the main door is unusable.
+  D: It contrasts the siblings’ views on whether the records should be preserved.
+key: C
+support:
+  quotes:
+  - a brass key passed from one generation to the next
+  - Though the main door is unusable, the sibling uses it to unlock a cabinet
+rationale:
+- type: paragraph
+  text: Choice C is correct. The passage moves from the key’s inheritance to its use in preserving
+    access to original records when flood damage has made the main door unusable.
+- type: paragraph
+  text: Choice A is incorrect. The sibling’s motive for repairing the building is not explained; the
+    key’s use in reaching the charts is.
+- type: paragraph
+  text: Choice B is incorrect because the charts are retrieved from a cabinet; their production is
+    not described.
+- type: paragraph
+  text: Choice D is incorrect. The passage does not present competing views; the sibling uses the key
+    to reach the records.
+distractors:
+- option: A
+  error: unsupported-motive
+  note: The sibling’s motive for repairing the building is not explained; the key’s use in reaching the charts is.
+- option: B
+  error: unsupported-detail
+  note: The charts are retrieved from a cabinet; their production is not described.
+- option: D
+  error: invented-disagreement
+  note: The passage does not present competing views; the sibling uses the key to reach the records.

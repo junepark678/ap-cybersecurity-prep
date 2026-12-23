@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-upper-q08",
+    "item_hash": "d1ff2a95d0af8d9f6d301eb519255f3fd0d50a83d18c13c88e52ab0ba70db1c2",
+    "slot_hash": "b2bd64dc5cf70849c5bb2ef50b5f7e9c67caaf2b5d2c2fb1bd9b607878baac81",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4087ae04f59a46a869f47443fed3a76329f67c71",
+    "verdict": "pass",
+    "note": "C follows from x ≥ −1 and x < 9/2. A’s distribution error gives −8/5, B’s missed reversal gives x ≤ −1, and D’s constant sign error gives 1. Both endpoints and all documented error calculations check.",
+    "findings": []
+  }
+]

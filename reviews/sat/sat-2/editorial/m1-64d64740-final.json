@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m1-q04",
+    "item_hash": "03b5f17d2d50e19219d3036a99dbef2aaf23d19f1f2be9be5f45227ac3da48fb",
+    "slot_hash": "b3a9e7ca713ddd38a8f43ca30575553a3bd514f61aec7774ca176f7190f9e627",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "B: QR/PR = 65/97. A is cosine, C tangent, D the reciprocal of sine. The white rendering and long description identify the same sides and right angle.",
+    "findings": []
+  }
+]

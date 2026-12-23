@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q02",
+    "item_hash": "9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1",
+    "slot_hash": "1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "87e6d8dd1fa2ca88fa4eb0409d90e731d729380a",
+    "verdict": "pass",
+    "note": "D precisely describes agreement between the mural and ledger. A implies supplementation, B contradicts the stated agreement, and C needs chronology the passage does not supply.",
+    "findings": []
+  }
+]

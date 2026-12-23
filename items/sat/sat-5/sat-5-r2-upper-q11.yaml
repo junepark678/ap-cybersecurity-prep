@@ -1,0 +1,88 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: table
+  seconds: 90
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interpret-two-measures
+  concept: seedling-shelter-two-outcomes
+  evidence_kind: paired-table-measures
+  direction: describe-with-causal-limit
+passage:
+  kind: text
+  paragraphs:
+  - A field team tested whether a low stone wall could reduce wind exposure for seedlings on a dry
+    plateau. They placed identical seedlings at equal distances on the wall's sheltered and exposed
+    sides, then counted broken stems after a week. The team also recorded soil moisture, since the
+    sheltered side might retain more water. The counts below summarize the trial. The team cautioned
+    that the short trial could not show whether any protection would persist through a full growing
+    season.
+  table:
+    columns:
+    - Side
+    - Broken stems
+    - Soil moisture
+    rows:
+    - - Sheltered
+      - '3'
+      - 18%
+    - - Exposed
+      - '8'
+      - 11%
+    alt: 'Table with the columns Side and then Broken stems, Soil moisture. Sheltered: 3, 18%; Exposed:
+      8, 11%.'
+stem:
+- type: paragraph
+  text: Which conclusion best integrates the two measures while respecting the trial’s limit?
+options:
+  A: Sheltered seedlings had fewer broken stems and more moisture, proving that the wall protects seedlings throughout the growing season.
+  B: Sheltered seedlings had fewer broken stems, and the two sides had the same soil moisture; the one-week trial cannot establish season-long protection.
+  C: Sheltered seedlings had fewer broken stems, but the table shows 11% moisture there; the one-week trial cannot establish season-long protection.
+  D: Sheltered seedlings had fewer breaks and more moisture in this weeklong trial; these paired observations do not establish season-long protection.
+key: D
+support:
+  quotes:
+  - counted broken stems after a week
+  - soil moisture
+  - short trial could not show whether any protection would persist through a full growing season
+rationale:
+- type: paragraph
+  text: Choice D is correct. The sheltered side combines 3 broken stems with 18% moisture, versus
+    8 and 11% on the exposed side. Those paired observations describe this weeklong trial, but do
+    not establish season-long protection or isolate the cause of either difference.
+- type: paragraph
+  text: Choice A is incorrect. Its table comparisons are accurate, but a one-week trial cannot prove that the pattern lasts throughout a growing season.
+- type: paragraph
+  text: Choice B is incorrect. It correctly notes the lower sheltered break count, but the table
+    shows different moisture values; 18% sheltered and 11% exposed.
+- type: paragraph
+  text: Choice C is incorrect. It misreads the sheltered soil moisture; the table gives 18% sheltered and 11% exposed.
+distractors:
+- option: A
+  error: overclaims-duration
+  note: The one-week trial cannot prove that the lower break count and higher moisture on the sheltered side persist throughout the growing season.
+- option: B
+  error: collapses-moisture-difference
+  note: The table shows 18% moisture on the sheltered side and 11% on the exposed side, rather than equal moisture.
+- option: C
+  error: misreads-moisture
+  note: It correctly describes the lower broken-stem count but reads the sheltered moisture as 11%; the table gives 18% sheltered and 11% exposed.

@@ -1,0 +1,15 @@
+# Independent editorial screen
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol, gpt-sol), 2026-12-24. Decision 0009. Seven Form 3 Reading and Writing items at revision c2e147ee3c9050e159c67b1e9ff30bb920eb5671. The independent student-text pass was verified complete and sealed at mode 444 before opening keyed material.
+
+The peer pool contains 140 supplied same-skill records across Forms 1–5, including lower and upper modules. No separately identified alternative records appear in the supplied pool. All seven reviewed items are text-only with calculator and reference disabled. The supplied skills and subject categories fit the intended tasks. Frozen difficulty metadata was retained. The direct cues can make some items quick to solve, and this screen provides no timing, difficulty calibration, or interface evidence.
+
+| Reviewed item | Closest matches and effect |
+| --- | --- |
+| sat-3-r1-q17 | sat-3-r2-upper-q15 uses an introductory phrase instead of a finite because clause, but both test the same comma placement with the same three error patterns. The key and eliminations for A, C and D transfer. sat-3-r2-lower-q18 uses a dependent clause in a different sentence position. |
+| sat-3-r1-q18 | sat-2-r2-lower-q17 also uses a plural head noun followed by a restrictive modifier and then a passive main predicate. Its options supply the needed relative marker. The same no-comma cue would transfer if the broken Form 3 sentence were repaired with that marker. Recheck the revised setup against that peer. |
+| sat-3-r1-q20 | Adjacent sat-3-r1-q21 also uses an instructional context, a shared infinitival marker and a bare verb key, with corresponding nominal and -ing distractors. A and B transfer directly. sat-1-r2-lower-q21 and sat-3-r2-lower-q21 use different coordination frames and verb forms. |
+| sat-3-r1-q23 | sat-1-r1-q23 and sat-4-r2-lower-q23 also use an explicit cause-effect link and offer As a result. Their mechanisms and prose differ. sat-5-r2-upper-q23 shares the artistic revision setting but tests an inference about thematic effect. No substantive solution transfers. Distractor A has a competing illustration reading within the reviewed item. |
+| sat-3-r2-lower-q15 | sat-2-r1-q18 and sat-5-r2-upper-q16 both use paired commas around a medial supplementary which-clause, and both feature the same missing-opening-comma trap as C. sat-4-r2-upper-q16 also tests paired boundaries but adds competing delimiter types. The first two are close enough for the key and C elimination to transfer. |
+| sat-3-r2-lower-q16 | No close same-skill match for the thin/pale coordinate-versus-cumulative decision in the supplied pool. B and C are unequivocal punctuation errors. D is defensible within the item. |
+| sat-3-r2-upper-q16 | sat-2-r2-lower-q17 also requires an unpunctuated restrictive that clause. The reviewed item uses the two competing plans to establish restrictive meaning and adds a subject–verb comma trap in B. A and C resemble ordinary restrictive-clause errors, with no additional transferred solution. |

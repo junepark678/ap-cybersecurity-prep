@@ -1,0 +1,178 @@
+[
+  {
+    "item": "sat-4-r1-q16",
+    "item_hash": "bb5cd57443bdbe3c9a6949e8996d71d4eeb50fbecb8b3c2ee3260d245740c217",
+    "slot_hash": "dae35e1aed7ff065c3c96be06ecb77e4435056625d4aea2b241e91456feff2a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "A. ‘So that’ joins the finite purpose clause ‘visitors can compare.’ The other options require an infinitival or nonfinite construction.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q17",
+    "item_hash": "9cb487900bf6e3ea562b30c94eb1a884de1b4d45b4a2de4c337e826d448fcb92",
+    "slot_hash": "84caef31b1628a576549d8278d5bdb477c45c92fa2417477e84fc1d8db86b1a0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "B. ‘Although’ subordinates the clause that follows. A produces a comma splice, and C and D detach a dependent clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q21",
+    "item_hash": "12c4b426c490f006930915c443889044d09deaaebd30df3395a592b21922d438",
+    "slot_hash": "a329929d7451a668848130c53e5130783c9cf9121308c406134cd6d3f0c37ed0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "C. ‘Because’ takes the finite clause that explains why the historian limits the report. The competing prepositions require different complements.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q22",
+    "item_hash": "1ccc1e54ca48a4aaf3feac402fbc0653fbc0fa3d0469201b92ffbca73c065af7",
+    "slot_hash": "d84b5fe6b270c9dcb340865ae9d97ad32bd787bfd81b90fdf8921af2ed2b8592",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "C is grammatical. A and B fail immediately after ‘without,’ and D cannot take the direct object. The hard item resolves without reading the translation context.",
+    "findings": [
+      "Retain the nonfinite-form skill and make the competing phrases viable in isolation. For example, test complement form and shared subject across a coordinated pair after ‘without,’ with distractors that fail only when the paired verb or its object is read."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "cb05d10149e0056c9aa30208ba50c12b9af86e498aa29e20c957ca8127739239",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "D gives the reason attribution is unresolved. A and C impose causal conclusions the surveys cannot establish. B assumes the farther blocks added no housing.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q21",
+    "item_hash": "085df8d1afad5846607c3ce29de4eb4b4f35d187a7c8a0cb88354086396cd42b",
+    "slot_hash": "f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "C is the only fitting completion. ‘Then tested’ obscures whether the mesh was used in ‘that handling test.’ The by-the-time frame and tense eliminations closely repeat two same-skill peers.",
+    "findings": [
+      "Specify that the loose fibers were noticed early in the same test in which the mesh was used, then date the follow-up after that test.",
+      "Keep the past-perfect target, but establish the chronology across sentences through a dated inspection and an already-completed trial. Replace the peer-shared ‘By the time [past event]’ cue and easy future-tense elimination with options that distinguish completion from an action still underway at inspection."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "a24c05d628292f4672cb83ae775614ff6cae0aa9f0713e92f204b80f77cf21f8",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "A and C both work: the team can find the log useful now or have found it useful earlier today. The C rationale wrongly treats ‘Today’ as present-only. Agreement also misses the boundary target.",
+    "findings": [
+      "For the frozen RW-S-01 slot, fix ‘finds’ in the text and test how paired punctuation encloses the intervening modifier. Use an unmistakably singular head such as ‘the lead researcher’ and a modifier describing the technicians.",
+      "If editing the existing agreement version, replace C with an unambiguously incompatible form such as ‘finding’ and remove the claim that ‘Today’ excludes the past tense."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "d2d46988cab8a0b5b30532f5f7e73302bd6258d165da86489cc451ec9fe36bbf",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "B fits the one-collection review. The A rationale overlooks ‘two collections’ as another possible plural antecedent. Possessive selection also misses the RW-S-01 boundary target.",
+    "findings": [
+      "For the frozen boundary slot, supply ‘its’ and test punctuation around an added description of each collection or its checklist. Use paired-punctuation distractors.",
+      "If editing the existing possessive version, state that each collection has its own checklist and explain why ‘their’ fails in the individual-checklist reading, including the possible reference to both collections."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q18",
+    "item_hash": "2998c10f12071612d3ae2b28f7b33b7f03a434eda8bf8c69a2c262d39c4031c7",
+    "slot_hash": "2d8dfbed2f5a545f25079a97a1d3e099b028c1b53cdcf99294fb99600eacc0c0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "A fits, but the item tests boundaries in an RW-S-02 slot. It also reuses the comma, no separator, semicolon, and semicolon-plus-subordinator template of sat-4-r2-upper-q15.",
+    "findings": [
+      "Fix the sentence boundary and test the modifier form for Form, Structure, and Sense. For example, start ‘When ______ side by side, the cards reveal…’ and contrast ‘read’ with forms that require the cards to do the reading or leave the opening clause incomplete.",
+      "If retaining the boundary item elsewhere, explain that D begins a relative clause with ‘which,’ which cannot stand independently after the semicolon. ‘The cards reveal’ is part of that attempted clause."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q21",
+    "item_hash": "5561bc19c4e406c941b9f23132190277292a885faa8b68b4dfbac9057a0b6072",
+    "slot_hash": "0b3c0d8a5d9e437cb7520849d98867db1b2665a2be3db5e9f64a7e3480ace693",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "pass",
+    "note": "B conveys completion by the future departure date. ‘Will have been’ governs both passive participles. A describes ongoing work and C/D make the costume the agent.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "dab029b50e06cc96a25b381c8c350e2f18be9aa2423cf0740185563c3c89b59f",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "B is defensible, but shifts from the planned thickness trials to cup shape. A, C, and D give facts that defeat their own claims. The item largely tests those local contradictions.",
+    "findings": [
+      "Use the planned thickness comparison to link the result to the next sentence. For example, start the completion ‘To see whether that advantage holds at other thicknesses…’ and describe comparing additional films with the standard sleeve on identical cups.",
+      "Give the distractors defensible measurements or facts, then vary how each connects to the immediate next step. Remove the clauses in A, C, and D that invalidate the options on their own."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "a9fc0bc7fc98952c1634577409fdf4c5dff5da08096209907933897681999656",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3eca2765e250a71842781ee020cc483d19dc9890",
+    "verdict": "revise",
+    "note": "D is supported. A and B say ‘proves,’ C says both causes are ‘established,’ and D alone is qualified. The hard item can be solved without weighing the two limitations.",
+    "findings": [
+      "Use qualified alternatives throughout. Have one address starting condition but misread inspection frequency, another treat fewer adjustments as comparable despite the schedule, and another reverse which group started in better condition.",
+      "Make the key connect the lower bend count to a tentative framing benefit and use the two limits to qualify the counts. In the rationale, explain that fewer inspection opportunities can contribute to the lower raw adjustment count."
+    ]
+  }
+]

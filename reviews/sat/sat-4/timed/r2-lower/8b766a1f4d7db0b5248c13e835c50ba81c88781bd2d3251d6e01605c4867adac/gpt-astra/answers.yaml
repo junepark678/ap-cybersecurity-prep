@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 7d6c92c39202fb070089f07471885586eff7f777118a124bc2643bf170d5a92f
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Clerks kept using both methods for years, so the printed ledger did not immediately replace, or supplant, hand copying."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The dome catches orange light against the shadowed hill, making it seem to glow. Nothing suggests an unsteady light."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Shared materials cannot prove who made this particular print. Establish means determine conclusively."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The narrow range of readings shows that the trigger is dependable. Its accuracy is unverified, and wind affects only how far the vent opens."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The rainy journey gives way to shelter and tea, and the travelers are happy to linger. Choice C captures this shift."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The text identifies flooded streets, explains why low curbs warranted attention, and reports fewer flooded homes despite steady rainfall."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The educator values hearing makers but would use audio only if it helps visitors look closely at the objects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Mara brightens the room each morning and stays by the seals during the outage. B covers both actions."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The lamp test showed slower warming of coated panels and comparable cooling in both groups."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "Choice B repeats both reported results almost word for word, so the conclusion can be selected by matching phrases."}]
+- number: 10
+  answer: "A"
+  reasoning: "The last sentence explains that the scans reveal faint marks and let researchers compare cancellation reasons across decades."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The maps revealed the risk of runoff toward basements, prompting Chen to add a basin and narrow paths."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Alder gained 21 minus 12, or nine pairs. Birch gained 19 minus 12, or seven. Alder had the greater gain."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Juniper had 180/200 or 90% on time. Maple had 225/300 or 75%, and Rowan had 160/200 or 80%. Juniper leads."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "The volunteers ask about warmth and dryness before judging seed quality, suggesting they think storage could explain delayed sprouting."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The subject is the singular noun lump, so the present-tense verb is “is.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The final sentences about the firing log, spills, and storage add unrelated reading to an agreement question."}]
+- number: 16
+  answer: "B"
+  reasoning: "The object pronoun “it” refers to a single temperature reading."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "They check leaves in multiple rows, so the plural possessive takes an apostrophe after the s in rows."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "“The rows’ leaves” is awkward because the plants have leaves. The extended account of garden routines distracts from the sentence."}]
+- number: 18
+  answer: "C"
+  reasoning: "The plural subject “images” takes the plural verb “help.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "Most of the paragraph follows the tested sentence and has no bearing on the choice of verb."}]
+- number: 19
+  answer: "B"
+  reasoning: "In a clause expressing a recommendation, the subjunctive uses the base form “submit” even with “each visitor.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "“Two student researchers” is plural. “Inspect” agrees with it and parallels “compare.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "This is the third straightforward subject-verb agreement item in questions 15 through 20, all with lengthy passages."}]
+- number: 21
+  answer: "C"
+  reasoning: "“Had the mesh kept” means “if the mesh had kept” and fits the past counterfactual result “would have recommended.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Photographing each square at the final visit continues the monitoring sequence and provides a record of plant cover."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "D explains the cradle’s support and gives “The position” a clear connection to the preceding sentence."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "B"
+  reasoning: "The unanswered question about the hinged corner’s strength explains why the workshop tested a model before building the frames."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B combines rainfall interception and infiltration with shade’s cooling effect on pavement."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A names the canal and its inland farm connection, then describes the transfer of grain from barges to trains at East Junction."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D directly links platform visibility to the enlarged face and explains how lamps kept the numerals visible after dark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

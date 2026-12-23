@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q02
+slot:
+  number: 2
+  module: m2-lower
+  domain: M-A
+  skill: M-A-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: test-ordered-pair-linear-equation
+  concept: linear-equation-two-variables
+  evidence_kind: substitution
+  direction: identify-solution
+stem:
+- type: paragraph
+  text: Which ordered pair \((x,y)\) is a solution to \(3x + 2y = 17\)?
+rationale:
+- type: paragraph
+  text: Choice A is correct. For (3, 4), the left side is 3(3) + 2(4) = 9 + 8 = 17, equal to the right
+    side. Equivalently, solving for y gives y = (17 − 3x)/2; at x = 3 this is y = 4. The other listed
+    pairs do not satisfy the equation.
+- type: paragraph
+  text: Choice B is incorrect. For (2, 4), the left side is 3(2) + 2(4) = 14, not 17.
+- type: paragraph
+  text: Choice C is incorrect. For (3, 5), the left side is 9 + 10 = 19, not 17.
+- type: paragraph
+  text: Choice D is incorrect. For (4, 2), the left side is 3(4) + 2(2) = 16, not 17.
+distractors:
+- option: B
+  error: substitutes-incorrect-x
+  note: For (2, 4), the left side is 3(2) + 2(4) = 14, not 17.
+- option: C
+  error: adds-one-to-y
+  note: For (3, 5), the left side is 9 + 10 = 19, not 17.
+- option: D
+  error: substitutes-incorrect-pair
+  note: For (4, 2), the left side is 3(4) + 2(2) = 16, not 17.
+skeleton: Substitute each ordered pair into a linear equation in two variables.
+params:
+  a: 3
+  b: 2
+  c: 17
+task: Which ordered pair \((x,y)\) is a solution to \(3x + 2y = 17\)?
+bindings:
+- in: stem
+  text: Which ordered pair \((x,y)\) is a solution to \(<<a>>x + <<b>>y = <<c>>\)?
+options:
+  A: (3, 4)
+  B: (2, 4)
+  C: (3, 5)
+  D: (4, 2)
+key: A

@@ -1,0 +1,346 @@
+[
+  {
+    "item": "sat-5-r1-q16",
+    "item_hash": "4591debf3859afd4b9a7626f03a375682a702789bdafc02934384f90f72942c6",
+    "slot_hash": "93f5f3fb6d2cc6f1bec2cad2216ab8b9456b281837f114ab878dd667435873da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "Matched observation times enable comparison. B properly joins independent clauses and states that result. Revise the near-duplicate measurement setup in sat-5-r2-lower-q15.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q18",
+    "item_hash": "313ee17a9900d3dff1b23489aa1b7f9534ed9efe6dbeffc53b34118d088e8e15",
+    "slot_hash": "fc3a35f117374131d362fc51d0e652ffd0fb07380a7dedfb467e7d4130ea9f1b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "B joins independent clauses and contrasts speed with preservation. The printed comma correctly follows however and makes D read “; and,” before the second clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q19",
+    "item_hash": "4d4c6f40101bf05be404714660dea54b89b884b3edd240e67f251fb7fbc588b9",
+    "slot_hash": "77491035b9a05d0865cda8a00ce4434c763c2aaf2b656e0d6cd38bd7d945a868",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C fits the completed study, but the explanation incorrectly says future perfect puts the readings after the study.",
+    "findings": [
+      "Correct D’s rationale and distractor note. Future perfect frames completion relative to a future reference point. The sentence recounts a completed study and supplies no such point."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q20",
+    "item_hash": "f48221452108400edd90269d663c3b0e9e98e7b6f4c976927726fdde7d43da57",
+    "slot_hash": "4ae6bc1f52a912487ee3f0d4342fa0673668e257d0780715fa025c36550b552f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "The next meeting follows the report in a 1930s narrative. C advances that sequence with simple past. The passage supplies no later past reference point for B.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "646f36216a47b0961d33416ee260cbe6a8de385ac9ec2f93675bb8e9c362da01",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D is correct, but the key rationale misses the simple present in A. The explicit 2018 date and two obvious agreement errors give the hard slot a short elimination path.",
+    "findings": [
+      "Explain that A agrees with methods and has the wrong tense. Keep the hard slot and construct agreement-compatible distractors that require tracking tense across the pilot chronology."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q23",
+    "item_hash": "39ccf9f00854e2266a4b83cb4802a8d14c0e69bb642621dded88d6a0635647a9",
+    "slot_hash": "5a568b8329cb06f495bcd8945e225935fa7d44c40b40ceca9ebca3562a6f8dfe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "B explains responsiveness with soil measurements and recent weather. A and D mandate uniform behavior and C ends field checks, all contrary to the plan.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q24",
+    "item_hash": "2801c12ff43108058d46738867c4660755894042b3194e69a5c784c695cf617c",
+    "slot_hash": "c715baed6baf7d19368f108f31fe1a5b9803d78f9e09f2ced23c78aefc7e2f4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "A is the sole option that helps visitors locate a photo. B and D remove useful material, while C only expands the already helpful glossary. This makes the hard item solvable with one local cue.",
+    "findings": [
+      "Give at least one distractor a credible navigation fix with a tradeoff that violates the glossary evidence. Make readers weigh both survey findings to identify A."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q25",
+    "item_hash": "26b3857cb16844a29ea37f5dd3e7bf6055329f2216163ac5de72db1057af42a3",
+    "slot_hash": "04e3bfb99f750cf77c1e645de9b6e058aa8333eaacb26c2609aca69569045f8b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "C combines the labeled-drawing definition with scale and inset functions. A supplies the definition alone, B supplies the functions alone, and D changes the scale bar’s function.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q27",
+    "item_hash": "de0df36f9783f9c3cf6ee23a39d24dcb08d5cb36b9a3c92f65774c92e0ad627f",
+    "slot_hash": "1924df30a4f78483f664186732e4fc1a66d12dd8c2b71b37e00f5da87712adb5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "B covers planning and dive conduct. A repeats the unsupported “Join … and record rainfall” distractor in sat-5-r2-upper-q27 and imports an invitation into a beginner safety handout.",
+    "findings": [
+      "Replace A with a dive-specific near miss using the post-dive debrief or a partial pre-dive check. Keep it grounded in the notes and leave one requested phase unmet."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q15",
+    "item_hash": "d87c5c64747ed376aa42e1b7e430cb673f0ee842109cfc1bb36bc25039f78f61",
+    "slot_hash": "d4b50e671812f2e9a52de61c02147b3f619cb1ac26ae0909ddd60335dcd73d3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D fits the result. The rationales wrongly demand a comma after because in B and license a semicolon before the dependent clause in C. The recording-to-comparison setup repeats sat-5-r1-q16.",
+    "findings": [
+      "In B, explain that because can follow without a comma and reverses the stated cause and result. In C, explain that the semicolon detaches the dependent because clause.",
+      "Replace the matched-records-enable-comparison setup with a different result relationship and recheck each inserted option. The same measurement-to-comparison reasoning already solves sat-5-r1-q16."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q16",
+    "item_hash": "b873a93f61b6f6e715aaf8a36980db537c5290018ac4eae4ca57cc8263230e10",
+    "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "A joins parallel actions with meanwhile. The support quote adds a period after “maps,” where the passage has the blank.",
+    "findings": [
+      "Quote the first clause through “scanned road maps” without a period, and add the exact clause about staff members adding road names."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q17",
+    "item_hash": "3b26d2972686ba0d2b4c57c0ff2c15bbe7a461074880b1db7a45d8e879ab172d",
+    "slot_hash": "e02fc2737de042743ea716ce2b57bd3061df167ebee65740171f46551a86b9fc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "C correctly punctuates nevertheless and signals that postmarks remain useful despite missing locations. A splices clauses, and B and D insert a comma between although and its clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q18",
+    "item_hash": "36c9552a5a196b62345efcb0d271e01ebb8975cedd4c28496f3957315b41f458",
+    "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D marks contrast with the withheld recommendation. The support quotes “The researchers …” although the passage prints lowercase “the researchers …” after the blank.",
+    "findings": [
+      "Quote the second clause with its printed lowercase opening. Vary the alternative-route wave qualifier in sat-5-r2-upper-q18 to reduce answer carryover."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q19",
+    "item_hash": "0bd7cc56bf931e7cc7ae272abbd0903134172696e76c76fca7469b3ab51314bd",
+    "slot_hash": "e5ed36e8bb7cd42d0f47da38c4410bd505175c99a9f04b6ab1bea79c22d605e1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "C agrees with singular register and fits currently and does not preserve. B shifts tense, while A and D fail singular agreement.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "1d33dafb85446f6551d4b2d1b29e500a510263975c3576be2eeeb7acd945a843",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "B agrees with probes and fits the surrounding present. C also agrees and can describe an earlier growing season because the separate completion never dates that season.",
+    "findings": [
+      "Replace “measured” with “measuring,” which cannot serve as the finite verb. Update the C rationale to identify the missing finite verb, or explicitly place the action in the ongoing season."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "c7da9c755640b8b6dc48ed67034880a74d674c2cb36dec298e80254e3c06ff4f",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C contrasts expected and observed survival. The A, B and D explanations treat moisture retention as the preceding claim instead of addressing the survival expectation printed before the blank.",
+    "findings": [
+      "Explain that equal survival neither follows from, exemplifies, nor restates the prediction of greater survival. For the hard slot, let readers infer the prediction or outcome from the evidence in the passage."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "8060d124e41008d3ee5150e5011b04b8aaf56d5bcd37ce3fb21944b99a9f688f",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "A introduces the result that specifies the recorded pattern. The literal period yields lowercase “plants,” the comma splices clauses, and which has no grammatical role in the continuation.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "75b4c3024d83225ee1ddf53b6e44af4d23f7c38b40aac4ec96b1cd9227777b66",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "D relies on inferring why sensor depth qualifies readings. B’s rationale reverses the printed causal direction. Upper and lower q18 both use D “; however,” for a qualification in a wave study.",
+    "findings": [
+      "State what makes the comparison uncertain. In B’s explanation, read therefore in order: higher readings would imply different mount depths, a conclusion those readings do not establish.",
+      "Rebuild this alternate-route item around a distinct relationship and distractor set while keeping the boundary skill and hard slot. Lower q18 already rewards the same wave-study clue and D completion."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "4440cc5b998431a80c3e80916447a8708e0452923adb6c2273bd3c8a82af4c35",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "B expresses the completed Monday action relative to Thursday. The D rationale omits the contextually relevant future-in-the-past reading of “would mark.”",
+    "findings": [
+      "Explain that a prospective reading of “would mark” projects the marking forward from a past viewpoint, while the dated photograph establishes it was finished before Thursday. Remove the reliance on habitual or hypothetical readings."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q23",
+    "item_hash": "c2a2228aa1fa0d46b94d351c81108eac6dd8337cd24d563a569a4954ea38fde7",
+    "slot_hash": "ab53d672a530d5d60e808e6722bdc17ea4e40fff69d00bc9220d29bf535a5b2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C is supported, but it repeats the immediately preceding sentence. A and D invent another performance or adaptation, and B reverses the established link. The hard item reduces to recognition.",
+    "findings": [
+      "Remove the last paraphrase of the intended answer from the passage. Give at least one distractor a valid detail about the reprise with a mistaken inference about recognition or meaning."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "26383f0093e4012cdaac173e28751edbc3eaba83e7a4f204219403b65e5dc4b2",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C correctly says recall did not improve. “Unchanged” in the key rationale overstates “no more.” C also directly repeats the only supported outcome pairing in the hard item.",
+    "findings": [
+      "Say “no improvement in next-day recall” in the explanation. Include at least one distractor that preserves both results yet makes a tempting unsupported inference about the experiment."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q25",
+    "item_hash": "c8b41b0196371845261b59e9faacb9c331fb268e88c5ae937b9034230520da15",
+    "slot_hash": "b5c52a12c7faf155fba0e2f763bd669f3a44b94fc50c3cfc2087e34857e5698a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "pass",
+    "note": "A connects volunteer transcription and job tagging to historians’ hiring comparison. C gives the method alone, B the collection size, and D the general preservation purpose.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "7e5585d97406e666b50c1b4960582b98c0692d11bc5061dd55f9b52ed4c9af61",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "C identifies the style shift but leaves the pairing and comparison unexplained. It chiefly repeats note 3, although the museum-label goal asks how pairing reveals the change in a hard synthesis slot.",
+    "findings": [
+      "Make C explain that comparing diary descriptions with their corresponding inventories across productions reveals the shift. Update the rationale to cite the pairing and the finding."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q27",
+    "item_hash": "8085623510b9a088d0afbf3efdef68eb897aa65548197e286b16e3173b4bfe0b",
+    "slot_hash": "740c3686f4d961332dc2549ac668e171816f2351b02479ae72e9a6892f316832",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "299eabfb6241d9659f1cb95633191c4a796bbe1d",
+    "verdict": "revise",
+    "note": "B fits both invitation and contribution. Only A also invites, and its unsupported “record rainfall” repeats sat-5-r1-q27 A. The hard slot therefore reduces to spotting one wrong measurement.",
+    "findings": [
+      "Replace the matching rainfall distractor in sat-5-r1-q27. In this item, make C or D a second credible invitation grounded in the notes that still leaves the members’ actual contribution unspecified."
+    ]
+  }
+]

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q09
+slot:
+  number: 9
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: summarize-main-point
+  concept: grant-participation-and-shop-survival
+  evidence_kind: observational-comparison
+  direction: summarize-association-and-limitation
+passage:
+  kind: text
+  paragraphs:
+  - 'In one district, a municipal program offered small grants to storefronts that restored their
+    original signs. The program''s records show that participating shops were more likely than nonparticipants
+    to remain open three years later. Yet the comparison does not establish that sign restoration
+    caused the difference: shops able to complete an application may already have had steadier finances
+    or more committed owners. The records do suggest a useful question for future research—whether
+    a modest public investment can help preserve businesses that otherwise face pressure to close.'
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the passage?
+options:
+  A: The grants raised participating shops’ survival, though the records cannot measure the size of any effect.
+  B: Shops with steadier finances alone could complete applications and receive grants in the program.
+  C: The survival gap proves that restoring signs made no difference to whether shops remained open.
+  D: Participation was associated with greater survival, and existing shop differences offer another explanation.
+key: D
+support:
+  quotes:
+  - participating shops were more likely than nonparticipants to remain open three years later
+  - shops able to complete an application may already have had steadier finances or more committed
+    owners
+rationale:
+- type: paragraph
+  text: Choice D is correct. The passage reports an association between participation and survival,
+    while noting that existing differences between shops also offer an explanation.
+- type: paragraph
+  text: Choice A is incorrect. It treats the association as an increase caused by the grants, which
+    the passage says the comparison cannot establish.
+- type: paragraph
+  text: Choice B is incorrect. The passage raises possible differences among applicants, but does
+    not say that only financially steadier shops could apply.
+- type: paragraph
+  text: Choice C is incorrect. The observed difference does not prove the grants ineffective; their
+    effect remains unresolved.
+distractors:
+- option: A
+  error: incomplete-qualification
+  note: Treats the association as a grant-caused increase, which the passage says is not established.
+- option: B
+  error: certainty-invention
+  note: Converts possible preexisting differences into a definite restriction on who could apply.
+- option: C
+  error: unsupported-null
+  note: Treats the observed difference as proof of no grant effect, which the passage does not establish.

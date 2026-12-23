@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-lower-q05
+slot:
+  number: 5
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were
+    composed for this form from general mathematical knowledge; no published, practice
+    or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: nonlinear-linear-cost-intersection
+  concept: systems-with-quadratic-model
+  evidence_kind: contextual-cost-functions
+  direction: find-nonnegative-intersection
+stem:
+- type: paragraph
+  text: The costs, in dollars, of two poster plans for n posters are A(n) = n² + 2n + 13
+    and B(n) = 15n + 181. Using a graphing calculator, determine the nonnegative poster
+    count at which the plans have equal costs.
+rationale:
+- type: paragraph
+  text: Choice D is correct. Graph y = A(n) and y = B(n); their nonnegative intersection
+    is n = 21. Independently, equating the formulas gives n² − 13n − 168 = 0, which
+    factors as (n − 21)(n + 8) = 0; the nonnegative solution is 21. Choice A results
+    from combining the linear coefficients as 2 + 15 and solving n² + 17n = 168
+    (n = 7). Choice B results from reversing the linear difference, giving n² + 13n
+    = 168 (n = 8). Choice C results from omitting B's variable cost, giving n² + 2n
+    = 168 (n = 12).
+distractors:
+- option: A
+  error: adds-linear-coefficients
+  note: Combining the linear coefficients as 2 + 15 gives n² + 17n = 168, whose nonnegative solution is 7.
+- option: B
+  error: reverses-linear-difference
+  note: Reversing the linear difference gives n² + 13n = 168, whose nonnegative solution is 8.
+- option: C
+  error: omits-plan-b-variable-cost
+  note: Omitting B's variable cost gives n² + 2n = 168, whose nonnegative solution is 12.
+skeleton: Equate a quadratic and a linear total-cost model and solve for a nonnegative
+  count.
+params:
+  a_linear: 2
+  a_fixed: 13
+  b_linear: 15
+  b_fixed: 181
+task: Using a graphing calculator, determine the nonnegative poster count at which the plans have equal costs.
+bindings:
+- in: stem
+  text: The costs, in dollars, of two poster plans for n posters are A(n) = n² + <<a_linear>>n + <<a_fixed>> and B(n) = <<b_linear>>n + <<b_fixed>>. Using a graphing calculator, determine the nonnegative poster count at which the plans have equal costs.
+options:
+  A: '7'
+  B: '8'
+  C: '12'
+  D: '21'
+key: D
+calculator_path:
+- op: plot
+  expr: x^2+2*x+13
+  reads: the graph of A(n) = n² + 2n + 13
+- op: plot
+  expr: 15*x+181
+  reads: the graph of B(n) = 15n + 181
+- op: plot
+  expr: x^2-13*x-168
+  reads: the positive x-intercept is x = 21

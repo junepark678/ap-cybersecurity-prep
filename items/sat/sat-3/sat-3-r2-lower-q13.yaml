@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q13
+slot:
+  number: 13
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: unstated-technique
+  concept: ordinary-detail-implied-unease
+  evidence_kind: juxtaposed-detail
+  direction: imply-mood
+passage:
+  kind: text
+  paragraphs:
+  - 'A novelist’s notebook records details from a rented room: a radiator clicks at irregular intervals,
+    a blue curtain lifts whenever a cart passes below, and the hallway smells faintly of oranges.
+    In the draft, a visitor enters, pauses beside the radiator, keeps one hand on the doorknob, and asks whether anyone else is
+    home. The next line says the visitor leaves before dusk; no other person appears in the chapter.'
+stem:
+- type: paragraph
+  text: What can be inferred about the visitor from the passage?
+options:
+  A: The visitor may have been apprehensive about remaining in the room.
+  B: The visitor had arranged for a cart to pass beneath the room.
+  C: The visitor knew that the hallway smelled faintly of oranges.
+  D: The visitor left because another person had entered the room.
+key: A
+support:
+  quotes:
+  - keeps one hand on the doorknob
+  - asks whether anyone else is home
+rationale:
+- type: paragraph
+  text: Choice A is correct. Keeping a hand on the doorknob while asking whether anyone else is home suggests apprehension, though the passage confirms no threat.
+- type: paragraph
+  text: Choice B is incorrect. A cart’s passing is associated with the curtain’s movement, but the visitor is not said to have arranged it.
+- type: paragraph
+  text: Choice C is incorrect. The smell is recorded as a room detail; the passage does not show the visitor noticed it.
+- type: paragraph
+  text: Choice D is incorrect. No other person appears in the chapter, and the passage does not give a reason for the visitor’s departure.
+distractors:
+- option: B
+  error: invents-agency
+  note: The passage links the curtain to a passing cart, not to any action by the visitor.
+- option: C
+  error: attributes-notice
+  note: A room detail is recorded, but the passage does not say the visitor noticed the smell.
+- option: D
+  error: invents-cause
+  note: No other person appears, and no reason is given for the visitor’s departure.

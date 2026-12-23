@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: compare-surviving-seedling-counts
+  evidence_kind: time-submerged-and-survival
+  direction: evidence-to-result
+passage:
+  kind: text
+  paragraphs:
+  - A coastal ecology class tracked seedling losses in a salt marsh after an unusually high tide. The
+    class counted young plants in the same marked squares once a week. Two squares were submerged for
+    hours, far longer than the rest. In those two squares the students counted just four surviving seedlings.
+    In each of the other squares, at least twelve survived. ______ the two squares that spent the longest
+    time underwater had the fewest surviving seedlings.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: In contrast,
+  C: Previously,
+  D: Thus,
+key: D
+support:
+  quotes:
+  - In those two squares the students counted just four surviving seedlings.
+  - In each of the other squares, at least twelve survived.
+rationale:
+- type: paragraph
+  text: Choice D is correct. “Thus” introduces a conclusion from the counts. The two squares submerged
+    for hours had fewer survivors than any other square.
+- type: paragraph
+  text: Choice A is incorrect. The final comparison summarizes the counts for all the squares. It gives
+    no particular instance of a broader claim.
+- type: paragraph
+  text: Choice B is incorrect. The comparison follows from the counts and does not oppose them.
+- type: paragraph
+  text: Choice C is incorrect. The final sentence interprets the counts taken after the tide. It does
+    not shift to an earlier observation.
+distractors:
+- option: A
+  error: example-for-summary
+  note: The final comparison summarizes the counts for all the squares. It gives no particular instance
+    of a broader claim.
+- option: B
+  error: contrast-for-conclusion
+  note: The comparison follows from the counts and does not oppose them.
+- option: C
+  error: unsupported-time-shift
+  note: The final sentence interprets the counts taken after the tide. It does not shift to an earlier
+    observation.

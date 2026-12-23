@@ -1,0 +1,81 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: summarize-repair-priorities
+  concept: ceramic-repair-prioritizes-pattern-integrity
+  evidence_kind: repair-order-and-preservation-constraint
+  direction: visual-continuity-over-damage-size
+passage:
+  kind: text
+  paragraphs:
+  - A ceramic artist repairs a shallow bowl whose rim is chipped in several places. She first marks
+    each chip on a paper tracing, then turns the bowl beneath a lamp to see which edges catch the
+    light. Although one gap is the largest, she fills two smaller chips first because they interrupt
+    the bowl’s repeating painted arcs. She leaves the largest gap until she can match the curve
+    without covering any of the original brushwork.
+stem:
+- type: paragraph
+  text: Which choice best summarizes how the artist decides which repairs to make first?
+options:
+  A: She ranks repairs by the amount of missing clay, then checks whether the finished rim will look
+    smooth.
+  B: She postpones visible repairs until she can reproduce the original brushwork across the whole
+    rim.
+  C: She gives priority to chips that disrupt the design and delays the largest repair to preserve
+    the original brushwork.
+  D: She uses the tracing and lamp chiefly to compare the depth of each chip before filling them.
+key: C
+support:
+  quotes:
+  - fills two smaller chips first because they interrupt the bowl’s repeating painted arcs
+  - leaves the largest gap until she can match the curve without covering any of the original brushwork
+rationale:
+- type: paragraph
+  text: Choice C is correct. Her first repairs are smaller because they interrupt the arcs, while the
+    largest waits until it can be matched without covering original brushwork. Together, these choices
+    show that she weighs the design’s continuity and preservation of the existing work, not damage
+    size alone.
+- type: paragraph
+  text: Choice A is incorrect. She fills two smaller chips first because they interrupt the arcs and
+    postpones the largest gap; smoothness is not given as her ranking rule.
+- type: paragraph
+  text: Choice B is incorrect. She delays only the largest gap until she can avoid covering original
+    brushwork; she does not plan to repaint the whole rim.
+- type: paragraph
+  text: Choice D is incorrect. The tracing marks locations and the lamp reveals edges, but neither is
+    said to measure depth; her stated concerns are interruptions to the arcs and preserving brushwork.
+distractors:
+- option: A
+  error: reverses-priority
+  note: She fills two smaller chips first because they interrupt the arcs and postpones the largest
+    gap; smoothness is not given as her ranking rule.
+- option: B
+  error: invented-scope
+  note: She delays only the largest gap until she can avoid covering original brushwork; she does not
+    plan to repaint the whole rim.
+- option: D
+  error: misreads-tool-purpose
+  note: The tracing marks locations and the lamp reveals edges, but neither is said to measure depth;
+    her stated concerns are interruptions to the arcs and preserving brushwork.
