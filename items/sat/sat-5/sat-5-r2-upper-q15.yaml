@@ -20,12 +20,12 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517. GPT-6 Luna edited this item for #517."
   registered:
     people: [Nerin]
 fingerprint:
-  task_shape: complete-clause-colon
-  concept: colon-introduces-explanation
+  task_shape: punctuation-before-appositive
+  concept: colon-introduces-appositive
   evidence_kind: clause-boundary
   direction: conventions-correctness
 passage:
@@ -39,7 +39,7 @@ stem:
   text: "Select the option that completes the text in edited Standard English."
 options:
   A: ':'
-  B: ','
+  B: ;
   C: ' which'
   D: .
 key: A
@@ -47,30 +47,23 @@ support:
   quotes:
   - Nerin's notes captured a useful detail
   - the star's reappearance several seconds earlier than the model predicted.
-  convention: colon-between-independent-clause-and-explanation
+  convention: colon-before-appositive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause after the blank explains the detail named in the complete
-    clause before it, so a colon properly introduces the explanation.
+  text: Choice A is correct. The noun phrase after the blank names the useful detail, so it is an appositive. A colon can introduce this appositive after the complete clause.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. The phrase after the blank is a noun phrase appositive, not an independent clause, so a semicolon cannot join it to the complete clause before the blank.
 - type: paragraph
-  text: Choice C is incorrect. In “which the star's reappearance several seconds earlier than the
-    model predicted,” the noun phrase “the star's reappearance” has no predicate. Which cannot
-    introduce this fragment as a relative clause explaining “a useful detail.”
+  text: Choice C is incorrect. “Which the star's reappearance several seconds earlier than the model predicted” has no finite predicate. The following phrase is a noun phrase appositive, so which cannot introduce it as a relative clause.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave “the star's reappearance several seconds earlier
-    than the model predicted” as a lowercase noun phrase without a verb, so it cannot stand as a
-    sentence.
+  text: Choice D is incorrect. A period would leave “the star's reappearance several seconds earlier than the model predicted” as a noun phrase fragment without a finite verb, regardless of capitalization.
 distractors:
 - option: B
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  error: semicolon-before-noun-phrase
+  note: The phrase after the blank is a noun phrase appositive, not an independent clause, so a semicolon cannot join it to the complete clause before the blank.
 - option: C
-  error: relative-clause-fragment
-  note: “Which the star's reappearance several seconds earlier than the model predicted” has a noun
-    phrase but no predicate, so which cannot introduce it as a relative clause.
+  error: relative-clause-without-predicate
+  note: “Which the star's reappearance several seconds earlier than the model predicted” has no finite predicate; the noun phrase appositive cannot be introduced as a relative clause by which.
 - option: D
-  error: lowercase-after-period
-  note: A period would leave a lowercase noun phrase without a verb, so the text after it cannot
-    stand as a sentence.
+  error: period-before-noun-phrase
+  note: A period would leave “the star's reappearance several seconds earlier than the model predicted” as a noun phrase fragment without a finite verb, regardless of capitalization.
