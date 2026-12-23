@@ -20,7 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this
+    form from general mathematical knowledge; no published, practice or public-domain item was consulted,
+    quoted or adapted.
 fingerprint:
   task_shape: convert-bundle-rate-and-model-total-budget
   concept: two-variable-linear-equation
@@ -28,40 +30,55 @@ fingerprint:
   direction: identify-budget-equation
 stem:
 - type: paragraph
-  text: "Fee: 12 dollars. Standard deliveries: 4 dollars each. A bundle of 3 express deliveries costs 15 dollars. Let x and y count standard and individual express deliveries. Which equation gives a total of 102 dollars?"
+  text: A courier charges 12 dollars per order plus 4 dollars per standard delivery. A bundle of 3 express
+    deliveries costs 15 dollars. Let x and y count standard and express deliveries, respectively. Which
+    equation gives a total of 102 dollars?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Each standard delivery contributes 4 dollars. Since 3 express deliveries cost 15 dollars, each individual express delivery contributes 15/3=5 dollars. Including the fixed 12-dollar fee, the total is 4x+5y+12, so a budget of 102 gives 4x+5y=90. For example, x=10 and y=10 are independent counts that give 40+50+12=102. Equivalently, choosing one standard delivery and one individual express delivery raises the charge by 4+5=9 dollars, and the remaining 90 dollars after the fee must be modeled by those two rates.
+  text: Choice D is correct. Each of the y/3 express bundles costs 15 dollars, so the express charge
+    is 15(y/3) = 5y dollars. The fixed fee leaves 102 − 12 = 90 dollars for deliveries. This gives 4x
+    + 5y = 90. As a check, 15 standard deliveries and 6 express deliveries cost 12 + 60 + 30 = 102 dollars.
+    Only choice D holds for (15, 6).
 - type: paragraph
-  text: Choice A is incorrect. Uses the bundle price 15 as the rate per individual express delivery and also omits the fixed 12-dollar service fee, giving 4x+15y=102.
+  text: Choice A is incorrect. The coefficient 15 counts the full bundle price for each express delivery.
+    Three express deliveries cost 15 dollars in total.
 - type: paragraph
-  text: Choice C is incorrect. Converts the bundle rate to 5 dollars per express delivery but forgets to subtract the fixed service fee from the total budget, giving 4x+5y=102.
+  text: Choice B is incorrect. The variables are reversed. The standard rate of 4 dollars applies to
+    x and the express rate of 5 dollars per delivery applies to y.
 - type: paragraph
-  text: Choice D is incorrect. Converts the bundle rate correctly but assigns the 5-dollar express rate to x and the 4-dollar standard rate to y, giving 5x+4y=90.
+  text: Choice C is incorrect. The equation allocates all 102 dollars to deliveries, leaving nothing
+    for the fixed fee of 12 dollars.
 distractors:
 - option: A
-  error: uses-bundle-price-and-omits-fee
-  note: Uses 15 dollars as the per-delivery express rate and leaves the fixed 12-dollar fee out of the budget equation.
+  error: bundle-as-unit
+  note: The coefficient 15 counts the full bundle price for each express delivery. Three express deliveries
+    cost 15 dollars in total.
+- option: B
+  error: swapped-rates
+  note: The variables are reversed. The standard rate of 4 dollars applies to x and the express rate
+    of 5 dollars per delivery applies to y.
 - option: C
-  error: omits-fixed-fee
-  note: Uses the converted 5-dollar express rate but sets variable charges equal to the full 102-dollar budget.
-- option: D
-  error: swaps-delivery-rates
-  note: Converts the express bundle rate to 5 dollars per delivery but assigns it to standard deliveries and assigns 4 dollars to express deliveries.
-skeleton: Convert a bundle price to a per-item rate, then represent a fixed-fee budget with a linear equation in two independent counts.
+  error: omitted-fee
+  note: The equation allocates all 102 dollars to deliveries, leaving nothing for the fixed fee of 12
+    dollars.
+skeleton: Convert a bundle price to a per-item rate, then represent a fixed-fee budget with a linear
+  equation in two independent counts.
 params:
-  standard_rate: 4
-  express_bundle_size: 3
-  express_bundle_price: 15
-  service_fee: 12
+  rate: 4
+  bundle_size: 3
+  bundle_price: 15
+  fee: 12
   budget: 102
 task: Which equation gives a total of 102 dollars?
 bindings:
 - in: stem
-  text: "Fee: <<service_fee>> dollars. Standard deliveries: <<standard_rate>> dollars each. A bundle of <<express_bundle_size>> express deliveries costs <<express_bundle_price>> dollars. Let x and y count standard and individual express deliveries. Which equation gives a total of <<budget>> dollars?"
+  text: A courier charges <<fee>> dollars per order plus <<rate>> dollars per standard
+    delivery. A bundle of <<bundle_size>> express deliveries costs <<bundle_price>>
+    dollars. Let x and y count standard and express deliveries, respectively. Which equation gives a
+    total of <<budget>> dollars?
 options:
-  A: 4x+15y=102
-  B: 4x+5y=90
+  A: 4x+15y=90
+  B: 5x+4y=90
   C: 4x+5y=102
-  D: 5x+4y=90
-key: B
+  D: 4x+5y=90
+key: D
