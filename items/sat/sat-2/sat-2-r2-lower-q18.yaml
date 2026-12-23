@@ -23,53 +23,44 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: modifier
-  concept: introductory-time-clause-identifies-sample-subject
-  evidence_kind: research-sequence
-  direction: agent-match
+  task_shape: introductory-and-clause-boundaries
+  concept: introductory-comma-and-subject-verb-boundary
+  evidence_kind: sentence-punctuation
+  direction: mark-introduction-not-subject-verb
 passage:
   kind: text
   paragraphs:
-  - At an estuary lab, technicians sealed water samples before placing them in a temperature-controlled
-    cabinet. ______, the team compared dissolved-oxygen readings from each sample with measurements
-    taken at the collection site.
+  - Alder Bay's field team monitored a tidal inlet during a week of unusually high water, when several roads near the marsh were closed. The technicians logged readings at dawn and again before sunset. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Having undergone overnight temperature equilibration
-  B: After the samples had equilibrated overnight
-  C: The samples, having undergone overnight temperature equilibration
-  D: Once equilibrated inside the cabinet overnight
+  A: Before the first reading the team checked the gauge, the technician recorded the water level.
+  B: Before the first reading, the team checked the gauge; the technician recorded the water level.
+  C: Before the first reading, the team checked, the gauge the technician recorded the water level.
+  D: Before the first reading; the team checked the gauge, the technician recorded the water level.
 key: B
 support:
   quotes:
-  - the team compared dissolved-oxygen readings from each sample with measurements taken at the
-    collection site
-  convention: introductory-modifier
+  - Before the first reading, the team checked the gauge
+  - the technician recorded the water level
+  convention: introductory-comma-and-independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The introductory time clause names the samples as the subject that
-    equilibrated; the main clause then says the team compared the readings.
+  text: Choice B is correct. The introductory phrase “Before the first reading” takes a comma, and the semicolon separates the two independent clauses. No punctuation separates the subject “the team” from its verb “checked.”
 - type: paragraph
-  text: Choice A is incorrect. This participial phrase attaches to “the team,” suggesting that the
-    researchers underwent overnight temperature equilibration.
+  text: Choice A is incorrect. It omits the comma after the introductory phrase and uses only a comma between two independent clauses, creating a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. This noun phrase has no main-clause predicate before the comma; “the
-    team compared” supplies a different subject.
+  text: Choice C is incorrect. It puts commas between “team” and “checked” and between “gauge” and the following independent clause, disrupting both clause boundaries.
 - type: paragraph
-  text: Choice D is incorrect. This reduced clause attaches to “the team,” suggesting that the researchers
-    were equilibrated inside the cabinet overnight.
+  text: Choice D is incorrect. It uses a semicolon after a dependent introductory phrase and a comma splice between the independent clauses.
 distractors:
 - option: A
-  error: misattached-participial-agent
-  note: This participial phrase attaches to “the team,” suggesting that the researchers underwent
-    overnight temperature equilibration.
+  error: missing-introductory-comma-and-comma-splice
+  note: The introductory phrase lacks its comma, and the comma alone joins two independent clauses.
 - option: C
-  error: incomplete-main-clause
-  note: This noun phrase has no main-clause predicate before the comma; “the team compared” supplies
-    a different subject.
+  error: subject-verb-comma-and-clause-comma
+  note: The commas split the subject from its verb and create a comma splice before the second clause.
 - option: D
-  error: misattached-reduced-clause
-  note: This reduced clause attaches to “the team,” suggesting that the researchers were equilibrated
-    inside the cabinet overnight.
+  error: semicolon-after-introductory-phrase-and-comma-splice
+  note: A semicolon wrongly follows the introductory phrase, while a comma wrongly joins the independent clauses.

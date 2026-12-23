@@ -23,54 +23,44 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: possessive-apostrophe
-  concept: singular-owner-possessive
-  evidence_kind: apostrophe-placement
-  direction: attribute-ownership
+  task_shape: conjunction-between-independent-clauses
+  concept: comma-before-coordinating-conjunction
+  evidence_kind: clause-boundary-punctuation
+  direction: distinguish-independent-clauses-from-predicates
 passage:
   kind: text
   paragraphs:
-  - 'A municipal archive held duplicate zoning amendments from three neighboring towns. Each copy bore
-    the same clerk’s date stamp, so the archivist used the council minutes to identify which town’s document
-    had been retained: only the minutes of Alder Bay describe keeping the stamped version. The archivist
-    then compared that version’s handwriting with signatures in the minutes and checked the ______ own
-    copy.'
+  - The Alder Bay council reviewed a shoreline map and a set of tide records after residents reported that the spring tides had reached a footpath near the harbor. ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Alder Bay councils’
-  B: Alder Bay council
-  C: Alder Bay council’s
-  D: Alder Bay councils
+  A: The council revised the map, and added the latest high-water mark.
+  B: The council revised the map; and the survey team checked the tide records.
+  C: The council revised the map, and the survey team checked the tide records.
+  D: The council revised the map, because the survey team checked the tide records.
 key: C
 support:
   quotes:
-  - duplicate zoning amendments from three neighboring towns
-  - only the minutes of Alder Bay describe keeping the stamped version
-  - the ______ own copy
-  convention: singular-possessive-noun
+  - The council revised the map
+  - the survey team checked the tide records
+  convention: comma-before-conjunction-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice C is correct. The passage first distinguishes among three towns and then identifies Alder
-    Bay as the one whose council kept the stamped version. The copy therefore belongs to one council;
-    the singular noun council takes ’s before “own copy.”
+  text: Choice C is correct. “The council revised the map” and “the survey team checked the tide records” are independent clauses, so a comma precedes the coordinating conjunction “and.”
 - type: paragraph
-  text: Choice A is incorrect. The possessive ending is attached to plural councils, although the minutes
-    identify only Alder Bay council as the owner.
+  text: Choice A is incorrect. “Added” shares the subject “The council” and forms a second predicate, so the comma before “and” is unnecessary.
 - type: paragraph
-  text: Choice B is incorrect. “Council” is singular but lacks the possessive ending required before
-    “own copy.”
+  text: Choice B is incorrect. A semicolon cannot be followed by the coordinating conjunction “and” in this construction; the two clauses should be joined with a comma and conjunction.
 - type: paragraph
-  text: Choice D is incorrect. “Councils” is plural and lacks a possessive ending; the passage identifies
-    one council as the owner.
+  text: Choice D is incorrect. “Because” makes the second clause subordinate and changes the stated relationship between the two independent actions.
 distractors:
 - option: A
-  error: plural-possessive
-  note: The possessive is plural even though the passage identifies the one Alder Bay council as owner.
+  error: comma-between-compound-predicates
+  note: “Revised” and “added” share the subject, so the comma wrongly separates compound predicates.
 - option: B
-  error: missing-possessive
-  note: The singular noun lacks the possessive ending required before “own copy.”
+  error: semicolon-before-coordinating-conjunction
+  note: The semicolon is misplaced before “and”; the independent clauses take a comma before the conjunction.
 - option: D
-  error: plural-noun
-  note: A bare plural neither marks ownership nor agrees with the one council identified in the passage.
+  error: subordinating-conjunction-changes-clause-relation
+  note: “Because” makes the second clause subordinate and asserts a causal relation absent from the sentence.
