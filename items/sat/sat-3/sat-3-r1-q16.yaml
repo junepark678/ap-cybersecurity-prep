@@ -30,10 +30,8 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A county archive recently reorganized its files on a stone canal crossing. A survey map records
-    the arches before a major flood, while a later engineer’s notebook lists repairs after the water
-    receded. Staff gave both documents one catalog entry because together they trace the crossing’s
-    changes. ______
+  - 'A county archive cataloged two records about a stone canal crossing together: a survey map made
+    before a major flood and an engineer’s notebook written after the water receded. ______'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -46,8 +44,8 @@ key: D
 support:
   convention: sentence-boundary
   quotes:
-  - A survey map records the arches before a major flood
-  - a later engineer’s notebook lists repairs after the water receded
+  - a survey map made before a major flood
+  - an engineer’s notebook written after the water receded
 rationale:
 - type: paragraph
   text: Choice D is correct. The two independent clauses are correctly joined by a comma and the
