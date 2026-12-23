@@ -205,74 +205,88 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "n",
         "success_t",
-        "success_c", "sample_n", "sample_new_n", "sample_t", "sample_c", "sample_usual_n",
+        "success_c",
+        "sample_n",
+        "sample_new_n",
+        "sample_t",
+        "sample_c",
+        "sample_usual_n",
         task="Which conclusion about the two studies is best supported?",
         bindings=[
             checks.bound(
                 "stem",
-                "A community center randomly assigns <<n>> adult volunteers, all of whom agreed to take part, to one of two equal-sized groups. One group receives a new scheduling reminder; the other receives the usual reminder.",  # noqa: E501
+                "A community center randomly assigns <<n>> adult volunteers, all of whom "
+                "agreed to take part, to one of two equal-sized groups. One group "
+                "receives a new scheduling reminder; the other receives the usual reminder.",
             ),
             checks.bound(
                 "stem",
-                "After a month, <<success_t>> of the volunteers assigned the new reminder and <<success_c>> of those assigned the usual reminder completed all scheduled shifts.",  # noqa: E501
+                "After a month, <<success_t>> of the volunteers assigned the new reminder "
+                "and <<success_c>> of those assigned the usual reminder completed all "
+                "scheduled shifts.",
             ),
             checks.bound(
                 "stem",
                 "A separate random sample included <<sample_n>> adults scheduled for shifts: "
-                "<<sample_t>> of the <<sample_new_n>> adults using the new reminder completed "
-                "all shifts, and <<sample_c>> of the <<sample_usual_n>> adults using the usual "
-                "reminder did so. Researchers assigned no reminders.",
+                "<<sample_t>> of the <<sample_new_n>> adults using the new reminder completed all "
+                "shifts, and <<sample_c>> of the <<sample_usual_n>> adults using the "
+                "usual reminder "
+                "did so. Researchers assigned no reminders.",
             ),
         ],
     )
     size = n / 2
-    pt = t / size
-    pc = c / size
-    diff = pt - pc
+    pt = Fraction(t, size)
+    pc = Fraction(c, size)
+    sample_new = Fraction(sample_t, sample_new_n)
+    sample_usual = Fraction(sample_c, sample_usual_n)
     checks.need(
-        size == 60 and pt == Fraction(13, 20) and pc == Fraction(1, 2) and diff == Fraction(3, 20)
-        and sample_n == 300 and sample_t / sample_new_n == Fraction(11, 20)
-        and sample_c / sample_usual_n == Fraction(1, 2),
+        (n, size, t, c, pt, pc, pt - pc)
+        == (120, 60, 39, 30, Fraction(13, 20), Fraction(1, 2), Fraction(3, 20))
+        and (sample_n, sample_new_n, sample_t, sample_usual_n, sample_c, sample_new, sample_usual)
+        == (300, 200, 110, 100, 50, Fraction(11, 20), Fraction(1, 2)),
         "study proportions disagree",
     )
-    checks.keyed(item, [k for k, v in item["options"].items() if k == "B"])
+    checks.keyed(item, ["B"])
     expected_errors = {
-        "volunteers-treated-as-representative",
-        "randomization-treated-as-proof",
-        "incorrect-treatment-rate",
+        "volunteer-causal-effect-generalized",
+        "observational-association-treated-as-causal",
+        "assignment-treated-as-certainty",
     }
     checks.need(
         {d["error"] for d in item["distractors"]} == expected_errors,
         "distractor errors changed",
     )
+    opts = list(item["options"].values())
     checks.need(
-        all(
-            "volunteers" in text
-            and ("completed all scheduled shifts" in text or "completed all shifts" in text)
-            and ("compared with" in text or "and 50%" in text)
-            for text in item["options"].values()
-        )
-        and "65%" in item["options"]["A"]
-        and "50%" in item["options"]["A"]
-        and "population of adults scheduled for shifts" in item["options"]["A"]
-        and "65%" in item["options"]["B"] and "50%" in item["options"]["B"]
-        and "chance remains" in item["options"]["B"]
-        and "supporting an observed association" in item["options"]["B"]
-        and "not causation" in item["options"]["B"]
-        and "65%" in item["options"]["C"] and "50%" in item["options"]["C"]
-        and "proves the full 15-point gap" in item["options"]["C"]
-        and "eliminates chance" in item["options"]["C"]
-        and "60%" in item["options"]["D"] and "50%" in item["options"]["D"]
-        and "among these volunteers" in item["options"]["D"]
-        and all("adults scheduled for shifts" in text for text in item["options"].values()),
-        "parallel choices or stated errors do not match",
+        set(item["options"]) == {"A", "B", "C", "D"}
+        and all("65%" in text and "50%" in text and "55%" in text for text in opts)
+        and all("uncertainty" in text or "uncertain" in text for text in opts)
+        and all("adults scheduled for shifts" in text for text in opts)
+        and "allows estimating a causal effect for these volunteers" in item["options"]["B"]
+        and "uncertainty remains because of chance" in item["options"]["B"]
+        and "permits estimating an association" in item["options"]["B"]
+        and "but not a causal effect" in item["options"]["B"]
+        and "estimate also applies to all adults scheduled" in item["options"]["A"]
+        and "supports a causal conclusion" in item["options"]["C"]
+        and "removes uncertainty" in item["options"]["D"],
+        "parallel choices or stated design errors do not match",
     )
+    for d in item["distractors"]:
+        checks.need(
+            "correctly" in d["note"].lower(),
+            f"distractor note omits preserved reasoning: {d['error']}",
+        )
     return checks.record(
         "structural",
-        "Volunteer experiment: 65%−50%=15 pp; sample association generalizes, not causation",
-        ["compare group proportions", "separate assignment from sampling"],
+        "Volunteer rates 65% and 50% permit a causal estimate for participants with uncertainty; "
+        "sample rates 55% and 50% permit an association estimate for scheduled adults",
+        [
+            "compare group proportions",
+            "match causal estimation to assignment",
+            "match association estimation to random sampling",
+        ],
     )
-
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q21") if item is None else item
