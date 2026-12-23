@@ -74,10 +74,13 @@ describe('the build-generated plan catalogue (#435)', () => {
   });
 
   it('lists every plan in a development build and only release-allowlisted profiles in a release (#446)', () => {
-    const entries = [{ id: 'a', profile: 'calculus-bc/1' }, { id: 'b', profile: 'sat/1' }, { id: 'c', profile: 'fixture-paper/1' }];
+    const entries = [
+      { id: 'a', profile: 'cyber/1' }, { id: 'b', profile: 'calculus-bc/1' }, { id: 'c', profile: 'sat/1' },
+      { id: 'd', profile: 'calculus-ab/1' }, { id: 'e', profile: 'fixture-paper/1' }, { id: 'f', profile: 'fixture-branch/1' },
+    ];
     expect(planCatalogue(entries, { release: false, developmentProfiles })).toEqual({ listed: entries, dropped: [] });
     expect(planCatalogue(entries, { release: true, developmentProfiles })).toEqual({
-      listed: [entries[0]], dropped: [entries[1], entries[2]],
+      listed: [entries[0], entries[1], entries[2]], dropped: [entries[3], entries[4], entries[5]],
     });
   });
 
