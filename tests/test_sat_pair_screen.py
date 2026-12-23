@@ -360,3 +360,15 @@ def test_grouped_quantity_clues(
     assert found[A, B]["evidence"]["matches"] == [
         {"kind": "value-with-unit", "source": "key", "target": "stem", "text": expected}
     ]
+
+
+def test_equivalence_stem_without_tex_delimiters_still_matches_template(tmp_path: Path) -> None:
+    report = audit(
+        tmp_path,
+        item(A, "Which expression is equivalent to 4(2x+3)−2x?"),
+        item(B, r"Which expression is equivalent to \(3(4x+5)-7x\)?"),
+        item(C, "Which expression is equivalent to 4(2x+3)+2x?"),
+    )
+    assert rows(report, "prompt-similarity")[A, B]["score_ppm"] == 1_000_000
+    assert set(rows(report, "math-template")) == {(A, B)}
+    assert not tokenize("Which word is equivalent to well-read?", None).templates
