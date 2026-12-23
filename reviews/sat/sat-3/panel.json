@@ -1,0 +1,2501 @@
+{
+ "sat-3-m1-q01": {
+  "hash": "257ca22e83be32bf6e70a28ff909b14b144ab7a1134fcdfed0e6b627e8d44e61",
+  "votes": [
+   [
+    1,
+    "Substitute the given input and isolate the remaining variable in a simple linear equation."
+   ],
+   [
+    1,
+    "Substitute the given x-value and solve for y."
+   ],
+   [
+    1,
+    "Substitute the given x-value and isolate y in a routine calculation."
+   ]
+  ]
+ },
+ "sat-3-m1-q02": {
+  "hash": "c6c4f7910cba0cd33adc9231d30b64875661c54a148fbed36cea2be776773809",
+  "votes": [
+   [
+    2,
+    "Equate the line and parabola and select the larger solution for the rightmost crossing."
+   ],
+   [
+    1,
+    "Equate the expressions and select the larger quadratic root."
+   ],
+   [
+    2,
+    "Set the two outputs equal and distinguish the greater of the two crossing inputs."
+   ]
+  ]
+ },
+ "sat-3-m1-q03": {
+  "hash": "1988a7e679aacfd0286db7ae4aabd393d030fe8d3f392fc63dd0cafce1cb841c",
+  "votes": [
+   [
+    1,
+    "The specified row supplies both the pass count and its denominator for a direct ratio."
+   ],
+   [
+    1,
+    "Divide the number who passed by the number who completed the workshop."
+   ],
+   [
+    1,
+    "Divide the passing count by the total in the specified workshop row."
+   ]
+  ]
+ },
+ "sat-3-m1-q04": {
+  "hash": "679cf6c684a78b3c14c6a044cd2cbbe287a42062c867572a40ce9d9a5d1c4716",
+  "votes": [
+   [
+    1,
+    "The labeled radius goes directly into the circumference formula."
+   ],
+   [
+    1,
+    "Apply the circumference formula to the given radius."
+   ],
+   [
+    1,
+    "Substitute the given radius into the circumference formula."
+   ]
+  ]
+ },
+ "sat-3-m1-q05": {
+  "hash": "d7077def941aa7d1285abfe6c8ab59ad3b015f5f6115b137efdd5fb6f5d0e1f9",
+  "votes": [
+   [
+    2,
+    "Translate two purchases into equations and eliminate the small bundle price."
+   ],
+   [
+    2,
+    "Solve the two-price linear system for the large bundle."
+   ],
+   [
+    2,
+    "Translate both bundle totals into equations and eliminate the smaller bundle price."
+   ]
+  ]
+ },
+ "sat-3-m1-q06": {
+  "hash": "79dbce7a57747c7daf5072e8eadbb039515a768ca961ec186572a5eb5e358a24",
+  "votes": [
+   [
+    2,
+    "Collect each product's linear terms while distributing the subtraction across the second product."
+   ],
+   [
+    2,
+    "Expand both products with the intervening subtraction and collect linear terms."
+   ],
+   [
+    2,
+    "Find the linear term in each product and account for subtraction of the second product."
+   ]
+  ]
+ },
+ "sat-3-m1-q07": {
+  "hash": "4aa40c0cf7e1f46379e0081d5873590237297dc48a9ca97660fe6734acb122d6",
+  "votes": [
+   [
+    2,
+    "Apply the strict upper bound to integers and check the second condition."
+   ],
+   [
+    1,
+    "Solve both inequalities and select the largest integer in their overlap."
+   ],
+   [
+    2,
+    "Apply both bounds and identify the greatest integer allowed by the strict upper bound."
+   ]
+  ]
+ },
+ "sat-3-m1-q08": {
+  "hash": "72e955a22579407aaa83d3cceebd95e029f6f6626990554e3a183dcfe566800f",
+  "votes": [
+   [
+    2,
+    "Read two function values and determine the direction of the required vertical shift."
+   ],
+   [
+    2,
+    "Read two function values and solve for the vertical shift."
+   ],
+   [
+    2,
+    "Read the outputs at two different inputs and find the signed change from the shifted output to its target."
+   ]
+  ]
+ },
+ "sat-3-m1-q09": {
+  "hash": "a5d97d8b6b7d467678d06fd6bc7b1c2421bec14d32d796914a718c2aad4442b2",
+  "votes": [
+   [
+    1,
+    "Recognize random assignment as the standard remedy for students choosing their own program."
+   ],
+   [
+    2,
+    "Recognize random assignment supports causal comparison."
+   ],
+   [
+    1,
+    "Recognize random assignment as the design change that supports causal inference."
+   ]
+  ]
+ },
+ "sat-3-m1-q10": {
+  "hash": "f75e79457173bd1b26492a3520404ff1c2367b8e36c1cc47b99f502fbf1b6f72",
+  "votes": [
+   [
+    1,
+    "Removing a stated fixed fee and dividing by the unit price is an immediate calculation."
+   ],
+   [
+    1,
+    "Subtract the setup fee and divide by the price per poster."
+   ],
+   [
+    1,
+    "Subtract the setup fee and divide by the unit price."
+   ]
+  ]
+ },
+ "sat-3-m1-q11": {
+  "hash": "d39bbfcff13d34c046bd5b2e8f6cce9da0809d3ed0e730d89aa580062b8e0f00",
+  "votes": [
+   [
+    2,
+    "Calculate the rectangle and triangle areas using different formulas and subtract the opening."
+   ],
+   [
+    1,
+    "Subtract the triangular opening's area from the rectangle's area."
+   ],
+   [
+    2,
+    "Compute the two areas using different formulas and subtract the opening."
+   ]
+  ]
+ },
+ "sat-3-m1-q12": {
+  "hash": "cef7e327a173d88e622faabe1f5625b70c97972e54e87585142ca6c11c1e77cf",
+  "votes": [
+   [
+    1,
+    "The greater branch follows directly from the positive square root and the shift."
+   ],
+   [
+    1,
+    "Take square roots and choose the greater solution."
+   ],
+   [
+    1,
+    "Take the positive square-root branch to obtain the greater solution."
+   ]
+  ]
+ },
+ "sat-3-m1-q13": {
+  "hash": "74ed5b48c262000ee163870b05f971658dbedd41be4b003f8b5f47c8784930a3",
+  "votes": [
+   [
+    2,
+    "Derive the signed slope from the graph and apply it over an interval beyond the display."
+   ],
+   [
+    2,
+    "Use the graph's slope to calculate the change over an extended interval."
+   ],
+   [
+    2,
+    "Determine the line's signed rate of change and apply it to the requested input interval."
+   ]
+  ]
+ },
+ "sat-3-m1-q14": {
+  "hash": "7338a881e5eea63106bd90d8dd4c3e400578494462e4bc5a5c0f407013084e3f",
+  "votes": [
+   [
+    1,
+    "A single direct proportion scales the page count to the requested time."
+   ],
+   [
+    1,
+    "Find the constant rate and multiply by the new duration."
+   ],
+   [
+    1,
+    "Find the constant pages-per-minute rate and scale to eight minutes."
+   ]
+  ]
+ },
+ "sat-3-m1-q15": {
+  "hash": "fe70845e3a4f4453599d51a05db9b2bc926602da2cbbf79b0d4488ecf88b5da1",
+  "votes": [
+   [
+    2,
+    "Recognize a difference of squares, cancel the common factor and adjust the constant."
+   ],
+   [
+    1,
+    "Factor the difference of squares and simplify."
+   ],
+   [
+    2,
+    "Factor the difference of squares, cancel the allowed factor and combine constants."
+   ]
+  ]
+ },
+ "sat-3-m1-q16": {
+  "hash": "bab93da2b80f775497a97bba18fd5ec1af0c8a6716d8317408a0c330c5b0566d",
+  "votes": [
+   [
+    2,
+    "Recover the original slope, take its negative reciprocal and use the given point."
+   ],
+   [
+    2,
+    "Find the perpendicular slope and use the given point to determine the intercept."
+   ],
+   [
+    2,
+    "Extract the first slope, take its negative reciprocal and use the point to find the intercept."
+   ]
+  ]
+ },
+ "sat-3-m1-q17": {
+  "hash": "2c614cf0a1139182b57bb7fac1042fc7e87cb73d4f747a973bcf32a21f3c078f",
+  "votes": [
+   [
+    3,
+    "Infer the symmetry axis from equal outputs, identify the vertex and recover the scale before extrapolating."
+   ],
+   [
+    2,
+    "Use symmetry to find the vertex, then determine the coefficient and evaluate the function."
+   ],
+   [
+    2,
+    "Use equal outputs to locate the axis of symmetry, then determine the scale and evaluate."
+   ]
+  ]
+ },
+ "sat-3-m1-q18": {
+  "hash": "c0809504f440ee9293fbd862e77ded190e09ca27651c0eea4c08ec86e8e467ba",
+  "votes": [
+   [
+    2,
+    "Solve the system and evaluate a separate combination of both variables."
+   ],
+   [
+    2,
+    "Solve the system and evaluate a linear combination of its solution."
+   ],
+   [
+    2,
+    "Eliminate a variable from the system and evaluate the requested linear combination."
+   ]
+  ]
+ },
+ "sat-3-m1-q19": {
+  "hash": "42fba68d5369dac9bf26c3fdeef79a3c7cfdbb40afe45f2ff876976aa1da6529",
+  "votes": [
+   [
+    2,
+    "Find the missing leg and orient the tangent ratio relative to the specified angle."
+   ],
+   [
+    2,
+    "Find the missing leg and form the tangent ratio for the specified angle."
+   ],
+   [
+    2,
+    "Find the missing leg with the Pythagorean theorem and orient the tangent ratio to angle A."
+   ]
+  ]
+ },
+ "sat-3-m1-q20": {
+  "hash": "2a5839704363a898ae4deff87a4ecabf68f39eacc23f6df752e97f695cdf5e6d",
+  "votes": [
+   [
+    2,
+    "Use the exact line through the remaining points and the original centroid to distinguish intercept changes."
+   ],
+   [
+    2,
+    "Compare the regression line for all points with the line through the remaining collinear points."
+   ],
+   [
+    3,
+    "Recognize the exact line after removal and use the least-squares fit with the high observation to distinguish the slope and intercept changes."
+   ]
+  ]
+ },
+ "sat-3-m1-q21": {
+  "hash": "67ef5c5bc01ad7b7c98a35666b8f25e081acba1435812198c4d847357e9e273b",
+  "votes": [
+   [
+    2,
+    "Identify the crossings of the two graphs and select the strict interval with the correct vertical ordering."
+   ],
+   [
+    2,
+    "Find the crossings and select the open interval where the quadratic is below the line."
+   ],
+   [
+    2,
+    "Locate the crossings, determine where the quadratic lies below the line and exclude the crossings."
+   ]
+  ]
+ },
+ "sat-3-m1-q22": {
+  "hash": "3c0f99fb27d683d258f8d276092af700d552d07fd2ed04780447d38dbd1271a8",
+  "votes": [
+   [
+    3,
+    "Model the unknown linear function, compose it with itself and use monotonicity to resolve the slope sign before finding the intercept."
+   ],
+   [
+    3,
+    "Compose a general linear function and use the decreasing condition to determine its coefficients."
+   ],
+   [
+    3,
+    "Model the composition of an unknown linear function and use the decreasing condition to choose the slope before solving for the intercept."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q01": {
+  "hash": "7e0dd5db4f261ce3330931f09a3d8075b9d7a0a012c4adb5012fcf866d890ec9",
+  "votes": [
+   [
+    2,
+    "Express the input in terms of the requested coordinate and check the square root condition."
+   ],
+   [
+    2,
+    "Solve the intersection equation and check the square root constraint."
+   ],
+   [
+    2,
+    "Combine the equations to eliminate one variable and check the resulting intersection."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q02": {
+  "hash": "1d19a4df0706bbc0420a21552fada5cb78e37fc10d6e4ba67b6bb2715910ad5c",
+  "votes": [
+   [
+    1,
+    "Direct substitution of a candidate pair verifies the equation."
+   ],
+   [
+    1,
+    "Substitute an ordered pair into the equation."
+   ],
+   [
+    1,
+    "Substitute the candidate coordinates into the given equation."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q03": {
+  "hash": "6907074a0e45503e9a5da2cd86d9658f754ff4da42756bb04422cdf8473c4a50",
+  "votes": [
+   [
+    1,
+    "All sides are labeled for direct evaluation and rounding of the sine ratio."
+   ],
+   [
+    1,
+    "Use opposite side over hypotenuse and round."
+   ],
+   [
+    1,
+    "Identify the opposite side and hypotenuse and round their ratio."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q04": {
+  "hash": "6282806c86b7a9560a952bf489533b683b4f935a00c5ac51451f223a7fd16e05",
+  "votes": [
+   [
+    1,
+    "The upper endpoint requires adding the stated margin to the estimate."
+   ],
+   [
+    1,
+    "Add the margin of error to the estimate."
+   ],
+   [
+    1,
+    "Add the margin of error to the reported percentage."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q05": {
+  "hash": "57c9a3e9dd8fb71318ca429a258ebb4647d5462deaf1dc58df05630aa95dec93",
+  "votes": [
+   [
+    1,
+    "All constants match, so distributing just the variable coefficients suffices."
+   ],
+   [
+    1,
+    "Distribute and combine like terms."
+   ],
+   [
+    1,
+    "Distribute the coefficients and collect like terms in a routine simplification."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q06": {
+  "hash": "5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724",
+  "votes": [
+   [
+    1,
+    "The supplied equations allow immediate elimination of the unwanted count by doubling the total."
+   ],
+   [
+    1,
+    "Eliminate one count from a small system of linear equations."
+   ],
+   [
+    1,
+    "Subtract twice the stated package count from revenue to isolate the count of the higher-priced packages."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q07": {
+  "hash": "1ab7fca1bb85bd109967e11b628ff1c144f9eeae91b32d44626ef1c96dd65ea7",
+  "votes": [
+   [
+    1,
+    "The graph labels both requested sensor readings, leaving one multiplication."
+   ],
+   [
+    1,
+    "Read two labeled graph values and multiply them."
+   ],
+   [
+    1,
+    "Read the two labeled output values and multiply them."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q08": {
+  "hash": "bb0ec45413873896ecd45b1840792f0c15754e680843e3e7508424ffff465586",
+  "votes": [
+   [
+    1,
+    "The explicit strict upper bound gives an immediate integer candidate that satisfies the lower bound."
+   ],
+   [
+    1,
+    "Combine the bounds and identify the largest permissible integer."
+   ],
+   [
+    1,
+    "Identify the greatest integer below five and verify that it meets the lower bound."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q09": {
+  "hash": "67b3501424b8790085dd8fef683758b1a47d7a9c7dbe3e0d2327c38fdc6f474f",
+  "votes": [
+   [
+    1,
+    "The given radius goes directly into the familiar area formula."
+   ],
+   [
+    1,
+    "Apply the circle area formula to a given radius."
+   ],
+   [
+    1,
+    "Apply the circle area formula directly to the given radius."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q10": {
+  "hash": "445a686a674925aab8cbcce36fbcfbede85966219c6fe8dcc51a56fd82cb28fa",
+  "votes": [
+   [
+    1,
+    "The discriminant formula is supplied for direct substitution of the signed coefficients."
+   ],
+   [
+    1,
+    "Substitute coefficients into the discriminant formula."
+   ],
+   [
+    1,
+    "Substitute the two coefficients into the supplied discriminant formula."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q11": {
+  "hash": "dc90f1c1a88fd0cffe54ae1bbea0a5c3a5e4643caa16a2936cd874709268f83f",
+  "votes": [
+   [
+    2,
+    "Combine successive percentage factors and invert their product to recover the original amount."
+   ],
+   [
+    2,
+    "Reverse both successive percentage changes using their multipliers."
+   ],
+   [
+    2,
+    "Combine the two percentage multipliers and reverse their net effect on the final usage."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q12": {
+  "hash": "b35690384a969a8e1d05728e5bb2ee5c26e74fa68990f9d7cf8b315cb3e50e67",
+  "votes": [
+   [
+    1,
+    "Subtract the total constant-rate rise from the stated final elevation."
+   ],
+   [
+    1,
+    "Subtract the total rise from the final elevation."
+   ],
+   [
+    1,
+    "Compute the total rise and subtract it from the final elevation."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q13": {
+  "hash": "15a59b5967bb513e8923848ff7b4a78cd1b1486c74fa3d9b37bdbb4bb4a19324",
+  "votes": [
+   [
+    2,
+    "Extract the signed cross term from each square and combine the two contributions."
+   ],
+   [
+    2,
+    "Expand both squares and combine the linear terms."
+   ],
+   [
+    2,
+    "Identify the linear cross term from each squared binomial and combine their coefficients."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q14": {
+  "hash": "145272955dfa3a9f3c0408e84be7bc86bb9e48a10869a577963fa31a4dde199f",
+  "votes": [
+   [
+    2,
+    "Recover the perpendicular leg from the hypotenuse and apply the triangle area formula."
+   ],
+   [
+    2,
+    "Find the missing leg using the Pythagorean theorem and calculate area."
+   ],
+   [
+    2,
+    "Find the unmarked perpendicular leg from the hypotenuse before applying the triangle area formula."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q15": {
+  "hash": "567743ffe7e2fd5cfb48fe2aa5a98f06c98cae65423d3bda521443e2d23bb281",
+  "votes": [
+   [
+    2,
+    "Determine the constant rate from two points and extend it beyond the plotted domain."
+   ],
+   [
+    2,
+    "Find the slope from the marked points and extrapolate the linear function."
+   ],
+   [
+    2,
+    "Infer the slope from the marked points and extend the line beyond the displayed interval."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q16": {
+  "hash": "8b533f3de96e8109d3403f758820f222d789dc5ef8e383f5eb3a573ac37f93c4",
+  "votes": [
+   [
+    1,
+    "Direct substitution requires only routine handling of the negative input."
+   ],
+   [
+    1,
+    "Substitute the given input into the function."
+   ],
+   [
+    1,
+    "Substitute the negative input into the polynomial and evaluate."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q17": {
+  "hash": "b69ba35633b777063c8311a35249187b915115d53def737914ebd4886e67b41e",
+  "votes": [
+   [
+    2,
+    "Substitute the simple difference relation into the first equation and isolate the requested coordinate."
+   ],
+   [
+    2,
+    "Solve the two linear equations for the requested coordinate."
+   ],
+   [
+    2,
+    "Use the simple relation between the variables to solve for the requested coordinate."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q18": {
+  "hash": "5534d0ffd73c5f51e739c418366a326afbdd0e61370604741aea9e10cff1ef4c",
+  "votes": [
+   [
+    1,
+    "Dividing out a common factor leaves a readily factorable quadratic."
+   ],
+   [
+    1,
+    "Factor the quadratic and choose the greater root."
+   ],
+   [
+    2,
+    "Remove the common factor, solve the resulting quadratic and select the greater root."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q19": {
+  "hash": "820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5",
+  "votes": [
+   [
+    2,
+    "Weight each concentration by frequency and divide by the total sample count."
+   ],
+   [
+    2,
+    "Calculate the frequency-weighted mean from the table."
+   ],
+   [
+    2,
+    "Weight each concentration by its frequency and divide by the total number of samples."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q20": {
+  "hash": "49f53eb3ff0417fcd93f8557def17d94e11bde91cf5021884353c86dcf0b7a66",
+  "votes": [
+   [
+    2,
+    "Translate the exterior angle theorem into an equation with three variable expressions and solve."
+   ],
+   [
+    1,
+    "Apply the exterior-angle theorem and solve the resulting equation."
+   ],
+   [
+    2,
+    "Use the exterior-angle theorem to build an equation from the three angle expressions."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q21": {
+  "hash": "61afd2720c423068a6c30c1d739ba6b1833fb6bce8856ec95b36cd3ea8710e1e",
+  "votes": [
+   [
+    2,
+    "Determine the parameter from the known solution and reuse it in a second linear equation."
+   ],
+   [
+    2,
+    "Use the first solution to find the parameter and then solve the second equation."
+   ],
+   [
+    2,
+    "Use the known solution to determine the parameter, then solve the second equation with it."
+   ]
+  ]
+ },
+ "sat-3-m2-lower-q22": {
+  "hash": "7ed928cb02c1864bdfb6293413cc1be43c9b29b0061c7b0467308c1b5a2d89bf",
+  "votes": [
+   [
+    2,
+    "Identify the cubic's zeros, filter by the specified interval and multiply the retained values."
+   ],
+   [
+    3,
+    "Find the cubic roots and apply the interval restriction before multiplying."
+   ],
+   [
+    3,
+    "Identify the cubic's roots, restrict them to the open interval and multiply the qualifying roots."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q01": {
+  "hash": "a21b91d728150f25dbc67a5b6f3704206405f58289911da0b4c16c97d48413c6",
+  "votes": [
+   [
+    2,
+    "Account for both branches of the absolute value or use symmetry about the vertex."
+   ],
+   [
+    1,
+    "Find the two symmetric intersections and sum their x-coordinates."
+   ],
+   [
+    1,
+    "Use the symmetry of the two absolute-value crossings around the center."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q02": {
+  "hash": "11e5ffd271494ac15ed9fc046ea0b4c21445ed38075b945f6c3ca269d1ef238a",
+  "votes": [
+   [
+    1,
+    "Substitute the supplied value and solve the resulting one-variable equation."
+   ],
+   [
+    1,
+    "Substitute the given value and solve the linear equation."
+   ],
+   [
+    1,
+    "Substitute the known value of y and isolate x."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q03": {
+  "hash": "6fac742a243d98e991fb6d83ae1af9ba98852c1aa9154b4cc38024666349c713",
+  "votes": [
+   [
+    1,
+    "Multiplying the given sine ratio by the hypotenuse of 20 gives the opposite side directly."
+   ],
+   [
+    1,
+    "Use the sine ratio and given hypotenuse to find the opposite side."
+   ],
+   [
+    1,
+    "Multiply the hypotenuse by the given sine ratio to find the opposite side."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q04": {
+  "hash": "a53e4fa5bb5de899a68c0c4d9f4e4b78999c46489946e89d70ebdba2c0f384da",
+  "votes": [
+   [
+    2,
+    "Combine the two margins using the supplied rule, then subtract the result from the estimated difference."
+   ],
+   [
+    2,
+    "Combine squared margins and subtract from the estimate."
+   ],
+   [
+    2,
+    "Combine the stated margins in quadrature and subtract from the estimate."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q05": {
+  "hash": "a78e417f1c2f2a0e03c739b50693ace41df6d1758dd1bbc42a6e8842a5ee4ac0",
+  "votes": [
+   [
+    2,
+    "Expand both binomial products and preserve the signs when subtracting like terms."
+   ],
+   [
+    2,
+    "Expand both products and distribute the subtraction before combining terms."
+   ],
+   [
+    2,
+    "Expand both products and subtract their coefficients with the correct signs."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q06": {
+  "hash": "4dcaf3c4fa701ea6738f6049da06e462bdb88eb0ba911de3bc02156ae4c1468c",
+  "votes": [
+   [
+    2,
+    "Translate the count difference and weighted score into a model for the requested token count."
+   ],
+   [
+    2,
+    "Translate the difference in counts into a points equation and solve."
+   ],
+   [
+    2,
+    "Express the two token counts using their difference, then model the weighted point total."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q07": {
+  "hash": "8ff99d95fc0f66fa77861d9545df8faba8871a5c259af33459fe44eb7bd2bd3b",
+  "votes": [
+   [
+    2,
+    "Read the three marked outputs, take both change magnitudes and compare them in the requested order."
+   ],
+   [
+    1,
+    "Read both changes and subtract their absolute magnitudes."
+   ],
+   [
+    2,
+    "Read the three marked heights, compute both absolute changes and compare them."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q08": {
+  "hash": "d1ff2a95d0af8d9f6d301eb519255f3fd0d50a83d18c13c88e52ab0ba70db1c2",
+  "votes": [
+   [
+    2,
+    "Students must solve both inequalities, handle the direction of the lower bound, and intersect bounds with different endpoint rules."
+   ],
+   [
+    2,
+    "Solve two linear inequalities and intersect intervals with correct endpoint conventions."
+   ],
+   [
+    2,
+    "Solve both inequalities, reverse the sign when dividing by a negative, and intersect the bounds."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q09": {
+  "hash": "c18dbf588c72bff4fceaf5ff4b86a1095090dd06c12891afeb4e2a547027723f",
+  "votes": [
+   [
+    2,
+    "Students must use both coordinate differences to find the squared diameter and convert it to the squared radius for area."
+   ],
+   [
+    2,
+    "Find the diameter from coordinate differences, then use the radius for area."
+   ],
+   [
+    2,
+    "Use both coordinate differences to find the diameter and convert it to the radius for the area formula."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q10": {
+  "hash": "6edc542c6a2d837772b812470cd7ad79440365d3e0327fbe04b63ad06813c338",
+  "votes": [
+   [
+    2,
+    "Factor the quadratic in the repeated shifted expression and translate the larger root back to the original variable."
+   ],
+   [
+    2,
+    "Factor the shifted quadratic and account for the change of variable."
+   ],
+   [
+    2,
+    "Solve the quadratic in the shifted variable, then translate the larger root back to x."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q11": {
+  "hash": "0259e456897af0218a4b284b64efe1f242403502bfad2d7bdef0a13050b15b8e",
+  "votes": [
+   [
+    2,
+    "Apply the second percentage to the changed price."
+   ],
+   [
+    2,
+    "Apply successive percentage multipliers to the original price."
+   ],
+   [
+    2,
+    "Apply the decrease to the increased price as the new base."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q12": {
+  "hash": "1d0c76075b125be7135702966bbc39721db8cdcaefdc8348011ae9a9ead5a94b",
+  "votes": [
+   [
+    2,
+    "Derive the loss rate and apply it to the total volume drained from the start."
+   ],
+   [
+    2,
+    "Calculate the draining rate and use the total change to find elapsed time."
+   ],
+   [
+    2,
+    "Derive the loss per minute and determine the elapsed time from the initial volume."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q13": {
+  "hash": "8008aee2696e5342dbeea49040e00584063f40cc65c6e1851aa91f58c5abf344",
+  "votes": [
+   [
+    2,
+    "The student must match coefficients in an identity, solve for two constants, and reuse them in a different expression."
+   ],
+   [
+    2,
+    "Equate coefficients, solve for two parameters, and substitute into a new expression."
+   ],
+   [
+    2,
+    "Match coefficients in an identity to determine the parameters, then combine terms in a different expression."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q14": {
+  "hash": "31b27225856352484deeaa484b5210afa7e836e39afa219880a3c1f98511d095",
+  "votes": [
+   [
+    3,
+    "Derive the missing side and base measures, isolate prism length from total surface area and compute volume."
+   ],
+   [
+    2,
+    "Use the triangle's area and perimeter to recover prism length from surface area, then volume."
+   ],
+   [
+    3,
+    "Model total surface area with the triangular bases and three lateral faces, recover the prism length and use it for volume."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q15": {
+  "hash": "3b22840f820487563bca243668e04a16c70b0ade8e1850b5a6b7672a241ff709",
+  "votes": [
+   [
+    3,
+    "The student must infer the line beyond the displayed interval, account for the doubled input, and reconcile two different reference values."
+   ],
+   [
+    2,
+    "Infer a line from the graph, determine the shift, and solve a transformed-function comparison."
+   ],
+   [
+    3,
+    "Extend the line beyond the shown interval, use one comparison to calibrate the transformed function, and invert a second comparison against a different reference value."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q16": {
+  "hash": "d384797e7b553c06d531694c927daec00743ef39debe58153650529ee01eaf94",
+  "votes": [
+   [
+    2,
+    "The student must use two evaluations to determine the coefficients and then find the vertex value in shifted coordinates."
+   ],
+   [
+    2,
+    "Use two function values to determine parameters, then find the quadratic minimum."
+   ],
+   [
+    2,
+    "Use both function values to determine the coefficients, then find the quadratic’s vertex value."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q17": {
+  "hash": "8d309ae45200276407e61f202cb62afcb139ddc18aa1c8422114bf86e388f961",
+  "votes": [
+   [
+    2,
+    "Solve the first system and apply the common scale factor to both coordinates in the last equation."
+   ],
+   [
+    2,
+    "Solve a linear system and use the proportional pair in another equation."
+   ],
+   [
+    2,
+    "Determine the original solution coordinates and apply the same scale factor to both in the second equation."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q18": {
+  "hash": "42c92e164115ed2a49078298ab46f9d6346041dcf1adb679d56eb241bff9ab39",
+  "votes": [
+   [
+    2,
+    "Both signs of the squared variable require consideration before the two positivity conditions can settle the choice."
+   ],
+   [
+    2,
+    "Consider both square-root branches and apply the sign constraints."
+   ],
+   [
+    2,
+    "Translate both possible values of the auxiliary variable back to x and apply both inequalities."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q19": {
+  "hash": "16f7efc5f21503688ac0540b1d71501d25cc52e6e37a8131d784aa11b21679c7",
+  "votes": [
+   [
+    2,
+    "Use the corrected mean to recover the missing lifetime, then weight absolute deviations by frequency."
+   ],
+   [
+    2,
+    "Recover the corrected observation from the mean, then calculate absolute deviations."
+   ],
+   [
+    2,
+    "Use the corrected mean to recover the changed measurement, then average deviations using the frequencies."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q20": {
+  "hash": "a238d68a1ee371268420238019b00be508350d15847e6e29ae53ce9e14ab2010",
+  "votes": [
+   [
+    2,
+    "Link the isosceles base angles through the vertical angles, then use the given difference to split the remaining sum."
+   ],
+   [
+    2,
+    "Use isosceles and vertical angles before solving the triangle angle relation."
+   ],
+   [
+    2,
+    "Use the isosceles triangle to find the vertical angle, then combine the original triangle's angle sum and given difference."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q21": {
+  "hash": "c6bde52f56da3b79038a8d297b46066828172c3523afac6c5e3c944cbad2f512",
+  "votes": [
+   [
+    3,
+    "The student must impose the no-solution condition, check the constants, then use the adjusted parameter in a new calculation."
+   ],
+   [
+    3,
+    "Use the no-solution condition to determine a parameter, then solve a second equation with a modified parameter."
+   ],
+   [
+    2,
+    "Find the parameter that cancels the variable terms, then solve with the changed parameter and evaluate the expression."
+   ]
+  ]
+ },
+ "sat-3-m2-upper-q22": {
+  "hash": "ec4a7a0c30177d7918cb607c9c5e69ea98f27dc3c8f48221aabd7f5c1a13f56d",
+  "votes": [
+   [
+    3,
+    "The student must relate the changed root spacing to the fixed midpoint and track the left crossing’s height as its input moves."
+   ],
+   [
+    3,
+    "Model both sets of intersections, use the root separation to find the shift, and compare left-crossing heights."
+   ],
+   [
+    3,
+    "Use the spacing and symmetry of the intersection inputs to locate the new left crossing, then compare its height with the original crossing’s height."
+   ]
+  ]
+ },
+ "sat-3-r1-q01": {
+  "hash": "41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe",
+  "votes": [
+   [
+    1,
+    "The additional audience responses directly increase the evidence available about reactions."
+   ],
+   [
+    1,
+    "Choose the comparative description supported by the additional recorded reactions."
+   ],
+   [
+    1,
+    "Identify the comparative value of the transcript that preserves additional audience responses."
+   ]
+  ]
+ },
+ "sat-3-r1-q02": {
+  "hash": "b10981ccbf242b7d016d3abeda698803687990d03edcffe71f9e21be959f6f5a",
+  "votes": [
+   [
+    1,
+    "The jacket's documented history directly suggests its value as a record."
+   ],
+   [
+    2,
+    "Connect the jacket's changing roles and preserved feature to its historical significance."
+   ],
+   [
+    1,
+    "Use the jacket's documented reuse and surviving detail to select the favorable description."
+   ]
+  ]
+ },
+ "sat-3-r1-q03": {
+  "hash": "f61d890440a1d768350a27dcaf8145b4f0f4de4f29c47197782992618d601072",
+  "votes": [
+   [
+    1,
+    "The explanation after the colon directly states the difficulty attributing the effect."
+   ],
+   [
+    2,
+    "Infer uncertainty about the coating's effect from the thickness correction."
+   ],
+   [
+    1,
+    "Use the explicit explanation about panel thickness to identify the word for an inconclusive effect."
+   ]
+  ]
+ },
+ "sat-3-r1-q04": {
+  "hash": "f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46",
+  "votes": [
+   [
+    2,
+    "Infer how grouping expenses by paying office limits what the ledger can reveal about policy priorities."
+   ],
+   [
+    2,
+    "Infer that ledger classification is uncertain evidence of priorities."
+   ],
+   [
+    2,
+    "Infer how the clerk's possible accounting convention limits the evidence about priorities."
+   ]
+  ]
+ },
+ "sat-3-r1-q05": {
+  "hash": "e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640",
+  "votes": [
+   [
+    2,
+    "Connect the repeated image of hands to the delayed revelation about the letters."
+   ],
+   [
+    2,
+    "Connect the initial routine with its later emotional context."
+   ],
+   [
+    2,
+    "Connect the opening routine to the later image of the same hands and the final disclosure about the letters."
+   ]
+  ]
+ },
+ "sat-3-r1-q06": {
+  "hash": "bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8",
+  "votes": [
+   [
+    3,
+    "Distinguish the examples' role in supporting the opening claim from the equally factual traffic contrast introduced at the close."
+   ],
+   [
+    2,
+    "Relate both examples to the claim about activity on quiet streets."
+   ],
+   [
+    2,
+    "Connect both examples to the opening claim about activity on quiet streets and the closing distinction about steady noise."
+   ]
+  ]
+ },
+ "sat-3-r1-q07": {
+  "hash": "be0246f71ac712dc610ea9ce56e9f23ed6d58f72d684bf4ab91551802c166c92",
+  "votes": [
+   [
+    2,
+    "Track the hierarchy of methods and the limited scope of the spray flag across similar choices."
+   ],
+   [
+    2,
+    "Track the grouping by method and the camera-specific condition flag."
+   ],
+   [
+    2,
+    "Trace the catalog's two levels of organization and identify which method the spray flag qualifies."
+   ]
+  ]
+ },
+ "sat-3-r1-q08": {
+  "hash": "1c68991d492f03f64181781df92bab0a1e027d9af4fd1920b5c1c4e6c512acb6",
+  "votes": [
+   [
+    2,
+    "Reconcile the planner's reason for starting a pilot with the researcher's proposed measurements."
+   ],
+   [
+    3,
+    "Infer the planner's likely response by reconciling support for a pilot with uncertainty about use."
+   ],
+   [
+    2,
+    "Reconcile the planner's reason for opening a pilot with the researcher's proposed measures during it."
+   ]
+  ]
+ },
+ "sat-3-r1-q09": {
+  "hash": "8aa068ef4140e49e3103fd9dc4e35e39f1ff592da3bb4bc9906d01ad47ac4b69",
+  "votes": [
+   [
+    1,
+    "The final sentence directly interprets the significance of the chores."
+   ],
+   [
+    1,
+    "Identify the stated connection between routine maintenance and safety."
+   ],
+   [
+    1,
+    "Match the conclusion's explicit connection between lighthouse chores and the warning system."
+   ]
+  ]
+ },
+ "sat-3-r1-q10": {
+  "hash": "33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c",
+  "votes": [
+   [
+    1,
+    "The rehearsal revisions and explanatory notes are both explicitly described."
+   ],
+   [
+    2,
+    "Synthesize the revisions from rehearsal with the notes on competing translation aims."
+   ],
+   [
+    2,
+    "Combine the rehearsal revisions and the printed notes into one statement of the translator's approach."
+   ]
+  ]
+ },
+ "sat-3-r1-q11": {
+  "hash": "dd1cdebc1c843ce45cf34f4f2373ee39b546143f63e20b821899e94e79dc7a04",
+  "votes": [
+   [
+    1,
+    "The passage directly compares sensor performance under the two weather conditions."
+   ],
+   [
+    1,
+    "Select the evidence comparing detection in calm and windy conditions."
+   ],
+   [
+    1,
+    "Select the directly stated contrast in detection under calm and windy conditions."
+   ]
+  ]
+ },
+ "sat-3-r1-q12": {
+  "hash": "c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243",
+  "votes": [
+   [
+    2,
+    "Select matching endpoints for both wards and verify both percentage-point changes."
+   ],
+   [
+    2,
+    "Compare the two wards' changes over the specified interval in percentage points."
+   ],
+   [
+    2,
+    "Read the specified endpoints for both wards and calculate both percentage-point declines."
+   ]
+  ]
+ },
+ "sat-3-r1-q13": {
+  "hash": "f9a7723742ad26e3c677633b8639436c875da17718ea18b17f3ab667c42f4615",
+  "votes": [
+   [
+    2,
+    "Identify the need for within-cover comparisons whose direction reverses across surfaces."
+   ],
+   [
+    2,
+    "Compare both seed types across covers to identify the reversal in advantage."
+   ],
+   [
+    2,
+    "Compare both seed types within each of two covers and identify the reversal in advantage."
+   ]
+  ]
+ },
+ "sat-3-r1-q14": {
+  "hash": "2765e4c0ce23630f88f681257e00e54835c0dad1290e9254a5b34d93deadad5a",
+  "votes": [
+   [
+    1,
+    "The overnight delay and successful refiring make the apprentice's immediate aim clear."
+   ],
+   [
+    1,
+    "Infer willingness to delay from the apprentice's overnight refiring."
+   ],
+   [
+    1,
+    "Infer the apprentice's priority directly from her decision to hold and refire the bowls."
+   ]
+  ]
+ },
+ "sat-3-r1-q15": {
+  "hash": "c33f754a0586ccd0e89bab7fb00564eeb15a71cf2d16617b896fdee7b47b3378",
+  "votes": [
+   [
+    2,
+    "Separate changes across runs from an unsupported claim about the direction of measurement error."
+   ],
+   [
+    2,
+    "Infer inconsistent readings under constant pressure without assuming the direction of error."
+   ],
+   [
+    2,
+    "Separate the evidence of drifting readings at fixed pressure from any claim about their absolute error."
+   ]
+  ]
+ },
+ "sat-3-r1-q16": {
+  "hash": "e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0",
+  "votes": [
+   [
+    1,
+    "Join the two independent clauses about the map and notebook with a comma and a coordinating conjunction."
+   ],
+   [
+    1,
+    "Join two independent clauses with a comma and coordinating conjunction."
+   ],
+   [
+    1,
+    "Recognizes two independent clauses joined by a comma and coordinating conjunction."
+   ]
+  ]
+ },
+ "sat-3-r1-q17": {
+  "hash": "68c372dc0d3ab558dae3720baace0f78a5a72fb6466e1aa5433f560571b40b78",
+  "votes": [
+   [
+    1,
+    "The stated group ownership directly determines the plural possessive form."
+   ],
+   [
+    1,
+    "Use the plural possessive for a record jointly held by several cooks."
+   ],
+   [
+    1,
+    "Apply the plural possessive to the cooks who share the record."
+   ]
+  ]
+ },
+ "sat-3-r1-q18": {
+  "hash": "1c1003ba8fccefde81d52c24ff38a09b3a52f09375fea3f18e63eeb7c1969896",
+  "votes": [
+   [
+    2,
+    "Check paired punctuation around the modifier and the verb form required by the subject and narrative."
+   ],
+   [
+    1,
+    "Use matching commas around the interrupting modifier and a correct verb."
+   ],
+   [
+    2,
+    "Check agreement and tense on the main verb and the punctuation around the interrupting phrase."
+   ]
+  ]
+ },
+ "sat-3-r1-q19": {
+  "hash": "118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846",
+  "votes": [
+   [
+    1,
+    "A single clause-boundary check separates a complete second clause from fragments and a comma splice."
+   ],
+   [
+    1,
+    "Recognize the semicolon joining two independent clauses."
+   ],
+   [
+    2,
+    "Find where the first independent clause ends and distinguish a second independent clause from a fragment."
+   ]
+  ]
+ },
+ "sat-3-r1-q20": {
+  "hash": "9c243ee53bee1e7c7779b533008ea57d0fcb6afb09519f5109672980f9873fea",
+  "votes": [
+   [
+    1,
+    "A routine clause boundary check connects the action to its reason."
+   ],
+   [
+    1,
+    "Choose the sentence with a correctly attached causal clause."
+   ],
+   [
+    1,
+    "Use a subordinating conjunction to join the action to its reason."
+   ]
+  ]
+ },
+ "sat-3-r1-q21": {
+  "hash": "cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271",
+  "votes": [
+   [
+    1,
+    "The infinitive before the conjunction supplies the required parallel verb form."
+   ],
+   [
+    1,
+    "Use a verb parallel to enter after the infinitive marker."
+   ],
+   [
+    1,
+    "Match the second action to the infinitive construction used for the first."
+   ]
+  ]
+ },
+ "sat-3-r1-q22": {
+  "hash": "2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26",
+  "votes": [
+   [
+    2,
+    "Check who uses the index and which noun the clause about spellings modifies."
+   ],
+   [
+    2,
+    "Attach the introductory modifier to the archivists and avoid ambiguous placement."
+   ],
+   [
+    2,
+    "Check that both modifiers attach to the intended nouns, using the context to identify what listed the names."
+   ]
+  ]
+ },
+ "sat-3-r1-q23": {
+  "hash": "e2f5a4c43a2e4c96a48f82515aac476b5c8d9fc515d2d976ca8a3c0354b417ab",
+  "votes": [
+   [
+    1,
+    "The new closing image directly follows from adding the departing train."
+   ],
+   [
+    1,
+    "Recognize that the new ending causes the stated result."
+   ],
+   [
+    1,
+    "Identify the closing effect as a direct result of the poet's revision."
+   ]
+  ]
+ },
+ "sat-3-r1-q24": {
+  "hash": "5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c",
+  "votes": [
+   [
+    1,
+    "The stated alternative explanation directly motivates the team’s follow-up test."
+   ],
+   [
+    2,
+    "Connect an alternative explanation for the result to the decision to control acidity."
+   ],
+   [
+    1,
+    "Recognize the follow-up test as a consequence of the immediately preceding alternative explanation."
+   ]
+  ]
+ },
+ "sat-3-r1-q25": {
+  "hash": "dfff2ba40e5358b3a9011be47319cea6549c7a618963f5bbd405c2e9a4a6684b",
+  "votes": [
+   [
+    1,
+    "The stated goal directly calls for the road and canal stages together."
+   ],
+   [
+    2,
+    "Select the account contrasting the former route with the canal's later use."
+   ],
+   [
+    1,
+    "Select the note combination that states the earlier wagon route and the later canal transport."
+   ]
+  ]
+ },
+ "sat-3-r1-q26": {
+  "hash": "2efa1ee86ea91f77bd1b3227ce31e8a879c7e6aefe49539221ec67de4b0d48a6",
+  "votes": [
+   [
+    1,
+    "The explicit household representation requirement singles out the relevant construction detail."
+   ],
+   [
+    2,
+    "Select the statement covering both construction and household representation."
+   ],
+   [
+    1,
+    "Select the option that includes both the making process and the square-per-household detail."
+   ]
+  ]
+ },
+ "sat-3-r1-q27": {
+  "hash": "20d68cc59fcc8d2ed9be6a4e61961d54ab2837751422790717470ca0378584c3",
+  "votes": [
+   [
+    2,
+    "Check both movements, their sequence and the specific future measures against partially complete accounts."
+   ],
+   [
+    2,
+    "Select the response including both movements and both monitoring quantities."
+   ],
+   [
+    1,
+    "Match the option to the stated checklist of both movements and both future measurements."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q01": {
+  "hash": "f252b319f9a5d665c38cb535598eaf3dae6850fc438af06cdc90f09a1618a3cf",
+  "votes": [
+   [
+    1,
+    "The contrast in nesting directly cues the habitat's attraction for birds."
+   ],
+   [
+    1,
+    "Infer that continuous cover makes the habitat attractive to the birds."
+   ],
+   [
+    1,
+    "Use the herons' arrival at the site with continuous cover to infer its appeal."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q02": {
+  "hash": "00ebc7835c376bb1846f87061ae59738e8b6124efa0217e2295cba150a076a6d",
+  "votes": [
+   [
+    1,
+    "Free evenings and the explicit change in attitude supply direct vocabulary clues."
+   ],
+   [
+    1,
+    "Use the change in attitude to identify a positive description of the schedule."
+   ],
+   [
+    1,
+    "Use the explicit positive shift and newly free evenings to select the word."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q03": {
+  "hash": "0ef7e9e9e413240efc8b47fb5872bb4c61ddeaca06a68eed185b4b65a8608417",
+  "votes": [
+   [
+    1,
+    "Recording both positions without judgment directly cues the document's tone."
+   ],
+   [
+    1,
+    "Match a record omitting the clerk's judgment with an impartial account."
+   ],
+   [
+    1,
+    "Match the clerk's presentation of both sides without personal judgment to the word for neutrality."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q04": {
+  "hash": "93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd",
+  "votes": [
+   [
+    2,
+    "Infer the organizing effect of repeated motifs amid variety and distinguish it from visual ornament."
+   ],
+   [
+    2,
+    "Infer unity from recurring shapes among otherwise varied tiles."
+   ],
+   [
+    1,
+    "Recognize that the deliberately repeated motifs unify the varied tiles."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q05": {
+  "hash": "944fbb7849de84d3c4ee7f4e50797d3b3be07d1ced2618a0ec3c22af83d816d3",
+  "votes": [
+   [
+    1,
+    "The final sentence explicitly contrasts unchanged surroundings with a shift in attention."
+   ],
+   [
+    1,
+    "Recognize the return scene as a shift in perspective."
+   ],
+   [
+    2,
+    "Compare the details selected in both scenes to infer the purpose of the return to the station."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q06": {
+  "hash": "5216bf739d30de1beaa69dff3a2c17348e9d76edb8e5a869d786a7bf7e2e0296",
+  "votes": [
+   [
+    1,
+    "The forecast problem, sensor change and improvement appear in explicit sequence."
+   ],
+   [
+    2,
+    "Identify the sequence of a limitation, revised method, and observed benefit."
+   ],
+   [
+    2,
+    "Track the sequence from a coverage problem through the sensor changes to improved forecast agreement."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q07": {
+  "hash": "060191e9f0c996f8f44682f0ee96e96f7731224211665f04c90f48da3f8c624a",
+  "votes": [
+   [
+    1,
+    "The second historian explicitly acknowledges the point about borrowing that the first historian makes."
+   ],
+   [
+    1,
+    "Identify the small loans explicitly acknowledged in both accounts."
+   ],
+   [
+    1,
+    "Locate the explicit point of agreement about the size of the loans."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q08": {
+  "hash": "01623a9d78816f35fa5c07d7120436f2cfe4a79aa9a1953e032a087c5f5f0231",
+  "votes": [
+   [
+    1,
+    "The closing sentences explicitly recount the two events on the specified morning."
+   ],
+   [
+    1,
+    "Locate the explicitly stated events of the final morning."
+   ],
+   [
+    1,
+    "Retrieve the two actions explicitly reported for the final morning."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q09": {
+  "hash": "a1a735a47aaa96fc8a65a6ac03322b0735b1038a44b9101a74674f3f867757c3",
+  "votes": [
+   [
+    1,
+    "The final sentence explicitly offers the historian's explanation for the labels."
+   ],
+   [
+    1,
+    "Identify the proposed explanation for the differing map labels."
+   ],
+   [
+    1,
+    "Identify the historian's explicitly stated explanation for the differing labels."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q10": {
+  "hash": "da78297fac4f894188727c12f4da0ae7ddc4952fb575c86310473757e1b56486",
+  "votes": [
+   [
+    1,
+    "The measured gains and the explicit field caveat directly summarize the result."
+   ],
+   [
+    2,
+    "Summarize the measured reduction while retaining the limit on field conclusions."
+   ],
+   [
+    1,
+    "Match the lower weight gain and explicit field-testing limit to the stated finding."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q11": {
+  "hash": "2cfddab232cfafb6e8fbcd56a7620ad913ddbefc2923b1776d48d53ca7293726",
+  "votes": [
+   [
+    2,
+    "The reader must interpret the axis in tens and convert the difference between two decimal readings into residents."
+   ],
+   [
+    1,
+    "Subtract the two graph values and convert the axis scale from tens to residents."
+   ],
+   [
+    1,
+    "Subtract the two bar values and convert the difference from tens to residents."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q12": {
+  "hash": "0bb1a07ccf50d2f9d7722753d8c4435e48402f1f623868066c5071431cc57a5d",
+  "votes": [
+   [
+    1,
+    "A direct scan shows the ordering of the two series after their initial tie."
+   ],
+   [
+    1,
+    "Compare the two plotted series across the measurement days."
+   ],
+   [
+    1,
+    "Compare the relative positions of the two series from their first separation onward."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q13": {
+  "hash": "ce2ece42128affdde874ab18eb4302e18fbde0c3b9150995cbeba4e599b72ba6",
+  "votes": [
+   [
+    1,
+    "One action directly suggests readiness to leave, while the other details give little evidence of mood."
+   ],
+   [
+    1,
+    "Identify the behavior most directly indicating unease."
+   ],
+   [
+    2,
+    "Connect the visitor's simultaneous gesture and question to unease while weighing a less diagnostic departure detail."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q14": {
+  "hash": "0f26c42c96cd644f50e42f5e70dcc90fd86e74da78420d50018e520c5e758f21",
+  "votes": [
+   [
+    2,
+    "Separate the measured temperature effect from plausible claims about unvaried soil and outdoor conditions."
+   ],
+   [
+    2,
+    "Distinguish the controlled temperature result from claims about field conditions."
+   ],
+   [
+    2,
+    "Use the matched jar conditions to isolate the observed temperature effect and limit the conclusion to the test."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q15": {
+  "hash": "bb5d7c07ea27621f4b950cddea9e1faacae6afc2a578d3ec53c4ecc84f6d287d",
+  "votes": [
+   [
+    1,
+    "Two nouns joined by a conjunction form the plural subject."
+   ],
+   [
+    1,
+    "Use a plural verb for the compound subject."
+   ],
+   [
+    1,
+    "Apply plural verb agreement to a subject joined by and."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q16": {
+  "hash": "c8e200beecbcbbc17b2b2712e262abe0624acf30880f0b9570767a02f8a800b5",
+  "votes": [
+   [
+    1,
+    "The adjacent plural subject clearly controls the main verb."
+   ],
+   [
+    1,
+    "Match the plural subject annotations with a plural finite verb."
+   ],
+   [
+    1,
+    "Match the finite verb to the plural subject annotations."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q17": {
+  "hash": "e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14",
+  "votes": [
+   [
+    2,
+    "Distinguish a supplementary relative clause from a new independent clause when choosing punctuation and pronoun."
+   ],
+   [
+    1,
+    "Use a comma and relative clause to connect the result to its explanation."
+   ],
+   [
+    1,
+    "Attach the explanatory relative clause to the preceding statement using a comma."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q18": {
+  "hash": "7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a",
+  "votes": [
+   [
+    1,
+    "The subject and main verb frame an interruption whose opening comma needs a matching close."
+   ],
+   [
+    2,
+    "Recognize and punctuate an interrupting subordinate clause."
+   ],
+   [
+    1,
+    "Supply the closing punctuation for the interruption between the subject and its verb."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q19": {
+  "hash": "d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d",
+  "votes": [
+   [
+    2,
+    "Identify the singular subject across the intervening plural comparison and select a finite verb."
+   ],
+   [
+    1,
+    "Match the singular subject index with the singular verb."
+   ],
+   [
+    1,
+    "Match the verb to the singular subject index across the interrupting comparison."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q20": {
+  "hash": "60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5",
+  "votes": [
+   [
+    1,
+    "The dated past milestone directly cues the tense for an earlier completed action."
+   ],
+   [
+    1,
+    "Choose the past perfect for an action completed before a past reopening."
+   ],
+   [
+    1,
+    "Use past perfect for the planting completed before the stated past reopening."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q21": {
+  "hash": "e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f",
+  "votes": [
+   [
+    1,
+    "The repeated preposition and preceding gerund provide a clear parallel pattern."
+   ],
+   [
+    1,
+    "Use a gerund parallel to checking after the repeated preposition."
+   ],
+   [
+    1,
+    "Match the verb form in the two parallel by-phrases."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q22": {
+  "hash": "0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475",
+  "votes": [
+   [
+    1,
+    "The search result follows directly from adding both tags."
+   ],
+   [
+    1,
+    "Choose a consequence transition for the searchable tags."
+   ],
+   [
+    1,
+    "Recognize the search result as a direct consequence of adding both tags."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q23": {
+  "hash": "307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c",
+  "votes": [
+   [
+    1,
+    "The shift from every pair to one named pair clearly introduces an example."
+   ],
+   [
+    1,
+    "Recognize a particular plot pair as an example of the general finding."
+   ],
+   [
+    1,
+    "Recognize the inlet pair as a specific example of the general pattern."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q24": {
+  "hash": "7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653",
+  "votes": [
+   [
+    1,
+    "The helpful lever and the remaining entrance delay signal a straightforward contrast."
+   ],
+   [
+    2,
+    "Identify the contrast between an existing accessibility improvement and a remaining obstacle."
+   ],
+   [
+    2,
+    "Recognize that an obstacle at the exterior entrance persists despite the improvement at the storeroom."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q25": {
+  "hash": "3e313b248343ea91cd3a7efa22ba2c5cfd19412c5cd44f41b5f197ef5b0baccf",
+  "votes": [
+   [
+    1,
+    "The opening and first collection are explicit in the first two notes."
+   ],
+   [
+    1,
+    "Select the notes giving the library's origin and first collection."
+   ],
+   [
+    1,
+    "Select the sentence containing both requested facts from the notes."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q26": {
+  "hash": "43c3f5aa65345231c6886380e53cca55b265cb195d7e1391aeb4045fb6c34862",
+  "votes": [
+   [
+    1,
+    "One note directly describes the plant mechanism during flooding."
+   ],
+   [
+    1,
+    "Select the note directly describing open air channels during flooding."
+   ],
+   [
+    1,
+    "Find the note that directly describes the stem's function in flooded mud."
+   ]
+  ]
+ },
+ "sat-3-r2-lower-q27": {
+  "hash": "dfacdd0b706dacd7233069aaf897f0997f90acdaa49f7c53093d4524be07c8af",
+  "votes": [
+   [
+    2,
+    "Check several required details against closely overlapping partial summaries."
+   ],
+   [
+    2,
+    "Select the statement containing location, route, and pump type."
+   ],
+   [
+    1,
+    "Match the option to the requested reservoir location, uphill route and pump type."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q01": {
+  "hash": "cd3433a3ee2b1373a2b51ee08c60fe78ba64807029075062c933421c970beb34",
+  "votes": [
+   [
+    1,
+    "The early leaf response provides a clear positive clue about research usefulness."
+   ],
+   [
+    2,
+    "Infer the pulse's research value from the early difference in leaf development."
+   ],
+   [
+    1,
+    "Match the favorable description to the stated use for studying early changes."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q02": {
+  "hash": "92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8",
+  "votes": [
+   [
+    2,
+    "The reader must infer how the keeper’s repeated gesture and her dismissal of it shape the narrator’s portrayal."
+   ],
+   [
+    2,
+    "Infer the nuance in characterization from the contrast between the keeper's actions and explanations."
+   ],
+   [
+    2,
+    "Infer how the contrast between the keeper’s actions and her explanation shapes the characterization."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q03": {
+  "hash": "8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4",
+  "votes": [
+   [
+    2,
+    "The close vocabulary choices require distinguishing unequal source coverage from deliberate selection."
+   ],
+   [
+    2,
+    "Infer that varying coverage across source types makes the account uneven."
+   ],
+   [
+    2,
+    "Distinguish uneven coverage across the sources from deliberate selection of evidence."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q04": {
+  "hash": "4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff",
+  "votes": [
+   [
+    2,
+    "The reader must connect two different stage requirements to the shared idea of custom manufacture."
+   ],
+   [
+    2,
+    "Infer that both commissioned objects were custom-made for their productions."
+   ],
+   [
+    2,
+    "Infer from both commissions that each piece was custom-made for its production."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q05": {
+  "hash": "3cc7f1e2d68fd77956e22cb5700e1b10ad1eee4af30771d9390cae3ec7b19318",
+  "votes": [
+   [
+    1,
+    "The key’s introduction and later use are explicit, and the other accounts add events or motives."
+   ],
+   [
+    2,
+    "Trace the key from its introduction to its later use and distinguish unsupported organizational claims."
+   ],
+   [
+    1,
+    "Match the opening inheritance and the key’s later use to the passage’s sequence."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q06": {
+  "hash": "8a0a3dfcf73b62332a8bb41c57c7472549079b2b69ef148f384e2ae1b9fffcd7",
+  "votes": [
+   [
+    2,
+    "Comparing both listener reactions before and after the adjustment reveals why the original session serves as a baseline."
+   ],
+   [
+    2,
+    "Connect the initial listening observations to both outcomes after adjustment."
+   ],
+   [
+    2,
+    "Connect the pre-adjustment session to both changes in listener behavior afterward."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q07": {
+  "hash": "5eb0b3b72e662c345c26184ebf454a237c9807abf058b16005baf2a0e98a9af1",
+  "votes": [
+   [
+    1,
+    "Each proposal explicitly pairs a type of document with what visitors can do with it."
+   ],
+   [
+    2,
+    "Synthesize the two proposals' different access and handling arrangements without reversing them."
+   ],
+   [
+    2,
+    "Track both the type of record on display and the activity each proposal permits."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q08": {
+  "hash": "0c0407b78e62e108f53979ce5a992fdf2ece447b6ecd96f70f0abdf973c23198",
+  "votes": [
+   [
+    2,
+    "Connect the recurring phrase to the plan annotation to infer why Nera grouped the documents."
+   ],
+   [
+    2,
+    "Connect repeated wording and the marked plan to the archive filing decision."
+   ],
+   [
+    2,
+    "Use the recurring phrase and marked plan to infer why the letters were filed with building records."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q09": {
+  "hash": "3a14645c419290d8e9891a4e5d6584a464650a45f0612ee0e3d881442b411bdb",
+  "votes": [
+   [
+    2,
+    "Students must infer how different departure dates affect elapsed time on a shared calendar date."
+   ],
+   [
+    2,
+    "Infer how a common calendar date and differing departure dates relate to elapsed stages."
+   ],
+   [
+    2,
+    "Distinguish a shared calendar date from the different elapsed times since departure."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q10": {
+  "hash": "309682b88a2aad4a107aea12079bd41f0a212fbf09e17ddc0a27cfdb398c3c5a",
+  "votes": [
+   [
+    1,
+    "The group difference in average leaf count is explicitly reported."
+   ],
+   [
+    1,
+    "Identify the reported difference in average leaf count."
+   ],
+   [
+    1,
+    "Select the directly reported comparison of average leaf counts."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q11": {
+  "hash": "dce79c86ca30e7217cdeda9bcd93a3d2e544caf797f55a22a28ab3e3a0181a9b",
+  "votes": [
+   [
+    2,
+    "Two choices agree on the successive changes, so the reader must also check how the last rise relates to the earlier peak."
+   ],
+   [
+    2,
+    "Calculate successive changes and compare the final attendance with the earlier peak."
+   ],
+   [
+    2,
+    "Compare three consecutive changes and check where the final count sits relative to the earlier peak."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q12": {
+  "hash": "0e4c24139a99b6b33bf39591b5b8cf729183689ee771a4a261a54843aac547bf",
+  "votes": [
+   [
+    2,
+    "Compare consecutive turbidity drops to locate the largest and check whether each later drop shrinks."
+   ],
+   [
+    2,
+    "Compare successive drops against both predicted conditions."
+   ],
+   [
+    2,
+    "Compare successive declines to check both timing and the predicted taper."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q13": {
+  "hash": "d825abfd9ee8597b609cf46189473105aadcc1856042b9b51d22188fbcfeac24",
+  "votes": [
+   [
+    1,
+    "Customers' questions and the mirror's stated use directly indicate why the viewing angle matters."
+   ],
+   [
+    2,
+    "Infer why the customer's view of the seam matters from the mirror and visitors' reactions."
+   ],
+   [
+    2,
+    "Connect customer reactions to the exposed seam with Mara's later decision to offer a view from above."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q14": {
+  "hash": "114bc74611d1175875030b8a792b7e1237af77cdd758d9faa552ed9c3d26890d",
+  "votes": [
+   [
+    1,
+    "The closing caution and interpretation explicitly supply the limited inference about the species."
+   ],
+   [
+    2,
+    "Use the screened-lamp comparison while respecting limits on generalization."
+   ],
+   [
+    2,
+    "Link the screened and unscreened trials while preserving the tentative claim about the studied species."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q15": {
+  "hash": "ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f",
+  "votes": [
+   [
+    1,
+    "The introductory phrase has a clear endpoint before the main subject."
+   ],
+   [
+    1,
+    "Punctuate an introductory participial phrase with a comma."
+   ],
+   [
+    1,
+    "Apply the comma convention for an introductory phrase."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q16": {
+  "hash": "65fe32b2ca28838caa03cfba8e94a9252ae0ffef676705d98be7f1e522da645d",
+  "votes": [
+   [
+    1,
+    "The two possible plans make the identifying clause necessary, so a routine punctuation rule applies."
+   ],
+   [
+    2,
+    "Identify a restrictive clause distinguishing one plan and apply its punctuation and internal grammar."
+   ],
+   [
+    1,
+    "Use an unpunctuated identifying clause to specify which of the two plans will be displayed."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q17": {
+  "hash": "16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634",
+  "votes": [
+   [
+    2,
+    "The reader must identify the singular noun the inserted phrase describes and mark both boundaries of the phrase."
+   ],
+   [
+    2,
+    "Identify the interrupting appositive and enclose it with commas."
+   ],
+   [
+    1,
+    "Set off the parenthetical appositive with paired commas and match it to the singular proportion."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q18": {
+  "hash": "3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44",
+  "votes": [
+   [
+    2,
+    "The introductory punctuation and both boundaries of the embedded description must work together."
+   ],
+   [
+    2,
+    "Apply punctuation to a direct question and its interrupting relative clause."
+   ],
+   [
+    2,
+    "Check both the punctuation introducing the direct question and the paired commas around the relative clause."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q19": {
+  "hash": "ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5",
+  "votes": [
+   [
+    1,
+    "The nearby singular subject and the familiar construction with “prevent” supply both grammatical cues."
+   ],
+   [
+    1,
+    "Match the singular subject with its verb and the standard prevent-from construction."
+   ],
+   [
+    1,
+    "Match the verb to the singular subject and use the standard verb-complement pattern."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q20": {
+  "hash": "f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc",
+  "votes": [
+   [
+    1,
+    "The past reporting point and “since” directly cue the tense for an earlier change."
+   ],
+   [
+    1,
+    "Choose the past perfect for a change completed before a past reference point."
+   ],
+   [
+    1,
+    "Choose the tense that places the decline before the trial’s final-week observation."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q21": {
+  "hash": "66e3fb25446c3ded353805c2e0372f1e01daae6048a430b27d18ced7b5411141",
+  "votes": [
+   [
+    2,
+    "Check plural possession and locate the subject of each verb across intervening nouns."
+   ],
+   [
+    2,
+    "Identify plural possessive punctuation and agreement for both clauses."
+   ],
+   [
+    2,
+    "Check both the plural possessive and agreement with the plural subject categories."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q22": {
+  "hash": "f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d",
+  "votes": [
+   [
+    2,
+    "The transition must connect a gap in identification with the narrower claim the museum can still make."
+   ],
+   [
+    2,
+    "Relate the evidence limitation to a cautious catalog description."
+   ],
+   [
+    2,
+    "Recognize that the catalog can give a qualified description despite the identification gap."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q23": {
+  "hash": "d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd",
+  "votes": [
+   [
+    2,
+    "The reader must connect the observed count to an earlier prediction across an intervening qualification about possible causes."
+   ],
+   [
+    2,
+    "Recognize that the observed count contrasts with the temperature-based expectation despite uncertainty."
+   ],
+   [
+    2,
+    "Link the observed count to the earlier temperature-based expectation across the intervening caveat."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q24": {
+  "hash": "4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7",
+  "votes": [
+   [
+    1,
+    "The text explicitly describes how each record supplies information missing from the other."
+   ],
+   [
+    2,
+    "Combine the distinct contributions of two records to infer the transition."
+   ],
+   [
+    1,
+    "Identify the transition showing that the two records supply complementary information."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q25": {
+  "hash": "7b4b3ccdca8bd3732ee1bc6a4e8a37106115923950054430fee06ed7846215b1",
+  "votes": [
+   [
+    1,
+    "The notes explicitly pair the repeated counting method with the two geographic trends."
+   ],
+   [
+    2,
+    "Select a summary that preserves the fixed blocks and contrasting occupancy changes."
+   ],
+   [
+    2,
+    "Combine the fixed-block survey method with its contrasting counts and avoid attributing the change to the plaza."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q26": {
+  "hash": "ea7fa56f96d0558db31377045faf821a7b758ab729adc6ad7b0f245aef3603a7",
+  "votes": [
+   [
+    2,
+    "The reader must combine the paired observations over time with the study limits to assess claims about cause and duration."
+   ],
+   [
+    3,
+    "Integrate the matched sampling schedule, temporal pattern, comparison pond, and limits on causal attribution."
+   ],
+   [
+    3,
+    "Synthesize the matched sampling, temporary difference, and study limitations to distinguish an observed pattern from a causal conclusion."
+   ]
+  ]
+ },
+ "sat-3-r2-upper-q27": {
+  "hash": "e893fa4c5eef75ff720f6ec8a83aceeee2d452c7796421ea74f58980bf14954e",
+  "votes": [
+   [
+    2,
+    "Check both repair and outcome pairs while preserving the time limit on the drainage observation."
+   ],
+   [
+    2,
+    "Match both repair actions to their documented outcomes without adding claims."
+   ],
+   [
+    1,
+    "Check that each stated repair is paired with its documented outcome and that the timing matches the notes."
+   ]
+  ]
+ }
+}
