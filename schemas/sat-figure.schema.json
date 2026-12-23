@@ -264,12 +264,7 @@
         "properties": {
           "scale": {
             "minimum": 16
-          }
-        },
-        "required": [
-          "points"
-        ],
-        "properties": {
+          },
           "points": {
             "type": "array",
             "minItems": 2,
@@ -279,6 +274,9 @@
             }
           }
         },
+        "required": [
+          "points"
+        ],
         "not": {
           "anyOf": [
             {

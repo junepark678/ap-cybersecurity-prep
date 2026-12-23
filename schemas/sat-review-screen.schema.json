@@ -37,7 +37,7 @@
             "required": ["id", "hash"],
             "additionalProperties": false,
             "properties": {
-              "id": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}$" },
+              "id": { "type": "string", "pattern": "^sat-[1-5]-[a-z0-9]+(-[a-z0-9]+)*-q[0-9]{2}(?![\\s\\S])" },
               "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
             }
           }
@@ -71,7 +71,7 @@
       ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^sat-d-(?:[0-9]{4}|[1-9][0-9]{4,5})$" },
+        "id": { "type": "string", "pattern": "^sat-d-(?:[0-9]{4}|[1-9][0-9]{4,5})(?![\\s\\S])" },
         "rule": {
           "enum": [
             "prompt-similarity",
