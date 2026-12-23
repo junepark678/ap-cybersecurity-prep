@@ -20,9 +20,10 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: 'The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 Luna
-    wrote shared directions (#517). GPT-6 clarified the parallel structure in choice C for #517.'
+  statement: 'GPT-6 Luna composed the original item independently for this form. For #517 GPT-6 Luna wrote
+    the direction, developed the workshop and pigment evidence, and replaced the choices and explanations
+    with a comparison of design, execution and date (5bd998a37, b4d3a61e1 and c7504a3df). GPT-6 clarified
+    choice C and its explanation (707fb06a8).'
 fingerprint:
   task_shape: complete-with-relationship-phrase
   concept: mural-designer-attribution-evidence

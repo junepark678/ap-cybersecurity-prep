@@ -20,7 +20,10 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: 'GPT-6 Luna composed the original item independently for this form. For #517 GPT-6 Luna wrote
+    the shared direction, replaced the survey context with a limestone drying trial, and rewrote the options,
+    support and explanations (05b5f471e and 3df619f6c). Luna then revised the competing verb forms and
+    explanations (e1225a9e1).'
 fingerprint:
   task_shape: verb-tense
   concept: ongoing-coding-before-past-presentation
@@ -29,12 +32,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A conservation crew monitored how quickly a limestone sample lost moisture under controlled
-    airflow. The sample began drying when the chamber was switched on. For four hours before the
-    2022 report, technicians ______ its mass every ten minutes.'
+  - A conservation crew monitored how quickly a limestone sample lost moisture under controlled airflow.
+    The sample began drying when the chamber was switched on. For four hours before the 2022 report, technicians
+    ______ its mass every ten minutes.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
   A: measures
   B: have measured
@@ -49,24 +52,23 @@ support:
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. Had been measuring marks an activity that began earlier and continued
-    over the four hours leading up to the past report.
+  text: Choice D is correct. Had been measuring marks an activity that began earlier and continued over
+    the four hours leading up to the past report.
 - type: paragraph
   text: Choice A is incorrect. Measures does not agree with the plural subject technicians.
 - type: paragraph
-  text: Choice B is incorrect. Have measured links the activity to the present, but the sentence
-    anchors the report in the past.
+  text: Choice B is incorrect. Have measured links the activity to the present, but the sentence anchors
+    the report in the past.
 - type: paragraph
-  text: Choice C is incorrect. Measuring is a nonfinite verb form and cannot serve as the sentence's
-    main verb.
+  text: Choice C is incorrect. Measuring is a nonfinite verb form and cannot serve as the sentence's main
+    verb.
 distractors:
 - option: A
   error: subject-verb-agreement
   note: Measures does not agree with the plural subject technicians.
 - option: B
   error: present-perfect
-  note: Have measured links the activity to the present, but the sentence anchors the report in
-    the past.
+  note: Have measured links the activity to the present, but the sentence anchors the report in the past.
 - option: C
   error: nonfinite-verb
   note: Measuring is a nonfinite verb form and cannot serve as the sentence's main verb.
