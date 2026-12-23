@@ -31,38 +31,37 @@ passage:
   kind: text
   paragraphs:
   - During a humid afternoon, a power failure stopped the ventilation fans in a university greenhouse.
-    A backup generator started within a few ______ The fans soon resumed their normal speed.
+    A backup generator started within a few ______ soon resumed their normal speed.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'minutes,'
-  B: minutes
-  C: 'minutes and'
-  D: minutes.
+  A: 'minutes, the fans'
+  B: 'minutes the fans'
+  C: 'minutes,. The fans'
+  D: 'minutes. The fans'
 key: D
 support:
   quotes:
-  - A backup generator started within a few ______ The fans soon resumed their normal speed.
+  - A backup generator started within a few ______ soon resumed their normal speed.
   convention: end-of-sentence-period
 rationale:
 - type: paragraph
-  text: Choice D is correct. A period ends the first sentence after minutes, and the next sentence
-    begins with The.
+  text: Choice D is correct. A period after minutes ends the first sentence, and The fans begins a new
+    sentence.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot end the sentence before the next complete sentence.
+  text: Choice A is incorrect. A comma between minutes and the fans leaves two independent clauses joined by a comma.
 - type: paragraph
-  text: Choice B is incorrect. Without punctuation, the capitalized The incorrectly follows within
-    the same sentence.
+  text: Choice B is incorrect. Without punctuation, the two independent clauses run together.
 - type: paragraph
-  text: Choice C is incorrect. And does not fit after few and makes the sentence ungrammatical.
+  text: Choice C is incorrect. A comma followed by a period mispunctuates the sentence ending.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma cannot end the sentence before the next complete sentence.
+  note: A comma between minutes and the fans leaves two independent clauses joined by a comma.
 - option: B
-  error: missing-period
-  note: Without punctuation, the capitalized The incorrectly follows within the same sentence.
+  error: fused-sentence
+  note: Without punctuation, the two independent clauses run together.
 - option: C
-  error: faulty-conjunction
-  note: And does not fit after few and makes the sentence ungrammatical.
+  error: doubled-punctuation
+  note: A comma followed by a period mispunctuates the sentence ending.
