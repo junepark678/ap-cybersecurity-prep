@@ -313,22 +313,24 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         [step["expr"] for step in item["calculator_path"]] == ["x^2-8*x+2", "3*x"],
         "calculator plots differ from the stem equations",
     )
-    checks.need(
-        (high - Decimal(11) / 2) ** 2 == Decimal(113) / 4
-        and (low - Decimal(11) / 2) ** 2 == Decimal(113) / 4
-        and high + low == Decimal(11)
-        and (low < Decimal(5) < high)
-        and Decimal(5) ** 2 - Decimal(11) * Decimal(5) + 2 < 0,
-        "quadratic roots and between-roots sign check disagree",
-    )
-    checks.need(
-        low < Decimal("0.2") < Decimal("10.8") < high
-        and Decimal("0.2") ** 2 - 11 * Decimal("0.2") + 2 < 0
-        and Decimal("10.8") ** 2 - 11 * Decimal("10.8") + 2 < 0
-        and low ** 2 - 11 * low + 2 == 0
-        and high ** 2 - 11 * high + 2 == 0,
-        "rounded labels must be inside the below-line interval, while exact crossings are excluded",
-    )
+    with localcontext() as ctx:
+        ctx.prec = 40
+        checks.need(
+            abs((high - Decimal(11) / 2) ** 2 - Decimal(113) / 4) < Decimal("1e-36")
+            and abs((low - Decimal(11) / 2) ** 2 - Decimal(113) / 4) < Decimal("1e-36")
+            and high + low == Decimal(11)
+            and (low < Decimal(5) < high)
+            and Decimal(5) ** 2 - Decimal(11) * Decimal(5) + 2 < 0,
+            "quadratic roots and between-roots sign check disagree",
+        )
+        checks.need(
+            low < Decimal("0.2") < Decimal("10.8") < high
+            and Decimal("0.2") ** 2 - 11 * Decimal("0.2") + 2 < 0
+            and Decimal("10.8") ** 2 - 11 * Decimal("10.8") + 2 < 0
+            and abs(low ** 2 - 11 * low + 2) < Decimal("1e-36")
+            and abs(high ** 2 - 11 * high + 2) < Decimal("1e-36"),
+            "rounded labels must lie inside the below-line interval and approximate its crossings",
+        )
     rationale = " ".join(block["text"] for block in item["rationale"])
     checks.need(
         all(
@@ -470,6 +472,24 @@ def test_changed_q21_key_fails() -> None:
 
     with pytest.raises(checks.CheckFailure):
         q21(item)
+
+
+def test_q21_with_ambient_decimal_precision_60() -> None:
+    from decimal import getcontext, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 60
+        assert getcontext().prec == 60
+        q21()
+
+
+def test_q21_with_normal_decimal_precision_28() -> None:
+    from decimal import getcontext, localcontext
+
+    with localcontext() as ctx:
+        ctx.prec = 28
+        assert getcontext().prec == 28
+        q21()
 
 
 def test_changed_q21_param_fails() -> None:
