@@ -66,6 +66,8 @@ jobs:
           node --test scripts/check-release-content.test.mjs scripts/candidate-manifest.test.mjs scripts/integrated-results.test.mjs
           pnpm build:release
           node scripts/check-no-python.mjs "$APCY_BUILD_OUT"
+          (cd .. && uv run --locked --offline python -m apcy.stage_plans --output "$RUNNER_TEMP/accepted-plans")
+          node scripts/candidate-manifest.mjs "$APCY_BUILD_OUT" "$RUNNER_TEMP/accepted-plans" > "$RUNNER_TEMP/candidate.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: app-dist-${{ github.sha }}

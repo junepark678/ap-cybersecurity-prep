@@ -27,7 +27,10 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   if (releasePlansRoot) {
     if (!release) throw new Error('releasePlansRoot is only valid for release builds');
     const { releasePlans } = await import('./release-plans.mjs');
-    productionPlans = await releasePlans(releasePlansRoot);
+    // The web release compiles only after the inexpensive asset checks.
+    // Desktop packaging supplies a directory compiled outside the container.
+    const root = typeof releasePlansRoot === 'function' ? releasePlansRoot() : releasePlansRoot;
+    productionPlans = await releasePlans(root);
   }
 
   await rm(dist, { recursive: true, force: true });

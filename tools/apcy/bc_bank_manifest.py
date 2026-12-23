@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -45,16 +46,9 @@ def package_inventory(
         output = work / form["form"]
         bc_items.plan_source(form, items, base, output / "src")
         digest = versioned.compile_plan(output / "src", output / "compiled")
-        files = {}
-        for path in output.rglob("*"):
-            if not path.is_file():
-                continue
-            name = relative(path, work)
-            files[name] = sha256(path)
-            if staging is not None:
-                destination = staging / name
-                destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes(path.read_bytes())
+        files = {relative(f, work): sha256(f) for f in output.rglob("*") if f.is_file()}
+        if staging is not None:
+            shutil.copytree(output / "compiled", staging / form["form"])
         return digest, files
 
 

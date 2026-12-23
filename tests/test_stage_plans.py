@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -15,40 +16,41 @@ def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def test_proof_accepts_exact_inventory_and_rejects_missing_extra_or_changed() -> None:
+def test_compiled_inventory_must_match_proof(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(stage_plans.bc_bank_manifest, "print_paths", lambda: set())
+    proof = tmp_path / "bank.sha256"
     pinned = {"bc-1/src/plan.json": sha(b"plan"), "bc-1/compiled/plan.js": sha(b"compiled")}
-    stage_plans.verify_exact(pinned, dict(pinned), "bc-1")
+    lines = "".join(f"{value}  {key}\n" for key, value in pinned.items())
+    proof.write_text(lines)
+    read = stage_plans.bc_bank_manifest.read_proof
+    assert read(proof, pinned) == pinned
     for actual in (
         {"bc-1/src/plan.json": pinned["bc-1/src/plan.json"]},
         {**pinned, "bc-1/compiled/extra.js": sha(b"extra")},
         {**pinned, "bc-1/compiled/plan.js": sha(b"changed")},
     ):
         with pytest.raises(ValueError):
-            stage_plans.verify_exact(pinned, actual, "bc-1")
-
-
-def test_read_proof_rejects_duplicate_names_and_bad_digest(tmp_path: Path) -> None:
-    proof = tmp_path / "proof.sha256"
-    good = f"{sha(b'x')}  source/plan.json\n"
-    proof.write_text(good + good, encoding="utf-8")
-    with pytest.raises(ValueError, match="duplicate"):
-        stage_plans.read_proof(proof)
-    proof.write_text(f"{'z' * 64}  source/plan.json\n", encoding="utf-8")
-    with pytest.raises(ValueError, match="invalid"):
-        stage_plans.read_proof(proof)
+            read(proof, actual)
+    for malformed in (lines + lines, "z" * 64 + "  plan.js\n"):
+        proof.write_text(malformed)
+        with pytest.raises(ValueError, match="invalid"):
+            read(proof, pinned)
 
 
 def test_build_failure_never_publishes_partial_output(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def stop(_root: Path, _dest: Path, name: str, *_validated: bool) -> None:
-        if name == "sat-1":
-            raise ValueError("fixture digest mismatch")
-        (_dest / "plan.js").write_text("fixture", encoding="utf-8")
+    def write(_root: Path, dest: Path) -> None:
+        (dest / "bc-1").mkdir()
 
-    monkeypatch.setattr(stage_plans, "compile_bc", stop)
-    monkeypatch.setattr(stage_plans, "compile_sat", stop)
-    monkeypatch.setattr(stage_plans, "validate_roots", lambda _root: None)
+    def stop(_root: Path, dest: Path) -> None:
+        assert (dest / "bc-1").exists()
+        raise ValueError("fixture digest mismatch")
+
+    monkeypatch.setattr(stage_plans, "stage_bc", write)
+    monkeypatch.setattr(stage_plans, "stage_sat", stop)
     output = tmp_path / "new-plans"
     with pytest.raises(ValueError, match="fixture digest mismatch"):
         stage_plans.build(tmp_path, output)
@@ -80,6 +82,24 @@ def test_complete_build_preserves_compiled_assets_and_exact_directories(tmp_path
             "route-keys",
         }
         assert not any(path.is_symlink() for path in form.rglob("*"))
+        bc = form.name.startswith("bc-")
+        proof = (
+            (ROOT / "reviews/calculus-bc/batch/bank.sha256")
+            if bc
+            else (ROOT / "reviews/sat" / form.name / "proof.sha256")
+        )
+        prefix = f"{form.name}/compiled/" if bc else "package/"
+        expected = {
+            name.removeprefix(prefix): digest
+            for line in proof.read_text().splitlines()
+            for digest, name in [line.split("  ", 1)]
+            if name.startswith(prefix)
+        }
+        assert {
+            path.relative_to(form).as_posix(): sha(path.read_bytes())
+            for path in form.rglob("*")
+            if path.is_file()
+        } == expected
         for folder in ("answers", "questions", "figures", "route-keys"):
             assets = form / folder
             assert assets.is_dir()
@@ -89,37 +109,36 @@ def test_complete_build_preserves_compiled_assets_and_exact_directories(tmp_path
     assert list(tmp_path.iterdir()) == [output]
 
 
-def test_sat_manifest_rejects_malformed_reviews(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+def test_bc_manifest_rejects_changed_pin(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pin = tmp_path / "reviews/calculus-bc/batch/manifest.sha256"
+    pin.parent.mkdir(parents=True)
+    pin.write_text("0" * 64 + "  bank.json\n")
+    monkeypatch.setattr(stage_plans.bc_bank_manifest, "build_manifest", lambda *a, **kw: {})
+    with pytest.raises(ValueError, match="BC manifest digest"):
+        stage_plans.build(tmp_path, tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+
+
+@pytest.mark.parametrize("change", ["forms", "hash", "reviews", "malformed"])
+def test_sat_manifest_rejects_drift_despite_matching_proof(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, change: str
 ) -> None:
-    manifest_path = tmp_path / "reviews/sat/batch/manifest.json"
-    manifest_path.parent.mkdir(parents=True)
-    manifest_path.write_text(
-        '{"schema":"apcy.sat-bank-manifest/1","reviews":[{"path":"x","sha256":"bad"}]}',
-        encoding="utf-8",
-    )
-    monkeypatch.setattr(stage_plans.sat_blueprint, "check_root", lambda *_a, **_kw: ([], 5))
-    monkeypatch.setattr(stage_plans.sat_blueprint, "load_form", lambda *_a: ({}, []))
-    monkeypatch.setattr(stage_plans.sat_items, "load_form_items", lambda *_a: ({}, []))
-    monkeypatch.setattr(stage_plans.sat_items, "reservations", lambda *_a: {})
-    monkeypatch.setattr(stage_plans.sat_items, "check_form", lambda *_a: [])
-
-    def write_source(
-        _record: object, _items: object, _base: Path, source: Path, **_kw: object
-    ) -> None:
-        source.mkdir(parents=True)
-        (source / "plan.json").write_bytes(b"x")
-
-    def write_package(_source: Path, package: Path) -> None:
-        package.mkdir(parents=True)
-        (package / "plan.js").write_bytes(b"y")
-
-    monkeypatch.setattr(stage_plans.sat_items, "plan_source", write_source)
-    monkeypatch.setattr(stage_plans.versioned, "compile_plan", write_package)
-    proof = tmp_path / "reviews/sat/sat-1/proof.sha256"
-    proof.parent.mkdir(parents=True)
-    proof.write_text(
-        f"{sha(b'x')}  source/plan.json\n{sha(b'y')}  package/plan.js\n", encoding="utf-8"
-    )
-    with pytest.raises(ValueError, match="malformed review"):
-        stage_plans.compile_sat(tmp_path, tmp_path / "dest", "sat-1", validated=True)
+    pin = tmp_path / "reviews/sat/batch/manifest.json"
+    pin.parent.mkdir(parents=True)
+    current = json.loads((ROOT / "reviews/sat/batch/manifest.json").read_bytes())
+    stale = json.loads((ROOT / "reviews/sat/batch/manifest.json").read_bytes())
+    if change == "forms":
+        stale["forms"] = []
+    elif change == "hash":
+        stale["forms"][0]["items"][0]["item_sha256"] = "0" * 64
+    else:
+        row = next(r for r in stale["reviews"] if r["path"].endswith("sat-2/checks.yaml"))
+        row["sha256"] = "bad" if change == "malformed" else "0" * 64
+    pin.write_text(json.dumps(stale, indent=2, sort_keys=True) + "\n")
+    monkeypatch.setattr(stage_plans, "stage_bc", lambda *a: None)
+    monkeypatch.setattr(stage_plans.sat_blueprint, "check_root", lambda *a, **kw: ([], 5))
+    monkeypatch.setattr(stage_plans.sat_bank_manifest, "build_manifest", lambda *a, **kw: current)
+    with pytest.raises(ValueError, match="SAT manifest differs"):
+        stage_plans.build(tmp_path, tmp_path / "out")
+    assert not (tmp_path / "out").exists()
+    assert not list(tmp_path.glob(".stage-plans-*"))

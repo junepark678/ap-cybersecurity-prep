@@ -9,12 +9,13 @@ const release = process.argv[2] === '--release';
 if (process.argv.length !== (release ? 3 : 2)) throw new Error('usage: node scripts/build.mjs [--release]');
 const temporary = release ? await mkdtemp(join(tmpdir(), 'apcy-release-plans-')) : undefined;
 try {
-  const releasePlansRoot = temporary && join(temporary, 'plans');
-  if (releasePlansRoot) {
-    execFileSync('uv', ['run', '--locked', '--offline', 'python', '-m', 'apcy.stage_plans', '--output', releasePlansRoot], {
+  const releasePlansRoot = release ? () => {
+    const destination = join(temporary, 'plans');
+    execFileSync(process.env.UV_BIN || 'uv', ['run', '--locked', '--offline', 'python', '-m', 'apcy.stage_plans', '--output', destination], {
       cwd: resolve('..'), stdio: 'inherit',
     });
-  }
+    return destination;
+  } : undefined;
   await buildApp({ release, releasePlansRoot, loadExams: () => installedExams(release, resolve('..')) });
 } finally {
   if (temporary) await rm(temporary, { recursive: true, force: true });

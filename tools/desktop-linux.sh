@@ -323,11 +323,12 @@ step_smoke() {
 }
 
 step_evidence() {
-  local destination=${1:?supply an empty destination path} matrix commit lock
+  local destination=${1:?supply an empty destination path} matrix commit lock changed
   matrix=${APCY_DESKTOP_MATRIX:-$(cat "$CACHE/matrix/latest")}
   commit=$(git -C "$ROOT" rev-parse HEAD)
   lock=$(git -C "$ROOT" show "$commit:app/scripts/desktop-alpine/apk.lock" | sha256sum | cut -d' ' -f1)
-  [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
+  changed=$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)
+  [ -z "$changed" ] || {
     echo "release evidence requires the clean reviewed checkout" >&2; return 1;
   }
   "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock" "$INPUTS_SHA"
