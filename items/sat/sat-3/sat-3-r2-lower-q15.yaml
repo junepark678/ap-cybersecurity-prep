@@ -23,43 +23,43 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: supplementary-relative-clause-pair
+  task_shape: supplementary-date-phrase-boundary
   concept: paired-comma-boundary
   evidence_kind: syntax
   direction: interruption-boundary
 passage:
   kind: text
   paragraphs:
-  - "A local history group cataloged letters sent during a bridge construction project. Several letters described delays caused by heavy rain, and others noted when supplies finally arrived. Volunteers sorted each letter by date and checked its details against newspaper notices. The letters ______ were dried before the cataloging began."
+  - "The local archive has finished cataloging a set of letters about the town's first public library. The final letter, dated May 12, ______ describes the opening ceremony."
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ", which had been stored in a damp room,"
-  B: "; which had been stored in a damp room,"
-  C: "which had been stored in a damp room,"
-  D: "(which had been stored in a damp room,"
+  A: "1912,"
+  B: "1912"
+  C: "1912;"
+  D: "1912:"
 key: A
 support:
-  convention: paired-commas-around-supplementary-relative-clause
+  convention: paired-commas-around-supplementary-date-phrase
   quotes:
-  - "letters described delays caused by heavy rain"
+  - "The final letter, dated May 12, ______ describes the opening ceremony."
 rationale:
 - type: paragraph
-  text: "Choice A is correct. \"The which-clause adds nonessential information and must be enclosed by commas; the second comma is already supplied after the blank.\""
+  text: "Choice A is correct. The date is supplementary information within the sentence, so a comma after 1912 closes it before the main verb describes."
 - type: paragraph
-  text: "Choice B is incorrect. \"The subject and its predicate are complete around the inserted clause; a semicolon cannot set off that clause.\""
+  text: "Choice B is incorrect. Without a comma after 1912, the supplementary date phrase is not closed before the main verb describes."
 - type: paragraph
-  text: "Choice C is incorrect. \"The supplementary clause must be marked at both ends.\""
+  text: "Choice C is incorrect. A semicolon cannot separate the subject letter from its verb describes."
 - type: paragraph
-  text: "Choice D is incorrect. \"The sentence supplies a comma after the clause, not a closing parenthesis.\""
+  text: "Choice D is incorrect. A colon cannot separate the subject letter from its verb describes."
 distractors:
 - option: B
-  error: semicolon-between-subject-and-relative-clause
-  note: "Choice B is incorrect. \"The subject and its predicate are complete around the inserted clause; a semicolon cannot set off that clause.\""
+  error: missing-closing-comma-after-date
+  note: Without a comma after 1912, the supplementary date phrase is not closed before the main verb describes.
 - option: C
-  error: missing-opening-comma-for-supplementary-clause
-  note: "Choice C is incorrect. \"The supplementary clause must be marked at both ends.\""
+  error: semicolon-between-subject-and-verb
+  note: A semicolon cannot separate the subject letter from its verb describes.
 - option: D
-  error: unmatched-parenthesis
-  note: "Choice D is incorrect. \"The sentence supplies a comma after the clause, not a closing parenthesis.\""
+  error: colon-between-subject-and-verb
+  note: A colon cannot separate the subject letter from its verb describes.
