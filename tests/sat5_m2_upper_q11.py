@@ -206,127 +206,97 @@ def q14(i: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q15") if i is None else i
-    ax, ay, r1, bx, r2 = checks.inputs(
+    total, r1, ay, bx, r2 = checks.inputs(
         i,
-        "ax",
+        "sum",
+        "rhs1",
         "ay",
-        "r1",
         "bx",
-        "r2",
-        task="What is the value of x?",
+        "rhs2",
+        task=r"What is the value of \(xy\)?",
         bindings=[
-            checks.bound("stem", r"\(<<ax>>x+<<ay>>y=<<r1>>\)"),
-            checks.bound("stem", r"\(<<bx>>x−y=<<r2>>\)"),
+            checks.bound(
+                "stem",
+                r"The system below has a constant \(a\), and its solution satisfies "
+                r"\(x+y=<<sum>>\).",
+            ),
+            checks.bound("stem", r"\(ax+<<ay>>y=<<rhs1>>\)"),
+            checks.bound("stem", r"\(<<bx>>x+ay=<<rhs2>>\)"),
         ],
     )
-    checks.need((ax, ay, r1, bx, r2) == (3, 2, 20, 2, 11), "system values changed")
-    x = Fraction(r1 + ay * r2, ax + ay * bx)
-    y = bx * x - r2
+    checks.need((total, r1, ay, bx, r2) == (8, 23, 2, 2, 17), "system values changed")
+    # Addition determines a; subtraction then determines the coordinate difference.
+    a = Fraction(r1 + r2, total) - ay
+    x, y = Fraction(total + 6, 2), Fraction(total - 6, 2)
+    checks.need(a == 3 and (x, y) == (7, 1), "sum/difference solution differs")
     checks.need(
-        (x, y) == (6, 1) and ax * x + ay * y == r1 and bx * x - y == r2,
-        "substitution solution fails",
+        a * x + ay * y == r1 and bx * x + a * y == r2 and x * y == 7, "substitution/product fails"
     )
-    checks.need(
-        (ax + ay * bx) * x == r1 + ay * r2 and 2 * (bx * x - y) + (ax * x + ay * y) == 2 * r2 + r1,
-        "elimination method differs",
-    )
-    key = checks.entry_checks(i, [x])
+    checks.need((a + bx) * x + (ay + a) * y == r1 + r2, "equation addition differs")
+    checks.need((a - bx) * x + (ay - a) * y == r1 - r2, "equation subtraction differs")
     wrong = {
-        "reverses-isolated-variable-sign": Fraction(2),
-        "division-arithmetic-slip": Fraction(7),
-        "drops-remaining-variable": Fraction(9),
+        "reports-given-sum": Fraction(8),
+        "reports-difference": Fraction(6),
+        "multiplies-sum-and-difference": Fraction(48),
     }
-    for d in i["distractors"]:
-        checks.need(Fraction(d["value"]) == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(len(i["distractors"]) == 3, "three modeled errors changed")
+    for distractor in i["distractors"]:
         checks.need(
-            d["note"]
-            == {
-                "reverses-isolated-variable-sign": (
-                    "From 2x − y = 11, incorrectly rearranges to y = 11 − 2x. "
-                    "Substitution gives 3x + 22 − 4x = 20, so x = 2."
-                ),
-                "division-arithmetic-slip": (
-                    "Elimination correctly gives 7x = 42, but dividing 42 by 7 "
-                    "incorrectly as 7 produces this response."
-                ),
-                "drops-remaining-variable": (
-                    "Subtracting the equations gives x + 3y = 9, then incorrectly "
-                    "treats the right side 9 as x while ignoring the 3y term."
-                ),
-            }[d["error"]],
-            "distractor explanation changed",
+            Fraction(distractor["value"]) == wrong[distractor["error"]],
+            f"unreproduced {distractor['error']}",
         )
     return checks.record(
         "exact",
-        "eliminate y: 7x=42; substitution gives (6,1)",
-        ["substitution", "linear combination"],
-        key,
+        "add: 5(x+y)=40; subtract: x−y=6; xy=7",
+        ["equation sum and difference", "substitution"],
+        checks.entry_checks(i, [Fraction(7)]),
     )
 
 
 def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q16") if i is None else i
-    shift, power, offset, slope, intercept = checks.inputs(
-        i,
-        "shift",
-        "power",
-        "offset",
-        "slope",
-        "intercept",
-        task="What is the larger solution?",
-        bindings=[
-            checks.bound(
-                "stem",
-                r"A graphing calculator can plot both sides of the equation "
-                r"\((x-<<shift>>)^{<<power>>}+<<offset>>=<<slope>>x+<<intercept>>\). "
-                r"What is the larger solution?",
-            )
-        ],
+    shift, power, slope, intercept, subtract = (
+        Fraction(i["params"][k]) for k in ("shift", "power", "slope", "intercept", "subtract")
     )
     checks.need(
-        (shift, power, offset, slope, intercept) == (7, 2, 12, 2, 1), "intersection values changed"
-    )
-    # Graph values at the two roots, plus exact algebraic factoring.
-    roots = (Fraction(6), Fraction(10))
-
-    def lhs(x: Fraction) -> Fraction:
-        return (x - shift) ** power + offset
-
-    def rhs(x: Fraction) -> Fraction:
-        return slope * x + intercept
-
-    checks.need(
-        all(lhs(x) == rhs(x) for x in roots) and lhs(Fraction(8)) < rhs(Fraction(8)),
-        "graph intersections differ",
+        (shift, power, slope, intercept, subtract) == (7, 2, 2, 1, 25), "equation values changed"
     )
     checks.need(
-        (shift * shift + offset - intercept, -2 * shift - slope, 1) == (60, -16, 1),
-        "quadratic coefficients differ",
+        i["task"] == r"What is the larger solution when 25 is subtracted from \(k\)?",
+        "task changed",
+    )
+    # Tangency fixes k=16; shifting by 25 makes the difference equal 9.
+    roots = (Fraction(3), Fraction(13))
+    def difference(x: Fraction) -> Fraction:
+        return (x - shift) ** power - slope * x - intercept
+
+    checks.need(
+        difference(Fraction(8)) == -16 and all(difference(x) == 9 for x in roots),
+        "tangent/level intersections differ",
     )
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(6), "B": Fraction(7), "C": Fraction(10), "D": Fraction(21)},
+        opts == {"A": Fraction(3), "B": Fraction(8), "C": Fraction(13), "D": Fraction(17)},
         "options changed",
     )
-    checks.keyed(i, [k for k, v in opts.items() if v == max(roots)])
+    checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots)])
     wrong = {
         "chooses-smaller-intersection": roots[0],
-        "uses-vertex-abscissa": Fraction(shift),
-        "uses-intersection-ordinate-right": rhs(roots[1]),
+        "uses-midpoint-of-roots": Fraction(8),
+        "reports-tangent-ordinate": Fraction(17),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     path = i["calculator_path"]
     checks.need(
-        path[0]["expr"] == "(x-7)^2+12"
-        and path[1]["expr"] == "2*x+1"
-        and "greater x-coordinate, 10" in path[1]["reads"],
-        "calculator path contradicts answer",
+        path[0]["expr"] == "(x-7)^2-2*x-1" and path[1]["expr"] == "9",
+        "difference graph/level changed",
     )
+    checks.need("x=3 and x=13" in path[1]["reads"], "graph readout differs")
     return checks.record(
         "structural",
-        "intersections at x=6,10; larger is 10",
-        ["set up both graph rules", "factor x²−16x+60"],
+        "difference equals 9 at x=3,13; larger is 13",
+        ["tangent condition", "difference-level lookup"],
     )
 
 
@@ -358,7 +328,7 @@ def test_changed_key_is_rejected(fn: Any, n: int) -> None:
         (q12, 12, "supporters"),
         (q13, 13, "h"),
         (q14, 14, "left"),
-        (q15, 15, "r1"),
+        (q15, 15, "rhs1"),
         (q16, 16, "slope"),
     ],
 )
