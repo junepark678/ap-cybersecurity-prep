@@ -22,52 +22,52 @@ provenance:
   original: true
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
-  task_shape: paired-punctuation-boundary
-  concept: paired-relative-clause-delimiters
-  evidence_kind: nonessential-relative-clause
-  direction: enclose-modifier
+  task_shape: introductory-dependent-clause-punctuation
+  concept: comma-after-subordinate-opening
+  evidence_kind: dependent-clause-before-independent-clause
+  direction: mark-clause-boundary
 passage:
   kind: text
   paragraphs:
   - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
     marsh stations. Two technicians check the station labels before the data are entered, and the
-    lead verifies that each count is attached to the right tide record. The lead ______ considers
-    the field log essential for comparing sites after a high tide.
+    lead verifies that each count is attached to the right tide record. Although the technicians
+    checked each station label against its tide record before entering the measurements ______ the
+    lead researcher repeated the check when two readings looked unusually high.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: researcher, who coordinates the technicians’ sampling schedule,
-  B: researcher—who coordinates the technicians’ sampling schedule,
-  C: researcher (who coordinates the technicians’ sampling schedule),
-  D: researcher who coordinates the technicians’ sampling schedule,
+  A: ","
+  B: ";"
+  C: "."
+  D: ":"
 key: A
 support:
   quotes:
-  - Two technicians check the station labels before the data are entered
-  convention: paired-punctuation
+  - Although the technicians checked each station label against its tide record before entering the measurements
+  - the lead researcher repeated the check
+  convention: comma-after-introductory-dependent-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The option includes the head noun and both commas, correctly setting
-    off the supplementary relative clause between “lead” and “considers.”
+  text: Choice A is correct. The although-clause is dependent, so a comma closes this lengthy
+    introductory clause before the independent clause beginning “the lead researcher.”
 - type: paragraph
-  text: Choice B is incorrect. An opening em dash is not paired with the closing comma.
+  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from the
+    independent clause it modifies.
 - type: paragraph
-  text: Choice C is incorrect. The parenthesis is correctly closed, but the comma immediately after
-    it improperly separates the full subject “The lead researcher (who coordinates the technicians’
-    sampling schedule)” from the verb “considers.”
+  text: Choice C is incorrect. A period would leave the opening although-clause without an independent
+    clause, and the following word “the” is not capitalized to begin a sentence.
 - type: paragraph
-  text: Choice D is incorrect. The closing comma has no matching opening punctuation for the supplementary
-    clause.
+  text: Choice D is incorrect. A colon cannot follow the dependent although-clause because it cannot
+    stand alone as a complete sentence.
 distractors:
 - option: B
-  error: em-dash-comma-mismatch
-  note: An opening em dash is not paired with the closing comma.
+  error: semicolon-after-dependent-clause
+  note: A semicolon cannot separate the introductory dependent clause from its independent clause.
 - option: C
-  error: comma-after-closed-parenthesis
-  note: The parenthesis is correctly closed, but the comma immediately after it improperly separates
-    the full subject “The lead researcher (who coordinates the technicians’ sampling schedule)”
-    from the verb “considers.”
+  error: period-after-dependent-clause
+  note: The introductory although-clause cannot stand as a sentence, and the following word is not capitalized.
 - option: D
-  error: missing-opener
-  note: The closing comma has no matching opening punctuation for the supplementary clause.
+  error: colon-after-dependent-clause
+  note: The dependent although-clause cannot stand alone before a colon.

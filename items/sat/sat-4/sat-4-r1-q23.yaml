@@ -25,49 +25,48 @@ provenance:
     GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition-choice
-  concept: museum-sign-use-inference
-  evidence_kind: evidence-to-conclusion
-  direction: result
+  concept: museum-sign-use-qualification
+  evidence_kind: concession-to-limitation
+  direction: contrast
 passage:
   kind: text
   paragraphs:
   - A science museum tested color-coded signs that directed visitors to exhibits by age range. During
-    a busy weekend, most families selected a suitable activity within a minute, and few asked staff
-    to interpret the labels. ______, the observations suggest that visitors could use the signs
-    efficiently during the trial.
+    a busy weekend, most families selected a suitable activity within a minute, though several asked
+    staff to explain the labels. ______, the signs still helped most visitors choose an activity
+    quickly during the trial.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: For example
-  B: Instead
-  C: Meanwhile
-  D: Taken together
+  A: Meanwhile
+  B: For example
+  C: Similarly
+  D: Nevertheless
 key: D
 support:
   quotes:
-  - most families selected a suitable activity within a minute
-  - few asked staff to interpret the labels
+  - most families selected a suitable activity within a minute, though several asked staff to explain the labels
 rationale:
 - type: paragraph
-  text: Choice D is correct. Taken together signals an inference drawn from both the quick selections
-    and the few requests for help.
+  text: Choice D is correct. Nevertheless signals that the signs helped most visitors choose quickly
+    despite the fact that several still needed explanations.
 - type: paragraph
-  text: Choice A is incorrect. The sentence draws a conclusion from two observations rather than
-    giving an example.
+  text: Choice A is incorrect. Meanwhile would place the helpfulness at the same time as the preceding
+    observation without signaling the concession that some visitors still needed help.
 - type: paragraph
-  text: Choice B is incorrect. The sentence summarizes the observations; it does not replace one
-    outcome with another.
+  text: Choice B is incorrect. For example would introduce an instance of the preceding claim, but
+    the sentence contrasts the signs’ overall benefit with the requests for explanation.
 - type: paragraph
-  text: Choice C is incorrect. The sentence states an inference from the earlier observations, not
-    a simultaneous event.
+  text: Choice C is incorrect. Similarly would present another matching case, but the sentence
+    qualifies the positive result by noting that some visitors needed help.
 distractors:
 - option: A
-  error: example-transition
-  note: The sentence draws a conclusion from two observations rather than giving an example.
-- option: B
-  error: replacement-transition
-  note: The sentence summarizes the observations; it does not replace one outcome with another.
-- option: C
   error: simultaneous-transition
-  note: The sentence states an inference from the earlier observations, not a simultaneous event.
+  note: The sentence qualifies the overall benefit rather than simply placing events at the same time.
+- option: B
+  error: example-transition
+  note: The sentence qualifies the overall result rather than giving an instance of it.
+- option: C
+  error: similarity-transition
+  note: The sentence marks a limitation to the positive result rather than a matching case.
