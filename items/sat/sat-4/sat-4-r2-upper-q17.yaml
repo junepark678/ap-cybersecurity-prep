@@ -55,21 +55,23 @@ rationale:
     and the two verbs take distinct objects: “the vessel descriptions” and the following whether-clause.'
 - type: paragraph
   text: Choice A is incorrect. “Compared” is a finite verb, while “checking” is a participle; they
-    cannot serve as parallel coordinated verbs after the shared subject “One clerk.” The whether-clause
-    is left without a finite verb.
+    are not parallel forms in a compound predicate after the shared subject “One clerk.” “Checking”
+    is a participle, but it still governs the following whether-clause; the error is the faulty
+    coordination with the finite verb “compared.”
 - type: paragraph
   text: Choice C is incorrect. “Checking” is a participial phrase, not an independent clause that
-    can follow a semicolon; the whether-clause is also left without a governing verb.
+    can follow a semicolon. It can still govern the following whether-clause, so the problem is the
+    semicolon before a nonindependent phrase, not a missing governor for that clause.
 - type: paragraph
   text: Choice D is incorrect. The comma alone separates the independent clauses “One clerk ... compared
     the vessel descriptions” and “the clerk checked whether...”.
 distractors:
 - option: A
   error: nonparallel-coordination
-  note: The finite verb “compared” is incorrectly coordinated with the participle “checking,” leaving the whether-clause without a finite governing verb.
+  note: “Checking” governs the whether-clause, but it is a participle and is not parallel with the finite verb “compared” in the compound predicate.
 - option: C
   error: semicolon-before-fragment
-  note: “Checking” is a participial phrase, not an independent clause, and the whether-clause has no governing verb.
+  note: “Checking” is a participial phrase rather than an independent clause, though it governs the following whether-clause; the semicolon is the clause-boundary error.
 - option: D
   error: comma-splice
   note: A comma alone joins the independent clauses “One clerk ... compared the vessel descriptions” and “the clerk checked whether...”.

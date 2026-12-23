@@ -66,7 +66,9 @@ rationale:
     ledger; it does not move backward to an earlier event.
 - type: paragraph
   text: 'Choice D is incorrect. The same evidence does not support both claims: the ledger supports the
-    continued fee premium, but no surviving diaries establish merchants’ ranking of the road.'
+    continued fee premium across the later seasons, while surviving diaries support the claim about
+    merchants’ ranking only for the first season. The final sentence therefore draws one inference
+    from the later ledger entries and explicitly limits what can be claimed about merchants’ views.'
 distractors:
 - option: A
   error: example-for-inference
@@ -76,4 +78,4 @@ distractors:
   note: The sentence draws an inference from ledger entries across the seasons, not a backward shift to an earlier event.
 - option: D
   error: overgeneralized-evidence
-  note: The ledger supports later fee premiums but provides no record of whether merchants ranked the road as busiest.
+  note: The final sentence infers continued commercial importance from later ledger fee premiums, then explicitly says those entries cannot establish whether merchants still considered the road busiest.

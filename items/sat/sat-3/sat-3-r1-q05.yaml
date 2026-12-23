@@ -38,7 +38,7 @@ stem:
 options:
   A: to suggest that the baker chose work over supporting the sibling’s move
   B: to imply that the letters contain instructions for the bakery
-  C: to show how later events change the significance of an ordinary early action
+  C: to contrast early routine work with the later sorting of returned letters
   D: to explain that inaccurate measuring caused the bakery to close
 key: C
 support:
@@ -48,8 +48,10 @@ support:
   - the letters were returned unopened after the baker's sibling moved abroad
 rationale:
 - type: paragraph
-  text: Choice C is correct. At first the measuring is an ordinary repeated task; the later account of
-    the sibling's departure changes how readers understand the opening routine.
+  text: Choice C is correct. The opening presents the baker’s hands doing routine work before dawn;
+    the next scene places the same hands years later sorting letters returned unopened after the
+    sibling moved abroad. The opening thus establishes ordinary early work that contrasts with the
+    later handling of correspondence tied to the sibling’s departure.
 - type: paragraph
   text: Choice A is incorrect. The opening shows the baker working, but the story never says the baker
     chose work over supporting the sibling’s move.
