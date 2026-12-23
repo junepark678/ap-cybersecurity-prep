@@ -32,29 +32,27 @@ passage:
   - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
     marsh stations. Two technicians check the station labels before the data are entered, and the
     lead verifies that each count is attached to the right tide record. Although the technicians
-    checked each station label against its tide record before entering the measurements ______ the
+    checked each station label against its tide record before entering the ______ the
     lead researcher repeated the check when two readings looked unusually high.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: ","
-  B: ";"
-  C: "."
-  D: ":"
+  A: "measurements,"
+  B: "measurements;"
+  C: "measurements."
+  D: "measurements:"
 key: A
 support:
   quotes:
-  - Although the technicians checked each station label against its tide record before entering the measurements
+  - Although the technicians checked each station label against its tide record before entering the measurements,
   - the lead researcher repeated the check
   convention: comma-after-introductory-dependent-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The although-clause is dependent, so a comma closes this lengthy
-    introductory clause before the independent clause beginning “the lead researcher.”
+  text: Choice A is correct. The although-clause is dependent, so a comma directly after “measurements” closes this introductory clause before the independent clause beginning “the lead researcher.”
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from the
-    independent clause it modifies.
+  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from the independent clause it modifies.
 - type: paragraph
   text: Choice C is incorrect. A period would leave the opening although-clause without an independent
     clause, and the following word “the” is not capitalized to begin a sentence.

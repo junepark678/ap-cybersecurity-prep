@@ -22,49 +22,46 @@ provenance:
   original: true
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
-  task_shape: verb-tense-sequence
-  concept: future-perfect-before-deadline
-  evidence_kind: completion-before-future-time
-  direction: select-tense
+  task_shape: gerund-after-preposition
+  concept: gerund-as-object-of-by
+  evidence_kind: preposition-followed-by-gerund
+  direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
-    labels with a clear sealant and leave the others untreated. They place both groups outside for
-    a month, recording how much of each printed instruction remains legible after rain and sun.
-    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
-    By the time technicians install the next batch in spring, the team ______ the coating on every
-    label stock used outdoors.
+  - Technicians at a print lab apply a protective coating to some labels and leave matched labels
+    untreated. They expose both groups to the same conditions to see how much ink remains. The
+    technicians measure the coating’s effectiveness by ______ the proportion of ink remaining on
+    each treated label with the proportion remaining on its untreated counterpart.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: will have tested
-  B: will be testing
-  C: would test
-  D: is testing
+  A: comparing
+  B: compare
+  C: compared
+  D: to compare
 key: A
 support:
   quotes:
-  - By the time technicians install the next batch in spring
-  - the coating on every label stock used outdoors
-  convention: future-perfect-completion-before-deadline
+  - by comparing the proportion of ink remaining on each treated label with the proportion remaining on its untreated counterpart
+  convention: gerund-as-object-of-preposition
 rationale:
 - type: paragraph
-  text: Choice A is correct. Will have tested marks testing that will be complete before the future installation time introduced by “By the time.”
+  text: Choice A is correct. Comparing is a gerund, the verb form required as the object of the preposition “by.”
 - type: paragraph
-  text: Choice B is incorrect. Will be testing presents the testing as ongoing at the future installation time rather than completed before it.
+  text: Choice B is incorrect. Compare is a base-form verb and cannot serve as the object of the preposition “by.”
 - type: paragraph
-  text: Choice C is incorrect. Would test suggests a conditional or hypothetical action, but the passage states a planned future installation and a deadline for prior testing.
+  text: Choice C is incorrect. Compared is a past-tense or past-participial form, not the gerund needed as the object of “by.”
 - type: paragraph
-  text: Choice D is incorrect. Is testing describes an ongoing action, not testing completed before the future installation.
+  text: Choice D is incorrect. To compare is an infinitive phrase, which cannot serve as the object of “by” in this construction.
 distractors:
 - option: B
-  error: progressive-at-future-deadline
-  note: Will be testing presents an action in progress at the future installation time.
+  error: base-form-after-preposition
+  note: Compare is a base-form verb and cannot serve as the object of “by.”
 - option: C
-  error: conditional-for-planned-future
-  note: Would test suggests a hypothetical action instead of the stated testing plan.
+  error: past-form-after-preposition
+  note: Compared is not the gerund required as the object of “by.”
 - option: D
-  error: progressive-for-completed-action
-  note: Is testing does not express completion before the future installation.
+  error: infinitive-after-preposition
+  note: To compare is an infinitive, not the gerund required as the object of “by.”

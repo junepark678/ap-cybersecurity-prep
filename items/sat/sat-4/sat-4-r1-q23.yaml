@@ -25,16 +25,16 @@ provenance:
     GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition-choice
-  concept: museum-sign-use-qualification
-  evidence_kind: concession-to-limitation
+  concept: museum-sign-use-unexpected-success
+  evidence_kind: counterevidence-to-prediction
   direction: contrast
 passage:
   kind: text
   paragraphs:
-  - A science museum tested color-coded signs that directed visitors to exhibits by age range. During
-    a busy weekend, most families selected a suitable activity within a minute, though several asked
-    staff to explain the labels. ______, the signs still helped most visitors choose an activity
-    quickly during the trial.
+  - A science museum tested color-coded signs that directed visitors to exhibits by age range. Because
+    the colors looked alike in the low light of the exhibit hall, staff expected families to have
+    trouble using the signs. ______, most families found a suitable activity within a minute during
+    the busy-weekend trial.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
@@ -46,27 +46,24 @@ options:
 key: D
 support:
   quotes:
-  - most families selected a suitable activity within a minute, though several asked staff to explain the labels
+  - staff expected families to have trouble using the signs
+  - most families found a suitable activity within a minute
 rationale:
 - type: paragraph
-  text: Choice D is correct. Nevertheless signals that the signs helped most visitors choose quickly
-    despite the fact that several still needed explanations.
+  text: "Choice D is correct. Nevertheless signals that the trial result ran counter to staff’s expectation: despite the similar-looking colors in low light, most families found an activity within a minute."
 - type: paragraph
-  text: Choice A is incorrect. Meanwhile would place the helpfulness at the same time as the preceding
-    observation without signaling the concession that some visitors still needed help.
+  text: Choice A is incorrect. Meanwhile would place the finding alongside the staff’s expectation without showing that the result ran counter to it.
 - type: paragraph
-  text: Choice B is incorrect. For example would introduce an instance of the preceding claim, but
-    the sentence contrasts the signs’ overall benefit with the requests for explanation.
+  text: Choice B is incorrect. For example would present the finding as an illustration of the expectation, but the result contradicts that expectation.
 - type: paragraph
-  text: Choice C is incorrect. Similarly would present another matching case, but the sentence
-    qualifies the positive result by noting that some visitors needed help.
+  text: Choice C is incorrect. Similarly would suggest a matching case, but the families’ success contrasts with the difficulty staff expected.
 distractors:
 - option: A
   error: simultaneous-transition
-  note: The sentence qualifies the overall benefit rather than simply placing events at the same time.
+  note: The result contrasts with the difficulty staff expected rather than occurring alongside it.
 - option: B
   error: example-transition
-  note: The sentence qualifies the overall result rather than giving an instance of it.
+  note: The result contradicts the expectation rather than illustrating it.
 - option: C
   error: similarity-transition
-  note: The sentence marks a limitation to the positive result rather than a matching case.
+  note: The result contrasts with the expectation rather than matching it.
