@@ -226,40 +226,41 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q05") if item is None else item
-    difference, area = checks.inputs(
+    power, volume = checks.inputs(
         item,
-        "difference",
-        "area",
-        task="What is the banner's width, x, in feet?",
+        "power",
+        "volume",
+        task="What is the interior edge length, x, in centimeters?",
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular banner is x feet wide and "
-                "<<difference>> feet longer than it is wide. "
-                "Its area is <<area>> square feet, so x(x+<<difference>>)=<<area>>. "
-                "What is the banner's width, x, in feet?",
+                "A cube-shaped container has an interior edge length of x centimeters "
+                "and a volume of <<volume>> cubic centimeters. The volume model is "
+                "x^<<power>> = <<volume>>, where the exponent is <<power>>. "
+                "What is the interior edge length, x, in centimeters?",
                 "0",
             )
         ],
     )
-    width = Fraction(7)
+    edge = 9
     checks.need(
-        width == 7 and width * (width + difference) == area,
-        "rectangle area equation fails",
+        power == 3 and edge**power == volume and edge == 9,
+        "cube volume/cube-root calculation fails",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == width])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == edge])
     wrong = {
-        "reports-length-instead-of-width": width + difference,
-        "treats-area-as-twice-width": Fraction(area, 2),
-        "subtracts-length-difference-from-area": Fraction(area - difference),
+        "reports-square-root": Fraction(27),
+        "reports-square-base-area": Fraction(edge**2),
+        "divides-volume-by-three": Fraction(volume, 3),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(opts["B"] == 27 and 27**2 == volume, "square-root error is not reproduced")
     return checks.record(
         "exact",
-        "x(x+2)=63 gives positive width x=7 feet",
-        ["factor the quadratic", "check the positive root in the area model"],
+        "x³=729 gives the positive cube root x=9 cm",
+        ["take the cube root", "verify 9³=729"],
     )
 
 
@@ -289,7 +290,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
         (q02, "sat-5-m2-lower-q02", "a"),
         (q03, "sat-5-m2-lower-q03", "height"),
         (q04, "sat-5-m2-lower-q04", "time"),
-        (q05, "sat-5-m2-lower-q05", "difference"),
+        (q05, "sat-5-m2-lower-q05", "power"),
     ],
 )
 def test_changed_param_is_rejected(fn: Any, item_id: str, param: str) -> None:
