@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import type { TestInfo } from '@playwright/test';
 import { chooseProgram, endSection, planCard, promptPane, resumeButton, startSection } from './support/plan-flow';
@@ -35,6 +35,64 @@ const report = async (testInfo: TestInfo, form: string, mode: string, details: o
 };
 
 for (const form of FORMS) {
+  if (form === 'bc-1' && process.env.APCY_INTEGRATED === '1') {
+    test('bc-1 exported attempt rejects a damaged file and recovers in a clean context', async ({ page, appUrl, browser }) => {
+      await page.clock.install();
+      await page.goto(appUrl);
+      await chooseProgram(page, 'Calculus BC');
+      await beginForm(page, form);
+      await startSection(page);
+      const response = page.getByRole('radio', { name: new RegExp(`^${expectedKey(form, 'mcq-a', 1)}\\s`) });
+      await response.check();
+      await expect(page.getByRole('timer', { name: 'Time remaining' })).toHaveText('62:00');
+
+      const download = page.waitForEvent('download');
+      const { exportFromMore, leavePlan, resumeButton, savedPlans } = await import('./support/plan-flow');
+      await exportFromMore(page);
+      const exported = JSON.parse(readFileSync((await (await download).path())!, 'utf8'));
+      expect(exported).toMatchObject({ format: 'apcy-attempt', version: 2, examId: 'calculus-bc/may-2027/bc-1', examHash: expect.any(String) });
+      const exportedState = exported.snapshot.state;
+      const firstItem = `${form}-mcq-a-q01`;
+      expect(exportedState.items[firstItem].response).toBe(expectedKey(form, 'mcq-a', 1));
+      expect(exportedState.phase).toMatchObject({ kind: 'item', id: firstItem });
+
+      await leavePlan(page);
+      const savedBefore = await savedPlans(page);
+      await page.locator('.Home__file').setInputFiles({
+        name: 'damaged-attempt.json', mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify({ ...exported, version: 99 })),
+      });
+      await expect(page.locator('#home-outcome .Notice--warning')).toBeVisible();
+      expect(await savedPlans(page)).toEqual(savedBefore);
+
+      const cleanContext = await browser.newContext();
+      try {
+        const recovery = await cleanContext.newPage();
+        await recovery.clock.install();
+        await recovery.goto(appUrl);
+        await recovery.locator('.Home__file').setInputFiles({
+          name: 'bc-1-attempt.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)),
+        });
+        await expect(recovery.getByText('The attempt file was imported.')).toBeVisible();
+        await chooseProgram(recovery, 'Calculus BC');
+        await resumeButton(recovery, setupTitle(form), 1).click();
+        await expect(recovery.getByRole('timer', { name: 'Time remaining' })).toHaveText(/^(62:00|61:[0-5]\d)$/);
+        await expect(recovery.getByRole('radio', { name: new RegExp(`^${expectedKey(form, 'mcq-a', 1)}\\s`) })).toBeChecked();
+        const recovered = await savedPlans(recovery);
+        expect(recovered).toHaveLength(1);
+        expect(recovered[0].snapshot.id).toBe(exported.snapshot.id);
+        expect(recovered[0].snapshot.examId).toBe(exported.examId);
+        expect(recovered[0].snapshot.examHash).toBe(exported.examHash);
+        expect(recovered[0].snapshot.state.items).toEqual(exportedState.items);
+        expect(recovered[0].snapshot.state.phase).toEqual(exportedState.phase);
+        expect(recovered[0].snapshot.state.deadline).toBe(exportedState.deadline);
+        expect(recovered[0].snapshot.state.left).toBe(exportedState.left);
+      } finally {
+        await cleanContext.close();
+      }
+    });
+  }
+
   test(`${form} full sitting: every item, frozen-key tally, FRQ marks, tools, save and score`, async ({ page, appUrl }, testInfo) => {
     test.setTimeout(300_000);
     const answerRequests: string[] = [];
