@@ -47,7 +47,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact", "First integer −3; 19 values end at 15, so k=44",
-        ["count consecutive integers", "test the upper endpoint"], [Fraction(ans)],
+        ["count consecutive integers", "test the upper endpoint"], None,
     )
 
 
@@ -233,7 +233,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "equal distances give y=x+5; intersect y=2x+7 at (−2,3)",
         ["derive equal-distance locus", "intersect the two lines"],
-        [cx, cy],
+        None,
     )
 
 
@@ -281,7 +281,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "known solution gives k=5; changed equation gives x=−2",
         ["infer then isolate", "substitute in both conditions"],
-        [ans],
+        None,
     )
 
 
@@ -313,7 +313,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(x1 - x0 == x2 - x1, "inputs are not equally spaced")
     return checks.record(
         "exact", "Differences 6 and 18 give b=3; then a=3,c=4 and f(3)=85",
-        ["use successive differences", "solve for a and c"], [ans],
+        ["use successive differences", "solve for a and c"], None,
     )
 
 

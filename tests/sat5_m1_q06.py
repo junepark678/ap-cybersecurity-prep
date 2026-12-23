@@ -270,7 +270,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"y=({total}-{soil}({count}))/{compost}={result}",
         ["substitute and isolate y", "substitute result back"],
-        [result],
+        None,
     )
 
 

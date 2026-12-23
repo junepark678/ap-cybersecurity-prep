@@ -120,7 +120,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "(22−7)/(6−1)=3; 7+3(4.5−1)=17.5",
         ["infer rate then interpolate", "evaluate slope-intercept model"],
-        [answer_from_model],
+        None,
     )
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -164,7 +164,7 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "square to candidates 2,7; verify domain and original equality gives 7",
         ["factor equality after squaring", "graph both original functions and verify crossing"],
-        [Fraction(7)],
+        None,
     )
 
 

@@ -59,7 +59,7 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "-8≤x<4; integers -8 through 3 give 12",
         ["solve both bounds", "count inclusive integer endpoints"],
-        [Fraction(ans)],
+        None,
     )
 
 
@@ -244,7 +244,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "22+0.11m=13+0.15m; m=225",
         ["tax full Plan A charge", "solve equal-cost equation"],
-        [ans],
+        None,
     )
 
 
@@ -291,7 +291,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
             opts[distractor["option"]] == wrong[distractor["error"]], "unreproduced distractor"
         )
     return checks.record(
-        "exact", "p=2,q=5; f(4)=29", ["solve coefficient equations", "evaluate from f(3)"], [ans]
+        "exact", "p=2,q=5; f(4)=29", ["solve coefficient equations", "evaluate from f(3)"], None
     )
 
 

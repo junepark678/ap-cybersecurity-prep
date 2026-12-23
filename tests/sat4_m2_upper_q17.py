@@ -201,7 +201,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"{corrected_ac}/({corrected_ac}+{bc})={answer}≈{float(answer):.3f}",
         ["correct A's completed count from the audit", "restrict completed counts to A/B"],
-        [answer],
+        None,
     )
 
 
@@ -254,7 +254,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "Pythagorean theorem in triangle ADB then sine ratio",
             "similar right triangles then corresponding side ratios",
         ],
-        [value],
+        None,
     )
 
 

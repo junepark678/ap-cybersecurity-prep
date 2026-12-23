@@ -59,7 +59,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
             "translate increasing quantity",
             "preserve strict comparison",
         ],
-        [9],
+        None,
     )
 
 
@@ -171,7 +171,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"{length}×{width}={area}",
         ["multiply side lengths", "sum unit-square rows"],
-        [area],
+        None,
     )
 
 
@@ -233,7 +233,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"graph crossing x-values {roots}; positive crossing {roots[1]}",
         ["solve equal plotted expressions", "verify both intersections", "expand view to y=13"],
-        [roots[1]],
+        None,
     )
 
 

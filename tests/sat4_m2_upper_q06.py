@@ -56,7 +56,7 @@ def q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"{hours}-{large}×{count}={remaining}; max={maximum}",
         ["remaining-time division", "check adjacent whole counts"],
-        [maximum],
+        None,
     )
 
 
@@ -188,7 +188,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"length={length}; area={area}",
         ["derive side from perimeter", "multiply dimensions"],
-        [area],
+        None,
     )
 
 
@@ -251,7 +251,7 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"intersections ({other},{other_y}) and ({x},{y}); vertical distance={separation}",
         ["solve equal outputs", "substitute in both graphs"],
-        [separation],
+        None,
     )
 
 

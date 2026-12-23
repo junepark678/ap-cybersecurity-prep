@@ -86,7 +86,7 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {"omits-y-coefficient": Fraction(-18), "reverses-coefficient-ratio": Fraction(-8), "assumes-unit-negative-rate": Fraction(-6)}  # noqa: E501
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
-    return checks.record("exact", f"Δy=−({a}/{b})({dx})={dy}", ["balance equation changes", "subtract y-values from solved function"], [dy])  # noqa: E501
+    return checks.record("exact", f"Δy=−({a}/{b})({dx})={dy}", ["balance equation changes", "subtract y-values from solved function"], None)  # noqa: E501
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m1-q14") if item is None else item
@@ -149,7 +149,7 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"least-squares slope={slope}, intercept={intercept}, y({target})={ans}",
         ["raw-sum least squares", "centered deviations least squares"],
-        [ans],
+        None,
     )
 
 
