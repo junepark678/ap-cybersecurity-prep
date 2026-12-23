@@ -30,7 +30,7 @@ fingerprint:
   direction: find-area
 stem:
 - type: paragraph
-  text: A rectangular panel has a perimeter of (44) centimeters and a width of (7) centimeters. What is
+  text: A rectangular panel has a perimeter of 44 centimeters and a width of 7 centimeters. What is
     its area, in square centimeters?
 rationale:
 - type: paragraph
@@ -61,7 +61,7 @@ params:
 task: area, in square centimeters
 bindings:
 - in: stem
-  text: A rectangular panel has a perimeter of (<<p>>) centimeters and a width of (<<w>>) centimeters.
+  text: A rectangular panel has a perimeter of <<p>> centimeters and a width of <<w>> centimeters.
     What is its area, in square centimeters?
 - in: path
   text: <<p>>/2-<<w>>

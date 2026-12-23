@@ -154,8 +154,8 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular panel has a perimeter of (<<p>>) centimeters and a width of "
-                "(<<w>>) centimeters. What is its area, in square centimeters?",
+                "A rectangular panel has a perimeter of <<p>> centimeters and a width of "
+                "<<w>> centimeters. What is its area, in square centimeters?",
             ),
             checks.bound("path", "<<p>>/2-<<w>>"),
             checks.bound("path", "<<w>>*(<<p>>/2-<<w>>)"),
