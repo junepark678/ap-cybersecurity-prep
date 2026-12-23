@@ -1,0 +1,54 @@
+{
+  "sat-5-r1-q01": {
+    "answer": "D",
+    "observations": "Published fees and visible rules support transparency."
+  },
+  "sat-5-r1-q02": {
+    "answer": "C",
+    "observations": "Reticent adds intentional reserve to the portrait."
+  },
+  "sat-5-r1-q03": {
+    "answer": "A",
+    "observations": "Competing supported uses cannot both fit, complicating ranking."
+  },
+  "sat-5-r1-q04": {
+    "answer": "C",
+    "observations": "Exposed layers disclose previously hidden flood history."
+  },
+  "sat-5-r1-q05": {
+    "answer": "A",
+    "observations": "Age-group differences add detail to the aggregate."
+  },
+  "sat-5-r2-lower-q01": {
+    "answer": "C",
+    "observations": "Combined maps make the past easier to understand."
+  },
+  "sat-5-r2-lower-q02": {
+    "answer": "A",
+    "observations": "Hinges let layout change without altering order."
+  },
+  "sat-5-r2-lower-q03": {
+    "answer": "D",
+    "observations": "Faster rough-track runs overturn the prediction."
+  },
+  "sat-5-r2-lower-q04": {
+    "answer": "C",
+    "observations": "Asking where to hang the photo shares a choice; all answers are purpose infinitives and mismatch the direct question."
+  },
+  "sat-5-r2-upper-q01": {
+    "answer": "D",
+    "observations": "Later covering makes the work look younger than it is."
+  },
+  "sat-5-r2-upper-q02": {
+    "answer": "C",
+    "observations": "Familiar setting made subtly strange by altered details."
+  },
+  "sat-5-r2-upper-q03": {
+    "answer": "D",
+    "observations": "Advantage rises from 12/18 to 12/10 of bare-strip retention."
+  },
+  "sat-5-r2-upper-q04": {
+    "answer": "B",
+    "observations": "She rereads childhood details she formerly skimmed."
+  }
+}

@@ -382,7 +382,42 @@ Per free-response plan: `number` (1 to 6), `id`, `module` (`frq-a` or `frq-b`), 
 
 ### Check ledger (`schemas/bc-checks.schema.json`)
 
-`reviews/calculus-bc/<form>/checks.yaml`, protocol `bc-checks/2`, one per form for `bc-1` to `bc-5`. Each is a plan-phase ledger: the form's `blueprint_sha256`, the 48-entry inventory, a `structural` plan event `bc-N-E001` (a validator run), an independent `editorial` plan event `bc-N-E002` (reviewer `gpt-6.3-astra`, family `openai`, report `reviews/calculus-bc/batch/plan-review-r1.md`) and, until items are drafted, no rows. A slot whose `inventory` state is `drafted` may have a row with `solves: []` (author-side evidence: the `machine` record and the screens). Decision log #336 (2026-12-21), D1: only the solve-count rule is exempt for it; every other solve, status, adjudication and hash rule applies to a drafted row, and a form is complete only when no entry is `planned` or `drafted` (`bc ledger --complete`). The five forms are committed and frozen by it: an edit to a form changes its hash and the ledger reports it stale until the revision is recorded again (see "Freezing the five forms" in `docs/drafting/calculus-bc-blueprint-rules.md`). Without an `editorial` plan event of a reviewer from another model family for the current hash, `bc ledger` reports `no editorial plan event`. Top level: `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256`, `inventory`, `events`, `rows` and `findings`.
+Each form from `bc-1` through `bc-5` has a ledger at
+`reviews/calculus-bc/<form>/checks.yaml`. Its common top-level fields are
+`schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256`,
+`inventory`, `events`, `rows` and `findings`.
+
+The ledger starts with 48 inventory entries and no response rows. The
+`structural` plan event `bc-N-E001` records a validator run. The independent
+`editorial` event `bc-N-E002` records the plan review by `gpt-6.3-astra`
+(family `openai`, report `reviews/calculus-bc/batch/plan-review-r1.md`).
+Editing the blueprint makes the recorded hash stale. The current hash
+requires an editorial plan event from another model family. See the
+[freeze procedure](drafting/calculus-bc-blueprint-rules.md).
+
+Under #336 decision D1, a drafted slot may have a row with `solves: []`
+and the author's `machine` record and screens. Only the solve count is
+exempt at that stage. Status, adjudication, hash and individual solve
+checks still apply. The `bc ledger --complete` command rejects any
+`planned` or `drafted` entry.
+
+The original pilot uses `bc-checks/2`. Forms 2–5 use `bc-checks/3`.
+The [BC-1 replacement](drafting/review-model-lines.md#bc-1-series-replacement)
+uses `bc-checks/4` under #516. Only that protocol carries the following
+history fields.
+
+- The top-level `predecessor_sha256` pins the approved original pilot
+  ledger at `81f5369f`. It is distinct from the blueprint digest.
+- The two revised Euler rows carry `prior_adjudication`. Part (a) has
+  `null` because it had no earlier ruling. Part (b) preserves A008.
+  Each current adjudication binds the previous part hash and records
+  the earlier dissent. The three new series decisions also identify
+  the superseded parts.
+
+Keep `seals.yaml`, both signed tables under `solves/` and the independent
+score table under `scores/` beside the replacement ledger. The checker
+verifies their digests and matches the imported results and individual
+point awards against those files.
 
 A free-response solve records its independent `scorer` as a model and family. A numeric check for a statement records `claim` in the machine record. Its `kind` selects `sign` (the `sign` field), `order` or `interval` (the `lower` and `upper` decimal strings), or `threshold` (the `direction` and decimal `value`). The blueprint rules define how the reference and agreement limit satisfy each kind. A revising adjudication records the original dissenters as `superseded_dissenting_lines` so it can validate adjudicator independence after the row receives fresh solves.
 

@@ -1,0 +1,57 @@
+[
+  {
+    "item": "sat-3-r1-q05",
+    "item_hash": "364d413b3d90d6db367fc53743739307eedec8b7a8ee486ae9513e138c5129c8",
+    "slot_hash": "0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "The independent read favored A. C requires a retrospective significance the summary leaves vague, and the explanation of A addresses wording that is no longer in that choice.",
+    "findings": [
+      "A accurately states the opening’s function and competes with keyed C, whose added meaning is underspecified.",
+      "The rationale and distractor note reject A for claiming a lifelong preference over family, which the current choice never claims."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q06",
+    "item_hash": "b9aa9532824196236626ea14d65e6390671690007802ecdba5d7d38296cf646a",
+    "slot_hash": "6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A links intermittent local activity to the quiet-streets claim; the closing traffic comparison alone does not explain that link.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "03c8005997f729bcc7831946b590f962687c93d813a06b916424842f4ecf2e6a",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "D distinguishes the common calendar date used for comparison from each expedition’s different starting point.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q13",
+    "item_hash": "6b35910c145ecb053baa49b8065c8d1a56bcf65611531cc045c322d3e3d3aec4",
+    "slot_hash": "e2251a039b7ea9d793e2eff5866204a0613790e349b9928c1bacc9a3069d4bdf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The mirror exposes the angle from which customers can judge the seam; the apprentice peer instead changes the actual finish before market.",
+    "findings": []
+  }
+]

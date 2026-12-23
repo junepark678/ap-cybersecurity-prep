@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: f3337f9d4a466317685a15cb88a73fe7c53d6ef579fd39dd830ca3e0f1f55564
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Reducing exposed surface during heat helps conserve water."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The recurring clock accompanies and traces changes in her attitude toward leaving."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Adding an explanatory legend annotates the map."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The bridge symbol appears in the later edition and represents a later change."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Prior recoverable drying episodes are consistent with acclimation to dry conditions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The poem inventories objects, imagines their connection to relatives, then returns to the table with a new impression."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "It moves from the mill owners’ plan to farmer testimony, the shorter chosen route, and the financial halt."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Text 2 considers the original relevant but asks for later revisions as well."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The room first feels protective but later feels close and airless."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Violet caught more in both habitats, but unmeasured reach prevents identifying the cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Delegates accepted slower collection in exchange for guaranteed funds for every ward."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Cocoa husks have the fewest weeds and lowest listed soil temperature."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The dry reduction is 24/42 ≈ 57%; the moist reduction is 8/20 = 40%."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "His questions and repeated handling of the letter suggest uncertainty and hesitation."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Temporary relief seeking is plausible, but unnamed aggregate totals cannot track individual households."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The unpunctuated infinitive to see expresses the purpose of checking the label."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma and although correctly introduce the contrasting dependent clause."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The commas enclose the appositive and separate the introductory because clause from the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Spread is parallel to coat and align in the infinitive series."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Will expresses the future evaluation after next spring’s outdoor phase begins."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Because introduces the complete explanatory clause that follows."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The singular subjects revision and line take makes and retains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The two observations jointly support the conclusion about efficient use."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "Thus introduces the cautious inference drawn from the three branch comparisons."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "It names the phonograph and explains how the stylus formed grooves on the rotating cylinder."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "It gives the three-building setting, twelve-week duration, and measured landfill reduction."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "It explains movement between water levels and contrasts closure with 146 passages after reopening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

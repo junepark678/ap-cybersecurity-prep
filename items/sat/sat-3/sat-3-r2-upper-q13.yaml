@@ -20,10 +20,12 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'GPT-6 Luna independently wrote the passage, question, choices and explanations for this
+    form. During #517 Luna restored the original short direction in 9e6c4727 after review found an unintended
+    hint in the proposed revision.'
   registered:
-    people: [Selma]
+    people:
+    - Selma
 fingerprint:
   task_shape: infer-purpose-from-response
   concept: repair-judgment-depends-on-interior-view

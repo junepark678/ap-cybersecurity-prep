@@ -465,6 +465,23 @@ RULE_CASES: list[tuple[str, str, Callable[[dict[str, Any]], None], str]] = [
         swap_text("t = 4", "t = 5", lambda i: part(i, "a")["stem"][0], "text"),
         "item binding",
     ),
+    (
+        "a changed shift in the second series",
+        "bc-1-frq-b-q04",
+        swap_text("t-1", "t-2", lambda i: part(i, "b")["stem"][0], "text"),
+        "item binding",
+    ),
+    (
+        "a changed upper grid inequality",
+        "bc-1-frq-b-q04",
+        swap_text(
+            r"<\frac{k+1}{100}",
+            r"\le\frac{k+1}{100}",
+            lambda i: part(i, "c")["stem"][0],
+            "text",
+        ),
+        "item binding",
+    ),
     ("a param no binding uses", Q02, add_unused_param, "item binding"),
     ("a param name used in two scopes", Q02, reuse_name, "item params"),
     (

@@ -1,0 +1,90 @@
+{
+  "sat-1-m2-upper-q01": {
+    "answer": "C",
+    "observations": "Graph crosses at -1 and 5."
+  },
+  "sat-1-m2-upper-q02": {
+    "answer": "D",
+    "observations": "Multiply by 4/3, then add 8."
+  },
+  "sat-1-m2-upper-q03": {
+    "answer": "C",
+    "observations": "Rectangle contributes 80 and the top triangle contributes 60."
+  },
+  "sat-1-m2-upper-q04": {
+    "answer": "9/20",
+    "observations": "There are 27 student cyclists among 60 cyclists."
+  },
+  "sat-1-m2-upper-q05": {
+    "answer": "C",
+    "observations": "Height zero gives roots -2 and 8, with positive elapsed time 8."
+  },
+  "sat-1-m2-upper-q06": {
+    "answer": "6",
+    "observations": "Labeled points give slope 3 and extrapolated intercept 6."
+  },
+  "sat-1-m2-upper-q07": {
+    "answer": "5/2",
+    "observations": "Intersections occur at x=3 and 13, so midpoint x=8 is 2.5 from vertex x=5.5."
+  },
+  "sat-1-m2-upper-q08": {
+    "answer": "A",
+    "observations": "Intercepts are 9 and -5, both satisfying 5x-9y=45."
+  },
+  "sat-1-m2-upper-q09": {
+    "answer": "C",
+    "observations": "Corresponding sides are 6 and 10, so scale area by (10/6)²."
+  },
+  "sat-1-m2-upper-q10": {
+    "answer": "B",
+    "observations": "Inside product is 3x²y, which cubes and reduces to 3x⁵y."
+  },
+  "sat-1-m2-upper-q11": {
+    "answer": "7.2",
+    "observations": "Nitrogen balance gives rich-to-lean ratio 3:2 and rich mass 7.2."
+  },
+  "sat-1-m2-upper-q12": {
+    "answer": "D",
+    "observations": "Half the interval width is 1.4 and the target is the field population mean."
+  },
+  "sat-1-m2-upper-q13": {
+    "answer": "B",
+    "observations": "(2a-3)²=49 gives a=-2 and 5."
+  },
+  "sat-1-m2-upper-q14": {
+    "answer": "A",
+    "observations": "The right triangles have hypotenuses 17 and 25. Sine subtraction gives (20·15-15·8)/(25·17)=36/85."
+  },
+  "sat-1-m2-upper-q15": {
+    "answer": "B",
+    "observations": "The two substitutions impose -5≤k<-3."
+  },
+  "sat-1-m2-upper-q16": {
+    "answer": "A",
+    "observations": "Both quadratics have two real roots, with respective products -5 and 5."
+  },
+  "sat-1-m2-upper-q17": {
+    "answer": "A",
+    "observations": "Matching coefficients gives 3a=b+23 and b=5-4a, so a=4 and b=-11."
+  },
+  "sat-1-m2-upper-q18": {
+    "answer": "8/3",
+    "observations": "Exponent equality is k/4+k-2-1/2=5/6."
+  },
+  "sat-1-m2-upper-q19": {
+    "answer": "B",
+    "observations": "Random sampling supports district association and self-selection leaves cause undetermined."
+  },
+  "sat-1-m2-upper-q20": {
+    "answer": "C",
+    "observations": "Radius 13 and center (3,-2) at distance 5 from the line give chord 24."
+  },
+  "sat-1-m2-upper-q21": {
+    "answer": "C",
+    "observations": "Constraints give y≤4 and x+9y≤14+7y≤42, attained at (6,4)."
+  },
+  "sat-1-m2-upper-q22": {
+    "answer": "D",
+    "observations": "Two-step multiplier is 1/9, so going back two steps from 18 gives 162."
+  }
+}

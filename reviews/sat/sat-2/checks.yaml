@@ -8,7 +8,7 @@ rounds:
   report: reviews/sat/batch/all-forms.md
   covered_items:
   - id: sat-2-r1-q01
-    hash: f12ae6ffefb62b92e4933cdeae7f77012c09cb5363d2e644f9cc6834971cbe73
+    hash: 4cf5ea8f242e8415676bc6ea7bf7518a65a7d88eb6c1602deb869f1b795d23aa
     full_solve: true
     slot_hash: d08ac23f8d9dfedfa0c721b15dc52ac22a882d55d7b4270e08d0e7045c4173e7
     author: gpt-6-luna
@@ -19,7 +19,7 @@ rounds:
       evidence_kind: policy-effect
       direction: fair-access
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -27,18 +27,18 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q02
-    hash: ede4e9795cb768a0e74400dbf9da5a5f0501a4eb3d321b8e636092a08d944648
+    hash: 0b1885db6e07a7cf0e76ef58588f28dea4db9734c3c61fdee8ae75a469bda430
     full_solve: true
     slot_hash: 11eae15809b6a93742dc52493d67ba67e0d9ef456df1fe9248a18b3151ed0266
     author: gpt-6-luna
     provenance: original
     fingerprint:
       task_shape: contextual-word-choice
-      concept: greenhouse-light-adaptation
+      concept: purposeful-preparation-for-anticipated-visitor
       evidence_kind: purpose-specific-evidence
-      direction: separate-growth-from-tolerance
+      direction: infer-deliberate-preparation-from-later-arrival
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -46,7 +46,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q03
-    hash: 814dfeb3059625d866c8f2642f60ac0896c3597428aa766cdaa84ddbec64d83d
+    hash: e5a677e386342c6100f234b55eae0a05f4f6f7762e0127067bf06f76600a1d4c
     full_solve: true
     slot_hash: e8fd2178543afcf97f0110db04aecfdf3923acf9e6a2eabbbd63e58079db81e9
     author: gpt-6-luna
@@ -58,14 +58,14 @@ rounds:
       direction: identify-uneven-attenuation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: medium
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q04
-    hash: e351ec90c0a4b9963db82e7ae5425c88c52dfbccfd5c5db15133b5d268f72104
+    hash: ca266f9575aa31f54356b2b4904ed5e0d7d8b6b0cc89f09c9cd851919b08798c
     full_solve: true
     slot_hash: 98eb62e05ea97de5e94c430ce536b83d408024a4b9bda91ef0b9233af70af1e7
     author: gpt-6-luna
@@ -84,7 +84,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q05
-    hash: fde6d55d28331fcb87ad69a75d5baf8012dff18079da48852e5f8fee5dbb5014
+    hash: 15ee65d2bd701d793bc713bb160690c5778264d5935ac51ae82143090b3725d9
     full_solve: true
     slot_hash: af8fa47ece5ca9d6fbc367c024ccf55897798621bb7cf1b2ac58b570365b3b24
     author: gpt-6-luna
@@ -95,7 +95,7 @@ rounds:
       evidence_kind: compatible-materials-plus-restoration-chronology
       direction: withhold-attribution
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -133,7 +133,7 @@ rounds:
       evidence_kind: access-problem-and-two-fixes
       direction: distinguish-tray-comparison-from-record-purpose
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 2
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -209,7 +209,7 @@ rounds:
       evidence_kind: paired-site-duration-bars
       direction: identify-consistent-time-advantage
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 10
+    elapsed_seconds: 17
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -228,7 +228,7 @@ rounds:
       evidence_kind: paired-medium-water-measurements
       direction: compare-baseline-and-later-values
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 12
+    elapsed_seconds: 6
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -293,7 +293,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q16
-    hash: f71b77e70afab4b2cd2a6a156aca8f859e0261175be303848bd5b4dec98237b7
+    hash: c8a181a440ed05ad73ab93414a21874a86c796452db54bea0a191bfc80b872c5
     full_solve: true
     slot_hash: d88ac6db7ee8461d2987ec82058cf49b9ab287826ff157fd240d9b57d01d4cd7
     author: gpt-6-luna
@@ -312,7 +312,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q17
-    hash: 09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0
+    hash: 1318b91c0dac1429694fa67e0288b943439c4fbc90ec828c5cb58474b8f9f826
     full_solve: true
     slot_hash: 7105019fc835b27ef4c41c0e15292850e7b9e758a3dff5091e0343a8120afdf2
     author: gpt-6-luna
@@ -324,14 +324,14 @@ rounds:
       direction: distinguish-internal-comma-from-series-semicolon
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: medium
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q18
-    hash: de08fe9d7d5d49eb0b64c06e9321679dca4b3162e21e4a707104f49c563e8be9
+    hash: 994060f62e5ce6d835243d3a3f232be2c9cebb3573960d5c042e2eef9ee72d05
     full_solve: true
     slot_hash: 919a5acb300c8a2e627696129b60d5a55da422fa80bbcee58f540bcdb82c8501
     author: gpt-6-luna
@@ -350,7 +350,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q19
-    hash: 0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c
+    hash: 39dfd328bc7603b69348fdf046709cf5892221db76639e53975fa82f879aa7e9
     full_solve: true
     slot_hash: 3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0
     author: gpt-6-luna
@@ -361,7 +361,7 @@ rounds:
       evidence_kind: compound-subject
       direction: use-subject-form
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -369,7 +369,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q20
-    hash: e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62
+    hash: 66adb543a64719fdebd62034ce8930568a0da5ef7a54ccb766d0a980f3378baf
     full_solve: true
     slot_hash: 6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935
     author: gpt-6-luna
@@ -388,7 +388,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q21
-    hash: 763dbe7112566df2a6243bb46665cc1b0ac4e484e11a2761bd3cf9c033604aeb
+    hash: 6af449e9536962e4cb603f718d6a57c6001a94f8643ba5504c906392bd6bd2b6
     full_solve: true
     slot_hash: fbaeb1aadebc3a91b4b315b169c28ab1e2fa248b3ec98b4896e72feac9f60e02
     author: gpt-6-luna
@@ -399,26 +399,26 @@ rounds:
       evidence_kind: postverbal-plural-subject
       direction: conventions
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 6
-    review_band: medium
+    elapsed_seconds: 3
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q22
-    hash: 2a9a8bb5d927a2342622508977dfbcc4935c41919cabf3e4a9efb38d9121e3d2
+    hash: aaab6efdd14b4cc91eb0438dfd928912805ab60b87bf564e91d33112ab37dbb4
     full_solve: true
     slot_hash: 98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066
     author: gpt-6-luna
     provenance: original
     fingerprint:
       task_shape: sentence-completion
-      concept: verb-form-from-sequence-and-subject-number
-      evidence_kind: event-timing-plus-subject-agreement
-      direction: select-form-fitting-both-cues
+      concept: fronted-restrictive-adverbial-inversion
+      evidence_kind: fronted-only-after-time-adverbial
+      direction: select-clause-with-inversion-after-restrictive-adverbial
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 4
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -426,7 +426,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q23
-    hash: a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750
+    hash: 5c9f95386be81d4293778daecc667cec1a922c3a7ef0553abc7814308b8b5164
     full_solve: true
     slot_hash: 5832737ada959d62a1d2341d26fffd848bccd9fff5d9ae4dbd7250948b0696df
     author: gpt-6-luna
@@ -437,7 +437,7 @@ rounds:
       evidence_kind: dated-rail-arrival-records
       direction: inference-from-timing
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 5
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -445,18 +445,18 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q24
-    hash: 209439bc281a4c7908e096eaa2cd8785e4c580fe37c4d86931ce3c4d37ec73fd
+    hash: 3dd50455945bb90f1951b08d9e1f12827d2bad016a9043d7a63505fd7c90097c
     full_solve: true
     slot_hash: fc66a9c21f27e0f7b788847cf3758154d9894589f404c703e5d5ccaaa74b1d24
     author: gpt-6-luna
     provenance: original
     fingerprint:
-      task_shape: sentence-completion
+      task_shape: choose-transition-and-conclusion
       concept: reversible-adhesive-trial-choice
       evidence_kind: method-and-result
-      direction: conventions
+      direction: infer-trial-selection-from-adhesive-criteria
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -464,7 +464,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q25
-    hash: c73cc28d3e25686f6c5f69e5f4c0f726b4df970e7ca534152ce6cada8876ebab
+    hash: 4336846eb225e7a593a991eea469f3e8e0e1dbff11ada964fe856ff59164a658
     full_solve: true
     slot_hash: 20d64366e8fa0b7a8f8b2c75e26c6f0c3d75ceef884796b659cb545506b28ec3
     author: gpt-6-luna
@@ -475,7 +475,7 @@ rounds:
       evidence_kind: selected-notes
       direction: access-and-preservation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 5
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -483,7 +483,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q26
-    hash: 4ae1fbfbf267585330e10406840f49a71313691e3fe741cd28948d940628c92d
+    hash: b5db760b5497e750f224962f8f92c46e313d43d354bd21f0978a90a31dd49b14
     full_solve: true
     slot_hash: b0dc89c6ded6b3931f8f6b11d842242689903e3939ce6b48a5a1a85bc21eb1ea
     author: gpt-6-luna
@@ -502,7 +502,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r1-q27
-    hash: b0253eaab94b14d664da3280de94ca50ca7a22a275055af01af8ce943b7358fc
+    hash: 031f20f41c218490abae4cc8fcc50ddc0d830aefeca3d1f96375aaae18ab84f5
     full_solve: true
     slot_hash: 82f77ab07f506dbd0c786ac50236c229eccfa133b4cc174481b4525ed503bc3b
     author: gpt-6-luna
@@ -521,7 +521,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q01
-    hash: d484cfbd27cb115f6f63bfa8a3d0631e507e379de7ec52f388ac8151a82f05c5
+    hash: 50410465711acb36f19a12e14848f258fe4f41d697bd46de8c9379afd2df49c7
     full_solve: true
     slot_hash: 303bfd884029808302cdac0ff9b30558a46603262def15271e20f9ba9ececbe0
     author: gpt-6-luna
@@ -540,7 +540,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q02
-    hash: 4e0342919dabad1f24a5fd2de0bc70c44df3011ad958287dabb67377844a8f39
+    hash: 4bebdfbeab034a473a0c5b7dc1a36b41f41cd064a6dab6b209d7c7ee876ee4bf
     full_solve: true
     slot_hash: 2d5d01706d9f480fa56371253937a072843eafbaa0716469fdce7f5333e619d8
     author: gpt-6-luna
@@ -551,7 +551,7 @@ rounds:
       evidence_kind: selected-details
       direction: minimal-description
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 2
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -559,7 +559,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q03
-    hash: f2621539e039caa348f5935ef7acee5ed3a2c5f3b05e6e21b3bf4ac34b3aab53
+    hash: 3a235c607dfb758b06f346900c41eb1b90cd09c229d9ae8dc6446d210841bf1e
     full_solve: true
     slot_hash: 87cff07480af4498b65e6aa6977885f02a52d17c52ed5c236744be5348f21588
     author: gpt-6-luna
@@ -571,14 +571,14 @@ rounds:
       direction: reduce-transfer
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: medium
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q04
-    hash: a3e4b784ab7fed1d124b015c58534a85d8f76c47b47158c04e244d65cf3c2f37
+    hash: 091a0b4b9ff070d3a375844ebe1bc82f656b1de5b3945899d70c02440b8d61e8
     full_solve: true
     slot_hash: 45dda52a628751e033e02fde895d78e5f9bb095786d3f9283c84f6e6bc2f95fe
     author: gpt-6-luna
@@ -597,7 +597,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q05
-    hash: 59119050afa173986ad52c15f3a6a50e0353925fd4ce4ea51ba6b72913c15e4b
+    hash: 191f6690064cc34228776e686fec68e1290871fb103c7b5240c9466a02568f8f
     full_solve: true
     slot_hash: 782acc2fc9f2f6576984509ef64cb9e39a38fb77217113c4e1aca9336b094c4c
     author: gpt-6-luna
@@ -608,7 +608,7 @@ rounds:
       evidence_kind: preceding-action
       direction: interpretive-conclusion
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 4
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -627,7 +627,7 @@ rounds:
       evidence_kind: records-and-plans
       direction: dual-function-conclusion
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 5
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -646,7 +646,7 @@ rounds:
       evidence_kind: movement-and-survival
       direction: qualified-support
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -673,7 +673,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q09
-    hash: 8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b
+    hash: b937ff1d0878b64e32e2512cac57afa7f4b0dae3df3a6d0dc0b26688888db3de
     full_solve: true
     slot_hash: 4da76e64e1d0dcc7e023d36d9af82a65c0900b47c1c3ea79dd0a94802a19a35a
     author: gpt-6-luna
@@ -703,7 +703,7 @@ rounds:
       evidence_kind: matched-control-residue-results-after-repeated-cycles
       direction: identify-treatment-specific-delayed-effect
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -722,7 +722,7 @@ rounds:
       evidence_kind: matched-time-comparison
       direction: compare-retention
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 4
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -741,7 +741,7 @@ rounds:
       evidence_kind: before-after-counts
       direction: compare-change
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 7
+    elapsed_seconds: 6
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -787,7 +787,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q15
-    hash: 6b85b64c05ba5f282349528d0f1472d1e1191efe900839ece00b32023683dc4c
+    hash: 9c03b6ede57efd0305bc5797137985eb616d7b29f5ddb4e2b5a53a04e2ab7f73
     full_solve: true
     slot_hash: b53c3e8e1225c073c0acc48afbb7a4a16ed4a8defa98c58455c6fa1e639ecdf8
     author: gpt-6-luna
@@ -798,7 +798,7 @@ rounds:
       evidence_kind: parallel-list
       direction: punctuation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -806,7 +806,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q16
-    hash: 3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0
+    hash: 0a25fc4650bb3137837f0dadf8c4b0a0c621fa02a9eb53fdf19051df06401629
     full_solve: true
     slot_hash: 524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56
     author: gpt-6-luna
@@ -825,7 +825,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q17
-    hash: ee046d4d7a0d01b87e5acd3febc55f6dd34ca07cd26ba72a8d2e563cb3eade2c
+    hash: 44d8a63579d40e3694b1a6738939e63dbd3f0ee11cb19435e8034323900fdf0e
     full_solve: true
     slot_hash: f03e609f2c235da89701ec15f431e3ed3393f067a588387b5758176a5ca7bbb0
     author: gpt-6-luna
@@ -836,7 +836,7 @@ rounds:
       evidence_kind: restoration-record
       direction: restrictive-attachment
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 4
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -844,7 +844,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q18
-    hash: 6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be
+    hash: 6ca97dd0a6900f174fe5147bb42820bf5e5cdcc2607fb4bb34274f3ffc6f2984
     full_solve: true
     slot_hash: a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471
     author: gpt-6-luna
@@ -863,7 +863,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q19
-    hash: 4770cb38dae560147334d3694697acd9cfd9ec10ff28249a7765c9e5a25c1c92
+    hash: 5763973cc02cda4e5f9753969f1ef18fde1ef51faffe2905897612935a245519
     full_solve: true
     slot_hash: 4e08e0639589e2c3d892f944df0cd92aedd3b08787401bd8fcfb944ac30bf7b9
     author: gpt-6-luna
@@ -874,7 +874,7 @@ rounds:
       evidence_kind: past-tense
       direction: auxiliary-choice
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 2
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -882,7 +882,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q20
-    hash: b6b21c1f21daa6102523ba97db08fc4d679400241323946e695dee2b83cf3a9e
+    hash: 67518626e342a1daf5459decb3912db53b94171ff4b3393327f30d324af0d780
     full_solve: true
     slot_hash: 761b614d0c965ae1b205b366cd542144dbaafb840a68cbc8768470706b09a6c3
     author: gpt-6-luna
@@ -901,7 +901,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q21
-    hash: 0915136e7300070d25ae4bb616b6ffbce30119fc35a9790d84a13c5eac8213da
+    hash: ba9489167060553b4d88b54533abb212f3354f891f1e6e41eac1f5a5fa1b710a
     full_solve: true
     slot_hash: 6569151b6ae8ed4a54730725a60fc2e51a7e7795a18091db96a59c21e7816914
     author: gpt-6-luna
@@ -912,7 +912,7 @@ rounds:
       evidence_kind: visible-marking
       direction: causal-connection
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 5
+    elapsed_seconds: 4
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -920,7 +920,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q22
-    hash: 4638ee692be7de5464a7a26761f8fb208d72ca2b4ab508f1f3d1278e8c6d1a61
+    hash: 81cf3585ad8bdb92ceeace73d98b5086301fc8b806cb5aac573ab43b1902bad1
     full_solve: true
     slot_hash: 1ad02523311420d71af8b096206c23c79a77e93bd4f413f4853a334e999f263f
     author: gpt-6-luna
@@ -932,14 +932,14 @@ rounds:
       direction: qualified-plan
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: easy
+    review_band: medium
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q23
-    hash: 63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c
+    hash: 00cddf2ac60b46fda81a4c6c92e9722719952776f7c7b95c1fe321d34510b477
     full_solve: true
     slot_hash: 268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f
     author: gpt-6-luna
@@ -958,7 +958,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q24
-    hash: b0fa659954bf4a929f8624679c82f1b7b028220e3dd3b3e023842fcb3e80d059
+    hash: d99c8efa62da394140512d5eab71cccdba14dda6af68f09b6c37b4a97a24b92c
     full_solve: true
     slot_hash: 79872323eef116157edbd0fcc12855441f1463515a47f2ac201128923717e845
     author: gpt-6-luna
@@ -969,7 +969,7 @@ rounds:
       evidence_kind: repeated-pattern
       direction: social-interpretation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 5
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -977,7 +977,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q25
-    hash: 1886e32c761b4d57b9cb5d3ddbc7cba449537064fc768d6e0b7b81bd65179d80
+    hash: 70c916eda924d829a368eda8018e171541f21ca2b9ea0bed297d88ecde768627
     full_solve: true
     slot_hash: 2f7aec0330c1dc745a0c4d2202d19aa52055bc954f4919fb0a832c64fb7ae7a7
     author: gpt-6-luna
@@ -988,7 +988,7 @@ rounds:
       evidence_kind: dated-process-sequence
       direction: earlier-fabrication-to-later-installation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -996,7 +996,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q26
-    hash: 8b96d0e9e39ad929232edd8dda8e39c03ef98aa7d68da3ccd37da705aa59f0be
+    hash: 6754715738b83a5e1ca562f9dee94eb4da1fdacd154cf5681bb70ad691fb7fb5
     full_solve: true
     slot_hash: 339379c7e3c206de22525509db7de6dcdd379202d97e1f49b26577245af212b1
     author: gpt-6-luna
@@ -1015,7 +1015,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-lower-q27
-    hash: 7528f790f82211f7f8b201ef647a276c09821f482a21b58a33a7b173c1f4e508
+    hash: 9c2ccb36270f686df462a64e24e1475500f41874d11553c84f12173ebfd6f1a5
     full_solve: true
     slot_hash: 249f85144751b98ed2e296e2a1d86dc7b23036668cd0e94a3a1517c3dc440e90
     author: gpt-6-luna
@@ -1034,7 +1034,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q01
-    hash: 4f506f1f651dcea9d709490ef2b6bbe683ef031c0dd806d64180c089ecfa4a5e
+    hash: d2fa75dd5c8c6548eeb86ac48d54f7601cbc965308e496fff912bc0ecc33704a
     full_solve: true
     slot_hash: 08a778a121caf3276797e882d8bef8630b535113e4f2c1023faac6c63640ba92
     author: gpt-6-luna
@@ -1053,7 +1053,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q02
-    hash: 9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1
+    hash: bee7ceb640c035dc73aa1eb52123a29b99986afe6eaca938346215c15686880c
     full_solve: true
     slot_hash: 1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154
     author: gpt-6-luna
@@ -1072,7 +1072,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q03
-    hash: bc35d8885d5d5742a819af3dec28536aea379a6965536c19873c0f354f524a0a
+    hash: 39d07b72b83a64b9c30c0a09badc05f11e4743ad322aba8e652ab114db0c22ac
     full_solve: true
     slot_hash: 047043c61fca97f649db09f1ef8c03d026c4b6a3683c011bbcf51b4d3eac36a9
     author: gpt-6-luna
@@ -1091,7 +1091,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q04
-    hash: 2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1
+    hash: b54fff8a55dadfe6d5863d99f52e74d5310741ddd217d64c33acffaf1e8c4576
     full_solve: true
     slot_hash: 85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf
     author: gpt-6-luna
@@ -1099,7 +1099,7 @@ rounds:
     fingerprint:
       task_shape: contextual-completion
       concept: evidence-based-theater-restoration
-      evidence_kind: documented-design-evidence
+      evidence_kind: documented-earlier-form-and-distinct-building-phase
       direction: historical-fidelity
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
@@ -1148,7 +1148,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q07
-    hash: 643b5b2d0809c64932847d42522b709c0c94c8affb2f1d91d258e0f81443ca7a
+    hash: 2e1cd4d7160b67b5d5b89012a7c502a01b475dec04aa0e9229a2a43f84f535fb
     full_solve: true
     slot_hash: 8cdb6df55b3dfeddd6f68ee5d6a17200ce64c65c0985246ddc3561ee9a01531f
     author: gpt-6-luna
@@ -1160,14 +1160,14 @@ rounds:
       direction: conditional-not-routine-use
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: medium
+    review_band: hard
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q08
-    hash: 83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce
+    hash: 846f68b7019e8a96edcfc86aea72bbffa2021ae68f7934246963764bd8f2b4b2
     full_solve: true
     slot_hash: 525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390
     author: gpt-6-luna
@@ -1216,7 +1216,7 @@ rounds:
       evidence_kind: comparative-follow-up-design
       direction: control-handling-confound
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
+    elapsed_seconds: 2
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1235,7 +1235,7 @@ rounds:
       evidence_kind: table-counts
       direction: pooled-versus-stratified-count-comparison
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 12
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1254,7 +1254,7 @@ rounds:
       evidence_kind: two-district-bar-graph-and-concurrent-form-change
       direction: calculate-point-changes-and-limit-causal-scope
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 9
+    elapsed_seconds: 16
     review_band: hard
     answer_ok: true
     rationale_ok: true
@@ -1273,7 +1273,7 @@ rounds:
       evidence_kind: variant-document-and-copyist-note
       direction: probable-revision-uncertain-scope
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1292,7 +1292,7 @@ rounds:
       evidence_kind: participation-versus-representation
       direction: targeted-review-provisional-status
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: hard
     answer_ok: true
     rationale_ok: true
@@ -1300,7 +1300,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q15
-    hash: 02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366
+    hash: 96c0797e6a15e8c57a041feec48c844a0f43a5b55b76adc87b747cc7297c1510
     full_solve: true
     slot_hash: 2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7
     author: gpt-6-luna
@@ -1319,7 +1319,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q16
-    hash: 3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93
+    hash: 9f4749f546d647e5193ddaf32a4144dbb5260dcc21f39bbeef3e18cc70f68839
     full_solve: true
     slot_hash: 241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0
     author: gpt-6-luna
@@ -1338,7 +1338,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q17
-    hash: 9f4175bf9421f61f5aea4ba7af141dc56f3c590d0e9231b3e606053f85027d43
+    hash: 2237e804fb38dd1f7ae0b5e4f80857bb31d1fabde4ba4d86ff60f5ab47ffdb10
     full_solve: true
     slot_hash: 1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564
     author: gpt-6-luna
@@ -1349,7 +1349,7 @@ rounds:
       evidence_kind: clause-boundary
       direction: enclose-interruption-and-resume-main-clause
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1357,7 +1357,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q18
-    hash: 922c0e2f5116ad3aea3b47c509a1575f2ffeaacdc990f46aff971c3367849929
+    hash: c7eee7b7d7a407249af8c04a6f7d70a2db13956a81223a4bb875b2035504138d
     full_solve: true
     slot_hash: 8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743
     author: gpt-6-luna
@@ -1368,15 +1368,15 @@ rounds:
       evidence_kind: list-structure
       direction: general-to-specific
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 3
-    review_band: medium
+    elapsed_seconds: 2
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q19
-    hash: 13bc830b46c008f775c8f4325c27ab7f09bf26a432bb33bac49fa0e59fd78ad2
+    hash: 0f3ba6384742892442f1212bcbab68e7a90366e7398548bf959dc3bfa3edda1b
     full_solve: true
     slot_hash: 00e5f41a9b81eea755a60c3d0cb786257d8175411e4128140c02781e560797ee
     author: gpt-6-luna
@@ -1395,7 +1395,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q20
-    hash: a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2
+    hash: 011b75d4e5751f32294265a049fe7245f96f18e1d5f331b3154ac6544c10ca0a
     full_solve: true
     slot_hash: f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441
     author: gpt-6-luna
@@ -1414,7 +1414,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q21
-    hash: bc729f4fd6453ef558b9a3529aeb8e80f9c30137a754334642acea59921a072f
+    hash: 6b5b0c492daaed7f71886d49298f6a431f7f4a1d3dcbc139f3e19637c0856b23
     full_solve: true
     slot_hash: 73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8
     author: gpt-6-luna
@@ -1425,7 +1425,7 @@ rounds:
       evidence_kind: two-independent-nearest-subjects
       direction: match-each-verb-to-nearest-subject
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1433,7 +1433,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q22
-    hash: 6e81ca8a472c4f094db33d4d4f96d29898258cda0c8855da448c364d89bbf793
+    hash: ba52435b17b1ba4e6e346a040aa9533903598b203bf9973c750676f8ecf3f155
     full_solve: true
     slot_hash: dd6843e4bb0191ff81c1002e5ab7f9998316d1e8c36eb27a71782bcdae7ecba3
     author: gpt-6-luna
@@ -1445,14 +1445,14 @@ rounds:
       direction: draw-qualified-inference
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: medium
+    review_band: easy
     answer_ok: true
     rationale_ok: true
     independence_ok: true
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q23
-    hash: af368eaa41b6252051d0089e9660ba7713c39ae91996fe0de6e50646f4ae1d3c
+    hash: ac73aa74487704d7845e0b0533c7be8329898adc3edea9c3b5f1420635fb432b
     full_solve: true
     slot_hash: 62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9
     author: gpt-6-luna
@@ -1471,7 +1471,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q24
-    hash: b9ea337e51847e8e4dc2b2bad6c53d5303d6b4a23c86aaa3f585179f6de0c8cf
+    hash: a5283abd4632b005e0d48f6844ec7abdcf89bc949a2f30f06cff3c09f4717c24
     full_solve: true
     slot_hash: 0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667
     author: gpt-6-luna
@@ -1480,9 +1480,9 @@ rounds:
       task_shape: transition
       concept: evidence-to-operational-definition
       evidence_kind: dispersal-observation-and-distance-threshold
-      direction: specify-how-distance-claim-is-counted
+      direction: illustrate-operational-threshold-with-observation
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: easy
     answer_ok: true
     rationale_ok: true
@@ -1490,7 +1490,7 @@ rounds:
     accessibility_ok: true
     clue_ok: true
   - id: sat-2-r2-upper-q25
-    hash: be03dd289a6e38bb40a0831191ac50313c021a41aac5625559108d0c9a647e3e
+    hash: 99ffb05496f4e8d2f1ec0ee059f7810dc8f8fadd754e3ce14eb3d0720aa6482a
     full_solve: true
     slot_hash: 76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d
     author: gpt-6-luna
@@ -1502,7 +1502,7 @@ rounds:
       direction: apply-qualified-finding
     blind_result_ref: reviews/sat/sat-2/blind-results.md
     elapsed_seconds: 3
-    review_band: easy
+    review_band: medium
     answer_ok: true
     rationale_ok: true
     independence_ok: true
@@ -1520,7 +1520,7 @@ rounds:
       evidence_kind: notes-1-5
       direction: describe-without-intent-inference
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true
@@ -1539,7 +1539,7 @@ rounds:
       evidence_kind: notes-1-6
       direction: report-pattern-without-causal-claim
     blind_result_ref: reviews/sat/sat-2/blind-results.md
-    elapsed_seconds: 4
+    elapsed_seconds: 3
     review_band: medium
     answer_ok: true
     rationale_ok: true

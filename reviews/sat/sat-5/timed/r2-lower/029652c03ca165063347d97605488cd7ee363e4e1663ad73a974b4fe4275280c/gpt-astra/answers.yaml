@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 29887d65edd213141ac25fc0a81f7c943d76986883ad94b6f59e2760c1f9b7bb
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "C"
+  reasoning: "Legible figuratively means easier to understand, as the combined details make the past clearer."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The display adapts to different room layouts while preserving the sequence, making it flexible."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The bead moved faster on the surface expected to slow it, reversing expectations."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "By asking her where to put the photograph, he includes her in a decision he previously made alone."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The sentence states what ward comparisons reveal and why the records cannot measure popular support."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Both authors explicitly acknowledge that native plants support insects in the region."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Vale wants to see whether the resemblance persists across preservation conditions before concluding anything about color."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The story explicitly says the singers compared notes before Niko arrived by the final rehearsal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "More borrowing and fewer displaced focus rings occurred together in the first month, with causation unresolved."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Performance evenings had longer stays, with no consistent change in how often visitors returned to read."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "B’s seven rust spots were fewer than eleven or eighteen, and the single trial limits generalization."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Email had 31 registrations, more than 24 or 18. Exposure rates and causality are unknown."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Elian consulted a conservator and tested the recommendation before displaying the torn page."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The rail coincided with less movement, but calmer conditions could also have contributed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "The direct question beginning How long needs a question mark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The linked prepositional phrases on the surface of each scanned map need no internal commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "A semicolon joins the independent clauses and a comma follows nevertheless."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The final sentence repeats the immediately preceding statement that the letters do not identify where they were written."}]
+- number: 18
+  answer: "D"
+  reasoning: "The parenthesis closes after tank wall, and the two verbs sharing the subject need no intervening punctuation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "Currently calls for present tense, and singular register takes confirms."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "In 2018 specifies a completed past event, so reviewed is appropriate."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Two records form a plural subject receiving the action, so are filed fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The specific time savings for Route 8 illustrate the general claim about shorter trips."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Both groups saw increases over the same months, so likewise expresses the parallel."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Specifically introduces a precise definition of each reported observation duration."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A links reduced access to the old landing with the relocation and identifies the new site’s nearby bus stop."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B introduces the exhibit and gives two different uses, carrying shellfish and drying gloves."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B specifies the mulch comparison within both light conditions while holding water and measurement time constant."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

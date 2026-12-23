@@ -1,0 +1,70 @@
+{
+  "sat-2-r1-q01": {
+    "answer": "B",
+    "observations": "Equal long-term access defines fairness; unpredictability rules out A."
+  },
+  "sat-2-r1-q02": {
+    "answer": "A",
+    "observations": "Leaving the gate unlatched and preparing for a welcome suggest intention."
+  },
+  "sat-2-r1-q03": {
+    "answer": "B",
+    "observations": "18 versus 4 units shows unequal reductions in actual hiss; residual hiss does not imply masking."
+  },
+  "sat-2-r1-q04": {
+    "answer": "C",
+    "observations": "Testing in few atmospheric conditions restricts applicability."
+  },
+  "sat-2-r1-q05": {
+    "answer": "B",
+    "observations": "Materials favor the attribution but the later signature cannot authenticate it."
+  },
+  "sat-2-r2-lower-q01": {
+    "answer": "A",
+    "observations": "Entry reports documented details and leaves motives open."
+  },
+  "sat-2-r2-lower-q02": {
+    "answer": "B",
+    "observations": "Nearly empty platform and minimal described furnishings support sparse."
+  },
+  "sat-2-r2-lower-q03": {
+    "answer": "D",
+    "observations": "Blooms between visits can make the earliest observed date misleading; opening reference to the average adds an unnecessary competing statistic."
+  },
+  "sat-2-r2-lower-q04": {
+    "answer": "D",
+    "observations": "Authority has been granted but takes effect only when staff date the permit following inspection."
+  },
+  "sat-2-r2-lower-q05": {
+    "answer": "C",
+    "observations": "Final sentence interprets marking uncertainty as valuing accuracy over appearance."
+  },
+  "sat-2-r2-lower-q09": {
+    "answer": "D",
+    "observations": "Survival association is observed; preexisting finances or ownership can explain it."
+  },
+  "sat-2-r2-upper-q01": {
+    "answer": "B",
+    "observations": "The treatment must remove grime without damaging softening color."
+  },
+  "sat-2-r2-upper-q02": {
+    "answer": "D",
+    "observations": "The shared cove names corroborate that detail; supplementary is broader and less precise."
+  },
+  "sat-2-r2-upper-q03": {
+    "answer": "A",
+    "observations": "Water loss followed by resumed growth under gradual rewatering supports survival of drying; sudden soaking undermines B."
+  },
+  "sat-2-r2-upper-q04": {
+    "answer": "D",
+    "observations": "Documented earlier balcony design points to restoration."
+  },
+  "sat-2-r2-upper-q07": {
+    "answer": "C",
+    "observations": "Text 1 conditions releases on monitoring; uneven efficacy reinforces qualified support."
+  },
+  "sat-2-r2-upper-q08": {
+    "answer": "A",
+    "observations": "Storm and unresolved audience debate drive the narrative, but A omits the surviving records expressly named by the stem; D covers that other part alone."
+  }
+}

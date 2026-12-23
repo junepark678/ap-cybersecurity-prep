@@ -20,58 +20,64 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 Luna
+    wrote shared directions (#517). GPT-6 clarified the reference in the passage for #517.'
 fingerprint:
   task_shape: select-transition
-  concept: limit-historical-duration
-  evidence_kind: fee-ledger-and-crowd-diaries-with-limited-surviving-sample
-  direction: shift-from-corroboration-to-longer-term-limit
+  concept: infer-continuity-with-limited-evidence
+  evidence_kind: one-continuous-record-and-a-single-season-of-diaries
+  direction: track-what-each-evidence-sequence-establishes
 passage:
   kind: text
   paragraphs:
-  - For one market season, a council ledger lists the highest stall fees on the east road. Several merchants’
-    diaries from that season describe the east road as the busiest part of the market. The two sources
-    support the historian’s view that the road was then a center of trade. ______ a claim that it held
-    that position for decades would require records from other seasons.
+  - A council ledger lists the east road’s stall fees for three market seasons. Merchants’ diaries from
+    the first season describe the road as the market’s busiest section, and the ledger shows that its
+    fees were then higher than those elsewhere. Both sources suggest that the road was commercially important
+    that season. Only the diaries record what merchants thought about it. For the next two seasons, however,
+    the ledger records a continued fee premium while no diaries survive. ______ the historian can extend
+    the claim about the road’s commercial importance across those seasons, but cannot use the ledger to
+    claim that merchants still considered it the busiest section.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: Earlier,
-  B: More specifically,
-  C: However,
-  D: Likewise,
+  A: For example,
+  B: Earlier,
+  C: Accordingly,
+  D: Conversely,
 key: C
 support:
   quotes:
-  - For one market season
-  - diaries from that season
-  - the road was then a center of trade
-  - a claim that it held that position for decades would require records from other seasons.
+  - the ledger shows that its fees were then higher than those elsewhere
+  - the ledger records a continued fee premium
+  - no diaries survive
+  - cannot use the ledger to claim that merchants still considered it the busiest section
 rationale:
 - type: paragraph
-  text: Choice C is correct. “However” marks the limit of the agreement. Both sources support the claim
-    for a single season, but neither establishes that the pattern lasted for decades.
+  text: Choice C is correct. “Accordingly” presents the inference warranted by the continued fee premium
+    in the ledger. The missing diaries limit the historian’s claim about merchants’ views; they do not
+    erase the ledger’s evidence that fees remained higher than elsewhere.
 - type: paragraph
-  text: Choice A is incorrect. The historian discusses how much evidence a broader claim would require.
-    No earlier event is described.
+  text: Choice A is incorrect. The final sentence draws an inference from the fee record; it does not
+    introduce a specific example of the prior claim.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence considers a much longer period, expanding the scope
-    instead of supplying a detail about the first season.
+  text: Choice B is incorrect. The final sentence makes an inference about multiple seasons from the ledger;
+    it does not move backward to an earlier event.
 - type: paragraph
-  text: Choice D is incorrect. The first claim has corroboration. The longer-term claim lacks the necessary
-    evidence, so the two claims are not in parallel positions.
+  text: Choice D is incorrect. “Conversely” would signal a reverse claim about the same continuing ledger,
+    but the final sentence draws a qualified inference from that ledger and limits what it can establish
+    about merchants’ views.
 distractors:
 - option: A
-  error: time-shift-for-limitation
-  note: The historian discusses how much evidence a broader claim would require. No earlier event is
-    described.
+  error: example-for-inference
+  note: The text draws an inference from the ledger across seasons; it does not give an instance of the
+    preceding claim.
 - option: B
-  error: specificity-for-expansion
-  note: The final sentence considers a much longer period, expanding the scope instead of supplying
-    a detail about the first season.
+  error: time-shift-for-evidence-inference
+  note: The sentence draws an inference from ledger entries across the seasons, not a backward shift to
+    an earlier event.
 - option: D
-  error: parallel-for-contrast
-  note: The first claim has corroboration. The longer-term claim lacks the necessary evidence, so the
-    two claims are not in parallel positions.
+  error: reverse-inference-for-qualified-inference
+  note: “Conversely” would signal a reverse claim about the same continuing ledger, but the final sentence
+    draws a qualified inference from that ledger and limits what it can establish about merchants’ views.

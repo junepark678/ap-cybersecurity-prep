@@ -1,0 +1,47 @@
+[
+  {
+    "item": "sat-2-r2-upper-q04",
+    "item_hash": "4b7a25ed993449cfb7b33d4fec8c958c58911308031d7859791c87549fa302d6",
+    "slot_hash": "85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "D is the intended choice. Recovering documented earlier form supports restorative, but reconstructive also directly describes rebuilding the lost balcony.",
+    "findings": [
+      "Both restorative and reconstructive fit the exact blank. The rationale assumes the stem asks for purpose alone, although the blank labels work explicitly described as reconstructing a lost balcony."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q07",
+    "item_hash": "26f9241d66959c6ef4e619fb113cc22036c3dc89880198ddf069863b440024db",
+    "slot_hash": "8cdb6df55b3dfeddd6f68ee5d6a17200ce64c65c0985246ddc3561ee9a01531f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "C is the intended choice. Conditional monitoring addresses both insect groups and a comparison addresses variable reductions and the untested alternative.",
+    "findings": [
+      "The B rationale and distractor note rebut a categorical ban, whereas B says fish might be unsuitable even with monitoring. Explain instead that B fails to synthesize the texts’ recommendations for conditional use and comparison."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "61b70dd1d5cf178b0fffb9a9392fbf86788caeac3ba17d2a042752918741dd0b",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "A is the intended choice. Storm explains the omission and the full program cannot settle the competing predictions; 'promised course unresolved' is slightly imprecise because the promise itself is clear.",
+    "findings": [
+      "The rationale says listeners disagree about how the heroine would keep her promise, but the predicted return would break it. The unresolved point is what she would do and whether she would keep the promise."
+    ]
+  }
+]

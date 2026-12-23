@@ -34,19 +34,21 @@ def check_q06() -> dict:
             )
         ],
     )
-    y = F(revenue - cx * total, cy - cx)
+    baseline = cx * total
+    surplus = revenue - baseline
+    y = F(surplus, cy - cx)
     x = F(total) - y
     # Independently search the finite integer counts allowed by the package total.
     feasible_y = [candidate for candidate in range(int(total) + 1)
                   if cx * (total - candidate) + cy * candidate == revenue]
     substituted_y = F(feasible_y[0]) if len(feasible_y) == 1 else F(-1)
-    c.need(x == 2 and y == 6, "equation solution differs")
-    c.need(F(revenue) - cx * total == (cy - cx) * y, "one subtraction does not isolate y")
+    c.need((baseline, surplus, x, y) == (39, 6, 7, 6), "equation solution differs")
+    c.need(F(revenue) - baseline == (cy - cx) * y, "one subtraction does not isolate y")
     c.need(len(feasible_y) == 1 and substituted_y == y, "finite-count method differs")
     key = c.entry_checks(i, [y])
     wrong = {
         "reports-first-variable": x,
-        "reverses-right-subtraction-only": F(16 - 22),
+        "reverses-right-subtraction-only": F(baseline - revenue),
         "divides-by-x-price": F(revenue - cx * total, cx),
     }
     c.need(
@@ -279,7 +281,7 @@ def test_all_five_assigned_items_pass() -> None:
 @pytest.mark.parametrize(
     ("item", "old", "new"),
     [
-        ("sat-3-m2-lower-q06.yaml", "revenue: 22", "revenue: 23"),
+        ("sat-3-m2-lower-q06.yaml", "revenue: 45", "revenue: 46"),
         ("sat-3-m2-lower-q07.yaml", "minimum: 3", "minimum: 4"),
         ("sat-3-m2-lower-q08.yaml", "upper: 5", "upper: 6"),
         ("sat-3-m2-lower-q09.yaml", "radius: 5", "radius: 6"),
@@ -296,7 +298,7 @@ def test_changed_param_fails(copied_items: Path, item: str, old: str, new: str) 
 @pytest.mark.parametrize(
     ("item", "old", "new"),
     [
-        ("sat-3-m2-lower-q06.yaml", "value: '2'", "value: '3'"),
+        ("sat-3-m2-lower-q06.yaml", "value: '7'", "value: '8'"),
         ("sat-3-m2-lower-q07.yaml", "- '231'", "- '232'"),
         ("sat-3-m2-lower-q08.yaml", "key: D", "key: C"),
         ("sat-3-m2-lower-q09.yaml", "key: C", "key: D"),

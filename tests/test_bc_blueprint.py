@@ -149,7 +149,14 @@ def test_schemas_are_registered_and_closed() -> None:
         def objects(node: Any) -> list[dict[str, Any]]:
             found = []
             if isinstance(node, dict):
-                if "properties" in node:
+                # The if/else predicates constrain fields on the already closed
+                # ledger object. They must not reject its unrelated fields.
+                conditional = name == "bc-checks" and any(
+                    node is schema.get(key) for key in ("if", "else")
+                )
+                if conditional:
+                    assert node["properties"].keys() <= schema["properties"].keys()
+                elif "properties" in node:
                     found.append(node)
                 for child in node.values():
                     found += objects(child)

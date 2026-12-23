@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-r1-q05",
+    "item_hash": "c76a134b689db3e1d3670b5c6d801fac936bb2f36358516023f6301f62e97c20",
+    "slot_hash": "0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "C is the intended choice. The early flour measurement anchors a contrast with later letter sorting, though what changes is the significance of the repeated hands rather than clearly that of the measurement itself.",
+    "findings": [
+      "C and its rationale assert a changed significance for measuring flour, which the passage does not establish. The repeated hands link two scenes, while the delayed disclosure explains the letters. Anchor the key to that function or add a concrete link back to the flour measurement."
+    ]
+  }
+]

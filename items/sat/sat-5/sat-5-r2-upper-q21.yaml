@@ -20,56 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: sentence-completion
-  concept: inverted-third-conditional-passive
-  evidence_kind: counterfactual-time-and-voice
-  direction: omitted-if-clause-perfect-passive
+  concept: mandative-subjunctive-passive
+  evidence_kind: required-action
+  direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - The archivist found that the negatives had faded in warm storage. In the report she wrote,
-    “Had the negatives ______ below 10°C, their dye layer would have remained stable.”
+  - Before work begins on a theater's painted ceiling, conservators will document its condition.
+    The preservation contract requires that neither the ceiling panels nor the gilded trim ______
+    until the humidity survey is complete.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
-  A: kept
-  B: were kept
-  C: been kept
-  D: keeping
+  A: is moved
+  B: were moved
+  C: be moved
+  D: have been moved
 key: C
 support:
   quotes:
-  - Had the negatives
-  - below 10°C, their dye layer would have remained stable.
-  convention: inverted-third-conditional-and-passive-voice
+  - The preservation contract requires that
+  - neither the ceiling panels nor the gilded trim
+  - until the humidity survey is complete.
+  convention: mandative-subjunctive
 rationale:
 - type: paragraph
-  text: Choice C is correct. Had the negatives begins an inverted past counterfactual (equivalent
-    to if the negatives had been kept). The passive perfect been kept supplies the required verb
-    phrase before the result clause would have remained.
+  text: Choice C is correct. Requires that introduces a required action, so the verb takes the
+    subjunctive base form be. The passive form be moved states that neither the ceiling panels nor
+    the gilded trim may be moved until the survey is complete.
 - type: paragraph
-  text: Choice A is incorrect. Kept lacks the auxiliary been required for the passive perfect
-    construction had the negatives been kept.
+  text: Choice A is incorrect. Is moved uses the indicative present, rather than the subjunctive
+    base form required after requires that.
 - type: paragraph
-  text: Choice B is incorrect. Were would be a second finite auxiliary after Had; the perfect Had
-    must instead take the participial complement been kept.
+  text: Choice B is incorrect. Were moved is an indicative past form; the requirement calls for
+    the subjunctive base form be moved.
 - type: paragraph
-  text: Choice D is incorrect. Keeping is a participle without the auxiliary phrase needed to form
-    the passive perfect verb after Had the negatives.
+  text: Choice D is incorrect. Have been moved is a present-perfect indicative form, not the
+    subjunctive base form required after requires that.
 distractors:
 - option: A
-  error: incomplete-passive-perfect
-  note: Kept lacks the auxiliary been required for the passive perfect construction had the negatives
-    been kept.
+  error: indicative-present
+  note: Is moved uses the indicative present, rather than the subjunctive base form required after
+    requires that.
 - option: B
-  error: conditional-tense-mismatch
-  note: Were is a second finite auxiliary after Had. Perfect Had takes the participial complement
-    been kept.
+  error: indicative-past
+  note: Were moved is an indicative past form; the requirement calls for the subjunctive base form
+    be moved.
 - option: D
-  error: missing-auxiliaries
-  note: Keeping is a participle without the auxiliary phrase needed to form the passive perfect verb
-    after Had the negatives.
+  error: present-perfect-indicative
+  note: Have been moved is a present-perfect indicative form, not the subjunctive base form required
+    after requires that.

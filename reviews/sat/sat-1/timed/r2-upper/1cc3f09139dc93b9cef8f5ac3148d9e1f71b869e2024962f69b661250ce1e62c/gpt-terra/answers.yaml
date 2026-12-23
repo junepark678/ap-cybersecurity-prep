@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 0171ffde0949c87ed3d406d7fdd67821d4d906de9ddd5fc70fc6dd8cfac6c91f
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The farmers hesitated because they did not yet trust the shared creamery."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The precise porch count and shutter color make the account seem exacting in its attention to details; they do not establish completeness or reliability."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The essay weighs the artist’s strengths, limitations, and intentions fairly, making it judicious."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The saltiest pond having the most species initially seems to contradict the proposed limiting effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "His measured plans captured the layout, but omitted a business that functioned as a local landmark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The early spending and toll dispute suggest an initial revenue or civic role, while later defensive additions are acknowledged."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Brandt favors binding votes; Ekwueme incorporates advice while considering the site."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The new sample blurs the commissioned border; the comparison edge does not establish the cause or relative legibility."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Marked recall was 80% in both groups; unmarked recall was 75% for sleep and 50% for awake."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "B gives 360 plus 160 tons of dairy, or 520 of 1,000 tons, a majority."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The upstream peak is 12 at hour 4; the downstream peak is 10 at hour 6, a reduction of 2/12 and a delay of two hours."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The minimum of 6 is 8 below 14; at 30 percent the reduction is only 2, so 6 of the 8 were lost."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The warning changes the action in the later draft, while the hero has a shorter speech."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Prices did not fall immediately under guild control, and several later changes prevent isolating the tax’s effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins two independent clauses, with in autumn introducing the second."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The dashes enclose the appositive, and a period separates the independent clauses."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Odile is essential to identify one of three sisters, so no commas surround the name."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The colon follows a complete clause and introduces two parallel noun phrases."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "The singular sensor records the readings; had shown pairs with would have stayed for a past counterfactual."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Who refers to the plural historians, so the present perfect verb is have studied."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Those refers to plural arguments, and were revised agrees with plural later essays."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The example illustrates the claim: nine days is five more than four."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Nevertheless qualifies the apparent evidence: admiration and timing do not establish an effect on the wording."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Only the obsolete entries met their applicable rule, so accordingly introduces the result."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The garden contributed 3,600 liters out of 12,000 liters total, or 30% in this storm."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "The union is 166 + 84 − 52 = 198; the newspaper description is reported without a motive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "The proposal favored ease via an electric blower; the team kept hand pumping because members believed it contributed to the original sound."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

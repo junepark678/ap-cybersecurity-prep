@@ -20,51 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing
+    context, key A, and shared direction are retained. GPT-6 edited the wording and explanations for #517.
+    GPT-6 clarified the reference in the passage for #517. GPT-6 clarified the science setting for #517.'
 fingerprint:
-  task_shape: complement-form
-  concept: subjunctive-after-recommend
-  evidence_kind: mandative-that-clause
-  direction: select-required-complement
+  task_shape: relative-pronoun-after-fronted-preposition
+  concept: object-of-preposition-in-relative-clause
+  evidence_kind: relative-clause-modifies-people
+  direction: complete-in-edited-standard-english
 passage:
   kind: text
   paragraphs:
-  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
-    labels with a clear sealant and leave the others untreated. They place both groups outside for
-    a month, recording how much of each printed instruction remains legible after rain and sun.
-    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
-    The team recommends that technicians ______ a clear coating before the labels are installed.
+  - A botanist is preparing waterproof labels for seed samples collected at different elevations. She
+    has just spoken with three field researchers, ______ she will print a set of labels showing the altitude
+    and location of each collection site.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: apply
-  B: applies
-  C: applied
-  D: to apply
+  A: for whom
+  B: for who
+  C: for whose
+  D: for which
 key: A
 support:
   quotes:
-  - The team recommends that technicians
-  - a clear coating before the labels are installed
-  convention: mandative-that-clause-subjunctive
+  - spoken with three field researchers
+  - she will print a set of labels showing the altitude and location of each collection site.
+  convention: object-of-fronted-preposition-in-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The recommendation introduces a that-clause; its plural subject 'technicians' takes the base-form verb 'apply' in this mandative construction.
+  text: Choice A is correct. The relative pronoun refers to the field researchers. As the object of the
+    preposition “for,” it takes the objective form “whom.” The botanist will print the labels for those
+    researchers.
 - type: paragraph
-  text: Choice B is incorrect. The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+  text: Choice B is incorrect. “Who” is a subject form and cannot serve as the object of the preposition
+    “for” in this edited construction.
 - type: paragraph
-  text: Choice C is incorrect. 'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause.
+  text: Choice C is incorrect. The possessive “whose” would need a noun to modify here. Instead, the pronoun
+    “she” starts the subject and predicate of the relative clause.
 - type: paragraph
-  text: Choice D is incorrect. 'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause.
+  text: Choice D is incorrect. The relative clause describes people, the three researchers. “Which” cannot
+    refer to those individuals here.
 distractors:
 - option: B
-  error: singular-agreement-in-that-clause
-  note: The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+  error: subject-pronoun-as-prepositional-object
+  note: The objective case “whom” is required after the fronted preposition “for.”
 - option: C
-  error: past-form-in-mandative-clause
-  note: "'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause."
+  error: possessive-pronoun-without-noun
+  note: “Whose” is possessive and has no noun to modify in the relative clause.
 - option: D
-  error: infinitive-instead-of-finite-clause-verb
-  note: "'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause."
+  error: inanimate-relative-pronoun-for-people
+  note: The antecedent is the three field researchers, who will receive the labels.

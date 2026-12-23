@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r1-q05",
+    "item_hash": "02fbac9d92583fb5533082cf0730ccd5e633ff9ab8f07004b0db2179be13cc4c",
+    "slot_hash": "0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The recurring hands link early flour measuring to later handling of returned letters. The lower-branch station scene contrasts two views of an essentially unchanged place, and the upper-branch observatory key has a different narrative function.",
+    "findings": []
+  }
+]

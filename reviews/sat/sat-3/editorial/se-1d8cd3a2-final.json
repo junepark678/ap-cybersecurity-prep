@@ -1,0 +1,69 @@
+[
+  {
+    "item": "sat-3-r2-lower-q17",
+    "item_hash": "be58f5fb9b50432cee04ea17378ce18634962483c1ac713c975426ee66a46f6c",
+    "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "B attaches a supplementary clause with sentential which. The facsimile peer brackets an inserted comparison, and the ventilation and letter peers use other boundary decisions.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "1352e21a99977eb3a3300a385971c45cd9cf10d1d2b68d5773e986b14b9cf953",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "B closes a medial concessive clause before the main predicate. The island and canal-bridge peers test introductory subordinate clauses with different internal structure.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q22",
+    "item_hash": "e5319f8941a05a934e4014b8b67262a6645311b49b58c28d06997f114db223e7",
+    "slot_hash": "5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C follows from indexing each record under both names. The archive location-index peer tests attachment of a modifier and uses different retrieval evidence. Same-skill consequence peers require separate causal evidence.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q15",
+    "item_hash": "a5035933888d5d927e3389cd1a64da3f0c48608ce4a2e67f5c13cb1de12d6e0c",
+    "slot_hash": "9fa40de21a28de9631362acd49f108939524a24c6c5d3c06ac426862ab7d2e93",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "A sets off the opening because clause. The island and spectrometer peers share the introductory comma convention. Their clause content and distractor structures differ.",
+    "findings": [
+      "In the rationale for C, replace 'reviewing' with 'grouped'. The misplaced comma separates grouped from its object, the entries."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "271de4c77b89b483dfddbec15f56ee586c9dab47c406012806953abf2e28456b",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C combines the directory's location mapping and the cards' sequence. The correspondence and exhibit-sign peers aggregate evidence without a crosswalk from abbreviated stops to locations.",
+    "findings": []
+  }
+]

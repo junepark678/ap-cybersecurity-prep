@@ -22,55 +22,57 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna revised this item for issue 517.
 fingerprint:
   task_shape: contextual-completion
   concept: evidence-based-theater-restoration
-  evidence_kind: documented-design-evidence
+  evidence_kind: documented-earlier-form-and-distinct-building-phase
   direction: historical-fidelity
 passage:
   kind: text
   paragraphs:
   - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
-    the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
-    and fragments to rebuild the lost balcony, while leaving a later-added wing intact because records
-    show it belongs to a distinct phase of the theater's history. Preservationists described the
-    balcony reconstruction as ______, since it followed that feature's documented earlier design.
+    the street-facing facade while retaining the present auditorium. Another would reconstruct the lost
+    balcony from surviving blueprints and fragments, while leaving a later wing intact because records
+    place it in a distinct phase. The commission called the balcony work ______; its aim was to recover
+    that feature's documented earlier form, not to make the whole building look uniformly old.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: cosmetic
-  B: conjectural
+  A: decorative
+  B: speculative
   C: adaptive
   D: restorative
 key: D
 support:
   quotes:
-  - use surviving blueprints and fragments to rebuild the lost balcony
-  - belongs to a distinct phase of the theater's history
+  - reconstruct the lost balcony from surviving blueprints and fragments
+  - recover that feature's documented earlier form
+  - not to make the whole building look uniformly old
 rationale:
 - type: paragraph
-  text: Choice D is correct. “Restorative” precisely describes rebuilding the lost balcony to its
-    documented earlier design. The later-added wing remains intact because records identify it as a
-    distinct historical phase; that context does not change the nature of the balcony reconstruction.
+  text: Choice D is correct. “Restorative” describes work intended to recover a documented earlier form.
+    Here the commission is restoring the balcony's earlier design, while retaining a later wing from
+    another phase; it is not imposing a uniform period appearance on the building.
 - type: paragraph
-  text: Choice A is incorrect. “Cosmetic” describes surface-level changes such as repainting the
-    street-facing facade in the first proposal, not rebuilding a lost architectural feature from records.
+  text: Choice A is incorrect. “Decorative” would describe work intended to embellish the theater.
+    The passage instead identifies recovery of the balcony's documented earlier form as the aim.
 - type: paragraph
-  text: Choice B is incorrect. The surviving blueprints and fragments document the balcony's earlier
-    design, so the reconstruction is not based on conjecture.
+  text: Choice B is incorrect. “Speculative” suggests that the balcony's proposed form rests on conjecture.
+    The passage instead says the commission would use surviving blueprints and fragments to recover the
+    feature's documented earlier form, so “restorative” is the only choice that fits the stated purpose.
 - type: paragraph
-  text: Choice C is incorrect. “Adaptive” suggests changing a feature to suit a new use; this proposal
-    rebuilds the balcony according to its documented earlier design.
+  text: Choice C is incorrect. “Adaptive” would fit altering a feature to serve a new use; no such change
+    is proposed for the balcony.
 distractors:
-- option: A
-  error: confuses-cosmetic-with-restorative
-  note: “Cosmetic” describes repainting the facade in the first proposal, not rebuilding a lost feature
-    from records.
-- option: B
-  error: ignores-documentation
-  note: Surviving blueprints and fragments document the balcony's earlier design, so rebuilding it is
-    not conjectural.
-- option: C
-  error: criterion-substitution
-  note: The balcony is rebuilt to its documented earlier design, not changed to suit a new use.
+  - option: A
+    error: purpose-mismatch
+    note: The passage states a historical-recovery aim, not an aim to embellish the theater.
+  - option: B
+    error: unsupported-characterization
+    note: “Speculative” implies conjecture, while the proposed earlier form is supported by surviving
+      blueprints and fragments.
+  - option: C
+    error: criterion-substitution
+    note: The balcony is rebuilt to its documented earlier design, not changed to suit a new use.

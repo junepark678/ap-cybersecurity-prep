@@ -1,0 +1,18 @@
+{
+  "sat-5-r1-q25": {
+    "answer": "C",
+    "observations": "Only C defines the medium and gives both useful features. “Show relative size” is less precise than the note about a known length."
+  },
+  "sat-5-r2-upper-q15": {
+    "answer": "A",
+    "observations": "The preceding independent clause introduces a noun phrase naming the detail. The competing stops create a fragment."
+  },
+  "sat-5-r2-upper-q16": {
+    "answer": "A",
+    "observations": "Both coordinates the two district noun phrases without an internal punctuation mark. The repeated county archivist is stylistically stiff."
+  },
+  "sat-5-r2-upper-q18": {
+    "answer": "D",
+    "observations": "Can introduces a direct question despite the embedded whether clause. The closing question mark is required."
+  }
+}

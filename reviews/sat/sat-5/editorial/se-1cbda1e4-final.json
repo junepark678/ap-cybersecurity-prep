@@ -1,0 +1,58 @@
+[
+  {
+    "item": "sat-5-r1-q25",
+    "item_hash": "19a03412e1edcaf3f5f9620ef92b6522ab7ac86e67524ee5cbf10a99b656aa5c",
+    "slot_hash": "04e3bfb99f750cf77c1e645de9b6e058aa8333eaacb26c2609aca69569045f8b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "The option provides the definition and both features. The phonograph label identifies a device and explains a recording mechanism, with separate evidence from the field-guide design features.",
+    "findings": [
+      "Distractor B is tagged “single-feature-only” even though it explains both features. Its actual omission is the definition, as the rationale correctly states."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "91883f5f33a29c1eb92558fa256c21b424dfb05b802040c3fab9de1ebce4035c",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "A complete clause introduces an appositive naming the early reappearance. The peer on quoted or reported questions uses punctuation around a different grammatical structure.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q16",
+    "item_hash": "eb4bad17d91c3a63f382c2a049037a81b22b2105adb5f939c36ba69f3ab1b7c0",
+    "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The two district phrases are coordinated objects of “of.” The lower-branch surface-of peer tests continuity within a prepositional phrase without the correlative coordination.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "2ba506f9db948e7a8d8db7627b4e0bd02ca350f5ee98381c1b6695befe7c5bd1",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "Can introduces the matrix direct question, which contains an embedded whether clause.",
+    "findings": [
+      "sat-5-r2-lower-q15 repeats an unquoted scientific question with a terminal noun blank and question mark at D against period and comma. The upper item’s embedded whether clause adds syntax but does not prevent direct transfer of the punctuation solution."
+    ]
+  }
+]

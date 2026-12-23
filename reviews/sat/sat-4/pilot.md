@@ -4,9 +4,9 @@ Observed module timing summarizes signed model solve elapsed times, including in
 
 | Module | Budget minutes | Planned seconds | Median Astra seconds | Median Terra seconds | 150% outliers | Panel presented mean | Panel scored mean |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| r1 | 32 | 1700 | 3.0 | 3.0 | 0 | 1.444 | 1.440 |
-| r2-lower | 32 | 1595 | 4.0 | 2.0 | 0 | 1.370 | 1.320 |
-| r2-upper | 32 | 1815 | 4.0 | 3.0 | 0 | 1.889 | 1.920 |
+| r1 | 32 | 1700 | 3.0 | 3.0 | 0 | 1.481 | 1.520 |
+| r2-lower | 32 | 1595 | 3.0 | 2.0 | 0 | 1.296 | 1.280 |
+| r2-upper | 32 | 1815 | 3.0 | 3.0 | 0 | 1.889 | 1.880 |
 | m1 | 35 | 1870 | 3.5 | 3.0 | 0 | 1.682 | 1.700 |
 | m2-lower | 35 | 1700 | 6.5 | 6.5 | 0 | 1.364 | 1.300 |
 | m2-upper | 35 | 2050 | 4.0 | 4.0 | 0 | 1.955 | 1.950 |

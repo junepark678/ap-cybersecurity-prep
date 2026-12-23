@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 01b12925490fea8d8474539ea5ddb267b3b336deed94c8fe1a0b85a60b342667
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Testing extra crossings first implies postponing a decision on the second boat, which is to defer the proposal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She anticipates and taps along to the passage and misses it during the silence, showing familiarity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The signed sketch supports attributing the design to the master. Assistants could have painted it, and the pigment gives only an earliest date."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The sensor adds temporal detail at one point while the drone adds spatial detail, making the measurements complementary."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Moving from hiding the timetable to showing a child and then posting it publicly shows an increasing willingness to share history."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Staff availability explains the schedule. The final detail identifies the hikers who face the greatest loss of recreational access."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation would introduce tools to newcomers while leaving actual work sessions unavailable to people unable to book ahead."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The two small chips interrupt the arcs, and the large gap needs a careful match to protect the original brushwork."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The isolated increase failed to slow growth in sand. Neither trial tested salt while blocking that increase, leaving necessity open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Dredging is what the fee funds, and its cost varied with seasonal flow even under steady mill activity."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without untreated maps for comparison, staff cannot tell whether the maps would have stayed flat anyway."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The lowest plotted mean is 25°C for fine mist at 10 minutes. Both end at 28°C, erasing its earlier advantage."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Only 31/17 exceeds 1.8 leaflets per date. The ratios 12/9, 46/30, and 28/18 are all below 1.6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Removing only the informed sister’s pause creates a contrast that consecutive performances can make easier to judge."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The comma before but goes inside the closing single quotation mark for the sign. The captain’s outer quotation continues."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The semicolon separates parallel clauses with registered understood in the second. Commas enclose near the bottom just as they enclose the first location."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma precedes nor as it joins two clauses, and could immediately precedes the historians in the inverted second clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The summaries are read by someone, so the reduced passive clause When read correctly modifies them."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The relative pronoun refers to people and is the object of the preposition for, requiring whom."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The entire What clause is a singular subject and the passage describes a general relationship in the present tense, requiring depends."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The costumes receive both actions, which will be complete by a future deadline. The future perfect passive fits both participles."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Testing additional thicknesses follows logically from finding an advantage at one thickness, so Accordingly fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The last sentence qualifies the apparent advantages of framing by identifying confounding factors, so Even so signals the shift."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The continued fee premium and absence of later diaries lead to a limited conclusion about importance and perceptions. Accordingly signals that inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B states both the close resemblance and the explicit limit on what it establishes about recent ancestry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A identifies the bowl option, the walking visitors seeking smaller samples, and the retained traditional leaf wrapping."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "A connects placement beside relevant scenes to the benefit of linking scientific processes with story events."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

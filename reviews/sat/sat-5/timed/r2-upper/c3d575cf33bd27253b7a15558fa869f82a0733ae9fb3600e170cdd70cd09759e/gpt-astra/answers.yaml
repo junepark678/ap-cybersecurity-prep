@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: b8c917a1eeb14a5ba07122cd97111830e89d0ecfd443bf2c9bca3842c40bd676
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Omitting west entrance visitors makes the reported number lower than actual attendance."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Uncanny captures the strangeness produced by small departures from familiar surroundings."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The relative advantage rose from 12/18 to 12/10 as the bare strip retained less sediment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Irene sets aside the gallery pages she once preferred to reread the neighborhood memories she once skimmed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The accounts disagree. The October 19 notice confirms the October 18 closing and supports the first worker’s memory."
+  elapsed_seconds: 34
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The designer accepts improved clarity for some viewers but raises concerns about prior familiarity and intended ambiguity."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Cooler and wetter trays fit both proposed effects. The trial did not isolate them or test wind exposure and other varieties."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Etta checks watering, observes a draft, and proposes a door-closure test to see whether curling changes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales rose by 438 − 412 = 26 and distinct passholders by 121 − 96 = 25. Untracked repeat purchases obscure total unique ridership."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "More readers of the second label identified the repair correctly, which means fewer did so with the paragraph-only label."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 breaks versus 8 and 18% moisture versus 11%. A single week cannot establish season-long protection."
+  elapsed_seconds: 22
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening visits contributed 18 of 24 additional visits, or 75%. The gap shrank from 16 to 4, also by 75%. Both thresholds are met without proving cause."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Asked why the compass matters, she recounts the detour that left the scratches, linking them to the surveyor’s story."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log identifies the broadcast at that hour. A reused box and an undated attribution cannot securely identify the tape inside."
+  elapsed_seconds: 20
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A colon after the complete clause introduces the noun phrase specifying the detail."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Both and and pair two parallel noun phrases without punctuation."
+  elapsed_seconds: 28
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes enclose the interruption, and the internal comma introduces the appositive describing the second test."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The main clause asks a direct question beginning with Can, so the sentence needs a question mark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The inverted subject is the singular only copy. The inspection took place in the past, so was fits."
+  elapsed_seconds: 24
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Plural grooves take run in the relative clause, while singular spacing takes matches in the main clause."
+  elapsed_seconds: 30
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Requires that introduces a mandate, so the passive subjunctive be moved fits."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The dated maps label the same route differently, so the classification change follows as a conclusion."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The viewers all recognized the reprise yet disagreed on meaning, so Even so marks a contrast."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The mixed outcomes and group-level data limit the conclusion, so Accordingly signals the inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A correctly links transcribing and tagging job roles to comparing hiring across occupations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "C combines both sources to compare fabric and cut in the two named productions without generalizing to all six."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B invites students and specifies the monthly measurements at three sites and the upload to the state database."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

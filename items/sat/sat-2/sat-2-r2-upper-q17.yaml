@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: embedded-relative-clause
   concept: nonessential-relative-clause-placement
@@ -35,7 +34,7 @@ passage:
     underlayer showed both belonged to the same renovation campaign.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: whom, after examining the panels under magnification, had traced their shared underlayer to one campaign
   B: who, after examining the panels under magnification had traced their shared underlayer to one campaign
@@ -61,9 +60,8 @@ rationale:
     comma after “magnification” before “had traced.” The comma following the blank closes the larger
     relative clause, not the interruption inside it.
 - type: paragraph
-  text: Choice D is incorrect. Its word order makes “the shared underlayer” the subject of “traced,”
-    although the passage identifies the conservator as the person who made the comparison and traced
-    the connection.
+  text: Choice D is incorrect. After the interruption, “the shared underlayer traced” does not form a
+    valid relative clause modifying “conservator”; the clause needs “who” as the subject of “traced.”
 distractors:
 - option: A
   error: relative-pronoun-case
@@ -74,5 +72,5 @@ distractors:
     The comma after the blank closes the full relative clause.
 - option: D
   error: misplaced-relative-subject
-  note: This order makes “the shared underlayer” the subject of “traced,” though the sentence assigns
-    the investigation to the conservator.
+  note: After the interruption, “the shared underlayer traced” is not a valid relative clause modifying
+    “conservator”; it needs “who” as the subject of “traced.”

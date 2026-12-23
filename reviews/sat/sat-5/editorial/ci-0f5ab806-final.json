@@ -1,0 +1,67 @@
+[
+  {
+    "item": "sat-5-r1-q09",
+    "item_hash": "1b23a7b4df1f4c6f6eb3cc04601b519a10bac8a9ab33865f26399b382f069766",
+    "slot_hash": "f04a074ede2da3b6919f67b498404bd29f06bc7576db9a6d1d995b8342b569df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "C is the intended choice. The actor retains the pause after hearing the laugh.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q10",
+    "item_hash": "89cca80a7d6035e8e8e782004ae1107e0677839ee6c5e4bcad7424d46f3e176d",
+    "slot_hash": "c0058d70b34db93c4a4519268cee3e3859175042e3ed0201afb85ba507cee373",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Queue indicates disruption, but pre-strike arrivals and inspections make strike impact indeterminate.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q11",
+    "item_hash": "0b1d5025b106d95c23d021d16ff694936c883149b78a9ee9b7200f31882a7773",
+    "slot_hash": "37186a67e32a6f54d0c2493231a5804a5d70dc813d8a3f1c84192669bba90527",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Different sources complement each other and conflicting recollections leave timing and direction uncertain.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q01",
+    "item_hash": "0be5c3d3352d426fd538aec24858ff2fe6d8c80f1a6f32b4b2e7a1a14b72ee52",
+    "slot_hash": "6256d0ef28d399c3f688d99bd644f31a1466faa91e2b3e305659fca5123aa618",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Omitted west entrants put the reported figure below total attendance.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q08",
+    "item_hash": "d18780941f45dc8cd0c15c3eeed14734e342b9b1f90f4afe1ccfdd28ab1006f1",
+    "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "B is the intended choice. Watering checks and ribbon observations lead to a planned door intervention.",
+    "findings": []
+  }
+]

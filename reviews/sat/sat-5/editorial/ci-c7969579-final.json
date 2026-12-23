@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-r2-upper-q01",
+    "item_hash": "f6857ba83fceff5273f0762e3cf6c5d3f218a564f4f9a38890638ef4593596cc",
+    "slot_hash": "6256d0ef28d399c3f688d99bd644f31a1466faa91e2b3e305659fca5123aa618",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "revise",
+    "note": "Later exposed pigment biases the estimate downward. The mural peer compares designer and painter attribution, while the orchid peer also reasons from observations that omit earlier evidence and repeats a calculate distractor. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": [
+      "The restored-portrait peer sat-2-r1-q05 opens with nearly the same conservator setup and uses the same crucial inference that a later restoration layer cannot be read as evidence from the original work. Change the panel scenario or the evidence relation to remove that transfer."
+    ]
+  }
+]

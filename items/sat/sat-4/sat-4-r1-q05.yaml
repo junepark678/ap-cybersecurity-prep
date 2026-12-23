@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: interpret-evidence
   concept: stress-response-acclimation
@@ -37,7 +38,7 @@ passage:
     plants were simply larger or better supplied.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: acclimation
   B: starvation
@@ -50,7 +51,7 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The repeated short drying periods precede longer photosynthesis during
-    a later dry spell, and the plants recovered between exposures; this describes a response developed
+    a later dry spell, and the intervals allowed time for recovery; this describes a response developed
     during the plants’ own growth.
 - type: paragraph
   text: Choice B is incorrect. The groups received equal nutrients, and the described treatment

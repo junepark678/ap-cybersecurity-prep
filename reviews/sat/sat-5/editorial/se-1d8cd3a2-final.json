@@ -1,0 +1,86 @@
+[
+  {
+    "item": "sat-5-r1-q19",
+    "item_hash": "b42606ad40cc6a53367b485a8ea002f1d1ab3bf002357405f494f3bb83504d6a",
+    "slot_hash": "77491035b9a05d0865cda8a00ce4434c763c2aaf2b656e0d6cd38bd7d945a868",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C uses simple past for the bounded six-week study. The completed footbridge meeting and dated conservation report peers use independent past anchors.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q21",
+    "item_hash": "2097d8088a52339f1d1bb8e7eec8ce28c77872444fdaf7ee38841e5aed95ae63",
+    "slot_hash": "c9c38c0a853afaef200aacabb6c1d6621b5f0429dd5fe4e086b0779d7e3c042a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "B parallels filters and focuses and agrees with glass. The screen-printing and beetle monitoring peers use different verb forms and subjects.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "cc6536cbb576500f8fd91e436a5b4fc55d630d8f4a52cb2086b63c94542f6331",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "D expresses an activity leading up to the report, but the options do not yield a unique standard-English completion. The orchard and ash-plot peers explicitly establish separate past reference points and test different aspect contrasts.",
+    "findings": [
+      "A and C are both grammatical. 'For four hours before the 2022 report' and 'every ten minutes' supply duration, ordering, and recurrence even with measured or were measuring. Revise the item and its distractor explanations to secure a unique key."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "a661daec98c1192396596a08fdbbf1cb6784b2706a0bebc0e7a16cfd4fc19797",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "A introduces the clause that explains the named detail. The protocol and midday-log peers introduce lists, and the rainy-season peer uses capitalization as part of a different boundary choice.",
+    "findings": [
+      "The rationale and distractor note for C misparse 'which the star reappeared' as asking which star reappeared. 'The star' already fills the subject role and intransitive 'reappeared' leaves no gap for which to fill."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q17",
+    "item_hash": "0490e9cc2f02fb7a8d744e4b265133702ad1544ef1b405b092352a6f00e3bc4a",
+    "slot_hash": "5b7d6f3d38529ad190cc9190c7bfee41ae093a60271d8f2a2b34b3085e47050a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A pairs the outer dashes and separates the appositive. The comet peer tests dash placement alongside a sentence boundary, while the seed-tray peer closes a list.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q21",
+    "item_hash": "4dea134bb9b33403eff15fddcfa57c392aefc799c46368e84fc84aa084ced4c1",
+    "slot_hash": "5c937ed7248d65219bda0d8ef5bfb231f5cfdb6a4ddc3d276ba3727c48f1d78b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "C uses subjunctive be after requires that. The visitor-note and coating peers use active mandatives, while the paired cove-map construction tests indicative proximity agreement.",
+    "findings": [
+      "The key rationale reverses the requirement when it says what must happen to both elements. The contract prohibits moving either element until the survey is complete."
+    ]
+  }
+]

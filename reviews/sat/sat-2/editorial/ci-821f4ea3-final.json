@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "846f68b7019e8a96edcfc86aea72bbffa2021ae68f7934246963764bd8f2b4b2",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "821f4ea3c033579bf55b4a714a813c3f1ba3127f",
+    "verdict": "pass",
+    "note": "The storm, omitted scene, and unresolved outcome jointly support A. The rationale and distractors distinguish the ledger and program and rule out invented intent, agreement, and conflict about the promise. The text-only main-idea item fits RW-I-01 with calculator and reference disabled.",
+    "findings": []
+  }
+]

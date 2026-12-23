@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q01",
+    "item_hash": "c5dbcda78288214f2ea41f5c10d68130bf045b03dd099574b6944be59d5e7c7e",
+    "slot_hash": "6256d0ef28d399c3f688d99bd644f31a1466faa91e2b3e305659fca5123aa618",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "af53987e4b0908874821f62c3e2017600d88319d",
+    "verdict": "pass",
+    "note": "The 184 scanned entrants plus the explicitly uncounted side-door entrants uniquely support D, understate. The rationale and quotations match the passage. A reverses the direction, B claims verification beyond the partial count, and C treats a reported figure as a method for computing the total. The text-only four-choice vocabulary task fits RW-C-01, the easy slot and the calculator-off/no-reference settings. The closest peer concerns missed orchid blooms and the earliest observed date, which does not supply the direction or wording of the attendance answer.",
+    "findings": []
+  }
+]

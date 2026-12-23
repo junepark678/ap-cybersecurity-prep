@@ -20,59 +20,66 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'GPT-6 Luna composed the original item independently for this form. For #517 GPT-6 Luna wrote
+    the direction, developed the workshop and pigment evidence, and replaced the choices and explanations
+    with a comparison of design, execution and date (5bd998a37, b4d3a61e1 and c7504a3df). GPT-6 clarified
+    choice C and its explanation (707fb06a8).'
 fingerprint:
-  task_shape: complete-with-relationship-adjective
+  task_shape: complete-with-relationship-phrase
   concept: mural-designer-attribution-evidence
   evidence_kind: dating-and-workshop-authorship-evidence
   direction: distinguish-designer-from-executor
 passage:
   kind: text
   paragraphs:
-  - Pigment analysis dates a mural to 1518 or later. A preparatory sketch signed by a workshop master
-    matches its unusual design. Assistants routinely painted his designs, and no record identifies
-    the mural’s painter. The curator judged the evidence for the designer’s identity ______.
+  - Pigment analysis dates a mural to 1518 or later but cannot establish its execution year. A preparatory
+    sketch signed by a workshop master matches the mural’s unusual design. Assistants routinely painted
+    the master’s designs, and no record identifies this mural’s painter. Considering all three findings,
+    the curator judged the evidence ______.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which phrase most logically and precisely completes the text?
 options:
-  A: stronger than that for the painter's identity
-  B: weaker than that for the exact date of execution
-  C: no more persuasive than that for the painter's identity
-  D: sufficient also to identify which assistant applied the paint
+  A: sufficient to attribute the design to the master, but insufficient to identify the painter or execution
+    year
+  B: sufficient to identify the painter and execution year, but insufficient to attribute the design to
+    the master
+  C: insufficient to attribute the design to the master, identify the painter, or establish the execution
+    year
+  D: sufficient to attribute both the design and painting to the master, but insufficient to establish
+    the execution year
 key: A
 support:
   quotes:
-  - A preparatory sketch signed by a workshop master matches its unusual design.
-  - Assistants routinely painted his designs
+  - Pigment analysis dates a mural to 1518 or later but cannot establish its execution year.
+  - A preparatory sketch signed by a workshop master matches the mural’s unusual design.
+  - Assistants routinely painted the master’s designs, and no record identifies this mural’s painter.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The signed sketch directly connects the master to the mural's unusual
-    design, supporting his identity as designer. Because assistants routinely executed his
-    designs and no record names this mural's painter, the evidence for the designer is stronger than
-    the evidence for the person who applied the paint.
+  text: Choice A is correct. The matching signed sketch connects the master to the design. The record
+    does not identify the painter, since assistants routinely painted the master's designs, and the pigment
+    result gives only a lower date boundary rather than the execution year. All three findings are reflected
+    in this assessment.
 - type: paragraph
-  text: Choice B is incorrect. Pigment analysis establishes only that the mural was made no earlier
-    than 1518, not its exact execution date, so the evidence for the designer is not weaker than
-    evidence for an exact date that the passage does not provide.
+  text: Choice B is incorrect. The matching signed sketch supports the master's design role; the passage
+    neither names the painter nor establishes an execution year.
 - type: paragraph
-  text: Choice C is incorrect. The matching signed sketch supports the master's role as designer,
-    while the passage gives no comparable evidence identifying the painter; the two claims therefore
-    are not equally persuasive.
+  text: Choice C is incorrect. The matching signed sketch supports attributing the design to the master,
+    even though the painter and execution year are unknown.
 - type: paragraph
-  text: Choice D is incorrect. Assistants routinely painted designs supplied by the master,
-    but the passage gives no evidence identifying which assistant executed this particular mural.
+  text: Choice D is incorrect. The sketch connects the master to the design, but assistants routinely
+    painted his designs and no record identifies this mural's painter. The pigment analysis also does
+    not establish the year of execution.
 distractors:
 - option: B
-  error: misstates-supported-detail
-  note: The pigment result sets only a lower date boundary, so no exact execution date is established
-    for comparison with the supported designer attribution.
+  error: reverses-evidence-limits
+  note: The matching signed sketch supports design attribution, while the pigment result supplies only
+    a lower date boundary and no record names the painter.
 - option: C
   error: contradicts-explicit-detail
-  note: The signed sketch supports the master's design role, while no evidence identifies the painter,
-    making the evidence for the two identities unequal.
+  note: The matching sketch directly connects the master to the unusual design, contrary to the claim
+    that design attribution is unsupported.
 - option: D
   error: unsupported-scope
-  note: The workshop practice explains why the painter's identity remains uncertain and does not name
-    the assistant who applied this mural's paint.
+  note: The sketch establishes a design connection, not that the master applied the paint; the passage
+    also leaves the execution year undetermined.

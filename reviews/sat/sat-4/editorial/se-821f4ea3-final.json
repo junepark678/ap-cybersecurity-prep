@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-4-r2-upper-q15",
+    "item_hash": "3cf5084c0bce2c5a2c0b3069fe95ee2828c944716338074b707d7e9f6a0c8ad2",
+    "slot_hash": "832c0daee9f55c8c5baef538bec7548335c75ac634602d5e5d98f50da5d9c569",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "821f4ea3c033579bf55b4a714a813c3f1ba3127f",
+    "verdict": "pass",
+    "note": "C places the comma inside the sign quotation and closes only that quotation. The rationale and distractors correctly distinguish missing and premature closures. The text-only punctuation task fits RW-S-01 with calculator and reference disabled.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q19",
+    "item_hash": "fa1f2f127259a05d0c8ba3f0761db8303c141bdd2ce7e1c3200620490c422e85",
+    "slot_hash": "9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "821f4ea3c033579bf55b4a714a813c3f1ba3127f",
+    "verdict": "revise",
+    "note": "A is the objective relative pronoun after fronted for. The rationale correctly rules out subject, possessive, and nonhuman forms. The text-only grammar task fits RW-S-02 with calculator and reference disabled.",
+    "findings": [
+      "The generic conference and name-label setting supplies no science context for the frozen science subject area."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "cf543bd4762c771f55599fba211e410e0a9fe4f821dcd58a749e52b286ec50a9",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "821f4ea3c033579bf55b4a714a813c3f1ba3127f",
+    "verdict": "pass",
+    "note": "C signals the inference supported by recurring higher fees, while missing diaries limit the claim about merchants’ views. The rationale and distractors correctly distinguish inference, example, time shift, and reversal. The text-only transition task fits RW-E-02 with calculator and reference disabled.",
+    "findings": []
+  }
+]

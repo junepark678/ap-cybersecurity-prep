@@ -1,0 +1,90 @@
+{
+  "sat-1-m2-lower-q01": {
+    "answer": "D",
+    "observations": "Plotted values 3, 6, and 12 at x=0,1,2 are successive doublings."
+  },
+  "sat-1-m2-lower-q02": {
+    "answer": "C",
+    "observations": "Removing 4 leaves 3x/5=9."
+  },
+  "sat-1-m2-lower-q03": {
+    "answer": "C",
+    "observations": "Bases 21 and 13 with height 9 yield 153."
+  },
+  "sat-1-m2-lower-q04": {
+    "answer": "8/25",
+    "observations": "Brass and percussion account for 16 of all 50 members."
+  },
+  "sat-1-m2-lower-q05": {
+    "answer": "A",
+    "observations": "5t²=80 and elapsed time is positive."
+  },
+  "sat-1-m2-lower-q06": {
+    "answer": "15/4",
+    "observations": "Labeled points give slope -4. Extrapolate to zero remaining distance."
+  },
+  "sat-1-m2-lower-q07": {
+    "answer": "3",
+    "observations": "Intersection equation factors with roots -2 and 5."
+  },
+  "sat-1-m2-lower-q08": {
+    "answer": "B",
+    "observations": "At x=0, 5b=60."
+  },
+  "sat-1-m2-lower-q09": {
+    "answer": "C",
+    "observations": "Equal corresponding angles give x=16 and measure 88."
+  },
+  "sat-1-m2-lower-q10": {
+    "answer": "D",
+    "observations": "Factors use -8 and 3, with sum -5 and product -24."
+  },
+  "sat-1-m2-lower-q11": {
+    "answer": "2.25",
+    "observations": "Eliminating muffins gives scone price 2.50, then muffin price 2.25."
+  },
+  "sat-1-m2-lower-q12": {
+    "answer": "A",
+    "observations": "Use 32 plus or minus 3 for the specified population mean."
+  },
+  "sat-1-m2-lower-q13": {
+    "answer": "D",
+    "observations": "Multiplier .85 leaves 85 percent, a 15 percent decrease per unit."
+  },
+  "sat-1-m2-lower-q14": {
+    "answer": "B",
+    "observations": "Missing leg is 12 and opposite leg to A is 5."
+  },
+  "sat-1-m2-lower-q15": {
+    "answer": "A",
+    "observations": "Divide -6x>6 by -6, reversing the inequality."
+  },
+  "sat-1-m2-lower-q16": {
+    "answer": "D",
+    "observations": "Factors are (2x+3)(x-4), and only 4 is listed."
+  },
+  "sat-1-m2-lower-q17": {
+    "answer": "C",
+    "observations": "Left side simplifies to 3x-9."
+  },
+  "sat-1-m2-lower-q18": {
+    "answer": "11",
+    "observations": "Completed square is (x-5)²+6."
+  },
+  "sat-1-m2-lower-q19": {
+    "answer": "B",
+    "observations": "Random assignment and the observed difference support an effect among the volunteers."
+  },
+  "sat-1-m2-lower-q20": {
+    "answer": "B",
+    "observations": "Center (6,-2), radius 5."
+  },
+  "sat-1-m2-lower-q21": {
+    "answer": "A",
+    "observations": "Parallel strict bounds require -3<3k-12."
+  },
+  "sat-1-m2-lower-q22": {
+    "answer": "B",
+    "observations": "The intercept fixes a=3 and the midpoint of the two roots is -2, giving -48."
+  }
+}

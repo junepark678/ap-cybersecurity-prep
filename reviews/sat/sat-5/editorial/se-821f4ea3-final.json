@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "af65e2bb670b0e11541b7dc675fe210fceb49caf2ceba61b5e83feeac69cc9e0",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "821f4ea3c033579bf55b4a714a813c3f1ba3127f",
+    "verdict": "pass",
+    "note": "D preserves the degree–result construction. The rationale and distractors correctly identify a break before the dependent clause, a split between subject and predicate, and a fragment. The text-only boundaries task fits RW-S-01 with calculator and reference disabled.",
+    "findings": []
+  }
+]

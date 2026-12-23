@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: f96676f7515fa09860424c270db1b0f01876a933feb4d8fedff297d46aa72773
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Omitting west entrance visitors leaves the reported figure below the total."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "A familiar setting made subtly strange by unexpected details is uncanny."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The same 12 kg/m advantage rose from 12/18 to 12/10 of bare-strip retention, so the relative advantage grew."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Irene sets aside once-favored gallery accounts to reread the childhood details she had skipped."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The two recollections conflict, and the notices establish October 18, confirming the pre-festival account."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "She accepts the observed clarity for some viewers but questions generality across audiences and fidelity to intended ambiguity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Covered trays were cooler and wetter, but the study varied neither mechanism separately and tested just one sheltered variety."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Etta checks similar watering, observes a draft with the ribbon, and proposes monitoring curling with the door shut."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales rose 438 − 412 = 26 and distinct passholders rose 121 − 96 = 25. Other buyers were unidentified."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "More readers correctly identified the repair with the second label, so fewer did with the paragraph-only label."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 versus 8 breaks and 18% versus 11% moisture. A week cannot establish season-long protection."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening gains were 18 of 24, exceeding two thirds. The gap fell from 16 to 4, exceeding a half reduction. Cause is unproven."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The mapmaker connects the marks to the surveyor’s detour and account of his return, making them a visible reminder."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log supports a warning at that time. Reusable boxes and an unattributed note leave the recording uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A comma separates the statement from the question tag doesn’t it."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Both and and join two parallel noun phrases without intervening punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The second sentence repeats the full subject from the first unnecessarily."}]
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes delimit the interruption, and a comma introduces the appositive an independent safety check."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "other", "detail": "The parenthetical repeats the preceding sentence and creates a cumbersome pair of after phrases."}]
+- number: 18
+  answer: "D"
+  reasoning: "The so many ... that result construction needs no break, and punctuation cannot split researchers from could not."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The postposed subject copy is singular and the inspection happened in the past, requiring was."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Plural grooves take run in the relative clause, while singular spacing takes matches in the main clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Requires that introduces a mandate, taking subjunctive be with moved for the passive construction."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The dated maps’ different labels support the conclusion that the route’s documented classification changed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Even so marks the contrast between unanimous recognition and evenly divided interpretations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The limited conclusion follows from the mixed results and group averages, making Accordingly appropriate."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "Volunteers transcribe and tag roles, enabling comparisons of hiring practices across occupations."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "The combined records show the specific shift from brocade and train to plain cotton separates without extrapolating to all productions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B invites participation and describes members’ specific monthly measurements at three sites and database submission."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

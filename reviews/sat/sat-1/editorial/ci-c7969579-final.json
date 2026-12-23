@@ -1,0 +1,124 @@
+[
+  {
+    "item": "sat-1-r1-q11",
+    "item_hash": "bfb9d4ee922488340b481bc6eab7b61b580dee82436cd7c252f23f2a03fc348b",
+    "slot_hash": "c0aa16fd0f9c7873758cef8be79d2c8d52285da4df1bc9561db93bc070f1fb38",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "Post-opening dock traffic decline directly supports the railway claim among these choices. The library-hours peer instead relies on unchanged branches as a comparison. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-lower-q07",
+    "item_hash": "76afe4e4760ad623a0181e1d85e08ee53ea80b6105b71a16de88e803c2847146",
+    "slot_hash": "5737b17f15a7fac46772e7d4a405b7fc90885ed47223a02326dac1d408974104",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "Ilka’s wrist copying illustrates the general apprenticeship description. The marsh-fish peer tests correspondence across field settings; it supplies no copying or apprenticeship inference. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-lower-q08",
+    "item_hash": "872324bcc1bf8ebcbb31f51199ca92010dd6de4ad46829d27270f9b5111425af",
+    "slot_hash": "c791500dc777fe9218cc40c9bfc28e1a1ea5c8fabc2d10eb432d16b900d95185",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "The stopped hands recall the uncle’s closing and walk-home routine. The bakery peer shares family sentiment, but its action maintains hope for a return rather than recalling a specific hour. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-lower-q10",
+    "item_hash": "9a0e8cd54f69c993665d20c97dfcbda1765da38506ef9f327721c34bb1ca495b",
+    "slot_hash": "47496104ada1f4959f553c817508fcbe0f17d120b99d2ea21b38c88446135bbe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "The letter’s friends, wedding news and purchase support the social role of the market. The canal-fee and municipal-assembly peers rely on different records and claims. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "bb838428cbc9346e3f85df25066ffab7304bd297c7a0ea875da6b63b5d6b298b",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "revise",
+    "note": "Early toll spending and the dispute suggest an initial toll function, and later additions support a defensive role. The wide-door peer presents concurrent uses, and the ferry notices test conflicting recollections. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": [
+      "The rationale says B preserves chronology, although B reverses the proposed sequence of toll-related and defensive functions. Say that B keeps the raid date but invents a later shift toward tolling. Remove the redundant “at first” in D."
+    ]
+  },
+  {
+    "item": "sat-1-r2-upper-q07",
+    "item_hash": "71b448b4c392e91311e199a43711a5c6e7ad066191f9f3b0104f529b77b7842b",
+    "slot_hash": "dacd87d67ede93bd9d1876d16ccd9e35ee7c88f51b61e738642d2e96e2e6323a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "Brandt prefers voting; Ekwueme uses advice and the site. The workshop-access and theater-staging peers ask how a second speaker qualifies a different proposal, and supply neither mural position. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q08",
+    "item_hash": "0990d475c76b07c968c2c7201f060b0b8e271721660b95159dd59eb46826a3aa",
+    "slot_hash": "fc1df98f9b4eb1dbe590f0db7da0676b5a01e591cd0407174644d65bcfe0d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "The required border is blurred on the new sample, with no established cause or equal legibility. The ceramic repair peer uses design disruption to prioritize work, and the greenhouse peer concerns an airflow test. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "25aecfdae0d037cad6bac899a18ad4313f8887eced4eeb8e2f8b653c3e3a6752",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "revise",
+    "note": "Marked rates are both 80%; unmarked rates are 75% versus 50%. The light-trap peer reports a result with a causal limit, while the ferry-ridership peer counts distinct riders; neither supplies this denominator comparison. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": [
+      "Distractor B’s error label describes aggregate overgeneralization, although B makes two incorrect subgroup comparisons.",
+      "Distractor C’s error label describes a within-group comparison, although C confuses equal shares with equal counts across groups."
+    ]
+  },
+  {
+    "item": "sat-1-r2-upper-q10",
+    "item_hash": "5ae1f31011d73163b548e8c64b57c00e3288b2752f8d8e49e4fd4cfd6728f343",
+    "slot_hash": "9c8903aabd1c6bb626820d697c4853ff5d685478e324ccd860dc3b8720cb3269",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "B alone establishes seasonal dairy tonnage over half of total tonnage. The watering-placement peer uses equal denominators and the attendance peers compare changes; none supplies the seasonal weighted-majority inference. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "item": "sat-4-r1-q04",
+    "item_hash": "ee99005954af872c56f0fd51f731cf27cdf830ad3d604d0f078910a80db06f4f",
+    "slot_hash": "c96b1c26254772505ca34c0be7c8f82e36279dadc1898ff38c49fb34c6ff6926",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C marks the bridge symbol’s first appearance in successive editions. The restored-panel peer instead infers directional bias from sampling only a later layer.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q05",
+    "item_hash": "cceefdf8412bf9e2771522bc484f19a88f342fadc7f57e12ccaa09da304a6e7e",
+    "slot_hash": "2634eea1693749a3dc66e67299c33052355da01a57129cf3936df01ee0ee7cdd",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A names a response developed after the seedlings experienced the treatment. The moss peer turns on how rewatering is administered after the same drying exposure.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q05",
+    "item_hash": "b5d3cf9d0f2e47d235dfde2b6073428e620d8167f67e1aff7904a083e4ad836f",
+    "slot_hash": "ccbcc53b277bb53cc5b22c370589f43bb095cf76dc5e774243b05857d17128e8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C captures the movement from rain obstructing travel to shelter and an unhurried pause.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "64ad12212f918fa476f9e202647764b419365d6ec2adf15a165df430e1cc5431",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "A is the intended role comparison, but B also has a defensible reading that the keyed rationale itself supports.",
+    "findings": [
+      "B is defensible because the matching signed sketch provides more conclusive evidence about the designer than pigment dating alone. The keyed rationale expressly affirms this comparison."
+    ]
+  }
+]

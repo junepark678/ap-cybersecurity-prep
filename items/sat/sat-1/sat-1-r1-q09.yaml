@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
   registered:
     people:
     - Lucia
@@ -35,7 +35,7 @@ passage:
   - Every morning before the shop opened, Lucia swept the same patch of pavement outside her grandfather's bakery, though the wind scattered the leaves again within minutes. Her grandfather never asked her to do it. She had started the habit the winter he fell ill, and she kept it up because the clean doorstep made her feel that the bakery was still waiting for him to return.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: "What central idea best captures Lucia’s reason for sweeping the bakery doorstep?"
 options:
   A: Lucia resents having to keep her grandfather's bakery tidy while he is ill.
   B: Lucia's grandfather insists that the pavement outside the bakery be swept daily.

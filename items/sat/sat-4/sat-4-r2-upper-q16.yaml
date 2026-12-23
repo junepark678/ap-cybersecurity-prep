@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'The passage, choices, and explanations retain the authorship and edits recorded for this
+    item; this shared direction was written for the bank by GPT-6 Luna for issue 517. GPT-6 edited the
+    wording and explanations for #517.'
 fingerprint:
-  task_shape: paired-punctuation-boundary
-  concept: paired-relative-clause-delimiters
-  evidence_kind: nonessential-relative-clause
-  direction: enclose-modifier
+  task_shape: coordinate-parallel-measurement-elliptical-verb
+  concept: semicolon-and-elliptical-comma
+  evidence_kind: parallel-independent-clauses-with-omitted-predicate
+  direction: mark-clause-boundary-and-omitted-repeated-verb
 passage:
   kind: text
   paragraphs:
-  - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
-    marsh stations. Two technicians check the station labels before the data are entered, and the
-    lead verifies that each count is attached to the right tide record. The lead ______ considers
-    the field log essential for comparing sites after a high tide.
+  - Two sensors sampled the same pool at different depths. The first sensor, just below the surface, registered
+    a temperature of 17.4 degrees Celsius at noon on ______ 16.9 degrees Celsius at the same time.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: researcher, who coordinates the technicians’ sampling schedule,
-  B: researcher—who coordinates the technicians’ sampling schedule,
-  C: researcher (who coordinates the technicians’ sampling schedule),
-  D: researcher who coordinates the technicians’ sampling schedule,
+  A: Tuesday; the second, near the bottom,
+  B: Tuesday; the second; near the bottom,
+  C: Tuesday, the second; near the bottom,
+  D: Tuesday the second, near the bottom;
 key: A
 support:
   quotes:
-  - Two technicians check the station labels before the data are entered
-  convention: paired-punctuation
+  - The first sensor, just below the surface, registered a temperature of 17.4 degrees Celsius
+  - 16.9 degrees Celsius at the same time.
+  convention: semicolon-and-elliptical-comma
 rationale:
 - type: paragraph
-  text: Choice A is correct. The option includes the head noun and both commas, correctly setting
-    off the supplementary relative clause between “lead” and “considers.”
+  text: Choice A is correct. The semicolon separates two parallel reports. In the second, “the second”
+    stands for the second sensor, and the reader supplies “registered a temperature of” before the reading.
+    The paired commas around “near the bottom” mark its location just as the earlier pair marks the first
+    sensor’s location.
 - type: paragraph
-  text: Choice B is incorrect. An opening em dash is not paired with the closing comma.
+  text: Choice B is incorrect. The first semicolon is appropriate. The next one cuts off “the second”
+    from the phrase describing its location and the reading attributed to it.
 - type: paragraph
-  text: Choice C is incorrect. The parenthesis is correctly closed, but the comma immediately after
-    it improperly separates the full subject “The lead researcher (who coordinates the technicians’
-    sampling schedule)” from the verb “considers.”
+  text: Choice C is incorrect. The semicolon puts “the second” on the side of the first reading. The location
+    and temperature after the semicolon are left without a subject for the second report.
 - type: paragraph
-  text: Choice D is incorrect. The closing comma has no matching opening punctuation for the supplementary
-    clause.
+  text: Choice D is incorrect. There is no boundary after “Tuesday” to separate the two reports. The semicolon
+    instead strands the second temperature after the phrase identifying the sensor’s location.
 distractors:
 - option: B
-  error: em-dash-comma-mismatch
-  note: An opening em dash is not paired with the closing comma.
+  error: semicolon-after-subject
+  note: The second semicolon splits the second report after its subject.
 - option: C
-  error: comma-after-closed-parenthesis
-  note: The parenthesis is correctly closed, but the comma immediately after it improperly separates
-    the full subject “The lead researcher (who coordinates the technicians’ sampling schedule)”
-    from the verb “considers.”
+  error: boundary-after-wrong-sensor
+  note: The boundary belongs before “the second,” which names the other sensor.
 - option: D
-  error: missing-opener
-  note: The closing comma has no matching opening punctuation for the supplementary clause.
+  error: boundary-before-measurement
+  note: The semicolon comes too late to separate the two subjects and their readings.

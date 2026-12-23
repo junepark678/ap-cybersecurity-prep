@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from apcy import bc_blueprint_constants as K
+from apcy import bc_recheck
 from apcy.bc_blueprint import (
     Form,
     Strands,
@@ -54,6 +55,8 @@ EXACT_NUMBER_FORM = "exact-number"
 
 def _protocol_problem(form: str, protocol: str) -> Violation | None:
     allowed = K.PROTOCOLS if form in K.FUTURE_FORMS else (K.PROTOCOL,)
+    if form == "bc-1":
+        allowed = (K.PROTOCOL, bc_recheck.PROTOCOL)
     if protocol not in allowed:
         return Violation("ledger protocol", form, protocol, " or ".join(allowed))
     return None
@@ -67,6 +70,8 @@ def load_ledger(path: Path) -> tuple[dict[str, Any] | None, list[Violation]]:
     problems = schema_violations(path, "bc-checks", data)
     if not problems and (problem := _protocol_problem(data["form"], data["protocol"])):
         problems.append(problem)
+    if not problems and data["protocol"] == bc_recheck.PROTOCOL:
+        problems.extend(bc_recheck.check_replacement(data))
     return (None if problems else data), problems
 
 
@@ -247,6 +252,8 @@ def check_ledger(
     blueprint_sha256: str,
     item_hashes: dict[str, str] | None = None,
     complete: bool = False,
+    *,
+    evidence: Path = bc_recheck.EVIDENCE,
 ) -> list[Violation]:
     """Every ledger rule. `ledger` has passed the schema; `form` is the blueprint it belongs to.
 
@@ -259,9 +266,12 @@ def check_ledger(
     if name != form["form"]:
         found.append(Violation("ledger form", f"{name} form", name, form["form"]))
     protocol = ledger["protocol"]
-    model_lines = protocol == K.MODEL_LINE_PROTOCOL
+    model_lines = protocol in (K.MODEL_LINE_PROTOCOL, bc_recheck.PROTOCOL)
     if problem := _protocol_problem(form["form"], protocol):
         found.append(problem)
+    if protocol == bc_recheck.PROTOCOL:
+        found.extend(bc_recheck.check_replacement(ledger))
+        found.extend(bc_recheck.check_returns(ledger, evidence))
     if ledger["revision"] != K.REVISION:
         found.append(Violation("ledger form", f"{name} revision", ledger["revision"], K.REVISION))
     if ledger["blueprint_sha256"] != blueprint_sha256:
@@ -1063,5 +1073,13 @@ def run_ledger_check(
     problems = [*errors, *strand_errors]
     if form is None or strands is None:
         return sorted({str(p) for p in problems}), 0
-    problems += check_ledger(ledger, form, strands, file_sha256(form_path), item_hashes, complete)
+    problems += check_ledger(
+        ledger,
+        form,
+        strands,
+        file_sha256(form_path),
+        item_hashes,
+        complete,
+        evidence=ledger_path.parent,
+    )
     return sorted({str(p) for p in problems}), len(ledger["rows"])

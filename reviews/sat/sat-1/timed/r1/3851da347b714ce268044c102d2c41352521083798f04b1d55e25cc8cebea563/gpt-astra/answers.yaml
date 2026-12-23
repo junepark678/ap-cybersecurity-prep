@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 685c8870ec7f6b69267a7245347014c92f0cc34b3aea7692ec5e44273985c544
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Hardy animals can withstand abrupt changes in temperature and salinity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Hints and unfinished sentences leave the meaning unclear, which is ambiguity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The mill schedule controls nearly every community activity, so it dominates daily life."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Growing reservations reduced the intensity of her enthusiasm, so tempered means moderated."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "Predictable pulses separated by gaps make reception intermittent."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Tomas moves from wanting to leave to lingering outdoors enjoying the rain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "The first sentence establishes inconsistent measurements that prompted complaints and later inspections."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Aldous prioritizes preserving historical speech over easing performance for future singers."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The clean doorstep makes Lucia feel the bakery still awaits her grandfather."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Isolated birds retained the backbone, and birds exposed to two valleys sang phrases from both."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "Fewer unloading boats after the railway opened would indicate a decline in dock trade at the predicted time."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Lupine gains 21 minus 12 or 9 days, while sedge gains 30 minus 28 or 2 days."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Protected counts increase by 14−8=6 then 22−14=8. Open counts increase by 9−7=2 then 10−9=1."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "The conductor smiles after a flawless performance, indicating pleasure at the improvement."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Dunmere rarely documented trade, so relative document counts cannot measure relative trade volume."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Two independent clauses need a strong boundary, and the introductory transition however takes a following comma."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "A comma and the conjunction and join the two complete clauses after the description of the plateau."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "A comma closes the nonessential which clause before the main verb remains."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The singular production requires has been for an ongoing period beginning in June."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "Whose expresses the relationship of possession between the beekeeper and her hives."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The introductory modifier needs the engineers who surveyed the shoreline as the following subject."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The inverted plural subject lamps and mortar takes were, while a single account book takes was."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The broad roots allow water collection over a wide area, making the last statement a result."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "Every option ends with a comma, so the following capitalized “It” should be lowercase."}]
+- number: 24
+  answer: "D"
+  reasoning: "In fact corrects the archivists’ expectation by stating what the assembled notes really reveal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "Only B connects closing at ten with the ability of dock workers to visit after their shifts."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A compares both temperature and species counts across both groups with the correct means."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C links the old ferry capacity limit to the fourfold increase following the bridge opening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,86 @@
+[
+  {
+    "item": "sat-4-r1-q23",
+    "item_hash": "efd1d2171aa9bb5296855150b7a1fb6b8052637cfc563fb18ca4ca992bd9d1a2",
+    "slot_hash": "8f9aed2a7af7e79c925bc1872af87cd55d8a54583efa75f90ed245ad0ac41561",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The low-light prediction is undercut by observed wayfinding speed. The frog comparison also reverses a prediction, but uses temperature and recorded calls with a separate confound caveat.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q15",
+    "item_hash": "83dd91806c249ca0c09399fc1558e8c995301becae05eabb1e1aae53dbfb98ab",
+    "slot_hash": "832c0daee9f55c8c5baef538bec7548335c75ac634602d5e5d98f50da5d9c569",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "The comma closes the attribution inside one quoted sentence.",
+    "findings": [
+      "sat-2-r2-upper-q15 repeats the interrupted-quotation layout with the same “said” blank, lowercase continuation and comma, period and semicolon choices. The punctuation solution and eliminations carry over."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "d30f813de73b5c4eaba3e1e7450d992da9b912b4a1f2215e030ed75584ff496d",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "The comma marks the boundary after the opening although clause.",
+    "findings": [
+      "sat-1-r2-lower-q16 repeats an initial “Although” clause ending at the blank immediately before the main clause and offers comma, semicolon and colon at that boundary. The same local structure and eliminations carry over."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "4baa01294ee9e3ffc2e568da864d87c8386418ea86eb91010e241e74e63b2ba2",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "Compared and checked share the clerk as subject. The beetle-log peer also tests parallel finite verbs, but places its whether-clause before coordination and uses tense choices in place of clause-boundary distractors.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q19",
+    "item_hash": "0206d8ee454b8d5d3ac595aff2faaf346311a2ba24fce5b4ce88c7288eded25b",
+    "slot_hash": "9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "Technicians supply the actor for the introductory comparing phrase.",
+    "findings": [
+      "sat-1-r1-q21 repeats an introductory survey/comparison participle followed by full-clause choices where only the human subject can perform the opening action. The passive distractor pattern and subject-selection shortcut carry over."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "67453875c0ba01ff4f557394c724396b76f96ffff42986914259279f8100148c",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The later fee entries support continued commercial importance while the absent diaries limit the inference about merchants’ views. The directory/cards peer combines complementary records, while the harbor gauge peer qualifies identification on different documentary grounds.",
+    "findings": []
+  }
+]

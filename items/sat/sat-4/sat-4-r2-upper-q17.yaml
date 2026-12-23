@@ -20,56 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'Edited by GPT-6 Luna for #517; the shared direction was written for the bank by GPT-6 Luna
+    for #517. GPT-6 edited the wording and explanations for #517.'
 fingerprint:
-  task_shape: punctuate-shared-subject-compound-predicate
-  concept: shared-subject-compound-predicate-explicit-object
-  evidence_kind: clause-boundary
-  direction: punctuate-compound-predicate
+  task_shape: distinguish-coordinated-clause-boundaries
+  concept: finite-clause-boundary-and-coordination
+  evidence_kind: independent-clause-and-coordinating-conjunction-structure
+  direction: complete-sentence-with-correct-clause-boundary
 passage:
   kind: text
   paragraphs:
-  - During a survey of harbor records, archivists found that several shipping logs named the same
-    vessel differently. One clerk compared the dates in each log with port ______ against
-    newspaper reports. The paired checks helped archivists distinguish ships that shared similar
-    names.
+  - Historians investigating a disputed border settlement consulted two sets of records. The commission’s
+    minutes did not establish which delegates had approved the original ______ the historians determine
+    from the published maps whether the boundary had later shifted.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: 'registers, another clerk checked the dates'
-  B: registers and then checked those dates
-  C: 'registers; the dates being checked'
-  D: 'registers, with another clerk checked the dates'
+  A: survey, nor, could
+  B: survey, nor could
+  C: survey nor, could
+  D: survey, nor could,
 key: B
 support:
   quotes:
-  - with port registers and then checked those dates
-  - against newspaper reports
-  convention: compound-predicate-with-sequencing-adverb
+  - The commission’s minutes did not establish which delegates had approved the original
+  - the historians determine from the published maps whether the boundary had later shifted.
+  convention: comma-before-coordinating-nor-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice B is correct. “and then checked those dates” shares the subject “One clerk” with “compared”
-    and makes “those dates” refer back to “the dates in each log”; no comma separates the compound
-    predicate.
+  text: Choice B is correct. The first independent clause reports what the minutes did not establish.
+    A comma followed by “nor” introduces a second negative independent clause. Its auxiliary “could” comes
+    before its subject “the historians,” and no comma separates those two words from the rest of the clause.
 - type: paragraph
-  text: Choice A is incorrect. The comma alone joins the independent clauses “One clerk compared
-    ...” and “another clerk checked the dates.”
+  text: Choice A is incorrect. The first comma marks the clause boundary correctly. The comma after “nor”
+    interrupts the beginning of the second clause without introducing an aside.
 - type: paragraph
-  text: Choice C is incorrect. “The dates being checked” is a phrase, not an independent clause
-    that can follow a semicolon.
+  text: Choice C is incorrect. The comma belongs at the end of the first clause, before “nor.” Moving
+    it after “nor” divides the conjunction from the clause it introduces.
 - type: paragraph
-  text: Choice D is incorrect. The preposition “with” cannot introduce the finite clause “another
-    clerk checked the dates.”
+  text: Choice D is incorrect. The comma before “nor” is appropriate. The comma after “could” wrongly
+    separates that auxiliary from the subject “the historians” in the inverted clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone joins the independent clauses “One clerk compared ...” and “another clerk
-    checked the dates.”
+  error: comma-after-coordinator
+  note: A second comma after “nor” would require an interruption that is absent.
 - option: C
-  error: semicolon-before-fragment
-  note: “The dates being checked” is a phrase, not an independent clause that can follow a semicolon.
+  error: comma-on-wrong-side
+  note: The comma follows the conjunction instead of preceding it.
 - option: D
-  error: with-finite-clause
-  note: The preposition “with” cannot introduce the finite clause “another clerk checked the dates.”
+  error: comma-after-inverted-auxiliary
+  note: A comma breaks the inverted sequence “could the historians determine.”

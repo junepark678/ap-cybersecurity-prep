@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-lower-q20",
+    "item_hash": "e40831f9ce7379fc6607565070552d6fcae412daa926971a27e7843ac7d69d2d",
+    "slot_hash": "f57debd19c52fc6d764d43602f94f8e3a0d16c096deac3195612d2cd30b506fb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "e04157354c1d310c9e719a81310dab3a5cd94683",
+    "verdict": "pass",
+    "note": "A co-refers with the singular third-person blossom. B mismatches this antecedent in number, and C and D mismatch person. The directions and rationale fit RW-S-02 with calculator and reference disabled.",
+    "findings": []
+  }
+]

@@ -17,7 +17,7 @@ from apcy.rulelib import Violation
 from apcy.sat_conform import SUBJECTS, conform, load_authored
 from apcy.sat_evidence import check_checks, check_evidence, check_screen, metadata_violations
 from apcy.sat_freeze import FreezeError, freeze_session, plan_freeze, publish
-from apcy.yamlio import LoadError, load_yaml
+from apcy.yamlio import LoadError, load_screen_yaml, load_yaml
 
 SOLVE_ACTIONS = ("packet", "seal", "compare", "import-solves")
 USAGE = (
@@ -90,7 +90,7 @@ def _check_reviews(
     screen = root / "batch" / "screen.yaml"
     if screen.is_file():
         try:
-            found += check_screen(load_yaml(screen))
+            found += check_screen(load_screen_yaml(screen))
         except LoadError as error:
             found.append(Violation("load", "batch/screen", "unreadable", "strict YAML", str(error)))
     return found

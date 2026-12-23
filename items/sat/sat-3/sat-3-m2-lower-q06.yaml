@@ -20,9 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: 'GPT-6 Luna independently composed the mathematical task, values, prompt, answers and explanations
+    for this form. For #517 Luna revised the package count, prices, revenue, worked solution, modeled
+    errors and automated checks. The required Y count remains 6.'
 fingerprint:
   task_shape: two-equation-count-and-weighted-total
   concept: linear-system
@@ -30,28 +30,32 @@ fingerprint:
   direction: solve-second-variable
 stem:
 - type: paragraph
-  text: 'A shop sold 8 packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=8\).
-    Revenue was 22 units, with 2 units per X package and 3 per Y package: \(2x+3y=22\). How many Y packages
+  text: 'A shop sold 13 packages of types X and Y. If \(x\) and \(y\) are their counts, then \(x+y=13\).
+    Revenue was 45 units, with 3 units per X package and 4 per Y package: \(3x+4y=45\). How many Y packages
     were sold?'
 rationale:
 - type: paragraph
-  text: 'Subtract twice the total equation from the revenue equation: \((2x+3y)-2(x+y)=22-16\), so \(y=6\).'
+  text: 'Subtract three times the total equation from the revenue equation: \((3x+4y)-3(x+y)=45-39\),
+    so \(y=6\). The all-X baseline is \(3(13)=39\); each Y package adds \(4-3=1\) unit, so the six-unit
+    surplus gives six Y packages and \(x=13-6=7\).'
 distractors:
-- value: '2'
+- value: '7'
   error: reports-first-variable
-  note: It reports the X count, found by subtracting 6 from the total of 8.
+  note: It reports the X count, found by subtracting 6 from the total of 13.
 - value: '-6'
   error: reverses-right-subtraction-only
-  note: It simplifies the left side to y but reverses only the right-side subtraction, calculating 16 − 22 and obtaining −6.
-- value: '3'
+  note: It simplifies the left side to y but reverses only the right-side subtraction, calculating 39
+    − 45 and obtaining −6.
+- value: '2'
   error: divides-by-x-price
-  note: It divides the surplus 22 − 2(8) = 6 by the X price 2 instead of by the price difference 3 − 2 = 1.
+  note: It divides the surplus 45 − 3(13) = 6 by the X price 3 instead of by the price difference 4 −
+    3 = 1.
 skeleton: Subtract the all-X baseline from the revenue to isolate the second package count.
 params:
-  total: 8
-  cx: 2
-  cy: 3
-  revenue: 22
+  total: 13
+  cx: 3
+  cy: 4
+  revenue: 45
 task: How many Y packages were sold?
 bindings:
 - in: stem

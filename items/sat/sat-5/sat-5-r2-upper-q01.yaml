@@ -20,23 +20,23 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'GPT-6 Luna composed the original item. For #517 Luna revised the direction, replaced the
+    restoration task with an incomplete count and then set it at a poetry festival. Luna rewrote the support
+    and explanations. GPT-6 corrected the entrance reference and clarified the earlier partial count.'
 fingerprint:
   task_shape: complete-with-context
-  concept: restoration-layer-age-bias
-  evidence_kind: buried-layer-evidence
-  direction: younger-appearance-to-lower-age
+  concept: incomplete-entrance-count-understates-total
+  evidence_kind: partial-count
+  direction: omitted-count-to-lower-total
 passage:
   kind: text
   paragraphs:
-  - A conservator examined a painted panel whose surface had been restored centuries after the original
-    work. The newer pigment covered parts of the first layer, making the visible design seem younger
-    than the painting beneath it. An estimate based only on the exposed pigment would therefore
-    ______ the age of the original work.
+  - A poetry festival's attendance report lists 184 people whose wristbands were scanned at the main entrance.
+    Several readers and visitors entered through an unstaffed side door without being counted. The figure
+    in the report would therefore ______ the festival's total attendance.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Choose the single word or phrase that fits the context and completes the text.
 options:
   A: overstate
   B: verify
@@ -45,28 +45,30 @@ options:
 key: D
 support:
   quotes:
-  - The newer pigment covered parts of the first layer, making the visible design seem younger than
-    the painting beneath it.
+  - A poetry festival's attendance report lists 184 people whose wristbands were scanned at the main entrance.
+  - Several readers and visitors entered through an unstaffed side door without being counted.
 rationale:
 - type: paragraph
-  text: Choice D is correct. The exposed pigment belongs to a later restoration, so dating only
-    that layer would make the original painting seem younger than it is.
+  text: Choice D is correct. The report includes only the main entrance count and omits people who entered
+    through the unstaffed side door, so its figure is lower than the poetry festival's actual attendance.
 - type: paragraph
-  text: Choice A is incorrect. The later pigment would make the original work seem younger, not
-    older.
+  text: Choice A is incorrect. Omitting the side-door entrants makes the reported figure lower, not higher,
+    than total attendance.
 - type: paragraph
-  text: Choice B is incorrect. A date for the restoration layer would not confirm the age of the
-    original painting.
+  text: Choice B is incorrect. The report gives only scanned wristbands at the main entrance, which cannot
+    verify full festival attendance.
 - type: paragraph
-  text: Choice C is incorrect. The issue is the direction of the age estimate’s bias, not whether
-    an estimate can be calculated.
+  text: Choice C is incorrect. The issue is whether a partial count represents the festival's total attendance,
+    not whether the count can be calculated.
 distractors:
 - option: A
   error: direction-reversal
-  note: The later pigment would make the original work seem younger, not older.
+  note: Omitting the side-door entrants makes the reported figure lower, not higher, than total attendance.
 - option: B
   error: evidence-confusion
-  note: A date for the restoration layer would not confirm the age of the original painting.
+  note: The report gives only scanned wristbands at the main entrance, which cannot verify full festival
+    attendance.
 - option: C
   error: imprecise-action
-  note: The issue is the direction of the age estimate’s bias, not whether an estimate can be calculated.
+  note: The issue is whether a partial count represents the festival's total attendance, not whether the
+    count can be calculated.

@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
 fingerprint:
   task_shape: function-of-examples
   concept: illustrative-support
@@ -36,7 +35,7 @@ passage:
     sounds are intermittent and locally produced, unlike the steady traffic noise heard on the avenue.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the examples in supporting the essay’s opening claim?
+  text: To support the opening claim, the essay uses its examples primarily to do what?
 options:
   A: show that local activity makes quiet streets sound occupied without producing steady noise
   B: show that activity on both blocks creates continuous sound through the evening

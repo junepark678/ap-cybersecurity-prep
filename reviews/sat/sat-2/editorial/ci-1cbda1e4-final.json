@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-2-r2-upper-q04",
+    "item_hash": "b54fff8a55dadfe6d5863d99f52e74d5310741ddd217d64c33acffaf1e8c4576",
+    "slot_hash": "85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The blueprint-and-fragment evidence specifies recovery of the balcony’s historical form. The lower-branch courthouse peer classifies a documentary entry and does not resolve restoration versus adaptation.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q07",
+    "item_hash": "2e1cd4d7160b67b5d5b89012a7c502a01b475dec04aa0e9229a2a43f84f535fb",
+    "slot_hash": "8cdb6df55b3dfeddd6f68ee5d6a17200ce64c65c0985246ddc3561ee9a01531f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The conditional release and pre-adoption comparison are both retained. The lower-branch reed-channel item asks for corroboration on fish movement, and the towpath pilot uses different monitoring criteria.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "d15221ec6eea6aa490d171f82a539ba4e8e914b366a829f6f3f9b3bf1adf82b7",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The storm caused the cut and the omitted scene leaves the heroine’s action unresolved. The floorboard staging peer concerns deliberate performance pacing, and the dredging vote peer concerns the scope of a tally.",
+    "findings": []
+  }
+]

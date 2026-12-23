@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 4d6e8ef2d848b1d86f954220a005a4bebc9ea8747af4c56de1576abbcc67b420
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The extra exchanges provide more information about reactions without settling every question about residents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The alterations and preserved cuff together convey significant evidence of change and continuity in the company."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The difference vanished after accounting for thickness, so the coating’s independent effect remains uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The categories could reflect the paying office, so they cannot conclusively establish policy priorities."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The repeated focus on the hands links a work routine to sorting letters whose poignancy becomes clear at the end."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The lowercase bare verbs in the options do not read as direct responses to “How does …?”"}]
+- number: 6
+  answer: "A"
+  reasoning: "The examples show intermittent human activity compatible with quiet streets. That connection supports the opening claim."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "As in question 5, lowercase verb phrases are an awkward fit for the direct question."}]
+- number: 7
+  answer: "D"
+  reasoning: "The two methods define the sections, and the spray warning appears within the camera section only."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "A limited opening serves the planner’s aim of trying the connection while letting the researcher measure safety and use."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Replacing the worn rope keeps the fog bell dependable before a storm, showing how routine care protects the island."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Readings with actors prompted revisions, and the printed notes explained tensions between literal meaning and rhythm."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "Detection rates changed between calm and windy conditions in playback trials, directly showing weather dependence."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "North fell from 60% to 35%, a 25-point decline. South fell from 40% to 27%, a 13-point decline."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The six-seed lead switches from L on gravel to M on leaf litter, demonstrating a reversal by cover."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She holds the bowls overnight for another firing that produces even colors despite having permission to send them earlier."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The first reading rose at a fixed setting while the checked gauge was steady. The direction of error relative to true pressure is unknown."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "A comma and the conjunction and correctly join the two independent clauses without separating either subject from its verb."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The phrase how to reproduce functions as a unit and takes no punctuation after how."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "A second dash closes the inserted list of three properties before the sentence resumes with the timing phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The semicolon joins the complete statement about cross-checking with a second independent clause about the receipts."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The object of enlarged is the singular map, which takes the object pronoun it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Enter and identify are parallel verbs sharing the infinitive marker to."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The archivists use the index, and the files list the names. A places each modifier next to the intended noun."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The changed ending results from adding the departing train."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The final sentence describes a consequence of the alternative explanation, so therefore connects the two sentences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A contrasts the earlier road route with canal transport to the coast after 1848, explaining the change."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A describes the weekly sewing from donated clothing and connects each square to a contributing household."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports both measured movements in order and names both quantities to be measured yearly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

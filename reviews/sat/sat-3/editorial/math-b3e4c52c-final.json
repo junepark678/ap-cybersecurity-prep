@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-lower-q06",
+    "item_hash": "eb984971e5f67f6fd42852fcc6fadea3601487f5472414c148648395df6cd731",
+    "slot_hash": "d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "b3e4c52cf3ba33e5c805dcd881c29c6b22a96cd8",
+    "verdict": "pass",
+    "note": "The given count and revenue equations yield six Y packages, as does the all-X baseline. The diagnostic values 7, −6 and 2 match the X count, reversed subtraction and wrong divisor respectively. The SPR uses M-A-04 elimination and needs no calculator. The ticket peer shares a count and weighted total, but its price gap, baseline arithmetic and answer differ.",
+    "findings": []
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r1-q22",
+    "item_hash": "b6d10898eab4469deae95ee73af93efef0fb1f9cd6673f92db00987367b840b1",
+    "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "A correctly inverts the matrix clause, retains bare realize after did, and keeps statement order inside the embedded question. B, C, and D each break one of those requirements.",
+    "findings": []
+  }
+]

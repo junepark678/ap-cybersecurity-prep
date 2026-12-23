@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-1-r2-upper-q06",
+    "item_hash": "dc0d527098a6cce2387748aad4c3bf86925690a5c1720ad8e53124cbf8635715",
+    "slot_hash": "661c75e020946a37f2b2a05ee302b1ddf20a7ac92c8a496426f3d55f7360e95c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "A is the intended choice. Early spending and the toll dispute support civic use, while later additions fit defense.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q09",
+    "item_hash": "25aecfdae0d037cad6bac899a18ad4313f8887eced4eeb8e2f8b653c3e3a6752",
+    "slot_hash": "d32ca4bdec478a371546e9d240090b06736d36363b0dfdb8769c61db3077bc12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Marked rates both 80%; unmarked rates 75% versus 50%.",
+    "findings": []
+  }
+]

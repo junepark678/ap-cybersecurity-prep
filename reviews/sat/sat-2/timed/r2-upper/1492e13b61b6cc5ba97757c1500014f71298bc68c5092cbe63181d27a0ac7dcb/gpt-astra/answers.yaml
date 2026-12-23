@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: bb82eb966d7a8817f64798f3993acc55b03b4b599de99dc0fa5d58f80ee5e72a
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment can clean the border while preserving the pigment that softened in testing."
+  elapsed_seconds: 30
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The matching names confirm the ledger's specific detail, making the mural corroborative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The moss survived severe water loss and resumed growth with gradual rewatering. Damage after sudden soaking rules out general robustness to rehydration."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Restorative describes returning the lost balcony to its documented earlier form."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The second route gets the courier to town, but whether the letter arrives in time for the meeting remains unresolved."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage moves from crowding and the staff disagreement to the row trial, its results, and weekend adoption."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "C combines evidence of some mosquito reduction with the first text's call to monitor non-target effects and the second's call to compare approaches before routine use."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The storm forces a shortened performance, and neither the full program nor the audience debate resolves what the heroine would choose."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The minutes cover those voting, and the note reports three opposing petitions without identifying signers or dates."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment helps balance letter characteristics, and consistent handling isolates the effect of the storage type."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily leads by 20 − 18 = 2 near the window. Overall the totals are 25 daily and 31 every third day, a lead of 6 for every third day."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both 68 − 32 and 71 − 35 equal 36 percentage points. Printing names on the new form could also affect petition wording, preventing causal attribution."
+  elapsed_seconds: 17
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The change and the note suggest a revision, but it might apply to only one version, explaining the qualified label."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Missing topic labels explain the need for language specialists. Retained searchable wording and review badges explain how the catalog presents the work."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The speech tag interrupts one quoted sentence, so a comma after said introduces the continuing quotation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "In a month-day-year date within a sentence, commas set off the year on both sides."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who serves as the subject of had traced. The interrupting phrase beginning with after examining needs a comma at each end."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The complete clause ending with protocol can take a colon to introduce the three parallel steps explaining that protocol."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The unreal past condition paired with might have moved requires the past perfect had run."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Midway through a talk right now calls for would be presenting. The singular subject director takes is reviewing despite the intervening phrase about nurses."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Each verb agrees with the nearer subject in its neither/nor construction. Singular label takes records and plural plots takes show."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The last sentence specifies the shared location and the unresolved question of navigability, elaborating on the preceding summary."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Access to extra towns enabled bookings and advance deposits. Consequently marks that further effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "A seed recovered 34 meters away illustrates the rule requiring a distance greater than 30 meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "Accordingly links the two observed patterns to the conclusion that width alone cannot consistently account for sustain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B correctly gives the relative frequencies, the possible lower tone of replicas, and the uncertainty about Dena's intention."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports consistent methods, the 18% count decrease, and the shift in species mix while leaving the causes undetermined."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

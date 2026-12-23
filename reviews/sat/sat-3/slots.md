@@ -166,5 +166,5 @@ Passage words count whitespace-separated tokens in every student-facing passage 
 | Module | Student text words |
 |---|---:|
 | r1 | 1942 |
-| r2-lower | 1799 |
-| r2-upper | 1872 |
+| r2-lower | 1795 |
+| r2-upper | 1871 |

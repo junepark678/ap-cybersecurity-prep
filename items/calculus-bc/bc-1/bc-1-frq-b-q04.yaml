@@ -15,18 +15,16 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      Let \(f\) be the function with \(f(0) = 0\) and \(f'(x) = \frac{1}{1 + 9x^2}\) for all real
-      numbers \(x\).
+      Let \(F(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}\) for \(-1 < x < 1\), and define
+      \(H(x)=\frac{F(x)+F(-x)}{2}\).
 params:
-  f_init: 0
   one: 1
-  q_coef: 9
-  q_pow: 2
+  two: 2
 bindings:
   - in: stem
     text: >-
-      Let \(f\) be the function with \(f(<<f_init>>) = <<f_init>>\) and
-      \(f'(x) = \frac{<<one>>}{<<one>> + <<q_coef>>x^<<q_pow>>}\) for all real numbers \(x\)
+      Let \(F(x)=\sum_{n=<<one>>}^{\infty}\frac{x^n}{n^<<two>>}\) for \(-<<one>> < x < <<one>>\),
+      and define \(H(x)=\frac{F(x)+F(-x)}{<<two>>}\).
 parts:
   - part: a
     slot:
@@ -42,126 +40,90 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Find the first four nonzero terms and the general term of the Maclaurin series for
-          \(f\).
-    task: 'Find the first four nonzero terms and the general term of the Maclaurin series for \(f\)'
+          Find the Maclaurin series for \(xH'(x)\). Give a general term and its starting index.
+          Justify your result using the series for \(F\).
+    task: Find the Maclaurin series for \(xH'(x)\)
     skeleton: >-
-      Build the Maclaurin series of a function from the series of its derivative, a geometric series
-      in a power of x, by integrating term by term and writing the general term.
+      Average a power series with its reflection, differentiate the surviving terms, and
+      multiply by the variable.
     answer:
-      text: '\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = \sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)'
+      text: '\(xH''(x) = \sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\)'
     solution:
       - type: paragraph
         text: >-
-          The derivative is the sum of a geometric series with ratio \(-9x^2\).
-      - type: math-display
-        tex: "f'(x) = \\frac{1}{1 + 9x^2} = 1 - 9x^2 + 81x^4 - 729x^6 + \\cdots = \\sum_{n=0}^{\\infty} (-9)^n x^{2n}"
+          The coefficient of \(x^n\) in the average is \((1+(-1)^n)/(2n^2)\).
+          This coefficient is zero for odd \(n\) and \(1/n^2\) for even \(n\).
+          Thus \(H(x)=\sum_{n=1}^{\infty}x^{2n}/(2n)^2\).
       - type: paragraph
         text: >-
-          Integrate term by term. Since \(f(0) = 0\), the constant of integration is 0.
-      - type: math-display
-        tex: 'f(x) = x - \frac{9x^3}{3} + \frac{81x^5}{5} - \frac{729x^7}{7} + \cdots = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots'
-      - type: paragraph
-        text: >-
-          The general term of the series is \(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n = 0, 1, 2, \ldots\).
+          For \(|x|<1\), differentiate term by term. The derivative of the term with exponent
+          \(2n\) is \(x^{2n-1}/(2n)\). Multiplying by \(x\) gives
+          \(\sum_{n=1}^{\infty}x^{2n}/(2n)\).
     methods:
-      - name: integrate-the-geometric-series
-        summary: >-
-          Write 1/(1 + 9x^2) as a geometric series with ratio −9x^2, integrate each term from 0 and
-          use f(0) = 0 for the constant.
-      - name: derivatives-at-zero
-        summary: >-
-          Find f'(0), f''(0), f'''(0), ... from the derivative function and form the terms
-          f^(k)(0) x^k / k!, which gives the same four terms; the general term then needs the
-          pattern of the derivatives.
-      - name: arctangent-series
-        summary: >-
-          Recognize f(x) = (1/3) arctan(3x) and substitute 3x into the series for arctan, with the
-          factor 1/3, which gives the same terms and the general term.
+      - name: average-and-differentiate
+        summary: Cancel the odd powers, differentiate inside the radius, and multiply by \(x\).
     space:
       pages: 1
-      fits: 'Four short lines: the series of the derivative, the integration, the four terms and the general term.'
+      fits: Room for the average, the derivative, and the indexed sum.
     rubric:
       - id: a1
         skill_group: 2.C-2.E
         kind: setup
         earns: >-
-          Writes \(f'(x)\) as a geometric series with ratio \(-9x^2\): the terms
-          \(1 - 9x^2 + 81x^4 - 729x^6\) with a pattern or general term, or an equivalent expansion by
-          division or by derivatives that gives the same terms. A student who recognizes
-          \(f(x) = \frac{1}{3}\arctan(3x)\) and writes its series earns a1 and a2 for the same terms.
+          Shows why odd powers cancel and even powers survive with their original coefficients.
         not_earned: >-
-          A geometric series with ratio \(9x^2\) (no alternating signs), a series for \(f\) with no
-          derivation (a bare list of terms), or a series taken from a memorized series for a
-          function that is not \(f\) or \(\frac{1}{3}\arctan(3x)\).
-        setup: >-
-          \(\frac{1}{1 + 9x^2} = 1 - 9x^2 + 81x^4 - 729x^6 + \cdots = \sum_{n=0}^{\infty} (-9x^2)^n\), or the same
-          terms from long division or from derivatives at 0.
-        methods: [integrate-the-geometric-series, derivatives-at-zero, arctangent-series]
+          The parity or surviving coefficient is incorrect.
+        setup: '\(H(x)=\sum_{n=1}^{\infty}\frac{1+(-1)^n}{2n^2}x^n\).'
+        methods: [average-and-differentiate]
         examples:
           earning:
             response: >-
-              \(f'(x) = 1 - 9x^2 + 81x^4 - 729x^6 + \cdots\)
+              \((1+(-1)^n)/(2n^2)\) is zero for odd \(n\) and \(1/n^2\) for even \(n\).
             verdict: >-
-              Earned: the derivative is expanded as a geometric series with ratio \(-9x^2\).
+              Earned: Shows why odd powers cancel and even powers survive with their original coefficients.
           not_earning:
             response: >-
-              \(f'(x) = 1 + 9x^2 + 81x^4 + 729x^6 + \cdots\)
+              All terms cancel because the input of the second series is \(-x\).
             verdict: >-
-              Not earned: the signs do not alternate, so the ratio is \(9x^2\), not \(-9x^2\).
+              Not earned: The parity or surviving coefficient is incorrect.
       - id: a2
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Obtains the first four nonzero terms \(x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7\): by
-          integrating the series term by term with \(f(0) = 0\) (for the student's own series of
-          \(f'\); a wrong series for \(f'\) earns the point when its terms are integrated correctly),
-          from the derivatives at 0, or from the series of \(\frac{1}{3}\arctan(3x)\).
+          Differentiates the surviving terms correctly inside the radius and multiplies the derivative by \(x\).
         not_earned: >-
-          Terms that are not integrated (the series of \(f'\) copied), integrated terms with no
-          division by the new exponent, a constant term that is not 0, or fewer than four nonzero
-          terms (a missing fourth term is charged here only, not again in a3).
-        methods: [integrate-the-geometric-series, derivatives-at-zero, arctangent-series]
-        depends: {rule: follows, point: a1}
+          The derivative or the multiplication by \(x\) is missing.
+        methods: [average-and-differentiate]
         examples:
           earning:
             response: >-
-              \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots\)
+              For \(|x|<1\), \(x\frac{d}{dx}(x^{2n}/(2n)^2)=x^{2n}/(2n)\).
             verdict: >-
-              Earned: each term is integrated and the constant is 0.
+              Earned: Differentiates the surviving terms correctly inside the radius and multiplies the derivative by \(x\).
           not_earning:
             response: >-
-              \(f(x) = x - 9x^3 + 81x^5 - 729x^7 + \cdots\)
+              \(xH(x)\) has terms \(x^{2n-1}/(2n)\).
             verdict: >-
-              Not earned: the terms are not divided by the new exponents 3, 5 and 7.
+              Not earned: The derivative or the multiplication by \(x\) is missing.
       - id: a3
         skill_group: 4.A-4.E
         kind: notation
         earns: >-
-          Writes the general term, with the index that it uses:
-          \(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n = 0, 1, 2, \ldots\), or in a sum with limits (any
-          indexing that gives the same terms, such as \(n = 1\) with \(2n - 1\)). A general term that
-          is consistent with the student's own terms earns the point, whether or not the four
-          terms are right.
+          States the correct general term with a valid starting index, or an equivalent series.
         not_earned: >-
-          No general term (only the four terms), a general term with no index or range of \(n\), a
-          general term that does not give the terms the student wrote, or an exponent \(n\) in place
-          of \(2n + 1\).
-        methods: [integrate-the-geometric-series, derivatives-at-zero, arctangent-series]
-        depends: {rule: follows, point: a2}
+          The starting index gives an undefined term or omits the first term.
+        methods: [average-and-differentiate]
         examples:
           earning:
             response: >-
-              \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots\), with general term
-              \(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n = 0, 1, 2, \ldots\)
+              \(\sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\).
             verdict: >-
-              Earned: the four terms and the general term are given, and the general term has its
-              index and gives the terms written.
+              Earned: States the correct general term with a valid starting index, or an equivalent series.
           not_earning:
             response: >-
-              \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots\)
+              \(\sum_{n=0}^{\infty}\frac{x^{2n}}{2n}\).
             verdict: >-
-              Not earned: there is no general term, which the part asks for.
+              Not earned: The starting index gives an undefined term or omits the first term.
   - part: b
     slot:
       strand: u10-interval
@@ -176,134 +138,100 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Find the interval of convergence of the Maclaurin series for \(f\). Show the work that
-          leads to your answer.
-    task: 'Find the interval of convergence of the Maclaurin series for \(f\)'
+          Find the set of real numbers \(t\) for which the Maclaurin series for \(xH'(x)\)
+          converges at both \(x=t\) and \(x=t-1\).
+          Justify your answer, including whether each boundary of your interval belongs to the set.
+    task: Find the set of real numbers \(t\)
     skeleton: >-
-      Find the interval of convergence of a power series with the ratio test for the radius and a
-      separate convergence test at each end point.
+      Intersect the convergence domains for two evaluations and check the series that
+      controls exclusion at each boundary.
+    bindings:
+      - {in: stem, text: 'at both \(x=t\) and \(x=t-<<one>>\)'}
     answer:
-      text: 'The interval of convergence is \(\left[-\frac{1}{3}, \frac{1}{3}\right]\)'
-      interval: ['-1/3', '1/3']
+      text: 'Both series converge exactly on \((0,1)\).'
+      interval: ['0', '1']
     solution:
       - type: paragraph
         text: >-
-          For the series \(\sum \frac{(-9)^n x^{2n+1}}{2n+1}\), the ratio test uses the limit of the
-          ratio of consecutive terms.
-      - type: math-display
-        tex: '\lim_{n \to \infty} \left|\frac{(-9)^{n+1} x^{2n+3}}{2n+3}\cdot\frac{2n+1}{(-9)^n x^{2n+1}}\right| = \lim_{n \to \infty} \frac{9x^2(2n+1)}{2n+3} = 9x^2'
+          For a nonzero input \(u\), the ratio of successive term magnitudes in the
+          series for \(xH'(x)\) tends to \(u^2\). The series converges absolutely for
+          \(|u|<1\), including \(u=0\) where all terms vanish, and diverges for \(|u|>1\).
       - type: paragraph
         text: >-
-          The series converges for \(9x^2 < 1\), that is for \(|x| < \frac{1}{3}\), and diverges for
-          \(|x| > \frac{1}{3}\).
+          The two interior conditions are \(-1<t<1\) and \(0<t<2\).
+          They hold simultaneously on \((0,1)\). Outside \([0,1]\) at least one
+          input has magnitude greater than one.
       - type: paragraph
         text: >-
-          At \(x = \frac{1}{3}\) the series is \(\sum_{n=0}^{\infty} \frac{(-1)^n}{3(2n+1)}\), and at
-          \(x = -\frac{1}{3}\) it is its opposite. The terms alternate in sign, decrease in
-          magnitude and have limit 0, so the series converges at both end points by the alternating
-          series test.
-      - type: paragraph
-        text: The interval of convergence is \(\left[-\frac{1}{3}, \frac{1}{3}\right]\).
+          At \(t=0\) the shifted input is \(-1\), and at \(t=1\) the unshifted input is \(1\).
+          In each case that series is \(\sum_{n=1}^{\infty}1/(2n)\), which diverges
+          as half the harmonic series. The other series has input zero at each
+          boundary and converges, so neither boundary qualifies.
     methods:
-      - name: ratio-test-and-endpoints
-        summary: >-
-          The ratio test gives the limit 9x^2, so convergence for |x| < 1/3; the alternating series
-          test shows convergence at x = 1/3 and at x = −1/3.
-      - name: root-test-and-endpoints
-        summary: >-
-          The nth root of the absolute value of the term tends to 9|x|^2, so the radius is 1/3; the
-          end points are tested with the alternating series test.
-      - name: geometric-radius-and-endpoints
-        summary: >-
-          The series of f' is geometric with ratio −9x², so it converges for 9x² < 1 and integrating
-          term by term keeps the radius 1/3; the end points of the series for f are then tested
-          separately with the alternating series test.
+      - name: intersect-and-test
+        summary: Test a general input or test both inputs directly, then check the decisive series at each boundary.
     space:
       pages: 1
-      fits: 'Four short lines: the ratio, its limit, the radius and the two end point tests.'
+      fits: Room for the ratio, the two inequalities, and the boundary substitutions.
     rubric:
       - id: b1
         skill_group: 3.B-3.D
         kind: setup
         earns: >-
-          Sets up the ratio test for the series from part (a): the absolute value of the ratio of
-          consecutive terms, \(\left|\frac{a_{n+1}}{a_n}\right|\), written with the terms of the
-          series, with the limit as \(n\) approaches infinity (or the root test with the \(n\)th root
-          of the absolute value of the term, or the condition \(\left|-9x^2\right| < 1\) for the
-          geometric series of \(f'\)).
+          Justifies convergence when both inputs have magnitude below one and divergence at any input of magnitude above one.
         not_earned: >-
-          A ratio test with a ratio that is not an absolute value, a limit as \(x\) approaches
-          infinity, or a comparison of terms with no test named.
-        setup: >-
-          \(\lim_{n \to \infty} \left|\frac{a_{n+1}}{a_n}\right|\) with \(a_n = \frac{(-9)^n x^{2n+1}}{2n+1}\) written out, or the
-          root test limit of \(|a_n|^{1/n}\), or the geometric condition \(\left|-9x^2\right| < 1\)
-          for the series of \(f'\).
-        methods: [ratio-test-and-endpoints, root-test-and-endpoints, geometric-radius-and-endpoints]
+          The convergence reasoning is incomplete or applies a test incorrectly.
+        setup: 'For \(u\ne0\), the ratio of successive term magnitudes tends to \(u^2\).'
+        methods: [intersect-and-test]
         examples:
           earning:
             response: >-
-              \(\lim_{n \to \infty} \left|\frac{(-9)^{n+1} x^{2n+3}}{2n+3}\cdot\frac{2n+1}{(-9)^n x^{2n+1}}\right|\)
+              For \(t\ne0,1\), the ratio limits are \(t^2\) and \((t-1)^2\). A limit below one gives convergence, and a limit above one gives divergence.
             verdict: >-
-              Earned: the absolute value of the ratio of consecutive terms is written out.
+              Earned: Justifies convergence when both inputs have magnitude below one and divergence at any input of magnitude above one.
           not_earning:
             response: >-
-              \(\lim_{n \to \infty} \frac{(-9)^{n+1} x^{2n+3}}{(-9)^n x^{2n+1}}\)
+              The ratio limit is \(u\), so all negative inputs converge.
             verdict: >-
-              Not earned: the ratio has no absolute value and leaves out the denominators
-              \(2n + 3\) and \(2n + 1\).
+              Not earned: The convergence reasoning is incomplete or applies a test incorrectly.
       - id: b2
         skill_group: 3.B-3.D
         kind: procedure
         earns: >-
-          Solves \(9x^2 < 1\) for the radius \(\frac{1}{3}\) and states convergence for
-          \(|x| < \frac{1}{3}\), after evaluating the limit \(9x^2\) on the ratio or root route. On
-          the geometric route no limit is needed: \(\left|-9x^2\right| < 1\) for \(f'\), with the radius
-          kept by integration. An open interval is a correct intermediate result here (b3 judges the
-          final answer). Results that follow from the student's own b1 earn the point.
+          Intersects the two interior conditions to give \(0<t<1\) and rules out \(t<0\) and \(t>1\).
         not_earned: >-
-          On the ratio or root route, a limit that keeps \(n\) in it; on any route, a radius that
-          does not follow from the student's condition (for example 3 or \(\frac{1}{9}\) from
-          \(9x^2\)).
-        methods: [ratio-test-and-endpoints, root-test-and-endpoints, geometric-radius-and-endpoints]
-        depends: {rule: follows, point: b1}
+          Uses a union or fails to rule out exterior values.
+        methods: [intersect-and-test]
         examples:
           earning:
             response: >-
-              The limit is \(9x^2\), which is less than 1 when \(|x| < \frac{1}{3}\).
+              \(|t|<1\) and \(|t-1|<1\) overlap on \((0,1)\). Below zero or above one at least one magnitude exceeds one.
             verdict: >-
-              Earned: the limit is evaluated and the radius is \(\frac{1}{3}\).
+              Earned: Intersects the two interior conditions to give \(0<t<1\) and rules out \(t<0\) and \(t>1\).
           not_earning:
             response: >-
-              The limit is \(9x^2\), which is less than 1 when \(|x| < 3\).
+              Either inequality suffices, giving \((-1,2)\).
             verdict: >-
-              Not earned: the inequality is solved incorrectly, so the radius is wrong.
+              Not earned: Uses a union or fails to rule out exterior values.
       - id: b3
         skill_group: 3.B-3.D
         kind: justification
         earns: >-
-          Tests both end points \(x = \frac{1}{3}\) and \(x = -\frac{1}{3}\) with the alternating series
-          test (the terms alternate in sign, decrease in magnitude and tend to 0) and concludes that
-          the series converges at both, giving the closed interval
-          \(\left[-\frac{1}{3}, \frac{1}{3}\right]\). If the student's radius is another value
-          \(R\), the end points \(x = \pm R\) are tested and the conclusions that follow earn the
-          point.
+          Identifies the shifted series at the left boundary and the unshifted series at the right boundary, and excludes both by harmonic divergence.
         not_earned: >-
-          An interval stated with no end point tests, an end point test that checks only that the
-          terms tend to 0, a test of one end point only, or the open interval
-          \(\left(-\frac{1}{3}, \frac{1}{3}\right)\) given as the final answer.
-        methods: [ratio-test-and-endpoints, root-test-and-endpoints, geometric-radius-and-endpoints]
-        depends: {rule: follows, point: b2}
+          At least one boundary is unsupported or classified incorrectly.
+        methods: [intersect-and-test]
         examples:
           earning:
             response: >-
-              At \(x = \pm\frac{1}{3}\) the series is \(\pm\sum \frac{(-1)^n}{3(2n+1)}\), which converges by the alternating series test, so the interval is \(\left[-\frac{1}{3}, \frac{1}{3}\right]\).
+              At \(t=0\), \(t-1=-1\), and at \(t=1\), the unshifted input is \(1\). The respective series both equal \(\sum 1/(2n)\), so both boundaries are excluded.
             verdict: >-
-              Earned: both end points are tested with the alternating series test and are included.
+              Earned: Identifies the shifted series at the left boundary and the unshifted series at the right boundary, and excludes both by harmonic divergence.
           not_earning:
             response: >-
-              The ratio test gives \(|x| < \frac{1}{3}\), so the interval is \(\left(-\frac{1}{3}, \frac{1}{3}\right)\).
+              The series at input \(-1\) alternates, so \(t=0\) is included.
             verdict: >-
-              Not earned: the end points are not tested.
+              Not earned: At least one boundary is unsupported or classified incorrectly.
   - part: c
     slot:
       strand: u10-alt-error
@@ -318,118 +246,104 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          The Maclaurin series for \(f\) evaluated at \(x = \frac{1}{6}\) is an alternating series.
-          The sum of the first 3 nonzero terms of this series is used to approximate
-          \(f\left(\frac{1}{6}\right)\). Find the alternating series error bound for this
-          approximation. Show that the error bound applies by checking the conditions of the
-          alternating series test.
-    task: 'Find the alternating series error bound for this approximation'
+          Use the sum of the first \(2\) terms of the series for \(F(-\frac{1}{3})\) and the
+          error in that approximation. Find the integer \(k\) satisfying
+          \(\frac{k}{100}<F(-\frac{1}{3})<\frac{k+1}{100}\).
+          Justify both strict inequalities.
+    task: Find the integer \(k\) satisfying \(\frac{k}{100}<F(-\frac{1}{3})<\frac{k+1}{100}\)
     skeleton: >-
-      Bound the error of a partial sum of an alternating series at a point by the first omitted
-      term, and justify the bound from the three conditions of the alternating series test.
+      Enclose the target with an alternating series remainder bound for a fixed partial sum,
+      then identify the unique interval between consecutive hundredths containing it.
     params:
-      c_den: 6
-      c_terms: 3
+      input_den: 3
+      grid_den: 100
     bindings:
       - in: stem
-        text: >-
-          The Maclaurin series for \(f\) evaluated at \(x = \frac{<<one>>}{<<c_den>>}\) is an
-          alternating series
-      - {in: stem, text: 'The sum of the first <<c_terms>> nonzero terms of this series is used to approximate \(f\left(\frac{<<one>>}{<<c_den>>}\right)\)'}
+        text: 'first \(<<two>>\) terms of the series for \(F(-\frac{<<one>>}{<<input_den>>})\)'
+      - in: stem
+        text: '\(\frac{k}{<<grid_den>>}<F(-\frac{<<one>>}{<<input_den>>})<\frac{k+<<one>>}{<<grid_den>>}\)'
     answer:
-      text: 'The error is at most \(\frac{1}{2688}\), the magnitude of the first omitted term'
-      value: '1/2688'
+      text: '\(k=-31\), since \(-\frac{31}{100}<-\frac{301}{972}<F(-\frac{1}{3})<-\frac{11}{36}<-\frac{30}{100}\).'
+      value: '-31'
     solution:
       - type: paragraph
         text: >-
-          At \(x = \frac{1}{6}\) the series \(\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\) has
-          terms of magnitude \(b_n = \frac{9^n}{(2n+1)6^{2n+1}} = \frac{1}{6(2n+1)4^n}\), which are
-          \(\frac{1}{6}\), \(\frac{1}{72}\), \(\frac{1}{480}\), \(\frac{1}{2688}\), \(\ldots\).
+          The first two terms sum to \(S_2=-1/3+1/36=-11/36\).
+          The signed first omitted term is \(-1/243\).
       - type: paragraph
         text: >-
-          The terms alternate in sign, their magnitudes decrease (the ratio
-          \(\frac{b_{n+1}}{b_n} = \frac{2n+1}{4(2n+3)} < 1\)) and \(b_n \to 0\). By the alternating
-          series error bound, the error of the sum of the first three terms is at most the magnitude
-          of the first omitted term.
-      - type: math-display
-        tex: '\left|\text{error}\right| \le b_3 = \frac{1}{6 \cdot 7 \cdot 64} = \frac{1}{2688}'
+          The terms alternate and their magnitudes \(1/(3^n n^2)\) decrease strictly to zero.
+          The alternating series remainder has the sign of the first omitted term and
+          magnitude strictly smaller than its magnitude. Hence
+          \(-301/972=S_2-1/243<F(-1/3)<S_2=-11/36\).
+      - type: paragraph
+        text: >-
+          Since \(30100<31\cdot972=30132\) and \(11\cdot100>30\cdot36\), the bounds
+          lie strictly between \(-31/100\) and \(-30/100\). Therefore \(k=-31\).
+          The open intervals between consecutive hundredths are disjoint, so this integer is unique.
     methods:
-      - name: first-omitted-term
-        summary: >-
-          The series at x = 1/6 alternates with decreasing terms tending to 0, so the error is at
-          most the magnitude of the fourth nonzero term, 1/2688.
+      - name: signed-remainder-enclosure
+        summary: Use the sign and size of the omitted term to bound the remainder.
+      - name: absolute-remainder-enclosure
+        summary: Use the omitted term's magnitude to bound the error by \(1/243\) in either direction.
     space:
       pages: 1
-      fits: 'Four short lines: the term at x = 1/6, the conditions of the test and the bound.'
+      fits: Room for the partial sum, the error bound, and the comparisons.
     rubric:
       - id: c1
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Identifies the first omitted term, the fourth nonzero term of the series at
-          \(x = \frac{1}{6}\), the term for \(n = 3\): \(-\frac{729}{7}\left(\frac{1}{6}\right)^7\), of
-          magnitude \(\frac{729}{7}\left(\frac{1}{6}\right)^7\) (the first omitted term of the
-          student's own series earns the point).
+          Computes \(S_2=-11/36\) and the first omitted term \(-1/243\) or its magnitude \(1/243\).
         not_earned: >-
-          The third term used as the bound (\(\frac{1}{480}\)), the fifth term, the sum of the
-          omitted terms, or a term evaluated at \(x = \frac{1}{3}\) or at another point.
-        methods: [first-omitted-term]
+          The partial sum or the first omitted term is incorrect.
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              The first omitted term is the fourth term, \(-\frac{729}{7}\left(\frac{1}{6}\right)^7\),
-              and its magnitude is \(\frac{729}{7}\left(\frac{1}{6}\right)^7\).
+              \(S_2=-1/3+1/36=-11/36\), and the third term has magnitude \((1/3)^3/9=1/243\).
             verdict: >-
-              Earned: the fourth nonzero term at \(x = \frac{1}{6}\) is identified as the first
-              omitted term, with its sign and its magnitude.
+              Earned: Computes \(S_2=-11/36\) and the first omitted term \(-1/243\) or its magnitude \(1/243\).
           not_earning:
             response: >-
-              The bound is the third term, \(\frac{81}{5}\left(\frac{1}{6}\right)^5\).
+              The first omitted term is \(1/36\).
             verdict: >-
-              Not earned: the third term is the last term used, not the first omitted term.
+              Not earned: The partial sum or the first omitted term is incorrect.
       - id: c2
         skill_group: 3.B-3.D
         kind: answer
         earns: >-
-          States the error bound \(\frac{1}{2688}\) (or an equivalent exact value, such as
-          \(\frac{729}{7 \cdot 6^7}\)).
+          Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
         not_earned: >-
-          Any other value, including \(\frac{1}{480}\) (the third term), \(\frac{1}{72}\), or a
-          value for the sum of the omitted terms.
-        methods: [first-omitted-term]
-        depends: {rule: requires, point: c1}
+          The comparison fails to establish both required inequalities.
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              \(\left|\text{error}\right| \le \frac{729}{7}\left(\frac{1}{6}\right)^7 = \frac{1}{2688}\)
+              \(-31/100<-301/972\le F(-1/3)\le-293/972<-30/100\), so \(k=-31\).
             verdict: >-
-              Earned: the first omitted term is evaluated and gives \(\frac{1}{2688}\).
+              Earned: Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
           not_earning:
             response: >-
-              \(\left|\text{error}\right| \le \frac{1}{480}\)
+              \(F(-1/3)<-30/100\), so \(k=-31\).
             verdict: >-
-              Not earned: this is the third term, not the first omitted term.
+              Not earned: The comparison fails to establish both required inequalities.
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Shows that the error bound applies: the series at \(x = \frac{1}{6}\) alternates in sign, the
-          magnitudes of the terms decrease, and they have limit 0 (all three conditions named and
-          checked with the terms of this series).
+          Checks alternation and decreasing magnitudes tending to zero, then gives a signed or absolute remainder bound.
         not_earned: >-
-          Naming the alternating series test with no conditions checked, checking only that the terms
-          tend to 0, or checking the conditions for the series of \(f'\) at another point.
-        methods: [first-omitted-term]
-        depends: {rule: follows, point: c1}
+          The explanation omits a hypothesis or gives an invalid error bound.
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              The terms alternate in sign, their magnitudes \(\frac{1}{6(2n+1)4^n}\) decrease, and they tend to 0, so the error is at most the first omitted term.
+              The signs alternate and the magnitudes \(1/(3^n n^2)\) decrease to zero, so \(|F(-1/3)-S_2|\le 1/243\).
             verdict: >-
-              Earned: the three conditions are stated and checked for the series at
-              \(x = \frac{1}{6}\).
+              Earned: Checks alternation and decreasing magnitudes tending to zero, then gives a signed or absolute remainder bound.
           not_earning:
             response: >-
-              This is an alternating series, so the error is at most the first omitted term.
+              The signs alternate, so the error has magnitude less than \(1/243\).
             verdict: >-
-              Not earned: the conditions of the alternating series test are not checked.
+              Not earned: The explanation omits a hypothesis or gives an invalid error bound.

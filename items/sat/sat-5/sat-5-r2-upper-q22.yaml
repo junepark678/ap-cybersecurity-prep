@@ -20,53 +20,57 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
+  statement: >-
+    The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517) and substantively revised the item for #517.
+    GPT-6 then replaced the comparison with a purpose and action task, including new choices,
+    supporting evidence and explanations.
 fingerprint:
   task_shape: select-transition
-  concept: dated-maps-route-reclassification
-  evidence_kind: map-sequence
-  direction: conclude-pattern
+  concept: costume-storage-catalog
+  evidence_kind: goal-and-action
+  direction: introduce-means
 passage:
   kind: text
   paragraphs:
-  - An archive digitized two maps of the same market district, one published before a streetcar
-    line opened and another published decades later. The earlier map labels a lane beside the station
-    as a service road; the later map labels the same route as a public street. The archive catalog
-    identifies the publication year of each map. ______
+  - A history museum stores the silk robe from a parade costume in a drawer and its wooden mask
+    on a shelf. The museum's catalog allowed just one storage location per record. The curator
+    wanted staff to be able to locate both pieces while keeping a single record for the costume.
+    ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: Consequently, the maps document a change in how the route was classified.
-  B: In contrast, the maps document a change in how the route was classified.
-  C: Nevertheless, the maps document a change in how the route was classified.
-  D: Similarly, the maps document a change in how the route was classified.
+  A: To that end, the curator added a second location field to the record.
+  B: By coincidence, the curator added a second location field to the record.
+  C: In the meantime, the curator added a second location field to the record.
+  D: On the contrary, the curator added a second location field to the record.
 key: A
 support:
   quotes:
-  - The earlier map labels a lane beside the station as a service road; the later map labels the
-    same route as a public street.
+  - The curator wanted staff to be able to locate both pieces while keeping a single record for the costume.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The publication years and different labels establish that the same
-    route was classified differently at two points in time; consequently states that direct inference.
+  text: Choice A is correct. The drawer and shelf have separate locations. Adding a field lets
+    the curator list both locations on one record. “To that end” introduces a deliberate step
+    toward the stated goal.
 - type: paragraph
-  text: Choice B is incorrect. The two dated labels build one comparison; the completion does not
-    set opposing claims against each other.
+  text: Choice B is incorrect. The change addresses the precise limit the curator wants to
+    overcome. “By coincidence” would make the connection accidental.
 - type: paragraph
-  text: Choice C is incorrect. The passage gives no obstacle or counterclaim that the map comparison
-    must overcome.
+  text: Choice C is incorrect. “In the meantime” would place the change in an interval while
+    something else was happening or pending. The passage describes no such interval.
 - type: paragraph
-  text: Choice D is incorrect. No second route or comparable case is introduced for a parallel claim.
+  text: Choice D is incorrect. “On the contrary” signals a correction or denial. Adding a field
+    carries out the curator's plan and leaves the description of the earlier limit intact.
 distractors:
 - option: B
-  error: contrast-without-opposition
-  note: The two dated labels build one comparison; the completion does not set opposing claims against
-    each other.
+  error: accident-for-purpose
+  note: The additional field directly serves the curator's stated goal.
 - option: C
-  error: concession-without-obstacle
-  note: The passage gives no obstacle or counterclaim that the map comparison must overcome.
+  error: intervening-time
+  note: No waiting period or concurrent event is mentioned.
 - option: D
-  error: parallel-without-second-case
-  note: No second route or comparable case is introduced for a parallel claim.
+  error: rebuttal-for-action
+  note: The change fulfills the goal without denying a preceding claim.

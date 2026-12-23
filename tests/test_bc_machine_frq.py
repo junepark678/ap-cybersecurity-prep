@@ -79,7 +79,10 @@ def test_the_ledger_rows_hold_the_reference_and_every_point(
             assert len(point["solvers"]) == len(row["solves"])
             assert all(type(earned) is bool for earned in point["solvers"])
         assert row["item_hash"] == hashes[f"{row['item']}/{row['part']}"]
-        assert row["author"]["family"] == "claude"
+        if row["item"] == "bc-1-frq-b-q04":
+            assert row["author"] == {"family": "openai", "model": "gpt-6.2-sol"}
+        else:
+            assert row["author"]["family"] == "claude"
 
 
 def test_the_recorded_kind_follows_the_plan_check(recomputed: dict[str, dict[str, dict]]) -> None:
@@ -482,26 +485,24 @@ MUTANT_ANSWERS = [
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = "
-            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n}}{2n+1}\)"
+            text=r"\(xH'(x) = \sum_{n=1}^{\infty}\frac{x^{2n-1}}{2n}\)"
         ),
-        id="b-q04 a the exponent of the general term",
+        id="b-q04 a missing multiplication by x",
     ),
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 9x^3 + 81x^5 - 729x^7 + \cdots = "
-            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+            text=r"\(xH'(x) = \sum_{n=1}^{\infty}\frac{x^{2n}}{(2n)^2}\)"
         ),
-        id="b-q04 a terms not divided by the exponent",
+        id="b-q04 a missing differentiation factor",
     ),
     pytest.param(
         B04,
-        lambda i: part_record(i, "b")["answer"].update(interval=["-1/3", "1/2"]),
-        id="b-q04 b interval",
+        lambda i: part_record(i, "b")["answer"].update(interval=["-1", "2"]),
+        id="b-q04 b union instead of intersection",
     ),
     pytest.param(
-        B04, lambda i: part_record(i, "c")["answer"].update(value="1/480"), id="b-q04 c value"
+        B04, lambda i: part_record(i, "c")["answer"].update(value="-30"), id="b-q04 c upper integer"
     ),
     # Text-only changes of a reference answer, with every numeric field left as it was: the text
     # is compared with the recomputed value, so each one fails the check.
@@ -532,24 +533,30 @@ MUTANT_ANSWERS = [
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 = "
-            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+            text=r"\(xH'(x) = \sum_{n=2}^{\infty}\frac{x^{2n}}{2n}\)"
         ),
-        id="b-q04 a text without the ellipsis",
+        id="b-q04 a omits quadratic term",
     ),
     pytest.param(
         B04,
         lambda i: part_record(i, "b")["answer"].update(
-            text=r"The interval of convergence is \(\left(-\frac{1}{3}, \frac{1}{3}\right)\)"
+            text=r"Both series converge exactly on \([0,1)\)."
         ),
-        id="b-q04 b text open interval",
+        id="b-q04 b includes the shifted harmonic boundary",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "b")["answer"].update(
+            text=r"Both series converge exactly on \((0,1]\)."
+        ),
+        id="b-q04 b includes the unshifted harmonic boundary",
     ),
     pytest.param(
         B04,
         lambda i: part_record(i, "c")["answer"].update(
-            text=r"The error is at most \(\frac{1}{480}\), the magnitude of the first omitted term"
+            text=r"\(k=-31\), since \(-\frac{11}{36}<F(-\frac{1}{3})<-\frac{301}{972}\)."
         ),
-        id="b-q04 c text bound",
+        id="b-q04 c reverses signed remainder enclosure",
     ),
 ]
 
@@ -573,3 +580,11 @@ def test_each_check_is_registered_under_the_id_of_its_record() -> None:
 def test_a_three_part_question_has_no_part_d() -> None:
     parts = machine.records()[B04]
     assert sorted(parts) == ["a", "b", "c"]
+
+
+def test_the_series_records_give_the_joint_interval_and_grid_index(
+    recomputed: dict[str, dict[str, dict]],
+) -> None:
+    parts = recomputed[B04]
+    assert parts["b"]["reference"] == "(0,1)"
+    assert parts["c"]["reference"] == "-31"

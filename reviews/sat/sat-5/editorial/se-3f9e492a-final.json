@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-5-r2-upper-q22",
+  "item_hash": "d57d5a45e74157d0eec324e8ea863e79bbb929fb132ea0cbfb1569dbb089becf",
+  "slot_hash": "6a0bc9d73579d37cc1eb437076a6db0b1f7193b9b6d96bb94a64bc2e6d9a2901",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "3f9e492aa0087c1a2dc00efa2f0eb835cf231185",
+  "verdict": "pass",
+  "note": "A connects the explicit goal to its means: a second location field lets staff find both costume pieces using one record. B makes that fit accidental, C requires an unstated intervening period, and D implies a rebuttal. The prompt tests transitions with no calculator or reference needed. The catalog peers share a setting and general navigation goals, but their inferences do not supply this goal-to-means answer.",
+  "findings": []
+ }
+]

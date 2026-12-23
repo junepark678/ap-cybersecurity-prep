@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: clause-boundary
   concept: postmark-limited-inference
@@ -32,12 +31,12 @@ passage:
   paragraphs:
   - A university press is preparing a critical edition of a playwright’s letters. The editor checks
     each transcription against a high-resolution scan and records uncertain readings in a separate
-    note. Several envelopes have postmarks from towns the playwright visited that year, but the
-    letters themselves do not identify where they were written. The letters do not name their places
+    note. The editor also compares the paper and ink across the surviving pages to spot later copies.
+    The letters do not name their places
     of composition______the postmarks can help researchers trace the playwright’s travels.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: ', for example, '
   B: ': although, '
@@ -46,8 +45,7 @@ options:
 key: C
 support:
   quotes:
-  - Several envelopes have postmarks from towns the playwright visited that year, but the letters
-    themselves do not identify where they were written.
+  - The letters do not name their places of composition
   convention: conjunctive-adverb-semicolon
 rationale:
 - type: paragraph

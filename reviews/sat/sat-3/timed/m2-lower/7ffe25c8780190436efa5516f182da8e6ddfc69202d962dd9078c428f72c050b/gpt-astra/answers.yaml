@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: de96d36cee024315c229181a02294c20b2a3081a89c803a43f80a6a62b5117d0
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Substitute x = 9 − y to get y² + y − 20 = (y − 4)(y + 5) = 0. The square root requires y ≥ 0, so y = 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "At (3, 4), 3(3) + 2(4) = 9 + 8 = 17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The side opposite A is BC and the hypotenuse is AB. Thus sin A = 12/37 ≈ 0.32."
+  elapsed_seconds: 13
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Add 8 percentage points to 69% for an upper endpoint of 77%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Distributing gives 6x + 15 − 2x + 8 = 4x + 23."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "6"
+  reasoning: "Subtract 3(x + y) = 39 from 3x + 4y = 45 to obtain y = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "231"
+  reasoning: "The labeled graph points give f(0) = 11 and f(5) = 21. Their product is 231."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Combining the inequalities gives 3 ≤ x < 5, so the greatest allowed integer is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The area is πr² = π(5²) = 25π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Here b = −7 and c = 8, giving (−7)² − 4(8) = 49 − 32 = 17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The two changes multiply the initial use by 1.20 × 0.90 = 1.08, so the initial use was 2700/1.08 = 2500 liters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The sensor rose 5 × 6 = 30 meters, so its starting elevation was 7 − 30 = −23 meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The linear terms are 2(x)(3) and 2(2x)(−4), which sum to 6x − 16x = −10x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "The other leg is √(26² − 10²) = 24. The area is (10)(24)/2 = 120 square units."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "The slope is (11 − 5)/(3 − 1) = 3, so g(6) = 11 + 3(6 − 3) = 20."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substitution gives f(−4) = 16 − 12 + 9 = 13."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "5"
+  reasoning: "Adding 3(x − y) = 6 to 2x + 3y = 19 gives 5x = 25, hence x = 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "2"
+  reasoning: "Factoring gives 2(x − 2)(x + 1) = 0. The greater of 2 and −1 is 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "20.25"
+  reasoning: "The weighted mean is (12 × 3 + 18 × 4 + 27 × 5)/(3 + 4 + 5) = 243/12 = 20.25."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "By the exterior angle theorem, 4x + 8 = (2x + 10) + (x + 22) = 3x + 32. Thus x = 24."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "Putting x = 6 in the first equation gives 4p + 3 = 2p + 10, so p = 3.5. Then 7x − 6.5 = 3x + 11 gives x = 17.5/4 = 4.375."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The polynomial factors as (x − 3)(x − 7)(x − 11). Only 3 and 7 lie strictly between 1 and 9, so the product is 21."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

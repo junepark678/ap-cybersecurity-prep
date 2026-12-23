@@ -20,55 +20,47 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Revised for issue #517 by GPT-6 Luna; the archivist context and choices are original to this item."
 fingerprint:
-  task_shape: restrictive-subject-punctuation
-  concept: archive-catalog-subject-boundary
+  task_shape: punctuation-in-correlative-pair
+  concept: coordinated-objects-of-preposition
   evidence_kind: sentence-syntax
-  direction: keep-restrictive-clause-attached
+  direction: no-punctuation-within-coordinated-objects
 passage:
   kind: text
   paragraphs:
-  - The maps that the county archivist, after comparing three damaged copies, identified as showing
-    the old ferry ______ remained in storage until conservators could stabilize their brittle paper.
+  - The county archivist had been comparing hand-drawn maps to trace how an old ferry route crossed
+    local boundaries. The county archivist found the same ferry crossing on maps of both the northern
+    ______ the southern district.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
-  A: crossing
-  B: crossing,
-  C: crossing;
-  D: crossing.
+  A: district and
+  B: 'district, and'
+  C: 'district; and'
+  D: 'district and,'
 key: A
 support:
   quotes:
-  - The maps that the county archivist, after comparing three damaged copies, identified as showing
-    the old ferry ______ remained in storage until conservators could stabilize their brittle paper.
-  convention: no-separation-between-restrictive-subject-and-predicate
+  - The county archivist found the same ferry crossing on maps of both the northern district and the southern district.
+  convention: no-punctuation-between-coordinated-objects
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject starts with “The maps” and includes the clause specifying which
-    maps the archivist identified. Its verb “remained” follows without punctuation.
+  text: Choice A is correct. “The northern district” and “the southern district” are coordinated objects of “of,” so and joins them without internal punctuation.
 - type: paragraph
-  text: Choice B is incorrect. The two commas around “after comparing three damaged copies” already
-    close that interruption. A comma after “crossing” would separate the subject from “remained.”
+  text: Choice B is incorrect. A comma is not needed before and when it joins these two objects within the same phrase.
 - type: paragraph
-  text: Choice C is incorrect. The words ending in “crossing” identify the maps but lack a main verb.
-    A semicolon cannot separate this subject from its verb.
+  text: Choice C is incorrect. A semicolon cannot separate two coordinated objects within a prepositional phrase.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the maps without a main verb and the words beginning
-    with “remained” without a subject.
+  text: Choice D is incorrect. The comma after and incorrectly separates the conjunction from the second object.
 distractors:
 - option: B
-  error: comma-before-verb
-  note: The two commas around “after comparing three damaged copies” already close that interruption.
-    A comma after “crossing” would separate the subject from “remained.”
+  error: unnecessary-comma-before-conjunction
+  note: A comma is not needed before and when it joins these two objects within the same phrase.
 - option: C
-  error: semicolon-before-verb
-  note: The words ending in “crossing” identify the maps but lack a main verb. A semicolon cannot separate
-    this subject from its verb.
+  error: semicolon-between-coordinated-objects
+  note: A semicolon cannot separate two coordinated objects within a prepositional phrase.
 - option: D
-  error: period-before-verb
-  note: A period would leave the maps without a main verb and the words beginning with “remained” without
-    a subject.
+  error: comma-after-conjunction
+  note: The comma after and incorrectly separates the conjunction from the second object.

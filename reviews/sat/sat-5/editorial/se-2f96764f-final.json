@@ -1,0 +1,31 @@
+[
+ {
+  "item": "sat-5-r2-upper-q17",
+  "item_hash": "fe54ca492b1510106856f89ed7a80fa7e02896bfec79a0293c981d63a07d0278",
+  "slot_hash": "5b7d6f3d38529ad190cc9190c7bfee41ae093a60271d8f2a2b34b3085e47050a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "2f96764f9c2c3334e5ced361aee70f608c30acf9",
+  "verdict": "pass",
+  "note": "A correctly closes the after phrase before the main verb and uses a comma to identify the second test as the safety check. B and C mismatch the outer marks and D loses the internal appositive boundary. The rationale and distractors fit RW-S-01 and the text-only item needs neither tool.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q22",
+  "item_hash": "bede071008dbe8a854f2a815d1d202842acdb677a026c020265d66acbc06f11e",
+  "slot_hash": "6a0bc9d73579d37cc1eb437076a6db0b1f7193b9b6d96bb94a64bc2e6d9a2901",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "2f96764f9c2c3334e5ced361aee70f608c30acf9",
+  "verdict": "revise",
+  "note": "A is the best reading as an inference from 31 versus 18. C lacks a defeated expectation and D lacks a parallel proposition. The text-only transition task fits RW-E-02 with both tools off. B has a plausible comparison reading, and a supplied alternate-branch peer tests the same small inference with near-equivalent connectors.",
+  "findings": [
+   "The rationale overstates the case against In contrast. Contrasting two measured counts does not require opposing claims, and the opening sentence supplies both counts.",
+   "The form 4 lower-branch seedling item uses the same read-off of a numerical ordering, followed by a restated comparison, with Thus versus In contrast. Its solution reasoning transfers directly to the decade counts."
+  ]
+ }
+]

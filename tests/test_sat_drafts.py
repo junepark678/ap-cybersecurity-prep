@@ -317,14 +317,25 @@ def test_pilot_checks_join_current_items_and_measured_primary_returns(world: Any
     current = load_yaml(LEDGER.with_name("checks.yaml"))["rounds"][-1]
     checks = {row["id"]: row for row in current["covered_items"]}
     assert checks.keys() == items.keys()
-    final = ledger["editorial"][-1]
-    assert final["id"] == "sat-1-E027"
-    assert final["reviewer"]["line"] == "gpt-sol"
-    assert set(final["items"]) == items.keys()
+    # The original whole-form approval is followed by the item reviews for #517.
+    history = ledger["editorial"]
+    pilot = next(event for event in history if event["id"] == "sat-1-E027")
+    assert pilot["reviewer"]["line"] == "gpt-sol"
+    assert set(pilot["items"]) == items.keys()
+    latest = {
+        name: event for event in history[history.index(pilot) + 1 :] for name in event["items"]
+    }
+    assert latest.keys() == items.keys()
+    hashes = I.hashes(items, BASE)
     assert all(f["status"] in ("fixed", "withdrawn") for f in ledger["findings"])
     for row in ledger["rows"]:
         name = row["item"]
         item, check = items[name], checks[name]
+        final = latest[name]
+        assert final["reviewer"]["line"] == "gpt-sol"
+        assert final["verdict"] == "pass"
+        assert final["source_sha256"] == D.source_hash(hashes, final["items"])
+        assert Path(final["report"]).is_file()
         assert check["hash"] == row["item_hash"] == I.item_hash(item, BASE)
         assert check["slot_hash"] == row["slot_hash"]
         assert check["fingerprint"] == item["fingerprint"]

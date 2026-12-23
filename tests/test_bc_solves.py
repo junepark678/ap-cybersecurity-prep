@@ -96,8 +96,12 @@ def test_seal_score_import_smoke(
     review = bc1.review.relative_to(bc1.repo)
     (repo / review).mkdir(parents=True)
     ledger = load_yaml(bc1.review / "checks.yaml")
+    # This synthetic test exercises historical cross-provider sealing with dummy actors.
+    ledger["protocol"] = "bc-checks/2"
+    ledger.pop("predecessor_sha256", None)
     ledger["findings"] = []
     for row in ledger["rows"]:
+        row.pop("prior_adjudication", None)
         row.update(solves=[], status="agree", adjudication=None)
         for point in row.get("points", []):
             point["solvers"] = []

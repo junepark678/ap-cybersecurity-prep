@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: verb-tense
   concept: present-counterfactual-result
@@ -35,28 +34,28 @@ passage:
     that season the organizers’ fifth and final one. If the hall were still a lecture venue today, ______.'
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk. At today’s staff meeting, the director, along with two nurses, is reviewing patient files
+    talk; at the clinic, the director, along with two nurses, is reviewing the hall’s archived programs
   B: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk. At today’s staff meeting, the director, along with two nurses, are reviewing patient files
+    talk; at the clinic, the director, along with two nurses, are reviewing the hall’s archived programs
   C: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk. At today’s staff meeting, the director, along with two nurses, is reviewing patient files
+    talk; at the clinic, the director, along with two nurses, is reviewing the hall’s archived programs
   D: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk. At today’s staff meeting, the director, along with two nurses, are reviewing patient files
+    talk; at the clinic, the director, along with two nurses, are reviewing the hall’s archived programs
 key: A
 support:
   quotes:
   - If the hall were still a lecture venue today
   - right now, midway through the scheduled talk
-  - the director, along with two nurses, is reviewing patient files
+  - the director, along with two nurses, is reviewing the hall’s archived programs
   convention: counterfactual-and-subject-verb-agreement
 rationale:
 - type: paragraph
   text: 'Choice A is correct. In the first clause, the hall’s present use as a clinic makes the lecture
     venue a contrary-to-fact present condition, and “right now, midway through the scheduled talk” calls
-    for an ongoing hypothetical result: “would be presenting.” In the staff-meeting clause,
+    for an ongoing hypothetical result: “would be presenting.” In the clinic clause,
     “the director” is the singular subject; “along with two nurses” does not change the verb, so “is reviewing” is correct.'
 - type: paragraph
   text: Choice B is incorrect. “Would be presenting” correctly describes the ongoing hypothetical lecture,

@@ -1,10 +1,138 @@
 # Calculus BC bank review and internal manifest
 
 Issue #405 covers the five forms of `bc-2027-r1` and the study pack.
-The comparison starts at `740f86ab`. The accepted item and study sources
-are present at `b7d7064b`. The last score import is in `3dc88d68`.
+The comparison starts at `740f86ab`. The original accepted item and study sources
+are present at `b7d7064b`. The last #405 score import is in `3dc88d68`.
 Use this inventory for a bank build. The individual assembly reports and
 their inventories describe the earlier builds on their recorded revisions.
+
+## BC-1 series replacement under #516
+
+The current bank uses Sol's question at `50fbcf299` with the rubric
+at `c38b75bf0`. Retain the frozen `maclaurin-ratio-alt-error` slot,
+all three strands and all nine point IDs. The task decisions now differ
+from those of the rejected pattern. Students filter coefficients by
+reflection, test simultaneous convergence for two inputs, and enclose a
+value tightly enough to establish a particular integer. A direct
+intersection argument suffices in (b). A signed remainder or an absolute
+bound works in (c). See [Astra's initial review](comparison/series-astra.md)
+and the [final rubric decision](../bc-1/rubric-516.md). The
+[comparison supplement](../../../audits/acceptance/recheck-me2/me2-516-terra.md)
+cleared the new task structure before the rubric refinement.
+
+The #336 decision authorizes [a single replacement ledger](../../../docs/drafting/review-model-lines.md#bc-1-series-replacement).
+The frozen predecessor is `81f5369f`. In the first recheck, the 62 other response hashes and the
+historical plan, finding and adjudication records remain unchanged. The
+three new revision decisions name their predecessors. The former solves
+and scores stay in Git with the original pilot policy.
+
+In the rejected sitting Astra and Terra took 377 and 348 measured seconds in separate student-only
+sessions. The tables and seals were committed at `0e6081bb` before scoring. Both matched 42/42 keys.
+Terra used descriptions in the timed run. A [separate visual check](../bc-1/figures-516.md)
+covered all eight figures. The two model lines share a provider and may
+make correlated errors. Their times do not estimate human pacing.
+
+### Euler retest and retained dissent
+
+[Luna's score report](../bc-1/scoring-luna.md) awarded Astra 54/54 and
+Terra 52/54. The latter missed the second Euler update and reversed
+the comparison. [Sol confirmed the calculations](../bc-1/euler-sol.md).
+The comparison is an editorial slot. Its dissent requires revision.
+The additional isolated Luna sitting at `ba70a077` took 390 seconds.
+Astra independently awarded [47/54](../bc-1/scoring-astra.md).
+[Sol](../bc-1/reasons-sol.md) and [Terra](../bc-1/reasons-terra.md) checked
+the seven missing points. The final answers agreed but the written
+work lacked required reasoning or contained calculation errors.
+[The Taylor question](../bc-1/taylor-astra.md) also retains Luna's A
+against the two B responses and the numeric check. The rejected ledger
+at `1ea6203149b5f83fedd677509727ea4f4c8fbf94` has SHA-256
+`80f73888706d9f363f3d4b7fad8d6b3b4723e4023f13454d38b205d301df3a4c`.
+No result from that sitting counts for the new form.
+
+Under the follow-up decision on #336, Sol edited just the two linked
+prompts at `4d76c2e4` and `2697261e`. Part (a) asks for both updates
+and an exact value. Part (b) accepts a direct proof or a justification
+that accounts for both steps. The key, rubric, authorship and slot did
+not change. [Astra's review](../bc-1/euler-initial.md) led to a
+[clarification and approval](../bc-1/euler-accepted.md). Both revised
+rows retain the prior hash and Terra dissent. Part (b) also retains
+A008. Sixty other response hashes remain identical to the original pilot.
+
+The fresh [Astra and Terra tables](../bc-1/solves) and [seals](../bc-1/seals.yaml)
+were committed at `1d9813938d094fe45ca7c0f667de27030d5f8c6e` before
+independent scoring. Each solver completed 65 responses in a separate
+student-only session and inspected all eight figures. Astra recorded
+378 seconds and Terra 389 seconds. Both matched all 42 multiple-choice
+keys. These measurements describe model sessions only.
+
+[Luna independently scored](../bc-1/scoring-final.md) 46 written responses.
+Both solvers earned 54/54. Each solution met the requirements for the
+two revised Euler parts and the three replacement series parts. The
+complete ledger passed all 65 current response checks. The identifiers
+in the scoring template use the canonical per-part input defined by
+[`part_hash`](../../../tools/apcy/bc_frq.py). A whole YAML document
+contains multiple parts and additional metadata, which explains the
+different raw file hashes noted by the scorer.
+
+The five-form duplicate scan reported zero pairs, failures or waivers.
+The 45 phrase candidates exclude this question. The five numeric screens
+contain 36,463 directed hits. Astra examined the 1,111 involving this
+question. The study screen covered 1,433 passages with 278 candidate
+pairs and none involving the replacement. The eight screen outputs were
+byte-identical across both the rubric and Euler changes. Retain the partial
+study exposure for other questions documented below. The BC-1 plan hash
+is `078a9bc049ba012a0e778510e228de3d51104052206d92b3b2ec7eeed5aea073`.
+The [series proof](../bc-1/print-516.md) and [final print review](../bc-1/euler-print.md)
+supplement the automated checks in A4 and Letter.
+
+## Earlier attempt at #516 (historical)
+
+The first attempt at `97d8b8022` reached `81f5369f` but retained a
+[task-pattern hold](../../../audits/acceptance/recheck-me2/me2-414-terra-supplement.md). Earlier
+comparisons, proof inventories and the original pilot results are preserved
+in Git at `537e86a3`. The historical counts below describe #405.
+
+Retain the frozen `maclaurin-ratio-alt-error` slot and all nine point IDs.
+The three skills still fit. Sol rewrote the investigation after Luna's
+draft. Part (a) asks students to repair a proposed term by integrating a
+geometric expansion. Part (b) requires separate absolute and conditional
+classifications after substitution, including both endpoints. Part (c)
+asks for the *minimum* number of terms certified by the alternating
+bound. Two terms give a bound of 1/480 and three give 1/2688, so the
+strict tolerance of 1/1000 first follows with three. These decisions
+replace the previous sequence of tasks. The executable checks cover
+the new derivations, rubric and incorrect variants.
+
+The form seal covers all 65 responses. Fresh independent Astra and
+Opus 5.6 attempts (`9aadc94e1`) took 354 and 215 seconds respectively.
+Each matched all 42 keys. [Terra scored](../bc-1/scoring-516.md) the
+written returns independently (`ed6205618`) and awarded 54/54 to each.
+Opus computed some later numerical parts alongside earlier ones and
+submitted six responses from figure descriptions while viewing the
+renders. The figures agreed. Per-part timing therefore has limited
+precision. These are model timings and give no human pacing estimate.
+The fresh ledger, package and both paper formats supersede the pilot
+evidence. Page totals and render check counts stayed unchanged.
+
+The new duplicate scan has zero reported pairs, failures or waivers.
+The [overlap recheck](comparison/series-terra.md) assesses the 46
+phrase candidates, 36,567 numeric hits and unchanged study comparisons.
+The BC question and study sources at the observed checkout matched
+`97d8b8022`. The remaining A24 cue supplies part of the integration
+pattern. The factorial coefficient cannot answer the geometric problem.
+Keep the partial BC-5 and Unit 10 exposure recorded below when interpreting
+practice results. The other four forms retain their original solve records.
+
+For the five additional comparison findings in #414, retain the questions.
+BC-1 FRQ B01 uses its own piecewise graph and four-part reasoning.
+BC-1 MCQ B05 tests planar distance through a separate choice problem.
+BC-1 FRQ B02(b) uses standard tangent-line terminology and BC-1 MCQ A06
+introduces tabular values in ordinary mathematical language. In each case
+the particular data and required reasoning distinguish the exercise.
+BC-5 FRQ B04 uses a second integration, with new powers and denominators,
+and a separate justification. Related series skills alone do not supply
+its solution. Independent comparison of the rebuilt candidate remains
+a distinct acceptance step.
 
 ## What the inventory covers
 
@@ -148,8 +276,8 @@ Some Unit 10 examples still supply creditable intermediate work. The
 [arctangent series](../../../study-bc/guides/unit-10.md#L171) gives BC-5
 FRQ B04(a)'s a1 criterion directly. Students must still integrate it and
 justify the new series. Recognizing the scaling to `arctan(3x)/3` lets
-a student recover all three criteria for BC-1 B04(a) by writing the
-first four terms and the indexed general term. The cosine example gives
+a student recover the corrected term for BC-1 B04(a). The student
+must still explain the integration and use the initial condition. The cosine example gives
 the quadratic used in BC-4 B11, leaving the graph selection. Reflecting
 the logarithmic series and changing its sign gives the BC-4 B04
 coefficients. The worked key uses repeated differentiation. Students
@@ -164,8 +292,8 @@ Scores after study can reflect exposure to those particular results.
 The original [BC-3](../bc-3/revision.md) and [BC-5](../bc-5/revision.md)
 reports apply at the baseline. Relative links in those reports resolve to
 the latest files on the current branch. Use `git show 740f86ab:<path>` to
-read a pre-comparison ledger or return. No item changed on BC-1, BC-2 or
-BC-4. BC-3 E003–E004 and BC-5 E003–E006 retain their original event
+read a pre-comparison ledger or return. During that comparison, no item changed on
+BC-1, BC-2 or BC-4. The later BC-1 changes are recorded above. BC-3 E003–E004 and BC-5 E003–E006 retain their original event
 records and inventory digests at `740f86ab`. Their approvals carry over
 only for unchanged answers. The [replacement map](replacements.yaml)
 lists each new event's scope and the affected baseline hashes. Substitute
@@ -233,7 +361,7 @@ The offline calculator inventory and precision suite passed 82 tests.
 Four Chromium file runs replayed 78 operations for BC-2 through BC-5.
 The changed active calculation is BC-5 B01. Its two evaluations agree
 at the specified precision. The arithmetic clarification on BC-3 A01(b)
-keeps the same input and readout. BC-1 retains its pilot evidence.
+keeps the same input and readout. BC-1 was retested in full for #516.
 The bank contains 77 active answers, which can each require several
 operations. No external calculator service was used.
 

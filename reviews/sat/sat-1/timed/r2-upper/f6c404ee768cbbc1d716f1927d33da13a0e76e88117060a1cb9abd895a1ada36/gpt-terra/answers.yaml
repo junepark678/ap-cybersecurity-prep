@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: b6b05dd16cbf50a52451582eee05353031a3d9b0e9b85ac752a5496b0e57f52b
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Farmers distrusted the shared creamery and held out, so they were reluctant."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The precise count and color make the attention to details seem exacting, without establishing completeness or reliability."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The essay weighs strengths, shortcomings, and the painter’s purpose, making it judicious."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The initial observation seemed to contradict the hypothesis, thus to undermine it."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The contrast between measured alleys and business-based directions reveals a missing element of residents’ experience."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Early toll infrastructure and the dispute suggest a civic purpose, while later additions support a defensive role."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Brandt favors a binding vote; Ekwueme considers resident advice together with the wall’s setting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The blurred commissioned border raises a legibility concern; the passage does not establish its cause."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Both marked shares are 80%; unmarked recall is 75% after sleep versus 50% awake."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "B gives 360 plus 160 tons of dairy, or 520 of 1,000 tons, a majority."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Peaks are 12 at hour 4 and 10 at hour 6: a one-sixth drop and two-hour delay."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The reduction is 8 at 10% and 2 at 30%, losing three quarters of the initial benefit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The later warning changes the plan while the hero’s longest speech shrinks, supporting greater relative consequence for the gardener."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Prices stayed level under the guild, and later changes prevent isolating the tax repeal’s contribution."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon separates two independent clauses, with in autumn modifying the second."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "D closes the appositive with a dash and separates the two independent sentences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Odile is restrictive identification among three sisters, so no commas are used."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The colon follows a complete clause and introduces two parallel noun phrases."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "The singular sensor records readings; the past counterfactual takes had shown and would have stayed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Who refers to the plural historians, so have studied agrees with its subject."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Those matches plural arguments, and were revised agrees with the later essays."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Nine days exceeds four by five; the study illustrates the preceding claim."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Nevertheless contrasts apparent support with the limited inference that admiration and sequence permit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Only the obsolete entries satisfied their applicable evidence rule, so acceptance follows accordingly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The garden contributed 3,600 of 12,000 liters across the two phases, or 30%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "Inclusion-exclusion gives 166 + 84 − 52 = 198; D reports the newspaper’s description without attributing a motive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C accurately distinguishes the proposal from the action and attributes the sound rationale to the team’s belief."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

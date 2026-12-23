@@ -1,0 +1,90 @@
+{
+  "sat-1-m1-q01": {
+    "answer": "D",
+    "observations": "Distribution gives 2x=22."
+  },
+  "sat-1-m1-q02": {
+    "answer": "B",
+    "observations": "Upward parabola has vertex (1,-4) and roots -1 and 3."
+  },
+  "sat-1-m1-q03": {
+    "answer": "C",
+    "observations": "8 liters per minute for 120 minutes."
+  },
+  "sat-1-m1-q04": {
+    "answer": "B",
+    "observations": "Outer rectangle 70 minus top-right cutout 12."
+  },
+  "sat-1-m1-q05": {
+    "answer": "26",
+    "observations": "Points (0,4) and (4,12) determine slope 2. Line ends at 8 visually, and linearity supports extrapolation."
+  },
+  "sat-1-m1-q06": {
+    "answer": "8",
+    "observations": "8 times 15 is 120 and the other root is negative."
+  },
+  "sat-1-m1-q07": {
+    "answer": "A",
+    "observations": "Substituting (3,5) into the slope -2 form gives intercept 11."
+  },
+  "sat-1-m1-q08": {
+    "answer": "D",
+    "observations": "Intersections have x=-1 and 5. The positive root gives y=20."
+  },
+  "sat-1-m1-q09": {
+    "answer": "312.5",
+    "observations": "Combined price multiplier is 0.90."
+  },
+  "sat-1-m1-q10": {
+    "answer": "C",
+    "observations": "All adult would yield 630. Each student ticket reduces that by 4."
+  },
+  "sat-1-m1-q11": {
+    "answer": "D",
+    "observations": "Product gives 2x²+5x-12, then subtract x² and add 5."
+  },
+  "sat-1-m1-q12": {
+    "answer": "42",
+    "observations": "Equal base angles give 10x+20=180."
+  },
+  "sat-1-m1-q13": {
+    "answer": "C",
+    "observations": "At (2,3) the bounds are 1 and 4. The pair (3,3) is on the excluded boundary."
+  },
+  "sat-1-m1-q14": {
+    "answer": "A",
+    "observations": "Frequencies 1,3,6,4,4,2 give mean 2.65 and median 2.5."
+  },
+  "sat-1-m1-q15": {
+    "answer": "B",
+    "observations": "Vertex at x=3 gives -11."
+  },
+  "sat-1-m1-q16": {
+    "answer": "C",
+    "observations": "f(3)=4 and f(5)=10, so g outputs 19 and 31."
+  },
+  "sat-1-m1-q17": {
+    "answer": "9",
+    "observations": "Squaring yields roots 6 and 9, with only 9 satisfying x≥7."
+  },
+  "sat-1-m1-q18": {
+    "answer": "27/5",
+    "observations": "Perpendicular slope 5/3 gives x=6-3/5 at y=0."
+  },
+  "sat-1-m1-q19": {
+    "answer": "A",
+    "observations": "Similarity or the altitude theorem gives AB=15, and sin ABD=9/15."
+  },
+  "sat-1-m1-q20": {
+    "answer": "D",
+    "observations": "Eight plotted points have mean (4.5,25.5) and exact regression slope 3."
+  },
+  "sat-1-m1-q21": {
+    "answer": "B",
+    "observations": "Common numerator is 3(x+1)-2(x-2)=x+7."
+  },
+  "sat-1-m1-q22": {
+    "answer": "A",
+    "observations": "Multiply the first equation by -3, so k=-12 and c=-30."
+  }
+}

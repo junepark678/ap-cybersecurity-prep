@@ -1,0 +1,5 @@
+# Cross-item review
+
+Reviewed all nine assigned items against their same-skill peer groups (43 RW-I-03, 30 RW-C-02, 27 RW-I-01, and 15 RW-C-03), with both lower and upper branches represented. The two rail items both ask for evidence supporting a claim; dock traffic depends on timing and direction, while freight depends on combining unlike tonnages to test a weight majority. The lower and upper Q07 branches use example-versus-generalization and positions on civic input, respectively. The lower and upper Q08 branches ask about a keepsake motive and the commissioned border’s legibility, respectively. The market letter and freight logbook both use quotations, with different evidence and decision rules. No material same-skill solution transfer identified. Torvale’s distractor rationale and the memory item’s distractor labels need correction.
+
+All assigned items received an independent first-stage answer before keyed review. All first-stage answers matched the keys. Current packet materials only. This editorial review offers no timed solve, calibration credit, or claims beyond the supplied peers.

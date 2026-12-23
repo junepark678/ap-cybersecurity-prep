@@ -296,19 +296,6 @@ ADJUDICATED_LEAK_CANDIDATES = {
     # The same key, 2.2, read as `2 2`, against `(-2, 2)` in the long description of the
     # free-response figure, once for each of its four parts: unrelated quantities.
     *(("bc-1-mcq-a-q23", f"bc-1-frq-b-q01/{part}", "stimulus", "2 2") for part in "abcd"),
-    # Generic series notation in the explanations of bc-1-frq-b-q04 (a, b and c): the words of
-    # the general term `... x^(2n+1) / (2n+1)` against option D of bc-1-mcq-a-q24 (a different
-    # function's series, with a factorial) and the sum header `sum_{n=0}^{infty} (-1)^n` against
-    # options A, B and D of bc-1-mcq-a-q28 (a Taylor series about x = 2). Neither reveals a value
-    # of q04: coincident notation only.
-    *(
-        ("bc-1-frq-b-q04/" + part, "bc-1-mcq-a-q24", "option D", "nx 2n 1 <div> 2n 1")
-        for part in "abc"
-    ),
-    *(
-        ("bc-1-frq-b-q04/b", "bc-1-mcq-a-q28", f"option {option}", "sum_ n 0 infty 1 n")
-        for option in "ABD"
-    ),
 }
 
 

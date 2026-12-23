@@ -20,24 +20,24 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'GPT-6 Luna wrote the original item and revised its direction and rationale for #517. GPT-6
+    aligned the description of the inference and transition task.'
 fingerprint:
-  task_shape: sentence-completion
+  task_shape: choose-transition-and-conclusion
   concept: reversible-adhesive-trial-choice
   evidence_kind: method-and-result
-  direction: conventions
+  direction: infer-trial-selection-from-adhesive-criteria
 passage:
   kind: text
   paragraphs:
-  - A conservation team tested two removable adhesives on fragments of a painted theater backdrop.
-    Under the same humidity and temperature, the first adhesive left a faint residue after removal,
-    while the second lifted cleanly. A separate test found that the second adhesive held less firmly,
-    though still within the team's minimum for a small trial. Because the pigment is solvent-sensitive,
-    the next test must assess clean removal without yet committing the full backdrop. ______
+  - A conservation team tested two removable adhesives on fragments of a painted theater backdrop. Under
+    the same humidity and temperature, the first adhesive left a faint residue after removal, while the
+    second lifted cleanly. A separate test found that the second adhesive held less firmly, though still
+    within the team's minimum for a small trial. Because the pigment is solvent-sensitive, the next test
+    must assess clean removal without yet committing the full backdrop. ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Conversely, the team selected the second adhesive for its next small trial.
   B: Meanwhile, the team selected the first adhesive for its next small trial.
@@ -52,16 +52,18 @@ support:
   convention: constraint-and-consequence-transition
 rationale:
 - type: paragraph
-  text: Choice C is correct. Despite weaker bonding, the second adhesive meets the minimum for a small trial and
-    uniquely meets the clean-removal requirement, so advancing it to a limited test follows from both constraints.
+  text: Choice C is correct. Despite weaker bonding, the second adhesive meets the minimum for a small
+    trial and uniquely meets the clean-removal requirement, so advancing it to a limited test follows
+    from both constraints.
 - type: paragraph
-  text: Choice A is incorrect. “Conversely” signals a reversal in the comparison, while the choice follows from the two stated constraints.
+  text: Choice A is incorrect. “Conversely” signals a reversal in the comparison, while the choice follows
+    from the two stated constraints.
 - type: paragraph
   text: Choice B is incorrect. The first adhesive left residue, so selecting it conflicts with the clean-removal
     requirement.
 - type: paragraph
-  text: Choice D is incorrect. The passage does not reject the second adhesive; its reduced bond strength is still
-    above the stated minimum for a small trial.
+  text: Choice D is incorrect. The passage does not reject the second adhesive; its reduced bond strength
+    is still at the stated minimum for a small trial.
 distractors:
 - option: A
   error: contrast-mismatch

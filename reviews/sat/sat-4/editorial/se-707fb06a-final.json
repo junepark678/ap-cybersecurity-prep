@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-r2-upper-q19",
+  "item_hash": "6be2d4a5145a77128acaf64b06c2650def97b021f2da50a445ada71277d688db",
+  "slot_hash": "9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "707fb06a8aede9ab745e3f0e8780c32157f16e2c",
+  "verdict": "pass",
+  "note": "For whom takes the human antecedent and objective case after a fronted preposition. The distractors use subject case, a possessive without a noun, or a relative pronoun incompatible with the antecedent. The frozen form, structure, and sense skill fits, with calculator and reference disabled.",
+  "findings": []
+ }
+]

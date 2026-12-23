@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: notes-synthesis
   concept: pilot-outcome
@@ -40,8 +39,7 @@ passage:
   - The buildings had shared outdoor courtyards.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish the student's
-    goal?
+  text: "Which version best draws on the notes to achieve the student's goal?"
 options:
   A: Residents at three apartment buildings received countertop pails during a spring composting pilot
     that lasted twelve weeks.
@@ -77,7 +75,7 @@ distractors:
     change.
 - option: B
   error: missing-location-and-endpoint
-  note: This gives the duration and reduction but omits the pilot's location and the final amount.
+  note: The notes report 84 kilograms at the start and 51 kilograms at the end of the pilot; they do not say that the 33-kilogram reduction occurred anew each week. This also omits the pilot’s location and final amount.
 - option: C
   error: unsupported-link-and-outcome
   note: The notes do not connect courtyard availability to the pilot, and this sentence omits the measured

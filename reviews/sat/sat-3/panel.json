@@ -459,19 +459,19 @@
   ]
  },
  "sat-3-m2-lower-q06": {
-  "hash": "5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724",
+  "hash": "eb984971e5f67f6fd42852fcc6fadea3601487f5472414c148648395df6cd731",
   "votes": [
    [
     1,
-    "The supplied equations allow immediate elimination of the unwanted count by doubling the total."
+    "Both equations are given. Subtracting three times the count equation from the revenue equation isolates y directly."
+   ],
+   [
+    2,
+    "Use both equations to eliminate one variable and find the package count."
    ],
    [
     1,
-    "Eliminate one count from a small system of linear equations."
-   ],
-   [
-    1,
-    "Subtract twice the stated package count from revenue to isolate the count of the higher-priced packages."
+    "Subtract three times the count equation from the revenue equation to isolate y."
    ]
   ]
  },
@@ -1122,104 +1122,104 @@
   ]
  },
  "sat-3-r1-q01": {
-  "hash": "41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe",
+  "hash": "3555008076fe2f84591b1563c3e005d291411ca4a156c622ba7a0cbeebfe0872",
   "votes": [
    [
     1,
-    "The additional audience responses directly increase the evidence available about reactions."
+    "Added audience responses directly make the second record more informative."
    ],
    [
     1,
-    "Choose the comparative description supported by the additional recorded reactions."
+    "Identify the more detailed transcript as more informative."
    ],
    [
     1,
-    "Identify the comparative value of the transcript that preserves additional audience responses."
+    "The extra audience responses directly make the transcript more informative."
    ]
   ]
  },
  "sat-3-r1-q02": {
-  "hash": "b10981ccbf242b7d016d3abeda698803687990d03edcffe71f9e21be959f6f5a",
+  "hash": "82cfb30404b678dad8a2ec7de217d1fb4fd452355148adfcd4b8f4b0e77ae85c",
   "votes": [
    [
     1,
-    "The jacket's documented history directly suggests its value as a record."
+    "A preserved identifying feature through changing roles plainly makes the jacket informative."
    ],
    [
     2,
-    "Connect the jacket's changing roles and preserved feature to its historical significance."
+    "Connect the jacket's recurring use and preserved detail to its historical significance."
    ],
    [
     1,
-    "Use the jacket's documented reuse and surviving detail to select the favorable description."
+    "The retained cuff and changing roles directly support historical significance."
    ]
   ]
  },
  "sat-3-r1-q03": {
-  "hash": "f61d890440a1d768350a27dcaf8145b4f0f4de4f29c47197782992618d601072",
+  "hash": "e8ee15b3be349d30cd1bbc8133157feb35e1bf5154d8088475e79981a1a867b1",
   "votes": [
    [
     1,
-    "The explanation after the colon directly states the difficulty attributing the effect."
+    "The final explanation directly says the coating’s effect could not be isolated."
    ],
    [
     2,
-    "Infer uncertainty about the coating's effect from the thickness correction."
+    "Interpret the corrected comparison as leaving the coating effect uncertain."
    ],
    [
     1,
-    "Use the explicit explanation about panel thickness to identify the word for an inconclusive effect."
+    "The explanation after the blank directly cues uncertainty."
    ]
   ]
  },
  "sat-3-r1-q04": {
-  "hash": "f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46",
+  "hash": "2537cf5a7726f6bf154e5b3cace45928bc4e1ca7825acdb2af2fcccec08e4327",
   "votes": [
    [
     2,
-    "Infer how grouping expenses by paying office limits what the ledger can reveal about policy priorities."
+    "Recognize that a possible bookkeeping explanation limits the evidence without making it irrelevant."
    ],
    [
     2,
-    "Infer that ledger classification is uncertain evidence of priorities."
+    "Distinguish inconclusive evidence from irrelevant or decisive evidence."
    ],
    [
     2,
-    "Infer how the clerk's possible accounting convention limits the evidence about priorities."
+    "Weigh an alternative classification explanation and distinguish inconclusive from irrelevant evidence."
    ]
   ]
  },
  "sat-3-r1-q05": {
-  "hash": "e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640",
+  "hash": "02fbac9d92583fb5533082cf0730ccd5e633ff9ab8f07004b0db2179be13cc4c",
   "votes": [
    [
-    2,
-    "Connect the repeated image of hands to the delayed revelation about the letters."
+    1,
+    "The repeated image of the hands directly connects the two activities, and the other choices invent causes or motives."
    ],
    [
     2,
-    "Connect the initial routine with its later emotional context."
+    "Connect the opening routine with the later scene while rejecting unsupported causal claims."
    ],
    [
     2,
-    "Connect the opening routine to the later image of the same hands and the final disclosure about the letters."
+    "Connect the opening routine with the later station scene and the final revelation about the letters."
    ]
   ]
  },
  "sat-3-r1-q06": {
-  "hash": "2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2",
+  "hash": "b9aa9532824196236626ea14d65e6390671690007802ecdba5d7d38296cf646a",
   "votes": [
    [
-    1,
-    "The chess games and low radios directly illustrate activity on a quiet street."
+    2,
+    "The reader must relate intermittent sounds to the opening claim while separating that purpose from the closing traffic comparison."
    ],
    [
     2,
-    "Connect both sound examples to the opening claim and distinguish a partial answer."
+    "Connect both quiet activities to the opening claim and distinguish the narrower traffic comparison."
    ],
    [
     2,
-    "Connect both examples to the opening claim and distinguish their function from the traffic comparison."
+    "Connect both examples to the opening claim and distinguish that function from the closing traffic comparison."
    ]
   ]
  },
@@ -1258,36 +1258,36 @@
   ]
  },
  "sat-3-r1-q09": {
-  "hash": "fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2",
+  "hash": "b46eac97f957a9d98af4ababff4fba2727444f7729b23701281090357afe5553",
   "votes": [
    [
     1,
-    "The final sentence explains how routine chores maintain the island warning system."
+    "The last sentence directly links routine maintenance to dependable warnings."
    ],
    [
     1,
-    "Connect routine maintenance to community protection"
+    "Connect routine maintenance with reliable protection of the community."
    ],
    [
     1,
-    "Use the final sentence to link routine duties to community safety."
+    "The final sentence states how the chores keep the island safe."
    ]
   ]
  },
  "sat-3-r1-q10": {
-  "hash": "33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c",
+  "hash": "43f07e0ba3cdb840a90d2889d0f17a66f539d93d9942f80b2dc00fe20272da4a",
   "votes": [
    [
-    1,
-    "The rehearsal revisions and explanatory notes are both explicitly described."
+    2,
+    "Connect the rehearsal revisions with the later explanation of rhythm and meaning in print."
    ],
    [
     2,
-    "Synthesize the revisions from rehearsal with the notes on competing translation aims."
+    "Combine rehearsal revisions with notes about competing translation aims."
    ],
    [
     2,
-    "Combine the rehearsal revisions and the printed notes into one statement of the translator's approach."
+    "Integrate rehearsal revisions with explanations of competing poetic aims."
    ]
   ]
  },
@@ -1309,19 +1309,19 @@
   ]
  },
  "sat-3-r1-q12": {
-  "hash": "c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243",
+  "hash": "89b9256405050eacafd6cfb631be928e4743b853f16daf1f577af63797c618e2",
   "votes": [
    [
     2,
-    "Select matching endpoints for both wards and verify both percentage-point changes."
+    "Read two endpoints for each ward and compute both percentage-point declines."
    ],
    [
     2,
-    "Compare the two wards' changes over the specified interval in percentage points."
+    "Read two graph values per ward and calculate the two declines."
    ],
    [
     2,
-    "Read the specified endpoints for both wards and calculate both percentage-point declines."
+    "Read two points per series and compute both percentage-point losses."
    ]
   ]
  },
@@ -1377,155 +1377,155 @@
   ]
  },
  "sat-3-r1-q16": {
-  "hash": "e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0",
+  "hash": "be5c6b02e9de78d3feaff9635da4866880d444e7b262a506f6fe69cc2211ef22",
   "votes": [
    [
     1,
-    "Join the two independent clauses about the map and notebook with a comma and a coordinating conjunction."
+    "Two complete clauses can be joined by a comma plus a coordinating conjunction."
    ],
    [
     1,
-    "Join two independent clauses with a comma and coordinating conjunction."
+    "Join two complete clauses with comma and conjunction."
    ],
    [
     1,
-    "Recognizes two independent clauses joined by a comma and coordinating conjunction."
+    "Join two complete clauses with comma and conjunction."
    ]
   ]
  },
  "sat-3-r1-q17": {
-  "hash": "748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0",
+  "hash": "c69a83e9bfe7d87950e0c6cf214d995785c613a6bb4c2b3a9b86566518171d4d",
   "votes": [
    [
     1,
-    "The familiar phrase how to reproduce needs no internal punctuation."
+    "Keep how to reproduce intact without a punctuation break."
    ],
    [
     1,
-    "Leave the indirect question unpunctuated internally"
+    "Recognize the indirect question needs no punctuation after how."
    ],
    [
     1,
-    "Keep how directly attached to its infinitive."
+    "Keep how integrated with the infinitive."
    ]
   ]
  },
  "sat-3-r1-q18": {
-  "hash": "5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5",
+  "hash": "589d9924b4dbe8341ef322864f1691e213a007a7c84ee033608ce7cf24056a25",
   "votes": [
    [
     1,
-    "An opening dash clearly signals how to close the inserted list of properties."
-   ],
-   [
-    2,
-    "Close the interrupting list with a matching dash"
+    "Match the opening dash around the three-property list."
    ],
    [
     1,
-    "Close the inserted list with a matching dash."
+    "Close the interruption with a matching dash."
+   ],
+   [
+    1,
+    "Close the dash-delimited list with its matching dash."
    ]
   ]
  },
  "sat-3-r1-q19": {
-  "hash": "118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846",
+  "hash": "6194d9362796ba19d9f41952764e029cb02a50909242163a7d6c890bcfb8e0aa",
   "votes": [
    [
     1,
-    "A single clause-boundary check separates a complete second clause from fragments and a comma splice."
+    "A semicolon must join two complete clauses here."
    ],
    [
     1,
-    "Recognize the semicolon joining two independent clauses."
+    "Use a semicolon between two independent clauses."
    ],
    [
     2,
-    "Find where the first independent clause ends and distinguish a second independent clause from a fragment."
+    "Identify both complete clauses despite the opening dependent clause."
    ]
   ]
  },
  "sat-3-r1-q20": {
-  "hash": "cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955",
+  "hash": "a4b92afaeda312bd0ffacd4d1569c7c840c29c63108406ba47bd27b5848a616d",
   "votes": [
    [
     1,
-    "A single map calls for a singular object pronoun after enlarged."
-   ],
-   [
-    1,
-    "Select a singular object pronoun"
+    "The single map needs a singular object pronoun."
    ],
    [
     1,
     "Choose the singular object pronoun for the map."
+   ],
+   [
+    1,
+    "Match the singular object pronoun to the map."
    ]
   ]
  },
  "sat-3-r1-q21": {
-  "hash": "cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271",
+  "hash": "6b7bec18336bb860e2ff212e45e0ad4b92726e91a4e780a733387c687730fb47",
   "votes": [
    [
     1,
-    "The infinitive before the conjunction supplies the required parallel verb form."
+    "Match identify to enter in the paired actions."
    ],
    [
     1,
-    "Use a verb parallel to enter after the infinitive marker."
+    "Match identify to the parallel verb enter."
    ],
    [
     1,
-    "Match the second action to the infinitive construction used for the first."
+    "Parallel identify with enter after the shared infinitive marker."
    ]
   ]
  },
  "sat-3-r1-q22": {
-  "hash": "2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26",
+  "hash": "be5677da8ecfd0534775386b83ee574966a311adcbd8654e7332193ae033dff9",
   "votes": [
    [
     2,
-    "Check who uses the index and which noun the clause about spellings modifies."
+    "Attach using the index to the archivists and the name information to files rather than the nameless index."
    ],
    [
     2,
-    "Attach the introductory modifier to the archivists and avoid ambiguous placement."
+    "Attach the introductory modifier to archivists and avoid misleading modifier placement."
    ],
    [
     2,
-    "Check that both modifiers attach to the intended nouns, using the context to identify what listed the names."
+    "Attach the opening modifier to the archivists and the spelling detail to the files."
    ]
   ]
  },
  "sat-3-r1-q23": {
-  "hash": "3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a",
+  "hash": "d98ae938b396093806150ab62147d97f1744b69775326850efb17b82edfb9f16",
   "votes": [
    [
     1,
-    "Adding a departing train directly explains the shift to movement."
+    "Adding the train directly causes the ending to shift toward movement."
    ],
    [
     1,
-    "Choose a result transition"
+    "Identify the changed ending as the result of the added train."
    ],
    [
     1,
-    "Identify the new ending as a result of adding the departing train."
+    "The added train directly causes the new ending."
    ]
   ]
  },
  "sat-3-r1-q24": {
-  "hash": "5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c",
+  "hash": "baf5c9018f9a812d30405b10e42ab82760fef3aa1a0bdefd2ad2a19a759b8fc8",
   "votes": [
    [
     1,
-    "The stated alternative explanation directly motivates the team’s follow-up test."
-   ],
-   [
-    2,
-    "Connect an alternative explanation for the result to the decision to control acidity."
+    "The stated alternative explanation directly motivates the follow-up comparison."
    ],
    [
     1,
-    "Recognize the follow-up test as a consequence of the immediately preceding alternative explanation."
+    "Choose a consequence transition for controlling the alternative explanation."
+   ],
+   [
+    1,
+    "Identify the acidity-controlled test as a response to the stated confound."
    ]
   ]
  },
@@ -1581,87 +1581,87 @@
   ]
  },
  "sat-3-r2-lower-q01": {
-  "hash": "f252b319f9a5d665c38cb535598eaf3dae6850fc438af06cdc90f09a1618a3cf",
+  "hash": "c8dd77ef1acd1d40f02e0482af19817d3be89122d8b928f79165074bca915d02",
   "votes": [
    [
     1,
-    "The contrast in nesting directly cues the habitat's attraction for birds."
+    "The first site attracted herons, directly signaling appeal."
    ],
    [
     1,
-    "Infer that continuous cover makes the habitat attractive to the birds."
+    "Infer that protective cover makes the habitat more appealing."
    ],
    [
     1,
-    "Use the herons' arrival at the site with continuous cover to infer its appeal."
+    "The nesting contrast directly supports greater appeal."
    ]
   ]
  },
  "sat-3-r2-lower-q02": {
-  "hash": "00ebc7835c376bb1846f87061ae59738e8b6124efa0217e2295cba150a076a6d",
+  "hash": "40c4753f9be20b799094e787e18fc0bfd8a46b9bcb2656349c892d9655ec8520",
   "votes": [
    [
     1,
-    "Free evenings and the explicit change in attitude supply direct vocabulary clues."
+    "Evenings free to explore directly cue liberation."
    ],
    [
     1,
-    "Use the change in attitude to identify a positive description of the schedule."
+    "Link newly valued free time to liberating."
    ],
    [
     1,
-    "Use the explicit positive shift and newly free evenings to select the word."
+    "The newfound freedom directly cues liberating."
    ]
   ]
  },
  "sat-3-r2-lower-q03": {
-  "hash": "0ef7e9e9e413240efc8b47fb5872bb4c61ddeaca06a68eed185b4b65a8608417",
+  "hash": "bfb790e6d8ae0b6eb4fe66b03b65b7aabbe8ec5b16e7b6689b38bedb8aa5e003",
   "votes": [
    [
     1,
-    "Recording both positions without judgment directly cues the document's tone."
+    "Recording both sides without a personal judgment explicitly signals neutrality."
    ],
    [
     1,
-    "Match a record omitting the clerk's judgment with an impartial account."
+    "Match an account reporting both sides without judgment to impartial."
    ],
    [
     1,
-    "Match the clerk's presentation of both sides without personal judgment to the word for neutrality."
+    "Presentation of both views without judgment directly cues impartiality."
    ]
   ]
  },
  "sat-3-r2-lower-q04": {
-  "hash": "93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd",
+  "hash": "79112ac5fd590b698a649642e9a1718a1abf01cd4c72bce907b1b6fd82647754",
   "votes": [
    [
     2,
-    "Infer the organizing effect of repeated motifs amid variety and distinguish it from visual ornament."
+    "Infer unity from deliberately repeated shapes despite the varied tiles and decorative setting."
    ],
    [
     2,
-    "Infer unity from recurring shapes among otherwise varied tiles."
+    "Infer cohesion from recurring related shapes among varied tiles."
    ],
    [
-    1,
-    "Recognize that the deliberately repeated motifs unify the varied tiles."
+    2,
+    "Infer overall unity from repeated motifs among varied pieces."
    ]
   ]
  },
  "sat-3-r2-lower-q05": {
-  "hash": "944fbb7849de84d3c4ee7f4e50797d3b3be07d1ced2618a0ec3c22af83d816d3",
+  "hash": "55f6582e035c4bf14a0f9f546c1e80485ec9fe4b44f6cff6aa41b0807ef94e83",
   "votes": [
    [
     1,
-    "The final sentence explicitly contrasts unchanged surroundings with a shift in attention."
+    "The final sentence explicitly contrasts stable surroundings with a change in focus."
    ],
    [
     1,
-    "Recognize the return scene as a shift in perspective."
+    "Identify the changed perspective from the shift in noticed details."
    ],
    [
     2,
-    "Compare the details selected in both scenes to infer the purpose of the return to the station."
+    "Infer perspective change by comparing what each visit emphasizes."
    ]
   ]
  },
@@ -1717,19 +1717,19 @@
   ]
  },
  "sat-3-r2-lower-q09": {
-  "hash": "a1a735a47aaa96fc8a65a6ac03322b0735b1038a44b9101a74674f3f867757c3",
+  "hash": "88d16946018734f168ce095e07915d58354b652f208ab3e46fff3ebf155b3d3e",
   "votes": [
    [
     1,
-    "The final sentence explicitly offers the historian's explanation for the labels."
+    "The historian explicitly names differing information sources."
    ],
    [
     1,
-    "Identify the proposed explanation for the differing map labels."
+    "Retrieve the historian's explanation involving different information sources."
    ],
    [
     1,
-    "Identify the historian's explicitly stated explanation for the differing labels."
+    "Retrieve the historian's explicit explanation about sources."
    ]
   ]
  },
@@ -1819,172 +1819,172 @@
   ]
  },
  "sat-3-r2-lower-q15": {
-  "hash": "aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78",
+  "hash": "a9e9583e054ab9b664abac0f9de088cf448cf7f591d6a2108a04e1a9a8c741fb",
   "votes": [
    [
     1,
-    "The short subject “The word ‘ballot’” leads straight into the verb “appeared.”"
+    "The quoted word is integral to the subject and needs no extra punctuation."
    ],
    [
     1,
-    "Recognize that the subject needs no punctuation before the verb."
+    "Identify the quoted word as the subject without extra punctuation."
    ],
    [
     1,
-    "Recognize the quoted word as part of the subject and leave it unpunctuated."
+    "Keep the quoted word integrated with its subject and verb."
    ]
   ]
  },
  "sat-3-r2-lower-q16": {
-  "hash": "9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37",
+  "hash": "7dade13d7da3787d8f31b5882d35e246f75ff0537df247ba34807256180ccd77",
   "votes": [
    [
     1,
-    "The quoted words form a direct question, fixing the mark inside the quotation."
+    "The quoted speech itself is a question, placing the mark inside."
    ],
    [
     1,
-    "Place question mark inside the quotation"
+    "Place the question mark inside the quoted direct question."
    ],
    [
     1,
-    "Place the question mark inside the quoted question."
+    "Put the question mark inside the spoken question."
    ]
   ]
  },
  "sat-3-r2-lower-q17": {
-  "hash": "e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14",
+  "hash": "be58f5fb9b50432cee04ea17378ce18634962483c1ac713c975426ee66a46f6c",
   "votes": [
    [
+    1,
+    "A comma and which attach an explanatory clause to the preceding statement."
+   ],
+   [
     2,
-    "Distinguish a supplementary relative clause from a new independent clause when choosing punctuation and pronoun."
+    "Choose a grammatically attached relative clause expressing the result."
    ],
    [
     1,
-    "Use a comma and relative clause to connect the result to its explanation."
-   ],
-   [
-    1,
-    "Attach the explanatory relative clause to the preceding statement using a comma."
+    "Choose the relative clause that can attach to the preceding statement without a comma splice."
    ]
   ]
  },
  "sat-3-r2-lower-q18": {
-  "hash": "7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a",
+  "hash": "1352e21a99977eb3a3300a385971c45cd9cf10d1d2b68d5773e986b14b9cf953",
   "votes": [
    [
     1,
-    "The subject and main verb frame an interruption whose opening comma needs a matching close."
+    "One closing comma ends the long although clause before still heard resumes the main clause."
    ],
    [
     2,
-    "Recognize and punctuate an interrupting subordinate clause."
+    "Recognize and close the interrupting concessive clause."
    ],
    [
     1,
-    "Supply the closing punctuation for the interruption between the subject and its verb."
+    "Close the interrupting although clause before the main verb."
    ]
   ]
  },
  "sat-3-r2-lower-q19": {
-  "hash": "d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d",
+  "hash": "40925dcc93403bfcccce29b130e0dc8d43fa7d62fcc4c31c4d61dbb8b144c7ca",
   "votes": [
    [
-    2,
-    "Identify the singular subject across the intervening plural comparison and select a finite verb."
+    1,
+    "Ignore the short comparison and match the verb to singular index."
    ],
    [
     1,
-    "Match the singular subject index with the singular verb."
+    "Agree the verb with singular index despite intervening plurals."
    ],
    [
     1,
-    "Match the verb to the singular subject index across the interrupting comparison."
+    "Match the singular index despite the brief interruption."
    ]
   ]
  },
  "sat-3-r2-lower-q20": {
-  "hash": "60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5",
+  "hash": "e40831f9ce7379fc6607565070552d6fcae412daa926971a27e7843ac7d69d2d",
   "votes": [
    [
     1,
-    "The dated past milestone directly cues the tense for an earlier completed action."
+    "The single blossom supplies a clear singular antecedent for the reflexive pronoun."
    ],
    [
     1,
-    "Choose the past perfect for an action completed before a past reopening."
+    "Singular blossom directly selects a matching reflexive pronoun."
    ],
    [
     1,
-    "Use past perfect for the planting completed before the stated past reopening."
+    "Match the reflexive pronoun to the singular blossom."
    ]
   ]
  },
  "sat-3-r2-lower-q21": {
-  "hash": "e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f",
+  "hash": "b47db4cf7dc86bb485ce48ef9d2ff547fc3911bf238579789e2aef8c53d1bf2e",
   "votes": [
    [
     1,
-    "The repeated preposition and preceding gerund provide a clear parallel pattern."
+    "By checking directly models the second by phrase."
    ],
    [
     1,
-    "Use a gerund parallel to checking after the repeated preposition."
+    "Match comparing to the parallel gerund checking."
    ],
    [
     1,
-    "Match the verb form in the two parallel by-phrases."
+    "Match the gerund after the repeated by."
    ]
   ]
  },
  "sat-3-r2-lower-q22": {
-  "hash": "0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475",
+  "hash": "e5319f8941a05a934e4014b8b67262a6645311b49b58c28d06997f114db223e7",
   "votes": [
    [
     1,
-    "The search result follows directly from adding both tags."
+    "Finding the records under either name is a direct result of adding both tags."
    ],
    [
     1,
-    "Choose a consequence transition for the searchable tags."
+    "Identify the consequence of adding both search tags."
    ],
    [
     1,
-    "Recognize the search result as a direct consequence of adding both tags."
+    "Recognize that searching either name works as a direct consequence of adding both tags."
    ]
   ]
  },
  "sat-3-r2-lower-q23": {
-  "hash": "307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c",
+  "hash": "79222402f60017f3b4030c230b04a201c61b9e165251989ffd0d5462d28b15cd",
   "votes": [
    [
     1,
-    "The shift from every pair to one named pair clearly introduces an example."
+    "The inlet pair is one direct example of the general growth pattern."
    ],
    [
     1,
-    "Recognize a particular plot pair as an example of the general finding."
+    "Recognize one plot pair as an instance of the overall pattern."
    ],
    [
     1,
-    "Recognize the inlet pair as a specific example of the general pattern."
+    "The single plot pair directly illustrates the overall pattern."
    ]
   ]
  },
  "sat-3-r2-lower-q24": {
-  "hash": "7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653",
+  "hash": "66e13e7dc20323f01947d6c150a1f96368e23b8c9aae5df1b3168321667d8e68",
   "votes": [
    [
     1,
-    "The helpful lever and the remaining entrance delay signal a straightforward contrast."
+    "The remaining entrance bottleneck clearly contrasts with the helpful door lever."
    ],
    [
     2,
-    "Identify the contrast between an existing accessibility improvement and a remaining obstacle."
+    "Contrast useful door hardware with the remaining entrance bottleneck."
    ],
    [
     2,
-    "Recognize that an obstacle at the exterior entrance persists despite the improvement at the storeroom."
+    "Recognize the exterior bottleneck as a remaining limitation after the interior improvement."
    ]
   ]
  },
@@ -2040,70 +2040,70 @@
   ]
  },
  "sat-3-r2-upper-q01": {
-  "hash": "8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19",
+  "hash": "f68178a6fa09b038de84540502679ec1c9de73c352a02f1d7b4de406e68124bb",
   "votes": [
    [
     1,
-    "Faster ice release and the need for outdoor tests directly signal cautious optimism."
+    "Favorable preliminary results with testing still needed directly cue promise."
    ],
    [
     1,
-    "Choose the word matching encouraging preliminary results and the need for further tests."
+    "Match positive preliminary results and the need for tests to promising."
    ],
    [
     1,
-    "Faster ice release and pending outdoor tests directly cue a favorable but tentative judgment."
+    "The positive pilot and pending tests directly cue promising."
    ]
   ]
  },
  "sat-3-r2-upper-q02": {
-  "hash": "92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8",
+  "hash": "17b84295e201937908d73ffe0cc977782974f465d13b638ed6f1a786a5498930",
   "votes": [
    [
     2,
-    "The reader must infer how the keeper’s repeated gesture and her dismissal of it shape the narrator’s portrayal."
+    "Infer indirect characterization from the tension between repeated care and verbal dismissal."
    ],
    [
     2,
-    "Infer the nuance in characterization from the contrast between the keeper's actions and explanations."
+    "Infer subtle characterization from the contrast between actions and explanation."
    ],
    [
     2,
-    "Infer how the contrast between the keeper’s actions and her explanation shapes the characterization."
+    "Infer the character trait from the tension between words and actions."
    ]
   ]
  },
  "sat-3-r2-upper-q03": {
-  "hash": "8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4",
+  "hash": "a06566916410295f266ba5f8bafd931b4bc580e89c22e84fc356d7fc13e2efc4",
   "votes": [
    [
     2,
-    "The close vocabulary choices require distinguishing unequal source coverage from deliberate selection."
+    "Distinguish unequal geographic coverage from deliberate selection or repetition."
    ],
    [
     2,
-    "Infer that varying coverage across source types makes the account uneven."
+    "Distinguish uneven source coverage from selective or uniformly detailed coverage."
    ],
    [
     2,
-    "Distinguish uneven coverage across the sources from deliberate selection of evidence."
+    "Compare the kinds and geographic coverage of the two sources."
    ]
   ]
  },
  "sat-3-r2-upper-q04": {
-  "hash": "4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff",
+  "hash": "8640c03f30de71cdde6e0dbd928f5afcc711f73ba57d6b05c4c0e6a5c840c166",
   "votes": [
    [
     2,
-    "The reader must connect two different stage requirements to the shared idea of custom manufacture."
+    "Connect two different custom commissions to bespoke despite only one piece being adjustable."
    ],
    [
     2,
-    "Infer that both commissioned objects were custom-made for their productions."
+    "Infer the objects were custom made for different productions and know bespoke."
    ],
    [
     2,
-    "Infer from both commissions that each piece was custom-made for its production."
+    "Infer custom manufacture from different production-specific needs."
    ]
   ]
  },
@@ -2159,36 +2159,36 @@
   ]
  },
  "sat-3-r2-upper-q08": {
-  "hash": "6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654",
+  "hash": "1c5710e4ade5837095c26dc32e8986d6fae7f7abe97aa72c769d4b0e25aa2329",
   "votes": [
    [
     1,
-    "The last sentence links the repeated room name to the filing decision."
+    "Nera points directly to the matching mark as her explanation."
+   ],
+   [
+    1,
+    "Retrieve the matching room reference as the reason for filing with plans."
    ],
    [
     2,
-    "Connect the repeated phrase to the filing decision"
-   ],
-   [
-    2,
-    "Track the repeated room phrase through the records to the filing decision."
+    "Connect the repeated room reference to the marked plan and avoid overclaiming authorship."
    ]
   ]
  },
  "sat-3-r2-upper-q09": {
-  "hash": "f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730",
+  "hash": "03c8005997f729bcc7831946b590f962687c93d813a06b916424842f4ecf2e6a",
   "votes": [
    [
     2,
-    "Two close summaries require distinguishing a common calendar date from equal time since departure."
+    "The reader must use the differing departure dates to distinguish a shared calendar date from equal elapsed time."
    ],
    [
     2,
-    "Distinguish shared calendar date from elapsed time"
+    "Track the shared calendar date and distinguish it from elapsed time since different departures."
    ],
    [
     2,
-    "Distinguish a shared calendar date from a shared expedition stage."
+    "Use the differing departure dates to distinguish a shared calendar date from an equivalent expedition stage."
    ]
   ]
  },
@@ -2248,15 +2248,15 @@
   "votes": [
    [
     1,
-    "Customers questioning the seam explain why Selma offers a view from above."
+    "Customers question the seam and Selma explicitly shows that view before a purchase."
    ],
    [
     1,
-    "Infer why the mirror shows the seam"
+    "Infer that showing the interior helps customers judge the repair."
    ],
    [
     1,
-    "Connect the visible seam and mirror to buyers' judgments."
+    "Connect the mirror directly to buyers’ ability to judge the visible seam."
    ]
   ]
  },
@@ -2278,172 +2278,172 @@
   ]
  },
  "sat-3-r2-upper-q15": {
-  "hash": "ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f",
+  "hash": "48e69bdf319cc43a46a971dab7e836db73aebba11b606a0aa01ca5602075bcee",
   "votes": [
    [
     1,
-    "The introductory phrase has a clear endpoint before the main subject."
+    "Locate the end of the introductory because clause and place a comma there."
    ],
    [
     1,
-    "Punctuate an introductory participial phrase with a comma."
+    "Apply the comma rule after an introductory dependent clause."
    ],
    [
     1,
-    "Apply the comma convention for an introductory phrase."
+    "Apply the comma rule after an introductory dependent clause."
    ]
   ]
  },
  "sat-3-r2-upper-q16": {
-  "hash": "96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e",
+  "hash": "9720cef471970b85dda1b03733216f442b9439149435327d76c1ebd5f2e4e75c",
   "votes": [
    [
     1,
-    "The two plans make the clause identifying the chosen plan essential."
+    "Identifying one of two plans requires an uninterrupted restrictive clause."
    ],
    [
-    2,
-    "Identify a restrictive clause without commas"
+    1,
+    "Use an unpunctuated restrictive clause identifying one plan."
    ],
    [
-    2,
-    "Identify the defining clause selecting one of two plans."
+    1,
+    "Use an unpunctuated restrictive clause to identify one of two plans."
    ]
   ]
  },
  "sat-3-r2-upper-q17": {
-  "hash": "16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634",
+  "hash": "c48a60ccfd9ff3346c8a4d6747e2d6d180fd213895fd8da33b453a08131b04a3",
   "votes": [
    [
     2,
-    "The reader must identify the singular noun the inserted phrase describes and mark both boundaries of the phrase."
-   ],
-   [
-    2,
-    "Identify the interrupting appositive and enclose it with commas."
+    "Match the inserted description to singular proportion and enclose it with both commas."
    ],
    [
     1,
-    "Set off the parenthetical appositive with paired commas and match it to the singular proportion."
+    "Set off a nonessential appositive with paired commas."
+   ],
+   [
+    2,
+    "Pair the commas and match the appositive to the singular measure."
    ]
   ]
  },
  "sat-3-r2-upper-q18": {
-  "hash": "3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44",
+  "hash": "c548fcfed271887f270495892987b65fb948c832a9be6b06043bdcaec131a805",
   "votes": [
    [
     2,
-    "The introductory punctuation and both boundaries of the embedded description must work together."
+    "Check the introduction of the direct question and both boundaries of the interrupting who clause."
    ],
    [
     2,
-    "Apply punctuation to a direct question and its interrupting relative clause."
+    "Punctuate a direct question and set off the nonessential clause."
    ],
    [
     2,
-    "Check both the punctuation introducing the direct question and the paired commas around the relative clause."
+    "Evaluate the introduction to the question and both boundaries of the relative clause."
    ]
   ]
  },
  "sat-3-r2-upper-q19": {
-  "hash": "ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5",
+  "hash": "b4b02d349131c92210a606d57f9b1e056634ed3fd3e50f29ee4060b3657f6635",
   "votes": [
    [
-    1,
-    "The nearby singular subject and the familiar construction with “prevent” supply both grammatical cues."
+    2,
+    "Combine singular each with the required prevent from collecting construction."
    ],
    [
     1,
-    "Match the singular subject with its verb and the standard prevent-from construction."
+    "Apply singular agreement and the prevent-from construction."
    ],
    [
-    1,
-    "Match the verb to the singular subject and use the standard verb-complement pattern."
+    2,
+    "Check singular agreement and the complement of prevents."
    ]
   ]
  },
  "sat-3-r2-upper-q20": {
-  "hash": "f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc",
+  "hash": "1ca599f09caadb498be396b060ed0dc4471304608d9aa2dbd5788685e4610c08",
   "votes": [
    [
     1,
-    "The past reporting point and “since” directly cue the tense for an earlier change."
+    "A decline up to a past reporting point requires the past perfect."
    ],
    [
     1,
-    "Choose the past perfect for a change completed before a past reference point."
+    "Choose past perfect for a decline preceding the final week."
    ],
    [
     1,
-    "Choose the tense that places the decline before the trial’s final-week observation."
+    "Recognize the change preceding the final-week report."
    ]
   ]
  },
  "sat-3-r2-upper-q21": {
-  "hash": "66e3fb25446c3ded353805c2e0372f1e01daae6048a430b27d18ced7b5411141",
+  "hash": "203a7500621c91e1e1f42563e154e3e5af8ec1d4f4cd20c9819b782b6beb6439",
   "votes": [
    [
     2,
-    "Check plural possession and locate the subject of each verb across intervening nouns."
+    "Check the plural possessive on ledgers and agreement with categories and pattern."
    ],
    [
     2,
-    "Identify plural possessive punctuation and agreement for both clauses."
+    "Check plural possessive and agreement across two coordinated clauses."
    ],
    [
     2,
-    "Check both the plural possessive and agreement with the plural subject categories."
+    "Check plural possession and agreement with the head noun."
    ]
   ]
  },
  "sat-3-r2-upper-q22": {
-  "hash": "f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d",
+  "hash": "f95f338ac14c9b2161da1f23c8e11686ee2884e3c0cf63d4af36a223fd8d4766",
   "votes": [
    [
     2,
-    "The transition must connect a gap in identification with the narrower claim the museum can still make."
+    "Weigh the missing identification against the narrower claim still supported by both records."
    ],
    [
     2,
-    "Relate the evidence limitation to a cautious catalog description."
+    "Recognize the qualified identification proceeds despite incomplete links between records."
    ],
    [
     2,
-    "Recognize that the catalog can give a qualified description despite the identification gap."
+    "Reconcile the incomplete identification with the qualified catalog claim."
    ]
   ]
  },
  "sat-3-r2-upper-q23": {
-  "hash": "d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd",
+  "hash": "a57e8943b067d185949c1980ca813bb4f334381e22f9e78415113b11b9682c8f",
   "votes": [
    [
     2,
-    "The reader must connect the observed count to an earlier prediction across an intervening qualification about possible causes."
+    "Recover the initial prediction across the intervening caveat and contrast it with the actual count."
    ],
    [
     2,
-    "Recognize that the observed count contrasts with the temperature-based expectation despite uncertainty."
+    "Contrast the expected warmer-site pattern with the observed higher edge count."
    ],
    [
     2,
-    "Link the observed count to the earlier temperature-based expectation across the intervening caveat."
+    "Compare the edge count with the temperature-based expectation."
    ]
   ]
  },
  "sat-3-r2-upper-q24": {
-  "hash": "4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7",
+  "hash": "271de4c77b89b483dfddbec15f56ee586c9dab47c406012806953abf2e28456b",
   "votes": [
    [
-    1,
-    "The text explicitly describes how each record supplies information missing from the other."
+    2,
+    "The reader must combine the directory's locations with the cards' sequence to see what the records establish together."
    ],
    [
     2,
-    "Combine the distinct contributions of two records to infer the transition."
+    "Combine the directory's location information with the cards' sequence."
    ],
    [
     1,
-    "Identify the transition showing that the two records supply complementary information."
+    "Use the explicit complementary roles of the two records to choose the combination transition."
    ]
   ]
  },

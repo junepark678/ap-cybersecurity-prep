@@ -173,6 +173,9 @@ def test_bc_pilot_cannot_use_v3(capsys, tmp_path: Path) -> None:
     assert "bc-2 through bc-5" in capsys.readouterr().err
     path = tmp_path / "checks.yaml"
     ledger = load_yaml(Path("reviews/calculus-bc/bc-1/checks.yaml"))
+    ledger.pop("predecessor_sha256", None)
+    for row in ledger["rows"]:
+        row.pop("prior_adjudication", None)
     path.write_bytes(bc_solves.yaml_bytes({**ledger, "protocol": "bc-checks/3"}))
     assert bc_main(["ledger", str(path)]) == 1
     assert "ledger protocol" in capsys.readouterr().err

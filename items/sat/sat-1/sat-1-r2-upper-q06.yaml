@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'The teaching case, the city of Torvale, its bishop and every date are invented for this form; no published text or historical account was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) clarified the construction and raid chronology.'
+  statement: 'The teaching case, the city of Torvale, its bishop and every date are invented for this form; no published text or historical account was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) clarified the construction and raid chronology. GPT-6 Luna #517 revised the rationale.'
   registered:
     settings:
     - Torvale
@@ -44,7 +44,7 @@ options:
   A: She uses the focus of the 1409 spending and the contemporary toll dispute to suggest an initial civic function for the walls, while acknowledging later evidence consistent with the familiar defensive account.
   B: She accepts that the walls were originally built for defense, then argues that after the 1421 raid toll collection gradually took over as their principal civic function.
   C: She treats the concentration of spending on gatehouses and toll desks as evidence that tolls collected there financed the walls' construction as a defensive project overall.
-  D: She treats the later defensive additions as a reason to reject the relevance of the earlier dispute over toll collection when explaining the walls' original purpose at first.
+  D: She treats the later defensive additions as a reason to reject the relevance of the earlier dispute over toll collection when explaining the walls' original purpose.
 key: A
 support:
   quotes:
@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: Choice A is correct. The historian points to the 1409 concentration of spending on gatehouses and toll desks and the same-year dispute over who could collect tolls, evidence that suggests an initial civic function without proving it. She also acknowledges the first recorded raid in 1421 and later defensive additions, evidence consistent with the familiar account of the walls as protection from raiders.
 - type: paragraph
-  text: Choice B preserves the chronology but claims that toll collection took over as the walls' function after the raid; the passage identifies no such change. Choice C infers that tolls financed a defensive project from the spending pattern, though the passage gives no evidence about how construction was funded. Choice D uses later defensive additions to dismiss the earlier toll dispute, a relationship the passage does not establish.
+  text: Choice B keeps the raid date but invents a later shift toward tolling; the passage identifies no such change. Choice C infers that tolls financed a defensive project from the spending pattern, though the passage gives no evidence about how construction was funded. Choice D uses later defensive additions to dismiss the earlier toll dispute, a relationship the passage does not establish.
 distractors:
 - option: B
   error: misassigns-evidence-and-purpose

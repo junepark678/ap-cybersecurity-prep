@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: verb-tense
   concept: singular-set-in-completed-study
@@ -36,7 +35,7 @@ passage:
     course of each day.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: change
   B: has been changing
@@ -50,8 +49,8 @@ support:
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice C is correct. The simple past changed agrees with the singular subject set and reports
-    what occurred during the completed six-week study.
+  text: Choice C is correct. The simple past changed reports what occurred during the completed
+    six-week study. This past-tense form is the same for singular and plural subjects.
 - type: paragraph
   text: Choice A is incorrect. The set is a singular subject, so the bare present form change does
     not agree; it also fails to place this completed study in the past.

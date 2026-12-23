@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 9f18c5e6587ce3c774afc6b8e160c0e08173779f669947710bdff997978d2782
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Set x=9-y: y²=20-y, so y=4 or -5; the square root requires y≥0."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Substituting (3,4) gives 3(3)+2(4)=17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "sin A = opposite/hypotenuse = 12/37 ≈ 0.32."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The upper endpoint is 69+8=77 percent."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Distributing gives 6x+15-2x+8=4x+23."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "6"
+  reasoning: "Subtracting 3(x+y)=39 from 3x+4y=45 gives y=6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "231"
+  reasoning: "The labeled readings are 11 and 21, whose product is 231."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The inequalities give 3≤x<5, so the greatest integer is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Area is πr²=25π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "With b=-7 and c=8, the discriminant is 49-32=17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The net multiplier is 1.2×0.9=1.08; 2700/1.08=2500."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The rise was 5×6=30 meters, so the initial elevation was 7-30=-23."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The linear terms are 6x and -16x, yielding coefficient -10."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "The other leg is √(26²−10²)=24; the area is 10×24/2=120."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "The slope is (11−5)/(3−1)=3, so g(6)=11+3(3)=20."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substitution gives 16−12+9=13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "5"
+  reasoning: "Set y=x−2; then 2x+3(x−2)=19, giving x=5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "2"
+  reasoning: "Dividing by 2 gives (x−2)(x+1)=0; the greater root is 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "20.25"
+  reasoning: "The weighted mean is (12×3+18×4+27×5)/12=243/12=20.25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Exterior angle theorem: 4x+8=(2x+10)+(x+22), so x=24."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "The first equation gives 4p+3=2p+10, so p=3.5. Then 7x−10.5+4=3x+11, giving x=4.375."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Factoring gives (x−3)(x−7)(x−11); the roots in (1,9) have product 3×7=21."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

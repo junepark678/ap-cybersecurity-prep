@@ -61,6 +61,9 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `undo.svg` | Undo: reverses the last change to the response. |
 | `warning.svg` | Warning: marks a message about an action that cannot be undone. |
 
+GPT-6 Luna drew the faceted aperture and solid pupil in `eye.svg` for #518 on
+2026-12-24. The drawing is original and based on the control’s function alone.
+
 ## Screen artwork
 
 `artwork/` holds the larger drawings of whole screens (#94). They are original to this project and drawn from each

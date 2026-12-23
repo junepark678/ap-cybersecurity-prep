@@ -20,60 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'The passage and choices retain the authorship and edits recorded for this item; this shared
+    direction was written for the bank by GPT-6 Luna for #517. GPT-6 Luna edited this item for #517. GPT-6
+    edited the wording and explanations for #517.'
   registered:
-    people: [Nerin]
+    people:
+    - Nerin
 fingerprint:
-  task_shape: complete-clause-colon
-  concept: colon-introduces-explanation
-  evidence_kind: clause-boundary
+  task_shape: punctuation-before-question-tag
+  concept: comma-separates-clause-and-question-tag
+  evidence_kind: tag-attachment
   direction: conventions-correctness
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, botanist Nerin varied the duration of a seedling's exposure to a low-intensity
-    lamp. The seedlings in each group received the same water and soil mixture. At the end of the
-    week, the team recorded a clear pattern______ plants under the longest exposure had produced
-    the most new leaves.
+  - At the observatory, Nerin showed an assistant the telescope she uses to track planets. The assistant
+    asked, “Your telescope has a built-in ______ it?”
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: ':'
-  B: ','
-  C: ' which'
-  D: .
+  A: clock, doesn’t
+  B: clock; doesn’t
+  C: 'clock: doesn’t'
+  D: clock. doesn’t
 key: A
 support:
   quotes:
-  - the team recorded a clear pattern
-  - plants under the longest exposure had produced the most new leaves.
-  convention: colon-between-independent-clause-and-explanation
+  - “Your telescope has a built-in ______ it?”
+  convention: comma-before-question-tag
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause after the blank explains the pattern named in the complete
-    clause before it, so a colon properly introduces the explanation.
+  text: Choice A is correct. “Your telescope has a built-in clock” is a statement followed by the matching
+    question tag “doesn’t it?” A comma separates the statement from its tag.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice B is incorrect. A semicolon separates independent clauses; it does not join a statement
+    to its question tag.
 - type: paragraph
-  text: Choice C is incorrect. “Which plants under the longest exposure had produced the most
-    new leaves” is an interrogative clause asking which plants produced the most new leaves.
-    Without a boundary or a construction that licenses a question, this clause cannot attach
-    to the preceding complete clause, and it does not explain “a clear pattern.”
+  text: Choice C is incorrect. A colon can introduce an explanation or list, but it does not separate
+    a statement from its question tag.
 - type: paragraph
-  text: Choice D is incorrect. A period would end the sentence before the lowercase word plants,
-    which cannot begin the next sentence as printed.
+  text: Choice D is incorrect. A period ends the statement. The lowercase “doesn’t” that follows it cannot
+    begin a new sentence as printed.
 distractors:
 - option: B
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  error: semicolon-before-question-tag
+  note: A semicolon separates independent clauses; it does not join a statement to its question tag.
 - option: C
-  error: interrogative-clause-boundary
-  note: “Which plants under the longest exposure had produced the most new leaves” asks which
-    plants produced the most new leaves; it is an interrogative clause, not a relative clause,
-    and cannot attach to the preceding complete clause or explain “a clear pattern” as printed.
+  error: colon-before-question-tag
+  note: A colon can introduce an explanation or list, but it does not separate a statement from its question
+    tag.
 - option: D
-  error: lowercase-after-period
-  note: A period would end the sentence before the lowercase word plants, which cannot begin the
-    next sentence as printed.
+  error: period-before-question-tag
+  note: After a period, “doesn’t” would need an initial capital. The tag belongs to the preceding statement.

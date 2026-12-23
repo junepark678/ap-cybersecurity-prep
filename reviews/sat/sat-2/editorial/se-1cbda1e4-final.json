@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-2-r1-q22",
+    "item_hash": "9fff929901a0f2303363f90c074a303f75bab041bf5691301d6e138c7ec6196e",
+    "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "The cove item requires present passive and nearest-subject agreement, but shares a decisive agreement step and setting with the upper peer.",
+    "findings": [
+      "sat-2-r2-upper-q21 repeats eelgrass cove surveys and the plural-first, singular-second neither/nor agreement test at the blank. Its first agreement decision transfers directly.",
+      "The B rationale cites “each … cove,” wording absent from the prompt. The D rationale should lead with plural disagreement and avoid defining present perfect as tied to a past time."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "a5283abd4632b005e0d48f6844ec7abdcf89bc949a2f30f06cff3c09f4717c24",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "pass",
+    "note": "The 34-meter wind recovery meets the greater-than-30-meter threshold. The lower-branch seaweed and bus peers illustrate group patterns with individual measurements, without the classification rule or mammal caveat.",
+    "findings": []
+  }
+]

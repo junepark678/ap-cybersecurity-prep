@@ -1,0 +1,26 @@
+{
+  "sat-4-r1-q23": {
+    "answer": "D",
+    "observations": "Quick navigation runs counter to staff expectations. The comma is already supplied."
+  },
+  "sat-4-r2-upper-q15": {
+    "answer": "C",
+    "observations": "The attribution interrupts a single quotation between subject and predicate and needs a second comma."
+  },
+  "sat-4-r2-upper-q16": {
+    "answer": "A",
+    "observations": "The initial although clause is dependent and needs a comma before the main clause."
+  },
+  "sat-4-r2-upper-q17": {
+    "answer": "B",
+    "observations": "Compared and checked are coordinated finite verbs sharing the subject. The other forms leave faulty coordination or punctuation."
+  },
+  "sat-4-r2-upper-q19": {
+    "answer": "A",
+    "observations": "The subject after the modifier must be the people who compared the labels. Technicians are newly named but naturally understood as the researchers."
+  },
+  "sat-4-r2-upper-q24": {
+    "answer": "C",
+    "observations": "The conclusion follows from the later ledger evidence and absence of surviving diaries. Option D is conspicuously awkward."
+  }
+}
