@@ -181,13 +181,19 @@ def verify_exam(form: Path, size: str) -> tuple[int, list[str]]:
 
     answer_pages = pdf_pages(form / size / "answer-sheet.pdf")
     answer_text = "\n".join(answer_pages)
-    rows = [int(number) for number in re.findall(r"(?<!\d)(\d{1,2})\s+A\s+B\s+C\s+D", answer_text)]
-    expected_rows = list(range(1, LEGACY_QUESTIONS + 1))
-    if sorted(rows) != expected_rows:
+    # pdftotext -layout preserves the three printed columns on each row.
+    # Check each column independently so swapping two rows cannot pass.
+    row_pattern = re.compile(
+        r"(?m)^\s*(\d{1,2})\s+A\s+B\s+C\s+D\s+"
+        r"(\d{1,2})\s+A\s+B\s+C\s+D\s+"
+        r"(\d{1,2})\s+A\s+B\s+C\s+D\s*$"
+    )
+    rows = [tuple(map(int, match.groups())) for match in row_pattern.finditer(answer_text)]
+    expected_rows = [(number, number + 20, number + 40) for number in range(1, 21)]
+    if rows != expected_rows:
         raise VerificationError(
-            "answer-sheet IDs/rows missing, duplicated, or swapped: "
-            f"expected 1–{LEGACY_QUESTIONS}, "
-            f"found {len(rows)} rows"
+            "answer-sheet three-column rows missing, duplicated, or out of order: "
+            "expected 1–20, 21–40, and 41–60 in layout order"
         )
     title = f"Practice Exam {form.name.split('-')[-1]}"
     if title not in answer_text or package.get("exam") != form.name:
@@ -197,9 +203,42 @@ def verify_exam(form: Path, size: str) -> tuple[int, list[str]]:
     compiled = [(str(row["number"]), row["key"]) for row in package["answers"]["keys"]]
     if title not in review or printed != compiled or len(compiled) != LEGACY_QUESTIONS:
         raise VerificationError("legacy printed answer keys do not match the compiled form")
-    for name in ("section-i.pdf", "section-ii.pdf"):
-        pages = pdf_pages(form / size / name)
-        body = "\n".join(pages)
+    section_i = "\n".join(pdf_pages(form / size / "section-i.pdf"))
+    if title not in section_i:
+        raise VerificationError("section-i.pdf: incorrect form label")
+    try:
+        source_question_numbers = [
+            question["number"] for question in package["section1"]["questions"]
+        ]
+    except (KeyError, TypeError) as exc:
+        raise VerificationError(f"legacy section-I question inventory is invalid: {exc}") from exc
+    # Question headings sit at the left margin; indented numbered stimulus rows
+    # are excluded. Compare in page reading order, preserving swaps.
+    headings = [
+        int(number)
+        for number in re.findall(
+            r"(?m)^ {0,1}(\d{1,2})(?=\s+(?:LOG\b|TABLE\b|FIGURE\b|TERMINAL\b|[A-Z]))",
+            section_i,
+        )
+    ]
+    if headings != source_question_numbers or len(source_question_numbers) != LEGACY_QUESTIONS:
+        raise VerificationError("section-i.pdf: numbered question sequence differs from source")
+    if re.search(r"(?i)answer\s*key|correct\s+answer", section_i):
+        raise VerificationError("section-i.pdf: answer-key marker found")
+
+    section_ii = "\n".join(pdf_pages(form / size / "section-ii.pdf"))
+    try:
+        source_ids = [source["id"] for source in package["section2"]["sources"]]
+        part_ids = [f"{part['part']}({part['sub']})" for part in package["section2"]["parts"]]
+    except (KeyError, TypeError) as exc:
+        raise VerificationError(f"legacy section-II source inventory is invalid: {exc}") from exc
+    printed_sources = re.findall(r"(?m)^\s*(S\d+)\s*/", section_ii)
+    printed_parts = re.findall(r"(?m)^\s*Part\s+([A-E]\([ivx]+\))", section_ii)
+    if printed_sources != source_ids:
+        raise VerificationError("section-ii.pdf: source inventory differs from compiled form")
+    if printed_parts != part_ids:
+        raise VerificationError("section-ii.pdf: answer-part references differ from compiled form")
+    for name, body in (("section-ii.pdf", section_ii),):
         if title not in body:
             raise VerificationError(f"{name}: incorrect form label")
         if re.search(r"(?i)answer\s*key|correct\s+answer", body):
