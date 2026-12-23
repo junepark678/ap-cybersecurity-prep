@@ -98,11 +98,15 @@ def q20(item=None):
     )
     total_gain = overall_rate / 100 * (first_amount + second_amount)
     first_gain = first_rate / 100 * first_amount
-    second_rate = (total_gain - first_gain) / second_amount * 100
+    from_gains = (total_gain - first_gain) / second_amount * 100
+    # Solve the weighted-average equation directly, independently of dollar gains.
+    second_rate = (
+        overall_rate * (first_amount + second_amount) - first_rate * first_amount
+    ) / second_amount
     weighted_check = (first_amount * first_rate + second_amount * second_rate) / (
         first_amount + second_amount
     )
-    need(second_rate == 10, "q20 weighted rate is not 10 percent")
+    need(second_rate == from_gains == 10, "q20 weighted rate methods disagree or miss 10 percent")
     need(weighted_check == overall_rate, "q20 weighted average does not recover the combined rate")
     opts = numeric_options(item)
     keyed(item, [k for k, v in opts.items() if v == second_rate])
@@ -116,7 +120,6 @@ def q20(item=None):
         "exact",
         f"combined gain {total_gain}, known gain {first_gain}, second rate {second_rate}%",
         ["subtract known account gain from total gain", "solve the weighted-average equation"],
-        [second_rate],
     )
 
 
@@ -286,6 +289,20 @@ def test_q19_changed_key_is_rejected():
     item["key"] = "A"
     with pytest.raises(checks.CheckFailure):
         q19(item)
+
+
+def test_q20_changed_key_is_rejected():
+    item = load("sat-2-m1-q20")
+    item["key"] = "A"
+    with pytest.raises(checks.CheckFailure):
+        q20(item)
+
+
+def test_q22_changed_key_is_rejected():
+    item = load("sat-2-m1-q22")
+    item["key"] = "A" if item["key"] != "A" else "B"
+    with pytest.raises(checks.CheckFailure):
+        q22(item)
 
 
 @pytest.mark.parametrize(("checker", "param"), [(q20, "overall_rate"), (q22, "multiplier")])

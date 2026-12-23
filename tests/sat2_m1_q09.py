@@ -393,8 +393,6 @@ def records() -> dict[str, dict]:
         check(load(name))
         kind, ref, methods, key = descriptions[name]
         found[name] = record(kind, ref, methods, key)
-        if name == "sat-2-m1-q09":
-            found[name]["accepted_forms"].append("40/60")
     return found
 
 
