@@ -23,47 +23,43 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-punctuation
-  concept: intervening-phrase-agreement
+  task_shape: essential-relative-clause-boundary
+  concept: restrictive-relative-clause-punctuation
   evidence_kind: syntax
-  direction: agreement
+  direction: restrictive-modifier
 passage:
   kind: text
   paragraphs:
-  - At a neighborhood greenhouse, staff tested whether a lightweight awning could reduce water loss
-    from young plants during a dry spell. They placed similar saplings in paired beds and covered
-    one bed at midday. The covered soil stayed cooler in repeated checks, even when afternoon sunlight
-    reached the uncovered bed. In the second week, ______
+  - "Researchers compared two kinds of seed trays during a controlled greenhouse trial. Trays with narrow drainage slots retained more moisture overnight, while broad slots let excess water escape more quickly. The team marked each tray before weighing it at the same hour on four consecutive days. The trays ______ held the added moisture longest were reserved for the next trial."
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: the sapling, shaded by the awning, lost less water.
-  B: the sapling, shaded by the awning, lose less water.
-  C: the sapling shaded by the awning, lost less water.
-  D: the sapling—shaded by the awning; lost less water.
-key: A
+  A: "with narrow drainage slots,"
+  B: "with narrow drainage slots;"
+  C: "with narrow drainage slots"
+  D: "with narrow drainage slots—"
+key: C
 support:
-  convention: subject-verb-agreement
+  convention: punctuation-of-essential-restrictive-modifier
   quotes:
-  - The covered soil stayed cooler in repeated checks
+  - "Trays with narrow drainage slots retained more moisture overnight"
 rationale:
 - type: paragraph
-  text: Choice A is correct. The singular subject sapling agrees with lost, and commas enclose the
-    nonessential phrase.
+  text: "Choice C is correct. \"The restrictive phrase identifies which trays, so it joins the subject without punctuation.\""
 - type: paragraph
-  text: Choice B is incorrect. The plural verb lose disagrees with singular sapling.
+  text: "Choice A is incorrect. \"The phrase is needed to specify which trays were held for the next trial.\""
 - type: paragraph
-  text: Choice C is incorrect. The nonessential phrase needs an opening comma.
+  text: "Choice B is incorrect. \"A semicolon marks a boundary between independent clauses, not inside a noun phrase.\""
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot close an inserted phrase inside the clause.
+  text: "Choice D is incorrect. \"The modifier is essential and should not be set off as an interruption.\""
 distractors:
+- option: A
+  error: comma-around-essential-modifier
+  note: "Choice A is incorrect. \"The phrase is needed to specify which trays were held for the next trial.\""
 - option: B
-  error: subject-verb-agreement
-  note: The plural verb lose disagrees with singular sapling.
-- option: C
-  error: comma-boundary
-  note: The nonessential phrase needs an opening comma.
+  error: semicolon-in-subject
+  note: "Choice B is incorrect. \"A semicolon marks a boundary between independent clauses, not inside a noun phrase.\""
 - option: D
-  error: semicolon-boundary
-  note: A semicolon cannot close an inserted phrase inside the clause.
+  error: unpaired-dash-before-predicate
+  note: "Choice D is incorrect. \"The modifier is essential and should not be set off as an interruption.\""

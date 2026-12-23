@@ -23,52 +23,43 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: possessive
-  concept: plural-possessive
-  evidence_kind: punctuation
-  direction: ownership
+  task_shape: introductory-dependent-clause
+  concept: comma-after-introductory-clause
+  evidence_kind: syntax
+  direction: clause-boundary
 passage:
   kind: text
   paragraphs:
-  - A community kitchen tested ways to keep lentil stew warm during a long serving period. A kitchen
-    team of five cooks moved a pot from a burner to an insulated cabinet, while another team kept
-    its pot on low heat and stirred it regularly. The first method used less energy, but the stew
-    cooled more near the pot's edge. Each team recorded the energy used and temperatures at four
-    points before deciding whether the cabinet could work for larger events. All five cooks on the cabinet team jointly maintained one shared record. ______
+  - "A theater archivist reviewed notes from a touring production that had traveled between several small venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The archivist compared the dated notes with the stage diagrams before writing a summary. ______"
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The cooks record showed that the insulated cabinet reduced energy use.
-  B: The cook's record showed that the insulated cabinet reduced energy use.
-  C: The cooks, record showed that the insulated cabinet reduced energy use.
-  D: The cooks' record showed that the insulated cabinet reduced energy use.
-key: D
+  A: "Because the crew revised the set at every venue the lighting plan remained nearly unchanged."
+  B: "Because the crew revised the set at every venue, the lighting plan remained nearly unchanged."
+  C: "Because, the crew revised the set at every venue the lighting plan remained nearly unchanged."
+  D: "Because the crew revised the set at every venue; the lighting plan remained nearly unchanged."
+key: B
 support:
-  convention: plural-possessive-apostrophe
+  convention: boundary-punctuation-after-introductory-dependent-clause
   quotes:
-  - A kitchen team of five cooks
-  - All five cooks on the cabinet team jointly maintained one shared record
+  - "The crew changed the set at each stop, but the lighting plan stayed nearly the same."
 rationale:
 - type: paragraph
-  text: Choice D is correct. All five cabinet-team cooks jointly maintained one shared record. The plural possessive cooks' marks the five possessors, while singular record matches the one jointly maintained record.
+  text: "Choice B is correct. \"The introductory dependent clause ends at venue, so a comma marks its boundary before the independent clause.\""
 - type: paragraph
-  text: Choice A is incorrect. The plural noun cooks needs an apostrophe after the s to show that
-    the one record belongs to the group; it does not mark the plural possessive required for five cooks.
+  text: "Choice A is incorrect. \"The comma is needed after the introductory dependent clause.\""
 - type: paragraph
-  text: Choice B is incorrect. The singular possessive cook's assigns the record to one cook, although the passage says all five cabinet-team cooks jointly maintained it.
+  text: "Choice C is incorrect. \"A subordinator stays attached to the clause it introduces.\""
 - type: paragraph
-  text: Choice C is incorrect. A comma cannot show ownership and incorrectly breaks the noun phrase; it does not mark the five cooks as possessors of the one record.
+  text: "Choice D is incorrect. \"The material before the semicolon is dependent, not an independent clause.\""
 distractors:
 - option: A
-  error: missing-apostrophe
-  note: The plural noun cooks needs an apostrophe after the s to show that the one record belongs to
-    all five cooks.
-- option: B
-  error: wrong-number
-  note: This singular possessive assigns the one jointly maintained record to one cook, contrary to
-    the passage's statement that all five cooks maintained it.
+  error: missing-introductory-clause-comma
+  note: "Choice A is incorrect. \"The comma is needed after the introductory dependent clause.\""
 - option: C
-  error: comma-error
-  note: A comma cannot show ownership and incorrectly breaks the noun phrase; it does not mark the five
-    cooks as possessors of the one record.
+  error: comma-after-subordinator
+  note: "Choice C is incorrect. \"A subordinator stays attached to the clause it introduces.\""
+- option: D
+  error: semicolon-after-dependent-clause
+  note: "Choice D is incorrect. \"The material before the semicolon is dependent, not an independent clause.\""
