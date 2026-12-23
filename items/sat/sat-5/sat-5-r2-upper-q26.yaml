@@ -47,10 +47,10 @@ stem:
 options:
   A: The archive’s six diaries document productions staged from 1910 to 1930, offering a record
     of the theater’s work across two decades.
-  B: The 1912 and 1928 diaries describe a court-scene costume and a plain street-scene outfit, respectively,
-    showing that costume styles changed over time.
-  C: 'Paired records show the style shift: the 1912 diary leaves a court costume’s fabric vague,
-    but its inventory lists brocade; the 1928 diary and inventory describe a plain cotton outfit.'
+  B: Across the 1912 and 1928 productions, the diaries describe a court-scene costume and a plain
+    street-scene outfit, respectively, showing a contrast in costume styles.
+  C: 'Across productions, the 1912 diary omits fabric, but its inventory identifies a brocade robe; the
+    1928 diary describes a plain jacket and skirt, and its inventory lists lightweight cotton.'
   D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
     cotton, documenting one later production’s street-scene costume.
 key: C
@@ -71,10 +71,11 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. The 1912 diary omits fabric details, while its inventory identifies a heavy
-    brocade robe; the 1928 diary and inventory describe a plain cotton outfit. Together, the pairs
-    show a change from an elaborate costume to a plain one. The archive note explains why both
-    record types matter.
+  text: Choice C is correct. Across the two productions, the 1912 diary omits the court costume’s fabric,
+    while its inventory identifies a heavy brocade robe. The 1928 diary supplies the plain jacket-and-
+    skirt description, and its inventory identifies lightweight cotton. Together, the pairs show a
+    contrast between the elaborate court costume and the plain street costume. The archive note
+    explains why both record types matter.
 - type: paragraph
   text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
     and inventory evidence to explain the change.
@@ -83,8 +84,8 @@ rationale:
     construction details that distinguish the elaborate robe from the plain cotton outfit; the
     inventories supply those details.
 - type: paragraph
-  text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with
-    the earlier elaborate costume or explain the shift across productions.
+  text: Choice D is incorrect. This accurately combines the 1928 pair but does not compare it with the 1912 production or explain
+    the contrast across productions.
 distractors:
 - option: A
   error: background-only
@@ -97,4 +98,4 @@ distractors:
     details.
 - option: D
   error: one-pair-only
-  note: This accurately combines the 1928 pair but does not compare it with the earlier brocade costume or explain the shift across productions.
+  note: This accurately combines the 1928 pair but does not compare it with the 1912 brocade costume or explain the contrast across productions.

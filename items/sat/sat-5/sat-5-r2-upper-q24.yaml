@@ -60,8 +60,9 @@ rationale:
   text: Choice B is incorrect. The final claim evaluates the results against the team's two-part
     prediction; it does not give an example of that prediction.
 - type: paragraph
-  text: Choice D is incorrect. Likewise would indicate a parallel or similar result, but the two
-    measured outcomes differ; lookup improved and recall did not.
+  text: Choice D is incorrect. Likewise would indicate a parallel result, but no earlier statement makes a
+    comparable judgment about how well a prediction held up. The final sentence draws a conclusion
+    from the stated results and prediction.
 distractors:
 - option: A
   error: additive-transition
@@ -73,5 +74,6 @@ distractors:
     an example of that prediction.
 - option: D
   error: similarity-transition
-  note: Likewise would indicate a parallel or similar result, but the two measured outcomes differ;
-    lookup improved and recall did not.
+  note: Likewise would indicate a parallel result, but no earlier statement makes a comparable judgment
+    about how well a prediction held up. The final sentence draws a conclusion from the stated result
+    and prediction.
