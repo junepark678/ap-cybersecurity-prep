@@ -1,0 +1,56 @@
+[
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "8e4ce25f26e2038e00b60dd00265b03991b26171f3c5a876d4849eb92e4804b3",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Past perfect progressive marks repeated measuring over the duration leading up to the report.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q17",
+    "item_hash": "a63f685b7e62192a572f1e36c5f49221e2eb2a1fc56b5de34af490446b642122",
+    "slot_hash": "e02fc2737de042743ea716ce2b57bd3061df167ebee65740171f46551a86b9fc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "C is the intended choice. Semicolon joins independent clauses and nevertheless marks contrast.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "f3b9483a7244534977e4bbdab076e6e704f1d5022a030ef5232d3564e51ee348",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "A is the intended choice. Colon introduces the detail, but comma can introduce the same terminal explanatory appositive.",
+    "findings": [
+      "A colon and a comma can both introduce the terminal appositive naming the useful detail. The B explanation incorrectly calls the appositive an independent clause."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q21",
+    "item_hash": "e2ed780166e511f500faaa3f826eddff35f51a47d2eadc2cd72615cac01fe962",
+    "slot_hash": "5c937ed7248d65219bda0d8ef5bfb231f5cfdb6a4ddc3d276ba3727c48f1d78b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "C is the intended choice. Requires that licenses the base-form passive be moved.",
+    "findings": []
+  }
+]

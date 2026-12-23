@@ -2,124 +2,124 @@
 
 The two primary lines are GPT-6.3 Astra and GPT-6.1 Terra. They received separate student-only packets. Each timer measured reveal to submission with a monotonic clock and rounded to whole seconds with a minimum of one. Both signed files were sealed before comparison. Times include model and tool latency. A signature attests to the information boundary and cannot independently prove it. All reviewers used the same provider.
 
-Each table identifies a student item, pretest status (P), time in seconds, first and second ratings, any independent third rating and the resulting median. A dash means the two ratings agreed. The final column records the hash-matched two-pass editorial event. The individual responses, agreement and seals are in [the draft ledger](drafts.yaml). Both primary answers agreed with every current key. See [the upper Math history](math-dissent.md) for earlier and supplemental dissent.
+Each table identifies a student item, pretest status (P), time in seconds, first and second ratings, any independent third rating and the resulting median. A dash marks an original consensus. New readings for #517 use three votes from Astra, Terra and Sol. See [their reasons](direction-panel.json). The final column records the hash-matched two-pass editorial event. The individual responses, agreement and seals are in [the draft ledger](drafts.yaml). Both primary answers agreed with every current key. See [the upper Math history](math-dissent.md) for earlier and supplemental dissent.
 
 ## r1
 
-Module source `fb7ab645f87ced8424e42ced51d93d860cbaf34345e78a62f7e59b8d8ea2af8c`. Comparison `a5d38203d5df834adfeab9fb3a53a0051c50bdf8fb9ecacd31c166876a896a08`.
+Module source `c4f299d9f50809ab97249212a4625a8ad73a83b1d67d02c7964ff8011106eef7`. Comparison `1016978c3050b259870368e4d3ae0c7152a32c86d744e5089f014662dbfeb314`.
 
 | Line | Packet SHA-256 | Return SHA-256 |
 |---|---|---|
-| gpt-astra | `0630a9583db7a2fefb8621b7e01ca7d47ac887ef26b976804abf5569a6530958` | `6ce04f62432f2ab8b6424de7f869c8931f0361cc7181314344849596b7c1ba05` |
-| gpt-terra | `8a1bce178133c1108d45e0ef2c9196205ca29eab4b2b208dc0b84806010246b6` | `43ba01b1505829c54fd54038366cc559fa520d010ac5eece02877337053f9792` |
+| gpt-astra | `52d862f51ff42213d4e24e8e23e27b6f87addbd2a6bb3154a366f57434a901b5` | `8a0568aa2a05e0f0432f0154d634fa746b914825a0b72a36e3e36925e10a5a79` |
+| gpt-terra | `879ba59893f5cdd821abd4be55903ab11b5ca6fd7cd9aee5812e2bc87bb55962` | `f8cd4da518141d39c0282b9371bf45be8d06cdf61934198dc810e5035ed58a22` |
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-r1-q01 |  | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q02 |  | 3 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q03 |  | 2 | 6 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q04 | P | 2 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q05 |  | 3 | 3 | easy | easy | – | easy | sat-1-E011 |
-| sat-1-r1-q06 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q07 |  | 2 | 2 | easy | easy | – | easy | sat-1-E012 |
-| sat-1-r1-q08 |  | 2 | 2 | medium | medium | – | medium | sat-1-E005 |
-| sat-1-r1-q09 |  | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q10 |  | 2 | 2 | easy | medium | medium | medium | sat-1-E013 |
-| sat-1-r1-q11 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q12 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E005 |
-| sat-1-r1-q13 |  | 3 | 3 | medium | medium | – | medium | sat-1-E013 |
-| sat-1-r1-q14 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q15 |  | 2 | 2 | medium | medium | – | medium | sat-1-E011 |
-| sat-1-r1-q16 |  | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q17 |  | 2 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q18 | P | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q19 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q20 |  | 3 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q21 |  | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q22 |  | 2 | 3 | medium | medium | – | medium | sat-1-E012 |
-| sat-1-r1-q23 |  | 2 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q24 |  | 2 | 2 | medium | medium | – | medium | sat-1-E005 |
-| sat-1-r1-q25 |  | 3 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r1-q26 |  | 3 | 3 | easy | easy | – | easy | sat-1-E010 |
-| sat-1-r1-q27 |  | 2 | 3 | medium | easy | medium | medium | sat-1-E010 |
+| sat-1-r1-q01 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E028 |
+| sat-1-r1-q02 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E029 |
+| sat-1-r1-q03 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E030 |
+| sat-1-r1-q04 | P | 3 | 2 | easy | medium | easy | easy | sat-1-E031 |
+| sat-1-r1-q05 |  | 3 | 2 | easy | medium | easy | easy | sat-1-E032 |
+| sat-1-r1-q06 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E098 |
+| sat-1-r1-q07 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E099 |
+| sat-1-r1-q08 |  | 3 | 2 | easy | medium | medium | medium | sat-1-E100 |
+| sat-1-r1-q09 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E036 |
+| sat-1-r1-q10 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E037 |
+| sat-1-r1-q11 |  | 3 | 2 | easy | easy | – | easy | sat-1-E108 |
+| sat-1-r1-q12 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E038 |
+| sat-1-r1-q13 |  | 15 | 9 | medium | medium | medium | medium | sat-1-E101 |
+| sat-1-r1-q14 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E040 |
+| sat-1-r1-q15 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E041 |
+| sat-1-r1-q16 |  | 3 | 3 | easy | medium | medium | medium | sat-1-E062 |
+| sat-1-r1-q17 |  | 3 | 2 | easy | medium | medium | medium | sat-1-E063 |
+| sat-1-r1-q18 | P | 3 | 2 | medium | medium | easy | medium | sat-1-E064 |
+| sat-1-r1-q19 |  | 3 | 3 | easy | easy | easy | easy | sat-1-E065 |
+| sat-1-r1-q20 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E066 |
+| sat-1-r1-q21 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E067 |
+| sat-1-r1-q22 |  | 4 | 2 | medium | medium | medium | medium | sat-1-E068 |
+| sat-1-r1-q23 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E189 |
+| sat-1-r1-q24 |  | 5 | 4 | medium | medium | medium | medium | sat-1-E106 |
+| sat-1-r1-q25 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E071 |
+| sat-1-r1-q26 |  | 3 | 3 | easy | easy | medium | easy | sat-1-E072 |
+| sat-1-r1-q27 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E073 |
 
 ## r2-lower
 
-Module source `ac7dba7f5356b4aafb68c5beb240b2ba588ff3a331eacb151f6ba8bb8b0ec0c8`. Comparison `cef374daf23a1c4ae5bf218d8c041e517a5c4555395101a550e31837473c7ad7`.
+Module source `55b319aa3848982e971c4a9f2f612dd4121d89e8593bed3684e72aa8f5f7452b`. Comparison `c06858842dff6b9279ca65b58f7394a8ce77b0ffd60ca9580abd37ba4c2563a1`.
 
 | Line | Packet SHA-256 | Return SHA-256 |
 |---|---|---|
-| gpt-astra | `4f333a8a3c0ab0ebb31116a1363254bf445010b0300aee330e5566fd269ba438` | `fc076eb5be8c68532849142d77b860c9c40fba3f48ea88a6ddc2f10fe7688c61` |
-| gpt-terra | `1200fc1919c99d883089e9e47a7bfc550d3d9acbb9bdd902a00950726d7e70e5` | `d6b2099ffd57078b66b80eab2a530c3294cc83aa24379f452fc8fc4250b67743` |
+| gpt-astra | `7f53d6835ab0ff0ebea96660b6aa26461abdc0b688b19cd5baeb30e0131d91d7` | `27fbefd87d465f68e46f9e43a9ca8f5d73854dd4c91342c934317ea9766344c7` |
+| gpt-terra | `e3163397a6afacb3a67b12f11395694cf88fb7cc58b8f8cdf309383c2d46736e` | `afcdadc7261384317857196a8ce68253274f9eef7eb71f7259a4f3ff9209ad6f` |
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-r2-lower-q01 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q02 |  | 2 | 3 | easy | easy | – | easy | sat-1-E025 |
-| sat-1-r2-lower-q03 |  | 3 | 5 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q04 |  | 2 | 3 | medium | medium | – | medium | sat-1-E005 |
-| sat-1-r2-lower-q05 |  | 4 | 3 | easy | easy | – | easy | sat-1-E023 |
-| sat-1-r2-lower-q06 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q07 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q08 |  | 2 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q09 |  | 4 | 3 | medium | easy | medium | medium | sat-1-E023 |
-| sat-1-r2-lower-q10 | P | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q11 |  | 3 | 5 | medium | easy | easy | easy | sat-1-E005 |
-| sat-1-r2-lower-q12 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E005 |
-| sat-1-r2-lower-q13 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q14 |  | 3 | 3 | easy | medium | easy | easy | sat-1-E005 |
-| sat-1-r2-lower-q15 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q16 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q17 |  | 2 | 4 | medium | medium | – | medium | sat-1-E005 |
-| sat-1-r2-lower-q18 |  | 3 | 3 | medium | medium | – | medium | sat-1-E005 |
-| sat-1-r2-lower-q19 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q20 |  | 3 | 3 | easy | easy | – | easy | sat-1-E021 |
-| sat-1-r2-lower-q21 |  | 3 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q22 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q23 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q24 | P | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q25 |  | 3 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q26 |  | 5 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-lower-q27 |  | 4 | 3 | easy | easy | – | easy | sat-1-E005 |
+| sat-1-r2-lower-q01 |  | 3 | 3 | easy | easy | easy | easy | sat-1-E042 |
+| sat-1-r2-lower-q02 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E043 |
+| sat-1-r2-lower-q03 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E044 |
+| sat-1-r2-lower-q04 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E045 |
+| sat-1-r2-lower-q05 |  | 3 | 4 | easy | easy | easy | easy | sat-1-E102 |
+| sat-1-r2-lower-q06 |  | 2 | 2 | easy | easy | medium | easy | sat-1-E047 |
+| sat-1-r2-lower-q07 |  | 2 | 2 | easy | easy | – | easy | sat-1-E109 |
+| sat-1-r2-lower-q08 |  | 4 | 2 | easy | easy | – | easy | sat-1-E110 |
+| sat-1-r2-lower-q09 |  | 3 | 3 | medium | medium | medium | medium | sat-1-E048 |
+| sat-1-r2-lower-q10 | P | 3 | 3 | easy | easy | – | easy | sat-1-E111 |
+| sat-1-r2-lower-q11 |  | 16 | 9 | medium | medium | medium | medium | sat-1-E049 |
+| sat-1-r2-lower-q12 |  | 3 | 3 | medium | medium | medium | medium | sat-1-E050 |
+| sat-1-r2-lower-q13 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E103 |
+| sat-1-r2-lower-q14 |  | 2 | 2 | easy | medium | medium | medium | sat-1-E052 |
+| sat-1-r2-lower-q15 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E074 |
+| sat-1-r2-lower-q16 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E075 |
+| sat-1-r2-lower-q17 |  | 2 | 3 | medium | medium | medium | medium | sat-1-E076 |
+| sat-1-r2-lower-q18 |  | 3 | 2 | medium | medium | medium | medium | sat-1-E077 |
+| sat-1-r2-lower-q19 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E078 |
+| sat-1-r2-lower-q20 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E079 |
+| sat-1-r2-lower-q21 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E080 |
+| sat-1-r2-lower-q22 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E081 |
+| sat-1-r2-lower-q23 |  | 3 | 2 | easy | easy | easy | easy | sat-1-E082 |
+| sat-1-r2-lower-q24 | P | 2 | 2 | easy | easy | easy | easy | sat-1-E083 |
+| sat-1-r2-lower-q25 |  | 2 | 2 | easy | easy | easy | easy | sat-1-E084 |
+| sat-1-r2-lower-q26 |  | 2 | 3 | easy | easy | easy | easy | sat-1-E085 |
+| sat-1-r2-lower-q27 |  | 3 | 2 | easy | medium | medium | medium | sat-1-E086 |
 
 ## r2-upper
 
-Module source `e92a78bf099b1faec7dc15863105c72735f2e55342681b6ba842d413476e7d94`. Comparison `b7fd14be33618d376c8945afdc022d3d836f8ba604417735d45cf31eb826ebfa`.
+Module source `10064f64dc19cdd17689b0a67bce485c28da2fe99e07e0d30a744813a5d68df8`. Comparison `0e5294afd31bfbfaeaffbb3cd65ee0edb085ec66327e260c3ad017b314dfa714`.
 
 | Line | Packet SHA-256 | Return SHA-256 |
 |---|---|---|
-| gpt-astra | `9b4e5924bceb57290b4d0ac74e2de9b922ede0f0a95f5bd5131e1bca286faa53` | `2c4435edf6c7cdbe378d944bc0234dbdaa1a29a641d6b48e5102301aed2a4ced` |
-| gpt-terra | `f842ff0e2ca979a00bf9fc937b34bf9bb70760a30b55098e89d0a4626fac9456` | `5bd3cc092bb85a129bd7efd2ec09e88fdfec324aa6813a498d3dafc764a5ce35` |
+| gpt-astra | `75f6d7a391307eaa9f2e2b71d6a6c6d425a35c47320031a4bc751a9c2c8b8363` | `f3f0e8f66bf771ca57da5ccfeb1df1c97360dba09eff99f3f23de1de3732c9cd` |
+| gpt-terra | `a2eaf942ea72e900dc43c9d61373ab192b6106fea4d9f654438b1da2c7270f15` | `4d5d25d1a2d6e0884c05423a747108582f7ac9dcad0eec4490041d61d83c07eb` |
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-r2-upper-q01 |  | 2 | 3 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-upper-q02 |  | 3 | 3 | medium | medium | – | medium | sat-1-E016 |
-| sat-1-r2-upper-q03 |  | 3 | 3 | easy | easy | – | easy | sat-1-E016 |
-| sat-1-r2-upper-q04 |  | 3 | 2 | easy | medium | medium | medium | sat-1-E005 |
-| sat-1-r2-upper-q05 |  | 2 | 2 | medium | medium | – | medium | sat-1-E015 |
-| sat-1-r2-upper-q06 |  | 3 | 3 | medium | medium | – | medium | sat-1-E017 |
-| sat-1-r2-upper-q07 |  | 2 | 3 | easy | easy | – | easy | sat-1-E020 |
-| sat-1-r2-upper-q08 |  | 3 | 3 | medium | medium | – | medium | sat-1-E017 |
-| sat-1-r2-upper-q09 |  | 4 | 2 | medium | medium | – | medium | sat-1-E015 |
-| sat-1-r2-upper-q10 | P | 3 | 3 | medium | medium | – | medium | sat-1-E015 |
-| sat-1-r2-upper-q11 |  | 3 | 3 | medium | medium | – | medium | sat-1-E011 |
-| sat-1-r2-upper-q12 |  | 4 | 3 | medium | medium | – | medium | sat-1-E017 |
-| sat-1-r2-upper-q13 |  | 2 | 3 | medium | easy | medium | medium | sat-1-E016 |
-| sat-1-r2-upper-q14 |  | 2 | 3 | medium | medium | – | medium | sat-1-E015 |
-| sat-1-r2-upper-q15 |  | 2 | 2 | easy | easy | – | easy | sat-1-E005 |
-| sat-1-r2-upper-q16 |  | 2 | 2 | medium | easy | medium | medium | sat-1-E017 |
-| sat-1-r2-upper-q17 |  | 3 | 3 | easy | easy | – | easy | sat-1-E016 |
-| sat-1-r2-upper-q18 |  | 2 | 4 | medium | easy | medium | medium | sat-1-E019 |
-| sat-1-r2-upper-q19 |  | 2 | 2 | medium | medium | – | medium | sat-1-E012 |
-| sat-1-r2-upper-q20 |  | 3 | 2 | medium | easy | medium | medium | sat-1-E005 |
-| sat-1-r2-upper-q21 |  | 2 | 3 | medium | easy | medium | medium | sat-1-E013 |
-| sat-1-r2-upper-q22 |  | 3 | 3 | easy | easy | – | easy | sat-1-E016 |
-| sat-1-r2-upper-q23 |  | 3 | 2 | medium | medium | – | medium | sat-1-E016 |
-| sat-1-r2-upper-q24 | P | 3 | 2 | medium | easy | easy | easy | sat-1-E013 |
-| sat-1-r2-upper-q25 |  | 3 | 3 | medium | medium | – | medium | sat-1-E017 |
-| sat-1-r2-upper-q26 |  | 3 | 3 | medium | medium | – | medium | sat-1-E020 |
-| sat-1-r2-upper-q27 |  | 2 | 3 | easy | easy | – | easy | sat-1-E017 |
+| sat-1-r2-upper-q01 |  | 3 | 3 | easy | easy | easy | easy | sat-1-E053 |
+| sat-1-r2-upper-q02 |  | 3 | 3 | hard | medium | hard | hard | sat-1-E054 |
+| sat-1-r2-upper-q03 |  | 5 | 2 | medium | medium | hard | medium | sat-1-E055 |
+| sat-1-r2-upper-q04 |  | 3 | 3 | medium | hard | medium | medium | sat-1-E056 |
+| sat-1-r2-upper-q05 |  | 30 | 2 | medium | medium | medium | medium | sat-1-E104 |
+| sat-1-r2-upper-q06 |  | 3 | 3 | medium | medium | medium | medium | sat-1-E119 |
+| sat-1-r2-upper-q07 |  | 5 | 3 | easy | easy | – | easy | sat-1-E113 |
+| sat-1-r2-upper-q08 |  | 3 | 4 | medium | medium | – | medium | sat-1-E114 |
+| sat-1-r2-upper-q09 |  | 3 | 3 | medium | medium | – | medium | sat-1-E120 |
+| sat-1-r2-upper-q10 | P | 25 | 30 | medium | medium | – | medium | sat-1-E116 |
+| sat-1-r2-upper-q11 |  | 92 | 38 | hard | medium | hard | hard | sat-1-E058 |
+| sat-1-r2-upper-q12 |  | 30 | 5 | hard | hard | hard | hard | sat-1-E059 |
+| sat-1-r2-upper-q13 |  | 4 | 2 | medium | medium | medium | medium | sat-1-E060 |
+| sat-1-r2-upper-q14 |  | 5 | 23 | hard | hard | hard | hard | sat-1-E061 |
+| sat-1-r2-upper-q15 |  | 3 | 3 | easy | medium | easy | easy | sat-1-E087 |
+| sat-1-r2-upper-q16 |  | 30 | 28 | medium | medium | medium | medium | sat-1-E088 |
+| sat-1-r2-upper-q17 |  | 3 | 3 | easy | medium | medium | medium | sat-1-E089 |
+| sat-1-r2-upper-q18 |  | 6 | 28 | medium | medium | medium | medium | sat-1-E090 |
+| sat-1-r2-upper-q19 |  | 3 | 30 | medium | medium | medium | medium | sat-1-E091 |
+| sat-1-r2-upper-q20 |  | 3 | 3 | medium | medium | medium | medium | sat-1-E107 |
+| sat-1-r2-upper-q21 |  | 16 | 2 | medium | medium | medium | medium | sat-1-E093 |
+| sat-1-r2-upper-q22 |  | 14 | 3 | medium | medium | medium | medium | sat-1-E094 |
+| sat-1-r2-upper-q23 |  | 3 | 3 | hard | hard | hard | hard | sat-1-E095 |
+| sat-1-r2-upper-q24 | P | 4 | 2 | medium | medium | medium | medium | sat-1-E096 |
+| sat-1-r2-upper-q25 |  | 11 | 29 | medium | medium | – | medium | sat-1-E117 |
+| sat-1-r2-upper-q26 |  | 7 | 8 | medium | medium | – | medium | sat-1-E118 |
+| sat-1-r2-upper-q27 |  | 26 | 3 | hard | medium | medium | medium | sat-1-E097 |
 
 ## m1
 
@@ -132,28 +132,28 @@ Module source `73cd870e863e87d682cc605988654dd7d412a93671851060a062ffba0af58662`
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-m1-q01 |  | 4 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q02 |  | 4 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q03 |  | 3 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q04 |  | 4 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q05 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E006 |
-| sat-1-m1-q06 |  | 3 | 2 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q07 |  | 3 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q08 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q09 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q10 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q11 |  | 4 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q12 |  | 4 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q13 |  | 3 | 4 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q14 |  | 3 | 4 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q15 |  | 2 | 3 | medium | easy | medium | medium | sat-1-E006 |
-| sat-1-m1-q16 |  | 3 | 3 | medium | medium | – | medium | sat-1-E008 |
-| sat-1-m1-q17 |  | 4 | 4 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q18 | P | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q19 |  | 3 | 3 | hard | medium | hard | hard | sat-1-E006 |
-| sat-1-m1-q20 | P | 4 | 5 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m1-q21 |  | 4 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m1-q22 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
+| sat-1-m1-q01 |  | 4 | 3 | easy | easy | – | easy | sat-1-E122 |
+| sat-1-m1-q02 |  | 4 | 3 | easy | easy | – | easy | sat-1-E123 |
+| sat-1-m1-q03 |  | 3 | 2 | easy | easy | – | easy | sat-1-E124 |
+| sat-1-m1-q04 |  | 4 | 3 | medium | medium | – | medium | sat-1-E125 |
+| sat-1-m1-q05 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E126 |
+| sat-1-m1-q06 |  | 3 | 2 | medium | medium | – | medium | sat-1-E127 |
+| sat-1-m1-q07 |  | 3 | 2 | easy | easy | – | easy | sat-1-E128 |
+| sat-1-m1-q08 |  | 3 | 3 | medium | medium | – | medium | sat-1-E129 |
+| sat-1-m1-q09 |  | 3 | 3 | medium | medium | – | medium | sat-1-E130 |
+| sat-1-m1-q10 |  | 3 | 3 | medium | medium | – | medium | sat-1-E131 |
+| sat-1-m1-q11 |  | 4 | 3 | easy | easy | – | easy | sat-1-E132 |
+| sat-1-m1-q12 |  | 4 | 3 | medium | medium | – | medium | sat-1-E133 |
+| sat-1-m1-q13 |  | 3 | 4 | easy | easy | – | easy | sat-1-E134 |
+| sat-1-m1-q14 |  | 3 | 4 | medium | medium | – | medium | sat-1-E135 |
+| sat-1-m1-q15 |  | 2 | 3 | medium | easy | medium | medium | sat-1-E136 |
+| sat-1-m1-q16 |  | 3 | 3 | medium | medium | – | medium | sat-1-E137 |
+| sat-1-m1-q17 |  | 4 | 4 | medium | medium | – | medium | sat-1-E138 |
+| sat-1-m1-q18 | P | 3 | 3 | medium | medium | – | medium | sat-1-E139 |
+| sat-1-m1-q19 |  | 3 | 3 | hard | medium | hard | hard | sat-1-E140 |
+| sat-1-m1-q20 | P | 4 | 5 | medium | medium | – | medium | sat-1-E141 |
+| sat-1-m1-q21 |  | 4 | 3 | easy | easy | – | easy | sat-1-E142 |
+| sat-1-m1-q22 |  | 3 | 3 | medium | medium | – | medium | sat-1-E143 |
 
 ## m2-lower
 
@@ -166,28 +166,28 @@ Module source `b461139dd73916bf284757b34e7bc7dc9ad255d9b1f3963adcc10d989195b233`
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-m2-lower-q01 |  | 4 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q02 |  | 2 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q03 |  | 4 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q04 |  | 2 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q05 |  | 3 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q06 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E006 |
-| sat-1-m2-lower-q07 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m2-lower-q08 |  | 3 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q09 |  | 3 | 3 | medium | easy | easy | easy | sat-1-E006 |
-| sat-1-m2-lower-q10 |  | 3 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q11 |  | 4 | 5 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m2-lower-q12 |  | 2 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q13 | P | 3 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q14 | P | 4 | 3 | medium | easy | medium | medium | sat-1-E006 |
-| sat-1-m2-lower-q15 |  | 3 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q16 |  | 3 | 2 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q17 |  | 3 | 3 | easy | easy | – | easy | sat-1-E006 |
-| sat-1-m2-lower-q18 |  | 3 | 3 | medium | easy | easy | easy | sat-1-E006 |
-| sat-1-m2-lower-q19 |  | 3 | 2 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m2-lower-q20 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m2-lower-q21 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
-| sat-1-m2-lower-q22 |  | 3 | 3 | medium | medium | – | medium | sat-1-E006 |
+| sat-1-m2-lower-q01 |  | 4 | 2 | easy | easy | – | easy | sat-1-E144 |
+| sat-1-m2-lower-q02 |  | 2 | 3 | easy | easy | – | easy | sat-1-E145 |
+| sat-1-m2-lower-q03 |  | 4 | 3 | easy | easy | – | easy | sat-1-E146 |
+| sat-1-m2-lower-q04 |  | 2 | 2 | easy | easy | – | easy | sat-1-E147 |
+| sat-1-m2-lower-q05 |  | 3 | 3 | easy | easy | – | easy | sat-1-E148 |
+| sat-1-m2-lower-q06 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E149 |
+| sat-1-m2-lower-q07 |  | 3 | 3 | medium | medium | – | medium | sat-1-E150 |
+| sat-1-m2-lower-q08 |  | 3 | 2 | easy | easy | – | easy | sat-1-E151 |
+| sat-1-m2-lower-q09 |  | 3 | 3 | medium | easy | easy | easy | sat-1-E152 |
+| sat-1-m2-lower-q10 |  | 3 | 2 | easy | easy | – | easy | sat-1-E153 |
+| sat-1-m2-lower-q11 |  | 4 | 5 | medium | medium | – | medium | sat-1-E154 |
+| sat-1-m2-lower-q12 |  | 2 | 3 | easy | easy | – | easy | sat-1-E155 |
+| sat-1-m2-lower-q13 | P | 3 | 3 | easy | easy | – | easy | sat-1-E156 |
+| sat-1-m2-lower-q14 | P | 4 | 3 | medium | easy | medium | medium | sat-1-E157 |
+| sat-1-m2-lower-q15 |  | 3 | 3 | easy | easy | – | easy | sat-1-E158 |
+| sat-1-m2-lower-q16 |  | 3 | 2 | easy | easy | – | easy | sat-1-E159 |
+| sat-1-m2-lower-q17 |  | 3 | 3 | easy | easy | – | easy | sat-1-E160 |
+| sat-1-m2-lower-q18 |  | 3 | 3 | medium | easy | easy | easy | sat-1-E161 |
+| sat-1-m2-lower-q19 |  | 3 | 2 | medium | medium | – | medium | sat-1-E162 |
+| sat-1-m2-lower-q20 |  | 3 | 3 | medium | medium | – | medium | sat-1-E163 |
+| sat-1-m2-lower-q21 |  | 3 | 3 | medium | medium | – | medium | sat-1-E164 |
+| sat-1-m2-lower-q22 |  | 3 | 3 | medium | medium | – | medium | sat-1-E165 |
 
 ## m2-upper
 
@@ -200,30 +200,32 @@ Module source `064beaeb9411793f0c6ced9fbac4465de14d1515fab6d83e0778486e13b0aec0`
 
 | Item | P | Astra s | Terra s | Astra | Terra | Third | Median | Review |
 |---|---|---:|---:|---|---|---|---|---|
-| sat-1-m2-upper-q01 |  | 3 | 3 | easy | easy | – | easy | sat-1-E022 |
-| sat-1-m2-upper-q02 |  | 2 | 3 | easy | easy | – | easy | sat-1-E022 |
-| sat-1-m2-upper-q03 |  | 3 | 5 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q04 |  | 4 | 5 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q05 |  | 3 | 4 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q06 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q07 |  | 4 | 4 | hard | medium | medium | medium | sat-1-E026 |
-| sat-1-m2-upper-q08 |  | 4 | 4 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q09 |  | 3 | 3 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q10 |  | 3 | 4 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q11 |  | 4 | 4 | hard | medium | hard | hard | sat-1-E024 |
-| sat-1-m2-upper-q12 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q13 | P | 3 | 3 | medium | easy | medium | medium | sat-1-E022 |
-| sat-1-m2-upper-q14 | P | 4 | 3 | hard | medium | hard | hard | sat-1-E022 |
-| sat-1-m2-upper-q15 |  | 3 | 3 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q16 |  | 5 | 3 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q17 |  | 5 | 4 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q18 |  | 5 | 4 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q19 |  | 4 | 5 | medium | medium | – | medium | sat-1-E022 |
-| sat-1-m2-upper-q20 |  | 5 | 4 | hard | medium | hard | hard | sat-1-E022 |
-| sat-1-m2-upper-q21 |  | 3 | 3 | hard | medium | hard | hard | sat-1-E022 |
-| sat-1-m2-upper-q22 |  | 6 | 3 | medium | medium | – | medium | sat-1-E022 |
+| sat-1-m2-upper-q01 |  | 3 | 3 | easy | easy | – | easy | sat-1-E166 |
+| sat-1-m2-upper-q02 |  | 2 | 3 | easy | easy | – | easy | sat-1-E167 |
+| sat-1-m2-upper-q03 |  | 3 | 5 | medium | easy | medium | medium | sat-1-E168 |
+| sat-1-m2-upper-q04 |  | 4 | 5 | medium | easy | medium | medium | sat-1-E169 |
+| sat-1-m2-upper-q05 |  | 3 | 4 | medium | easy | medium | medium | sat-1-E170 |
+| sat-1-m2-upper-q06 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E171 |
+| sat-1-m2-upper-q07 |  | 4 | 4 | hard | medium | medium | medium | sat-1-E172 |
+| sat-1-m2-upper-q08 |  | 4 | 4 | medium | medium | – | medium | sat-1-E173 |
+| sat-1-m2-upper-q09 |  | 3 | 3 | medium | medium | – | medium | sat-1-E174 |
+| sat-1-m2-upper-q10 |  | 3 | 4 | medium | easy | medium | medium | sat-1-E175 |
+| sat-1-m2-upper-q11 |  | 4 | 4 | hard | medium | hard | hard | sat-1-E176 |
+| sat-1-m2-upper-q12 |  | 3 | 3 | medium | easy | medium | medium | sat-1-E177 |
+| sat-1-m2-upper-q13 | P | 3 | 3 | medium | easy | medium | medium | sat-1-E178 |
+| sat-1-m2-upper-q14 | P | 4 | 3 | hard | medium | hard | hard | sat-1-E179 |
+| sat-1-m2-upper-q15 |  | 3 | 3 | medium | medium | – | medium | sat-1-E180 |
+| sat-1-m2-upper-q16 |  | 5 | 3 | medium | medium | – | medium | sat-1-E181 |
+| sat-1-m2-upper-q17 |  | 5 | 4 | medium | medium | – | medium | sat-1-E182 |
+| sat-1-m2-upper-q18 |  | 5 | 4 | medium | medium | – | medium | sat-1-E183 |
+| sat-1-m2-upper-q19 |  | 4 | 5 | medium | medium | – | medium | sat-1-E184 |
+| sat-1-m2-upper-q20 |  | 5 | 4 | hard | medium | hard | hard | sat-1-E185 |
+| sat-1-m2-upper-q21 |  | 3 | 3 | hard | medium | hard | hard | sat-1-E186 |
+| sat-1-m2-upper-q22 |  | 6 | 3 | medium | medium | – | medium | sat-1-E187 |
 
-## Third readings
+## Pilot third readings before #517
+
+This is the historical record from the pilot. Current ratings for changed questions are in the Reading and Writing tables above.
 
 33 ratings disagreed. A separate model session received only the student material with no target or prior rating. An unchanged hash could retain its prior third rating. These ratings contribute no solve or timing.
 

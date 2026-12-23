@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-1-r1-q23",
+    "item_hash": "5a87b5184d2de6c1ad8f360656469726bd04957aa8a91e6dadcf3102bdd7087e",
+    "slot_hash": "668f664f50091c7abdf30d7dd1efef58bcf4226da48ba071d89d229c8cf61753",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "revise",
+    "note": "C follows from this cactus's wide roots and their reach. The consequence is comparable to the book-cradle peer only at the level of the general cause-and-effect skill.",
+    "findings": [
+      "Correct the rationale's sentence references. The cause for this cactus is stated in sentence three and the result appears in sentence four. Its support quote currently gives only the general plant fact."
+    ]
+  },
+  {
+    "item": "sat-1-r1-q24",
+    "item_hash": "074cc9d6cbb3f8f34e283220c161e15339e216ccbe4bd243aa6b58b573c245af",
+    "slot_hash": "8e66bad1199d25e1f97a61271bece07152abcd714aeb16904a00807269fdcbe1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "D corrects the archivists' low expectation using the combined evidentiary value of the letters. The bats peer directly refutes a belief, and the library relocation peer replaces an expected action. Neither supplies the inference about the letters.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q20",
+    "item_hash": "557684a8329166c81142678f6c2fec9355cd96fdea30c2d2f03bcdc7a13add4c",
+    "slot_hash": "69195c8a1f107dca73e57dfe653e564e0d2e0715417d3b15de80f2837d2a8db7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A agrees with historians inside the who clause and places the reading before the present working relationship. The grooves peer also tests relative-clause agreement, but uses two finite verbs and a separate matrix subject.",
+    "findings": []
+  }
+]

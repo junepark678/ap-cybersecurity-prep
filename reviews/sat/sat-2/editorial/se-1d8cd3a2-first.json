@@ -1,0 +1,26 @@
+{
+  "sat-2-r1-q24": {
+    "answer": "C",
+    "observations": "The clean-lifting adhesive meets the trial threshold, supporting the decision."
+  },
+  "sat-2-r2-lower-q23": {
+    "answer": "B",
+    "observations": "Fewer chronology requests support the tentative inference, though remembering is inferred indirectly."
+  },
+  "sat-2-r2-upper-q17": {
+    "answer": "C",
+    "observations": "Who is the subject of had traced, and the introductory interruption needs its closing comma."
+  },
+  "sat-2-r2-upper-q20": {
+    "answer": "A",
+    "observations": "An ongoing present counterfactual takes would be presenting. Director controls is."
+  },
+  "sat-2-r2-upper-q21": {
+    "answer": "D",
+    "observations": "Label controls records and plots controls show by proximity."
+  },
+  "sat-2-r2-upper-q22": {
+    "answer": "A",
+    "observations": "The last sentence specifies what the pair establishes and leaves unsettled. The shared endpoint wording could more clearly distinguish the canal from its extension."
+  }
+}

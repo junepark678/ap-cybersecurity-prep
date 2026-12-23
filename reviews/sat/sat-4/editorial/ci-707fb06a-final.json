@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-r2-upper-q03",
+  "item_hash": "33e923059c97bdcaa59b355def00062b79cb025764c978e20e2b61763359ae0b",
+  "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "707fb06a8aede9ab745e3f0e8780c32157f16e2c",
+  "verdict": "pass",
+  "note": "The key and distractor explanations account for the signed matching design, uncertain painter, and lower date bound. Selecting a precise phrase from passage context fits the frozen skill. Calculator and reference are disabled.",
+  "findings": []
+ }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-1-r1-q23",
+    "item_hash": "154ae1054b68cbf897633be1a4ea7b852f62b9d58758682f775e33f27c035298",
+    "slot_hash": "668f664f50091c7abdf30d7dd1efef58bcf4226da48ba071d89d229c8cf61753",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1cbda1e494c425c5a93bf26da570245b56bd371b",
+    "verdict": "revise",
+    "note": "Root spread explains the breadth of water uptake. The stage-set wagon peer asks about a separate downstream effect.",
+    "findings": [
+      "The rationale for A and B and the distractor note for B use the third sentence where the transition introduces the fourth. Explain why the water-uptake sentence neither contrasts with nor parallels the root statement."
+    ]
+  }
+]

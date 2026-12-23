@@ -1,0 +1,93 @@
+[
+  {
+    "item": "sat-1-r1-q06",
+    "item_hash": "5722be83355df3097c88db971a1e4717d8f3616582b8f81d9809787cf32df1fd",
+    "slot_hash": "fe8c1856c7c0035d9d48d48d4ef7c69fe83b73ae707901f336ed97e5fa0a3d0b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The shift from asking to go home to lingering in the rain supports A; the weather and cousin choices isolate details.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r1-q07",
+    "item_hash": "7e1b88fe2674e6ceff98b645aa55cbb3078553b0642ec927ea16e8d9700e517e",
+    "slot_hash": "b871d2ab32637acddd794d8ac8bcdd79ea57067797be473d437cf72ea0185731",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The opening establishes the weighing problem; the dispute, inspections, and decline in complaints follow.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r1-q08",
+    "item_hash": "c11d766d9e81db6196cac7480d45af5e5efecf6d7c602a2e867a892e2ee139f3",
+    "slot_hash": "b753f75aaa662ab2151c66d5ed26f3f379a9018443ca00978fe1d8365e00e800",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "Aldous accepts the possibility of a readability benefit while giving greater weight to the speech record; neither denial nor printing cost is supported.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r1-q13",
+    "item_hash": "a782b1a5b70f3106a1bb5aef33fa64a57cf2ecb86a0943098ec53f51e4243d22",
+    "slot_hash": "8115ea41ecdd633cb4de6d0a8c38734cd2401f20b2c7edac77c62f2dd25bd9f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The labeled bars and long description agree. D gives both adjacent changes for each series and yields a growing protection gap of 1, 5, and 12.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-lower-q05",
+    "item_hash": "95ef34f857ad42cf6f08dea71596f5adc51c76758d31e90328b46816d2f6810c",
+    "slot_hash": "550246020e18b2279e275a374429250c7ab2e79084abe1d8416729a36f30338a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The dropped notes cause the switch to spontaneous speech; the committee’s attitude and a general lesson are unsupported.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-lower-q13",
+    "item_hash": "3043a9baaa72c55bef766767ba0a3a1731b16ddab43143adb5af38d4f6a68c68",
+    "slot_hash": "15614d5f69ccb72124133bdcd6968c04945e5cfb52d595eae9f0980ef28882f4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The scarf at the agreed place and still-steaming cider support recent presence; neither duration of future absence nor motive is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q05",
+    "item_hash": "565ab395c273a895575d04f14e08853f3fa2a5d0dbfb42c35d5b02d6f0a9fbdf",
+    "slot_hash": "fdecf7f39acb9d8f7118473d2e392e326a8ef91578519428417a3f54ee561daf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "The final sentence contrasts measured alleys with residents’ business landmarks; A and C each capture only one side.",
+    "findings": []
+  }
+]

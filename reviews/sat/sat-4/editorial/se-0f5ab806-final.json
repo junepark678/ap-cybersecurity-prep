@@ -1,0 +1,45 @@
+[
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "6669154163c28e9ff3052c20f52a026592248ba90c316228649d37ce8814059b",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "pass",
+    "note": "D is the intended choice. Larger rise supports the qualified inference about hours despite possible branch differences.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "c093335570ad670830de2921805dc68670127ef51920c412e7317363c8f4f28f",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "B is the intended choice. Parallel finite verbs compared and checked share the same subject.",
+    "findings": [
+      "A and C fail for faulty coordination and a semicolon before a nonindependent phrase, respectively. In both, checking still governs the whether-clause. The keyed explanation and distractor notes incorrectly require a finite governor in A or deny any governor in C."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "0babf6b640e322c144d394ebac02d222cb495c2471cf76f57f89a163fe70ba8e",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "C is the intended choice. Fee premium supports limited extension, with absent diaries preventing a claim about merchants' judgments.",
+    "findings": [
+      "The D explanation reads the final sentence as making two affirmative claims. It makes one inference and explicitly limits another. Explain that the transition should mark the inference from the latest ledger evidence rather than imply reuse of the same evidentiary basis across seasons."
+    ]
+  }
+]

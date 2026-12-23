@@ -4,103 +4,103 @@ Each row reports the two verified blind lines, exact elapsed seconds and time pr
 
 ## r1
 
-Source SHA-256: `3c1422c3b415d2882beda9b449bc46c0afa090d435ffa39692ff3f7457ede066`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r1/3c1422c3b415d2882beda9b449bc46c0afa090d435ffa39692ff3f7457ede066/gpt-*/seal.json`.
+Source SHA-256: `feccd6950e020d00d50960fa0a6a892c0a2e2163a570deb32460de7a7a43499e`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r1/feccd6950e020d00d50960fa0a6a892c0a2e2163a570deb32460de7a7a43499e/gpt-*/seal.json`.
 
 | Item | P | Planned s | gpt-astra s | gpt-terra s | Astra | Terra | Panel median | Provenance / flags |
 |---|---|---:|---:|---:|---|---|---:|---|
-| sat-3-r1-q01 |  | 45 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q02 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q03 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q04 |  | 65 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q05 |  | 60 | 4 (measured) | 3 (measured) | C | C | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, Astra: ambiguity |
-| sat-3-r1-q06 |  | 70 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q07 |  | 80 | 3 (measured) | 2 (measured) | D | D | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q08 | P | 95 | 3 (measured) | 2 (measured) | B | B | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q09 |  | 60 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q10 |  | 70 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q11 |  | 70 | 3 (measured) | 4 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q12 |  | 90 | 9 (measured) | 8 (measured) | B | B | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q13 |  | 100 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q14 |  | 70 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q15 |  | 90 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q16 |  | 35 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q17 |  | 45 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q18 |  | 45 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q19 |  | 55 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q20 |  | 35 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q21 |  | 45 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q22 |  | 55 | 4 (measured) | 2 (measured) | A | A | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q23 |  | 40 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q24 |  | 60 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q25 | P | 65 | 2 (measured) | 3 (measured) | A | A | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q26 |  | 75 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
-| sat-3-r1-q27 |  | 85 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 66306aecbf55, gpt-terra 865ee6ac7d70, none |
+| sat-3-r1-q01 |  | 45 | 6 (measured) | 2 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q02 |  | 55 | 3 (measured) | 4 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q03 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q04 |  | 65 | 2 (measured) | 3 (measured) | B | B | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q05 |  | 60 | 3 (measured) | 2 (measured) | C | C | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q06 |  | 70 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q07 |  | 80 | 5 (measured) | 3 (measured) | D | D | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q08 | P | 95 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q09 |  | 60 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q10 |  | 70 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q11 |  | 70 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q12 |  | 90 | 18 (measured) | 9 (measured) | B | B | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, Astra: time |
+| sat-3-r1-q13 |  | 100 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q14 |  | 70 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q15 |  | 90 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q16 |  | 35 | 2 (measured) | 5 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q17 |  | 45 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q18 |  | 45 | 2 (measured) | 3 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q19 |  | 55 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q20 |  | 35 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q21 |  | 45 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q22 |  | 55 | 3 (measured) | 4 (measured) | A | A | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q23 |  | 40 | 7 (measured) | 3 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q24 |  | 60 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q25 | P | 65 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q26 |  | 75 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
+| sat-3-r1-q27 |  | 85 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 08e933c774f0, gpt-terra c4eccd26bf88, none |
 ## r2-lower
 
-Source SHA-256: `823e90ca29d274b4a4aaf95353ae7a26e648e78dd25d474fef6e8b016e77a1c6`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r2-lower/823e90ca29d274b4a4aaf95353ae7a26e648e78dd25d474fef6e8b016e77a1c6/gpt-*/seal.json`.
+Source SHA-256: `aa428a56d64769aab6dd93d0634212e155955c245d9b9c5a0af216d8ca5dbda9`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r2-lower/aa428a56d64769aab6dd93d0634212e155955c245d9b9c5a0af216d8ca5dbda9/gpt-*/seal.json`.
 
 | Item | P | Planned s | gpt-astra s | gpt-terra s | Astra | Terra | Panel median | Provenance / flags |
 |---|---|---:|---:|---:|---|---|---:|---|
-| sat-3-r2-lower-q01 |  | 45 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q02 |  | 45 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q03 |  | 55 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q04 |  | 65 | 3 (measured) | 4 (measured) | C | C | 2 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q05 |  | 60 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q06 |  | 70 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q07 |  | 85 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q08 |  | 60 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q09 |  | 70 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q10 |  | 70 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q11 |  | 80 | 8 (measured) | 7 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, Astra: accessibility |
-| sat-3-r2-lower-q12 |  | 90 | 6 (measured) | 7 (measured) | B | B | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q13 |  | 70 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q14 | P | 80 | 5 (measured) | 3 (measured) | D | D | 2 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q15 |  | 35 | 3 (measured) | 4 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q16 |  | 35 | 2 (measured) | 3 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q17 |  | 45 | 3 (measured) | 2 (measured) | B | B | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q18 |  | 55 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q19 |  | 35 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q20 |  | 35 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q21 | P | 45 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q22 |  | 40 | 4 (measured) | 3 (measured) | C | C | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q23 |  | 50 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q24 |  | 50 | 4 (measured) | 3 (measured) | D | D | 2 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q25 |  | 65 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q26 |  | 75 | 3 (measured) | 5 (measured) | B | B | 1 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
-| sat-3-r2-lower-q27 |  | 85 | 4 (measured) | 3 (measured) | D | D | 2 | gpt-astra f9458cc20fa4, gpt-terra 8fd153afe94a, none |
+| sat-3-r2-lower-q01 |  | 45 | 2 (measured) | 2 (measured) | D | D | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q02 |  | 45 | 2 (measured) | 2 (measured) | C | C | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q03 |  | 55 | 2 (measured) | 2 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q04 |  | 65 | 3 (measured) | 4 (measured) | C | C | 2 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, Astra: ambiguity |
+| sat-3-r2-lower-q05 |  | 60 | 3 (measured) | 4 (measured) | B | B | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q06 |  | 70 | 2 (measured) | 3 (measured) | D | D | 2 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q07 |  | 85 | 2 (measured) | 2 (measured) | D | D | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q08 |  | 60 | 2 (measured) | 2 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q09 |  | 70 | 42 (measured) | 3 (measured) | D | D | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q10 |  | 70 | 5 (measured) | 3 (measured) | C | C | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q11 |  | 80 | 13 (measured) | 12 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q12 |  | 90 | 6 (measured) | 7 (measured) | B | B | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q13 |  | 70 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q14 | P | 80 | 3 (measured) | 4 (measured) | D | D | 2 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q15 |  | 35 | 3 (measured) | 4 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q16 |  | 35 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q17 |  | 45 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q18 |  | 55 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q19 |  | 35 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q20 |  | 35 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q21 | P | 45 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q22 |  | 40 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q23 |  | 50 | 2 (measured) | 3 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q24 |  | 50 | 3 (measured) | 2 (measured) | D | D | 2 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q25 |  | 65 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q26 |  | 75 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
+| sat-3-r2-lower-q27 |  | 85 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra 6c6f5ab32d29, gpt-terra 2cf4bea93cfe, none |
 ## r2-upper
 
-Source SHA-256: `8cbf99bc106b4423bdd64437314d6bc60771de158a4880910c8326673776563f`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r2-upper/8cbf99bc106b4423bdd64437314d6bc60771de158a4880910c8326673776563f/gpt-*/seal.json`.
+Source SHA-256: `c1e7b369a627eca4aba5644f915efa560be507b2174825c1b43ba51728c67d20`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/r2-upper/c1e7b369a627eca4aba5644f915efa560be507b2174825c1b43ba51728c67d20/gpt-*/seal.json`.
 
 | Item | P | Planned s | gpt-astra s | gpt-terra s | Astra | Terra | Panel median | Provenance / flags |
 |---|---|---:|---:|---:|---|---|---:|---|
-| sat-3-r2-upper-q01 |  | 45 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q02 |  | 55 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q03 |  | 65 | 4 (measured) | 2 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q04 |  | 65 | 4 (measured) | 2 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q05 |  | 70 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q06 |  | 80 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q07 |  | 95 | 3 (measured) | 2 (measured) | D | D | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q08 |  | 70 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q09 |  | 80 | 5 (measured) | 3 (measured) | D | D | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q10 |  | 70 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q11 |  | 90 | 11 (measured) | 10 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q12 |  | 100 | 6 (measured) | 7 (measured) | A | A | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q13 |  | 80 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q14 | P | 90 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q15 |  | 35 | 7 (measured) | 2 (measured) | A | A | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, Astra: ambiguity |
-| sat-3-r2-upper-q16 |  | 45 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q17 |  | 55 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q18 |  | 55 | 5 (measured) | 3 (measured) | A | A | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q19 |  | 45 | 3 (measured) | 2 (measured) | B | B | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q20 |  | 55 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q21 | P | 55 | 4 (measured) | 3 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q22 |  | 50 | 3 (measured) | 2 (measured) | B | B | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q23 |  | 60 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q24 |  | 60 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q25 |  | 75 | 3 (measured) | 3 (measured) | A | A | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q26 |  | 85 | 3 (measured) | 2 (measured) | B | B | 3 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
-| sat-3-r2-upper-q27 |  | 85 | 4 (measured) | 2 (measured) | C | C | 2 | gpt-astra 970e38acfefd, gpt-terra 97599abce5e5, none |
+| sat-3-r2-upper-q01 |  | 45 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q02 |  | 55 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q03 |  | 65 | 3 (measured) | 2 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q04 |  | 65 | 3 (measured) | 4 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q05 |  | 70 | 3 (measured) | 2 (measured) | C | C | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q06 |  | 80 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q07 |  | 95 | 3 (measured) | 2 (measured) | D | D | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q08 |  | 70 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q09 |  | 80 | 3 (measured) | 3 (measured) | D | D | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q10 |  | 70 | 3 (measured) | 2 (measured) | B | B | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q11 |  | 90 | 6 (measured) | 7 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q12 |  | 100 | 7 (measured) | 6 (measured) | A | A | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q13 |  | 80 | 3 (measured) | 2 (measured) | A | A | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q14 | P | 90 | 4 (measured) | 2 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q15 |  | 35 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q16 |  | 45 | 3 (measured) | 2 (measured) | D | D | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q17 |  | 55 | 3 (measured) | 2 (measured) | C | C | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q18 |  | 55 | 5 (measured) | 2 (measured) | A | A | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q19 |  | 45 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q20 |  | 55 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q21 | P | 55 | 4 (measured) | 2 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q22 |  | 50 | 3 (measured) | 2 (measured) | B | B | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q23 |  | 60 | 3 (measured) | 2 (measured) | C | C | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q24 |  | 60 | 3 (measured) | 2 (measured) | C | C | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q25 |  | 75 | 3 (measured) | 2 (measured) | A | A | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q26 |  | 85 | 3 (measured) | 2 (measured) | B | B | 3 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
+| sat-3-r2-upper-q27 |  | 85 | 4 (measured) | 2 (measured) | C | C | 2 | gpt-astra d12a33662949, gpt-terra f4603d0752bd, none |
 ## m1
 
 Source SHA-256: `2a14fd8847489bdef436ca278430b7b118878f56b488ce97bb8b0d127d93a65a`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/m1/2a14fd8847489bdef436ca278430b7b118878f56b488ce97bb8b0d127d93a65a/gpt-*/seal.json`.
@@ -131,32 +131,32 @@ Source SHA-256: `2a14fd8847489bdef436ca278430b7b118878f56b488ce97bb8b0d127d93a65
 | sat-3-m1-q22 |  | 105 | 4 (measured) | 3 (measured) | A | A | 3 | gpt-astra cdbaf6239256, gpt-terra 4d2c9668e04f, none |
 ## m2-lower
 
-Source SHA-256: `2c5569853b1d382d145e394e673452e675be3899e56bd254bcca14f92a7de476`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/m2-lower/2c5569853b1d382d145e394e673452e675be3899e56bd254bcca14f92a7de476/gpt-*/seal.json`.
+Source SHA-256: `7ffe25c8780190436efa5516f182da8e6ddfc69202d962dd9078c428f72c050b`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/m2-lower/7ffe25c8780190436efa5516f182da8e6ddfc69202d962dd9078c428f72c050b/gpt-*/seal.json`.
 
 | Item | P | Planned s | gpt-astra s | gpt-terra s | Astra | Terra | Panel median | Provenance / flags |
 |---|---|---:|---:|---:|---|---|---:|---|
-| sat-3-m2-lower-q01 |  | 55 | 4 (measured) | 3 (measured) | A | A | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q02 |  | 55 | 4 (measured) | 2 (measured) | A | A | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q03 |  | 55 | 12 (measured) | 10 (measured) | B | B | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q04 | P | 55 | 4 (measured) | 2 (measured) | D | D | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q05 |  | 55 | 3 (measured) | 4 (measured) | B | B | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q06 |  | 60 | 3 (measured) | 2 (measured) | 6 | 6 | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q07 |  | 60 | 8 (measured) | 7 (measured) | 231 | 231 | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q08 |  | 55 | 4 (measured) | 3 (measured) | D | D | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q09 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q10 |  | 55 | 4 (measured) | 3 (measured) | C | C | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q11 |  | 90 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q12 |  | 90 | 4 (measured) | 3 (measured) | A | A | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q13 | P | 90 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q14 |  | 90 | 7 (measured) | 7 (measured) | B | B | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q15 |  | 90 | 6 (measured) | 7 (measured) | D | D | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q16 |  | 90 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q17 |  | 95 | 3 (measured) | 3 (measured) | 5 | 5 | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q18 |  | 95 | 4 (measured) | 3 (measured) | 2 | 2 | 1 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q19 |  | 95 | 4 (measured) | 3 (measured) | 20.25 | 20.25 | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q20 |  | 105 | 4 (measured) | 3 (measured) | C | C | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q21 |  | 105 | 4 (measured) | 4 (measured) | A | A | 2 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
-| sat-3-m2-lower-q22 |  | 105 | 5 (measured) | 4 (measured) | D | D | 3 | gpt-astra 21e82b10d8db, gpt-terra 05d2263e0c43, none |
+| sat-3-m2-lower-q01 |  | 55 | 3 (measured) | 3 (measured) | A | A | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q02 |  | 55 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q03 |  | 55 | 13 (measured) | 8 (measured) | B | B | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q04 | P | 55 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q05 |  | 55 | 3 (measured) | 3 (measured) | B | B | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q06 |  | 60 | 3 (measured) | 3 (measured) | 6 | 6 | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q07 |  | 60 | 5 (measured) | 7 (measured) | 231 | 231 | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q08 |  | 55 | 3 (measured) | 3 (measured) | D | D | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q09 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q10 |  | 55 | 3 (measured) | 3 (measured) | C | C | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q11 |  | 90 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q12 |  | 90 | 3 (measured) | 3 (measured) | A | A | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q13 | P | 90 | 3 (measured) | 3 (measured) | B | B | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q14 |  | 90 | 6 (measured) | 7 (measured) | B | B | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q15 |  | 90 | 6 (measured) | 8 (measured) | D | D | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q16 |  | 90 | 4 (measured) | 3 (measured) | B | B | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q17 |  | 95 | 3 (measured) | 3 (measured) | 5 | 5 | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q18 |  | 95 | 3 (measured) | 3 (measured) | 2 | 2 | 1 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q19 |  | 95 | 4 (measured) | 3 (measured) | 20.25 | 20.25 | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q20 |  | 105 | 3 (measured) | 3 (measured) | C | C | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q21 |  | 105 | 4 (measured) | 3 (measured) | A | A | 2 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
+| sat-3-m2-lower-q22 |  | 105 | 3 (measured) | 3 (measured) | D | D | 3 | gpt-astra 19eb1da1ae89, gpt-terra d19abb71e7b4, none |
 ## m2-upper
 
 Source SHA-256: `c7ae2bb74086d382f995505e505f00bf276ed8224e18ab0c76bf7763d42008d4`. Return and packet hashes are recorded in each sealed directory under `reviews/sat/sat-3/timed/m2-upper/c7ae2bb74086d382f995505e505f00bf276ed8224e18ab0c76bf7763d42008d4/gpt-*/seal.json`.

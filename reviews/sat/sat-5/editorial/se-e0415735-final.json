@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r1-q21",
+    "item_hash": "f77a7b54de099a907647bd6ac942cccfe33cff23f45c2bc7b5cd8979c29c33f6",
+    "slot_hash": "c9c38c0a853afaef200aacabb6c1d6621b5f0429dd5fe4e086b0779d7e3c042a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "e04157354c1d310c9e719a81310dab3a5cd94683",
+    "verdict": "pass",
+    "note": "B supplies a singular finite present-tense verb coordinated with curves and follows. A and D mismatch the singular subject and C is nonfinite. The directions and rationale fit RW-S-02 with calculator and reference disabled.",
+    "findings": []
+  }
+]

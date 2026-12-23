@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-1-r1-q23",
+    "item_hash": "70e723bd5b9f6aa9286391ab075b10ebdc8cfd72a70f8448c8f2a0e6ef1c5495",
+    "slot_hash": "668f664f50091c7abdf30d7dd1efef58bcf4226da48ba071d89d229c8cf61753",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "C is the intended choice. Root spread supports a result relation, but every insertion leaves duplicate subject 'it It' and an invalid sentence.",
+    "findings": [
+      "Every substitution produces a duplicated subject ('it It'). Remove the duplicate and align the A/B explanations with the actual contrast or result between sentences three and four."
+    ]
+  }
+]

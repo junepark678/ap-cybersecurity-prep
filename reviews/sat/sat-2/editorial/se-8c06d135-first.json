@@ -1,0 +1,146 @@
+{
+  "sat-2-r1-q16": {
+    "answer": "B",
+    "observations": "Comma closes the introductory Before phrase."
+  },
+  "sat-2-r1-q17": {
+    "answer": "B",
+    "observations": "Comma attaches the occupation appositive inside a semicolon-delimited series."
+  },
+  "sat-2-r1-q18": {
+    "answer": "A",
+    "observations": "Matched commas set off the extra detail about the already identified window."
+  },
+  "sat-2-r1-q19": {
+    "answer": "C",
+    "observations": "I is part of the coordinated subject of counted."
+  },
+  "sat-2-r1-q20": {
+    "answer": "A",
+    "observations": "The curator is the person doing the checking; D also creates a comma splice."
+  },
+  "sat-2-r1-q21": {
+    "answer": "A",
+    "observations": "The inverted subject is plural two interviews."
+  },
+  "sat-2-r1-q22": {
+    "answer": "A",
+    "observations": "Completed conversion precedes the past start of analysis."
+  },
+  "sat-2-r1-q23": {
+    "answer": "D",
+    "observations": "Rail entries only after opening provide grounds for the inference."
+  },
+  "sat-2-r1-q24": {
+    "answer": "C",
+    "observations": "Clean removal and acceptable hold support choosing the second adhesive."
+  },
+  "sat-2-r1-q25": {
+    "answer": "D",
+    "observations": "Scans enable study while limited display and storage protect the original."
+  },
+  "sat-2-r1-q26": {
+    "answer": "A",
+    "observations": "Gives oral-history purpose and both free access channels."
+  },
+  "sat-2-r1-q27": {
+    "answer": "D",
+    "observations": "Pairs newly exposed evidence with limits on interpretation explained to visitors."
+  },
+  "sat-2-r2-lower-q15": {
+    "answer": "B",
+    "observations": "Commas separate three simple list items."
+  },
+  "sat-2-r2-lower-q16": {
+    "answer": "C",
+    "observations": "Second comma closes the intervening direct address."
+  },
+  "sat-2-r2-lower-q17": {
+    "answer": "A",
+    "observations": "Restrictive clause identifies the stamped subset."
+  },
+  "sat-2-r2-lower-q18": {
+    "answer": "B",
+    "observations": "Comma ends introductory phrase and semicolon joins complete clauses."
+  },
+  "sat-2-r2-lower-q19": {
+    "answer": "A",
+    "observations": "Each volunteer is singular and pilot is past."
+  },
+  "sat-2-r2-lower-q20": {
+    "answer": "B",
+    "observations": "Purpose infinitive connects the evidence gap to consulting diaries."
+  },
+  "sat-2-r2-lower-q21": {
+    "answer": "C",
+    "observations": "Recorded coordinates with past-tense checked."
+  },
+  "sat-2-r2-lower-q22": {
+    "answer": "D",
+    "observations": "Weekend accommodation qualifies the weekday preference."
+  },
+  "sat-2-r2-lower-q23": {
+    "answer": "B",
+    "observations": "Finding the map independently supports a tentative benefit and continuation; comparison is uncontrolled but wording remains tentative."
+  },
+  "sat-2-r2-lower-q24": {
+    "answer": "C",
+    "observations": "Aggregates recurring formal and familiar usage into a single inference."
+  },
+  "sat-2-r2-lower-q25": {
+    "answer": "A",
+    "observations": "November 2022 fabrication precedes the spring 2023 installation inferred from the 2024 label."
+  },
+  "sat-2-r2-lower-q26": {
+    "answer": "B",
+    "observations": "Gives the beam visibility distance and clear-night condition; past tense is compatible with the requested wording."
+  },
+  "sat-2-r2-lower-q27": {
+    "answer": "D",
+    "observations": "Gives monthly summer cadence and attributes the 81 percent figure to participating residents’ stated motives; exact Saturdays are omitted."
+  },
+  "sat-2-r2-upper-q15": {
+    "answer": "B",
+    "observations": "Comma after attribution resumes the same quoted sentence."
+  },
+  "sat-2-r2-upper-q16": {
+    "answer": "C",
+    "observations": "Both commas are required within and after the full month-day-year date."
+  },
+  "sat-2-r2-upper-q17": {
+    "answer": "C",
+    "observations": "Subject who and paired commas for the inserted phrase; passage repeats the conclusion."
+  },
+  "sat-2-r2-upper-q18": {
+    "answer": "D",
+    "observations": "Colon introduces list of steps after an independent clause."
+  },
+  "sat-2-r2-upper-q19": {
+    "answer": "C",
+    "observations": "Past perfect marks an unreal past condition with might have moved."
+  },
+  "sat-2-r2-upper-q20": {
+    "answer": "A",
+    "observations": "Present unreal scenario favors would be presenting and singular director takes is; the scheduled opening lecture and abrupt return to clinic files are awkward."
+  },
+  "sat-2-r2-upper-q21": {
+    "answer": "D",
+    "observations": "Nearest conjuncts are label (singular) and plots (plural); plural agreement across mixed conjuncts is an editorial concern."
+  },
+  "sat-2-r2-upper-q22": {
+    "answer": "A",
+    "observations": "Restates the immediately preceding distinction more precisely, though For example is also plausible as an evidentiary transition."
+  },
+  "sat-2-r2-upper-q23": {
+    "answer": "D",
+    "observations": "Extra bookings make ticket deposits possible."
+  },
+  "sat-2-r2-upper-q24": {
+    "answer": "A",
+    "observations": "34 meters illustrates the more-than-30-meter threshold; the repeated mammal caveat is extraneous."
+  },
+  "sat-2-r2-upper-q25": {
+    "answer": "D",
+    "observations": "Combines both patterns into a conclusion about width, then distinguishes association from causation."
+  }
+}

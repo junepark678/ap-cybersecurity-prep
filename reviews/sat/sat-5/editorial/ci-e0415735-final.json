@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-r2-upper-q01",
+    "item_hash": "7512bd09ff8adde9d16aaf3321c588685935e9b174aa3f41ae1f813f34400950",
+    "slot_hash": "6256d0ef28d399c3f688d99bd644f31a1466faa91e2b3e305659fca5123aa618",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "e04157354c1d310c9e719a81310dab3a5cd94683",
+    "verdict": "revise",
+    "note": "D uniquely describes the effect of omitting side-door entrants. A reverses the effect, B claims verification and C confuses the reported count with calculating the total. The directions fit RW-C-01 with calculator and reference disabled.",
+    "findings": [
+      "The rationale for D calls the counted entrance the east entrance. The prompt identifies it only as the main entrance."
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "sat-1-r1-q23": {
+    "answer": "C",
+    "observations": "Root spread supports a result relation, but every insertion leaves duplicate subject 'it It' and an invalid sentence."
+  }
+}

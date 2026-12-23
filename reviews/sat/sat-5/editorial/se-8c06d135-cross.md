@@ -1,0 +1,9 @@
+# SE editorial cross-check
+
+Reviewed 36 student items across Round 1 and both Round 2 branches. Both groups' complete first-pass records were checked at mode 0444 before keyed access. All independent answers in this group matched the published keys. Checked the item and slot hashes against the verdict template, the explanation and every distractor against the student copy, and the frozen skill, stimulus and calculator/reference settings. The sediment ratio in CI is directly comparable with small numbers.
+
+Screened 154 supplied peer prompts across the available forms and branches. The same-skill matrix covered 1407 eligible item/peer pairs. Read the closest overlaps in context and compared the necessary evidence and decision, including shared subject matter and option structure.
+
+The closest transferable comparisons are the third verb in printmaking workflows, the by-the-time analyst sequence, and the temperature-threshold counterfactual. The greenhouse clause-boundary item also repeats a distinctive exposure-and-leaf result even though its target punctuation differs. The map comparison about a shared canal endpoint differs from the inference about changed road classification. The textile clause-boundary item places however at the start of the second clause, while the marsh item must punctuate it medially. The illustrated ecosystem series places diagrams beside scenes, whereas the field-guide item defines diagrams and explains how scale bars and insets work. The stream-shade report compares observed site outcomes; the club announcement invites participation and specifies measurement and submission. Other findings concern tense rationale precision and wording of an appositive.
+
+Recorded 30 pass and 6 revise verdicts. Peer judgments are editorial assessments from supplied prompts and options. No student performance, timing, calibration, or independent source verification was assessed.

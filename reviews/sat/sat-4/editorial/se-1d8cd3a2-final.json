@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r1-q26",
+    "item_hash": "9192b69fde75d0682d0d77702267869f118ae61a58ef603a32cd49e59a02e6b5",
+    "slot_hash": "4367e60f4dd29d0f01974e96c6b77a75cca616232aaf5355cc884e165a831141",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "D supplies location, duration, and the change in weekly landfill-bound scraps. The storefront and glacier peers use distinct measures and reporting goals, and the food-festival peer has different selection criteria.",
+    "findings": []
+  }
+]

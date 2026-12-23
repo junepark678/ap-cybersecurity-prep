@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-2-r1-q02",
+    "item_hash": "0b1885db6e07a7cf0e76ef58588f28dea4db9734c3c61fdee8ae75a469bda430",
+    "slot_hash": "11eae15809b6a93742dc52493d67ba67e0d9ef456df1fe9248a18b3151ed0266",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A fits the purposeful preparations. The child has already arrived in the account, but the welcome itself can still be unshown.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q07",
+    "item_hash": "59f7ed6aa897bdf1a48e047fbbe17fce3c24a217a8146c5278fe3ef13f7d92d0",
+    "slot_hash": "8cdb6df55b3dfeddd6f68ee5d6a17200ce64c65c0985246ddc3561ee9a01531f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C preserves the condition on insect monitoring and rejects adoption as a blanket default; the plant shelter and ease of introduction do not override it.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "3f2dceeacae849862da1122d99d1fbd47fb53a6c1d8fb77f884f7476de07358a",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A captures what happened to the staging; the audience debate and ledger/program contrast follow from the shortened performance.",
+    "findings": []
+  }
+]

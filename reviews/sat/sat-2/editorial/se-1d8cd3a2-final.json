@@ -1,0 +1,80 @@
+[
+  {
+    "item": "sat-2-r1-q24",
+    "item_hash": "3dd50455945bb90f1951b08d9e1f12827d2bad016a9043d7a63505fd7c90097c",
+    "slot_hash": "fc66a9c21f27e0f7b788847cf3758154d9894589f404c703e5d5ccaaa74b1d24",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C follows from clean removal and adequate holding strength for the small trial. The irrigation recommendation and evidence-rule peers share constrained decision-making, but their evidence and criteria are distinct.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q23",
+    "item_hash": "00cddf2ac60b46fda81a4c6c92e9722719952776f7c7b95c1fe321d34510b477",
+    "slot_hash": "268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "B introduces a tentative inference from the drop in repeat requests. The library-hours peer uses multiple comparison groups and a different outcome, and the exhibit-index peer solves a navigation problem.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q17",
+    "item_hash": "2237e804fb38dd1f7ae0b5e4f80857bb31d1fabde4ba4d86ff60f5ab47ffdb10",
+    "slot_hash": "1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "C supplies a subject relative pronoun and closes the inner interruption. The county-archivist maps peer places its blank at the end of a restrictive clause, which calls for a different boundary decision.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "011b75d4e5751f32294265a049fe7245f96f18e1d5f331b3154ac6544c10ca0a",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A combines a present counterfactual already in progress with agreement controlled by director. The shuttle and mesh peers test past counterfactuals in the condition, without the independent agreement decision.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "6b5b0c492daaed7f71886d49298f6a431f7f4a1d3dcbc139f3e19637c0856b23",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "D applies proximity in opposite directions in the two coordinated constructions. The painted-ceiling peer uses neither/nor in a mandative clause where indicative agreement does not determine the key.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q22",
+    "item_hash": "ba52435b17b1ba4e6e346a040aa9533903598b203bf9973c750676f8ecf3f155",
+    "slot_hash": "dd6843e4bb0191ff81c1002e5ab7f9998316d1e8c36eb27a71782bcdae7ecba3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d8cd3a25301fef4b13e5a620df30da733f81c90",
+    "verdict": "pass",
+    "note": "A specifies the two limits of the map evidence. The nest-observation peer specifies how a measure was defined, while the seed-transport peer checks an example against a numeric threshold.",
+    "findings": []
+  }
+]

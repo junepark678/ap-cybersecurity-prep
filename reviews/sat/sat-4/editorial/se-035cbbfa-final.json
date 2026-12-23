@@ -1,0 +1,71 @@
+[
+  {
+    "item": "sat-4-r2-upper-q15",
+    "item_hash": "ea0bd349b32edad2e2a179759908ea5e1675acfbf1c124f325b89b63dfc76e90",
+    "slot_hash": "832c0daee9f55c8c5baef538bec7548335c75ac634602d5e5d98f50da5d9c569",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "C encloses the vocative passengers inside the reminder. A and D split the verb from its content clause, and B leaves the vocative open.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "896cb594dc17202e83e8bc3b66904ba5b9632a064c77aedfbe13e2370aa65e0e",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "A separates the two readings and sets off near the bottom with paired commas. The repeated predicate is recoverable through ellipsis. B, C, and D place a semicolon where it breaks the second reading or misassigns its subject.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "94021352d85ca9bb00131706723ec59e886fbb58b6ee7dfa1eadaeeedd7309c9",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "B places the comma before coordinating nor and leaves the inverted auxiliary and subject together. A, C, and D insert a comma inside that sequence.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q19",
+    "item_hash": "3833548cbe8c1f31a138d68938284fae8095b309446540cb5ccac7bef3a6f0ab",
+    "slot_hash": "9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "revise",
+    "note": "A fits the intended human antecedent, and B and C fail the case and possessive tests. D can attach to list as the batch for which the labels will be printed.",
+    "findings": [
+      "The rationale rules out which only for speakers. The wording also provides list as a grammatically viable antecedent for D."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "2e6422026493242daad669376366f92d1d758566d5672a9e7dac0ee3b44e6f14",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "revise",
+    "note": "C is the strongest transition, and A, B, and D do not express the qualified inference. The ledger supports a fee premium in later seasons, while diaries provide the only evidence of merchants’ ranking.",
+    "findings": [
+      "The passage's asserted first-season overlap is underspecified. A fee premium and merchants' ranking do not establish the same claim unless the shared claim is explicitly limited to commercial importance. The fingerprint also describes an independent cross-check where the later seasons have only one source."
+    ]
+  }
+]

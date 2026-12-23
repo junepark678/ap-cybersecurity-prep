@@ -1,0 +1,54 @@
+[
+  {
+    "item": "sat-5-r1-q24",
+    "item_hash": "99f706f14d226fb5db873b46acd918edc2be5d9109c3912d491e1d1a554d5d43",
+    "slot_hash": "c715baed6baf7d19368f108f31fe1a5b9803d78f9e09f2ced23c78aefc7e2f4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "C draws a recommendation from glossary benefits, a distinct navigation barrier, and confirmed space for an index. A, B, and D signal illustration, temporal priority, and a parallel case.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q25",
+    "item_hash": "19a03412e1edcaf3f5f9620ef92b6522ab7ac86e67524ee5cbf10a99b656aa5c",
+    "slot_hash": "04e3bfb99f750cf77c1e645de9b6e058aa8333eaacb26c2609aca69569045f8b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "C defines the diagram and covers both design features. A and B each omit a required component, and D substitutes an unsupported purpose for the scale bar. Relative size is less precise than the notes’ comparison with a known length.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "1c7a038d4f8100d5c8bc06a374cc70a1b7df0ce80e6d7481e634425301f29859",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "A attaches the negative question tag with a comma. B and C give the tag the wrong boundary, and D also starts a new sentence with lowercase doesn’t.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "505a5c1ea3d037ab9a81de42edb8b07ca0a7193bc22dc5fae45f22f89860111e",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "035cbbfae48c734d4518f377b3abc145783479e8",
+    "verdict": "pass",
+    "note": "D keeps the restrictive that clause within the subject and the result clause attached to so few. A cuts off the main predicate, B detaches the result, and C breaks both connections.",
+    "findings": []
+  }
+]

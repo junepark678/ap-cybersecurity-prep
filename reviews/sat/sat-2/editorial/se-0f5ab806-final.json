@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "e771db8cc95744d6c1e57a2a20c96de5ca4f92fb395129e9579995456395ac70",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "0f5ab806b552c983efc7bfdffba49e1a7e6ad32e",
+    "verdict": "revise",
+    "note": "A is the intended choice. 34 meters illustrates the cutoff, but Thus also introduces a valid deduction that 34 exceeds 30.",
+    "findings": [
+      "Both For example and Thus fit: the recovery illustrates the cutoff, and its meeting the cutoff follows from 34 exceeding 30. The rationale incorrectly treats Thus as claiming that the rule caused the recovery."
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "sat-1-r1-q11": {
+    "answer": "C",
+    "observations": "The post-opening decline supports the claim indirectly through unloading traffic. B reverses direction, D places the decline before opening, and A concerns seasonality."
+  },
+  "sat-1-r2-lower-q07": {
+    "answer": "A",
+    "observations": "Ilka learns the wrist movement by copying Bruna, a concrete example of the general account. The other choices add rejection, doubt, or an unsupported restriction."
+  },
+  "sat-1-r2-lower-q08": {
+    "answer": "D",
+    "observations": "The stopped hands recall the shop closing and walks home. The repair, sale and practical timekeeping options conflict with the passage or add unsupported plans."
+  },
+  "sat-1-r2-lower-q10": {
+    "answer": "D",
+    "observations": "The letter writer foregrounds meeting friends and gathering news while also mentioning a purchase. A and C concern transactions; B concerns travel."
+  },
+  "sat-1-r2-upper-q06": {
+    "answer": "A",
+    "observations": "The spending and toll dispute suggest an early toll function; later defensive additions fit the traditional view. D has redundant wording in “original purpose at first.”"
+  },
+  "sat-1-r2-upper-q07": {
+    "answer": "A",
+    "observations": "Brandt values a vote over consultation; Ekwueme combines resident advice with the wall’s location. The two-by-two option pattern makes each position separately checkable."
+  },
+  "sat-1-r2-upper-q08": {
+    "answer": "C",
+    "observations": "The blur affects the border specified by the order, and the other cloth has a faint edge linked to dye pooling. Equal legibility and the cause of the new blur are unsupported. A describes the comparison cloth rather than a concern about the new sample."
+  },
+  "sat-1-r2-upper-q09": {
+    "answer": "D",
+    "observations": "Marked shares are both 80%; unmarked shares are 75% for sleep and 50% for awake. C substitutes equal counts for equal shares."
+  },
+  "sat-1-r2-upper-q10": {
+    "answer": "B",
+    "observations": "Dairy accounts for 360 + 160 = 520 of 1,000 tons. A yields 480, C uses a week, and D uses only perishables."
+  }
+}

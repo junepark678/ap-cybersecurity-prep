@@ -1,0 +1,14 @@
+{
+  "sat-4-r2-upper-q15": {
+    "answer": "C",
+    "observations": "The comma falls within the sign quotation in standard American punctuation, and the single mark closes it while the captain’s quotation continues. The short punctuation strings require careful visual discrimination."
+  },
+  "sat-4-r2-upper-q19": {
+    "answer": "A",
+    "observations": "Speakers are the human antecedent and the object of for in the relative clause. The sentence supports only whom."
+  },
+  "sat-4-r2-upper-q24": {
+    "answer": "C",
+    "observations": "The conclusion follows from persistent higher fees and the absence of later diaries. The internal contrast after but does not make the whole conclusion a reversal."
+  }
+}

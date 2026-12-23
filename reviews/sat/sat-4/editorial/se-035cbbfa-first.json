@@ -1,0 +1,22 @@
+{
+  "sat-4-r2-upper-q15": {
+    "answer": "C",
+    "observations": "Passengers is direct address within the imperative and needs a comma on each side."
+  },
+  "sat-4-r2-upper-q16": {
+    "answer": "A",
+    "observations": "The semicolon separates parallel clauses with the repeated predicate elided in the second. The two commas enclose near the bottom, though the omission makes the construction compressed."
+  },
+  "sat-4-r2-upper-q17": {
+    "answer": "B",
+    "observations": "A comma precedes the coordinating nor, followed directly by could and the inverted subject."
+  },
+  "sat-4-r2-upper-q19": {
+    "answer": "A",
+    "observations": "Invited speakers are the intended recipients, so for takes objective whom. For which could grammatically point to list, but the text makes that reading awkward rather than explicitly excluding it."
+  },
+  "sat-4-r2-upper-q24": {
+    "answer": "C",
+    "observations": "The later fee data support a limited inference about commercial importance, while missing diaries block a claim about merchants’ views. Accordingly marks that inference."
+  }
+}

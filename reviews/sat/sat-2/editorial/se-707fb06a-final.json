@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-r1-q22",
+  "item_hash": "aaab6efdd14b4cc91eb0438dfd928912805ab60b87bf564e91d33112ab37dbb4",
+  "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "707fb06a8aede9ab745e3f0e8780c32157f16e2c",
+  "verdict": "pass",
+  "note": "The key and distractor diagnoses match the fronted restrictive adverbial, the base form after did, and statement order in the embedded question. The item fits Standard English form, structure, and sense, with calculator and reference disabled.",
+  "findings": []
+ }
+]

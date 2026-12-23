@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-1-r2-upper-q25",
+    "item_hash": "d2c59867bd39b2a4593992448c0ae56211164f3b26d8c8064780cade3d9391b7",
+    "slot_hash": "5d7d9e9156ff7690476bfd4a5a4291d63add5cf84bba4f2ba9f98542e91d3cb8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "The garden contributed 3,600 of 12,000 liters in this storm. The pond peer similarly limits a storm observation but asks what synchronized sampling establishes; the heat-watch peer reports a supplied percentage. Neither derives a two-phase whole-roof share. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  },
+  {
+    "item": "sat-1-r2-upper-q26",
+    "item_hash": "63437cf7bf4f6bd7012b3186a6bb0a3aba3e09902a7d696212d81caf4ef73a65",
+    "slot_hash": "7b0531db6d33c743bc9b28c15b3b3e8aefeb994fe821395376699610f6770273",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c7969579423b05bf0448ad4dcaf97bfc8b60c3d8",
+    "verdict": "pass",
+    "note": "The 52 overlapping loans are counted once, yielding 198 of 412, and the newspaper attribution is bounded by the notes. Heat-watch reports respondents’ own stated reasons and storefront evidence limits causal inference; neither solves overlapping categories or connects the newspaper label to the loan count. The frozen skill fits the task and no calculator or reference is needed.",
+    "findings": []
+  }
+]

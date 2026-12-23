@@ -6,7 +6,7 @@ blueprint_hash: 553ff679b553bd9e988fb38b63b601e2f6334c70aafd0e8df1725e37bc782a21
 rows:
 - item: sat-3-r1-q01
   response_format: choice-4
-  item_hash: 41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe
+  item_hash: 3555008076fe2f84591b1563c3e005d291411ca4a156c622ba7a0cbeebfe0872
   slot_hash: df9c893adc273233414bbc01cdb638d183ef1b18755a2185c3d14a6e3ba33ed4
   author:
     model: gpt-6-luna
@@ -47,26 +47,26 @@ rows:
       line: gpt-astra
       family: openai
     blind: true
-    item_hash: 41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 3555008076fe2f84591b1563c3e005d291411ca4a156c622ba7a0cbeebfe0872
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
-    seconds: 3
+    seconds: 6
     agrees: true
   - solver: &id002
       model: gpt-6.1-terra
       line: gpt-terra
       family: openai
     blind: true
-    item_hash: 41a81d186f62a8268b059c8c86ed8afef205432f2c97cccf19f0b40695f8ecbe
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 3555008076fe2f84591b1563c3e005d291411ca4a156c622ba7a0cbeebfe0872
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q02
   response_format: choice-4
-  item_hash: b10981ccbf242b7d016d3abeda698803687990d03edcffe71f9e21be959f6f5a
+  item_hash: 82cfb30404b678dad8a2ec7de217d1fb4fd452355148adfcd4b8f4b0e77ae85c
   slot_hash: a85d8acd4ecdf73d969fcef96387f1506de29239c9942a90a5ee0eb2bc646a17
   author:
     model: gpt-6-luna
@@ -104,23 +104,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: b10981ccbf242b7d016d3abeda698803687990d03edcffe71f9e21be959f6f5a
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 82cfb30404b678dad8a2ec7de217d1fb4fd452355148adfcd4b8f4b0e77ae85c
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: b10981ccbf242b7d016d3abeda698803687990d03edcffe71f9e21be959f6f5a
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 82cfb30404b678dad8a2ec7de217d1fb4fd452355148adfcd4b8f4b0e77ae85c
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
-    seconds: 3
+    seconds: 4
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q03
   response_format: choice-4
-  item_hash: f61d890440a1d768350a27dcaf8145b4f0f4de4f29c47197782992618d601072
+  item_hash: e8ee15b3be349d30cd1bbc8133157feb35e1bf5154d8088475e79981a1a867b1
   slot_hash: 80557f90b1c511fa212afa70a67362df12af377dbeae44eb3ca8a25ef0241c8a
   author:
     model: gpt-6-luna
@@ -158,15 +158,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: f61d890440a1d768350a27dcaf8145b4f0f4de4f29c47197782992618d601072
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: e8ee15b3be349d30cd1bbc8133157feb35e1bf5154d8088475e79981a1a867b1
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: f61d890440a1d768350a27dcaf8145b4f0f4de4f29c47197782992618d601072
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: e8ee15b3be349d30cd1bbc8133157feb35e1bf5154d8088475e79981a1a867b1
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -174,7 +174,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q04
   response_format: choice-4
-  item_hash: f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46
+  item_hash: 2537cf5a7726f6bf154e5b3cace45928bc4e1ca7825acdb2af2fcccec08e4327
   slot_hash: b1e69a257d01e601f9f9142816d88d9d9c5f38bfd56b13ddab3ca36c46c52b3e
   author:
     model: gpt-6-luna
@@ -212,15 +212,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 2537cf5a7726f6bf154e5b3cace45928bc4e1ca7825acdb2af2fcccec08e4327
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: B
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 2537cf5a7726f6bf154e5b3cace45928bc4e1ca7825acdb2af2fcccec08e4327
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: B
     seconds: 3
     agrees: true
@@ -228,7 +228,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q05
   response_format: choice-4
-  item_hash: e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640
+  item_hash: 02fbac9d92583fb5533082cf0730ccd5e633ff9ab8f07004b0db2179be13cc4c
   slot_hash: 0253cca5d54f387ae8e383160c54b8d821894deb5076086884946055db7ddb4c
   author:
     model: gpt-6-luna
@@ -266,31 +266,35 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
-    answer: C
-    seconds: 4
-    agrees: true
-  - solver: *id002
-    blind: true
-    item_hash: e3477af18a0114fd8b3c8c58e88a68047baefb3cae9acdd0923fde29aa14b640
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 02fbac9d92583fb5533082cf0730ccd5e633ff9ab8f07004b0db2179be13cc4c
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 02fbac9d92583fb5533082cf0730ccd5e633ff9ab8f07004b0db2179be13cc4c
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
+    answer: C
+    seconds: 2
+    agrees: true
   status: checked
   adjudication:
-    id: sat-3-A001
+    id: sat-3-A009
     by:
     - gpt-6.2-sol
-    date: '2026-12-22'
+    date: '2026-12-24'
     outcome: item-revised
-    supersedes_hash: a8d28136d4234e63015254626856aeac8136a88a9bafa32b7afe30915d08f104
-    superseded_dissenting_lines: []
-    rationale: timed3-opening.md removes the incomplete sentence that previews the question's interpretation
+    supersedes_hash: 364d413b3d90d6db367fc53743739307eedec8b7a8ee486ae9513e138c5129c8
+    superseded_dissenting_lines:
+    - gpt-astra
+    - gpt-terra
+    rationale: ../batch/timed-directions-1-2.md (1d8cd3a25). Astra and Terra both selected A against C.
+      The repeated image supported the chronological interpretation. The revised alternatives distinguish
+      the two actions without relying on unstated symbolism.
 - item: sat-3-r1-q06
   response_format: choice-4
-  item_hash: 2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2
+  item_hash: b9aa9532824196236626ea14d65e6390671690007802ecdba5d7d38296cf646a
   slot_hash: 6a0948fcbe00af2453c3497e0cd5d28fc98231c200fb96fee168044cbb5a017d
   author:
     model: gpt-6-luna
@@ -328,30 +332,29 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: b9aa9532824196236626ea14d65e6390671690007802ecdba5d7d38296cf646a
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: A
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: b9aa9532824196236626ea14d65e6390671690007802ecdba5d7d38296cf646a
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: A
     seconds: 2
     agrees: true
   status: checked
   adjudication:
-    id: sat-3-A002
+    id: sat-3-A010
     by:
     - gpt-6.2-sol
-    outcome: item-revised
     date: '2026-12-24'
-    supersedes_hash: bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8
+    outcome: item-revised
+    supersedes_hash: 2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2
     superseded_dissenting_lines: []
-    rationale: timed3-examples-film.md records the independent decision. Ask how the examples support
-      the opening claim. The traffic comparison alone was a valid function under the earlier wording.
-      See timed3-opening.md for the earlier lead-in.
+    rationale: ../batch/timed-directions-1-2.md (8c06d1356). The examples of activity in the quiet neighborhood
+      needed answers that fit the question grammatically.
 - item: sat-3-r1-q07
   response_format: choice-4
   item_hash: be0246f71ac712dc610ea9ce56e9f23ed6d58f72d684bf4ab91551802c166c92
@@ -393,16 +396,16 @@ rows:
   - solver: *id001
     blind: true
     item_hash: be0246f71ac712dc610ea9ce56e9f23ed6d58f72d684bf4ab91551802c166c92
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
-    seconds: 3
+    seconds: 5
     agrees: true
   - solver: *id002
     blind: true
     item_hash: be0246f71ac712dc610ea9ce56e9f23ed6d58f72d684bf4ab91551802c166c92
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -447,22 +450,22 @@ rows:
   - solver: *id001
     blind: true
     item_hash: 1c68991d492f03f64181781df92bab0a1e027d9af4fd1920b5c1c4e6c512acb6
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: B
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: 1c68991d492f03f64181781df92bab0a1e027d9af4fd1920b5c1c4e6c512acb6
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: B
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q09
   response_format: choice-4
-  item_hash: fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2
+  item_hash: b46eac97f957a9d98af4ababff4fba2727444f7729b23701281090357afe5553
   slot_hash: 3e0ffcb7b0cf4b2af659b7c01ae3e9356840555fea65659364812733262c68cd
   author:
     model: gpt-6-luna
@@ -500,15 +503,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: b46eac97f957a9d98af4ababff4fba2727444f7729b23701281090357afe5553
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: b46eac97f957a9d98af4ababff4fba2727444f7729b23701281090357afe5553
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
     seconds: 3
     agrees: true
@@ -516,7 +519,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q10
   response_format: choice-4
-  item_hash: 33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c
+  item_hash: 43f07e0ba3cdb840a90d2889d0f17a66f539d93d9942f80b2dc00fe20272da4a
   slot_hash: 26a80d50e339a292fc5ace5ae1a176004ae63eabde34b31acc248c7f1bf57cf2
   author:
     model: gpt-6-luna
@@ -554,15 +557,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 43f07e0ba3cdb840a90d2889d0f17a66f539d93d9942f80b2dc00fe20272da4a
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 43f07e0ba3cdb840a90d2889d0f17a66f539d93d9942f80b2dc00fe20272da4a
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -609,22 +612,22 @@ rows:
   - solver: *id001
     blind: true
     item_hash: dd1cdebc1c843ce45cf34f4f2373ee39b546143f63e20b821899e94e79dc7a04
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: dd1cdebc1c843ce45cf34f4f2373ee39b546143f63e20b821899e94e79dc7a04
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
-    seconds: 4
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q12
   response_format: choice-4
-  item_hash: c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243
+  item_hash: 89b9256405050eacafd6cfb631be928e4743b853f16daf1f577af63797c618e2
   slot_hash: 118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6
   author:
     model: gpt-6-luna
@@ -662,17 +665,17 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 89b9256405050eacafd6cfb631be928e4743b853f16daf1f577af63797c618e2
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: B
-    seconds: 9
+    seconds: 18
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: c11d47e584c79a2c9ef99a4c1761e03d8c37fead138e836af5cbc4bcbe36d243
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 89b9256405050eacafd6cfb631be928e4743b853f16daf1f577af63797c618e2
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: B
-    seconds: 8
+    seconds: 9
     agrees: true
   status: checked
   adjudication: null
@@ -717,14 +720,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: f9a7723742ad26e3c677633b8639436c875da17718ea18b17f3ab667c42f4615
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: f9a7723742ad26e3c677633b8639436c875da17718ea18b17f3ab667c42f4615
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
     seconds: 3
     agrees: true
@@ -771,14 +774,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: 2765e4c0ce23630f88f681257e00e54835c0dad1290e9254a5b34d93deadad5a
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: B
-    seconds: 3
+    seconds: 4
     agrees: true
   - solver: *id002
     blind: true
     item_hash: 2765e4c0ce23630f88f681257e00e54835c0dad1290e9254a5b34d93deadad5a
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: B
     seconds: 3
     agrees: true
@@ -825,14 +828,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: c33f754a0586ccd0e89bab7fb00564eeb15a71cf2d16617b896fdee7b47b3378
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: c33f754a0586ccd0e89bab7fb00564eeb15a71cf2d16617b896fdee7b47b3378
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -840,7 +843,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q16
   response_format: choice-4
-  item_hash: e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0
+  item_hash: be5c6b02e9de78d3feaff9635da4866880d444e7b262a506f6fe69cc2211ef22
   slot_hash: 68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca
   author:
     model: gpt-6-luna
@@ -878,31 +881,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
-    answer: D
-    seconds: 3
-    agrees: true
-  - solver: *id002
-    blind: true
-    item_hash: e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: be5c6b02e9de78d3feaff9635da4866880d444e7b262a506f6fe69cc2211ef22
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 2
     agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: be5c6b02e9de78d3feaff9635da4866880d444e7b262a506f6fe69cc2211ef22
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
+    answer: D
+    seconds: 5
+    agrees: true
   status: checked
-  adjudication:
-    id: sat-3-A003
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-23'
-    outcome: item-revised
-    supersedes_hash: c22a1586b402217ba9126cb0e0622381a3565c27865b59fe004d5ee55f365007
-    superseded_dissenting_lines: []
-    rationale: timed3-open-again.md removes redundant document descriptions and updates supporting excerpts
+  adjudication: null
 - item: sat-3-r1-q17
   response_format: choice-4
-  item_hash: 748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0
+  item_hash: c69a83e9bfe7d87950e0c6cf214d995785c613a6bb4c2b3a9b86566518171d4d
   slot_hash: abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9
   author:
     model: gpt-6-luna
@@ -940,32 +935,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: c69a83e9bfe7d87950e0c6cf214d995785c613a6bb4c2b3a9b86566518171d4d
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: c69a83e9bfe7d87950e0c6cf214d995785c613a6bb4c2b3a9b86566518171d4d
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: B
     seconds: 3
     agrees: true
   status: checked
-  adjudication:
-    id: sat-3-A004
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    outcome: item-revised
-    supersedes_hash: 12cb924c7f3e0fdbf33a237b26b3772926bb24c1dd6b04107cbd047b9ecb544d
-    superseded_dissenting_lines: []
-    rationale: timed3-opening.md makes joint record ownership explicit to resolve the singular possessive
-      reading
+  adjudication: null
 - item: sat-3-r1-q18
   response_format: choice-4
-  item_hash: 5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5
+  item_hash: 589d9924b4dbe8341ef322864f1691e213a007a7c84ee033608ce7cf24056a25
   slot_hash: 8565a7b329ff7698ea0b90b8958a33afd2544e40d56a3ebd29674b9674c4b445
   author:
     model: gpt-6-luna
@@ -1003,15 +989,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 589d9924b4dbe8341ef322864f1691e213a007a7c84ee033608ce7cf24056a25
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 589d9924b4dbe8341ef322864f1691e213a007a7c84ee033608ce7cf24056a25
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -1019,7 +1005,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q19
   response_format: choice-4
-  item_hash: 118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846
+  item_hash: 6194d9362796ba19d9f41952764e029cb02a50909242163a7d6c890bcfb8e0aa
   slot_hash: 0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df
   author:
     model: gpt-6-luna
@@ -1057,15 +1043,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 6194d9362796ba19d9f41952764e029cb02a50909242163a7d6c890bcfb8e0aa
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 6194d9362796ba19d9f41952764e029cb02a50909242163a7d6c890bcfb8e0aa
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
     seconds: 2
     agrees: true
@@ -1073,7 +1059,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q20
   response_format: choice-4
-  item_hash: cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955
+  item_hash: a4b92afaeda312bd0ffacd4d1569c7c840c29c63108406ba47bd27b5848a616d
   slot_hash: 335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631
   author:
     model: gpt-6-luna
@@ -1111,23 +1097,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: a4b92afaeda312bd0ffacd4d1569c7c840c29c63108406ba47bd27b5848a616d
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: a4b92afaeda312bd0ffacd4d1569c7c840c29c63108406ba47bd27b5848a616d
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q21
   response_format: choice-4
-  item_hash: cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271
+  item_hash: 6b7bec18336bb860e2ff212e45e0ad4b92726e91a4e780a733387c687730fb47
   slot_hash: bbf909248e8572a6202b552ef3f984b1f251f63bf0c19166a7b5da1bbde7245f
   author:
     model: gpt-6-luna
@@ -1165,31 +1151,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: 6b7bec18336bb860e2ff212e45e0ad4b92726e91a4e780a733387c687730fb47
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: D
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: cfb96c415b12e7951f315f6f507979a6a73e7b94686645e9efebc775c8467271
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: 6b7bec18336bb860e2ff212e45e0ad4b92726e91a4e780a733387c687730fb47
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: D
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
-  adjudication:
-    id: sat-3-A005
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    outcome: item-revised
-    supersedes_hash: 771a43e91095ff6cccef9e740e7ec06152f74e33446ddfe0d89262eb03e72ee1
-    superseded_dissenting_lines: []
-    rationale: timed3-opening.md repairs distractor B because it has a plausible grammatical attachment
+  adjudication: null
 - item: sat-3-r1-q22
   response_format: choice-4
-  item_hash: 2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26
+  item_hash: be5677da8ecfd0534775386b83ee574966a311adcbd8654e7332193ae033dff9
   slot_hash: d3a8cf72f9821e4d67d0164e9f8ba7d114968feaf0dd8bbdba152cf4b11b6249
   author:
     model: gpt-6-luna
@@ -1227,23 +1205,23 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: be5677da8ecfd0534775386b83ee574966a311adcbd8654e7332193ae033dff9
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: A
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 2851cc871cf86389abc11ded3a954192c1c3e21162d80708064598642cf28c26
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: be5677da8ecfd0534775386b83ee574966a311adcbd8654e7332193ae033dff9
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: A
-    seconds: 2
+    seconds: 4
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r1-q23
   response_format: choice-4
-  item_hash: 3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a
+  item_hash: d98ae938b396093806150ab62147d97f1744b69775326850efb17b82edfb9f16
   slot_hash: 9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080
   author:
     model: gpt-6-luna
@@ -1281,15 +1259,15 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: d98ae938b396093806150ab62147d97f1744b69775326850efb17b82edfb9f16
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
-    seconds: 3
+    seconds: 7
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: d98ae938b396093806150ab62147d97f1744b69775326850efb17b82edfb9f16
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -1297,7 +1275,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q24
   response_format: choice-4
-  item_hash: 5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c
+  item_hash: baf5c9018f9a812d30405b10e42ab82760fef3aa1a0bdefd2ad2a19a759b8fc8
   slot_hash: 91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc
   author:
     model: gpt-6-luna
@@ -1335,17 +1313,17 @@ rows:
   solves:
   - solver: *id001
     blind: true
-    item_hash: 5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    item_hash: baf5c9018f9a812d30405b10e42ab82760fef3aa1a0bdefd2ad2a19a759b8fc8
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
-    item_hash: 5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    item_hash: baf5c9018f9a812d30405b10e42ab82760fef3aa1a0bdefd2ad2a19a759b8fc8
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
@@ -1390,14 +1368,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: dfff2ba40e5358b3a9011be47319cea6549c7a618963f5bbd405c2e9a4a6684b
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: dfff2ba40e5358b3a9011be47319cea6549c7a618963f5bbd405c2e9a4a6684b
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: A
     seconds: 3
     agrees: true
@@ -1444,14 +1422,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: 2efa1ee86ea91f77bd1b3227ce31e8a879c7e6aefe49539221ec67de4b0d48a6
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: A
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: 2efa1ee86ea91f77bd1b3227ce31e8a879c7e6aefe49539221ec67de4b0d48a6
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: A
     seconds: 3
     agrees: true
@@ -1498,14 +1476,14 @@ rows:
   - solver: *id001
     blind: true
     item_hash: 20d68cc59fcc8d2ed9be6a4e61961d54ab2837751422790717470ca0378584c3
-    sealed_sha256: 66306aecbf5595c614f50e349279fc4690360b30842716b24444679cab1cecbb
+    sealed_sha256: 08e933c774f0610e72a3327d3a759a25ceaaca0fe6656b5add53cc7745d03edd
     answer: C
     seconds: 3
     agrees: true
   - solver: *id002
     blind: true
     item_hash: 20d68cc59fcc8d2ed9be6a4e61961d54ab2837751422790717470ca0378584c3
-    sealed_sha256: 865ee6ac7d70fcf60704c696876b64b421580bb990edc5a73a609070f24d8058
+    sealed_sha256: c4eccd26bf8850f9efbc0f392f988f523a6bac5be16f32ba15706da2a317d362
     answer: C
     seconds: 3
     agrees: true
@@ -1513,7 +1491,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q01
   response_format: choice-4
-  item_hash: f252b319f9a5d665c38cb535598eaf3dae6850fc438af06cdc90f09a1618a3cf
+  item_hash: c8dd77ef1acd1d40f02e0482af19817d3be89122d8b928f79165074bca915d02
   slot_hash: a3430d8d91aa5f9e8592693607743f5790df33ee7ce01959da7bac995a18b0d7
   author:
     model: gpt-6-luna
@@ -1554,26 +1532,26 @@ rows:
       line: gpt-astra
       family: openai
     blind: true
-    item_hash: f252b319f9a5d665c38cb535598eaf3dae6850fc438af06cdc90f09a1618a3cf
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: c8dd77ef1acd1d40f02e0482af19817d3be89122d8b928f79165074bca915d02
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: &id004
       model: gpt-6.1-terra
       line: gpt-terra
       family: openai
     blind: true
-    item_hash: f252b319f9a5d665c38cb535598eaf3dae6850fc438af06cdc90f09a1618a3cf
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: c8dd77ef1acd1d40f02e0482af19817d3be89122d8b928f79165074bca915d02
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q02
   response_format: choice-4
-  item_hash: 00ebc7835c376bb1846f87061ae59738e8b6124efa0217e2295cba150a076a6d
+  item_hash: 40c4753f9be20b799094e787e18fc0bfd8a46b9bcb2656349c892d9655ec8520
   slot_hash: 65ce64423b58bfdbb3d28083c1123526dda6237652e13dfe8f3115472310f26b
   author:
     model: gpt-6-luna
@@ -1611,15 +1589,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 00ebc7835c376bb1846f87061ae59738e8b6124efa0217e2295cba150a076a6d
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 40c4753f9be20b799094e787e18fc0bfd8a46b9bcb2656349c892d9655ec8520
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: C
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 00ebc7835c376bb1846f87061ae59738e8b6124efa0217e2295cba150a076a6d
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 40c4753f9be20b799094e787e18fc0bfd8a46b9bcb2656349c892d9655ec8520
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: C
     seconds: 2
     agrees: true
@@ -1627,7 +1605,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q03
   response_format: choice-4
-  item_hash: 0ef7e9e9e413240efc8b47fb5872bb4c61ddeaca06a68eed185b4b65a8608417
+  item_hash: bfb790e6d8ae0b6eb4fe66b03b65b7aabbe8ec5b16e7b6689b38bedb8aa5e003
   slot_hash: 56e6203488a078274c4b467b3c323d1846cb85988dca146edf3c433a608e6aba
   author:
     model: gpt-6-luna
@@ -1665,23 +1643,23 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 0ef7e9e9e413240efc8b47fb5872bb4c61ddeaca06a68eed185b4b65a8608417
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: bfb790e6d8ae0b6eb4fe66b03b65b7aabbe8ec5b16e7b6689b38bedb8aa5e003
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 0ef7e9e9e413240efc8b47fb5872bb4c61ddeaca06a68eed185b4b65a8608417
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: bfb790e6d8ae0b6eb4fe66b03b65b7aabbe8ec5b16e7b6689b38bedb8aa5e003
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q04
   response_format: choice-4
-  item_hash: 93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd
+  item_hash: 79112ac5fd590b698a649642e9a1718a1abf01cd4c72bce907b1b6fd82647754
   slot_hash: 2ef2c8aa5178044272f69e29b3201bd27b54354937303165c2484fdac7e7c09a
   author:
     model: gpt-6-luna
@@ -1719,15 +1697,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 79112ac5fd590b698a649642e9a1718a1abf01cd4c72bce907b1b6fd82647754
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: C
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 93b674d75f1ae8467e154761309aa3cfcc7e1165fa0c7ce875510d0a944183dd
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 79112ac5fd590b698a649642e9a1718a1abf01cd4c72bce907b1b6fd82647754
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: C
     seconds: 4
     agrees: true
@@ -1735,7 +1713,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q05
   response_format: choice-4
-  item_hash: 944fbb7849de84d3c4ee7f4e50797d3b3be07d1ced2618a0ec3c22af83d816d3
+  item_hash: 55f6582e035c4bf14a0f9f546c1e80485ec9fe4b44f6cff6aa41b0807ef94e83
   slot_hash: 0518c2a3b515d295c79efb0876f51b322bf9a0fa30f143352ef8519798117120
   author:
     model: gpt-6-luna
@@ -1773,17 +1751,17 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 944fbb7849de84d3c4ee7f4e50797d3b3be07d1ced2618a0ec3c22af83d816d3
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 55f6582e035c4bf14a0f9f546c1e80485ec9fe4b44f6cff6aa41b0807ef94e83
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: B
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 944fbb7849de84d3c4ee7f4e50797d3b3be07d1ced2618a0ec3c22af83d816d3
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 55f6582e035c4bf14a0f9f546c1e80485ec9fe4b44f6cff6aa41b0807ef94e83
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: B
-    seconds: 3
+    seconds: 4
     agrees: true
   status: checked
   adjudication: null
@@ -1828,14 +1806,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 5216bf739d30de1beaa69dff3a2c17348e9d76edb8e5a869d786a7bf7e2e0296
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 5216bf739d30de1beaa69dff3a2c17348e9d76edb8e5a869d786a7bf7e2e0296
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
     seconds: 3
     agrees: true
@@ -1882,14 +1860,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 060191e9f0c996f8f44682f0ee96e96f7731224211665f04c90f48da3f8c624a
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 060191e9f0c996f8f44682f0ee96e96f7731224211665f04c90f48da3f8c624a
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
     seconds: 2
     agrees: true
@@ -1936,14 +1914,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: b551f9d8197cd8c715a92097b828e5a7b7619cbcdd2f4a67317a9c87b563e041
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
     item_hash: b551f9d8197cd8c715a92097b828e5a7b7619cbcdd2f4a67317a9c87b563e041
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
     seconds: 2
     agrees: true
@@ -1951,7 +1929,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q09
   response_format: choice-4
-  item_hash: a1a735a47aaa96fc8a65a6ac03322b0735b1038a44b9101a74674f3f867757c3
+  item_hash: 88d16946018734f168ce095e07915d58354b652f208ab3e46fff3ebf155b3d3e
   slot_hash: a74d4b37c40112d7f971f1c4ef3869b9b6ed741d2bc51f39f60673f54fa67547
   author:
     model: gpt-6-luna
@@ -1989,17 +1967,17 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: a1a735a47aaa96fc8a65a6ac03322b0735b1038a44b9101a74674f3f867757c3
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 88d16946018734f168ce095e07915d58354b652f208ab3e46fff3ebf155b3d3e
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 3
+    seconds: 42
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: a1a735a47aaa96fc8a65a6ac03322b0735b1038a44b9101a74674f3f867757c3
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 88d16946018734f168ce095e07915d58354b652f208ab3e46fff3ebf155b3d3e
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -2044,14 +2022,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: da78297fac4f894188727c12f4da0ae7ddc4952fb575c86310473757e1b56486
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: C
-    seconds: 3
+    seconds: 5
     agrees: true
   - solver: *id004
     blind: true
     item_hash: da78297fac4f894188727c12f4da0ae7ddc4952fb575c86310473757e1b56486
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: C
     seconds: 3
     agrees: true
@@ -2098,16 +2076,16 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 2cfddab232cfafb6e8fbcd56a7620ad913ddbefc2923b1776d48d53ca7293726
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
-    seconds: 8
+    seconds: 13
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 2cfddab232cfafb6e8fbcd56a7620ad913ddbefc2923b1776d48d53ca7293726
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
-    seconds: 7
+    seconds: 12
     agrees: true
   status: checked
   adjudication: null
@@ -2152,14 +2130,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 0bb1a07ccf50d2f9d7722753d8c4435e48402f1f623868066c5071431cc57a5d
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: B
     seconds: 6
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 0bb1a07ccf50d2f9d7722753d8c4435e48402f1f623868066c5071431cc57a5d
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: B
     seconds: 7
     agrees: true
@@ -2206,16 +2184,16 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 22c4c585f853cbb0398537b82be65e3d17d84fdc51324633b89d13c3870bf1f4
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 22c4c585f853cbb0398537b82be65e3d17d84fdc51324633b89d13c3870bf1f4
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
@@ -2260,22 +2238,22 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 0f26c42c96cd644f50e42f5e70dcc90fd86e74da78420d50018e520c5e758f21
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 5
+    seconds: 3
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 0f26c42c96cd644f50e42f5e70dcc90fd86e74da78420d50018e520c5e758f21
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
-    seconds: 3
+    seconds: 4
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q15
   response_format: choice-4
-  item_hash: aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78
+  item_hash: a9e9583e054ab9b664abac0f9de088cf448cf7f591d6a2108a04e1a9a8c741fb
   slot_hash: 9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423
   author:
     model: gpt-6-luna
@@ -2313,15 +2291,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: a9e9583e054ab9b664abac0f9de088cf448cf7f591d6a2108a04e1a9a8c741fb
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: a9e9583e054ab9b664abac0f9de088cf448cf7f591d6a2108a04e1a9a8c741fb
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
     seconds: 4
     agrees: true
@@ -2329,7 +2307,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q16
   response_format: choice-4
-  item_hash: 9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37
+  item_hash: 7dade13d7da3787d8f31b5882d35e246f75ff0537df247ba34807256180ccd77
   slot_hash: c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559
   author:
     model: gpt-6-luna
@@ -2367,15 +2345,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 7dade13d7da3787d8f31b5882d35e246f75ff0537df247ba34807256180ccd77
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 7dade13d7da3787d8f31b5882d35e246f75ff0537df247ba34807256180ccd77
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
     seconds: 3
     agrees: true
@@ -2383,7 +2361,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q17
   response_format: choice-4
-  item_hash: e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14
+  item_hash: be58f5fb9b50432cee04ea17378ce18634962483c1ac713c975426ee66a46f6c
   slot_hash: a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36
   author:
     model: gpt-6-luna
@@ -2421,23 +2399,23 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: be58f5fb9b50432cee04ea17378ce18634962483c1ac713c975426ee66a46f6c
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: B
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: e4f3520986846dc7b2eb1462d1914b9a92d95475ee7aad05681b9dc0298fad14
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: be58f5fb9b50432cee04ea17378ce18634962483c1ac713c975426ee66a46f6c
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: B
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q18
   response_format: choice-4
-  item_hash: 7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a
+  item_hash: 1352e21a99977eb3a3300a385971c45cd9cf10d1d2b68d5773e986b14b9cf953
   slot_hash: 4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a
   author:
     model: gpt-6-luna
@@ -2475,15 +2453,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 1352e21a99977eb3a3300a385971c45cd9cf10d1d2b68d5773e986b14b9cf953
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 1352e21a99977eb3a3300a385971c45cd9cf10d1d2b68d5773e986b14b9cf953
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: B
     seconds: 3
     agrees: true
@@ -2491,7 +2469,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q19
   response_format: choice-4
-  item_hash: d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d
+  item_hash: 40925dcc93403bfcccce29b130e0dc8d43fa7d62fcc4c31c4d61dbb8b144c7ca
   slot_hash: 3acfa803bb584e56771774d29131bda4a2a2a15e35de921a51c1ed72619700fe
   author:
     model: gpt-6-luna
@@ -2529,15 +2507,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 40925dcc93403bfcccce29b130e0dc8d43fa7d62fcc4c31c4d61dbb8b144c7ca
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: d69c2c038792d0be87b0ac37d0a71cd79c79fd71a1b3e79b09bbd4ec4ff5ce0d
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 40925dcc93403bfcccce29b130e0dc8d43fa7d62fcc4c31c4d61dbb8b144c7ca
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
     seconds: 3
     agrees: true
@@ -2545,7 +2523,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q20
   response_format: choice-4
-  item_hash: 60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5
+  item_hash: e40831f9ce7379fc6607565070552d6fcae412daa926971a27e7843ac7d69d2d
   slot_hash: f57debd19c52fc6d764d43602f94f8e3a0d16c096deac3195612d2cd30b506fb
   author:
     model: gpt-6-luna
@@ -2583,23 +2561,23 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: e40831f9ce7379fc6607565070552d6fcae412daa926971a27e7843ac7d69d2d
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 60c89127b5e2f0d96593f5d780c8aa72b4f4b38c15233083d85d0366a46a55d5
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: e40831f9ce7379fc6607565070552d6fcae412daa926971a27e7843ac7d69d2d
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q21
   response_format: choice-4
-  item_hash: e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f
+  item_hash: b47db4cf7dc86bb485ce48ef9d2ff547fc3911bf238579789e2aef8c53d1bf2e
   slot_hash: d89c4cc87aa6b566afa0c5b15de4b80b927212aca661aeb63dcf21cfd8ef47a8
   author:
     model: gpt-6-luna
@@ -2637,23 +2615,23 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: b47db4cf7dc86bb485ce48ef9d2ff547fc3911bf238579789e2aef8c53d1bf2e
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: C
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: e1ff2621a57f03795bd505cee3a36d49488926a1e673bc1ba5c408c27a3ea41f
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: b47db4cf7dc86bb485ce48ef9d2ff547fc3911bf238579789e2aef8c53d1bf2e
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: C
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q22
   response_format: choice-4
-  item_hash: 0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475
+  item_hash: e5319f8941a05a934e4014b8b67262a6645311b49b58c28d06997f114db223e7
   slot_hash: 5c45c1bb4296f9f9ba1da87460b2ff3364b695ddf61aef1d547e79279e05ca6a
   author:
     model: gpt-6-luna
@@ -2691,15 +2669,15 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: e5319f8941a05a934e4014b8b67262a6645311b49b58c28d06997f114db223e7
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: C
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 0236aecba03d248083ea5970dc1f306b74598787255dbfb222bea41b9fb1c475
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: e5319f8941a05a934e4014b8b67262a6645311b49b58c28d06997f114db223e7
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: C
     seconds: 3
     agrees: true
@@ -2707,7 +2685,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-lower-q23
   response_format: choice-4
-  item_hash: 307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c
+  item_hash: 79222402f60017f3b4030c230b04a201c61b9e165251989ffd0d5462d28b15cd
   slot_hash: 153ad44ea03c90d2a084b06d72a083b37969b556389ed1c28b44a6e0d8d46ba9
   author:
     model: gpt-6-luna
@@ -2745,23 +2723,23 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    item_hash: 79222402f60017f3b4030c230b04a201c61b9e165251989ffd0d5462d28b15cd
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   - solver: *id004
     blind: true
-    item_hash: 307d1909ebb85342f9813e88987ef3c9e5c9dbcc131e902466dd7c4b04c2e33c
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 79222402f60017f3b4030c230b04a201c61b9e165251989ffd0d5462d28b15cd
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-lower-q24
   response_format: choice-4
-  item_hash: 7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653
+  item_hash: 66e13e7dc20323f01947d6c150a1f96368e23b8c9aae5df1b3168321667d8e68
   slot_hash: 7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850
   author:
     model: gpt-6-luna
@@ -2799,28 +2777,20 @@ rows:
   solves:
   - solver: *id003
     blind: true
-    item_hash: 7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
-    answer: D
-    seconds: 4
-    agrees: true
-  - solver: *id004
-    blind: true
-    item_hash: 7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    item_hash: 66e13e7dc20323f01947d6c150a1f96368e23b8c9aae5df1b3168321667d8e68
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
     seconds: 3
     agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 66e13e7dc20323f01947d6c150a1f96368e23b8c9aae5df1b3168321667d8e68
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
+    answer: D
+    seconds: 2
+    agrees: true
   status: checked
-  adjudication:
-    id: sat-3-A006
-    by:
-    - gpt-6.2-sol
-    date: '2026-12-22'
-    outcome: item-revised
-    supersedes_hash: dfaf1eb1ff70b08e234d206d03e9ab27c9d5cd9f6b7cef530b0f7ea79a6e698c
-    superseded_dissenting_lines: []
-    rationale: timed3-second.md establishes that the lever was already fitted before the team's report
+  adjudication: null
 - item: sat-3-r2-lower-q25
   response_format: choice-4
   item_hash: 3e313b248343ea91cd3a7efa22ba2c5cfd19412c5cd44f41b5f197ef5b0baccf
@@ -2862,14 +2832,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 3e313b248343ea91cd3a7efa22ba2c5cfd19412c5cd44f41b5f197ef5b0baccf
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: A
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 3e313b248343ea91cd3a7efa22ba2c5cfd19412c5cd44f41b5f197ef5b0baccf
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: A
     seconds: 3
     agrees: true
@@ -2916,16 +2886,16 @@ rows:
   - solver: *id003
     blind: true
     item_hash: 43c3f5aa65345231c6886380e53cca55b265cb195d7e1391aeb4045fb6c34862
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: B
     seconds: 3
     agrees: true
   - solver: *id004
     blind: true
     item_hash: 43c3f5aa65345231c6886380e53cca55b265cb195d7e1391aeb4045fb6c34862
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: B
-    seconds: 5
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -2970,14 +2940,14 @@ rows:
   - solver: *id003
     blind: true
     item_hash: dfacdd0b706dacd7233069aaf897f0997f90acdaa49f7c53093d4524be07c8af
-    sealed_sha256: f9458cc20fa4464a2ae497f9f18fe66a3f956176f93f253a13f15206919730a2
+    sealed_sha256: 6c6f5ab32d29b6722ecc2361bf5588dcfa70a542743376c3b73a232ed31ca95c
     answer: D
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id004
     blind: true
     item_hash: dfacdd0b706dacd7233069aaf897f0997f90acdaa49f7c53093d4524be07c8af
-    sealed_sha256: 8fd153afe94abda323263875f4b418e3e65c438f4260d0fe655c5049acb743ec
+    sealed_sha256: 2cf4bea93cfe37db03ee1ec3003c6bc9a7c0a4fa4e2f460251d5a11efa6f5685
     answer: D
     seconds: 3
     agrees: true
@@ -2985,7 +2955,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q01
   response_format: choice-4
-  item_hash: 8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19
+  item_hash: f68178a6fa09b038de84540502679ec1c9de73c352a02f1d7b4de406e68124bb
   slot_hash: dc528e9b65de30899d3294851db6becc9fe59406d850ffc73dfc72ed09984ee3
   author:
     model: gpt-6-luna
@@ -3026,8 +2996,8 @@ rows:
       line: gpt-astra
       family: openai
     blind: true
-    item_hash: 8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: f68178a6fa09b038de84540502679ec1c9de73c352a02f1d7b4de406e68124bb
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: D
     seconds: 3
     agrees: true
@@ -3036,8 +3006,8 @@ rows:
       line: gpt-terra
       family: openai
     blind: true
-    item_hash: 8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: f68178a6fa09b038de84540502679ec1c9de73c352a02f1d7b4de406e68124bb
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: D
     seconds: 2
     agrees: true
@@ -3045,7 +3015,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q02
   response_format: choice-4
-  item_hash: 92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8
+  item_hash: 17b84295e201937908d73ffe0cc977782974f465d13b638ed6f1a786a5498930
   slot_hash: 1af153cc1dd41684e769c96ba288a10eb906b10b2c095516cd1f35994a9f611d
   author:
     model: gpt-6-luna
@@ -3083,15 +3053,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 17b84295e201937908d73ffe0cc977782974f465d13b638ed6f1a786a5498930
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 17b84295e201937908d73ffe0cc977782974f465d13b638ed6f1a786a5498930
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
     seconds: 3
     agrees: true
@@ -3099,7 +3069,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q03
   response_format: choice-4
-  item_hash: 8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4
+  item_hash: a06566916410295f266ba5f8bafd931b4bc580e89c22e84fc356d7fc13e2efc4
   slot_hash: 4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5
   author:
     model: gpt-6-luna
@@ -3137,15 +3107,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: a06566916410295f266ba5f8bafd931b4bc580e89c22e84fc356d7fc13e2efc4
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 8bd64f54ac41e422281147d724904b55cb96535ffb9452b6435c983a8f20b0a4
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: a06566916410295f266ba5f8bafd931b4bc580e89c22e84fc356d7fc13e2efc4
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
     seconds: 2
     agrees: true
@@ -3153,7 +3123,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q04
   response_format: choice-4
-  item_hash: 4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff
+  item_hash: 8640c03f30de71cdde6e0dbd928f5afcc711f73ba57d6b05c4c0e6a5c840c166
   slot_hash: ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c
   author:
     model: gpt-6-luna
@@ -3191,17 +3161,17 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 8640c03f30de71cdde6e0dbd928f5afcc711f73ba57d6b05c4c0e6a5c840c166
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 8640c03f30de71cdde6e0dbd928f5afcc711f73ba57d6b05c4c0e6a5c840c166
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 2
+    seconds: 4
     agrees: true
   status: checked
   adjudication: null
@@ -3246,14 +3216,14 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 3cc7f1e2d68fd77956e22cb5700e1b10ad1eee4af30771d9390cae3ec7b19318
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 3cc7f1e2d68fd77956e22cb5700e1b10ad1eee4af30771d9390cae3ec7b19318
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
     seconds: 2
     agrees: true
@@ -3300,14 +3270,14 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 8a0a3dfcf73b62332a8bb41c57c7472549079b2b69ef148f384e2ae1b9fffcd7
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 8a0a3dfcf73b62332a8bb41c57c7472549079b2b69ef148f384e2ae1b9fffcd7
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
     seconds: 2
     agrees: true
@@ -3354,14 +3324,14 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 5eb0b3b72e662c345c26184ebf454a237c9807abf058b16005baf2a0e98a9af1
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: D
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 5eb0b3b72e662c345c26184ebf454a237c9807abf058b16005baf2a0e98a9af1
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: D
     seconds: 2
     agrees: true
@@ -3369,7 +3339,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q08
   response_format: choice-4
-  item_hash: 6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654
+  item_hash: 1c5710e4ade5837095c26dc32e8986d6fae7f7abe97aa72c769d4b0e25aa2329
   slot_hash: 0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858
   author:
     model: gpt-6-luna
@@ -3407,15 +3377,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 1c5710e4ade5837095c26dc32e8986d6fae7f7abe97aa72c769d4b0e25aa2329
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 1c5710e4ade5837095c26dc32e8986d6fae7f7abe97aa72c769d4b0e25aa2329
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
     seconds: 2
     agrees: true
@@ -3423,7 +3393,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q09
   response_format: choice-4
-  item_hash: f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730
+  item_hash: 03c8005997f729bcc7831946b590f962687c93d813a06b916424842f4ecf2e6a
   slot_hash: ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678
   author:
     model: gpt-6-luna
@@ -3461,20 +3431,29 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 03c8005997f729bcc7831946b590f962687c93d813a06b916424842f4ecf2e6a
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: D
-    seconds: 5
+    seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 03c8005997f729bcc7831946b590f962687c93d813a06b916424842f4ecf2e6a
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: D
     seconds: 3
     agrees: true
   status: checked
-  adjudication: null
+  adjudication:
+    id: sat-3-A011
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-24'
+    outcome: item-revised
+    supersedes_hash: 3d146d342fc62cbc85b478081b956c3fe4852ed5fe8324053656fd511fa43ba7
+    superseded_dissenting_lines: []
+    rationale: ../batch/timed-directions-1-2.md (8c06d1356). The question supplied the important features
+      of the display. It now asks about the comparison without naming those features.
 - item: sat-3-r2-upper-q10
   response_format: choice-4
   item_hash: 406d31f2614fe925b543ace7257f1a5f88548bf434ed811e521dfde00003b301
@@ -3516,16 +3495,16 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 406d31f2614fe925b543ace7257f1a5f88548bf434ed811e521dfde00003b301
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 406d31f2614fe925b543ace7257f1a5f88548bf434ed811e521dfde00003b301
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
@@ -3570,16 +3549,16 @@ rows:
   - solver: *id005
     blind: true
     item_hash: dce79c86ca30e7217cdeda9bcd93a3d2e544caf797f55a22a28ab3e3a0181a9b
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
-    seconds: 11
+    seconds: 6
     agrees: true
   - solver: *id006
     blind: true
     item_hash: dce79c86ca30e7217cdeda9bcd93a3d2e544caf797f55a22a28ab3e3a0181a9b
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 10
+    seconds: 7
     agrees: true
   status: checked
   adjudication: null
@@ -3624,16 +3603,16 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 0e4c24139a99b6b33bf39591b5b8cf729183689ee771a4a261a54843aac547bf
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
-    seconds: 6
+    seconds: 7
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 0e4c24139a99b6b33bf39591b5b8cf729183689ee771a4a261a54843aac547bf
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
-    seconds: 7
+    seconds: 6
     agrees: true
   status: checked
   adjudication:
@@ -3687,19 +3666,28 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 6b35910c145ecb053baa49b8065c8d1a56bcf65611531cc045c322d3e3d3aec4
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 6b35910c145ecb053baa49b8065c8d1a56bcf65611531cc045c322d3e3d3aec4
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
-  adjudication: null
+  adjudication:
+    id: sat-3-A012
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-24'
+    outcome: item-revised
+    supersedes_hash: 0aa1a151701ee68e84d61b45e3a57779362cf5b854074e93256f3dc7e8d8a364
+    superseded_dissenting_lines: []
+    rationale: ../batch/timed-directions-1-2.md (8c06d1356). The intermediate direction repeated wording
+      about the buyers from the answer. The original neutral instruction was restored.
 - item: sat-3-r2-upper-q14
   response_format: choice-4
   item_hash: 114bc74611d1175875030b8a792b7e1237af77cdd758d9faa552ed9c3d26890d
@@ -3741,22 +3729,22 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 114bc74611d1175875030b8a792b7e1237af77cdd758d9faa552ed9c3d26890d
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
-    seconds: 3
+    seconds: 4
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 114bc74611d1175875030b8a792b7e1237af77cdd758d9faa552ed9c3d26890d
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q15
   response_format: choice-4
-  item_hash: ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f
+  item_hash: 48e69bdf319cc43a46a971dab7e836db73aebba11b606a0aa01ca5602075bcee
   slot_hash: 9fa40de21a28de9631362acd49f108939524a24c6c5d3c06ac426862ab7d2e93
   author:
     model: gpt-6-luna
@@ -3794,23 +3782,32 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 48e69bdf319cc43a46a971dab7e836db73aebba11b606a0aa01ca5602075bcee
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
-    seconds: 7
+    seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: ae1cf4c56bc72f60c268f5f06628baa9fd18a091c5aa2577e8c53f064c3ccd4f
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 48e69bdf319cc43a46a971dab7e836db73aebba11b606a0aa01ca5602075bcee
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
-  adjudication: null
+  adjudication:
+    id: sat-3-A013
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-24'
+    outcome: item-revised
+    supersedes_hash: a5035933888d5d927e3389cd1a64da3f0c48608ce4a2e67f5c13cb1de12d6e0c
+    superseded_dissenting_lines: []
+    rationale: ../batch/timed-directions-1-2.md (1d8cd3a25). The introduction repeated the statement to
+      be completed. The new context removes the repetition and the explanation refers to the actual verb.
 - item: sat-3-r2-upper-q16
   response_format: choice-4
-  item_hash: 96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e
+  item_hash: 9720cef471970b85dda1b03733216f442b9439149435327d76c1ebd5f2e4e75c
   slot_hash: cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6
   author:
     model: gpt-6-luna
@@ -3848,23 +3845,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 9720cef471970b85dda1b03733216f442b9439149435327d76c1ebd5f2e4e75c
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: D
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 9720cef471970b85dda1b03733216f442b9439149435327d76c1ebd5f2e4e75c
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: D
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q17
   response_format: choice-4
-  item_hash: 16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634
+  item_hash: c48a60ccfd9ff3346c8a4d6747e2d6d180fd213895fd8da33b453a08131b04a3
   slot_hash: 24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c
   author:
     model: gpt-6-luna
@@ -3902,23 +3899,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: c48a60ccfd9ff3346c8a4d6747e2d6d180fd213895fd8da33b453a08131b04a3
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: c48a60ccfd9ff3346c8a4d6747e2d6d180fd213895fd8da33b453a08131b04a3
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q18
   response_format: choice-4
-  item_hash: 3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44
+  item_hash: c548fcfed271887f270495892987b65fb948c832a9be6b06043bdcaec131a805
   slot_hash: 1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747
   author:
     model: gpt-6-luna
@@ -3956,23 +3953,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: c548fcfed271887f270495892987b65fb948c832a9be6b06043bdcaec131a805
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
     seconds: 5
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: c548fcfed271887f270495892987b65fb948c832a9be6b06043bdcaec131a805
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q19
   response_format: choice-4
-  item_hash: ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5
+  item_hash: b4b02d349131c92210a606d57f9b1e056634ed3fd3e50f29ee4060b3657f6635
   slot_hash: d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4
   author:
     model: gpt-6-luna
@@ -4010,23 +4007,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: b4b02d349131c92210a606d57f9b1e056634ed3fd3e50f29ee4060b3657f6635
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: b4b02d349131c92210a606d57f9b1e056634ed3fd3e50f29ee4060b3657f6635
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q20
   response_format: choice-4
-  item_hash: f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc
+  item_hash: 1ca599f09caadb498be396b060ed0dc4471304608d9aa2dbd5788685e4610c08
   slot_hash: 63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16
   author:
     model: gpt-6-luna
@@ -4064,15 +4061,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 1ca599f09caadb498be396b060ed0dc4471304608d9aa2dbd5788685e4610c08
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: D
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 1ca599f09caadb498be396b060ed0dc4471304608d9aa2dbd5788685e4610c08
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: D
     seconds: 3
     agrees: true
@@ -4080,7 +4077,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q21
   response_format: choice-4
-  item_hash: 66e3fb25446c3ded353805c2e0372f1e01daae6048a430b27d18ced7b5411141
+  item_hash: 203a7500621c91e1e1f42563e154e3e5af8ec1d4f4cd20c9819b782b6beb6439
   slot_hash: 5c4efe0812fb211f3f2753963be2c088f4d2844d8b6f3ee4664ea63661ef49af
   author:
     model: gpt-6-luna
@@ -4118,23 +4115,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 66e3fb25446c3ded353805c2e0372f1e01daae6048a430b27d18ced7b5411141
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 203a7500621c91e1e1f42563e154e3e5af8ec1d4f4cd20c9819b782b6beb6439
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
     seconds: 4
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 66e3fb25446c3ded353805c2e0372f1e01daae6048a430b27d18ced7b5411141
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 203a7500621c91e1e1f42563e154e3e5af8ec1d4f4cd20c9819b782b6beb6439
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q22
   response_format: choice-4
-  item_hash: f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d
+  item_hash: f95f338ac14c9b2161da1f23c8e11686ee2884e3c0cf63d4af36a223fd8d4766
   slot_hash: 29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004
   author:
     model: gpt-6-luna
@@ -4172,15 +4169,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: f95f338ac14c9b2161da1f23c8e11686ee2884e3c0cf63d4af36a223fd8d4766
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: f95f338ac14c9b2161da1f23c8e11686ee2884e3c0cf63d4af36a223fd8d4766
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
     seconds: 2
     agrees: true
@@ -4188,7 +4185,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q23
   response_format: choice-4
-  item_hash: d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd
+  item_hash: a57e8943b067d185949c1980ca813bb4f334381e22f9e78415113b11b9682c8f
   slot_hash: a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77
   author:
     model: gpt-6-luna
@@ -4226,23 +4223,23 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: a57e8943b067d185949c1980ca813bb4f334381e22f9e78415113b11b9682c8f
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: a57e8943b067d185949c1980ca813bb4f334381e22f9e78415113b11b9682c8f
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-r2-upper-q24
   response_format: choice-4
-  item_hash: 4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7
+  item_hash: 271de4c77b89b483dfddbec15f56ee586c9dab47c406012806953abf2e28456b
   slot_hash: f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e
   author:
     model: gpt-6-luna
@@ -4280,15 +4277,15 @@ rows:
   solves:
   - solver: *id005
     blind: true
-    item_hash: 4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    item_hash: 271de4c77b89b483dfddbec15f56ee586c9dab47c406012806953abf2e28456b
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
-    item_hash: 4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    item_hash: 271de4c77b89b483dfddbec15f56ee586c9dab47c406012806953abf2e28456b
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
     seconds: 2
     agrees: true
@@ -4335,16 +4332,16 @@ rows:
   - solver: *id005
     blind: true
     item_hash: 7b4b3ccdca8bd3732ee1bc6a4e8a37106115923950054430fee06ed7846215b1
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: A
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: 7b4b3ccdca8bd3732ee1bc6a4e8a37106115923950054430fee06ed7846215b1
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: A
-    seconds: 3
+    seconds: 2
     agrees: true
   status: checked
   adjudication: null
@@ -4389,14 +4386,14 @@ rows:
   - solver: *id005
     blind: true
     item_hash: ea7fa56f96d0558db31377045faf821a7b758ab729adc6ad7b0f245aef3603a7
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: B
     seconds: 3
     agrees: true
   - solver: *id006
     blind: true
     item_hash: ea7fa56f96d0558db31377045faf821a7b758ab729adc6ad7b0f245aef3603a7
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: B
     seconds: 2
     agrees: true
@@ -4443,14 +4440,14 @@ rows:
   - solver: *id005
     blind: true
     item_hash: e893fa4c5eef75ff720f6ec8a83aceeee2d452c7796421ea74f58980bf14954e
-    sealed_sha256: 970e38acfefdcd6e3f40db02a4339d85615368f9bd914abdf0c9b7dd26d4b076
+    sealed_sha256: d12a33662949dbeed0db76a34cd49705a8a9056070faa74d55512f6f0ca4d06b
     answer: C
     seconds: 4
     agrees: true
   - solver: *id006
     blind: true
     item_hash: e893fa4c5eef75ff720f6ec8a83aceeee2d452c7796421ea74f58980bf14954e
-    sealed_sha256: 97599abce5e595c4f1fbdf721c38aee82daf11ddb4ac5c2a1eea1400f7a197d2
+    sealed_sha256: f4603d0752bdc6996fc52f1f2d833ee584fe3aa31797bfa1907e8d66f12e4c25
     answer: C
     seconds: 2
     agrees: true
@@ -5746,9 +5743,9 @@ rows:
       family: openai
     blind: true
     item_hash: 7e0dd5db4f261ce3330931f09a3d8075b9d7a0a012c4adb5012fcf866d890ec9
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: A
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: &id010
       model: gpt-6.1-terra
@@ -5756,7 +5753,7 @@ rows:
       family: openai
     blind: true
     item_hash: 7e0dd5db4f261ce3330931f09a3d8075b9d7a0a012c4adb5012fcf866d890ec9
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: A
     seconds: 3
     agrees: true
@@ -5805,16 +5802,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 1d19a4df0706bbc0420a21552fada5cb78e37fc10d6e4ba67b6bb2715910ad5c
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: A
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 1d19a4df0706bbc0420a21552fada5cb78e37fc10d6e4ba67b6bb2715910ad5c
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: A
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -5861,16 +5858,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 6907074a0e45503e9a5da2cd86d9658f754ff4da42756bb04422cdf8473c4a50
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
-    seconds: 12
+    seconds: 13
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 6907074a0e45503e9a5da2cd86d9658f754ff4da42756bb04422cdf8473c4a50
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
-    seconds: 10
+    seconds: 8
     agrees: true
   status: checked
   adjudication: null
@@ -5917,16 +5914,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 6282806c86b7a9560a952bf489533b683b4f935a00c5ac51451f223a7fd16e05
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: D
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 6282806c86b7a9560a952bf489533b683b4f935a00c5ac51451f223a7fd16e05
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: D
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -5973,22 +5970,22 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 57c9a3e9dd8fb71318ca429a258ebb4647d5462deaf1dc58df05630aa95dec93
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 57c9a3e9dd8fb71318ca429a258ebb4647d5462deaf1dc58df05630aa95dec93
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
-    seconds: 4
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
 - item: sat-3-m2-lower-q06
   response_format: spr
-  item_hash: 5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724
+  item_hash: eb984971e5f67f6fd42852fcc6fadea3601487f5472414c148648395df6cd731
   slot_hash: d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc
   author:
     model: gpt-6-luna
@@ -6029,17 +6026,17 @@ rows:
   solves:
   - solver: *id009
     blind: true
-    item_hash: 5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    item_hash: eb984971e5f67f6fd42852fcc6fadea3601487f5472414c148648395df6cd731
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: '6'
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
-    item_hash: 5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    item_hash: eb984971e5f67f6fd42852fcc6fadea3601487f5472414c148648395df6cd731
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: '6'
-    seconds: 2
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -6087,14 +6084,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 1ab7fca1bb85bd109967e11b628ff1c144f9eeae91b32d44626ef1c96dd65ea7
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: '231'
-    seconds: 8
+    seconds: 5
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 1ab7fca1bb85bd109967e11b628ff1c144f9eeae91b32d44626ef1c96dd65ea7
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: '231'
     seconds: 7
     agrees: true
@@ -6151,14 +6148,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: bb0ec45413873896ecd45b1840792f0c15754e680843e3e7508424ffff465586
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: D
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: bb0ec45413873896ecd45b1840792f0c15754e680843e3e7508424ffff465586
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: D
     seconds: 3
     agrees: true
@@ -6207,14 +6204,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 67b3501424b8790085dd8fef683758b1a47d7a9c7dbe3e0d2327c38fdc6f474f
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: C
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 67b3501424b8790085dd8fef683758b1a47d7a9c7dbe3e0d2327c38fdc6f474f
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: C
     seconds: 3
     agrees: true
@@ -6263,14 +6260,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 445a686a674925aab8cbcce36fbcfbede85966219c6fe8dcc51a56fd82cb28fa
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: C
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 445a686a674925aab8cbcce36fbcfbede85966219c6fe8dcc51a56fd82cb28fa
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: C
     seconds: 3
     agrees: true
@@ -6319,14 +6316,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: dc90f1c1a88fd0cffe54ae1bbea0a5c3a5e4643caa16a2936cd874709268f83f
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: dc90f1c1a88fd0cffe54ae1bbea0a5c3a5e4643caa16a2936cd874709268f83f
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
     seconds: 3
     agrees: true
@@ -6375,14 +6372,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: b35690384a969a8e1d05728e5bb2ee5c26e74fa68990f9d7cf8b315cb3e50e67
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: A
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: b35690384a969a8e1d05728e5bb2ee5c26e74fa68990f9d7cf8b315cb3e50e67
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: A
     seconds: 3
     agrees: true
@@ -6431,14 +6428,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 15a59b5967bb513e8923848ff7b4a78cd1b1486c74fa3d9b37bdbb4bb4a19324
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 15a59b5967bb513e8923848ff7b4a78cd1b1486c74fa3d9b37bdbb4bb4a19324
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
     seconds: 3
     agrees: true
@@ -6487,14 +6484,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 145272955dfa3a9f3c0408e84be7bc86bb9e48a10869a577963fa31a4dde199f
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
-    seconds: 7
+    seconds: 6
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 145272955dfa3a9f3c0408e84be7bc86bb9e48a10869a577963fa31a4dde199f
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
     seconds: 7
     agrees: true
@@ -6543,16 +6540,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 567743ffe7e2fd5cfb48fe2aa5a98f06c98cae65423d3bda521443e2d23bb281
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: D
     seconds: 6
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 567743ffe7e2fd5cfb48fe2aa5a98f06c98cae65423d3bda521443e2d23bb281
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: D
-    seconds: 7
+    seconds: 8
     agrees: true
   status: checked
   adjudication: null
@@ -6599,14 +6596,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 8b533f3de96e8109d3403f758820f222d789dc5ef8e383f5eb3a573ac37f93c4
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: B
     seconds: 4
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 8b533f3de96e8109d3403f758820f222d789dc5ef8e383f5eb3a573ac37f93c4
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: B
     seconds: 3
     agrees: true
@@ -6656,14 +6653,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: b69ba35633b777063c8311a35249187b915115d53def737914ebd4886e67b41e
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: '5'
     seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: b69ba35633b777063c8311a35249187b915115d53def737914ebd4886e67b41e
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: '5'
     seconds: 3
     agrees: true
@@ -6713,14 +6710,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 5534d0ffd73c5f51e739c418366a326afbdd0e61370604741aea9e10cff1ef4c
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: '2'
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 5534d0ffd73c5f51e739c418366a326afbdd0e61370604741aea9e10cff1ef4c
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: '2'
     seconds: 3
     agrees: true
@@ -6770,14 +6767,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: '20.25'
     seconds: 4
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: '20.25'
     seconds: 3
     agrees: true
@@ -6826,14 +6823,14 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 49f53eb3ff0417fcd93f8557def17d94e11bde91cf5021884353c86dcf0b7a66
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: C
-    seconds: 4
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 49f53eb3ff0417fcd93f8557def17d94e11bde91cf5021884353c86dcf0b7a66
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: C
     seconds: 3
     agrees: true
@@ -6882,16 +6879,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 61afd2720c423068a6c30c1d739ba6b1833fb6bce8856ec95b36cd3ea8710e1e
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: A
     seconds: 4
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 61afd2720c423068a6c30c1d739ba6b1833fb6bce8856ec95b36cd3ea8710e1e
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: A
-    seconds: 4
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -6938,16 +6935,16 @@ rows:
   - solver: *id009
     blind: true
     item_hash: 7ed928cb02c1864bdfb6293413cc1be43c9b29b0061c7b0467308c1b5a2d89bf
-    sealed_sha256: 21e82b10d8dba4e64e8117e0f002a3b2c007315715d88634935a4e87e06baf18
+    sealed_sha256: 19eb1da1ae8961c89f45d985d9c32322b2c1ef7c04d6a24b8d88b528c091eef0
     answer: D
-    seconds: 5
+    seconds: 3
     agrees: true
   - solver: *id010
     blind: true
     item_hash: 7ed928cb02c1864bdfb6293413cc1be43c9b29b0061c7b0467308c1b5a2d89bf
-    sealed_sha256: 05d2263e0c4332adb800ea97d2e24ec764723d49e7c3ee4da4b05cd5cf3da06f
+    sealed_sha256: d19abb71e7b4e9ccdd047048c8e7e953f0d16f86059245fdb7e33e464ed56e39
     answer: D
-    seconds: 4
+    seconds: 3
     agrees: true
   status: checked
   adjudication: null
@@ -17297,6 +17294,910 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-3/editorial/ci-ea477885-cross.md
   findings: []
+- id: sat-3-E624
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q01
+  source_sha256: e97d339388fb5990f8db54464df21655c029b2ea6464ccb1b5dd68a4ede3946f
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E625
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q02
+  source_sha256: 56c4d197c09069d3547ccd6f9445d0930a53860f0ea2059f3d93c8d315a68a85
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E626
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q03
+  source_sha256: f51b75d74d9e2e57177ba4c645b97ccb69a1dfb7d3302ce91fcaf1a633b7ba8c
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E627
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q04
+  source_sha256: 4afc0402d1a260ee377fd0bc36c388c9e52313f06ee62603d655eea558be3f8f
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E628
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q05
+  source_sha256: bb44b091114117504c408105659417a7122d0a0e108bfc64d3bbb245c30f8e5b
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E629
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q09
+  source_sha256: 04c529b6f42d5656631376c924430b2f13bf8c2ac1fb24cf212bba9929234552
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E630
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q10
+  source_sha256: 8702185c0eb67a9cc3ec82616023dd3166370cbcdb43413448fb75657da37754
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E631
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q12
+  source_sha256: e3985b6cbae5cc94d717f38ae1454db61e3d1227a7634c89146bdf444041319e
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E632
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q01
+  source_sha256: 5f59a0393e95c47c23b2f92fe7e31dbf5346b48eea4ca81ad9df6d64cb0996d9
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E633
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q02
+  source_sha256: 756c75c3e33cb3ea047fb63bea0061462a0abcb7e846bb8028dc98bbbd396739
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E634
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q03
+  source_sha256: 0fbafdcafbc6f3798dc2c690be60d8652811e2edf1371f11b2a2009bd39b6ef5
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E635
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q04
+  source_sha256: d67cb2c25bf2a66f40e1195248910dda987d84a983d292c1a96d003ae36edc0d
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E636
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q05
+  source_sha256: 06fc1863bd49197639c32a7df681d32458876f4e7dce4f94bae1982a7dc56e05
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E637
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q09
+  source_sha256: 9d92a88b7aa5c4039853e9cd30615897c8ee7d5d3ddcb32e92b6b9d2ffb21eba
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E638
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q01
+  source_sha256: 1c90ce403c2dcd14f55d57758c2f91e59ee522bdfc56b0278e7619fc2020a417
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E639
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q02
+  source_sha256: 859ff6e6beaef414e06d15bc5e9d435415f4bd1c5ed1f3546cae19fcdd440360
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E640
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q03
+  source_sha256: 210f199c749b3932f91de1c61195ac3779da552421ada2b1c1684f0466959c4a
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E641
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q04
+  source_sha256: 18d05b5f5c3d2f2a63a86baf5ce94056ec20e6cd88cfa8add95d657d9c6220e3
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E642
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q08
+  source_sha256: f8ec0c0602c0abf55207aaff6c3a77fb52417bd50cead39164095689f84fadb1
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E643
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q09
+  source_sha256: 073f6214f573ca46357b89d3302f9365369bf88c775a455ed6060f00a55b8508
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E644
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q13
+  source_sha256: c3ee28ec1fc172621f076423bae9024dc167d468a7e637a92bee524a1c19c02f
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-8c06d135-cross.md
+  findings: []
+- id: sat-3-E645
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q16
+  source_sha256: 99524280c410a4a0cf6e9c4a0960c92c00b818dddc9b73c9390c2ac7f8b1c444
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E646
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q17
+  source_sha256: b22f10816ff7752bb2607deac637e83c543990c79ae0d2a7f4f31dc37306108a
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E647
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q18
+  source_sha256: 0ea15f5c0f0491656f5af9e617fc33d21b7c75ff577bd009cb7413035953306b
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E648
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q19
+  source_sha256: 2816ba01d9f4419d5364b6edbd6fc281cd5fba40a6b4b2cc4c6324b17bb10fcb
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E649
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q20
+  source_sha256: 0edb116aee168b224af907846ad89cce055ab10f348b4880bf5494ea0b6313cd
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E650
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q21
+  source_sha256: 107b09417878e439beacb7bd728bf75183acb1631e30b54bf23102f37c26a787
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E651
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q22
+  source_sha256: e3fd170b2e13b8e618f62c946f5cbca8f7b30148dbb9848557c1de16e2255ba4
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E652
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q23
+  source_sha256: f67b922c205e46ccf5769f2057bfef906ed1f37eb234451db495ecc014ebe26a
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E653
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q24
+  source_sha256: 5899500964b2458b05e2e91b338e7eca8bded37b1647024b7f780d1a646a8c12
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E654
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q15
+  source_sha256: f5f415f8d70f47a47965785b36a0b76acab36bd53d513edf4cfe16da1aec8252
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E655
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q16
+  source_sha256: ade7c8fec832bcf1373fed3548c53a0a8781ec09240ae8e957402c7952d4a3a3
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E656
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q17
+  source_sha256: 9835b18c98f8bad3a07ef9de25f50ce3f2393f02f44fb796c80e83c8c0ae7ca9
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings:
+  - sat-3-F376
+- id: sat-3-E657
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q18
+  source_sha256: 16959666b29da690409eb4cf1646ef4cbd3cf3a310b4665815d9855ddd13aea9
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings:
+  - sat-3-F377
+- id: sat-3-E658
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q19
+  source_sha256: d4b370600adc83a913f4b6dd3fac3d4ddff4c905cd0390f69717b17bf132c87c
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E659
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q20
+  source_sha256: 7d79ad3a40a26045f553d78b9ab52ac518bba4419521afa0ada349c82e378dd7
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E660
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q21
+  source_sha256: 21964843bc5ec5a86e7b115f7b94c59d3b9dc00e88c60f667dcbd6c5f6d5616e
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E661
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q22
+  source_sha256: 712d461894d64fdde0521c9fe87f5ead693a736bce0ab2f769eb94ae2d61d1c6
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings:
+  - sat-3-F378
+- id: sat-3-E662
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q23
+  source_sha256: 38154d6e11d60dfef4c8636475ea1d95ece144d8b432d742c87b232e9e21967e
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E663
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q24
+  source_sha256: fa7258e6ffae0bca9092c97b6b7ca5cf6d2cd8e45f9fe1a0ce3c7c5a655676a8
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E664
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q15
+  source_sha256: a2de9b2f2b9fb64ed0ea7369500d97ffd378afad48b46ca54a5c4b2daac2038f
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings:
+  - sat-3-F379
+- id: sat-3-E665
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q16
+  source_sha256: e7442517d8ebdbbb47e29d6d991432813324cba47b6bcdce2d58501ee931d1c7
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E666
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q17
+  source_sha256: e3b73910f61c568fb4d31d36839198352994147acb154bdcd0f566f5e434a8bd
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E667
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q18
+  source_sha256: a260c699255898347953da99d27f89b21cb56fe598077ff5e3a69403406188c1
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E668
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q19
+  source_sha256: 5164d5d48e0b6e3a66ade80de910a1af19bf04cbdaa125555204c83c280dbda9
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E669
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q20
+  source_sha256: ea67173f5964e3fc08a747f3359ec67cf36ef2f4e6400d8137cfc843e0020fd0
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E670
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q21
+  source_sha256: a4b7cd765113476f6a52b1c3473b22e3e10c401e6b20f11767b5e3fa9cc95e4c
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E671
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q22
+  source_sha256: b413c1fa9645d8db7a21b8dc62ee27fc95be1ae549bdf9f3df8b8a00839d0f3e
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E672
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q23
+  source_sha256: 67219fcb5aaabd47615d3c953e236a906bf1c4a5150f5a429aca977117c3bc9e
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings: []
+- id: sat-3-E673
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q24
+  source_sha256: f77ef2d47c12f86ffae8e7621c6376264270c497fc0035bca77de351fc590917
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8c06d135-cross.md
+  findings:
+  - sat-3-F380
+- id: sat-3-E674
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q05
+  source_sha256: 3ec8ab5726f500272e157342de6cd9668d55a0bb62be315e55d0829063ff70d9
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/ci-1d8cd3a2-cross.md
+  findings:
+  - sat-3-F381
+- id: sat-3-E675
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q06
+  source_sha256: c09debd5b9a673cd97207d54a2f93d5c323e0f9aa6e08f034e2a102ba4a7b359
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E676
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q09
+  source_sha256: c332c62f52bd8f499f0ba769b3f8aee5e11ba5e24c049f32eef72ed09f8b0363
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E677
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q13
+  source_sha256: b7834ee2a1638ff82ae50417a6211362c9805c423767a2a92a78861488c50b50
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E678
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q17
+  source_sha256: 329b5d1717cd79e6496311bf8feb1f7fa2f4b4f07bf3093496e6b8f1e1bc8623
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E679
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q18
+  source_sha256: b37098971fd7fcf30ca7b3b4ae33569f2179e211e65ea47a58b70171a66aca80
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E680
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q22
+  source_sha256: e6cfafe5dfab315e1e350223eaf1c023a120b6f1d1cd44dab97d3f0f2371e675
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E681
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q15
+  source_sha256: f6167158ddd447ff9cf39daea6f29f53aa13b4dc63d5d7c9014bc0f0026982c5
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-1d8cd3a2-cross.md
+  findings:
+  - sat-3-F382
+- id: sat-3-E682
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q24
+  source_sha256: 2ad48265ecbd448acc738563010f9f7d719450dcddba663edb647bdd13b13151
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-1d8cd3a2-cross.md
+  findings: []
+- id: sat-3-E683
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q05
+  source_sha256: 65b14448216fc7ba1e73b918637ef6518c078aef5d53963866e8dd08f49b2bf1
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/ci-0f5ab806-cross.md
+  findings:
+  - sat-3-F383
+- id: sat-3-E684
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q15
+  source_sha256: c5af2b8f5e560a65add4b561c8968a0644f1949ff39387071a01d9da55e34872
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-0f5ab806-cross.md
+  findings: []
+- id: sat-3-E685
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q05
+  source_sha256: a7f62cbdee8f0c1fdcdbc3b9b2dfe15c86b0b79ac983fc8c798c2d3c77c06641
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-1cbda1e4-cross.md
+  findings: []
+- id: sat-3-E686
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m2-lower-q06
+  source_sha256: 3b9a0217e35cbf75ebf507df4c3c62bc7d8565a39c139db35e260787e95a267d
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/math-b3e4c52c-cross.md
+  findings: []
+- id: sat-3-E687
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-lower-q20
+  source_sha256: 0137f43cb9278953e0828e3948937f648c55f489c86ebd39bf40e9e471114b58
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-e0415735-cross.md
+  findings: []
 findings:
 - id: sat-3-F001
   item: sat-3-r1-q01
@@ -19689,3 +20590,51 @@ findings:
   status: fixed
   summary: A is unique, but sat-1-r2-lower-q15 uses the same first-comma blank and visible comma-and cue,
     with bare and colon distractors repeated. The solution transfers as written. Rechecked in sat-3-E620.
+- id: sat-3-F376
+  item: sat-3-r2-lower-q17
+  kind: rationale
+  status: fixed
+  summary: The comma plus which attaches an explanation to the preceding conclusion. Rechecked in sat-3-E678.
+- id: sat-3-F377
+  item: sat-3-r2-lower-q18
+  kind: rationale
+  status: fixed
+  summary: The comma closes the concessive interruption. Faint but recognizable versus clearly heard is
+    awkward. Rechecked in sat-3-E679.
+- id: sat-3-F378
+  item: sat-3-r2-lower-q22
+  kind: rationale
+  status: fixed
+  summary: Tagging under both names enables retrieval under either name. For instance could also introduce
+    a concrete illustration of the tagging scheme in use. Rechecked in sat-3-E680.
+- id: sat-3-F379
+  item: sat-3-r2-upper-q15
+  kind: ambiguity
+  status: fixed
+  summary: Comma marks the introductory phrase. B omits a comma after a short, clear introductory phrase,
+    acceptable under some editorial conventions. Rechecked in sat-3-E684.
+- id: sat-3-F380
+  item: sat-3-r2-upper-q24
+  kind: rationale
+  status: fixed
+  summary: Only using both location decoding and sequence establishes the order of named stops. Rechecked
+    in sat-3-E682.
+- id: sat-3-F381
+  item: sat-3-r1-q05
+  kind: rationale
+  status: fixed
+  summary: The independent read favored A. C requires a retrospective significance the summary leaves
+    vague, and the explanation of A addresses wording that is no longer in that choice. Rechecked in sat-3-E685.
+- id: sat-3-F382
+  item: sat-3-r2-upper-q15
+  kind: rationale
+  status: fixed
+  summary: A sets off the opening because clause. The island and spectrometer peers share the introductory
+    comma convention. Their clause content and distractor structures differ. Rechecked in sat-3-E684.
+- id: sat-3-F383
+  item: sat-3-r1-q05
+  kind: duplicate
+  status: fixed
+  summary: C is the intended choice. The early flour measurement anchors a contrast with later letter
+    sorting, though what changes is the significance of the repeated hands rather than clearly that of
+    the measurement itself. Rechecked in sat-3-E685.

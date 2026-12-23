@@ -1,0 +1,22 @@
+{
+  "sat-5-r1-q09": {
+    "answer": "C",
+    "observations": "The actor retains the pause after hearing the laugh."
+  },
+  "sat-5-r1-q10": {
+    "answer": "D",
+    "observations": "Queue indicates disruption, but pre-strike arrivals and inspections make strike impact indeterminate."
+  },
+  "sat-5-r1-q11": {
+    "answer": "D",
+    "observations": "Different sources complement each other and conflicting recollections leave timing and direction uncertain."
+  },
+  "sat-5-r2-upper-q01": {
+    "answer": "D",
+    "observations": "Omitted west entrants put the reported figure below total attendance."
+  },
+  "sat-5-r2-upper-q08": {
+    "answer": "B",
+    "observations": "Watering checks and ribbon observations lead to a planned door intervention."
+  }
+}
