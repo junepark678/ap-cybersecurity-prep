@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 40a238c7da264c4984ebafc19b96ae3765c91788320774a88395ea01bdfe2e6d
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The observable leaf response makes the pulse promising for studying early development."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Her actions imply care for a custom without her stating it, making the characterization subtle."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The sources provide differing levels of firsthand detail across locations, making the account uneven."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The commissioned pieces were tailored to the requirements of their individual productions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The text introduces the inherited key and later shows its use to reach the charts."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The original mix provides a baseline for woodwind identification and listeners turning down loud passages."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The first offers original handwriting; the second lets visitors compare and handle facsimiles."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The recurring phrase and matching plan mark connect the letters to a location in the building."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "A common calendar date enables comparison; differing departure dates indicate different elapsed expedition stages."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The result directly states that seedlings given mineral X averaged more leaves."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The differences are +13, −5 and +4; the final value of 54 is one below the peak of 55."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The declines are 2, 5, 1 and 3: the largest ends Wednesday, but the final decline exceeds the preceding one."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "She shows the seam from above before purchase after customers questioned its appearance."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "Circling decreased when ultraviolet light was blocked, supporting a possible contribution in the tested species."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The introductory participial phrase is followed by a comma and correctly modifies visitors."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The essential clause identifies which plan and needs no commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The singular appositive describes proportion and must be enclosed in commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The colon introduces the direct question, and commas enclose the nonessential relative clause."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Singular cycle takes prevents, and prevent takes from collecting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "Past perfect had declined places the change before the past reference point in the final week."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Plural possessive ledgers’ and plural subject categories require complicate; singular pattern takes requires."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Still signals that despite the records’ inability to establish identity, the catalog can describe the consistency."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Even so marks the higher edge count as contrasting with the expectation based on the clearing’s warmer nights."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The cards provide sequence and the directory identifies locations, so together they establish the ordered stops."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "It accurately states the repeated fixed-block method and the contrasting count patterns."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "Synchronized sampling captures the temporary difference, but unmeasured nutrients and one storm limit causal conclusions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "It pairs resetting with the upright marker and clearing with post-storm channel flow."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

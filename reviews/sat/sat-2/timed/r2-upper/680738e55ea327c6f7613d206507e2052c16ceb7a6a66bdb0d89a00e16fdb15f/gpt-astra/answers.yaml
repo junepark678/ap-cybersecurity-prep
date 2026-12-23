@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 957d3df5dde18a14ebcdb0f09d2929ba4777614033afa5839faec17fdd113cc2
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The treatment must remove grime while protecting the softened pigment, so it should be gentle."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The mural independently confirms the same three names, which makes it corroborative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The moss lost most of its water but resumed growth after gradual rewatering. It tolerates drying, though sudden rehydration damages cells."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Rebuilding a lost feature according to its documented earlier design restores it to its former state."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The second route gets the courier to town, but the poem leaves open whether the letter arrived in time for the meeting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Crowding prompts disagreement, followed by a test of the row display and the decision to keep it on weekends."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Text 1 acknowledges benefits in some ponds and limits support to sites where effects on other insects can be monitored."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Listeners debate whether returning or sending help would honor the promise, showing that the shortened ending leaves the question open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The vote cannot establish absent delegates’ views. The note records three opposing petitions but gives neither their timing nor their signers."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment helps balance letter characteristics, and consistent handling removes the shift difference as a competing explanation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily watering led 20 to 18 near the window. The totals were 25 daily and 31 every third day, a six-survivor lead for the latter."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both increases are 36 percentage points (68−32 and 71−35). The form also changed, so the graph cannot separate the two effects."
+  elapsed_seconds: 21
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The later change fits the composer’s stated aim, but the note leaves its applicability to other performances uncertain."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The language gap left promised topic labels missing, motivating specialist review. Searchable original wording and badges preserve contributions and show review status."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The tests contradicted the prediction, and “however,” correctly introduces the second independent clause after the semicolon."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "One Alder Bay council owns the copy, so the singular possessive council’s is appropriate."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "“Who” is the subject of “had traced,” and the interrupting phrase beginning with “after” needs commas on both sides."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The complete clause ending in “protocol” introduces a list of parallel actions, so a colon fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The hypothetical past result “might have moved” takes the past perfect “had run” in the if-clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "A hypothetical talk in progress now takes “would be presenting.” The singular subject “director” takes “is” despite the parenthetical phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "With neither/nor, the closer subjects govern agreement. Singular “label” takes “records,” and plural “plots” takes “show.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The final sentence specifies what is clear (basin location) and what remains unsettled (navigability) for the same maps."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The affordable additional stops enabled advance deposits, making the final sentence a consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The seed recovered 34 meters away illustrates an instance exceeding the 30-meter threshold."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The unequal sustain at equal widths and similar sustain at different widths jointly support the conclusion that width alone is unreliable."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B preserves the hole counts, the possible lower second tone, and the uncertainty about Mara’s intent."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C covers the matched lamp model and duration, the 18% lower count, and the species shift without asserting an untested cause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
