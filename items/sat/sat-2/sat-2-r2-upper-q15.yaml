@@ -39,7 +39,7 @@ stem:
 options:
   A: because,
   B: however,
-  C: therefore,
+  C: however;
   D: although,
 key: B
 support:
@@ -49,14 +49,15 @@ support:
   convention: conjunctive-adverb-after-semicolon
 rationale:
 - type: paragraph
-  text: Choice B is correct. The second independent clause reverses the earlier forecast; “however”
-    marks that contrast and takes a comma after the semicolon.
+  text: Choice B is correct. The second independent clause reverses the earlier forecast, so “however”
+    supplies the needed contrast. After a semicolon, the conjunctive adverb takes a comma, not another
+    semicolon.
 - type: paragraph
   text: Choice A is incorrect. “Because” makes the following clause dependent, so the semicolon
     cannot join it to the preceding clause.
 - type: paragraph
-  text: Choice C is incorrect. The second clause contradicts the forecast rather than following
-    from it as a consequence.
+  text: Choice C is incorrect. “However” expresses the right contrast, but the semicolon after it
+    is incorrect; a conjunctive adverb between independent clauses takes a comma.
 - type: paragraph
   text: Choice D is incorrect. “Although” makes the clause dependent, and no main clause follows
     to complete it.
@@ -66,8 +67,8 @@ distractors:
   note: “Because” makes the following clause dependent, so the semicolon cannot join it to the preceding
     clause.
 - option: C
-  error: unsupported-consequence
-  note: The second clause contradicts the forecast rather than following from it as a consequence.
+  error: conjunctive-adverb-punctuation
+  note: “However” fits the contrast, but it must be followed by a comma here, not a semicolon.
 - option: D
   error: dependent-clause-without-main-clause
   note: “Although” makes the clause dependent, and no main clause follows to complete it.
