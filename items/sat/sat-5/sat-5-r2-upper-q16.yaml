@@ -32,43 +32,41 @@ passage:
   paragraphs:
   - During a mural restoration, conservators tested a solvent on a hidden corner before treating
     the painted surface. The surface was fragile, so they worked in small sections and checked each
-    area under neutral light. Although the solvent removed surface dust without changing the blue
-    pigment______ the team postponed its use until the test panels had fully dried.
+    area under neutral light. Although the solvent______ removed surface dust without changing the
+    blue pigment, the team postponed its use until the test panels had fully dried.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', '
-  B: '; '
-  C: ':'
-  D: ' '
+  A: ', which had been tested on a hidden corner, '
+  B: ', which had been tested on a hidden corner '
+  C: ' which had been tested on a hidden corner, '
+  D: ', which had been tested on a hidden corner; '
 key: A
 support:
   quotes:
-  - Although the solvent removed surface dust without changing the blue pigment
-  - the team postponed its use until the test panels had fully dried.
-  convention: comma-after-introductory-dependent-clause
+  - Although the solvent, which had been tested on a hidden corner, removed surface dust without changing the blue pigment, the team postponed its use until the test panels had fully dried.
+  convention: embedded-nonrestrictive-clause-boundaries
 rationale:
 - type: paragraph
-  text: Choice A is correct. Although introduces a dependent clause before the independent clause
-    “the team postponed its use.” A comma separates the introductory dependent clause from that
-    main clause.
+  text: Choice A is correct. The phrase “which had been tested on a hidden corner” adds information
+    about the solvent and needs a comma at each boundary. The comma after “pigment” separates the
+    introductory Although clause from the main clause “the team postponed its use.”
 - type: paragraph
-  text: Choice B is incorrect. The clause beginning with Although is dependent, so a semicolon
-    cannot separate it from the main clause.
+  text: Choice B is incorrect. It leaves the nonrestrictive which clause without a closing comma,
+    incorrectly enclosing the verb “removed.”
 - type: paragraph
-  text: Choice C is incorrect. A colon does not introduce an explanation after this dependent
-    clause; the main clause needs a comma boundary.
+  text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause.
 - type: paragraph
-  text: Choice D is incorrect. Without punctuation, the introductory dependent clause runs directly
-    into the main clause.
+  text: Choice D is incorrect. A semicolon cannot separate the introductory dependent clause from
+    its main clause; that boundary requires a comma.
 distractors:
 - option: B
-  error: semicolon-after-subordinator
-  note: The clause beginning with Although is dependent, so a semicolon cannot separate it from the main clause.
+  error: missing-closing-comma-for-nonrestrictive-clause
+  note: The nonrestrictive which clause needs a closing comma before “removed.”
 - option: C
-  error: colon-after-dependent-clause
-  note: A colon does not introduce an explanation after this dependent clause; the main clause needs a comma boundary.
+  error: missing-opening-comma-for-nonrestrictive-clause
+  note: The nonrestrictive which clause needs an opening comma after “solvent.”
 - option: D
-  error: missing-introductory-comma
-  note: Without punctuation, the introductory dependent clause runs directly into the main clause.
+  error: semicolon-after-introductory-dependent-clause
+  note: A semicolon cannot separate the introductory dependent clause from its main clause.
