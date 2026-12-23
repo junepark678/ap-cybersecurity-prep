@@ -10,6 +10,28 @@ from apcy import sat_drafts, sat_items
 from apcy.sat_solves import SolveError
 
 
+@pytest.fixture(scope="module")
+def sat2_imported_modules() -> dict[str, dict]:
+    return {
+        module: checked.imported_module(
+            "sat-2",
+            module,
+            reviews=checked.ROOT / "reviews/sat/sat-2",
+            timed=checked.ROOT / "reviews/sat/sat-2/timed",
+        )
+        for module in checked.MODULES
+    }
+
+
+def sat2_stored_ledger() -> dict:
+    ledger = checked.sat_form_checks.ledger("sat-2")
+    for row in ledger["rows"]:
+        row["status"] = "drafted"
+        row["solves"] = []
+        row["adjudication"] = None
+    return ledger
+
+
 def test_sat2_checked_ledger_uses_all_verified_module_returns() -> None:
     form = "sat-2"
     ledger = checked.checked_drafts(form)
@@ -31,18 +53,42 @@ def test_second_import_reverifies_checked_ledger(monkeypatch: pytest.MonkeyPatch
     assert second == first
 
 
-def test_rejects_tampered_stored_solve(monkeypatch: pytest.MonkeyPatch) -> None:
-    stored = checked.checked_drafts("sat-2")
+def test_rejects_tampered_stored_solve(
+    monkeypatch: pytest.MonkeyPatch, sat2_imported_modules: dict[str, dict]
+) -> None:
+    stored = checked.sat_form_checks.ledger("sat-2")
+    first_item = stored["rows"][0]["item"]
+    module = next(
+        module
+        for module, evidence in sat2_imported_modules.items()
+        if any(row["item"] == first_item for row in evidence["rows"])
+    )
+    expected = next(
+        row for row in sat2_imported_modules[module]["rows"] if row["item"] == first_item
+    )
+    stored["rows"][0]["solves"] = copy.deepcopy(expected["solves"])
     stored["rows"][0]["solves"][0]["answer"] = "tampered"
     monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
+    monkeypatch.setattr(
+        checked,
+        "imported_module",
+        lambda _form, module, **_kwargs: copy.deepcopy(sat2_imported_modules[module]),
+    )
     with pytest.raises(SolveError, match="stored solve evidence does not match"):
         checked.checked_drafts("sat-2")
 
 
-def test_rejects_checked_state_without_evidence(monkeypatch: pytest.MonkeyPatch) -> None:
-    stored = checked.checked_drafts("sat-2")
+def test_rejects_checked_state_without_evidence(
+    monkeypatch: pytest.MonkeyPatch, sat2_imported_modules: dict[str, dict]
+) -> None:
+    stored = checked.sat_form_checks.ledger("sat-2")
     stored["rows"][0]["solves"] = []
     monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
+    monkeypatch.setattr(
+        checked,
+        "imported_module",
+        lambda _form, module, **_kwargs: copy.deepcopy(sat2_imported_modules[module]),
+    )
     with pytest.raises(SolveError, match="checked state has no verified"):
         checked.checked_drafts("sat-2")
 
@@ -56,12 +102,12 @@ def test_sat2_has_six_current_returns_and_panel() -> None:
     assert len(ledger["rows"]) == 147
 
 
-def test_rejects_stale_imported_hash_in_memory(monkeypatch: pytest.MonkeyPatch) -> None:
-    original = checked.imported_module
-
+def test_rejects_stale_imported_hash_in_memory(
+    monkeypatch: pytest.MonkeyPatch, sat2_imported_modules: dict[str, dict]
+) -> None:
     def stale(form: str, module: str, **kwargs: Path) -> dict:
-        result = original(form, module, **kwargs)
-        result = copy.deepcopy(result)
+        del form, kwargs
+        result = copy.deepcopy(sat2_imported_modules[module])
         result["rows"][0]["slot_hash"] = "0" * 64
         return result
 
@@ -70,15 +116,15 @@ def test_rejects_stale_imported_hash_in_memory(monkeypatch: pytest.MonkeyPatch) 
         checked.checked_drafts("sat-2")
 
 
-def test_rejects_unresolved_dissent(monkeypatch: pytest.MonkeyPatch) -> None:
-    stored = checked.checked_drafts("sat-2")
-    stored["rows"][0]["status"] = "drafted"
-    stored["rows"][0]["solves"] = []
+def test_rejects_unresolved_dissent(
+    monkeypatch: pytest.MonkeyPatch, sat2_imported_modules: dict[str, dict]
+) -> None:
+    stored = sat2_stored_ledger()
     monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
-    original = checked.imported_module
 
     def dissent(form: str, module: str, **kwargs: Path) -> dict:
-        result = copy.deepcopy(original(form, module, **kwargs))
+        del form, kwargs
+        result = copy.deepcopy(sat2_imported_modules[module])
         result["rows"][0]["solves"][0]["agrees"] = False
         result["rows"][0]["solves"][1]["agrees"] = False
         return result
@@ -88,15 +134,15 @@ def test_rejects_unresolved_dissent(monkeypatch: pytest.MonkeyPatch) -> None:
         checked.checked_drafts("sat-2")
 
 
-def test_rejects_staged_rows(monkeypatch: pytest.MonkeyPatch) -> None:
-    stored = checked.checked_drafts("sat-2")
-    stored["rows"][0]["status"] = "drafted"
-    stored["rows"][0]["solves"] = []
+def test_rejects_staged_rows(
+    monkeypatch: pytest.MonkeyPatch, sat2_imported_modules: dict[str, dict]
+) -> None:
+    stored = sat2_stored_ledger()
     monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
-    original = checked.imported_module
 
     def staged(form: str, module: str, **kwargs: Path) -> dict:
-        result = copy.deepcopy(original(form, module, **kwargs))
+        del form, kwargs
+        result = copy.deepcopy(sat2_imported_modules[module])
         result["rows"][0]["solves"] = result["rows"][0]["solves"][:1]
         return result
 
