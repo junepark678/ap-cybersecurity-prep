@@ -34,14 +34,14 @@ passage:
     apply the coating to half of a set of identical panels and leave the other half untreated. They
     place all panels under the same lamp for twenty minutes. The coated panels warm more slowly
     than the untreated panels. After the lamp is switched off, both groups cool at similar rates.
-    The team concludes that the coating may limit daytime heating but has not shown that it keeps
-    a greenhouse warm after sunset.
+    The results suggest the coating affects heat gain during illumination, but offer no evidence
+    that it slows heat loss afterward.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the experiment?
 options:
   A: The coating prevented any temperature change in the panels.
-  B: Coated panels warmed more slowly; both groups cooled at similar rates.
+  B: The coating slowed warming under the lamp, but not cooling afterward.
   C: Untreated panels cooled more slowly after the lamp was switched off.
   D: The coating kept greenhouse crops warm on every night.
 key: B
@@ -54,8 +54,8 @@ support:
 rationale:
 - type: paragraph
   text: Choice B is correct. Identical panels were split into coated and untreated groups under
-    the same lamp. The coated group warmed more slowly, while both groups later cooled at similar
-    rates.
+    the same lamp. The coating slowed heat gain during illumination, but the experiment found no
+    difference in heat loss after the lamp was turned off.
 - type: paragraph
   text: Choice A is incorrect. The coated panels warmed under the lamp and cooled after it was switched
     off.
@@ -70,7 +70,7 @@ distractors:
   note: The coated panels warmed under the lamp and cooled after it was switched off.
 - option: C
   error: reverses-comparison
-  note: The passage reports similar cooling rates for the two groups.
+  note: The passage reports no difference in cooling rates, so this reverses the result.
 - option: D
   error: unsupported-generalization
   note: The experiment compared panels under a lamp, not nighttime temperatures for crops.
