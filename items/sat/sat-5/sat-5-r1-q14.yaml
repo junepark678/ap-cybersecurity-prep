@@ -25,55 +25,56 @@ provenance:
   registered:
     people: [Clara]
 fingerprint:
-  task_shape: fictional-document-clue
-  concept: program-mark-links-repair-date
-  evidence_kind: outcome-and-uncertainty
-  direction: qualified-utility
+  task_shape: character-behavior-inference
+  concept: audience-use-of-theater-programs
+  evidence_kind: changed-audience-practice
+  direction: programs-become-shared-reference
 passage:
   kind: text
   paragraphs:
-  - In a novel, a conservator lends Clara a box of old theater programs while she researches a vanished
-    actor. One program bears a penciled triangle beside a date, an odd mark absent from the other
-    programs. Clara initially treats it as a printer’s blemish. Later, a stage manager’s diary describes
-    the actor leaving rehearsal early on that date to help repair a torn curtain before opening
-    night. Clara finds a matching triangle beside the curtain repair in the theater’s maintenance
-    ledger, which identifies the same date.
+  - In a novel, a conservator lends Clara a box of old theater programs while she researches how
+    audiences followed a long-running play. Clara notices that early programs list the scenes without
+    summaries, while later ones include blank margins beside each scene. A review from that season
+    says spectators had begun bringing the programs back each week, annotating them with questions
+    and passing them along to newcomers. Clara infers that the theater changed the program’s layout
+    as audiences started using it to discuss the play together, not just to follow the evening’s order.
 stem:
 - type: paragraph
   text: Which choice is the most logical inference from the passage?
 options:
-  A: The triangle establishes that the actor personally printed the program.
-  B: The diary proves that the actor left rehearsal because the program had been printed incorrectly.
-  C: The maintenance ledger shows that the theater replaced the curtain before the actor joined
-    the company.
-  D: The unusual mark helps Clara connect the program’s date to a documented curtain repair.
+  A: The later programs show that the theater expected every spectator to write a review for publication.
+  B: The blank margins suggest that the actors needed extra space to memorize their lines.
+  C: The revised layout proves that the theater had planned the play’s ending before its first performance.
+  D: The change indicates that spectators began using the programs to exchange thoughts about the play.
 key: D
 support:
   quotes:
-  - a stage manager’s diary describes the actor leaving rehearsal early on that date to help repair
-    a torn curtain
-  - a matching triangle beside the curtain repair in the theater’s maintenance ledger
+  - later ones include blank margins beside each scene
+  - spectators had begun bringing the programs back each week, annotating them with questions and
+    passing them along to newcomers
 rationale:
 - type: paragraph
-  text: Choice D is correct. The diary and ledger place the curtain repair on the date marked by
-    the triangle in the program, so the mark helps link the program to that event.
+  text: Choice D is correct. The review says spectators annotated and shared programs, and later
+    programs provide margins beside scenes; Clara reasonably infers that the layout served this
+    emerging discussion among audience members.
 - type: paragraph
-  text: Choice A is incorrect. The mark is connected to a date and repair, but nothing identifies
-    who printed or marked the program.
+  text: Choice A is incorrect. Spectators annotate and share the programs, but the passage never
+    says they submit reviews for publication.
 - type: paragraph
-  text: Choice B is incorrect. The diary says the actor left to help repair a curtain; it does not
-    mention a printing error.
+  text: Choice B is incorrect. The margins appear in audience programs, and the passage does not
+    connect them to actors memorizing lines.
 - type: paragraph
-  text: Choice C is incorrect. The ledger matches the marked date, but the passage gives no such
-    career chronology.
+  text: Choice C is incorrect. The layout change and audience practice provide no evidence about
+    when the ending was planned.
 distractors:
 - option: A
-  error: unsupported-authorship
-  note: The mark is connected to a date and repair, but nothing identifies who printed or marked
-    the program.
+  error: overgeneralized-purpose
+  note: Spectators annotate and share the programs, but the passage never says they submit reviews
+    for publication.
 - option: B
-  error: invented-motive
-  note: The diary says the actor left to help repair a curtain; it does not mention a printing error.
+  error: misassigned-user
+  note: The margins appear in audience programs, and the passage does not connect them to actors
+    memorizing lines.
 - option: C
-  error: unsupported-chronology
-  note: The ledger matches the marked date, but the passage gives no such career chronology.
+  error: unsupported-timing
+  note: The layout change and audience practice provide no evidence about when the ending was planned.
