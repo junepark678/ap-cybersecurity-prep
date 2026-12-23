@@ -42,7 +42,7 @@ rationale:
 - type: paragraph
   text: "Choice C is incorrect. It uses the right cutout's width, 4 cm, instead of the top cutout's width: (252−210−12)÷4=7.5 cm."
 - type: paragraph
-  text: "Choice D is incorrect. It reads a distance from the schematic instead of deriving the depth from the area information."
+  text: "Choice D is incorrect. Subtracting the 5 cm depth from the 14 cm panel height gives 9 cm. This measures how far the base of the cutout is above the bottom edge. The question asks for the depth measured from the top edge."
 distractors:
 - option: B
   error: omits-side-opening
@@ -52,7 +52,7 @@ distractors:
   note: "Uses the 4 cm side-opening width for the 30 cm² top-opening area: 30÷4=7.5 cm."
 - option: D
   error: returns-bottom-clearance
-  note: "Reads a distance from the schematic instead of deriving the depth from the area information."
+  note: "Reports the distance from the bottom edge to the base of the cutout, 14 − 5 = 9 cm."
 skeleton: Infer the remaining area from the coating rate, then use the panel and side-opening areas to determine the top-opening area and depth.
 params:
   w: 18

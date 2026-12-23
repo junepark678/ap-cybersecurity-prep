@@ -214,7 +214,8 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         f"remaining area={remaining_area} cm2; top opening area={top_area} cm2; depth={depth} cm",
         [
             "infer remaining area from coating volume and rate",
-            "subtract panel and side-opening areas, then divide by top width",
+            "subtract the coated and side-opening areas from the panel area",
+            "divide the top opening area by its width",
         ],
     )
 
