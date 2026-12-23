@@ -9,8 +9,10 @@ from pathlib import Path
 
 import pytest
 from apcy import sat_blueprint as B
+from apcy import sat_blueprint_constants as K
 from apcy import sat_evidence as E
 from apcy.blueprint_cli import blueprint_main
+from apcy.dupes.sat_screen import screen as raw_sat_screen
 from apcy.yamlio import load_yaml
 from test_sat_blueprint import APPENDIX_B
 
@@ -34,6 +36,31 @@ def run(capsys: pytest.CaptureFixture[str], *argv: str) -> tuple[int, str, str]:
     status = blueprint_main(["sat", *argv])
     captured = capsys.readouterr()
     return status, captured.out, captured.err
+
+
+def _screen_identity(row: dict) -> tuple[str, tuple[str, ...]]:
+    items = tuple(row["items"])
+    if row["rule"] not in K.SCREEN_DIRECTIONAL_RULES:
+        items = tuple(sorted(items))
+    return row["rule"], items
+
+
+def _unclosed_matches(
+    raw: dict, history: dict
+) -> set[tuple[str, tuple[str, ...], tuple[str, ...]]]:
+    rows = [row for round_ in history["rounds"] for row in round_["adjudications"]]
+    superseded = {row["supersedes"] for row in rows if row["supersedes"] is not None}
+    latest_by_identity: dict[tuple[str, tuple[str, ...], tuple[str, ...]], list[dict]] = {}
+    for row in rows:
+        key = (_screen_identity(row)[0], _screen_identity(row)[1], tuple(row["hashes"]))
+        latest_by_identity.setdefault(key, []).append(row)
+    missing = set()
+    for hit in raw["rows"]:
+        key = (_screen_identity(hit)[0], _screen_identity(hit)[1], tuple(hit["hashes"]))
+        current = [row for row in latest_by_identity.get(key, []) if row["id"] not in superseded]
+        if len(current) != 1 or current[0]["status"] not in E.CLOSED:
+            missing.add(key)
+    return missing
 
 
 # -- the manifests ------------------------------------------------------------------------------
@@ -104,17 +131,48 @@ def test_all_eleven_strict_freeze_files_and_the_batch_screen_exist() -> None:
     assert (ROOT / first["report"]).is_file()
     events = first["adjudications"]
     assert events
+    latest = screen["rounds"][-1]
+    assert len(latest["items"]) == 735
+    assert latest["pair_count"] == 269_745
+    actual = raw_sat_screen(ROOT / "items" / "sat", ROOT / "registry" / "scenarios.yaml")
+    actual_inventory = {row["id"]: row["hash"] for row in actual["inventory"]}
+    assert actual["pair_count"] == 269_745
+    assert {row["id"]: row["hash"] for row in latest["items"]} == actual_inventory
+    assert latest["inventory_hash"] == actual["inventory_hash"]
+    assert not _unclosed_matches(actual, screen)
     for name in FORMS:
         checks = load_yaml(REVIEWS / name / "checks.yaml")
         assert E.check_checks(load_yaml(MANIFESTS / f"{name}.yaml"), checks) == []
-        if name == "sat-1":
-            current = checks["rounds"][-1]
-            assert len(current["covered_items"]) == 147
-            inventory = {row["id"]: row["hash"] for row in screen["rounds"][-1]["items"]}
-            assert all(inventory[row["id"]] == row["hash"] for row in current["covered_items"])
-            assert (ROOT / current["report"]).is_file()
-        else:
-            assert checks == {"schema_version": 1, "form": name, "rounds": []}
+        current = checks["rounds"][-1]
+        assert len(current["covered_items"]) == 147
+        inventory = {row["id"]: row["hash"] for row in latest["items"]}
+        assert all(inventory[row["id"]] == row["hash"] for row in current["covered_items"])
+        assert (ROOT / current["report"]).is_file()
+
+
+def test_a_missing_or_stale_screen_resolution_is_detected_without_full_inventory() -> None:
+    hit = {"rule": "prompt-similarity", "items": ["sat-x-q01", "sat-x-q02"], "hashes": ["a", "b"]}
+    history = {
+        "rounds": [
+            {
+                "adjudications": [
+                    {
+                        "id": "sat-d-0001",
+                        "rule": "prompt-similarity",
+                        "items": ["sat-x-q01", "sat-x-q02"],
+                        "hashes": ["a", "b"],
+                        "status": "fixed",
+                        "supersedes": "sat-d-0000",
+                    }
+                ]
+            }
+        ]
+    }
+    assert _unclosed_matches({"rows": [hit]}, history) == set()
+    history["rounds"][0]["adjudications"][0]["hashes"] = ["stale", "b"]
+    assert _unclosed_matches({"rows": [hit]}, history) == {
+        ("prompt-similarity", ("sat-x-q01", "sat-x-q02"), ("a", "b"))
+    }
 
 
 def test_committed_evidence_is_exactly_what_the_tooling_writes(evidence) -> None:
