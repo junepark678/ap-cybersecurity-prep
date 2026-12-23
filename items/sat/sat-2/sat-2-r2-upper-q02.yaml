@@ -23,7 +23,7 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    people: [Inez]
+    people: [Ivara]
 fingerprint:
   task_shape: contextual-completion
   concept: matching-cove-names-confirm-same-detail
@@ -32,10 +32,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a novel about a coastal town, Inez compares a faded harbor mural with a shipping ledger kept
+  - In a novel about a coastal town, Ivara compares a faded harbor mural with a shipping ledger kept
     by the town’s former chandlery. The mural preserves the names of three coves, and the ledger
     lists those same three names among places where boats collected supplies. Because the two records
-    agree on which coves were named, Inez calls the mural a ______ source for that detail in the
+    agree on which coves were named, Ivara calls the mural a ______ source for that detail in the
     ledger.
 stem:
 - type: paragraph

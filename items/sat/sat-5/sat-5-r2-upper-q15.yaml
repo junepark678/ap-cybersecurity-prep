@@ -23,7 +23,7 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    people: [Neri]
+    people: [Nerin]
 fingerprint:
   task_shape: complete-clause-colon
   concept: colon-introduces-explanation
@@ -32,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, botanist Neri varied the duration of a seedling's exposure to a low-intensity
+  - In a greenhouse trial, botanist Nerin varied the duration of a seedling's exposure to a low-intensity
     lamp. The seedlings in each group received the same water and soil mixture. At the end of the
     week, the team recorded a clear pattern______ plants under the longest exposure had produced
     the most new leaves.

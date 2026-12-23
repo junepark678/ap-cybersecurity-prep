@@ -137,7 +137,7 @@ namespaces:
   sat-2:
     settings: [Bellweather Sound Archive, North Quay Assembly Hall, Bell Shoal Lighthouse, Alder Bay]
     objects: [River District Oral History Archive]
-    people: [Alba, Mara Venn, Captain Ruiz, Inez, Dena]
+    people: [Alba, Mara Venn, Captain Ruiz, Ivara, Dena]
   sat-3:
     settings: [North Ward, South Ward, Tilford, Larkspur Library, Bellford]
     objects: []
@@ -149,4 +149,4 @@ namespaces:
   sat-5:
     settings: [Alder, Juniper, Rowan, Riverton, North inlet, East cut]
     objects: [Route 8]
-    people: [Lila, Clara, Reva Dalton, Sumi, Sora, Amara Bell, Leena Park, Tomas Bell, Mira Sen, Tomas Vale, Niko, Elian, Irene, Saira, Etta, Neri]
+    people: [Lila, Clara, Reva Dalton, Sumi, Sora, Amara Bell, Leena Park, Tomas Bell, Mira Sen, Tomas Vale, Niko, Elian, Irene, Saira, Etta, Nerin]
