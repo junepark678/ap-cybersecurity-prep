@@ -145,7 +145,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     sq = a * a + b * b
     root = Fraction(isqrt(int(sq)))
     checks.need(root * root == sq, "hypotenuse is not integral")
-    checks.need((a, b, root) == (9, 40, 41), "leg pair or hypotenuse changed")
+    checks.need((a, b, root) == (20, 99, 101), "leg pair or hypotenuse changed")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == root])
     wrong = {

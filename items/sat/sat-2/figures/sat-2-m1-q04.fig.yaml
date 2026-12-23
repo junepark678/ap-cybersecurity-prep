@@ -10,23 +10,23 @@ points:
   y: 0
   label: P
 - id: Q
-  x: 21
+  x: 72
   y: 0
   label: Q
 - id: R
-  x: 21
-  y: 20
+  x: 72
+  y: 65
   label: R
 segments:
 - from: P
   to: Q
-  label: '21'
+  label: '72'
 - from: Q
   to: R
-  label: '20'
+  label: '65'
 - from: P
   to: R
-  label: '29'
+  label: '97'
 angles:
 - at: Q
   from: P
