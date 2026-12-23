@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 2684df53244793339edff542e10acc75edcad834bc10793567284875582f8785
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "When x = 0, the graph meets the y-axis at (0, 5), so the intercept is 5."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The factors vanish at 13 and -7. Only 13 is positive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The middle entries are 9 and 11. Their average is 10."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The opposite side is QR and the hypotenuse is PR, so sin P = 65/97."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "2"
+  reasoning: "Substituting 3 gives 12 + 3y = 18, so 3y = 6 and y = 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "2"
+  reasoning: "At the intersection x² = 4. The positive root is 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Adding the equations cancels y and gives 2x = 38, hence x = 19."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Distributing 3 yields 6x - 3 - x - 3, which combines to 5x - 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "2/3"
+  reasoning: "Of 60 members, 20 did neither. The probability of at least one activity is (60 - 20)/60 = 2/3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The total is 12 + 8b liters and both bounds are inclusive, giving 36 ≤ 12 + 8b ≤ 76."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The lowest f-value is -5 at x = 4. The multiplier 2 is positive, so g is also lowest there, at 2(-5) - 3 = -13."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "44"
+  reasoning: "For fountain radius r, (r + 2)² - r² = 32. Thus 4r + 4 = 32 and r = 7. The circumference is 2(22/7)(7) = 44."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Dividing by 4 gives x - 3 = 7. Adding 3 yields x = 10."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Subtract 4 percentage points from 58% to get the lower endpoint of 54%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The graph crosses the x-axis at -1 and 7, as confirmed by (x + 1)(x - 7) = 0. The positive intercept is 7."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope of f is (19 - 4)/(6 - 1) = 3, so f(x) = 3x + 1. Then g(7) = f(13) + 5 = 40 + 5 = 45."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "11"
+  reasoning: "Matching constants gives 3m + 2n = 20. Subtracting 2(m + n) = 14 gives m = 6 and n = 1. Matching x terms gives k = 2m - n = 11."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "1.5"
+  reasoning: "Substitution gives 6 + 3b = 18, so b = 4. Setting y = 0 gives x = 6 and setting x = 0 gives y = 4.5. Their difference is 1.5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Parallel lines make angle ABC supplementary to BDE, so ABC is 68°. Thus A + C = 112°. Substituting A = C/2 + 7 gives 1.5C = 105 and C = 70°."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Total earnings are 0.08(30000) = 2400. The first account earns 600, leaving 1800 for the second. Its rate is 1800/18000 = 10%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The growth factor is √(81/9) = 3, so f(t)/g(t) = (9/64)2^t. This ratio increases and passes 1 between t = 2 and t = 3 since 36 < 64 < 72."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Infinite solutions require (k,m,c) = a(6,4,10). Since 10a = 12a - 1, a = 1/2, so k = 3, c = 5 and kc = 15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
