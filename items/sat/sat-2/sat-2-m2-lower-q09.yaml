@@ -47,7 +47,7 @@ distractors:
   note: Subtracts the shorter leg from the longer leg rather than finding the hypotenuse.
 - option: C
   error: adds-legs
-  note: Adds the leg lengths (49), which is not the hypotenuse length.
+  note: Adds the leg lengths to get 20 + 99 = 119.
 - option: D
   error: reports-squared-length
   note: Calculates the sum of the squared legs but does not take its square root.
