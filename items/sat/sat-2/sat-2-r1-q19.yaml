@@ -20,53 +20,54 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-conventions
-  concept: simple-past-in-completed-study
-  evidence_kind: completed-study-time-frame-and-verb-form
-  direction: match-completed-event-to-past-time
+  task_shape: select-pronoun-case
+  concept: marsh-insect-count
+  evidence_kind: compound-subject
+  direction: use-subject-form
 passage:
   kind: text
   paragraphs:
-  - A field ecologist compared two marsh plots in a study completed in 2021. Native sedges had
-    been planted in one plot; the other was left undisturbed. At the final visit, the team ______
-    dragonfly counts at both plots.
+  - A field ecologist compared two marsh plots with the help of a student volunteer. The volunteer wrote
+    about their work in a field journal. “At dawn, the ecologist and ______ counted the dragonflies
+    hovering over each plot.”
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: records
-  B: has recorded
-  C: recorded
-  D: will record
+  A: me
+  B: myself
+  C: I
+  D: my
 key: C
 support:
   quotes:
-  - study completed in 2021
-  - At the final visit, the team
-  convention: verb-tense-closed-time-period
+  - the ecologist and ______ counted the dragonflies
+  convention: subject-pronoun-in-compound-subject
 rationale:
 - type: paragraph
-  text: Choice C is correct. The study is explicitly completed in 2021, so the simple past “recorded” correctly places
-    the final-visit measurement in that finished study.
+  text: Choice C is correct. The volunteer and the ecologist both performed the action. The subject
+    pronoun “I” fits the compound subject, just as it fits “I counted the dragonflies.”
 - type: paragraph
-  text: Choice A is incorrect. The simple present “records” describes a habitual or current action,
-    not the completed study’s final-visit measurement.
+  text: Choice A is incorrect. “Me” is an object form. Removing “the ecologist and” leaves “me counted,”
+    which cannot supply the subject of “counted.”
 - type: paragraph
-  text: Choice B is incorrect. The present perfect “has recorded” does not pair with the specified
-    finished time “In 2021.”
+  text: Choice B is incorrect. The reflexive “myself” needs an antecedent in the clause. It cannot replace
+    the subject pronoun in this pair.
 - type: paragraph
-  text: Choice D is incorrect. “Will record” places the event in the future, contrary to the passage’s
-    statement that it occurred in 2021.
+  text: Choice D is incorrect. “My” would have to modify a noun. The next word, “counted,” is the verb
+    of the sentence.
 distractors:
 - option: A
-  error: present-for-completed-past
-  note: The simple present does not locate the measurement in the completed 2021 study.
+  error: object-in-subject
+  note: “Me” is an object form. Removing “the ecologist and” leaves “me counted,” which cannot supply
+    the subject of “counted.”
 - option: B
-  error: present-perfect-with-closed-time
-  note: The present perfect does not pair with the completed study period.
+  error: reflexive-without-antecedent
+  note: The reflexive “myself” needs an antecedent in the clause. It cannot replace the subject pronoun
+    in this pair.
 - option: D
-  error: future-for-past
-  note: “Will record” places the event in the future, contrary to the completed 2021 study.
+  error: possessive-before-verb
+  note: “My” would have to modify a noun. The next word, “counted,” is the verb of the sentence.
