@@ -40,11 +40,13 @@ chmod 700 "$run"
 mkdir -m 700 "$run"/{tmp,home}
 echo "$run"
 
-"${PODMAN:-podman}" run --rm --pull=never --network none --read-only --userns keep-id --user "$(id -u):$(id -g)" \
+engine=${PODMAN:-podman}
+run_sitting() {
+"$engine" run --cidfile "$run/container.id" --rm --pull=never --network none --read-only --userns keep-id --user "$(id -u):$(id -g)" \
   --cap-drop all --security-opt no-new-privileges --pids-limit 512 \
   -v "$run:/evidence:rw" -v "$appimage:/payload:ro" -v "$build/out/kit:/kit:ro" \
   -v "$inputs/tools/node:/node/bin/node:ro" -v "$smoke:/smoke:ro" -v "$plan:/test-plan:ro" \
-  -e PROFILE="$PROFILE" -e TIMED="$TIMED" -e ROUTE="$ROUTE" -e RUNNER="$runner" -e DISPLAY=:91 -e NO_AT_BRIDGE=1 -e GDK_BACKEND=x11 -e HOME=/evidence/home \
+  -e APCY_SUSPEND="${APCY_SUSPEND:-0}" -e PROFILE="$PROFILE" -e TIMED="$TIMED" -e ROUTE="$ROUTE" -e RUNNER="$runner" -e DISPLAY=:91 -e NO_AT_BRIDGE=1 -e GDK_BACKEND=x11 -e HOME=/evidence/home \
   -e XDG_CONFIG_HOME=/evidence/home/config -e XDG_CACHE_HOME=/evidence/home/cache \
   -e XDG_DATA_HOME=/evidence/home/data -e XDG_RUNTIME_DIR=/tmp/app-runtime -e TMPDIR=/evidence/tmp \
   localhost/apcy-desktop-host-ubuntu2204:eebc3fbaa83b bash -ec '
@@ -69,5 +71,34 @@ echo "$run"
       cat /sys/fs/cgroup/cpu.stat
     } > /evidence/resource-usage.txt
   ' > "$run/app.log" 2>&1
+}
+
+if [[ ${APCY_SUSPEND:-0} == 1 ]]; then
+  [[ $PROFILE == sat ]] || { echo 'Suspend probe requires PROFILE=sat' >&2; exit 2; }
+  run_sitting &
+  job=$!
+  for attempt in {1..600}; do
+    [[ -f "$run/pause-ready" ]] && break
+    kill -0 "$job" 2>/dev/null || break
+    sleep .1
+  done
+  if [[ ! -f "$run/pause-ready" ]]; then
+    wait "$job" || true
+    echo 'No suspend checkpoint' >&2
+    exit 1
+  fi
+  cid=$(cat "$run/container.id")
+  [[ $cid =~ ^[a-f0-9]{64}$ ]]
+  trap '"$engine" unpause "$cid" >/dev/null 2>&1 || true' EXIT
+  "$engine" pause "$cid" > "$run/paused-id"
+  [[ $("$engine" inspect --format '{{.State.Paused}}' "$cid") == true ]]
+  sleep 3
+  "$engine" unpause "$cid" > "$run/resumed-id"
+  trap - EXIT
+  touch "$run/resumed"
+  wait "$job"
+else
+  run_sitting
+fi
 [[ -s "$run/native.json" ]] || { echo "Sitting failed or native.json was not produced; see $run/app.log" >&2; exit 1; }
 [[ -s "$run/resource-usage.txt" && -s "$run/resource-scope.txt" ]] || { echo "Resource statistics were not produced; see $run/app.log" >&2; exit 1; }

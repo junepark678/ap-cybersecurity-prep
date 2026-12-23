@@ -40,8 +40,8 @@ test('rejects flaky attempts, failed attempts, and global errors', () => {
   assert.throws(() => verifyReport(global, 'bc', expected), /global Playwright errors/);
 });
 
-test('rejects the SAT-3/5-only trial report against the complete five-form matrix', async () => {
-  const { readFileSync } = await import('node:fs');
-  const report = JSON.parse(readFileSync('/home/june/.cache/sat-forms.RLX9QWBY/m2-try9/try9-sat-pilot/results.json', 'utf8'));
+test('rejects a SAT-3/5 subset even with every route and engine on both forms', () => {
+  const report = fixture(expectations.sat.filter(([title]) => /^SAT-[35] /.test(title)));
+  assert.equal(report.suites[0].specs.length, 8);
   assert.throws(() => verifyReport(report, 'sat', expectations.sat), /missing case/);
 });

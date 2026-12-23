@@ -78,7 +78,7 @@ export function main(args) {
   process.stdout.write(`${JSON.stringify({ inputs })}\n`);
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+if (import.meta.main) {
   try { main(process.argv.slice(2)); }
   catch (error) { process.stderr.write(`integrated-results: ${error.message}\n`); process.exitCode = 1; }
 }

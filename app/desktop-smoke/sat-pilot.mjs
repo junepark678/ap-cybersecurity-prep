@@ -230,6 +230,16 @@ try {
                     expectedHash
                 );
                 assert.equal(saved.snapshot.examId, id);
+                if (integrated && process.env.APCY_SUSPEND === '1') {
+                    checkpoint.pauseRequested = Date.now();
+                    writeFileSync(out + '/pause-ready', String(checkpoint.pauseRequested), { flag: 'wx' });
+                    await wait(() => existsSync(out + '/resumed'), 'container unpause');
+                    checkpoint.unpaused = Date.now();
+                    assert(checkpoint.unpaused - checkpoint.pauseRequested >= 3000);
+                    const afterPause = (await snapshot()).snapshot;
+                    assert.equal(afterPause.state.deadline, checkpoint.deadline);
+                    assert.deepEqual(afterPause.state.items, checkpoint.items);
+                }
                 await client.refresh();
                 await css('.Home');
                 await sleep(3000);

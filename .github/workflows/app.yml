@@ -63,7 +63,7 @@ jobs:
         env:
           APCY_BUILD_OUT: ${{ runner.temp }}/release-dist
         run: |
-          node --test scripts/check-release-content.test.mjs scripts/candidate-manifest.test.mjs
+          node --test scripts/check-release-content.test.mjs scripts/candidate-manifest.test.mjs scripts/integrated-results.test.mjs
           pnpm build:release
           node scripts/check-no-python.mjs "$APCY_BUILD_OUT"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
