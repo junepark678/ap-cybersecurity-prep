@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 76b868f2c3151cb4398eb7cac10211f850804decf0f9629d754c0adf2d9b6648
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "C"
+  reasoning: "“Legible” means understandable here. Combining the details makes the neighborhood’s history easier to interpret."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The panels can be rearranged to fit each room, which makes the display flexible."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The bead crossed the rough track faster, reversing the expected result. That makes the result counterintuitive."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The father usually decides alone but now asks his daughter where the photograph should go."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The last sentence identifies the comparison Bell could make by ward and the missing information about how many residents shared each view."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Park says native flowers support regional insects, and Bell explicitly agrees with that benefit."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Vale thinks fossilization can alter shape, so he would check the resemblance under different preservation conditions before inferring color."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The singers began comparing the recorded changes with one another before Niko arrived."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The first month brought more loans and fewer displaced focus rings. The observations do not isolate the card’s effect or cover all seasons."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Visitors stayed longer on performance evenings, while the number returning to read a poem showed no consistent difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "B had 7 spots, fewer than C’s 11 and A’s 18. The single trial supports that comparison only for these panels."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Email had the highest count at 31, ahead of flyer at 24 and poster at 18. Audience sizes are unknown."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Elian consulted a conservator and tested the support on another letter before preparing the torn page for display."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The lower edge moved less with the rail, but the calmer conditions on rail days also could have reduced movement."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "A semicolon separates two independent clauses, and “as a result,” introduces the consequence of the generator restarting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The archive and staff perform parallel actions in independent clauses. A semicolon joins them, followed by “meanwhile,” to show simultaneity."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The two independent clauses contrast a limitation with a useful clue. A semicolon before “nevertheless” and a comma after it fit."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The need for more trials contrasts with passing the completed ones. A comma and “but” join the independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The singular subject “register” and present time marker “Currently” require “confirms.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "“In 2018” fixes the completed action at a specific past time, so the simple past “reviewed” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The log and register form a plural subject, and technicians file both records. The plural passive “are filed” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The shorter Route 8 trip is a specific example of the general claim that some bus trips shortened."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Both groups saw an increase over the same months. “Likewise” signals the parallel change."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The final sentence clarifies exactly what each reported duration measures, so “Specifically” fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A includes both the access problem caused by redirected traffic and the nearby bus stop at the new square."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B introduces the exhibit and illustrates two distinct practical uses, carrying shellfish and drying gloves."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B connects the comparison within each light condition to equal watering and consistent measurement times, allowing the mulch effect to be assessed in both beds."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
