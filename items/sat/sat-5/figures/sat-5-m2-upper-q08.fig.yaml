@@ -1,31 +1,39 @@
 schema_version: 1
 id: sat-5-m2-upper-q08
 kind: function-graph
-title: Linear function segment
+title: Decreasing linear function segment
 window:
-  x: [-4, 6]
-  y: [-12, 12]
+  x: [-6, 4]
+  y: [-4, 20]
 grid:
   step: 2
 scale: 16
 curves:
 - id: f
-  expr: 1+5*x
-  domain: [-2, 1]
+  expr: 6-2*x
+  domain: [-6, 4]
 points:
 - curve: f
-  x: -2
-  y: -9
+  x: -6
+  y: 18
   mark: filled
   label:
-    text: (−2, −9)
-    dx: 14
-    dy: -11
+    text: (−6, 18)
+    dx: 12
+    dy: -10
 - curve: f
-  x: 1
-  y: 6
+  x: -2
+  y: 10
   mark: filled
   label:
-    text: (1, 6)
-    dx: 13
+    text: (−2, 10)
+    dx: 12
+    dy: -10
+- curve: f
+  x: 4
+  y: -2
+  mark: filled
+  label:
+    text: (4, −2)
+    dx: -48
     dy: -10

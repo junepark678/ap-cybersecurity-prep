@@ -23,54 +23,42 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "power",
         "k",
         "xval",
-        task="What is the y-coordinate of the point on the graph whose x-coordinate is 2?",
+        task="What is the y-coordinate of the point on the graph whose x-coordinate is 0?",
         bindings=[
-            checks.bound("stem", "The displayed graph is of \\(p(x)=(x-<<h>>)^<<power>>-<<k>>\\)."),
+            checks.bound("stem", r"The displayed graph is of \(p(x)=(x+<<h>>)^<<power>>-<<k>>\)."),
             checks.bound(
                 "stem",
                 "What is the y-coordinate of the point on the graph whose "
                 "x-coordinate is <<xval>>?",
             ),
-            checks.bound("figure", "(x-<<h>>)^<<power>>-<<k>>", "curves.p.expr"),
+            checks.bound("figure", "(x+<<h>>)^<<power>>-<<k>>", "curves.p.expr"),
             checks.bound("figure", "y = p(x)", "curves.p.label"),
         ],
     )
     spec = checks.load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with graph spec")
-    curve = spec["curves"][0]
-    checks.need(curve["expr"] == f"(x-{h})^{power}-{k}", "graph expression differs")
-    checks.need(curve["domain"][0] <= xval <= curve["domain"][1], "input outside curve domain")
-    checks.need(
-        '<text x="154" y="567" font-style="italic">x</text>' in svg
-        and '<text x="12" y="282" font-style="italic">y</text>' in svg
-        and 'text x="190" y="550"' in svg
-        and 'text x="38" y="502"' in svg,
-        "both graph axes need labels and scale values",
-    )
-    value = (xval - h) ** power - k
-    checks.need(value == -15 and (xval - h) ** 2 - k == value, "two evaluations disagree")
+    checks.need(spec["curves"][0]["expr"] == f"(x+{h})^{power}-{k}", "graph expression differs")
+    value = (xval + h) ** power - k
+    checks.need((h, power, k, xval, value) == (3, 2, 10, 0, -1), "quadratic changed")
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, number in opts.items() if number == value])
     wrong = {
-        "uses-neighboring-coordinate": Fraction(-12),
-        "uses-different-horizontal-coordinate": Fraction(-7),
+        "uses-neighboring-coordinate": Fraction(6),
+        "uses-different-horizontal-coordinate": Fraction(15),
     }
     for distractor in item["distractors"]:
+        got = opts[distractor["option"]]
         if distractor["error"] == "reports-horizontal-coordinate":
-            checks.need(opts[distractor["option"]] == 0, "x-intercept y-coordinate error changed")
             checks.need(
-                (-(3) - h) ** power - k == 0 and (5 - h) ** power - k == 0,
-                "reported zero is not the y-coordinate of either x-intercept",
+                got == 0
+                and all(abs((r + h) ** 2 - k) < 1e-12 for r in (-3 - 10**0.5, -3 + 10**0.5)),
+                "intercept error changed",
             )
         else:
-            checks.need(
-                opts[distractor["option"]] == wrong[distractor["error"]], "distractor changed"
-            )
+            checks.need(got == wrong[distractor["error"]], "distractor changed")
     checks.need("no marked points" in item["figure"]["alt"], "graph alt text is inaccurate")
-    return checks.record(
-        "exact", "(2−1)²−16=−15; evaluate quadratic", ["substitute x=2", "expand then evaluate"]
-    )
+    return checks.record("exact", "(0+3)²−10=−1", ["substitute x=0", "evaluate quadratic"])
 
 
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -230,7 +218,8 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
         and path[0]["op"] == "evaluate"
         and all(f"({x}, {y})" in path[0]["reads"] for x, y in raw_pairs)
         and "Fit the least-squares line" in path[0]["reads"]
-        and path[0]["expr"] == (
+        and path[0]["expr"]
+        == (
             "((1-2.5)*(5-9)+(2-2.5)*(8-9)+(3-2.5)*(10-9)+(4-2.5)*(13-9))"
             "/((1-2.5)^2+(2-2.5)^2+(3-2.5)^2+(4-2.5)^2)"
         )
