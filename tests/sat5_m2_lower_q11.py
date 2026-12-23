@@ -17,37 +17,61 @@ BASE = Path(__file__).resolve().parents[1] / "items/sat/sat-5"
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q11") if item is None else item
-    ra, ba, rb, bb = checks.inputs(
+    standard, bundle_size, bundle_price, fee, budget = checks.inputs(
         item,
-        "ra",
-        "ba",
-        "rb",
-        "bb",
-        task="At how many miles do the plans cost the same?",
+        "standard_rate",
+        "express_bundle_size",
+        "express_bundle_price",
+        "service_fee",
+        "budget",
+        task="Which equation gives a total of 102 dollars?",
         bindings=[
             checks.bound(
                 "stem",
-                "A delivery service charges a base fee plus a constant charge for each mile. Plan A costs "  # noqa: E501
-                r"\(<<ra>>m+<<ba>>\) dollars for \(m\) miles, and Plan B costs \(<<rb>>m+<<bb>>\) dollars. "  # noqa: E501
-                "At how many miles do the plans cost the same?",
+                "Fee: <<service_fee>> dollars. Standard deliveries: "
+                "<<standard_rate>> dollars each. "
+                "A bundle of <<express_bundle_size>> express deliveries costs "
+                "<<express_bundle_price>> "
+                "dollars. Let x and y count standard and individual express deliveries. Which "
+                "equation gives a total of <<budget>> dollars?",
             )
         ],
     )
-    x = Fraction(bb - ba, ra - rb)
-    checks.need(ra * x + ba == rb * x + bb == 42 and x == 9, "linear costs do not intersect at 9")
-    opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == x])
-    wrong = {
-        "adds-rate-magnitudes": Fraction(bb - ba, ra + rb),
-        "understates-base-fee-gap": Fraction((bb - ba) - 4, ra - rb),
-        "understates-base-fee-gap-by-two": Fraction((bb - ba) - 2, ra - rb),
+    express_rate = Fraction(bundle_price, bundle_size)
+    variable_budget = budget - fee
+    checks.need(
+        (standard, bundle_size, bundle_price, fee, budget, express_rate, variable_budget)
+        == (4, 3, 15, 12, 102, 5, 90),
+        "delivery rates, fee, or budget differ",
+    )
+    # Two independent checks: literal substitution and a unit-rate decomposition.
+    checks.need(4 * 10 + 5 * 10 + fee == budget, "binding counts do not meet the budget")
+    checks.need(
+        3 * express_rate == bundle_price and standard * 10 + express_rate * 10 == variable_budget,
+        "per-delivery conversion does not reproduce the bundle price and variable budget",
+    )
+    opts = item["options"]
+    checks.need(item["key"] == "B" and opts["B"] == "4x+5y=90", "correct equation/key differ")
+    expected = {
+        "A": "4x+15y=102",
+        "C": "4x+5y=102",
+        "D": "5x+4y=90",
     }
-    for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    for option, equation in expected.items():
+        checks.need(opts[option] == equation, f"option {option} no longer models its stated error")
+    checks.need(
+        len({(4, 5, 90), (4, 15, 102), (4, 5, 102), (5, 4, 90)}) == 4,
+        "an option is equivalent to another option",
+    )
+    for x, y in [(10, 10), (0, 18), (15, 6)]:
+        checks.need(4 * x + 5 * y == 90, "correct equation fails numerical binding")
     return checks.record(
-        "exact",
-        "equal-cost equation gives 2m=18",
-        ["solve equal costs", "compare fee gap to rate gap"],
+        "structural",
+        "4x+5y+12=102, so 4x+5y=90",
+        [
+            "convert bundle price then model total",
+            "substitute a budget-feasible pair and verify the per-delivery rate",
+        ],
     )
 
 
