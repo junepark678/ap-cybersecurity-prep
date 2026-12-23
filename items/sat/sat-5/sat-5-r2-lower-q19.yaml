@@ -35,10 +35,11 @@ passage:
     register. Some entries identify the petitioners only by an occupation or neighborhood, and the
     register does not preserve every attachment. The project marks uncertain identities as unresolved
     instead of assigning names from later directories.
+  - Currently, the register ______ the meeting dates associated with many petitions, but it does
+    not always preserve the attached pages.
 stem:
 - type: paragraph
-  text: Currently, the register ______ the meeting dates associated with many petitions, but it
-    does not always preserve the attached pages.
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: confirm
   B: confirmed
