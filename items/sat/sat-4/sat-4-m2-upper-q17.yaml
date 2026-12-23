@@ -24,54 +24,49 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: expand-and-solve-linear-inequality
+  task_shape: intersect-linear-inequality-constraints
   concept: linear-inequality
   evidence_kind: symbolic
-  direction: find-solution-set
+  direction: find-solution-interval
 stem:
 - type: paragraph
-  text: For what values of x is the following inequality true? \(3(2x−5)−4\leq 2(x+7)−1\)?
+  text: Which interval represents the solution set of the system −2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Expanding gives 6x−15−4 ≤ 2x+14−1, or 6x−19 ≤ 2x+13. Subtracting 2x and adding
-    19 gives 4x ≤ 32, so x ≤ 8. Substitution at x=8 gives equality in the original inequality. As a second
-    check, x=0 satisfies the original inequality and lies in x≤8, while x=9 does not satisfy it and lies
-    outside.
+  text: Choice A is correct. The first inequality gives −6x−8 < 5x+1, so −11x < 9 and x > −9/11 after division by a negative number. The second gives x ≤ 3. Their intersection is (−9/11, 3]. The first endpoint is open because its inequality is strict; the second is closed because equality is allowed.
 - type: paragraph
-  text: Choice B is incorrect. Gets boundary 8 but reverses the inequality even though division is by
-    positive 4.
+  text: Choice B is incorrect. It includes −9/11, ignoring the strict sign in the first inequality.
 - type: paragraph
-  text: Choice C is incorrect. After reaching 4x≤32, adds 19 and 13 as 28 instead of 32, producing 4x≤28 and x≤7.
+  text: Choice C is incorrect. It makes the second endpoint open even though x=3 satisfies both inequalities.
 - type: paragraph
-  text: Choice D is incorrect. Gets 4x≤32 but divides by 2 instead of dividing by the coefficient 4.
+  text: Choice D is incorrect. It fails to reverse the first inequality after division by −11, then intersects x < −9/11 with x ≤ 3.
 distractors:
 - option: B
-  error: reverses-direction-without-negative-division
-  note: Gets boundary 8 but reverses the inequality even though division is by positive 4.
+  error: includes-strict-boundary
+  note: Includes −9/11 even though the first inequality is strict.
 - option: C
-  error: constant-arithmetic-error
-  note: After reaching 4x≤32, adds 19 and 13 as 28 instead of 32, producing 4x≤28 and x≤7.
+  error: excludes-allowed-equality
+  note: Excludes x=3 even though equality satisfies both constraints.
 - option: D
-  error: fails-to-divide-coefficient
-  note: Gets 4x≤32 but divides by 2 instead of dividing by the coefficient 4.
-skeleton: Expand both sides of a linear inequality, collect variable and constant terms, and preserve
-  the inequality direction when dividing by a positive coefficient.
+  error: fails-to-reverse-on-negative-division
+  note: Divides −11x < 9 by a negative number without reversing the sign.
+skeleton: Solve each inequality separately, then intersect their solution sets while tracking whether each endpoint is included.
 params:
-  coef_left: 3
-  mult_left: 2
-  shift_left: 5
-  subtract_left: 4
-  coef_right: 2
-  shift_right: 7
-  subtract_right: 1
-task: For what values of x is the following inequality true?
+  a: -2
+  b: 3
+  c: 4
+  d: 5
+  e: 1
+  second_coef: 3
+  second_shift: 2
+  second_bound: 11
+task: Which interval represents the solution set of the system −2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?
 bindings:
 - in: stem
-  text: For what values of x is the following inequality true? \(<<coef_left>>(<<mult_left>>x−<<shift_left>>)−<<subtract_left>>\leq
-    <<coef_right>>(x+<<shift_right>>)−<<subtract_right>>\)?
+  text: Which interval represents the solution set of the system <<a>>(<<b>>x + <<c>>) < <<d>>x + <<e>> and <<second_coef>>x + <<second_shift>> ≤ <<second_bound>>?
 options:
-  A: x ≤ 8
-  B: x ≥ 8
-  C: x ≤ 7
-  D: x ≤ 16
+  A: '(−9/11, 3]'
+  B: '[−9/11, 3]'
+  C: '(−9/11, 3)'
+  D: '(−∞, −9/11)'
 key: A

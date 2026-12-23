@@ -9,26 +9,26 @@ points:
   y: 0
   label: O
 - id: A
-  x: -8
-  y: 15
+  x: -5
+  y: 7
   label: A
 - id: C
-  x: 8
-  y: 15
+  x: 5
+  y: 7
   label: C
 - id: D
   x: 0
-  y: 15
+  y: 7
   label: D
 circles:
 - center: O
-  radius: 17
+  radius: 8.602325267
 segments:
 - from: A
   to: C
 - from: O
   to: D
-  label: '15'
+  label: '7'
 - from: O
   to: A
 - from: O

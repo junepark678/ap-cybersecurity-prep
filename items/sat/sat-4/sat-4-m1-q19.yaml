@@ -24,41 +24,41 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: perpendicular-chord-circumference
+  task_shape: perpendicular-chord-diameter
   concept: circle-radius-from-chord
   evidence_kind: figure-lengths
-  direction: find-circumference
+  direction: find-diameter
 stem:
 - type: paragraph
-  text: In the figure, \(O\) is the center of the circle, \(A\) and \(C\) lie on the circle, so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). The chord has length 16, and \(OD\) has length 15.
+  text: In the figure, \(O\) is the center of the circle, \(A\) and \(C\) lie on the circle, so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). The chord has length 10, and \(OD\) has length 7.
 - type: figure
 - type: paragraph
-  text: What is the circumference of the circle?
+  text: What is the diameter of the circle?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(16/2=8\). The right triangle with legs 8 and 15 has radius \(r=\sqrt{8^2+15^2}=17\). Thus the circumference is \(2\pi r=34\pi\). For an independent check, let \(E\) be the point opposite \(C\) on the circle, so \(CE\) is a diameter. Since the angle at \(A\) subtends a diameter, triangle \(CAE\) is right at \(A\). \(O\) is the midpoint of \(CE\), and \(D\) is the midpoint of \(AC\) because the perpendicular from \(O\) bisects chord \(AC\). Thus \(OD\) joins the midpoints of two sides of triangle \(CAE\), so it is a midsegment and \(AE=2(15)=30\). Therefore \(CE=\sqrt{16^2+30^2}=34\), giving circumference \(34\pi\).
+  text: Choice A is correct. The perpendicular from the center bisects the chord, so each half is \(10/2=5\). The right triangle with legs 5 and 7 has radius \(r=\sqrt{5^2+7^2}=\sqrt{74}\). The diameter is twice the radius, so its length is \(2\sqrt{74}\).
 - type: paragraph
-  text: Choice B is incorrect. Treats the center-to-chord distance 15 as the diameter and applies \(C=\pi d\), giving \(15\pi\).
+  text: Choice B is incorrect. Uses the entire chord as a leg, finding \(\sqrt{10^2+7^2}=\sqrt{149}\), then reports that radius as the diameter.
 - type: paragraph
-  text: Choice C is incorrect. Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
+  text: Choice C is incorrect. Finds the radius \(\sqrt{74}\) but reports it instead of doubling for the diameter.
 - type: paragraph
-  text: Choice D is incorrect. Finds the correct circumference \(34\pi\), then doubles it to get \(68\pi\).
+  text: Choice D is incorrect. Adds the half-chord and perpendicular distance as if they were collinear, then doubles \(5+7\) to get 24.
 distractors:
 - option: B
-  error: uses-distance-as-diameter
-  note: Treats the center-to-chord distance 15 as the diameter and applies \(C=\pi d\), giving \(15\pi\).
+  error: uses-full-chord
+  note: Uses the entire chord as a leg, finding \(\sqrt{10^2+7^2}=\sqrt{149}\), then reports that radius as the diameter.
 - option: C
-  error: adds-chord-and-distance
-  note: Adds the full chord and perpendicular distance to get radius 31, then \(2\pi(31)=62\pi\).
+  error: reports-radius
+  note: Finds the radius \(\sqrt{74}\) but reports it instead of doubling for the diameter.
 - option: D
-  error: doubles-circumference
-  note: Finds the correct circumference \(34\pi\), then doubles it to get \(68\pi\).
+  error: adds-perpendicular-lengths
+  note: Adds the half-chord and perpendicular distance as if they were collinear, then doubles \(5+7\) to get 24.
 skeleton: Use the perpendicular from the center to bisect a chord, then use the resulting right triangle
-  to find the radius and circumference.
+  to find the radius and diameter.
 params:
-  chord: 16
-  distance: 15
-task: What is the circumference of the circle?
+  chord: 10
+  distance: 7
+task: What is the diameter of the circle?
 bindings:
 - in: stem
   text: In the figure, \(O\) is the center of the circle, \(A\) and \(C\) lie on the circle, so \(OA\) and \(OC\) are radii, and \(D\) lies between \(A\) and \(C\) on chord \(AC\). The segment \(OD\) meets \(AC\) at a right angle at \(D\). The chord has length <<chord>>, and \(OD\) has length <<distance>>.
@@ -67,17 +67,17 @@ bindings:
   text: Circle with chord AC and center O
 - in: figure
   at: segments.od.label
-  text: '15'
+  text: '7'
 options:
-  A: \(34\pi\)
-  B: \(15\pi\)
-  C: \(62\pi\)
-  D: \(68\pi\)
+  A: \(2\sqrt{74}\)
+  B: \(\sqrt{149}\)
+  C: \(\sqrt{74}\)
+  D: \(24\)
 key: A
 figure:
   spec: figures/sat-4-m1-q19.fig.yaml
   svg: figures/sat-4-m1-q19.svg
   alt: 'Diagram: Circle with chord AC and center O. It shows 4 labelled points, 4 segments, 1 marked angle
     and 1 circle.'
-  long_description: The labelled points are O, A, C and D. Segment AC has no label. Segment OD is labelled 15. Segment OA has no label. Segment OC has no label. Angle ODA is marked as a right angle. A circle
+  long_description: The labelled points are O, A, C and D. Segment AC has no label. Segment OD is labelled 7. Segment OA has no label. Segment OC has no label. Angle ODA is marked as a right angle. A circle
     has its center at O.
