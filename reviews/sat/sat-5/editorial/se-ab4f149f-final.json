@@ -1,0 +1,114 @@
+[
+ {
+  "item": "sat-5-r1-q26",
+  "item_hash": "b588bbf186b7c071b8bf2c8364de9562940c6c5ab89b84bc3bfb0348833072ab",
+  "slot_hash": "499dad026a30ec239db2df681d0efa3d0fd83efcaffaa74536129dcc161fa170",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "B alone gives both the limiting action (move closer, from note 2) and the staff benefit (tracking masonry changes). A omits action and benefit, C omits the action, D overclaims. No transferred solution among reviewed peers.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-lower-q22",
+  "item_hash": "fd008d03cb1529123a3c7cac76eaf0fe77c8f817703a8cbb592d6f05e9971f16",
+  "slot_hash": "02ecd841508651ed099c6e92edc7fea393b04c6b6bd6464b965514423415bec6",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "No option fits well. The last sentence repeats the second sentence's result and is not an example of the board tracking travel time to measure efficiency, so keyed 'For example' is unsupported.",
+  "findings": [
+   "'For example' has nothing to exemplify: the preceding sentence states why travel time was tracked, and the blank sentence repeats 'buses completed the corridor more quickly' verbatim. Replace it with a new specific instance, e.g. after a general statement that the trial sped up bus service: '______, the average end-to-end bus trip fell from 24 to 19 minutes.' Update the rationale and support."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q16",
+  "item_hash": "132d3dabfd0b4b5b75bdcf46446fa162164684f34ee9f60db001ce0b3f82ea4e",
+  "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "Key A is correct, but D's rationale is false: D puts the semicolon after 'corner', splitting subject from verb, not between the Although clause and main clause (that comma after 'pigment' is fixed in the passage).",
+  "findings": [
+   "Invalid D rationale and distractor note: rewrite as 'the semicolon separates the subject the solvent from its verb removed and leaves the which clause improperly closed.' Change error 'semicolon-after-introductory-dependent-clause' accordingly.",
+   "Fingerprint (introductory-dependent-clause boundary) does not describe what the options test; change it to nonrestrictive-clause paired commas."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q17",
+  "item_hash": "1fae4546565e82d15a7b17d4dc9ff6be856f8492bb60bff2a22f5f23aa65896f",
+  "slot_hash": "5b7d6f3d38529ad190cc9190c7bfee41ae093a60271d8f2a2b34b3085e47050a",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "A pairs the dashes and keeps the appositive comma; B and C mix boundary marks, D drops the comma. Same paired-dash convention appears in sat-1-r2-upper-q16, a recurring skill with a different sentence and solution.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q19",
+  "item_hash": "73e74792c623d98d20329e6f4a82e2d5485d16de1a77aa457cc01c6d33212b2c",
+  "slot_hash": "42c23145f1169f8941493682aa8b8e665e749c54f0d89841b8fade185e636154",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "'was' agrees with inverted singular subject 'the only copy' and fits the 1996 inspection; were/are fail number and is fails time. Inversion also appears in sat-1-r1-q22 (plural), a recurring rule, not a shared solution.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q20",
+  "item_hash": "13aa9d03b8161a6cdfc38e2a47875b6a4150b8358cdf764bf7b04b750139d20c",
+  "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "'had slipped' places one completed shift before inspection began; 'once' excludes the progressive. Rationales hold. The explicit 'before' cue makes 'hard' look generous; past perfect recurs in peers with different contexts.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q24",
+  "item_hash": "40ccfdb946fd656600a23a6040be619aae83b0a899acfa6058780dde8dbf5518",
+  "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "'Accordingly' draws the partly-borne-out judgement from one improved and one unchanged measure; additive, example and similarity transitions fail. Rationales hold. Weak competitors make 'hard' look generous.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q26",
+  "item_hash": "996318241a1269414ecce651928ead8dd9d173a2c8d91102b9b186e3b0722117",
+  "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "C uses both paired records but states no change, and the 1912 and 1928 costumes are for different scene types (court vs. street), so their difference cannot show a change in style over time, which is the stated goal.",
+  "findings": [
+   "Confounded evidence: court robe vs street jacket differs by scene, whatever the year. Make both pairs the same scene type (e.g. a street scene in 1912 and in 1928).",
+   "Keyed C only lists the records and never says that style changed. Have the key state the change (e.g. from heavy, trailing garments in 1912 to lightweight, plain ones in 1928) with both inventories as support; update the B and D notes and rationale."
+  ]
+ }
+]

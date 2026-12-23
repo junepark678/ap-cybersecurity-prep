@@ -1,0 +1,78 @@
+[
+ {
+  "item": "sat-5-m1-q07",
+  "item_hash": "24c3f3c4ed35ffebeae202dffd5d79e0932aa3a5094c8aa39a1c903ece9e685d",
+  "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "Rederived (13-1)/(5-1)=3; points agree with y=3x-2 and the plotted line; key and -3, 12, 1/3 errors check. Figure legible and coordinates available in text. 'curve line' wording is a generator-wide nit.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m1-q08",
+  "item_hash": "b1448c0dc4911090e1b55f81d480f71561fa99ae2df8e7cf64efe87aa33b169e",
+  "slot_hash": "e706fde34400e6cfe7ab8f5624575025ec33b4ab1207348dd03634a2e45ab402",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "Key A verified: x=-4,5; B-D each omit a crossing. But the stem and rationale print x*x (renders as x∗x), unlike x^2 used by peers.",
+  "findings": [
+   "Stem prints y=x*x-4 (asterisk, renders x∗x), and the rationale repeats 'x*x − x − 20'; nonstandard SAT notation. Fix: print y=x^2-4 and x^2−x−20 in stem and rationale; keep x*x only in the calculator_path expression if the tool needs it."
+  ]
+ },
+ {
+  "item": "sat-5-m1-q12",
+  "item_hash": "0ce1b9f67c888d76519ab48bed432a69a7888e823de7c718707fd808579e899a",
+  "slot_hash": "1dd57313e6e48eac1f43a5ce818b4c189c1e53d156d83adb9be5b2b268213d8f",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "16-63-65 and sin=16/65 verified; distractor errors check. 'Enter the fraction in lowest terms' conflicts with student-produced response, where equivalent decimals (.2461, .2462) are normally valid.",
+  "findings": [
+   "'Enter the fraction in lowest terms' demands one form while SAT-style entry accepts equivalents; the key lists only 16/65, so .2461/.2462 are either rejected contrary to convention or accepted contrary to the stem. Fix: delete the sentence and grade equivalent forms."
+  ]
+ },
+ {
+  "item": "sat-5-m1-q19",
+  "item_hash": "264c9cff9212b16934abe21f7f9193f718774dc7d59a2435f17e485f6271fa68",
+  "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "252-30-12=210, ×5=1,050 verified; B 1,110, C 930, D 1,260 check. Rendered figure title is cut off; stem is telegraphic and omits shape facts; one inference (14-9) is weak for a hard slot.",
+  "findings": [
+   "Figure title overflows the 412px SVG and renders truncated ('...and a separa'). Fix: shorten the title (e.g. 'Panel with two cutouts') or wrap it.",
+   "Stem is note form ('Panel is', 'Rate is') and never says the panel and cutouts are rectangles or that one face is coated. Fix: 'A rectangular panel is 18 cm wide and 14 cm tall... two rectangular cutouts... 5 mL per cm² on one face.'",
+   "Hard label is weak: one subtraction (14−9) then two rectangle areas and a rate. Fix: add a second required inference (e.g. derive the side cutout from alignment lengths), or move to a medium slot."
+  ]
+ },
+ {
+  "item": "sat-5-m1-q20",
+  "item_hash": "7fdbe4ba76482f2f73f07966b4a6fabbe48fa8f1d759bce38fd98e3839612279",
+  "slot_hash": "e79a36b2751b2f0582b59af193912a1a9bc54b01b78f92bf4c991a8fee9b59de",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "Rates 65/50 and 55/50 verified. But the printed gaps are within chance (z≈1.7, two-sided p≈.10; z≈0.8, p≈.41), yet key says they support causation/generalizing; the stem gives no significance. D fails only on arithmetic.",
+  "findings": [
+   "Key B and rationale treat 39/60 vs 30/60 (p≈.10) as causal support and 110/200 vs 50/100 (p≈.41) as an association generalizable to adults. Fix: use e.g. 45/60 vs 27/60 and 130/200 vs 45/100 (both z≈3.3), state gaps exceed chance, update options.",
+   "Weak discrimination for a hard item: A and C fail on obvious absolute claims, D only on 39/60≠60%. Fix: give all options correct percentages and vary only scope/causation (e.g. D extends the experiment's causal effect to all scheduled adults)."
+  ]
+ }
+]

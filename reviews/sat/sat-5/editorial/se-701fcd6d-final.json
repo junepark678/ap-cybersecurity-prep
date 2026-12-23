@@ -1,0 +1,163 @@
+[
+  {
+    "item": "sat-5-r1-q19",
+    "item_hash": "3de4117d3508e96f132a00a833336278c435ca4bdc8761b12b88196c8a659d55",
+    "slot_hash": "77491035b9a05d0865cda8a00ce4434c763c2aaf2b656e0d6cd38bd7d945a868",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "pass",
+    "note": "C fits the completed six-week study and singular subject “set.” The time cue carries the easy item. Revise the overlapping hard item sat-5-r1-q22.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "e870ff6ca9603ad52a8cd72f330d46d6a6ab0354925c7a8931707e633151f7a2",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "D is correct. This repeats q19’s completed-study cue and three tense eliminations, with explicit years making the hard item even more direct. B is future progressive.",
+    "findings": [
+      "Both R1 items reduce to selecting simple past after “During the [completed study/pilot].” Both offer present, present perfect with or without progressive aspect, and future distractors. The extra singular-agreement issue on q19 does not change the successful time-cue shortcut.",
+      "Replace the hard item’s tense contrast with a genuinely different Form, Structure, and Sense decision. For example, require distinguishing two past events and offer plausible past-tense and perfect-aspect choices. If B remains “will be reaching,” change its error label to future-progressive."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q27",
+    "item_hash": "f6c43bcf324894e1fc14589ce8eb268fe6646902c65ef82b5ea5e73f94464a75",
+    "slot_hash": "1924df30a4f78483f664186732e4fc1a66d12dd8c2b71b37e00f5da87712adb5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "B covers advance planning and onsite photography. The explanation for C equates close range with an unsteady distance, and C’s error tag claims touching that the option never mentions.",
+    "findings": [
+      "Note 2 asks for a steady distance. Close photography can still use a steady distance. C also omits the depth limit and adds carved details, which the notes do not establish.",
+      "Use the omitted depth limit and unsupported carved-detail claim to explain and retag C. Make B say “from a steady distance” to carry the source advice precisely."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q18",
+    "item_hash": "6f0f3f9a80c9b92d18e20c6651f6a9ed5cd0503767e0e6a712107fad06650bb0",
+    "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "D repeats its concession in “still” and “nevertheless.” B–D share the same valid boundary punctuation. A’s error is the extra comma after “and,” and the explanation misidentifies it.",
+    "findings": [
+      "The following “nevertheless” signals the intended connection before students compare the options. With the three semicolon options identically punctuated, the main decision is transition meaning under a conventions stem.",
+      "Remove “nevertheless” from the fixed text. Use the same unambiguous connective across punctuation variants, including one correct semicolon-plus-comma form and genuinely invalid boundaries. Explain A using its actual inserted punctuation or rewrite its rationale for the replacement."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "db45a0c412051815a1c853952268b28987a6b03d7448995f73b3ce906161cd21",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "pass",
+    "note": "B supplies plural “are” for the two coordinated records and passive voice for records being stored. The other options each supply a singular verb.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "2790f9d85dc2283fec479fbde64b2b7180cc0b549b9cb718a1198c8a7a42da60",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "C is correct, but the same module’s q22 repeats the measured gain → unmeasured broader outcome template, including equivalent contrast, cause and example choices.",
+    "findings": [
+      "Sat-5-r2-lower-q22 and q24 both put a favorable finding before a semicolon and state the study did not measure a broader result after it. The contrast key and cause and example distractors transfer directly between the two despite the different subjects.",
+      "Replace q24’s evidence-limitation relation with a different transition decision, such as whether a new sentence is a specific example of a pattern or an explanation for it. Give distractors that turn on what the clauses actually say. If A stays, explain that “as a result” wrongly makes the lack of measurement a consequence of the moisture finding."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "6b6e44990fe5b9e6b92ec35454660413bffd1ed66f8bdaddfb039479e5810ad4",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "C is defensible because “similarly” introduces the shared stakes and “but” handles the finer measurements. D’s rationale locates the contrast inside the second clause.",
+    "findings": [
+      "Opening the second clause with “both surveys used the same fixed stakes” supports the similarity reading. C need not imply that the surveys used equally detailed measurements, contrary to the keyed rejection.",
+      "Put directly parallel but different methods on opposite sides of the blank, with the shared-stakes detail moved elsewhere. Keep a single valid boundary for the intended connective and rewrite the rationale to identify the cross-boundary relationship."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "eb358566fd46f848afa8eb22d0186a4903dbe717f03d2caebfebf9b52acfb444",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "pass",
+    "note": "B depicts the carving underway at the moment of the slip. The later photograph supports that sequence, which the simple past, past perfect and future-in-the-past fail to convey.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "d0c96c46c7af89d0c8948d57a5e8349bc3fca49a6ccfaf14d2d9ecac4ea49049",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "pass",
+    "note": "C reflects faster lookup and unchanged recall. A and D falsely claim improved recall, and B generalizes the group results to every reader.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "6df8928f81a9f8dbf34a8714be49f88bfe87e62a0f98d1bd5697324cbfa29271",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "revise",
+    "note": "B and C both compare the 1912 and 1928 diary–inventory pairs and convey the clothing shift. The explanation for B describes a different choice.",
+    "findings": [
+      "B explicitly includes both dates, both diary–inventory pairings and the shift to simpler dress. C is also fully supported. Re-keying either as written leaves another defensible answer.",
+      "Keep C and replace B with a distinct near miss, such as a comparison that uses only the diaries and therefore cannot substantiate the fabric contrast. Rewrite B’s rationale and error tag to match the new choice."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q27",
+    "item_hash": "bcc1509c2561126cda0cf8ce95f49d79e12e33149a96c2878d955442b5d0fb38",
+    "slot_hash": "740c3686f4d961332dc2549ac668e171816f2351b02479ae72e9a6892f316832",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "701fcd6db34cea6a4298986d14156f6045bbd2bd",
+    "verdict": "pass",
+    "note": "B combines a direct invitation with the concrete measurements, interval and submission. A invents rainfall recording, C omits tasks, and D omits the invitation.",
+    "findings": []
+  }
+]

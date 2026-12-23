@@ -1,0 +1,46 @@
+[
+ {
+  "item": "sat-5-r2-lower-q22",
+  "item_hash": "4b6dcb2e7e12030746f2bd106b6e9fd9c661210987e31d832cfbf3fb2ee4ac60",
+  "slot_hash": "02ecd841508651ed099c6e92edc7fea393b04c6b6bd6464b965514423415bec6",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "pass",
+  "note": "'For example' is the only fit: Route 8's 24-to-19-minute change instances the shortened trips. Therefore, Similarly and However do not. The travel-time sentence is filler but harmless at easy.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q16",
+  "item_hash": "dc8bfee313e832abc961caa95f9784826633d3d5fe067f20ad72a98d0128db77",
+  "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "Key A is correct in every literal completion. But the scenario nearly repeats adjacent S-01 q17 (mural conservators, solvent lifting dust without changing paint), and 'test panels' was never introduced; only a hidden corner.",
+  "findings": [
+   "Same-module q16 and q17 both narrate testing a mural solvent that removes dust without altering paint. Remedy: move q16 to a different subject, keeping the paired-comma structure.",
+   "'until the test panels had fully dried' contradicts the setup of a hidden-corner test. Remedy if the scenario stays: 'until the tested corner had fully dried'."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q26",
+  "item_hash": "78f9d0e6cd654d5387eb23793245bb97adf6a91d01e1288e195c846a54058256",
+  "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "C is the only choice using both diary-inventory pairs, but it says 'the 1912 street-scene costume changed ... to' a 1928 outfit, as if one garment in one production was altered. The notes describe two productions.",
+  "findings": [
+   "Key wording is inaccurate. Remedy: 'Paired records show that street-scene costuming shifted from heavy brocade with a long train in the 1912 production to a plain lightweight-cotton jacket and skirt in the 1928 production.'"
+  ]
+ }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "item": "sat-5-r2-lower-q15",
+    "item_hash": "0315fb0a1809e49307542a95c5fa80e14c465a9f226f804d402132be6e52aab2",
+    "slot_hash": "d4b50e671812f2e9a52de61c02147b3f619cb1ac26ae0909ddd60335dcd73d3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "pass",
+    "note": "D cleanly joins two independent clauses and gives the implied generator-to-fans result. A splices the clauses, B reverses the implied cause, and C puts a dependent clause after a semicolon.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q16",
+    "item_hash": "02258ee4ddd3fab9713171f54f094dc0a6eff3945be9d953ba52f68d4996a0ca",
+    "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "A is valid. The rationale teaches that commas set off “meanwhile,” although the literal completion uses a semicolon before it and one comma after it.",
+    "findings": [
+      "Replace the key explanation with “A semicolon joins the independent clauses. A comma follows the introductory transition ‘meanwhile.’” For B, explain that the semicolon immediately after ‘while’ separates the subordinator from its clause."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q22",
+    "item_hash": "e227eb23670702208012583b896d7becb55b172b0f399b6ac6ce649080223738",
+    "slot_hash": "02ecd841508651ed099c6e92edc7fea393b04c6b6bd6464b965514423415bec6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "D is best. The paragraph announces the exact contrast repeated at the blank, the stem lacks a task prompt, and A's feedback addresses an unprinted result. Form 4 lower q24 closely repeats the coverage-gap logic and transition roles.",
+    "findings": [
+      "Remove the sentence that tells readers to distinguish the improvement from the regional claim. Preserve the corridor result and trial scope as source facts, and append “Which choice completes the text with the most logical transition?”",
+      "The Therefore completion claims the travel gain caused the trial not to measure regional congestion. Replace A's rationale and distractor note with that specific direction-of-causation error.",
+      "Form 4 lower q24 (sat-4-r2-lower-q24) already keys However when a positive design step is followed by an untested aspect, with result, example and similarity distractors. Change the immediate relation here to a specific example of the corridor result or rebuild the options and evidence around a different contrast."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q25",
+    "item_hash": "fcfb3ccc12b60c4b2b4a87e152223a4d409a363f5ca7060510a2f4c1ddb29f27",
+    "slot_hash": "62a04a43d2dfaf6038161958d59aa79487a1566a6ad1384fe5ec3dc805199046",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "pass",
+    "note": "A connects harder access at the landing to the move and gives the nearby bus stop as evidence of improved access. B supplies display context, C lacks the reason and buyer access, and D lacks the move and destination benefit.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q16",
+    "item_hash": "f754806ace50d18f6c26926a21ad2f808c5eed6c0ec2c81b7d5ddb3cd81e423e",
+    "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "B correctly links coverage and omission. Form 5 module 1 q18 also keys B for the identical semicolon-plus-however join of record coverage and a limitation. The comma-splice and therefore distractors carry over.",
+    "findings": [
+      "Replace the record-coverage contrast and its however/therefore variants with a different clause-boundary problem. For example, use a second independent clause that explains a concrete claim in the first, and distinguish a colon from a comma splice and misplaced subordinator."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q17",
+    "item_hash": "a0589471cadb77a67d99b5f4089bd18438074d385912f017857083672f278bad",
+    "slot_hash": "5b7d6f3d38529ad190cc9190c7bfee41ae093a60271d8f2a2b34b3085e47050a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "Literal B prints “solution , which,” leaving no clean option. C contains a relative pronoun despite its error tag. Form 2 module 1 q18 repeats the same three boundary patterns and solution.",
+    "findings": [
+      "Remove the fixed space before the blank and put a leading space only in choices that begin with a word. Confirm the keyed completion prints “The solution, which removed dust without changing paint, was selected”.",
+      "Retag C as a missing opening comma for the supplementary clause or as a stray subject–verb comma. The option already contains ‘which.’",
+      "Form 2 module 1 q18 (sat-2-r1-q18) uses the same identified-subject frame, paired which-clause key and the q17 C/D one-comma distractors. Redesign the choices around nested parenthetical punctuation or a clearly specified restrictive reading to preserve the hard boundaries slot with a different decision."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q19",
+    "item_hash": "5db56cb180ee7356dfad82bd894591dd8b8dac65825ed78a350a235328ec07fc",
+    "slot_hash": "42c23145f1169f8941493682aa8b8e665e749c54f0d89841b8fade185e636154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "A fits the singular subject and continuing state. Form 1 module 1 q19 repeats the intervening parenthetical, since cue and has/have decision. D is tagged plural-auxiliary even though “is” is singular.",
+    "findings": [
+      "Change C's tag to tense mismatch and D's tag to aspect mismatch. The simple past is compatible with a singular subject, and ‘is’ already agrees with ‘transcript.’",
+      "Form 1 module 1 q19 (sat-1-r1-q19) solves the same singular-head, intervening-parenthetical and since-to-present-perfect problem. Keep the agreement skill but use a different source of interference and tense frame, such as an inverted subject in an explicitly completed past event."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "05297c7bd36eab7141275b8dc7cb956665403f97de3ff827f8542127ce0345d4",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "B fits the ongoing action. Form 5 module 1 q22 can be solved by the same start cue, past checkpoint and duration leading to had been + -ing. The duplicate 1:50 cue and unfinished photograph make the hard item especially direct.",
+    "findings": [
+      "Replace the repeated start-time/duration frame with a tense or aspect decision that requires distinguishing two past events from the context. Use competing forms whose choice depends on event order, and avoid repeating the decisive time cue. This breaks the shared solution with sat-5-r1-q22."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q21",
+    "item_hash": "68e7675861536cf81a182bda9435225af5aa89ff631989d24dda65fc0c11fb89",
+    "slot_hash": "5c937ed7248d65219bda0d8ef5bfb231f5cfdb6a4ddc3d276ba3727c48f1d78b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "C supplies the passive perfect after inverted Had. The B explanation calls the literal sequence “Had the negatives were kept” a past indicative clause. That sequence is ungrammatical.",
+    "findings": [
+      "Rewrite B's rationale and distractor note to say that ‘were’ is a second finite auxiliary after ‘Had.’ Explain that perfect ‘Had’ takes the participial complement ‘been kept.’"
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "0951330148cdeceaf7bae2112b78ec77b2b1b36ed300c917e82aaa2a937bad41",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "C draws the partial-confirmation conclusion from one of two predicted gains. The group-average caveat does not explain that conclusion, and D's rationale compares the measures instead of the clauses joined by the transition.",
+    "findings": [
+      "Make the key explanation trace the two-part prediction to faster route finding and unchanged recall. Drop the group-versus-individual aside or state separately that the conclusion concerns the measured group outcomes.",
+      "Explain that Likewise would introduce a parallel finding or judgment. The final sentence instead interprets the preceding findings. Evaluate the transition at the blank in the rationale and distractor note."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "4d9f00f5bea38c74fd3ee12d0cabb357fb4ef4004f5fadb285025b9c8d6d7074",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "C compares the brocade and plain cotton costumes using each diary–inventory pair. Its rationale invokes a robe with a train that C never mentions, while D's feedback accepts the unsupported label “contemporary.”",
+    "findings": [
+      "Anchor C's rationale in the answer's actual details, including missing fabric information in the 1912 diary, brocade in its inventory and the plain cotton outfit from the 1928 pair. Describe the contrast between these two productions.",
+      "In D, replace ‘contemporary costume’ with ‘street-scene costume,’ which the diary supports. Keep its one-production limitation as the reason for rejecting it."
+    ]
+  }
+]

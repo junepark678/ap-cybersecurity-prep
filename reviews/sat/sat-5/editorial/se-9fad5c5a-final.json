@@ -1,0 +1,20 @@
+[
+ {
+  "item": "sat-5-r2-upper-q18",
+  "item_hash": "8bf9b4fd3c867d21f6a1abda1263dd764f5817c56b22674bd49d6f061295b698",
+  "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "9fad5c5a0fd9269da71abd47b5a5af70ccd88c13",
+  "verdict": "revise",
+  "note": "Every insertion duplicates ‘however.’ C and D both supply a valid boundary, and C already capitalizes ‘However.’ Rewrite choices to test the boundary plus paired commas around one medial ‘however’ and update the rationale.",
+  "findings": [
+   "Every option inserts an additional ‘however’ before a clause that already contains a medial ‘however.’ A splices independent clauses, B uses a colon before a contrast, and C and D both supply a viable boundary while leaving the same redundant marker.",
+   "The C rationale and distractor note claim a capitalization error, but C begins ‘. However,’. The D rationale accounts for the fixed medial adverb and overlooks the adverb D inserts.",
+   "sat-5-r1-q18 and sat-1-r1-q16 share target D’s exact semicolon-plus-‘however,’ completion pattern and target A’s comma-boundary distractor. sat-5-r2-lower-q16 also repeats the semicolon, comma, and colon decision with ‘meanwhile’.",
+   "Move the blank to span the clause boundary and the medial interrupter. Key ‘; the East cut station, however,’ and use a comma-splice distractor and two one-sided-comma distractors. Update support, rationale, and notes after checking all literal insertions."
+  ]
+ }
+]

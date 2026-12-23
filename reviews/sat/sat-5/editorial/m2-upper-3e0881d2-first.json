@@ -1,0 +1,13 @@
+{
+"sat-5-m2-upper-q05": "B (13). x^2-x-6=5x+85 gives x^2-6x-91=(x-13)(x+7)=0; positive root 13. -7 is the negative root. Context is thin but unambiguous.",
+"sat-5-m2-upper-q07": "9. x^2-9x+10=0, discriminant 41>0, two intersections, root sum 9. Clear.",
+"sat-5-m2-upper-q08": "16. Line through (-2,-9) and (1,6): slope 5, f(x)=5x+1. SVG plot is straight and consistent. Stem says straight line, but text alternative calls it a 'curve' and never says it is straight.",
+"sat-5-m2-upper-q13": "D (17). h=8 by symmetry; 36a+7=79 so a=2; (x-8)^2=81 gives -1 or 17.",
+"sat-5-m2-upper-q14": "C (2sqrt13/13). AC^2=4*13=52; cos A=AC/AB=2sqrt13/13. Figure consistent (drawn in 4:6:9 proportion), right angle at C marked.",
+"sat-5-m2-upper-q15": "7. Adding: (a+2)*8=40, a=3; x-y=6 so x=7, y=1, xy=7.",
+"sat-5-m2-upper-q16": "C (13) under intended reading: k=16, then k-25=-9 gives x^2-16x+39=0, roots 3 and 13. Wording is broken: 'the larger solution when 25 is subtracted from k' never says the equation is re-solved with k-25, and follows a premise of exactly one solution.",
+"sat-5-m2-upper-q17": "B (44). x>-23/6 so least x=-3; 19 integers means top is 15; 45<=k+1<48, least k=44.",
+"sat-5-m2-upper-q19": "1/3. 12 values, original sum 189, corrected 14.75*12=177, drop 12 means two 23s become 17; 1 of 3 remain. Unique.",
+"sat-5-m2-upper-q20": "B (-2,3). Perpendicular bisector y=x+5 meets y=2x+7 at x=-2.",
+"sat-5-m2-upper-q22": "B (85). a(b-1)=6, ab(b-1)=18, b=3, a=3, c=4; f(3)=85."
+}

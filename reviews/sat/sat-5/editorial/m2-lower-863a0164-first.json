@@ -1,0 +1,6 @@
+{
+  "sat-5-m2-lower-q01": "B (−2). The plotted curve bottoms out at the labelled point (3, −2), and the question asks for its output. The grid and label agree, and the long description supplies the same coordinates and curve shape. One answer.",
+  "sat-5-m2-lower-q05": "A (8). The positive side length is sqrt(121) = 11, so x = 11 − 3 = 8. Writing ‘x + three inches’ mixes notation and prose, but the intended side length is clear. One answer.",
+  "sat-5-m2-lower-q06": "C (36). After excluding 5 seedling beds, 108 beds remain and divide exactly into 36 rows of 3. The wording explains which beds to use. One answer.",
+  "sat-5-m2-lower-q14": "C (37/35). The legs give a hypotenuse of sqrt(35² + 12²) = 37, and the adjacent leg to angle A is CA = 35. The figure and long description agree on both leg assignments. A and B are below 1, as expected for cosine rather than its reciprocal. One answer."
+}

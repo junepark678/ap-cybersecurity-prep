@@ -1,0 +1,9 @@
+{
+  "sat-5-m1-q02": "B. The marked points give f(2) = 6 and f(1) = 3, so the difference is 3. The SVG and long description agree and identify both values.",
+  "sat-5-m1-q07": "3. The labeled points are (1, 1) and (5, 13), so the rise of 12 divided by the run of 4 is 3. The long description gives the same points. The native SVG is unusually tall but the labels fit.",
+  "sat-5-m1-q08": "A. Equating the expressions gives x² − x − 20 = (x − 5)(x + 4) = 0, so only (−5, 6) contains both −4 and 5. The printed x*x is understandable as multiplication but visually reads like calculator entry.",
+  "sat-5-m1-q09": "5. The discounted price is 150(0.8) = 120 and the added 6 dollars is 6/120 = 0.05, or 5% of that price. The requested entry is 5.",
+  "sat-5-m1-q12": "16/65. Opposite and adjacent legs can be 16 and 63, giving a hypotenuse of √(256 + 3969) = 65. The fraction is reduced and the prompt requests that exact form.",
+  "sat-5-m1-q19": "A. The intended top cutout is 6 by (14 − 9), and the right one is 4 by 3. The coating is 5(252 − 30 − 12) = 1,050 mL. The clipped stem leaves the referents of Top and Right implicit, and the long description names vertices and dimensions without directly describing the top and right edge cutouts visible in the SVG.",
+  "sat-5-m1-q20": "No fully supported option. B gives the valid 39/60 = 65% vs. 30/60 = 50% volunteer comparison and the expected study-design distinction, but the second study says 200 adults total, 100 usual-reminder users, and 110 completers using the new reminder. The stated group's numerator cannot exceed the remaining 100, and 110/200 uses the full sample as the denominator."
+}

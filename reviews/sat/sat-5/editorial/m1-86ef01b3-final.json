@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-5-m1-q19",
+  "item_hash": "5ea27cb706d4a12b61b34e41bc07906c64e8088084acb838d83a2dcd5dadd01f",
+  "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "86ef01b34ae4ec864228975a130de5dd550abbf1",
+  "verdict": "pass",
+  "note": "Key A rederived: 1050/(35/7)=210; (252-210-12)/6=5. B=42/6, C=30/4, D=14-5 match their rationales. Stem holds all data; SVG labels agree (6 top width, 4 right width). Same-skill peers share area subtraction only; none gives away this rate-based inverse.",
+  "findings": []
+ }
+]

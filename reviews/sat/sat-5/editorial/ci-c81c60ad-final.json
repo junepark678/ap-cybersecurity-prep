@@ -1,0 +1,311 @@
+[
+  {
+    "item": "sat-5-r1-q04",
+    "item_hash": "b16164b54f50bc28bd83fbbc0ec3ec749e56e089bdfa4a7949644b8c36c4273e",
+    "slot_hash": "f49d3951d2628f2f1cebb05ec805eed0835d44eb2d501989716496e7edb532d4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "C. The exposed layers reveal separately dated floods, corroborated by lake cores. Leaf dating, past timing, and the direction of causation rule out A, D, and B.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q05",
+    "item_hash": "e19a253b76c6e99e9fecb01c12c33b3870bac3857be766b53b4be79ffe61e56c",
+    "slot_hash": "2dab6a116f550b605b848099a43f9753b8121a0dea515bea33e6639999d9ccbe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A is sound, but the final clause defines it without the survey. C contradicts that clause and D lacks a forecast, leaving little demand for the frozen hard slot.",
+    "findings": [
+      "Replace the final gloss about retaining both patterns with a neutral description of the revised display.",
+      "Make the word choice turn on interpreting the pooled average alongside both age-group outcomes. Give the distractors plausible competing descriptions of what the breakdown accomplishes, such as making the analysis more conclusive, generalizable, or replicable."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q07",
+    "item_hash": "769f943e2a79acde588461e3ee97066f34084f1780b85243f1e19c420166e341",
+    "slot_hash": "09560fb64727e42f94ceaf8deaa9a16b3269ea4ad04cfb40f532d6afb4121866",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A repeats the identified detail. The stem asks what that detail does in the report, and the rationale incorrectly says the groups are named.",
+    "findings": [
+      "Recast A to explain that the absence qualifies the signed plan's scope by identifying stakeholders with proposals on the question left open. Avoid assigning causation or ruling out earlier participation.",
+      "Make at least one distractor offer a competing role for the attendance detail. In the rationale, say the report identifies two groups by their proposals and attendance, without claiming it names them."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q11",
+    "item_hash": "f2d3067b8f00892e6e5371f2fcb4e71e11f974056cab66681030db850f4c7e3b",
+    "slot_hash": "37186a67e32a6f54d0c2493231a5804a5d70dc813d8a3f1c84192669bba90527",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "D integrates the maps' dated structural record, interviews' street detail, and conflicting memories. A asserts established dates and routes, B completeness, and C an unsupported cause.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q12",
+    "item_hash": "ab90f294a815d528526d98ed23e6742b033204825253e97874378066d78aeab8",
+    "slot_hash": "aee21aba1f0c13db6cfe803db24204de98073195d2f03d26969b8c66ba14f16e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A is correct with equal seed counts. The rationale calls the difference evidence of an effect even though the stem asks only about a within-trial association.",
+    "findings": [
+      "Change A's rationale to say that the higher sprouting share after ten days supports an association with tone exposure in this trial. Keep the outcome distinct from setup, scope, and reversed-result distractors."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q13",
+    "item_hash": "14dfdf63c4af7c23a7b442251705a11e335912eac34e3f86d706d863fd8b86af",
+    "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A is right, but the passage gives all six values. B and C can be rejected by comparing digits inside each choice, and D merely asserts the opposite trend.",
+    "findings": [
+      "Remove the six district values from the passage while keeping the measures, denominator context, and study limitation. Retain all six values in the SVG and long description.",
+      "Rewrite B through D so the graph is necessary and each distractor makes a distinct error, such as swapping series, pairing values from different districts, or citing accurate data that do not demonstrate the relationship.",
+      "Update the support and distractor metadata with the revised evidence. Currently B reverses a numeric relation, C makes a false comparison, and D assigns Elm's decline to Cedar."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q14",
+    "item_hash": "38719bf76a4e633a9cf50118a517a411104f9c2a405c755ef8da52e3a53672a0",
+    "slot_hash": "8f50c727b60c0f75471938f9ec73a4e41347789a71ee378eb2e75e06399b748f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "D follows from the matching triangle and date. The diary and ledger support the repair link without identifying who printed the program, suggesting a printing error, or dating a replacement.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q15",
+    "item_hash": "ef533b8504436f293a1320c7e71b20d115f85dc671a1c4c87313dd17f2e05e0e",
+    "slot_hash": "104d74829541fdcec6849bd11ceeb5367eaeb70e0312e2f326fe63814683d763",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "D and its rationale turn the passage's 'rarely identify' into a categorical absence of attribution. A and B invent alignments, and C invents a prior decision.",
+    "findings": [
+      "In D and the keyed rationale, say that the minutes rarely identify individual positions or that the records do not reliably connect positions to particular attendees. Retain the separate observations about guest attendance and disagreement."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q01",
+    "item_hash": "f506f3f30507f337a07c0ccb5414e7b63de085ce4834eaf0d6023b579fc51f5c",
+    "slot_hash": "c4869f22673622225403fb8a51f0f56e49f4c1f8c1a60d38ef629e0c3caffca5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "C is favored, but A can also describe a fuller reconstruction that restores details missing from official maps. The rationale dismisses A using a literal reading it does not apply to C.",
+    "findings": [
+      "Replace A with a wrong dimension of the comparison, such as 'uniform,' or explicitly establish that the records are equally accurate and that the improvement is in how easily readers can understand daily use.",
+      "Explain the intended clarity contrast in the A and C rationales, applying the same reading of the phrase 'the neighborhood’s past' to both completions."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q02",
+    "item_hash": "fdcc1713b1f8f029ff399a4106a30f320a4b619c28fa4c1957c7e51fdcfa19e1",
+    "slot_hash": "33bfd210fcbf99f5ab92dba542f7bb6e05ad6f2cb72758f44284457ec6fa4ab5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A completes the context cleanly. The passage is an expository museum-display description in a literature slot, and the rationale mislocates the sequence within each panel.",
+    "findings": [
+      "Present the setup as a brief fictional scene in which the curator rearranges the panels for two venues. Keep the explicit change in layout and continuity of photo order for the easy word-choice task.",
+      "Say in A's rationale that visitors see the display's photographs in the same order in both venues, with the captions beside their photographs."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q03",
+    "item_hash": "3da1ccfc9a942b736c86de9a13249fb01330d45e009a14bf6d0c3479e83e691e",
+    "slot_hash": "5ee0b0bf9bd8f0c31ca52be1759cab55589e9b3622a6ba09ff3138b0bc8b6c52",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "D follows from the result contradicting the prediction. The rationale for C changes the subject from whether the reported result was gradual to whether the bead accelerated gradually.",
+    "findings": [
+      "Explain C using the result being described: the class reports a difference in average crossing times between tracks and no change developing over successive trials."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q10",
+    "item_hash": "be04e3d6aa267a12d64d0e3dd547e371d014cc6334704bdccf88c0cc959b0cc2",
+    "slot_hash": "e1984a40e54ceceff176d6833ebac8db0eb1d6120c1b35e204472e591e4a1230",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "C preserves the separate results for visit length and return reading. A reverses the first, B invents consistency for the second, and D generalizes beyond one exhibition.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q12",
+    "item_hash": "7be55beb92e944b133f51dade221f76d602e22b832ad34763cb7f68fd481d2de",
+    "slot_hash": "adecb143f495990e5493f8179127aa26d3f62c0307aec2aac7d98d2a7f37b67d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "A uses Email's lead at 31 versus Flyer 24 and Poster 18. The SVG and description agree. Missing exposure and different timing block the rate and causal claims.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "75023f521c0eac239a67dcdcda3e64c6ba8c1a224e2d33eb746d9d9c43bf4d4e",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "C reuses the partial-reduction completion and 'concealed' distractor from sat-2-r1-q03. The passage also introduces two planted plots before comparing 'the planted section' with a bare one.",
+    "findings": [
+      "Identify one planted and one bare section, or name the planted plot used in the comparison.",
+      "Change the completion to distinguish how the size of the protective effect varies between ordinary tides and a storm. Make the reader derive the contrast from the two observations, with alternatives that differ in how protection changes across conditions."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q04",
+    "item_hash": "1c787231a584cc323a18d492413b598b799427f5501c1d91814376e0e7e964d5",
+    "slot_hash": "56986c479f058a693f6372f3f67897e17ceacf1815d2fdef6bb3dc3a01a983ea",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "B accurately restates the final sentence but leaves its function unstated. The item can be solved without connecting Irene's rereading to her earlier dismissal of the letters.",
+    "findings": [
+      "Reword B to explain that rereading after the unanswered reply reveals Irene's changed regard for the ordinary details she used to dismiss.",
+      "Build a distractor around a plausible competing function for rereading, such as corroborating Saira's accounts. Update the rationale to connect the final action to Irene's earlier response."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q06",
+    "item_hash": "3c32a33366bf540286d0280df0602b756b86b96611dd7acec6aa3cdaf0d53356",
+    "slot_hash": "fb6cbf1179627b20de5cf827d91c350d5c9e7a51c6aaa640bde3f1225c2df06c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "A captures the designer's agreement about speaker clarity and her two limits, group familiarity and preserved ambiguity. B, C, and D each contradict a specific part of her response.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q08",
+    "item_hash": "cb119e797c6165e809aaf10b9ace8b0f44796dbcb40dbabba9ca19db13fde802",
+    "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "D correctly synthesizes Inez's three investigative steps. The stimulus reads as a technical investigation vignette and does not establish a literary source or fictional frame for its literature slot.",
+    "findings": [
+      "Frame the greenhouse incident as an excerpt from an original fictional story and establish Inez in the scene. Preserve the irrigation check, ribbon observation, proposed door test, and central-details task."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q09",
+    "item_hash": "a6079e62280d108623f80325e0e4f08e5287203ac05b31e63abcc4bd70db2604",
+    "slot_hash": "02bd345dfbb9ceb5a5925bfcbe6e25459fdffe5b24276125582dcdd25fcacc6b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "A is correct, but its rising transport count, disputed single cause, independent explanation, and qualified key repeat sat-5-r1-q10 in the same form.",
+    "findings": [
+      "Shift the question to what the ticket summaries reveal about rider breadth. Build the choices around what the two ticket totals establish and what counting repeat purchases leaves unresolved about distinct riders.",
+      "Remove the parallel single-cause dispute and replace the full-effect and zero-effect distractors with plausible errors about totals, repeat purchases, and distinct riders. Update the supporting quotes and rationale to match."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q12",
+    "item_hash": "4d4fee55cf1aef21671b51f0d689dd2366f181731dfd622092b16a9f51f1c665",
+    "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "B. The SVG and description support totals of 80 and 104 and gaps of 16 and 4. A swaps years, C miscomputes the gap, and D adds an unproven cause.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q13",
+    "item_hash": "4965e633fb74af097bfbb9eceba2e6c9e680953206718d627abd9eb72aa9ecb3",
+    "slot_hash": "91d12eaf88273c46b691dd9d4cf491a9d145ad9e09f5e9e6bbb758df05276113",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "revise",
+    "note": "B is supported at closing. The rationale says she specifically wants it visible during the final week, and the broken shop instrument as a memento repeats sat-1-r2-lower-q08.",
+    "findings": [
+      "Make the inference about why the mapmaker chooses to display this particular reminder at the public closing, using the surveyor's visit and the shop's impending closure together.",
+      "Replace the repair and timekeeping-style alternatives with plausible different meanings for the planned display. In B's rationale, tie her wish to the closing itself, which is what the passage specifies."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q14",
+    "item_hash": "514b11d08928f0ccef70ffedfa444ca2a4e4647cc517b768a66fe0c0d862cc5a",
+    "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c81c60ad3d1c95fc6f5f070dc646e98e9f0a7f02",
+    "verdict": "pass",
+    "note": "C preserves the stage manager's lead alongside the catalog's uncertain attribution. The cue match supports comparison and the ledger leaves the maker unidentified.",
+    "findings": []
+  }
+]

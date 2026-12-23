@@ -1,0 +1,19 @@
+[
+ {
+  "item": "sat-5-r2-upper-q26",
+  "item_hash": "ead85358ee3fed8f6ce4ef4f33e2f8fe71484f2a7c399e0af36ff100a6182556",
+  "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "e749b74812e195656ce1397b9ea4b2eb53e6cfb8",
+  "verdict": "revise",
+  "note": "Key C is correct, but C opens 'Paired records show that ... shifted', echoing the lead's 'paired archive records show a change'. That wording picks the key without using the notes, undercutting the frozen hard level. B's rationale also overstates what the diaries omit.",
+  "findings": [
+   "Surface cue: only C repeats the lead's 'paired ... records show' wording. Replace C with 'Street-scene costuming went from heavy brocade with a long train in the 1912 production to a plain lightweight-cotton jacket and skirt in the 1928 production, the diaries and inventories together indicate.'",
+   "Weak distractor for a hard item: D announces its own gap ('one later production'). Replace with an overclaim using both years, e.g. 'Inventories list heavy brocade in 1912 and lightweight cotton in 1928, showing that all the theater's costumes grew lighter from 1910 to 1930.' and update D's rationale.",
+   "B rationale/distractor note says the diaries omit 'materials and construction details', but the 1928 diary gives a plain jacket and skirt. Say instead: 'The 1912 diary gives no fabric or cut, so the diaries alone cannot show the contrast; the 1912 inventory supplies it.'"
+  ]
+ }
+]

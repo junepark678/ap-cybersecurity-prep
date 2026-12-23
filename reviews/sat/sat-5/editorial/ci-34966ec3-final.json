@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "734593abeba0b5e550c35a47914a22659cc5e512da814ab6c8b85bf09de70049",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34966ec32d6cd3f019c19c66d977dc9a304fb91d",
+    "verdict": "pass",
+    "note": "C fits both 12 kg/m gaps (30 − 18 and 22 − 10). The data rule out growth, reversal, and uncertainty. No supplied peer gives away the invariant gap or vocabulary choice.",
+    "findings": []
+  }
+]

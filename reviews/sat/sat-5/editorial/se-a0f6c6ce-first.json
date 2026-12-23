@@ -1,0 +1,11 @@
+{
+  "sat-5-r2-lower-q16": "A. Both clauses are independent. A semicolon separates the parallel actions, and a comma follows the conjunctive adverb. The second action does not explain the first, so the colon is not supported. The last sentence repeats what the labels show.",
+  "sat-5-r2-lower-q22": "B. Faster buses exemplify one of the measured outcomes. The passage repeats the same faster-bus result nearly verbatim, which weakens the prose and makes the task especially obvious. The sentence-initial options are displayed in lowercase.",
+  "sat-5-r2-upper-q16": "A. The introductory Although clause is dependent, and the team clause is independent, so the boundary requires a comma. The solvent test and delayed use are clearly related.",
+  "sat-5-r2-upper-q17": "A and D. Both bracket the interruption with matched dashes. A treats the which clause as supplementary; D can use it restrictively to specify the test. The passage also mentions both requirements without naming two and leaves sample imprecise.",
+  "sat-5-r2-upper-q19": "A is the natural past-narrative choice, but C also works if the sentence states where the copy is now or uses present-tense narration. The postverbal subject the only copy excludes the plural options. Beside two annotations is awkward if they are marks on a page.",
+  "sat-5-r2-upper-q20": "A and B both place a completed slip before inspection, since before makes the order explicit. C could describe an ongoing past slip, but the text does not establish one. The seated pins and earlier proof do not uniquely determine grammatical aspect.",
+  "sat-5-r2-upper-q21": "C. The inverted past counterfactual is equivalent to if the negatives had been kept. The negatives receive the action, and only C is grammatical in that context.",
+  "sat-5-r2-upper-q24": "C. The two expected gains versus the single observed gain justify the team's conclusion. The group-averages aside is extraneous to choosing the transition.",
+  "sat-5-r2-upper-q26": "C. It uses both kinds of records for both productions and compares the costumes. The different scenes supply another reason for the contrast, so two examples support a difference between productions more directly than a historical shift in costume style."
+}

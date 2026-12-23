@@ -1,0 +1,10 @@
+{
+  "sat-5-m2-lower-q05": {
+    "selected": "A",
+    "observations": "A square with area 121 has positive side length 11, so x + 3 = 11 and x = 8. The extra decimal places are unnecessary but consistent. The side description is understandable and the options are distinct."
+  },
+  "sat-5-m2-lower-q14": {
+    "selected": "C",
+    "observations": "AB = sqrt(33² + 56²) = sqrt(4225) = 65. AC = 56 is adjacent to A, so the reciprocal of cos A is 65/56. Both the diagram and long description identify the leg assignments and right angle. Two options below 1 can be eliminated by the expected range of the reciprocal, leaving the side choice to test."
+  }
+}

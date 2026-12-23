@@ -1,0 +1,8 @@
+{
+  "sat-5-m2-lower-q01": "B. The marked point (2, −4) is the bottom of the curve, so the minimum output is −4. The graph/description agree. The description identifies the low point explicitly, corresponding to the sole labeled dot.",
+  "sat-5-m2-lower-q04": "D. The means are (3,17), the centered cross-product sum is 25, and the centered x-square sum is 10. Thus the slope is 2.5 and the prediction is 17 + 2.5(6 − 3) = 24.5 g. The table and text alternative agree.",
+  "sat-5-m2-lower-q05": "A. 13² = 169, and the positive condition selects 13 uniquely.",
+  "sat-5-m2-lower-q06": "D. Subtract the 5 seedling beds from 113 and divide the remaining 108 by 3, giving 36 rows. All quantities and the order of operations are explicit.",
+  "sat-5-m2-lower-q09": "A. The interior angles sum to 180°, leaving 180 − 61 − 62 = 57. No figure is needed.",
+  "sat-5-m2-lower-q14": "C. AB = √(12² + 5²) = 13. CA is the adjacent leg of angle A, so its cosine is 12/13 and the reciprocal is 13/12. The diagram and description both assign the leg lengths explicitly. The title is tight against the SVG width."
+}

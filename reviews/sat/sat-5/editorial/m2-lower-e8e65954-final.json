@@ -1,0 +1,32 @@
+[
+  {
+    "item": "sat-5-m2-lower-q05",
+    "item_hash": "3811f5d210e7c7347018358138b0c33147540a17ec973cd69efe0bbe40108a62",
+    "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e8e659544c13573b4979b7a22a541db33c2f67a1",
+    "verdict": "revise",
+    "note": "A is correct and all distractor calculations check. sat-2-m2-upper-q01 supplies the same shifted-square solve with x + 3. Keep the easy contextual slot and change the equation structure.",
+    "findings": [
+      "The square-sign context reduces to (x + 3)² = 121, the same shifted left-hand side and isolate–square-root–subtract-3 sequence as sat-2-m2-upper-q01. Replace it with an easy contextual rational equation, for example (x − 3)/(x + 3) = 1/3 from removing 3 red beads from a jar with x red and 6 blue beads. Rebuild the key and distractors from that equation."
+    ]
+  },
+  {
+    "item": "sat-5-m2-lower-q14",
+    "item_hash": "4f4f8b2378277c29224e48c6c3436762adcf469b54fc858fed0bc61dbc605559",
+    "slot_hash": "099bc42249a715212ef204376faca18004c010491bbcd52a1d8555051e6ecf6c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e8e659544c13573b4979b7a22a541db33c2f67a1",
+    "verdict": "revise",
+    "note": "C = 65/56, but all choices contain 65 and C alone has the adjacent leg 56 in the denominator. Replace A with a plausible incorrect hypotenuse over 56 so finding AB affects the answer.",
+    "findings": [
+      "A, B, C and D all reveal the same hypotenuse, 65. Once AC = 56 is recognized as the denominator of reciprocal cosine, only C matches. Replace A with 89/56, from incorrectly adding the legs to get 89, and update its rationale. B can still diagnose failure to reciprocate and D can still diagnose using the opposite leg."
+    ]
+  }
+]

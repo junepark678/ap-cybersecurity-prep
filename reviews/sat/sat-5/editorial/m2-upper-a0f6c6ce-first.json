@@ -1,0 +1,10 @@
+{
+  "sat-5-m2-upper-q05": "B (6). Moving everything to the left gives (x−6)(x+4)=0. A is the negative root, excluded explicitly. Options contain only one positive root, and direct substitution is feasible.",
+  "sat-5-m2-upper-q07": "9. Equating the two y expressions gives x²−9x+10=0. Its discriminant is 41, so the two real intersections exist, and the sum of their x-coordinates is 9.",
+  "sat-5-m2-upper-q08": "13. Both SVG labels and the description supply (−2,−7) and (2,9). The slope is 4, so extending one x-unit from (2,9) gives 13. The stem explicitly defines the extrapolation. The description gives the exact x-intercept as extra information and calls the line a curve.",
+  "sat-5-m2-upper-q10": "B (5x²−6x). The first product is 12x²−20x and the second is 14x−7x². The terms combine to the stated result. D is the first product alone.",
+  "sat-5-m2-upper-q13": "D (13). With t=x−8, t²+2t−35=(t+7)(t−5)=0, giving x=1 and x=13. The greater input is unique. D is also the greatest listed choice, so ordering alone gives an unverified guess.",
+  "sat-5-m2-upper-q14": "C (2√13/13). Similarity gives cos A=AD/AC=AC/AB, so cos² A=4/13. The diagram and stem agree on lengths, but the description attributes 13 to nonexistent segment EF. B and D exceed 1, allowing elimination using the cosine range.",
+  "sat-5-m2-upper-q16": "C (10). Rearranging gives x²−16x+60=(x−6)(x−10)=0. Plotting the two sides gives the same intersection x-coordinates. A is the smaller solution.",
+  "sat-5-m2-upper-q18": "19. The x² coefficient 1+b=4 gives b=3 and the constant 3−2a=−7 gives a=5. The x coefficient a+3b−1=13 agrees. The identity and requested expression are clear."
+}

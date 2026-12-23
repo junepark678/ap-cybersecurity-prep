@@ -1,0 +1,47 @@
+[
+ {
+  "item": "sat-5-r2-lower-q18",
+  "item_hash": "157d5f2ecc2e1e6b33b780af8ff6eef3cc5f6d94761104341fd98aaf61427640",
+  "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5c04f821a052f0d2cdadc53d56353da10f0d32c2",
+  "verdict": "pass",
+  "note": "D joins the two independent clauses and marks the remaining requirement despite a pass. A reverses the explanation, B assumes a pass-triggered rule without support, and C creates a comma splice.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-lower-q24",
+  "item_hash": "0f444839fba18003afff01b9c1cea5c5417131fabaeee62cd41c668f3b9b0aee",
+  "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5c04f821a052f0d2cdadc53d56353da10f0d32c2",
+  "verdict": "revise",
+  "note": "Every choice runs into “periods.” Even with a full stop, A can introduce the expressly tentative inference. The intended concession repeats sat-5-r2-lower-q22 in the same module.",
+  "findings": [
+   "Put a full stop and space before the blank, then verify the four literal insertions. The current options supply neither a boundary nor a leading space.",
+   "Rebuild the relation and rationales together. Therefore can introduce the inference that texture may play a role without establishing an effect, contrary to the keyed explanation. The printed continuation already supplies its own qualification with “but.”",
+   "Avoid repeating sat-5-r2-lower-q22’s narrow result followed by a concession about generalization. For example, place the blank before a sentence that clarifies exactly what each recorded duration represents, offer “Specifically,” as the keyed transition, and write alternatives for that relation."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q18",
+  "item_hash": "455f554dd1b1d5c1fabb5b1cef8d2c25ca813e201e6bb2203914533f8ade1ea0",
+  "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "5c04f821a052f0d2cdadc53d56353da10f0d32c2",
+  "verdict": "revise",
+  "note": "D separates the comma-bearing station entries. The rationale for C discusses a dash, while the displayed choice is a period and its distractor note correctly describes a fragment.",
+  "findings": [
+   "Replace C’s dash explanation with the existing period explanation from the distractor note. The period would break the series and leave the East cut and South pool descriptions as a sentence fragment."
+  ]
+ }
+]

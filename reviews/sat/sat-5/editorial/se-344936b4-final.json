@@ -1,0 +1,31 @@
+[
+ {
+  "item": "sat-5-r2-upper-q16",
+  "item_hash": "f36d4abe3a19d11aafb40d1508731a46909c276c2f1ce966d71793f6ae1bcbc3",
+  "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "A verified: paired commas enclose the nonrestrictive which clause; B, C, D each break it. Rationales correct. Option pattern resembles sat-2-r1-q18 (required skill, no answer transfer).",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q26",
+  "item_hash": "405e2e010c0b27450d54afee5707cbb7e9481a1ae1ce8bae0281bcb486605376",
+  "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "revise",
+  "note": "Key C is closest, but notes never say the 1912 brocade costume or 1928 cotton belongs to the street-scene costume, so C and its rationale assert an unstated link.",
+  "findings": [
+   "Note 3 names only \"a heavy brocade costume\" in that production's inventory, not the street-scene one. Fix: \"The inventory for that production identifies the street-scene costume as heavy brocade with a long train.\"",
+   "Note 4 says the 1928 inventory \"lists lightweight cotton\" without tying it to the jacket and skirt. Fix: \"its inventory lists that jacket and skirt as lightweight cotton.\""
+  ]
+ }
+]

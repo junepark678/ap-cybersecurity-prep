@@ -1,0 +1,18 @@
+[
+ {
+  "item": "sat-5-m1-q19",
+  "item_hash": "2480af2a53e70f434fd4691a2e05ad9f11e6efab1113b062d653b41b17195af0",
+  "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "e749b74812e195656ce1397b9ea4b2eb53e6cfb8",
+  "verdict": "revise",
+  "note": "Key A=5 verified: 1050/(35/7)=210; 252-12-6d=210. B and C arithmetic check. D=9 is 14-5, but its rationale says a distance is read from the not-to-scale figure. 'Remaining area' can also read as excluding the 7 cm² sample.",
+  "findings": [
+   "D rationale and note are invalid: no length for 9 can be read from the schematic. 9 is 14-5, the panel left below the top cutout. Use: 'Choice D is incorrect. 9 cm is 14-5, the distance from the bottom of the top cutout to the bottom edge, not the cutout's depth.'",
+   "'Coating the remaining area' directly follows 'Coating 7 cm²', so it can mean the face minus that 7 cm² (total 217, depth 23/6, not an option). Use: 'Coating one entire face of the panel, after both cutouts are removed, takes 1050 mL.' and update the binding."
+  ]
+ }
+]
