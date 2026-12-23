@@ -39,37 +39,39 @@ stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It compares two completed canals and concludes that one was more profitable than the other.
-  B: It moves from mill owners’ plans to farmers’ testimony, then recounts the route choice and halted
-    construction.
-  C: It explains how farmers built a canal, then recounts how mill owners tried to close it.
-  D: It argues that the financial panic caused farmers to oppose the route before lawmakers considered
-    any petitions.
+  A: It weighs mill owners’ and farmers’ interests, then says lawmakers kept their preferred route
+    until a panic stopped the work.
+  B: It presents mill owners’ preferred connection, introduces farmers’ concerns, then describes
+    lawmakers’ shorter plan before explaining why construction ended.
+  C: It sets out mill owners’ and farmers’ competing views, then reports that lawmakers chose the
+    farmers’ route before a panic delayed construction.
+  D: It describes mill owners’ and farmers’ competing proposals, then says lawmakers postponed a
+    route choice until after the panic halted the project.
 key: B
 support:
   quotes:
   - then explains why lawmakers selected a shorter route
 rationale:
 - type: paragraph
-  text: Choice B is correct. The account first covers mill owners' petitions and preferred route, then
-    farmers' testimony, followed by lawmakers' choice and the later halt in construction. The correct
-    description preserves that progression.
+  text: Choice B is correct. The account begins with mill owners' desired connection, adds farmers'
+    concerns about the route, then describes lawmakers selecting a shorter route and the panic that
+    later ended construction. This paraphrase preserves the sequence and the distinct roles of both
+    groups.
 - type: paragraph
-  text: Choice A is incorrect. The passage concerns one proposed canal, which was never built, and gives
-    no profitability comparison.
+  text: Choice A is incorrect. Lawmakers did not retain the mill owners' preferred route; they selected
+    a shorter one that served fewer mills.
 - type: paragraph
-  text: Choice C is incorrect. Farmers testified about affected fields; they did not build the canal,
-    and no closure is described.
+  text: Choice C is incorrect. The passage does not identify the shorter route as the farmers' preferred
+    route, and the panic halted construction rather than merely delaying it.
 - type: paragraph
-  text: Choice D is incorrect. The petitions come first, and the text does not say the panic caused farmers'
-    objections.
+  text: Choice D is incorrect. Lawmakers made their route selection before the panic halted construction.
 distractors:
 - option: A
-  error: wrong-subject-and-outcome
-  note: The passage concerns one proposed canal, which was never built, and gives no profitability comparison.
+  error: reverses-route-decision
+  note: Lawmakers selected a shorter route that served fewer mills instead of keeping the mill owners' preferred route.
 - option: C
-  error: misstates-actors
-  note: Farmers testified about affected fields; they did not build the canal, and no closure is described.
+  error: assigns-farmers-route-preference
+  note: The passage does not identify the shorter route as the farmers' preferred route, and the panic halted construction rather than merely delaying it.
 - option: D
-  error: causal-and-order-error
-  note: The petitions come first, and the text does not say the panic caused farmers' objections.
+  error: postpones-decision
+  note: Lawmakers selected the shorter route before the financial panic halted construction.
