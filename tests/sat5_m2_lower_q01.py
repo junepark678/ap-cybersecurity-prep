@@ -226,35 +226,40 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q05") if item is None else item
-    distance, time = checks.inputs(
+    difference, area = checks.inputs(
         item,
-        "distance",
-        "time",
-        task="What is the value of x?",
+        "difference",
+        "area",
+        task="What is the banner's width, x, in feet?",
         bindings=[
             checks.bound(
                 "stem",
-                "A car travels <<distance>> miles at a constant speed of x miles per hour "
-                "and takes <<time>> hours. What is the value of x?",
+                "A rectangular banner is x feet wide and "
+                "<<difference>> feet longer than it is wide. "
+                "Its area is <<area>> square feet, so x(x+<<difference>>)=<<area>>. "
+                "What is the banner's width, x, in feet?",
                 "0",
             )
         ],
     )
-    speed = Fraction(distance, time)
-    checks.need(speed == 11 and distance / speed == time, "distance-rate-time equation fails")
+    width = Fraction(7)
+    checks.need(
+        width == 7 and width * (width + difference) == area,
+        "rectangle area equation fails",
+    )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == speed])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == width])
     wrong = {
-        "uses-time-as-speed": Fraction(time),
-        "rounds-time-to-ten": Fraction(15),
-        "reports-distance-as-speed": Fraction(distance),
+        "reports-length-instead-of-width": width + difference,
+        "treats-area-as-twice-width": Fraction(area, 2),
+        "subtracts-length-difference-from-area": Fraction(area - difference),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "154/x=14 gives x=11 mph",
-        ["distance equals rate times time", "divide distance by time"],
+        "x(x+2)=63 gives positive width x=7 feet",
+        ["factor the quadratic", "check the positive root in the area model"],
     )
 
 
@@ -284,7 +289,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
         (q02, "sat-5-m2-lower-q02", "a"),
         (q03, "sat-5-m2-lower-q03", "height"),
         (q04, "sat-5-m2-lower-q04", "time"),
-        (q05, "sat-5-m2-lower-q05", "distance"),
+        (q05, "sat-5-m2-lower-q05", "difference"),
     ],
 )
 def test_changed_param_is_rejected(fn: Any, item_id: str, param: str) -> None:
