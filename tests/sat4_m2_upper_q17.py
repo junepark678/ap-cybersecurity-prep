@@ -15,44 +15,50 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-upper-q17") if item is None else item
-    a, b, c, d, e, coef, shift, bound = checks.inputs(
-        item, "a", "b", "c", "d", "e", "second_coef", "second_shift", "second_bound",
-        task=(
-            "Which interval represents the solution set of the system "
-            "−2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?"
-        ),
+    shift, coef, const, boundary = checks.inputs(
+        item, "left_shift", "right_coef", "right_const", "boundary",
+        task=("For constants a and b, the solution set of "
+              "\\((a-2)x+b < 3x+7\\) is exactly \\(x>4\\). "
+              "Which of the following could be the ordered pair \\((a,b)\\)?"),
         bindings=[checks.bound(
             "stem",
-            "Which interval represents the solution set of the system "
-            "<<a>>(<<b>>x + <<c>>) < <<d>>x + <<e>> and "
-            "<<second_coef>>x + <<second_shift>> ≤ <<second_bound>>?",
+            "For constants a and b, the solution set of "
+            "\\((a-<<left_shift>>)x+b < <<right_coef>>x+<<right_const>>\\) "
+            "is exactly \\(x><<boundary>>\\). Which of the following could be "
+            "the ordered pair \\((a,b)\\)?",
         )],
     )
-    left_coefficient, left_constant = a * b, a * c
-    first_boundary = Fraction(e - left_constant, left_coefficient - d)
-    second_boundary = Fraction(bound - shift, coef)
-    checks.need(
-        (a, b, c, d, e, coef, shift, bound) == (-2, 3, 4, 5, 1, 3, 2, 11)
-        and first_boundary == Fraction(-9, 11) and second_boundary == 3,
-        "inequality boundaries changed",
-    )
-    checks.need(
-        -2 * (3 * Fraction(-9, 11) + 4) == 5 * Fraction(-9, 11) + 1
-        and 3 * 3 + 2 == 11,
-        "endpoint equality check failed",
-    )
+    checks.need((shift, coef, const, boundary) == (2, 3, 7, 4), "bound values changed")
+    coeff = 3 - shift - coef
+    pair_boundary = Fraction(const - 15, coeff)
+    checks.need(coeff < 0 and pair_boundary == boundary, "solution direction or boundary changed")
+    checks.need(15 == const - boundary * coeff, "correct pair condition failed")
     options = item["options"]
-    checks.keyed(item, [k for k, v in options.items() if v == "(−9/11, 3]"])
+    checks.keyed(item, [k for k, v in options.items() if v == "(3,15)"])
+    evaluated = {}
+    for label, (candidate_a, candidate_b) in {
+        "A": (3, 15), "B": (6, 3), "C": (5, 7), "D": (3, -1)
+    }.items():
+        candidate_coeff = candidate_a - shift - coef
+        if candidate_coeff == 0:
+            evaluated[label] = "all-real" if candidate_b < const else "empty"
+        else:
+            endpoint = Fraction(const - candidate_b, candidate_coeff)
+            evaluated[label] = ("x>" if candidate_coeff < 0 else "x<") + str(endpoint)
+    checks.need(
+        evaluated == {"A": "x>4", "B": "x<4", "C": "empty", "D": "x>-4"},
+        "choice inequality calculations changed",
+    )
     wrong = {
-        "includes-strict-boundary": "[−9/11, 3]",
-        "excludes-allowed-equality": "(−9/11, 3)",
-        "fails-to-reverse-on-negative-division": "(−∞, −9/11)",
+        "coefficient-sign-reversed": "(6,3)",
+        "zero-coefficient-identical-sides": "(5,7)",
+        "offset-sign-error": "(3,−1)",
     }
     for dis in item["distractors"]:
         checks.need(options[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
     return checks.record(
-        "exact", "x>−9/11 and x≤3; intersection (−9/11, 3]",
-        ["solve both constraints", "check endpoint inclusion"],
+        "exact", "a−5=−2 and (7−15)/(−2)=4, hence x>4",
+        ["match coefficient sign", "solve for the boundary"],
     )
 
 
@@ -391,7 +397,14 @@ def test_changed_key_fails(fn: Any) -> None:
 
 @pytest.mark.parametrize(
     ("fn", "param"),
-    [(q17, "a"), (q18, "quad_linear"), (q19, "ac"), (q20, "leg"), (q21, "a"), (q22, "a")],
+    [
+        (q17, "left_shift"),
+        (q18, "quad_linear"),
+        (q19, "ac"),
+        (q20, "leg"),
+        (q21, "a"),
+        (q22, "a"),
+    ],
 )
 def test_changed_param_fails(fn: Any, param: str) -> None:
     item = checks.load(f"sat-4-m2-upper-q{fn.__name__[1:]}")
