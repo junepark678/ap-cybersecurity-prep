@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: synthesis
   concept: summer-schedule-and-survey-attributed-motivation
@@ -41,9 +40,7 @@ passage:
     where older neighbors might need cooling support.
 stem:
 - type: paragraph
-  text: The student wants to summarize the reading schedule and report survey respondents’ stated
-    motivation. Which choice most effectively uses relevant information from the notes to accomplish
-    this goal?
+  text: "The student wants to summarize the reading schedule and report survey respondents’ stated motivation. Which version best draws on the notes to achieve this goal?"
 options:
   A: Teams take readings one Saturday each month from June through August, with a neighborhood association
     coordinating the schedule alongside local clinics.

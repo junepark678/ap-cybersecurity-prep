@@ -302,6 +302,272 @@ def test_populated_catalogue_and_launch_evidence(desktop: Path):
     assert evidence / "appimage-page.json" in desktop_files(desktop, COMMIT)
 
 
+def test_mixed_versioned_catalogue_and_program_capture(desktop: Path):
+    folder = desktop / LINUX
+    plan = {
+        "id": "calculus-bc/may-2027/bc-1",
+        "title": "BC form 1",
+        "directory": "exams/bc-1",
+        "hash": digest(b"form"),
+        "manifestHash": digest(b"manifest"),
+        "profile": "calculus-bc/1",
+        "sections": 4,
+        "program_title": "Calculus BC",
+        "edition_title": "May 2027",
+        "number": 1,
+    }
+    assets = {
+        "app.js": digest(b"app"),
+        "exams/catalog.js": digest(b"catalog"),
+        "exams/exam-1.questions.js": digest(b"questions"),
+        "exams/exam-1.answers.js": digest(b"answers"),
+    }
+    for kind in ("questions", "answers"):
+        for part in ("mcq-a", "mcq-b", "frq-a", "frq-b"):
+            assets[f"exams/bc-1/{kind}/{part}.js"] = digest(f"{kind}/{part}".encode())
+    assets.update(
+        {
+            "exams/bc-1/plan.js": digest(b"plan"),
+            "exams/bc-1/figures/bc-1-mcq-a-q01.svg": digest(b"figure"),
+        }
+    )
+    catalog = json.loads((folder / "verification.json").read_bytes())["catalogue"]
+    catalogue_exam = catalog["exams"]
+    catalogue_exam.append(
+        {
+            "id": "exam-1",
+            "title": "Practice Exam 1",
+            "order": 0,
+            "question_count": 60,
+            "hash": digest(b"exam"),
+            "questions": "exams/exam-1.questions.js",
+            "answers": "exams/exam-1.answers.js",
+        }
+    )
+    catalogue = {"schema_version": 1, "exams": catalogue_exam}
+    program_cards = {
+        "cyber": [
+            {
+                "id": "exam-1",
+                "title": "Practice Exam 1",
+                "meta": "60 multiple-choice questions and a written section",
+                "status": "Not started",
+            }
+        ],
+        "calculus-bc": [
+            {
+                "id": plan["id"],
+                "title": "Practice Exam 1",
+                "meta": "Versioned form in 4 sections",
+                "status": "Not started",
+            }
+        ],
+    }
+    expected = {
+        "title": "Practice Exam",
+        "catalogue": catalogue,
+        "planCatalogue": [plan],
+        "items": ["exam-1"],
+        "lines": ["Practice Exam", "Program", "Cybersecurity", "Calculus BC"],
+        "alerts": 0,
+        "programs": [
+            {"id": "cyber", "title": "Cybersecurity", "checked": True},
+            {"id": "calculus-bc", "title": "Calculus BC", "checked": False},
+        ],
+        "activeProgram": "cyber",
+        "visibleCards": program_cards["cyber"],
+        "programCards": program_cards,
+    }
+    summary_path = folder / "verification.json"
+    summary = json.loads(summary_path.read_bytes())
+    summary["catalogue"] = catalogue
+    summary["embeddedAssets"] = assets
+    write(summary_path, summary)
+    for page in (folder / "evidence/expected-page.json", folder / "evidence/appimage-page.json"):
+        if page.name == "expected-page.json":
+            write(page, expected)
+        else:
+            write(
+                page,
+                {
+                    **{key: value for key, value in expected.items() if key != "programCards"},
+                    "origin": "tauri://localhost",
+                },
+            )
+    write(
+        folder / "evidence/release-data.json",
+        {"catalogue": catalogue, "planCatalogue": [plan], "expected": expected, "hashes": assets},
+    )
+    scan = json.loads((folder / "appimage-verification.json").read_bytes())
+    write(
+        folder / "evidence/embedded-check.json",
+        {
+            "native": scan["native"]["sha256"],
+            "releaseData": record(folder / "evidence/release-data.json")["sha256"],
+        },
+    )
+    checksums(folder)
+    assert folder / "evidence/release-data.json" in desktop_files(desktop, COMMIT)
+
+
+@pytest.mark.parametrize(
+    "damage",
+    [
+        "missing-module",
+        "missing-frq-b",
+        "invalid-route-key",
+        "bc-route-key",
+        "extra-module",
+        "selected-card",
+        "card-metadata",
+        "swapped-cards",
+        "duplicate-card",
+        "unchecked-program",
+        "dev-profile",
+    ],
+)
+def test_rejects_malformed_mixed_catalogue(desktop: Path, damage: str):
+    # Reuse the complete mixed fixture and alter one captured invariant.
+    test_mixed_versioned_catalogue_and_program_capture(desktop)
+    folder = desktop / LINUX
+    release = json.loads((folder / "evidence/release-data.json").read_bytes())
+    if damage == "missing-module":
+        del release["hashes"]["exams/bc-1/questions/mcq-a.js"]
+    elif damage == "missing-frq-b":
+        del release["hashes"]["exams/bc-1/answers/frq-b.js"]
+    elif damage == "invalid-route-key":
+        release["hashes"]["exams/bc-1/route-keys/../route.js"] = digest(b"route")
+    elif damage == "bc-route-key":
+        release["hashes"]["exams/bc-1/route-keys/m1.js"] = digest(b"route")
+    elif damage == "extra-module":
+        release["hashes"]["exams/bc-1/questions/extra.js"] = digest(b"extra")
+    elif damage == "swapped-cards":
+        (
+            release["expected"]["programCards"]["cyber"],
+            release["expected"]["programCards"]["calculus-bc"],
+        ) = (
+            release["expected"]["programCards"]["calculus-bc"],
+            release["expected"]["programCards"]["cyber"],
+        )
+    elif damage == "duplicate-card":
+        release["expected"]["programCards"]["calculus-bc"].append(
+            release["expected"]["programCards"]["calculus-bc"][0]
+        )
+    elif damage == "unchecked-program":
+        release["expected"]["programs"][0]["checked"] = False
+    elif damage == "dev-profile":
+        release["planCatalogue"][0]["profile"] = "fixture-paper/1"
+    elif damage == "selected-card":
+        release["expected"]["visibleCards"] = []
+    elif damage == "card-metadata":
+        release["expected"]["programCards"]["calculus-bc"][0]["meta"] = "Wrong metadata"
+    if damage in {
+        "selected-card",
+        "card-metadata",
+        "swapped-cards",
+        "duplicate-card",
+        "unchecked-program",
+        "dev-profile",
+    }:
+        write(folder / "evidence/expected-page.json", release["expected"])
+        write(
+            folder / "evidence/appimage-page.json",
+            {
+                **{
+                    key: value
+                    for key, value in release["expected"].items()
+                    if key != "programCards"
+                },
+                "origin": "tauri://localhost",
+            },
+        )
+    write(folder / "evidence/release-data.json", release)
+    summary_path = folder / "verification.json"
+    summary = json.loads(summary_path.read_bytes())
+    summary["embeddedAssets"] = release["hashes"]
+    write(summary_path, summary)
+    scan = json.loads((folder / "appimage-verification.json").read_bytes())
+    write(
+        folder / "evidence/embedded-check.json",
+        {
+            "native": scan["native"]["sha256"],
+            "releaseData": record(folder / "evidence/release-data.json")["sha256"],
+        },
+    )
+    checksums(folder)
+    with pytest.raises(ValueError):
+        desktop_files(desktop, COMMIT)
+
+
+@pytest.mark.parametrize("missing_routes", [False, True])
+def test_sat_profile_requires_exact_modules_and_route_keys(desktop: Path, missing_routes: bool):
+    test_mixed_versioned_catalogue_and_program_capture(desktop)
+    folder = desktop / LINUX
+    evidence = folder / "evidence"
+    release = json.loads((evidence / "release-data.json").read_bytes())
+    plan = release["planCatalogue"][0]
+    old_dir = plan["directory"]
+    plan.update(
+        id="sat/1/sat-1",
+        directory="exams/sat-1",
+        profile="sat/1",
+        title="SAT form 1",
+        program_title="Reading, Writing and Math",
+    )
+    assets = {
+        name: value
+        for name, value in release["hashes"].items()
+        if not name.startswith(old_dir + "/")
+    }
+    for kind in ("questions", "answers"):
+        for module in ("r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"):
+            assets[f"exams/sat-1/{kind}/{module}.js"] = digest(f"{kind}/{module}".encode())
+    assets["exams/sat-1/plan.js"] = digest(b"sat plan")
+    if not missing_routes:
+        for module in ("m1", "r1"):
+            assets[f"exams/sat-1/route-keys/{module}.js"] = digest(module.encode())
+    release["hashes"] = assets
+    expected = release["expected"]
+    expected["planCatalogue"] = release["planCatalogue"]
+    expected["programs"][1] = {"id": "sat", "title": "Reading, Writing and Math", "checked": False}
+    expected["programCards"].pop("calculus-bc")
+    expected["programCards"]["sat"] = [
+        {
+            "id": plan["id"],
+            "title": "Practice Exam 1",
+            "meta": "Versioned form in 4 sections",
+            "status": "Not started",
+        }
+    ]
+    summary_path = folder / "verification.json"
+    summary = json.loads(summary_path.read_bytes())
+    summary["embeddedAssets"] = assets
+    write(summary_path, summary)
+    write(evidence / "expected-page.json", expected)
+    write(
+        evidence / "appimage-page.json",
+        {
+            **{k: v for k, v in expected.items() if k != "programCards"},
+            "origin": "tauri://localhost",
+        },
+    )
+    write(evidence / "release-data.json", release)
+    scan = json.loads((folder / "appimage-verification.json").read_bytes())
+    write(
+        evidence / "embedded-check.json",
+        {
+            "native": scan["native"]["sha256"],
+            "releaseData": record(evidence / "release-data.json")["sha256"],
+        },
+    )
+    checksums(folder)
+    if missing_routes:
+        with pytest.raises(ValueError):
+            desktop_files(desktop, COMMIT)
+    else:
+        assert evidence / "release-data.json" in desktop_files(desktop, COMMIT)
+
+
 def test_rejects_other_artifact_directory(desktop: Path):
     (desktop / f"desktop-{COMMIT}-Windows-x86_64").mkdir()
     with pytest.raises(ValueError, match="unexpected"):

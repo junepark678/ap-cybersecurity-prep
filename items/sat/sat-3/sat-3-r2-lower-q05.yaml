@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: scene-function
   concept: repeated-setting-perspective
@@ -36,7 +35,7 @@ passage:
     The station’s fixtures remain much the same, but the details given to the reader have shifted.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the second scene in the text as a whole?
+  text: "How does the second scene develop the contrast with the station’s first appearance?"
 options:
   A: It explains how the station was constructed.
   B: It revisits the station to show a changed perspective.

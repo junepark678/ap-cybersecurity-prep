@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     settings:
     - Veskan Confederation
@@ -38,7 +38,7 @@ passage:
   - The historical novel Salt Harbor imagines a conference held in 1902 in the invented Veskan Confederation, where delegates from six states meet to end a long-running border dispute. In the story, the resulting Karsley Accord, which a small committee drafts over five weeks of talks in a ______ in force for forty years.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: coastal city, remains
   B: coastal city remains

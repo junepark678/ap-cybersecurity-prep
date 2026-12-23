@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
   registered:
     people: [Alba]
 fingerprint:
@@ -39,7 +40,7 @@ passage:
     line opened in 1894. ______ the register suggests that the line changed how inspectors reached the port.'
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: However,
   B: For example,

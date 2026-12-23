@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     people: [Irene, Saira]
 fingerprint:
@@ -41,7 +40,7 @@ passage:
     pages aside and began again at the lines about their old street.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the final sentence in the text as a whole?
+  text: "How does the final sentence reveal a change in how Irene reads Saira’s letters?"
 options:
   A: It shifts attention to changes in the neighborhood since the women were young.
   B: It shows Irene giving sustained attention to details she had once skimmed.

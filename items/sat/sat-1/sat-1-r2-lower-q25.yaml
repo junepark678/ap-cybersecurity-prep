@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The notes and the bird in them are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "The notes and the bird in them are invented for this form and written from the author's own ideas. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
   registered:
     settings:
     - Ochre Plateau
@@ -33,7 +33,7 @@ fingerprint:
   direction: introduce-subject
 passage:
   kind: notes
-  lead: 'While researching a desert bird, a student has taken the following notes:'
+  lead: "A student gathered these facts about a desert bird:"
   notes:
   - The Teller's wren is a small brown bird found in the dry scrublands of the Ochre Plateau.
   - It builds a ball-shaped nest of grass and twigs, usually inside a thorny shrub.
@@ -42,7 +42,7 @@ passage:
   - A pair of wrens raises about two broods in a year.
 stem:
 - type: paragraph
-  text: The student wants to introduce the bird and its nest to an audience that knows nothing about it. Which choice most effectively uses relevant information from the notes to accomplish this goal?
+  text: "The student wants to introduce the bird and its nest to an audience that knows nothing about it. Which version best draws on the notes to achieve this goal?"
 options:
   A: A male Teller's wren needs about five days to finish a nest, and the female then lines it with feathers before she lays her eggs there.
   B: A pair of Teller's wrens raises about two broods in a year, and the female lines each new nest with feathers before laying.

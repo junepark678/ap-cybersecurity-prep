@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
   registered:
     objects: [Route 8]
 fingerprint:
@@ -39,7 +40,7 @@ passage:
     end-to-end trip fell from 24 minutes before the trial to 19 minutes during it.'
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Therefore
   B: For example

@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: paired-response
   concept: monitor-ecological-effects-before-release
@@ -41,8 +40,7 @@ passage:
       habitat changes before fish become standard.
 stem:
 - type: paragraph
-  text: Based on the texts, how would the ecologists in Text 1 most likely respond to the pond managers’
-    support for fish introductions described in Text 2?
+  text: "How would the ecologists answer the pond managers’ support for fish introductions, given the monitoring concerns in Text 1?"
 options:
   A: They might endorse routine releases because managers find them simple to explain.
   B: They might reject all releases because managers reported uneven mosquito reductions.

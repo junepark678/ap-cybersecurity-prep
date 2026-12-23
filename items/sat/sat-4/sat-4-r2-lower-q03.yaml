@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: contextual-precision
   concept: shared-materials-limit-attribution
@@ -36,7 +37,7 @@ passage:
     concludes that ink and paper alone cannot ______ who made the print.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Use surrounding details to choose a precise single word or phrase for the blank that completes the text.
 options:
   A: establish
   B: restore
