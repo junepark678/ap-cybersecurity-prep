@@ -32,44 +32,40 @@ passage:
   paragraphs:
   - An engineer found woodwinds hard to hear in a concert recording. Raising the whole track made loud
     passages harsh, so she separated it into bands; woodwinds were clearer in a higher band. Before
-    adjusting bands independently, she held a listening session. Listeners could not identify woodwinds
+    adjusting the bands independently, she played the original mix in a listening session. Listeners could not identify woodwinds
     in the ensemble and turned down playback during loud passages. After the adjustments, they identified
-    the woodwinds at the same volume, and no longer turned down the loud passages.
+    the woodwinds at the same volume, and no longer turned it down.
 stem:
 - type: paragraph
   text: "What is the main function of the description of the listening session before the engineer adjusted the bands independently?"
 options:
-  A: "It establishes two criteria for judging the later adjustment: making the woodwinds identifiable and avoiding the harshness caused by raising the whole track."
-  B: It supplies evidence that diagnosing which frequency bands masked the woodwinds had already made them identifiable to listeners.
-  C: It shows that separating the recording into bands had already solved the woodwind problem, leaving only the loud passages to address.
-  D: It explains why raising the whole track worked in passages where listeners could hear the woodwinds without turning playback down.
+  A: "It records two baseline problems for judging the later adjustment."
+  B: It tests whether boosting the higher band makes woodwinds identifiable.
+  C: It tests whether separation alone makes woodwinds identifiable.
+  D: It tests whether independent adjustments solve both baseline problems.
 key: A
 support:
   quotes:
   - Raising the whole track made loud passages harsh
   - Listeners could not identify woodwinds in the ensemble and turned down playback during loud passages
   - they identified the woodwinds at the same volume
-  - no longer turned down the loud passages.
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The session records both the original audibility problem and the response to
-    loud passages. These provide criteria for judging the independent adjustment: the woodwinds should
-    become identifiable without raising the whole track and making loud passages harsh. The later
-    results address both criteria.
+    Choice A is correct. The session records the original mix’s two problems: woodwinds were not identifiable, and listeners turned down loud passages. The later adjustment can be judged against both.
 - type: paragraph
-  text: Choice B is incorrect. The higher band is described as clearer for woodwinds, but the session reports that listeners still could not identify them in the full ensemble before the independent adjustments.
+  text: Choice B is incorrect. The session can assess whether boosting the higher band makes the woodwinds identifiable, but it does not show that identifying the band did so; listeners still could not identify them before independent adjustments.
 - type: paragraph
-  text: Choice C is incorrect. Separation revealed which band held clearer woodwinds, but the text says listeners could not identify them until after the bands were adjusted independently.
+  text: Choice C is incorrect. Separation revealed a clearer band, but listeners still could not identify woodwinds in the original mix before independent adjustments.
 - type: paragraph
-  text: Choice D is incorrect. Listeners turned playback down during the loudest passages; the text gives no passage where raising the whole track worked. It says that approach made already-loud passages harsh.
+  text: Choice D is incorrect. The session provides a baseline for judging the later adjustment’s effect; it does not explain successful whole-track increases in selected passages.
 distractors:
 - option: B
   error: confuses-diagnostic-clue-with-listening-outcome
-  note: The higher band held clearer woodwinds, but listeners still could not identify them in the full ensemble during the session.
+  note: The session can assess a higher-band boost, but listeners still could not identify woodwinds in the original mix before independent adjustments.
 - option: C
   error: mistakes-partial-intervention-for-completed-fix
-  note: The session records that woodwinds remained unidentified; their later identification follows the independent band adjustments.
+  note: Separation revealed a clearer band, but woodwinds remained unidentified in the original mix until independent adjustments.
 - option: D
   error: invents-selective-success-for-failed-approach
-  note: The text reports harshness from raising the whole track and listeners turning playback down, not successful passages for that approach.
+  note: The session tests later independent adjustments against the original mix; it does not describe selective success from raising the whole track.
