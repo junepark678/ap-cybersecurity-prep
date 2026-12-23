@@ -37,7 +37,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Adds the latest difference, 18, to f(2)=31 rather than multiplying the difference by 3; this gives 49.
 - type: paragraph
-  text: Choice C is incorrect. Multiplies f(2)=31 by 3 but omits the additive constant 4, giving 93.
+  text: Choice C is incorrect. Triples the entire f(2)=31 to get 93, which also triples the included 4 instead of keeping the additive constant fixed.
 - type: paragraph
   text: Choice D is incorrect. Multiplies f(2)=31 by 3 and adds c=4, rather than applying the exponential factor to a alone; this gives 97.
 distractors:
@@ -45,8 +45,8 @@ distractors:
   error: adds-latest-difference
   note: Adds the latest difference, 18, to 31 instead of multiplying it by 3, giving 49.
 - option: C
-  error: omits-offset-after-multiplying-function-value
-  note: Multiplies 31 by 3 but omits the additive constant 4, giving 93.
+  error: triples-entire-value-including-offset
+  note: Triples the entire f(2)=31 to get 93, which also triples the included 4 instead of keeping the additive constant fixed.
 - option: D
   error: multiplies-whole-output-and-adds-offset
   note: Multiplies the whole f(2) value by 3 and adds 4, giving 97.

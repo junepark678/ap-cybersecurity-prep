@@ -305,7 +305,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(item, [label for label, v in opts.items() if v == ans])
     wrong = {
         "adds-latest-difference": y2 + d2,
-        "omits-offset-after-multiplying-function-value": b * y2,
+        "triples-entire-value-including-offset": b * y2,
         "multiplies-whole-output-and-adds-offset": b * y2 + c,
     }
     for d in item["distractors"]:

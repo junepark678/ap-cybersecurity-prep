@@ -30,7 +30,7 @@ fingerprint:
   direction: find-input
 stem:
 - type: paragraph
-  text: The graph gives vertical position relative to a reference line, in inches (negative means below), versus horizontal position. At horizontal position −2, the vertical position is 10 inches. At what horizontal position is the vertical position 4 inches greater?
+  text: The graph is a straight line segment. At horizontal position −2, vertical position is 10 inches. Where is it 4 inches greater? Negative vertical positions are below the reference line.
 - type: figure
 rationale:
 - type: paragraph
@@ -52,10 +52,10 @@ params:
   increase: 4
   slope: 2
   intercept: 6
-task: At what horizontal position is the vertical position 4 inches greater?
+task: Where is it 4 inches greater?
 bindings:
 - in: stem
-  text: The graph gives vertical position relative to a reference line, in inches (negative means below), versus horizontal position. At horizontal position <<reference_x>>, the vertical position is <<reference_y>> inches. At what horizontal position is the vertical position <<increase>> inches greater?
+  text: The graph is a straight line segment. At horizontal position <<reference_x>>, vertical position is <<reference_y>> inches. Where is it <<increase>> inches greater? Negative vertical positions are below the reference line.
 - in: figure
   at: curves.f.expr
   text: <<intercept>>-<<slope>>*x
