@@ -204,42 +204,44 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q15") if item is None else item
-    a, r1, r2, k = checks.inputs(
+    a, p, base, minimum, power = checks.inputs(
         item,
         "a",
-        "r1",
-        "r2",
-        "k",
-        task=r"What is the minimum value of \(h\)?",
+        "p",
+        "base",
+        "minimum",
+        "power",
+        task=r"If the minimum value of \(g\) is 9, what is the value of \(c\)?",
         bindings=[
             checks.bound(
                 "stem",
                 (
-                    r"The function \(h\) is defined by "
-                    r"\(h(x)=<<a>>(x+<<r1>>)(x−<<r2>>) + <<k>>\). "
-                    r"What is the minimum value of \(h\)?"
+                    r"The function \(g\) is defined by "
+                    r"\(g(x)=<<a>>(x−<<p>>)^<<power>>+(<<base>>)+c\). "
+                    r"If the minimum value of \(g\) is <<minimum>>, "
+                    r"what is the value of \(c\)?"
                 ),
             )
         ],
     )
-    left_root = -r1
-    axis = (left_root + r2) / 2
-    minimum = a * (axis - left_root) * (axis - r2) + k
-    checks.need(a > 0 and axis == 3 and minimum == 3, "factored quadratic minimum changed")
-    checks.need(a * (axis - left_root) * (axis - r2) + k == minimum, "midpoint evaluation fails")
+    shift = minimum - base
+    checks.need(
+        a > 0 and power == 2 and shift == 13 and a * 0**power + base + shift == minimum,
+        "constant shift changed",
+    )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == minimum])
+    checks.keyed(item, [k for k, v in opts.items() if v == shift])
     wrong = {
-        "omits-added-constant": a * (0 - left_root) * (0 - r2),
-        "reports-leading-coefficient": a,
-        "adds-vertex-terms-incorrectly": 8,
+        "uses-constant-magnitude": abs(base),
+        "reverses-adjustment": base - minimum,
+        "adds-target-and-shift": minimum + shift,
     }
     for d0 in item["distractors"]:
         checks.need(opts[d0["option"]] == wrong[d0["error"]], f"unreproduced {d0['error']}")
     return checks.record(
         "exact",
-        "Roots −1 and 7 give axis 3 and h(3)=3",
-        ["midpoint of roots", "evaluate factored function"],
+        "Minimum 0 of the square gives −4+c=9, so c=13",
+        ["use vertex form minimum", "solve the constant equation"],
     )
 
 
@@ -321,7 +323,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
         (q11, "sat-5-m1-q11", "a"),
         (q13, "sat-5-m1-q13", "d"),
         (q14, "sat-5-m1-q14", "reg_total"),
-        (q15, "sat-5-m1-q15", "r2"),
+        (q15, "sat-5-m1-q15", "minimum"),
         (q16, "sat-5-m1-q16", "target"),
     ],
 )

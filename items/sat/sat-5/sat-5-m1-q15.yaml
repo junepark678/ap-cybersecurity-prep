@@ -24,45 +24,46 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: factored-quadratic-minimum
-  concept: vertex-and-function-evaluation
+  task_shape: shifted-completed-square-minimum
+  concept: constant-adjustment-from-minimum
   evidence_kind: symbolic
-  direction: combine-two-outputs
+  direction: infer-constant-shift
 stem:
 - type: paragraph
-  text: The function \(h\) is defined by \(h(x)=2(x+1)(x-7) + 35\). What is the minimum value of \(h\)?
+  text: The function \(g\) is defined by \(g(x)=3(x−4)^2+(−4)+c\). If the minimum value of \(g\) is 9, what is the value of \(c\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The factors give zeros −1 and 7, so the axis of symmetry is halfway between them at x = 3. Since the leading coefficient is positive, this is a minimum. Evaluating gives h(3)=2(4)(−4)+35=3. Equivalently, h(x)=2(x−3)^2+3.
+  text: Choice C is correct. Since \((x−4)^2\) has minimum 0, the minimum of \(g\) is \(−4+c\). Set \(−4+c=9\), so \(c=13\).
 - type: paragraph
-  text: Choice A is incorrect. Omits the added constant 35 when evaluating at x = 0, giving −14.
+  text: Choice A is incorrect. It reverses the adjustment and subtracts 9 from −4, giving −13.
 - type: paragraph
-  text: Choice B is incorrect. Reports the leading coefficient 2 instead of the minimum output.
+  text: Choice B is incorrect. It uses 4, the magnitude of the existing constant, as the value of \(c\).
 - type: paragraph
-  text: Choice D is incorrect. At the axis, adds 40 instead of 35 to −32.
+  text: Choice D is incorrect. It adds the desired minimum to the required shift, reporting 22.
 distractors:
 - option: A
-  error: omits-added-constant
-  note: Omits the added constant 35 when evaluating at x = 0, giving −14.
+  error: reverses-adjustment
+  note: Subtracts the target minimum from the existing constant, giving −13.
 - option: B
-  error: reports-leading-coefficient
-  note: Reports the leading coefficient 2 instead of the minimum output.
+  error: uses-constant-magnitude
+  note: Uses 4, the magnitude of the existing constant, as c.
 - option: D
-  error: adds-vertex-terms-incorrectly
-  note: At the axis, adds 40 instead of 35 to −32.
-skeleton: Use the roots of a factored upward-opening quadratic to find its axis of symmetry and minimum output.
+  error: adds-target-and-shift
+  note: Adds the desired minimum to the required shift, reporting 22.
+skeleton: Use the minimum of a completed-square quadratic to determine a constant shift.
 params:
-  a: 2
-  r1: 1
-  r2: 7
-  k: 35
-task: What is the minimum value of \(h\)?
+  a: 3
+  p: 4
+  base: -4
+  minimum: 9
+  power: 2
+task: If the minimum value of \(g\) is 9, what is the value of \(c\)?
 bindings:
 - in: stem
-  text: The function \(h\) is defined by \(h(x)=<<a>>(x+<<r1>>)(x−<<r2>>) + <<k>>\). What is the minimum value of \(h\)?
+  text: The function \(g\) is defined by \(g(x)=<<a>>(x−<<p>>)^<<power>>+(<<base>>)+c\). If the minimum value of \(g\) is <<minimum>>, what is the value of \(c\)?
 options:
-  A: '−14'
-  B: '2'
-  C: '3'
-  D: '8'
+  A: '−13'
+  B: '4'
+  C: '13'
+  D: '22'
 key: C
