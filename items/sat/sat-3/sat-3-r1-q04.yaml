@@ -55,11 +55,9 @@ rationale:
   text: Choice A is incorrect. The disputed accounting convention prevents the category from decisively
     establishing officials' priorities.
 - type: paragraph
-  text: Choice C is incorrect. The entry still concerns a funded service; its meaning is uncertain, not
-    wholly unrelated to policy.
+  text: Choice C is incorrect. Because the cost funded a service, service-based classification remains possible; the passage does not establish that the entry is irrelevant to policy. Its placement alone does not show what the filing location means.
 - type: paragraph
-  text: Choice D is incorrect. The two ledgers place the cost in different categories, so the evidence
-    is not uniform in that respect.
+  text: Choice D is incorrect. “Uniform” describes consistency, but the blank calls for a word expressing what this one classification can establish about policy. The passage limits that inference.
 distractors:
 - option: A
   error: overstates-inference
@@ -67,8 +65,7 @@ distractors:
     priorities.
 - option: C
   error: too-strong-dismissal
-  note: The entry still concerns a funded service; its meaning is uncertain, not wholly unrelated to policy.
+  note: Service-based classification remains possible, so the passage does not establish irrelevance; the expense's purpose does not tell us what its filing location signifies.
 - option: D
   error: wrong-comparison
-  note: The two ledgers place the cost in different categories, so the evidence is not uniform in that
-    respect.
+  note: “Uniform” describes consistency; it does not express the inferential limit of this single classification.
