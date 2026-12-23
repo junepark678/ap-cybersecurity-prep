@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 5eac8f4c161afe16293053ba4edbeca231805a16df234b75c41872bc9e866861
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Adding 3 gives 4x > 6. Dividing by positive 4 gives x > 3/2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The marked points give f(2) = 6 and f(1) = 3, a difference of 3."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Multiplying the price per kilogram by 7 gives 2.4 × 7 = 16.8 dollars."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The square marks one right angle. A quarter of a full turn is 360°/4 = 90°."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "After subtracting the fixed fee, the sessions cost 56 dollars. Dividing by 4 gives 14 sessions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "5"
+  reasoning: "The positive square root of 25 is 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "3"
+  reasoning: "The slope from (1,1) to (5,13) is (13−1)/(5−1) = 12/4 = 3."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The graphs intersect at x = −4 and 5, confirmed by (x+4)(x−5) = 0. Only (−5,6) contains both."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "time", "detail": "Elapsed time includes setting up the offline numeric graphing tool."}]
+- number: 9
+  answer: "5"
+  reasoning: "After the discount the jacket costs 150 × 0.8 = 120 dollars. Tax is 6 dollars, or 6/120 = 5%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Substitute 4 for x to get 12 + 2y = 46. Hence 2y = 34 and y = 17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Expand and subtract to get 4x² + 28x + 49 − 3x² − 6x − 3 = x² + 22x + 46."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "16/65"
+  reasoning: "Use opposite and adjacent legs 16 and 63. Their hypotenuse is √(16² + 63²) = 65, so sine is 16/65."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Substitution gives 5x + 1 = 21, so x = 4 and y = 9. Then x − 2y = 4 − 18 = −14."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Among the 40 registered participants, 19 completed the workshop, giving 19/40."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "At x = 4 the nonnegative square term vanishes. The minimum is c − 4 = 9, so c = 13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope is (31−3)/(6−2) = 7. Increasing the output from 31 to 52 requires 21/7 = 3 more input units, giving 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "58"
+  reasoning: "Equating costs and dividing by 2 gives x² − 7x + 10 = (x−2)(x−5) = 0. At the smaller count, 2, the cost is 30 + 14(2) = 58."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "-6"
+  reasoning: "The slope is −8/4 = −2, giving y = −2x + 3. Then x + y = −x + 3 = 9, so x = −6."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The rate is 5 mL/cm², so 1050 mL covers 210 cm². The top cutout has area 18(14) − 210 − 4(3) = 30 cm² and depth 30/6 = 5 cm."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Random assignment supports a causal estimate for the volunteers (65% versus 50%) with chance uncertainty. Random sampling supports a population association (55% versus 50%), but confounding may explain it."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Use (p−q)² = (p+q)² − 4pq = 14² − 4(45) = 16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Adding three times the second equation to the first gives 14(x+y) = 154, so x+y = 11. Then x−y = 3, giving x = 7, y = 4 and xy = 28."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
