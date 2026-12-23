@@ -5116,8 +5116,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: clear
-      detail: no pair reported by `apcy dupes` over items/sat
+      result: flagged
+      detail: 'sat-1-m1-q15 and sat-5-m1-q15: score 0.62'
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -6840,8 +6840,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: clear
-      detail: no pair reported by `apcy dupes` over items/sat
+      result: flagged
+      detail: 'sat-1-m2-upper-q02 and sat-5-m2-lower-q21: score 0.55'
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
