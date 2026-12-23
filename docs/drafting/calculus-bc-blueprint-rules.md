@@ -202,7 +202,11 @@ So both solvers dissenting with outcome `agree`, a revised item with the old has
 ## The check ledger
 
 [`bc-checks/3`](review-model-lines.md) is the explicit review protocol for new
-draft evidence on frozen forms 2–5. The field layout below serves both protocols.
+draft evidence on frozen forms 2–5. The [BC-1 replacement decision](review-model-lines.md#bc-1-series-replacement)
+on #336 reserves `bc-checks/4` for the new #516 series investigation. It adds
+a required `predecessor_sha256` and enforces the three revision links, original
+slot and retained history. Earlier BC-1 evidence stays under version 2.
+All three protocols share the row layout below.
 
 `reviews/calculus-bc/<form>/checks.yaml` has `schema_version`, `protocol`, `revision`, `form`, `blueprint_sha256` (the SHA-256 of the form file's bytes), and four lists.
 
@@ -235,6 +239,10 @@ Recording a later revision. A change to a form, to `strands.yaml` or to an alloc
 A form that no longer matches its ledger is never accepted by editing the ledger's hash alone: the plan event for the new hash is what shows that someone checked the new file.
 
 ## Running a sealed solve
+
+The examples below use historical pilot models. For the #516 replacement
+use `gpt-astra` and `gpt-terra` with `gpt-6.3-astra` and `gpt-6.1-terra`,
+then `score-init bc-1 --model gpt-6-luna` and `scores/gpt-luna.yaml`.
 
 1. From the checkout, run `uv run apcy blueprint bc packet bc-1 --solver gpt-astra --out /absolute/path/outside/the/repo`. Use a new or empty output directory. Give the solver only this packet. The tool selects item ids, modules, part labels, calculator availability, stem blocks, options, prompts and student-facing figure text. It copies the SVGs and writes ADR 0005 notation to `questions.md`. The manifest records the form, solver line, item hashes and file hashes. A free-response question's manifest hash covers its sorted part-hash map, and the answer table carries the individual part hashes. `packet_sha256` hashes the canonical JSON of the manifest with that field omitted, including the file digests of the original blank packet.
 2. In the packet's `answers.yaml`, fill all `answer` and `seconds` fields. For multiple choice, use A through D, name the `method` and optionally provide a quoted `value`. An unquoted whole number such as `value: 126` is read as an integer, and the seal accepts it and keeps it as text, so a table never needs rewriting after it is written. For free response, give a short text `answer` and the full written `solution` for each part. Preserve the table's `form` and `solver` headers and all ids and hashes. Complete each solver's own packet table. Use positive whole seconds.

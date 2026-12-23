@@ -56,8 +56,30 @@ sets, agree which scorer takes each pair before filling the templates.
 Import with `apcy blueprint bc import-solves FORM`. Run
 `apcy blueprint bc items hashes FORM` to get the current hashes for
 `apcy blueprint bc ledger FILE --hashes HASHES --complete` once all slots are
-ready for completion. `bc-1` uses its existing `bc-checks/2` ledger and its
-original cross-provider requirement.
+ready for completion.
+
+### BC-1 series replacement
+
+The historical BC-1 pilot at `81f5369f` retains its original `bc-checks/2`
+cross-provider requirement. The decision on [#336](https://github.com/junepark678/ap-cybersecurity-prep/issues/336)
+allows `bc-checks/4` only for the [#516](https://github.com/junepark678/ap-cybersecurity-prep/issues/516)
+replacement of all three parts of `bc-1-frq-b-q04`. It carries forward
+the frozen slot, historical decisions and the other 62 response identities.
+The original seals, answers, ledger and scores remain available in Git at
+that revision. The draft for this replacement starts with no solves.
+
+The predecessor ledger digest, unchanged history and the three old and new
+hash pairs are pinned in `tools/apcy/bc_recheck.py`. Use the version 3
+independence, count and dissent rules, plus separate fresh student-only
+packets for Astra and Terra covering every response. Neither line authored or
+edited the items. Commit both complete tables and their seals before Luna
+scores the written work independently. Both solvers must agree on all
+revised parts. Retain any dissent elsewhere and require two eligible
+agreeing lines before attributing a solver error. Run completion with the
+current hashes. This review uses a single provider and carries the associated
+risk of correlated errors. Cross-provider capacity was unavailable for
+this second replacement. No other form, skeleton or grandfathered record
+can opt into this protocol.
 
 ## SAT
 
