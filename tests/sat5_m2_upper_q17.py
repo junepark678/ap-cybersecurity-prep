@@ -161,9 +161,9 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     key = checks.entry_checks(item, [ans])
     wrong = {
-        "reports-changed-fraction": Fraction(2, 3),
-        "divides-remaining-count-by-total": Fraction(1, 6),
-        "divides-remaining-count-by-all": Fraction(1, 4),
+        "reports-changed-fraction": count_changed / n4,
+        "divides-remaining-count-by-total": remaining / total,
+        "divides-remaining-count-by-all": remaining / len({v1, v2, v3, high}),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], "unreproduced distractor")
@@ -197,25 +197,41 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    # Equal distances from (x1,y1) and (x2,y2) define the perpendicular bisector.
+    # Equal squared distances give a linear perpendicular-bisector equation.
     slope = -(x2 - x1) / (y2 - y1)
-    intercept = Fraction((x2 * x2 + y2 * y2) - (x1 * x1 + y1 * y1), 2 * (y2 - y1))
-    cx = intercept - b if slope == 1 else Fraction(0)
-    cx = cx / (a - slope)
+    intercept = Fraction(x2 * x2 + y2 * y2 - x1 * x1 - y1 * y1, 2 * (y2 - y1))
+    cx = (intercept - b) / (a - slope)
     cy = a * cx + b
     checks.need(
         (slope, intercept, cx, cy) == (1, 5, -2, 3),
         "equal-distance locus or intersection disagrees",
     )
-    opts = item["options"]
-    checks.keyed(item, [letter for letter, val in opts.items() if val == "(-2,3)"])
-    wrong = {
-        "wrong-line-intercept": "(-2,-1)",
-        "uses-midpoint-only": "(3.5,8.5)",
-        "wrong-bisector-slope": "(2,11)",
+    opts = {}
+    for label, value in item["options"].items():
+        left, right = value.strip("()").split(",")
+        opts[label] = (Fraction(left), Fraction(right))
+    keyed = [label for label, point in opts.items() if point == (cx, cy)]
+    checks.keyed(item, keyed)
+    on_line = {label for label, (x, y) in opts.items() if y == a * x + b}
+    equidistant = {
+        label
+        for label, (x, y) in opts.items()
+        if (x - x1) ** 2 + (y - y1) ** 2 == (x - x2) ** 2 + (y - y2) ** 2
+    }
+    checks.need(len(on_line) >= 2 and len(equidistant) >= 2, "options do not distinguish both loci")
+    checks.need(set(keyed) == on_line & equidistant, "only the key should satisfy both conditions")
+    wrong_intercept_x = (intercept - 3) / (a - slope)
+    wrong_intercept_point = (wrong_intercept_x, a * wrong_intercept_x + 3)
+    sign_error_x = Fraction(2)  # sign error in 2x+7=x+5
+    sign_error_point = (sign_error_x, a * sign_error_x + b)
+    midpoint = (Fraction(x1 + x2, 2), Fraction(y1 + y2, 2))
+    derived_wrong = {
+        "substitutes-point-coordinate-for-intercept": wrong_intercept_point,
+        "uses-midpoint-only": midpoint,
+        "sign-error-solving-intersection": sign_error_point,
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
+        checks.need(opts[d["option"]] == derived_wrong[d["error"]], "unreproduced distractor")
     return checks.record(
         "exact",
         "equal distances give y=x+5; intersect y=2x+7 at (−2,3)",

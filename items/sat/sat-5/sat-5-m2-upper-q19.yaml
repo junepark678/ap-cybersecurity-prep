@@ -58,9 +58,9 @@ distractors:
 - value: '2/3'
   error: reports-changed-fraction
   note: 'Two of the three original 23s were changed, so 2/3 is the fraction changed, not remaining.'
-- value: '1/6'
+- value: '1/12'
   error: divides-remaining-count-by-total
-  note: 'One 23 remains, but divides by all 6 measurements at 17 or 23 rather than the original three 23s.'
+  note: 'One 23 remains, but divides by all 12 measurements rather than the original three 23s.'
 - value: '1/4'
   error: divides-remaining-count-by-all
   note: 'One 23 remains, but divides by all 4 distinct values listed in the table.'

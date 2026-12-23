@@ -36,21 +36,21 @@ rationale:
   text: Choice B is correct. Equal distances to (4,8) and (3,9) give (x−4)^2+(y−8)^2=(x−3)^2+(y−9)^2.
     Expanding and canceling yields y=x+5. Intersecting with y=2x+7 gives x=−2 and y=3.
 - type: paragraph
-  text: Choice A results from misreading the line as y=2x+3, whose intersection with y=x+5 is (−2,−1).
+  text: Choice A results from using 3, the x-coordinate of the second circle point, as the line's intercept. Intersecting y=2x+3 with y=x+5 gives (2,7).
 - type: paragraph
   text: Choice C is the midpoint (3.5,8.5) of the two circle points; it ignores the line constraint.
 - type: paragraph
-  text: Choice D results from an incorrect equal-distance simplification to y=−x+13; intersecting with y=2x+7 gives (2,11).
+  text: Choice D results from a sign error when moving constants while solving 2x+7=x+5, giving x=2; substituting in the given line gives y=11.
 distractors:
 - option: A
-  error: wrong-line-intercept
-  note: Misreads y=2x+7 as y=2x+3; y=x+5 then gives (−2,−1).
+  error: substitutes-point-coordinate-for-intercept
+  note: Uses 3, the x-coordinate of the second point, as the intercept; intersecting y=2x+3 with y=x+5 gives (2,7).
 - option: C
   error: uses-midpoint-only
   note: Uses the midpoint (3.5,8.5), ignoring the given line constraint.
 - option: D
-  error: wrong-bisector-slope
-  note: Uses y=−x+13 instead of y=x+5; intersection with y=2x+7 is (2,11).
+  error: sign-error-solving-intersection
+  note: A sign error in 2x+7=x+5 gives x=2; substituting in y=2x+7 gives (2,11).
 skeleton: Infer the perpendicular bisector from equal distances to two circle points, then intersect it with
   a line containing the center.
 params:
@@ -65,7 +65,7 @@ bindings:
 - in: stem
   text: The center of a circle lies on the line \(y=<<a>>x+<<b>>\), and the circle contains \((<<x1>>,<<y1>>)\) and \((<<x2>>,<<y2>>)\). What is the center of the circle?
 options:
-  A: (-2,-1)
+  A: (2,7)
   B: (-2,3)
   C: (3.5,8.5)
   D: (2,11)
