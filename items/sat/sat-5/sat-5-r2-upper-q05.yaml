@@ -33,20 +33,19 @@ passage:
   - Two former workers gave a historian different accounts of when the Riverton ferry service
     closed. One remembered the last crossing as occurring before the autumn festival; the other
     recalled ferries still running after it. The autumn festival was held on October 21. The historian
-    then examined dated notices posted at
-    the landing. One notice scheduled the final crossing for October 18; another, dated October 19,
-    announced that service had ended the previous evening.
+    then examined dated notices posted at the landing. One notice scheduled the final crossing for
+    October 18; another, dated October 19, announced that service had ended the previous evening.
 
 stem:
 - type: paragraph
   text: Which choice best describes the overall structure of the text?
 options:
-  A: It introduces conflicting recollections, then treats the October 18 schedule alone as proof
-    that the last crossing occurred that day.
-  B: It presents differing accounts, then reads the October 19 notice as the date of the final
-    crossing itself.
-  C: It describes the workers' disagreement, then treats the notices as establishing why the
-    ferry service closed.
+  A: It presents two conflicting recollections, then uses the notices to show that neither account
+    accurately places the final crossing.
+  B: It presents differing accounts, then gives evidence that favors one recollection while leaving
+    the date of the final crossing unresolved.
+  C: It presents conflicting recollections, then explains why the workers remember the closing
+    differently by describing the notices' sequence.
   D: It presents conflicting recollections, then consults dated notices to establish when the
     service ended and evaluate the accounts.
 
@@ -63,24 +62,26 @@ rationale:
   text: "Choice D is correct. The passage first presents the workers' conflicting memories, then gives two
     dated notices: one schedules the final crossing for October 18, and the October 19 notice confirms
     service ended the previous evening. Because the festival was October 21, the notices place the
-    final crossing before it, supporting the first worker’s recollection. Together, they establish the
-    date and let the historian evaluate both accounts."
+    final crossing before it, supporting the first worker’s recollection and contradicting the second. Together, the notices
+    establish the final crossing date and let the historian evaluate both accounts."
 - type: paragraph
-  text: "Choice A is incorrect. The October 18 notice schedules a crossing; on its own, a schedule does not
-    confirm that the crossing occurred. The next day's notice supplies that confirmation."
+  text: "Choice A is incorrect. The October 18 notice schedules the final crossing, and the October 19
+    notice says service ended the previous evening. The notices therefore support the first worker's
+    account rather than showing that neither account accurately places the crossing."
 - type: paragraph
-  text: "Choice B is incorrect. The October 19 notice says service had ended the previous evening, so it
-    reports the confirmation date, not a final crossing on October 19."
+  text: "Choice B is incorrect. The October 18 notice schedules the crossing, and the October 19 notice
+    confirms that service ended the previous evening. Together, they resolve the date instead of
+    leaving it unresolved."
 - type: paragraph
-  text: Choice C is incorrect. The notices give the final crossing date but do not explain why the
-    service closed.
+  text: Choice C is incorrect. The two notices establish when service ended relative to the festival;
+    they do not explain why the workers remember the closing differently.
 distractors:
 - option: A
-  error: treats-schedule-as-confirmed-event
-  note: The October 18 notice schedules the crossing, while the October 19 notice confirms it ended that evening, before the October 21 festival.
+  error: misstates-how-notices-resolve-accounts
+  note: Both notices place the final crossing on October 18, before the October 21 festival, so they support the first recollection and contradict the second.
 - option: B
-  error: mistakes-confirmation-date-for-event-date
-  note: The October 19 notice says service ended the previous evening, October 18.
+  error: misstates-whether-evidence-resolves-date
+  note: The October 19 notice confirms service ended the previous evening, so the notices resolve the final crossing date instead of leaving it open.
 - option: C
-  error: infers-unsupported-cause
-  note: The notices establish when service ended, not why it closed.
+  error: infers-unsupported-explanation
+  note: The notices establish the final crossing date but do not explain why the workers remember it differently.
