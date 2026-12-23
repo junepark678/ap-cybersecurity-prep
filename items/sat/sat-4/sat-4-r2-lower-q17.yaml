@@ -23,51 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: possessive
-  concept: plural-possession
-  evidence_kind: apostrophe-placement
-  direction: noun-number
+  task_shape: semicolon-between-independent-clauses
+  concept: semicolon-coordinating-related-clauses
+  evidence_kind: independent-clause-boundary
+  direction: join-related-claims
 passage:
   kind: text
   paragraphs:
-  - At a community garden, volunteers planted twelve rows of bean plants. To compare damage across
-    the garden, volunteers checked the ______ leaves as they worked from the easternmost row to the
-    westernmost. They recorded which plants showed damage.
+  - At a community garden, volunteers planted twelve rows of bean plants and marked rows on a
+    paper map. To compare damage across the garden, volunteers checked the plants' leaves as
+    they worked from the easternmost row to the westernmost______ the garden's compost bins remained
+    beside the eastern gate throughout the afternoon.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: plants'
-  B: plant's
-  C: plants
-  D: plants's
+  A: ';'
+  B: ','
+  C: ':'
+  D: .
 key: A
 support:
   quotes:
-  - To compare damage across the garden, volunteers checked the ______ leaves as they worked from
-    the easternmost row to the westernmost.
-  convention: plural-possessive
+  - volunteers checked the plants' leaves as they worked from the easternmost row to the westernmost______ the garden's compost bins remained beside the eastern gate
+  convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice A is correct. The completed phrase is “plants’ leaves.” The volunteers inspect
-    leaves on multiple plants, so the regular plural possessive takes an apostrophe after s.
+  text: Choice A is correct. Both sides of the blank are independent clauses, and the semicolon
+    joins the related observation and recording detail without a coordinating conjunction.
 - type: paragraph
-  text: Choice B is incorrect. The singular possessive “plant’s” refers to one plant, but the
-    volunteers inspect plants across the garden.
+  text: Choice B is incorrect. A comma alone cannot join these two independent clauses; that would
+    create a comma splice.
 - type: paragraph
-  text: Choice C is incorrect. The noun phrase needs a possessive marker to show that the leaves
-    belong to the plants.
+  text: Choice C is incorrect. A colon would announce an explanation or list, but the second clause
+    gives a separate observation about the garden rather than explaining the leaf check.
 - type: paragraph
-  text: Choice D is incorrect. A regular plural noun ending in s takes an apostrophe after that
-    s; another s after the apostrophe is nonstandard.
+  text: Choice D is incorrect. A period can end the first clause, but “the map” would need a capital
+    letter to begin the next sentence.
 distractors:
 - option: B
-  error: singular-possessive
-  note: The inspection spans plants across the garden, so “plant’s” cannot refer to all the checked leaves.
+  error: comma-splice
+  note: A comma alone cannot join these two independent clauses; that would create a comma splice.
 - option: C
-  error: missing-possessive-apostrophe
-  note: The noun phrase needs a possessive marker to show that the leaves belong to the plants.
+  error: colon-misused-between-clauses
+  note: A colon would announce an explanation or list, but the second clause gives a separate observation about the garden rather than explaining the leaf check.
 - option: D
-  error: malformed-plural-possessive
-  note: A regular plural noun ending in s takes an apostrophe after that s; adding another s after
-    the apostrophe is nonstandard.
+  error: lowercase-after-period
+  note: A period can end the first clause, but “the map” would need a capital letter to begin the next sentence.

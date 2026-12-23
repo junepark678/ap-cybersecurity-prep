@@ -23,53 +23,49 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: purpose-clause-completion
-  concept: finite-purpose-clause
-  evidence_kind: cause-and-result
-  direction: select-purpose
+  task_shape: introductory-phrase-boundary
+  concept: comma-after-introductory-participial-phrase
+  evidence_kind: phrase-and-main-clause-boundary
+  direction: mark-introduction
 passage:
   kind: text
   paragraphs:
   - At a mountain weather station, technician Leena Ortiz compared a handwritten snow log with the
     brass gauge that produced its measurements. The display label identifies each object’s role;
-    the two objects are placed side by side ______ visitors can compare the record with its instrument.
+    ______ checking the label, visitors compare the record with its instrument.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: so that
-  B: in order for
-  C: in order to
-  D: for comparing
+  A: ','
+  B: ';'
+  C: ':'
+  D: .
 key: A
 support:
-  convention: subordinating-conjunction
+  convention: comma-after-introductory-phrase
   quotes:
-  - the two objects are placed side by side
-  - visitors can compare the record with its instrument
+  - checking the label, visitors compare the record with its instrument
 rationale:
 - type: paragraph
-  text: Choice A is correct. “So that” introduces the finite clause “visitors can compare” and expresses
-    the purpose of placing the objects side by side.
+  text: Choice A is correct. “Checking the label” is an introductory participial phrase, so a comma
+    separates it from the main clause “visitors compare the record with its instrument.”
 - type: paragraph
-  text: Choice B is incorrect. “In order for” requires a noun phrase and an infinitive, as in “in
-    order for visitors to compare”; the supplied clause “visitors can compare” cannot follow it.
+  text: Choice B is incorrect. A semicolon separates independent clauses, but “Checking the label”
+    is a phrase and cannot stand as a clause.
 - type: paragraph
-  text: Choice C is incorrect. “In order to” must be followed by a verb in its base form; the supplied
-    subject “visitors” begins a finite clause.
+  text: Choice C is incorrect. A colon introduces an explanation or list after a complete clause;
+    the opening phrase here is not a complete clause.
 - type: paragraph
-  text: Choice D is incorrect. “For comparing visitors can compare” puts a gerund phrase directly
-    before a second finite clause without a connector.
+  text: Choice D is incorrect. A period would leave the introductory phrase as a fragment, and the
+    following word is not capitalized to begin a new sentence.
 distractors:
 - option: B
-  error: incomplete-infinitive-purpose
-  note: “In order for” requires a noun phrase and an infinitive, as in “in order for visitors to
-    compare”; the supplied clause “visitors can compare” cannot follow it.
+  error: semicolon-after-phrase
+  note: A semicolon separates independent clauses, but “Checking the label” is a phrase and cannot stand as a clause.
 - option: C
-  error: infinitive-before-finite-clause
-  note: “In order to” must be followed by a verb in its base form; the supplied subject “visitors”
-    begins a finite clause.
+  error: colon-after-phrase
+  note: A colon introduces an explanation or list after a complete clause; the opening phrase here is not a complete clause.
 - option: D
-  error: gerund-purpose-fragment
-  note: “For comparing visitors can compare” puts a gerund phrase directly before a second finite
-    clause without a connector.
+  error: period-after-introductory-fragment
+  note: A period would leave the introductory phrase as a fragment, and the following word is not capitalized to begin a new sentence.
