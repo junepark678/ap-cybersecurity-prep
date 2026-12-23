@@ -143,10 +143,10 @@ parts:
       - type: paragraph
         text: >-
           Euler's method, starting at \(x = 0\) with two steps of equal size, is used to approximate
-          \(f(1)\). After each step, compare the Euler estimate with the true value of \(f\) at
-          the same \(x\). Explain how starting the second step from the first Euler estimate
-          affects the comparison at the end of the second step. State and justify an inequality
+          \(f(1)\). State and justify an inequality
           between the final Euler estimate and \(f(1)\).
+          If your justification analyzes the steps individually, explain how starting the
+          second step from the first Euler estimate affects the final comparison.
     task: 'State and justify an inequality between the final Euler estimate and \(f(1)\)'
     skeleton: >-
       Decide whether a two-step Euler approximation is an underestimate or an overestimate from the
