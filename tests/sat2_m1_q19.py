@@ -29,7 +29,10 @@ def q19(item=None):
     spec = bc_items.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
-    pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
+    pts = {
+        p["id"]: (Fraction(str(p["x"])), Fraction(str(p["y"])))
+        for p in spec["points"]
+    }
     A, B, C, D, E = (pts[x] for x in "ABCDE")
 
     def collinear(p, q, r):
