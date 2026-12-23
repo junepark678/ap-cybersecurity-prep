@@ -39,13 +39,13 @@ stem:
 - type: paragraph
   text: "Which version best draws on the notes to achieve the exhibit’s goal?"
 options:
-  A: A field-guide diagram is a labeled drawing that helps readers identify an organism outdoors
+  A: A field-guide diagram is a labeled drawing that helps readers identify an organism outdoors.
   B: A scale bar lets readers compare an organism’s size with a known length, while an inset magnifies
-    a small feature
+    a small feature.
   C: Field-guide diagrams pair a drawing with labels for visible traits; scale bars show relative
-    size, and insets magnify small features
+    size, and insets magnify small features.
   D: An inset can enlarge a leaf edge, and a scale bar can show whether the page is printed at its
-    intended dimensions
+    intended dimensions.
 key: C
 support:
   notes:
