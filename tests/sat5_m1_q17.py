@@ -215,7 +215,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         f"remaining area={remaining_area} cm2; top opening area={top_area} cm2; depth={depth} cm",
         [
             "infer remaining area from coating volume and rate",
-            "subtract the coated and side-opening areas from the panel area",
+            "panel area minus coated area and side cutout area",
             "divide the top opening area by its width",
         ],
     )
@@ -301,8 +301,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "structural",
-        "Volunteer rates 65% and 50% permit a causal estimate for participants with uncertainty; "
-        "sample rates 55% and 50% permit an association estimate for scheduled adults",
+        "Trial (65% vs 50%) estimates an effect. Sample (55% vs 50%) estimates association.",
         [
             "compare group proportions",
             "match causal estimation to assignment",
