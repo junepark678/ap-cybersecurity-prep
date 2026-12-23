@@ -133,6 +133,10 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure spec")
     checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "graph equation differs")
+    checks.need(spec["window"]["x"] == [0, 8], "x-axis leaves room for point label")
+    label = next(p["label"] for p in spec["points"] if p["x"] == 2)
+    right = 46 + (spec["window"]["x"][1] - spec["window"]["x"][0]) * spec["scale"]
+    checks.need(46 + 2 * spec["scale"] + label["dx"] + 42 < right, "(2, 13) label fits in frame")
     points = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"]]
     checks.need(
         points == [(0, 17), (2, 13), (4, 9)] and all(y == slope * x + intercept for x, y in points),
