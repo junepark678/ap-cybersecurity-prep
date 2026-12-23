@@ -20,7 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "The passage and choices retain the authorship and edits recorded for this item; GPT-6 Luna edited this item for #517."
 fingerprint:
   task_shape: sentence-conventions
   concept: canal-ledger-introductory-boundary
@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. Without the comma, the long introductory dependent clause runs into the main clause.
 - type: paragraph
-  text: Choice C is incorrect. This comma separates reviewing from its object and leaves the sentence
+  text: Choice C is incorrect. This comma separates grouped from its object and leaves the sentence
     structure unclear.
 - type: paragraph
   text: Choice D is incorrect. The opening phrase is not an independent clause, so a semicolon cannot

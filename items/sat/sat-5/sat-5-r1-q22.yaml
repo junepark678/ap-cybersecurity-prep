@@ -36,9 +36,9 @@ stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: measured
+  A: measures
   B: have measured
-  C: were measuring
+  C: measuring
   D: had been measuring
 key: D
 support:
@@ -52,24 +52,21 @@ rationale:
   text: Choice D is correct. Had been measuring marks an activity that began earlier and continued
     over the four hours leading up to the past report.
 - type: paragraph
-  text: Choice A is incorrect. Measured does not convey the ongoing activity across the four hours
-    before the later past event.
+  text: Choice A is incorrect. Measures does not agree with the plural subject technicians.
 - type: paragraph
   text: Choice B is incorrect. Have measured links the activity to the present, but the sentence
     anchors the report in the past.
 - type: paragraph
-  text: Choice C is incorrect. Were measuring does not establish that the activity began before
-    the report and had continued across the stated four hours.
+  text: Choice C is incorrect. Measuring is a nonfinite verb form and cannot serve as the sentence's
+    main verb.
 distractors:
 - option: A
-  error: simple-past-duration
-  note: Measured does not convey the ongoing activity across the four hours before the later past
-    event.
+  error: subject-verb-agreement
+  note: Measures does not agree with the plural subject technicians.
 - option: B
   error: present-perfect
   note: Have measured links the activity to the present, but the sentence anchors the report in
     the past.
 - option: C
-  error: past-progressive-duration
-  note: Were measuring does not establish that the activity began before the report and had continued
-    across the stated four hours.
+  error: nonfinite-verb
+  note: Measuring is a nonfinite verb form and cannot serve as the sentence's main verb.
