@@ -24,50 +24,49 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: distributive-subject-agreement
-  evidence_kind: syntax-and-punctuation
-  direction: complete-sentence
+  concept: paired-commas-around-nonessential-appositive
+  evidence_kind: punctuation-boundaries
+  direction: enclose-supplementary-noun-phrase
 passage:
   kind: text
   paragraphs:
   - 'In the early republic, county officials kept tax rolls to track property assessments. A clerk
     copied each entry into a bound volume so that later assessors could consult earlier valuations.
     The surviving books are uneven: some years are complete, while others have missing pages. In
-    the best-preserved volume, each of the twelve township schedules ______ a separate index.'
+    the best-preserved volume, Ada Vale ______ recorded the township assessments.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: have
-  B: are having
-  C: were
-  D: has
+  A: ' the county surveyor,'
+  B: ', the county surveyor'
+  C: '; the county surveyor,'
+  D: ', the county surveyor,'
 key: D
 support:
   quotes:
-  - each of the twelve township schedules
-  - a separate index
-  convention: subject-verb-agreement
+  - Ada Vale
+  - recorded the township assessments
+  convention: nonessential-appositive-comma-pair
 rationale:
 - type: paragraph
-  text: Choice D is correct. The subject “each” is singular, so it takes the singular verb “has”;
-    the intervening plural phrase does not control agreement.
+  text: Choice D is correct. “The county surveyor” renames Ada Vale and adds nonessential information,
+    so commas must mark both boundaries before the sentence continues to “recorded.”
 - type: paragraph
-  text: Choice A is incorrect. “Each” is singular and cannot take the plural verb.
+  text: Choice A is incorrect. Without an opening comma, the supplementary appositive is not separated
+    from “Ada Vale.”
 - type: paragraph
-  text: Choice B is incorrect. The progressive plural construction disagrees with singular “each”
-    and does not fit the stated record.
+  text: Choice B is incorrect. Without a closing comma, the appositive runs into the verb “recorded.”
 - type: paragraph
-  text: Choice C is incorrect. The plural past verb disagrees with singular “each” and shifts away
-    from the present description.
+  text: Choice C is incorrect. A semicolon cannot separate the subject “Ada Vale” from its appositive
+    and the verb “recorded.”
 distractors:
 - option: A
-  error: agreement
-  note: “Each” is singular and cannot take the plural verb.
+  error: missing-opening-comma
+  note: The supplementary appositive needs an opening comma after “Ada Vale.”
 - option: B
-  error: tense-and-agreement
-  note: The progressive plural construction disagrees with singular “each” and does not fit the
-    stated record.
+  error: missing-closing-comma
+  note: The appositive needs a closing comma before “recorded.”
 - option: C
-  error: agreement-and-tense
-  note: The plural past verb disagrees with singular “each” and shifts away from the present description.
+  error: semicolon-subject-boundary
+  note: A semicolon cannot separate the subject “Ada Vale” from its appositive and verb.
