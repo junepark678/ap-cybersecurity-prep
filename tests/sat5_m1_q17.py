@@ -346,37 +346,48 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q22") if item is None else item
-    a, b, c, d = checks.inputs(
+    a, b, c, d, f = checks.inputs(
         item,
         "a",
         "b",
         "c",
         "d",
+        "f",
         task="What is the value",
         bindings=[
             checks.bound(
                 "stem",
-                r"The ordered pair \((x,y)\) is the solution to the system of equations \(x=<<a>>y−<<b>>\) and \(<<c>>(x+y)+y=<<d>>\). What is the value of \(xy\)?",  # noqa: E501
+                r"The ordered pair \((x,y)\) is the solution to the system of equations \(<<a>>(x+y)+<<b>>(x−y)=<<c>>\) and \(<<d>>(x+y)−(x−y)=<<f>>\). What is the value of \(xy\)?",  # noqa: E501
             )
         ],
     )
-    y = (d + c * b) / (c * (a + 1) + 1)
-    x = a * y - b
+    u = (c + b * f) / (a + b * d)
+    v = (d * c - a * f) / (a + b * d)
+    x = (u + v) / 2
+    y = (u - v) / 2
     ans = x * y
-    checks.need((x, y, ans) == (7, 4, 28), "substitution solution or product differs")
+    checks.need(
+        (u, v, x, y, ans) == (11, 3, 7, 4, 28),
+        "sum/difference solution or product differs",
+    )
+    checks.need(a * u + b * v == c and d * u - v == f, "transformed system check fails")
+    checks.need(
+        (a * (x + y) + b * (x - y), d * (x + y) - (x - y)) == (c, f),
+        "original system check fails",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "subtracts-coordinates": x - y,
-        "adds-coordinates": x + y,
-        "subtraction-arithmetic-error": d,
+        "uses-difference-coordinate": u - v,
+        "multiplies-difference-by-y": v * y,
+        "multiplies-by-difference": x * v,
     }
     for dstr in item["distractors"]:
         checks.need(opts[dstr["option"]] == wrong[dstr["error"]], f"unreproduced {dstr['error']}")
     return checks.record(
         "exact",
-        f"solution=({x},{y}); xy={ans}",
-        ["substitute then solve", "multiply coordinates"],
+        f"u={u}, v={v}; solution=({x},{y}); xy={ans}",
+        ["solve in sum and difference variables", "recover coordinates and multiply"],
     )
 
 

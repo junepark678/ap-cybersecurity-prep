@@ -30,39 +30,40 @@ fingerprint:
   direction: evaluate-coordinate-product
 stem:
 - type: paragraph
-  text: The ordered pair \((x,y)\) is the solution to the system of equations \(x=3y−5\) and \(2(x+y)+y=26\). What is the value of \(xy\)?
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(2(x+y)+3(x−y)=31\) and \(4(x+y)−(x−y)=41\). What is the value of \(xy\)?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Substitute \(x=3y−5\) into the second equation: \(2((3y−5)+y)+y=26\), so \(9y−10=26\) and \(y=4\). Then \(x=3(4)−5=7\), giving \(xy=28\). Check: \(7=3(4)−5\) and \(2(7+4)+4=26\).'
+  text: 'Choice D is correct. Let \(u=x+y\) and \(v=x−y\). The equations become \(2u+3v=31\) and \(4u−v=41\). Solving gives \(u=11\) and \(v=3\), so \(x=(u+v)/2=7\) and \(y=(u−v)/2=4\). Thus \(xy=28\). Check: \(2(7+4)+3(7−4)=31\) and \(4(7+4)−(7−4)=41\).'
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the solved coordinates, reporting \(7−4=3\) instead of their product.
+  text: Choice A is incorrect. Uses \(u−v=8\) as the product, omitting the division by 2 when recovering \(y\) and then multiplying by \(x\).
 - type: paragraph
-  text: Choice B is incorrect. Adds the solved coordinates, reporting \(7+4=11\) instead of their product.
+  text: Choice B is incorrect. Multiplies \(v=x−y\) by \(y\), reporting \(3\cdot4=12\) instead of multiplying \(x\) by \(y\).
 - type: paragraph
-  text: Choice C is incorrect. Reports the constant on the right side of the second equation, \(26\), without solving for the requested product.
+  text: Choice C is incorrect. Multiplies \(x\) by \(v=x−y\), reporting \(7\cdot3=21\) instead of multiplying \(x\) by \(y\).
 distractors:
 - option: A
-  error: subtracts-coordinates
-  note: Subtracts the solved coordinates, reporting 7−4=3 instead of their product.
+  error: uses-difference-coordinate
+  note: Uses u−v=8 as the product, omitting the division by 2 when recovering y and then multiplying by x.
 - option: B
-  error: adds-coordinates
-  note: Adds the solved coordinates, reporting 7+4=11 instead of their product.
+  error: multiplies-difference-by-y
+  note: Multiplies v=x−y by y, reporting 3·4=12 instead of multiplying x by y.
 - option: C
-  error: subtraction-arithmetic-error
-  note: Reports the constant on the right side of the second equation, 26, without solving for the requested product.
+  error: multiplies-by-difference
+  note: Multiplies x by v=x−y, reporting 7·3=21 instead of multiplying x by y.
 skeleton: Solve a two-equation linear system by substitution, then multiply the solved coordinates.
 params:
-  a: 3
-  b: 5
-  c: 2
-  d: 26
+  a: 2
+  b: 3
+  c: 31
+  d: 4
+  f: 41
 task: What is the value
 bindings:
 - in: stem
-  text: The ordered pair \((x,y)\) is the solution to the system of equations \(x=<<a>>y−<<b>>\) and \(<<c>>(x+y)+y=<<d>>\). What is the value of \(xy\)?
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(<<a>>(x+y)+<<b>>(x−y)=<<c>>\) and \(<<d>>(x+y)−(x−y)=<<f>>\). What is the value of \(xy\)?
 options:
-  A: '3'
-  B: '11'
-  C: '26'
+  A: '8'
+  B: '12'
+  C: '21'
   D: '28'
 key: D
