@@ -13,7 +13,7 @@ from apcy import sat_blueprint_constants as K
 from apcy import sat_evidence as E
 from apcy.blueprint_cli import blueprint_main
 from apcy.dupes.sat_screen import screen as raw_sat_screen
-from apcy.yamlio import load_yaml
+from apcy.yamlio import load_screen_yaml, load_yaml
 from test_sat_blueprint import APPENDIX_B
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -119,7 +119,7 @@ def test_the_freeze_check_passes_on_the_committed_evidence(capsys) -> None:
 def test_all_eleven_strict_freeze_files_and_the_batch_screen_exist() -> None:
     for name in FORMS:
         assert (REVIEWS / name / "blueprint.yaml").is_file(), name
-    screen = load_yaml(REVIEWS / "batch" / "screen.yaml")
+    screen = load_screen_yaml(REVIEWS / "batch" / "screen.yaml")
     assert E.check_screen(screen) == []
     first = screen["rounds"][0]
     assert len(first["items"]) == 147
