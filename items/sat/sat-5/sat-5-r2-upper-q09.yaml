@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
 fingerprint:
   task_shape: interpret-recorded-counts
   concept: ferry-tickets-and-registered-riders
@@ -36,7 +35,7 @@ passage:
     in the first month and 121 in the next. Those counts identify distinct passholders, but the
     office did not identify other ticket buyers or track whether they rode more than once. The later
     month also had an extra holiday sailing. A council member points to the totals as evidence that
-    the route reached a broader public. What can the records establish?'
+    the route reached a broader public.'
 stem:
 - type: paragraph
   text: Which choice best summarizes what the ferry office recorded and what it left uncounted?

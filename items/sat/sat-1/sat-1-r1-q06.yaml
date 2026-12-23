@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     people:
     - Tomas
@@ -35,7 +35,7 @@ passage:
   - When Tomas first moved to the mountain village, the cold wind rattled his window all night and the smell of woodsmoke followed him into every room. He wrote to his cousin each week to ask when he could come home. By the next spring, though, he had learned to read the clouds over the far ridge, and on the evening the first spring rain arrived he stood on the porch long after supper, watching the sky and hoping it would last.
 stem:
 - type: paragraph
-  text: "Which choice best describes the author’s purpose in the passage?"
+  text: "What is the author’s main purpose in describing Tomas’s time in the village?"
 options:
   A: To trace how a character's feelings about a new home change over time.
   B: To describe the hardships that mountain weather causes newcomers.

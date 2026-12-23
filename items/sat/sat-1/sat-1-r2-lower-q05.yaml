@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the speaker and the garden are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     people:
     - Nadia
@@ -35,7 +35,7 @@ passage:
   - Nadia had rehearsed her speech every evening for a week, imagining the committee's questions and her calm replies. But when she stood before the long table, her notes slipped from her hand and scattered across the floor. Two pages slid under the chairs of the committee members nearest the door. She stared at the pages for a moment. Then she laughed, left them where they lay, and told the committee in her own plain words why the community garden mattered to her street.
 stem:
 - type: paragraph
-  text: "Which choice best describes the author’s purpose in the passage?"
+  text: "What is the writer’s main purpose in telling Nadia’s story?"
 options:
   A: To argue that committees should not expect speakers to prepare their remarks beforehand.
   B: To suggest that Nadia had not prepared enough for her presentation to the committee.

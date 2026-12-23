@@ -16,7 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     settings: [Harlow Valley]
     objects: [Harlow Valley songbook]
@@ -41,7 +41,7 @@ stem:
 options:
   A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
   B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.
-  C: He would allow that standard spellings help singers but hold that this benefit ranks below preserving how the original singers spoke.
+  C: He would argue that even if standard spellings help choirs, preserving evidence of the original singers’ speech matters more.
   D: He would agree that preserving how the original singers spoke comes first and charge Voss with replacing the spellings only to make the new edition cheaper to print.
 key: C
 support:

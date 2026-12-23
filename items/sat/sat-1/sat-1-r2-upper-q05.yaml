@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and its characters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and its characters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     people:
     - Hollis
@@ -39,7 +39,7 @@ passage:
     when giving directions.
 stem:
 - type: paragraph
-  text: "What does the final sentence suggest about Hollis’s model of the town?"
+  text: "How does the final sentence contribute to the account of Hollis’s model?"
 options:
   A: It returns to the care Hollis gave the model by recalling his measured alley layout.
   B: It reveals a gap between the model’s precise layout and the landmarks residents used to know the
