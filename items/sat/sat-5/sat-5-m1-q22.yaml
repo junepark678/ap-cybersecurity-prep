@@ -35,7 +35,7 @@ rationale:
 - type: paragraph
   text: 'Choice D is correct. Let \(u=x+y\) and \(v=x−y\). The equations become \(2u+3v=31\) and \(4u−v=41\). Solving gives \(u=11\) and \(v=3\), so \(x=(u+v)/2=7\) and \(y=(u−v)/2=4\). Thus \(xy=28\). Check: \(2(7+4)+3(7−4)=31\) and \(4(7+4)−(7−4)=41\).'
 - type: paragraph
-  text: Choice A is incorrect. Uses \(u−v=8\) as the product, omitting the division by 2 when recovering \(y\) and then multiplying by \(x\).
+  text: 'Choice A is incorrect. It reports \(u−v=8\) directly. That difference equals \(2y\), whereas the requested product is \(xy\).'
 - type: paragraph
   text: Choice B is incorrect. Multiplies \(v=x−y\) by \(y\), reporting \(3\cdot4=12\) instead of multiplying \(x\) by \(y\).
 - type: paragraph
@@ -43,7 +43,7 @@ rationale:
 distractors:
 - option: A
   error: uses-difference-coordinate
-  note: Uses u−v=8 as the product, omitting the division by 2 when recovering y and then multiplying by x.
+  note: Reports u−v=8 directly. That difference equals 2y, whereas the requested product is xy.
 - option: B
   error: multiplies-difference-by-y
   note: Multiplies v=x−y by y, reporting 3·4=12 instead of multiplying x by y.
