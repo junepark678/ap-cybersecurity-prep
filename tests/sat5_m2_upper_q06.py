@@ -130,17 +130,14 @@ def check_q08():
         "increase",
         "slope",
         "intercept",
-        task="At what position is the clearance 4 inches greater?",
+        task="At what horizontal position is the vertical position 4 inches greater?",
         bindings=[
             bound(
                 "stem",
-                (
-                    r"A gate moves along a track. The graph shows its vertical clearance, "
-                    r"in inches, "
-                    r"as a linear function of horizontal position. At position <<reference_x>>, "
-                    r"the clearance is <<reference_y>> inches. At what position is the clearance "
-                    r"<<increase>> inches greater?"
-                ),
+                "The graph gives vertical position relative to a reference line, in inches "
+                "(negative means below), versus horizontal position. At horizontal position "
+                "<<reference_x>>, the vertical position is <<reference_y>> inches. At what "
+                "horizontal position is the vertical position <<increase>> inches greater?",
             ),
             bound("figure", "<<intercept>>-<<slope>>*x", "curves.f.expr"),
         ],
@@ -173,8 +170,8 @@ def check_q08():
     )
     return record(
         "exact",
-        "output 14 is 4 above 10; input −4",
-        ["compare output change", "read inverse input"],
+        "vertical position 14 is 4 above 10; input −4",
+        ["compare signed output values", "read inverse input"],
         [answer],
     )
 

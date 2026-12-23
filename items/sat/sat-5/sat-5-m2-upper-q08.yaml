@@ -30,11 +30,11 @@ fingerprint:
   direction: find-input
 stem:
 - type: paragraph
-  text: A gate moves along a track. The graph shows its vertical clearance, in inches, as a linear function of horizontal position. At position −2, the clearance is 10 inches. At what position is the clearance 4 inches greater?
+  text: The graph gives vertical position relative to a reference line, in inches (negative means below), versus horizontal position. At horizontal position −2, the vertical position is 10 inches. At what horizontal position is the vertical position 4 inches greater?
 - type: figure
 rationale:
 - type: paragraph
-  text: "The labeled point is (−2, 10). An output 4 greater is 14. Along the segment, each decrease of 1 in input raises the output by 2, so the input must decrease by 2: −2−2=−4."
+  text: "The labeled point is (−2, 10). A vertical position 4 greater is 14. Along the segment, each decrease of 1 in input raises the output by 2, so the input must decrease by 2: −2−2=−4."
 distractors:
 - value: '4'
   error: reports-output-change
@@ -52,10 +52,10 @@ params:
   increase: 4
   slope: 2
   intercept: 6
-task: At what position is the clearance 4 inches greater?
+task: At what horizontal position is the vertical position 4 inches greater?
 bindings:
 - in: stem
-  text: A gate moves along a track. The graph shows its vertical clearance, in inches, as a linear function of horizontal position. At position <<reference_x>>, the clearance is <<reference_y>> inches. At what position is the clearance <<increase>> inches greater?
+  text: The graph gives vertical position relative to a reference line, in inches (negative means below), versus horizontal position. At horizontal position <<reference_x>>, the vertical position is <<reference_y>> inches. At what horizontal position is the vertical position <<increase>> inches greater?
 - in: figure
   at: curves.f.expr
   text: <<intercept>>-<<slope>>*x
