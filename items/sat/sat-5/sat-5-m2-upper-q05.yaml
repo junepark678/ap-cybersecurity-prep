@@ -37,7 +37,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Chooses the negative root −9 instead of the positive root 15.
 - type: paragraph
-  text: Choice C is incorrect. Miscomputes √576 as 20 and reports 6+20=26 without dividing by 2.
+  text: Choice C is incorrect. Divides only the first term in the quadratic formula by 2, giving 6/2 + √576 = 27 instead of (6 + √576)/2 = 15.
 - type: paragraph
   text: Choice D is incorrect. Reports the magnitude 135 of the constant term in the collected quadratic as the value
     of x.
@@ -46,8 +46,8 @@ distractors:
   error: chooses-negative-root
   note: Chooses the negative root −9 instead of the positive root 15.
 - option: C
-  error: miscomputes-discriminant-and-omits-division
-  note: Miscomputes √576 as 20 and reports 6+20=26 without dividing by 2.
+  error: divides-only-first-term-by-two
+  note: Divides only the first term in the quadratic formula by 2, giving 6/2 + √576 = 27 instead of (6 + √576)/2 = 15.
 - option: D
   error: reports-constant-magnitude
   note: Reports the magnitude 135 of the constant term in the collected quadratic as the value of x.
@@ -64,6 +64,6 @@ bindings:
 options:
   A: '-9'
   B: '15'
-  C: '26'
+  C: '27'
   D: '135'
 key: B

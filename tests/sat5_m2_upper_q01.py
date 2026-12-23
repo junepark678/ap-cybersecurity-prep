@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -262,24 +263,23 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    roots = [-b - 6, a + 13]
-    checks.need((a, b, c) == (2, 3, 129), "equation parameters changed")
-    checks.need(
-        line_slope == 5
-        and (a + 13) == 15
-        and (a + 13 + a) * (a + 13 - b) == line_slope * (a + 13) + c,
-        "positive root substitution fails",
-    )
-    checks.need(
-        (-b - 6 + a) * (-b - 6 - b) == line_slope * (-b - 6) + c and roots == [-9, 15],
-        "factor roots disagree",
-    )
+    # (x+a)(x-b) = line_slope*x + c gives x² - total*x - magnitude = 0.
+    total = b + line_slope - a
+    magnitude = a * b + c
+    discriminant = total**2 + 4 * magnitude
+    radical = isqrt(int(discriminant))
+    checks.need(radical**2 == discriminant, "instrument roots are no longer rational")
+    negative, positive = (total - radical) / 2, (total + radical) / 2
+    checks.need((negative, positive) == (-9, 15), "instrument roots differ")
+    for root in (negative, positive):
+        checks.need((root + a) * (root - b) == line_slope * root + c, "readings differ")
+    checks.need(line_slope * positive + c == 204, "positive-setting reading differs")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == 15])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == positive])
     wrong = {
-        "chooses-negative-root": Fraction(-9),
-        "miscomputes-discriminant-and-omits-division": Fraction(26),
-        "reports-constant-magnitude": Fraction(135),
+        "chooses-negative-root": negative,
+        "divides-only-first-term-by-two": total / 2 + radical,
+        "reports-constant-magnitude": magnitude,
     }
     for distractor in item["distractors"]:
         checks.need(
