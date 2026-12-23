@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: apply-threshold-then-compare-paired-differences
-  concept: threshold-and-compare-cover-reductions
-  evidence_kind: bar-graph
-  direction: dry-meets-half-threshold-cover-gap-is-sixteen
+  task_shape: evaluate-prediction-absolute-and-relative
+  concept: compare-cover-reductions-across-plot-conditions
+  evidence_kind: paired-bar-graph-values-and-proportions
+  direction: dry-greater-in-absolute-and-relative-reduction
 passage:
   kind: text
   paragraphs:
@@ -36,48 +36,49 @@ passage:
     evaporation, especially where soil was dry.
 stem:
 - type: paragraph
-  text: Which plot condition shows a reduction of at least 50% in water loss when covered, and by
-    how many milliliters do the two reductions differ?
+  text: Which choice best evaluates the team's prediction using both the absolute and proportional
+    reductions in water loss when trays are covered?
 options:
-  A: Dry plots; 4 mL
-  B: Dry plots; 16 mL
-  C: Moist plots; 16 mL
-  D: Dry plots; 6 mL
+  A: Water loss falls by 24 mL in dry plots and 8 mL in moist plots, but the moist-plot reduction is
+    larger proportionally, so the prediction is supported only in moist plots.
+  B: Water loss falls by 24 mL in dry plots and 8 mL in moist plots; these are about 57% and 40% of
+    the respective uncovered losses, supporting the prediction in both respects.
+  C: Water loss falls by 24 mL in dry plots and 8 mL in moist plots; because both reductions are less
+    than half their uncovered losses, the prediction is unsupported in both plots.
+  D: Water loss falls by 24 mL in dry plots and 8 mL in moist plots, so the dry reduction is three
+    times the moist reduction proportionally as well as absolutely.
 key: B
 support:
   quotes:
   - At dry and moist plots, it placed one covered tray and one uncovered tray beside seedlings for
     the same interval.
-  - The graph shows water lost from each tray.
+  - The team predicted that covers would reduce evaporation, especially where soil was dry.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The dry reduction is 42 − 18 = 24 mL, which is at least half of 42
-    mL. The moist reduction is 20 − 12 = 8 mL, so the two reductions differ by 24 − 8 = 16 mL.
+  text: Choice B is correct. In dry plots, covering reduced loss from 42 to 18 mL, an absolute drop
+    of 24 mL and a proportional drop of 24/42, about 57%. In moist plots, loss fell from 20 to 12
+    mL, a drop of 8 mL or 40%. Both plots show less water loss, and the dry plot shows the larger
+    change in both measures, supporting both parts of the prediction.
 - type: paragraph
-  text: Choice A is incorrect. The 4 mL comes from subtracting the uncovered moist loss, 20 mL,
-    from the dry reduction of 24 mL. The requested comparison is between the two reductions, 24
-    mL and 8 mL.
+  text: Choice A is incorrect. The absolute reductions are correctly identified, but the moist
+    proportional reduction is 8/20, or 40%, which is less than the dry reduction of about 57%.
 - type: paragraph
-  text: Choice C is incorrect. The reductions differ by 16 mL, but the moist reduction is 8 mL out
-    of 20 mL, or 40%, so the moist condition does not meet the 50% threshold.
+  text: Choice C is incorrect. The moist reduction is 8/20, or 40%, which is below half, but the
+    dry reduction is 24/42, about 57%, which exceeds half. The prediction is therefore supported
+    more strongly for dry plots.
 - type: paragraph
-  text: 'Choice D is incorrect. The 6 mL is the difference between covered losses, 18 − 12. The
-    requested comparison is between the reductions: 42 − 18 = 24 mL and 20 − 12 = 8 mL, so their
-    difference is 24 − 8 = 16 mL.'
+  text: Choice D is incorrect. The dry reduction is three times the moist reduction in milliliters,
+    but proportionally it is about 57% versus 40%, not three times as large.
 distractors:
 - option: A
-  error: subtracts-uncovered-moist-loss
-  note: The 4 mL comes from subtracting the uncovered moist loss, 20 mL, from the dry reduction
-    of 24 mL. The requested comparison is between the two reductions, 24 mL and 8 mL.
+  error: reverses-proportional-comparison
+  note: The absolute reductions are correctly identified, but the moist proportional reduction is 8/20, or 40%, less than the dry reduction of about 57%.
 - option: C
-  error: selects-nonqualifying-condition
-  note: The reductions differ by 16 mL, but the moist reduction is 8 mL out of 20 mL, or 40%, so
-    the moist condition does not meet the 50% threshold.
+  error: applies-moist-proportion-to-both-plots
+  note: The moist reduction is 8/20, or 40%, below half, but the dry reduction is 24/42, about 57%, which exceeds half.
 - option: D
-  error: compares-covered-losses-across-plots
-  note: 'The 6 mL is the difference between covered losses, 18 − 12. The requested comparison is
-    between the reductions: 42 − 18 = 24 mL and 20 − 12 = 8 mL, so their difference is 24 − 8 =
-    16 mL.'
+  error: transfers-absolute-ratio-to-proportions
+  note: The dry reduction is three times the moist reduction in milliliters, but proportionally it is about 57% versus 40%, not three times as large.
 figure:
   spec: figures/sat-4-r1-q13.fig.yaml
   svg: figures/sat-4-r1-q13.svg
