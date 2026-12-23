@@ -34,7 +34,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `eliminator.svg` | Option Eliminator: switches answer-elimination mode on and off for the question. |
 | `exit.svg` | Exit the Exam: leaves the attempt so that it can be resumed later. |
 | `eye-off.svg` | Hidden: the entry's result is hidden; pressing shows it again. |
-| `eye.svg` | Shown: the entry's result is shown; pressing hides it. Original faceted aperture and solid pupil drawn for issue #518 by the implementation agent on 2026-12-24, from the control's function alone; not traced or adapted from another drawing. |
+| `eye.svg` | Shown: the entry's result is shown; pressing hides it. |
 | `flag.svg` | Flag: marks an item that needs the student's attention in a list or summary. |
 | `grip.svg` | Grip: the handle of a draggable divider between two panes. |
 | `help.svg` | Help: opens the help view. |
@@ -60,6 +60,9 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `underline.svg` | Underline: underlines the selected response text or a saved highlight. |
 | `undo.svg` | Undo: reverses the last change to the response. |
 | `warning.svg` | Warning: marks a message about an action that cannot be undone. |
+
+GPT-6 Luna drew the faceted aperture and solid pupil in `eye.svg` for #518 on
+2026-12-24. The drawing is original and based on the control’s function alone.
 
 ## Screen artwork
 
