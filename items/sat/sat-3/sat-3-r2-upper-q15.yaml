@@ -31,8 +31,8 @@ passage:
   paragraphs:
   - At a town museum, visitors follow a canal from inland mills to the harbor. A painted map marks
     the locks where barges paused, and a ledger lists the tolls collected at each stop. Clerks recorded
-    each vessel's date, cargo, and payment. The curators grouped the entries by decade so visitors
-    can compare traffic before and after a new lock opened. ______ A nearby exhibit displays a model
+    each vessel's date, cargo, and payment. A conservator recently repaired a torn page in the
+    ledger, preserving a record of one vessel's final toll. ______ A nearby exhibit displays a model
     barge beside the ledger. The model helps younger visitors picture how cargo fit on the boats.
 stem:
 - type: paragraph
@@ -45,7 +45,7 @@ options:
 key: A
 support:
   quotes:
-  - grouped the entries by decade
+  - Clerks recorded each vessel's date, cargo, and payment.
   - Because the curators grouped the entries by decade, visitors can trace how goods moved through the region.
   convention: introductory-element-comma
 rationale:
