@@ -58,7 +58,9 @@ rationale:
     see the display’s photographs in the same order in both venues, with each caption beside its
     photograph, so “flexible” precisely describes the adjustable layout.
 - type: paragraph
-  text: Choice B is incorrect. The layout changes between venues, so it is not fixed or permanent.
+  text: Choice B is incorrect. The passage gives no duration for the display. A display could remain
+    in place permanently and still have an adjustable layout; “permanent” does not describe its
+    ability to change arrangement between venues.
 - type: paragraph
   text: Choice C is incorrect. The panels organize photographs and captions; the passage does not
     describe ornament as their purpose.
@@ -68,7 +70,8 @@ rationale:
 distractors:
 - option: B
   error: duration-confusion
-  note: The layout changes between venues, so it is not fixed or permanent.
+  note: Duration is unspecified, and permanence does not describe whether the layout can be adjusted
+    between venues.
 - option: C
   error: purpose-confusion
   note: The panels organize photographs and captions; the passage does not describe ornament as

@@ -41,10 +41,10 @@ stem:
 - type: paragraph
   text: According to the passage, how did the cast use the notebook by the final rehearsal?
 options:
-  A: It preserved only the accompanist’s original version of each phrase.
-  B: It caused Niko to miss the cast’s final rehearsal.
-  C: It kept the singers dependent on Niko for every correction.
-  D: The notebook let the cast check changes together before Niko arrived.
+  A: The cast used the notebook to preserve only the accompanist’s original version of each phrase.
+  B: The cast waited until Niko arrived before consulting the notes about changed phrases.
+  C: The cast continued relying on Niko to explain every marked correction.
+  D: The cast compared the marked notes together before Niko arrived at rehearsal.
 key: D
 support:
   quotes:
@@ -52,23 +52,27 @@ support:
   - He found fewer mismatches in the next run-through
 rationale:
 - type: paragraph
-  text: Choice D is correct. The cast began comparing the notes before he arrived, and Niko later
-    found fewer mismatches.
+  text: Choice D is correct. The cast began comparing the notes with one another before Niko arrived,
+    and he later found fewer mismatches.
 - type: paragraph
-  text: Choice A is incorrect. Niko marked changes when the accompanist altered phrases.
+  text: Choice A is incorrect. Niko marked changed measures when the accompanist altered a phrase;
+    the notebook did not preserve only the original version.
 - type: paragraph
-  text: Choice B is incorrect. The passage says the cast checked the notes before Niko arrived,
-    not that he missed rehearsal.
+  text: Choice B is incorrect. The cast compared the notes before Niko arrived, rather than waiting
+    until he arrived to consult them.
 - type: paragraph
   text: Choice C is incorrect. By the final rehearsal, the singers compared the notes with one another
-    before Niko arrived.
+    before Niko arrived, so they were not waiting for him to explain every correction.
 distractors:
 - option: A
-  error: misstates-content
-  note: Niko marked changes when the accompanist altered phrases.
+  error: narrows-content
+  note: Niko marked changed measures when the accompanist altered a phrase; the notebook did not
+    preserve only the original version.
 - option: B
-  error: unsupported-absence
-  note: The passage says the cast checked the notes before Niko arrived, not that he missed rehearsal.
+  error: reverses-timing
+  note: The cast compared the notes before Niko arrived, rather than waiting until he arrived to
+    consult them.
 - option: C
-  error: reverses-independence
-  note: By the final rehearsal, the singers compared the notes with one another before Niko arrived.
+  error: overstates-dependence
+  note: By the final rehearsal, the singers compared the notes with one another before Niko arrived,
+    so they were not waiting for him to explain every correction.
