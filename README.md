@@ -20,6 +20,9 @@ practice, use the [legacy pilot instructions](#print-the-pilot), the
 
 ## What's here
 
+The table counts Cybersecurity materials. The two additional programs
+cover 240 Calculus BC questions and 735 SAT questions across all branches.
+
 <!-- readme-counts:start -->
 
 | Material | Count |
@@ -55,8 +58,9 @@ PDFs, or start in the `pdf/` folder if you already have them.
 
 ## Open Practice Exam
 
-Practice Exam is available as a Linux x86-64 AppImage. It includes the
-production forms described above. The app is for practice and self-review.
+The internal Linux x86-64 AppImage includes all 15 forms. Distribution
+approval is pending. See the [desktop build instructions](app/README.md#desktop-builds)
+and [native verification](docs/app/native-verification.md). The app is for practice and self-review.
 Its scores and timing are not official exam results or predictions. See the
 [app guide](app/README.md) for setup, saved work, printing, and limits.
 
@@ -74,27 +78,28 @@ try compositing with the bundled Mesa software renderer.
 
 ### Start a sitting and keep your work
 
-On Home, choose a form from the legacy, Calculus BC, or SAT group. Enter a
+On Home, select **Cybersecurity**, **Calculus BC**, or **Reading, Writing and Math**.
+Select **Choose** next to the desired form. Enter a
 name or alias, choose standard time, time and a half, or untimed, then press
 **Begin**. Practice mode is on by default and permits an early finish. Turn it
 off for timed sections that should run to the deadline. Untimed always permits
 an early finish. Read the directions before selecting **Start**. A running
 clock continues while the app is closed. Return through **Resume**.
 
-Results show multiple-choice performance and let you judge the written
-responses against their supplied criteria. This is self-scoring for practice.
+Results show keyed responses. Use the criteria to score the written work
+on Cybersecurity and Calculus BC forms. SAT practice gives raw counts
+for the path taken and excludes unscored questions.
 There are no official cut scores, and written scoring is not automatic.
 
 Attempts stay in this app's storage on this device. Before updating or moving
 devices, use **Export** on Home and check that the JSON file was saved. Keep it
 private. Use **Import an attempt file** to restore an export made for the same
-form version. Malformed or unsupported files cannot be restored. A readable
-export from a changed or unavailable form can still be exported for recovery,
-but it cannot be resumed until that exact form version is available.
+form version. Malformed or unsupported files cannot be restored. If a saved attempt belongs to a changed or unavailable form, export it
+for recovery. Resuming requires the original form version.
 
 ## Limitations
 
-- **Platform.** The desktop app runs on Linux x86-64 as an AppImage. The
+- **Platform.** The desktop app runs only on Linux x86-64 as an AppImage. The
   repository also has a static development build, but it is not the production
   app.
 - **Limited calibration.** We had a small published sample and no released
