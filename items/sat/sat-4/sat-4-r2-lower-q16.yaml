@@ -52,22 +52,22 @@ support:
   convention: pronoun-case
 rationale:
 - type: paragraph
-  text: Choice B is correct. The setup describes one water temperature, and ‘each reading’ is
-    singular. ‘It’ is the object pronoun needed after the verb ‘files.’
+  text: Choice B is correct. The team takes measurements at dawn and midday, and ‘each reading’ refers
+    to one measurement at a time. ‘It’ is the object pronoun needed after the verb ‘files.’
 - type: paragraph
-  text: Choice A is incorrect. ‘Them’ is plural, but the single water temperature is recorded as
-    ‘each reading,’ so the plural pronoun does not agree.
+  text: Choice A is incorrect. Although the team takes measurements at dawn and midday, ‘each reading’
+    refers to one measurement at a time, so plural ‘them’ does not agree.
 - type: paragraph
-  text: Choice C is incorrect. ‘Their’ is possessive and cannot serve as the object of ‘files.’
+  text: Choice C is incorrect. ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
 - type: paragraph
   text: Choice D is incorrect. ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
 distractors:
 - option: A
   error: pronoun-number
-  note: ‘Them’ is plural, but the single water temperature is recorded as ‘each reading,’ so the plural pronoun does not agree.
+  note: Although the team takes measurements at dawn and midday, ‘each reading’ refers to one measurement at a time, so plural ‘them’ does not agree.
 - option: C
   error: possessive-pronoun
-  note: ‘Their’ is possessive and cannot serve as the object of ‘files.’
+  note: ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
 - option: D
   error: pronoun-case
   note: ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
