@@ -30,48 +30,47 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a salt marsh, a monitoring network records salinity at several soil depths and logs moisture
-    after rainfall. Each probe stores a depth-specific reading; a nearby reference sensor records
-    surface conditions so researchers can compare the instruments’ records. At the end of each month,
-    technicians retrieve the files and check them against field notes. This routine helps distinguish
-    brief rain-related shifts from seasonal changes in the marsh.
-  - For each sampling round, the field log and the probe files ______ in one archive for later
+  - In a salt marsh, researchers maintain a field log and a probe register for each sampling round.
+    A separate sensor nearby records surface conditions, and technicians compare its readings with
+    the two records before filing them. The monthly check helps researchers distinguish brief
+    rain-related shifts from seasonal changes in the marsh.
+  - For each sampling round, the field log and probe register ______ in one archive for later
     comparison.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: is stored
-  B: are stored
-  C: stores
-  D: has stored
+  A: is filed
+  B: are filed
+  C: file
+  D: has filed
 key: B
 support:
   quotes:
-  - At the end of each month, technicians retrieve the files and check them against field notes.
+  - the field log and probe register
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. Are stored is the plural passive verb that agrees with the compound
+  text: Choice B is correct. Are filed is the plural passive verb that agrees with the compound
     subject; the sentence describes where both records are kept.
 - type: paragraph
-  text: Choice A is incorrect. Is stored is singular, but the compound subject field log and probe
+  text: Choice A is incorrect. Is filed is singular, but the compound subject field log and probe
     files names two things.
 - type: paragraph
-  text: Choice C is incorrect. Stores is singular and active, so it neither agrees with the compound
-    subject nor fits the passive meaning that the records go into the archive.
+  text: Choice C is incorrect. File is plural and active, so its voice does not fit the meaning that
+    the records are placed in the archive.
 - type: paragraph
-  text: Choice D is incorrect. Has stored is singular and active; it does not agree with the compound
+  text: Choice D is incorrect. Has filed is singular and active; it does not agree with the compound
     subject and reverses the intended relation.
 distractors:
 - option: A
   error: singular-passive
-  note: Is stored is singular, but the compound subject field log and probe files names two things.
+  note: Is filed is singular, but the compound subject field log and probe register names two things.
 - option: C
-  error: singular-active
-  note: Stores is singular and active, so it neither agrees with the compound subject nor fits the
-    passive meaning that the records go into the archive.
+  error: plural-active
+  note: File is plural and active, so its voice does not fit the meaning that the records are placed
+    in the archive.
 - option: D
   error: singular-active-perfect
-  note: Has stored is singular and active; it does not agree with the compound subject and reverses
+  note: Has filed is singular and active; it does not agree with the compound subject and reverses
     the intended relation.
