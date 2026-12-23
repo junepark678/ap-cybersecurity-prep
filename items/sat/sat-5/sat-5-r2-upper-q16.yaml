@@ -30,44 +30,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - During a mural restoration, conservators tested a solvent on a hidden corner before treating
-    the painted surface. The surface was fragile, so they worked in small sections and checked each
-    area under neutral light. Although the solvent______ removed surface dust without changing the
-    blue pigment, the team postponed its use until the test panels had fully dried.
+  - In the early eighteenth century, mapmakers surveyed a coastal inlet after a storm shifted its
+    sandbars. Although the chart______ showed two channels where earlier maps showed one, the
+    harbor pilot waited for a second survey before directing ships through the inlet.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', which had been tested on a hidden corner, '
-  B: ', which had been tested on a hidden corner '
-  C: ' which had been tested on a hidden corner, '
-  D: ', which had been tested on a hidden corner; '
+  A: ', which the surveyors completed at low tide, '
+  B: ', which the surveyors completed at low tide '
+  C: ' which the surveyors completed at low tide, '
+  D: ', which the surveyors completed at low tide; '
 key: A
 support:
   quotes:
-  - Although the solvent, which had been tested on a hidden corner, removed surface dust without changing the blue pigment, the team postponed its use until the test panels had fully dried.
+  - Although the chart, which the surveyors completed at low tide, showed two channels where earlier maps showed one, the harbor pilot waited for a second survey before directing ships through the inlet.
   convention: embedded-nonrestrictive-clause-boundaries
 rationale:
 - type: paragraph
-  text: Choice A is correct. The phrase “which had been tested on a hidden corner” adds information
-    about the solvent and needs a comma at each boundary. The comma after “pigment” separates the
-    introductory Although clause from the main clause “the team postponed its use.”
+  text: Choice A is correct. The phrase “which the surveyors completed at low tide” adds information
+    about the chart and needs a comma at each boundary. The comma after “one” separates the
+    introductory Although clause from the main clause “the harbor pilot waited.”
 - type: paragraph
   text: Choice B is incorrect. It leaves the nonrestrictive which clause without a closing comma,
-    incorrectly enclosing the verb “removed.”
+    incorrectly enclosing the verb “showed.”
 - type: paragraph
-  text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause.
+  text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause after
+    “chart.”
 - type: paragraph
-  text: Choice D is incorrect. The semicolon separates the subject “the solvent” from its verb
-    “removed,” and it leaves the nonrestrictive which clause without a closing comma.
+  text: Choice D is incorrect. The semicolon separates the subject “the chart” from its verb
+    “showed,” and it leaves the nonrestrictive which clause without a closing comma.
 distractors:
 - option: B
   error: missing-closing-comma-for-nonrestrictive-clause
-  note: The nonrestrictive which clause needs a closing comma before “removed.”
+  note: The nonrestrictive which clause needs a closing comma before “showed.”
 - option: C
   error: missing-opening-comma-for-nonrestrictive-clause
-  note: The nonrestrictive which clause needs an opening comma after “solvent.”
+  note: The nonrestrictive which clause needs an opening comma after “chart.”
 - option: D
   error: semicolon-between-subject-and-verb
-  note: The semicolon separates the subject “the solvent” from its verb “removed,” and leaves the
+  note: The semicolon separates the subject “the chart” from its verb “showed,” and leaves the
     nonrestrictive which clause without a closing comma.
