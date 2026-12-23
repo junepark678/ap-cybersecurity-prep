@@ -1,0 +1,36 @@
+[
+  {
+    "item": "sat-4-r1-q18",
+    "item_hash": "ea4adba24e6bf74fa2505612982a09a5f250a68118a4b4e4a4c9593439ed51d7",
+    "slot_hash": "15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "C is unique as printed. B's left side is a full clause, so the rationale misstates the rule. The colon, malformed which + gerund, and period-fragment options closely match sat-2-r2-upper-q18.",
+    "findings": [
+      "B is wrong because of capitalized “The”; the semicolon can join the full clauses even though the first ends in an appositive. Replace B with a lowercase semicolon join followed by a clear punctuation error elsewhere, and explain the actual error in its rationale and distractor note.",
+      "Explain C as comma plus coordinating “and” between independent clauses. In A, name the nonfinite “which replacing” construction and update the distractor label accordingly. In D, identify the standalone gerund list as a sentence fragment.",
+      "The sat-2-r2-upper-q18 solution and two specific elimination rules transfer to the colon/gerund-list boundary in A–D. Replace that boundary with a different second punctuation decision and write new distractors. Preserve two decisions for the frozen hard slot."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "f0e9908385a2e74ddfe9559fb09ca928287ede2536ad98ec82023b176fbac892",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2dae22b15724c65be268baee119d64d189355dc3",
+    "verdict": "revise",
+    "note": "B correctly isolates the tutoring comparison (+600 vs roughly 0). C correctly isolates the hours comparison (+1,400 vs +600). The open completion prompt never specifies the hours effect, which the rationale assumes.",
+    "findings": [
+      "State before the blank that the system wants to estimate the added effect of evening hours among branches that began tutoring. The completion can then support that stated aim, and B's true tutoring comparison is off target.",
+      "Have C compare the changes (+1,400 vs +600) and describe the roughly 800-visit difference as an estimate associated with longer hours. Explain that the comparison matches tutoring adoption and that other branch differences may remain.",
+      "A and D use the same confounded group pairing with swapped labels, which makes elimination easier. Keep A as the both-programs-versus-neither error. Replace D with the plausible 900-visit error from comparing the matched groups’ post-period levels instead of their changes, and explain the subtraction."
+    ]
+  }
+]

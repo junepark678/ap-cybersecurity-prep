@@ -1,0 +1,8 @@
+{
+  "sat-4-m1-q03": {"selected": "B", "observation": "The rates are 87.5% and 60%. Random assignment supports a causal interpretation for participants. No random population sampling is stated, so the all-populations conclusion is unsupported."},
+  "sat-4-m1-q10": {"selected": "A", "observation": "The marked points (1, 4) and (4, 13) give slope 3 and the line y = 3x + 1, so the predicted output at zero is 1. The SVG only plots x = 1 through 5, so the intercept must be inferred. The text alternative conveys the needed points but calls the straight line a curve."},
+  "sat-4-m1-q12": {"selected": "C", "observation": "Squaring gives (x - 2)(x - 7) = 0. The radical is nonnegative, so x >= 4 is required, and x = 7 gives 3 on both sides."},
+  "sat-4-m1-q19": {"selected": "A", "observation": "D is the perpendicular foot on AC. The perpendicular from the center bisects the chord, so AD = 8, OA = sqrt(8^2 + 15^2) = 17, and the circumference is 34 pi. The SVG marks the right angle and labels the needed points. The text alternative supplies the marking and segment names."},
+  "sat-4-m1-q20": {"selected": "A", "observation": "630/1000 gives 63%, and subtracting 5 percentage points gives 58%. Multiplying by the full 2,000 members gives 1,160."},
+  "sat-4-m1-q22": {"selected": "D", "observation": "Set 4x + 2 = 9, giving x = 7/4 and f(9) = 8(7/4) + 6 = 20. Input and parameter are distinguishable from the composition."}
+}

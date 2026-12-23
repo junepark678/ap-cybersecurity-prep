@@ -1,0 +1,77 @@
+[
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "94b07723168a64f50a5427a132422c3be3f0c8e6b1574fda0b407eba25dc61aa",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e0ea4b1d81ee4ecdb8664ef5b277c89f111ea7ac",
+    "verdict": "revise",
+    "note": "D = 9, but substituting gives y = 270, not 144. Lower q10 shares the root −3, which gives 9 by Vieta. Form 3 M1 q02 repeats all four options.",
+    "findings": [
+      "Correct the keyed substitution to 9² + 21(9) = 27(9) + 27 = 270, consistent with the graphing path.",
+      "Change the system and rebuild its choices so neither root is shared with sat-4-m2-lower-q10 and the choices differ from sat-3-m1-q02. Preserve the medium nonlinear-intersection graphing task."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q11",
+    "item_hash": "2dcd7f7384a7427808eecaa1083a271ef102d2407c0a5130072c68c915023bd0",
+    "slot_hash": "274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e0ea4b1d81ee4ecdb8664ef5b277c89f111ea7ac",
+    "verdict": "revise",
+    "note": "A = 47 and all distractors check. The sighted graph shows a straight segment, but the text alternative calls it a curve. Constant slope is necessary for the prediction.",
+    "findings": [
+      "State that the graph shows a linear model through minute 8 and that the same rate continues through minute 10. Describe a straight falling segment in the text alternative, preserve both marked coordinates and include the shown y-axis scale."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q15",
+    "item_hash": "610b5802c533f2d55ab2b5adf27ce987897f5d2d451b1e2f766971885de89c63",
+    "slot_hash": "8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e0ea4b1d81ee4ecdb8664ef5b277c89f111ea7ac",
+    "verdict": "pass",
+    "note": "Substitution gives c = 4 and y = 2, the unique numeric response. The errors yield 1, 3 and 8. Same-skill peers use different follow-up conditions.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "7c77a74adef789d7673f4923410a016e69d430399287abe3d5f50b0cea39f659",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e0ea4b1d81ee4ecdb8664ef5b277c89f111ea7ac",
+    "verdict": "revise",
+    "note": "B = 29 and all distractors check. Lower q16 gives the exact 15-unit change from 0 to 5. Form 3 M1 q17 uses the same axis and scale with a reflected query.",
+    "findings": [
+      "Change the axis, scale and queried distances while retaining the equal-output inference. For example, f(−3) = f(5) = 17 and f(1) = 5 give f(7) = 32. Recompute all distractors using the revised data."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "23367db3c4df7720730a8c2b5c91dfd966a70173d90cd2c17f956bcdd53feb41",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e0ea4b1d81ee4ecdb8664ef5b277c89f111ea7ac",
+    "verdict": "revise",
+    "note": "D = 0.800. Choice C's rationale uses AC = 48 (about 0.781) while its metadata uses 46 (0.758). Form 1 M1 q19 gives the same triangle at half scale.",
+    "findings": [
+      "Align option C and its two explanations. With the current stem, a concrete replacement is 0.480 = BD/AC = 24/50, an error that mixes the opposite leg of ABD with the hypotenuse of ABC.",
+      "Use a triangle with different side ratios from sat-1-m1-q19, such as AB = 29 and AD = 20, which gives sin A = 21/29 ≈ 0.724. Regenerate the choices and both sets of explanations consistently."
+    ]
+  }
+]

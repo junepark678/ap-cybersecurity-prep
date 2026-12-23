@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-upper-q27",
+    "item_hash": "ac34da973004bac46b9685e8a5b069be5e502d0789416a8811a998cb15365c45",
+    "slot_hash": "98b0e5468d3f7cf129b10406976836e72dd99f4340e232ea337546bb88d7cd8a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "A gives both the diagram placement and the stated benefit of connecting a process to a story event. D gives the placement and habitats but omits that benefit.",
+    "findings": []
+  }
+]

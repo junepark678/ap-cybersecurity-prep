@@ -1,0 +1,9 @@
+{
+  "sat-4-m2-upper-q01": "D. Distributing gives 15x−20+4x+14, or 19x−6. All options are distinct and exactly one matches both coefficients.",
+  "sat-4-m2-upper-q02": "A (−5). Adding the equations gives 3x=−6. Then x=−2 and y=−3. The printed coefficient 1 in 1y is unnecessary but unambiguous.",
+  "sat-4-m2-upper-q10": "D (9). Equality gives x²−6x−27=(x−9)(x+3)=0. The other intersection has x=−3, so the positive qualifier identifies a unique choice.",
+  "sat-4-m2-upper-q11": "A (47). Both labelled points and both endpoints give slope −3; 53−3(10−8)=47. SVG coordinates match the description. The 402×1190 figure has a curve label across the line near y=50, although both point labels are clear at native size.",
+  "sat-4-m2-upper-q15": "−21. The slope is (4−19)/(7−2)=−3, so a change of 7 in the input gives −21. The subtraction order is explicit. −21.0 denotes the same value.",
+  "sat-4-m2-upper-q16": "B (52). Using the given point gives 34=16a+2 and a=2, so f(2)=2(5²)+2=52. The stated vertex and given form agree.",
+  "sat-4-m2-upper-q20": "D (0.724). The opposite and adjacent sides can be 21 and 20, giving hypotenuse √841=29. Then 21/29≈0.724138. The angle is acute, so the sine is positive."
+}

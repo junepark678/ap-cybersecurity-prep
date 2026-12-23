@@ -1,0 +1,184 @@
+[
+  {
+    "item": "sat-4-r1-q03",
+    "item_hash": "cc08669451d4882c178477ac3cf4e32deccdab8f79aaed826406a26f9744f7d9",
+    "slot_hash": "b377029a733caadaa95b0059f0b849579ce1853e6ee175087ae9d2be567f9fad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "D fits the mild-storm sample. The rationale imports an archive and a measurement check. The sample-to-scope solution recurs in sat-4-r2-upper-q03 and sat-2-r1-q04.",
+    "findings": [
+      "Rewrite D, A and C around the council limiting the shaded-sidewalk result to the mild conditions represented by the three storms. For B, explain that verifying would require confirming the result, while the council is specifying where the existing result applies.",
+      "Retain this medium vocabulary slot as the Form 4 sample-scope item and change the reasoning in sat-4-r2-upper-q03 to break the transfer. Coordinate with the nearly equivalent narrow-trial cue in sat-2-r1-q04 when resolving cross-form collisions."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q09",
+    "item_hash": "92ed136762a14e9c2699ebd871973fb31e3a28f5d02df88ae892d11fb872962e",
+    "slot_hash": "3783e32beebee8e1488ae701807a5865267ac70f9d1018f17a6f6b39495d59f5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "D captures the same room feeling protective before the visit and confining afterward. The unchanged lamp and Mara opening the window disambiguate the alternatives.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q10",
+    "item_hash": "2da2e42999490c6bc33c0d012c11b51a1ed61c035850be90f55220b40226ba4b",
+    "slot_hash": "a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "A alone repeats the violet advantage in both habitats. The alternatives let readers ignore reach, and the hypothetical-evidence stem is a poor fit for RW-I-01.",
+    "findings": [
+      "Keep the frozen hard RW-I-01 slot and ask which statement best captures both the study's result and the remaining uncertainty. Use two answers that preserve the violet advantage in both habitats. Let one correctly distinguish the unresolved reach effect and the other claim the position switch ruled it out.",
+      "If the hypothetical-evidence prompt is retained during development, include a plausible repeat with lamps still unmatched for reach so that a reader must evaluate the control to separate it from A."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "2b24cc37c94d2508310c82862123bcec8886ca6cf43ff725ecd01b93ce7a6382",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B alone restates the prediction. The SVG and descriptions agree on 24 versus 8 mL gaps. D's explanation omits that both dry bars are higher than their moist counterparts.",
+    "findings": [
+      "Make the graph necessary at the frozen hard level. Ask which comparison evaluates the prediction and use parallel quantified options, such as 24 versus 8 mL, 8 versus 24 mL, and a pair derived from comparing dry and moist bars within each series.",
+      "In the keyed explanation, give the two within-condition calculations for B. For the current D, specify that dry losses are higher for both covered trays (18 versus 12 mL) and uncovered trays (42 versus 20 mL). Update every affected distractor explanation if the options change."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q14",
+    "item_hash": "85f611aa6505329f5d866d56c9ae0e55457e0bac2f671acd58923bba5ce13633",
+    "slot_hash": "042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "C correctly reads hesitation from the questions. D's explanation treats the link between “tomorrow” and the letter's wording as explicit, although the passage leaves it implied.",
+    "findings": [
+      "For D, explain that Ivo reopens the letter, keeps holding it as he boards, and asks unresolved questions in the same exchange. Those details make the letter part of the farewell without establishing its exact wording."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q15",
+    "item_hash": "c9bda368c14d05af4010eadbc69b570eb9a0a2e0a481d260803eab4212618b69",
+    "slot_hash": "49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B respects anonymous totals. D's explanation rebuts a substantially higher later total, which D never claims. A decline toward baseline allows a residual increase.",
+    "findings": [
+      "Explain that a residual increase, if any, would still leave the duration and identity of households' moves unknown. Ground the temporary relief possibility in the clerk's account of families staying with relatives until waters fell, and add that line to the keyed support."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q01",
+    "item_hash": "ac9b159685623f0231e005269ff044c50b2fe0bba9d0e1c700d18e51369944db",
+    "slot_hash": "5faa171a0a1d5708fde119ac2daf2fce7c6efe1589e8c4ce06e958de040ae2c7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "D fits the years of parallel copying. Under the literal negated completion, A does not imply hand copying stopped at once, as the explanation asserts.",
+    "findings": [
+      "Replace A's explanation and distractor note with the actual mismatch. The sentence contrasts the eventual replacement with the delay while handwritten copies were still used, whereas “did not immediately preserve” would frame preservation as the delayed action."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q04",
+    "item_hash": "a0a8f67bca13cca26d7f7491f449e4d0e40f1b813da191820c1a6534f9140809",
+    "slot_hash": "839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "D fits consistent opening at threshold. B's explanation invokes a universal weather claim the completed sentence never makes. “Conclusive” also reads as an awkward distractor for a trigger.",
+    "findings": [
+      "Use a plausible nearby property that the observations distinguish from reliability. For example, report a narrow spread in opening temperatures without reference calibration, and contrast “reliable” with “accurately calibrated.” Explain that repeated responses show dependability, while calibration accuracy requires a reference.",
+      "Make C's explanation address the literal blank. An unqualified “independent” fails to identify a factor from which the trigger is independent. If C is retained, give the adjective a specific referent the passage rules out."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "c5f053679a4ef005e7716861a9e00585a661d274a85f47815de25d1f55b852fd",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "B repeats the sample-scope move from sat-4-r1-q03 and sat-2-r1-q04. C says “tested,” but its explanation rebuts extrapolation. Pickup share does not measure overall demand.",
+    "findings": [
+      "Replace the underlying hard vocabulary contrast with a different reasoning task in a humanities setting. For example, make a director compare a short interpretive label's precision with its readability, and require a choice that distinguishes those properties from its degree of coverage.",
+      "If the current version is retained during editing, replace C with a plausible stronger claim and explain the exact evidentiary overreach. For D, explain that the pickup share is conditional on reservations and provides no baseline or count from which to infer a change in demand."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "c3cf4df525076d1d6b2b126c5a7f374c862aeb052a170885e5fe94c6143604e6",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "C follows the shift from concealment to display. The stem asks for a character inference in an RW-C-02 slot, and D's copper-wire ingredient claim is readily dismissed.",
+    "findings": [
+      "Ask how the bowl's three appearances develop the baker's attitude, and make the key describe the function of the concealment, teaching and display sequence.",
+      "Replace D with a plausible partial reading that treats the repair as a teaching aid throughout, which the opening concealment and final display undercut. Use a recurring object other than a repaired bowl to distinguish the stimuli from sat-3-r2-upper-q13 and sat-4-r2-upper-q08."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q06",
+    "item_hash": "7e1dde4e6c3ae42a55957ee6035dbf4c5be29ea199a886bfece74cebabc2a881",
+    "slot_hash": "ce6177c85c5bd6f3284695e7f7bdcc5ef80897069510c3e581539f8551806bb9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "revise",
+    "note": "D identifies recreational users affected by the closure. A–C offer unrelated cause, barrier and duration claims, leaving a direct weekend-to-weekend match in a hard slot.",
+    "findings": [
+      "Keep the detail-function stem and rewrite at least two distractors as plausible functions of the same usage fact. Contrast identifying the people affected with explaining why the board chose weekends and showing that the board adopted the trail stewards' preferred schedule. Support the distinctions with the staffing constraint and the stewards' actual request."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q08",
+    "item_hash": "c98e515dd77e5e53d46986171aaf3bf48c979af5b15a7caf1aeb2f2033ff86ad",
+    "slot_hash": "9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e930b130c78dec433a2bac828ec90cb401fde646",
+    "verdict": "pass",
+    "note": "C integrates the visible damage, painted arcs and brushwork in the repair order. The neighboring baker item uses a repaired bowl to show a change in attitude.",
+    "findings": []
+  }
+]

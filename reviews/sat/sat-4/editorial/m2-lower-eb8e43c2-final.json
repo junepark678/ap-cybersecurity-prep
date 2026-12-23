@@ -1,0 +1,32 @@
+[
+  {
+    "item": "sat-4-m2-lower-q06",
+    "item_hash": "4dc86549e7093d2a2a5a5af5256a8568eeb4f58b5e8d94b8655d1e2815928bf1",
+    "slot_hash": "664ac69b927c575de51eebf5a308b3c2eb966277b98187e1e404f973c041c186",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "revise",
+    "note": "B is correct, but A and C both mean x < 12. sat-2-m2-lower-q12 uses the same rate, 60-unit headroom, and omission and reversal errors. The fingerprint also describes solving, though the task asks for translation.",
+    "findings": [
+      "Replace C with 12 + 6x ≤ 72, or another distinct wrong model. State the new misconception as including 72 despite “fewer than” and update the rationale.",
+      "Rework the setup to move beyond the fixed-plus-six under-a-cap structure shared with sat-2-m2-lower-q12. For example, use a simple difference of two changing quantities, check that it still fits the easy slot, and rebuild the distractors.",
+      "Update the fingerprint to identify translation from context and the actual quantities used. The printed task contains no distribution and asks for a model in terms of x."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q10",
+    "item_hash": "ebc9558facde502e644f23363d0855e22225e9158d84af37270cdce880c8298e",
+    "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "pass",
+    "note": "D gives the positive crossing (8, 36). A is the negative crossing, B fits only after dropping 28, and C yields 16 versus 34. Both graph entries are correct and suffice to locate the crossing.",
+    "findings": []
+  }
+]

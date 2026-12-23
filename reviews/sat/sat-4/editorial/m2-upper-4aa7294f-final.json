@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-upper-q18",
+    "item_hash": "c94fbf9f8b79a7733d5afe0f6366c98e65d37d9350865d9022b92aafa3a261ff",
+    "slot_hash": "b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4aa7294f1c99494e1d6434f146df54f0acab1974",
+    "verdict": "pass",
+    "note": "The crossings have x = −7 and 2, giving midpoint x = −2.5 and graph heights −68.5 and 12.5. The distance is 81. The stated graph and evaluation operations work, and all three error values reproduce.",
+    "findings": []
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "sat-4-m2-upper-q10": "D (27). Equating expressions gives x²−5x−14=(x−7)(x+2)=0. The line yields y=22 and y=−5, whose distance is 27. A and B are negative and can be rejected from the meaning of distance.",
+  "sat-4-m2-upper-q11": "A (47). The SVG labels (2, 71) and (8, 53), so the rate is −3 °C/min and two more minutes give 53−6=47. The stated y-scale agrees with the SVG; the x-axis has ticks at 0 and 5 and the endpoint label supplies x=8. The text alternative has the needed points but calls the straight line a curve.",
+  "sat-4-m2-upper-q16": "B (9). Equal values at −4 and 8 put the vertex axis at x=2. Inputs −1 and 5 are both three units from that axis, so f(−1)=f(5)=9. The givens are sufficient without solving for coefficients.",
+  "sat-4-m2-upper-q20": "D (0.724). In right triangle ADB, A is the same angle as in ABC; AB is the hypotenuse and BD=√(29²−20²)=21. Thus sin A=21/29≈0.724138. The two perpendicularity statements define the geometry without a figure."
+}

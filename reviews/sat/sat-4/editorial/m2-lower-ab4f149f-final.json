@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-m2-lower-q10",
+  "item_hash": "deb7253480c2287e8c2d1a069698f9b9d205759cdb9472a11002edfbb41cc02b",
+  "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "Rederived x^2-4x-2.25=0: x=4.5 or -0.5; D correct (y=12.25). Distractor values 2.25; 0 vs 5.25; 5.0625 vs 9.75 check. Two-plot calculator path works with view extended to y=13.",
+  "findings": []
+ }
+]

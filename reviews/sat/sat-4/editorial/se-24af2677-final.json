@@ -1,0 +1,111 @@
+[
+  {
+    "item": "sat-4-r1-q22",
+    "item_hash": "8d660fa344c62e640a61dc77ae3810ce87d82620826d90a095cebf0f287eb8fb",
+    "slot_hash": "d84b5fe6b270c9dcb340865ae9d97ad32bd787bfd81b90fdf8921af2ed2b8592",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "C is the logical contrast, but A, B and D are also grammatical subordinators here. The choice tests the intended relation rather than the Standard English convention named in the stem.",
+    "findings": [
+      "Keep RW-S-02 and rebuild the options around a unique usage distinction, such as supplying the two finite verbs in the contrasted clauses. Make each foil introduce a specific agreement or verb-form error while preserving the contrast. Repair the rationale and distractor categories to name the usage differences."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q21",
+    "item_hash": "bc787e43537ec359900429a4c0d06d92862c3c4836dcc06a13e0c90007501661",
+    "slot_hash": "f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "A and C are both standard after “confirmed that.” Tuesday and Wednesday already establish the order, and B’s progressive can refer to the handling period rather than Wednesday.",
+    "findings": [
+      "Use an inverted past counterfactual, such as “______ the mesh kept the chart in position during Monday’s handling, the team would have recommended it. Instead, Wednesday’s inspection showed that the chart had shifted.” Options such as Had, Has, Did, and Was leave Had as the sole standard completion. Update the rationale for the counterfactual and its dates."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "95cf7115e87c551e48aceea7d171dc22c1717511aebf43e1148ba7517706e1e9",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "Raw insertion puts a space before A’s opening comma. The rationale treats the final comma as outside the blank. Adjacent q17 uses the same paired commas and all three opening-delimiter foils.",
+    "findings": [
+      "Include the head noun in each option and start the blank after “The lead” so the keyed completion literally reads “The lead researcher, who coordinates the technicians’ sampling schedule, considers …”. Update the rationale to say that the option supplies both commas.",
+      "Retain the paired-commas task here and replace q17’s duplicate construction. For this hard slot, vary the closing boundary across choices as well as the opener, with at least one plausible foil that requires checking the clause’s placement."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "d4d22861725dd5aae898f1cbd7551d07e389ad08c8ade17161aa1a5ab9bcbe7f",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "B produces “catalog card , which” on literal insertion. Adjacent q16 gives the same paired-comma solution and the same dash, parenthesis, and missing-opener distractors.",
+    "findings": [
+      "Keep the records-office context and RW-S-01 slot, and test a different boundary, such as where to join two independent clauses with a fixed conjunctive adverb. Include the word before the boundary in each option so punctuation attaches literally.",
+      "Replace the paired-punctuation rationale and distractor records with explanations for the new boundaries. In the current item the closing comma is part of the option, so it should not be described as supplied by the passage."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q18",
+    "item_hash": "1d7347c29ccc831c1f76851ae2bd687daf54d51f197d8b983f82f57790e611f2",
+    "slot_hash": "2d8dfbed2f5a545f25079a97a1d3e099b028c1b53cdcf99294fb99600eacc0c0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "A’s “When read side by side” attaches to “the response patterns.” The rationale instead attaches it to the label versions and the support quotes the filled blank as passage text.",
+    "findings": [
+      "Make the readable subject explicit, for example by introducing two written response summaries and using “When ______ side by side, the two summaries reveal whether …”. Explain that the summaries are read, and quote wording supplied in the revised passage for support."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "da28bc13bd002a8589a80838d148bf9530bad6475bc18143b564b6fc24cb2c49",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "B fits the thickness follow-up. D’s rationale assigns a fixed measurement interval to the planned test, but only the first trial specifies twenty minutes. B alone names the variable that will change.",
+    "findings": [
+      "Correct the rationale and distractor record for D. The announced test varies thickness. D instead proposes time to room temperature as a new endpoint, and the passage leaves the next test’s measurement interval unspecified.",
+      "To preserve the medium demand, let a foil also refer to varying thickness but make it propose a different endpoint or comparison. If the keyed question retains the sleeve comparison, identify the sleeve as the follow-up control."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "901c1e8cec48270794c944bf6054ecd533fd467009fe369865cb10c2575f4c4b",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "24af2677abdb975a32e0072dc82ef1110588268b",
+    "verdict": "revise",
+    "note": "A and keyed D both qualify the bend result by better initial condition and the adjustment result by fewer framed-map inspections. A’s rationale falsely says A reverses the schedule.",
+    "findings": [
+      "Replace A with a choice that actually reverses the stated inspection frequencies, and update its explanation to quote the new claim. Replace C’s hedge with a clearly unwarranted bend claim, such as asserting that framing caused the lower bend count even with unequal starting condition.",
+      "Retain one completion that maps starting condition to bends and inspection frequency to adjustments. Check the revised four choices against both caveats before keeping D keyed."
+    ]
+  }
+]

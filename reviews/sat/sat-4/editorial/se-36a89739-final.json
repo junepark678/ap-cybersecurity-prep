@@ -1,0 +1,33 @@
+[
+ {
+  "item": "sat-4-r2-upper-q17",
+  "item_hash": "e35e6ee2696c9d67eaaf75bc6943ec0b77b31acb59067ec3686e0ed7baf62247",
+  "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "36a8973907dc215ebf1624e2a2772d1124784793",
+  "verdict": "revise",
+  "note": "B is unique. Three literal options and the key recur in sat-5-r2-upper-q16. The same bare-semicolon decision also recurs in sat-4-r2-upper-q15. Redesign the boundary task and correct D’s error tag.",
+  "findings": [
+   "The bare semicolon, bare comma, and comma–therefore–comma alternatives transfer directly from sat-5-r2-upper-q16, with the bare semicolon keyed B in both. In the same module, sat-4-r2-upper-q15 also uses a waterfront archive setting, keys a bare semicolon between two related clauses, and rejects a comma splice and semicolon plus subordinator. Keep the harbor context and move the blank to a boundary where students must distinguish a shared-subject compound predicate from two independent clauses. Rebuild the distractors around that distinction.",
+   "D is tagged semicolon-after-coordinator, but its literal text uses two commas around the conjunctive adverb therefore. Retag it as a comma splice with a conjunctive adverb if the option is retained."
+  ]
+ },
+ {
+  "item": "sat-4-r2-upper-q23",
+  "item_hash": "d816a673d0a284a7b585fd3ddfc814d2fbc5a9fe64bd5f5f57dc723381890c9d",
+  "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "36a8973907dc215ebf1624e2a2772d1124784793",
+  "verdict": "revise",
+  "note": "D is uniquely best. A’s rationale overstates what the shared endpoint establishes. Say the monthly schedule gave staff no fewer chances to count bends at the endpoint. Apply the same fix to the distractor note.",
+  "findings": [
+   "A’s rationale and distractor note infer that inspection frequency does not explain the recorded bend difference from a shared endpoint assessment. The shared endpoint equalizes opportunities to count new bends. It gives no evidence about whether the inspection schedule affected the bends that actually formed. Replace the categorical statement with the narrower counting explanation."
+  ]
+ }
+]

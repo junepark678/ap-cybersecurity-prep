@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-4-m2-lower-q10",
+    "item_hash": "23831b2a30eee6b75698e12f9cafd12a0d07c9af0f8d7613eda03cb57b62dab0",
+    "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "D is correct. The C distractor note calls x=3.25 the line’s y-intercept. Its y-intercept is (0, 3.25). The main rationale and graphing procedure are accurate.",
+    "findings": [
+      "Rewrite the C distractor note to say that 3.25 is the y-coordinate at x=0 and was mistaken for an intersection x-coordinate. Keep the correct values 5.0625 and 9.75 at x=3.25."
+    ]
+  }
+]

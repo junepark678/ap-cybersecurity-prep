@@ -1,0 +1,34 @@
+[
+ {
+  "item": "sat-4-r2-upper-q17",
+  "item_hash": "96bbda02e4f18c83cd2c3a67926297b4b600ef7c9a016405cca012a7a4fa41dd",
+  "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "958a99fe053988d359295915b4030142ac1a1462",
+  "verdict": "revise",
+  "note": "B joins two independent clauses with comma + and. The option-level explanations are correct, but C's error label treats although as an adverb and D's cites a lowercase word after a period absent from the choice. Correct both labels.",
+  "findings": [
+   "C inserts “; although”. Replace “invalid-adverb-boundary” with a label for a semicolon before a dependent clause.",
+   "D inserts “, and;” and contains no period. Replace “lowercase-after-period” with a label for the misplaced semicolon after a coordinating conjunction."
+  ]
+ },
+ {
+  "item": "sat-4-r2-upper-q23",
+  "item_hash": "f97c9833c4aa68f358809601825a3435784f9b87b008da7704677ab2eb628a9a",
+  "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "958a99fe053988d359295915b4030142ac1a1462",
+  "verdict": "revise",
+  "note": "All choices assume framed maps had fewer logged adjustments, which the passage never reports. The key rationale claims it does. State that observation, cite it in support, and retain D's two separate qualifications.",
+  "findings": [
+   "Add “Staff logged fewer adjustments for framed maps than for drawer maps” after the inspection-frequency sentence and quote it in keyed support. The reported inspection frequencies alone do not establish the ordering of logged totals assumed by A–D.",
+   "Narrow A’s explanation to the stated measurement issue: both groups had one common bend assessment, so the scheduled inspection frequency did not give one group more opportunities to have new bends counted."
+  ]
+ }
+]

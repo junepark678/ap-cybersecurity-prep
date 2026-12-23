@@ -1,0 +1,224 @@
+[
+  {
+    "item": "sat-4-m2-lower-q01",
+    "item_hash": "bbbb57df589bfa0364af4682d41018ee84ea8ab3a8d6a885de8cb0f74e7d02a4",
+    "slot_hash": "457fb36b6caf2f6b019b6f8d72ded21e8ab1fd85a37bb5d4f03582bff9278350",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "pass",
+    "note": "B is 8x + 12 − 2x = 6x + 12. The three stated errors produce A, C, and D. The shared constant with sat-4-m1-q02 leaves three options and supplies no x-coefficient.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q02",
+    "item_hash": "da4c300ae14356c21b8ffc0b2bc8637d18ceaa6373f81be3c40b3ff18e7bb697",
+    "slot_hash": "863f32d2df1670634092c35e535ef8a9bb9266a7f1e1a233034ee635129b8821",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "C follows from 3x = 15. B needs both an unexplained divisor of 4 and rounding 3.75 in a question asking for an exact value.",
+    "findings": [
+      "Replace B with 15 and explain that it comes from reporting the right-hand side of 3x = 15 before dividing by 3. Update both the rationale and distractor metadata."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q03",
+    "item_hash": "7895bea16e43c48f778a2120937af244ec52b234966eb8318ec6dd718c8136e8",
+    "slot_hash": "661b0bda2e662c173b995b0f7354e404781a005cd8e838657f69a98f6d7a56aa",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "pass",
+    "note": "B is π times the given 22 m diameter. The figure and its text give equivalent information with the stem. Using πr, 2πd, or πr² yields A, C, or D respectively.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q06",
+    "item_hash": "89dfda4618dddc5d7c6ca17d6ffb9d9311acf3a4395a9c68b6c8d678cc8775e6",
+    "slot_hash": "664ac69b927c575de51eebf5a308b3c2eb966277b98187e1e404f973c041c186",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "B gives 0–7 batches. The same-form sat-4-m1-q05 gives exactly the same permissible counts from a fixed start and per-unit increase, exposed as x ≤ 7 in that item's options.",
+    "findings": [
+      "Change the allowable integer set and its option pattern. For example, keep 12 and 6 but change the cap to 72 pages, making the correct bound x < 10. Rebuild options and explanations around the new bound."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q09",
+    "item_hash": "e29c88dfc1c4cf3b02a6981d7454a9123b8dc723e48ef217717052b29df99ded",
+    "slot_hash": "852eefc4841c5251bcc0f709ab7f789f84ed348449d86ad61aeeffb820dae782",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "B is 88. The rationale splits the 8 cm length as 10 + 1, which describes the 11 cm width. D invents a width of 14 cm.",
+    "findings": [
+      "In the correct explanation, say that 11 cm is the width and split that dimension as 10 + 1.",
+      "Replace D with 19 and explain that it adds the two stated dimensions instead of multiplying them."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q10",
+    "item_hash": "559c86b3630bd0149bc4b2e6b7853f2cffbe908b7a0e451df7f3f1037a512bb8",
+    "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "D is the positive root 9. The same-form q18 reuses x² − 4x and q08 in Module 1 gives the factor x − 9 and answer 9. C claims a graph read of 6.8 with no corresponding crossing.",
+    "findings": [
+      "Replace C with 4.0 and explain that dropping the 45 leaves x² = 4x, with positive root 4.",
+      "Use a shifted parabola and a line with different coefficients and intersection values. For example, y = (x − 1)² and y = 3x + 7 meet at −1 and 6. Update the graph path, rationale and options."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "930600e24df069ea983b18fdb63adbee978496c6362617f847fd74ebac306584",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "B is 35. The SVG labels x/y while the stem uses t/W. The upper item also asks for liters at 8 time units and reuses the 32-liter change. Form 2 upper q06 shares the +4 L/min rate.",
+    "findings": [
+      "Label the axes t (minutes) and W (liters), and use those names and units in the text alternative. Describe the straight line and its two marked points. If exact unlabeled endpoints are retained in the description, make them readable from the visible scale too.",
+      "Change the requested time and the marked rise/run and use a different setting from the upper tank item. For example, model the mass in a hopper with marked points (2, 13) and (5, 28), and ask for the mass after 9 minutes. Regenerate the graph, key and distractors."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q14",
+    "item_hash": "7e807fae622a9916deac7f76df2bc92eb37d4d5ce0eea564254838f4859e620e",
+    "slot_hash": "21f2af284d6fa17847b99666a9cb5b2cf01a9af722aeff104fc98439e21e4386",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "pass",
+    "note": "125 − 40 = 85. The SVG and text identify the exterior angle and the given remote angle. The upper variant uses the same theorem with different measurements, so its calculation supplies no numerical result here.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q15",
+    "item_hash": "8e1934363ff0ccf5fd1422f8dbffcf672397e6d3d43feb437ee24128574ba468",
+    "slot_hash": "1a7cd9317a3f17d4dec507dad9e185fc9e68d70599cb154cf60dc6cbed35982f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "7 is correct since increasing x by 7 drops y by 4. The notes for 5 and 8 invent the arithmetic slips 65 − 16 = 35 and 4 × 4 = 9.",
+    "findings": [
+      "Keep 4 as reporting Q's x-coordinate. Replace the 5 and 8 diagnostic entries with 15 (using +4 for the y change) and 11 (reporting P's y-coordinate). Update the notes and error labels."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q16",
+    "item_hash": "9cea9337e4bab227d1cc3732b779846d8b080d1a5c0d7e3889d8153ceaca7094",
+    "slot_hash": "29e56139c3a590484d817ab7d611286de2fd4c062042a760f64c9b0e3beb91bb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "C is 13. D squares the coefficient rather than adding it as its note claims. The upper variant already supplies the contribution 11 − 3 = 8 at x = 1, and this medium item takes one direct substitution.",
+    "findings": [
+      "For D, say the student moves the coefficient inside the square, which gives [2(1 − 3)]² + 5 = 21.",
+      "Use a different vertex, coefficient and inputs, then ask for an output comparison to support the frozen medium slot. For example, for f(x) = 3(x − 2)² + 4 ask for f(5) − f(0), which is 15. Rebuild the options and explanations."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q17",
+    "item_hash": "7f4b3c68923b61466b81b4580ed64cb1e4d6b7e31b26f479cdff0383160ca940",
+    "slot_hash": "a90a3df90173d40b2769c9d3d0df5afdb49b8966e98d664a9a5e12018beca1ee",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "B is 9 from x < 10. D divides by 3, which is mislabeled as half of 4. The upper item contains the identical 3(2x − 5) expansion and leaves the same net x-coefficient of 4.",
+    "findings": [
+      "Rename D's error to dividing by the wrong coefficient and explain that x < 40/3 has greatest integer 13.",
+      "Change both the distributed expression and the reduced coefficient while keeping a strict integer boundary. For example, 4(2x − 3) < 3x + 23 reduces to x < 7. Recalculate the distractors from the revised expression."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q18",
+    "item_hash": "f874dabdc982d6e886b3d7efc8434c7ec18f7a70d45461d030fc1bcd9a76bf0b",
+    "slot_hash": "e9c1c10359c49310ef4de2414a9e857282c2a9fd8c0f9b687efda6c86cd4187f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "5.6 is correct and the plot path works. The rationale skips the requested graph reading. q10 reuses the same x² − 4x expression, and its keyed 9 is also this item's documented wrong entry 9.0.",
+    "findings": [
+      "Lead the explanation with the positive zero of the plotted difference, or the positive intersection of the two sides. Retain algebra as a check.",
+      "Use a different graphing setup that cannot reuse the x² − 4x plot. For example, ask for the nearest tenth of the positive solution to x³ + 2x = 11. Plot y = x³ + 2x − 11, read the root near 1.926, and key 1.9 with new diagnostic entries."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q20",
+    "item_hash": "0c6ec4d4590289c7e490b9b57b2faf35cced210ef4d9da29f7778845224f5b1e",
+    "slot_hash": "72acabc7c1338e9077290f3a5ddd9a90f4bcb5c9233fa7429e585607f72e7900",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "revise",
+    "note": "A is 20 if the mast is vertical and the anchor is on the same level ground, as the key assumes. D also rounds an approximate result even though the stem does not request rounding.",
+    "findings": [
+      "State that the mast is vertical and that the observer, base and ground anchor are on the same level ground. Identify the anchor as being on the opposite side of the mast from the observer.",
+      "Add 'to the nearest meter' to justify D's rounding from √2560 ≈ 50.6 while keeping A = 20, or replace D with an exact result from a stated error."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q21",
+    "item_hash": "a290ca8ae26b3d83a964a975d86efb16b9f2112d08cb72b4c52b6751a441b5b9",
+    "slot_hash": "609d94a73583d242f31985fac577490a7ded28701aee342a5f56022229afae4e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "pass",
+    "note": "C is 5 from 12x − 12 = 9x + 3. The three altered numerator equations give 1, 3, and 7. The upper variant requires denominator clearing with a different equation and result.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q22",
+    "item_hash": "ad67d7b87f8c994497e28294d162c6483087c031fc6b6305d6f3dc7913cc0c3f",
+    "slot_hash": "908cbc97eb9ce659b3cad0adeb293367ef3a8051078004aa0d7e66d54b01f6ea",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "cf0ebf1b3d6b388743460c66fb859849ebf3edac",
+    "verdict": "pass",
+    "note": "D follows from (x − 2)²(x + 4). The three distractors follow from the stated omissions. The upper variant shares factoring and expansion skills with different factors and results.",
+    "findings": []
+  }
+]

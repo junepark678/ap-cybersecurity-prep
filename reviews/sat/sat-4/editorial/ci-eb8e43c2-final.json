@@ -1,0 +1,61 @@
+[
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "7a3543c66c4eeaebd22e8129cfd715559ebdbeeacbc96668d924d8d5ad33ae82",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "revise",
+    "note": "B is unique, but it repeats “several visitors” and directly paraphrases their need for help. A and D concern facts the label settles, and C changes the topic. The hard slot needs closer competing readings.",
+    "findings": [
+      "Replace the echoed wording in B with a concise evaluation of accessibility. Give two distractors plausible readings of the technical language or its audience, so the passage has to distinguish them from the key."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "4f80f88eaa41e3609a90d2aa2c9172575bf67c85fa5c149595b434b35c20a06b",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "revise",
+    "note": "A is best, but mainly recounts what happens. The stem asks what the sequence suggests about the stationmaster’s relationship to the line’s history. D supplies an interpretation but invents his primary motive.",
+    "findings": [
+      "Make A express the change the rationale already identifies. The stationmaster becomes willing to share the line’s history, first with one person and ultimately with the public. Keep the distractors at the same interpretive level."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q08",
+    "item_hash": "13d92dc0ca656699b760f3805a60edc01538928f3948a9cde12734abe298d9dc",
+    "slot_hash": "9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "pass",
+    "note": "C integrates the repair order with brushwork preservation. A reverses the order, B invents whole-rim reproduction, and D substitutes depth for the stated arc and preservation priorities.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q11",
+    "item_hash": "2c6df165020f6632ce2ea125e977dd89ea974ed3d45923bc638639a91d0c7bb2",
+    "slot_hash": "cae6c4b975dd08980da033d3a63b3f5160a472ee500ac07917df83e532c6a94c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "revise",
+    "note": "D is unique. “Nearly as often” compares six spikes with five humid weeks, and “it supplied no untreated outcome” gives D away. “Kept its maps flat” also implies the causal finding the staff withheld.",
+    "findings": [
+      "Report humidity using the same measure in both locations over the same dated trial, or simply say the nearby room was humid during the trial. State the observed outcome as “the maps stayed flat.” Update the support and rationale to match.",
+      "Keep the factual detail that the nearby room displayed no maps. Remove the gloss that this supplied no untreated outcome and ask the student to identify why the observation limits the prevention claim."
+    ]
+  }
+]

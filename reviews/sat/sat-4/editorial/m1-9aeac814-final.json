@@ -1,0 +1,74 @@
+[
+  {
+    "item": "sat-4-m1-q03",
+    "item_hash": "83c90f4ec37bb0d20a1542b73ad3ea75d42214be2f837a0dc8cace2dc843a198",
+    "slot_hash": "c4d88aae7ebc41c8d238e03961efbe995fa1ce001042cb65aca57dae2594687d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9aeac8142853e64c622cb9d5be080670bf0069e6",
+    "verdict": "pass",
+    "note": "B matches the 87.5% vs. 60% pass rates. Random assignment supports a causal inference in the study, and no sampling design supports generalization. The one-sided randomization probability is 0.2379%.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q10",
+    "item_hash": "a60c18e3b67905a6b7bb97d74f5d5b925aa7129077cd4fd85d612f2f0a14aeef",
+    "slot_hash": "e0a78e897f8bc26cc7a252d567c3272c2a08ff73bbec2fd5de0447990c641228",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9aeac8142853e64c622cb9d5be080670bf0069e6",
+    "verdict": "revise",
+    "note": "D is 17. The exact grid lookup bypasses the intended medium inference, while the text route requires it. sat-4-m2-lower-q11 repeats the marked input interval and 12-unit rise. Clarify option C’s error.",
+    "findings": [
+      "Use different marked inputs and a different rate from sat-4-m2-lower-q11. Ask for an interior value that cannot be read exactly off the grid. Retain exact labeled anchors in the SVG and text description so both routes require inference, then regenerate the options.",
+      "For option C, replace the claim about extending from x=2 with the actual error: treating y=4x+1 as proportional and using y=4x, which gives 16 at x=4."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q12",
+    "item_hash": "c36aed0fbdd40362852b13b693211f543fb53d70200bc43d17ab2957bbbba5c5",
+    "slot_hash": "eb6c7c2cf189ab397e35ed9bc973df3b8480f90647e7de9d9763251cebe19269",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9aeac8142853e64c622cb9d5be080670bf0069e6",
+    "verdict": "pass",
+    "note": "C is 7. The other squared root, 2, fails the original equality. The given difference graph has its zero at (7, 0), and the original graphs meet at (7, 3). All three option errors compute as stated.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q19",
+    "item_hash": "a754e57884082183d66792a6cdb7d198eda75213d486b67ff3bb4309d3ce5f53",
+    "slot_hash": "badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9aeac8142853e64c622cb9d5be080670bf0069e6",
+    "verdict": "revise",
+    "note": "A is 34π from the 8–15–17 triangle. The keyed check asserts a 16–30–34 diameter triangle without constructing it. Remove the redundant check or identify its vertices and justify its right angle and legs.",
+    "findings": [
+      "The keyed check names no triangle in the figure with legs 16 and 30. Delete the check or introduce the antipode E of C: CE is a diameter, ∠CAE is right, and DO is a midsegment of triangle CAE, so AE=2·OD=30. This gives CE=34."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q22",
+    "item_hash": "9f5f06ef13ea8b054cbc6ad385545890e467ec1e7f9b60155f694243964bb139",
+    "slot_hash": "39804b0235acdd50b6d3ef8b1fd529cf229dae31b7716a651af1d2bf05214e6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9aeac8142853e64c622cb9d5be080670bf0069e6",
+    "verdict": "revise",
+    "note": "D is 15 by subtracting the two supplied outputs since both intervals span 5. That shortcut undermines the hard slot. sat-2-m1-q16 supplies exactly the same f(1)=4 and f(6)=19, so its fitted function transfers.",
+    "findings": [
+      "Use different anchor inputs and outputs from sat-2-m1-q16. Use unequal known and requested intervals and require an additional inference about a linear function for the hard slot. Recompute the key and design distractors around the revised calculation."
+    ]
+  }
+]

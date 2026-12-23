@@ -1,0 +1,63 @@
+[
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "a0c415634530d211398baa2aa17df5af08c8222a3a5b69f5eb1da235b1dd3196",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "62801784e86d3104e578aba860a06d66f82e9db4",
+    "verdict": "revise",
+    "note": "D (8) is correct. The lower-route q10 uses the same positive-intersection prompt, positive root 8, and key D. Ask for the vertical separation between intersections using new equations and update the options and graphing steps.",
+    "findings": [
+      "sat-4-m2-lower-q10 and this item use the same line–parabola prompt and share the positive root 8 as choice D. The negative intersection is also an offered distractor in both (−3 lower, −6 upper). Use a different requested quantity and new data. For example, ask for the vertical separation for y = x² − x + 4 and y = 3x + 9. At x = −1 and 5 the y-values are 6 and 24, giving 18. Update the calculator path, key, and distractors."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q11",
+    "item_hash": "ce4c8a702820140e891e55378c9f2388d7c572cb6cb47100ddcf84e0a5de5725",
+    "slot_hash": "274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "62801784e86d3104e578aba860a06d66f82e9db4",
+    "verdict": "revise",
+    "note": "A (47 °C) is correct. D (57 °C) exceeds the last marked temperature despite continued cooling, and the stated rate error gives 49 °C from that point. Use 44 °C for counting minutes 8, 9, and 10 as three elapsed minutes.",
+    "findings": [
+      "D obtains 57 °C by using −2 °C/min from minute 0, even though the stem and graph establish 53 °C at minute 8 and continued cooling. Using that erroneous rate from the stated continuation point gives 49 °C. Replace D with 44 °C from 53 − 3(3), explicitly modeling the mistake of counting three elapsed minutes from 8 through 10."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "59d9fe3d2e56db6865246e86c6892cdcd6416e4ca977f9dc52186518de3c0f42",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "62801784e86d3104e578aba860a06d66f82e9db4",
+    "verdict": "revise",
+    "note": "B (13) is correct. The quadratic is a vertical shift of sat-4-m2-upper-q05 and sat-5-m2-upper-q01, with the same axis and scale. Use a different axis and scale and put the third given value off the axis.",
+    "findings": [
+      "Here f(x) = (x − 1)² + 9, exactly the graph of sat-4-m2-upper-q05 shifted up 24, and the printed rule of sat-5-m2-upper-q01 shifted up 25. The equal-output inputs −3 and 5 also coincide. The already determined axis and scale can be carried directly into q16. Change the axis, scale, and equal-output inputs.",
+      "sat-3-m1-q17 uses the same full sequence of finding the axis from a symmetric equal-output pair, obtaining the vertex value from a supplied midpoint input, fitting the scale, and evaluating at −1. Supply a third value away from the midpoint so the scale and vertical offset must be inferred together. For example, use f(−4) = f(8) = 77 and f(3) = 7, then ask for f(−2), which equals 37. Rebuild the distractors."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "050ddc3fdc950d72610f85a0eaa7afe39b0c17687df887d8a751ba25ba9aadfa",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "62801784e86d3104e578aba860a06d66f82e9db4",
+    "verdict": "revise",
+    "note": "D (0.724) is correct. B’s 0.698 comes from inserting an unexplained hypotenuse of 40.5. Replace B with 0.714, from rounding cos A = 20/29 to 0.7 before computing the sine.",
+    "findings": [
+      "The calculation for B rounds to 0.698, but 40.5 has no derivation from AB = 29 or AD = 20 in the rationale. Replace B with 0.714 and document the premature rounding error: cos A = 20/29 rounds to 0.7, then √(1 − 0.7²) ≈ 0.714. The correct solution can be shown directly in right triangle ADB: BD = 21 and sin A = 21/29."
+    ]
+  }
+]

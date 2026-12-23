@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "e4eed31e22717f75df1a0bcb8c45a5943f2662b934701d96bbd8c33488d1359d",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "81585107e71822b80301717f236d8facb1a42409",
+    "verdict": "pass",
+    "note": "D = 27 from intersection heights −5 and 22. A=9 is the x-gap, B=17 subtracts magnitudes, and C=22 is the upper height. The calculator's difference graph has zeros −2 and 7. Peers ask for a different quantity.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "34ac21b1b4166cbd642d855f924ddc6792bd940350c8474652fa07c81d3efeab",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "81585107e71822b80301717f236d8facb1a42409",
+    "verdict": "revise",
+    "note": "B = −1 from f(x)=2(x−2)²−9. Choice C=15 combines the erroneous a=6 with k=−9 from the correct fit. With a=6, f(5)=9 gives k=−45. Replace C with 63 from using the sum 4 as the axis and setting f(0)=f(8).",
+    "findings": [
+      "Choice C’s stated scale error does not produce the vertex value used to obtain 15. Replace C with 63, and update the distractor record and rationale to explain that adding −4 and 8 without averaging gives the incorrect axis x=4, which makes 0 appear to reflect to 8."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "16a89c56a1bb81c3d270ef1e22eb452dae7cf95e4c599d68cf586dd53d1e6b11",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "81585107e71822b80301717f236d8facb1a42409",
+    "verdict": "pass",
+    "note": "D = 0.724. In ADB, BD=√(29²−20²)=21 and sin A=21/29. The choices 0.690, 0.707, and 0.714 match cosine, a 45° assumption, and rounding cosine to 0.7. The closest altitude peer gives different sides and asks for a different angle.",
+    "findings": []
+  }
+]

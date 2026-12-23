@@ -1,0 +1,90 @@
+{
+  "sat-4-m2-lower-q01": {
+    "selected": "B",
+    "observation": "Distribute to get 8x+12, then subtract 2x to get 6x+12."
+  },
+  "sat-4-m2-lower-q02": {
+    "selected": "C",
+    "observation": "Add the equations to eliminate y: 3x=15, so x=5. Both equations are legible."
+  },
+  "sat-4-m2-lower-q03": {
+    "selected": "B",
+    "observation": "Circumference is 2π(3)=6π. SVG shows OP as the radius, and the stem supplies its length for both visual and text readers."
+  },
+  "sat-4-m2-lower-q04": {
+    "selected": "A",
+    "observation": "Divide 3,500 by 1,000 millimeters per meter to get 3.5 meters."
+  },
+  "sat-4-m2-lower-q05": {
+    "selected": "C",
+    "observation": "The graph's marked point (3, 8) gives the output 8. The SVG marker and text alternative agree."
+  },
+  "sat-4-m2-lower-q06": {
+    "selected": "B",
+    "observation": "12+6x<60 is equivalent to x<8 (B). As phrased, C and D are also conditions x must satisfy every time the page limit is met."
+  },
+  "sat-4-m2-lower-q07": {
+    "selected": 7,
+    "observation": "Factor as (x−7)(x+2)=0. Only 7 is positive."
+  },
+  "sat-4-m2-lower-q08": {
+    "selected": 8,
+    "observation": "Subtract 5 to obtain 3x=24, then divide by 3."
+  },
+  "sat-4-m2-lower-q09": {
+    "selected": "B",
+    "observation": "Area is 8×11=88 square centimeters."
+  },
+  "sat-4-m2-lower-q10": {
+    "selected": "D",
+    "observation": "Set the functions equal and factor x²−3x−40=(x−8)(x+5); the positive x-coordinate is 8."
+  },
+  "sat-4-m2-lower-q11": {
+    "selected": "B",
+    "observation": "The two marked points give slope (23−11)/3=4 and intercept 3, so W(8)=35. SVG clips the (5, 23) label at the right edge and names axes x and y rather than t and W. Text alternative contains both coordinates."
+  },
+  "sat-4-m2-lower-q12": {
+    "selected": "D",
+    "observation": "The discounted price is 80×0.85=68. Tax then gives 68×1.08=73.44."
+  },
+  "sat-4-m2-lower-q13": {
+    "selected": "C",
+    "observation": "Distribution gives 6x−8+5x+10=11x+2."
+  },
+  "sat-4-m2-lower-q14": {
+    "selected": 85,
+    "observation": "The exterior angle equals the sum of remote interior angles, so 125−40=85. The extension and marked angles agree across stem, SVG and description."
+  },
+  "sat-4-m2-lower-q15": {
+    "selected": 7,
+    "observation": "Substitute y=x+3 to get 11x+21=65. Thus x=4 and y=7."
+  },
+  "sat-4-m2-lower-q16": {
+    "selected": "C",
+    "observation": "Evaluate 2(1−3)²+5=2×4+5=13."
+  },
+  "sat-4-m2-lower-q17": {
+    "selected": "B",
+    "observation": "Expand to get 6x−8<4x+6. This yields x<7, with greatest integer 6."
+  },
+  "sat-4-m2-lower-q18": {
+    "selected": 3,
+    "observation": "The graphs y=x² and y=2x+3 intersect at x=−1 and x=3, confirmed by (x−3)(x+1)=0. Enter positive 3."
+  },
+  "sat-4-m2-lower-q19": {
+    "selected": "A",
+    "observation": "The reminder group contains 6+14=20 participants, of whom 6 attended. The proportion is 6/20=0.300; table text alternative preserves the counts."
+  },
+  "sat-4-m2-lower-q20": {
+    "selected": "A",
+    "observation": "The mast height is 24 sin(30°)=12. With a horizontal anchor distance of 16 the cable is √(12²+16²)=20 meters."
+  },
+  "sat-4-m2-lower-q21": {
+    "selected": "C",
+    "observation": "The equation reduces to 2x−2=(3x+1)/2. Thus 4x−4=3x+1 and x=5."
+  },
+  "sat-4-m2-lower-q22": {
+    "selected": "D",
+    "observation": "Difference of squares gives (x−2)²(x+4). Expanding yields x³−12x+16."
+  }
+}

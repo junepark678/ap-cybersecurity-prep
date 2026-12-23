@@ -1,0 +1,8 @@
+{
+  "sat-4-m2-upper-q04": "C (90). The tank needs 798−168=630 more liters. At 42/6=7 liters per minute, the time is 630/7=90 minutes. The rate and target identify one answer.",
+  "sat-4-m2-upper-q05": "C (0). The vertex has x=−3 and −6 lies 3 units to its left, so the matching point lies 3 units to its right. SVG and long description agree on the vertex and marked points. The SVG has 14 unused units below the vertex, but unit ticks and both relevant branches are legible. The description suffices to recover the symmetry.",
+  "sat-4-m2-upper-q12": "B (12.5%). The projection is 1.05(50,000)=52,500, and the drop of 7,500 is measured against 60,000. The supplied 20% duplicates the counts and can be used in an alternative ratio method.",
+  "sat-4-m2-upper-q15": "7/3. The known solution gives 8+3c=20, so c=4. Substitute x=y+3 to get 6y+6=20 and y=14/6=7/3. The requested coordinate is explicit.",
+  "sat-4-m2-upper-q18": "10. Equating the two y expressions yields x²−10x+16=0, with roots 2 and 8. The greater root gives 2(8)−6=10. The stem explicitly prescribes forming an equation and graphing, although factoring also yields the answer.",
+  "sat-4-m2-upper-q19": "B (0.458). The audit moves 8 people into the A completed cell, giving 22. There are 22+26=48 completers in A and B, so the probability is 22/48=0.45833… . The rounded answer is unique, the conditioning is clear, and the table alternative includes all counts."
+}

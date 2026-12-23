@@ -1,0 +1,19 @@
+[
+  {
+    "item": "sat-4-r2-upper-q27",
+    "item_hash": "84e6a7b7bdadac43702070e47b53a0e53b81a34e69890697364b5aca9654f3b7",
+    "slot_hash": "98b0e5468d3f7cf129b10406976836e72dd99f4340e232ea337546bb88d7cd8a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "revise",
+    "note": "A delivers the placement and reader benefit. C’s error label says placement is reversed, and D’s label says it makes an unsupported audience claim. Relabel both omissions and add note 1 as support for the distinct habitats.",
+    "findings": [
+      "Relabel C as omitting the beside-scene placement and learning connection. C says that information appears alongside the stories and gives no specific scene-level placement.",
+      "Relabel D as omitting the reader benefit. D accurately states the scene-specific placement and makes no audience claim.",
+      "Add note 1 to the keyed support because it supplies the distinct-ecosystem detail cited by A and its rationale."
+    ]
+  }
+]

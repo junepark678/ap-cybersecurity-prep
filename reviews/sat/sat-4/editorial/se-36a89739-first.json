@@ -1,0 +1,10 @@
+{
+  "sat-4-r2-upper-q17": {
+    "selected": "B",
+    "observations": "Both strings around the blank are independent clauses. B joins them with a semicolon. A and D create comma splices, and C places a semicolon before a dependent while clause. The two clerks' parallel checks read clearly and the punctuation is visible in the choices. No ambiguity or missing information."
+  },
+  "sat-4-r2-upper-q23": {
+    "selected": "D",
+    "observations": "The common baseline-referenced endpoint measures new bends, but the initial-condition difference still limits the causal comparison. Adjustment counts were logged only at inspections, so the framed group had fewer chances to log adjustments. A misapplies the inspection schedule to the endpoint count; B and C overstate what their respective counts establish. The two measurement procedures are explicit and distinguishable. No ambiguity or missing information."
+  }
+}

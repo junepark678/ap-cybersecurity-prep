@@ -1,0 +1,72 @@
+[
+  {
+    "item": "sat-4-m2-lower-q02",
+    "item_hash": "abd0b944cdabc5be72203273c09db76c60f816a37c30b788c2dfb145d7c9c6fd",
+    "slot_hash": "863f32d2df1670634092c35e535ef8a9bb9266a7f1e1a233034ee635129b8821",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "84b6a54e51f14d5775e64850e57cad5e6563e863",
+    "verdict": "pass",
+    "note": "C follows from 3x = 18. A negates the quotient, B divides 18 by 4, and D reports y = 10. Opposite y-coefficients recur across the form with different systems and targets.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q09",
+    "item_hash": "6efc2279438430fbe83aa914f1b9ccfa9e097b0221726a922e9f6a9b29761425",
+    "slot_hash": "852eefc4841c5251bcc0f709ab7f789f84ed348449d86ad61aeeffb820dae782",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "84b6a54e51f14d5775e64850e57cad5e6563e863",
+    "verdict": "revise",
+    "note": "B is 33 cm². A gives the width and C adds one to it. D codes an extra length unit, which alone gives 44, while 48 requires adding one to both dimensions.",
+    "findings": [
+      "Give D a single defensible error that its label and rationale both reproduce. For example, use 28 for reporting perimeter, 2(3 + 11), and keep A and C as distractors for copying the width and adding a width unit."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "b410c518756404b50c627ed852579f878951259ceb890981f10fca85435534f5",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "84b6a54e51f14d5775e64850e57cad5e6563e863",
+    "verdict": "revise",
+    "note": "B is 67 kg and all distractor arithmetic checks. The narrow plot omits nonzero x-ticks and crowds (5, 39) against the 40 label. The alternative gives exact unmarked endpoints, including the starting mass.",
+    "findings": [
+      "Widen the plot, add readable nonzero time ticks within the displayed interval, and move (5, 39) away from the 40 tick label. Preserve (2, 18) and (5, 39) as the only labeled points.",
+      "Name time in minutes and mass in kilograms in the text alternative. Describe the straight line, plotted range, and two marked pairs with the same precision as the SVG. Omit exact unmarked endpoints so both presentations support the same solution steps."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q17",
+    "item_hash": "34f77407c586f526392d9a72db1d2aa1219f4772db567b8c442e08935af41396",
+    "slot_hash": "a90a3df90173d40b2769c9d3d0df5afdb49b8966e98d664a9a5e12018beca1ee",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "84b6a54e51f14d5775e64850e57cad5e6563e863",
+    "verdict": "pass",
+    "note": "B is 7 because x < 8. A gives 6 after incomplete distribution, C includes 8, and D gives 19 from dividing by 2. Peers use different strict bounds and distinguishable prompts.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q18",
+    "item_hash": "a3a0983f91b59b55db3e8d1f98ea66c8f898d0e48750b97b1dd5440f378c07aa",
+    "slot_hash": "e9c1c10359c49310ef4de2414a9e857282c2a9fd8c0f9b687efda6c86cd4187f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "84b6a54e51f14d5775e64850e57cad5e6563e863",
+    "verdict": "pass",
+    "note": "The positive zero is 2 + √13 ≈ 5.60555, so the entry is 5.6. The difference-curve path is correct. −1.6, 2.0 and 9.0 are the negative zero, axis of symmetry and original constant.",
+    "findings": []
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "item": "sat-4-r2-lower-q21",
+    "item_hash": "14942799ec3db3d03da371ae4f206bad9e3e6c601e305939eaf4bd87ea0fae8b",
+    "slot_hash": "f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "C forms an inverted past counterfactual with “would have recommended.” The chart can stay aligned during the turn and shift later in the handling. A uses present perfect, B has “did … kept,” and D leaves the object unlicensed.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "58f550a7d8426d1b719088137864159e4932c7859dab9aa7e9043b66bacf0995",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "A encloses the supplementary relative clause in commas. B mismatches the opening dash and closing comma. C adds a comma after the parenthesis, and D leaves a comma directly before the predicate.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "26ceb77aa6f40741f97343d79b2abfd05c9d03a8cf2c53510fe60dba5dd7d88f",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "revise",
+    "note": "Literal B gives “complete ; therefore,”. The exact keyed separator also appears in sat-5-r2-upper-q20 and, with the comma supplied by the passage, sat-5-r1-q16. Include “complete” in a rebuilt clause-boundary blank.",
+    "findings": [
+      "Include “complete” in the blank and all choices, or put the blank immediately after “complete” if every choice starts with punctuation. Verify the four inserted sentences.",
+      "Rebuild the boundary task so “; therefore,” cannot be copied from the Form 5 items. Keep the procedure but use a coordinating conjunction to link the independent clauses and make the alternatives test clause boundaries, such as a comma splice or a semicolon preceding a dependent clause. Re-key and recheck the alternatives."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "00dc1b97a966a494c6a680a6baf46e9588c1a8ac4ec0a3843fcaf8d6be893356",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "revise",
+    "note": "D follows the explicit pairings, but A’s cross-effects remain plausible under the stated protocol. Specify a common bend assessment and when adjustments were logged, then explain which claim in A the protocol undercuts.",
+    "findings": [
+      "State that staff counted new edge bends in a common six-month end-point assessment, using baseline photos, and that staff logged adjustments only during scheduled inspections.",
+      "Keep D. Revise A’s rationale to explain that the shared end-point check gives both groups the same opportunity for bend detection. A remains incorrect on that claim even if starting condition might also influence adjustments."
+    ]
+  }
+]

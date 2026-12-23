@@ -1,0 +1,15 @@
+# Independent editorial review
+
+OpenAI GPT-6.2 Sol · 2026-12-22 · Decision 0009
+
+I reviewed three reading and writing items and 91 same-skill peers across Forms 1–5, including the other Module 2 routes. I checked keys, support, rationales, distractors, slot fit, frozen difficulty, subjects, tools, and accessibility. The items use accessible text or structured notes and run with calculator and reference disabled. The room-clean student pass was sealed before the keyed comparison. This is editorial screening with no timing or blind-solve evidence.
+
+## Peer comparisons
+
+- **sat-4-r2-upper-q19** and sat-4-r1-q19 both use paper, a coating action, and ink, with A as the bare form and variants including the third-person singular and a to-infinitive. The earlier item selects a parallel verb in a list after “how to.” The target selects a base verb in a mandative that-clause. Sat-3-r1-q21 uses technicians and another bare form, there in a coordinated infinitive. The same-form alternative sat-4-r2-lower-q20 has a plural subject and base verb with similar agreement distractors, but uses an ordinary present-tense clause. These overlaps concern context, form inventories, and common grammar. None provides the grammatical cue that selects the answer here. Sat-4-r2-lower-q09, in RW-I-01, also opens with a materials lab coating half its samples and leaving the rest untreated. That local prose echo gives no cue to the grammar. The rationale could state explicitly that the mandative requires the base form with a subject of either number.
+- **sat-4-r2-upper-q26** shares a short multi-part synthesis goal with sat-3-r1-q26 and a change-and-retention contrast with sat-1-r2-upper-q27. The quilt item matches a square to a donor household and the organ item distinguishes a proposal from the work done, preserving a stated reason. Neither supplies the rice-bowl benefits or the vendor’s retained serving. The similarly shaped B and C errors here are specific to wrongly replacing the wrap or assigning its audience to the bowl. The notes license both the small-portion and walking benefits in A.
+- **sat-4-r2-upper-q27** is closest to sat-5-r1-q25, where scale bars and insets help field-guide users interpret organism features. Sat-4-r2-lower-q27 also requires linking design to a user benefit, there an enlarged, illuminated clock face. The peer designs and benefits differ from picture placement in an ecosystem story. The key defect is internal. A and D both connect diagram placement to readers’ ability to connect processes with events. D’s accurate character detail does not undermine that explanation. B omits the diagrams, and C mentions scientific material beside stories without the scene-specific design or its learning benefit. Rewrite D and bring both explanations in line with the printed choices.
+
+## Scope limits
+
+Only the supplied peer versions were compared. The diagram references are part of the text notes. No question requires an actual figure, and no score calibration was available.

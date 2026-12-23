@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-4-m2-lower-q09",
+    "item_hash": "5c4d6f651c89eabae813c5ace96a9dc644aa4839e35aa04617bebc3d5727897d",
+    "slot_hash": "852eefc4841c5251bcc0f709ab7f789f84ed348449d86ad61aeeffb820dae782",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "93a6afc7fd3d230165d442b1af9d580c219e7b3a",
+    "verdict": "pass",
+    "note": "B = 33 from 3 × 11. A copies 11, C gives 3 × 12 = 36, and D gives 4 × 12 = 48. The calculator expression and easy rectangle-area skill fit.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "8a86841df80b5b08cebee4626edbc4c169430f7f23edaaf7f1ea4becb3524620",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "93a6afc7fd3d230165d442b1af9d580c219e7b3a",
+    "verdict": "revise",
+    "note": "B = 67 and all distractor calculations check. The 386 × 2630 SVG has x ticks only at 0 and 8, making the graph hard to read at a usable size.",
+    "findings": [
+      "Regenerate the 386 × 2630 SVG with independent axis scaling, a compact viewport and regular x ticks (for example 0, 2, 4, 6, 8, 10). Preserve both marked coordinates and leave (9, 67) unmarked. Describe it as a straight line and retain the two labeled coordinates in the text alternative."
+    ]
+  }
+]

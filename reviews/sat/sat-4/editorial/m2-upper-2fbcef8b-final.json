@@ -1,0 +1,105 @@
+[
+  {
+    "item": "sat-4-m2-upper-q01",
+    "item_hash": "339e7189ffd9bdfd39f003c8514e9503b5a276e41f8b0a668cce239db97fb349",
+    "slot_hash": "6e5db848a1b91664134fcca4658698da34f98084bb1c71a2620d0832167d1c41",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "pass",
+    "note": "D = 19x−6 after distribution. A drops 4x, B turns −6 into +6, and C records a one-unit coefficient slip. The easy symbolic equivalence task fits the slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q02",
+    "item_hash": "c4066ca79f9b3109913ebbcbab813a7dd660d0c3a866dd860cbef40a3265c54e",
+    "slot_hash": "f2a5769ef279c4e98eb934b0bcc32f46ebb9497153a163ada2d2351942f0f994",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "pass",
+    "note": "A = −5 from (−2, −3). B gives x alone, C gives x−y, and D adds coordinate magnitudes. The one-step elimination followed by a sum fits the easy systems slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "5d479b653577be439ee8fb4c412ffc836258bb1bdaa29bcbd79ae7f22810839b",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "revise",
+    "note": "D = 9. The rationale says both graphs give 144 at x=9, but both give 270. The difference plot gives zeros at −3 and 9. C is the axis of that difference quadratic.",
+    "findings": [
+      "Correct the verification to 9²+21(9)=27(9)+27=270. Explain that the difference plot gives the x-coordinates −3 and 9, then substitute them into the line to obtain y=−54 and y=270.",
+      "Specify that C=3 is the axis of symmetry of y=x²−6x−27. The parabola given in the stem has axis x=−10.5."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q11",
+    "item_hash": "e7a31256d8de517d3b74b8057a6bb4e03e09048cf2ad144e2a51d0e45496f5ff",
+    "slot_hash": "274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "revise",
+    "note": "A = 47. At x=10 the plotted line is visibly below 50, and A is the only choice below 50. The 402×1190 SVG also places the curve label across the line.",
+    "findings": [
+      "End the drawn segment at the marked point (8,53) and state that the same rate applies through minute 10. Update the text alternatives to match the shortened graph. This preserves the need to use the rate and the key 47.",
+      "Use a compact frame with independently scaled axes and remove the redundant curve label or move it clear of the line. Retain both marked coordinate labels at readable size."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q15",
+    "item_hash": "27cc04a1e4d397dd420e1aa5e16c7edae1275c9fcefc91c6c25a350b3c03a9a3",
+    "slot_hash": "8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "revise",
+    "note": "−21 is correct. Computing a slope of −3 and multiplying by 7 is routine for a hard slot. The task matches the linear-functions item sat-4-m1-q22 more directly than its assigned two-variable equations skill.",
+    "findings": [
+      "Give an implicit linear equation in x and y with coefficient information that must be inferred from two independent point conditions, then ask for the signed change in y over a new x-interval. Keep the hard two-variable-equation target and the numeric response."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "408926816a40c1306642062422071082e68c6d35dba1e0eb27f1db9e039d8120",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "revise",
+    "note": "B = 52. The vertex and the ready-to-use vertex form are supplied. Finding a=2 and evaluating one new input takes two direct substitutions, which underfills the frozen hard slot.",
+    "findings": [
+      "Keep the vertex and point. Use the resulting scale to solve a target-output condition and require the student to choose an input satisfying an additional domain bound. Recompute all choices from the revised condition."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "adcf0a5bd53d65af3bbde4959612d4edd48bdf4b6ad787d6b9f3934c8f37e7c4",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "2fbcef8b5fdd004ca4fc72d12f3daf74f3232134",
+    "verdict": "revise",
+    "note": "D = 0.724. The ratio gives the legs of a 20–21–29 triangle directly. Also, tan θ>1 implies sin θ>sin 45°, and D is the only choice above that threshold. This underfills the hard pretest slot.",
+    "findings": [
+      "Use linked right triangles so the student must derive a length or a ratio before finding the target sine. Include at least two numerically supported choices on the correct side of the sine-of-45° bound."
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "3644e7504617d5848a53011b7b6b8ca4eca9ea31409245c25b843a2a397cb756",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "7d47e917988999cc75fa8ce23fe66d5c8c546e02",
+    "verdict": "pass",
+    "note": "B follows from 50=3x+5. The graph and description agree, and A, C and D follow from the stated errors. Peers reuse slope 3 and the number 15 in different models or quantities. The hopper equation and answer still require its own data.",
+    "findings": []
+  }
+]

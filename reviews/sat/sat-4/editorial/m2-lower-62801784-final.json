@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "f4b7940a47474b91319e5875db57579583c486b2a4cfc57090dca3c662b9dbc9",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "62801784e86d3104e578aba860a06d66f82e9db4",
+    "verdict": "revise",
+    "note": "B (17 kg) is correct. Two Form 5 peers use the same rule y = 2x + 1. The graph also shows 17 halfway between 16 and 18 at x = 8, making the medium slot mostly a direct read. Use new coefficients and ask for the time at an unplotted mass.",
+    "findings": [
+      "sat-5-m1-q07 and sat-5-m2-upper-q08 use the same rule y = 2x + 1. The Form 5 Module 1 graph also shares (0, 1) and (6, 13). A learner can carry the solved equation directly into the hopper item. Change both coefficients and regenerate the graph, text alternative, options, and rationale.",
+      "The line at x = 8 is visibly halfway from 16 to 18, and C (21) is the value at the far endpoint while D (29) falls outside the scale. The graph supports a direct read and quick distractor elimination in the frozen medium slot. For example, plot y = 3x + 5 through minute 6, label (2, 11) and (6, 23), and ask when the hopper reaches 32 kg if the rate continues (9 minutes). Rebuild distractors from errors in finding the requested input."
+    ]
+  }
+]

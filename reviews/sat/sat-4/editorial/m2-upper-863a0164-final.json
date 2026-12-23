@@ -1,0 +1,44 @@
+[
+  {
+    "item": "sat-4-m2-upper-q05",
+    "item_hash": "1a951dfd762df7d2319e6c978e3e8ff88f6f7ceea7f23ae8b7e6495fdc779cc3",
+    "slot_hash": "b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "pass",
+    "note": "A alone lies below the axis and left of the vertex. B rises, C is above the axis, and D spans the vertex. The SVG and description agree on the crossings and vertex.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q12",
+    "item_hash": "3ad81d52e28989837132777ebedf129882941bb30676a6d93f0b1a837705e888",
+    "slot_hash": "d3a712069c2526df2ba7a301dd45d8b93b480d486ed68f882dd04e0736ac1139",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "pass",
+    "note": "B follows from 52,500 projected visitors versus 60,000 this year. The other choices represent the stated projection rate, the projected-count denominator, and subtraction of the quoted rates.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q18",
+    "item_hash": "959e89a067a9bae83a019cc16a85c895fd3a7c951cd5cdb18762c3c73b1cb27d",
+    "slot_hash": "b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "revise",
+    "note": "The gap is 24.5. Upper q10 on the same route supplies midpoint 2.5, bypassing the first stage. Change the difference quadratic’s axis. The listed key also omits the exact fraction 49/2.",
+    "findings": [
+      "The roots of sat-4-m2-upper-q10 average to 2.5, which is also the midpoint needed here. Change the line slope or quadratic linear coefficient, then rederive the roots, midpoint, distance, calculator steps and error examples. Use a midpoint distinct from the other Form 4 intersection tasks.",
+      "The submitted key lists only 24.5. Include 49/2 or verify an equivalence rule accepts it, and verify exact decimal and fraction forms for the replacement value if the equations change. The supplied packet does not establish scorer behavior."
+    ]
+  }
+]

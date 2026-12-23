@@ -1,0 +1,10 @@
+{
+  "sat-4-r1-q18": {
+    "selected": "C",
+    "observations": "Comma plus coordinating 'and' joins the two independent clauses. The colon follows a complete clause and introduces three parallel gerund phrases. A has a malformed relative clause, B has an unjustified capital after the semicolon, and D ends in a fragment. The capitalization contrast is a visible cue to check, though C still requires a grammatical completion."
+  },
+  "sat-4-r1-q24": {
+    "ambiguous": ["B", "C"],
+    "observations": "B compares +600 with roughly 0 at branches with unchanged hours. C compares +1,400 with +600 at branches that all added tutoring. Both isolate a program change in the comparisons the passage sets up. C addresses the opening focus on hours, but the text never requires explaining the hours effect. A and D compare groups that differ on both changes."
+  }
+}
