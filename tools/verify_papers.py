@@ -184,13 +184,21 @@ def verify_exam(form: Path, size: str) -> tuple[int, list[str]]:
     # pdftotext -layout preserves the three printed columns on each row.
     # Check each column independently so swapping two rows cannot pass.
     row_pattern = re.compile(
-        r"(?m)^\s*(\d{1,2})\s+A\s+B\s+C\s+D\s+"
-        r"(\d{1,2})\s+A\s+B\s+C\s+D\s+"
-        r"(\d{1,2})\s+A\s+B\s+C\s+D\s*$"
+        r"^[ \t]*(\d{1,2})[ \t]+A[ \t]+B[ \t]+C[ \t]+D[ \t]+"
+        r"(\d{1,2})[ \t]+A[ \t]+B[ \t]+C[ \t]+D[ \t]+"
+        r"(\d{1,2})[ \t]+A[ \t]+B[ \t]+C[ \t]+D[ \t]*$"
     )
-    rows = [tuple(map(int, match.groups())) for match in row_pattern.finditer(answer_text)]
+    answer_row_marker = re.compile(r"\d{1,2}[ \t]+A[ \t]+B[ \t]+C[ \t]+D")
+    rows = []
+    malformed_row = False
+    for line in answer_text.splitlines():
+        match = row_pattern.fullmatch(line)
+        if match:
+            rows.append(tuple(map(int, match.groups())))
+        elif answer_row_marker.search(line):
+            malformed_row = True
     expected_rows = [(number, number + 20, number + 40) for number in range(1, 21)]
-    if rows != expected_rows:
+    if malformed_row or rows != expected_rows:
         raise VerificationError(
             "answer-sheet three-column rows missing, duplicated, or out of order: "
             "expected 1–20, 21–40, and 41–60 in layout order"
