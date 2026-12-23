@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: a1751fc092bad41be6d87005b659fc767c3a37e0677fb5fb544f22d3cde48031
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The exposed pigment is newer, so it would make the original seem younger and understate its age."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Uncanny captures the strange feeling created by small disruptions in a familiar setting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The same 12 kg/m advantage is a larger share of 10 than of 18, so the proportional advantage increased."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Irene puts the gallery news aside to reread the childhood memories she previously skimmed, illustrating her changed priorities."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The notices establish October 18 as the final crossing, resolving the conflict in favor of the worker who recalled closure before October 21."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The designer accepts that several viewers followed the changes more easily but questions how familiarity affected results and whether ambiguity survived."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Cooler surfaces and greater water retention fit both mechanisms. Comparing gravel with bare soil cannot isolate each effect, and the trial had limited conditions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Similar watering and moisture weaken the watering explanation. The ribbon suggests a draft, and the proposed test could check its link to curling without presuming a cause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales rose by 26 and distinct passholders by 25. Repeat purchases by unidentified buyers prevent a count of distinct riders overall."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "More readers of the second label identified the repair correctly, so fewer readers of the paragraph-only label did."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 breaks versus 8 and 18% moisture versus 11%. A single week cannot establish season-long protection."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening attendance provided 18 of 24 extra visits, or three quarters. The gap fell from 16 to 4. Both thresholds were met, but the counts cannot establish cause."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The scratches came from the surveyor’s detour. Her account of his journey explains why she wants the marks preserved as a reminder of his story."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log identifies the October 3 broadcast. Box reuse and the undated note leave the reel’s contents uncertain despite the clerk’s attribution."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The complete clause ending in “pattern” introduces an explanation of the pattern. A colon fits before lowercase “plants.”"
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The supplementary clause about low tide needs a comma at each end so that “the chart showed” remains the core of the although clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes enclose the interruption, and the comma introduces “an independent safety check” as a renaming of the second test."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A semicolon joins the two independent clauses, and commas enclose the interrupting “however.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The inverted subject “the only copy” is singular, and “during that inspection” refers to a past event, so the verb is “was.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The clamp slipped once before another past event. The past perfect “had slipped” expresses that completed action."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The negatives received the action, so the inverted past counterfactual needs the passive form “Had the negatives been kept.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The differing labels on dated maps support the conclusion that the classification changed. “Consequently” signals that inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The repeated tune links similar choices, and the different viewer responses show that the altered melody allows multiple interpretations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The mixed results and group averages limit what can be concluded, so “Accordingly” introduces the resulting judgment."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "Tagging job roles in transcripts lets historians compare hiring practices across occupations, the comparison specified in the notes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "Combining the records shows the change from a long train and heavy brocade to a plain cotton jacket and skirt, without extending the claim to all six productions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "Only B directly invites students and accurately specifies both their monthly measurements and their database submissions."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
