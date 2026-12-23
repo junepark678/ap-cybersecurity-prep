@@ -40,8 +40,8 @@ def test_rejects_tampered_stored_solve(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_rejects_checked_state_without_evidence(monkeypatch: pytest.MonkeyPatch) -> None:
-    stored = checked.sat_form_checks.ledger("sat-2")
-    stored["rows"][0]["status"] = "checked"
+    stored = checked.checked_drafts("sat-2")
+    stored["rows"][0]["solves"] = []
     monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
     with pytest.raises(SolveError, match="checked state has no verified"):
         checked.checked_drafts("sat-2")
@@ -71,6 +71,10 @@ def test_rejects_stale_imported_hash_in_memory(monkeypatch: pytest.MonkeyPatch) 
 
 
 def test_rejects_unresolved_dissent(monkeypatch: pytest.MonkeyPatch) -> None:
+    stored = checked.checked_drafts("sat-2")
+    stored["rows"][0]["status"] = "drafted"
+    stored["rows"][0]["solves"] = []
+    monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
     original = checked.imported_module
 
     def dissent(form: str, module: str, **kwargs: Path) -> dict:
@@ -85,6 +89,10 @@ def test_rejects_unresolved_dissent(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_rejects_staged_rows(monkeypatch: pytest.MonkeyPatch) -> None:
+    stored = checked.checked_drafts("sat-2")
+    stored["rows"][0]["status"] = "drafted"
+    stored["rows"][0]["solves"] = []
+    monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
     original = checked.imported_module
 
     def staged(form: str, module: str, **kwargs: Path) -> dict:
