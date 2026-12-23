@@ -1,8 +1,8 @@
-- line: claude-opus
-  model: claude-opus-5-6
-  date: '2026-12-24'
-  sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
 - line: gpt-astra
   model: gpt-6.3-astra
   date: '2026-12-24'
-  sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
+  sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+- line: gpt-terra
+  model: gpt-6.1-terra
+  date: '2026-12-24'
+  sha256: 8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8
