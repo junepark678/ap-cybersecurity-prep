@@ -24,52 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: elimination-then-linear-combination
+  task_shape: substitution-then-product
   concept: two-variable-linear-system
   evidence_kind: symbolic
-  direction: evaluate-coordinate-sum
+  direction: evaluate-coordinate-product
 stem:
 - type: paragraph
-  text: The ordered pair \( (x,y) \) is the solution to the system of equations \(2x+3y=75\) and \(4x-1y=31\). What is the value of \(x+y\)?
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(x=3y−5\) and \(2(x+y)+y=26\). What is the value of \(xy\)?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Multiply the second equation by 3: 12x−3y=93. Add the first equation 2x+3y=75
-    to get 14x=168, so x=12. Substitution into 4x−y=31 gives y=17, hence x+y=29. As a check, 2(12)+3(17)=75
-    and 4(12)−17=31.'
+  text: 'Choice D is correct. Substitute \(x=3y−5\) into the second equation: \(2((3y−5)+y)+y=26\), so \(9y−10=26\) and \(y=4\). Then \(x=3(4)−5=7\), giving \(xy=28\). Check: \(7=3(4)−5\) and \(2(7+4)+4=26\).'
 - type: paragraph
-  text: Choice A is incorrect. The solved coordinates are 12 and 17; reports their absolute difference
-    5 instead of their sum.
+  text: Choice A is incorrect. Subtracts the solved coordinates, reporting \(7−4=3\) instead of their product.
 - type: paragraph
-  text: Choice B is incorrect. Elimination gives x=12, but this reports x alone and omits y.
+  text: Choice B is incorrect. Adds the solved coordinates, reporting \(7+4=11\) instead of their product.
 - type: paragraph
-  text: Choice C is incorrect. Substitution gives 48−y=31. An arithmetic error computes 48−31 as 13, then
-    adds x=12 to this mistaken y=13 to get 25.
+  text: Choice C is incorrect. Reports the constant on the right side of the second equation, \(26\), without solving for the requested product.
 distractors:
 - option: A
-  error: reports-coordinate-difference
-  note: The solved coordinates are 12 and 17; reports their absolute difference 5 instead of their sum.
+  error: subtracts-coordinates
+  note: Subtracts the solved coordinates, reporting 7−4=3 instead of their product.
 - option: B
-  error: reports-x-coordinate
-  note: Elimination gives x=12, but this reports x alone and omits y.
+  error: adds-coordinates
+  note: Adds the solved coordinates, reporting 7+4=11 instead of their product.
 - option: C
   error: subtraction-arithmetic-error
-  note: Substitution gives 48−y=31. An arithmetic error computes 48−31 as 13, then adds x=12 to this mistaken
-    y=13 to get 25.
-skeleton: Solve a two-equation linear system by elimination, then combine the solved coordinates.
+  note: Reports the constant on the right side of the second equation, 26, without solving for the requested product.
+skeleton: Solve a two-equation linear system by substitution, then multiply the solved coordinates.
 params:
-  a: 2
-  b: 3
-  c: 75
-  d: 4
-  e: 1
-  f: 31
+  a: 3
+  b: 5
+  c: 2
+  d: 26
 task: What is the value
 bindings:
 - in: stem
-  text: The ordered pair \( (x,y) \) is the solution to the system of equations \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x-<<e>>y=<<f>>\). What is the value of \(x+y\)?
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(x=<<a>>y−<<b>>\) and \(<<c>>(x+y)+y=<<d>>\). What is the value of \(xy\)?
 options:
-  A: '5'
-  B: '12'
-  C: '25'
-  D: '29'
+  A: '3'
+  B: '11'
+  C: '26'
+  D: '28'
 key: D
