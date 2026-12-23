@@ -40,7 +40,7 @@ stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: For instance,
+  A: Previously,
   B: By contrast,
   C: As a result,
   D: Meanwhile,
@@ -53,8 +53,8 @@ rationale:
   text: Choice C is correct. Adding the departing train gives the sequence an ending, and the collection
     consequently closes on movement.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence states the consequence of revising the poem, rather
-    than giving an example of a train departure.
+  text: Choice A is incorrect. Previously signals an earlier time, but the final sentence describes
+    the collection's present effect after the revision.
 - type: paragraph
   text: Choice B is incorrect. The collection’s closing effect follows from the added train; the
     sentences do not present opposing ideas.
@@ -63,9 +63,9 @@ rationale:
     occurring at the same time.
 distractors:
 - option: A
-  error: wrong-example
-  note: The final sentence states the consequence of revising the poem, rather than giving an example
-    of a train departure.
+  error: false-time-shift
+  note: Previously signals an earlier time, but the final sentence describes the collection's present
+    effect after the revision.
 - option: B
   error: false-contrast
   note: The collection’s closing effect follows from the added train; the sentences do not present

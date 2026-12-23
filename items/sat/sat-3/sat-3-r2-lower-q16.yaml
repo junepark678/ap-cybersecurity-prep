@@ -23,43 +23,43 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: comma-between-coordinate-adjectives
-  concept: coordinate-adjective-boundary
+  task_shape: comma-between-list-items
+  concept: list-item-boundary-punctuation
   evidence_kind: syntax
-  direction: modifier-boundary
+  direction: list-boundary
 passage:
   kind: text
   paragraphs:
-  - "A conservator prepared a display about a collection of handmade paper. Visitors could see how fibers were pressed into sheets and how a watermark helped identify the workshop. Before opening the case, the conservator adjusted the lighting and placed a small label beside the sample. The exhibit featured a ______ sheet beside the tools used to make it."
+  - "The conservator is documenting a fragile sheet of handmade paper for a museum exhibit. To prepare the sample, the conservator ______ measured its thickness, and photographed it."
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "thin, pale"
-  B: "thin; pale"
-  C: "thin: pale"
-  D: "thin pale"
+  A: "weighed it,"
+  B: "weighed it"
+  C: "weighed it."
+  D: "weighed it:"
 key: A
 support:
-  convention: comma-between-coordinate-adjectives
+  convention: comma-between-items-in-a-series
   quotes:
-  - "a watermark helped identify the workshop"
+  - "To prepare the sample, the conservator ______ measured its thickness, and photographed it."
 rationale:
 - type: paragraph
-  text: "Choice A is correct. \"Thin and pale independently describe the sheet, and their order can be reversed, so a comma separates the coordinate adjectives.\""
+  text: "Choice A is correct. The three verbs form a series; commas separate the first two actions, and and joins the final action."
 - type: paragraph
-  text: "Choice B is incorrect. \"A semicolon separates independent clauses, not coordinate modifiers.\""
+  text: "Choice B is incorrect. Without a comma after weighed it, the first two actions run together without the punctuation needed in this series."
 - type: paragraph
-  text: "Choice C is incorrect. \"The following adjective is not an explanation or list introduced by a colon.\""
+  text: "Choice C is incorrect. A period would end the sentence before the remaining two verbs."
 - type: paragraph
-  text: "Choice D is incorrect. \"The adjectives equally and independently modify sheet.\""
+  text: "Choice D is incorrect. A colon cannot separate the introductory list action from the next verb in the series."
 distractors:
 - option: B
-  error: semicolon-between-adjectives
-  note: "Choice B is incorrect. \"A semicolon separates independent clauses, not coordinate modifiers.\""
+  error: missing-comma-between-list-items
+  note: Without a comma after weighed it, the first two actions run together without the punctuation needed in this series.
 - option: C
-  error: colon-between-adjectives
-  note: "Choice C is incorrect. \"The following adjective is not an explanation or list introduced by a colon.\""
+  error: period-ends-sentence-before-list-completes
+  note: A period would end the sentence before the remaining two verbs.
 - option: D
-  error: missing-comma-between-coordinate-adjectives
-  note: "Choice D is incorrect. \"The adjectives equally and independently modify sheet.\""
+  error: colon-before-list-continuation
+  note: A colon cannot separate the introductory list action from the next verb in the series.
