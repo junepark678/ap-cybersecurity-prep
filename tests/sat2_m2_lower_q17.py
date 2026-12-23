@@ -7,8 +7,8 @@ import sat_form_checks as checks
 from sat_form_checks import bound, entry_checks, inputs, keyed, load, need, numeric_options, record
 
 
-def q17():
-    item = load("sat-2-m2-lower-q17")
+def q17(item=None):
+    item = load("sat-2-m2-lower-q17") if item is None else item
     slope, x, y = inputs(
         item,
         "slope",
@@ -25,14 +25,33 @@ def q17():
     )
     intercept = y - slope * x
     need(intercept == -1, "point-slope rule gives an incorrect intercept")
+    point_slope_intercept = y + slope * (0 - x)
+    need(point_slope_intercept == intercept, "point-slope and substitution methods disagree")
+    predicted_y = slope * x + intercept
+    need(predicted_y == y, "computed line does not pass through the supplied point")
     options = item["options"]
     keyed(item, [k for k, text in options.items() if text == r"\(f(x)=3x-1\)"])
+    need(options["B"] == r"\(f(x)=3x-1\)", "q17 keyed equation changed")
+    expected_rules = {
+        "A": (slope, Fraction(1)),
+        "C": (y, y - y * x),
+        "D": (x, y - x * x),
+    }
     wrong = {
         "A": slope * x + 1,
-        "C": y * x - y * x,
-        "D": x * x - (x * x - y),
+        "C": y * x + (y - y * x),
+        "D": x * x + (y - x * x),
     }
-    need(wrong == {"A": 19, "C": 0, "D": 17}, "wrong-rule calculations changed unexpectedly")
+    for letter, (choice_slope, choice_intercept) in expected_rules.items():
+        need(
+            choice_slope != slope or choice_intercept != intercept,
+            f"q17 distractor {letter} now matches the computed function",
+        )
+        need(
+            choice_slope * x + choice_intercept == wrong[letter],
+            f"q17 choice {letter} expression does not reproduce its supplied-point value",
+        )
+    need(wrong == {"A": 19, "C": 17, "D": 17}, "wrong-rule calculations changed unexpectedly")
     need(
         options["A"] == r"\(f(x)=3x+1\)",
         "q17 distractor A no longer represents the wrong intercept",
@@ -40,7 +59,13 @@ def q17():
     need(options["C"] == r"\(f(x)=17x-85\)", "q17 distractor C no longer treats output as slope")
     need(options["D"] == r"\(f(x)=6x-19\)", "q17 distractor D no longer treats input as slope")
     return record(
-        "exact", f"f(x)={slope}x+({intercept})", ["substitute point into slope-intercept form"], []
+        "exact",
+        f"f(x)={slope}x+({intercept})",
+        [
+            "substitute point into slope-intercept form",
+            "derive and check the intercept from the point",
+        ],
+        [],
     )
 
 
@@ -65,6 +90,12 @@ def q18():
     minimum = vertex_x**2 + b * vertex_x + c
     answer = -minimum
     need(answer == 9 and answer > 0, "upward shift does not place the vertex on the x-axis")
+    completed_square_minimum = c - b * b / 4
+    completed_square_shift = -completed_square_minimum
+    need(
+        completed_square_minimum == minimum and completed_square_shift == answer,
+        "vertex evaluation and completing-square methods disagree",
+    )
     original_roots = [
         (-b + (b * b - 4 * c) ** Fraction(1, 2)) / 2,
         (-b - (b * b - 4 * c) ** Fraction(1, 2)) / 2,
@@ -84,7 +115,7 @@ def q18():
     return record(
         "exact",
         f"vertex minimum={minimum}; upward shift={answer}",
-        ["vertex value and vertical translation"],
+        ["evaluate at the vertex and translate", "complete the square and negate the minimum"],
         actual,
     )
 
@@ -127,7 +158,7 @@ def q19():
         "exact",
         f"{mass}×{price}×(1−{discount}/100)={answer}",
         ["retained percentage", "subtract computed discount"],
-        [answer],
+        [],
     )
 
 
@@ -183,7 +214,7 @@ def q20():
         f"w={perimeter}/2-{length}={w}; h={volume}/({length}×{w})={h}; "
         f"2({length * w}+{length * h}+{w * h})={answer}",
         ["infer width from base perimeter", "infer height from volume", "sum three face pairs"],
-        [answer],
+        [],
     )
 
 
@@ -242,7 +273,7 @@ def q21():
             "use the x-domain endpoint",
             "retain strictness at the integer threshold",
         ],
-        [Fraction(answer)],
+        [],
     )
 
 
@@ -310,6 +341,20 @@ def records():
 
 def test_real_items():
     assert len(records()) == 6
+
+
+def test_choice_records_have_no_entry_accepted_forms_and_spr_keeps_them():
+    checked = records()
+    for question in (17, 19, 20, 21):
+        assert checked[f"sat-2-m2-lower-q{question:02}"]["accepted_forms"] == []
+    assert checked["sat-2-m2-lower-q18"]["accepted_forms"]
+
+
+def test_q17_rejects_changed_distractor_rule():
+    item = load("sat-2-m2-lower-q17")
+    item["options"]["C"] = r"\(f(x)=17x-84\)"
+    with pytest.raises(checks.CheckFailure):
+        q17(item)
 
 
 def test_changed_key_is_rejected():
