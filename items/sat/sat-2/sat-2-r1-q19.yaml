@@ -24,16 +24,15 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: simple-past-with-closed-time-marker
-  evidence_kind: time-reference-and-verb-form
+  concept: simple-past-in-completed-study
+  evidence_kind: completed-study-time-frame-and-verb-form
   direction: match-completed-event-to-past-time
 passage:
   kind: text
   paragraphs:
-  - A field ecologist surveys two marsh plots after spring flooding. Native sedges are planted
-    in one plot; the other is left undisturbed. The ecologist records vegetation cover at each visit
-    and compares bare patches in midsummer. In 2021, the team ______ dragonfly counts at both plots
-    during the final visit.
+  - A field ecologist compared two marsh plots in a study completed in 2021. Native sedges had
+    been planted in one plot; the other was left undisturbed. At the final visit, the team ______
+    dragonfly counts at both plots.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -45,16 +44,16 @@ options:
 key: C
 support:
   quotes:
-  - In 2021, the team
-  - during the final visit
+  - study completed in 2021
+  - At the final visit, the team
   convention: verb-tense-closed-time-period
 rationale:
 - type: paragraph
-  text: Choice C is correct. “In 2021” identifies a completed, closed time, so the simple past
-    “recorded” correctly places the event in that period.
+  text: Choice C is correct. The study is explicitly completed in 2021, so the simple past “recorded” correctly places
+    the final-visit measurement in that finished study.
 - type: paragraph
   text: Choice A is incorrect. The simple present “records” describes a habitual or current action,
-    not the completed event in 2021.
+    not the completed study’s final-visit measurement.
 - type: paragraph
   text: Choice B is incorrect. The present perfect “has recorded” does not pair with the specified
     finished time “In 2021.”
@@ -64,10 +63,10 @@ rationale:
 distractors:
 - option: A
   error: present-for-completed-past
-  note: The simple present does not locate the completed event in 2021.
+  note: The simple present does not locate the measurement in the completed 2021 study.
 - option: B
   error: present-perfect-with-closed-time
-  note: The present perfect does not pair with the finished time marker “In 2021.”
+  note: The present perfect does not pair with the completed study period.
 - option: D
   error: future-for-past
-  note: “Will record” places the event in the future, contrary to the specified year 2021.
+  note: “Will record” places the event in the future, contrary to the completed 2021 study.

@@ -26,7 +26,7 @@ fingerprint:
   task_shape: text-structure
   concept: museum-specimen-access
   evidence_kind: access-problem-and-two-fixes
-  direction: track-scope-of-revision
+  direction: distinguish-tray-comparison-from-record-purpose
 passage:
   kind: text
   paragraphs:
@@ -40,10 +40,10 @@ stem:
 - type: paragraph
   text: Which choice best describes the structure of the text?
 options:
-  A: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin and settled whether adjacent wings were alike.'
-  B: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin without judging similarities among adjacent wings.'
-  C: 'Labels improved retrieval but left cross-cabinet comparison difficult; trays enabled comparison, while the catalog established each specimen’s origin and made the tray arrangement unnecessary.'
-  D: 'Labels improved retrieval and resolved missing-origin records; trays enabled comparison, while the catalog established each specimen’s origin without judging similarities among adjacent wings.'
+  A: 'The museum first relabeled specimens, then grouped selected wings on trays for side-by-side study; catalog links supplied provenance, and the records also determined which wings looked alike.'
+  B: 'The museum first relabeled specimens, then grouped selected wings on trays for side-by-side study; catalog links supplied provenance, while the curator made the visual comparisons.'
+  C: 'Because catalog links supplied provenance, staff replaced the trays with record searches; each search let the curator compare wings stored in separate cabinets.'
+  D: 'The museum first relabeled specimens to repair missing provenance, then grouped all wings by appearance; catalog links confirmed the curator’s comparisons with neighboring specimens.'
 key: B
 support:
   quotes:
@@ -58,21 +58,21 @@ rationale:
     origin, while comparison of neighboring wings remains a separate task.
 - type: paragraph
   text: Choice A is incorrect. The catalog establishes origin, but the curator compares neighboring
-    wings on the tray; the record does not settle whether those wings are alike.
+    wings on the tray; the record does not determine which wings look alike.
 - type: paragraph
-  text: Choice C is incorrect. The catalog establishes origin but does not make the tray arrangement
-    unnecessary; the curator still compares the wings on the tray.
+  text: Choice C is incorrect. The passage uses trays for comparison and catalog links for provenance;
+    it does not replace trays with searches across cabinets.
 - type: paragraph
-  text: "Choice D is incorrect. The passage identifies difficult comparison, not missing provenance
-    records, as the original problem. Labels improved retrieval, and the catalog later linked specimens
-    to their origins."
+  text: "Choice D is incorrect. The passage identifies difficult comparison, not missing provenance,
+    as the original problem. It also describes selected specimens on trays, not all wings grouped by
+    appearance."
 distractors:
 - option: A
-  error: overstates-record-scope
-  note: The record establishes origin but does not settle whether adjacent wings are alike.
+  error: attributes-visual-judgment-to-record
+  note: The catalog gives provenance; the curator compares the wings on the tray.
 - option: C
-  error: overstates-tray-replacement
-  note: The catalog records origin, but the curator still uses the tray to compare wings.
+  error: reverses-catalog-and-tray-functions
+  note: The passage says trays support comparison and the catalog links each specimen to its record.
 - option: D
-  error: invents-original-recordkeeping-problem
-  note: The original problem was difficult comparison across cabinets; no missing provenance records are described.
+  error: invents-missing-provenance-and-universal-grouping
+  note: The passage describes difficult comparison, selected specimens, and no missing-origin records.
