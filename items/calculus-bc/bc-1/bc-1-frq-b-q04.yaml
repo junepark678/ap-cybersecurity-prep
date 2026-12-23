@@ -169,7 +169,7 @@ parts:
           boundary and converges, so neither boundary qualifies.
     methods:
       - name: intersect-and-test
-        summary: Apply the interior convergence test to both inputs and test the active boundary at each end.
+        summary: Test a general input or test both inputs directly, then check the decisive series at each boundary.
     space:
       pages: 1
       fits: Room for the ratio, the two inequalities, and the boundary substitutions.
@@ -178,7 +178,7 @@ parts:
         skill_group: 3.B-3.D
         kind: setup
         earns: >-
-          Justifies convergence for \(|u|<1\) and divergence for \(|u|>1\) for a single input \(u\), including convergence at zero.
+          Justifies convergence when both inputs have magnitude below one and divergence at any input of magnitude above one.
         not_earned: >-
           The convergence reasoning is incomplete or applies a test incorrectly.
         setup: 'For \(u\ne0\), the ratio of successive term magnitudes tends to \(u^2\).'
@@ -186,9 +186,9 @@ parts:
         examples:
           earning:
             response: >-
-              The ratio limit is \(u^2\) for \(u\ne0\), and the terms at zero all vanish.
+              For \(t\ne0,1\), the ratio limits are \(t^2\) and \((t-1)^2\). A limit below one gives convergence, and a limit above one gives divergence.
             verdict: >-
-              Earned: Justifies convergence for \(|u|<1\) and divergence for \(|u|>1\) for a single input \(u\), including convergence at zero.
+              Earned: Justifies convergence when both inputs have magnitude below one and divergence at any input of magnitude above one.
           not_earning:
             response: >-
               The ratio limit is \(u\), so all negative inputs converge.
@@ -200,7 +200,7 @@ parts:
         earns: >-
           Intersects the two interior conditions to give \(0<t<1\) and rules out \(t<0\) and \(t>1\).
         not_earned: >-
-          The two convergence conditions must hold simultaneously.
+          Uses a union or fails to rule out exterior values.
         methods: [intersect-and-test]
         examples:
           earning:
@@ -212,7 +212,7 @@ parts:
             response: >-
               Either inequality suffices, giving \((-1,2)\).
             verdict: >-
-              Not earned: The two convergence conditions must hold simultaneously.
+              Not earned: Uses a union or fails to rule out exterior values.
       - id: b3
         skill_group: 3.B-3.D
         kind: justification
@@ -252,7 +252,7 @@ parts:
           Justify both strict inequalities.
     task: Find the integer \(k\) satisfying \(\frac{k}{100}<F(-\frac{1}{3})<\frac{k+1}{100}\)
     skeleton: >-
-      Enclose the target with a signed remainder bound for a fixed partial sum,
+      Enclose the target with an alternating series remainder bound for a fixed partial sum,
       then identify the unique interval between consecutive hundredths containing it.
     params:
       input_den: 3
@@ -283,25 +283,27 @@ parts:
           The open intervals between consecutive hundredths are disjoint, so this integer is unique.
     methods:
       - name: signed-remainder-enclosure
-        summary: Use the sign and size of the omitted term to enclose the value between consecutive hundredths.
+        summary: Use the sign and size of the omitted term to bound the remainder.
+      - name: absolute-remainder-enclosure
+        summary: Use the omitted term's magnitude to bound the error by \(1/243\) in either direction.
     space:
       pages: 1
-      fits: Room for the partial sum, the signed remainder, and the comparisons.
+      fits: Room for the partial sum, the error bound, and the comparisons.
     rubric:
       - id: c1
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Computes \(S_2=-11/36\) and the signed first omitted term \(-1/243\).
+          Computes \(S_2=-11/36\) and the first omitted term \(-1/243\) or its magnitude \(1/243\).
         not_earned: >-
           The partial sum or the first omitted term is incorrect.
-        methods: [signed-remainder-enclosure]
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              \(S_2=-1/3+1/36\), and the third term is \((-1/3)^3/9=-1/243\).
+              \(S_2=-1/3+1/36=-11/36\), and the third term has magnitude \((1/3)^3/9=1/243\).
             verdict: >-
-              Earned: Computes \(S_2=-11/36\) and the signed first omitted term \(-1/243\).
+              Earned: Computes \(S_2=-11/36\) and the first omitted term \(-1/243\) or its magnitude \(1/243\).
           not_earning:
             response: >-
               The first omitted term is \(1/36\).
@@ -314,11 +316,11 @@ parts:
           Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
         not_earned: >-
           The comparison fails to establish both required inequalities.
-        methods: [signed-remainder-enclosure]
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              \(-31/100<-301/972<F(-1/3)<-11/36<-30/100\), so \(k=-31\).
+              \(-31/100<-301/972\le F(-1/3)\le-293/972<-30/100\), so \(k=-31\).
             verdict: >-
               Earned: Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
           not_earning:
@@ -330,18 +332,18 @@ parts:
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Checks alternation and decreasing magnitudes tending to zero, then uses both the sign and size of the remainder.
+          Checks alternation and decreasing magnitudes tending to zero, then gives a signed or absolute remainder bound.
         not_earned: >-
-          The explanation omits a hypothesis or fails to determine the direction of the error.
-        methods: [signed-remainder-enclosure]
+          The explanation omits a hypothesis or gives an invalid error bound.
+        methods: [signed-remainder-enclosure, absolute-remainder-enclosure]
         examples:
           earning:
             response: >-
-              The magnitudes \(1/(3^n n^2)\) decrease strictly to zero, and signs alternate. The third term is negative, so \(-1/243<F(-1/3)-S_2<0\).
+              The signs alternate and the magnitudes \(1/(3^n n^2)\) decrease to zero, so \(|F(-1/3)-S_2|\le 1/243\).
             verdict: >-
-              Earned: Checks alternation and decreasing magnitudes tending to zero, then uses both the sign and size of the remainder.
+              Earned: Checks alternation and decreasing magnitudes tending to zero, then gives a signed or absolute remainder bound.
           not_earning:
             response: >-
               The signs alternate, so the error has magnitude less than \(1/243\).
             verdict: >-
-              Not earned: The explanation omits a hypothesis or fails to determine the direction of the error.
+              Not earned: The explanation omits a hypothesis or gives an invalid error bound.
