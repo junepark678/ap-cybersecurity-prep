@@ -95,7 +95,7 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(19) if item is None else item
-    vals = checks.inputs(
+    v1, n1, v2, n2, v3, n3, high, n4, corr, observed_mean = checks.inputs(
         item,
         "v1",
         "n1",
@@ -106,15 +106,30 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "high",
         "n4",
         "corrected",
-        task="Using the corrected data, what is the mean measurement value?",
+        "observed_mean",
+        task="What fraction of measurements originally listed as 23 are still listed as 23?",
         bindings=[
             checks.bound(
                 "stem",
-                "A technician records the number of measurements at each listed value. One measurement listed as <<high>> was later found to be <<corrected>>. The table shows the original counts.",  # noqa: E501
+                (
+                    "A technician records measurements using the frequency table. An audit "
+                    "finds that some values "
+                    "listed as <<high>> should be <<corrected>>. After correction, the mean is "
+                    "<<observed_mean>>."
+                ),
                 "0",
             ),
             checks.bound("stem", "Measurement value", "1.columns.0"),
             checks.bound("stem", "Number of measurements", "1.columns.1"),
+            checks.bound(
+                "stem",
+                (
+                    "What fraction of measurements originally listed as <<high>> are "
+                    "still listed as "
+                    "<<high>>?"
+                ),
+                "2",
+            ),
             *[
                 checks.bound("stem", f"<<{name}>>", f"1.rows.{row}.{col}")
                 for row, pair in enumerate(
@@ -124,65 +139,95 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
             ],
         ],
     )
-    v1, n1, v2, n2, v3, n3, high, n4, corr = vals
     total = n1 + n2 + n3 + n4
-    weighted = v1 * n1 + v2 * n2 + v3 * n3 + high * n4
-    ans = (weighted - high + corr) / total
+    original = v1 * n1 + v2 * n2 + v3 * n3 + high * n4
+    mean = Fraction(observed_mean)
+    changed = Fraction(original) - mean * total
+    count_changed = changed / (high - corr)
+    remaining = n4 - count_changed
+    ans = remaining / n4
     checks.need(
-        (total, weighted, ans, (weighted - high + corr) / total)
-        == (12, 189, Fraction(61, 4), Fraction(61, 4)),
-        "weighted mean disagrees",
+        (total, original, changed, count_changed, ans) == (12, 189, 12, 2, Fraction(1, 3)),
+        "inferred correction count disagrees",
     )
     key = checks.entry_checks(item, [ans])
     wrong = {
-        "ignores-correction": Fraction(63, 4),
-        "unweighted-value-mean": 15,
-        "applies-correction-twice": Fraction(59, 4),
+        "reports-changed-fraction": count_changed / n4,
+        "divides-remaining-count-by-total": remaining / total,
+        "divides-remaining-count-by-all": remaining / len({v1, v2, v3, high}),
     }
     for d in item["distractors"]:
         checks.need(Fraction(d["value"]) == wrong[d["error"]], "unreproduced distractor")
     return checks.record(
         "exact",
-        "(189−23+17)/12=15.25",
-        ["correct weighted total", "adjust original mean by −6/12"],
+        "189−14.75·12=12; 12/(23−17)=2 changed; (3−2)/3=1/3",
+        ["infer total correction and changed count", "find remaining share of original 23s"],
         key,
     )
 
 
 def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(20) if item is None else item
-    h, k, x, y = checks.inputs(
+    a, b, x1, y1, x2, y2 = checks.inputs(
         item,
-        "h",
-        "k",
-        "x",
-        "y",
-        task="What is the equation of the circle?",
+        "a",
+        "b",
+        "x1",
+        "y1",
+        "x2",
+        "y2",
+        task="What is the center of the circle?",
         bindings=[
             checks.bound(
                 "stem",
-                r"A circle has center \((<<h>>,<<k>>)\) and passes through \((<<x>>,<<y>>)\). What is the equation of the circle?",  # noqa: E501
+                (
+                    r"The center of a circle lies on the line \(y=<<a>>x+<<b>>\), and the circle "
+                    r"contains \((<<x1>>,<<y1>>)\) and \((<<x2>>,<<y2>>)\). "
+                    r"What is the center of the circle?"
+                ),
             )
         ],
     )
-    r2 = (x - h) ** 2 + (y - k) ** 2
-    checks.need((r2, (x - h) ** 2 + (y - k) ** 2) == (61, 61), "squared radius disagrees")
-    checks.need(item["options"]["B"] == "(x+2)^2+(y-3)^2=61", "keyed equation changed")
-    checks.keyed(
-        item, [letter for letter, opt in item["options"].items() if opt == "(x+2)^2+(y-3)^2=61"]
+    # Equal squared distances give a linear perpendicular-bisector equation.
+    slope = -(x2 - x1) / (y2 - y1)
+    intercept = Fraction(x2 * x2 + y2 * y2 - x1 * x1 - y1 * y1, 2 * (y2 - y1))
+    cx = (intercept - b) / (a - slope)
+    cy = a * cx + b
+    checks.need(
+        (slope, intercept, cx, cy) == (1, 5, -2, 3),
+        "equal-distance locus or intersection disagrees",
     )
-    wrong = {
-        "reverses-horizontal-center": "(x-2)^2+(y-3)^2=61",
-        "adds-coordinate-differences": "(x+2)^2+(y-3)^2=11",
-        "squares-sum": "(x+2)^2+(y-3)^2=121",
+    opts = {}
+    for label, value in item["options"].items():
+        left, right = value.strip("()").split(",")
+        opts[label] = (Fraction(left), Fraction(right))
+    keyed = [label for label, point in opts.items() if point == (cx, cy)]
+    checks.keyed(item, keyed)
+    on_line = {label for label, (x, y) in opts.items() if y == a * x + b}
+    equidistant = {
+        label
+        for label, (x, y) in opts.items()
+        if (x - x1) ** 2 + (y - y1) ** 2 == (x - x2) ** 2 + (y - y2) ** 2
+    }
+    checks.need(len(on_line) >= 2 and len(equidistant) >= 2, "options do not distinguish both loci")
+    checks.need(set(keyed) == on_line & equidistant, "only the key should satisfy both conditions")
+    wrong_intercept_x = (intercept - 3) / (a - slope)
+    wrong_intercept_point = (wrong_intercept_x, a * wrong_intercept_x + 3)
+    sign_error_x = Fraction(2)  # sign error in 2x+7=x+5
+    sign_error_point = (sign_error_x, a * sign_error_x + b)
+    midpoint = (Fraction(x1 + x2, 2), Fraction(y1 + y2, 2))
+    derived_wrong = {
+        "substitutes-point-coordinate-for-intercept": wrong_intercept_point,
+        "uses-midpoint-only": midpoint,
+        "sign-error-solving-intersection": sign_error_point,
     }
     for d in item["distractors"]:
-        checks.need(item["options"][d["option"]] == wrong[d["error"]], "unreproduced distractor")
+        checks.need(opts[d["option"]] == derived_wrong[d["error"]], "unreproduced distractor")
     return checks.record(
         "exact",
-        "r²=6²+5²=61; substitution gives 36+25",
-        ["distance formula", "substitute point in circle"],
-        [r2],
+        "equal distances give y=x+5; intersect y=2x+7 at (−2,3)",
+        ["derive equal-distance locus", "intersect the two lines"],
+        [cx, cy],
     )
 
 
@@ -291,7 +336,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
         (q17, 17, "coef"),
         (q18, 18, "c"),
         (q19, 19, "n4"),
-        (q20, 20, "x"),
+        (q20, 20, "x1"),
         (q21, 21, "new_c"),
         (q22, 22, "y_two"),
     ],
