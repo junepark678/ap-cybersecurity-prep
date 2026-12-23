@@ -23,43 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: pronoun-agreement
-  concept: pronoun-antecedent-agreement
-  evidence_kind: verb-complement
-  direction: pronoun-number
+  task_shape: colon-before-explanation
+  concept: colon-introducing-explanatory-list
+  evidence_kind: independent-clause-to-list-boundary
+  direction: introduce-specifics
 passage:
   kind: text
   paragraphs:
-  - Researchers track daily temperatures to monitor local conditions. At midday, a researcher takes a single temperature reading and files ______ in a log.
+  - Researchers track daily temperatures to monitor local conditions. A field log lists three
+    details from each midday reading______ the temperature, the time, and the instrument number.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: them
-  B: it
-  C: their
-  D: they
+  A: ','
+  B: ':'
+  C: ';'
+  D: .
 key: B
 support:
   quotes:
-  - a single temperature reading and files ______ in a log
-  convention: pronoun-agreement
+  - A field log lists three details from each midday reading______ the temperature, the time, and the instrument number.
+  convention: colon-before-explanatory-list
 rationale:
 - type: paragraph
-  text: Choice B is correct. The singular antecedent “a single temperature reading” calls for the singular pronoun “it.”
+  text: Choice B is correct. The clause before the blank is complete, and the words after it give
+    the promised three details; a colon correctly introduces that list.
 - type: paragraph
-  text: Choice A is incorrect. “Them” is plural and does not agree with the singular antecedent “a single temperature reading.”
+  text: Choice A is incorrect. A comma cannot join the complete clause to the list without creating
+    a faulty boundary.
 - type: paragraph
-  text: Choice C is incorrect. ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
+  text: Choice C is incorrect. A semicolon separates independent clauses, but the list “the temperature,
+    the time, and the instrument number” is not a clause.
 - type: paragraph
-  text: Choice D is incorrect. ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
+  text: Choice D is incorrect. A period would leave the list as a fragment, since “the temperature,
+    the time, and the instrument number” has no verb.
 distractors:
 - option: A
-  error: pronoun-number
-  note: “Them” is plural and does not agree with the singular antecedent “a single temperature reading.”
+  error: comma-before-list
+  note: A comma cannot join the complete clause to the list without creating a faulty boundary.
 - option: C
-  error: possessive-pronoun
-  note: ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
+  error: semicolon-before-fragment
+  note: A semicolon separates independent clauses, but the list “the temperature, the time, and the instrument number” is not a clause.
 - option: D
-  error: pronoun-case
-  note: ‘They’ is a subject pronoun; the verb ‘files’ needs an object pronoun.
+  error: period-before-list-fragment
+  note: A period would leave the list as a fragment, since “the temperature, the time, and the instrument number” has no verb.
