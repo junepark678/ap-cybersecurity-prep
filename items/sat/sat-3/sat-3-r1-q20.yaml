@@ -20,46 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: parallel-gerund-objects
-  concept: parallel-verb-complements
+  task_shape: singular-pronoun-antecedent-agreement
+  concept: pronoun-number-and-form
   evidence_kind: syntax
-  direction: parallel-structure
+  direction: pronoun-antecedent-agreement
 passage:
   kind: text
   paragraphs:
-  - "A museum educator planned a short activity for visitors examining a set of historical maps. The activity asked each group to compare a route shown on two maps and to explain why the route changed. After testing the instructions with volunteers, the educator revised the final step so that every group would perform the same kind of task. The revised directions ask visitors to identify a landmark, measure the distance to it, and ______."
+  - A museum educator planned a short activity for visitors examining a set of historical maps. The activity
+    asked each group to compare a route shown on two maps and to explain why the route changed. After
+    testing the instructions with volunteers, the educator revised the final step so that every group
+    would perform the same kind of task. The map with the two routes on it was too small to read, so the
+    educator enlarged ______ before printing it.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "a brief note about its importance"
-  B: "explaining why it matters to the route"
-  C: "explains why it matters to the route"
-  D: "explain why it matters to the route"
+  A: them
+  B: these
+  C: its
+  D: it
 key: D
 support:
-  convention: parallel-structure-in-coordinated-verb-complements
+  convention: pronoun-agreement-with-singular-antecedent
   quotes:
-  - "compare a route shown on two maps and to explain why the route changed"
+  - The map with the two routes on it
+  - before printing it
 rationale:
 - type: paragraph
-  text: "Choice D is correct. \"The three coordinated instructions use parallel base-form verbs: identify, measure, and explain.\""
+  text: Choice D is correct. “It” is a singular object pronoun referring to the singular antecedent “map,”
+    the object the educator enlarged.
 - type: paragraph
-  text: "Choice A is incorrect. \"The list calls for another verb complement, not a noun phrase.\""
+  text: Choice A is incorrect. “Them” is plural, but its antecedent “map” is singular.
 - type: paragraph
-  text: "Choice B is incorrect. \"The coordinated verbs need matching forms.\""
+  text: Choice B is incorrect. “These” is a plural demonstrative, but “map” is singular.
 - type: paragraph
-  text: "Choice C is incorrect. \"The singular finite verb explains does not match the coordinated base-form verbs.\""
+  text: Choice C is incorrect. “Its” is possessive, but the blank needs an object pronoun receiving the
+    action “enlarged.”
 distractors:
 - option: A
-  error: noun-phrase-breaks-verb-parallelism
-  note: "Choice A is incorrect. \"The list calls for another verb complement, not a noun phrase.\""
+  error: plural-object-pronoun-for-singular-antecedent
+  note: “Them” is plural, while the antecedent “map” is singular.
 - option: B
-  error: participle-breaks-parallelism
-  note: "Choice B is incorrect. \"The coordinated verbs need matching forms.\""
+  error: plural-demonstrative-for-singular-antecedent
+  note: “These” is plural and cannot refer to the singular “map.”
 - option: C
-  error: finite-verb-breaks-parallelism
-  note: "Choice C is incorrect. \"The singular finite verb explains does not match the coordinated base-form verbs.\""
+  error: possessive-pronoun-in-object-position
+  note: “Its” expresses possession; the blank requires an object pronoun after “enlarged.”

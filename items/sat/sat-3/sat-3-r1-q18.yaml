@@ -20,46 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: essential-relative-clause-boundary
-  concept: restrictive-relative-clause-punctuation
+  task_shape: embedded-list-closing-dash
+  concept: paired-dash-around-interruption
   evidence_kind: syntax
-  direction: restrictive-modifier
+  direction: embedded-list-boundary
 passage:
   kind: text
   paragraphs:
-  - "Researchers compared two kinds of seed trays during a controlled greenhouse trial. Trays with narrow drainage slots retained more moisture overnight, while broad slots let excess water escape more quickly. The team marked each tray before weighing it at the same hour on four consecutive days. The trays ______ held the added moisture longest were reserved for the next trial."
+  - Researchers compared two kinds of seed trays during a controlled greenhouse trial. Trays with narrow
+    drainage slots retained more moisture overnight, while broad slots let excess water escape more quickly.
+    The team marked each tray before weighing it at the same hour on four consecutive days. The team recorded
+    three properties of each tray—slot width, rim height, and ______ before the first watering.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "with narrow drainage slots,"
-  B: "with narrow drainage slots;"
-  C: "with narrow drainage slots"
-  D: "with narrow drainage slots—"
+  A: depth,
+  B: depth;
+  C: depth—
+  D: 'depth:'
 key: C
 support:
-  convention: punctuation-of-essential-restrictive-modifier
+  convention: paired-dash-boundary-around-interruption
   quotes:
-  - "Trays with narrow drainage slots retained more moisture overnight"
+  - The team recorded three properties of each tray
+  - before the first watering
 rationale:
 - type: paragraph
-  text: "Choice C is correct. \"The restrictive phrase identifies which trays, so it joins the subject without punctuation.\""
+  text: Choice C is correct. The dash after “depth” pairs with the dash before the list, setting the complete
+    three-part list off as an interruption.
 - type: paragraph
-  text: "Choice A is incorrect. \"The phrase is needed to specify which trays were held for the next trial.\""
+  text: Choice A is incorrect. A comma does not close the interruption marked by the opening dash.
 - type: paragraph
-  text: "Choice B is incorrect. \"A semicolon marks a boundary between independent clauses, not inside a noun phrase.\""
+  text: Choice B is incorrect. A semicolon separates independent clauses; it cannot close this embedded
+    list.
 - type: paragraph
-  text: "Choice D is incorrect. \"The modifier is essential and should not be set off as an interruption.\""
+  text: Choice D is incorrect. A colon cannot close a list already introduced and opened by a dash.
 distractors:
 - option: A
-  error: comma-around-essential-modifier
-  note: "Choice A is incorrect. \"The phrase is needed to specify which trays were held for the next trial.\""
+  error: comma-does-not-close-dash-interruption
+  note: The opening dash requires a matching closing dash; a comma does not close this interruption.
 - option: B
-  error: semicolon-in-subject
-  note: "Choice B is incorrect. \"A semicolon marks a boundary between independent clauses, not inside a noun phrase.\""
+  error: semicolon-inside-interrupted-sentence
+  note: A semicolon separates independent clauses, and this embedded list is not an independent clause.
 - option: D
-  error: unpaired-dash-before-predicate
-  note: "Choice D is incorrect. \"The modifier is essential and should not be set off as an interruption.\""
+  error: colon-mismatched-with-opening-dash
+  note: The list has already been introduced by an opening dash, so a colon cannot serve as its closing
+    mark.

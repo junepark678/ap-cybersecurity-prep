@@ -20,46 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-dependent-clause
-  concept: comma-after-introductory-clause
+  task_shape: indirect-question-boundary
+  concept: no-punctuation-before-indirect-question
   evidence_kind: syntax
-  direction: clause-boundary
+  direction: verb-clause-boundary
 passage:
   kind: text
   paragraphs:
-  - "A theater archivist reviewed notes from a touring production that had traveled between several small venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The archivist compared the dated notes with the stage diagrams before writing a summary. ______"
+  - A theater archivist reviewed notes from a touring production that had traveled between several small
+    venues. The crew changed the set at each stop, but the lighting plan stayed nearly the same. The archivist
+    compared the dated notes with the stage diagrams before writing a summary. The archivist wanted to
+    know ______ the lighting plan had survived so many changes to the set.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "Because the crew revised the set at every venue the lighting plan remained nearly unchanged."
-  B: "Because the crew revised the set at every venue, the lighting plan remained nearly unchanged."
-  C: "Because, the crew revised the set at every venue the lighting plan remained nearly unchanged."
-  D: "Because the crew revised the set at every venue; the lighting plan remained nearly unchanged."
+  A: why,
+  B: why
+  C: 'why:'
+  D: why;
 key: B
 support:
-  convention: boundary-punctuation-after-introductory-dependent-clause
+  convention: no-punctuation-between-verb-and-indirect-question
   quotes:
-  - "The crew changed the set at each stop, but the lighting plan stayed nearly the same."
+  - The archivist wanted to know
+  - the lighting plan stayed nearly the same
 rationale:
 - type: paragraph
-  text: "Choice B is correct. \"The introductory dependent clause ends at venue, so a comma marks its boundary before the independent clause.\""
+  text: Choice B is correct. “Why” introduces the indirect question that completes “wanted to know,” so
+    no punctuation belongs between the verb phrase and the clause.
 - type: paragraph
-  text: "Choice A is incorrect. \"The comma is needed after the introductory dependent clause.\""
+  text: Choice A is incorrect. A comma cannot separate the verb phrase “wanted to know” from its indirect-question
+    complement.
 - type: paragraph
-  text: "Choice C is incorrect. \"A subordinator stays attached to the clause it introduces.\""
+  text: Choice C is incorrect. A colon cannot follow “know” because the indirect question is an integrated
+    complement, not an announced explanation or list.
 - type: paragraph
-  text: "Choice D is incorrect. \"The material before the semicolon is dependent, not an independent clause.\""
+  text: Choice D is incorrect. A semicolon separates independent clauses, and “why the lighting plan had
+    survived...” is a dependent indirect question.
 distractors:
 - option: A
-  error: missing-introductory-clause-comma
-  note: "Choice A is incorrect. \"The comma is needed after the introductory dependent clause.\""
+  error: comma-separates-verb-from-complement
+  note: The indirect question is the complement of “know,” so a comma wrongly breaks the clause.
 - option: C
-  error: comma-after-subordinator
-  note: "Choice C is incorrect. \"A subordinator stays attached to the clause it introduces.\""
+  error: colon-before-integrated-complement
+  note: The indirect question is integrated with “know”; it is not a list or explanation introduced by
+    a colon.
 - option: D
-  error: semicolon-after-dependent-clause
-  note: "Choice D is incorrect. \"The material before the semicolon is dependent, not an independent clause.\""
+  error: semicolon-before-dependent-clause
+  note: The indirect question is dependent and cannot follow a semicolon as an independent clause.
