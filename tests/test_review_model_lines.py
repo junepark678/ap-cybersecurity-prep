@@ -50,6 +50,24 @@ def test_model_registry_binds_family_line_and_version() -> None:
         assert model_identity(model) is None
 
 
+@pytest.mark.parametrize(
+    ("line", "versions"),
+    [
+        (
+            "claude-sonnet",
+            ("claude-sonnet-5-5", "claude-sonnet-5.5", "claude-sonnet-5-6", "claude-sonnet-5.6"),
+        ),
+        (
+            "claude-opus",
+            ("claude-opus-5-5", "claude-opus-5.5", "claude-opus-5-6", "claude-opus-5.6"),
+        ),
+    ],
+)
+def test_claude_review_versions_share_line(line: str, versions: tuple[str, ...]) -> None:
+    assert {model_identity(version) for version in versions} == {(line, "claude")}
+    assert model_identity(f"{line}-5.7") is None
+
+
 def test_bc_ledger_reexports_model_identity_for_sat_blind_solves() -> None:
     assert bc_ledger.model_identity is model_identity
     assert bc_ledger.model_identity("gpt-6-1-terra") == ("gpt-terra", "openai")
