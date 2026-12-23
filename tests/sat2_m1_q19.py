@@ -10,17 +10,17 @@ from sat_form_checks import bound, inputs, keyed, load, need, numeric_options, r
 
 def q19(item=None):
     item = load("sat-2-m1-q19") if item is None else item
-    corresponding, apex = inputs(
+    exterior, increment = inputs(
         item,
-        "corresponding",
-        "apex",
+        "exterior",
+        "increment",
         task="What is the measure, in degrees, of angle ACB?",
         bindings=[
             bound(
                 "stem",
                 "In the figure, D lies on side AB and E lies on side AC of triangle ABC. "
-                "Segment DE is parallel to BC. Angle ADE measures <<corresponding>>° "
-                "and angle BAC measures <<apex>>°.",
+                "Segment DE is parallel to BC. Angle BDE measures <<exterior>>°. "
+                "Angle BAC is <<increment>>° more than half the measure of angle ACB.",
             ),
             bound("figure", "Triangle ABC with DE parallel to BC", "title"),
         ],
@@ -47,23 +47,29 @@ def q19(item=None):
         {("A", "B"), ("B", "C"), ("C", "A"), ("D", "E")} <= edges,
         "figure omits a required segment",
     )
-    answer_by_triangle_sum = 180 - apex - corresponding
-    answer_by_parallel_angles = 180 - apex - corresponding
-    need(answer_by_triangle_sum == answer_by_parallel_angles, "angle methods disagree")
-    opts = numeric_options(item)
-    keyed(item, [k for k, v in opts.items() if v == answer_by_triangle_sum])
+    ade = 180 - exterior
+    abc = ade
+    # x + (x/2 + increment) + angle ABC = 180.
+    answer = Fraction(2 * (180 - abc - increment), 3)
+    apex = answer / 2 + increment
     need(
-        opts["A"] == corresponding
-        and opts["C"] == 180 - 2 * apex
-        and opts["D"] == corresponding + apex,
-        "q19 distractors do not reproduce",
+        (exterior, increment, ade, abc, answer, apex) == (112, 7, 68, 68, 70, 42),
+        "q19 angle relations do not yield the designed values",
+    )
+    opts = numeric_options(item)
+    keyed(item, [k for k, v in opts.items() if v == answer])
+    need(
+        opts == {"A": abc, "B": answer, "C": 180 - increment - abc, "D": exterior},
+        "q19 distractors do not reproduce their stated errors",
     )
     return record(
         "structural",
-        f"angle ACB = 180 - {apex} - {corresponding} = {answer_by_triangle_sum}",
-        ["corresponding angles then triangle sum", "subtract the two interior angles from 180"],
+        f"ADE={ade}; ABC={abc}; x+(x/2+{increment})+{abc}=180; x={answer}",
+        [
+            "supplementary and corresponding angles",
+            "substitute the apex relation in the triangle sum",
+        ],
     )
-
 
 def q20(item=None):
     item = load("sat-2-m1-q20") if item is None else item
@@ -270,7 +276,7 @@ def test_q21_changed_parameter_is_rejected():
 
 def test_q19_changed_parameter_is_rejected():
     item = load("sat-2-m1-q19")
-    item["params"]["apex"] += 1
+    item["params"]["increment"] += 1
     with pytest.raises(checks.CheckFailure):
         q19(item)
 
