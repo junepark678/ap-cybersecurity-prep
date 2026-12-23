@@ -20,61 +20,56 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: compound-sentence-completion
-  concept: past-perfect-passive-and-subject-verb-agreement
-  evidence_kind: event-order-agent-and-intervening-noun
-  direction: identify-earlier-reset-then-agree-with-plural-subject
+  task_shape: dual-agreement
+  concept: inversion-and-partitive-subject
+  evidence_kind: postposed-subject-and-one-of-which
+  direction: plural-then-singular
 passage:
   kind: text
   paragraphs:
-  - During a 2024 inspection, a printmaker found a double line on a block’s border. A dated recording
-    showed that ______. The brass pins sat evenly in their slots during the inspection, and an
-    earlier proof showed the resulting shift.
+  - In 2024 a printmaker took apart a press to find the cause of a double line along the border of a
+    print. According to the repair log, the assistant had already replaced the block by the time of
+    the inspection. Beneath the edge of the replacement block ______ uneven pressure on the paper.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: before the inspection, the clamp had been reset by an assistant, and the brass pins, despite the
-    nearby clamp, were seated evenly in their slots
-  B: before the inspection, the clamp was reset by an assistant, and the brass pins, despite the
-    nearby clamp, were seated evenly in their slots
-  C: before the inspection, the clamp had been reset by an assistant, and the brass pins, despite the
-    nearby clamp, was seated evenly in their slots
-  D: before the inspection, the clamp had reset an assistant, and the brass pins, despite the nearby
-    clamp, were seated evenly in their slots
-key: A
+  A: was two brass pins, one of which had bent and was causing
+  B: were two brass pins, one of which had bent and was causing
+  C: were two brass pins, one of which had bent and were causing
+  D: was two brass pins, one of which had bent and were causing
+key: B
 support:
   quotes:
-  - the dated recording
-  - The brass pins sat evenly in their slots during the inspection
-  convention: past-perfect-passive-and-subject-verb-agreement
+  - Beneath the edge of the replacement block ______ uneven pressure on the paper.
+  convention: inverted-subject-and-partitive-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The assistant reset the clamp before the 2024 inspection, so the earlier
-    event takes the past perfect; because the assistant acted on the clamp, the verb must be passive.
-    The plural subject pins takes were, even with the singular clamp between subject and verb.
+  text: Choice B is correct. In the inverted main clause, the verb precedes its plural subject, “two
+    brass pins,” so “were” is correct. In the relative clause, singular “one” is the subject of both
+    “had bent” and “was causing.”
 - type: paragraph
-  text: Choice B is incorrect. The pins clause agrees with its plural subject, but was reset places the
-    clamp reset only in the inspection's simple-past frame instead of marking it as the earlier event.
+  text: Choice A is incorrect. The opening phrase ends in the singular noun “block,” but the subject
+    of the inverted main clause is the plural “two brass pins.” It takes “were.”
 - type: paragraph
-  text: Choice C is incorrect. Had been reset correctly marks the earlier passive reset, but was
-    seated incorrectly agrees with the intervening singular clamp rather than the plural pins.
+  text: Choice C is incorrect. “Were” agrees with “two brass pins” in the main clause, but only one
+    pin had bent. Singular “one” requires “was causing.”
 - type: paragraph
-  text: Choice D is incorrect. Were seated agrees with pins, but had reset makes the clamp the agent
-    and the assistant the object of the reset; the recording identifies the assistant as the agent.
+  text: Choice D is incorrect. Both numbers are reversed. The main verb agrees with “two brass pins,”
+    and the auxiliary before “causing” agrees with “one.”
 distractors:
-- option: B
-  error: past-perfect-sequence-mismatch
-  note: The pins clause agrees with its plural subject, but was reset does not mark the clamp's reset as
-    earlier than the inspection.
+- option: A
+  error: agreement-with-block
+  note: The opening phrase ends in the singular noun “block,” but the subject of the inverted main clause
+    is the plural “two brass pins.” It takes “were.”
 - option: C
-  error: agreement-with-intervening-noun
-  note: Had been reset correctly marks the earlier passive reset, but was seated agrees with clamp
-    instead of the plural subject pins.
+  error: agreement-with-pins-in-relative-clause
+  note: “Were” agrees with “two brass pins” in the main clause, but only one pin had bent. Singular
+    “one” requires “was causing.”
 - option: D
-  error: active-voice-agent-mismatch
-  note: Were seated agrees with pins, but had reset makes the clamp the agent; the recording says an
-    assistant reset it.
+  error: reversed-agreement
+  note: Both numbers are reversed. The main verb agrees with “two brass pins,” and the auxiliary before
+    “causing” agrees with “one.”
