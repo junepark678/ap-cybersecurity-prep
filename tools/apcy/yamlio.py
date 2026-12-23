@@ -33,9 +33,9 @@ _DROPPED_TAGS = {
     "tag:yaml.org,2002:timestamp",
 }
 
-# The largest committed YAML file is under 300 KiB. These limits leave ample room
-# for authored records while bounding work caused by repeated aliases.
+# These limits leave ample room for authored records while bounding work caused by repeated aliases.
 MAX_EXPANDED_NODES = 1_000_000
+MAX_LITERAL_SCREEN_NODES = 2_000_000
 MAX_ALIAS_DEPTH = 100
 
 
@@ -107,12 +107,21 @@ class DiagnosticLoader(yaml.SafeLoader):
         node = self.get_single_node()
         if node is None:
             return None
-        _check_expansion_limits(node, self.alias_edges)
+        limit = self.expansion_limit if not self.alias_edges else MAX_EXPANDED_NODES
+        _check_expansion_limits(node, self.alias_edges, limit)
         return self.construct_document(node)
+
+    expansion_limit = MAX_EXPANDED_NODES
 
 
 class StrictLoader(DiagnosticLoader):
     """Strict loader with duplicate-key detection and conservative scalar typing."""
+
+
+class ScreenLoader(StrictLoader):
+    """Strict literal screen loader with a larger cap when no aliases are present."""
+
+    expansion_limit = MAX_LITERAL_SCREEN_NODES
 
 
 class _ConstructorFailure(Exception):
@@ -123,7 +132,7 @@ class _ConstructorFailure(Exception):
 
 
 def _check_expansion_limits(
-    root: yaml.Node, alias_edges: set[tuple[int, int]]
+    root: yaml.Node, alias_edges: set[tuple[int, int]], max_nodes: int = MAX_EXPANDED_NODES
 ) -> None:
     """Bound the fully expanded node walk before constructors allocate objects."""
     active: set[int] = set()
@@ -141,8 +150,8 @@ def _check_expansion_limits(
         if alias_depth > MAX_ALIAS_DEPTH:
             _expansion_error(node, f"alias depth exceeds {MAX_ALIAS_DEPTH}")
         expanded += 1
-        if expanded > MAX_EXPANDED_NODES:
-            _expansion_error(node, f"expanded node count exceeds {MAX_EXPANDED_NODES}")
+        if expanded > max_nodes:
+            _expansion_error(node, f"expanded node count exceeds {max_nodes}")
         active.add(identity)
         stack.append((node, alias_depth, True, None))
         children = node.value if isinstance(node, yaml.SequenceNode) else (
@@ -298,6 +307,11 @@ def load_safe_yaml(path: Path) -> Any:
 
 def load_yaml(path: Path) -> Any:
     return load_yaml_text(_read(path), path)
+
+
+def load_screen_yaml(path: Path) -> Any:
+    """Load SAT screening evidence with a larger bound for literal-only documents."""
+    return _load_yaml_text(_read(path), path, ScreenLoader, 0)
 
 
 def _json_pairs(path: Path | str):
