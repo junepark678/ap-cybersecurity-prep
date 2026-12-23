@@ -24,54 +24,56 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: complete-with-qualified-evaluation
-  concept: interpretive-label-precision-readability
-  evidence_kind: specific-content-with-specialist-language
-  direction: precise-yet-hard-to-understand
+  concept: mural-designer-attribution-evidence
+  evidence_kind: dating-and-workshop-authorship-evidence
+  direction: distinguish-designer-from-executor
 passage:
   kind: text
   paragraphs:
-  - A museum director asks a writer to prepare a short label for a newly attributed mural. The label
-    names the painter and gives the exact year established by pigment analysis, but several visitors
-    have asked staff to explain its specialist terms. The director says the label is precise but
-    ______.
+  - Pigment analysis shows that a mural could not have been made before 1518, and a signed sketch
+    matches its rare design. Yet assistants in the master's workshop routinely painted designs he
+    supplied, and no record identifies the mural's painter. The curator therefore judged the evidence
+    for the designer's identity ______.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Which choice most logically completes the text?
 options:
-  A: inaccessible to readers without specialist training
-  B: too cautious to make its attribution useful
-  C: too technical to establish when the mural was made
-  D: clear about the artist but vague about the evidence
+  A: stronger than that for the painter's identity
+  B: weaker than that for the exact date of execution
+  C: no more persuasive than that for the painter's identity
+  D: sufficient also to identify which assistant applied the paint
 key: A
 support:
   quotes:
-  - names the painter and gives the exact year established by pigment analysis
-  - several visitors have asked staff to explain its specialist terms.
+  - a signed sketch matches its rare design
+  - assistants in the master's workshop routinely painted designs he supplied
 rationale:
 - type: paragraph
-  text: Choice A is correct. The exact attribution and year make the label precise, but visitors’
-    requests for help with specialist terms show that precision has not made it accessible to readers
-    without that knowledge.
+  text: Choice A is correct. The signed sketch directly connects the master to the mural's unusual
+    design, supporting his identity as designer. Because workshop assistants routinely executed his
+    designs and no record names this mural's painter, the evidence for the designer is stronger than
+    the evidence for the person who applied the paint.
 - type: paragraph
-  text: Choice B is incorrect. Although the label is precise, the passage gives no evidence that the
-    attribution is so cautious that it becomes unhelpful. The reported problem is that visitors need
-    help with specialist terms.
+  text: Choice B is incorrect. Pigment analysis establishes only that the mural was made no earlier
+    than 1518, not its exact execution date, so the evidence for the designer is not weaker than
+    evidence for an exact date that the passage does not provide.
 - type: paragraph
-  text: Choice C is incorrect. The label gives an exact year, so the evidence does not suggest it fails
-    to establish when the mural was made.
+  text: Choice C is incorrect. The matching signed sketch supports the master's role as designer,
+    while the passage gives no comparable evidence identifying the painter; the two claims therefore
+    are not equally persuasive.
 - type: paragraph
-  text: Choice D is incorrect. The passage says the label names the painter and gives the exact year,
-    but it does not say what evidence the label presents or that its evidence is vague.
+  text: Choice D is incorrect. Workshop assistants routinely painted designs supplied by the master,
+    but the passage gives no evidence identifying which assistant executed this particular mural.
 distractors:
 - option: B
   error: misstates-supported-detail
-  note: The text does not indicate that the attribution is excessively cautious; it reports difficulty
-    with the specialist terminology instead.
+  note: The pigment result sets only a lower date boundary, so no exact execution date is established
+    for comparison with the supported designer attribution.
 - option: C
   error: contradicts-explicit-detail
-  note: The label gives an exact year, so the evidence does not suggest it fails to establish when
-    the mural was made.
+  note: The signed sketch supports the master's design role, while no evidence identifies the painter,
+    making the evidence for the two identities unequal.
 - option: D
   error: unsupported-scope
-  note: The passage says the label names the painter and gives the exact year, but it does not say
-    what evidence the label presents or that its evidence is vague.
+  note: The workshop practice explains why the painter's identity remains uncertain and does not name
+    the assistant who applied this mural's paint.
