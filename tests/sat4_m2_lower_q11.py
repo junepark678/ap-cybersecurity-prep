@@ -150,42 +150,45 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     checks.need((quadratic, linear, remainder, divisor) == (2, -3, 5, 3), "division inputs differ")
-    # Synthetic division by x+3 gives quotient x^2-x and remainder 5.
-    quotient = (1, -1, 0)
+    # Synthetic division by x+divisor, derived from the numerator coefficients.
+    coefficients = (1, quadratic, linear, remainder)
+    quotient = [coefficients[0]]
+    for coefficient in coefficients[1:-1]:
+        quotient.append(coefficient - divisor * quotient[-1])
+    division_remainder = coefficients[-1] - divisor * quotient[-1]
     checks.need(
-        (quotient[0], quotient[1] + divisor * quotient[0],
-         quotient[2] + divisor * quotient[1], divisor * quotient[2] + remainder)
-        == (1, quadratic, linear, remainder),
-        "polynomial division coefficient comparison differs",
+        tuple(quotient) == (1, -1, 0) and division_remainder == remainder,
+        "synthetic division coefficients differ",
     )
     opts = {
         k: v.replace(" ", "").replace("<<remainder>>", str(remainder))
         for k, v in item["options"].items()
     }
-    # Expand each option times x+3 and retain its cubic-through-constant coefficients.
-    quotient_times_divisor = (1, divisor - 1, -divisor, 0)
-    quotient_plus_fraction = (
-        quotient_times_divisor[0],
-        quotient_times_divisor[1],
-        quotient_times_divisor[2],
-        remainder,
-    )
-    products = {
-        "A": (*quotient_times_divisor[:3], 0),
-        "B": (1, divisor + 1, divisor, remainder),
-        "C": quotient_plus_fraction,
-        "D": (
-            quotient_times_divisor[0],
-            quotient_times_divisor[1],
-            quotient_times_divisor[2] + remainder,
-            divisor * remainder,
-        ),
-    }
+    # Parse the printed quotient and constant fraction numerator, then multiply
+    # each option by x+divisor as cubic-through-constant coefficient tuples.
+    import re
+
+    products = {}
+    for letter, option in opts.items():
+        contents = option.removeprefix(r"\(").removesuffix(r"\)")
+        match = re.fullmatch(r"x\^2([+-])x([+-]\d+)/\(x\+(\d+)\)", contents)
+        checks.need(match is not None, f"unrecognized option {letter}")
+        sign, fraction_text, denominator_addend = match.groups()
+        denominator = f"x+{denominator_addend}"
+        checks.need(denominator == f"x+{divisor}", f"option {letter} denominator differs")
+        quotient_linear = -1 if sign == "-" else 1
+        fraction_numerator = int(fraction_text)
+        products[letter] = (
+            1,
+            divisor + quotient_linear,
+            divisor * quotient_linear,
+            fraction_numerator,
+        )
     checks.need(opts == {
-        "A": r"\(x^2-x+0/(x+3)\)",
+        "A": r"\(x^2-x+2/(x+3)\)",
         "B": r"\(x^2+x+5/(x+3)\)",
         "C": r"\(x^2-x+5/(x+3)\)",
-        "D": r"\(x^2-x+5(x+3)/(x+3)\)",
+        "D": r"\(x^2-x-5/(x+3)\)",
     }, "option text differs")
     checks.keyed(
         item,
@@ -194,7 +197,7 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         "(x^3+2x^2−3x+5)=(x+3)(x^2−x)+5; coefficient tuples: "
-        "A (1,2,−3,0), B (1,4,3,5), C (1,2,−3,5), D (1,2,2,15)",
+        "A (1,2,−3,2), B (1,4,3,5), C (1,2,−3,5), D (1,2,−3,−5)",
         [
             "polynomial division with remainder",
             "multiply each choice by the denominator and compare coefficients",
