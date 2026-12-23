@@ -258,9 +258,9 @@ def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A linear calibration rule (f) gives output (<<out_a>>) when input "
-                "is (<<in_a>>), and output (<<out_b>>) when input is (<<in_b>>). "
-                "A later process requires an output of (<<target>>). "
+                r"A linear calibration rule \(f\) gives output \(<<out_a>>\) when input "
+                r"is \(<<in_a>>\), and output \(<<out_b>>\) when input is \(<<in_b>>\). "
+                r"A later process requires an output of \(<<target>>\). "
                 "What input should be used?",
             )
         ],
