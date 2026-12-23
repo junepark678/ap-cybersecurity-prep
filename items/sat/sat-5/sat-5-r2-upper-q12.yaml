@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q12
+slot:
+  number: 12
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: combine-total-and-gap
+  concept: session-count-change
+  evidence_kind: two-year-bar-counts
+  direction: assess-temporal-prediction-against-two-changes
+passage:
+  kind: text
+  paragraphs:
+  - A historian compared attendance at two public sessions across two years. Before Year 2, the
+    council moved the evening session later, hoping to help residents with daytime jobs attend; the
+    daytime session stayed at its hour. Counts give attendance at each session.
+stem:
+- type: paragraph
+  text: The council predicted that after the move, evening attendance would account for at least two thirds of the combined increase and the gap between sessions would shrink by at least half. Which choice best evaluates this prediction?
+options:
+  A: Evening attendance accounted for 18 of the 24 additional visits. The gap fell from 16 to 4. Both changes fit the prediction without proving causation.
+  B: The prediction is not supported; the evening count rose by 18 of the combined increase of 24, but the gap fell only from 16 to 12.
+  C: The prediction is supported because evening attendance accounts for exactly two thirds of the increase, while the gap fell from 16 to 4.
+  D: The prediction is supported, and the counts establish that the later hour caused the combined increase of 24 and the gap's fall from 16 to 4.
+key: A
+support:
+  quotes:
+  - Counts give attendance at each session
+rationale:
+- type: paragraph
+  text: Choice A is correct. Combined attendance rises from 48 + 32 = 80 to 54 + 50 = 104, an increase of 24. After the move, evening attendance rises by 50 - 32 = 18, which is three quarters of 24 and therefore at least two thirds. The gap falls from 48 - 32 = 16 to 54 - 50 = 4, more than halving. The observed changes match the prediction, but the comparison does not establish that the move caused them.
+- type: paragraph
+  text: Choice B is incorrect. The gap is 54 - 50 = 4, not 12; and 18 of the 24-count combined increase comes from the evening session.
+- type: paragraph
+  text: Choice C is incorrect. Evening attendance accounts for 18 of the 24-count increase, or three quarters, not exactly two thirds; the prediction is supported by the data.
+- type: paragraph
+  text: Choice D is incorrect. The counts show the increase and smaller gap, but cannot establish that the later hour caused either change.
+distractors:
+- option: B
+  error: misreads-gap-change
+  note: The Year 2 gap is 54 - 50 = 4, not 12; evening attendance supplies 18 of the combined increase of 24.
+- option: C
+  error: understates-evening-share
+  note: Evening attendance rose by 18 while the combined count rose by 24, so its share is three quarters, not exactly two thirds.
+- option: D
+  error: causal-overclaim
+  note: The counts show a higher total and smaller gap, but cannot establish that the later hour caused either change.
+figure:
+  spec: figures/sat-5-r2-upper-q12.fig.yaml
+  svg: figures/sat-5-r2-upper-q12.svg
+  alt: 'Bar graph: Residents attending council sessions. The horizontal axis shows Year, with the
+    categories Y1 and Y2; the vertical axis shows Residents from 0 to 60. It shows Day session and
+    Evening session.'
+  long_description: 'Day session by year: Y1: 48; Y2: 54. Evening session by year: Y1: 32; Y2: 50.'

@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-3-r1-q17",
+    "item_hash": "748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0",
+    "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "pass",
+    "note": "B keeps how immediately before the infinitive in an embedded question. A, C, and D each insert punctuation within that unit.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q20",
+    "item_hash": "cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955",
+    "slot_hash": "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "pass",
+    "note": "D supplies the singular direct object referring to the whole map. A and B are plural here, and C is possessive.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q16",
+    "item_hash": "9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37",
+    "slot_hash": "c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "pass",
+    "note": "A places the question mark inside the direct quotation and preserves the attribution. B and D use statement punctuation, and C moves the question mark outside.",
+    "findings": []
+  }
+]

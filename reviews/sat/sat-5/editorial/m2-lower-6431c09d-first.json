@@ -1,0 +1,4 @@
+{
+  "sat-5-m2-lower-q20": "C. Half the chord is 5, so the squared radius is 5²+9²=106. The square has area 100, giving 106π−100. The text is sufficient without a diagram. Only C uses subtraction, which gives a shortcut for selecting it because the requested quantity is positive and the signs and constants are visible.",
+  "sat-5-m2-lower-q21": "D. The taxed charge is 26.25+0.084m. Comparing with 18+0.12m gives 8.25<0.036m, or m>229⅙. The first feasible integer is 230. The tax scope and strict comparison are explicit."
+}

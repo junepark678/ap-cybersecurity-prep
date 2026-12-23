@@ -1,0 +1,18 @@
+[
+ {
+  "item": "sat-2-r1-q19",
+  "item_hash": "a5e24f3438664a16456a2bdbf08511b45e40e2cfcfd6791692d1b75d2d299cbc",
+  "slot_hash": "3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "05bab2e4011b436b5822da91e637be7447212b87",
+  "verdict": "revise",
+  "note": "C is unique. The Form 5 completed-study peer repeats the tense shortcut and answer pattern. The B rationale misquotes the time cue, and D claims an exact visit year the passage does not give.",
+  "findings": [
+   "Change the grammatical decision or the time relationship and rebuild the options so the completed-study cue and simple-past key do not transfer directly from sat-5-r1-q19.",
+   "Rewrite the B and D explanations around the final visit belonging to a finished study. Quote “study completed in 2021” accurately and remove the unsupported claim that the visit occurred in 2021."
+  ]
+ }
+]

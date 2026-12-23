@@ -1,0 +1,103 @@
+[
+  {
+    "item": "sat-4-r1-q22",
+    "item_hash": "b62ca5c1c5178d4d420f751d4b1d106fc66423d9e502f76e847a6b20394a9ac2",
+    "slot_hash": "d84b5fe6b270c9dcb340865ae9d97ad32bd787bfd81b90fdf8921af2ed2b8592",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "C supplies two finite present-tense verbs agreeing with their respective singular subjects. A and B each break one agreement, and D leaves the main clause without a finite verb.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q21",
+    "item_hash": "2f782de81c582035441b80d9bb3e3d5fc2a30a1291db1b4f6a645149da553ba2",
+    "slot_hash": "f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "C is the only valid past counterfactual. D’s rationale drops the object “the chart” to call the result passive, and the Wednesday inspection leaves a possible gap after Monday’s handling.",
+    "findings": [
+      "The full D reads “Was the mesh kept the chart in position throughout Monday’s handling,” with “the chart” as the intended object of “kept.” The rationale and distractor tag misdiagnose the construction. Explain that “was” cannot introduce this active inverted counterfactual, and update the tag.",
+      "Wednesday’s observation establishes that the chart moved by Wednesday. Have a Wednesday review of Monday’s photos show that the chart shifted before handling ended, and align the support and key rationale with that evidence."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q16",
+    "item_hash": "c7217d197f2d67b318944068dc41d436b4b4a0051edca0c3a41cea18079b80a6",
+    "slot_hash": "e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "A correctly encloses the relative clause. The rationale for C says the parenthesis is unclosed, but the delivered option has a closing parenthesis followed by an extraneous comma.",
+    "findings": [
+      "Update C’s rationale and distractor explanation to identify the comma after the correctly closed parenthesis as improperly separating the full subject from “considers.”"
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "20fcc713ce0eb4ae46285a292502f1b0ae948d92d51c1d4284af3554c60e61cb",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "Both B and D correctly separate the clauses. “Therefore” is capitalized after D’s period, contrary to the rationale. Mere sequence also gives weak support for the adverb’s causal force.",
+    "findings": [
+      "Replace D with a genuinely invalid boundary, such as `. therefore,`, and update its rationale to cite the lowercase t. Replace C with an unambiguous punctuation error such as `; therefore;` to avoid hinging uniqueness on the introductory comma.",
+      "State that office procedure requires the second verification after a first clerk marks the volume complete, so “therefore” conveys a consequence supported by the passage."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q18",
+    "item_hash": "3dbedbcf10d844962bc4edffd487227170d0815b4e0ad3380017303b759ea1e8",
+    "slot_hash": "2d8dfbed2f5a545f25079a97a1d3e099b028c1b53cdcf99294fb99600eacc0c0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "A makes the summaries the objects of reading in a reduced passive clause. B and D make them the readers. C’s infinitive cannot serve as the required modifier.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "02e8a0103d0177ceaa11bffadbb11bd106023e691a36b7aba28ed7c6230bbf46",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "pass",
+    "note": "B bridges the thin-film result and the announced thickness comparison against the same sleeve. A changes cup design, C merely repeats the trial, and D changes the outcome being measured.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "9949535341ca3cf6a84cf18bb44f0673fa91496c22129fcb973299e68d13aab4",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "D is keyed correctly. The lead-in already gives the frame benefit and both qualifications, eliminating B and C. A can then be rejected by checking the stated inspection frequencies.",
+    "findings": [
+      "Remove the sentence immediately before the blank. Keep the two observed outcomes and the two imbalances in the passage, and let the options test which imbalance qualifies which result. Consider a distractor that misassigns those qualifications while keeping the reported facts intact."
+    ]
+  }
+]

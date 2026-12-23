@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 83da8cd2b11cf7143344018c43858fe96eb7caa586a25f6ba12eab3cfa6c10c2
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distribute 4 and combine like terms to get 8x + 12 - 2x = 6x + 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Add the equations to cancel y. Then 3x = 18, so x = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Circumference equals pi times the diameter, so the boundary measures 22π meters."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "There are 1,000 millimeters per meter, so divide 3,500 by 1,000 to get 3.5 meters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The marked point (3, 8) gives f(3) = 8."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "A loses 5x liters and B gains 2x liters. For A to have less, 87 - 5x < 24 + 2x."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Factor as (x - 7)(x + 2) = 0. Of the two roots 7 and -2, only 7 is positive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtract 5 to get 3x = 24 and divide by 3 to get x = 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Multiply length by width to get 3 × 11 = 33 square centimeters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The graphs cross at (-3, 25) and (8, 36). The positive x-coordinate is 8, where (8 - 2)² = 8 + 28 = 36."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "figure", "detail": "The stem says the graphs are shown, but no graph is supplied. Both equations are given, so the intersections can still be found."}]
+- number: 11
+  answer: "B"
+  reasoning: "The rate is (23 - 11)/(6 - 2) = 3 kg per minute. Starting from 5 kg, the hopper reaches 50 kg after (50 - 5)/3 = 15 minutes."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The discount leaves 80 × 0.85 = 68 dollars. With tax, 68 × 1.08 = 73.44 dollars."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Distribute and combine terms to get 6x - 8 + 5x + 10 = 11x + 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles, so angle QPR is 125° - 40° = 85°."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "The slope is -4/7, so increasing x by 7 decreases y by 4. The y-coordinate of Q is 11 - 4 = 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Evaluate f(5) = 3(3)² + 4 = 31 and f(0) = 3(-2)² + 4 = 16. Their difference is 15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Expand to get 8x - 12 < 3x + 28, so 5x < 40 and x < 8. The greatest integer below 8 is 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "Graphing y = x² and y = 4x + 9 shows the positive intersection near x = 5.606, which rounds to 5.6."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Of the 6 + 14 = 20 participants who received a reminder, 6 attended. The fraction is 6/20 = 0.300."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The mast height is 24 sin(30°) = 12 meters. The cable is the hypotenuse of a second triangle, so its length is √(12² + 16²) = 20 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Simplifying gives (6x - 6)/3 = (3x + 1)/2. Multiply by 6 to get 12x - 12 = 9x + 3, so 3x = 15 and x = 5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Expand the inner expression to x² + 2x - 8. Multiplying by x - 2 cancels the quadratic terms and gives x³ - 12x + 16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

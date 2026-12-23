@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "da89dd025bd72707e51c370b3f9d5f9915e0ab78",
+    "verdict": "pass",
+    "note": "A uniquely fits the lecture in progress and agrees with singular director. B and D fail agreement. C and D give a completed event midway through the talk. Two independent checks support the hard placement.",
+    "findings": []
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m1-q02",
+    "item_hash": "9c5dc4be020bb3c3307bb855661f26ecc1e0e1cb87024c9464e975cd49d9023b",
+    "slot_hash": "acf93f2ad03664bb7fb16e9170e43942e6adf2f68875a8ba93eae543f25654b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "10227f2b2a85d1a577166054e417a8297033ea3d",
+    "verdict": "pass",
+    "note": "B (3) is the difference of the two labeled outputs. The accessible coordinates agree and the distractors reproduce the two window-boundary errors and the sum.",
+    "findings": []
+  }
+]

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: fd3efcb73373913de5e57daf926f737bb188537cd133e6294ef14fcc9ed15aed
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The herons nested at the site with continuous cover, suggesting it was more attractive to them."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The schedule frees her evenings, so she sees it as liberating."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The minutes record both sides without the clerk taking a position, making the account impartial."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Recurring related shapes connect the varied tiles into a cohesive sequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The return to the same station highlights different details and thus a changed perspective."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "A single sensor missed local variation; adding sensors improved agreement with visibility reports."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "Both historians explicitly say the circles provided small loans."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The final sentence states that the keeper rang once and vendors emerged with bundles wrapped in dry cloth."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The historian proposes that the surveyors used different sources, accounting for their conflicting labels."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Treated pots gained less mass in the test, while performance in soil was not established."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The difference is 7.1 minus 6.4, or 0.7 tens of residents, which is 7 residents."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "At day 4 the long-light mean is 3.4 versus 2.6 cm, and it remains higher on days 6 through 12."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Holding the doorknob while asking about others suggests readiness to leave and apprehension."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The film softened faster in warm jars under the test conditions, but outdoor performance was not tested."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The compound subject decision and requirement takes the plural past-tense verb were."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The plural subject annotations takes the plural finite verb require."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma followed by which introduces a dependent clause explaining the observation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The parenthetical although clause needs a closing comma before the main verb still heard."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The singular subject index requires the singular verb places."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The planting was completed by a past reference point, so had planted fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Comparing parallels checking after the repeated preposition by."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The searchable tags cause searches for either name to find the records, so consequently fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "The inlet pair provides a specific example of the pattern observed in every pair."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "Even so signals that the exterior entrance remained a limitation despite the helpful door lever."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "This choice identifies the opening location and date as well as the size and source of the initial collection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "The open air channels in stems directly explain function when the mud is flooded."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "This choice gives the ridge location, river-to-reservoir route, and steam pump."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

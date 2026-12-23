@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 4004a3e7b8085ea09fafd44347507d6e323839c7c2569f41f82d74664baf7df6
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment removes grime while avoiding damage to the pigment."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The mural independently supports the ledger’s list of cove names, so it is corroborative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The moss survives substantial drying and resumes growth when rewatered gradually, showing desiccation tolerance."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Rebuilding the lost balcony according to its documented earlier design is restorative."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The alternate route gets the courier to town, but the unstated meeting time leaves the letter’s timely arrival uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage presents crowding and opposing views, then a row-display trial and the decision to retain it on weekends."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Text 1 allows releases where effects can be monitored, which limits routine releases regardless of their simplicity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The storm caused the ending to be omitted, prompting disagreement about how the heroine would fulfill her promise."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The minutes report no dissent at the vote, and the note reports three opposing petitions without establishing their dates or signers."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment makes groups comparable and consistent handling controls the alternative explanation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Near the window daily leads 20 to 18; pooled totals are 25 daily and 31 every third day."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both new-name shares increase by 36 percentage points; the concurrent form change prevents isolating the program’s effect."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The later replacement suggests a revision, while the note does not establish whether it applied to all performances."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Specialist speakers can address missing topic labels, while the catalog keeps volunteer text searchable and flags unchecked entries."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The interrupting attribution is set off by commas within the continued quotation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A month-day-year date within a sentence takes commas before and after the year."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who is the subject of had traced, and commas set off the interrupting after phrase."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A colon introduces the list of procedures that specifies the protocol."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The past counterfactual condition takes had run with might have moved."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The present hypothetical calls for would be presenting; the singular subject director takes is."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "In each neither-nor construction, the verb agrees with the nearer subject: singular label and plural plots."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Specifically introduces a more precise statement of the preceding claim about agreement and uncertainty."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The additional stops enabled the company to collect deposits, making consequently the logical result."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The seed recovered 34 meters away exemplifies a wind-carried seed beyond its release plot."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The statement summarizes the inference drawn from the preceding comparisons, so accordingly fits."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "The notes give one hole for most and two for a few; the experiment demonstrated a possible tone but not intent."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "The surveys held lamp model and duration constant, found lower late counts and a shifted species mix, and did not test the causes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

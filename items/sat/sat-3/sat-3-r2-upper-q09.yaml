@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: summarize-main-point
+  concept: shared-date-notebook-display-and-departure-labels
+  evidence_kind: survey-and-departure-dates
+  direction: summarize-display-rationale-and-label-context
+passage:
+  kind: text
+  paragraphs:
+  - A conservator compared two plans for displaying field notebooks. One opened each to a page its expedition leader had chosen; the other opened every notebook to the same date. Letters show leaders chose pages from different stages of their work, and a visitor survey found comparisons difficult when notebooks covered different periods. The curator chose the shared date and labeled each notebook with its leader’s departure date; the dates differ.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the passage?
+options:
+  A: The curator used each leader’s selected page to compare the expeditions and labeled those pages with their selection dates.
+  B: The curator aligned notebooks to a shared calendar date to compare the same elapsed stage and labeled each expedition’s start date.
+  C: The curator arranged each notebook in chronological order and used departure dates to show where each sequence began.
+  D: The curator aligned notebooks to a shared calendar date to ease comparison and labeled different expedition start dates.
+key: D
+support:
+  quotes:
+  - visitor survey found comparisons difficult when notebooks covered different periods
+  - The curator chose the shared date and labeled each notebook with its leader’s departure date; the dates differ.
+rationale:
+- type: paragraph
+  text: >-
+    Choice D is correct. The survey motivates aligning entries to one calendar date for comparison;
+    the departure labels identify different expedition start dates.
+- type: paragraph
+  text: Choice A is incorrect. The display uses a shared date rather than each leader’s selected page, and the labels give departure dates rather than page-selection dates.
+- type: paragraph
+  text: Choice B is incorrect. Different departure dates mean that a shared calendar date can fall
+    at different elapsed stages, not the same stage, across expeditions.
+- type: paragraph
+  text: Choice C is incorrect. A shared date aligns entries across notebooks; it does not arrange
+    the entries from each expedition in sequence.
+distractors:
+- option: A
+  error: misreads-label-purpose
+  note: The labels provide departure dates, not information about which pages the expedition leaders originally chose for display.
+- option: C
+  error: confuses-comparison-with-sequence
+  note: The passage describes aligning the notebooks to one date, not arranging each notebook’s entries in sequence.
+- option: B
+  error: confuses-calendar-date-with-elapsed-stage
+  note: The same calendar date falls at different elapsed stages because the expeditions began on different dates.

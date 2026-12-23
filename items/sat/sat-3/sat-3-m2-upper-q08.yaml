@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: intersect-linear-inequality-constraints
+  concept: distribution-and-isolation
+  evidence_kind: symbolic-equivalence
+  direction: find-solution-interval
+stem:
+- type: paragraph
+  text: Which interval represents the solution set of the system −3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Distribute −3 to get −6x + 3 ≤ 4x + 13, so −10x ≤ 10. Dividing by −10 reverses the inequality and gives x ≥ −1. The second constraint gives x < 9/2. Their intersection is [−1, 9/2).
+- type: paragraph
+  text: Choice A is incorrect. It distributes −3 as −6x − 3, obtaining x ≥ −8/5, then intersects with x < 9/2. This incorrectly shifts only the lower endpoint.
+- type: paragraph
+  text: Choice B is incorrect. It fails to reverse the inequality when dividing −10x ≤ 10 by −10, then intersects x ≤ −1 with x < 9/2.
+- type: paragraph
+  text: Choice D is incorrect. It changes 10 to −10 when isolating −10x, then divides by −10 and intersects x ≥ 1 with x < 9/2.
+distractors:
+- option: A
+  error: negative-factor-distribution-sign
+  note: Distributes −3 as −6x − 3, obtaining x ≥ −8/5, then intersects with x < 9/2.
+- option: B
+  error: fails-to-reverse-on-negative-division
+  note: Fails to reverse the inequality when dividing −10x ≤ 10 by −10, then intersects x ≤ −1 with x < 9/2.
+- option: D
+  error: changes-constant-sign
+  note: Changes 10 to −10 when isolating −10x, then divides by −10 and intersects x ≥ 1 with x < 9/2.
+skeleton: Solve two linear inequalities and intersect their solution sets.
+params:
+  a: -3
+  b: 2
+  c: 1
+  d: 4
+  e: 13
+  upper_bound: 10
+task: Which interval represents the solution set of the system −3(2x − 1) ≤ 4x + 13 and 2x + 1 < 10?
+bindings:
+- in: stem
+  text: Which interval represents the solution set of the system <<a>>(<<b>>x − <<c>>) ≤ <<d>>x + <<e>> and 2x + 1 < <<upper_bound>>?
+options:
+  A: '[−8/5, 9/2)'
+  B: '(−∞, −1]'
+  C: '[−1, 9/2)'
+  D: '[1, 9/2)'
+key: C

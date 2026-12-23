@@ -1,0 +1,100 @@
+[
+  {
+    "item": "sat-2-r1-q18",
+    "item_hash": "de08fe9d7d5d49eb0b64c06e9321679dca4b3162e21e4a707104f49c563e8be9",
+    "slot_hash": "919a5acb300c8a2e627696129b60d5a55da422fa80bbcee58f540bcdb82c8501",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "A. The two commas enclose the supplementary which clause. B and D place a lone comma before the main verb, and C leaves the supplement unclosed.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r1-q22",
+    "item_hash": "7f3e0433cfddb121c26b1951ca484cc91200fb855b1b57cfe8a305b9d24f09ad",
+    "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "Both A and D can fit. “By the time” allows a process already under way, and neither the recalibration nor the comparison establishes that conversion had finished. D is past progressive.",
+    "findings": [
+      "Establish that the comparison software accepted only a fully converted batch before analysis could begin. Use “to a common scale” and anchor the blank at the point when the analysis began.",
+      "Relabel D’s error as past progressive versus required prior completion, and tie the rationale to the newly stated completion condition."
+    ]
+  },
+  {
+    "item": "sat-2-r2-lower-q16",
+    "item_hash": "6d93b21ebdc24d6c9f6c2b5b04d5cec873fce5c5d0254d9cb418043923a053e8",
+    "slot_hash": "524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "C joins two independent clauses. A splices them, B supplies no explanation of the first clause, and D leaves the next sentence beginning with lowercase “it.”",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q22",
+    "item_hash": "4638ee692be7de5464a7a26761f8fb208d72ca2b4ab508f1f3d1278e8c6d1a61",
+    "slot_hash": "1ad02523311420d71af8b096206c23c79a77e93bd4f413f4853a334e999f263f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "D. The Saturday closure still makes the market possible despite the preference for a design that works better on weekdays.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "fe6cc80891fc7bb5ba39d5369153d1512116b5c767b5a4dab99a5a6fdc6e5dc6",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "A places completion before the clinic opening. The explanation for D incorrectly says “would complete” places completion after the opening, though the by-clause supplies a deadline.",
+    "findings": [
+      "Reword D’s explanation and distractor note to say that “would complete” needs a future-in-the-past viewpoint absent from the retrospective conclusion. Ground A in the documented 1940 final season."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "3f3fb8ae344e5054d3787b4745c31d63413821b837ce7bafaa6284cc2c6de6c8",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "revise",
+    "note": "D agrees with the nearer singular subject. B fails for plural “have,” but its distractor note also misrepresents the present perfect as requiring a completed act of showing.",
+    "findings": [
+      "Remove the aspect claim from B’s distractor note. State that present perfect would require “has shown” with the nearer singular subject. Keep the current-archive context as support for D."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "7e7fb42c3f7471d8cbc589683238a7269644403fa2ebc495ad631296cb3aee1f",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9bc81dfc30df1c66cfe05b368bcd42e42dcb289",
+    "verdict": "pass",
+    "note": "A introduces the cutoff that defines the distance claim. B would fit the 34-meter recovery on its own, but the blank introduces the full sentence, beginning with the classification rule.",
+    "findings": []
+  }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "item": "sat-3-r1-q24",
+  "item_hash": "747d0ec85d7cdb51bcdc8a34e37bde432b2ac5da3f6a38e102186b6f5539506e",
+  "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "C fits the causal link, but the opening “Because” clause spells out the relation the hard transition item is meant to test. The keyed sentence is redundant.",
+  "findings": [
+   "Put the competing explanation in its own sentence: “That difference in acidity could explain the result. ______ the team is testing new mixtures with acidity held constant before attributing the result to phosphate.”",
+   "Explain that “Therefore” connects the possible confound to the follow-up the team chose. The passage describes a test already under way."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q18",
+  "item_hash": "7029e12893eba898a6bdce7d76c70460259a96c8ac051daf51b052ec65ad738a",
+  "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "pass",
+  "note": "B closes the inserted although clause before the subject’s predicate “still heard.” A leaves it open, C breaks the clause at its subordinator, and D strands the predicate.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q16",
+  "item_hash": "b412ffcf7bcf91b8b8ab4447b311506819e475c66f7263051b1fa21a99c7e950",
+  "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "D is the only punctuated form that integrates the that clause, but “the older plan” already identifies the one pre-1980 plan. The key incorrectly treats authorship as necessary to identify it.",
+  "findings": [
+   "Give both plans the same date category and different authors, for example “The theater has two seating plans from before the 1980 renovation, drawn by different stage managers.” Use “the plan______” so the restrictive clause identifies the one the program will display.",
+   "Explain that A and C detach a clause introduced by “that,” which Standard English uses here as an integrated relative marker. Explain B as a stray comma before the while clause."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q17",
+  "item_hash": "b3927ff1597eceb3ac63a122c963a3653311d4e61361d0ebd926daf7315159ce",
+  "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "C calls a single proportion a measure in percentage points, the unit for a difference between percentages. A and C use identical punctuation, so the item turns partly on a unit distinction.",
+  "findings": [
+   "Make the referent and its reporting format clear: “For each tray, the proportion of seedlings with new leaves______ appears beside survival rate and mean root length in the report.” Use “a measure reported as a percentage” in A–C and vary the commas. Keep paired commas for C and, if retaining the number distractor, use “measures reported as percentages” in D.",
+   "Update support, rationale and distractor notes to test the appositive boundary and singular antecedent. Replace the millimeter distractor with a missing closing comma."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q18",
+  "item_hash": "3ec1043824ad91c5b820f283f6f64b888ef1d25d73dfc4c9565bd6c4d9919a44",
+  "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "pass",
+  "note": "A introduces the direct question after a complete lead-in and closes both sides of the supplementary who clause. B and C mispunctuate that interruption, and D mishandles the question lead-in.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q19",
+  "item_hash": "77e0c5630fdb8b86f3278dce1ffd25fda116990091333c566b6871e9a9db3a74",
+  "slot_hash": "d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "The blank occupies an entire sentence. None of the options supplies a subject or object. The key analyzes “Each cycle” and “from collecting,” both absent from student text.",
+  "findings": [
+   "Restore the sentence as “Each cleaning cycle ______ in the block’s grooves.” Use A “prevent dried pigment from collecting,” B “prevents dried pigment from collecting,” C “prevents dried pigment to collect,” and D “prevent dried pigment to collect.”",
+   "Update support and both explanations to quote the printed subject and complements. B matches singular “each cleaning cycle” and uses “prevent [object] from collecting.” The infinitive construction in C and D does not fit “prevent.”"
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q20",
+  "item_hash": "c34decad1bb82ef80f2c704e510f5617ae99ecc7f0c9c5b8e963cc5437296f49",
+  "slot_hash": "63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "D explicitly marks decline before the final-week report. A can also be read as a decline over the stated interval. The rationale confuses anteriority with a process already in progress.",
+  "findings": [
+   "Replace A with a clearly incompatible tense such as “would decline” and explain that it projects a decline forward from a past point, whereas the reported change had occurred by the final week.",
+   "Describe “had declined” as placing the change by an explicit past reference point. Avoid claiming the form proves the decline was ongoing."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q23",
+  "item_hash": "a49aec88876013c46b267fb641f37b2ec5860c3d7359be035041bd6f5b6e751f",
+  "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "C fits the observed result, but the passage calls the prediction untested after it already supplies the contrary count. The unresolved question is what caused the difference.",
+  "findings": [
+   "Use a neutral opening such as “During one week, acoustic sensors monitored calls from one frog species at a forest edge and a nearby clearing.” Save the count comparison for the sentence after the blank.",
+   "Replace “leaving that prediction untested” with a statement that the unmeasured variables leave temperature’s role uncertain. The count runs counter to the prediction for that week. Update the fingerprint to contrast expectation with observation."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q24",
+  "item_hash": "4f052d6b296dcdf65b52871bcc0b3fc54cc5abdb5dd142a478ad4dabbf5388c7",
+  "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "pass",
+  "note": "C combines the directory’s location key with the cards’ stop sequence. Alone neither source identifies the ordered locations, and the passage supplies no interval or comparison for B or D.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q26",
+  "item_hash": "02c07093e5537e8008d2ce8b02ec9f7ea81685253f3e00d71e084f384860d4e2",
+  "slot_hash": "728aa220c79417d2d0595789f95a22775ce76da4c8ed4034538a021482058e30",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "revise",
+  "note": "B captures a temporary post-storm difference and the study’s causal limit. D’s note instead rebuts a supposed decline in the comparison pond that D never claims.",
+  "findings": [
+   "Replace D’s distractor note with “The affected pond returned to a concentration comparable to its own baseline by day five. Little change in the comparison pond does not establish a full-period runoff effect.”",
+   "In A’s rationale and note, specify that the observational comparison cannot isolate runoff as the cause and that nutrients were unmeasured. A makes a causal claim for this event, so use an error label that describes causal attribution rather than universality."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q27",
+  "item_hash": "e893fa4c5eef75ff720f6ec8a83aceeee2d452c7796421ea74f58980bf14954e",
+  "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0ab5c9aec1b9eac5df46496341086184f8996f4a",
+  "verdict": "pass",
+  "note": "C pairs both repairs with their observed outcomes. A and B each omit one repair and one outcome, and D extends the documented post-storm flow to year-round flow.",
+  "findings": []
+ }
+]

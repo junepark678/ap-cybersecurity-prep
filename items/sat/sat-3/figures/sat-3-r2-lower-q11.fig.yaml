@@ -1,0 +1,25 @@
+schema_version: 1
+id: sat-3-r2-lower-q11
+kind: bar-graph
+title: Assembly attendance
+x_label: Meeting format
+y_label: Residents (tens)
+categories:
+- Morning
+- Afternoon
+- Evening
+- Weekend
+series:
+- id: attendance
+  label: Residents
+  values:
+  - "3.6"
+  - "5.2"
+  - "7.1"
+  - "6.4"
+y:
+  min: 0
+  max: 8
+  step: 1
+scale: 32
+value_labels: true

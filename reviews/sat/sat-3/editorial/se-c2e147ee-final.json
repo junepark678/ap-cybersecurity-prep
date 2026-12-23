@@ -1,0 +1,109 @@
+[
+  {
+    "item": "sat-3-r1-q17",
+    "item_hash": "9a16e2146babf340b01995f797e83a3635e1984a21abae2c6430d4a0cc048e30",
+    "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "B is grammatical. The same form’s upper Q15 repeats the full punctuation decision and all three error patterns.",
+    "findings": [
+      "Replace one of the two punctuation setups so that recognizing the missing comma, comma inside the opener, and semicolon after the opener does not eliminate the same three distractors.",
+      "Give the set changes an explicit causal connection to the lighting plan, or use a subordinator that expresses the contrast already established."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q18",
+    "item_hash": "77d4e4dc59d57c36e5c314ac4a4555769e5c5c8764e06d23278ae269b9ec6f20",
+    "slot_hash": "8565a7b329ff7698ea0b90b8958a33afd2544e40d56a3ebd29674b9674c4b445",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "No option completes the sentence. C leaves both ‘held’ and ‘were reserved’ unlinked.",
+    "findings": [
+      "Put ‘that’ before ‘held’ in the fixed text to create the intended restrictive construction, then recheck every insertion and describe A as a single stray comma in the rationale and error tag."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q20",
+    "item_hash": "42aeff32cee8f71867787bcc3d09e396b7b533ffb424cb8c68ff40b507500bf9",
+    "slot_hash": "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "D fits the series. Same-module Q21 repeats the shared infinitival ‘to’ and two elimination cues. The fingerprint calls the construction a gerund.",
+    "findings": [
+      "Use a different parallel construction in one item so a base verb with shared ‘to’ and the nominal and -ing distractors do not transfer between adjacent items.",
+      "Change the fingerprint to coordinated infinitival complements and cite the actual ‘identify, measure, and’ sequence as support."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q23",
+    "item_hash": "b407cffd7c163a69394b3cff48a5eb4fa98df4f70a7f1bc0e527e83cfa749d70",
+    "slot_hash": "9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "C is the strongest transition. A can frame the final image as an illustration of the preceding claim of a clear ending, a reading its rationale never addresses.",
+    "findings": [
+      "Remove ‘giving the sequence a clear ending’ to remove the general claim that A could illustrate, and explain A against the actual preceding statement about adding a train."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q15",
+    "item_hash": "3002afeea142668dc4e1789f87e289022fd78dbea7938304fde040802873d417",
+    "slot_hash": "9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "A supplies both commas. The rationale puts the second comma in the stem, and Forms 2 and 5 repeat the same which-clause punctuation decision.",
+    "findings": [
+      "State that A supplies both commas, remove the fixed space before the blank and add any needed leading space to C and D.",
+      "Change the punctuation setup so the paired-comma key and missing-opening-comma distractor do not repeat the same which-clause choice as sat-2-r1-q18 and sat-5-r2-upper-q16.",
+      "Cite the passage’s reference to the full cataloged set as support for the supplementary reading."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q16",
+    "item_hash": "fa3030b495585d378d96c1e711af17c657c5d849ae466635e89568b4e254365f",
+    "slot_hash": "c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "revise",
+    "note": "A gives a coordinate reading, but D permits cumulative modification (‘thin [pale sheet]’). The watermark quote does not resolve that reading.",
+    "findings": [
+      "Replace the adjectives or rewrite the context so independent coordination is clear, then cite the language that establishes that relation."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c2e147ee3c9050e159c67b1e9ff30bb920eb5671",
+    "verdict": "pass",
+    "note": "D uniquely identifies one of two plans. Each incorrect option inserts a comma at an invalid boundary. Support and keyed explanation fit the printed construction.",
+    "findings": []
+  }
+]

@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: shifted-completed-square-minimum
+  concept: constant-adjustment-from-minimum
+  evidence_kind: symbolic
+  direction: infer-constant-shift
+stem:
+- type: paragraph
+  text: The function \(g\) is defined by \(g(x)=3(x−4)^2+(−4)+c\). If the minimum value of \(g\) is 9, what is the value of \(c\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Since \((x−4)^2\) has minimum 0, the minimum of \(g\) is \(−4+c\). Set \(−4+c=9\), so \(c=13\).
+- type: paragraph
+  text: Choice A is incorrect. It reverses the adjustment and subtracts 9 from −4, giving −13.
+- type: paragraph
+  text: Choice B is incorrect. It uses 4, the magnitude of the existing constant, as the value of \(c\).
+- type: paragraph
+  text: Choice D is incorrect. It adds the desired minimum to the required shift, reporting 22.
+distractors:
+- option: A
+  error: reverses-adjustment
+  note: Subtracts the target minimum from the existing constant, giving −13.
+- option: B
+  error: uses-constant-magnitude
+  note: Uses 4, the magnitude of the existing constant, as c.
+- option: D
+  error: adds-target-and-shift
+  note: Adds the desired minimum to the required shift, reporting 22.
+skeleton: Use the minimum of a completed-square quadratic to determine a constant shift.
+params:
+  a: 3
+  p: 4
+  base: -4
+  minimum: 9
+  power: 2
+task: If the minimum value of \(g\) is 9, what is the value of \(c\)?
+bindings:
+- in: stem
+  text: The function \(g\) is defined by \(g(x)=<<a>>(x−<<p>>)^<<power>>+(<<base>>)+c\). If the minimum value of \(g\) is <<minimum>>, what is the value of \(c\)?
+options:
+  A: '−13'
+  B: '4'
+  C: '13'
+  D: '22'
+key: C

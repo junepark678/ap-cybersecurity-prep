@@ -1,0 +1,65 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q09
+slot:
+  number: 9
+  module: m2-lower
+  domain: M-GT
+  skill: M-GT-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: calculate-circle-area-from-radius
+  concept: circle-area-formula
+  evidence_kind: given-radius
+  direction: find-area
+stem:
+- type: paragraph
+  text: A circle has radius 5. What is the circle's area?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The area is πr², so with r = 5 the area is π(5)² = 25π.
+- type: paragraph
+  text: Choice A is incorrect. Uses πr instead of the area formula πr², obtaining 5π.
+- type: paragraph
+  text: Choice B is incorrect. Doubles the radius and multiplies by π, giving 10π, instead of squaring the radius.
+- type: paragraph
+  text: Choice D is incorrect. Squares the area coefficient 25, obtaining 625π, instead of using r² = 25.
+distractors:
+- option: A
+  error: uses-linear-radius
+  note: Uses πr instead of the area formula πr², obtaining 5π.
+- option: B
+  error: doubles-radius
+  note: Doubles the radius and multiplies by π, giving 10π, instead of squaring the radius.
+- option: D
+  error: squares-area-coefficient
+  note: Squares the area coefficient 25, obtaining 625π, instead of using r² = 25.
+skeleton: Apply the circle area formula to a given radius.
+params:
+  radius: 5
+task: What is the circle's area?
+bindings:
+- in: stem
+  text: A circle has radius <<radius>>. What is the circle's area?
+options:
+  A: 5π
+  B: 10π
+  C: 25π
+  D: 625π
+key: C

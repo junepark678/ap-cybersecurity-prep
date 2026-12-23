@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-3-r2-upper-q06",
+  "item_hash": "8a0a3dfcf73b62332a8bb41c57c7472549079b2b69ef148f384e2ae1b9fffcd7",
+  "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "344936b4a0f86f1f91479dcb361ccf40abfc4227",
+  "verdict": "pass",
+  "note": "A verified: original-mix session records unidentified woodwinds and turned-down playback, both checked after adjustment. B-D are contradicted by the text; rationales hold. No peer transfer.",
+  "findings": []
+ }
+]

@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q01
+slot:
+  number: 1
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-two-equation-system
+  concept: linear-system
+  evidence_kind: ordered-pair
+  direction: find-solution
+stem:
+- type: paragraph
+  text: A solution to the system \(3x+y=17\) and \(x-y=3\) is the ordered pair \((x,y)\). What is this
+    ordered pair?
+rationale:
+- type: paragraph
+  text: Choice B is correct. From \(x-y=3\), \(y=x-3\). Substituting into \(3x+y=17\) gives \(4x-3=17\),
+    so \(x=5\) and \(y=2\). Checking, \(3(5)+2=17\) and \(5-2=3\), so the ordered pair is \((5,2)\).
+- type: paragraph
+  text: Choice A is incorrect. Reversing the correct coordinates gives \((2,5)\).
+- type: paragraph
+  text: Choice C is incorrect. Adding the equations gives \(4x=20\). If the sum is mistakenly read as \(24\),
+    then \(x=6\); using \(x-y=3\) gives \(y=3\), producing \((6,3)\).
+- type: paragraph
+  text: Choice D is incorrect. If the coefficient 3 is mistakenly treated as 1, the equations become
+    \(x+y=17\) and \(x-y=3\). Adding them gives \(2x=20\), so \(x=10\) and \(y=7\).
+distractors:
+- option: A
+  error: coordinates-reversed
+  note: Reversing the correct coordinates gives \((2,5)\).
+- option: C
+  error: sum-arithmetic-slip
+  note: Adding the equations gives \(4x=20\). If the sum is mistakenly read as \(24\), then \(x=6\);
+    using \(x-y=3\) gives \(y=3\), producing \((6,3)\).
+- option: D
+  error: coefficient-read-as-one
+  note: Treating the coefficient 3 as 1 gives \(x+y=17\) and \(x-y=3\); adding yields \(x=10\), then \(y=7\).
+skeleton: Solve two linear equations together to identify the ordered pair that satisfies both equations.
+params:
+  a: 3
+  b: 17
+  c: 3
+task: What is this ordered pair?
+bindings:
+- in: stem
+  text: A solution to the system \(<<a>>x+y=<<b>>\) and \(x-y=<<c>>\) is the ordered pair \((x,y)\). What
+    is this ordered pair?
+options:
+  A: \((2,5)\)
+  B: \((5,2)\)
+  C: \((6,3)\)
+  D: \((10,7)\)
+key: B

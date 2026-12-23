@@ -1,0 +1,10 @@
+# Math editorial review
+
+OpenAI GPT-6.2 Sol · 2026-12-22
+
+Reviewed sat-4-m2-lower-q09 and sat-4-m2-lower-q11 at revision 93a6afc7fd3d230165d442b1af9d580c219e7b3a. The independent pass used student.json and the supplied SVG. The keyed pass checked the answer, rationale, distractors, assigned skill and difficulty, calculator support, and 32 same-skill peer records across Forms 1–5, including the supplied module alternatives.
+
+- **sat-4-m2-lower-q09.** sat-4-m1-q04 is the closest match. Both ask for the area of a rectangular panel with one side of 3, but the figure and other side differ, and the peer's result of 12 does not supply 33 or eliminate an option. sat-4-m2-upper-q09 adds a perimeter-to-length step, and sat-3-m1-q11 adds a triangular cutout. Length times width is the recurring skill. The keyed shortcuts and distractors check, and the arithmetic calculator operation evaluates to 33.
+- **sat-4-m2-lower-q11.** sat-2-m2-upper-q02 and sat-4-m1-q10 also interpolate from plotted points. sat-1-m1-q05, sat-3-m2-lower-q15 and sat-4-m2-upper-q11 use extrapolation after a different endpoint. Their rates, requested outputs and answer sets supply no reusable result for the hopper. The upper q11 peer row in this packet shows an earlier greenhouse display through minute 12. The separately reviewed candidate stops at minute 8. Both greenhouse versions and sat-3-m2-lower-q15 include an endpoint-value distractor, as does lower q11 choice C (74.0), but the numerical values differ. Lower q11 A, C and D evaluate to 63, 74 and 91.5 under the stated errors. The issue is the 386 × 2630 SVG with two x-axis labels. Use independent axis scales, regular x ticks and the same labeled points in a compact graph, and identify the segment as straight in the text alternative.
+
+The easy area and medium linear-model classifications fit their required operations on editorial review. The graph and text alternative were inspected from the supplied assets. Calculator support was verified from the provided operation and expression. The review supplies no timing, blind-solve or calculator UI evidence.

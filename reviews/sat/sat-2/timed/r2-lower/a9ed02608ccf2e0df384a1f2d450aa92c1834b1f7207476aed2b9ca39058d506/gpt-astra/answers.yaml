@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 9a208f448f3983d9d2df33c559db79225c3d4d8deb1ef8f7fd82d90ad087d93e
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "A documentary entry presents the dates and materials established by records without guessing at motives."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The nearly empty station and few descriptive details make the setting sparse."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Missing blooms between visits could make flowering appear to begin later than it does."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The council has already approved reopening, but it takes effect only when staff provide a permit date following inspection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The final sentence explains that revising the shoreline shows she values accuracy above polish."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The educator asks why the doors were wide, cites plans and council records, then explains how the width served both uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Both teams saw fish use open channels. Higher survival in dense reeds leaves the separate effect of channel access on survival unclear."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The harbor view and sailing information draw visitors who stay to read, illustrating the value of the setting."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The passage directly reports the association and identifies prior financial stability and owner commitment as possible explanations."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "A also allows a possible grant effect consistent with the final research question, though D captures the explicit evidence and caution more fully."}]
+- number: 10
+  answer: "A"
+  reasoning: "Less residue after three rinses despite similar initial readings would support an effect emerging over repeated cycles."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same eight-day point, C retained 91% of starting mass and A retained 84%, showing less loss with C."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The center gained 2 on a base of 12, about 17%. Outlying rides rose from 4 to 12 tens, triple the starting count."
+  elapsed_seconds: 22
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Her refusal of the expected version and later practice of the altered tune suggest she wants to continue the tradition on her own terms."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The archive still has people check uncertain entries because the improved software can still misread the handwriting."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Commas separate the three simple objects of record, with and introducing the last item."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A semicolon joins two independent statements about the report. The page numbering does not explain the separation of observations and interpretations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The restrictive clause beginning with that identifies the stamped tiles and needs no comma."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The introductory time clause names the samples as what equilibrated, while the team is the subject of compared."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular, and the past-tense account calls for was assigned."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The infinitive phrase states the historian’s purpose in consulting the diaries. The missing information still needed to be found."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Recorded matches checked as a second past-tense verb with the same subject, the team."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so introduces a concession. The weekday preference for benches and trees still allows a Saturday market nearby."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Most listeners found the map independently while the layout and schedule stayed fixed, suggesting a possible benefit from keeping the recording."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together signals that the linguist combines evidence about audience and consistency over time to draw a conclusion."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "Spring after the winter following November 2022 falls in 2023, the year before the exhibition."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "This choice names and locates the lighthouse and gives the distance at which approaching ships could see its beam on clear nights."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D gives the monthly summer schedule and accurately attributes the reported motivation to 81 percent of participating residents, preserving the survey population."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

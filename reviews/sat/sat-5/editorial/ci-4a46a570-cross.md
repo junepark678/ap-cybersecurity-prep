@@ -1,0 +1,9 @@
+# Cross-form review
+
+OpenAI gpt-6.2-sol, gpt-sol line, 2026-12-24. Independent offline editorial screening under decision 0009. Scope is the three assigned CI items and the 118 supplied same-skill peer rows across forms and module routes.
+
+- sat-5-r1-q14 and sat-4-r2-upper-q14 both concern interpreting theatrical choices, but the peer requires inferring why a playwright pairs contrasting scenes. sat-5-r2-lower-q13 shares conservation and written evidence, and its procedural answer is substantially restated in the text. The material giveaway in sat-5-r1-q14 is local to D and the last sentence. The spectator-publication, actor-memorization and ending-timing distractors do not transfer. sat-2-r2-upper-q08 has unusually close theater-program and audience-discussion imagery under RW-I-01, but its answers address a shortened performance and keeping a promise.
+- sat-5-r2-lower-q02 shares the colon gloss structure with sat-2-r1-q02 and sat-2-r2-upper-q01. Their targets are deliberate and gentle. sat-3-r2-upper-q04 offers adaptable as a distractor but distinguishes custom design from adaptability. sat-3-r2-lower-q04 also uses a curated sequence, with cohesive keyed by echoes across varied pieces. None gives away flexible.
+- sat-5-r2-lower-q08 shares rehearsal with sat-5-r1-q09 and sat-3-r1-q10. Those answers depend on retaining a pause after an audience response and using feedback to revise translation, respectively. Neither provides the timing detail in D. B and C overlap within the assigned item.
+
+All assigned texts are readable without graphics. All have reading and writing tool settings and literary contexts. The lower easy items fit their frozen skills. For sat-5-r2-lower-q08, the fingerprint calls the task inference, although the actual stem and frozen RW-I-01 skill require direct retrieval. Screening used the supplied peer extract, including its alternate routes. It provides no timing or blind-solve evidence.

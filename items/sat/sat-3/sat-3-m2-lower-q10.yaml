@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-lower-q10
+slot:
+  number: 10
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: evaluate-discriminant-from-coefficients
+  concept: quadratic-discriminant
+  evidence_kind: given-normalized-equation
+  direction: find-discriminant
+stem:
+- type: paragraph
+  text: The equation x² − 7x + 8 = 0 has the form x² + bx + c = 0. What is the discriminant b² − 4c?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Here b = −7 and c = 8, so b² − 4c = (−7)² − 4(8) = 49 − 32 = 17.
+- type: paragraph
+  text: Choice A is incorrect. Reports the magnitude of the linear coefficient, 7, instead of evaluating the discriminant.
+- type: paragraph
+  text: Choice B is incorrect. Uses 5 instead of 4 in the product term, calculating 49 − 5(8) = 9.
+- type: paragraph
+  text: Choice D is incorrect. Squares the constant term, calculating 8² = 64, instead of using the discriminant formula.
+distractors:
+- option: A
+  error: reports-linear-coefficient
+  note: Reports the magnitude of the linear coefficient, 7, instead of evaluating the discriminant.
+- option: B
+  error: uses-five-factor
+  note: Uses 5 instead of 4 in the product term, calculating 49 − 5(8) = 9.
+- option: D
+  error: squares-constant-term
+  note: Squares the constant term, calculating 8² = 64, instead of using the discriminant formula.
+skeleton: Substitute the coefficients of a normalized quadratic into the discriminant formula.
+params:
+  b: 7
+  c: 8
+  factor: 4
+  zero: 0
+task: What is the discriminant b² − 4c?
+bindings:
+- in: stem
+  text: The equation x² − <<b>>x + <<c>> = <<zero>> has the form x² + bx + c = 0. What is the discriminant b² − <<factor>>c?
+options:
+  A: '7'
+  B: '9'
+  C: '17'
+  D: '64'
+key: C

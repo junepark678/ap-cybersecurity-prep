@@ -1,0 +1,30 @@
+[
+ {
+  "item": "sat-5-m2-lower-q05",
+  "item_hash": "c3015b00365fa6e69c4303abfa8ee134d6f336dcda67998d05f94659eb6d1df1",
+  "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "revise",
+  "note": "x=7 verified (roots 7, -9); B, C, D errors reproduce 9, 31.5, 61. Near paraphrase of sat-1-m1-q06 (rectangle, one side k more than the other, find width from area), here with the equation already given.",
+  "findings": [
+   "Near paraphrase of sat-1-m1-q06 (mosaic panel, length 7 more than width, area 120, width?): same setup and solution with new numbers. Fix: change the structure or context, e.g. a non-rectangle product relation or ask for a different quantity from the model."
+  ]
+ },
+ {
+  "item": "sat-5-m2-lower-q14",
+  "item_hash": "86c61e85c5c78a783ef8c37766b5a090dc0e5a4ca6c1bf92c9abeb4d37bab51c",
+  "slot_hash": "099bc42249a715212ef204376faca18004c010491bbcd52a1d8555051e6ecf6c",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "3e0881d2a065be6ad18fea5cdf961a3418d44aea",
+  "verdict": "pass",
+  "note": "Hypotenuse √(33²+56²)=65, cos A=56/65, reciprocal 65/56 = C; A, B, D errors verified. Figure and text alternative agree, not-to-scale noted. Recurring trig skill, no transferred solution.",
+  "findings": []
+ }
+]

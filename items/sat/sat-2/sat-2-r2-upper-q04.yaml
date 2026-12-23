@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q04
+slot:
+  number: 4
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-completion
+  concept: evidence-based-theater-restoration
+  evidence_kind: documented-design-evidence
+  direction: historical-fidelity
+passage:
+  kind: text
+  paragraphs:
+  - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
+    the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
+    and fragments to rebuild the lost balcony, while leaving a later-added wing intact because records
+    show it belongs to a distinct phase of the theater's history. Preservationists described the
+    balcony reconstruction as ______, since it followed that feature's documented earlier design.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: cosmetic
+  B: conjectural
+  C: adaptive
+  D: restorative
+key: D
+support:
+  quotes:
+  - use surviving blueprints and fragments to rebuild the lost balcony
+  - belongs to a distinct phase of the theater's history
+rationale:
+- type: paragraph
+  text: Choice D is correct. “Restorative” precisely describes rebuilding the lost balcony to its
+    documented earlier design. The later-added wing remains intact because records identify it as a
+    distinct historical phase; that context does not change the nature of the balcony reconstruction.
+- type: paragraph
+  text: Choice A is incorrect. “Cosmetic” describes surface-level changes such as repainting the
+    street-facing facade in the first proposal, not rebuilding a lost architectural feature from records.
+- type: paragraph
+  text: Choice B is incorrect. The surviving blueprints and fragments document the balcony's earlier
+    design, so the reconstruction is not based on conjecture.
+- type: paragraph
+  text: Choice C is incorrect. “Adaptive” suggests changing a feature to suit a new use; this proposal
+    rebuilds the balcony according to its documented earlier design.
+distractors:
+- option: A
+  error: confuses-cosmetic-with-restorative
+  note: “Cosmetic” describes repainting the facade in the first proposal, not rebuilding a lost feature
+    from records.
+- option: B
+  error: ignores-documentation
+  note: Surviving blueprints and fragments document the balcony's earlier design, so rebuilding it is
+    not conjectural.
+- option: C
+  error: criterion-substitution
+  note: The balcony is rebuilt to its documented earlier design, not changed to suit a new use.

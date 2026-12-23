@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m1-q15
+slot:
+  number: 15
+  module: m1
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: reduce-rational-expression
+  concept: difference-of-squares
+  evidence_kind: symbolic
+  direction: equivalent-form
+stem:
+- type: paragraph
+  text: For \(x\ne 6\), which expression is equivalent to \(\frac{x^2-36}{x-6}-2\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Since \(x\ne6\), \(x^2-36=(x-6)(x+6)\), so the quotient is \(x+6\). Subtracting
+    2 gives \(x+4\). Polynomial division also gives \(x+6\), followed by the same subtraction.
+- type: paragraph
+  text: Choice A is incorrect. After reducing the quotient to \(x+6\), adds 2 instead of subtracting it.
+- type: paragraph
+  text: Choice B is incorrect. Misidentifies the quotient as x−6, then subtracts 2 to get x−8.
+- type: paragraph
+  text: Choice C is incorrect. Misidentifies the quotient as x−6 and then adds 2 instead of subtracting it,
+    giving x−4.
+distractors:
+- option: A
+  error: adds-shift
+  note: After reducing the quotient to \(x+6\), adds 2 instead of subtracting it.
+- option: B
+  error: misidentifies-quotient-sign
+  note: Misidentifies the quotient as x−6, then subtracts 2 to get x−8.
+- option: C
+  error: adds-instead-of-subtracting
+  note: Misidentifies the quotient as x−6 and then adds 2 instead of subtracting it, giving x−4.
+skeleton: Factor a difference of squares, account for the excluded input, and combine the resulting terms.
+params:
+  excluded: 6
+  square: 36
+  shift: 2
+task: which expression is equivalent
+bindings:
+- in: stem
+  text: For \(x\ne <<excluded>>\), which expression is equivalent to \(\frac{x^2-<<square>>}{x-<<excluded>>}-<<shift>>\)?
+options:
+  A: x+8
+  B: x-8
+  C: x-4
+  D: x+4
+key: D

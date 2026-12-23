@@ -1,0 +1,134 @@
+[
+  {
+    "item": "sat-2-r2-upper-q16",
+    "item_hash": "ed00bc82f75edfb87849847d67fdf421d809f351a447919cbb0565dad86350ab",
+    "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "C is the singular possessive. The keyed rationale describes B as plural and D as singular, reversing the printed forms and contradicting the separate distractor notes.",
+    "findings": [
+      "Swap or rewrite the rationale's B and D explanations. B is bare singular council and lacks the possessive ending. D is bare plural councils and misstates both possession and number."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q17",
+    "item_hash": "624dd126eb186c65dd0459b21757438a95378ae867929590b9d696ba45b7cbce",
+    "slot_hash": "1e1321f1ff050d12a53d7019124703d73f30933e8e91dabe73840003c23bd564",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "C supplies the subject who and both commas around the internal interruption. The support quotes a prior sentence with pigment layers instead of the printed text.",
+    "findings": [
+      "Replace the stale support quote with 'the conservator, ______, compared two panels' and anchor the internal comma and relative-subject explanations to the matching printed option text."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q18",
+    "item_hash": "2cc102d84b3855b59186c7c9233473dca228e0c3e40ed820e7d5d238fa3162de",
+    "slot_hash": "8874f6c3f5c4d4386a8faeff8f0adc05e3efec5533b41e2b6861059e45d7a743",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "D introduces three parallel procedural actions after a complete clause. The second supporting quote contains older trial details absent from the item.",
+    "findings": [
+      "Replace the old support text with the exact printed wording after the blank. Keep the evidence for the complete clause and the three parallel -ing phrases, including the printed stopping condition."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q19",
+    "item_hash": "13bc830b46c008f775c8f4325c27ab7f09bf26a432bb33bac49fa0e59fd78ad2",
+    "slot_hash": "00e5f41a9b81eea755a60c3d0cb786257d8175411e4128140c02781e560797ee",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "pass",
+    "note": "C pairs had run with might have moved for a completed past counterfactual. The earlier trial and decision make the time relationship clear. The other tense and mood choices fail in this construction.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "702faf33f1b8fd52420f2544325f10871df452a0a9326be2b94780054d05172a",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "A supplies the ongoing hypothetical result and agrees with nurses. The option's 'in the clinic’s current records' is illogical as the setting for staff actively reviewing a sheet, and the two halves read as unrelated.",
+    "findings": [
+      "Give the clinic clause a real present-time situation and a natural connection to the hypothetical lecture. For example, introduce what happens in the same room today and use 'meanwhile, neither the director nor the two nurses are seeing patients during the staff meeting.' Retain the time and mixed-number contrasts and update the option-based support."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "bc729f4fd6453ef558b9a3529aeb8e80f9c30137a754334642acea59921a072f",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "pass",
+    "note": "D applies proximity agreement in both orders, giving records with label and show with plots. The plural in the relative clause cannot control the first verb. The extra 'brief' in the explanations has no effect on the analysis.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "c02314a98bdccf854d5c4e4f99f32fada0c3f12a4d12a11c6724524560fa5b56",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "C expresses the result. sat-3-r1-q23 repeats the action-to-result restatement with C 'As a result,' A an example and D a time link. The one-wagon travel constraint also lacks a clear mechanism.",
+    "findings": [
+      "Ground the constraint in the company's travel budget or a freight allowance that covers one wagon. Make the final sentence draw a distinct implication from that constraint and replace the repeated example/result/time elimination pattern with options plausible for the revised passage.",
+      "Sat-4-r2-lower-q24 already uses a lightweight theater set with hinged frames that fold flat. Changing one of the design or transport details will reduce the verbal overlap while keeping the touring scenario usable."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "14425d51163b6c6d001b2d3b5adfe47329393119a19d7f804619e27d3987cd50",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "A best introduces the criterion, but the 34-meter case supplies real example work for B. Adjacent sat-2-r2-upper-q22 repeats A 'Specifically' versus B 'For example' in a sentence that restates an evidence limit.",
+    "findings": [
+      "Place just the operational definition after the blank, then give the 34-meter example separately. Put the mammal caveat after the example and describe the evidence as insufficient, consistently with the earlier account of too few tags. Refresh the example distractor so the item does not repeat q22's exact A/B decision."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q25",
+    "item_hash": "bae027e87825fd54beb34b1127d4223ae500f97fc9fb26be200409616bb4e3ba",
+    "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "D follows the data limits. sat-3-r2-upper-q23 uses the same result, causal caveat and 'should' recommendation with an example/contrast/time/result choice set. The stem further cues the hard item's inference.",
+    "findings": [
+      "Remove the stem's prompt to combine the comparisons and limitations. Revise the final sentence so deciding the transition requires weighing the two record patterns or a comparison across records. Replace the generic temporal distractor and give the hard item a plausible competing relation grounded in the revised sentences."
+    ]
+  }
+]

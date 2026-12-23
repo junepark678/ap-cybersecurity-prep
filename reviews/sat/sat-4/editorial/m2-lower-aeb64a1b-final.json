@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "fcb99d361d4ea774a2f5a40e8db5c8776403ba3b3d40102191c499b0bed7053e",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aeb64a1b75e9f2ccf41830f7518f8e20aa478ae7",
+    "verdict": "revise",
+    "note": "B is 9.0 from y=3x+5. Option A’s rationale confuses rise, run, and rate. Its metadata names rate 3, then divides by 4 to get 6.75, with no rounding instruction for 6.8.",
+    "findings": [
+      "Replace A with 7.0 and explain that (32−11)/3=7 is the elapsed time after the marked time x=2. Add 2 to get the requested time of 9 minutes. Update A’s error code and note to match."
+    ]
+  }
+]

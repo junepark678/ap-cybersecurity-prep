@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-5-m2-lower-q11",
+    "item_hash": "711cb11be5ee3360ba6a0354300deb4afe2f8a96c323776aeb076777542fe468",
+    "slot_hash": "28b6e2e28be9c081d72f32e9cf0710d6c8f52772cc6378576344edcdbf89c305",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "afe32b3791fc6bc0ff8bf22921f3551cb6270906",
+    "verdict": "pass",
+    "note": "D. Multiples y=4,8 give two positive pairs. A adds one endpoint, B adds both, C counts all eleven candidate y-values. Integer constraint gives medium demand within two-variable linear equations.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-lower-q16",
+    "item_hash": "65db9ce9ee84d51223b9f308ac8e818332c78a2a25e42897df2912ac66856b18",
+    "slot_hash": "d379796c28d4b14ef20578d722123ffaf12728ac67606328af7fb785b05ff3e3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "afe32b3791fc6bc0ff8bf22921f3551cb6270906",
+    "verdict": "pass",
+    "note": "B. Roots −1 and 5 sum to 4. The plotted difference has both zeros. A multiplies roots, C keeps only 5, D adds magnitudes. Absolute-value solving and aggregation fit medium nonlinear equations.",
+    "findings": []
+  }
+]

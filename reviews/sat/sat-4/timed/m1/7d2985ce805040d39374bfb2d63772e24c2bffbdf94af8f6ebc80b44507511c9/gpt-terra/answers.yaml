@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: fe97a53baa299d8e6e30a8d8e26518240254efc4d95b6dd4bd5a36bfa050e2a3
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Adding the equations gives 4x=20, so x=5 and y=2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Distribute and combine like terms: 3x+12+2x=5x+12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Random assignment supports a causal effect for these participants; pass rates were 87.5% versus 60%, without justification for all populations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The area of the rectangle is 3 times 4, or 12 square units."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The budget condition is 3+5x≤38, which simplifies to x≤7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "5"
+  reasoning: "The graph contains the point (4,5), so the depth is 5 meters."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "9"
+  reasoning: "Solve 7+6x=61: 6x=54 and x=9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Factor x²−13x+36=(x−4)(x−9); the greater root is 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "7.75"
+  reasoning: "The weighted mean is (4+12+16+30)/(1+2+2+3)=62/8=7.75."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The slope is (22−7)/(6−1)=3; at x=4.5, y=7+3(3.5)=17.5."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "63"
+  reasoning: "The equal base angles share 180−54=126 degrees, so each is 63 degrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Squaring gives x+2=(x−4)², or (x−7)(x−2)=0; x≥4 excludes 2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The slope is −3/4, so an increase of 6 in x changes y by −18/4=−4.5."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "The means are x̄=3 and ȳ=9; slope 28/10=2.8 gives prediction 9+2.8(6−3)=17.4."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Factor out 3 and apply the difference of squares: 3((2x)²−3²)."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "18"
+  reasoning: "Substitution x=2y−1 gives 11y=33, so y=3, x=5, and 3x+y=18."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "-8"
+  reasoning: "Factoring gives roots 1 and 7; t=7 and f(5)=25−40+7=−8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "The inequalities give −2.5≤x<12. Integers −2 through 11 give 14 values."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The perpendicular from the center bisects the chord, giving radius √(5²+7²)=√74 and diameter 2√74."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The lower endpoint is 63%−5%=58%; 0.58 times 2000 is 1160."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The smaller root is (3−√17)/2≈−0.5616, which rounds to −0.6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The slope is (20−8)/(5+3)=1.5; over an x increase of 10, f increases by 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

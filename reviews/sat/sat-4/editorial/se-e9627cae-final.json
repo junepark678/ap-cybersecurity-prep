@@ -1,0 +1,35 @@
+[
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "105f7f089a4d16594ac96d93f282a4933a3bc2c1e3433a875e62d3d92810ac5b",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e9627cae4b2ab5c69045fc2dd276c4a5bd9ebd0c",
+    "verdict": "revise",
+    "note": "A correctly joins two clauses, and D adds a valid with-phrase. Both can leave the object of “check” implicit. B’s shared subject does not justify its comma, and C’s rationale quotes wording absent from the choice.",
+    "findings": [
+      "A has a coordinating conjunction after the comma, so the stated comma-splice label and rationale are incorrect. D's supplementary with-phrase can follow a comma. Both A and D can use “check against” with an understood object.",
+      "B ordinarily takes no comma before “and then checked them” because both predicates share the same subject. The sequence alone supplies no reason for a comma. C is a semicolon followed by a fragment, but the literal fragment is “the clerk checking,” not “Then checking.”",
+      "Keep the compound-predicate target by removing B’s comma and making the dates an explicit object throughout. Rewrite A as an actual comma splice and D with a finite verb after “with another clerk.” Update the rationale and labels to match the inserted text."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "a26e1bacbac3cda944d3a7bd7c727ca5c6ed98d63d15cf75d84465e056f7e3b1",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e9627cae4b2ab5c69045fc2dd276c4a5bd9ebd0c",
+    "verdict": "revise",
+    "note": "D best matches each result to its stated limitation. A stays plausible because the shared end-point count cannot establish how inspections affected damage, and starting condition could affect adjustments. The rationale repeats A’s first claim.",
+    "findings": [
+      "A’s first claim is compatible with the common end-point count, which measures bends but does not isolate the effect of inspection schedules on bend formation. The A rationale affirms that claim. A’s qualified second claim about starting condition and adjustments is also plausible, although the passage more directly supports D’s recording-opportunity inference.",
+      "Replace A’s claim about the formation of bends with a claim that the monthly schedule gave framed maps fewer chances to have new bends counted. The common end-point assessment directly contradicts that claim. Update the rationale to explain the difference between counting bends and logging adjustments."
+    ]
+  }
+]

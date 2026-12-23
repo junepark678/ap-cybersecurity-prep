@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: test-historical-hypothesis
+  concept: archival-records
+  evidence_kind: marking-convention
+  direction: uncancelled-inspection-note-undermines-rule
+passage:
+  kind: text
+  paragraphs:
+  - A city archive recently digitized thousands of handwritten ferry schedules, allowing historians
+    to compare entries across several decades without handling each fragile page. Clerks recorded each
+    trip on a separate line and crossed out the departure time of every canceled trip. In the margin
+    beside some times, clerks added notes about fog or mechanical inspections. One historian proposes
+    that clerks recorded a mechanical inspection in the margin only when that inspection caused a scheduled
+    ferry trip to be canceled.
+stem:
+- type: paragraph
+  text: Which observation from the records would most directly undermine the historian’s hypothesis?
+options:
+  A: A clerk noted an inspection beside an uncrossed departure time for a ferry that sailed as scheduled.
+  B: Several schedules have fog notes beside departure times crossed out with narrow lines.
+  C: Several canceled trips have no notes in the margin explaining why they were canceled.
+  D: Two clerks used different abbreviations for mechanical inspections beside crossed-out departure
+    times.
+key: A
+support:
+  quotes:
+  - crossed out the departure time of every canceled trip
+  - only when that inspection caused a scheduled ferry trip to be canceled
+rationale:
+- type: paragraph
+  text: Choice A is correct. The trip took place despite the inspection note. This contradicts the proposed
+    rule that clerks made such notes only for cancellations caused by an inspection.
+- type: paragraph
+  text: Choice B is incorrect. Fog notes on canceled trips do not test whether inspection notes occur
+    only with cancellations.
+- type: paragraph
+  text: Choice C is incorrect. The hypothesis limits when inspection notes appear. It does not require
+    an explanation for every cancellation.
+- type: paragraph
+  text: Choice D is incorrect. Both clerks noted inspections beside canceled trips. Different abbreviations
+    give no evidence that either trip went ahead or was canceled for a different reason.
+distractors:
+- option: B
+  error: irrelevant-cause
+  note: Fog notes do not test the proposed link between inspection notes and cancellations.
+- option: C
+  error: reversed-condition
+  note: The hypothesis limits when inspection notes appear. It does not require an explanation for every
+    cancellation.
+- option: D
+  error: notation-for-meaning
+  note: Both clerks noted inspections beside canceled trips. Different abbreviations give no evidence
+    that either trip went ahead or was canceled for a different reason.

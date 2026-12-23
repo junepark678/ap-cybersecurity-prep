@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q24
+slot:
+  number: 24
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-trial-against-two-part-prediction
+  concept: flood-guide-results-limit-preparedness-inference
+  evidence_kind: trial-result
+  direction: weigh-competing-outcomes-limit-broader-inference
+passage:
+  kind: text
+  paragraphs:
+  - A usability team tested a revised flood guide against the original. Some reviewers argued that
+    warning-sign recall mattered most; others emphasized how quickly residents could find evacuation
+    routes. Revised-guide readers found routes faster, but next-day warning-sign recall was unchanged.
+    The study reports group averages rather than individual trajectories. ______, the results support
+    only a limited conclusion about the guide's effects.
+stem:
+- type: paragraph
+  text: Which choice most logically completes the text?
+options:
+  A: Moreover
+  B: For example
+  C: Accordingly
+  D: Likewise
+key: C
+support:
+  quotes:
+  - Some reviewers argued that warning-sign recall mattered most; others emphasized how quickly residents could find evacuation routes.
+  - Revised-guide readers found routes faster, but next-day warning-sign recall was unchanged.
+  - The study reports group averages rather than individual trajectories.
+rationale:
+- type: paragraph
+  text: 'Choice C is correct. Accordingly draws a limited conclusion from the competing priorities and
+    mixed results: route-finding improved, recall did not, and group averages do not show individual
+    trajectories.'
+- type: paragraph
+  text: Choice A is incorrect. Moreover adds a point without expressing the conclusion drawn from the
+    mixed results and the study’s group-level evidence.
+- type: paragraph
+  text: Choice B is incorrect. For example would introduce an illustration, but the final claim draws a
+    conclusion from the reported results and their group-level scope.
+- type: paragraph
+  text: Choice D is incorrect. Likewise signals a parallel, while the final clause interprets the mixed
+    results and limits what the group averages establish.
+distractors:
+- option: A
+  error: additive-transition
+  note: Moreover adds a point without expressing the conclusion drawn from the mixed results and the
+    study’s group-level evidence.
+- option: B
+  error: example-transition
+  note: For example would introduce an illustration, but the final claim draws a conclusion from the
+    reported results and their group-level scope.
+- option: D
+  error: similarity-transition
+  note: Likewise signals a parallel, while the final clause interprets the mixed results and limits what
+    the group averages establish.

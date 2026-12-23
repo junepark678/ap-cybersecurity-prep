@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: b50ef8a320b526b9bb34f76d11baf97d6df7a03358525c1b09b7bd4064e706dd
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The second transcript contains additional reactions, making it more informative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Its alterations and preserved cuff connect multiple productions, making it meaningful."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The initial difference vanished after accounting for thickness, leaving the effect uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The category could reflect the paying office rather than the policy priority, so its meaning is ambiguous."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The initial routine echoes the later sorting and gains emotional resonance from the revealed family loss."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The chess games and quiet radios illustrate human activity on comparatively quiet streets."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The archive groups reports by measurement method and flags heavy spray within the camera section."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Both favor a limited trial; tracking use and safety can accompany the planner’s pilot."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Her routine maintenance keeps the warning system dependable, especially ahead of the storm."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "She revised after reading with actors and explained choices balancing rhythm with literal meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "The contrast between calm and windy conditions directly links detection performance to weather."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "North declines from 60 to 35, or 25 points; South declines from 40 to 27, or 13 points."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The lead reverses between gravel and leaf litter, showing that the relative advantage depends on cover."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She keeps the bowls overnight and fires them again to achieve an even finish."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Its readings climbed across repeated runs despite a constant chamber setting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "A comma and coordinating conjunction correctly join the two independent clauses."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "The plural possessive cooks’ identifies records belonging to multiple cooks."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The singular subject takes lost, and paired commas enclose the modifying phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The semicolon joins two complete independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Because introduces a subordinate clause explaining why the designer removed the mechanism."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Identify parallels enter after the shared infinitive marker to."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Archivists are the people using the index, and the relative clause clearly describes the files."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The new departing train causes the collection to end with movement."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The observed difference prompted a repeat comparison to confirm it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "It describes the earlier wagon route and the later canal transport to the coast."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "It describes the donated material and stitching circle and explains the household representation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "It reports both 18-meter changes and identifies the two measurements planned each year."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

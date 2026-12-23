@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "1fb38bf0d1dac511b5a0c9a25e38a01a2f885281ccc30589fff81481377fe1d2",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e38247734b4ac5227ebaf0971c69199b479e6bc7",
+    "verdict": "revise",
+    "note": "D correctly concedes a remaining entrance delay, but the fingerprint codes exemplification. The upper alternative repeats three option texts, and Form 2 lower repeats the keyed phrase and the “still” cue.",
+    "findings": [
+      "Recode the fingerprint as concession after a partial accessibility improvement. Set the evidence relationship to an existing benefit followed by a remaining obstacle.",
+      "Remove “still” from the cart sentence and replace C “Likewise” with “Instead” so the item tests recognition of a remaining limitation versus a replacement. Keep D as the concession and update C’s rationale."
+    ]
+  }
+]

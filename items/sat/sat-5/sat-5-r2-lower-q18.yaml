@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q18
+slot:
+  number: 18
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: parenthetical-within-object
+  evidence_kind: sentence-syntax
+  direction: close-aside-and-coordinate-predicates
+passage:
+  kind: text
+  paragraphs:
+  - A coastal engineering team studies waves in a tank. Before each test, the team checks the calibration
+    of both sensors (one on the barrier and one on the ______ and records the water level in the tank.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: tank wall.)
+  B: tank wall);
+  C: tank) wall
+  D: tank wall)
+key: D
+support:
+  quotes:
+  - checks the calibration of both sensors (one on the barrier and one on the ______ and records the
+    water level
+  convention: parenthetical-locations-and-compound-predicate
+rationale:
+- type: paragraph
+  text: Choice D is correct. The words in parentheses locate both sensors. Closing the parenthesis after
+    “wall” lets “and” link “checks” and “records,” the team’s two actions.
+- type: paragraph
+  text: Choice A is incorrect. The parenthesis encloses a description of the sensors, not a separate
+    sentence. The period would also interrupt the sentence before its second verb.
+- type: paragraph
+  text: Choice B is incorrect. The two actions “checks” and “records” share the subject “the team.”
+    A semicolon cannot introduce “and records” because the words after it have no subject of their own.
+- type: paragraph
+  text: Choice C is incorrect. Closing the parenthesis after “tank” strands “wall” outside the sensor
+    description. Removing the aside would leave “both sensors wall.”
+distractors:
+- option: A
+  error: period-in-aside
+  note: The parenthesis encloses a description of the sensors, not a separate sentence. The period would
+    also interrupt the sentence before its second verb.
+- option: B
+  error: semicolon-before-second-verb
+  note: The two actions “checks” and “records” share the subject “the team.” A semicolon cannot introduce
+    “and records” because the words after it have no subject of their own.
+- option: C
+  error: early-close-of-parenthesis
+  note: Closing the parenthesis after “tank” strands “wall” outside the sensor description. Removing
+    the aside would leave “both sensors wall.”

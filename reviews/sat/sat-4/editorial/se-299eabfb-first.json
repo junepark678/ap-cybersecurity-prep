@@ -1,0 +1,10 @@
+{
+  "sat-4-r2-upper-q17": {
+    "selected": "B",
+    "observations": "Literal completion: “One clerk compared the dates in each log with port registers and then checked those dates against newspaper reports.” Both verb phrases share the subject. A joins two independent clauses with a comma, C puts a dependent being construction after a semicolon, and D uses a finite verb in a with construction. The sentence is readable and supplies sufficient information."
+  },
+  "sat-4-r2-upper-q23": {
+    "selected": "D",
+    "observations": "With D inserted after the final period, its two complete sentences qualify both comparisons: initial condition limits causal attribution of end-point bends, and inspection frequency limits opportunities to log adjustments. A applies inspection frequency to the end-point count, B overstates the bend inference, and C overstates the adjustment inference. The explicit end-point procedure makes the differing observation schedules distinguishable; no graphic is needed."
+  }
+}

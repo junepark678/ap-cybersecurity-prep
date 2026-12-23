@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-5-r1-q13",
+    "item_hash": "6f0a1f76cfee140f734491ca0663c77b04c4f3e2655bc60960d1f4c1d933fdcd",
+    "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bf424094e941bb7bc30d53648d747c563d5f8140",
+    "verdict": "pass",
+    "note": "A matches the graph and description: 68→20 and 18→4 give 48- and 14-point drops, with 14/18 > 48/68. B reverses the ranking. C/D use one district-to-district step.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "db7085203c6f7ee6a4226d0fb9ece256b8cfe2da32ecedc66fca8fff7a945f46",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bf424094e941bb7bc30d53648d747c563d5f8140",
+    "verdict": "revise",
+    "note": "C is right for a 12 kg/m gap in both conditions. The relative lead grew, contrary to the fingerprint. The hard words-in-context slot is decided by two subtractions and plain-English result labels.",
+    "findings": [
+      "The direction metadata says unchanged-relative-lead-despite-lower-levels. The proportional lead over bare sediment retention rises from 12/18 to 12/10. Change the direction to unchanged-absolute-lead-despite-lower-levels and name the 12 kg/m absolute lead in the explanation.",
+      "The options ask students to identify the numerical relationship rather than distinguish meanings in context. For the frozen hard RW-C-01 slot, keep the paired data as context and ask for a precise term such as “invariant” for the absolute margin. Build credible contextual alternatives for an enlarged, reversed, or indeterminate margin so word meaning is necessary to choose."
+    ]
+  }
+]

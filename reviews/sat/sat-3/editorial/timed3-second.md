@@ -1,0 +1,37 @@
+# SAT-3 second timed adjudication
+
+Offline keyed review by GPT-6.2 Sol (`gpt-6.2-sol`, `gpt-sol`) on 2026-12-22 at `b31642c6cc30acf34ef0b03bf06228513ba70bb2`. GPT-6 Luna authored the items. GPT-6.3 Astra and GPT-6.1 Terra supplied the signed timed evidence. This review adds **zero blind solves**. Sol also performed earlier keyed screening. The two solver lines share a provider, and their reported timings and difficulty bands are editorial observations.
+
+| Module | Verified module source SHA-256 |
+| --- | --- |
+| r1 | `4b9361938d4989f0e8b396d953f7c7460864fa33ea9d7bb97b6248016e6ec751` |
+| r2-lower | `6e0be074e1c4590f6c32748ce71753dd0043040a5dfe6efecb6fd39fb4e3cdc9` |
+| m2-lower | `dff92fbd9b96390385a2438f9267cc9e16c324fa54023d2bc2cf911b2cbbc516` |
+
+| Item | Decision | Key | Current canonical item SHA-256 | Astra / Terra measured time and band |
+| --- | --- | --- | --- | --- |
+| r1 q06 | Retain | A | `bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8` | 4 s medium / 3 s medium |
+| r1 q16 | Retain | D | `c22a1586b402217ba9126cb0e0622381a3565c27865b59fe004d5ee55f365007` | 7 s easy / 3 s easy |
+| r2-lower q24 | Revise chronology and rationale | B intended | `dfaf1eb1ff70b08e234d206d03e9ab27c9d5cd9f6b7cef530b0f7ea79a6e698c` | 5 s medium / 3 s medium |
+| m2-lower q07 | Revise figure for legibility | 231 | `f950a4e5787a0030b5e2ebc85edfa99aa617cba764e806af34ce728f885e450e` | 8 s easy / 6 s easy |
+| m2-lower q19 | Retain item and flag repeated rendering | 20.25 | `820ed2be9b71dd964a3c2d948abfba40ad31700c95f1aafaf5cb3beb70df90b5` | 5 s medium / 3 s easy |
+
+## Decisions
+
+**r1 q06.** Astra flagged D because it accurately describes the closing comparison. A explains the function of the examples across the whole passage. The chess games and radios demonstrate that quiet streets can be occupied, and the difference from steady traffic explains how. D omits the connection to the opening claim, so A remains uniquely best. B contradicts the stated intermittence, and C invents a reaction to traffic. The prior Sol opening review called for removing a sentence fragment, which is gone. Current-hash Sol screen E481 follows F310's correction to the explanation of D. A possible copyedit would state directly that D describes the closing contrast and leaves the examples' role in supporting the opening claim unexplained.
+
+**r1 q16.** Astra flagged the completed sentence's repetition of the map and notebook information. The opening adjudication retained this identical item hash, and current-hash Sol screen E222 passed it after earlier boundary and scope repairs. The repeated propositions are present in A, B and D. The earlier sentence uses “while” and supplies no model for D's comma plus “and.” A is a splice, B puts a subordinate clause after the semicolon, and C lacks a subject in the “while” clause. Retain the easy boundary item. An optional flow edit could describe the archive's reason for grouping records without stating both documents' contents before the completion.
+
+**r2-lower q24.** Astra selected B and flagged that A can work if the crews acted on the report. The sequence of a report finding followed by crews installing hardware licenses that ordinary reading because the installation's timing is open. The later entrance work supplies no timing for the storeroom installation. The current-hash Sol pass E338 compared the adjacent example-transition item. That comparison leaves the local cause-versus-example issue open. Make the lever an existing upgrade that the team observed before reporting its finding. For example, use “After reviewing upgrades already in use, the team reported that accessible hardware could help volunteers move supplies through the building. ______ a broad lever already fitted to the storeroom door let volunteers open it while carrying boxes.” Update A's explanation to cite the chronology and B's to cite the particular example. The text presents neither a parallel case for “Similarly” nor an opposition for “In contrast.”
+
+**m2-lower q07.** Terra flagged the narrow visual and difficulty reading the exact value at x = 5. The SVG is 126 × 470 with a 60 × 400 plot area. The marks at 11 and 21 sit one pale grid line above the nearest labeled y ticks, 10 and 20. The figure spec, SVG geometry, curve evaluation and long description agree on 11 and 21, and their product is 231. Current-hash Sol screen E419 passed after earlier fixes to an oversized figure and the missing ordinate in its description. The remaining visual issue matters in print, where the figure is scaled and the long description is absent. Add generated coordinate labels beside both marks using the function-graph point label support, with offsets and enough horizontal room to avoid overlap or clipping. Keep the equivalent description and inspect the regenerated graph at its print and web sizes before rerunning read-back and blind review. Sol also screened the lower/upper q07 similarity flag. The other items use different plotted values and operations, so that flag provides no reason to change this item's mathematics.
+
+**m2-lower q19.** Astra flagged that the student-only Markdown packet prints every cell again in a paragraph immediately after the table. The generated alt agrees with all three rows and provides equivalent data when served as an alternative. The pinned print renderer also places that text above the grid as a caption, and the web renderer assigns the full text to the region containing the navigable table, which can cause repeat announcements. Keep the item data and generated alt. Where both representations are exposed in sequence, use the structured table as the primary representation and offer the full transcription as an alternative. In print, use a short caption with the grid and reserve the transcription for an alternate view. On the web, use a short region name and the table's column headers. In student-only Markdown, use one representation or make the alternative opt-in. These are renderer findings from source inspection. The arithmetic and rationale agree at 243/12 = 20.25, and current-hash Sol screen E406 passed after the earlier distractor-explanation repair. The differing solver bands are a difficulty signal from two returns.
+
+## Evidence and limits
+
+Recomputed the three module source digests from the pinned items, blueprint, student files and SVGs. Both actor-specific packet digests for each module and all six verbatim answer-file hashes match the committed seals. The model signatures declare blind returns, and all 152 signed answer rows agree with the pinned keys. Each of the five findings above comes from one solver, and the other solver's corresponding issue list is empty. Preserve the original issue rows, including the ambiguity flags on agreed answers. Key dissenting lines are `[]` for all five. The review used source inspection and the existing signed returns for the accessibility findings, with zero live print, browser or assistive-technology checks.
+
+The five current item and slot hashes agree with the pinned ledger. Other ledger rows in the same modules carry stale item hashes at the pinned commit (r1 q19/q24, r2-lower q07/q08/q11/q13/q18 and m2-lower q01/q06/q09/q10). The module source and packet digests reproduce from the pinned item files and blueprint.
+
+For any revised item, record its current hash above as `supersedes_hash` and use `superseded_dissenting_lines: []`. Preserve the existing signed findings and obtain two eligible independent blind solves on the new hash.

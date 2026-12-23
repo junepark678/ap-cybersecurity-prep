@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: e210cd40a082953316513cc9b6523ccac0bad8ff3ecd49117e249db3f74c07ed
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Equal chances over time make access equitable."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The preparations anticipate a welcome, indicating intention."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The filter reduced hiss, which means it attenuated it."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "A narrow test limits the breadth of the conclusions."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Matching materials support the attribution, but uncertainty about the signature qualifies it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The saucer rejoins the cup and the cook asks about his meal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Labels aided retrieval, trays enabled comparison, and records supplied origin without judging resemblance."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Text 2 treats wind conditions as relevant to rooftop sensor usefulness."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Repeated steps, pauses, and silence emphasize the difficulty and delay."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "A rise with popular presenters at branches without longer hours supports an alternative explanation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "Shoreline-following times are lower at all three sites: 30<42, 38<55, and 40<48."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Subtracting the larger-dose values from daily values gives 14, 14, 12, and 14 mL."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Waiting and patient suggest expectation, consistent with making the landscape less empty."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Both districts have coverage of the same issue in the same seasons, enabling comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The cover highlights late-night service, while reports show no clear boarding change."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A comma separates the introductory dependent phrase from the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma separates the role tenant from its appositive occupation, a baker."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The nonrestrictive which-clause is set off with two commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The specific past time in 2021 calls for the simple past."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The curator is the person checking the inventory, and the sentence has a complete main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "The inverted subject two interviews is plural, so the verb is are."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Conversion was completed before the past comparison began, requiring the past perfect passive."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The inference follows from rail arrivals appearing only after the line opened."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The clean-removing second adhesive meets minimum strength, so a small trial follows logically."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "Scans permit study while the original remains protected except during scheduled demonstrations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "It states the oral history purpose and both free access locations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "The exposed symbols and dates add evidence of the past, while guides explain remaining uncertainty."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

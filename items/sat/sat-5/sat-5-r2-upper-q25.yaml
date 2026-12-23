@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q25
+slot:
+  number: 25
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: synthesize-notes-for-goal
+  concept: hiring-comparison-and-volunteer-method
+  evidence_kind: notes-goal-method-and-comparison-dimension
+  direction: connect-transcription-tagging-to-cross-occupation-comparison
+passage:
+  kind: notes
+  lead: 'The student is writing a short historical profile of a community archive:'
+  notes:
+  - The project began in 2019 to preserve accounts of work at a decommissioned harbor.
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  - Historians compare those tagged passages to study how hiring practices differed across occupations.
+  - The archive has collected 86 interviews from three waterfront neighborhoods.
+stem:
+- type: paragraph
+  text: A student wants to explain both what volunteers do with the interviews and which comparison
+    their tagging enables historians to make. Which choice most effectively uses the notes to meet
+    that goal?
+options:
+  A: The volunteers transcribe interviews and tag job roles, allowing historians to compare hiring
+    practices across occupations.
+  B: The volunteers transcribe interviews and tag neighborhood names, allowing historians to compare
+    hiring practices across occupations.
+  C: The volunteers transcribe interviews and tag job roles, allowing historians to compare hiring
+    practices among the three waterfront neighborhoods.
+  D: The volunteers summarize interviews and tag job roles, allowing historians to compare hiring
+    practices across occupations.
+key: A
+support:
+  quotes:
+  - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
+    roles.
+  notes:
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: "Choice A is correct. It combines the volunteers’ actual work, transcribing interviews and
+    tagging job roles, with the comparison the notes say those tags support: hiring practices across
+    occupations."
+- type: paragraph
+  text: Choice B is incorrect. It gives the stated comparison, but the volunteers tag job roles, not
+    neighborhood names; neighborhood locations describe the interview collection.
+- type: paragraph
+  text: Choice C is incorrect. It names the volunteers’ work accurately, but the notes use those tags
+    to compare hiring across occupations, not among neighborhoods.
+- type: paragraph
+  text: Choice D is incorrect. It names the right tags and comparison, but volunteers transcribe
+    interviews rather than summarize them.
+distractors:
+- option: B
+  error: wrong-tag-field
+  note: The notes say volunteers tag job roles; neighborhood locations describe where interviews were
+    collected.
+- option: C
+  error: collection-location-as-comparison
+  note: The notes compare hiring across occupations; the three neighborhoods describe interview
+    collection locations.
+- option: D
+  error: task-method-mismatch
+  note: Volunteers transcribe the interviews and tag job roles; the notes do not say they summarize
+    the interviews.

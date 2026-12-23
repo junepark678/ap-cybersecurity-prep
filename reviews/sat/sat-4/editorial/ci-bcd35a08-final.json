@@ -1,0 +1,628 @@
+[
+  {
+    "item": "sat-4-r1-q01",
+    "item_hash": "bea74c61e3aa59c5a7eb3dd4bb69fece4f0d6099df119ebad11dcea46eab2ecf",
+    "slot_hash": "12456e0ec369d59aeab7403628e3d9004a2f17dd91d5adcd01a9ff81b0fe7183",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A fits the reduced daytime exposure and moisture loss. The other verbs supply no supported function of the leaf movement.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q02",
+    "item_hash": "f97f92bb1a03e4d18ae84bc4462a1d4f65b848406f316842636f88a9020f6632",
+    "slot_hash": "8f208087a52c02a2b56d7d390e04b0c18188d969f28c644ee6b7e348ad81caba",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "D tracks the clock across three changes in the narrator's view. C borrows the clock's literal function and lacks a measure of her attitude.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q03",
+    "item_hash": "bf09307377a5027fe35f6ef1bb1d37b9294e09ebc266da478c9466effd282d91",
+    "slot_hash": "b377029a733caadaa95b0059f0b849579ce1853e6ee175087ae9d2be567f9fad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is correct, but sat-5-r2-lower-q02 uses translation to bring in absent voices and keys the same 'broaden participation' phrase.",
+    "findings": [
+      "Replace the translation and new-participants setup or change the tested meaning. Form 5 keys 'broadening participation' with 'restricting' as a distractor as well."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q04",
+    "item_hash": "96d3fe5254fca0ef4e9979ce07e20cac93843e52c57e5d71dcefe9c76de19ca8",
+    "slot_hash": "c96b1c26254772505ca34c0be7c8f82e36279dadc1898ff38c49fb34c6ff6926",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "C follows from the dated descriptions and the outer pigment layer. The evidence places the border later without implying harm or diminished value.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q05",
+    "item_hash": "4e69040bfd3fb8fae3b1fe374ee821456a8e8b07ddcf25edfa479eda59af22ad",
+    "slot_hash": "2634eea1693749a3dc66e67299c33052355da01a57129cf3936df01ee0ee7cdd",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A is correct. The rationale cites controlled light and nutrients as evidence against size or supply differences, although initial size and water supply were never shown equal.",
+    "findings": [
+      "Explain A through the earlier drying and recovery and the later response. Equal light and nutrients control only those two inputs."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q06",
+    "item_hash": "cffe6eb2d3fc14b94cfd15f64a1e0a275cd87fbef87dc0ca76fdd667d5eb8ddd",
+    "slot_hash": "860150f9bbaefe4d256136502bb252cb16b79181faafc03ed092aebafcc95b29",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A accounts for the opening inventory, imagined departures and return to the same table with a changed emotional impression.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q07",
+    "item_hash": "542940c36a8a6192dac929be79a9bfa4aac91981c94bc6ff0673d654477b470a",
+    "slot_hash": "dee70187bd5a84901d198336a5a6d72784691cd98ebda2a735d19c1e574fa9d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "B preserves the sequence of petitions, testimony, route choice and halted construction. A, C and D require events or causal claims the passage never reports.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q08",
+    "item_hash": "fcfba7d6566b47fa7b4bdbf6928363c5e7ab5cf878223ca021a8b5bfea8dc620",
+    "slot_hash": "2dcb8c7f81e5855cb011662e5436f1c3587cb123f8ce3b0698799985d8317d03",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A, C and D all answer the question from Text 2. A and C explicitly favor ownership, and D expresses the concession and warning.",
+    "findings": [
+      "A does not exclude original use, contrary to its rationale. C makes no claim about a sequence or exhaustive list of owners, contrary to its rationale.",
+      "The student data carry Text 1 and Text 2 both as labels and as prose prefixes. Use a single label per passage to avoid repetition where both fields are rendered."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q09",
+    "item_hash": "69faa3c7247bda39c26bcd323ffe61ccfa4d6792d3ea51fb4eb9cb61352124b6",
+    "slot_hash": "3783e32beebee8e1488ae701807a5865267ac70f9d1018f17a6f6b39495d59f5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D follows from the comparable coating thickness and the pine wraps' higher mass retention. The experimental passage is assigned to literature.",
+    "findings": [
+      "Use a literature passage for the frozen subject slot or correct the subject assignment through the form process."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q10",
+    "item_hash": "813b0ae292dc85222262d23fe762fc813e2b1efb93f8b743483b53c6bc1040dd",
+    "slot_hash": "a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A repeats the stated trap-position switch and violet advantage. It supplies no new evidence about light reach, and D introduces a possible power confound.",
+    "findings": [
+      "Replace A with new evidence that distinguishes wavelength attraction from unequal illumination or lamp reach.",
+      "The D rationale describes a common power source, although D specifies more powerful batteries for the violet lamps. The C rationale also describes a shared weather effect, while C specifies a reversal between lamps."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q11",
+    "item_hash": "d885ba47ea5f5b81a9f9fa0c60d90d39d35db80eba165dbbc9a0386e6b787397",
+    "slot_hash": "53137564e9d724fdb8596430c532099b568863f74bc3a7226fb473cb6c3da35d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D captures color preservation over speed. The rationale calls the labels brittle, although the adhesive was brittle. The museum conservation trial also falls outside the assigned history/social-studies topic.",
+    "findings": [
+      "Correct the trial summary to identify brittle adhesive and the comparative risk of paper discoloration.",
+      "Align the specialist conservation passage with the frozen history/social-studies subject slot, or use a passage in that subject."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q12",
+    "item_hash": "0d116ad747da9504ebd08df50418c88228194497e26fd368a1d4187258ddb092",
+    "slot_hash": "0c95759e446b6cd6246af42cc68f3637077b6c823f9625a37090123e3b04cf37",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "C correctly gives both cocoa-husk values and an accurate comparison. B has accurate straw data but misses the goal. The table alternative includes both measures and every row.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "d7d2d822f7754bb9a9009a697b9078752af791a451428e95ef9a21b67c484040",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "The graph shows gains of 30, 30 and 5, but nothing identifies which stops have racks. B is conditional on an unstated mapping.",
+    "findings": [
+      "Identify rack status for A, B and C in the student materials and accessible description. The supplied support only repeats the hypothesis.",
+      "The 285-by-1404 SVG gives a three-category chart a very tall layout. Compact it and preserve readable labels and grayscale differentiation.",
+      "The C rationale calls the three stop categories series. There are two series, Before lane and After lane."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q14",
+    "item_hash": "cf5e51802c8a17d7fb2e18a936402087c7d4786996c746a3d60312881ba7f923",
+    "slot_hash": "042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C explains file integrity and delayed playback, while the stem asks about the archive's response. The closest explicit response is keeping the old server online.",
+    "findings": [
+      "Ask about the evidence for slow access or make the keyed response describe why staff kept the old server available.",
+      "The passage is about an archive's technical migration and indexing. The assigned literature subject needs a suitable passage or a subject correction."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q15",
+    "item_hash": "ab08881b6fed1a06df93fd952812501ef774d80b299d5c7faa4cc6defcd2198d",
+    "slot_hash": "49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B gives movement and its limit, but A's 'may have permanently left' is also supported as an unresolved possibility. The rationale treats A as claiming permanence.",
+    "findings": [
+      "Rewrite A or ask which statement captures both what recapture shows and what it leaves open.",
+      "The wildlife recapture study is science and is frozen as history-social studies."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q01",
+    "item_hash": "31515b132a87a9c24ef2ac10b5c583a855ed27ec196d18434166e24c1b1a2674",
+    "slot_hash": "5faa171a0a1d5708fde119ac2daf2fce7c6efe1589e8c4ce06e958de040ae2c7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is correct. The support repeats the blank, and the rationale for A addresses eventual abandonment instead of the immediate overlap between methods.",
+    "findings": [
+      "Quote the handwritten cross-check period and the eventual end of duplicates. Use the contemporaneous handwritten copies to explain why 'did not immediately preserve' fails."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q02",
+    "item_hash": "36b2b0ad3f47c4be60351a3ac603bbbbb50220af98811910bbb3e64d67b1e664",
+    "slot_hash": "edb2a2ec3de0f682a99cdd4d28b6db74bb4ddc0447aa9e781b75f1cb57b42449",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "B fits the dome's brief radiance in the last orange light. A would require irregular light, which the scene does not describe.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q03",
+    "item_hash": "a9b5693e8080c48a2a62d722abe39e577df6e56817c56adbff75a786c1bc81f7",
+    "slot_hash": "919ac58dc2075be039f3e246884c2ea9ff7d05dcc48743fb9b27daa7399abd12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A correctly expresses the effect of the omission, but this is a logical-transition item in the contextual word-choice skill RW-C-01.",
+    "findings": [
+      "Change the task to contextual word choice or use the transition skill for this stem and option set."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q04",
+    "item_hash": "e2e64a20e386c91cdc2b8d163be549e7fa2241b0a27d35c7830dfd9b3f53027c",
+    "slot_hash": "839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is the precise word, and the clause following the blank directly defines it by denying protection under every stress. The other choices make the frozen hard target doubtful.",
+    "findings": [
+      "Use a less explicit gloss or closer word-choice distractors. The tolerance-with-limits framing also recurs in sat-2-r2-upper-q03 and sat-5-r1-q03, with different answers."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q05",
+    "item_hash": "a51505fbbeb8a97977a121dad066e2e5b2d909553096a86215c4933b4c129526",
+    "slot_hash": "ccbcc53b277bb53cc5b22c370589f43bb095cf76dc5e774243b05857d17128e8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "C captures the passage's shift from travel trouble to shelter and a pause. D invents a preference about where the group meant to go.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q06",
+    "item_hash": "0ddbb2dc7b31072fc08eb643ba61446c375e506200ff5d3047c23d38ff3ae93a",
+    "slot_hash": "79a39822ef1cc148b5ed2516fcbd464728c514cb880fde534972fa29c8626e71",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C correctly follows the flooding, mapped reason for raising curbs and improved outcome. The supplied rainfall-log sentence alone gives none of that sequence.",
+    "findings": [
+      "Use support from the map's identification of low curbs and harbor water and the decline in indoor flooding despite unchanged rainfall."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q07",
+    "item_hash": "db4205cf6129de7a9dff35a47c0aa488ddd7a30e7974048e8e580afa5bc92b3c",
+    "slot_hash": "ab17eecb1d76fd27d10637498f969d8bebaf4a6c8f719946c360f1a392441b19",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A preserves the educator's support for maker audio and her condition that it send attention back to the object. D conflicts with that stated aim.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q08",
+    "item_hash": "6037da837680e355a18bce44a947984a0ddcef6790a77d1b7fdfb83ea9be8104",
+    "slot_hash": "1864d3763a221a8bbe1374335f759f036e2d16e59b8be6c9a8b221ae7086f25e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B is supported by Mara staying at the glass and speaking softly. The question asks students to infer unstated intent, a closer fit for RW-I-02 than assigned RW-I-01.",
+    "findings": [
+      "Retarget the item to a central idea or stated detail for RW-I-01, or align the frozen skill with the motivation inference."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "8d31a896a44e345e7a660ce5c01393f68d10ce6a0ed562b1b7c3a70217409ad1",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B states the heating and cooling results accurately, but the setup applies coating to the panels before introducing an untreated group in the result.",
+    "findings": [
+      "Identify matched treated and untreated groups in the setup. Add the slower warming result to the support, which currently quotes only the cooldown."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q10",
+    "item_hash": "1e9d7989a6e2d7d29c9b5ee588e584d056af75e7dd42b78ea8d3e388c5965d9d",
+    "slot_hash": "e159ead9ebc859a245bb84962c1c2e94a6b6079abab7ed7901772935e9eea239",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A accurately connects resolution to faint marks and comparisons over time. The option on fog alone is contradicted by mechanical inspections.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q11",
+    "item_hash": "ac32072c38679e6dcc71f256eecfdb4f36f8675aad164b434af3916835ac6d8c",
+    "slot_hash": "fbee7377751653236cfd232a21deec6ef51de6c6af70f7141d953746ec8583ab",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "B connects the maps' drainage evidence to Chen's revised design. D reverses the timeline by placing the mapping after construction.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q12",
+    "item_hash": "ce13e8b69489b694bc921365601b14c4f015e65fe477f93cdeaed552edd165e4",
+    "slot_hash": "e85e6b5535b9786810bd3dee199fae3e3c19477c09f4c26d55f867ed183e1a22",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C is correct because Alder gained 9 pairs and Birch gained 7. The stored support cites common survey methods instead of the endpoints, and the SVG is 315 by 892.",
+    "findings": [
+      "Cite the first and fourth graph values for both series. The true statement in A is an effective distractor because it names the smaller gain.",
+      "Compact the unusually tall plot and preserve distinct line styles, shared-start markers and the full text data."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q13",
+    "item_hash": "7f412aa272db103ca27f863426ccafa063bf3272bcb1375a0989fbb7bc728725",
+    "slot_hash": "65453cac1d11f8491baa2555753109fc74b7020caba420feb0fe20c65d7f1d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "C uses on-time shares of 90%, 75% and 80%. A is the raw-count lure. The computation is feasible with the frozen calculator setting and the table alternative gives all counts.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q14",
+    "item_hash": "770405531413e22ec8974ea4dc94817fff34c6eae3f3c633a7d9b6e8364ed86a",
+    "slot_hash": "2c1b04864337a97eb37794f6a973f61c771c486014d7526c6e74ace070474b8f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "A follows from the request to check storage before judging the seeds. The volunteers treat storage as a plausible explanation for slower sprouting.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q01",
+    "item_hash": "49a0dad458bc39e7226cb80074c809683b87b4149bc716c14f66e96ca154c7cc",
+    "slot_hash": "84c7259a9bf5ac19cb8a01ab5a47c7c68908a7a756f973b042652a1f22a7e0dc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "B fits the smaller weekend trial before deciding on a second ferry. C would treat the temporary deferral as a dismissal.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q02",
+    "item_hash": "062c91af335b12e357e1a27274d9594c5f1237546c1f57b7a1a37f4c2807bef6",
+    "slot_hash": "75d05adc4de3ac0325c652de3fd59b6d4b8f6bbd8d509a0007cf30b88a044c93",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "D fits repeated listening, anticipating the passage and joining its rhythm. A is possible early in the story, while B and C miss the shift.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "a5f32df4ec1909de16e4beee7920e34091347310538536d4a4612f65eb57f963",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B reflects the tentative stage of the trial. The text calls the material provisional, while the rationale defines a provisional conclusion.",
+    "findings": [
+      "Make the tentative noun the recommendation or approval for use so that all insertions address the same referent."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q04",
+    "item_hash": "46d346a98c4d0d091dbf8131ea4059b2dcf277aec73d3c406a8bedf7d6acc466",
+    "slot_hash": "37b84bad03ebe07a760840efd8c8c525d80d15a5ac8b352eab4c6f1ce7aafb6c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "D integrates point-by-point timing and area-wide coverage. B is the apparent conflict the second clause explains. C misses the complementary information already available.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "c913a86671a27fbbe8269e9ebdb58164f62dc1e5dc0df2b5b7447b502e1984cf",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C repeats the final-sentence access-versus-habitat tradeoff. The applied council decision reads as civic/environmental exposition in the frozen literature slot.",
+    "findings": [
+      "Use the passage to ask about the purpose of introducing the pollinator evidence, or provide a next-paragraph choice that requires interpreting several details.",
+      "Vary the task from the adjacent upper q06. Both ask for the next paragraph and cue the answer with the final sentence. Match the passage to the intended subject."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q06",
+    "item_hash": "8d0e65f259178da279fa48ac254c48b4668852369b4c98bc9fdd776888d0b4b9",
+    "slot_hash": "ce6177c85c5bd6f3284695e7f7bdcc5ef80897069510c3e581539f8551806bb9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D closely echoes the historian's final cue and is the only choice to address both behaviors. The adjacent upper q05 uses the same next-paragraph pattern.",
+    "findings": [
+      "Use plausible alternatives about the policy's effects that require preserving the relation between evidence and purpose. The current options make the frozen hard target doubtful."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q07",
+    "item_hash": "571356555916d16d7d78fd6150fb73adeb1fc2c3d47e18577a0ac5db2b2ddc21",
+    "slot_hash": "0b221664627594ecf3a528cd186ecac27452dbf6522baef86019a359f5ed7f30",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "pass",
+    "note": "C credits the drop-in orientation and recognizes the remaining booking barrier to tool use. A omits a stated feature, and D invents an objection.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q08",
+    "item_hash": "eea97a33d0c8abf7703bfe53ffcf4aedb4566739c19a863f38c25809229e6a84",
+    "slot_hash": "9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C correctly summarizes the test-patch comparison and adjustment. The D rationale says D copied an earlier repair, which belongs to distractor A.",
+    "findings": [
+      "Explain D by correcting its reversed sequence. The distractor metadata already describes the right error.",
+      "Replace the clipped opening support with the protected pigment comparison and the patch adjustment. If retaining the inference stem, ask what Mina's procedure suggests about her priorities."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q09",
+    "item_hash": "e628ba0f29f9c1fc961b491fac6d5fa5ac199b6d60da34a535da8d8f8ebb3430",
+    "slot_hash": "fca801b2df965242e90b27abef7c5dd8f0d991bfcd404b863ff8c6ae6903f0d3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "A accurately reports the salt association and causal limit. The student-facing rationale assigns the errors for B, C and D to the wrong letters.",
+    "findings": [
+      "B claims causation, C generalizes to field yield, and D claims the compound was absent. Align the rationale with the already-correct distractor metadata.",
+      "Replace the clipped experiment introduction with the reported changes in roots and compound levels plus the explicit causal caveat."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q10",
+    "item_hash": "332d1d9c2ee9e239b3160b7383d8ca7b0dc2ec2bb690e9c1f3bbfa7622063992",
+    "slot_hash": "d29b8271295ffbebd599e0626d10c4d9c015d5ea6725d4c116408dcd4a9f3581",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "C is the only reported finding, but flood-linked costs support the seasonal idea only indirectly and do not establish an advantage for measured flow.",
+    "findings": [
+      "Either ask what supports the seasonal aspect or supply a report finding linking measured flow to sediment or dredging costs independently of gate width.",
+      "The C rationale infers that gate width poorly tracked costs from evidence concerning floods and operation. The clipped support only states the existing fee policy."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q11",
+    "item_hash": "5215ad8cc830ad39602d25ee5d682c70242169b91cf6bb6f371eedcc09fbfc93",
+    "slot_hash": "cae6c4b975dd08980da033d3a63b3f5160a472ee500ac07917df83e532c6a94c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D is a valid main idea, but the main-idea stem is a closer fit for RW-I-01 than assigned evidence skill RW-I-03. The clipped opening quote misses both observations and study limit.",
+    "findings": [
+      "Ask for evidence supporting the trial's reported limitation or use the central-ideas skill. Cite the vent response, flat maps and absence of a comparison."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q12",
+    "item_hash": "981faa1dab1e5768e984fb6592923a9eb1af0fabca26acc33efbac8a8bb57946",
+    "slot_hash": "88c3c5f9c0ab8a543a08bfee76c077499cb6a184ea10a3ee8154dfb7379da37b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B correctly identifies 25°C and the tie at 28°C. The first 30 label overlaps the y-axis title line, and the support is a clipped setup fragment.",
+    "findings": [
+      "Separate the shared 30°C label and y-axis title. The long description correctly includes each series and both shared readings.",
+      "Use the graph minima and endpoint to support the correct answer. Explain D with the two observed minima, 25°C and 27°C."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q13",
+    "item_hash": "00bd1d82f25b4c6673c3e44331055fc6d880d0d482a3a6873236483ecdb5e2e5",
+    "slot_hash": "da55ea1ee9aaef5a4f3335c39979c7ff03a2074d6309a1730ad75b01dbcf5d78",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "B is an unambiguous direct lookup of 46 leaflets. The frozen hard slot is weakly supported, and the introduction claims three description methods that are never presented.",
+    "findings": [
+      "Add a meaningful comparison using leaflet counts and meeting dates or use a difficulty level appropriate for a single-column maximum.",
+      "Remove or develop the unused three-method setup. Replace the clipped introduction support with the relevant table comparison."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q14",
+    "item_hash": "7c073b011481f14b973e47bda8cc4aed3a93c20bebad3cf96c8981ed2edca40d",
+    "slot_hash": "469f58b3e4438b5197c3d243a4d9254e964872f6c0f7af3233aee3e1bc2f9479",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bcd35a0892d01fe43026fe1010ed182789be2e88",
+    "verdict": "revise",
+    "note": "D repeats the observed gust and the proposed equipment. The inference the stem invites is that calm-weather cooling did not establish reliable operation in wind.",
+    "findings": [
+      "Make the key express the purpose of the wind trial. Replace clipped opening support with the gust and the stated limit of the earlier trial.",
+      "The engineering test is exposition about thermal and wind performance. Align it with the assigned literature subject or choose a suitable subject slot."
+    ]
+  }
+]

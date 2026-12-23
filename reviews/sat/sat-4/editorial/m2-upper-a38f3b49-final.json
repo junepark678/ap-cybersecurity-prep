@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-4-m2-upper-q05",
+    "item_hash": "2d7720a3723a74657b3e8c734f2ada6de6318bf4f0addf289df1260df13424cf",
+    "slot_hash": "b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "a38f3b491f3e8fe3f5f5e8a53b9d8bf9f2f25c61",
+    "verdict": "pass",
+    "note": "A lies entirely in x > 6. B is increasing below the axis, C decreases above it, and D spans the vertex. Both figure presentations supply the crossings and turning point.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q17",
+    "item_hash": "e16e9798d286525ae85708569480f0f61c97df5dcf4859746bc077e5018590e9",
+    "slot_hash": "db8a4c093e7848a8bd2f74bf1fec49c66abc9aa01fad260d90e0a1604ad24f5c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "a38f3b491f3e8fe3f5f5e8a53b9d8bf9f2f25c61",
+    "verdict": "revise",
+    "note": "A is (−9/11, 3]. sat-3-m2-upper-q08 repeats the same stem and ordered algebra, including the negative-division step and a left-ray distractor. Only the constants and endpoint inclusion pattern change.",
+    "findings": [
+      "Replace the two-inequality template with a different M-A-05 task that still fits the frozen hard slot. Rebuild options so the solution no longer follows the same negative distribution, negative division, simple upper bound, and interval assembly sequence as sat-3-m2-upper-q08."
+    ]
+  }
+]

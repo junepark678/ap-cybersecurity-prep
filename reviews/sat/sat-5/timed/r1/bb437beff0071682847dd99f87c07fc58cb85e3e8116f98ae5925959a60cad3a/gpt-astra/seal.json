@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "form": "sat-5",
+  "module": "r1",
+  "source_sha256": "bb437beff0071682847dd99f87c07fc58cb85e3e8116f98ae5925959a60cad3a",
+  "packet_sha256": "92df4616b5fda6d019f381619a5066bbdd10545415b42b3726c47bc1be1ff099",
+  "solver": {
+    "model": "gpt-6.3-astra",
+    "line": "gpt-astra",
+    "family": "openai"
+  },
+  "answers_sha256": "8bcbe71171d1f78295e90f2d754509c8a233a2f191f65a7eb2d27a0134e96508"
+}

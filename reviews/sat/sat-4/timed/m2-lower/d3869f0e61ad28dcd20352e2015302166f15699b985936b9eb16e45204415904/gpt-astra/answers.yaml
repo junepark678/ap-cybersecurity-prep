@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: c5d9039997e7aaa40709bec6b35ec34512f94c41f55dad4142db58839e372b78
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distributing gives 8x + 12 - 2x, which combines to 6x + 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations cancels y and gives 3x = 18, so x = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Circumference equals π times the diameter, so the boundary measures 22π meters."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "There are 1,000 millimeters in a meter, so 3,500/1,000 = 3.5 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The labeled point (−2.5, 9) gives output 9 for input −2.5."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "figure", "detail": "The stem describes the decreasing branch, but the graph also includes the increasing part from x = −5 to −3.5. The marked point is clear."}]
+- number: 6
+  answer: "B"
+  reasoning: "A loses 5x liters and B gains 2x liters. Strictly less gives 87 - 5x < 24 + 2x."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Factoring gives (x - 7)(x + 2) = 0. Of the roots 7 and −2, only 7 is positive."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtracting 5 gives 3x = 24. Dividing by 3 gives x = 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Area is length times width, or 3 × 11 = 33 square centimeters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Graphing both functions shows crossings at x = −0.5 and x = 4.5. At the positive crossing both outputs equal 12.25."
+  elapsed_seconds: 13
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The rate is (23 − 11)/(6 − 2) = 3 kg per minute. From the initial 5 kg, gaining 45 kg takes 45/3 = 15 minutes."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The reduced price is 80 × 0.85 = 68 dollars. Applying tax gives 68 × 1.08 = 73.44 dollars."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Distribute both factors to get 6x − 8 + 5x + 10 = 11x + 2."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle is the sum of the two remote interior angles. Angle QPR is 125° − 40° = 85°."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "The slope is −4/7, so increasing x by 7 decreases y by 4. The y-coordinate of Q is 11 − 4 = 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substitution gives f(5) = 3(3²) + 4 = 31 and f(0) = 3(−2)² + 4 = 16. Their difference is 15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Expanding gives 8x − 12 < 3x + 28, hence 5x < 40 and x < 8. The strict inequality makes 7 the largest integer allowed."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "Graphing y = x² and y = 4x + 9 and zooming in on the positive intersection gives x ≈ 5.606, which rounds to 5.6."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Of 6 + 14 = 20 participants who received a reminder, 6 attended. The fraction is 6/20 = 0.300."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The mast height is 24 sin(30°) = 12 m. The cable is the hypotenuse of the second triangle, so its length is √(12² + 16²) = 20 m."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The numerators simplify to 6x − 6 and 3x + 1. Multiplying by 6 gives 12x − 12 = 9x + 3, so 3x = 15 and x = 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The inner expression expands to x² + 2x − 8. Multiplying by x − 2 gives x³ + 2x² − 8x − 2x² − 4x + 16 = x³ − 12x + 16."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

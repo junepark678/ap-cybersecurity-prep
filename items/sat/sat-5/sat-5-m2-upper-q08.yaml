@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q08
+slot:
+  number: 8
+  module: m2-upper
+  domain: M-A
+  skill: M-A-02
+  difficulty: medium
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 95
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-input-from-output-change
+  concept: linear-functions
+  evidence_kind: labeled-points
+  direction: find-input
+stem:
+- type: paragraph
+  text: The graph is a straight line segment. At horizontal position −2, vertical position is 10 inches. At what horizontal position is the vertical position 4 inches greater? Negative vertical positions are below the reference line.
+- type: figure
+rationale:
+- type: paragraph
+  text: "The labeled point is (−2, 10). A vertical position 4 greater is 14. Along the segment, each decrease of 1 in input raises the output by 2, so the input must decrease by 2: −2−2=−4."
+distractors:
+- value: '4'
+  error: reports-output-change
+  note: Confuses the output increase with the input change and reports 4.
+- value: '-2'
+  error: reports-signed-input-change
+  note: Reports the signed change of −2 without adding it to the initial position of −2 to get −4.
+- value: '0'
+  error: moves-in-wrong-direction
+  note: Moves in the wrong direction and adds 2 to the labeled input, reporting 0.
+skeleton: Compare outputs on a decreasing linear segment and infer the input from an output change.
+params:
+  reference_x: -2
+  reference_y: 10
+  increase: 4
+  slope: 2
+  intercept: 6
+task: At what horizontal position is the vertical position 4 inches greater?
+bindings:
+- in: stem
+  text: The graph is a straight line segment. At horizontal position <<reference_x>>, vertical position is <<reference_y>> inches. At what horizontal position is the vertical position <<increase>> inches greater? Negative vertical positions are below the reference line.
+- in: figure
+  at: curves.f.expr
+  text: <<intercept>>-<<slope>>*x
+key:
+- '-4'
+figure:
+  spec: figures/sat-5-m2-upper-q08.fig.yaml
+  svg: figures/sat-5-m2-upper-q08.svg
+  alt: Graph of the curve f on the interval from x = −6 to 4, with 3 marked points.
+  long_description: Reading from left to right, the curve f starts at (−6, 18), falls to (4, −2). The curve f crosses the x-axis from above to below at x = 3. The curve f has the marked points (−6, 18) (labelled), (−2, 10) (labelled) and (4, −2) (labelled).

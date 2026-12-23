@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q11
+slot:
+  number: 11
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 90
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-trend-with-exception
+  concept: lecture-attendance-rises-falls-rises
+  evidence_kind: bar-graph
+  direction: increase-decrease-increase
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian compared attendance at four evening lectures to examine whether later
+    start times coincided with larger audiences. The lectures were held at the same venue, and the
+    historian notes that the small series cannot show that start time alone caused attendance to
+    change.
+stem:
+- type: paragraph
+  text: Which choice compares the changes in attendance across the three successive time intervals?
+options:
+  A: Attendance rose by 13, fell by 5, then rose by 4; the final rise exceeded the initial rise.
+  B: Attendance rose by 13, fell by 5, then rose by 4; the final increase nearly restored the earlier peak.
+  C: Attendance rose by 13, fell by 5, then fell by 4; the last lecture remained above the first.
+  D: Attendance rose by 13 overall, so each later start brought a larger audience.
+key: B
+support:
+  quotes:
+  - small series cannot show that start time alone caused attendance to change
+rationale:
+- type: paragraph
+  text: Choice B is correct. The counts change by +13, −5, and +4. The final increase recovers most, but not
+    all, of the five-attendee dip from the earlier peak.
+- type: paragraph
+  text: Choice A is incorrect. Its three changes are correct, but the final increase of 4 is smaller than
+    the initial increase of 13; it recovers most of the dip without exceeding the first rise.
+- type: paragraph
+  text: Choice C is incorrect. The count rises from 50 to 54 in the final interval; it does not fall.
+- type: paragraph
+  text: Choice D is incorrect. The net increase is 12, not 13, and the intermediate counts do not rise
+    at every later start; the small series also cannot establish causation.
+distractors:
+- option: A
+  error: reverses-increase-size
+  note: The final increase of 4 is smaller than the initial increase of 13.
+- option: C
+  error: reverses-final-change
+  note: Attendance rises from 50 to 54 in the final interval.
+- option: D
+  error: net-and-causal-overclaim
+  note: The net increase is 12, and the sequence includes a dip; the graph cannot establish that start time caused changes.
+figure:
+  spec: figures/sat-3-r2-upper-q11.fig.yaml
+  svg: figures/sat-3-r2-upper-q11.svg
+  alt: 'Bar graph: Lecture attendance by start time. The horizontal axis shows Start time, with
+    the categories 5h30, 6h00, 6h30 and 7h00; the vertical axis shows Attendees from 0 to 60. It
+    shows Attendees.'
+  long_description: 'Attendees by start time: 5h30: 42; 6h00: 55; 6h30: 50; 7h00: 54.'

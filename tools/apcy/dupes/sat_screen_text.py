@@ -13,6 +13,11 @@ from apcy.dupes.normalize import RegistryMasks, block_lines, formula_tokens
 from apcy.sat_items import passage_blocks, stem_blocks
 
 _FORMULA = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+# A standalone polynomial at the end of an equivalence question is sometimes
+# authored in plain text. Match only the arithmetic, leaving prose and TeX alone.
+_PLAIN_POLYNOMIAL = re.compile(
+    r"(?<=equivalent to )(?=[^?]*[a-z])([0-9a-z+*/.^{}() -]+)(?=\?$)"
+)
 _TEX_TEXT = re.compile(r"\\(?:text|mathrm)\s*\{([^{}]+)\}")
 _GROUPED_NUMBER = re.compile(r"(?<![\d.])\d{1,3}(?:(?:,|\{,\})\d{3})+(?!\d)")
 NUMBER = r"(?:\d+(?:\.\d+)?|\.\d+)"
@@ -101,7 +106,11 @@ def tokenize(text: str, masks: RegistryMasks | None) -> Text:
     templates: list[tuple[str, ...]] = []
     equations: list[tuple[str, ...]] = []
     quantities: list[str] = []
-    for index, part in enumerate(_FORMULA.split(_fold(text))):
+    folded = " ".join(_fold(text).split())
+    match = _PLAIN_POLYNOMIAL.search(folded)
+    if match and re.search(r"[+*/^-]", match[1]) and not re.search(r"[a-z]{2,}", match[1]):
+        folded = folded[: match.start()] + r"\(" + match[1] + r"\)" + folded[match.end() :]
+    for index, part in enumerate(_FORMULA.split(folded)):
         if part is None:  # one capture for each TeX delimiter pair
             continue
         if index % 3:

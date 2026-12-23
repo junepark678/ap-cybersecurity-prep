@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "a11edd65188daea5597fbde26f11f986a0794d5fd9e3906ca117cee76a81186d",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b22a8b259df48cdb5772a394bd00a96a2138fd67",
+    "verdict": "pass",
+    "note": "A supplies the present counterfactual result in progress. The clinic establishes actuality, and “right now, midway” rules out D’s completed hypothetical result. B is an actual present, and C needs a past reference point.",
+    "findings": []
+  }
+]

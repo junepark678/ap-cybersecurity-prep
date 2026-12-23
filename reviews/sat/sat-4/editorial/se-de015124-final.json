@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r1-q16",
+    "item_hash": "a2da08ba03d6ea94af4ffcd93213565d6535f2bcbbc76a7d325b4b1c866c7642",
+    "slot_hash": "dae35e1aed7ff065c3c96be06ecb77e4435056625d4aea2b241e91456feff2a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "de01512493b4ea46f85677c593a116298b19bbf3",
+    "verdict": "pass",
+    "note": "A keeps the purpose infinitive attached to “check.” B requires an independent clause, C interrupts the purpose construction, and D creates a fragment. The display is intelligible from text and the item fits easy RW-S-01.",
+    "findings": []
+  }
+]

@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-lower-q10
+slot:
+  number: 10
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-selection
+  concept: cumulative-rinse-effect-on-mural-fragments
+  evidence_kind: matched-control-residue-results-after-repeated-cycles
+  direction: identify-treatment-specific-delayed-effect
+passage:
+  kind: text
+  paragraphs:
+  - A conservator tested whether a short rinse would remove salt from fragments of a painted wall.
+    She rinsed one group and kept a matched group dry, measuring salt residue after each group had
+    dried. The groups showed similar residue at first, so she considered whether the rinse's effect
+    might emerge only after repeated cycles.
+stem:
+- type: paragraph
+  text: After three rinse cycles, which result would most directly support the conservator’s interpretation?
+options:
+  A: After three cycles and drying, rinsed fragments had less salt than matched dry controls.
+  B: After three cycles and drying, rinsed fragments had more salt than matched dry controls.
+  C: After three cycles and drying, rinsed fragments had the same salt residue as matched dry controls.
+  D: After three cycles and drying, rinsed fragments had less salt than at first, but the dry controls had fallen by the same amount.
+key: A
+support:
+  quotes:
+  - The groups showed similar residue at first
+  - might emerge only after repeated cycles
+  - measuring salt residue after each group had dried
+rationale:
+- type: paragraph
+  text: Choice A is correct. The rinsed fragments have less salt than the matched controls after the same
+    three cycles and drying, directly supporting the interpretation.
+- type: paragraph
+  text: Choice B is incorrect. More salt in the rinsed fragments would indicate an increase relative to controls,
+    opposite the proposed salt-removal effect.
+- type: paragraph
+  text: Choice C is incorrect. Equal residue after three cycles gives no evidence that the rinse has a delayed
+    effect relative to the controls.
+- type: paragraph
+  text: Choice D is incorrect. Both groups improve equally, so the result attributes no additional change to rinsing.
+distractors:
+- option: B
+  error: effect-in-opposite-direction
+  note: More residue in the rinsed group contradicts the proposed removal effect.
+- option: C
+  error: no-between-group-effect
+  note: Equal residue after three cycles does not support a rinse-specific delayed effect.
+- option: D
+  error: shared-change-misattributed-to-treatment
+  note: Equal decreases in both groups do not show an effect attributable to rinsing.

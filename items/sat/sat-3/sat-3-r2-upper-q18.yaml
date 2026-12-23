@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q18
+slot:
+  number: 18
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: colon-introduces-direct-question-after-decision-verb
+  evidence_kind: sentence-structure
+  direction: introduces-direct-question
+passage:
+  kind: text
+  paragraphs:
+  - The harbor archive holds two copies of a 1912 toll schedule, but one lists a fee that the other omits. The council will review the discrepancy at its next meeting. The clerk has compared the copies with the original ledger. ______
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 'The chair asked: Did the clerk, who checked the original ledger, copy the fee correctly?'
+  B: 'The chair asked, Did the clerk, who checked the original ledger copy the fee correctly?'
+  C: 'The chair asked: Did the clerk who checked the original ledger, copy the fee correctly?'
+  D: 'The chair asked; Did the clerk, who checked the original ledger, copy the fee correctly?'
+key: A
+support:
+  quotes:
+  - The clerk has compared the copies with the original ledger.
+  - 'The chair asked: Did the clerk, who checked the original ledger, copy the fee correctly?'
+  convention: direct-question-lead-in-and-interruption-commas
+rationale:
+- type: paragraph
+  text: 'Choice A is correct. A colon works after the complete lead-in “The chair asked” to introduce the direct question. The clause “who checked the original ledger” is supplementary and is enclosed by paired commas.'
+- type: paragraph
+  text: 'Choice B is incorrect. Its comma does not properly introduce the direct question, and the supplementary clause is left open: it needs a closing comma after “ledger” before “copy.”'
+- type: paragraph
+  text: Choice C is incorrect. Although the colon introduces the question, the lone comma before “copy” improperly separates the subject “the clerk” from its predicate. A supplementary reading requires paired commas around “who checked the original ledger.”
+- type: paragraph
+  text: Choice D is incorrect. A semicolon cannot separate the complete lead-in from the direct question, even though the supplementary clause is correctly set off by commas.
+distractors:
+- option: B
+  error: comma-before-direct-question-and-unclosed-interruption
+  note: A colon works after the complete lead-in; the supplementary clause also needs a closing comma after “ledger” before “copy.”
+- option: C
+  error: lone-comma-splits-subject-predicate
+  note: The comma before “copy” separates the subject from its predicate; a supplementary reading needs paired commas.
+- option: D
+  error: semicolon-before-direct-question
+  note: The semicolon cannot separate the lead-in from its direct question.

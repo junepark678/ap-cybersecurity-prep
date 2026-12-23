@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-r2-lower-q16",
+  "item_hash": "3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0",
+  "slot_hash": "524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "d250c2688f592672ac2efee66977f8b93284cfd4",
+  "verdict": "pass",
+  "note": "C closes the vocative after the supplied opening comma. A leaves the address unclosed, and B and D put clause punctuation before the embedded question.",
+  "findings": []
+ }
+]

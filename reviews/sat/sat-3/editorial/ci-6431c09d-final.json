@@ -1,0 +1,31 @@
+[
+ {
+  "item": "sat-3-r1-q04",
+  "item_hash": "4c44747d19f4d06562fe65ba10cdf2d77ae383903d5a0d54bac88c596dae2b5e",
+  "slot_hash": "b1e69a257d01e601f9f9142816d88d9d9c5f38bfd56b13ddab3ca36c46c52b3e",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+  "verdict": "revise",
+  "note": "B fits the uncertain filing rule. C’s explanation conflates the expense with its placement, and D’s explanation treats the two ledgers as the referent of a blank about one classification.",
+  "findings": [
+   "Revise the C rationale and distractor note to explain that the passage leaves service-based classification possible, so it does not establish irrelevance. The fact that the underlying expense funded a service does not establish what its filing location shows.",
+   "Revise the D rationale and distractor note to explain that “uniform” describes consistency and does not express the inferential limit of this single classification. The blank does not characterize categories across the two ledgers."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q04",
+  "item_hash": "4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff",
+  "slot_hash": "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+  "verdict": "pass",
+  "note": "B accounts for both tailored commissions. A assumes standardization, C extends the rack’s flexibility to the fixed dial, and D assumes spontaneous fabrication.",
+  "findings": []
+ }
+]

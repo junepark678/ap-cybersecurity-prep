@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q13
+slot:
+  number: 13
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: divide-cubic-by-linear-with-remainder
+  concept: polynomial-division
+  evidence_kind: symbolic-expression
+  direction: select-equivalent-form
+stem:
+- type: paragraph
+  text: For \(x\ne -3\), which expression is equivalent to \((x^3+2x^2-3x+5)/(x+3)\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Dividing \(x^3+2x^2-3x+5\) by \(x+3\) gives quotient \(x^2-x\) and remainder \(5\). Thus the expression is \(x^2-x+5/(x+3)\). Multiplying this choice by \(x+3\) gives \((x^2-x)(x+3)+5=x^3+2x^2-3x+5\), matching every coefficient.
+- type: paragraph
+  text: Choice A is incorrect. It uses the quadratic coefficient, 2, as the remainder. Multiplying this choice by \(x+3\) gives \(x^3+2x^2-3x+2\), whose constant term is 2 instead of 5.
+- type: paragraph
+  text: Choice B is incorrect. It reverses the sign of the linear term in the quotient. Multiplying \(x^2+x+5/(x+3)\) by \(x+3\) gives \(x^3+4x^2+3x+5\), whose quadratic and linear coefficients do not match.
+- type: paragraph
+  text: Choice D is incorrect. It reverses the sign of the remainder. Multiplying this choice by \(x+3\) gives \(x^3+2x^2-3x-5\), whose constant term is \(-5\) instead of 5.
+distractors:
+- option: A
+  error: uses-quadratic-coefficient-as-remainder
+  note: Copies the numerator's quadratic coefficient instead of its remainder.
+- option: B
+  error: reverses-quotient-linear-term
+  note: Uses a positive rather than negative linear term in the quotient.
+- option: D
+  error: reverses-remainder-sign
+  note: Uses the negative of the nonzero remainder.
+skeleton: Divide a cubic polynomial by a linear binomial and retain the remainder as a rational term.
+params:
+  numerator_quadratic: 2
+  numerator_linear: -3
+  remainder: 5
+  divisor_addend: 3
+task: which expression is equivalent to
+bindings:
+- in: stem
+  text: For \(x\ne -<<divisor_addend>>\), which expression is equivalent to \((x^3+<<numerator_quadratic>>x^2<<numerator_linear>>x+<<remainder>>)/(x+<<divisor_addend>>)\)?
+options:
+  A: \(x^2-x+2/(x+3)\)
+  B: \(x^2+x+5/(x+3)\)
+  C: \(x^2-x+5/(x+3)\)
+  D: \(x^2-x-5/(x+3)\)
+key: C

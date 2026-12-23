@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: coordinate-graph
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: identify-interval-meeting-two-graph-conditions
+  concept: quadratic-function
+  evidence_kind: coordinate-graph
+  direction: combine-monotonicity-and-sign
+stem:
+- type: paragraph
+  text: A sensor records the value of \(g(x)\) as its input \(x\) varies. The graph shows a downward-opening parabola.
+- type: figure
+- type: paragraph
+  text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
+rationale:
+- type: paragraph
+  text: >-
+    Choice A is correct. The graph decreases for x>2 and is below the x-axis when x<−2 or x>6. Their overlap includes every x-value in (7,8), so throughout that interval g is decreasing and below the x-axis.
+- type: paragraph
+  text: Choice B is incorrect. The interval (−4,−3) is below the x-axis but lies left of the vertex, where g is increasing.
+- type: paragraph
+  text: Choice C is incorrect. The interval (3,4) is right of the vertex, where g is decreasing, but above the x-axis.
+- type: paragraph
+  text: Choice D is incorrect. The interval (1,3) straddles the vertex at x=2, so g is not decreasing throughout it.
+distractors:
+- option: B
+  error: below-but-increasing
+  note: The interval (−4,−3) is below the x-axis but lies left of the vertex, where g is increasing.
+- option: C
+  error: decreasing-but-above
+  note: The interval (3,4) is right of the vertex, where g is decreasing, but above the x-axis.
+- option: D
+  error: spans-vertex
+  note: The interval (1,3) straddles the vertex at x=2, so g is not decreasing throughout it.
+skeleton: Combine the decreasing interval and below-axis interval for a downward-opening parabola.
+params:
+  h: 2
+  a: -0.25
+  power: 2
+  t: 4
+task: Which interval contains only x-values for which g is both decreasing and below the x-axis?
+bindings:
+- in: stem
+  text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
+- in: figure
+  at: curves.g.expr
+  text: <<a>>*(x-<<h>>)^<<power>>+<<t>>
+- in: figure
+  at: curves.g.label
+  text: y = g(x)
+options:
+  A: '(7,8)'
+  B: '(−4,−3)'
+  C: '(3,4)'
+  D: '(1,3)'
+key: A
+figure:
+  spec: figures/sat-4-m2-upper-q05.fig.yaml
+  svg: figures/sat-4-m2-upper-q05.svg
+  alt: Graph of the curve y = g(x) on the interval from x = −5 to 9, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−5, −8.25), rises to a high point at (2, 4) and falls to (9, −8.25). The curve y = g(x) crosses the x-axis from below to above at x = −2 and crosses the x-axis from above to below at x = 6.

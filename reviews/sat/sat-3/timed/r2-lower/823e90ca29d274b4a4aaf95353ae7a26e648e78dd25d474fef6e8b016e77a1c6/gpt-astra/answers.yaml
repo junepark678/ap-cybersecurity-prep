@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: bcbed73bd7c35418f09cbbcd5813217997914a0c15e40bed7d3cf8803830b943
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The herons favored the site with continuous cover, suggesting that the reeds made it more appealing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The schedule frees her evenings for exploration, explaining why she comes to view it as liberating."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Reporting the claims on both sides without taking a position makes the account impartial."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The deliberate repetition of related shapes ties varied tiles together into a cohesive sequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Attention shifts from hurried commuters to a child watching water at the same station, revealing a change in perspective."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The account moves from gaps in single-sensor coverage to extra sensors and improved agreement with local reports."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "Both historians explicitly acknowledge small loans to members even though they disagree about how widely access expanded."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The keeper rang once and vendors emerged carrying wrapped bundles while it was still raining."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The historian attributes the discrepancy to reliance on different sources, including local directions and property documents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Treated pots gained less weight in still water, and the team left uptake in wet soil for future study."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The axis measures tens of residents, so 7.1 tens minus 6.4 tens equals 71 minus 64, or 7 residents."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "accessibility", "detail": "The plain text data line says “Residents” for values such as 3.6. Repeating “Residents (tens)” there would keep the units clear apart from the image or alt text."}]
+- number: 12
+  answer: "B"
+  reasoning: "Both start at 2 cm. By day 4 the long-light group leads 3.4 to 2.6 cm and remains taller through day 12."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Keeping a hand on the doorknob and asking who else is home suggest hesitation about staying."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Film softened faster in warm jars with soil and moisture held constant. The jar experiment gives no field measurements."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The quoted word identifies the subject and should have no punctuation separating it from “word” or “appeared.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The direct quotation itself is a question, so the question mark goes inside the closing quotation mark."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma introduces the supplementary relative clause “which explains why,” referring to the preceding finding."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The interrupting although clause needs a closing comma before the main predicate “still heard.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The singular subject “index” requires the singular finite verb “places” despite the intervening plural noun."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The past perfect “had planted” marks work completed by the past reopening in 2016 and shares “had” with “built.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The preposition “by” takes a gerund here, and “by comparing” parallels “by checking.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Visitors can find records with either search term because the catalogers added both tags, so “Consequently” signals the result."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "The pair nearest the inlet illustrates the general pattern across all pairs, so “For instance” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "Despite the improved storeroom door, the exterior entrance still delayed carts, a concession conveyed by “Even so.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A gives the opening date and location together with the size and source of the first collection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B directly links flooded mud to the continued opening of air channels inside the stems."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D includes the ridge east of town, the uphill route from the river, and the steam pump used to move the water."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

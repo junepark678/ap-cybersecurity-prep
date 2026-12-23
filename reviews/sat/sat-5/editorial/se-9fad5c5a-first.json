@@ -1,0 +1,10 @@
+{
+  "sat-5-r2-upper-q18": {
+    "selected": null,
+    "ambiguous_options": [
+      "C",
+      "D"
+    ],
+    "observations": "Every literal insertion leaves two instances of 'however' in the East cut clause. A leaves a comma splice. The colon in B does not introduce an explanation of the rise. C and D both supply a valid clause boundary but leave the same redundant contrast marker; no unique clean completion. No graphic."
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "b1846a14caafc501e5ed3844f145f38d2b09e49f6065c0f0c53603b8698ba6e3",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "The graph is y = 6 − 2x, so y = 14 gives x = −4. The SVG and text alternative agree. Responses 4, −2 and 0 match the stated output-change, displacement and direction errors.",
+    "findings": []
+  }
+]

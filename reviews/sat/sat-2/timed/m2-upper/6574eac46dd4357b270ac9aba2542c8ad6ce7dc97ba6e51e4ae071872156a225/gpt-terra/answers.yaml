@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: a916175542e186a0d86eb10fc7f099c4d5e8be9764dd48ee32a5c7c596bb1806
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking square roots gives x + 3 = ±4, so x = −7 or 1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The line rises from 15 to 19 between x = 8 and 10; halfway gives 17."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The equal base angles sum to 180 − 44 = 136 degrees, so each is 68."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The regression line passes through the means; at x = 3 it predicts mean y = 14. Residual is 18 − 14 = 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Equating the graphs gives x² − 8x + 7 = 0, so x = 1, 7 and the response scores are 1 and 13, averaging 7."
+  elapsed_seconds: 22
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "The volume rises 24 liters per 6 minutes, so another 6 minutes adds 24 to 55."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "-3"
+  reasoning: "Expanding gives 6x² + (5 + k)x − 4, so 5 + k = 2 and k = −3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Equating expressions gives 3x = 33, x = 11, and y = 25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The legs are in ratio 9:40, giving hypotenuse ratio 41; 123 is 3 × 41, so the opposite side is 27."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Reflection of x = −4 across x = −1 gives x = 2; the sum is −4 + 2 − 1 = −3."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The observational survey identifies association, not causation; sleep is a possible confounder."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Four necklaces and one bracelet take 14 hours and meet the minimum of four necklaces."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Equating gives x² − 7x − 1 = 0, so the roots sum to 7 and multiply to −1. The y-product is 9(−1) + 15(7) + 25 = 121."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM = 6 and OM = √(10² − 6²) = 8."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "16"
+  reasoning: "A − B = (1 + F)x − 40; equality at x = 10 gives F = 3. Then 4x − 40 = 24 yields x = 16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "At x = 1, −10 − 2k = −14, so k = 2. Expanding and combining terms gives x² − 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Let f(−1) = a and f(2) = a + 15. Then 3a + 30 = 54, so a = 8 and f(2) = 23. The slope is 5, yielding f(4) = 33."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "g(−2) = 0 and g(0) = 4 − 2k = 2, so k = 1; g(3) = 25 − 5 = 20."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "If the first runs t minutes, 14(10 − t) − 5t = 26, so t = 6. Total is 86 L; 2/5 remains, or 8.6 gal."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Width + height = 26 and width − height = 2, so dimensions are 14 by 12. The circle has diameter 10 and area 75 using π = 3; 168 − 75 = 93."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The inequalities give x ≥ −2.5 and x < 5; the integers −2 through 4 total 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "s² + s = 20 and s > 0 imply s = 4. The quadratic in x has coefficient of x equal to 2s + 1 = 9, so the root sum is −9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

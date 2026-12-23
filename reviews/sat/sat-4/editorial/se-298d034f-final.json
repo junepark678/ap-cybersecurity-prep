@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-upper-q17",
+    "item_hash": "1fcf0ceca7ecbd7435d2c5da47a222c7721e1f814434393a944f27e0f69b2c98",
+    "slot_hash": "3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "298d034ff45d40f0cedbed63acea75aba93bd23b",
+    "verdict": "pass",
+    "note": "B shares One clerk across compared and checked. A splices finite clauses, C follows a semicolon with a fragment, and D uses checked as a finite verb inside a with phrase.",
+    "findings": []
+  }
+]

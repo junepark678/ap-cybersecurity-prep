@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-m1-q09",
+    "item_hash": "ed8a989394f95cebe6ee8f391cca81469f4dc969173b18b6ba756d95ad026770",
+    "slot_hash": "57bce249cb646aa95db6246535c768c7faead25cb17739fb2e2331ec950ae075",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "D supports causal inference. The stem never establishes the current groups or their assignment, although B and C assume groups and the rationale for C assumes self-selection.",
+    "findings": [
+      "State in the stem that students currently choose between the app and comparison conditions. Then the proposed changes and the self-selection rationale share an explicit baseline."
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: cf1187a60055b171b45f08f9bfa48837d5d05dd3af3d7ac3a2b13dfd199f114b
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking square roots gives x+3 = ±4, so the smaller solution is −7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The line rises 4 over 2 units, so f(9) is midway between 15 and 19, or 17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The two equal base angles sum to 180−44=136 degrees, giving 68 degrees each."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The least-squares line passes through the means (3,14), so the residual is 18−14=4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Graphing shows intersections (1,1) and (7,13); their response scores average 7."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "The volume rises 24 liters in 6 minutes; another 6 minutes adds 24, giving 79 liters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "-3"
+  reasoning: "Expansion gives 6x²+5x−4+kx; equating coefficients gives 5+k=2, so k=−3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Equating the expressions gives 3x=33 and x=11, yielding y=25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The side ratio is 9:40:41, and hypotenuse 123 scales it by 3, so the opposite side is 27."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The reflected input is 2 across the axis x=−1; the sum is −1−4+2=−3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "An observational association does not establish causation; sleep is a possible confounding factor."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Four necklaces and one bracelet require 4(3)+2=14 hours and meet the minimum of four necklaces."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The intersection inputs satisfy x²−7x−1=0. Their sum is 7 and product −1, so (3x₁+5)(3x₂+5)=121."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM=6; OM=√(10²−6²)=8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "16"
+  reasoning: "A−B=(1+F)x−40. Equality at x=10 makes 1+F=4; setting 4x−40=24 gives x=16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substituting x=1 gives −10−2k=−14, so k=2; expanding and collecting terms yields x²−15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The two conditions give f(−1)=8 and f(2)=23. The slope is 5, so f(4)=33."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "Since g(−2)=0 and g(0)=4−2k=2, k=1; hence g(3)=25−5=20."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "If the second pump runs t minutes, 14t−5(10−t)=26, giving t=4. They deliver 86 L; 2/5 remains, or 8.6 gal."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The panel is 14 by 12. The cutout diameter is 10, so the remaining area is 168−3(5²)=93."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The inequalities give x≥−2.5 and x<5. The integers −2 through 4 give 7 solutions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The condition gives s²+s−20=0, and positivity gives s=4. The roots are 1 and −10, with sum −9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

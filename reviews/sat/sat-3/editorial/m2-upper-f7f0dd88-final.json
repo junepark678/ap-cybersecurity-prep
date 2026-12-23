@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-3-m2-upper-q08",
+    "item_hash": "9c18baafdf33d2fb2c6a22e5e31eeb5e51d7a4def417960061edcd6ef1a5530c",
+    "slot_hash": "b2bd64dc5cf70849c5bb2ef50b5f7e9c67caaf2b5d2c2fb1bd9b607878baac81",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f7f0dd885a70c1899272a03ccfb27086bb61ed04",
+    "verdict": "revise",
+    "note": "C equals the solution set, but A also contains every solution. Ask which interval consists of exactly the values satisfying both inequalities, then keep C and the intended distractors.",
+    "findings": [
+      "The printed phrase “contains all values” makes A’s superset [−8/5, 9/2) valid alongside C [−1, 9/2). Replace the directive with “Which interval represents the solution set of the system?” and retain C."
+    ]
+  },
+  {
+    "item": "sat-3-m2-upper-q09",
+    "item_hash": "c18dbf588c72bff4fceaf5ff4b86a1095090dd06c12891afeb4e2a547027723f",
+    "slot_hash": "302e08c1203b2b4e219c1fc7a06f25c735fa848e1880f2fc4bf18ebf7cd3a33d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f7f0dd885a70c1899272a03ccfb27086bb61ed04",
+    "verdict": "pass",
+    "note": "C follows from r²=(8²+12²)/4=52. Using only one component of the diameter gives 16π or 36π, and adding the components gives 100π.",
+    "findings": []
+  }
+]

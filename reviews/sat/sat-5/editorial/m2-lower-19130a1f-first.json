@@ -1,0 +1,10 @@
+{
+  "sat-5-m2-lower-q05": {
+    "selected": "A",
+    "observations": "The rate is 154 miles divided by 14 hours, exactly 11 mph. The two given inputs account for B and D. C has no obvious derivation from the stem. The unusually slow car speed does not change the calculation."
+  },
+  "sat-5-m2-lower-q14": {
+    "selected": "C",
+    "observations": "CA = 56 is adjacent to A. The hypotenuse is √(33² + 56²) = 65, so the reciprocal of cosine is 65/56. A is tangent, B is cosine itself, and D adds the legs for the hypotenuse. The text alternative supplies both segment assignments. The wide native SVG uses 14 px labels that could shrink substantially when fit to a narrow space."
+  }
+}

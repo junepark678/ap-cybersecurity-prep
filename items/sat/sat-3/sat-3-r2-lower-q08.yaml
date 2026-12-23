@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q08
+slot:
+  number: 8
+  module: r2-lower
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Tilford]
+fingerprint:
+  task_shape: recall-final-morning
+  concept: explicit-event-sequence
+  evidence_kind: temporal-clue
+  direction: bell-and-vendors
+passage:
+  kind: text
+  paragraphs:
+  - In the hill town of Tilford, a bell keeper was asked each morning to ring the market bell during
+    a week of heavy rain. The keeper watched the covered stalls from the tower and left the bell
+    silent. On the final morning, the keeper rang once. Below, vendors came out carrying bundles
+    wrapped in dry cloth; rain still stippled the square.
+stem:
+- type: paragraph
+  text: What happened on the final morning?
+options:
+  A: The keeper rang the bell once, and the vendors emerged with their goods.
+  B: The vendors came out with their bundles and asked the keeper to ring the bell.
+  C: The keeper waited for the rain to stop before ringing the bell.
+  D: The bell stayed silent as the vendors brought their goods into the square.
+key: A
+support:
+  quotes:
+  - On the final morning, the keeper rang once.
+  - vendors came out carrying bundles wrapped in dry cloth
+  - rain still stippled the square
+rationale:
+- type: paragraph
+  text: Choice A is correct. The keeper rang once that morning, and the vendors came out carrying wrapped bundles.
+- type: paragraph
+  text: Choice B is incorrect. The text never identifies who asked the keeper to ring the bell or says the vendors made a request as they came out.
+- type: paragraph
+  text: Choice C is incorrect. The rain continued to fall in the square after the bell rang.
+- type: paragraph
+  text: Choice D is incorrect. The bell was silent on earlier mornings, but the keeper rang it once on the final morning.
+distractors:
+- option: B
+  error: unsupported-requester
+  note: The text does not identify the vendors as the people who made the request.
+- option: C
+  error: contradicted-weather
+  note: Rain still fell after the bell rang.
+- option: D
+  error: earlier-pattern
+  note: The earlier silence ended with one ring on the final morning.

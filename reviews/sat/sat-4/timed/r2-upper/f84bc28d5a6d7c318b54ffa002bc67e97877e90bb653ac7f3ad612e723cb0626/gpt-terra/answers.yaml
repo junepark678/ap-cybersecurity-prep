@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: f0607b1bfff06241722fa7ad053e79264c331eaa8cd00050c40bb76918d5fe4f
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "She recommends a trial and data collection before deciding, so defer fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Her anticipation and rhythmic tapping show that the passage has become familiar."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The matching signed design supports the designer, while the painter is unidentified."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The measurements supply different, compatible temporal and spatial information."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from concealing the timetable to sharing it with a child and displaying it publicly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Because most recreational use occurs on weekends, the detail identifies those affected by closure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers, but fully booked work sessions still exclude people with unpredictable schedules."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "She repairs smaller interruptions to the arcs first and waits to match the large gap without covering brushwork."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The induced increase alone did not slow growth; neither trial rules out its being necessary in the salt condition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Seasonal variation in dredging costs supports fees that vary by season."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without untreated comparison maps, the trial cannot establish whether the case prevented curling."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reaches 25°C at 10 minutes; both readings are 28°C at 20 minutes."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "31/17 exceeds 12/9, 46/30, and 28/18 by cross multiplication."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Performing the scenes together makes the difference between their responses observable."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins the two independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Paired commas correctly set off the supplementary relative clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The conjunction joins two verbs with the same subject and creates a complete sentence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The summaries are read, so the passive participle correctly modifies them."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Recommend that takes the base-form mandative subjunctive apply."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular what-clause subject takes depends in the present-tense passage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Future perfect passive describes cataloging completed by the future departure time."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The planned test varies film thickness and compares each with the sleeve on the same cup."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Initial condition confounds new bends, while different inspection frequencies affect opportunities to log adjustments."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Both sources support activity on the east road that season; few diaries limit broader conclusions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "It states the resemblance while explicitly rejecting the unsupported recent-ancestor conclusion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "It describes the smaller bowl for visitors between stalls and the retained traditional parcel."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "It identifies diagrams placed next to relevant scenes and explains how placement connects processes to story events."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

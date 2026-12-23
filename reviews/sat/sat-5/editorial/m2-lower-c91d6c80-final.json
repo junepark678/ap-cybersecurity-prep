@@ -1,0 +1,90 @@
+[
+ {
+  "item": "sat-5-m2-lower-q01",
+  "item_hash": "34a03f38b7e68df58974c16f3a18d5ebda478cf20e1545a4bd54797f9dee524c",
+  "slot_hash": "a56955bef641ce9615c160157fc322cd17e5933bda340e329d525fe19a4877f3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "revise",
+  "note": "B is correct. The graph in sat-1-m1-q02 is this parabola shifted one unit left and gives the same minimum, −4. sat-3-m1-q17 also determines the exact vertex (2, −4).",
+  "findings": [
+   "Change the vertex height and input to values distinct from the closest peers, then regenerate the SVG, text alternative, key, and coordinate and grid-tick distractors together."
+  ]
+ },
+ {
+  "item": "sat-5-m2-lower-q04",
+  "item_hash": "e790e2f888a14abf5364e6d45ba3ea9335f7f47d85f4e79ddaea40d6f37f5b54",
+  "slot_hash": "9c930dbe0b6c076448fd74db94ee4b09edd5ca457d7cda145183ed7f24c325ee",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "pass",
+  "note": "D is correct. Regression on all four pairs gives y = 2.5x + 9.5 and 24.5 g at x = 6. The reads text explicitly gives the regression input. The upper alternative requires fitting different data.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-lower-q05",
+  "item_hash": "c8420af5aab548aa49d55697353174b4dad3176d5dfcbae8b40d06ff2849fc7c",
+  "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "revise",
+  "note": "A is correct. The abstract equation misses the frozen context stimulus. The same-form q06 in Module 1 already asks for the positive root of an unshifted square in context.",
+  "findings": [
+   "Use a context that gives the square equation a meaning and varies the reasoning slightly. For example, a square sign has area 196 square inches and side length x + 3 inches. Ask for x, then regenerate the options and rationale."
+  ]
+ },
+ {
+  "item": "sat-5-m2-lower-q06",
+  "item_hash": "f31073cdf148ce839e7ab07a7899054cb45c9172c5b4481525964499e9e0534a",
+  "slot_hash": "eab77c86909adfb68873f8910f8d86c754aa0b82ae60c662752b49b2cba50118",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "revise",
+  "note": "D is correct. B and C reproduce 12 and 33 arithmetically, but both depend on introducing an unexplained 9 beds. Two of the three distractors lack a grounded error path as written.",
+  "findings": [
+   "For B, explicitly model dividing by the stated row size twice, (113 − 5) ÷ 3 ÷ 3 = 12.",
+   "Replace C with 37 and explain that it counts the complete rows obtainable from all 113 beds by ignoring the seedling reserve."
+  ]
+ },
+ {
+  "item": "sat-5-m2-lower-q09",
+  "item_hash": "91d9084f5345c2d139e1788ac3d5041d26e8c8fc20def65d519c54ab2f1ddc3e",
+  "slot_hash": "d5b56e2b49916692a396b2c02991a6dfe7b61d82fc2e00dc49bcf2e73c5740f4",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "pass",
+  "note": "A is correct. The third angle is 57°. B rounds both inputs to 60°, C omits 61°, and D gives the 123° exterior angle. The upper alternative adds an algebraic step with different givens.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-lower-q14",
+  "item_hash": "795ab118c2a20f1042a1d12244a302b62806537b258b734751249b8e9ea6b4e8",
+  "slot_hash": "099bc42249a715212ef204376faca18004c010491bbcd52a1d8555051e6ecf6c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+  "verdict": "revise",
+  "note": "C is correct. sat-1-m2-lower-q14 labels the needed hypotenuse 13 for the identical ABC triangle and shares distractors 5/13 and 12/13. The SVG title clips at the right edge.",
+  "findings": [
+   "Use a different Pythagorean triple, such as legs 20 and 21 with hypotenuse 29, then regenerate the labelled SVG, text alternative, four ratios, and rationale.",
+   "Shorten the visible heading to ‘Right triangle ABC’ or widen the canvas with a right margin, then check the regenerated SVG at its intended size."
+  ]
+ }
+]

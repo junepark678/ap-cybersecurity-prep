@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 404db78275a438bd8a5ed4f2a8069792dfa665c50cc848a2f0c76119d6c5874e
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "C"
+  reasoning: "Legible means understandable, which fits how the maps clarify the neighborhood’s past when read together."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The display adapts to different rooms while keeping the photos in order, so it is flexible."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The bead crossed the rough track faster despite the expected slowdown. That reversal is counterintuitive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The father usually arranges pictures alone but now asks his daughter where to hang one, inviting her input."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The sentence identifies what Bell could compare by ward and acknowledges that the minutes cannot measure how widely each view was held."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Park cites the benefit to local insects, and Bell explicitly agrees that native plants can support them."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Vale wants to test whether the resemblance holds across rock layers with different preservation conditions before claiming a color."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The singers began comparing the notes together before Niko arrived, and the next run had fewer mismatches."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Both reported improvements occurred alongside the changes. The observations cannot isolate the card’s effect or establish a seasonal pattern."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Visitors stayed longer on performance evenings, but repeat reading varied without a consistent difference between formats."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "B had 7 spots, fewer than C’s 11 or A’s 18. One panel per coating limits the conclusion to this trial."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Email had 31 attributed registrations, ahead of 24 for flyers and 18 for posters. Exposure totals and experimental controls are missing."
+  elapsed_seconds: 15
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Elian consulted a conservator and tested the suggested support on a sturdier letter before preparing the torn one for display."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The edge moved less with the rail, but calmer conditions on those days could have contributed to the difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "A semicolon separates the two independent clauses, and “as a result” correctly presents the fans resuming as an effect of the generator restarting."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "A semicolon joins two parallel independent clauses, and the introductory adverb “meanwhile” takes a comma. The second action does not explain the first."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The independent clauses contrast the missing locations with the usefulness of postmarks. A semicolon followed by “nevertheless,” fits."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The structure passed the completed trials, yet further tests are required. A comma plus “but” joins the contrasting independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "“Currently” and “does” signal present tense, and the singular subject “register” requires “confirms.”"
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The item presents a sentence and choices without the usual question asking for the Standard English completion."}]
+- number: 20
+  answer: "B"
+  reasoning: "“Reviewed” is a complete past-tense verb that agrees with the plural subject “conservators” and matches the narrative tense."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The usual Standard English completion question is missing after the sentence."}]
+- number: 21
+  answer: "B"
+  reasoning: "The log and files form a plural compound subject and receive the action, so “are stored” supplies the correct passive verb."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The usual Standard English completion question is absent."}]
+- number: 22
+  answer: "B"
+  reasoning: "Route 8’s five-minute improvement is a specific example of a shorter bus trip during the pilot."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "The two shifts in assignments occurred together, and the records do not establish causation. “At the same time” expresses that relationship."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The item omits the question asking for the most logical transition."}]
+- number: 24
+  answer: "C"
+  reasoning: "The last sentence defines precisely what the reported observation durations measure, so “Specifically” introduces the clarification."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A explains why the landing became harder to reach and identifies the nearby bus stop that improved access to the square."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B introduces the exhibit and illustrates two distinct practical uses by describing both the shellfish basket and the glove rack."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B explicitly compares mulch with no mulch in both sun and shade while controlling water amounts and measurement times."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

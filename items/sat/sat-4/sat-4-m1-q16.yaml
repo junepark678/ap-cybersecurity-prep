@@ -1,0 +1,61 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q16
+slot:
+  number: 16
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 110
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-system-evaluate-expression
+  concept: linear-system-substitution
+  evidence_kind: symbolic
+  direction: solve-then-evaluate
+stem:
+- type: paragraph
+  text: Solve the system \(4x+3y=29\) and \(x-2y=-1\). What is the value of \(3x+y\)?
+rationale:
+- type: paragraph
+  text: 'From \(x-2y=-1\), \(x=2y-1\). Substitution into \(4x+3y=29\) gives \(4(2y-1)+3y=29\), so \(11y=33\), \(y=3\), and \(x=5\). Thus \(3x+y=18\). Independently, multiply \(x-2y=-1\) by 4 and subtract it from \(4x+3y=29\): \((4x+3y)-(4x-8y)=29-(-4)\), so \(11y=33\). Back-substitution gives \(x=5\), and then \(3x+y=18\).'
+distractors:
+- value: '5'
+  error: reports-x-only
+  note: Solves the system but reports \(x=5\) without evaluating \(3x+y\).
+- value: '8'
+  error: uses-sum-in-expression
+  note: Finds \(x=5,y=3\) but calculates \(x+y=8\) instead of \(3x+y\).
+- value: '13'
+  error: uses-wrong-coefficient
+  note: Finds \(x=5,y=3\) but uses 2 as the coefficient of \(x\), calculating \(2x+y=13\) instead of \(3x+y\).
+skeleton: Use one equation to express one variable in terms of the other, solve the resulting linear equation,
+  then substitute the ordered pair into the requested expression.
+params:
+  a: 4
+  b: 3
+  c: 29
+  d: -1
+  e: 3
+  f: 2
+task: What is the value of \(3x+y\)?
+bindings:
+- in: stem
+  text: Solve the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-<<f>>y=<<d>>\). What is the value of \(<<e>>x+y\)?
+key:
+- '18'

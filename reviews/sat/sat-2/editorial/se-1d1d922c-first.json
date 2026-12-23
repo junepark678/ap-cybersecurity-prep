@@ -1,0 +1,18 @@
+{
+  "sat-2-r1-q17": {
+    "answer": "B",
+    "observation": "Comma sets off the appositive a baker, matching the three previous pairs. The repeated punctuation directly models the answer."
+  },
+  "sat-2-r2-lower-q18": {
+    "answer": "B",
+    "observation": "Comma closes the opener and semicolon separates two independent clauses. A has a comma splice, C breaks the verb from its object, D splits off a fragment."
+  },
+  "sat-2-r2-upper-q16": {
+    "answer": "C",
+    "observation": "The embedded month-day-year date needs commas before and after the year."
+  },
+  "sat-2-r2-upper-q26": {
+    "answer": "B",
+    "observation": "Preserves surviving hole counts, possible second tone and uncertain intent. A reverses counts, C claims intent, D adds a firing cause."
+  }
+}

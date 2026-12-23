@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-r1-q13",
+  "item_hash": "bbfe1ea58d9b60b2edabe7e2fea459974d480e759addf3663a3e94f0d84cbb2c",
+  "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "958a99fe053988d359295915b4030142ac1a1462",
+  "verdict": "pass",
+  "note": "B. Dry drops 24/42 (about 57%), moist drops 8/20 (40%), and the reductions differ by 16 mL. The graph and long description agree. A and D compare the wrong quantities, and C selects the condition below the threshold.",
+  "findings": []
+ }
+]

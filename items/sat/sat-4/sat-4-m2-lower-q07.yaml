@@ -1,0 +1,59 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-lower-q07
+slot:
+  number: 7
+  module: m2-lower
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: easy
+  pretest: false
+  format: spr
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 60
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: factor-quadratic-root
+  concept: signed-integer-root-pair
+  evidence_kind: symbolic-polynomial
+  direction: positive-solution
+stem:
+- type: paragraph
+  text: Solve \(x^{2}-5x-14=0\). Give the positive solution.
+rationale:
+- type: paragraph
+  text: The numbers 7 and −2 have sum 5 and product −14, so \((x−7)(x+2)=0\). The roots are 7 and −2,
+    so the positive solution is 7. Substitution gives 49−35−14=0.
+distractors:
+- value: '2'
+  error: drops-negative-root-sign
+  note: Keeps only the magnitude of the negative root −2.
+- value: '5'
+  error: reports-root-sum
+  note: Adds the two roots, 7 and −2, instead of giving a root.
+- value: '14'
+  error: reports-product-magnitude
+  note: Reports the magnitude of the constant term as a root.
+skeleton: Factor a quadratic equation, identify its roots, and select the positive root.
+params:
+  power: 2
+  sum: 5
+  product: 14
+  zero: 0
+task: Give the positive solution.
+bindings:
+- in: stem
+  text: Solve \(x^{<<power>>}-<<sum>>x-<<product>>=<<zero>>\). Give the positive solution.
+key:
+- '7'

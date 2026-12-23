@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 70ec4f36df043303425a6e9786e621f29d80019679b44bbe13d53c018ba6f6b9
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The lowest point has y-coordinate -2."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Subtract 4 and divide by 3 to obtain x ≤ 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Area is half the sum of bases times height: (12+4)6/2=48."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The means are 3 and 17; the regression slope is 25/10=2.5, giving 17+2.5(6-3)=24.5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The cube root of 729 is 9, since 9 cubed is 729."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The number of rows is (113-5)/3=36."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "4"
+  reasoning: "Setting x²=2x+8 gives (x-4)(x+2)=0; the positive root is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "13"
+  reasoning: "The marked point at x=2 has y-coordinate 13."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Triangle angles sum to 180°, so x=180-61-62=57."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Distribute and combine like terms: 12x+15-7x=5x+15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Modulo 4, y must be a multiple of 4; positivity permits y=4 or 8, each giving a positive integer x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The sample proportion is 92/200=46%; subtract 7 percentage points to get 39%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Factor as (x-5)(x-12), giving greater zero 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The hypotenuse is sqrt(33²+56²)=65. Cos A=56/65, whose reciprocal is 65/56."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "5"
+  reasoning: "Using y=x-1 gives 5x=15, so x=3 and y=2; their sum is 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The two cases give x=5 and x=-1, with sum 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The inequalities give -8 ≤ x < 4; the integers -8 through 3 total 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "1"
+  reasoning: "Exponent rules give n=3×4-5-2×3=1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "7"
+  reasoning: "There are 10 trays. The fifth value is 5 and the sixth is 9, so the median is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The radius is perpendicular to the tangent, so r²=17²-11²=168. Subtract square area 121."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Set 1.1(20+0.1m)=13+0.15m, giving 9=0.04m and m=225."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The conditions give p+q=7 and 3p+q=11, so p=2, q=5 and f(4)=29."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

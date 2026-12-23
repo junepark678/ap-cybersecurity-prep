@@ -1,0 +1,52 @@
+[
+  {
+    "item": "sat-2-r2-upper-q23",
+    "item_hash": "01385b47c1e33aa4ec1bf656ce8c3e52f07ec8db299dc5a1b340bb78fb97d229",
+    "slot_hash": "62528564e2e2cf3524eeb0456b87cb6a1ab110478c1b8478b4d969044f3ca9a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "D is defensible, but C can rephrase the preceding sentence: reaching more towns with one wagon means the crew can schedule more stops without extra freight. Give the final sentence a distinct consequence.",
+    "findings": [
+      "C can restate the added travel reach and one-wagon constraint as more stops within the same freight allowance. State a distinct consequence after the blank or replace C, then revise its rationale to compare the two adjacent sentences.",
+      "The phrase 'beyond the reach of a second-wagon route' leaves the constraint unclear. Say what limits a two-wagon route, such as the cost of an extra wagon, and align the support excerpt and rationales with that constraint."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q24",
+    "item_hash": "adbe43425c4bbe04a2ae4b5ff4c5f180962d8b45af37f68b7283df03120e45ed",
+    "slot_hash": "0a4b23238ea7262cc125070ea3ca167469a2f94fe6b41f48f0e228f1c20a5667",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "A is unique. The D rationale wrongly requires a prior example, and the passage shifts from too few tags to no test. Explain the lack of parallel reasoning and make the mammal evidence consistent.",
+    "findings": [
+      "The D rationale and distractor note wrongly imply that 'by the same token' requires a prior parallel instance. Explain that it links parallel reasoning and that the recovery directly illustrates the stated threshold.",
+      "'Too few tags tested this' suggests limited evidence, while 'remained untested' suggests no test. Say that the data could not determine whether mammals moved seeds farther, or state consistently that mammal transport was not tested.",
+      "The support omits the decisive 34-meter recovery. Include the recovery alongside the distance definition.",
+      "'Met that rule' explicitly tells students how the lone observation relates to the threshold. To support the frozen hard slot, remove this cue and make students determine the relationship from the recovery and the rule."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q25",
+    "item_hash": "acffc97ed8d0b1840731a0eb52d53fe399e8542775baeee6273a250a8cc194e2",
+    "slot_hash": "76696872dcb90bf97ec93473e33729a075ba0022c9ef45545711db56012c4d4d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a6729c2f9dd0981b9b579d60af6141a556149762",
+    "verdict": "revise",
+    "note": "D draws the intended inference. B can acknowledge what the records establish before the next sentence limits what they can prove about alloy or thickness. Replace B or remove the concession reading.",
+    "findings": [
+      "B can acknowledge the established width finding before the next sentence contrasts it with what the records cannot show about changing alloy or thickness. Replace B with a transition that cannot introduce this acknowledgment, or recast the surrounding sentences and revise the B explanation.",
+      "The A distractor's error label calls the sentence a recommendation, although it synthesizes the observations. Use an inference-for-example label and explain that the sentence introduces no new bell observation."
+    ]
+  }
+]

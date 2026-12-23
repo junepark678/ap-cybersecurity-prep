@@ -1,0 +1,75 @@
+[
+  {
+    "item": "sat-2-r2-upper-q05",
+    "item_hash": "66b569af7808c80ec00e9ae3573a85e60472c2aa40262b8503dfbaa1e7b82e0b",
+    "slot_hash": "b0e2e4961769836e4e700556ae039dcd3bd39c606acb77febe05774142b04bad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "pass",
+    "note": "B accounts for the route around the rockfall and the uncertainty about the letter's purpose. Neither the setting nor the interrupted journey gives the same solution as its closest peers.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q06",
+    "item_hash": "1f28d581934894d083fe8ea6d37813c2b447c9e51d4f62bd889f3b7df258ab42",
+    "slot_hash": "7448011c0645c4b7dcb93f57d364a801a0c4c9772d99692f92e8fbecc41c9d12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "C is correct. The final sentence explicitly eliminates B, the only close option. sat-2-r1-q07 repeats the display intervention and the same distractor that claims the evidence resolves a separate question.",
+    "findings": [
+      "The frozen hard item has one close distractor. The passage literally says 'leaving the competing claims unresolved' while B says the evidence 'resolves the disagreement.' State what the team measured and left unmeasured without explicitly announcing the disagreement's status.",
+      "The same form's sat-2-r1-q07 uses a display problem, an arrangement that helps the curator compare specimens, and an answer/distractor pair split by whether a separate measurement settles the comparison. Give the flood-map item a different decision structure, such as a trial result that supports one staff goal and is neutral on the other, and make two options differ in which goal the outcome supports."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q07",
+    "item_hash": "643b5b2d0809c64932847d42522b709c0c94c8affb2f1d91d258e0f81443ca7a",
+    "slot_hash": "8cdb6df55b3dfeddd6f68ee5d6a17200ce64c65c0985246ddc3561ee9a01531f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "pass",
+    "note": "C applies the ecologists' monitoring condition to routine introductions. A ignores that condition, B generalizes uneven effects to universal rejection, and D reverses the effect of cover.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q11",
+    "item_hash": "8d0e7e29cf4d67c792abce91230c32eadfe4de3bb8ffe6cb52ea6adfe0555481",
+    "slot_hash": "c1125d8245b90db2d129a08413ac15e45eea63bd3d6d5cae9227c47c92a84d55",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "A is correct, with daily ahead 20 to 18 near the window and every-third-day ahead 31 to 25 pooled. B's rationale falsely validates its ten-survivor pooled lead. D's error label conflicts with its retained pooled lead.",
+    "findings": [
+      "B reverses the near-window winner and gives the wrong pooled margin. Replace the B rationale and distractor note with both errors. Ten is the sum of the unsigned subgroup margins, 2 + 8, whereas the signed every-third-day margins are −2 and +8.",
+      "D gets the pooled margin right and reverses the near-window winner. Replace its 'subtracts-same-direction-margins' tag with a near-window reversal tag."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q14",
+    "item_hash": "e691405d0238770dc4b04bb8cd6ac04b1789a6cd90c18203b4297b747681428a",
+    "slot_hash": "e4f6614b97c75ea7d3a79eb981ac570679845e4f2a19b6e8382e4fa0394385ad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "70076ba351b92f1ae812ee1d714aa47ba488e88e",
+    "verdict": "revise",
+    "note": "D repeats the explicit ending about topic coverage and retaining contributions. A, B and C each reverse a plainly stated action. The combined cues materially undercut the frozen hard inference demand.",
+    "findings": [
+      "End the passage with the new catalog practice and the coverage problem, leaving the coordinator's two-part purpose to infer. Give B and C plausible alternative purposes consistent with searchable entries and retained wording, and make only D explain why the specialist review targets topic coverage."
+    ]
+  }
+]

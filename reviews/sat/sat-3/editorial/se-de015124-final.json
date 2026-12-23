@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-lower-q15",
+    "item_hash": "aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78",
+    "slot_hash": "9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "de01512493b4ea46f85677c593a116298b19bbf3",
+    "verdict": "pass",
+    "note": "A directly attaches the identifying quotation to the subject. B and D divide subject from verb, and C places a colon inside the subject. The quoted ordinance terms support the history framing and the easy RW-S-01 task.",
+    "findings": []
+  }
+]

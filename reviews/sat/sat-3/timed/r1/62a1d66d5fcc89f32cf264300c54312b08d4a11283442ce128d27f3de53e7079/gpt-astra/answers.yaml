@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: ca9b17d6df78ef9460d365a4bf2fc50b573b0ea8a63524a2b7964da3cb12468d
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The second transcript contains additional evidence of audience reactions, making it more informative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The altered jacket and enduring cuff document both change and continuity in the company, making the record meaningful."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "Accounting for thickness erased the difference, leaving the independent effect of the coating uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The categories could reflect which office paid, so they cannot establish policy priorities conclusively."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The repeated image of the hands links the early work routine to the later scene of undelivered letters, adding emotional weight in retrospect."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "other", "detail": "The emotional link rests mainly on the repeated hands. The synopsis gives little direct evidence of how the sibling’s move changes the meaning of measuring flour."}]
+- number: 6
+  answer: "A"
+  reasoning: "The examples support the opening claim by showing activity with intermittent local sounds. The ending supplies the comparison with traffic."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "D captures the explicit contrast developed at the end. A better explains how the examples support the opening claim, but the stem could ask about that claim specifically."}]
+- number: 7
+  answer: "D"
+  reasoning: "The archive first separates the two methods and then flags heavy spray within the camera section alone."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The planner supports a pilot before usage is known, which permits the researcher to measure repeat use and safety during the opening."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Replacing the frayed rope illustrates how routine maintenance keeps the warning system dependable for the community."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The translator revised phrases that slowed the actors and documented decisions balancing rhythm and literal meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "The change from high detection in calm conditions to low detection in wind directly links performance to weather."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "From review two to four, North falls from 60% to 35% and South from 40% to 27%, drops of 25 and 13 percentage points respectively."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The advantage reverses across covers. L leads by 18 minus 12 in gravel, while M leads by 17 minus 11 in leaf litter."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She keeps the bowls overnight for another firing and packs them only once the colors are even."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The first reading rises despite the constant setting and stable second gauge. The direction of error relative to true pressure is unknown."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "A comma followed by and joins the two complete clauses without separating either subject from its verb."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "How to reproduce forms a single indirect question with no punctuation after how."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "A second dash closes the inserted list of three properties before the sentence resumes with the time phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "D joins independent clauses with a semicolon. A splices them with a comma, and B and C leave dependent material after the semicolon."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The singular map is the direct object of enlarged, so the object pronoun it fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Enter and identify are parallel verbs sharing the infinitive marker to after required technicians."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Archivists are the ones using the index, and the relative clause clearly modifies the permit files containing the names in A."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The departing train causes the new closing shift to motion, so As a result connects the change to its effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The possible alternative explanation motivates the next action, so Therefore expresses the logical consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "Only A connects the earlier use of a rough road with the later shipment of grain and timber by canal to the coast."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A describes construction from donated clothing in the weekly circle and a square representing each contributing household."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C gives both 18-meter movements in order, then identifies snow accumulation and ice thickness as the annual measurements."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: ecedd52372137837ae74108616ea7b0fb70a69b1b264254c58066a62279c2725
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Documentary describes a factual account limited to what the records establish."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The nearly empty station and few descriptive details make the setting sparse."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Missing blooms between visits could make flowering appear to begin later than it does."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The council has already voted, but opening depends on staff issuing a dated permit after inspection."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The final sentence explains that her revision shows she values accuracy over polish."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The talk asks why the doors were wide, cites plans and council records, and connects the doors to two uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The second team saw juveniles use clear gaps to reach cover, matching the proposed movement benefit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The windows, tide charts, and visitors who stay to read illustrate how the harbor contributes to the room’s usefulness."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "D captures both the observed association and the possible effect of preexisting differences. A raises only a possibility."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "A is also compatible with the evidence because it says “may,” though D captures the passage’s explicit qualification more fully."}]
+- number: 10
+  answer: "A"
+  reasoning: "Lower residue in the rinsed group after three cycles would show the predicted delayed difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "At the same endpoint of eight days, C retained 91% compared with 84% for A, indicating less loss."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The center gained 2 on a base of 12, about 17%. Outlying rides rose from 4 to 12 tens, tripling."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "She rejects the expected performance but learns a variation, showing she wants to continue the tradition on her own terms."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The archive still has people check uncertain entries because the improved software can make errors."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "Commas separate the three simple items in the list, with “and” before the last item."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A semicolon joins two related independent clauses. The second adds a separate feature of the report."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "“That had a maker’s stamp” identifies a subset of tiles and needs no comma."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The introductory clause supplies its own subject, the samples, so the team performs only the comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "“Each volunteer” is singular, and “was” agrees with it in the past tense."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The introductory infinitive states the historian’s purpose in consulting the diaries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "“Recorded” parallels the past-tense verb “checked” for the team’s second action."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "“Even so” introduces the concession that a Saturday market remains feasible despite favoring weekday seating."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Most listeners found the map independently, supporting a cautious recommendation to keep the recording."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "“Taken together” signals that the contrasts across recipients and decades jointly support the conclusion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The winter after November 2022 leads to spring 2023, the following year and a year before the exhibition."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B states both the requested distance of 27 kilometers and the clear-night condition."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D summarizes the summer schedule and attributes the motivation to participating residents who reported it, preserving the survey’s scope."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

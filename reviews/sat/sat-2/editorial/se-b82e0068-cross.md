@@ -1,0 +1,11 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol (`gpt-6.2-sol`), 2026-12-22
+
+I screened Form 2 upper-module items `sat-2-r2-upper-q20` and `sat-2-r2-upper-q21` and sealed the student-only pass before reading the keyed and peer files. I compared 49 Form, Structure, and Sense peers across Forms 1–5, including first, lower, and upper modules, and checked the two targets against each other.
+
+- `sat-2-r2-upper-q20` follows another counterfactual in `sat-2-r2-upper-q19`. The preceding item supplies a completed past result (“might have moved”) and asks for the past-perfect condition. `sat-1-r2-upper-q19` and `sat-4-r2-lower-q21` also test the condition for a completed past result. Those examples show a contrast in temporal reference and do not identify A here. `sat-5-r2-upper-q20` tests ongoing action at a documented past moment, which shares aspect reasoning but supplies no hypothetical result. The two earliest records in this target establish the end of the lecture seasons and initial conversion. Anchor the current use in the stimulus, use an explicit simultaneous time cue in the result, and update the A and B rationales.
+- `sat-2-r2-upper-q21` shares two agreement judgments and an intervening phrase with `sat-1-r1-q22`. That peer uses locative inversion. `sat-4-r1-q22` tests two present-tense verbs with singular simple subjects. `sat-5-r2-upper-q19` and `sat-3-r2-upper-q20` test agreement through parenthetical phrases. None supplies the two opposite proximity decisions in the target's neither/nor constructions. The eelgrass setting in `sat-2-r1-q22` is shared subject matter, while its past-perfect passive targets a different convention. No choice or wording in these peers gives away D.
+- Both frozen slots identify hard items with calculator and reference tools off. The hall uses a humanities setting and targets verb tense, aspect and mood. The cove uses a science setting and targets two independent agreement choices, with both needed to eliminate A–C. Both stimuli are text only, and every reference to a document or map is interpretable without an image.
+
+This review covers the supplied records under decision 0009. It provides editorial evidence. Difficulty and accessibility judgments concern the supplied materials, with no timing study, blind-solve evidence, or platform rendering check.

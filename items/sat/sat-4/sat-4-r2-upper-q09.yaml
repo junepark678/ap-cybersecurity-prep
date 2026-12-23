@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q09
+slot:
+  number: 9
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 80
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-sufficiency-test
+  concept: compound-and-salt-root-response-by-soil
+  evidence_kind: matched-control-and-second-trial
+  direction: reject-sufficiency-without-resolving-necessity
+passage:
+  kind: text
+  paragraphs:
+  - Researchers asked whether increasing the concentration of a leaf compound alone slows root growth. In both sand and clay, adding salt raised the compound’s concentration by the same amount relative to matched controls. Only in sand did salt slow root growth. In a second trial in sand, researchers induced the same increase without adding salt. Roots grew as fast as in the untreated group.
+stem:
+- type: paragraph
+  text: Which choice best states the main finding?
+options:
+  A: The increase alone did not slow root growth in sand, but it might still be required for salt to slow growth there.
+  B: The increase was necessary for shorter roots in sand, though the second trial did not show that it was sufficient.
+  C: The increase alone was sufficient to reduce root growth in sand, but not in clay, where salt did not slow root growth.
+  D: The increase was neither necessary nor sufficient for shorter roots in sand, because the second trial changed no growth.
+key: A
+support:
+  quotes:
+  - Only in sand did salt slow root growth.
+  - researchers induced the same increase without adding salt
+  - Roots grew as fast as in the untreated group.
+rationale:
+- type: paragraph
+  text: Choice A is correct. In the second trial, inducing the same increase without salt did not reduce
+    root growth, which is evidence against the claim that the increase alone is sufficient. The
+    study did not prevent the rise during salt treatment, so it does not establish whether the
+    compound is necessary for salt's effect in sand.
+- type: paragraph
+  text: Choice B is incorrect. No experiment blocked the compound rise during salt treatment, so the
+    study cannot show that the rise is necessary for the shorter roots.
+- type: paragraph
+  text: Choice C is incorrect. The second trial, which induced the same increase without salt, left root growth
+    unchanged in sandy soil, evidence against sufficiency there.
+- type: paragraph
+  text: Choice D is incorrect. The second trial addresses sufficiency, not necessity. Since the
+    compound was not blocked during salt treatment, whether it is needed for salt's effect remains
+    unresolved.
+distractors:
+- option: B
+  error: confuses-necessary-and-sufficient
+  note: The second trial asks whether the increase alone can cause shorter roots, not whether salt
+    can shorten roots when the increase is prevented.
+- option: C
+  error: misreads-negative-addition-test
+  note: Inducing the same increase without salt did not change root growth, which argues
+    against the claim that the rise alone is sufficient.
+- option: D
+  error: infers-necessity-from-sufficiency-test
+  note: An unchanged response in the second trial does not reveal whether the increase is needed during salt treatment.

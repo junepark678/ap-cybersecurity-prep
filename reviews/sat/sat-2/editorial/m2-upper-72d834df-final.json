@@ -1,0 +1,56 @@
+[
+  {
+    "item": "sat-2-m2-upper-q02",
+    "item_hash": "ca17c22295fc2a7601fe3891f7b44ec27cccd567941bbe95c7498a8b66261150",
+    "slot_hash": "1a30e36b8353f260097aaa0d44e177ef6a041f58758b0a2bbae3029ec34c35f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "D is the midpoint height 17 between (8, 15) and (10, 19). The SVG and text alternative supply both coordinates. The distractors are actual outputs at 0, 7, and 8.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "628eaca8549385c2bbb0f45d2e50a5979d68e5fd4f25bcc1b910147d900be4e7",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "revise",
+    "note": "A is correct from 4 + 5(5) = 29. Both the rationale and distractor metadata for C call the interval from −1 to 2 two steps, while the calculation for 44 adds three.",
+    "findings": [
+      "Change “two-step known interval” to “three-unit interval from −1 to 2” in both the rationale and distractor metadata for C. The double count is 4 + 5(5 + 3) = 44."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q18",
+    "item_hash": "9204e0c0a2611b2c184a68d8a62ad1194a8f72e85bc9202757cbf72e90634281",
+    "slot_hash": "9f173128e0fb89142136db70533e8a00df7863a5360fa0c23c40a162b3ae95f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "The condition gives 4 − 2k = 2 and k = 1, so g(3) = 20. The expansion confirms the exact response, and the recorded errors give 25, 22, and 18 as stated.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "1d1b740a609349c7814919b1361fdd6e4cc0acde5ba75aa51af2b108435dc32c",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "72d834df4bb025ab88657708edbe3dd939070561",
+    "verdict": "pass",
+    "note": "A follows from 95 liters filled, 38 left, and 38/4 = 9.5 gallons at the stated conversion. The calculator expression reproduces 9.5 and the three error calculations match their options.",
+    "findings": []
+  }
+]

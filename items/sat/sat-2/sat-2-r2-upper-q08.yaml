@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: summarize-main-point
+  concept: shortened-performance-leaves-character-choice-unresolved
+  evidence_kind: audience-debates-character-actions
+  direction: summarize-unresolved-promise
+passage:
+  kind: text
+  paragraphs:
+  - In a novel about a traveling theater company, a storm damages the scenery before a performance,
+    and the actors skip the final scene, ending with an earlier exchange. Afterward, audience members
+    debate whether the heroine would keep her promise by returning to the village or by sending
+    help from the city. One listener favors the return; another points out that the heroine had
+    promised to stay away. The stage manager’s ledger records the shortened ending, while the printed
+    program lists the full play.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the passage?
+options:
+  A: Storm damage shortened the performance, leaving audience members to debate how the heroine might keep her promise.
+  B: The company deliberately changed the play so the heroine would break her promise.
+  C: Audience members preferred the heroine’s plan to return to the village over sending help from the city.
+  D: The stage manager’s ledger and printed program offered different accounts of the play’s ending.
+key: A
+support:
+  quotes:
+  - audience members debate whether the heroine would keep her promise
+  - One listener favors the return; another points out
+rationale:
+- type: paragraph
+  text: Choice A is correct. The storm led to a shortened performance, and the audience’s debate
+    shows that the heroine’s response to her promise remained unresolved.
+- type: paragraph
+  text: Choice B is incorrect. The passage attributes the shortened performance to storm damage,
+    not to a deliberate change meant to break the heroine’s promise.
+- type: paragraph
+  text: Choice C is incorrect. The audience is divided about the heroine’s actions; the passage does
+    not establish a shared preference for returning.
+- type: paragraph
+  text: Choice D is incorrect. Those records identify the full and shortened versions, but the
+    passage’s main focus is the audience’s debate over the heroine’s promise.
+distractors:
+- option: B
+  error: invents-motive
+  note: Attributes the shortened ending to a deliberate plot change, despite the stated storm damage.
+- option: C
+  error: overstates-audience-consensus
+  note: Turns a debate between listeners into a shared preference for one action.
+- option: D
+  error: shifts-focus-to-records
+  note: Focuses on documentation instead of the audience’s unresolved discussion.

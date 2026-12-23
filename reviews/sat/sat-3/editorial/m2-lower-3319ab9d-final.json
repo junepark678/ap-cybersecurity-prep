@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-m2-lower-q07",
+    "item_hash": "117d4be15a075065a5fd9d63eaae01549804557a2915fd5798eb09dd4213e7de",
+    "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3319ab9dfb53f5c20595c4694be95d6fb7fffa3c",
+    "verdict": "revise",
+    "note": "231 matches both marked coordinates. The diagnostic code for 36 names only omission of the vertical shift, which gives 144 with the scale retained. Getting 36 drops the scale as well.",
+    "findings": [
+      "The coded error for 36 is “omits-vertical-shift.” That error alone gives (2 × 2²)(2 × 3²) = 144. The note correctly computes 36 by omitting both the scale and the shift. Use 144 with the existing code and describe the retained scale, or use a code for both omissions with 36."
+    ]
+  }
+]

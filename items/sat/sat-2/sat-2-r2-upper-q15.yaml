@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q15
+slot:
+  number: 15
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: interrupted-direct-quotation-with-attribution
+  concept: quotation-punctuation
+  evidence_kind: punctuation-structure
+  direction: punctuate-interrupted-quotation
+passage:
+  kind: text
+  paragraphs:
+  - During a durability study, researchers compared coated ceramic filters with untreated ones. “We
+    expected the coated filters,” the researcher ______ “to clog sooner than the untreated ones.”
+    The team repeated the measurements with water from three sources.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: "said."
+  B: "said,"
+  C: "said;"
+  D: "said:"
+key: B
+support:
+  quotes:
+  - “We expected the coated filters,”
+  - “to clog sooner than the untreated ones.”
+  convention: comma-after-interrupted-quotation-before-continuation
+rationale:
+- type: paragraph
+  text: Choice B is correct. The researcher’s attribution interrupts one quotation, and the lowercase
+    “to clog sooner than the untreated ones” continues the same sentence. A comma closes the attribution
+    before that continuation, while the quotation marks enclose the quoted words.
+- type: paragraph
+  text: Choice A is incorrect. “Said.” ends the sentence after “the researcher”; the lowercase quoted
+    infinitive then lacks a grammatical lead-in, and the quotation is split into two sentences.
+- type: paragraph
+  text: Choice C is incorrect. A semicolon cannot mark the interruption in a single quoted sentence;
+    the attribution must be set off with a comma before the quotation resumes.
+- type: paragraph
+  text: Choice D is incorrect. A colon incorrectly signals an explanation or introduction after
+    “the researcher,” rather than marking an attribution interrupting a quotation; the continuation
+    must follow the attribution with a comma.
+distractors:
+- option: A
+  error: sentence-ending-punctuation-in-interruption
+  note: The period in “said.” ends the sentence, leaving lowercase “to clog sooner than the untreated
+    ones” without a grammatical lead-in.
+- option: C
+  error: semicolon-in-interrupted-quotation
+  note: The semicolon in “said;” cannot separate an attribution from the continuing quoted sentence;
+    use a comma before the resumed quotation.
+- option: D
+  error: colon-in-interrupted-quotation
+  note: The colon in “said:” wrongly introduces the following quotation as an explanation; an interruption
+    within one quoted sentence takes a comma before the quotation resumes.

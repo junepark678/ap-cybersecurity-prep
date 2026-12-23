@@ -1,0 +1,51 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q15
+slot:
+  number: 15
+  module: m2-upper
+  domain: M-A
+  skill: M-A-03
+  difficulty: hard
+  pretest: false
+  format: spr
+  stimulus: {kind: none, graphic: none}
+  seconds: 110
+  calculator_use: none
+provenance:
+  author: {model: gpt-6-luna, family: openai}
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-coefficient-from-indexed-solution
+  concept: linear-equation-in-two-variables
+  evidence_kind: coefficient-and-one-solution
+  direction: solve-for-coordinate-under-new-condition
+stem:
+- type: paragraph
+  text: The equation \(2x+cy=20\) has the solution \((4,3)\). In another solution, the x-coordinate is 3 greater than the y-coordinate. What is the y-coordinate of this solution?
+rationale:
+- type: paragraph
+  text: Substituting the known solution gives \(2(4)+3c=20\), so \(c=4\). The new solution also satisfies \(x-y=3\). Substituting \(x=y+3\) into \(2x+4y=20\) gives \(2(y+3)+4y=20\), so \(y=14/6=7/3\). Then \(x=16/3\), and the coordinates differ by 3 as required. Enter \(7/3\).
+distractors:
+  - value: '5'
+    error: omits-x-contribution-after-coordinate-substitution
+    note: Uses only the coefficient of y after substitution and divides 20 by 4.
+  - value: '10/3'
+    error: treats-coordinates-as-equal
+    note: Substitutes x=y into the equation and ignores the stated difference.
+  - value: '13/3'
+    error: reverses-coordinate-difference
+    note: Reverses the coordinate relation to x=y−3, giving 2(y−3)+4y=20 and y=13/3.
+skeleton: Use one indexed solution to infer a hidden coefficient in a two-variable linear equation, then solve under a new condition.
+params:
+  coefficient_x: 2
+  x_known: 4
+  y_known: 3
+  total: 20
+task: What is the y-coordinate of this solution?
+bindings:
+- in: stem
+  text: The equation \(<<coefficient_x>>x+cy=<<total>>\) has the solution \((<<x_known>>,<<y_known>>)\). In another solution, the x-coordinate is 3 greater than the y-coordinate. What is the y-coordinate of this solution?
+key: ['7/3']

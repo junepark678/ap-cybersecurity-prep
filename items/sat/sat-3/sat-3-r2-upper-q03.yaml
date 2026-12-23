@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: partial-coverage-across-records
+  evidence_kind: contrasting-record-reach
+  direction: characterize-evidence-completeness
+passage:
+  kind: text
+  paragraphs:
+  - A municipal historian studies a century-old flood-relief effort. Supply ledgers list deliveries
+    for every ward, while surviving interviews with residents come from just three riverside blocks;
+    no interviews were collected elsewhere. The ledgers track where aid went, and the interviews
+    preserve how some recipients described the process. Any account built from both sources would be
+    ______ because delivery records cover every ward, while firsthand accounts come only from three blocks.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: redundant
+  B: uneven
+  C: uniformly detailed
+  D: selective
+key: B
+support:
+  quotes:
+  - delivery records cover every ward
+  - firsthand accounts come only from three blocks
+rationale:
+- type: paragraph
+  text: Choice B is correct. The passage contrasts delivery records from every ward with firsthand accounts from only three blocks, so the geographic coverage differs by evidence type. That makes the account's coverage uneven.
+- type: paragraph
+  text: Choice A is incorrect. “Redundant” would mean the sources repeat the same information, but the ledgers track deliveries and interviews preserve recipients' descriptions.
+- type: paragraph
+  text: Choice C is incorrect. The account cannot be uniformly detailed when firsthand testimony covers only three blocks while delivery records cover every ward.
+- type: paragraph
+  text: Choice D is incorrect. “Selective” suggests deliberate choices about which evidence to include, but the passage describes surviving evidence, not a historian's selection.
+distractors:
+- option: A
+  error: repeats-evidence
+  note: “Redundant” would mean the sources repeat the same information, but ledgers track deliveries and interviews preserve recipients' descriptions.
+- option: C
+  error: overstates-uniformity
+  note: Firsthand testimony covers only three blocks, unlike the citywide delivery records.
+- option: D
+  error: implies-deliberate-selection
+  note: The passage describes surviving evidence and does not say the historian deliberately chose which records to include.

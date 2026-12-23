@@ -1,0 +1,56 @@
+[
+  {
+    "item": "sat-5-m1-q07",
+    "item_hash": "cc25f28a4fdcf169c6345d33307b9e2ed1682d25ba7fef9225984c4644447896",
+    "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "3 from rise 12 over run 4. Both graph and text alternative supply the points. The sign, rise-only and reciprocal responses follow the stated errors.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q16",
+    "item_hash": "f41fcfdc9004ab9f93f7290d6b2f2ab1edc8df5a0b82aea00dd86991b9546c96",
+    "slot_hash": "ea1f90a627724012be7a1af86b4247bb4d2827a5c4e215d2bd456dfe8beff2e8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "D (9). The slope is 7 and intercept −11. The three error paths give 3, 5 and 7 as printed.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q21",
+    "item_hash": "08f4edf58c777fc663537c1360d1f72d701b77ce0a7dc1d8269a3f3af4b5964d",
+    "slot_hash": "668507ccc7bc2127c1b4773a85cb827f0a0e3651548d248de4be4d4c7d333e32",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "B (16). The squared sum minus four times the product is 16. The distractors track the unsquared difference, given product, and sum of squares.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q22",
+    "item_hash": "b5c2a9a8130d9718ae3867ed4467c53f0a8b120f1029bff7ec844bebf021a27d",
+    "slot_hash": "56f4a8c55fca3749385a78cc2114939f156b54c4e22e8702e2925b2c96ebee6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "revise",
+    "note": "D (29) is correct. The same symbolic solve-and-sum task occurs at sat-5-m2-lower-q15 and sat-4-m2-upper-q02, with y set up for elimination in all three.",
+    "findings": [
+      "Replace the task with a different hard M-A-04 system structure and target. The current item and sat-5-m2-lower-q15 both scale the second equation to cancel y, back-substitute, and sum the coordinates. sat-4-m2-upper-q02 uses direct cancellation and the same target."
+    ]
+  }
+]

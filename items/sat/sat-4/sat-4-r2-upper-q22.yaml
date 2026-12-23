@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q22
+slot:
+  number: 22
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evidence-based-recommendation
+  concept: infer-consequence-of-planned-controlled-comparison
+  evidence_kind: measured-temperature-difference-and-matched-follow-up-design
+  direction: signal-logical-consequence
+passage:
+  kind: text
+  paragraphs:
+  - A materials lab tested one thickness of a film and a standard sleeve. Water began at 60°C; after
+    twenty minutes, film-wrapped cups averaged 52°C and sleeved cups averaged 45°C. ______ comparing
+    several film thicknesses with the standard sleeve on the same cup design will show whether the film
+    advantage holds across thicknesses.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Meanwhile,
+  B: Accordingly,
+  C: For example,
+  D: In other words,
+key: B
+support:
+  quotes:
+  - one thickness of a film
+  - film-wrapped cups averaged 52°C and sleeved cups averaged 45°C.
+  - comparing several film thicknesses with the standard sleeve on the same cup design
+rationale:
+- type: paragraph
+  text: Choice B is correct. Accordingly signals that the planned comparison follows from the measured
+    difference and will test whether it holds across film thicknesses.
+- type: paragraph
+  text: Choice A is incorrect. Meanwhile signals simultaneity, but the comparison is a follow-up that
+    tests the implication of the measured difference.
+- type: paragraph
+  text: Choice C is incorrect. For example introduces an illustration, but the next sentence gives a
+    planned test and its purpose.
+- type: paragraph
+  text: Choice D is incorrect. “In other words” introduces a restatement. The proposed comparison adds
+    film thickness as a variable and goes beyond the original test.
+distractors:
+- option: A
+  error: signals-simultaneity
+  note: Meanwhile signals simultaneity, but the comparison is a follow-up that tests the implication
+    of the measured difference.
+- option: C
+  error: signals-example
+  note: For example introduces an illustration, but the next sentence gives a planned test and its purpose.
+- option: D
+  error: restatement-for-follow-up
+  note: “In other words” introduces a restatement. The proposed comparison adds film thickness as a
+    variable and goes beyond the original test.

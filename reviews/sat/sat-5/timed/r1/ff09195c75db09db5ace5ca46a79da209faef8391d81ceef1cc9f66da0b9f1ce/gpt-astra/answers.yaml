@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 7a3d57f32aeaa9e4c7faee5586648a70e4430bcaeb7a16d6415a06b9004d80de
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Visible fees and rules make the market transparent. Vendors can still charge different prices."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The revision adds a precise nuance of deliberate reserve, refining the portrait."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The competing goals both have strong support, making it harder to rank the two plans."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The exposed bands made a previously hidden flood sequence visible. The buried leaves supplied dates."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The age groups reveal differences hidden in the overall average, giving a more nuanced view."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "Lila recalls her mother's rule, observes kindness during a flood, and revises the rule in light of that experience."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The absent groups had proposals about future use, the subject left open for another session."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Text 2 accepts the access benefits of sharing and adds that demonstrations help researchers use unfamiliar equipment."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The audience laughs after the delayed reply, prompting the actor to keep her grandfather's pause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Earlier arrivals and routine inspections also contributed to the queue, so it cannot isolate the strike's impact."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Maps supply structural details and residents describe flooding on particular streets, but accounts conflict on storm timing and direction."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "With equal starting counts, the higher germination share on exposed trays means more seeds sprouted there by day ten."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Participation fell 68 − 20 = 48 points and the electricity decline fell 18 − 4 = 14 points. The latter's relative drop, 14/18, exceeds 48/68."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The matching triangle and date in the ledger connect the program to the curtain repair described in the diary."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "Attendance extends beyond voting members. The minutes record conflicting proposals but rarely attribute views to individuals."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Both clauses stand alone, and the second gives the result of simultaneous checks. A semicolon followed by therefore and a comma expresses that link."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "A comma and the coordinating conjunction and join two short independent clauses describing complementary uses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "A semicolon separates two independent clauses. However introduces the contrasting advantage of the facsimile and takes the supplied comma."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The study ended in the past, so the simple past changed fits the completed time frame."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The proposal is the next event in a past sequence, so it takes the simple past proposed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The singular artist takes three parallel present-tense verbs, tests, records, and plans."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The coding continued for months leading up to another past event, which calls for the past perfect progressive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "The second plan tailors each orchard's watering schedule to local moisture readings and recent rainfall."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "Visitors benefit from the glossary but struggle to locate photographs. Directions to entries address the remaining problem."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "C defines the labeled drawing and explains how scale bars convey size and insets enlarge small traits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B gives the practical step of moving closer and explains how greater clarity helps staff compare masonry over time."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B includes all three previsit decisions, steady-distance photography, and the buddy air check."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q05
+slot:
+  number: 5
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: quadratic-product-equation
+  concept: factoring-and-expansion
+  evidence_kind: symbolic-equation
+  direction: find-positive-root
+stem:
+- type: paragraph
+  text: Two instruments report readings of \((x+2)(x−3)\) and \(5x+129\) for a setting \(x\). At what positive setting do their readings agree?
+rationale:
+- type: paragraph
+  text: "Choice B is correct. Set the readings equal and collect terms: x²−x−6=5x+129, so x²−6x−135=0=(x−15)(x+9). The solutions are 15 and −9, so the positive setting is 15. Substitution gives 204 on each instrument: (15+2)(15−3)=204 and 5(15)+129=204."
+- type: paragraph
+  text: Choice A is incorrect. Reversing the sign of the linear term gives (x + 15)(x − 9) = 0, whose positive root is 9.
+- type: paragraph
+  text: Choice C is incorrect. Divides only the first term in the quadratic formula by 2, giving 6/2 + √576 = 27 instead of (6 + √576)/2 = 15.
+- type: paragraph
+  text: Choice D is incorrect. Reports the magnitude 135 of the constant term in the collected quadratic as the value
+    of x.
+distractors:
+- option: A
+  error: reverses-linear-term-sign
+  note: Reversing the sign of the linear term gives (x + 15)(x − 9) = 0, whose positive root is 9.
+- option: C
+  error: divides-only-first-term-by-two
+  note: Divides only the first term in the quadratic formula by 2, giving 6/2 + √576 = 27 instead of (6 + √576)/2 = 15.
+- option: D
+  error: reports-constant-magnitude
+  note: Reports the magnitude 135 of the constant term in the collected quadratic as the value of x.
+skeleton: Equate two instrument readings, collect terms into a quadratic equation, and select its positive solution.
+params:
+  a: 2
+  b: 3
+  c: 129
+  line_slope: 5
+task: At what positive setting do their readings agree?
+bindings:
+- in: stem
+  text: Two instruments report readings of \((x+<<a>>)(x−<<b>>)\) and \(<<line_slope>>x+<<c>>\) for a setting \(x\). At what positive setting do their readings agree?
+options:
+  A: '9'
+  B: '15'
+  C: '27'
+  D: '135'
+key: B

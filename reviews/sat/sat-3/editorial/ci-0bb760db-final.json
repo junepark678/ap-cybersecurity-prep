@@ -1,0 +1,174 @@
+[
+ {
+  "item": "sat-3-r1-q07",
+  "item_hash": "b6571f4ec8882d5e5d919e7dc1b1f267cfe47cdb35937821c14e7c4f1da3127f",
+  "slot_hash": "49d2c022d3ffd8dbab5048a146462c8b83286884cb5646a459ddc0c4752e7cd5",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "D is supported, but it is the only option that starts with the stated method-based grouping. A–C invent a dispute, replacement, or storm sequence, making the frozen hard structure item answerable from the opening.",
+  "findings": [
+   "Retain D and rebuild A–C around the actual grouping and spray flag. Offer plausible but incorrect accounts in which the flag qualifies both methods, resolves a disagreement between the methods, or establishes spray as the basis for the archive’s main grouping."
+  ]
+ },
+ {
+  "item": "sat-3-r1-q10",
+  "item_hash": "33a9ffe101c371765d9b9852899832a987b9614cc95bd5e351457214a8ac289c",
+  "slot_hash": "26a80d50e339a292fc5ace5ae1a176004ae63eabde34b31acc248c7f1bf57cf2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "pass",
+  "note": "C integrates the rehearsal-driven phrasing changes and notes about rhythm versus literal meaning. A, B and D overstate line-break changes, actor control, or limits on translation.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r1-q12",
+  "item_hash": "b2234cd30006198e1c7f5adf64e989ec7416b45d7d8b42bff89e3da4d1ab96bd",
+  "slot_hash": "118983a1d4ae4716f69750c7b44b369aa4b216fd4bff4af1e9b10dfb5cdff3d6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "B repeats the prose claim, so the graph is dispensable. A changes the comparison, C the interval, and D the direction. The correct gains are 25 versus 13 readable lines per page.",
+  "findings": [
+   "Make all four options parallel comparisons of gains from trial 2 to trial 4. Use camera/scanner gains of 50/29, 25/13, 26/15, and 13/25 for A–D, respectively, and explain the endpoint substitution, wrong interval, and reversal in the rationale."
+  ]
+ },
+ {
+  "item": "sat-3-r1-q15",
+  "item_hash": "dd2f558748e58c41d2c3fb9cef305ef01da61a791a9c94367985667f5ed25be3",
+  "slot_hash": "8c9b3e30592ef414b7c33c0555f7dd5f8961a1204af2927dbd383c30a5ae237f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "C follows from the climb at fixed pressure and stable comparison reading. The rationale for B cites missing precision and a fixed offset, but B already allows an unknown amount and makes no fixed-offset claim.",
+  "findings": [
+   "Replace B’s rationale and distractor note with an explanation that the climb indicates varying readings, while the records give no basis for judging whether those readings are above or below true pressure. Label the error as an unsupported direction of bias."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q12",
+  "item_hash": "0bb1a07ccf50d2f9d7722753d8c4435e48402f1f623868066c5071431cc57a5d",
+  "slot_hash": "24f81b52201aeef974cae89b96c3acf921258b827eabe175618e5dc2a212d225",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "pass",
+  "note": "B requires seeing the day-2 tie and the long-light series above the short-light series thereafter. The final gap and unequal gains eliminate A, C and D. The figure equivalent matches the data.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-lower-q13",
+  "item_hash": "81d93a68f430375b2917d48b68056c69c54af88b7f0f2415312fae546817e12c",
+  "slot_hash": "7d979591adca19549867f7ae490ee187b42f55bf5c5190e643c3479161c4b8de",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "pass",
+  "note": "A explains how the radiator and visitor’s pause and question create unease. B, C and D add a planned threat, an unsupported cause of departure, or a revision the passage never describes.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q02",
+  "item_hash": "81cb6c7bbd0a836a9de564c35d841536ff652d839552510110e3a96b1c948e32",
+  "slot_hash": "1af153cc1dd41684e769c96ba288a10eb906b10b2c095516cd1f35994a9f611d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "pass",
+  "note": "C fits the characterization conveyed through a repeated act of care that the keeper dismisses as habit. The contrast rules out explicit, erratic and detached in context.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q03",
+  "item_hash": "083450877e8c0282be07204e9795eddd4697340842a7d5f200d2ccf032d9b466",
+  "slot_hash": "4937242ae94476d80df1a0592ad3144e77633e111388955c01256259f3e1a7c5",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "C and distractor A repeat partial and comprehensive from sat-2-r2-upper-q02. Both items give the answer through evidence that survives only in part. The final gloss also makes this hard slot directly answerable.",
+  "findings": [
+   "Keep the public-health sources but ask what their uneven coverage does to the account. Develop evidence that attendance is documented citywide while motivations are documented only in a few neighborhoods. Use an uneven-coverage key and plausible alternatives about conflict or redundant evidence, and remove the final direct gloss."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q04",
+  "item_hash": "3b52e9dec21265286152205e97104074151816dbd0ac552e27141c50246af28e",
+  "slot_hash": "ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "B is supported, but sat-2-r2-lower-q02 also keys B to sparse/spare from a nearly empty background that directs attention to the subject, with ornate as a distractor in both.",
+  "findings": [
+   "Build the blank around how the workshop adapted to two commissions. Specify each civic hall’s aims and show how the corresponding features met them, so the answer turns on adapting to purpose. Replace spare and ornate with terms that distinguish adaptation from repetition, chance, and a change in technique alone."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q08",
+  "item_hash": "568813617686cd7e0c268f013548ccbd86ec04ceef4601917290851011c5ed2e",
+  "slot_hash": "0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "B is supported by the matching phrase on the building plan. Its rationale locates the possible room in the archive, although the passage establishes only a link to the building shown on the plans.",
+  "findings": [
+   "Replace “a possible place in the archive” with wording that says the repeated phrase and matching plan mark could help locate the blue room in the building shown on the plan."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q09",
+  "item_hash": "c201468d4a67ca010df60cd40d81ffffa8996e7f39ff54ad119e9f45cbe68432",
+  "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "C is supported, but the last sentence supplies both functions in the key, tracing routes after comparing. A, B and D each add a claim absent from the passage, limiting the demand in this hard slot.",
+  "findings": [
+   "Remove the closing explanation of both functions. Keep the survey, display decision, and leader labels, and state elsewhere that expedition routes are indexed under the leaders’ names. Build distractors that correctly identify one display function but plausibly misread the other."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q12",
+  "item_hash": "afd4dc83ec186820d2985299ee6644813c71af272b159b37cab7e42d521afef0",
+  "slot_hash": "a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "0bb760dbf1fe31bb5e76349a54a3b4504028f827",
+  "verdict": "revise",
+  "note": "D is uniquely correct and the equivalents match. On evenly spaced days, the answer is the visibly steepest of four declining segments, with a 5 NTU drop. The single lookup falls short of the frozen hard slot.",
+  "findings": [
+   "Keep the line graph and ask which interval contributed the largest share of the Monday-to-Friday decline and what fraction it contributed. Use Tuesday–Wednesday and 5/11 as the key, with distractors based on choosing a smaller adjacent drop or using the interval’s starting reading as the denominator."
+  ]
+ }
+]

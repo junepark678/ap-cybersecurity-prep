@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: substitution-then-product
+  concept: two-variable-linear-system
+  evidence_kind: symbolic
+  direction: evaluate-coordinate-product
+stem:
+- type: paragraph
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(2(x+y)+3(x−y)=31\) and \(4(x+y)−(x−y)=41\). What is the value of \(xy\)?
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. Let \(u=x+y\) and \(v=x−y\). The equations become \(2u+3v=31\) and \(4u−v=41\). Solving gives \(u=11\) and \(v=3\), so \(x=(u+v)/2=7\) and \(y=(u−v)/2=4\). Thus \(xy=28\). Check: \(2(7+4)+3(7−4)=31\) and \(4(7+4)−(7−4)=41\).'
+- type: paragraph
+  text: 'Choice A is incorrect. It reports \(u−v=8\) directly. That difference equals \(2y\), whereas the requested product is \(xy\).'
+- type: paragraph
+  text: Choice B is incorrect. Multiplies \(v=x−y\) by \(y\), reporting \(3\cdot4=12\) instead of multiplying \(x\) by \(y\).
+- type: paragraph
+  text: Choice C is incorrect. Multiplies \(x\) by \(v=x−y\), reporting \(7\cdot3=21\) instead of multiplying \(x\) by \(y\).
+distractors:
+- option: A
+  error: uses-difference-coordinate
+  note: Reports u−v=8 directly. That difference equals 2y, whereas the requested product is xy.
+- option: B
+  error: multiplies-difference-by-y
+  note: Multiplies v=x−y by y, reporting 3·4=12 instead of multiplying x by y.
+- option: C
+  error: multiplies-by-difference
+  note: Multiplies x by v=x−y, reporting 7·3=21 instead of multiplying x by y.
+skeleton: Solve a two-equation linear system by substitution, then multiply the solved coordinates.
+params:
+  a: 2
+  b: 3
+  c: 31
+  d: 4
+  f: 41
+task: What is the value
+bindings:
+- in: stem
+  text: The ordered pair \((x,y)\) is the solution to the system of equations \(<<a>>(x+y)+<<b>>(x−y)=<<c>>\) and \(<<d>>(x+y)−(x−y)=<<f>>\). What is the value of \(xy\)?
+options:
+  A: '8'
+  B: '12'
+  C: '21'
+  D: '28'
+key: D

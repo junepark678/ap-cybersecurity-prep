@@ -1,0 +1,10 @@
+# Independent editorial review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol, gpt-sol), 2026-12-24. Offline decision 0009 editorial screening of fd531cd0-5-SE. Both assigned independent passes were sealed before keyed access.
+
+- sat-5-r2-lower-q15 shares direct-question punctuation with sat-3-r2-lower-q16 and sat-3-r2-upper-q18. Those peers add quotation or reporting boundaries. The nearest overlap is D versus A, deciding between question mark and period.
+- sat-5-r2-lower-q16 shares uninterrupted syntax with sat-4-r1-q16 and sat-4-r2-lower-q15. It places commas at three locations inside a nested prepositional phrase. sat-5-r2-upper-q16 shares archive/map subject matter, but its comma decision is at the end of a restrictive subject.
+- sat-5-r2-lower-q18 shares closing an interruption with sat-3-r1-q18, sat-4-r2-upper-q16 and sat-5-r2-upper-q17. It uses a parenthesis before a shared-subject continuation, whereas the peers use other delimiters or ask about a subject interruption. The action-and-water-level wording in sat-2-r2-lower-q18 is close, but that peer joins independent clauses. Its rule therefore cannot settle distractor B.
+- sat-5-r2-upper-q16 shares the subject-to-verb boundary with sat-1-r2-lower-q17 and restrictive attachment with sat-3-r2-upper-q16. sat-5-r1-q18 also interrupts a subject before a verb but requires a closing comma. The assigned item already closes its aside and its restrictive clause requires choice A.
+- sat-5-r2-upper-q20 shares agreement under intervening material with sat-3-r2-lower-q19 and two agreement decisions with sat-1-r1-q22 and sat-2-r2-upper-q21. The similar printmaking and grooves setting of sat-3-r2-upper-q19 has a single agreement decision coupled with verb complementation. None settles A, C, or D in the assigned two-clause sentence.
+- Scope includes all 100 supplied same-skill peer records across forms and modules. The supplied set has no separate alternative labels. Subjects, graphic-free stimuli, and disabled calculator/reference fit the slots. The lower-module sensor item’s modest demand is an editorial observation. Editorial review only.

@@ -1,0 +1,7 @@
+{
+  "sat-4-m1-q03": "B. The observed pass rates are 42/48 = 87.5% and 27/45 = 60%. Random assignment supports a causal conclusion for the study participants; the stem supplies no population sampling basis.",
+  "sat-4-m1-q10": "D. The straight line crosses x = 4 at y = 17. From the two labeled points, the rate is (21 - 9)/(5 - 2) = 4 and 9 + 4(4 - 2) = 17. The tall, narrow SVG has legible tick labels at intrinsic size. The description supplies enough coordinates, though a text reader has to infer the value that a sighted reader can read from the grid.",
+  "sat-4-m1-q12": "C. Equality requires x >= 4. Squaring gives x^2 - 9x + 14 = 0, with candidates 2 and 7. Checking gives sqrt(9) = 3 = 7 - 4, while 2 gives opposite signs.",
+  "sat-4-m1-q19": "A. The perpendicular from the center bisects the chord, so AD = 8, OA = sqrt(8^2 + 15^2) = 17, and the circumference is 34 pi. The right-angle mark and 15 label agree with the stem. The stem and description together supply the diagram's geometric information.",
+  "sat-4-m1-q22": "D. Both input intervals have length 5, so linearity gives f(8) - f(3) = f(6) - f(1) = 19 - 4 = 15. Equivalently, the slope is 3. The answer choices are distinct."
+}

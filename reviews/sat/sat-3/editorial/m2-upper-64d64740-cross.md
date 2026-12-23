@@ -1,0 +1,5 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol), 2026-12-23. Scope is 64d64740-3-m2-upper and the supplied same-skill peers across forms and module alternatives. This is offline editorial screening under decision 0009. The review used supplied peer text and descriptions. Difficulty judgments are qualitative and calculator checks are arithmetic checks of the supplied expressions.
+
+Closest match: sat-2-m1-q14 and sat-5-m2-lower-q12 subtract a single given margin, with the latter first computing a sample proportion. sat-4-m1-q20 also converts the lower endpoint to a count. sat-3-m2-lower-q04 and sat-5-m2-upper-q12 ask for an upper endpoint. The local item first requires a root-sum-of-squares combination. The exact estimate as a distractor also appears in sat-3-m2-lower-q04, a routine omission error that supplies no local answer. No material transfer found. The sealed student pass described 11.1 as rounded. Keyed verification established that 79.21 is exactly 8.9 squared, so the result is exact.

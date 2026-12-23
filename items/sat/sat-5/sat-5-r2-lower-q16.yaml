@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q16
+slot:
+  number: 16
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuation-within-phrase
+  concept: archive-map-labels
+  evidence_kind: sentence-punctuation
+  direction: location
+passage:
+  kind: text
+  paragraphs:
+  - The county archive places its labels ______ each scanned map. The labels show today’s road names
+    for visitors who compare old routes with current streets.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 'on the surface of'
+  B: 'on the surface, of'
+  C: 'on, the surface of'
+  D: 'on the surface of,'
+key: A
+support:
+  quotes:
+  - The county archive places its labels ______ each scanned map.
+  convention: no-punctuation-within-prepositional-phrase
+rationale:
+- type: paragraph
+  text: Choice A is correct. The phrase on the surface of each scanned map is unbroken, so it takes
+    no punctuation inside it.
+- type: paragraph
+  text: Choice B is incorrect. The comma wrongly interrupts the prepositional phrase between surface
+    and of.
+- type: paragraph
+  text: Choice C is incorrect. The comma wrongly separates the preposition on from its object, the
+    surface.
+- type: paragraph
+  text: Choice D is incorrect. The comma wrongly separates of from its object, each scanned map.
+distractors:
+- option: B
+  error: interrupted-phrase
+  note: The comma wrongly interrupts the prepositional phrase between surface and of.
+- option: C
+  error: separated-preposition
+  note: The comma wrongly separates the preposition on from its object, the surface.
+- option: D
+  error: separated-object
+  note: The comma wrongly separates of from its object, each scanned map.

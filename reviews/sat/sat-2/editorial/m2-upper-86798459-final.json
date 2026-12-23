@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-m2-upper-q10",
+  "item_hash": "5081946da172ee2292bb2cf5d4d4432709f32d0d4a3eea6ad5d526f0b61a62de",
+  "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "867984590b0590553fabce4c7087a0b9b428845b",
+  "verdict": "pass",
+  "note": "B. Axis x=−1 reflects x=−4 to x=2, so the sum is −3. A, C and D yield −5, 1 and 7 as described. The SVG marks and accessible text agree, and the stem explains why x=2 lies beyond the displayed curve.",
+  "findings": []
+ }
+]

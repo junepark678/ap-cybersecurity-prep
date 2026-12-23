@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-5-r1-q13",
+    "item_hash": "dc9702f93cba50c6353a53e644cf5514ac7351492e0a121312f57de8b0ae933d",
+    "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "588d0a6dae3c45416aee1c100931f5425bcb05c4",
+    "verdict": "revise",
+    "note": "A gives 24- and 7-point drops at both steps. A can be recovered by using the most frequent number in each position. sat-1-r1-q13 uses the same two-series, two-step solution and option shortcut.",
+    "findings": [
+      "Replace the four adjacent differences with an end-to-end comparison of absolute and relative change. Alder to Rowan drops are 48 and 14 points. Electricity-use decline fell by 14/18 (about 78%), compared with 48/68 (about 71%) for participation.",
+      "Build choices by crossing the end-to-end declines (48 and 14 points) and the one-transition declines (24 and 7 points) with both possible relative-change winners. This removes the across-choice vote and tests the difference between percentage points and relative change. Cite the relevant bar values in the revised explanation."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "a11962e15ccb8ea77c9c461e00c05c45d8d94846d116a7f28162acf9c600fbad",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "588d0a6dae3c45416aee1c100931f5425bcb05c4",
+    "verdict": "revise",
+    "note": "The lead falls from 12 to 8 and stays positive, so C captures the intended meaning. Every option inserts a supplement before the printed direct object and leaves no grammatical completion.",
+    "findings": [
+      "End the sentence with “Thus, although both strips lost sediment, the storm ______.” Give all four completions a direct object. For C, use “narrowed the planted strip’s advantage without erasing it.” Make the other options grammatical claims of reversal, unchanged size, or an unmeasurable advantage.",
+      "Keep 30, 18, 22, and 14 in the passage and omit the stated 12- and 8-kilogram advantages. Update the support and rationale to derive 30 − 18 = 12 and 22 − 14 = 8 so the student must infer the change and its direction."
+    ]
+  }
+]

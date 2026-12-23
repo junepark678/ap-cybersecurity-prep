@@ -1,0 +1,29 @@
+schema_version: 1
+id: sat-5-r1-q13
+kind: bar-graph
+title: Participation and electricity-use decline
+x_label: District
+y_label: Percent
+categories:
+- Alder
+- Juniper
+- Rowan
+series:
+- id: participation
+  label: Eligible homes participating (%)
+  values:
+  - 68
+  - 44
+  - 20
+- id: decline
+  label: Electricity-use decline (%)
+  values:
+  - 18
+  - 11
+  - 4
+y:
+  min: 0
+  max: 80
+  step: 20
+scale: 4
+value_labels: true

@@ -11,12 +11,17 @@ from apcy.rulelib import Violation
 # The dotted and dashed spellings of a registered version are the same identity.
 MODEL_LINES = {
     "claude-fable": ("claude-fable-5.2", "claude"),
-    "claude-opus": ("claude-opus-5.5", "claude"),
-    "claude-sonnet": ("claude-sonnet-5.5", "claude"),
+    "claude-opus": ("claude-opus-5.6", "claude"),
+    "claude-sonnet": ("claude-sonnet-5.6", "claude"),
     "gpt-astra": ("gpt-6.3-astra", "openai"),
     "gpt-sol": ("gpt-6.2-sol", "openai"),
     "gpt-terra": ("gpt-6.1-terra", "openai"),
     "gpt-luna": ("gpt-6-luna", "openai"),
+}
+# Earlier review evidence retains the exact model version, on the same line.
+HISTORICAL_MODELS = {
+    "claude-opus": ("claude-opus-5.5",),
+    "claude-sonnet": ("claude-sonnet-5.5",),
 }
 REVISING_OUTCOMES = ("key-corrected", "item-revised", "slot-change", "withdrawn-replaced")
 
@@ -24,7 +29,8 @@ REVISING_OUTCOMES = ("key-corrected", "item-revised", "slot-change", "withdrawn-
 def model_identity(model: str, *, legacy: bool = False) -> tuple[str, str] | None:
     """Return the registered line and provider of a model identifier."""
     for line, (registered, family) in MODEL_LINES.items():
-        if model in (registered, registered.replace(".", "-")):
+        versions = (registered, *HISTORICAL_MODELS.get(line, ()))
+        if any(model in (version, version.replace(".", "-")) for version in versions):
             return line, family
         if legacy and line != "gpt-terra":
             # bc-checks/2 recognized any numeric version of a registered line.

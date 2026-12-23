@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "7d2240e8bc3509303d87286f8bc25d6ae6e524044dedbf5209503e7cefdb6653",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4087ae04f59a46a869f47443fed3a76329f67c71",
+    "verdict": "pass",
+    "note": "D concedes a remaining bottleneck after the storeroom improvement. A invents causation, B misreads the bottleneck as an example of the benefit, and C treats concurrent conditions as alternatives. The different locations make the relationship clear.",
+    "findings": []
+  }
+]

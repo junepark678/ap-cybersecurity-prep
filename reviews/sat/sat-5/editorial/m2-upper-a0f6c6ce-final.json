@@ -1,0 +1,119 @@
+[
+  {
+    "item": "sat-5-m2-upper-q05",
+    "item_hash": "12ba0100faaada4939b17b374fe006fea9e78d7eccd4f77aa1c3d9d0285aa857",
+    "slot_hash": "9363ec925f3b952adf084e88b493c82b707dad45be54ea2d0cfed80034e4b065",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "B = 6. The stem is a bare equation in a context slot. Form 1 lower q10 option B prints its exact factorization. C adds 7 after solving correctly, so replace it with a distractor based on a solving error.",
+    "findings": [
+      "Restore the frozen context stimulus with two instrument readings that must agree at a positive setting x. Choose new coefficients whose factor pair is absent from the peer pool, and rekey and verify all four choices.",
+      "Replace C with an option traceable to a mistaken solving step, such as losing the negative sign on the rejected root. For the current coefficients that gives 4, with A already representing the actual negative root."
+    ]
+  },
+  {
+    "item": "sat-5-m2-upper-q07",
+    "item_hash": "bf85d08f9e4092df3433f6b0b01d5d5445ac2e31cd72880ece19b78f8a247fda",
+    "slot_hash": "e5da7129bf4ebe2ef7bbc8a5096759339dd5b7d5f380789b175f0aa5ce3fe934",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "The sum is 9. Reporting the mean gives 4.5 and the plotted roots are read numerically. Form 1 lower q07 repeats the parabola–line intersection sum with different coefficients.",
+    "findings": [
+      "Change the mean-error entry from 4 to 4.5, since the two x-coordinates sum to 9. The other error entries are 6 and 10 as documented.",
+      "Have the plot instructions read approximately 1.29844 and 7.70156 in a window containing both intersections. Keep the surds and proof of the exact sum in the algebraic rationale."
+    ]
+  },
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "2150a263bf465c2f7683913b91a50f5f2b10455c2ae8fe2013d5a785c2e40a9a",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "The endpoints give f(x)=4x+1 and f(3)=13. Form 3 upper q15 shows the identical line, so its derived rule transfers directly. Form 5 lower q08 also has entry 13, via a labeled point on a different line.",
+    "findings": [
+      "Redraw the segment with a new slope and intercept while keeping the target outside the displayed segment, then update the SVG, descriptions, rationale, key and wrong entries together. For example, use (−2,−9) and (1,6) to ask for f(3)=16."
+    ]
+  },
+  {
+    "item": "sat-5-m2-upper-q10",
+    "item_hash": "9b8fbae3ce21d7ce3128c64d43dd5a8b6cbf9d24c54a963607651d6a61f989bc",
+    "slot_hash": "78a2ac35a36d1cc393376b16fdf77ec2ab6f4e91e03d754975584de366f2f379",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "pass",
+    "note": "B = 5x²−6x. The two distributed products are 12x²−20x and 14x−7x². A, C and D follow the stated errors, and the x=1 and x=2 checks agree.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-upper-q13",
+    "item_hash": "f6415708062c305da546d7bbaef290ecfee3c2319d1602d050e9bd05b7eaf914",
+    "slot_hash": "fc3425bc58d2e492e85e0034b7bd4c1195b1ba531911e936776bf5a2e6c540f7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "D = 13, from inputs 1 and 13. D is the greatest option and the sole option above 8. Since f(8)=7 and the parabola opens upward, a student can pick D without solving for a preimage.",
+    "findings": [
+      "Replace C = 7 with 15, the result of misreading t+7=0 as t=7 and then adding 8. Explain that sign error in the support and retain A as the smaller actual input and B as the omitted-shift error."
+    ]
+  },
+  {
+    "item": "sat-5-m2-upper-q14",
+    "item_hash": "cd45bd03f755ad66a99c598ceb24d0be1627d0d2c9b6012962ce0460d9933a86",
+    "slot_hash": "3af737e47e97e36179277cfe4c609905741e70ec854771dd845b95442033c58a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "C = 2√13/13. The text alternative labels nonexistent EF as 13. B and D exceed 1. Form 1 M1 q19 uses the same projection ratio after relating the smaller-triangle angle to A.",
+    "findings": [
+      "Describe the lower dimension line as showing the full length AB=13. Name CD as the altitude to AB at D and state the right angle at C. Update the figure description generator or its label mapping so EF never reaches the supplied text.",
+      "Replace B=3/2 with a plausible in-range error, such as 4/13 from taking the projection AD as the adjacent leg in triangle ABC. Retain the reciprocal in D as a single range-check distractor."
+    ]
+  },
+  {
+    "item": "sat-5-m2-upper-q16",
+    "item_hash": "42ebcfbebeb923b34e541742e8053f23215701e3e5a8b20f10952446e75dc29f",
+    "slot_hash": "7cb93311174449c76082b100e61bf615759de08b24af647ca75dd87218078416",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "pass",
+    "note": "C = 10. The two plotted expressions intersect at (6,13) and (10,21), matching the exact factorization. A is 6, B is the vertex input 7 and D is the right intersection height 21.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-upper-q18",
+    "item_hash": "dfd948e8874441d1a3fd4cf5135a2d5cd63581492440f1aa3e5bc69f80e21347",
+    "slot_hash": "aaf5b523746c534b5ab913825bce3f43556a47f15971aa8cd4892d6b34729d96",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "pass",
+    "note": "19. Matching x² and constant coefficients gives b=3 and a=5, consistent with the x coefficient 13. The stated errors yield 5, 31 and 22 respectively.",
+    "findings": []
+  }
+]

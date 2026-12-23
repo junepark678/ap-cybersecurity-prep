@@ -1,0 +1,11 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol, line gpt-sol), 2026-12-23.
+
+Independent offline editorial screening under decision 0009. Reviewed 3 assigned items and 102 supplied same-skill peers from forms 1–5, including the supplied alternate module routes. All three student passes were sealed before keyed or peer access.
+
+For sat-4-r2-lower-q17, sat-3-r1-q17 uses plural possession with a regular noun and repeats two distractor mechanisms (singular possessive and omitted apostrophe), but assigns ownership of a shared record to five cooks. Sat-2-r2-upper-q16 uses the same apostrophe alternatives but requires a singular council; sat-3-r2-upper-q21 combines plural possession with agreement. Checking the plants as the inspection moves between rows independently supplies the number. Sat-4-r2-lower-q18 and sat-4-r1-q22 repeat number-agreement errors, but the latter tests two singular subjects rather than a plural subject and its verb or auxiliary. Sat-3-r2-lower-q19 also uses a singular subject, with an intervening plural noun. For sat-4-r2-lower-q20, sat-4-r2-upper-q18 contrasts passive “read” with “reading” in a reduced clause, and sat-5-r2-lower-q21 combines passive voice and compound-subject agreement. Sat-4-r2-upper-q21 and sat-5-r2-upper-q21 add future perfect and counterfactual constructions, respectively. These comparisons require local grammatical and contextual judgments and do not give away the reviewed answers.
+
+The similar coating experiment in the SE peer sat-3-r2-lower-q17 concerns resin and moisture loss in cedar. It supplies neither the illumination result nor the cooling comparison that resolves the CI item. For the reviewed SE items the garden community and local exhibit provide everyday civic and local-history settings, and backdrop conservation fits humanities. The assigned convention skills and off/false tool settings fit. Q18 is a direct easy agreement task. Q17’s number decision uses the surrounding context. Q20’s frozen medium label calls for distinguishing passive from the superficially available progressive.
+
+The scope is the supplied room materials. The review provides editorial judgments. Timing, blind-solve evidence, and calculator UI attestation are outside its scope.

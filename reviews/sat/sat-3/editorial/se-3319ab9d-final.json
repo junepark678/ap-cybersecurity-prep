@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-3-r2-lower-q24",
+    "item_hash": "31aaf4616b53411d430f2c8dbb644f1985cfd3f805b6a33680b965634ab87141",
+    "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "3319ab9dfb53f5c20595c4694be95d6fb7fffa3c",
+    "verdict": "revise",
+    "note": "B illustrates a prior claim. A’s explanation says the report would cause the lever’s fitting, but the clause asserts that the lever helped volunteers. Adjacent q23 repeats the example/result/contrast decision.",
+    "findings": [
+      "The rationale and distractor note for A misidentify the consequence as the fitting of the lever. Explain that “As a result” would cast the lever’s enabling effect as a consequence of the preceding reported finding. The finding summarizes that observed benefit.",
+      "Immediately preceding sat-3-r2-lower-q23 uses the same general finding → individual instance move and repeats the example, consequence, and contrast choices. Change this item to test a different relation. For example, move the blank before the unresolved entrance problem and key a concession that marks the limit of the lever upgrade."
+    ]
+  }
+]

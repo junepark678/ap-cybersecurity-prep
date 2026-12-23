@@ -1,0 +1,10 @@
+{
+  "sat-4-r1-q18": {
+    "answer": "C",
+    "observation": "The complete clause ends with 'three repairs' and the following list specifies them. A colon marks that relationship. The comma is unsupported here, and the semicolon and period would leave the list as a fragment."
+  },
+  "sat-4-r1-q24": {
+    "answer": "C",
+    "observation": "Visits increased at branches that changed both hours and tutoring, while comparison branches changed neither. The observations cannot isolate the effect of hours. The before/after periods and the two simultaneous changes are clear."
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "99c47574c3d27b88c405deecdde4b93fe0aba6942c90c42900d69d09a8a2cd73",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f598c8a53be7d1991021baca48b457c30bf7c327",
+    "verdict": "revise",
+    "note": "A and D both fit. “Today” anchors the hypothetical condition, while “this year” allows D to place the presentation earlier in the year. The sixth-season count and the lowercase duplicate support quote need repair.",
+    "findings": [
+      "Make the result explicitly an opening lecture in progress at the stated reference moment. Replace D with a tense or mood that cannot express that result, and check all four completed sentences.",
+      "Use “the season’s opening lecture” in place of “a sixth season” or set the counterfactual in 1941. Quote the capitalized source sentence once, then explain the present counterfactual with the new time cue. Describe the records as evidence of the historical conversion."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "6e27ee0aa29d5eb5ac0ac2deaa454bbdfdb59e23fe76c4ddc7947b3ba76da7a0",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f598c8a53be7d1991021baca48b457c30bf7c327",
+    "verdict": "revise",
+    "note": "D uniquely agrees with nearer singular “label” and nearer plural “plots.” The support quotes document only the first decision and leave B and D unresolved. The rationale correctly explains both.",
+    "findings": [
+      "Add the shared option fragment “neither the cove’s marker nor the eastern plots” to support alongside the first paired subject. The second fragment supplies the evidence that separates B from D.",
+      "Complete the A distractor annotation by recording both mismatches. “Record” fails with nearer singular “label” and “shows” fails with nearer plural “plots.”"
+    ]
+  }
+]

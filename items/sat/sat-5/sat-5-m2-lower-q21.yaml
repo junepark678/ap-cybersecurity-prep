@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q21
+slot:
+  number: 21
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: compare-taxed-linear-plan-costs
+  concept: linear-equation-and-equal-cost
+  evidence_kind: contextual-plan-comparison
+  direction: find-equal-cost
+stem:
+- type: paragraph
+  text: Plan A charges a base fee of 20 dollars and 0.1 dollars per minute. A 10% tax is added to the entire Plan A charge. Plan B charges 13 dollars and 0.15 dollars per minute, including tax. For how many minutes do the plans cost exactly the same?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Let m be the number of minutes. Equal costs require 1.10(20+0.10m)=13+0.15m. Distributing gives 22+0.11m=13+0.15m, so 9=0.04m and m=225. The rates differ by 0.04 dollars per minute, and the starting charges differ by 9 dollars; 225 minutes makes these differences equal.
+- type: paragraph
+  text: Choice A is incorrect. Omits tax, equates 20+0.10m with 13+0.15m, and gets 7=0.05m, or 140 minutes.
+- type: paragraph
+  text: Choice B is incorrect. Applies the 10% tax only to Plan A’s per-minute charge, so 20+0.11m=13+0.15m; then 7=0.04m, or 175 minutes.
+- type: paragraph
+  text: Choice C is incorrect. Applies the 10% tax only to Plan A’s base fee, so 22+0.10m=13+0.15m; then 9=0.05m, or 180 minutes.
+distractors:
+- option: A
+  error: omits-tax
+  note: Equates untaxed costs, 20+0.10m=13+0.15m, which gives 140 minutes.
+- option: B
+  error: taxes-minutes-only
+  note: Equates 20+1.10(0.10m)=13+0.15m, which gives 175 minutes.
+- option: C
+  error: taxes-base-only
+  note: Equates 1.10(20)+0.10m=13+0.15m, which gives 180 minutes.
+skeleton: Express both plan costs as linear functions of minutes, apply tax to the full Plan A charge,
+  and solve the equation for equal cost.
+params:
+  base_a: 20
+  rate_a: 0.1
+  tax_rate: 10
+  base_b: 13
+  rate_b: 0.15
+task: For how many minutes do the plans cost exactly the same?
+bindings:
+- in: stem
+  text: Plan A charges a base fee of <<base_a>> dollars and <<rate_a>> dollars per minute. A <<tax_rate>>% tax is added to the entire Plan A charge. Plan B charges <<base_b>> dollars and <<rate_b>> dollars per minute, including tax. For how many minutes do the plans cost exactly the same?
+options:
+  A: '140'
+  B: '175'
+  C: '180'
+  D: '225'
+key: D

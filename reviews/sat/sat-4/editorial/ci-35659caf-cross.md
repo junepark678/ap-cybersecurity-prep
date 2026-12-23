@@ -1,0 +1,13 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol, 2026-12-22. Offline editorial screening under decision 0009.
+
+sat-4-r2-upper-q03, sat-4-r2-upper-q05, and sat-4-r2-upper-q11, including all 136 supplied peers across Forms 1–5. The pool contains 61 RW-C-01, 30 RW-C-02, and 45 RW-I-03 items.
+
+- **sat-4-r2-upper-q03.** Sat-2-r1-q05 also uses an artwork attribution and label, but there the point is genuine evidential uncertainty about the artist. Sat-1-r2-upper-q02 contrasts apparent specificity with uncertain recollection. Neither gives the visitor-comprehension inference or a shortcut through B, C, and D. The repeated “specialist” wording and explicit requests make this hard slot fairly direct in editorial reading. Repair the literal claim in B’s explanation and note.
+- **sat-4-r2-upper-q05.** Sat-2-r1-q06 and sat-3-r2-upper-q05 follow objects whose use gains meaning. Sat-3-r2-lower-q05 shares a station and child but illustrates a change in perspective. Sat-5-r2-lower-q04 tracks a character gradually sharing control over the use of a picture frame. The nearby sat-4-r1-q02 shares a recurring rail object and a changing attitude, specifically a station clock tracing decisions about departure. These items do not reveal the stationmaster’s widening audience. The material problem is local to A and the stale B–D explanations.
+- **sat-4-r2-upper-q11.** Sat-2-r2-upper-q10 is the closest same-skill comparison. It asks how to redesign an existing comparison of archival-paper storage groups with differing handling. Sat-2-r1-q10 asks for new evidence about an alternative cause. The same-form transition peer sat-4-r2-upper-q23 has conspicuous museum-map and preservation framing. There, both groups exist and the reader must connect distinct outcomes to unequal starting condition and inspection frequency. Here the untreated comparison is absent. The repeated subject and need to limit attribution do not supply the specific finding across items. The distinction between observed response, outcome, and absence of a comparison preserves D.
+
+The skills fit words in context, literary development, and textual evidence respectively. The subject assignments are museum interpretation, literature, and conservation. The slots retain the supplied hard, medium, and medium labels. All three are text-only with calculator and reference off.
+
+The student pass was sealed before keyed or peer access. The peer review used the supplied text and choice alternatives, including alternate module routes. The supplied list contains no separately labeled reserve or alternate item IDs. This is an editorial judgment about the supplied materials. No timed, blind-solve, or interface evidence was collected. I found no transferable solution in the supplied comparisons.

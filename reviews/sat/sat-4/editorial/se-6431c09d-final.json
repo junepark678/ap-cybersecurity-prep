@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-r2-lower-q19",
+  "item_hash": "feeaf74bb050f3095d5145853ad0b23305604a6c5a8acf60f1cf8e57c4184592",
+  "slot_hash": "071584ab2389303d0f6ca44339d789c7ba8aa958c2a8061c7d80b7beff90a2ef",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+  "verdict": "pass",
+  "note": "B supplies the mandative base form after “recommends that each visitor.” A is nonfinite, C is past tense, and D is the ordinary singular indicative.",
+  "findings": []
+ }
+]

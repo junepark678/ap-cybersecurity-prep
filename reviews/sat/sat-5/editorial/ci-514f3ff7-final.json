@@ -1,0 +1,135 @@
+[
+  {
+    "item": "sat-5-r2-lower-q01",
+    "item_hash": "6714ec796f2da4a0ac6a897ead478459ca9f74c2bb5876a2a2e0382a455908fc",
+    "slot_hash": "c4869f22673622225403fb8a51f0f56e49f4c1f8c1a60d38ef629e0c3caffca5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "pass",
+    "note": "C. Combining the maps makes the past easier to understand, the figurative sense of legible. A, B, and D shift to order, recency, or ornament.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q04",
+    "item_hash": "3d138aba2876ff53abe325d6edef9a097b0027742b1544fca7378c2d5ee90e31",
+    "slot_hash": "e8bb5cea36ae8863d90cdfb63bfcb191fa72d372ce60f94a43bbe68d1d5530d7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "pass",
+    "note": "C. Asking where to hang the photograph and setting aside the level show the father sharing the decision. The text supplies no advice, room comparison, or lesson.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q02",
+    "item_hash": "72a1c6d05329c35c96137381abed038f8a215ceb30726660777ce125f9ee1535",
+    "slot_hash": "de6dae7759c199849cab692fafee627729489dbd72835126bae18003a1bc4577",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "pass",
+    "note": "C. The familiar stop feels strange because of small dislocations. The obsolete route may evoke the past, but the examples supply neither fondness nor foreboding.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "962355c84487877fa34dfdb62b586d630e01fb27aede07725d54ce926541d50a",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "No option fits before ‘its retention advantage.’ D omits the requested relative change, and B's ratio is correct. The planted strip stays ahead by 12 kg/m while its relative lead grows.",
+    "findings": [
+      "The words after the blank make A–D ungrammatical. Replace the sentence with ‘The planted strip’s retention advantage over the bare strip ______ after the storm,’ and give all four choices parallel verb phrases.",
+      "The bare-strip-relative lead grows from 12/18 to 12/10, the absolute lead stays at 12 kg/m, and its direction stays planted over bare. Key a phrase such as ‘widened only in relative terms.’ Replace B with a false relative comparison and replace A’s self-contradictory ‘from 12 kg/m to 12 kg/m’ with a plausible misreading of the 8 kg/m loss. Update the rationale and distractor notes to explain the denominator and both gaps."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q05",
+    "item_hash": "d731f0d315fad6c0a5adace69609487a1691c24cc55ce13e44f1c91f1b1b8092",
+    "slot_hash": "1b749b835b72a9cad254fb6cb361dda56840c4d33f6cde9bf5f82c634baeab37",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "D accurately gives the recollections-to-notices sequence. The closing sentence repeats the purpose, while A–C hinge on a nonexistent interview, deliberate deception, or an invented cause. The task falls short of the hard slot.",
+    "findings": [
+      "Remove the sentence that explicitly says the historian uses the notices to assess the recollections. Keep the scheduled crossing and next-day confirmation as separate pieces of evidence.",
+      "Give the distractors plausible misreadings of the notices, such as treating the scheduled date alone as proof of what occurred or treating October 19 as the final crossing date. Keep the keyed account focused on how the second notice confirms the scheduled date and how both notices help evaluate the recollections."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q08",
+    "item_hash": "21cb26b637684993c24dd0d27b43f75c8cdf574c6c95fd63a9bc0b6771f4f8fe",
+    "slot_hash": "8bdac5123b04129d3c4834fb8064b257b6b1c32852ef16345df16801cdeed8da",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "D is supported. The B rationale repeats B’s true point about unmeasured mechanisms and misses the unsupported promise that closing the door will establish airflow’s role.",
+    "findings": [
+      "Rewrite the B rationale and error note to concede that the trial cannot separate cooling from drying and identify ‘will show whether airflow matters’ as the overclaim. Door closure changes exposure to multiple conditions and curling is the only proposed outcome measure. Retag B for overstating what the door test can isolate."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q11",
+    "item_hash": "9007600d47af36a1b4c89266ad435a2bc87d055c5910ea7fe85b670365cfee8b",
+    "slot_hash": "3b087dd44e900ee9505cda5570558d97cbf445cb3d60b4f6efc421163373d527",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "D matches 3 vs. 8 stems and 18% vs. 11% moisture. The lower q11 repeats the C/D pattern of generalizing the favorable result versus limiting it, so a remembered answer pattern can bypass checking both measures.",
+    "findings": [
+      "Break the repeated C/D pattern with sat-5-r2-lower-q11. Give C a plausible one-measure table misread or a causal claim about moisture. Arrange the options so both measures and the one-week limit distinguish the correct response, and avoid repeating the lower route's keyed letter.",
+      "B correctly repeats the sheltered values and wrongly assigns them to the exposed row. Replace the note saying both values are wrong with the row-specific error and retag it to cover both broken stems and moisture."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q12",
+    "item_hash": "5902c630e92d12d6efbe7a2f0459ca6f2520728e5c6e837bad3e504aeff00c65",
+    "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "B is correct and the figure matches its alternative. Every option supplies 80 and 104, so the item can be solved from the gaps and the causal cue without doing the combined-attendance calculation the hard stem asks for.",
+    "findings": [
+      "Vary the totals in credible distractors. For example, pair 80 to 100, from counting the Year 2 evening bar twice, with the correct 16-to-4 gap and neutral wording. Keep another option with correct totals and a plausible gap error. Explain each error so selecting B requires checking both sums and gaps."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q14",
+    "item_hash": "fdb8725239199460c66707c3f25f8d99b6c1bb6027e79ada8c3af5ca581d8524",
+    "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "514f3ff7d10705f6287ce524db2c32f64bfed198",
+    "verdict": "revise",
+    "note": "C is closest, but the transcript has only been requested and the text never gives the hour behind ‘at that hour.’ The cataloging sentence also needs a conjunction.",
+    "findings": [
+      "Replace C with a conclusion that tracks the actions stated: the archivist leaves the attribution provisional, records the discrepancy and the clerk’s account, and seeks the transcript before revising the entry. Align the rationale with those actions.",
+      "Give the station label an hour matched by the log or change ‘at that hour’ to wording that makes a date-only comparison. Add ‘and’ before ‘keeps the clerk’s attribution’ to repair the clause connection."
+    ]
+  }
+]

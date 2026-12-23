@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: ed20fbe92ed2ec15ff8af7c3e59e7962c425c3c152be2bc54a6615ef7aae0f67
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Clerks kept making handwritten copies for several years, so the printed ledger did not immediately replace, or supplant, the old method."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The dome catches orange light as the hill falls into shadow, making it appear to glow. Nothing suggests intermittent light."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Several workshops used the same materials, so those materials alone cannot establish the identity of the maker."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The trigger operated within a narrow range each day, supporting dependability. The thermometer comparison needed to assess calibration is missing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The soaked map and blurred signs give way to dry benches, tea, and a willingness to linger. This shift from discomfort to comfort frames the passage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage introduces flooding, explains how the map justified raising low curbs, and reports fewer flooded homes despite undiminished rain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The educator values hearing the makers and explicitly recommends audio when it directs listeners back to the object."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Opening the blinds shows attention to the seals’ surroundings, and Mara stays by the glass and speaks softly during the outage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The reported observations directly match B. Under the lamp the coated panels warmed more slowly, and after switch-off the two groups cooled at similar rates."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "The last sentence explicitly links high resolution to seeing faint marks and comparing cancellation reasons across decades."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The maps revealed the risk of runoff toward basements, prompting Chen to add a planted basin and narrow paths."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both marshes started at 12 pairs. Alder reached 21 for a gain of nine, greater than Birch’s gain of seven at 19."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Divide on-time returns by all returns at each branch. Juniper has 180/200 = 90%, Maple 225/300 = 75%, and Rowan 160/200 = 80%. Juniper leads."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Their request to compare warmth and dryness before blaming the seeds implies they consider storage a possible influence on germination."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The singular subject “A centered lump of clay” takes the singular present verb “is.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The singular “measurement” requires “is” in this present-tense statement."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "duplicate", "detail": "Questions 15 and 16 both require “is” for a singular subject and share “are” and “were” as distractors."}]
+- number: 17
+  answer: "A"
+  reasoning: "The passage refers to several maps collectively. The regular plural “maps” takes an apostrophe after the s to show possession of the edges."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "The plural subject “images” agrees with “help.” The resulting sentence explains the purpose of the photographs."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The singular “observatory” takes “provides” to match the habitual present tense of the surrounding sentences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The plural subject “two student researchers” takes “inspect,” parallel to the coordinated verb “compare.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "duplicate", "detail": "Five of questions 15–20 test basic subject-verb agreement with adjacent subjects, leaving little variety in the grammar tasks."}]
+- number: 21
+  answer: "C"
+  reasoning: "The photos establish that the chart shifted. The unreal past condition paired with “would have recommended” requires “Had the mesh kept,” equivalent to “If the mesh had kept.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Photographing the squares at the final visit continues the timeline of repeated observations and leads into the later records of plant cover."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Explaining how the cradle holds the book open connects the gentle angle with the next sentence about reduced strain and page flatness."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "B"
+  reasoning: "The uncertainty about corner strength gives the reason signaled by “therefore” for testing whether the cardboard corner stayed upright."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B covers rainfall interception and absorption as well as the cooling effect of shade on pavement. The other options omit temperature."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A explicitly links the canal and inland farms to East Junction and explains the grain transfer from barges to trains. C omits the canal and inland connection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D ties the enlarged face directly to visibility from the platforms and explains how the lamps maintained visibility after dark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

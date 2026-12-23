@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "f7b5551e8cb66692be093d7c876b44962c9668a7872831ad5ab7606571d76419",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8d1c00341af531039c62f0b9ac7595a7209b4452",
+    "verdict": "revise",
+    "note": "B tracks both explicit results. The frozen medium slot is a direct paraphrase with A and D ruled out by absolutes and C by an unsupported direction of cooling.",
+    "findings": [
+      "Keep the medium slot and replace the extreme distractors with plausible interpretations of the reported comparisons, or require students to integrate results presented separately and limit the conclusion to the tested conditions."
+    ]
+  }
+]

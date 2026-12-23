@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q17
+slot:
+  number: 17
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: occupation-within-last-entry
+  evidence_kind: phrases-with-internal-commas
+  direction: distinguish-internal-comma-from-series-semicolon
+passage:
+  kind: text
+  paragraphs:
+  - A county’s oldest tax rolls list the people responsible for maintaining each stretch of road. A
+    clerk recorded each person’s role followed by an occupation. For a stretch near a river, the clerk
+    listed the owner, a weaver; the overseer, a carpenter; the assessor, a miller; and the ______ a
+    baker.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to Standard English?
+options:
+  A: tenant;
+  B: tenant,
+  C: 'tenant:'
+  D: tenant.
+key: B
+support:
+  quotes:
+  - the assessor, a miller; and the ______ a baker.
+  - each person’s role followed by an occupation
+  convention: comma-within-complex-series
+rationale:
+- type: paragraph
+  text: Choice B is correct. The semicolons divide entries, and each entry uses a comma to introduce
+    an occupation. “A baker” describes the tenant and takes the same internal comma as “a miller” after
+    “the assessor.”
+- type: paragraph
+  text: Choice A is incorrect. The semicolons separate whole entries for different people. A semicolon
+    after “tenant” would separate that person from the occupation “a baker.”
+- type: paragraph
+  text: Choice C is incorrect. The words before the blank end within the final entry in a parallel series.
+    A colon would break that pattern and introduce the occupation as if it explained the preceding list.
+- type: paragraph
+  text: Choice D is incorrect. A period would leave “a baker” as a separate sentence without a verb.
+distractors:
+- option: A
+  error: separator-inside-pair
+  note: The semicolons separate whole entries for different people. A semicolon after “tenant” would
+    separate that person from the occupation “a baker.”
+- option: C
+  error: colon-within-series
+  note: The words before the blank end within the final entry in a parallel series. A colon would break
+    that pattern and introduce the occupation as if it explained the preceding list.
+- option: D
+  error: occupation-fragment
+  note: A period would leave “a baker” as a separate sentence without a verb.

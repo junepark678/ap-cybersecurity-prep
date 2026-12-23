@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q06
+slot:
+  number: 6
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: structural-progression
+  concept: image-to-interpretation
+  evidence_kind: inventory-and-return
+  direction: reframe
+passage:
+  kind: text
+  paragraphs:
+  - 'The poem begins with a speaker cataloging the exact objects left on a kitchen table after a family
+    gathering: three chipped cups, a folded map, and a bowl of uncut pears. In the next stanza, the speaker
+    imagines each absent relative taking one object along, though no such departures are confirmed. The
+    final lines return to the untouched table at dawn, now described as both orderly and strangely crowded.'
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It moves from concrete inventory to imagined meaning, then revisits the inventory with a changed
+    emotional impression.
+  B: It introduces a family disagreement, supplies evidence from the objects, and resolves the dispute
+    through a confirmed departure.
+  C: It contrasts a speaker's childhood memories with a present-day account of the gathering.
+  D: It explains how the gathering was organized before listing the objects that remained afterward.
+key: A
+support:
+  quotes:
+  - The final lines return to the untouched table at dawn
+rationale:
+- type: paragraph
+  text: Choice A is correct. The poem first lists objects, then uses them to imagine absent relatives,
+    and finally returns to the table. The last description adds emotional tension to the same concrete
+    scene.
+- type: paragraph
+  text: Choice B is incorrect. No disagreement or confirmed departure appears; the relatives' movements
+    are imagined.
+- type: paragraph
+  text: Choice C is incorrect. The poem moves between an inventory and imagined departures, not between
+    two time periods in the speaker's life.
+- type: paragraph
+  text: Choice D is incorrect. The opening lists what remains; it does not explain the event's organization.
+distractors:
+- option: B
+  error: invented-resolution
+  note: No disagreement or confirmed departure appears; the relatives' movements are imagined.
+- option: C
+  error: false-time-shift
+  note: The poem moves between an inventory and imagined departures, not between two time periods in the
+    speaker's life.
+- option: D
+  error: reversed-order
+  note: The opening lists what remains; it does not explain the event's organization.

@@ -1,0 +1,6 @@
+{
+  "sat-5-m2-upper-q08": {
+    "answer": -4,
+    "observation": "Target height is 14. Slope from (−6, 18) to (−2, 10) is −2, so move two units left. Text alternative supplies the necessary points and agrees with the plotted segment."
+  }
+}

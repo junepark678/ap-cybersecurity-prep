@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-3-m2-upper-q16",
+    "item_hash": "d384797e7b553c06d531694c927daec00743ef39debe58153650529ee01eaf94",
+    "slot_hash": "e810f5730205de33f96264962f67922d21ddcf801734ea05bf36fc925f16d29f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+    "verdict": "pass",
+    "note": "B follows from k=12 and c=43, giving (x+3)^2+7. A, C and D give 43−72, 43 and 43+36. The Form 5 lower peer shares the coefficient-elimination step at shifted inputs 1 and 3. Its target is a function value.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q21",
+    "item_hash": "c6bde52f56da3b79038a8d297b46066828172c3523afac6c5e3c944cbad2f512",
+    "slot_hash": "7a66b23e03514d7a9eb5183a1fdeab2e93bd13914ad342d71954e93235a53707",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+    "verdict": "pass",
+    "note": "B follows from t=10/3 with unequal constants, then r=4 and x=−33/2. A drops 9, C drops 2r and D drops 14. The closest peers infer parameters under different conditions.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q22",
+    "item_hash": "ec4a7a0c30177d7918cb607c9c5e69ea98f27dc3c8f48221aabd7f5c1a13f56d",
+    "slot_hash": "b82f4d7c8bd161bf1ea5a7c30fec862355fd27c9507c5f9dfe72b402f40cc3d2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "c91d6c80b333732e7898a88321b8143380b2af49",
+    "verdict": "pass",
+    "note": "D follows from c=3.75 and left ordinates 41 and 47.25. A compares left x-values, B compares right ordinates, and C reports the line shift. All three calculator plots give the stated intersections.",
+    "findings": []
+  }
+]

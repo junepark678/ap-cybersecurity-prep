@@ -1,0 +1,86 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-opening-diameter-from-panel-clearances
+  concept: composite-area
+  evidence_kind: symbolic-numeric
+  direction: find-remaining-area
+stem:
+- type: paragraph
+  text: Rectangular panel perimeter is 52 inches; width exceeds height by 2 inches. Centered circular
+    cutout is 2 inches from each vertical side and 1 inch from each horizontal side. Use π=3. Find
+    remaining area in square inches.
+rationale:
+- type: paragraph
+  text: Choice B is correct. If the height is h, the width is h+2; the perimeter gives 2(h+h+2)=52,
+    so h=12 and the width is 14. The vertical clearances give a diameter of 14−2−2=10 inches, while
+    the horizontal clearances independently give 12−1−1=10 inches. Thus the radius is 5 inches. The
+    panel area is 14×12=168 square inches and the opening area is 3×5²=75, leaving 93 square inches.
+    As a second method, the semiperimeter is 26; the dimensions are 26/2±2/2=14 and 12. The two
+    independent clearance calculations both give radius 5, so 14×12−3×5²=93.
+- type: paragraph
+  text: Choice A is incorrect. Subtracts only one 1-inch horizontal clearance from the 14-inch width, then calculates 13×12−3×5²=81.
+- type: paragraph
+  text: Choice C is incorrect. Uses the 12-inch height and mistakenly applies the 2-inch vertical-side clearance at both ends to get a diameter of 12−2−2=8, so the radius is 4 and the remaining area is 168−3×4²=120.
+- type: paragraph
+  text: Choice D is incorrect. Subtracts the circumference 2×3×5=30 from the panel area 168, treating a length as an area, and gets 138.
+distractors:
+- option: A
+  error: subtracts-one-clearance-strip
+  note: Subtracts only one 1-inch horizontal clearance from the width, then calculates 13×12−3×5²=81.
+- option: C
+  error: applies-vertical-clearance-to-height
+  note: Uses the 12-inch height and mistakenly applies the 2-inch vertical-side clearance at both ends; 12−2−2=8, so the radius is 4 and 168−3×4²=120.
+- option: D
+  error: subtracts-circumference-as-area
+  note: Subtracts circumference 2×3×5=30 from the area 168, obtaining 138.
+skeleton: Use the two clearances and the panel width to infer the opening diameter, halve it for the radius,
+  then subtract the circular opening area from the rectangle area.
+params:
+  perimeter: 52
+  width_difference: 2
+  vertical_clearance: 2
+  horizontal_clearance: 1
+  pi: 3
+task: Find remaining area in square inches.
+bindings:
+- in: stem
+  text: Rectangular panel perimeter is <<perimeter>> inches; width exceeds height by <<width_difference>>
+    inches. Centered circular cutout is <<vertical_clearance>> inches from each vertical side and
+    <<horizontal_clearance>> inch from each horizontal side. Use π=<<pi>>. Find remaining area in
+    square inches.
+- in: path
+  text: ((<<perimeter>>+2*<<width_difference>>)/4)*((<<perimeter>>-2*<<width_difference>>)/4)-<<pi>>*((((<<perimeter>>+2*<<width_difference>>)/4)-2*<<vertical_clearance>>)/2)^2
+options:
+  A: '81'
+  B: '93'
+  C: '120'
+  D: '138'
+key: B
+calculator_path:
+- op: evaluate
+  expr: ((52+2*2)/4)*((52-2*2)/4)-3*((((52+2*2)/4)-2*2)/2)^2
+  reads: '93'

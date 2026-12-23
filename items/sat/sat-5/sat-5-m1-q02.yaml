@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m1-q02
+slot:
+  number: 2
+  module: m1
+  domain: M-AM
+  skill: M-AM-01
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: coordinate-graph
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: read-function-value
+  concept: quadratic-function
+  evidence_kind: coordinate-graph
+  direction: evaluate-at-input
+stem:
+- type: figure
+- type: paragraph
+  text: According to the graph, what is the difference between the function's values at x = 2 and x = 1?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The graph marks (1, 3) and (2, 6), so the difference is 6 − 3 = 3.
+- type: paragraph
+  text: Choice A is incorrect. Reads the bottom of the graph window, y = 1, as the difference.
+- type: paragraph
+  text: Choice D is incorrect. Adds the two outputs, 3 + 6 = 9, instead of finding their difference.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the lower window boundary, 1, from 6 instead of using the output at x = 1.
+distractors:
+- option: A
+  error: uses-window-boundary
+  note: Reads the bottom of the graph window, y = 1, as the difference.
+- option: C
+  error: subtracts-window-boundary
+  note: Subtracts the lower window boundary, 1, from 6 instead of using the output at x = 1.
+- option: D
+  error: adds-outputs
+  note: Adds the two outputs, 3 + 6 = 9, instead of finding their difference.
+skeleton: Compare two function values from a plotted nonlinear function.
+params:
+  xval: 2
+  other_xval: 1
+task: difference between the function's values
+bindings:
+- in: stem
+  text: According to the graph, what is the difference between the function's values at x = <<xval>> and x = <<other_xval>>?
+- in: figure
+  at: curves.parabola.expr
+  text: x^2+2
+options:
+  A: '1'
+  B: '3'
+  C: '5'
+  D: '9'
+key: B
+figure:
+  spec: figures/sat-5-m1-q02.fig.yaml
+  svg: figures/sat-5-m1-q02.svg
+  alt: Graph of the curve parabola on the interval from x = −3 to 3, with 2 marked points.
+  long_description: Reading from left to right, the curve parabola starts at (−3, 11), falls to a low point
+    at (0, 2) and rises to (3, 11). The curve parabola has the marked points (1, 3) (labelled) and (2, 6) (labelled).

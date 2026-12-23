@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q14
+slot:
+  number: 14
+  module: r1
+  domain: RW-I
+  skill: RW-I-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people:
+    - Clara
+fingerprint:
+  task_shape: character-behavior-inference
+  concept: audience-use-of-theater-programs
+  evidence_kind: changed-audience-practice
+  direction: programs-become-shared-reference
+passage:
+  kind: text
+  paragraphs:
+  - In a novel, a conservator lends Clara a box of old theater programs while she researches how audiences
+    followed a long-running play. Clara notices that early programs list the scenes without summaries,
+    while later ones include blank margins beside each scene. A review from that season says spectators
+    had begun bringing the programs back each week, annotating them with questions and passing them
+    along to newcomers.
+stem:
+- type: paragraph
+  text: Which choice is the most logical inference from the passage?
+options:
+  A: The later programs show that the theater expected every spectator to write a review for publication.
+  B: The blank margins suggest that the actors needed extra space to memorize their lines.
+  C: The revised layout proves that the theater had planned the play’s ending before its first performance.
+  D: The new margins would have helped spectators share comments about particular scenes.
+key: D
+support:
+  quotes:
+  - later ones include blank margins beside each scene
+  - spectators had begun bringing the programs back each week, annotating them with questions and passing
+    them along to newcomers
+rationale:
+- type: paragraph
+  text: Choice D is correct. The review describes spectators writing questions in the programs and passing
+    them on. Space beside each scene would let the next reader see which scene a question concerned.
+- type: paragraph
+  text: Choice A is incorrect. Spectators annotate and share the programs, but the passage never says
+    they submit reviews for publication.
+- type: paragraph
+  text: Choice B is incorrect. The margins appear in audience programs, and the passage does not connect
+    them to actors memorizing lines.
+- type: paragraph
+  text: Choice C is incorrect. The layout change and audience practice provide no evidence about when
+    the ending was planned.
+distractors:
+- option: A
+  error: overgeneralized-purpose
+  note: Spectators annotate and share the programs, but the passage never says they submit reviews for
+    publication.
+- option: B
+  error: misassigned-user
+  note: The margins appear in audience programs, and the passage does not connect them to actors memorizing
+    lines.
+- option: C
+  error: unsupported-timing
+  note: The layout change and audience practice provide no evidence about when the ending was planned.

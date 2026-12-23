@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "65fe32b2ca28838caa03cfba8e94a9252ae0ffef676705d98be7f1e522da645d",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "D leaves the identifying clause integrated. A and C insert a comma before restrictive “that.” B puts a comma between “stage manager Mara Venn” and “drew.”",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "C pairs commas around the singular appositive renaming “the proportion.” A and B drop opposite boundaries, and D uses a plural phrase that cannot rename the proportion.",
+    "findings": []
+  }
+]

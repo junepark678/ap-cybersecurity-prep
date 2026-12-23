@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q19
+slot:
+  number: 19
+  module: r1
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: select-pronoun-case
+  concept: marsh-insect-count
+  evidence_kind: compound-subject
+  direction: use-subject-form
+passage:
+  kind: text
+  paragraphs:
+  - A field ecologist compared two marsh plots with the help of a student volunteer. The volunteer wrote
+    about their work in a field journal. “At dawn, the ecologist and ______ counted the dragonflies
+    hovering over each plot.”
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: me
+  B: myself
+  C: I
+  D: my
+key: C
+support:
+  quotes:
+  - the ecologist and ______ counted the dragonflies
+  convention: subject-pronoun-in-compound-subject
+rationale:
+- type: paragraph
+  text: Choice C is correct. The volunteer and the ecologist both performed the action. The subject
+    pronoun “I” fits the compound subject, just as it fits “I counted the dragonflies.”
+- type: paragraph
+  text: Choice A is incorrect. “Me” is an object form. Removing “the ecologist and” leaves “me counted,”
+    which cannot supply the subject of “counted.”
+- type: paragraph
+  text: Choice B is incorrect. The reflexive “myself” needs an antecedent in the clause. It cannot replace
+    the subject pronoun in this pair.
+- type: paragraph
+  text: Choice D is incorrect. “My” would have to modify a noun. The next word, “counted,” is the verb
+    of the sentence.
+distractors:
+- option: A
+  error: object-in-subject
+  note: “Me” is an object form. Removing “the ecologist and” leaves “me counted,” which cannot supply
+    the subject of “counted.”
+- option: B
+  error: reflexive-without-antecedent
+  note: The reflexive “myself” needs an antecedent in the clause. It cannot replace the subject pronoun
+    in this pair.
+- option: D
+  error: possessive-before-verb
+  note: “My” would have to modify a noun. The next word, “counted,” is the verb of the sentence.

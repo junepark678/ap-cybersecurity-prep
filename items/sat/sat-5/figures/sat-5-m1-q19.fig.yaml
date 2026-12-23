@@ -1,0 +1,83 @@
+schema_version: 1
+id: sat-5-m1-q19
+kind: geometry
+title: Panel with two cutouts
+scale: 18
+to_scale: false
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 18
+  y: 0
+  label: B
+- id: C
+  x: 18
+  y: 3
+  label: C
+- id: D
+  x: 14
+  y: 3
+  label: D
+- id: E
+  x: 14
+  y: 6
+  label: E
+- id: F
+  x: 18
+  y: 6
+  label: F
+- id: G
+  x: 18
+  y: 14
+  label: G
+- id: H
+  x: 9
+  y: 14
+  label: H
+- id: I
+  x: 9
+  y: 11
+  label: I
+- id: J
+  x: 3
+  y: 11
+  label: J
+- id: K
+  x: 3
+  y: 14
+  label: K
+- id: L
+  x: 0
+  y: 14
+  label: L
+segments:
+- from: A
+  to: B
+  label: '18'
+- from: B
+  to: C
+- from: C
+  to: D
+  label: '4'
+- from: D
+  to: E
+- from: E
+  to: F
+- from: F
+  to: G
+- from: G
+  to: H
+- from: H
+  to: I
+- from: I
+  to: J
+  label: '6'
+- from: J
+  to: K
+- from: K
+  to: L
+- from: L
+  to: A

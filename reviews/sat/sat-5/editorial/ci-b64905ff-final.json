@@ -1,0 +1,77 @@
+[
+ {
+  "item": "sat-5-r2-upper-q03",
+  "item_hash": "13f08b9c9325870a79f106748c0477be53acc39cd571b36ef6eeebbc9772be23",
+  "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "Numbers check (12/18, 12/10), but 'as its gap grew from two-thirds to 1.2 times bare retention' states the answer, so B and C fall without reading the data. 'gap grew' beside 'absolute gap stayed' reads as contradiction.",
+  "findings": [
+   "The clause after the blank gives away D. Remedy: delete 'as its gap grew ... retention' and ask for the advantage 'relative to what the bare strip retained', keeping the four values and the unchanged 12 kg/m difference.",
+   "The passage never says the kg/m retained is sediment. Remedy: write 'retained 30 kg/m of sediment' at first use."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q05",
+  "item_hash": "239c117732b727a72eb8b7aa66339e70803c7a055cd5c75b30961a120e025340",
+  "slot_hash": "1b749b835b72a9cad254fb6cb361dda56840c4d33f6cde9bf5f82c634baeab37",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "D is correct and unique. A, B and C are plain content misreadings (schedule alone, wrong date, a cause never mentioned), not rival accounts of structure, which does not support the hard label.",
+  "findings": [
+   "Distractors fail on a single obvious misstatement, so structure is barely tested at hard. Remedy: use structural near-misses, e.g. 'presents two accounts, then offers evidence that neither is accurate' or 'presents a dispute, then explains why the memories differ'."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q11",
+  "item_hash": "be1acc2ce951e6690ccec3ddd3eb2ed1ac42a3196e727152e95a2e7beba29c36",
+  "slot_hash": "3b087dd44e900ee9505cda5570558d97cbf445cb3d60b4f6efc421163373d527",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "pass",
+  "note": "D matches 3 vs 8 broken stems, 18% vs 11% moisture and the stated season limit. A overclaims; B and C misread moisture. Table and alt give the same data. Easy side of medium, not a correctness problem.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-r2-upper-q12",
+  "item_hash": "a4917d3e0a2a3098140ed0cf44b9751267176bb79378ce653a2883a25de6d5c2",
+  "slot_hash": "fbe1b5d858e444f4397b9fedfe9b647b117f861b8c7ee351a0e0f2dfb825501e",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "Arithmetic holds (18 of 24; gap 16 to 4) and SVG renders legibly. But the stem's prediction is causal ('moving ... accounts for'), while key A calls it matched and also says cause is not established.",
+  "findings": [
+   "Stem and key conflict on causation. Remedy: 'a prediction that, after the move, the evening session would supply at least two thirds of the combined increase and the gap between sessions would at least halve'; keep A's caution and D as the causal overclaim."
+  ]
+ },
+ {
+  "item": "sat-5-r2-upper-q14",
+  "item_hash": "27f74b2de2c63afdf9d9dd82e819856ce4d590cf40680684a0e52ad9d364868a",
+  "slot_hash": "4f8dfdde48a6a78533c29cdd2f1fc5c76b857701e3a584bbe742356759622afe",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "A competes with C: the box label (Oct 3, 8 p.m.) and the log (river warning, Oct 3, 8 p.m.) agree, so a provisional ID as the warning is defensible. C cites only log vs clerk and ignores the label.",
+  "findings": [
+   "Two dated records support A's provisional identification, and the rationale does not answer that pairing. Remedy: add that the station often reused labeled boxes, so the label may not belong to this reel, and have C say the label and undated note cannot settle it.",
+   "C says the log conflicts with the clerk, but the log does list a mayor's address; the conflict arises only through the box label. Remedy: name the label in C."
+  ]
+ }
+]

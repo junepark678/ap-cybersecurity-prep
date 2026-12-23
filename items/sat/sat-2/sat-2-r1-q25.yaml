@@ -1,0 +1,87 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q25
+slot:
+  number: 25
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: goal-directed-synthesis
+  concept: map-archive-safe-research-access
+  evidence_kind: selected-notes
+  direction: access-and-preservation
+passage:
+  kind: notes
+  lead: 'A student is preparing a short description of a municipal map archive:'
+  notes:
+  - The archive acquired a 1912 street map in 1986.
+  - The map shows street names and tram routes as they appeared before the central station was rebuilt.
+  - The conservator stores the brittle sheet flat in a dark cabinet and has digitized both sides.
+    Researchers can request a high-resolution scan for close study; the original appears only in
+    scheduled conservation demonstrations.
+stem:
+- type: paragraph
+  text: The student wants to explain how researchers can examine the map while helping protect the
+    fragile original. Which choice best uses relevant information from the notes to accomplish this
+    goal?
+options:
+  A: The archive acquired its 1912 map in 1986, and the map records street names and tram routes
+    before the station was rebuilt.
+  B: The brittle original is stored flat in a dark cabinet and appears only at scheduled conservation
+    demonstrations.
+  C: Researchers can request high-resolution scans to study both sides of the map, including its
+    street names and tram routes.
+  D: Researchers can study scans of the map while its brittle original stays protected in storage
+    and appears only at scheduled demonstrations.
+key: D
+support:
+  notes:
+  - 2
+  - 3
+  quotes:
+  - The map shows street names and tram routes as they appeared before the central station was rebuilt.
+  - The conservator stores the brittle sheet flat in a dark cabinet and has digitized both sides.
+    Researchers can request a high-resolution scan for close study; the original appears only in
+    scheduled conservation demonstrations.
+rationale:
+- type: paragraph
+  text: Choice D is correct. This gives researchers scan access and explains that limited display
+    and careful storage protect the brittle original.
+- type: paragraph
+  text: Choice A is incorrect. This identifies the map and its historical contents but does not
+    explain research access or protection of the original.
+- type: paragraph
+  text: Choice B is incorrect. This describes protective storage and limited demonstrations but
+    omits how researchers can study the map.
+- type: paragraph
+  text: Choice C is incorrect. This explains research access and map content but omits how the original
+    is protected.
+distractors:
+- option: A
+  error: map-history-only
+  note: This identifies the map and its historical contents but does not explain research access
+    or protection of the original.
+- option: B
+  error: protection-without-access
+  note: This describes protective storage and limited demonstrations but omits how researchers can
+    study the map.
+- option: C
+  error: access-without-protection
+  note: This explains research access and map content but omits how the original is protected.

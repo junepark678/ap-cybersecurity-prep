@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: c439f781652e2da2680949f80c70420fdd2ec2167132342e587006f1781694d9
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Curling reduces water loss during the heat, so the plants conserve water."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The sequence follows shifts in her attitude toward leaving, which the clock's appearances trace."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Adding an explanatory legend to a map is a way to annotate it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The border was added decades later, making it subsequent to the original design."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Repeated mild drought followed by recovery appears to have helped the seedlings adjust to later drought. That process is acclimation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The speaker lists objects, imagines relatives carrying them off, then perceives the same table as strangely crowded."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "The history proceeds from the owners' proposal through farmers' testimony and the lawmakers' decision to the financial panic that halted work."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Text 2 explicitly values the first staging while arguing for coverage of later revisions as well."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The same room that felt protective earlier now feels airless, with walls that seem to close in."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Violet traps caught more moths in both settings, but the study could not separate the effects of lamp reach and wavelength."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Delegates explicitly accepted slower collection because the levy guaranteed repair funds for every ward."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Cocoa husks had both the fewest weeds (4) and coolest soil (19°C). The comparison with gravel gives both measurements correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Dry plots saved 42 − 18 = 24 mL, over half of 42. Moist plots saved 20 − 12 = 8 mL, under half of 20. The reductions differ by 16 mL."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Ivo immediately questions his own statements and reopens the letter, suggesting hesitation about its meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The timing and clerk's note suggest temporary relocation, but district totals without names cannot track individual families afterward."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The purpose clause has its own subject and finite verb, “visitors can compare,” so “so that” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma and “although” attach the contrasting dependent clause to the complete main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "One comma closes the description of the pier after “operation.” The next ends the introductory “Because” clause after “shifted.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The three parallel verbs share the infinitive marker “to” and must be “coat,” “align,” and “spread.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The evaluation is scheduled for next spring, so the inverted clause needs the future auxiliary “will.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The reason is expressed as a complete clause with “records” as the subject and “do not identify” as its verb, so “because” fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The singular subjects “revision” and “line” require the finite singular verbs “makes” and “retains,” respectively."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "“Taken together” combines the quick choices and few requests for help into a single conclusion about efficiency."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Both groups started tutoring. Comparing their gains of 1,400 and 600 visits estimates the additional hours effect at 800, accounting for their different starting levels."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "C names the phonograph and explains how the stylus recorded vibrations as grooves on the rotating cylinder."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "D covers the three buildings, twelve-week duration, and drop in weekly landfill scraps from 84 to 51 kilograms."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B explains that locks move boats between water levels and contrasts the prior closure with 146 passages after reopening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

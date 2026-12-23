@@ -1,0 +1,48 @@
+[
+ {
+  "item": "sat-3-r2-lower-q17",
+  "item_hash": "4cc83549f474ef4ce611b6b7558a849d1e286a29dc953a047c66124610b9e79c",
+  "slot_hash": "a981c303103b5a46a32395a9deabce61708885f1d5ef2d75351732c410abdd36",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "80899db868c465f1bde0a8ac2fa8da109473aaa8",
+  "verdict": "revise",
+  "note": "B is uniquely grammatical. A/C duplicate upper-q17 B/D eliminations, and the same singular finite which pattern keys both. The passage reports water retained while the explanation assumes greater measured loss.",
+  "findings": [
+   "Replace the lower item's A and C with finite-clause alternatives that test different errors from upper-q17. For example, move the boundary into the blank and contrast B (', which explains why') with a comma splice (', this explains why') and a semicolon before a dependent relative ('; which explains why'). Check all four literal completions and refresh the rationale.",
+   "State the measured change directly. For example, begin with equally moist strips and report that the uncoated strips lost more water over the same week. Update the evidence quotes to match."
+  ]
+ },
+ {
+  "item": "sat-3-r2-lower-q24",
+  "item_hash": "932485742b47b53ccf066cbcc9bc5fa727d6744f42cd67f22931f141cca20d23",
+  "slot_hash": "7f760ae0c13963d49bf71ff0caba3b705b290d87d2b9ed06576025e597e9e850",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "80899db868c465f1bde0a8ac2fa8da109473aaa8",
+  "verdict": "revise",
+  "note": "B best marks the concession. C's rationale mislocates the blank and dismisses possible overlap in time. Both this item and sat-2-r2-lower-q22 cue Even so with still in a municipal redesign.",
+  "findings": [
+   "In the C rationale and distractor note, refer to the entrance sentence and acknowledge that both conditions can coexist. Explain that Meanwhile marks parallel circumstances and Even so expresses how the exterior bottleneck qualifies the gain indoors.",
+   "Explain D as a weaker additive relation that misses the qualification. Relabel A as unsupported cause, C as parallel timing, and D as addition in place of concession so the distractor metadata matches the choices.",
+   "Change the relation at the blank to break the Form 2 carryover. For example, place it before the lever detail as an instance of the preceding general finding, and use a fresh option set with an example transition as the key. Update the rationale, support, and fingerprint to match."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q17",
+  "item_hash": "422b8f4b613e8d48f1cb2ec924ffba7aee54fa20f35a08a94df9c0bfcaaac733",
+  "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "80899db868c465f1bde0a8ac2fa8da109473aaa8",
+  "verdict": "pass",
+  "note": "C agrees with singular proportion. A cannot describe seedlings, leaves, or the full list, which includes root length. B fails after the comma, and D lacks a finite verb. Lower-q17 can absorb the distractor revision.",
+  "findings": []
+ }
+]

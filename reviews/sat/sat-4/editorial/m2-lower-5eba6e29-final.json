@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-m2-lower-q10",
+    "item_hash": "d9e8749f1abc06fc3ef803189f4840622b9c7e6f8282bf23cf01d3996b9ff4e0",
+    "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "D is correct at (7,25). A is the zero-input intersection, so its negative-intersection diagnostic is false. The nearly identical plot in sat-2-m2-upper-q13 also puts the right crossing near 7.",
+    "findings": [
+      "Change both plotted expressions and regenerate the choices so the other form's graph does not identify the answer. Recheck that exactly one crossing has positive x and describe a window adjustment if the positive crossing lies above the initial view.",
+      "Replace A's negative-intersection diagnostic with “selects-zero-intersection” if the zero crossing is retained. If the equations change, name the actual sign and coordinate of the new distractor."
+    ]
+  }
+]

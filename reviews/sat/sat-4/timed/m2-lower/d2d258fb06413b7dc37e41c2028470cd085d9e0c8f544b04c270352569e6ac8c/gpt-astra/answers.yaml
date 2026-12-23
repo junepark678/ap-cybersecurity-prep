@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: cfd0b80ce0c8f7972c92e2b1974da520ec70958ef64ac9fc291a4d8adc41a9a0
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Factoring 7x from both terms leaves 2x+3, so the product is 7x(2x+3)."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations cancels y and gives 3x=18, so x=6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Circumference is pi times the diameter, so the boundary measures 22 pi meters."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "There are 1,000 millimeters per meter, so 3,500/1,000=3.5 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The point (−2.5, 9) has y-coordinate 9, which is the output."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "A loses 5x and B gains 2x. Strictly less means 87−5x < 24+2x."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "The equation factors as (x−7)(x+2)=0, so the positive solution is 7."
+  elapsed_seconds: 18
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtracting 5 gives 3x=24. Dividing by 3 gives x=8."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Area equals length times width, or 3×11=33 square centimeters."
+  elapsed_seconds: 55
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The numerical graph shows crossings at (−0.5, 2.25) and (4.5, 12.25). The positive x-coordinate is 4.5."
+  elapsed_seconds: 81
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The rate is (23−11)/(6−2)=3 kg per minute. Starting at 5 kg, the hopper reaches 50 kg after (50−5)/3=15 minutes."
+  elapsed_seconds: 21
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The reduced price is 80×0.85=68 dollars. Applying tax gives 68×1.08=73.44 dollars."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Since (x+3)(x²−x)=x³+2x²−3x, division gives x²−x with remainder 5. The expression is x²−x+5/(x+3)."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles, so angle QPR measures 125−40=85 degrees."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "The slope is −4/7, so increasing x by 7 reduces y by 4. The y-coordinate of Q is 11−4=7."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substituting gives f(5)=3(3²)+4=31 and f(0)=3(−2)²+4=16. Their difference is 15."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Expanding and collecting terms gives 5x<40, or x<8. The greatest integer allowed is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "Graphing y=x² and y=4x+9 gives the positive intersection at x≈5.60555, which rounds to 5.6."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Of 6+14=20 participants who received a reminder, 6 attended. The fraction is 6/20=0.300."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Using the observer as a point at ground level, the height is 24 sin(30°)=12 m. The cable length is √(12²+16²)=20 m."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The equation simplifies to 2x−2=(3x+1)/2. Multiplying by 2 gives 4x−4=3x+1, so x=5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Expanding the second factor gives x²+2x−8. Multiplying by x−2 cancels the x² terms and yields x³−12x+16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q15",
+    "item_hash": "0c736079d50e8dd25e06aa78179a77009bfd67fc95642c687754084020179eb7",
+    "slot_hash": "2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "5514b406f46735686d6ce68d421882dd117a426f",
+    "verdict": "pass",
+    "note": "B uniquely supplies the contrast and the comma after however. A and D subordinate the clause after a semicolon, and C puts a second semicolon after however.",
+    "findings": []
+  }
+]

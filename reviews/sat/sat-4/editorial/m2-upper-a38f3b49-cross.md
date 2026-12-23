@@ -1,0 +1,8 @@
+# Independent editorial review
+
+OpenAI GPT-6.2 Sol (`gpt-6.2-sol`, `gpt-sol`), 2026-12-23. Scope is sat-4-m2-upper-q05 and sat-4-m2-upper-q17 and their supplied same-skill peers across forms, modules, and alternatives.
+
+- sat-4-m2-upper-q17 closely matches sat-3-m2-upper-q08 across forms. Both ask verbatim which interval represents the system's solution. Each starts with a negative multiplier over parentheses against a variable expression, reverses the sign on negative division to obtain the lower endpoint, solves a simple upper bound, and assembles the interval. The earlier item yields [−1, 9/2) and puts the reversed-bound left ray in B. The reviewed item yields (−9/11, 3] and puts the analogous ray in D, with B and C testing endpoint inclusion. The solution procedure transfers almost step for step. sat-2-m2-upper-q21 also intersects bounds but uses two negative coefficients and asks for an integer count.
+- sat-4-m2-upper-q05's same-ID alternative retains the exact question, key A, and B/C/D roles. It uses an upward-opening parabola whose qualifying interval lies left of the vertex. This is an alternative of the same slot. Cross-form peer sat-2-m2-upper-q10 uses a downward-opening curve and a vertex but requires reflection and addition. sat-1-m2-upper-q01 requires the distance between roots.
+
+Decision 0009 editorial screening. First-pass files were sealed before keyed or peer access. The supplied student SVGs were rendered on white and checked against their text alternatives where applicable. Calculator and numerical entry assessment were limited to the supplied data and arithmetic. No timing, blind-solve evidence, delivery UI, or scoring-engine behavior was assessed.

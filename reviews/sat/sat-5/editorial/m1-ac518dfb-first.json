@@ -1,0 +1,38 @@
+{
+  "sat-5-m1-q02": {
+    "answer": "C",
+    "observation": "At x=2 the parabola meets y=6. The SVG and long description explicitly label (2, 6), so both make it a direct coordinate lookup. Axes, grid and point agree."
+  },
+  "sat-5-m1-q07": {
+    "answer": "10",
+    "observation": "The SVG marks (4, 10), consistent with the line through (0, −2) and (6, 16) and with the text alternative. The tall SVG has readable native labels but may benefit from a compact vertical scale. The point label makes this direct."
+  },
+  "sat-5-m1-q08": {
+    "answer": "A",
+    "observation": "Equating the equations gives (x−4)(x+3)=0. The left intersection is (−3, 7) and the right is (4, 14). Asterisk multiplication is interpretable. No printed graph is needed."
+  },
+  "sat-5-m1-q09": {
+    "answer": "150",
+    "observation": "The final multiplier is 0.8×1.05=0.84, so 126/0.84=150. The stated tax base makes the order and intended price clear."
+  },
+  "sat-5-m1-q11": {
+    "answer": "B",
+    "observation": "Expansion gives 4x²+28x+49−3x²−6x−3 = x²+22x+46. The choices are distinct polynomials. Parentheses delimit the entire expression multiplied by 3."
+  },
+  "sat-5-m1-q12": {
+    "answer": "28/45",
+    "observation": "The other leg is √(53²−28²)=√2025=45. The specified angle makes 28 the opposite leg and 45 adjacent. The requested exact fraction is reduced."
+  },
+  "sat-5-m1-q19": {
+    "answer": "A",
+    "observation": "The notch is 10 by (12−7)=5, leaving 16×12−10×5=142 cm² and requiring 1,136 mL. The SVG agrees with the stem, which specifies the unlabelled right edge and gives usable orientation and dimensions with the text alternative."
+  },
+  "sat-5-m1-q20": {
+    "answer": null,
+    "ambiguous_options": [
+      "B",
+      "C"
+    ],
+    "observation": "39/60=65% and 30/60=50% are rates of volunteers who completed all shifts. All choices report rates of shifts completed, which the given data cannot establish. Correcting that wording still leaves B and C both compatible with possible causality and chance variation. B alone states the generalization limit."
+  }
+}

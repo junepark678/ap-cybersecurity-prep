@@ -1,0 +1,266 @@
+[
+  {
+    "item": "sat-4-r1-q03",
+    "item_hash": "6ee385860359c0f292c56f1400398411f2b07e3a0d94dd7ce3250cd1f8a9ec8e",
+    "slot_hash": "b377029a733caadaa95b0059f0b849579ce1853e6ee175087ae9d2be567f9fad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "D is sound. Form 5 repeats refine(s) as the answer to making an existing account more precise and uses erases against discard. Change the tested meaning and rebuild the options.",
+    "findings": [
+      "sat-5-r1-q02 teaches the same target word and the same preserve-versus-erase distinction. Use a genuinely different contextual operation and distractor set."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q08",
+    "item_hash": "c3908999656f69ec760bc64253352c0c9b41de3b886f61c8d22738bb986280c1",
+    "slot_hash": "2dcb8c7f81e5855cb011662e5436f1c3587cb123f8ce3b0698799985d8317d03",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "D captures Text 2’s acceptance of the first staging and insistence on including revisions. A wrongly separates the accounts, B adds a ranking, and C calls for an omission.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q09",
+    "item_hash": "177d95508ce8df13e629725270eece858785ad83d4f24f63b99faa0ef85a7082",
+    "slot_hash": "3783e32beebee8e1488ae701807a5865267ac70f9d1018f17a6f6b39495d59f5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "D captures Mara’s shift, but ‘over the afternoon’ conflicts with the opening ‘At dusk.’ Drop the time phrase or anchor the opening earlier in the same afternoon.",
+    "findings": [
+      "The support quotes establish the change in feeling. They do not establish the keyed afternoon timeline. Align the time references and update the rationale."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q10",
+    "item_hash": "d7372b312f3cbccfc04027153db34d4ae9afaa615a34c602296b438df96904e8",
+    "slot_hash": "a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "A repeats the violet advantage in both settings. The rationale conflates controls with comparisons, and the hard item can be solved by matching one sentence. Distinguish the added control and use stronger near misses.",
+    "findings": [
+      "The original trial rotated trap positions but did not measure lamp reach. The rationale should identify matching reach as a new control and explain that the replicated result is the higher violet catch within each site type.",
+      "A nearly quotes the result, while B and C report no violet-versus-white catch contrast. Use plausible pooled or one-site results that require checking the observed pattern by site."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q11",
+    "item_hash": "057e806cc4933ba0acdb6f1435904ab24956a6ebb253733313a237644d43bd9b",
+    "slot_hash": "53137564e9d724fdb8596430c532099b568863f74bc3a7226fb473cb6c3da35d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "D fits the minutes and the easy slot. The delegates traded collection speed for guaranteed repair funding in every ward. A, B and C misstate the plan, timing and allocation.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "392cc03b0d59de96b18b1aad34dece78b06afe4c6f08013a615528a64a4c7973",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "B correctly gives +30, +30 and +5. Two peers rehearse the gain comparison and how to reject a true endpoints-only answer. Change the graphic task and distractors so the earlier solution does not transfer.",
+    "findings": [
+      "sat-2-r2-lower-q12 uses the same transit-pilot before/after bar comparison and a true endpoint-only distractor. Its proportional comparison adds a denominator, yet its decision rule directly anticipates rejecting D here.",
+      "sat-3-r1-q12 keys a larger between-group gain and pairs it with a true endpoint-only distractor and a swapped-gain distractor, mirroring D and C here. Keep quantitative evidence and change which evidence the claim requires."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q14",
+    "item_hash": "e52c70de1611954df75a26226522c6fd14d3ab6d0728d9e51ba4918327faf625",
+    "slot_hash": "042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "C is supported, but it alone addresses the brief statements and repeated questions named in the stem. Make all choices interpret those same devices and distinguish them through their effects.",
+    "findings": [
+      "A, B and D invoke plans, landscape descriptions or jokes. The specified technique identifies C before the reader has to infer hesitation from Ivo’s lines."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q15",
+    "item_hash": "357bb877c96bc63100bc6edbdb92873d7a6c7aa85594f471698452ed12e8e016",
+    "slot_hash": "49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "B respects the limits of aggregate counts. It alone hedges while A and C claim proof and D asserts causation. Make the competing inferences comparably qualified and test what the counts can establish.",
+    "findings": [
+      "The sole cautious choice cues a hard inference item. Use at least one plausible cautious distractor that still overreads the totals or mistakes the timing.",
+      "Add the missing names and the rise during the warnings to keyed support so both parts of the inference are documented."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q01",
+    "item_hash": "48959b63b08d91c21b8767f96ea7c0003a52a49ae41e3a423bf000fe51109dce",
+    "slot_hash": "5faa171a0a1d5708fde119ac2daf2fce7c6efe1589e8c4ce06e958de040ae2c7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "D correctly means replace. The A explanation says the change ‘did not immediately keep’ hand copying in use after saying it continued. Explain how the negated phrase misstates the transition.",
+    "findings": [
+      "A completes the sentence as ‘did not immediately preserve.’ Continued parallel hand copying supports delayed replacement. Reword both the A rationale and distractor note accordingly."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q03",
+    "item_hash": "ba54fcbebcf65516bd1f379f6a81ab6b8785d07ea330fe2f00e5c242ae3d9fad",
+    "slot_hash": "919ac58dc2075be039f3e246884c2ea9ff7d05dcc48743fb9b27daa7399abd12",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "A is supported by ink and paper shared across workshops. The materials do not uniquely establish authorship. The other verbs suggest repair, concealment or copying.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q04",
+    "item_hash": "14ea2c3b158c885e508bfadd7d0d72c50f7547c6114740b685a71d19d5aa28f6",
+    "slot_hash": "839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "D describes the repeated positional effect. Form 1 directly rehearses intermittent radio reception amid a steady pattern, cueing rejection of A. Use a different context and make the hard distinction less explicit.",
+    "findings": [
+      "sat-1-r1-q05 keys intermittent for radio reception that stops and resumes even with a repeatable sweep. That directly teaches why A describes the bursts and D describes the positional effect here.",
+      "The gloss ‘the response repeats’ supplies a near-synonym for D, and B’s rationale tests the source rather than the reliability of the positional effect. Remove the gloss and explain B against the judgment the blank modifies."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q12",
+    "item_hash": "9bb4e3aea0aa55ea564f4485396e218b51c586067c0f9f7a8a9fea9d731f50b7",
+    "slot_hash": "e85e6b5535b9786810bd3dee199fae3e3c19477c09f4c26d55f867ed183e1a22",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "C is unique. Alder gained 9 and Birch gained 7. A gives Birch’s true but smaller gain. The shared starting point and all counts agree in the SVG and student description.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "d64a0082cc6fa2e57aba569ad5a8a0bcac4bca8a8041e782bda6c9f7a2128289",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "B fits the short stable trial. Form 2 uses the same favorable trial with narrow environmental coverage to limit the conclusion. Change the decisive evidence and strengthen the hard choices.",
+    "findings": [
+      "sat-2-r1-q04 asks students to infer the same positive result plus narrow environmental sampling limits the conclusion. Its answer ‘limited’ gives the evaluative relationship needed for ‘provisional’ here.",
+      "A overclaims and C and D are immediately contradicted by removability and success. Use plausible judgments that differ in scope or conditions and require checking evidence beyond the phrase ‘promising but.’"
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "53a4418bad141a5840718242280ba4e337cb5112274a9c1a570e1efb7900a3f3",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "C fits the ritual, but an evening cup for an absent relative recurs in Form 2 and Form 3 similarly keys a routine to family loss. Ask about an existing narrative detail and rebuild the ritual and options.",
+    "findings": [
+      "sat-2-r1-q06 uses a second cup set out nightly for an absent relative, a possible arrival and an untouched cup. Its key teaches the cup’s relational meaning over its literal use, helping rule out D here.",
+      "sat-3-r1-q05 also keys a routine that gains emotional meaning through family loss in a station narrative. The next-paragraph framing does little to require structural analysis. Target how a detail already present develops the story."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q06",
+    "item_hash": "1e169e6734b6fb25f39a47b90bc902691f98ba8d2c3dfdfb279130627ff8fc9e",
+    "slot_hash": "ce6177c85c5bd6f3284695e7f7bdcc5ef80897069510c3e581539f8551806bb9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "D is supported, but the final sentence tells students what function the question asks them to infer. Delete that sentence and build function distractors around plausible readings of the fee concern.",
+    "findings": [
+      "The wording ‘includes the sellers’ concern chiefly to show’ announces the tested function. A, B and C are unsupported or contradict facts directly, so the hard item does not require evaluating the detail’s role."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q08",
+    "item_hash": "180705778a104c246b3ba843254b932a770b248ef985c1ff8390edcc116bbfa8",
+    "slot_hash": "9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "revise",
+    "note": "C directly restates the protected-pigment comparison and white adjustment. For a medium inference, ask what the test reveals about Mina’s priorities and make other readings plausible.",
+    "findings": [
+      "The keyed actions are explicit and sequential. A, B and D change the reference, invent visible fading, or reverse the order. Ask for a conclusion that follows from the patch, protected trace and uneven earlier repairs."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q13",
+    "item_hash": "27547ae0781baa562b833c5acd91c378b00ffbdb54ca1a7fa7204333dddf045b",
+    "slot_hash": "da55ea1ee9aaef5a4f3335c39979c7ff03a2074d6309a1730ad75b01dbcf5d78",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "B wins at 31/17 ≈ 1.82. The table and alt agree, and C is a credible raw-total distractor. Comparing 31/17 with 28/18 rules out the closest ratio without a calculator.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q14",
+    "item_hash": "c760220ba58ea0ef3e6f920dec9586077b6f31723f91d0426894918eaf0d0813",
+    "slot_hash": "469f58b3e4438b5197c3d243a4d9254e964872f6c0f7af3233aee3e1bc2f9479",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b95554f94949eac020343bc89b3b7b96a1aa5660",
+    "verdict": "pass",
+    "note": "D follows from the sister’s knowledge, the different pauses and the adjacent staging. A and B contradict the revision. C treats the bell as news without support.",
+    "findings": []
+  }
+]

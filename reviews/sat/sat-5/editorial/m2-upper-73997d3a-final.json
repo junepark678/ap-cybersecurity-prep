@@ -1,0 +1,56 @@
+[
+ {
+  "item": "sat-5-m2-upper-q05",
+  "item_hash": "502818fd7c0082426095e9ff1d6eded6aabbc0288d9e0a6825c5e675d9ec4b8c",
+  "slot_hash": "9363ec925f3b952adf084e88b493c82b707dad45be54ea2d0cfed80034e4b065",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "73997d3ac9aa5ce1b13103f6dc4705ef4465c8aa",
+  "verdict": "revise",
+  "note": "x^2-6x-135=(x-15)(x+9), so 15; 27 and 135 arithmetic check. But A (-9) is ruled out by the stem's 'positive' with no algebra, and 135 is a weak draw, leaving a medium item close to two live options.",
+  "findings": [
+   "Distractor A (-9) is eliminated on sight because the stem asks for a positive setting. Remedy: replace it with 9, the root from the sign-reversed factoring (x+15)(x-9)=0, and update its distractor note and rationale."
+  ]
+ },
+ {
+  "item": "sat-5-m2-upper-q16",
+  "item_hash": "0f9393024e9882da2a86cbec4969deaf783675f10871d8c47b0268f6ad5c6a6c",
+  "slot_hash": "7cb93311174449c76082b100e61bf615759de08b24af647ca75dd87218078416",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "73997d3ac9aa5ce1b13103f6dc4705ef4465c8aa",
+  "verdict": "pass",
+  "note": "Tangency k=16; k=-9 gives (x-3)(x-13)=0, so 13. A=3, B=8 (axis), D=17 (tangent ordinate) check. Plot of difference against level 9 is correct once k=16 is found by hand or from the minimum -16.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q17",
+  "item_hash": "eb52e99195e256162f52655343de715f05494f41f70a02ba32a50c836e2b5c96",
+  "slot_hash": "0b60f064f25d554501a7efd81a3da1ba7d6e9efdd3fcea4bbfa18c06ad69c558",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "73997d3ac9aa5ce1b13103f6dc4705ef4465c8aa",
+  "verdict": "pass",
+  "note": "x>-23/6 starts at -3; 19 integers end at 15; 44<=k<47, least 44. 41, 45, 47 match their stated errors. Differs in reasoning from count-the-integers and smallest-k peers.",
+  "findings": []
+ },
+ {
+  "item": "sat-5-m2-upper-q22",
+  "item_hash": "98e8799ff16192d7a38afb0dfd5ea25e3a4aaf11e605b2d311db180d05c700db",
+  "slot_hash": "240b4f30ad457f35bc6546b78dcf25bba1a3404eec62d62aeb6ab4fb7f2c99c1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "73997d3ac9aa5ce1b13103f6dc4705ef4465c8aa",
+  "verdict": "pass",
+  "note": "a(b-1)=6, ab(b-1)=18 give b=3, a=3, c=4; f(3)=85. 49, 93, 97 match stated errors. sat-1-m2-upper-q22 and sat-5-m2-lower-q22 infer parameters but with different structure.",
+  "findings": []
+ }
+]

@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-lower-q22
+slot:
+  number: 22
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: easy
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 40
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    objects: [Route 8]
+fingerprint:
+  task_shape: transition
+  concept: pilot-outcome-example
+  evidence_kind: pilot-outcomes
+  direction: example
+passage:
+  kind: text
+  paragraphs:
+  - 'A regional transit board is evaluating a pilot bus lane on the city’s central corridor. During
+    the trial, buses completed the corridor more quickly, while average car travel times on nearby
+    streets changed little. The board tracked travel time to measure how efficiently buses and cars moved through the
+    corridor and nearby streets. The pilot shortened some bus trips. ______, Route 8’s average
+    end-to-end trip fell from 24 minutes before the trial to 19 minutes during it.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Therefore
+  B: For example
+  C: Similarly
+  D: However
+key: B
+support:
+  quotes:
+  - The board tracked travel time to measure how efficiently buses and cars moved through the
+    corridor and nearby streets.
+  - Route 8’s average end-to-end trip fell from 24 minutes before the trial to 19 minutes during it.
+rationale:
+- type: paragraph
+  text: Choice B is correct. The Route 8 comparison gives a specific instance of the preceding
+    general finding that some bus trips shortened, so For example is the logical transition.
+- type: paragraph
+  text: Choice C is incorrect. Similarly signals a parallel finding, but the Route 8 sentence
+    specifies the preceding general finding that some bus trips shortened.
+- type: paragraph
+  text: Choice D is incorrect. However signals a contrast, but Route 8’s shorter trip illustrates
+    the preceding statement that some bus trips shortened.
+- type: paragraph
+  text: Choice A is incorrect. Therefore presents the Route 8 trip reduction as a consequence of
+    the general finding, rather than as a specific example of it.
+distractors:
+- option: A
+  error: result-mismatch
+  note: Therefore presents the Route 8 trip reduction as a consequence of the general finding,
+    rather than as a specific example of it.
+- option: C
+  error: false-parallel
+  note: Similarly signals a parallel finding, but the Route 8 sentence specifies the preceding
+    general finding that some bus trips shortened.
+- option: D
+  error: contrast-mismatch
+  note: However signals a contrast, but Route 8’s shorter trip illustrates the preceding statement
+    that some bus trips shortened.

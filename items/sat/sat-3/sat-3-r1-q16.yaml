@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q16
+slot:
+  number: 16
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: sentence-boundary
+  concept: coordinating-independent-clauses
+  evidence_kind: syntax
+  direction: sentence-boundary
+passage:
+  kind: text
+  paragraphs:
+  - 'A county archive cataloged two records about a stone canal crossing together: a survey map made
+    before a major flood and an engineer’s notebook written after the water receded. ______'
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: The survey map, records the arches, and the notebook lists later repairs.
+  B: The survey map records the arches the notebook lists later repairs.
+  C: Although the survey map records the arches and the notebook lists later repairs.
+  D: The survey map records the arches, and the notebook lists later repairs.
+key: D
+support:
+  convention: sentence-boundary
+  quotes:
+  - a survey map made before a major flood
+  - an engineer’s notebook written after the water receded
+rationale:
+- type: paragraph
+  text: Choice D is correct. The two independent clauses are correctly joined by a comma and the
+    coordinating conjunction and.
+- type: paragraph
+  text: Choice A is incorrect. A comma separates the subject “The survey map” from its verb “records.”
+- type: paragraph
+  text: Choice B is incorrect. It places two independent clauses together without punctuation or a conjunction.
+- type: paragraph
+  text: Choice C is incorrect. Although introduces a dependent clause, so the choice has no independent main clause.
+distractors:
+- option: A
+  error: comma-between-subject-and-verb
+  note: The comma incorrectly separates “The survey map” from its verb “records.”
+- option: B
+  error: fused-sentence
+  note: Two independent clauses are joined without punctuation or a conjunction.
+- option: C
+  error: fragment
+  note: Although introduces a dependent clause, with no independent main clause to complete the sentence.

@@ -1,0 +1,66 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q20
+slot:
+  number: 20
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: isosceles-vertical-angle-difference-system
+  concept: triangle-angle-relations
+  evidence_kind: symbolic-angle-data
+  direction: infer-remote-angle-then-find-angle-from-difference
+stem:
+- type: paragraph
+  text: In triangle \(PQR\), segments \(PR\) and \(QR\) extend past \(R\) to \(S\) and \(T\). In triangle \(RST\), \(RS=RT\) and angle RST measures 66 degrees. In triangle \(PQR\), angle \(Q\) is 28 degrees greater than angle \(P\). What is the measure, in degrees, of the interior angle at Q?
+rationale:
+- type: paragraph
+  text: Choice C is correct. Since \(RS=RT\), triangle \(RST\) is isosceles, so its base angles at \(S\) and \(T\) are both 66°. Thus angle SRT measures 180−66−66=48 degrees. The lines through \(P,R,S\) and \(Q,R,T\) intersect at \(R\), so angle PRQ is vertical to angle SRT and also measures 48°. The other two angles of triangle \(PQR\) therefore sum to 132°. Let the angle at \(P\) be \(p\); then the angle at \(Q\) is \(p+28°\), giving \(p+(p+28°)=132°\). Hence \(p=52°\) and the angle at \(Q\) is 80°.
+- type: paragraph
+  text: Choice A is incorrect. It finds \(p=52°\), the angle at \(P\), but the question asks for the angle at \(Q\), which is 28° greater.
+- type: paragraph
+  text: Choice B is incorrect. It uses 66°, a base angle of isosceles triangle \(RST\), as the angle at \(Q\), without transferring the vertex angle at \(R\) to triangle \(PQR\).
+- type: paragraph
+  text: Choice D is incorrect. It adds the full 28-degree difference to one 66-degree base angle, giving 94 degrees, without first finding the sum of the two remote angles.
+distractors:
+- option: A
+  error: reports-p-angle
+  note: Solves the angle sum and difference but reports \(p=52°\), the angle at P, instead of \(p+28°\) at Q.
+- option: B
+  error: uses-base-angle-for-q
+  note: Reports the 66° base angle of triangle RST as the requested angle at Q.
+- option: D
+  error: adds-difference-to-base-angle
+  note: Adds the 28-degree difference to a 66-degree base angle, getting 94 instead of solving for angle Q.
+skeleton: Infer angle R in the isosceles extension triangle, transfer it by vertical angles, then use the sum and difference of the two remote angles.
+params:
+  e: 66
+  k: 28
+task: What is the measure, in degrees, of the interior angle at Q?
+bindings:
+- in: stem
+  text: In triangle \(PQR\), segments \(PR\) and \(QR\) extend past \(R\) to \(S\) and \(T\). In triangle \(RST\), \(RS=RT\) and angle RST measures <<e>> degrees. In triangle \(PQR\), angle \(Q\) is <<k>> degrees greater than angle \(P\). What is the measure, in degrees, of the interior angle at Q?
+options:
+  A: '52'
+  B: '66'
+  C: '80'
+  D: '94'
+key: C

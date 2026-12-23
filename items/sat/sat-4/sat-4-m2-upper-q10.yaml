@@ -1,0 +1,83 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q10
+slot:
+  number: 10
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-03
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: vertical-separation-of-line-parabola-intersections
+  concept: vertical-distance-between-intersection-heights
+  evidence_kind: nonlinear-system
+  direction: find-vertical-distance
+stem:
+- type: paragraph
+  text: The graphs of \(y = x^{2} − 2x − 13\) and \(y = 3x + 1\) intersect at two points. What is the vertical distance between the y-coordinates of the intersection points?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Equating the expressions gives x² − 5x − 14 = 0, so (x − 7)(x + 2) = 0 and the intersections have x-coordinates 7 and −2. Substitution gives heights 22 and −5, so the vertical distance is |22 − (−5)| = 27.
+- type: paragraph
+  text: Choice A is incorrect. The x-coordinates differ by 7 − (−2) = 9; that horizontal distance is not the requested vertical distance.
+- type: paragraph
+  text: Choice B is incorrect. Subtracting the magnitudes of the intersection heights gives |22| − |−5| = 17, but the vertical distance must account for the heights being on opposite sides of zero.
+- type: paragraph
+  text: Choice C is incorrect. Reporting the upper intersection height, 22, gives one y-coordinate rather than the vertical distance.
+distractors:
+- option: A
+  error: reports-x-coordinate-gap
+  note: Reports 7 − (−2) = 9, the horizontal coordinate gap.
+- option: B
+  error: subtracts-height-magnitudes
+  note: Subtracts |−5| from |22|, omitting that the heights are on opposite sides of zero.
+- option: C
+  error: reports-upper-intersection-height
+  note: Reports the upper intersection height 22 instead of the vertical distance.
+skeleton: Find the vertical distance between the intersection points of a line and a parabola.
+params:
+  a: 2
+  p: 2
+  m: 3
+  b: 1
+  c: 13
+task: vertical distance between the y-coordinates
+bindings:
+- in: stem
+  text: The graphs of \(y = x^{<<a>>} − <<p>>x − <<c>>\) and \(y = <<m>>x + <<b>>\) intersect at two points. What is the vertical distance between the y-coordinates of the intersection points?
+- in: path
+  text: x^2-<<p>>*x-<<c>>
+- in: path
+  text: <<m>>*x+<<b>>
+options:
+  A: '9'
+  B: '17'
+  C: '22'
+  D: '27'
+key: D
+calculator_path:
+- op: plot
+  expr: x^2-2*x-13
+  reads: parabola y = x² − 2x − 13
+- op: plot
+  expr: 3*x+1
+  reads: line y = 3x + 1
+- op: plot
+  expr: x^2-2*x-13-(3*x+1)
+  reads: zeros at x=−2 and x=7; read the original graphs at each zero to get intersection heights −5 and 22, then compute |22−(−5)|=27

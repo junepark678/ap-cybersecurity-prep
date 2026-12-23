@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-5-r2-upper-q26",
+  "item_hash": "18ac9febf764ff91cf6a7e460210ad1ec7610db5bdd3859f17f8606fb3672b8c",
+  "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "1b6b8b05a7c1528224cf35f773a4d2e273083246",
+  "verdict": "pass",
+  "note": "C verified against notes 2-4; A states no change, B credits the 1912 diary with the inventory's train, D invents a theater-wide trend. No solution transfer among 42 peers. 'Hard' reads nearer medium (non-blocking).",
+  "findings": []
+ }
+]

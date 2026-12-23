@@ -1,0 +1,337 @@
+[
+  {
+    "item": "sat-2-m2-upper-q01",
+    "item_hash": "c912af38af0f1f97dec233c9875562a2075f09c9abf789614949a2333b24234e",
+    "slot_hash": "dfb267335a7001efb365bc849db6e5ea9212d0cd56a0d11ae31c3a13217b2085",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "pass",
+    "note": "Taking both square roots gives −7 and 1, so A is correct. Each wrong choice matches its stated calculation or selection.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q02",
+    "item_hash": "4d5e81fc949a90e980f2609134ba0eca5b39fa746b466356820f7b67913fb8f6",
+    "slot_hash": "1a30e36b8353f260097aaa0d44e177ef6a041f58758b0a2bbae3029ec34c35f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "pass",
+    "note": "The line meets the x-axis halfway between the labelled x=2 and x=4 ticks. The long description gives the same crossing, and the three wrong choices match f(8), f(6), and f(4).",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q03",
+    "item_hash": "be26fded72d1d0e532064edad4c14089f2bc82cd3fb67383ebff898f1111f827",
+    "slot_hash": "9878ae568626307b95cc9689d4a05d36fca1e9306223072f7ed4a972fc4b363b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "D is correct because (180−44)/2=68. The SVG cuts off its visible heading, and the distractor codes describe different errors from the explanations.",
+    "findings": [
+      "Shorten or wrap the visible SVG heading so it fits its 232-pixel viewBox. Keep the angle label and the not-to-scale note clear.",
+      "Align the A, B, and C distractor codes with copying the vertex angle, taking its complement, and assuming an equilateral triangle, respectively."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q04",
+    "item_hash": "c918f55e5aa34adc6e7a0267786694acb99232ecab7407b2803df6b9c3e82aad",
+    "slot_hash": "739fc72c0ece2b48c59cb35771beb1cd6160999b0074ef4f9a12c960fea85ad0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "pass",
+    "note": "The calculator expressions fit slope 3 and intercept 5, so 18−14=4. The paired table and its alternative agree, and each wrong residual or fitted value follows its stated calculation.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q05",
+    "item_hash": "0f00d0f2e57a7eae27d7e7bcba7a6ed72939bd6c6f8f8d598417e9e761950c84",
+    "slot_hash": "cdd41c4d60b3c13d054b06812a0eec4972994e15c6c9691fee8608322d3ddd53",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "B is correct at (5,13). The scored form repeats the same right-hand x-intersection and shifted-square setup in q13. The lower route displays the exact reduced quadratic.",
+    "findings": [
+      "Replace or reparameterize the intersection items q05 and q13 so the parabola setup and right-hand solution cannot transfer between them. The reduced quadratic for q05 is exactly the one printed in sat-2-m2-lower-q13.",
+      "Show the requested graphing method in the rationale. State that the graphs cross at (2,4) and (5,13), then identify the x-coordinate of the right-hand intersection.",
+      "Replace D’s step of squaring the already-found correct answer with a plausible graph-reading error such as choosing the left intersection’s y-coordinate (4 with the current equations)."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q06",
+    "item_hash": "33843784ac2b2e91284a529efd140b00351a6e27ace6dceb5c643ea00399da50",
+    "slot_hash": "35c187218368310aae2bc50f38b9268e900ec30bc570d686e89b6b606340ed05",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "The key 20 checks. The adult/student ticket setup and baseline-revenue solution recur almost verbatim in sat-1-m1-q10, whose correct response 40 also appears in this item’s wrong-entry data.",
+    "findings": [
+      "Replace the ticket-sales scenario and its count-plus-price-premium template with a distinct two-variable linear task. Sat-1-m1-q10 already uses the same scenario, constraints, and elimination step.",
+      "Resolve the skill mapping before rewriting. The M-A-04 peers contain two-equation systems, whereas the M-A-03 peers chiefly use a single two-variable equation, its graph, or its intercepts.",
+      "Replace the 18 wrong-entry diagnostic with an error made during setup or elimination. The current diagnostic starts with the fully correct 20-ticket result and applies an unmotivated subtraction."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q07",
+    "item_hash": "ac480d79b2487f5c051cdef76df8005fbe2c60e7b973eaa35886f8b51d1288de",
+    "slot_hash": "98e6679a8ecda49e0f3211a4c154abedd2c037953fc23be478ce61bd2882e01e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "The only pair is 5 and 8, and the SPR alternatives calculate as described. The task asks for a solution value and can be solved by inspecting factor pairs in the current M-AM-04 slot.",
+    "findings": [
+      "Use a nonlinear equivalent-expression task for the frozen M-AM-04 slot, or move this sum/product root problem to an approved nonlinear-equation slot. Factoring is an optional solution method here."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q08",
+    "item_hash": "ad2a033b40da68a1d8689f9ba3899707b6c21fb20833f188c50cacae8d1923a2",
+    "slot_hash": "821442b113932ea066e15e3d5f4ccc7c501b22c3df94effdab3607b1ace5303e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "D is correct. The task simplifies one expression in a slot whose M-A-04 peers solve linear systems. C’s coefficient 7 also requires omitting the separate 5x term.",
+    "findings": [
+      "Replace this stand-alone simplification with a linear system that assesses the frozen M-A-04 skill. The near-parallel sat-2-m1-q08 already assesses one-parenthesis distribution and shares the distractor 7x−6.",
+      "If the expression is retained in a suitable slot, give C a coherent single-error calculation. For example, 9x−6 results from distributing 3 to −2 alone and combining 4x+5x."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q09",
+    "item_hash": "9d5102f89a235af2b88e0241aa59dee195a5a30b26c7d713e0012f9a867b98c3",
+    "slot_hash": "37d23a497123b05c5be60c104e09b6cdf184f81e1afcdb723cbbb6a9ad3b885e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "C is correct because (3/4)×20=15. The rationale for A computes 8 against option 5, and the rationale for B says to subtract 2 even though 4−3=1 and 15−2=13.",
+    "findings": [
+      "Explain A as using (4−3)/4 in place of 3/4, which gives 20×(1/4)=5. Update the diagnostic note as well.",
+      "For B, use 15−(4−3)=14 in the rationale to match its diagnostic. A stronger replacement would be 25 from reporting the hypotenuse after scaling a 3–4–5 triangle by 5."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q10",
+    "item_hash": "a6f585d41ef4d5869fc53f12bf660d7cf00156ec10dded69b65569a2b257e361",
+    "slot_hash": "118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "B is correct. The marked vertex and supplied vertex form make this a direct read for the medium slot. A claims a read at −8, beyond the plotted grid, which ends at −7.",
+    "findings": [
+      "Require a meaningful interpretation for the medium slot, for example by supplying an unlabelled, readable vertex or a quadratic that must be rewritten to identify its minimum.",
+      "Replace A or its explanation so the proposed error can be made from the supplied graph or expression. The current graph has no grid location at y=−8."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q11",
+    "item_hash": "f6d1f1e7d3dc45cb9374b7fe63a54dca9a9440f47023ed7968500a639386e0e0",
+    "slot_hash": "d557afe33aec81f907b518b5b402d8d4cab535aa626f5be81f366e173dd70683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "pass",
+    "note": "A follows from the observational association. The rationale correctly distinguishes causation and generalizability, and the randomized and representative-survey peers add different evidentiary steps.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q12",
+    "item_hash": "cd5ccd1b9dcfae67e75c9fd7cacf4f7a75cd277539e1557900b7954982a292ff",
+    "slot_hash": "d8875338289f96ce96146e3a497be983a383c812ce5d1abc5bce6402f4f099ad",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "pass",
+    "note": "B includes the two correct time rates and permits equality. Each distractor models a distinct error. The lower-route inequality uses one rate and a fixed fee.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-m2-upper-q13",
+    "item_hash": "8c41734ab77d3d081c675fb98af00f43e626930bfeeaefa719b9a1160249bb20",
+    "slot_hash": "f4a1fe79120599fea6c99b7b1d4265ef2a6410cfd96d5bf8c4f7619c83476a3f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "D is correct at 1+5=6, and the difference plot has those zeros. Two arbitrary cursor reads weaken the hard slot. q05 and sat-1-m2-lower-q07 share parts of the solution.",
+    "findings": [
+      "Use different curves and make the hard task require an additional mathematical inference beyond reading or summing two readily available roots. This form’s q05 uses another x−2 parabola against a line and shares the right intersection x=5.",
+      "Replace B and C with quantities produced by concrete mistakes, such as subtracting the intersection x-values or reporting their mean. Neither 2.7 nor 4.2 is supported by the stated cursor operations."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q14",
+    "item_hash": "8be23c4198836e1634f4d02e0d9ff0cbed06021e493b4d4ac1c9e6bb83b217ff",
+    "slot_hash": "1e5b10d6257903f020c37a095fd10c62f7f19c3aba5b45759d496be55b56cc92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "The key 12 is correct. The SVG omits O and M labels, the description switches to o/m, and the wrong-entry claim for 11.5 does not follow from √69. A Form 1 item reuses √(13²−5²).",
+    "findings": [
+      "Label O and M in the SVG without obscuring the perpendicular marker. Use the same uppercase labels in the alternative and describe M as the intersection of OM and AB. Rename the heading to avoid calling OM a radius and fit the text in the viewport.",
+      "Change the whole-chord wrong entry to approximately 8.31 from √69, with the rounding stated. For 14, specify rounding √194 after incorrectly adding the squares.",
+      "Use a different radius and chord that yield a clean SPR length. Sat-1-m2-upper-q20 already reaches the exact intermediate calculation √(13²−5²)=12 via a perpendicular from a circle center to a chord."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q15",
+    "item_hash": "80c2e523e4d23d2340f43542e0c2c632f14d86f09db7ff74660df773cefcf54a",
+    "slot_hash": "cf2f76c20b5f17eb62fc83933e68ba76c3ba601b4052dd30ca5e7cdb65412df3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "The key 40 and all diagnostic entries check. The hard slot reduces to two short distributions and a unit difference between the linear coefficients.",
+    "findings": [
+      "Increase the equation-solving demand within the frozen hard M-A-01 slot. For example, use nested rate adjustments or exact fractional coefficients on both sides and keep the solution a valid order size."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q16",
+    "item_hash": "8da35644b433ac6c9445948b9c529aa8fbc1c6464252f66a5c25bb74935bb999",
+    "slot_hash": "09fbcae5f405c52a0b8bd08599f5b210362ab18e57e096bf17093e4e33646500",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "B is correct. Both sides of the distribution task remain linear, and the lower-route q16 asks the same kind of simplification with the identical first term 4(3x−2).",
+    "findings": [
+      "Replace with a hard nonlinear equivalent-expression task for M-AM-04. Use a different structure from sat-2-m2-lower-q16, which already starts with 4(3x−2) and asks students to distribute and collect terms."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q17",
+    "item_hash": "c0bd4b6a7d27b3ec508aca161562528bde292f680037890ee59c4d025a187d33",
+    "slot_hash": "d5bfd86f8e191c91f698ed317e39f1411570ee51de697d7c70ce337e738d5dc5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "A is correct by averaging the two outputs. The midpoint makes the hard slot a one-step task, and sat-2-m1-q16 uses the same function-value template and the same slope 2.",
+    "findings": [
+      "Replace the near-duplicate linear evaluation with a distinct hard linear-function task. Change the slope and avoid a midpoint query. Consider an unknown parameter or a second linear-function constraint that must be inferred."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q18",
+    "item_hash": "ecbfa59298e5d994be888f0dbadee00f3306c5ecaaf0b82d91893dba5d845c83",
+    "slot_hash": "9f173128e0fb89142136db70533e8a00df7863a5360fa0c23c40a162b3ae95f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "The key 18 and all wrong-entry calculations check. The hard slot requires only substituting 4 and evaluating 6²−3(6).",
+    "findings": [
+      "Preserve M-AM-01 but require a nonlinear function inference, such as using a specified output or transformation to determine an unknown before evaluating the function."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q19",
+    "item_hash": "7dd5d55d36a2c4298055de9f7e870ea8d9438e74a8ea8f6de08e17c3b7b083e0",
+    "slot_hash": "8734f8a8765406cbe3d07934f828fd9ee851a46c7aae337d181b4b69554adbec",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "A checks with the stipulated conversion. C divides by time/rate rather than reversing 4, and D applies 4/3 rather than the reciprocal of 1/4. The hard path is 3×8÷4.",
+    "findings": [
+      "Use a meaningful second rate or conversion step for the frozen hard slot. Phrase an approximate conversion as “Use 4 liters per gallon.”",
+      "Correct C’s rationale to identify the invalid use of time divided by flow rate as the conversion. Replace D with 96 if the intended error is multiplying 24 by 4 instead of dividing. Align B’s diagnostic with reporting the elapsed time."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q20",
+    "item_hash": "cf04dbcb59bbf9acd86bceab2fc3043e9efd1419de2ff504468a4d4972c02097",
+    "slot_hash": "3eb636f609e19cd3d22f92d19618ff2384880a0e0a8730465a7a442865194758",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "B checks at 198−27=171. C and D rely on arbitrary products 199 and 203. The straightforward area subtraction and weak distractors undercut the hard slot.",
+    "findings": [
+      "Add a geometric relationship that must be used to infer a dimension or area before subtracting. Retain the stated value of π if intended.",
+      "Use distractors from identifiable geometric mistakes. With the current dimensions, 198 follows from ignoring the opening and 225 from adding its area."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q21",
+    "item_hash": "ba4fb50fac8a9f65956a28925970b86dee1ab2d6326e2c7770cb2a9a0348511c",
+    "slot_hash": "5f934b8a778e41aed1d70a30d8cd4e3eb3f714111128152c7f686335fd40ba92",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "B is correct for 3<x≤6. C is justified by arbitrary addition of a coefficient, and its diagnostic instead claims a strict-endpoint error. The options simplify the hard pretest task.",
+    "findings": [
+      "Build a hard pretest item in which both bounds materially affect the reasoning. Offer nearby integers tied to strict bounds, algebraic sign changes, or failure to take the intersection.",
+      "If using the current bounds, use 3 for a lower-endpoint distractor and explain that it is excluded by x>3. Align D’s diagnostic with copying 19 if D is kept."
+    ]
+  },
+  {
+    "item": "sat-2-m2-upper-q22",
+    "item_hash": "0ff8b207cf6c2a12f2c0647e3ebdce74347b9f5ace0e002bd304238b8e2efccf",
+    "slot_hash": "913af7ff485f436e00e85da742f421f8f48a7403bc59d5c613eebc31e317b63f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "6b65be2c93cae8819ed7f991eee7b5bec458082e",
+    "verdict": "revise",
+    "note": "C checks by roots 4 and −2. D’s constant-term explanation gives neither 8 nor a specified operation that could produce it. The hard slot directly supplies both linear factors.",
+    "findings": [
+      "Require a structural inference about zeros before combining them to bring the item up to the frozen hard M-AM-01 demand.",
+      "Explain A as taking the expanded constant term −24 as the root product. Explain D as using positive 2 in place of the negative root −2. Replace B with a direct misconception such as reporting the root sum 2."
+    ]
+  }
+]

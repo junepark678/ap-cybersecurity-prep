@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q17
+slot:
+  number: 17
+  module: m2-lower
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: greatest-integer-in-linear-interval
+  concept: solve-and-intersect-linear-inequalities
+  evidence_kind: symbolic-inequalities
+  direction: count-integer-solutions
+stem:
+- type: paragraph
+  text: How many integers satisfy the system \(2x+1<9\) and \(x-3\geq-11\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The inequalities give −8≤x<4, so the integer solutions are −8 through 3, or 12
+    integers. Each inequality alone leaves the interval unbounded in one direction.
+- type: paragraph
+  text: Choice B is incorrect. Excludes the valid endpoint −8, leaving 11 integers.
+- type: paragraph
+  text: Choice D is incorrect. Treats x<4 as x≤4, incorrectly including 4 and counting 13 integers.
+- type: paragraph
+  text: Choice A is incorrect. Counts only the nonnegative integers 0 through 3, giving 4.
+distractors:
+- option: B
+  error: excludes-lower-endpoint
+  note: Excludes the valid endpoint −8, leaving 11 integers.
+- option: D
+  error: includes-strict-upper-bound
+  note: Treats x<4 as x≤4, incorrectly including 4 and counting 13 integers.
+- option: A
+  error: counts-nonnegative-only
+  note: Counts only the nonnegative integers 0 through 3, giving 4.
+skeleton: Solve both linear inequalities, intersect their solution sets, and count the integers between
+  the inclusive lower and strict upper bounds.
+params:
+  a: 2
+  b: 1
+  c: 9
+  d: 3
+  e: 11
+task: How many integers satisfy the system
+bindings:
+- in: stem
+  text: How many integers satisfy the system \(<<a>>x+<<b>><<<c>>\) and \(x-<<d>>\geq-<<e>>\)?
+options:
+  A: '4'
+  B: '11'
+  C: '12'
+  D: '13'
+key: C

@@ -1,0 +1,32 @@
+[
+ {
+  "item": "sat-4-r1-q18",
+  "item_hash": "f66b821ff154667eb9509ed57facf9871259cfef183be3c4d1aa2f9def7dc068",
+  "slot_hash": "15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "pass",
+  "note": "D alone closes the appositive after 'operation' and joins the Because clause to the main clause with a comma. A and C leave the appositive open; B and C add a semicolon after a dependent clause. Literal completion reads cleanly.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-lower-q16",
+  "item_hash": "c4766e2fde34f502fa6ac09396b6cd6b5d745ed3d5b1146db309c3bfa8b307f6",
+  "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "'them' is also grammatical: 'record each reading, and file them' naturally refers to the collected readings of 'both times'. Metadata calls the tested point pronoun case, yet A is rejected on number.",
+  "findings": [
+   "A competes with B: after 'at both times, record each reading', plural 'them' can refer to all the readings. Remedy: give one unambiguously singular antecedent, e.g. 'At midday one team member takes a reading and files ______ in a log', or replace distractor A.",
+   "support.convention/fingerprint say pronoun case/object-pronoun though B versus A tests number; rationale C and D quote 'files' where the passage has 'file'. Remedy: label pronoun-antecedent agreement and quote 'file'.",
+   "About 80 words of irrelevant text follow the blank in an easy 35-second item. Remedy: cut to the sentence with the blank plus one line of context."
+  ]
+ }
+]

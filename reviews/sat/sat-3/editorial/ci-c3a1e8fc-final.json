@@ -1,0 +1,83 @@
+[
+  {
+    "item": "sat-3-r1-q09",
+    "item_hash": "fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2",
+    "slot_hash": "3e0ffcb7b0cf4b2af659b7c01ae3e9356840555fea65659364812733262c68cd",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "D captures the dependable warning system as the payoff of Rhea’s routine. A invents intent, B mistakes selective detail for unreliability, and C invents storm damage.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q08",
+    "item_hash": "5f782f4d18ea09eb4397a6669a4f87da29ba6af821e22d261da16b872dfe15eb",
+    "slot_hash": "4ae0f20bb79cbdd6ea7d2afe1a8d2a462a35161a27884a9c17b30fc658cc1cde",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "revise",
+    "note": "A is correct but is the only option framed as an event on the final morning. The fingerprint describes the keeper’s inferred motive instead of explicit detail retrieval.",
+    "findings": [
+      "B gives a motive, C describes a prior request, and D explicitly predates the rain. Replace B–D with plausible but incorrect final-morning actions or observations so the stem alone does not identify A.",
+      "Replace the unstated-motive / signal-safety fingerprint with explicit final-morning event retrieval. Add the keeper’s ring to the support quotes so the support covers both parts of A."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q13",
+    "item_hash": "22c4c585f853cbb0398537b82be65e3d17d84fdc51324633b89d13c3870bf1f4",
+    "slot_hash": "7d979591adca19549867f7ae490ee187b42f55bf5c5190e643c3479161c4b8de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "A is supported by the visitor’s grip on the doorknob and question about others. B and C attribute unshown actions or knowledge; D invents a second arrival.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q08",
+    "item_hash": "6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654",
+    "slot_hash": "0aeafe90c6988322c58513eaf81388b2ad4e140e15c665ced1c596fd1e748858",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "A connects the repeated room phrase and plan mark to the filing choice. B invents authorship, C asserts unconfirmed damage, and D invents sorting.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "D preserves the display’s comparison goal and the departure labels. B confuses common calendar date with elapsed stage; A and C describe different arrangements.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q13",
+    "item_hash": "6b35910c145ecb053baa49b8065c8d1a56bcf65611531cc045c322d3e3d3aec4",
+    "slot_hash": "e2251a039b7ea9d793e2eff5866204a0613790e349b9928c1bacc9a3069d4bdf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "A follows from customers questioning the pale seam and Selma showing it before purchase. B locates the concern outside; C and D contradict the observed display.",
+    "findings": []
+  }
+]

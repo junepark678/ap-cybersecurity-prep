@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: d057efc96699b88edd92d59f412651944885126afba68763eb7f8af519ede495
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Substitute x=0: 3 squared minus 10 equals -1."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Set 6x-12 equal to 168; then 6x=180 and x=30."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Using 30 = base times 5 divided by 2 gives base 12."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The least-squares slope is 2.6 and intercept is 2.5, giving 18.1 at 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Equating expressions yields x²-6x-135=0, or (x-15)(x+9)=0."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Simplifying gives 8x-7=3x+20, so x=27/5=5.4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "9"
+  reasoning: "Equating gives x²-9x+10=0; the roots sum to 9."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "-4"
+  reasoning: "The slope is -2; increasing y by 4 requires decreasing x by 2, to -4."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Angle sum gives 6x+24=180, so x=26 and 3x+3=81."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Expansion gives 12x²-20x+14x-7x² = 5x²-6x."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "There are 68-9=59 usable sheets, so 3x+7y=59."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "258/600 is 43%; adding 6 percentage points yields 49%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Equal values put h at 8; 36a=72 gives a=2. Then (x-8)²=81, giving greater root 17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Similarity gives AC²=AD·AB=52, so cos A=√52/13=2√13/13."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "15"
+  reasoning: "Adding equations gives (a+2)8=40, so a=3; solving yields x=5, y=3 and xy=15."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "The equation is (x-8)²+k-16=0; k=16 for one root, then (x-8)²=25 and the greater root is 13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The lower bound gives x≥-3. Exactly 19 integers end at 15, requiring k≥3(15)-1=44."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "19"
+  reasoning: "Matching x² coefficients gives b=3; constants give a=5, so 2a+3b=19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "1/3"
+  reasoning: "Original sum is 189; corrected sum is 177. Two changes reduce the sum by 12, leaving one of three 23s."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The perpendicular bisector of the two points is y=x+5; intersecting y=2x+7 gives (-2,3)."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "At x=4 and c=2, 3k+3=18 so k=5. With c=-34, 10x-22=4x-34, giving x=-2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Successive differences are 6 and 18, so b=3; the next difference is 54 and f(3)=85."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

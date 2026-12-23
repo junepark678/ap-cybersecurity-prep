@@ -1,0 +1,61 @@
+[
+ {
+  "item": "sat-3-m2-lower-q01",
+  "item_hash": "fcc19c75a40c183480379391c81e696385c8ca99316ba0bb7cc8017fc2d98d47",
+  "slot_hash": "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f816d7d4e5ec284c4d52c5fa9b6dc30c49390ee6",
+  "verdict": "revise",
+  "note": "A is correct. The rationale swaps C (7) and D (25). sat-3-m1-q02 and sat-5-m2-lower-q07 rehearse the same y=x² versus line task and x-coordinate readout. Vary the nonlinear graph and interpretation.",
+  "findings": [
+   "The rationale assigns 25 to C and 7 to D, reversing the printed options and the structured distractor records. Swap the rationale labels: C is 6+1=7 and D is the y-coordinate 25. Reconcile all support if the item is replaced.",
+   "sat-3-m1-q02 and sat-5-m2-lower-q07 use the same y=x² graph against a nonhorizontal line, select one crossing, and read its x-coordinate. The target changes to the left crossing here, but the full plot-and-read procedure carries over. Keep the easy nonlinear-system graphing task and vary the function and coordinate decision. For example, graph y=√(x+1) and y=5−x and ask for the common y-coordinate. Their unique crossing is (3,2), allowing 3 as a coordinate-swap distractor."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q06",
+  "item_hash": "5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724",
+  "slot_hash": "d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f816d7d4e5ec284c4d52c5fa9b6dc30c49390ee6",
+  "verdict": "revise",
+  "note": "The entry 6 and elimination are correct. Unscaled subtraction gives x+2y=14 and fails to explain 7. The −6 note needs a one-sided reversal, and the target is the second variable, y.",
+  "findings": [
+   "The distractor 7 is unsupported: subtracting only one copy of the total equation gives x+2y=14, with x still present. Replace 7 with 3 and describe dividing the revenue surplus 22−2(8)=6 by the X price 2 instead of by the per-package price difference 3−2=1.",
+   "A consistent reversal gives −y=−6 and still yields y=6. For the −6 distractor, specify reversing the right-hand subtraction only (16−22) while simplifying the left as y, and label the error as one-sided subtraction reversal.",
+   "The fingerprint says solve-first-variable, and the error label for entry 2 says reports-second-variable. In the displayed x,y order the task asks for y and the entry 2 reports x. Use solve-second-variable and reports-first-variable, or name y and X explicitly."
+  ]
+ },
+ {
+  "item": "sat-3-m2-lower-q09",
+  "item_hash": "67b3501424b8790085dd8fef683758b1a47d7a9c7dbe3e0d2327c38fdc6f474f",
+  "slot_hash": "c11b385afa4565b1d48f54bcf011e9707389e26e75421634cd0661bd6e3454ca",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f816d7d4e5ec284c4d52c5fa9b6dc30c49390ee6",
+  "verdict": "pass",
+  "note": "C is 25π. A uses πr, B uses 2πr, and D squares 25 again. Circle-area use recurs, but the closest peers change the requested measure or how the radius is found.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q10",
+  "item_hash": "445a686a674925aab8cbcce36fbcfbede85966219c6fe8dcc51a56fd82cb28fa",
+  "slot_hash": "77d2788a6dbf12c1f565b76259631ef1970826d1597a50f5481a12bf7e00b49c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "f816d7d4e5ec284c4d52c5fa9b6dc30c49390ee6",
+  "verdict": "pass",
+  "note": "C is 17 from b=−7 and c=8. A, B, and D give |b|, 49−5(8), and 8². The supplied formula makes this an easy discriminant calculation with no matching peer task.",
+  "findings": []
+ }
+]

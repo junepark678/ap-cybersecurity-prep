@@ -1,0 +1,87 @@
+[
+  {
+    "item": "sat-3-r1-q17",
+    "item_hash": "6214527c89eefc098fe181f6fb51cb0e1640949f2bad822154c1c330c3caa5e3",
+    "slot_hash": "abe38fba1b1efb9777d82f70553437f7050d233533d54d4e07e7d087334793a9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "B is unique, but the rationale locates the marks before the indirect question. A, C and D all place the mark after the introductory word “why.”",
+    "findings": [
+      "Rewrite the rationale and distractor notes to explain why comma, colon and semicolon cannot split “why” from “the lighting plan had survived…” in the integrated indirect question.",
+      "Use the actual completion clause as support in place of the earlier sentence about the lighting plan staying the same."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q18",
+    "item_hash": "5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5",
+    "slot_hash": "8565a7b329ff7698ea0b90b8958a33afd2544e40d56a3ebd29674b9674c4b445",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "C closes the dash-delimited list before the timing adjunct. Comma, semicolon and colon fail to close the parenthesis. The opening dash directly cues the punctuation rule being tested.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q20",
+    "item_hash": "b89f59294d12a4879abbee814c1cf7dd336071c6faf9c5f9878e2bfb80082855",
+    "slot_hash": "335739571ee4b24d2880b9ba4c33abdb4d725824dddd9d9e201a5210b1210631",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "D is intended, but A can refer to the two routes and B can point to them while “printing it” still refers to the map. The supplied rationale assumes all pronouns must share one antecedent.",
+    "findings": [
+      "Remove the plural route antecedent from the target sentence and state that the educator enlarged the entire map as a unit. Remove the echo “before printing it,” then verify that neither plural option has a coherent referent."
+    ]
+  },
+  {
+    "item": "sat-3-r1-q23",
+    "item_hash": "3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a",
+    "slot_hash": "9fa19db1d98ccc14961f81eceb33081050a235223eef070ebdee852e63cee080",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "C names the effect of adding the departing train. A conflicts with “now,” B would reach past the immediately preceding revision to contrast drafts, and D suggests simultaneity.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q15",
+    "item_hash": "11dff461818fbb3fe38470b4846e1fdb6f7d38db6ec3130144779661fb9607c7",
+    "slot_hash": "9411ff9295ca90660e973ba953f05467505af8030a0fb1618ac5ffef8b5a8423",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "A closes the supplementary dated phrase and punctuates the complete date in mid-sentence. B leaves it open. C and D break the subject-predicate connection.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-lower-q16",
+    "item_hash": "0d6e21029d8b6db1d30bf3e44cab089c3a15cd86f2040b7fd3325e515c38481f",
+    "slot_hash": "c2423362f1259b96a531473e05691056ec9bd6f248753a76e98d1024e5d29559",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "A is unique, but sat-1-r2-lower-q15 uses the same first-comma blank and visible comma-and cue, with bare and colon distractors repeated. The solution transfers as written.",
+    "findings": [
+      "Change the list structure or the boundary being tested. Remove the repeated first-item blank followed by a visible second item and comma-and, then rebuild the distractors around errors specific to the new structure."
+    ]
+  }
+]

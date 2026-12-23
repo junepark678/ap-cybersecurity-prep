@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q08
+slot:
+  number: 8
+  module: r2-upper
+  domain: RW-I
+  skill: RW-I-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Nera]
+fingerprint:
+  task_shape: summarize-main-point
+  concept: cross-referenced-letters-and-building-plan
+  evidence_kind: cross-referenced-documentary-details
+  direction: summarize-cataloging-choice
+passage:
+  kind: text
+  paragraphs:
+  - At the town archive, Nera was asked to catalog a box of letters whose writer had never signed
+    them. Most were ordinary requests about deliveries, but one referred to “the blue room” without
+    explaining the name. Nera found the same phrase in a later letter describing a ceiling leak,
+    then in a repair invoice addressed to the building’s former caretaker. She placed the letters
+    beside the building plans rather than filing them under the names of their recipients. When
+    the curator asked why, Nera pointed to a penciled mark on a plan that matched the odd phrase.
+stem:
+- type: paragraph
+  text: Which choice best states the main idea of the passage?
+options:
+  A: Nera filed unsigned letters beside plans because a repeated room reference matched a mark there.
+  B: Nera established that the former caretaker wrote the letters by matching an invoice to the building plans.
+  C: Nera determined that the ceiling leak damaged the blue room after finding the same phrase in two letters.
+  D: Nera separated routine delivery requests from the box so the curator could focus on building repairs.
+key: A
+support:
+  quotes:
+  - the same phrase in a later letter describing a ceiling leak
+  - a penciled mark on a plan that matched the odd phrase
+rationale:
+- type: paragraph
+  text: Choice A is correct. Nera connects a repeated phrase in unsigned letters with a mark on the
+    plans, which explains why she cataloged the letters alongside them while leaving authorship uncertain.
+- type: paragraph
+  text: Choice B is incorrect. An invoice addressed to the caretaker does not establish who wrote
+    the unsigned letters.
+- type: paragraph
+  text: Choice C is incorrect. The leak appears in a letter, but the passage does not confirm that
+    it damaged the blue room.
+- type: paragraph
+  text: Choice D is incorrect. Nera places the letters beside the plans; the passage does not say
+    she removed any requests or focused on repairs.
+distractors:
+- option: B
+  error: unsupported-authorship
+  note: The invoice recipient is not identified as the writer of the unsigned letters.
+- option: C
+  error: overstates-damage
+  note: A letter mentions a leak, but the passage does not say it damaged the blue room.
+- option: D
+  error: invents-sorting-action
+  note: Nera groups the letters with plans and is not said to remove any from the box.

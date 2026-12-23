@@ -1,0 +1,2501 @@
+{
+ "sat-5-m1-q01": {
+  "hash": "4abad510072fcb14a0257b272ea5f4bf89a52d8da0d231f8c1c3d1e8f5864254",
+  "votes": [
+   [
+    1,
+    "Isolate x with a routine addition and division by a positive constant."
+   ],
+   [
+    1,
+    "Solve a one-variable linear inequality."
+   ],
+   [
+    1,
+    "Isolate x in a routine linear inequality."
+   ]
+  ]
+ },
+ "sat-5-m1-q02": {
+  "hash": "9c5dc4be020bb3c3307bb855661f26ecc1e0e1cb87024c9464e975cd49d9023b",
+  "votes": [
+   [
+    1,
+    "Subtract the two labelled outputs, 6 and 3."
+   ],
+   [
+    1,
+    "Read the two labeled outputs and subtract."
+   ],
+   [
+    1,
+    "Read the two labeled outputs and subtract."
+   ]
+  ]
+ },
+ "sat-5-m1-q03": {
+  "hash": "c8a7424b397401b9653ed3fb77a06936392150760099bc9853ccc127b2a05a7b",
+  "votes": [
+   [
+    1,
+    "Multiply the given unit price by the mass."
+   ],
+   [
+    1,
+    "Multiply unit price by mass."
+   ],
+   [
+    1,
+    "Multiply a given unit price by the quantity."
+   ]
+  ]
+ },
+ "sat-5-m1-q04": {
+  "hash": "0fd0391c05f9faa7f691a7b8ede66f488a8dc9228bbe44b5d9e7625bad685b23",
+  "votes": [
+   [
+    1,
+    "Recall the standard degree measure of a right angle."
+   ],
+   [
+    1,
+    "Recall the degree measure of a right angle."
+   ],
+   [
+    1,
+    "Recall the degree measure of a marked right angle."
+   ]
+  ]
+ },
+ "sat-5-m1-q05": {
+  "hash": "a6dd69eb40179ddf1988fec6844e324f4f22f5161f235b1b62d40b240825067c",
+  "votes": [
+   [
+    1,
+    "Undo the stated fixed fee and per-session rate with routine arithmetic."
+   ],
+   [
+    1,
+    "Subtract the fixed fee and divide by the session charge."
+   ],
+   [
+    1,
+    "Subtract the fixed fee and divide by the stated per-session charge."
+   ]
+  ]
+ },
+ "sat-5-m1-q06": {
+  "hash": "c76e829f2894ea72a081f7f25deb0b880d1bd00df2910f48f3317567b17842d9",
+  "votes": [
+   [
+    1,
+    "The positive input follows from a familiar perfect square."
+   ],
+   [
+    1,
+    "Take the positive square root of 25."
+   ],
+   [
+    1,
+    "Take the positive square root of the stated output."
+   ]
+  ]
+ },
+ "sat-5-m1-q07": {
+  "hash": "cc25f28a4fdcf169c6345d33307b9e2ed1682d25ba7fef9225984c4644447896",
+  "votes": [
+   [
+    1,
+    "Apply the slope formula directly to the two labeled points."
+   ],
+   [
+    1,
+    "Compute rise over run from the two labeled points."
+   ],
+   [
+    1,
+    "Computes rise over run from two labeled points."
+   ]
+  ]
+ },
+ "sat-5-m1-q08": {
+  "hash": "d679724a654d9f14662bac6b5acb6360a0c5cdc66005b0254c0ebace6908d74e",
+  "votes": [
+   [
+    2,
+    "Locate both crossings and check that each lies strictly inside the same proposed interval."
+   ],
+   [
+    2,
+    "Find both intersections and check interval endpoints."
+   ],
+   [
+    2,
+    "Solve for both intersection inputs and check which interval contains them."
+   ]
+  ]
+ },
+ "sat-5-m1-q09": {
+  "hash": "f6a2382025e3c1ced831a527c3349560e4a0ea4157eebe8971825992a9640e22",
+  "votes": [
+   [
+    2,
+    "Students must calculate the discounted price and use it as the base for the tax portion of the total."
+   ],
+   [
+    2,
+    "Calculate the discounted price and determine tax as a percentage of that price."
+   ],
+   [
+    2,
+    "Find the discounted price and use it as the base for the tax rate."
+   ]
+  ]
+ },
+ "sat-5-m1-q10": {
+  "hash": "4af79408ab8517498c482c5cdc640226ac737eb982d0b792e91e1721c5998cd0",
+  "votes": [
+   [
+    1,
+    "Substitute the supplied bag count and isolate the remaining variable."
+   ],
+   [
+    1,
+    "Substitute the given value and solve the linear equation."
+   ],
+   [
+    1,
+    "Substitute the given input and isolate the remaining variable."
+   ]
+  ]
+ },
+ "sat-5-m1-q11": {
+  "hash": "7904b26241056353db06cce8e532b77619b94aa9cbc1c1cd7013336e20d10622",
+  "votes": [
+   [
+    2,
+    "Expanding both squares requires tracking cross terms and distributing a negative multiplier."
+   ],
+   [
+    2,
+    "Expand two squared binomials and combine terms, including the subtraction."
+   ],
+   [
+    2,
+    "Expand both squared binomials, distribute the negative multiplier, and combine like terms."
+   ]
+  ]
+ },
+ "sat-5-m1-q12": {
+  "hash": "c0082732eece59d88977c1b55a40795f2b1c75ef8d5bdfc642e448e5cd84a7f1",
+  "votes": [
+   [
+    2,
+    "Treat the tangent ratio as leg lengths, derive the hypotenuse, and form the sine ratio."
+   ],
+   [
+    2,
+    "Construct a right triangle from tangent and calculate sine."
+   ],
+   [
+    2,
+    "Use the tangent ratio to find the hypotenuse and then form the sine ratio."
+   ]
+  ]
+ },
+ "sat-5-m1-q13": {
+  "hash": "4a8ef3358d6a42b3708f3ff073fc47367720b5def931885a41e05b2f11e00665",
+  "votes": [
+   [
+    2,
+    "Substitute for y, recover both variables, and evaluate the requested linear combination."
+   ],
+   [
+    2,
+    "Solve a linear system and evaluate the requested expression."
+   ],
+   [
+    2,
+    "Find both variables by substitution and evaluate the requested expression."
+   ]
+  ]
+ },
+ "sat-5-m1-q14": {
+  "hash": "a4f39f804a19d8cc8efaf79930f6e4c510b8bb45067dd795b2ab3ab2d7cf5097",
+  "votes": [
+   [
+    2,
+    "Restrict the denominator to registered participants and select the completed subgroup."
+   ],
+   [
+    2,
+    "Use registered participants as the denominator for conditional probability."
+   ],
+   [
+    2,
+    "Identify the conditioning group and choose its total as the denominator."
+   ]
+  ]
+ },
+ "sat-5-m1-q15": {
+  "hash": "93bf0b9c06966567483a9b5b2d776baf459daeaf60c9c20a2dc7756fc399b1c0",
+  "votes": [
+   [
+    1,
+    "The squared term vanishes at the minimum, leaving a simple equation for c."
+   ],
+   [
+    1,
+    "Read the vertex minimum and solve for the constant."
+   ],
+   [
+    1,
+    "Read the minimum from vertex form and solve for the vertical shift."
+   ]
+  ]
+ },
+ "sat-5-m1-q16": {
+  "hash": "f41fcfdc9004ab9f93f7290d6b2f2ab1edc8df5a0b82aea00dd86991b9546c96",
+  "votes": [
+   [
+    2,
+    "Find the rate from the two calibration points and work backward from the required output."
+   ],
+   [
+    2,
+    "Find the linear rate and use it to determine the input for output 52."
+   ],
+   [
+    2,
+    "Infers the rate from two input-output pairs and works backward from the target output."
+   ]
+  ]
+ },
+ "sat-5-m1-q17": {
+  "hash": "6fd79e6c173a3e7fffad1c5e75fffd1a566d02094a14cc4f07bbb9dd918ab3a9",
+  "votes": [
+   [
+    2,
+    "Solve the quadratic equality, select the smaller valid count and substitute to recover cost."
+   ],
+   [
+    3,
+    "Solve the cost equality, respect the positive integer constraint, and compute the smaller solution's cost."
+   ],
+   [
+    3,
+    "Translate equal costs into a quadratic, apply the session-count constraint, and evaluate cost at the smaller solution."
+   ]
+  ]
+ },
+ "sat-5-m1-q18": {
+  "hash": "4d9bbf9fae6faf3ee17d1d90844ac4b90a817ed21588a70e2ba5667a67746843",
+  "votes": [
+   [
+    2,
+    "Derive a line from two points and combine it with the coordinate-sum constraint."
+   ],
+   [
+    2,
+    "Find the line equation and combine it with the coordinate-sum condition."
+   ],
+   [
+    2,
+    "Derive the line from two points and combine it with the separate coordinate-sum condition."
+   ]
+  ]
+ },
+ "sat-5-m1-q19": {
+  "hash": "fdbf31dc31f230ab857f91f3442473c3b13778f4180511a802468d4f9a567fdf",
+  "votes": [
+   [
+    3,
+    "Convert coating volume to remaining area, account for the second cutout, and work backward to the top cutout's depth."
+   ],
+   [
+    3,
+    "Convert coating to area and subtract both cutout areas."
+   ],
+   [
+    3,
+    "Convert coating use to area and account for both cutouts to recover the unknown depth."
+   ]
+  ]
+ },
+ "sat-5-m1-q20": {
+  "hash": "f6b079f0d0e9050280899b1e758958e73e5292966958e677fb9ffd4ac8ee1afe",
+  "votes": [
+   [
+    3,
+    "Distinguish causal scope, population generalization, and chance uncertainty across the volunteer experiment and the random sample."
+   ],
+   [
+    3,
+    "Compare random assignment and sampling while accounting for uncertainty."
+   ],
+   [
+    3,
+    "Compare two study designs while tracking causation, generalizability, and chance variation."
+   ]
+  ]
+ },
+ "sat-5-m1-q21": {
+  "hash": "08f4edf58c777fc663537c1360d1f72d701b77ce0a7dc1d8269a3f3af4b5964d",
+  "votes": [
+   [
+    2,
+    "Relate the squared difference to the squared sum and the product, then substitute the given values."
+   ],
+   [
+    2,
+    "Apply the squared-difference identity to the given sum and product."
+   ],
+   [
+    2,
+    "Relates the squared difference to the squared sum and four times the product."
+   ]
+  ]
+ },
+ "sat-5-m1-q22": {
+  "hash": "f37dacae2e859b3a661ecd2d285dd36356ad6342198685c769393c1e956bc07d",
+  "votes": [
+   [
+    2,
+    "Expand both equations, eliminate a variable, then recover the other value to compute the product."
+   ],
+   [
+    2,
+    "Solve a system involving sums and differences, then calculate the product."
+   ],
+   [
+    2,
+    "Solve for the sum and difference, recover both coordinates, then multiply them."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q01": {
+  "hash": "77a3a68fb2bab0438f356d8eb0a6e1ed5b0e4208fda5493e483f234b37cf7d0b",
+  "votes": [
+   [
+    1,
+    "The lowest point is labeled, so only its vertical coordinate is needed."
+   ],
+   [
+    1,
+    "Read the minimum y-value from the vertex."
+   ],
+   [
+    1,
+    "Read the y-coordinate of the marked lowest point."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q02": {
+  "hash": "fac6dc44b672c43d01a8fa901715b088fc41ec032eaa4be8f7d65bda46eff7cd",
+  "votes": [
+   [
+    1,
+    "Isolate the variable in a routine inclusive inequality with an integer endpoint."
+   ],
+   [
+    1,
+    "Solve the inequality and identify its greatest allowed integer."
+   ],
+   [
+    1,
+    "Isolate the variable and read the inclusive upper bound."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q03": {
+  "hash": "ef03aeb9190b2fc03ce1a9abd32c74e3a14c89df1d52dddc40aaa900018dbcfc",
+  "votes": [
+   [
+    1,
+    "The parallel bases and perpendicular height are explicitly identified for direct formula use."
+   ],
+   [
+    2,
+    "Apply the trapezoid area formula to two bases and the marked height."
+   ],
+   [
+    1,
+    "Apply the trapezoid area formula to the explicitly identified bases and height."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q04": {
+  "hash": "e790e2f888a14abf5364e6d45ba3ea9335f7f47d85f4e79ddaea40d6f37f5b54",
+  "votes": [
+   [
+    2,
+    "The student must fit the line using unevenly spaced inputs and evaluate it beyond the observed range."
+   ],
+   [
+    2,
+    "Fit a least-squares line and extrapolate to the specified time."
+   ],
+   [
+    2,
+    "Fit a least-squares line to unevenly spaced observations and use it to extrapolate."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q05": {
+  "hash": "5ca0caa66a6518076d39054a5120cea864b16392b36943a1dd7cde3025b23e0a",
+  "votes": [
+   [
+    1,
+    "Take the cube root of the stated interior volume."
+   ],
+   [
+    1,
+    "Find the cube root of the volume."
+   ],
+   [
+    1,
+    "Take the cube root of the stated volume."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q06": {
+  "hash": "43b576bb861925d12f56fe31e48dffcaf59929bed5b5df2f5102b6fd4c0b0924",
+  "votes": [
+   [
+    1,
+    "The prompt directly specifies the amount to set aside and the size of each row."
+   ],
+   [
+    1,
+    "Subtract reserved beds and divide the remainder into rows."
+   ],
+   [
+    1,
+    "Subtract the reserved beds and divide the remainder into equal rows."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q07": {
+  "hash": "d7a7eef98148c8ec64b2364ee905e0906ff32a8a9e455d202059a708a774f0bb",
+  "votes": [
+   [
+    2,
+    "The student must find intersections and select the input that satisfies the quadrant condition."
+   ],
+   [
+    2,
+    "Solve the intersection equation and select the first-quadrant root."
+   ],
+   [
+    2,
+    "Equate the functions and select the root in the requested quadrant."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q08": {
+  "hash": "845797e54a390d6aabee8525e40e37e2971362b8d1df53eab0c416bf96a405d0",
+  "votes": [
+   [
+    1,
+    "Read the labeled output directly at x = 2."
+   ],
+   [
+    1,
+    "Read the labeled value of the function at x = 2."
+   ],
+   [
+    1,
+    "Reads the labeled output at x = 2."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q09": {
+  "hash": "91d9084f5345c2d139e1788ac3d5041d26e8c8fc20def65d519c54ab2f1ddc3e",
+  "votes": [
+   [
+    1,
+    "Both known angles can be used directly in the triangle angle sum."
+   ],
+   [
+    1,
+    "Subtract the given angles from the triangle angle sum."
+   ],
+   [
+    1,
+    "Subtract the two given angles from the triangle's angle sum."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q10": {
+  "hash": "ea6aadcc9abf3b38bb0c49c44e63f5608afafa35f44ac2f68652c24a7d560a4f",
+  "votes": [
+   [
+    1,
+    "Distribute the coefficient and combine the linear terms routinely."
+   ],
+   [
+    1,
+    "Distribute and combine like terms."
+   ],
+   [
+    1,
+    "Distribute the coefficient and combine the like terms."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q11": {
+  "hash": "711cb11be5ee3360ba6a0354300deb4afe2f8a96c323776aeb076777542fe468",
+  "votes": [
+   [
+    2,
+    "The student must restrict the line to positive integer pairs. A short table of possible delivery counts makes the search manageable."
+   ],
+   [
+    2,
+    "Requires integer constraints and counting positive solutions."
+   ],
+   [
+    2,
+    "Use divisibility by 4 to restrict y, then exclude the zero-count endpoint."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q12": {
+  "hash": "a5853d87d6f69aa90eb29c0a8e694c2a50bf29c38b3fb87fe8486c4ad74841d4",
+  "votes": [
+   [
+    2,
+    "The sample count must become a percentage before applying the margin in the lower direction."
+   ],
+   [
+    1,
+    "Convert the sample fraction to a percentage and subtract the margin."
+   ],
+   [
+    2,
+    "Convert the sample proportion to a percentage and subtract the stated margin in percentage points."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q13": {
+  "hash": "61f8d4e1a59f97ba189d7cf9670a7a8409e0995b6c23ac116ceac5f116b345c3",
+  "votes": [
+   [
+    1,
+    "The quadratic factors with a familiar integer pair, leaving a direct comparison of zeros."
+   ],
+   [
+    1,
+    "Factor the quadratic and select the greater zero."
+   ],
+   [
+    1,
+    "Factor a routine quadratic and select its greater zero."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q14": {
+  "hash": "86c61e85c5c78a783ef8c37766b5a090dc0e5a4ca6c1bf92c9abeb4d37bab51c",
+  "votes": [
+   [
+    2,
+    "Compute the hypotenuse from the legs, identify the leg adjacent to A, and invert the cosine ratio."
+   ],
+   [
+    2,
+    "Find the hypotenuse and take the reciprocal cosine ratio."
+   ],
+   [
+    2,
+    "Find the missing hypotenuse and take the reciprocal of the cosine ratio."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q15": {
+  "hash": "7f0f8e3e06766df469d2f2971fd411ac34d52aa52955484217cd3b4e6269b1e7",
+  "votes": [
+   [
+    2,
+    "Substitute the given difference into the other equation and obtain the sum."
+   ],
+   [
+    2,
+    "Solve a linear system and add the resulting coordinates."
+   ],
+   [
+    2,
+    "Combine the equations by substitution or elimination and compute the requested sum."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q16": {
+  "hash": "65db9ce9ee84d51223b9f308ac8e818332c78a2a25e42897df2912ac66856b18",
+  "votes": [
+   [
+    2,
+    "Both absolute-value branches matter. A graph reveals two intersections, and the student must add their signed x-coordinates."
+   ],
+   [
+    2,
+    "Requires solving both absolute-value cases and summing roots."
+   ],
+   [
+    1,
+    "Set the linear expressions equal and opposite in two cases, then add the roots."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q17": {
+  "hash": "34427fa6c08484c008ae3858e831e503e159d76858a575a93182b8901409ccb4",
+  "votes": [
+   [
+    2,
+    "The student must combine two bounds and count integers with only one endpoint included."
+   ],
+   [
+    2,
+    "Intersect two inequality ranges and count the included integers."
+   ],
+   [
+    2,
+    "Solve both inequalities and count the integers between an included and an excluded endpoint."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q18": {
+  "hash": "f9a25c466c59eee328bf2697c862239982234e40f069dffa2e68ea6949d39d7f",
+  "votes": [
+   [
+    2,
+    "Combine nested powers, a negative exponent and division while tracking the signs."
+   ],
+   [
+    2,
+    "Apply exponent rules across powers, multiplication, and division."
+   ],
+   [
+    2,
+    "Combine the power, product, and quotient rules while tracking the negative exponent."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q19": {
+  "hash": "7750989da873cbf219430fdf8a287909be58805a38ac73bc614e1eb9f4ccaf86",
+  "votes": [
+   [
+    2,
+    "Accumulate tray frequencies and average the two central observations across a category boundary."
+   ],
+   [
+    2,
+    "Use frequencies to locate and average the two middle observations."
+   ],
+   [
+    2,
+    "Locate both middle observations using cumulative frequencies and combine their values."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q20": {
+  "hash": "200a002b8a442cff525c067bd5d2b9a743a8d7b98dea868e5684fe6bf6a5a4cc",
+  "votes": [
+   [
+    2,
+    "Use radius-tangent perpendicularity to get the squared radius, then subtract the area of the square on PT."
+   ],
+   [
+    2,
+    "Use the tangent right triangle and compare circle and square areas."
+   ],
+   [
+    2,
+    "Use the tangent-radius right triangle before subtracting the square's area."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q21": {
+  "hash": "9c54c152a34d27c4212c1adc1736063eefd8d44f814bc453f0504bd4c7143fb7",
+  "votes": [
+   [
+    2,
+    "Apply tax to both parts of Plan A before equating its cost with the inclusive Plan B rate."
+   ],
+   [
+    2,
+    "Form and solve cost equations with tax on one plan."
+   ],
+   [
+    2,
+    "Apply tax to both components of Plan A and equate the two costs."
+   ]
+  ]
+ },
+ "sat-5-m2-lower-q22": {
+  "hash": "74400dbffaea7e95455277f208b9bcdfc582b47c8f9226b12e38cef12e13f84a",
+  "votes": [
+   [
+    2,
+    "The two function values constrain two coefficients that must be combined to evaluate a new input."
+   ],
+   [
+    2,
+    "Use two function values to determine the coefficients and evaluate another input."
+   ],
+   [
+    2,
+    "Use two function values to determine the unknown terms before evaluating at a new input."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q01": {
+  "hash": "58ed423a9c8f7a4d218f752a7e78cf0e456311e7072af1abdcd1cc5b8d24509a",
+  "votes": [
+   [
+    1,
+    "Substitute zero directly into the given quadratic to find the y-intercept."
+   ],
+   [
+    1,
+    "Substitute zero into the given quadratic function."
+   ],
+   [
+    1,
+    "Substitutes zero into the given quadratic to find the y-intercept."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q02": {
+  "hash": "66cd10c30af1986c58f0bbffc713ec9b1f4f4c3abe6a90fc9204d68fc03a8098",
+  "votes": [
+   [
+    1,
+    "The boundary follows by undoing two simple operations on a linear expression."
+   ],
+   [
+    1,
+    "Solve the linear inequality to identify its boundary."
+   ],
+   [
+    1,
+    "Find the boundary by solving the corresponding linear equation."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q03": {
+  "hash": "7dc37efaab2008b2ffd70d505e776503722450a4602dc1b2592f99c29475ec74",
+  "votes": [
+   [
+    1,
+    "The supplied triangle area formula gives the base by doubling 30 and dividing by 5."
+   ],
+   [
+    1,
+    "Apply the triangle area formula to find the base"
+   ],
+   [
+    1,
+    "Rearrange the triangle area formula using the given perpendicular height."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q04": {
+  "hash": "75666b299acbffa1884d1eefd60ab0facd194b347d0d73b340f177e3f5e0b244",
+  "votes": [
+   [
+    2,
+    "The student must fit a regression line and extrapolate precisely enough to distinguish nearby predictions."
+   ],
+   [
+    2,
+    "Fit a least-squares line and predict beyond the observed inputs."
+   ],
+   [
+    2,
+    "Fit a least-squares line to the four observations and evaluate it beyond the measured inputs."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q05": {
+  "hash": "791040fdf07b96be47935e3e32bd3241a998ab9b647578677674af8329725ca5",
+  "votes": [
+   [
+    2,
+    "Equate the readings, expand the product, and select the positive root of the resulting quadratic."
+   ],
+   [
+    2,
+    "Equate expressions and solve the resulting quadratic."
+   ],
+   [
+    2,
+    "Set the readings equal and select the positive quadratic solution."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q06": {
+  "hash": "fec98bc21bfd38ab9cfbfd3388c257c5f43fdf3d93c90d2e13e5ea97716ee1c9",
+  "votes": [
+   [
+    2,
+    "The student must distribute, combine constants, and collect variable terms across the equality."
+   ],
+   [
+    1,
+    "Distribute and solve a linear equation."
+   ],
+   [
+    2,
+    "Distribute and collect variable terms from both sides of the equation."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q07": {
+  "hash": "d1e4c4493254277f1f38b11926ae59d7f89f2bd2bb88fd12fafaebdc603bddec",
+  "votes": [
+   [
+    2,
+    "Equate the line and parabola, then relate the resulting quadratic coefficients to the sum of its roots."
+   ],
+   [
+    2,
+    "Equate the functions and use the quadratic root sum."
+   ],
+   [
+    2,
+    "Equate the two expressions and derive the sum of the resulting quadratic's roots."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q08": {
+  "hash": "b1846a14caafc501e5ed3844f145f38d2b09e49f6065c0f0c53603b8698ba6e3",
+  "votes": [
+   [
+    1,
+    "Adding four to ten gives a labeled grid line with a clear intersection."
+   ],
+   [
+    2,
+    "Read the line’s slope and solve for the increased height"
+   ],
+   [
+    1,
+    "Add four to the starting height and read the corresponding x-coordinate."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q09": {
+  "hash": "60a804ace02080dfb594dfa05becd7baf7f29663bef8276edf747459822c5081",
+  "votes": [
+   [
+    2,
+    "Use the angle sum to solve for the variable and evaluate the third expression."
+   ],
+   [
+    2,
+    "Use the triangle angle sum to solve for the variable and evaluate the third angle."
+   ],
+   [
+    2,
+    "Use the angle sum to solve for the variable, then evaluate the third expression."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q10": {
+  "hash": "9b8fbae3ce21d7ce3128c64d43dd5a8b6cbf9d24c54a963607651d6a61f989bc",
+  "votes": [
+   [
+    1,
+    "Routine distribution and collection of like terms suffice, with the linear signs distinguishing the closest choices."
+   ],
+   [
+    1,
+    "Distribute and combine like polynomial terms."
+   ],
+   [
+    1,
+    "Distribute and combine like terms in a routine simplification."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q11": {
+  "hash": "21aad593d7e26110a05fb971a73d21040bd0d8b704896a044134aeaae97a1a46",
+  "votes": [
+   [
+    2,
+    "The student must adjust the sheet total and match each consumption rate to its defined variable."
+   ],
+   [
+    2,
+    "Subtract ruined sheets and model both poster types with a resource equation."
+   ],
+   [
+    2,
+    "Account for the ruined sheets and translate the two per-poster requirements into a single total."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q12": {
+  "hash": "54182f54c02863555fe17b377880b3485bfdcae4362708edf2ed5976d12a0532",
+  "votes": [
+   [
+    2,
+    "The student must convert the survey fraction to a percent and apply the margin toward the upper endpoint."
+   ],
+   [
+    1,
+    "Convert the sample proportion to percent and add the margin."
+   ],
+   [
+    2,
+    "Convert the sample count to a percentage and add the margin of error in percentage points."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q13": {
+  "hash": "a605d54d1785d01f13bd706e605a34cf3e9450d30c4e26fe2e966cf4fa931f22",
+  "votes": [
+   [
+    3,
+    "Use equal outputs to infer the symmetry axis, recover the scale factor, and select the greater input at a new height."
+   ],
+   [
+    2,
+    "Use symmetry to locate the vertex and solve for the input."
+   ],
+   [
+    3,
+    "Infer the axis from equal outputs, recover the scale, and solve for the larger input."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q14": {
+  "hash": "d159d5cf3da0ab73732d9b7d97f458f8bd04564e7a1a60c47e8c350409755eb2",
+  "votes": [
+   [
+    2,
+    "Use similarity from the altitude to relate the split hypotenuse to the adjacent leg and form cosine A."
+   ],
+   [
+    3,
+    "Use right-triangle altitude relationships to determine cosine."
+   ],
+   [
+    3,
+    "Use the altitude-induced similar triangles to derive the required cosine from the hypotenuse segments."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q15": {
+  "hash": "cc07ff2a2a9860124c049b966afd86aa94c2b2d784d30888d79278cfe1bc64dd",
+  "votes": [
+   [
+    3,
+    "A direct graph leaves a free parameter. Students must spot that adding the equations exposes x+y, recover a, then solve for the product."
+   ],
+   [
+    2,
+    "Add the equations to find the parameter, then solve for the product."
+   ],
+   [
+    3,
+    "Combine the equations to isolate the parameter using the known sum, then recover the variables and multiply."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q16": {
+  "hash": "a35c9d4e677aec4df590218bd6dd0cfac8a8eaa70f6c664ac111d4eb120e03a7",
+  "votes": [
+   [
+    3,
+    "Convert the single-root condition into a perfect square and track how changing k splits that root."
+   ],
+   [
+    3,
+    "Use the one-root condition and a shifted quadratic to find a root."
+   ],
+   [
+    3,
+    "Relate the one-solution condition to the quadratic's vertex and use the shift to find the greater root."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q17": {
+  "hash": "eb52e99195e256162f52655343de715f05494f41f70a02ba32a50c836e2b5c96",
+  "votes": [
+   [
+    3,
+    "Handle the strict lower bound, count exactly 19 integers inclusively, and minimize k at the upper threshold."
+   ],
+   [
+    3,
+    "Count integer solutions of a compound inequality and minimize k."
+   ],
+   [
+    3,
+    "Translate the strict lower bound into an integer starting point and count to the minimum inclusive upper bound."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q18": {
+  "hash": "dfd948e8874441d1a3fd4cf5135a2d5cd63581492440f1aa3e5bc69f80e21347",
+  "votes": [
+   [
+    2,
+    "Students must match the quadratic and constant coefficients of the identity and combine the recovered parameters."
+   ],
+   [
+    2,
+    "Match polynomial coefficients and combine the resulting constants."
+   ],
+   [
+    2,
+    "Match coefficients in a polynomial identity to determine the constants for the requested expression."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q19": {
+  "hash": "782494069a2ae895a04f5c4c2a5b510a2641b62861fbc1850b8ff94f006b79f1",
+  "votes": [
+   [
+    3,
+    "Reconstruct the weighted total, infer the number of corrections from the mean change, and recover the fraction of original 23s remaining."
+   ],
+   [
+    3,
+    "Reconstruct corrected counts from the weighted mean."
+   ],
+   [
+    3,
+    "Reconstruct the weighted sum and use the change in total to infer the remaining fraction."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q20": {
+  "hash": "084fe79aa004595972f0231eb61b9ac5a68bc27d38eacc437b9ae0393a9bdfb7",
+  "votes": [
+   [
+    2,
+    "Combine the given line with the requirement that the center be equally distant from both points."
+   ],
+   [
+    3,
+    "Use equal distances and the center-line constraint together."
+   ],
+   [
+    3,
+    "Derive the perpendicular bisector from the two circle points and intersect it with the given line."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q21": {
+  "hash": "4316578634cf3bbccb80b202e4574b1a196a7eca744184914660b0b27c01baeb",
+  "votes": [
+   [
+    2,
+    "The first case determines a shared coefficient that must be carried into the changed equation."
+   ],
+   [
+    2,
+    "Determine the constant from one case and solve the equation for another."
+   ],
+   [
+    2,
+    "Use the first solution to determine the shared parameter, then solve with the new constant."
+   ]
+  ]
+ },
+ "sat-5-m2-upper-q22": {
+  "hash": "1e51b6d260cdb49895de5a27698ddaed8b3dc2a48b14cb9be598c4c6382303aa",
+  "votes": [
+   [
+    3,
+    "Eliminate the unknown vertical shift using consecutive differences, infer the exponential factor, and apply it to the next increase."
+   ],
+   [
+    3,
+    "Infer the exponential growth factor from successive differences and extrapolate."
+   ],
+   [
+    2,
+    "Uses the ratio of successive differences to recover growth despite the additive constant."
+   ]
+  ]
+ },
+ "sat-5-r1-q01": {
+  "hash": "0e70c4087862d49399f520a83196afcfbdad62f24b8175e41c0ec0ae61ff8f6d",
+  "votes": [
+   [
+    1,
+    "Visible fees and rules directly define the intended adjective."
+   ],
+   [
+    1,
+    "Choose the word indicating that rules and costs are visible."
+   ],
+   [
+    1,
+    "Match the word to the explicit clue about visible rules and costs."
+   ]
+  ]
+ },
+ "sat-5-r1-q02": {
+  "hash": "3d8bf30708cda2233980b951e61445bcaf5e18a9011a4494f4d398e9583845d1",
+  "votes": [
+   [
+    1,
+    "The gloss directly describes a more precise characterization."
+   ],
+   [
+    1,
+    "Choose the word for adding precision to a description."
+   ],
+   [
+    1,
+    "Match the verb to the explicit explanation of added specificity in the portrait."
+   ]
+  ]
+ },
+ "sat-5-r1-q03": {
+  "hash": "ddfda68e9977d025771adbd046f906db0cd64207c9db3efa794293cc5b4ed5d1",
+  "votes": [
+   [
+    1,
+    "Competing priorities and limited space directly cue difficulty in ranking."
+   ],
+   [
+    2,
+    "Infer that competing supported goals make a simple ranking difficult."
+   ],
+   [
+    2,
+    "Infer what competing priorities and a capacity limit mean for comparing the proposals."
+   ]
+  ]
+ },
+ "sat-5-r1-q04": {
+  "hash": "b16164b54f50bc28bd83fbbc0ec3ec749e56e089bdfa4a7949644b8c36c4273e",
+  "votes": [
+   [
+    1,
+    "The contrast with what was hidden at the surface directly cues discovery."
+   ],
+   [
+    1,
+    "Identify the word indicating that evidence brought past floods to light."
+   ],
+   [
+    1,
+    "Choose the verb that matches making previously hidden historical evidence visible."
+   ]
+  ]
+ },
+ "sat-5-r1-q05": {
+  "hash": "5a190e02e2c4a793070583f72d4d459e443402192b51196be90e4cce124e324c",
+  "votes": [
+   [
+    2,
+    "Infer that subgroup differences add detail and distinguish this from stronger statistical certainty."
+   ],
+   [
+    2,
+    "Recognize that combining the overall and subgroup results gives a more detailed view."
+   ],
+   [
+    2,
+    "Distinguish added detail from stronger certainty or broader applicability."
+   ]
+  ]
+ },
+ "sat-5-r1-q06": {
+  "hash": "468bf11e8a3b267a85068e8c72fe1defacefc800f33c00f851e14c19587bf53f",
+  "votes": [
+   [
+    1,
+    "The opening rule, rainy-night episode and explicit revision map directly to the structural summary."
+   ],
+   [
+    2,
+    "Trace the remembered maxim through an episode to a revised view."
+   ],
+   [
+    2,
+    "Track how the later experience tests the remembered view and leads to a revision."
+   ]
+  ]
+ },
+ "sat-5-r1-q07": {
+  "hash": "e58c88976a2ab2769e758982bed4040a4fcd0dacb79a87f99aa32dd200652fe5",
+  "votes": [
+   [
+    2,
+    "Connect the absent groups' proposals to the specific issue left open in the plan."
+   ],
+   [
+    2,
+    "Connect the absent groups to the unresolved decision on future use."
+   ],
+   [
+    2,
+    "Connect the absent groups' proposals to the aspect of the agreement left open."
+   ]
+  ]
+ },
+ "sat-5-r1-q08": {
+  "hash": "41e2469a88a13c4d523f2bdc28a04cc971a0259cb672ab1694e8d6171468705c",
+  "votes": [
+   [
+    2,
+    "Infer how the second author would qualify the ownership claim using evidence about instruction."
+   ],
+   [
+    2,
+    "Combine agreement about sharing with the second author's emphasis on instruction."
+   ],
+   [
+    2,
+    "Connect the second author's qualified support for sharing to a specific claim in the first text."
+   ]
+  ]
+ },
+ "sat-5-r1-q09": {
+  "hash": "5fa56028b1299e17e4f14ce00a8e0009cf9dda765532a3e49e6e178fd02f7741",
+  "votes": [
+   [
+    1,
+    "The audience reaction and the actor's decision are directly narrated."
+   ],
+   [
+    2,
+    "Trace how the inherited note and rehearsal response change the actor's choice."
+   ],
+   [
+    1,
+    "Summarize the directly described decision to keep the pause after the audience reaction."
+   ]
+  ]
+ },
+ "sat-5-r1-q10": {
+  "hash": "a8f48d7fd3e70d2208d4ef39eaf380f77d892522facc372ceab7f83699869bf1",
+  "votes": [
+   [
+    1,
+    "The historian's final sentence directly states the central claim and its limit."
+   ],
+   [
+    2,
+    "Separate the newspaper's broad strike claim from alternative reasons for waiting ships."
+   ],
+   [
+    1,
+    "Identify the central qualification explicitly stated in the final sentence."
+   ]
+  ]
+ },
+ "sat-5-r1-q11": {
+  "hash": "f2d3067b8f00892e6e5371f2fcb4e71e11f974056cab66681030db850f4c7e3b",
+  "votes": [
+   [
+    2,
+    "Combine what the maps and interviews contribute with the unresolved conflicts in recollections."
+   ],
+   [
+    2,
+    "Synthesize the complementary map and interview evidence together with their limits."
+   ],
+   [
+    2,
+    "Synthesize what the two sources contribute while preserving the uncertainty of conflicting recollections."
+   ]
+  ]
+ },
+ "sat-5-r1-q12": {
+  "hash": "2caf15bfc94c4d7f8a85e4583f60f6ea46c4fe7ef2cf61d86bba913d583f1365",
+  "votes": [
+   [
+    1,
+    "The reported ten-day sprouting comparison directly supports the claim."
+   ],
+   [
+    1,
+    "Select the reported comparison of germination rates."
+   ],
+   [
+    1,
+    "Identify the direct outcome comparison that supports the stated trial claim."
+   ]
+  ]
+ },
+ "sat-5-r1-q13": {
+  "hash": "6f0a1f76cfee140f734491ca0663c77b04c4f3e2655bc60960d1f4c1d933fdcd",
+  "votes": [
+   [
+    3,
+    "Separate endpoint changes from adjacent changes and compare proportional losses using two different baselines."
+   ],
+   [
+    3,
+    "Compute both percentage-point changes and compare each with its own starting value."
+   ],
+   [
+    3,
+    "Compare two series by both absolute decline and decline relative to their different starting values."
+   ]
+  ]
+ },
+ "sat-5-r1-q14": {
+  "hash": "1a702399c0d41952519c71b326a178edbdb7535710d5d827463d4e635815a1bb",
+  "votes": [
+   [
+    1,
+    "The review about annotations makes the use of the blank margins clear."
+   ],
+   [
+    1,
+    "Infer how margins support scene-specific comments"
+   ],
+   [
+    1,
+    "Connect blank margins with spectators' scene annotations."
+   ]
+  ]
+ },
+ "sat-5-r1-q15": {
+  "hash": "5a4224a07502b5e470ccb36539db66d7c77df8d61a77ab3868550e5664c6ee62",
+  "votes": [
+   [
+    1,
+    "The guest columns and stated limits on identifying speakers directly support the qualified summary."
+   ],
+   [
+    2,
+    "Separate evidence of attendance and disagreement from unsupported individual positions."
+   ],
+   [
+    2,
+    "Distinguish evidence of attendance and disagreement from evidence of any individual's position."
+   ]
+  ]
+ },
+ "sat-5-r1-q16": {
+  "hash": "aca69ac18d469234bb547b7a32f1d28d6fe5877e7118c75c12409ea8bd4ff3cf",
+  "votes": [
+   [
+    1,
+    "Two complete sentences and the capitalized second subject make the boundary clear."
+   ],
+   [
+    1,
+    "Separate complete sentences and capitalize the next"
+   ],
+   [
+    1,
+    "Separate two independent clauses with a period and capital letter."
+   ]
+  ]
+ },
+ "sat-5-r1-q17": {
+  "hash": "542c67f2d632888cb365f0ac6053a78670dd413f2659b38fce2567da624dbbbe",
+  "votes": [
+   [
+    1,
+    "The verb prepared leads directly into the two reports it governs."
+   ],
+   [
+    1,
+    "Avoid punctuation between a verb and its object"
+   ],
+   [
+    1,
+    "Keep the verb directly attached to its object."
+   ]
+  ]
+ },
+ "sat-5-r1-q18": {
+  "hash": "dd336d0629ea841889430a5e728b144954c1e1e51626bef0c2ecb0bf0d3c996e",
+  "votes": [
+   [
+    1,
+    "The comparison interrupts the subject and verb, so matching commas enclose it."
+   ],
+   [
+    2,
+    "Punctuate the nonessential contrast on both sides"
+   ],
+   [
+    1,
+    "Set off the inserted comparison with matching commas."
+   ]
+  ]
+ },
+ "sat-5-r1-q19": {
+  "hash": "3de4117d3508e96f132a00a833336278c435ca4bdc8761b12b88196c8a659d55",
+  "votes": [
+   [
+    1,
+    "The completed study fixes the time frame for the verb."
+   ],
+   [
+    1,
+    "Match a singular subject with a past-tense verb."
+   ],
+   [
+    1,
+    "Use the completed study period to choose the appropriate past-tense verb."
+   ]
+  ]
+ },
+ "sat-5-r1-q20": {
+  "hash": "f48221452108400edd90269d663c3b0e9e98e7b6f4c976927726fdde7d43da57",
+  "votes": [
+   [
+    1,
+    "The next meeting advances the established past narrative."
+   ],
+   [
+    1,
+    "Use the past-tense verb appropriate to the completed meeting."
+   ],
+   [
+    1,
+    "Use the historical sequence to choose the simple past."
+   ]
+  ]
+ },
+ "sat-5-r1-q21": {
+  "hash": "374d2326fddba8c2e4577054e1a54c01c942b3921239e3a8a858e3e4aa361b68",
+  "votes": [
+   [
+    1,
+    "The two preceding singular verbs provide a parallel pattern."
+   ],
+   [
+    1,
+    "Maintain parallel present-tense verbs in the list."
+   ],
+   [
+    1,
+    "Complete a parallel list of verbs with a singular subject."
+   ]
+  ]
+ },
+ "sat-5-r1-q22": {
+  "hash": "60acb1c632105c476352e4a54caffb0b7fd3bc02587877a02e372a4499cea56a",
+  "votes": [
+   [
+    2,
+    "Combine an earlier ongoing activity, its duration and a past reference point to select the aspect."
+   ],
+   [
+    2,
+    "Use the past perfect progressive for an activity continuing before a past meeting."
+   ],
+   [
+    2,
+    "Use the duration and past reference date to choose the appropriate sequence of tenses."
+   ]
+  ]
+ },
+ "sat-5-r1-q23": {
+  "hash": "d8c1527ef6c733e8da84617d3734e8532d25cc279dd27b9c2408591aec39612a",
+  "votes": [
+   [
+    1,
+    "The staffing condition directly reflects the reported cost of weekly checks."
+   ],
+   [
+    2,
+    "Weigh improved watering against the staffing condition"
+   ],
+   [
+    1,
+    "Recognize the staffing-qualified recommendation as a conclusion."
+   ]
+  ]
+ },
+ "sat-5-r1-q24": {
+  "hash": "34db81d902869624a63d8b2f78c64ce3ccb628bb873ee0a269d88badbbda06d7",
+  "votes": [
+   [
+    1,
+    "The proposed index directly addresses the remaining problem locating photographs."
+   ],
+   [
+    2,
+    "Connect user difficulties and constraints to the recommendation"
+   ],
+   [
+    2,
+    "Infer the index recommendation from visitor difficulties and the page limit."
+   ]
+  ]
+ },
+ "sat-5-r1-q25": {
+  "hash": "26b3857cb16844a29ea37f5dd3e7bf6055329f2216163ac5de72db1057af42a3",
+  "votes": [
+   [
+    2,
+    "Check for both the introductory definition and the functions of two features among partial summaries."
+   ],
+   [
+    2,
+    "Select the response defining the medium and explaining both design features."
+   ],
+   [
+    2,
+    "Check options for both a definition and the distinct purpose of each requested feature."
+   ]
+  ]
+ },
+ "sat-5-r1-q26": {
+  "hash": "b588bbf186b7c071b8bf2c8364de9562940c6c5ab89b84bc3bfb0348833072ab",
+  "votes": [
+   [
+    2,
+    "Infer how camera distance reduces haze and connect improved detail to annual masonry comparisons."
+   ],
+   [
+    2,
+    "Connect reduced haze with the purpose of annual photos."
+   ],
+   [
+    2,
+    "Connect moving closer to reduced haze and clearer photos to tracking masonry."
+   ]
+  ]
+ },
+ "sat-5-r1-q27": {
+  "hash": "3bca8ebcb33657cbb32e8eabbe872e1c5f53bc407715d31071e6d4c9a78b50fe",
+  "votes": [
+   [
+    2,
+    "Check both preparation and on-site documentation against the distance and handling instructions."
+   ],
+   [
+    2,
+    "Select advice covering both advance planning and site documentation."
+   ],
+   [
+    2,
+    "Check the advice against both parts of the task and reject distortions of the site instructions."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q01": {
+  "hash": "4bcad8f3ce3d94e75c86ef884f066fa8eb98c33a1353c7be5ec1222dcb6ac639",
+  "votes": [
+   [
+    2,
+    "The context cues understanding, but legible takes a figurative sense when applied to the past."
+   ],
+   [
+    2,
+    "Interpret legible figuratively as understandable"
+   ],
+   [
+    1,
+    "Use the preceding sentence to infer the figurative sense of legible."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q02": {
+  "hash": "654677130e0cfca290910e646ebae69d5e70ea6f25d05e6a427e78f8743f70c5",
+  "votes": [
+   [
+    1,
+    "The explanation after the blank directly defines the display's adaptability."
+   ],
+   [
+    1,
+    "Choose vocabulary meaning adaptable in layout"
+   ],
+   [
+    1,
+    "Match flexible to the definition immediately after the blank."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q03": {
+  "hash": "39af5a257094103b6e8245f7c2b85e01b003718e0da19844bb6c532194533fbb",
+  "votes": [
+   [
+    1,
+    "The stated prediction is the reverse of the observed result."
+   ],
+   [
+    1,
+    "Recognize the observed result as contrary to the prediction."
+   ],
+   [
+    1,
+    "Match the word to a result that runs against the stated expectation."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q04": {
+  "hash": "3d138aba2876ff53abe325d6edef9a097b0027742b1544fca7378c2d5ee90e31",
+  "votes": [
+   [
+    1,
+    "The father explicitly asks for his daughter’s preference, making the change in decision making clear."
+   ],
+   [
+    1,
+    "Identify the directly illustrated purpose of sharing a household decision."
+   ],
+   [
+    1,
+    "Identify the father's request for his daughter's input as the purpose of the scene."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q05": {
+  "hash": "47e5dd7c880734b592f5f74263dd74cf5bdefa785699e9ac2f8746be6a71a90f",
+  "votes": [
+   [
+    1,
+    "The final sentence explicitly pairs what the rearrangement shows with what remains unknown."
+   ],
+   [
+    2,
+    "Recognize that the final sentence gives both the method's benefit and its limit."
+   ],
+   [
+    2,
+    "Explain both what the change in organization reveals and what the records leave unresolved."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q06": {
+  "hash": "95047f47080142054aa0d3bcd4c6af292fda84310be42fade971ebcaef9a02b4",
+  "votes": [
+   [
+    1,
+    "The second author explicitly endorses the first author's point about insects."
+   ],
+   [
+    1,
+    "Identify the shared claim that native plants support local insects."
+   ],
+   [
+    1,
+    "Find the benefit of native plants stated explicitly in both texts."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q07": {
+  "hash": "f5b8181997f7fb81623201fdd99ffa0c7cf13038f4c94be5de2a697622a25806",
+  "votes": [
+   [
+    1,
+    "Vale explicitly states what preservation comparison must precede a color claim."
+   ],
+   [
+    2,
+    "Integrate the proposed comparison with the concern about preservation across rock layers."
+   ],
+   [
+    2,
+    "Connect Vale's concern about preservation to the evidence he would require before drawing a conclusion."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q08": {
+  "hash": "4b9eaadda59289fa116d043d259c17d9a4da9c557d315668dad953c56a225ca0",
+  "votes": [
+   [
+    1,
+    "The final rehearsal sentence states exactly when the cast compared notes."
+   ],
+   [
+    1,
+    "Find the stated action in the final rehearsal"
+   ],
+   [
+    1,
+    "Locate the explicit change in how the cast used the notebook."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q09": {
+  "hash": "75dabb53f2209eff746d339bb6ae615f185971dde6a4396488041f7802c7c95b",
+  "votes": [
+   [
+    1,
+    "Both first-month trends are stated explicitly and the broader claims lack evidence."
+   ],
+   [
+    1,
+    "Summarize observed changes without asserting causation"
+   ],
+   [
+    1,
+    "Identify both reported first-month changes without making a causal claim."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q10": {
+  "hash": "be04e3d6aa267a12d64d0e3dd547e371d014cc6334704bdccf88c0cc959b0cc2",
+  "votes": [
+   [
+    1,
+    "The two reported outcomes appear directly together in the passage."
+   ],
+   [
+    2,
+    "Distinguish the observed stay-length difference from unchanged return reading."
+   ],
+   [
+    1,
+    "Match the two directly stated outcomes to the observation period."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q11": {
+  "hash": "fdce274c665b59c2801eb8eda6736505b501ad19aecb617268ad2f2387165262",
+  "votes": [
+   [
+    1,
+    "Find the lowest rust count within the expressly stated trial scope."
+   ],
+   [
+    2,
+    "Read the smallest rust count while respecting the single-panel limitation."
+   ],
+   [
+    1,
+    "Find the smallest rust count and confine the conclusion to the reported trial."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q12": {
+  "hash": "7be55beb92e944b133f51dade221f76d602e22b832ad34763cb7f68fd481d2de",
+  "votes": [
+   [
+    1,
+    "Identify the largest count with the passage explicitly limiting claims about effectiveness."
+   ],
+   [
+    2,
+    "Read the registration counts without treating them as controlled effectiveness comparisons."
+   ],
+   [
+    1,
+    "Read the highest observed count and recognize that the graph reports counts only."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q13": {
+  "hash": "17599b7893bb25afdcc4a09c99ecd51a5a2ad4978cc6371f65746470079d0d67",
+  "votes": [
+   [
+    1,
+    "Consultation and testing before display are directly recounted."
+   ],
+   [
+    2,
+    "Connect consultation and testing to a careful decision about displaying the fragile letter."
+   ],
+   [
+    1,
+    "Recognize the consultation and test explicitly described before the display."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q14": {
+  "hash": "877cfddc32b2c6ccfa7c06b9df2d5e1d433d1a8e7fd68ffc4f9b041ffcbd0ed3",
+  "votes": [
+   [
+    2,
+    "Combine the observed movement difference with calmer room conditions as a competing explanation."
+   ],
+   [
+    2,
+    "Consider reduced movement alongside the uncontrolled difference in room conditions."
+   ],
+   [
+    2,
+    "Weigh the observed movement difference against a plausible competing explanation from room conditions."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q15": {
+  "hash": "ea368c587c0fa6819013cf452678f91d2ba2eb3fa66b049d329a1be0eaa6888e",
+  "votes": [
+   [
+    1,
+    "“How long could” clearly signals a direct question about ventilation."
+   ],
+   [
+    1,
+    "Identify the direct question and supply a question mark."
+   ],
+   [
+    1,
+    "Recognize the direct question and supply its question mark."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q16": {
+  "hash": "8fab43474fa43b681f3245d23936277203dd41549c842bc3399a862a1f81ea3f",
+  "votes": [
+   [
+    1,
+    "Each comma distractor interrupts the familiar phrase “on the surface of each scanned map.”"
+   ],
+   [
+    1,
+    "Recognize the uninterrupted prepositional phrase needs no commas."
+   ],
+   [
+    1,
+    "Keep the prepositional phrase intact without internal punctuation."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q17": {
+  "hash": "3b26d2972686ba0d2b4c57c0ff2c15bbe7a461074880b1db7a45d8e879ab172d",
+  "votes": [
+   [
+    2,
+    "Identify the contrast between missing and useful evidence and join two independent clauses correctly."
+   ],
+   [
+    2,
+    "Connect independent clauses while preserving the contrast between letters and postmarks."
+   ],
+   [
+    2,
+    "Use both the concessive meaning and the punctuation requirements of two independent clauses."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q18": {
+  "hash": "ebf4290177175785c6b8b5ecb60afc7558172d596037b838ec2a4b98e3b832b0",
+  "votes": [
+   [
+    1,
+    "The paired sensor locations show where to close the parenthesis before “and records.”"
+   ],
+   [
+    1,
+    "Close the parenthetical without adding sentence punctuation."
+   ],
+   [
+    1,
+    "Close the parenthetical after the full phrase and continue the coordinated predicate."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q19": {
+  "hash": "ad2e314db9870347c7224119b659d1eb2763c5ec942e2bf892f66090b243d875",
+  "votes": [
+   [
+    1,
+    "The singular register and the cue currently determine the verb form."
+   ],
+   [
+    1,
+    "Match a singular subject with present-tense verb."
+   ],
+   [
+    1,
+    "Match the present-tense verb to the singular subject register."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q20": {
+  "hash": "7084dcc368de9e7aa65d28110afe5005cc7db41c547f08f18b5020c4f27bc244",
+  "votes": [
+   [
+    1,
+    "The completed review in a specified past year calls for the simple past."
+   ],
+   [
+    1,
+    "Use past tense for the dated completed action."
+   ],
+   [
+    1,
+    "Use simple past for the action dated in 2018."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q21": {
+  "hash": "e50c3b6f1e73f2445d4cfa3ca45aab1b18d3bdba6d3f86a35bca411a24345a39",
+  "votes": [
+   [
+    1,
+    "The log and register form a plural subject that receives the filing action."
+   ],
+   [
+    1,
+    "Use a plural passive verb for the compound subject."
+   ],
+   [
+    1,
+    "Matches the compound subject with the plural passive verb are filed."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q22": {
+  "hash": "4b6dcb2e7e12030746f2bd106b6e9fd9c661210987e31d832cfbf3fb2ee4ac60",
+  "votes": [
+   [
+    1,
+    "Route 8 supplies a specific example of the general claim about shorter trips."
+   ],
+   [
+    1,
+    "Identify the route statistic as an example."
+   ],
+   [
+    1,
+    "Recognize the Route 8 data as an example of the preceding claim."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q23": {
+  "hash": "c9ad9db27b335128556f9301474d8e92878144b2cfe55043735d1f9fa09b037a",
+  "votes": [
+   [
+    1,
+    "The two increases over the same months signal a parallel transition."
+   ],
+   [
+    1,
+    "Choose a transition linking two parallel increases."
+   ],
+   [
+    1,
+    "Recognize that both assignment counts rose in parallel."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q24": {
+  "hash": "5b79086dd21c6ebda4f674a6ac83fcc57eed4db63f640dd984b3f6460fe3f5ff",
+  "votes": [
+   [
+    1,
+    "The second sentence defines the reported durations, clearly signaling clarification."
+   ],
+   [
+    2,
+    "Choose the transition that clarifies a distinction between observation and actual emergence."
+   ],
+   [
+    2,
+    "Recognize the second sentence as clarifying what the observation interval measures."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q25": {
+  "hash": "06cc3bbecc1753c8b2d112cd718af496ebd8393fd6132fa51a8b9841233bba15",
+  "votes": [
+   [
+    1,
+    "The road and bus stop notes directly supply the reason for moving and the means of access."
+   ],
+   [
+    1,
+    "Select the sentence containing both the cause and the bus stop."
+   ],
+   [
+    1,
+    "Match the two explicit goals to the road change and nearby bus stop."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q26": {
+  "hash": "f605abc7376ebef14645fcfc610d60acd1b7d3e53c60f2561e917cb228826fbc",
+  "votes": [
+   [
+    1,
+    "One choice introduces the exhibit and explicitly names both practical transformations."
+   ],
+   [
+    2,
+    "Select notes that demonstrate reuse through the exhibition's examples."
+   ],
+   [
+    2,
+    "Choose the introduction that illustrates practical variety through two distinct uses."
+   ]
+  ]
+ },
+ "sat-5-r2-lower-q27": {
+  "hash": "dcfb58e741c91e3a7e137c03007ef7caee8051289709c39b1f87bcb910898941",
+  "votes": [
+   [
+    2,
+    "Check for a mulch comparison within both lighting conditions while holding watering and observation time constant."
+   ],
+   [
+    2,
+    "Identify the controlled comparison across both light conditions and mulch treatments."
+   ],
+   [
+    2,
+    "Identify the comparison that tests mulch in both light conditions under equal watering and measurement timing."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q01": {
+  "hash": "9cc44a58ae93f548a5f85af874c67be7c8066084c1e61397474866f693009620",
+  "votes": [
+   [
+    2,
+    "Translate the younger appearance of the restored surface into the direction of error in the estimated age."
+   ],
+   [
+    2,
+    "Infer that dating from a later layer makes the original seem too young."
+   ],
+   [
+    2,
+    "Translate the visibly newer layer into the direction of error in the estimated age."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q02": {
+  "hash": "72a1c6d05329c35c96137381abed038f8a215ceb30726660777ce125f9ee1535",
+  "votes": [
+   [
+    1,
+    "The familiar setting with slightly strange details and the final paraphrase give direct vocabulary cues."
+   ],
+   [
+    2,
+    "Infer the word for a familiar setting made subtly strange by altered details."
+   ],
+   [
+    2,
+    "Infer the precise tone from details that make the familiar setting feel subtly strange."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q03": {
+  "hash": "2da07ea9db53f3b60cd11d6f688f952cd7ad0073f6f0425405e6e0145d49f948",
+  "votes": [
+   [
+    2,
+    "Compare the same sediment difference against two different bare-strip baselines to assess proportional change."
+   ],
+   [
+    3,
+    "Compare proportional advantages despite a constant absolute difference."
+   ],
+   [
+    2,
+    "Compare the same absolute advantage against two different bare-strip baselines."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q04": {
+  "hash": "85703f735fb0e4db868621bcfac9bf4cdb1d34d1d0116516f518e2c3997c9029",
+  "votes": [
+   [
+    2,
+    "Connect the final choice of pages to Irene's earlier preference and distinguish a changed focus from a guessed motive."
+   ],
+   [
+    2,
+    "Interpret the final action as a shift in attention to previously dismissed memories."
+   ],
+   [
+    2,
+    "Explain how the final action illustrates a change in attention established across the passage."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q05": {
+  "hash": "6f2f98543dab4cd9b5774a438b861b141012fd7785d3a3c63e46d0f45880257b",
+  "votes": [
+   [
+    2,
+    "Reconcile the two notice dates with the festival date to see how the evidence resolves the conflicting accounts."
+   ],
+   [
+    2,
+    "Trace conflicting accounts and the function of dated notices."
+   ],
+   [
+    2,
+    "Relate the sequence of dated notices to how the passage evaluates the recollections."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q06": {
+  "hash": "3c32a33366bf540286d0280df0602b756b86b96611dd7acec6aa3cdaf0d53356",
+  "votes": [
+   [
+    2,
+    "Combine agreement about speaker clarity with reservations about audience familiarity and artistic ambiguity."
+   ],
+   [
+    2,
+    "Compare agreement on clarity with the designer's concerns about familiarity and ambiguity."
+   ],
+   [
+    2,
+    "Identify the shared observation and the designer's separate reservations about audience and interpretation."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q07": {
+  "hash": "f270b4a78db841e560808c466e25a0c1eaa936620ec8be968d02dde358ae4e12",
+  "votes": [
+   [
+    2,
+    "The reader must connect the findings to two mechanisms and recognize what the trial leaves unresolved."
+   ],
+   [
+    2,
+    "Connect both proposed mechanisms with the trial results and limits on generalization."
+   ],
+   [
+    3,
+    "Connect the results to both proposed mechanisms while distinguishing causal attribution from wider applicability."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q08": {
+  "hash": "7f0a3e3dac62ef2c0d2eca897b4a824a79fc22479afd0c07ada31905db733d81",
+  "votes": [
+   [
+    2,
+    "The student must combine the watering and ribbon observations while recognizing that the door test is still planned."
+   ],
+   [
+    2,
+    "Combine watering observations, airflow evidence, and planned test"
+   ],
+   [
+    2,
+    "Summarize the airflow observation and planned test without claiming causation."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q09": {
+  "hash": "796fe4ad6f1504762835d66575937b0219e6d6acedab9f4039c5d03a5b978e34",
+  "votes": [
+   [
+    2,
+    "The student must separate ticket transactions from distinct passholders and track which rider counts are missing."
+   ],
+   [
+    2,
+    "Separate ticket sales and distinct passholders from total riders"
+   ],
+   [
+    2,
+    "Calculate two changes and distinguish ticket sales from unique-rider counts."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q10": {
+  "hash": "58a8e2b716107da14106a9023125e87c646386a9e464524932d5247318f45520",
+  "votes": [
+   [
+    1,
+    "The comparison of correct repair identifications can be restated directly from the paragraph-only group's perspective."
+   ],
+   [
+    2,
+    "Distinguish the measured identification result from unsupported claims."
+   ],
+   [
+    1,
+    "Restate the reported difference in visitors' identification of the repair."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q11": {
+  "hash": "be1acc2ce951e6690ccec3ddd3eb2ed1ac42a3196e727152e95a2e7beba29c36",
+  "votes": [
+   [
+    2,
+    "Compare both stem damage and moisture across sides and limit the conclusion to the observed week."
+   ],
+   [
+    2,
+    "Integrate both measured differences and the trial duration limit."
+   ],
+   [
+    2,
+    "Combine both table comparisons with the stated one-week limit."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q12": {
+  "hash": "ae6ace8a6bb1bad8f41ac72d7106d32650fdde513dc22994b22d9da61659d6ba",
+  "votes": [
+   [
+    3,
+    "Check the evening share of total growth and the proportional gap reduction while separating the observed changes from causation."
+   ],
+   [
+    3,
+    "Compare shares and gaps while avoiding a causal claim."
+   ],
+   [
+    3,
+    "Check the evening share and gap reduction while distinguishing the counts from causal evidence."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q13": {
+  "hash": "e736fb2842147038b0e9bbafd31dc0ae3eac9fc6ff7e3218ee33d9c661bd1ad2",
+  "votes": [
+   [
+    2,
+    "Infer the scratches' commemorative role from the surveyor's account and the choice to preserve them."
+   ],
+   [
+    2,
+    "Infer the compass's significance from its history and the owner's treatment of it."
+   ],
+   [
+    2,
+    "Infer the scratches' significance from the surveyor's story and the planned display."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q14": {
+  "hash": "1736fed6508d80819bbe99623a5e358d4b06f01f3b52049fe9dabfcf0254a753",
+  "votes": [
+   [
+    3,
+    "Separate what the broadcast log establishes from what a reused box, undated note, and clerk's recollection establish about the reel."
+   ],
+   [
+    3,
+    "Weigh conflicting provenance evidence and uncertainty about the reel."
+   ],
+   [
+    3,
+    "Weigh conflicting evidence while separating the logged broadcast from the reel's uncertain identity."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q15": {
+  "hash": "7d8e5a6bae945f50c864e676e15346a2000771dbd896cea2daa1a613f53f1f8a",
+  "votes": [
+   [
+    1,
+    "The second clause explains the pattern, and lowercase plants rules out a period. A comma would join two independent clauses."
+   ],
+   [
+    1,
+    "A colon introduces the explanation after a complete clause."
+   ],
+   [
+    1,
+    "A colon introduces the specific pattern after a complete clause."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q16": {
+  "hash": "02826dae14822acacf86030441e4f50af0ee4caf11e7b8f8db75eba8efe36836",
+  "votes": [
+   [
+    2,
+    "A long relative clause with an embedded aside separates “maps” from “remained,” making a misplaced comma tempting."
+   ],
+   [
+    2,
+    "Follow the interrupted subject and avoid separating it from its verb."
+   ],
+   [
+    2,
+    "Find the main verb after an interrupted relative clause and keep the subject attached to it."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q17": {
+  "hash": "1fae4546565e82d15a7b17d4dc9ff6be856f8492bb60bff2a22f5f23aa65896f",
+  "votes": [
+   [
+    2,
+    "Match the dashes around the interruption while punctuating the explanation of the second test inside it."
+   ],
+   [
+    2,
+    "Pair dashes around an interrupting appositive."
+   ],
+   [
+    2,
+    "Identify matching dashes and the comma introducing the explanatory phrase."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q18": {
+  "hash": "a4f10c0c26ca837c42e4a46498b7fabf8c697ff4fcdb5f74a9dc561248c1ccd6",
+  "votes": [
+   [
+    2,
+    "Combine a boundary between independent clauses with paired commas around an interrupting adverb."
+   ],
+   [
+    2,
+    "Complete the comparison while maintaining grammatical sentence structure."
+   ],
+   [
+    2,
+    "Set the boundary between full clauses and punctuate the interrupter within the second clause."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q19": {
+  "hash": "73e74792c623d98d20329e6f4a82e2d5485d16de1a77aa457cc01c6d33212b2c",
+  "votes": [
+   [
+    2,
+    "Locate the singular subject after the inverted verb despite nearby plural nouns and apply the past inspection timeline."
+   ],
+   [
+    2,
+    "Identify the singular inverted subject and past-time verb."
+   ],
+   [
+    2,
+    "Find the singular subject after the verb and use the past inspection time."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q20": {
+  "hash": "9d282ae8f646e775475a665e7251a4f83ea5ca16b24a6e3133e71c43dbdd1b05",
+  "votes": [
+   [
+    2,
+    "The relative clause takes plural “grooves” as its subject, while the main verb agrees with singular “spacing.”"
+   ],
+   [
+    2,
+    "Resolve agreement separately for plural grooves and singular spacing."
+   ],
+   [
+    2,
+    "Resolve two verb agreements with different subjects in nested clauses."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q21": {
+  "hash": "28c9870c663fd73e10dde2d83ea6403974c65c1932c998b67f5da9d15dec356a",
+  "votes": [
+   [
+    2,
+    "The inverted conditional requires recognizing that the negatives receive the action and forming the passive after “Had.”"
+   ],
+   [
+    1,
+    "Complete the inverted past counterfactual with the passive participle form."
+   ],
+   [
+    2,
+    "Recognize the inverted past counterfactual and supply the passive verb form."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q22": {
+  "hash": "2f15d71149ff4eaa5f05eb326f13f8ec80310203d3ea44cb3008c8e3e4114455",
+  "votes": [
+   [
+    1,
+    "The final statement draws a straightforward conclusion from the differing map labels."
+   ],
+   [
+    2,
+    "Use the dated maps to infer a change in the route's recorded designation."
+   ],
+   [
+    1,
+    "Recognize that the last sentence draws a conclusion from the change in map labels."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q23": {
+  "hash": "4019bf43fd3d03f3b8e6b0ea4e6aa4f79f70b9e1345181a47a637e668f1b0348",
+  "votes": [
+   [
+    2,
+    "The contrast hinges on separating unanimous recognition from disagreement over meaning."
+   ],
+   [
+    2,
+    "Contrast shared recognition with divergent interpretations"
+   ],
+   [
+    2,
+    "Recognize that shared recognition contrasts with divided interpretations."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q24": {
+  "hash": "66b7accbfefe90858756fd08dbec9d2df0da6266087f586b70786fa90577ecfe",
+  "votes": [
+   [
+    1,
+    "The final sentence draws a conclusion from the mixed results, signaling a consequence."
+   ],
+   [
+    2,
+    "Infer that the mixed study results lead to a limited conclusion."
+   ],
+   [
+    2,
+    "Recognizes that the mixed results and study design justify the limited conclusion."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q25": {
+  "hash": "9d5f156ae0bb8bb7d0233885389de9860e19e71a34e68124c179ac8b1dc81beb",
+  "votes": [
+   [
+    1,
+    "Two adjacent notes explicitly connect tagging job roles with comparing hiring across occupations."
+   ],
+   [
+    1,
+    "Match the volunteer action and the comparison directly to the notes."
+   ],
+   [
+    1,
+    "Match the stated volunteer tasks and comparison directly to the notes."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q26": {
+  "hash": "18ac9febf764ff91cf6a7e460210ad1ec7610db5bdd3859f17f8606fb3672b8c",
+  "votes": [
+   [
+    2,
+    "Combine the two years' costume details while tracking which source supplies the missing 1912 description."
+   ],
+   [
+    2,
+    "Combine details from both productions without overgeneralizing."
+   ],
+   [
+    2,
+    "Trace costume details to the relevant notes and combine them into a supported two-production comparison."
+   ]
+  ]
+ },
+ "sat-5-r2-upper-q27": {
+  "hash": "bcc1509c2561126cda0cf8ce95f49d79e12e33149a96c2878d955442b5d0fb38",
+  "votes": [
+   [
+    2,
+    "Require an invitation and accurate member duties, distinguishing measured variables from the research topic."
+   ],
+   [
+    2,
+    "Select an invitation that specifies both measurements and database submission."
+   ],
+   [
+    1,
+    "Select the invitation that states the members' assigned tasks directly."
+   ]
+  ]
+ }
+}

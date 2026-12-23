@@ -1,0 +1,7 @@
+{
+  "sat-2-m2-upper-q10": "B. Visible intersections at x=−4 and 2 with y=−1 and vertex x=−1 sum to −3. The student text alternative omits the right-hand y=−1 crossing and does not identify a parabola or specify symmetry, so a text-only reader cannot recover 2.",
+  "sat-2-m2-upper-q15": "16. A−B=(1+F)x−40. Equality at 10 gives F=3, so 4x−40=24 gives x=16. The positive price difference follows the direction in the question.",
+  "sat-2-m2-upper-q16": "B. At x=1, −10−2k=−14 gives k=2. The first product is 2x³+5x²−2x−15, and subtracting 2x³+4x²−2x leaves x²−15. D also agrees at x=1, so testing only the calibration value is insufficient.",
+  "sat-2-m2-upper-q20": "B. Width 14 and height 12 follow from w+h=26 and w−h=2. Both pairs of clearances imply diameter 10. The remaining area is 168−3(5²)=93 square inches. The relationships give a consistent rectangular panel.",
+  "sat-2-m2-upper-q22": "C. s²+s=20 implies s=4 using positivity. With u=x+4, u=5 or −6, so x=1 or −10, with sum −9. Positivity resolves the other calibration root s=−5."
+}

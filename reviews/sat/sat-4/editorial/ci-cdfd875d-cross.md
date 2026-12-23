@@ -1,0 +1,10 @@
+# Command of Evidence review
+
+GPT-6.2 Sol (gpt-6.2-sol, OpenAI, gpt-sol), 2026-12-24. Offline independent non-author editorial screening of sat-4-r1-q13 against the 45 supplied RW-I-03 peer records across forms and modules, including supplied alternatives.
+
+- sat-5-r1-q13 is the closest reasoning match. Both items compare two absolute differences and normalize them to their respective baselines. In the peer, the absolute and relative comparisons favor different measures, whereas both favor dry plots here. Its midpoint distractors C/D use different errors from the target's remaining-loss percentages in A/C and cross-condition subtraction in D. The shared method does not transfer the numerical answer or conclusion.
+- sat-1-r1-q13 also uses paired grouped bars and a larger treatment effect in one condition, but its options compare absolute changes across reef sizes. sat-1-r1-q12 compares absolute treatment effects across seed species, and sat-2-r2-lower-q12 contrasts proportional and absolute ridership growth. sat-1-r2-upper-q11, sat-3-r2-upper-q12, and sat-5-r2-upper-q12 use data to evaluate two-part predictions with different quantitative tests. None yields target values or eliminates target options.
+- The science setting and absolute-plus-relative evidence fit RW-I-03 and the frozen hard rating. Exact bar labels, contrasting gray fills, legend, and the two-part text alternative supply matching data. The small integer differences and percentage comparisons are feasible with calculator and reference off. The evidence supports the stated prediction for this trial.
+- C's explanation correctly rejects its use of covered losses as savings. For a tighter explanation, replace the sentence about a minimum percentage with the calculation showing that 18/42 and 12/20 describe the losses remaining. A already explains those same percentages.
+
+Both first-pass records were sealed before keyed access. The comparison covers the supplied peer snapshots. This is editorial screening with no timing or UI evidence.

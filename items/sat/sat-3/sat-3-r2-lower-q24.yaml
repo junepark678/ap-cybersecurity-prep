@@ -1,0 +1,76 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-selection
+  concept: remaining-accessibility-obstacle
+  evidence_kind: benefit-followed-by-unresolved-obstacle
+  direction: concede-limitation-after-improvement
+passage:
+  kind: text
+  paragraphs:
+  - A city planning team reviewed upgrades already in use to make an old rail depot easier to use
+    for public programs. After reviewing them, the team reported that accessible hardware could help
+    volunteers move supplies through the building. A broad lever already fitted to the storeroom
+    door let volunteers open it while carrying boxes. ______ delivery carts had to wait at the
+    narrow exterior entrance while workers moved supplies through. Widening that entrance was
+    scheduled for a later phase.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: Therefore,
+  B: For example,
+  C: Instead,
+  D: Even so,
+key: D
+support:
+  quotes:
+  - A broad lever already fitted to the storeroom door let volunteers open it while carrying boxes.
+  - delivery carts had to wait at the narrow exterior entrance while workers moved supplies through.
+rationale:
+- type: paragraph
+  text: Choice D is correct. “Even so” correctly marks the entrance delay as a remaining obstacle
+    despite the benefit of the lever.
+- type: paragraph
+  text: Choice A is incorrect. “Therefore” presents the cart delay as a consequence of the lever's
+    usefulness, but the passage gives no such causal link.
+- type: paragraph
+  text: Choice B is incorrect. “For example” introduces an instance of a preceding claim, but the
+    sentence describes an unresolved problem rather than an example of the lever's benefit.
+- type: paragraph
+  text: Choice C is incorrect. “Instead” would present the cart delay as a replacement for the lever’s
+    benefit, although the passage describes a separate obstacle that remains alongside that benefit.
+distractors:
+- option: A
+  error: unsupported-result
+  note: 'Choice A: “Therefore” presents the cart delay as a consequence of the lever''s usefulness, but the
+    passage gives no such causal link.'
+- option: B
+  error: wrong-example
+  note: 'Choice B: “For example” introduces an instance of a preceding claim, but the sentence
+    describes an unresolved problem rather than an example of the lever''s benefit.'
+- option: C
+  error: false-parallel
+  note: 'Choice C: “Instead” would present the cart delay as a replacement for the lever’s benefit, although the passage describes a separate obstacle that remains alongside that benefit.'

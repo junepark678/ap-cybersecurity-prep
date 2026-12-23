@@ -1,0 +1,17 @@
+# Cross-form review
+
+OpenAI GPT-6.2 Sol, 2026-12-22. Decision 0009 editorial screening. Scope is the five revised upper Math items sat-2-m2-upper-q10, sat-2-m2-upper-q15, sat-2-m2-upper-q16, sat-2-m2-upper-q20, and sat-2-m2-upper-q22. Student first passes were sealed before reading the keys or the 100 peers covering M-AM-01, M-A-01, M-AM-04, and M-GT-01 across forms 1–5. Arithmetic, response formats, and alternative derivations were checked against the frozen slots. The switchable tools support the intended arithmetic on q20, and the four other items are solvable algebraically or by reading the graph.
+
+## Closest peer items
+
+- sat-2-m2-upper-q10 shares quadratic-level reading with sat-2-m2-lower-q10 and sat-4-m2-upper-q05. Those graphs identify both crossings and ask for the smaller input. Sat-2-m2-lower-q22 derives the separation between two crossings, and sat-4-m2-upper-q16 infers another input’s output by symmetry from equal values. None gives the three-coordinate sum or its two omission errors. Using the given vertex as the midpoint of equal-level crossings is the shared mathematical fact.
+- sat-2-m2-upper-q15 shares calibration followed by a second solve with sat-3-m2-lower-q21. That peer solves for a constant in two symbolic equations and has different solutions, options, and error cases. Sat-3-m2-upper-q12 infers a rate and then a time for one tank model. Sat-5-m1-q05 shares a fixed fee and per-unit rate but has one given model. None gives the surcharge or price-gap answer. In this item, repair both quoted prices in the check and the explanation of the 6 alternative.
+- sat-2-m2-upper-q16 shares polynomial expansion and subtraction with sat-2-m2-upper-q07, sat-3-m2-upper-q05 and sat-4-m2-lower-q22. Sat-3-m2-upper-q13 also infers a multiplier, from the stated coefficient of a linear expression. The target’s evaluation constraint, cubic and linear cancellation, and individual exponent-shift alternatives require its own calculation.
+- sat-2-m2-upper-q20 shares outer-minus-cutout area with sat-3-m1-q11 and sat-5-m1-q19, and perimeter-to-dimension reasoning with sat-4-m2-upper-q09 and sat-2-m2-lower-q20. The peers use a triangular opening, a rectangular notch, a simple rectangle, or a prism. They do not supply the radius deduced from clearances or the strip, swapped clearance, and circumference errors.
+- sat-2-m2-upper-q22 shares a shifted quadratic and parameter inference from a function value with sat-2-m2-upper-q18, which infers a coefficient and then evaluates at x=3. Sat-1-m2-upper-q13 asks for the sum of inputs after solving a quadratic in a substituted variable, but supplies the inner linear map and introduces no shift calibration. Q10 also uses the relation between axis and paired inputs. Q22 still requires finding s and translating the roots or expanding and applying the sum rule. Its three alternatives correspond to distinct mistakes on its own quantities.
+
+## Findings and limits
+
+The visual q10 is determinate. The text alternative’s missing quadratic shape or symmetry prevents recovery of the unmarked right-hand crossing. Identify g as a downward-opening parabola in the long description. In q15, the correct check gives 271/2 and 223/2 dollars, and the 6 alternative follows from dropping the fixed-price gap and solving 4x=24. No material solution transfer between the scoped items and supplied peers was found.
+
+This offline editorial check used the supplied snapshots. Calculator operations were assessed from written expressions. This is neither timing evidence nor a blind solve study.

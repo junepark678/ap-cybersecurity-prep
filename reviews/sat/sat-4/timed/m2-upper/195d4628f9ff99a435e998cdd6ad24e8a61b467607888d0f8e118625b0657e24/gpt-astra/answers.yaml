@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 7a60ebfa1e8e0f132a1d10405f09344a81165093a809c2479035647b34cedfae
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Distributing gives 15x − 20 + 4x + 14, which combines to 19x − 6."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Adding the equations gives 3x = −6, so x = −2 and y = −3. Their sum is −5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The sector occupies 120/360 of the circle. Its area is π(12²)/3 = 48π."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The tank needs 798 − 168 = 630 liters at 42/6 = 7 liters per minute. The time is 630/7 = 90 minutes."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The graph falls to the right of x = 2 and crosses below the axis at x = 6. All of (7,8) lies past that crossing."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Three large kits take 9 hours, leaving 13 hours. Six small kits take 12 hours, while seven would require 14."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "5"
+  reasoning: "Factoring gives (x − 5)(x + 3) = 0. The positive root is 5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Multiplying by 12 yields 9x + 6 − 2x + 2 = 4x + 32. Thus 3x = 24 and x = 8."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The length is 44/2 − 7 = 15 cm. The area is 15 × 7 = 105 square centimeters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Equating gives (x − 7)(x + 2) = 0. At x = 7 and −2 the line gives y = 22 and −5, a difference of 27."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The slope is (53 − 71)/(8 − 2) = −3 degrees per minute. Two more minutes gives 53 − 6 = 47 degrees."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Relative to last year, this year is 1.20 and next year is 1.05. The drop relative to this year is 0.15/1.20 = 12.5%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "The first two squares differ by 6(4x) = 24x. The remaining terms give x² − 16 − x² = −16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "62"
+  reasoning: "The exterior angle equals the sum of the two equal base angles, so angle ABC measures 124°/2 = 62°."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7/3"
+  reasoning: "Substitution gives 8 + 3c = 20, so c = 4. With x = y + 3, the equation becomes 6y + 6 = 20, yielding y = 7/3."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The equal values give symmetry about x = −6. Write f(x) = a(x + 6)² + k. Subtracting gives 21a = 63, so a = 3 and k = −14. Thus f(−3) = 13."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "With a = 3 and b = 15, the inequality becomes x + 15 < 3x + 7, or 8 < 2x, exactly x > 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "81"
+  reasoning: "The difference 4x² + 20x − 56 factors as 4(x + 7)(x − 2). The roots average −2.5, where the difference is −81, giving a distance of 81."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "The audit raises A’s completed count to 14 + 8 = 22. Among completers in A or B the probability is 22/(22 + 26) ≈ 0.458."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "In right triangle ABD, BD = √(29² − 20²) = 21. Angle A is shared, so its sine is BD/AB = 21/29 ≈ 0.724."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Multiplying the first equation by 12 gives 9a − 13 = 5, so a = 2. The second then gives 6x − 3 − 2x − 4 = 4, yielding x = 11/4."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The linear coefficient c − 12 vanishes at c = 12. Subtracting 4x² + 18x − 36 from 4x² + 14 gives −18x + 50."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

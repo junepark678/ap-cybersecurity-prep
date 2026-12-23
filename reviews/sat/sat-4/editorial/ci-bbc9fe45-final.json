@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "a4ff14bb5ca2dcc388bad599d34fc50ee7485d50ec9cc98e2a2ade8de2b4097f",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "bbc9fe45e194b258f9eb84e61a56bcc9ae8f55fd",
+    "verdict": "revise",
+    "note": "B is correct (dry 24/42, moist 8/20, gap 16 mL). The phrase “more … there” lets a reader use the two absolute drops alone to select B, bypassing the 50% comparison intended for this hard slot.",
+    "findings": [
+      "The larger absolute reduction is 24 mL at the dry plots, so “more … there than in the other condition” and the 16 mL gap alone eliminate C and identify B. The percentage threshold is unnecessary.",
+      "Ask which condition meets 50% and what the absolute difference between the two reductions is. Keep both the dry and moist choices with 16 mL so selection requires checking the threshold."
+    ]
+  }
+]

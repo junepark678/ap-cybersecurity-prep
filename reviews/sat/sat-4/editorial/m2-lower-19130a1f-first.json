@@ -1,0 +1,6 @@
+{
+  "sat-4-m2-lower-q10": {
+    "selected": "D",
+    "observations": "Equating the expressions yields x² − 4x − 2.25 = (x + 0.5)(x − 4.5), so only 4.50 is positive. The positive intersection is at y = 12.25, so the calculator window must extend that high. Positive excludes A, the actual negative intersection. B and C echo visible constants but are not intersections."
+  }
+}

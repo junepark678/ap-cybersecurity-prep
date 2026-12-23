@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: bf859abe45878c1e439b3a0ab13881d7f09c3180771684dc200b8cb1ecb69b36
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The planner recommends a trial before deciding on a second boat, so the council should defer the proposal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She comes to anticipate and participate in the recurring passage and misses it when it stops; it has become familiar."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Visitors need staff to explain specialist terminology, indicating that the label is inaccessible to nonspecialists."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The measurements provide different, useful information about timing and spatial variation, making them complementary."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from concealing the timetable to sharing it with a child and displaying it publicly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Most recreational users are weekend hikers, so the detail identifies who among recreational users is most affected by the closure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers encounter tools, but reserving all work sessions still disadvantages people with unpredictable schedules."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "She repairs smaller disruptions to the painted arcs first and delays the largest gap to avoid covering original brushwork."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The repeated trial shows an association between salt, shorter roots and more compound, without determining causation."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Costs varied with seasonal flow, providing a reason to vary the fee by season."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without untreated maps in comparable conditions, the trial does not show what would have happened without the case."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reaches the overall minimum of 25°C at 10 minutes; both settings read 28°C at 20 minutes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The ratios are about 1.33, 1.82, 1.53 and 1.56; the 1960s ratio of 31 to 17 is largest."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Performing the revised scenes consecutively lets her observe the contrast between the siblings’ reactions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins the two independent clauses, with beside it introducing the second."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Paired commas set off the nonessential relative clause between the subject and verb."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "And then checked forms a grammatically coordinated pair of verbs with compared."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "When read correctly modifies the summaries, which are the things being read."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The recommendation takes the subjunctive base verb apply after that technicians."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular subject is the clause What an oral-history transcript preserves, requiring depends."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The future perfect passive describes cataloging completed by the time the crates leave."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The planned test compares several thicknesses with a standard sleeve, directly addressing whether each leaves the water warmer."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Different baseline condition confounds the bend comparison, and fewer inspections create fewer opportunities to log adjustments."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Both sources point to activity on the east road during that season, but limited surviving diaries do not establish a lasting pattern."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "The choice states the resemblance and explicitly says it does not establish a recent shared ancestor."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "The bowl accommodates visitors moving between stalls and wanting a smaller portion, while the customary parcel remains available."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "It identifies the diagrams’ placement beside relevant scenes and explains how that placement helps readers connect science and story."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

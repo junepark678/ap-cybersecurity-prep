@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m1-q22
+slot:
+  number: 22
+  module: m1
+  domain: M-A
+  skill: M-A-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: infer-linear-rate-from-linked-function-values
+  concept: linear-functions
+  evidence_kind: linked-function-values
+  direction: compare-output-change
+stem:
+- type: paragraph
+  text: A linear function \(f\) satisfies \(f(-3)=8\) and \(f(5)=20\). What is the value of \(f(11)-f(1)\)?
+rationale:
+- type: paragraph
+  text: Choice D is correct. Between the given inputs −3 and 5, the input change is 8 and the output change is 12, so the rate of change is \(12/8=3/2\). The requested inputs 1 and 11 are 10 apart, so the output difference is \( (3/2)(10)=15 \). As a check, the line through the given values is \(f(x)=(3/2)x+25/2\), so \(f(11)-f(1)=29-14=15\).
+- type: paragraph
+  text: "Choice A is incorrect. Substitutes the known input 5 for the requested lower input 1, so the computed change is from 5 to 11: (3/2)(11−5)=9."
+- type: paragraph
+  text: Choice B is incorrect. Uses the observed output change \(20-8=12\) as the requested output difference without scaling it to the longer requested interval.
+- type: paragraph
+  text: Choice C is incorrect. Uses 9, rather than 10, as the requested input interval, then computes \( (3/2)(9)=13.5 \).
+distractors:
+- option: A
+  error: substitutes-known-lower-input
+  note: Uses the known input 5 in place of the requested lower input 1, so \( (3/2)(11-5)=9 \).
+- option: B
+  error: uses-anchor-output-change
+  note: Uses the observed output change \(20-8=12\) without scaling it to the requested interval.
+- option: C
+  error: miscounts-requested-interval
+  note: Counts the requested input interval as 9, then computes \( (3/2)(9)=13.5 \).
+skeleton: Infer the linear rate from two function values, then apply it to a second input interval.
+params:
+  x1: -3
+  y1: 8
+  x2: 5
+  y2: 20
+  low: 1
+  high: 11
+task: What is the value of \(f(11)-f(1)\)?
+bindings:
+- in: stem
+  text: A linear function \(f\) satisfies \(f(<<x1>>)=<<y1>>\) and \(f(<<x2>>)=<<y2>>\). What is the value of \(f(<<high>>)-f(<<low>>)\)?
+options:
+  A: '9.0'
+  B: '12.0'
+  C: '13.5'
+  D: '15.0'
+key: D

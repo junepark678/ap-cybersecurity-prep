@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r2-upper-q23
+slot:
+  number: 23
+  module: r2-upper
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition
+  concept: concrete-case-to-implication
+  evidence_kind: design-case
+  direction: expanded-reach-to-advance-financial-benefit
+passage:
+  kind: text
+  paragraphs:
+  - A touring theater replaced bulky painted scenery with reversible cloth panels wound around light
+    poles. The panels traveled with the costumes, and reversing them changed an interior scene into a
+    grove. The company had room for only one wagon, since paying for a second wagon would exceed its
+    freight budget. The compact set fit on that single wagon, allowing the company to travel to towns
+    it otherwise could not afford to reach. ______ with the additional stops booked, the company could
+    collect ticket deposits from those towns before setting out.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: For example,
+  B: Even so,
+  C: In other words,
+  D: Consequently,
+key: D
+support:
+  quotes:
+  - The company had room for only one wagon
+  - paying for a second wagon would exceed its freight budget
+  - towns it otherwise could not afford to reach. ______ with the additional stops booked, the company could collect ticket deposits from those towns before setting out.
+rationale:
+- type: paragraph
+  text: 'Choice D is correct. The compact set lets the company reach towns it could not afford to serve with a second wagon. Consequently, the resulting bookings let the company collect ticket deposits before departure, a distinct financial result of reaching those towns.'
+- type: paragraph
+  text: Choice A is incorrect. The final sentence describes collecting deposits from the additional bookings; it does not give a specific town or booking as an example.
+- type: paragraph
+  text: Choice B is incorrect. The final sentence continues the causal chain from added destinations to deposits on bookings; it does not concede an obstacle or limit that result.
+- type: paragraph
+  text: Choice C is incorrect. The final sentence adds a distinct financial consequence—collecting deposits on bookings—rather than restating what the set's compactness enables.
+distractors:
+- option: A
+  error: example-for-implication
+  note: The final claim states a practical financial result of bookings from the newly reachable towns; it does not give another instance of the compact design.
+- option: B
+  error: concession-for-consequence
+  note: The final sentence continues the causal chain from added destinations to deposits on bookings; it does not concede an obstacle or limit that result.
+- option: C
+  error: restatement-for-consequence
+  note: The final sentence adds the financial consequence of collecting deposits on bookings; it does not restate the compact design or the expanded reach.

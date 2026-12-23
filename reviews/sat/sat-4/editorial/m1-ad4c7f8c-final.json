@@ -1,0 +1,174 @@
+[
+  {
+    "item": "sat-4-m1-q01",
+    "item_hash": "08ef51a88f235ee132fd7db596234ad2829994d7ec808bbc1bc2f6c002096c6a",
+    "slot_hash": "aa34a2cccda3a0ded9e261f1f309e304178bd1ed0d075330d221f0d46837396f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "B. Adding gives 4x=20 and then (5,2). The reversed coordinates, incorrect total 24, and dropped coefficient generate A, C, and D. The one-step elimination fits the easy systems slot.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q03",
+    "item_hash": "1952defb9356d08edf5579ad013f7cfdef3454a8327553b15c58e66a1af35627",
+    "slot_hash": "c4d88aae7ebc41c8d238e03961efbe995fa1ce001042cb65aca57dae2594687d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "B is the intended conclusion. The rates are 75% and 60%, but the rationale's claim that chance typically would not explain the difference is unsupported. Fisher's one-sided exact p is about .093.",
+    "findings": [
+      "Explicitly state random assignment and increase the practice result, for example to 42 of 48 versus 27 of 45. Recompute the rates and difference in the explanations and give a basis for treating the effect as beyond typical chance variation.",
+      "Explain D by pointing to the lack of a sampling design that supports generalization to all populations. D asserts a likely broad effect, so frame the explanation around scope of inference."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q09",
+    "item_hash": "15ab86596c202bb01a377b107837256da11655e50a09ac0a269cb4a78c7b6461",
+    "slot_hash": "fccfcb763a04c9f6fe905434b6c73829f5202aa6fbbeeabf424e20d6038c48f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "7.75 = 62/8 = 31/4. Both derivations and the arithmetic path agree. The listed errors give 15.5, 7, and 62, and the accessible table description carries all four value-frequency pairs.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q10",
+    "item_hash": "5fc6012f40f404ab576ea2dc56d58583872fad0af09a446592d27afbe733a985",
+    "slot_hash": "e0a78e897f8bc26cc7a252d567c3272c2a08ff73bbec2fd5de0447990c641228",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "A. The rendered points (1,4) and (4,13) imply y=3x+1. The D explanation in the rationale uses the plotted value 13, while its distractor note incorrectly says 11.",
+    "findings": [
+      "Change distractor D's note to say it reports 13 at x=4, to match the option, SVG label, long description, and rationale. Describe the plotted relationship as a straight line in the figure text."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q12",
+    "item_hash": "9bc43c2aa512a9373d0a6d1a363c02cfce0f1c9871aba4f3ba4fcf8516eea53b",
+    "slot_hash": "eb6c7c2cf189ab397e35ed9bc973df3b8480f90647e7de9d9763251cebe19269",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "C. The roots −2 and 5 transfer directly from sat-1-m2-lower-q07's identical reduced quadratic. sat-3-m1-q02 repeats the other-root and ordinate distractors. sat-4-m2-lower-q10 repeats the positive-x task.",
+    "findings": [
+      "Replace the system with a different graph-intersection structure and regenerate the distractors and calculator path. For example, graph y=√(x+3) and y=x−3 and ask for their intersection's x-coordinate. Key 6 and consider 1, 3, and −3 as the extraneous root, ordinate, and radical endpoint.",
+      "Typeset the replacement equations as mathematics. If the calculator path lists an ordinate after finding a zero of a difference graph, evaluate one original expression at that x-coordinate to obtain it."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q13",
+    "item_hash": "70d25d92484421eade714677f8f96dfe409e3b6636f1d8da5529f32d02995a8c",
+    "slot_hash": "21c3ccd83c067835d0ce48536c44321fe9bb86ed8a3194b5cf2d3ff0a34d7f7f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "D. The signed change is −3(6)/4=−4.5. Omitting the divisor, inverting the ratio, and assuming unit negative rate give −18, −8, and −6. The options make the signed interpretation clear.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q16",
+    "item_hash": "43607bfa133ea36567c1f4a35cf8cc3acb9485371cad22b7d0ff7f60db8cf3fa",
+    "slot_hash": "6ffaa5426e19cf0a6b0db10b405e0d4fe67b770331a930b80d1ad5b6f675d828",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "18. Both routes give y=3 and x=5, then 3x+y=18. Reporting x, summing the coordinates, or using 2x+y gives 5, 8, or 13. The nearby systems have different solution pairs and evaluated expressions.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q18",
+    "item_hash": "861942c809b72e72a3cf8bec1f19ddcd56b91d1cf9adc1f98fa3f0eadb07b896",
+    "slot_hash": "cc98f567472d958c7a49b2f4b45210d459daba5baad0e0951c039b20c0815061",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "C. The interval [−2.5,12) contains 14 integers. The alternate counts of 12, 13, and 15 follow from the stated errors. sat-2-m2-upper-q21 shares the lower bound and counting task but has upper bound 5.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q19",
+    "item_hash": "6ffaba4add7b064509d229805ea1d88b267bcb2c31f5abc1d684d5be5133a1a2",
+    "slot_hash": "badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "A. Half-chord 8 and OD=15 give r=17 and circumference 34π. The keyed story for B calls 15 a diameter but calculates 2π(30), which does not follow from that error.",
+    "findings": [
+      "Replace B with 15π and explain consistently in the rationale and distractor note that the error treats OD=15 as diameter and applies C=πd. Clarify in the figure description that D is where OD meets chord AC."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q20",
+    "item_hash": "ab6d377794ed140033a169fbc8e677c878e9f54dba8c56f5c4d5f0a0535966f9",
+    "slot_hash": "2fb17916c1b2edc0883ba9c88e1ee731ad6f40dafa8c88a4247118a0e7d634ef",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "A gives 1,160 library members, but the question asks for residents. B equals 1,197 via a relative 5% decrease, while both keyed explanations call it a 4% decrease.",
+    "findings": [
+      "Use library members throughout the question and key, since 2,000 is the library membership. Keep the lower-endpoint calculation (0.63−0.05)×2,000=1,160.",
+      "Change both explanations for B to a relative 5% decrease. The stated factor 0.95 yields 1,197, whereas a relative 4% decrease would yield 1,209.6."
+    ]
+  },
+  {
+    "item": "sat-4-m1-q21",
+    "item_hash": "e8c0ce7bc49bea5cc87b4e29c40ad5c2bdb23df8618d4f73049c80e7c6bf7a44",
+    "slot_hash": "cdbc84b584765d136f0d1b8635a29a66063f0f7af6ecf96b0257a4779b200c64",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "pass",
+    "note": "B. The calculator zeros and formula give −0.56155 and 3.56155. Omitting −b gives −2.06155, using discriminant 1 gives 1, and choosing the larger root gives 3.6.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m1-q22",
+    "item_hash": "ae04314b58d6ce0e53a390edf100d220c0e4f863aa5239891751caf87a0ea7fe",
+    "slot_hash": "39804b0235acdd50b6d3ef8b1fd529cf229dae31b7716a651af1d2bf05214e6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ad4c7f8cdd1c3282e91a5c61f340b54b6e7af3ef",
+    "verdict": "revise",
+    "note": "D. Substituting x=7/4 gives 20. The rationale and notes give conflicting error paths for A and B, and the B note claims intercept 6 but then writes f(t)=t+3.",
+    "findings": [
+      "For A, say the student stops after 9−2=7, before dividing by 4 or evaluating the output. For B, say the student uses 6 in place of 2 in the input only, solves 4x+6=9, then computes 8(3/4)+6=12. Use those accounts in both keyed fields.",
+      "Replace C's unexplained intercept error with a reproducible distractor, for example 28 from reversing the sign when isolating x and using x=(9+2)/4. Update the option, rationale, and error note together."
+    ]
+  }
+]

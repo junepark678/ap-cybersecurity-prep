@@ -1,0 +1,90 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q03
+slot:
+  number: 3
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: figure
+  seconds: 55
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted,
+    quoted or adapted.
+fingerprint:
+  task_shape: triangle-missing-base-from-area-and-height
+  concept: triangle-area-formula
+  evidence_kind: labelled-figure
+  direction: divide-twice-area-by-height
+stem:
+- type: paragraph
+  text: A right triangular piece has an area of 30 square units and a perpendicular height of 5 units,
+    as shown. What is the length of its base, in units?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice A is correct. The area of a triangle is one-half the product of its base and perpendicular
+    height. Thus 30 = (1/2)b(5), so b = 60/5 = 12 units. Checking gives (1/2)(12)(5) = 30.
+- type: paragraph
+  text: Choice B is incorrect. Divides the area by 2 and reports 15, without accounting for the height.
+- type: paragraph
+  text: Choice C is incorrect. Subtracts the height from the area, 30 − 5 = 25, instead of using the triangle area
+    formula.
+- type: paragraph
+  text: Choice D is incorrect. Adds the area and height, 30 + 5 = 35, rather than solving for the base.
+distractors:
+- option: B
+  error: halves-area
+  note: Divides the area by 2 and reports 30/2 = 15, without accounting for the height.
+- option: C
+  error: subtracts-height-from-area
+  note: Subtracts the height from the area, giving 30 − 5 = 25.
+- option: D
+  error: adds-area-and-height
+  note: Adds the area and height, giving 30 + 5 = 35.
+skeleton: Use the area formula for a triangle and solve for its base from the area and perpendicular height.
+params:
+  area: 30
+  height: 5
+task: What is the length of its base, in units?
+bindings:
+- in: stem
+  text: A right triangular piece has an area of <<area>> square units and a perpendicular height of
+    <<height>> units, as shown. What is the length of its base, in units?
+- in: path
+  text: 2*<<area>>/<<height>>
+- in: figure
+  at: title
+  text: Right triangle
+- in: figure
+  at: segments.ac.label
+  text: '5'
+options:
+  A: '12'
+  B: '15'
+  C: '25'
+  D: '35'
+key: A
+figure:
+  spec: figures/sat-5-m2-upper-q03.fig.yaml
+  svg: figures/sat-5-m2-upper-q03.svg
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle. It is not drawn to scale.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB has
+    no label. Segment AC is labelled 5. Segment BC has no label. Angle BAC is marked as a right angle. The figure
+    is not drawn to scale.
+calculator_path:
+- op: evaluate
+  expr: 2*30/5
+  reads: '12'

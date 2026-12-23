@@ -1,0 +1,82 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q07
+slot:
+  number: 7
+  module: r2-lower
+  domain: RW-C
+  skill: RW-C-03
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: paired-text
+    graphic: none
+  seconds: 85
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: compare-and-reconcile-viewpoints
+  concept: audio-and-object-attention
+  evidence_kind: qualified-agreement
+  direction: shared-benefit-with-condition
+passage:
+  kind: paired-text
+  texts:
+  - label: Text 1
+    paragraphs:
+    - In a small museum, the curator has started placing short audio clips beside objects made by local
+      craftspeople. Visitors can hear a maker describe a tool or technique while looking at the finished
+      object. The curator argues that these recordings add a useful layer of context without requiring
+      a long written label.
+  - label: Text 2
+    paragraphs:
+    - A museum educator agrees that recordings can bring makers’ voices into an exhibit, but worries that
+      visitors may listen without looking closely at the objects. She favors brief written prompts that
+      direct attention to a material detail, such as a seam or carved edge, and suggests using audio only
+      when it points listeners back to the object.
+stem:
+- type: paragraph
+  text: Based on the texts, how would the museum educator in Text 2 most likely respond to the curator’s
+    view in Text 1?
+options:
+  A: She would welcome the context if it directed attention to features of the objects.
+  B: She would argue that audio recordings should replace all written interpretation.
+  C: She would reject recordings because makers cannot explain their own techniques clearly.
+  D: She would agree that recordings add context but consider the objects themselves less important.
+key: A
+support:
+  quotes:
+  - recordings can bring makers’ voices into an exhibit
+  - direct attention to a material detail
+rationale:
+- type: paragraph
+  text: Choice A is correct. Text 2 shares Text 1’s view that recordings can add makers’ perspectives,
+    but raises the concern that listening may distract from close looking. The educator proposes directing
+    listeners to a material detail, so she would accept the context with that condition.
+- type: paragraph
+  text: Choice B is incorrect. Text 2 favors brief written prompts and never advocates replacing written
+    interpretation.
+- type: paragraph
+  text: Choice C is incorrect. The educator accepts that recordings can bring makers’ voices into exhibits;
+    her concern is visitor attention.
+- type: paragraph
+  text: Choice D is incorrect. Text 2 specifically wants listeners to look closely at details of the objects.
+distractors:
+- option: B
+  error: unsupported-replacement
+  note: Text 2 favors brief written prompts and never advocates replacing written interpretation.
+- option: C
+  error: invented-rejection
+  note: The educator accepts that recordings can bring makers’ voices into exhibits; her concern is visitor
+    attention.
+- option: D
+  error: reversed-priority
+  note: Text 2 specifically wants listeners to look closely at details of the objects.

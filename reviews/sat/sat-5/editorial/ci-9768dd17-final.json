@@ -1,0 +1,76 @@
+[
+  {
+    "item": "sat-5-r1-q13",
+    "item_hash": "01c98b75399261671f80839abdfb7582e1dc0035fc603952ac9629c5a70f6078",
+    "slot_hash": "82ebb5eaa25cb638d74c37a01bddef4b9d82bd79f92ee05127536df1abaecc2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9768dd17e66bbb2b0a3f5bb65a31b1e9ca467bc5",
+    "verdict": "revise",
+    "note": "A is numerically correct. The three most common option components reconstruct A without the graph, repeating the shortcut in sat-1-r1-q13. Rebalance the distractors and label each change in percentage points.",
+    "findings": [
+      "B and C repeat A’s first comparison, B and D repeat A’s second participation drop, and C and D repeat A’s second electricity-use drop. Choosing the most frequent component at each position yields A without consulting the bars, weakening the hard slot.",
+      "sat-1-r1-q13 uses the same two-series, three-category, adjacent-change layout and the same option-frequency shortcut. Replace B–D with a balanced set of plausible mistakes, such as mixing up endpoint levels and percentage-point changes for either series in a symmetric grid. Confirm the options alone leave the key undetermined and explicitly name the series for each change."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q03",
+    "item_hash": "3ccc93edbee60a9395e82d0b521ce2b64d4e65545e4389edfe5888793f624dc5",
+    "slot_hash": "238c21028e8e26fd84c2a5b4c57435779b9f92d50955dbe6058ae9a4ed1fb690",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9768dd17e66bbb2b0a3f5bb65a31b1e9ca467bc5",
+    "verdict": "revise",
+    "note": "C correctly describes the gap shrinking from 12 to 8 kg/m. “Its” follows “the bare strip,” which has no stated protective effect. Name the planted strip’s retention advantage and relabel distractor A’s error.",
+    "findings": [
+      "The sentence immediately before the blank ends with the bare strip, making it a competing referent for “Its protective effect.” Replace that phrase with “The sediment-retention advantage of the planted strip was ______.”",
+      "A claims the advantage disappeared after the storm while remaining present after ordinary tides, so its error is assuming the advantage vanished. Update the reversed-conditions label to reflect that claim."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q04",
+    "item_hash": "85703f735fb0e4db868621bcfac9bf4cdb1d34d1d0116516f518e2c3997c9029",
+    "slot_hash": "56986c479f058a693f6372f3f67897e17ceacf1815d2fdef6bb3dc3a01a983ea",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9768dd17e66bbb2b0a3f5bb65a31b1e9ca467bc5",
+    "verdict": "pass",
+    "note": "B. Setting aside the gallery pages and returning to the old street shows Irene attending to what she used to skim. The unanswered reply supplies context for the rereading without establishing C’s proposed motive.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q09",
+    "item_hash": "6f81bfaaef75444c73897d84fa3616b1c612f5b5b2aeb7514dcbeb068049cf51",
+    "slot_hash": "02bd345dfbb9ceb5a5925bfcbe6e25459fdffe5b24276125582dcdd25fcacc6b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9768dd17e66bbb2b0a3f5bb65a31b1e9ca467bc5",
+    "verdict": "pass",
+    "note": "A. Sales rose by 26 and the count of distinct passholders rose by 25. Unidentified ticket buyers and untracked repeat rides leave total unique ridership unresolved. The extra sailing cannot undo the measured passholder count.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q13",
+    "item_hash": "87a804e7649ce288395e5edf3b247fcafa313a4c13594685b103dfc74802c26b",
+    "slot_hash": "91d12eaf88273c46b691dd9d4cf491a9d145ad9e09f5e9e6bbb758df05276113",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "9768dd17e66bbb2b0a3f5bb65a31b1e9ca467bc5",
+    "verdict": "revise",
+    "note": "B best fits the detour story. Leaving the scratches untouched “until” the final week leaves open whether they will be visible at the closing, which B assumes. Have her keep them visible through the display and ask why.",
+    "findings": [
+      "The instruction to leave the scratches untouched until the shop’s final week allows the apprentice to polish them before the closing in that week. B and its rationale assume visitors will see them. Say that the mapmaker asks him to leave the scratches visible through the public closing.",
+      "The stem asks about the compass’s importance to the mapmaker, while all options infer what she wants visitors to take away. Ask why she most likely wants to show the compass with its scratches visible at the closing so the stem tests the inference made in B."
+    ]
+  }
+]

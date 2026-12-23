@@ -1,0 +1,28 @@
+[
+ {
+  "item": "sat-4-m2-lower-q01",
+  "item_hash": "2da238e40bf7cef19f693703fe8485712ccf9f736947ddc65ce4790d25dc1e53",
+  "slot_hash": "457fb36b6caf2f6b019b6f8d72ded21e8ab1fd85a37bb5d4f03582bff9278350",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "d040e421293f1895dd843c3357282e59fb101c60",
+  "verdict": "pass",
+  "note": "B uniquely factors out 7x. A leaves the linear coefficient undivided, C swaps the inner coefficients, and D retains an extra x. The single common-factor step fits easy M-AM-04 at slot 1. The closest peers share distributivity or factoring but give no item-specific answer or disambiguating clue.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-m2-lower-q13",
+  "item_hash": "8f3eee960956af4868ba4ede341719b0b0bd5ce2be6f2a0eda55fd83190d96bb",
+  "slot_hash": "e7ca3a227a7a465dac84285192545e168e08ae0f6db8d8432292e538d404e81f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "d040e421293f1895dd843c3357282e59fb101c60",
+  "verdict": "pass",
+  "note": "C uniquely gives quotient x²−x and remainder 5 on the stated domain. A uses the wrong remainder magnitude, B flips the quotient’s linear sign, and D flips the remainder sign. The symbolic work fits medium M-AM-04 at slot 13, though x=1 also resolves the options quickly. The nearest rational-expression peers require different operations and provide no quotient, remainder, or disambiguating clue.",
+  "findings": []
+ }
+]

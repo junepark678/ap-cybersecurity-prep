@@ -1,0 +1,74 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q15
+slot:
+  number: 15
+  module: r2-lower
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 35
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: link-terms-of-preposition
+  concept: between-and-pair
+  evidence_kind: finger-and-clay
+  direction: do-not-interrupt-phrase
+passage:
+  kind: text
+  paragraphs:
+  - At a neighborhood pottery studio, beginners learn to center clay on a wheel. An unevenly positioned
+    lump can wobble with each turn. The instructor demonstrates a simple check. She holds one finger
+    steady just outside the base of a turning pot. An uneven gap between her finger ______ the clay
+    indicates that the pot is off center. The students repeat the check as they adjust the position
+    of their own pots.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: and
+  B: ; and
+  C: ': and'
+  D: . And
+key: A
+support:
+  quotes:
+  - An uneven gap between her finger ______ the clay indicates that the pot is off center.
+  convention: unbroken-between-and-phrase
+rationale:
+- type: paragraph
+  text: Choice A is correct. “Between” introduces two connected terms, “her finger” and “the clay.”
+    The conjunction “and” links the terms without an intervening mark.
+- type: paragraph
+  text: Choice B is incorrect. The words before the proposed semicolon are an incomplete subject. They
+    cannot stand as an independent clause.
+- type: paragraph
+  text: Choice C is incorrect. A colon would interrupt the linked terms of “between” before the sentence
+    has even reached its verb, “indicates.”
+- type: paragraph
+  text: Choice D is incorrect. A period would leave “An uneven gap between her finger” without a predicate.
+distractors:
+- option: B
+  error: semicolon-inside-phrase
+  note: The words before the proposed semicolon are an incomplete subject. They cannot stand as an independent
+    clause.
+- option: C
+  error: colon-inside-phrase
+  note: A colon would interrupt the linked terms of “between” before the sentence has even reached its
+    verb, “indicates.”
+- option: D
+  error: period-inside-phrase
+  note: A period would leave “An uneven gap between her finger” without a predicate.

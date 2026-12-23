@@ -1,0 +1,124 @@
+[
+  {
+    "item": "sat-5-m1-q02",
+    "item_hash": "82db03cadb4eab9a816fe34a3aec8853dbedde8eaa4d129dff39b8c4117f1252",
+    "slot_hash": "acf93f2ad03664bb7fb16e9170e43942e6adf2f68875a8ba93eae543f25654b6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "C is correct. The sole labelled point supplies the requested ordinate, repeating the entire read-off task in sat-4-m2-lower-q05 and the same lookup in sat-5-m1-q07.",
+    "findings": [
+      "The sole (2, 6) label makes the nonlinear graph incidental, as in sat-4-m2-lower-q05. Ask for the difference between two graphed outputs at specified inputs. Keep both values readable from the grid and provide equivalent point information in the long description. Rebuild the choices around errors comparing those values."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q07",
+    "item_hash": "dc166e28549dc70e93d38d855bfc1e644e8ec5de53520f68269dc544d5c6e89b",
+    "slot_hash": "99fae46d8e1e363ad51a28a2497c0901b1e026cbdc614b93e2eaa9d72be6d064",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "The graph gives y = 3x − 2 and the key 10 is correct. The rationale uses y = 2x + 1 and gives 9. Sat-5-m2-lower-q08 repeats the same marked-output lookup.",
+    "findings": [
+      "Replace the rationale with the actual graph reading (4, 10), optionally checking 3(4) − 2 = 10. The present (0, 1), slope 2 and result 9 contradict the SVG.",
+      "The lower route sat-5-m2-lower-q08 also asks for the output at an explicitly labelled point. Ask for the slope using two marked grid points and regenerate the numerical key, wrong entries and equivalent text description."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q08",
+    "item_hash": "babdf62c670e0328e6c183f25e1839ccb49122daccfe3ce943bfd1123a6123af",
+    "slot_hash": "e706fde34400e6cfe7ab8f5624575025ec33b4ab1207348dd03634a2e45ab402",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "A and both intersections are correct. The C note says 9 + 5 = 11. The full smaller-intersection output procedure recurs in sat-5-m1-q17.",
+    "findings": [
+      "Correct C's note to add 2 to 9 and get 11. Put both intersection readouts after both expressions are plotted. If retaining the current task, use 14 as D to diagnose selecting the right intersection, and update the rationale.",
+      "Sat-5-m1-q17 also selects the smaller of two feasible intersections and reports its common output. For this slot, ask which x-interval contains both crossings and use fresh intersections and interval choices that require locating both."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q09",
+    "item_hash": "1441dcbc2b7207e7b02255de9b221d319e85af6957879f10088b5b681dbb4ec5",
+    "slot_hash": "c9b7c329a4d2b60971250f07d58613f6eef78a2cd2cbdba6a2b8ea86b1094a7a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "150 and all error values check. The multipliers commute, so the rationale overstates the required order. Sat-1-m1-q09 and sat-3-m2-lower-q11 reuse the entire inverse setup.",
+    "findings": [
+      "Say that dividing by 1.05 first recovers the discounted price, then dividing by 0.80 gives the original price. Either order gives the same original price, as does dividing by 0.84.",
+      "The two reverse-change peers provide the full equation and solution procedure after substitution. Give the original price, discount and final price and ask for the tax percentage. Update the key, calculator expression and wrong entries for solving an unknown multiplier."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q11",
+    "item_hash": "7904b26241056353db06cce8e532b77619b94aa9cbc1c1cd7013336e20d10622",
+    "slot_hash": "de58c24ee40223da197f0a5b0f017f519a29a32885d5918412cbb08f68139152",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "pass",
+    "note": "B follows from the two expansions and distribution of −3. A, C and D give their stated errors. Peers share expansion or subtraction but use different expressions, intermediate steps or requested quantities.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q12",
+    "item_hash": "028f4fa9e99d06323ec964fcc82a055b9636427f000cb81b602a8bf6549020aa",
+    "slot_hash": "1dd57313e6e48eac1f43a5ce818b4c189c1e53d156d83adb9be5b2b268213d8f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "28/45 and all wrong entries check. Sat-1-m2-lower-q14 gives the same side roles and asks for the same exact two-step tangent procedure.",
+    "findings": [
+      "The hypotenuse and opposite leg are given in both items, so one worked solution transfers by changing the numbers. Give a tangent such as 16/63 and ask for sine in lowest terms, which requires finding the hypotenuse of a corresponding triangle. Update the key and wrong entries. If retaining this version, require lowest terms or ensure an exact equivalent such as 56/90 is accepted."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q19",
+    "item_hash": "67001c65aebb3c3d9593cb733d5fa927548c0dfda377874535c5614c7b5cbc29",
+    "slot_hash": "a6c01d5ebae0c5f38bb0cb8abb7ad4c1f37a45a5120c82e832379b3de09d7d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "A, 1,136 mL, and all distractor calculations check. The mirrored L in sat-1-m1-q04 supplies the central area calculation, with only rate multiplication added here.",
+    "findings": [
+      "Change the cutout geometry so the area calculation requires a different decomposition, such as two nonoverlapping openings with one dimension inferred from their alignment. Apply the coating rate afterward and regenerate the SVG, long description, key and distractors."
+    ]
+  },
+  {
+    "item": "sat-5-m1-q20",
+    "item_hash": "ceb0387fde0847c196ab0cf7db02ed002f0017f492496958a4a917bc7c7f95f5",
+    "slot_hash": "e79a36b2751b2f0582b59af193912a1a9bc54b01b78f92bf4c991a8fee9b59de",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "ac518dfb5613ba2392371e779c338d249c1f2d7d",
+    "verdict": "revise",
+    "note": "All choices report percentages of shifts. The data give percentages of volunteers who completed all shifts. After that fix, C still permits chance and a possible causal effect, contrary to its rationale.",
+    "findings": [
+      "Rewrite A–D and the rationale to say percentages of volunteers completing all shifts. The observed rates are 65% and 50%, a 15-percentage-point difference. Keep D's deliberately incorrect rate on the same denominator.",
+      "Rewrite C to claim that random assignment proves the full 15-point difference was caused by the reminder, then explain why chance remains. Keep B's cautious inference and limited scope. To distinguish the task from sat-4-m1-q03, contrast the volunteer experiment with a separate randomly sampled observational study and ask which inference each supports."
+    ]
+  }
+]

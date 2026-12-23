@@ -1,0 +1,7 @@
+{
+  "sat-3-m2-upper-q07": {
+    "answer": 2,
+    "reasoning": "The absolute changes are |5 − 1| = 4 and |1 − 3| = 2, so the difference is 2.",
+    "concerns": []
+  }
+}

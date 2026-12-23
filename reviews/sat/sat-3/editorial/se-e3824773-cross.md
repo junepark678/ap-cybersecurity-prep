@@ -1,0 +1,11 @@
+# Cross-form editorial screen
+
+OpenAI GPT-6.2 Sol · 2026-12-22 · decision 0009.
+
+I reviewed `sat-3-r2-lower-q24` (RW-E-02) against 41 supplied same-skill peers across Forms 1–5, including the lower and upper Module 2 alternatives. I checked the passage, options, key, support, rationale, distractor records, frozen medium level, subject, and tools. The civic-planning context fits history and social studies. The text-only choice item has calculator and reference off.
+
+- `sat-3-r2-upper-q23` uses the same keyed transition “Even so” at C and the same distractors “For example” at A and “Therefore” at B. The frog item overturns a prediction, while the depot item acknowledges a barrier that remains after a separate improvement. The shared three-choice set repeats the same concession-versus-example-versus-cause decision in the two alternatives. The rail theme also recurs in `sat-3-r2-upper-q24`, whose keyed “In combination” joins two complementary records.
+- `sat-2-r2-lower-q22` is the closest cross-form cue match. Both items key D “Even so,” use “For example” at A and a causal transition at B, and put “still” in the target sentence. The plaza sentence preserves a second use despite the choice of layout, while the depot sentence reports an unresolved barrier. This makes the local lexical shortcut repeat across forms. `sat-5-r2-lower-q22` has the same broad contrast, with “however” keyed at D and a measured improvement followed by an unmeasured outcome. It depends on a different distinction.
+- The keyed explanation correctly rejects A because the lever did not cause the cart delay, B because the delay does not exemplify accessible hardware helping, and C because it does not parallel the lever’s benefit. The fingerprint instead tracks the lever sentence’s exemplification of the general report, a relationship earlier than the blank. Recode the fingerprint for concession, remove “still,” and use a plausible replacement transition such as “Instead” in place of “Likewise.” The revised sentence should still reward tracking the relationship between two separate accessibility features.
+
+The overlap is in the option bundle and the local concession cue. There is no passage-level paraphrase or independent answer transfer. Difficulty was screened editorially. No timing, blind-solve, or delivery-interface evidence was collected.

@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-4-m2-upper-q17",
+  "item_hash": "f9a8aa1444f733c745decfba2f45425833251d961193a052d0c57ad3dffe590f",
+  "slot_hash": "db8a4c093e7848a8bd2f74bf1fec49c66abc9aa01fad260d90e0a1604ad24f5c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "e4986fc33f7d8c119b0cfc28acb8cb9b81828710",
+  "verdict": "pass",
+  "note": "A yields x>4. B yields x<4, C yields no solutions, and D yields x>−4. The negative coefficient and exact boundary jointly determine the key.",
+  "findings": []
+ }
+]

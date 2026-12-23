@@ -1,0 +1,59 @@
+[
+ {
+  "item": "sat-4-r1-q18",
+  "item_hash": "3dbc15386da19bad0e401fe3fe8b0455dee0a13fd5648b9f55b8a270b776c38b",
+  "slot_hash": "15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "Key D is correct, but frozen 'hard' is unsupported: B and C put a semicolon or colon straight after a 'because' clause, and A is a plain comma splice. B-D share all wording but that one mark.",
+  "findings": [
+   "Difficulty mismatch: B and C are eliminated on sight (semicolon/colon after a dependent clause) and A is a basic comma splice. Use distractors that require finding where the appositive closes and both independent clauses begin, or relabel the difficulty."
+  ]
+ },
+ {
+  "item": "sat-4-r2-lower-q16",
+  "item_hash": "1bd01ca5bf37ba2c47c8943cff10db30695e4faec7936ac0451df2deda53ba55",
+  "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "revise",
+  "note": "Key B is correct ('each reading' is singular), but the blank sentence has a false causal link: quick sunlight absorption does not explain why the team logs readings. 'The difference' is also never introduced.",
+  "findings": [
+   "'Because the pool absorbs sunlight quickly, the field team records each reading and files it' is a non sequitur. Use e.g. 'Because the pool warms quickly, the team takes two readings a day and records each one, filing ______ in a log.'",
+   "'Cloud cover and wind can affect the difference' has no stated antecedent; write 'the difference between the dawn and midday temperatures'."
+  ]
+ },
+ {
+  "item": "sat-4-r2-lower-q17",
+  "item_hash": "d6599187e0663fc3e03d40be53b371ff65d86e2d993ea3c7b739b30d0f8b9b31",
+  "slot_hash": "6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "Key A: leaves across many of twelve rows require plural possessive rows'. row's lacks an identified single row, rows lacks possession, rows's is nonstandard. Trailing garden sentences are filler but harmless.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-upper-q25",
+  "item_hash": "25ce8f4446e15bc8be7f986384839702eae692c51d43802e8d171ccf041ef4a1",
+  "slot_hash": "68b5b341edc7beba1601f45358f337be685d4b42fa410d90b516d397ba234c20",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "ab4f149fea4c26352beab6b003703bbab1d45551",
+  "verdict": "pass",
+  "note": "Key B alone gives the resemblance and the stated limit (no recent shared ancestor). A reverses note 4; C adds independent origin; D claims an identification limit the notes do not state. 'Does not establish' echo makes it easyish.",
+  "findings": []
+ }
+]

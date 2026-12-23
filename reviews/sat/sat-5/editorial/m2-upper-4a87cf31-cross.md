@@ -1,0 +1,12 @@
+# Cross-form editorial review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol, gpt-sol), independent non-author editor, 2026-12-24. Offline decision 0009 review of sat-5-m2-upper-q03 and all 13 supplied M-GT-01 peer entries, including lower and upper alternatives. The student SVG was viewed locally on white. first.json was saved and verified at mode 444 before keyed access.
+
+The triangle area equation gives base 12 (A), with substitution confirming an area of 30. B is 30/2 = 15, C is 30 − 5 = 25, and D is 30 + 5 = 35. The arithmetic expression 2*30/5 returns 12. The stated tool setup and reference access are consistent with the calculation. The direct rearrangement fits easy M-GT-01 area and volume. The printed givens, right-angle marker, and long description consistently identify the perpendicular height and base.
+
+- sat-4-m1-q04 shares the short area-item format, a right-angle diagram, and the first two options verbatim (A = 12, B = 15). Its correct 12 is the rectangle area 3 × 4 in square units. The reviewed item's 12 is the missing triangle base 2 × 30 ÷ 5 in linear units. The shared A and B are residual option overlap. The peer offers no intermediate calculation or rationale that solves the triangle, and C and D differ. The peer record does not supply the rationale for its 15.
+- sat-1-m2-upper-q03 and sat-3-m1-q11 use forward triangle area inside composite-area tasks. sat-3-m2-lower-q14 derives a leg with the Pythagorean theorem before finding triangle area, and sat-3-m2-upper-q14 uses triangle area in a prism surface-area-to-volume calculation. Their shared formula or right-angle conventions do not supply the missing-base solution.
+- sat-1-m2-lower-q03 and sat-5-m2-lower-q03 use forward trapezoid area. sat-5-m1-q19 also solves for a missing length from area, after converting coating volume and subtracting rectangular regions. Its inverse rectangular-area step uses different data and operations.
+- sat-1-m1-q04 uses rectangular decomposition. sat-2-m2-lower-q20 uses box dimensions, volume and surface area. sat-2-m2-upper-q20 subtracts a circular cutout. sat-4-m2-lower-q09 uses direct rectangle area, and sat-4-m2-upper-q09 first derives a rectangle side from perimeter. None supplies a triangle-base calculation.
+
+Peer comparisons use the supplied stems, figure descriptions and options. Calculator review covers the supplied expression only. No timing, blind-solve, or calculator UI evidence was gathered.

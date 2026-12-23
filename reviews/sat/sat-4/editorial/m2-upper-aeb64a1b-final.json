@@ -1,0 +1,61 @@
+[
+  {
+    "item": "sat-4-m2-upper-q10",
+    "item_hash": "557e80047d8c8cc5f656767d67c08a89380648728b6f366cd3ec5b077477a634",
+    "slot_hash": "3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aeb64a1b75e9f2ccf41830f7518f8e20aa478ae7",
+    "verdict": "revise",
+    "note": "D is 27 from intersection heights −5 and 22. A and B are negative and can be rejected from the word “distance.” The calculator path groups the original heights with the difference graph’s zeros.",
+    "findings": [
+      "Replace A and B with plausible nonnegative outputs, such as 17 from subtracting the magnitudes 22 and 5, and 22 from reporting one intersection height. Update both distractor records and rationales.",
+      "For the calculator path, read x=−2 and x=7 from the difference graph, then evaluate 3x+1 at those inputs or read the heights on the original graphs before subtracting."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q11",
+    "item_hash": "744c67221ab4eaa1185435674705bba95f75750513e474d69b0bb6da80c1b27e",
+    "slot_hash": "274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aeb64a1b75e9f2ccf41830f7518f8e20aa478ae7",
+    "verdict": "pass",
+    "note": "The SVG and text alternative agree on (2,71) and (8,53). The rate is −3 °C/min, so the model gives 47 °C. The three keyed error calculations yield 48, 49, and 50 as claimed.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-upper-q16",
+    "item_hash": "5af07f600e3eed0560c8aaf12c4cbe24b95ea948df57cbd9c1c47b2329a63195",
+    "slot_hash": "2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aeb64a1b75e9f2ccf41830f7518f8e20aa478ae7",
+    "verdict": "revise",
+    "note": "B is 9 by reflection about x=2. The query mirrors x=5 exactly, bypassing the intended scale-and-offset fit in the hard slot. D calls 3 the input difference between 5 and −4, which is 9.",
+    "findings": [
+      "Ask for an input outside the given and reflected inputs, such as f(0), which equals −1 and requires fitting the quadratic. Rebuild all options and explanations. A coherent example set is A −9 from using distance from zero, B −1 correct, C 159 from taking (5,9) as the vertex and fitting to (8,63), D −21 from using 54/9=6 as the quadratic coefficient and anchoring at (5,9)."
+    ]
+  },
+  {
+    "item": "sat-4-m2-upper-q20",
+    "item_hash": "b568e8e75726cb6142f5c90c5e125dcd0d6e7e80e20d4567cd19cb45a9b370ab",
+    "slot_hash": "00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "aeb64a1b75e9f2ccf41830f7518f8e20aa478ae7",
+    "verdict": "revise",
+    "note": "D is 0.724 from BD=21 and AB=29. B’s rejection cites unequal given legs, but AB and AD are in different roles, and their inequality cannot rule out a 45° angle.",
+    "findings": [
+      "For B, cite the unequal legs AD=20 and BD=21 in triangle ADB. Keep the key and the two valid numerical distractors. Describe the direct solution in the task skeleton as finding BD and taking BD/AB."
+    ]
+  }
+]

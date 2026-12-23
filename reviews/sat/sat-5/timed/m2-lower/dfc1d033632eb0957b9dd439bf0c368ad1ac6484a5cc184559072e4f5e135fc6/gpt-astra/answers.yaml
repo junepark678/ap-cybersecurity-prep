@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 1a8f07ea7186927390a77321e6df0752d8ae4940c5026ad4f83f68db58f1cdae
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The lowest point is (3, −2), so the minimum output is −2."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "The visible description explicitly calls (3, −2) the low point, making the graph reading unnecessary."}]
+- number: 2
+  answer: "C"
+  reasoning: "Subtract 4 and divide by 3 to get x ≤ 8, including 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The average base length is (12 + 4)/2 = 8. Multiplying by the height 6 gives area 48."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The means are 3 and 17. The sum of paired deviation products is 25 and the x squared deviations sum to 10, so the slope is 2.5. At 6 minutes the prediction is 17 + 2.5(6 − 3) = 24.5."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Since 9 × 9 × 9 = 729, the cube edge is 9 cm."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "There are 113 − 5 = 108 beds remaining, enough for 108/3 = 36 rows."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "4"
+  reasoning: "Equating outputs gives x² − 2x − 8 = (x − 4)(x + 2) = 0. The positive root 4 gives the first-quadrant point (4, 16)."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "13"
+  reasoning: "The labeled point (2, 13) gives f(2) = 13."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The three angles total 180°, so x = 180 − 61 − 62 = 57."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Distribute 3 to get 12x + 15 − 7x, which combines to 5x + 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Since 84 and 4x are divisible by 4, y must be a multiple of 4. Positivity gives 0 < y < 12, leaving y = 4 or 8, with x = 14 or 7 respectively."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The estimated percentage is 92/200 × 100 = 46. Subtracting 7 percentage points gives 39 percent."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Factoring gives (x − 5)(x − 12), whose greater zero is 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "By the Pythagorean theorem AB = √(33² + 56²) = 65. Cosine of A is CA/AB = 56/65, so its reciprocal is 65/56."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "5"
+  reasoning: "Substitute y = x − 1 into the first equation to get 5x − 2 = 13. Thus x = 3, y = 2, and x + y = 5."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Equating the expressions gives x = 5. Setting 2x − 1 = −x − 4 gives x = −1. Their sum is 4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Together the inequalities give −8 ≤ x < 4, containing the 12 integers from −8 through 3."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "1"
+  reasoning: "Multiply exponents within each power, then add for the product and subtract for division. Thus n = 3(4) − 5 − 2(3) = 1."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "7"
+  reasoning: "For the 10 trays, the fifth ordered observation is 5 and the sixth is 9. The median is (5 + 9)/2 = 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Radius OT is perpendicular to PT at tangency. Thus OT² = 17² − 11² = 168. Subtract the square area 11² from π times OT² to get 168π − 121."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Set 1.10(20 + 0.10m) = 13 + 0.15m. This gives 22 + 0.11m = 13 + 0.15m, or 9 = 0.04m, so m = 225."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The two values give p + q = 7 and 3p + q = 11. Subtraction yields p = 2 and then q = 5, so f(4) = 16 + 8 + 5 = 29."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

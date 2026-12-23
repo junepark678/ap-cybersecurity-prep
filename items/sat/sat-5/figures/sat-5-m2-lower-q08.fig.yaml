@@ -1,0 +1,45 @@
+schema_version: 1
+id: sat-5-m2-lower-q08
+kind: function-graph
+title: Linear function f
+window:
+  x:
+  - 0
+  - 8
+  y:
+  - 0
+  - 20
+grid:
+  step: 2
+scale: 18
+curves:
+- id: f
+  expr: -2*x+17
+  domain:
+  - 0
+  - 4
+points:
+- curve: f
+  x: 0
+  y: 17
+  mark: filled
+  label:
+    text: (0, 17)
+    dx: 8
+    dy: -8
+- curve: f
+  x: 2
+  y: 13
+  mark: filled
+  label:
+    text: (2, 13)
+    dx: 8
+    dy: -8
+- curve: f
+  x: 4
+  y: 9
+  mark: filled
+  label:
+    text: (4, 9)
+    dx: -48
+    dy: 14

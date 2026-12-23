@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-r2-upper-q09",
+    "item_hash": "0e0a06e3b9ee85b048103ba172a034d914b5dc97102add156adc28e28c1f8e51",
+    "slot_hash": "b7f663c6922149ab44599cbc5ca844be57e4e167e5dbb7ae4da261fe40c26aaf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "pass",
+    "note": "B distinguishes the vote among those voting from the three reported petitions. A and C invent missing attribution or chronology, and D reverses both records.",
+    "findings": []
+  }
+]

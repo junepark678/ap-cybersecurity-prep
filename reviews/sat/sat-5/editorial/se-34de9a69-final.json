@@ -1,0 +1,230 @@
+[
+  {
+    "item": "sat-5-r1-q19",
+    "item_hash": "a26a9048583cefb7f7b8d4b35d8d6e91221edd5454ab2f03ae002264e263b92b",
+    "slot_hash": "77491035b9a05d0865cda8a00ce4434c763c2aaf2b656e0d6cd38bd7d945a868",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "C fits a closed study, but the previous sentence supplies 'changed less' for the same sensor. The explanation of A omits that 'set' is the singular subject.",
+    "findings": [
+      "Replace the preceding 'changed less' with an observation that conveys the temperature pattern without supplying the keyed verb.",
+      "Explain in both the A rationale and distractor note that 'the set' is singular and that bare present 'change' also conflicts with the completed study."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q22",
+    "item_hash": "d506779ad2be31ae5708cfae486e84145b80dc5a8196aaa1ae7caf11d91ce357",
+    "slot_hash": "5708e0ae643b0c0b693f68347cbeb74d32bd85a95c25688971c8f04be1c5049a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B 'were reaching' and D 'reached' both fit 'During the 2018 pilot.' The rationale treats summary aspect as obligatory, and the fingerprint describes agreement even though all options agree.",
+    "findings": [
+      "Replace B with a form that the timeline excludes, such as 'will be reaching', or rebuild the sentence and options around two clearly distinguished time references to preserve hard difficulty.",
+      "Update the rationale and distractor note for B. Set the fingerprint to tense or aspect and cite the relevant time relationships.",
+      "Tie the noise reports to a defined public-health measurement, such as reports of nighttime noise exposure, to make the frozen science context explicit."
+    ]
+  },
+  {
+    "item": "sat-5-r1-q24",
+    "item_hash": "ccf3165c7ef763d5b9afed2c5f1ffbe43427c44d2d268c25add0708d2d69b2a9",
+    "slot_hash": "c715baed6baf7d19368f108f31fe1a5b9803d78f9e09f2ced23c78aefc7e2f4a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "pass",
+    "note": "A addresses the failed photograph lookup and preserves the glossary visitors found helpful. B sacrifices the glossary, C leaves lookup unresolved, and D removes individual entries.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r1-q27",
+    "item_hash": "3c7f84713a43c1b6decdc618ffb29c894ead7b64f92b4a82230e470e12fb1ae2",
+    "slot_hash": "1924df30a4f78483f664186732e4fc1a66d12dd8c2b71b37e00f5da87712adb5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B uniquely advises preparation and conduct. A puts a post-dive debrief before in-water conduct, which its note misses. The diving safety handout has a thin fit with the frozen humanities slot.",
+    "findings": [
+      "In the rationale and distractor note for A, identify the reversed sequence as well as the omitted preparation. Describe B as giving two supported underwater actions, including the buddy check.",
+      "Anchor the task in a humanities activity, such as a submerged heritage-site visit, and make the preparation and in-visit advice specific to interpreting or documenting the site. Retain plausible partial-goal distractors."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q15",
+    "item_hash": "177bddab150932853856d8aee0777c22435b04e0e29a83a9941c56cadfa733d9",
+    "slot_hash": "d4b50e671812f2e9a52de61c02147b3f619cb1ac26ae0909ddd60335dcd73d3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "pass",
+    "note": "D joins two complete clauses and gives the consequence of restored power. A splices them, B reverses cause and effect, and C detaches a dependent clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q16",
+    "item_hash": "480c73712638bccc2a0778c726213375d973eb4f7c0922bead0a47de684c6b76",
+    "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "pass",
+    "note": "A joins the archive's parallel preservation and labeling actions. B misplaces a semicolon after 'while', C splices clauses, and D uses a colon for an additive detail.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q18",
+    "item_hash": "c3d77c5954208e53306a2203904e0189c663dc42427c7f576d316416433abbe7",
+    "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "C makes the mixed result in 'most trials' a plausible reason to delay, while D reads it as qualified success. Upper q18 repeats D '; however,' with a comma-splice 'however' and result foil.",
+    "findings": [
+      "Establish that the pending stronger-wave tests were a preplanned requirement and make the result consistently favorable within the completed test range, so postponement follows from the protocol.",
+      "Rebuild one pretest's boundary and option matrix so the same contrast-versus-result decision and the same comma-splice trap do not select '; however,' in both. Update the support and distractor rationale."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "2c9ddfcc417962319de427ee11fcb3e3da59ee62bb66b221610dc5b1c3bb4106",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B agrees with 'probes', and the passage already says 'probes measure'. The filled stem adds a sensor to the salinity measurement and repeats Form 3 upper q20's four-form agreement matrix.",
+    "findings": [
+      "Give the probes and plot sensor compatible roles in the target sentence, such as membership in the same logging network, and remove the exact 'probes measure' cue from the passage.",
+      "Change the target construction and distractors from Form 3 upper q20's plural head, intervening singular add-on, and identical four agreement forms. Keep the grammatical subject recoverable from the sentence."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q24",
+    "item_hash": "a0e59d4ad479328815662efbc6c1846dc40af17eeaaa6f85781b7633748d7523",
+    "slot_hash": "f5abb5d6c92ccf27708d601a24ab727b6e14a07ea43fe8438a2c854fe24e4e21",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "C marks the split result, but the passage already gives both stem clauses nearly verbatim. Its sole contrast connector is conspicuous in a hard slot alongside two nearby contrast items.",
+    "findings": [
+      "Put the evidence directly around the gap once, with a real link to the stated growth-season limitation.",
+      "Test a specific relation such as the limit of the short trial. Give two plausibly related transitions and make the evidence and sentence order determine the unique best choice."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q18",
+    "item_hash": "3ea60d06a0e43a98d078dcffcd3408f64aa279635b934951a148460a6f36b039",
+    "slot_hash": "43c7ac2b11aa358dfaab3bb93aab249a1a653f19f476a0beae9fd6f7a75ce3c6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B and D both make sense: the decades can explain or contrast with the uncertainty. Every option leaves a double space. Lower q18 shares D '; however,' and both a splice and result foil.",
+    "findings": [
+      "Build around a scientific survey, such as repeated mapping of erosion or habitat boundaries, and state what the two surveys share and where their methods differ.",
+      "Use those details to establish a unique clause relationship and choose a different boundary and distractor construction from lower q18. Remove the space after the blank and rewrite the support and rationale to match."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "5f38037642a762858305205f9b6ff05850f68c2c831d91437672cfff88318f44",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B fits the timeline. Form 2 upper q20 also supplies a dated record for the earlier completed event and repeats past perfect, past progressive and 'would' choices in the same slot.",
+    "findings": [
+      "Keep the printmaking setting but test a different tense relationship, such as a task already underway when a later event interrupted it. Distribute timeline evidence across the passage.",
+      "Rebuild the options and explanations around those time relations. Remove the 'By the time' cue and the earlier-completion option matrix shared with the peers."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q23",
+    "item_hash": "1254b9aa09de570310a062a41cdd77203f0b4ba1e7a44660a873fe2237f18433",
+    "slot_hash": "ab53d672a530d5d60e808e6722bdc17ea4e40fff69d00bc9220d29bf535a5b2a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "pass",
+    "note": "C draws on the recurrence at a similar decision and the different viewer readings. A invents an outcome, B misreads the link between scenes, and D introduces an unsupported adaptation.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "6d3185bdec8a72a09ca179150cf01575a63c121a0244a003bcf40d2d74f6cca9",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "C repeats the trial sentence almost verbatim and leaves the stated prediction idle. B and D contradict explicit findings, and A invents an explanation for the mixed results.",
+    "findings": [
+      "Make the conclusion evaluate which part of the prediction survived the trial, using exact results for lookup and recall stated separately in the passage.",
+      "Replace single-result contradiction distractors with options that preserve the findings but overstate what they say about the full prediction, group differences, or cause."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "b852c149b1d9f63f2be636e3cb6f8bd02391962518660a51db9493b7cf1e3fd7",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "C supplies the pairing and shift but says little about how the pairing establishes it. Adjacent upper q25 has the same archival method-plus-finding key with a method-only foil and two background foils.",
+    "findings": [
+      "Give specific dated diary and inventory evidence, such as an entry with a vague costume reference that a corresponding inventory resolves. Have the answer explain how comparison across productions documents the shift.",
+      "Build foils around plausible misreadings of what each paired record establishes. Align support note IDs, quotes and explanation with the evidence the new key uses."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q27",
+    "item_hash": "366da9d3e7c8206f9c8a486eb91547b54b3b84f00981ff61b62344b1de11d830",
+    "slot_hash": "740c3686f4d961332dc2549ac668e171816f2351b02479ae72e9a6892f316832",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "34de9a690c212d652762c9419ed61e7ef51a1105",
+    "verdict": "revise",
+    "note": "B is the only accurate invitation that names members' measurements. Support lists note 3 but omits its quotation, even though it directly supports 'submit'.",
+    "findings": [
+      "Add the note 3 quotation about uploading readings to the watershed database and explicitly connect it to 'submit' in the key rationale. Retain the existing key."
+    ]
+  }
+]

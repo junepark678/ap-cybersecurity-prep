@@ -1,0 +1,5 @@
+{
+  "sat-2-m2-lower-q02": "C (2.500). The plotted and labeled points agree with the text alternative. Rise 21−1 over elapsed time 8−0 gives 2.5 L/min. “Curve line” is awkward but both coordinates are clear.",
+  "sat-2-m2-lower-q04": "C (18.0). The four plotted points give means (2.5, 9.75), cross-deviation sum 16.5 and x squared-deviation sum 5. Thus y=3.3x+1.5 and day 5 gives 18.0. The SVG title reaches the right edge; the four points and axis labels are readable and match the alternative.",
+  "sat-2-m2-lower-q05": "D (21). Equal costs give n²−13n−168=(n−21)(n+8)=0. The nonnegative intersection is 21. Plot both cost functions in a window that includes n=21 and costs around $496."
+}

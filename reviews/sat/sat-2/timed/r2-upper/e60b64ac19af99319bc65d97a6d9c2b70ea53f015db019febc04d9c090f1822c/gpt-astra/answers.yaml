@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 01ed670200e4d8876ffb63c080a54f2cd5248035c240d29f4e88ad55b0b446a2
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment would clean the border while preserving the softened pigment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The mural independently confirms the same three names, so it corroborates the ledger."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The moss survived severe water loss and resumed growth with gradual rewatering. Sudden soaking damaged cells, so tolerance of drying is the best description."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Rebuilding the balcony according to its documented earlier design restores that feature."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The second route lets the courier reach town, but the poem leaves open whether the letter arrived before the meeting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Crowding prompts disagreement, followed by a trial of the row display and its adoption on weekends."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Text 1 recognizes benefits in some ponds and makes monitoring effects on other insects a condition for releases."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The listeners debate two ways the heroine might fulfill her promise after the final scene is skipped."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The minutes cover those voting. The note reports petitions against the fee but gives no basis for identifying the signers or dating the petitions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random allocation and consistent handling let staff compare the two storage types without confounding them with shifts."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily leads 20 to 18 near the window. Across both placements every third day has 31 survivors to daily's 25, a lead of six."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both 68 minus 32 and 71 minus 35 give 36 percentage points. The new form could also have affected petition wording."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The later change fits the composer's stated aim, but the note leaves unclear how widely the change applied."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The reviewers could address missing topic labels in that language. The catalog preserves searchable volunteer text and flags unchecked entries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The reporting phrase interrupts a single quoted sentence and needs a comma on each side."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "One Alder Bay council owns the copy, so the singular possessive council’s is required."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who is the subject of had traced. The inserted phrase beginning with after needs a closing comma after magnification."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A colon follows the complete clause and introduces the three parallel actions defining the protocol."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The unreal past condition paired with might have moved calls for the past perfect had run."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "A hypothetical talk in progress now takes would be presenting. The singular subject director takes is reviewing despite the intervening phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Each verb agrees with the nearer subject after nor. The singular label records, and the plural plots show."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The last sentence specifies exactly what the maps agree on and what remains unknown about navigation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Booking the new stops made advance deposits from those towns possible, so the sentence gives a consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The seed found 34 meters away illustrates the more-than-30-meter criterion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The statement draws a conclusion about width from both preceding observations, which calls for Accordingly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B preserves the hole counts and the possible lower tone while leaving Mara's intent open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports both the 18% decline and the species shift, identifies the controls, and correctly leaves the causes unresolved."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

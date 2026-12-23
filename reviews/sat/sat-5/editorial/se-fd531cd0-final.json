@@ -1,0 +1,67 @@
+[
+  {
+    "item": "sat-5-r2-lower-q15",
+    "item_hash": "ea368c587c0fa6819013cf452678f91d2ba2eb3fa66b049d329a1be0eaa6888e",
+    "slot_hash": "d4b50e671812f2e9a52de61c02147b3f619cb1ac26ae0909ddd60335dcd73d3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "D closes the direct question, cued by “How long could the plants.” A uses a period, B joins it by comma, and C misuses a colon before the technician sentence. Appropriate for easy Boundaries.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q16",
+    "item_hash": "8fab43474fa43b681f3245d23936277203dd41549c842bc3399a862a1f81ea3f",
+    "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "A preserves the entire location phrase. B splits surface and its modifier, C splits on from its object, and D splits of from its object. Appropriate for easy Boundaries.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q18",
+    "item_hash": "ebf4290177175785c6b8b5ecb60afc7558172d596037b838ec2a4b98e3b832b0",
+    "slot_hash": "a481ff5774f308f30b4a6d75dd8239a2b66de750ac5fd7697ca594630f7ebbb2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "D closes the sensor aside and preserves the compound predicate. A interrupts it with a period, B uses a semicolon before a dependent continuation, and C strands “wall.” Hard demand may be modest.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q16",
+    "item_hash": "02826dae14822acacf86030441e4f50af0ee4caf11e7b8f8db75eba8efe36836",
+    "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "A keeps the restrictive subject attached to “remained” after the paired internal commas. B splits subject and predicate, and C and D leave fragments. Appropriate for medium Boundaries.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "9d282ae8f646e775475a665e7251a4f83ea5ca16b24a6e3133e71c43dbdd1b05",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "B agrees with plural “grooves” and singular “spacing.” A misses relative-clause agreement, C misses main-clause agreement, and D misses both. The two clause heads support the hard assignment.",
+    "findings": []
+  }
+]

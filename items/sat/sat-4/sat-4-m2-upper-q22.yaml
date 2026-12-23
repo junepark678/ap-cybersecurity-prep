@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-04
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: coefficient-condition-polynomial-subtraction
+  concept: equivalent-expressions
+  evidence_kind: symbolic
+  direction: select-equivalent-form
+stem:
+- type: paragraph
+  text: The coefficient of x in \(P(x)=(2x-3)^2+cx+5\) is zero. Which expression is equivalent to \(P(x)-(2x+c)(2x-3)\)?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The coefficient of x in P(x) is −12+c, so c=12 and P(x)=4x²+14. Also, (2x+12)(2x−3)=4x²+18x−36. Subtracting gives −18x+50.
+- type: paragraph
+  text: Choice A is incorrect. Reversing the subtraction gives (2x+c)(2x−3)−P(x)=18x−50.
+- type: paragraph
+  text: Choice B is incorrect. It gets the linear term right but subtracts 36 from 14 without changing the sign of the product's constant, giving 14−36=−22 and hence −18x−22.
+- type: paragraph
+  text: Choice D is incorrect. It computes 2x·12 as 12x instead of 24x, so the product's linear term is incorrectly 6x; subtracting then gives −6x+50.
+distractors:
+- option: A
+  error: reverses-subtraction-order
+  note: Reversing the subtraction gives (2x+c)(2x−3)−P(x)=18x−50.
+- option: B
+  error: fails-to-negate-subtrahend-constant
+  note: It gets the linear term right but subtracts 36 from 14 without changing the sign of the product's constant, giving 14−36=−22 and hence −18x−22.
+- option: D
+  error: multiplication-error-linear-term
+  note: It computes 2x·12 as 12x instead of 24x, so the product's linear term is incorrectly 6x; subtracting then gives −6x+50.
+skeleton: Use the zero-coefficient condition to determine c, then expand and subtract the two polynomials.
+params:
+  a: 2
+  b: 3
+  p: 2
+  d: 5
+task: The coefficient of x in
+bindings:
+- in: stem
+  text: The coefficient of x in \(P(x)=(<<a>>x-<<b>>)^<<p>>+cx+<<d>>\) is zero. Which expression is equivalent to \(P(x)-(<<a>>x+c)(<<a>>x-<<b>>)\)?
+options:
+  A: \(18x-50\)
+  B: \(-18x-22\)
+  C: \(-18x+50\)
+  D: \(-6x+50\)
+key: C

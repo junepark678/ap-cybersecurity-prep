@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: bd446f1fc3cd0c64ddfebcda8f93706a93a4f2174f18f90211b1319abf68ad7b
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Taking square roots gives x+3 = ±4, so x is −7 or 1. The smaller value is −7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Since 9 is midway between 8 and 10 on a line, f(9) = (15+19)/2 = 17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The equal base angles split the remaining 180−44 = 136 degrees evenly, giving 68 degrees each."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The fitted line passes through the means (3,14), so at x = 3 the residual is 18−14 = 4."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The graphs intersect at (1,1) and (7,13). The mean response is (1+13)/2 = 7."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "79"
+  reasoning: "Each 6-minute interval adds 55−31 = 24 liters. After another 6 minutes the tank holds 55+24 = 79 liters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Expanding gives x²−9+k = x²−2, so k = 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Equating the expressions gives 3x = 33, so x = 11 and y = 2(11)+3 = 25."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Tangent equals opposite divided by adjacent, so the opposite side measures 20(3/4) = 15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "The axis of symmetry is x = 2. Reflecting the input 0 across this axis gives 4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The one-time observational survey shows an association. Confounding or reverse causation could explain it."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Total time is 2b+3n hours, and at most 30 means 2b+3n ≤ 30."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Equating gives x²−7x−1 = 0, with root sum 7 and product −1. Thus (3x₁+5)(3x₂+5) = 9(−1)+15(7)+25 = 121."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 14
+  answer: "8"
+  reasoning: "The perpendicular from the center bisects the chord, so AM = 6. The right triangle gives OM = √(10²−6²) = 8."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "40"
+  reasoning: "Expanding and equating the charges gives 6x−8.5 = 5x+31.5, so x = 40."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Expansion gives (2x³+5x²−2x−15)−(2x³+4x²−2x) = x²−15."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Adding the equations gives 3f(2) = 69, so f(2) = 23. The slope is 15/3 = 5, giving f(4) = 23+10 = 33."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "20"
+  reasoning: "Since g(−2) = 0, we have 4−2k = 2, giving k = 1. Then g(3) = 25−5 = 20."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The tank receives 25+70 = 95 liters. The remaining 2/5 is 38 liters, or 38/4 = 9.5 gallons."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The opening has diameter 14−4 = 10 and radius 5. The remaining area is 14(12)−3(5²) = 93 square inches."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Dividing by negative coefficients reverses both inequalities, giving −2.5 ≤ x < 5. The integers −2 through 4 total 7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Expanding gives x²+3x−28 = (x+7)(x−4). The roots −7 and 4 have product −28."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

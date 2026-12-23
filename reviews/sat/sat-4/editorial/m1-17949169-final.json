@@ -1,0 +1,92 @@
+[
+ {
+  "item": "sat-4-m1-q03",
+  "item_hash": "3ddf650c03cfd0deaa7b8442b62c7d8611b549341ce9099d269bcb9b52c19c57",
+  "slot_hash": "c4d88aae7ebc41c8d238e03961efbe995fa1ce001042cb65aca57dae2594687d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "revise",
+  "note": "B is supported by 87.5% versus 60% and random assignment. The one-sided chance figure is accurate. The rationale for D rebuts identical outcomes instead of the unsupported generalization of a likely treatment effect.",
+  "findings": [
+   "Replace the rationale for D with an explanation that random assignment supports a causal inference for these participants and that the study gives no basis for extending the effect to all populations."
+  ]
+ },
+ {
+  "item": "sat-4-m1-q10",
+  "item_hash": "5fc6012f40f404ab576ea2dc56d58583872fad0af09a446592d27afbe733a985",
+  "slot_hash": "e0a78e897f8bc26cc7a252d567c3272c2a08ff73bbec2fd5de0447990c641228",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "revise",
+  "note": "A follows from slope 3 and an intercept of 1. Form 1 upper q06 also gives a cropped straight-line graph, the same slope, and asks for the contextual output at zero.",
+  "findings": [
+   "sat-1-m2-upper-q06 supplies the same slope of 3 and the same two-point extrapolation to x = 0. Keep the contextual linear graph, but ask students to compare two models at an input that requires deriving or applying both rates. Regenerate the choices and describe the plotted relationship as a straight line in the text alternative."
+  ]
+ },
+ {
+  "item": "sat-4-m1-q12",
+  "item_hash": "5cacdaab4106aa0807a27ec2ceca7a79aabd0d79c510d27235bcedb7aead3542",
+  "slot_hash": "eb6c7c2cf189ab397e35ed9bc973df3b8480f90647e7de9d9763251cebe19269",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "revise",
+  "note": "C is correct at (7, 3). The calculator expression x-4 is correct, but its stated reading says y=x−3. The final plot gives a zero of the difference at x=7.",
+  "findings": [
+   "Change the second calculator reading to y = x − 4. In the third reading, identify (7, 0) as the zero of the difference plot and (7, 3) as the intersection of the original graphs."
+  ]
+ },
+ {
+  "item": "sat-4-m1-q19",
+  "item_hash": "1969ffcd1562f26c9baff02a8be32a6f5d7ffb4d3222a68f7a3821a194312453",
+  "slot_hash": "badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "revise",
+  "note": "A follows from the right triangle with legs 8 and 15. The SVG explicitly shows D on AC, while the text alternative lists D and the right angle without locating D on the chord.",
+  "findings": [
+   "Give the text alternative the diagram's incidence directly: A and C are on the circle, D lies on chord AC between A and C, and OD meets AC at a right angle at D. Preserve the OD label of 15 and describe OA and OC as drawn radii. Let students infer the bisection."
+  ]
+ },
+ {
+  "item": "sat-4-m1-q20",
+  "item_hash": "07ca40b97eb45ab1b442458093490cf3d3cf5cc61e2fc23ebb7097b2b43c0d44",
+  "slot_hash": "2fb17916c1b2edc0883ba9c88e1ee731ad6f40dafa8c88a4247118a0e7d634ef",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "pass",
+  "note": "A is (0.63 − 0.05) × 2,000 = 1,160. The relative decrease, omitted margin, and upper endpoint generate 1,197, 1,260, and 1,360. Converting the bound to a population count distinguishes it from the endpoint-only peers.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-m1-q22",
+  "item_hash": "8c5a7af0b387f7d5fd403106a8fda3ebe214cda5b49e4de44cb6b4dba3e97ea3",
+  "slot_hash": "39804b0235acdd50b6d3ef8b1fd529cf229dae31b7716a651af1d2bf05214e6d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "179491698caf246fdd2a52d5e9537211693259cd",
+  "verdict": "revise",
+  "note": "D follows from f(t)=2t+2. The A and B notes give inconsistent error paths. Form 1 q16 uses the same affine-input recovery, with the same recovered slope of 2.",
+  "findings": [
+   "For A, use one consistent error in both explanations: set 4x + 2 = 9, subtract 2, and report the intermediate 4x = 7 as the requested output.",
+   "For B, replace the distractor note with the rationale's viable error: substitute the output offset 6 for the input offset 2, solve 4x + 6 = 9, then evaluate 8x + 6 = 12 at x = 3/4.",
+   "sat-1-m1-q16 gives the same affine input and affine output structure, with a recovered slope of 2. Keep the linear-function skill and change the route to the answer, for example by using two linked constraints on function values to infer an unknown output difference. Rebuild the distractors around the revised steps."
+  ]
+ }
+]

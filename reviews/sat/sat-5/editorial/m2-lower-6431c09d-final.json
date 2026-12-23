@@ -1,0 +1,33 @@
+[
+  {
+    "item": "sat-5-m2-lower-q20",
+    "item_hash": "56b17253f5bbc27addc2fea3e1e56c132c0ade7ebe1fda353d627436732c6f95",
+    "slot_hash": "5e90be6a04138dd0d84a58decc0ba14f20d60c8c52740af10fa72e0fb2445ef2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "C is correct, but it is the only option that subtracts an area. A and B each combine a radius error with omission of the square, so the options bypass the intended geometry.",
+    "findings": [
+      "Replace the distractors with parallel area differences that isolate specific errors, for example 181π−100 (full chord as a leg), 81π−100 (center distance as radius), and 106π−25 (half chord as square side). Update their rationales."
+    ]
+  },
+  {
+    "item": "sat-5-m2-lower-q21",
+    "item_hash": "2023cf53b860ae1b12f8f750366d21d2d0a7ecfc1b34ff0562ab0644908f2a15",
+    "slot_hash": "8a81534b558860af6cd9d04fcba4cd434b55e8ec220d888779abac39289bacf6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "D is correct at 230 minutes. The core task is a strict linear inequality with an integer minimum, while M-A-01 peers assess equations. A also combines omitted tax with accepting equality.",
+    "findings": [
+      "Align the item with the approved one-variable linear inequality skill, or replace the strict threshold task with a one-variable equation if the M-A-01 slot is fixed.",
+      "If retaining the threshold task, replace A’s 175 with 176 and update its rationale so it isolates omitting tax while preserving the strict comparison."
+    ]
+  }
+]

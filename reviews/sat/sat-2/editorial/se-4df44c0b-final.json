@@ -1,0 +1,76 @@
+[
+  {
+    "item": "sat-2-r1-q17",
+    "item_hash": "f9e3614f5e088878c1481cf3bb230211c67555c42394edf301790766beb37423",
+    "slot_hash": "7105019fc835b27ef4c41c0e15292850e7b9e758a3dff5091e0343a8120afdf2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "revise",
+    "note": "B is grammatical. The same two-gap list construction and internally misplaced semicolon in C recur in sat-1-r2-lower-q18.",
+    "findings": [
+      "Change the list and option construction so it does not mirror sat-1-r2-lower-q18: both blanks span the same end-first/start-third-item boundaries, and both C options break the second unit after its head. Preserve the complex-series skill."
+    ]
+  },
+  {
+    "item": "sat-2-r1-q23",
+    "item_hash": "a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750",
+    "slot_hash": "5832737ada959d62a1d2341d26fffd848bccd9fff5d9ae4dbd7250948b0696df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "pass",
+    "note": "D draws a qualified conclusion from the first appearance of rail arrivals after the line opened. The other transitions indicate contrast, example, or simultaneity.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q18",
+    "item_hash": "b5a86eb47b4ee20b93605d5baad3b33dfe0512b28fb8f593541120cb58d73b6d",
+    "slot_hash": "a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "revise",
+    "note": "B uniquely fixes the clause break. Its rationale implies an obligatory introductory comma while A allows omission. The fingerprint describes a subject–verb boundary that no option tests.",
+    "findings": [
+      "Describe the introductory comma as valid here and identify the semicolon as decisive. Keep A’s explanation focused on the comma splice.",
+      "Update the fingerprint to describe the boundary between independent clauses and the verb–object break in C."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q16",
+    "item_hash": "07a2d74e66bd2d1f6f9893606a9e8aa7419523d39e0c45069c7855ec6fc2c44d",
+    "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "revise",
+    "note": "C is grammatical. The paired-record context, full-sentence options, comma-plus-and key, and subject–verb comma error closely mirror sat-3-r1-q16.",
+    "findings": [
+      "Rebuild the sentence pair and distractor set. Both items ask for a full-sentence pair about a map and another waterway record, use comma-and as the key, and place a comma between a subject and verb in A."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q26",
+    "item_hash": "f96df4245ee7a084b6cc35d1fc516175e852e79cd3d48c42994542521543b528",
+    "slot_hash": "8467017d228fff4f2d1f3e5b21bb7fda7bee773d136f6270e68438a7e005d6b2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4df44c0b0428215842d737c0a7d43b4a97e3f971",
+    "verdict": "revise",
+    "note": "B is best but omits which whistles yielded the lower second tone and states intent more broadly than the notes. Its rationale claims a qualification the option does not explicitly make.",
+    "findings": [
+      "Specify that reconstructed two-hole whistles could produce a lower second tone and that the experiment did not establish whether Dena intended it."
+    ]
+  }
+]

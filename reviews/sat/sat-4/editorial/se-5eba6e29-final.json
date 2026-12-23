@@ -1,0 +1,89 @@
+[
+  {
+    "item": "sat-4-r1-q18",
+    "item_hash": "ea0adb1e0a1ca3ee7da0fa2bdb4c7c6e2b6f942065c68f66da77138cc560b2d2",
+    "slot_hash": "15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "B and D both make valid sentences. B's semicolon joins independent clauses. A's distractor note blames a valid period for the error, which is the semicolon after the because-clause.",
+    "findings": [
+      "Replace B with an unmistakable clause-boundary error, such as a semicolon followed only by a because-clause, and rewrite its rationale and diagnostic. Keep D as the sole key and recheck C against the retained introductory-comma convention.",
+      "Fix A's diagnostic and note. The period ends a complete sentence with its appositive intact. The following semicolon wrongly separates an introductory dependent clause from its main clause."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q19",
+    "item_hash": "511cd40d24cc9c40ff8c9a71a36fc618e49f2d800f41da1eb05048783ee62502",
+    "slot_hash": "d32dea5181f502ab390d329d2a039b3c49beeb7c3ebdb68c0e67e0860f7ba432",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "A correctly completes the series after “how to.” The rationale for D discusses repeating “to,” but D is printed as “has spread.”",
+    "findings": [
+      "Replace D's rationale with the existing distractor diagnosis. “Has spread” is finite and cannot be the third base-form verb governed by “how to.”"
+    ]
+  },
+  {
+    "item": "sat-4-r1-q24",
+    "item_hash": "0af0ad90c8edcddd6f2fe0fd0363cfa753fc71cbe194605d96896d2b1d583874",
+    "slot_hash": "1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "pass",
+    "note": "C compares branches that all added tutoring. Their gains are 1,400 and 600, giving an 800-visit estimate. D's 900 is the post-period gap and includes a 100-visit baseline difference.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q16",
+    "item_hash": "bcd73d3a73777f8f0961ea782108aac478421ffdff5e7109feb203a405aefe07",
+    "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "B refers to “each reading,” but A can refer to “temperatures” from the preceding sentence. The rationale assumes only one antecedent is available.",
+    "findings": [
+      "Use a singular quantity in the setup, such as “a field team measures the water temperature in a shallow tide pool,” then retain “each reading.” Update the support and explanation to identify both singular agreement and object case."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q17",
+    "item_hash": "b62acb2c31aeec0d25da78077b17b948bb2070318b544527082dc0805e0ac780",
+    "slot_hash": "6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "revise",
+    "note": "A is correct alone. The passage of sat-3-r2-lower-q16 supplies the exact form “maps'” in another map-conservation and digitization context, cueing A over B, C and D.",
+    "findings": [
+      "Recast the stimulus around a different regular plural possessor in a different subject-appropriate setting. Make plural ownership explicit and regenerate the four apostrophe variants so the peer cannot supply the answer form."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q19",
+    "item_hash": "b2e1a31fc9d00e82081e3f0c3ff29d9d505c708ef8eb368a35c5ead2e80376a1",
+    "slot_hash": "071584ab2389303d0f6ca44339d789c7ba8aa958c2a8061c7d80b7beff90a2ef",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "5eba6e292e36a5c13cac7f1e589d1f13fe698520",
+    "verdict": "pass",
+    "note": "B shares can with borrow and consult. The print-studio item uses the same basic parallelism skill under “how to,” with different text, governing word and keyed option.",
+    "findings": []
+  }
+]

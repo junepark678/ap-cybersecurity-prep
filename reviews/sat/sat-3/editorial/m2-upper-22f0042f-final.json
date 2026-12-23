@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-upper-q07",
+    "item_hash": "dba77a8a3ee43e85f764178032d58354c146fb1e1c0a46869d1471f413f6151c",
+    "slot_hash": "c5ecc56c27761b16ac9930a014615ad70ca59408cff2df29aee23deb5c0d2dda",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "22f0042f721f2832db9087decbcb483ef7696c39",
+    "verdict": "pass",
+    "note": "The absolute changes are 4 and 2, giving the keyed response 2. Grid points and accessible coordinates agree, and the three modeled responses follow from the stated errors.",
+    "findings": []
+  }
+]

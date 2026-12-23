@@ -1,0 +1,42 @@
+{
+  "sat-4-m2-lower-q02": {
+    "choice": "C",
+    "observation": "Adding the printed equations cancels y and gives 3x = 15, so x = 5 and y = 11. The y-coordinate is a distinct distractor."
+  },
+  "sat-4-m2-lower-q06": {
+    "choice": "B",
+    "observation": "12 + 6x < 72 gives x < 10 within the stated nonnegative integer domain. Nine batches total 66 and ten total 72, so the boundary is unique."
+  },
+  "sat-4-m2-lower-q09": {
+    "choice": "B",
+    "observation": "The area is 1 × 11 = 11 cm². Only B gives the product. The perimeter would be 24, which does not appear among the choices."
+  },
+  "sat-4-m2-lower-q10": {
+    "choice": "D",
+    "observation": "Equating the expressions gives x² − 5x − 24 = (x − 8)(x + 3) = 0. Only 8 is positive, and −3 is the other intersection."
+  },
+  "sat-4-m2-lower-q11": {
+    "choice": "B",
+    "observation": "The marked points give (28 − 13)/(5 − 2) = 5 and W = 5t + 3, so W(9) = 48. SVG positions and data agree. Visible axes say x and y while the stem names t and W. Alt text calls a straight line a curve and omits variables and units. The long description supplies both points."
+  },
+  "sat-4-m2-lower-q15": {
+    "response": "7",
+    "observation": "Over an increase of 7 in x, 4x + 7y stays constant only if y falls by 4. Thus Q has y = 11 − 4 = 7. Substituting gives P = (−3, 11) and Q = (4, 7)."
+  },
+  "sat-4-m2-lower-q16": {
+    "choice": "B",
+    "observation": "f(5) = 31 and f(0) = 16, making the requested difference 15. Neither reversing the inputs nor treating (−2)² as negative is justified by the printed notation."
+  },
+  "sat-4-m2-lower-q17": {
+    "choice": "B",
+    "observation": "8x − 12 < 3x + 23 gives 5x < 35, or x < 7. Thus 6 is the greatest admissible integer. The strict boundary excludes 7."
+  },
+  "sat-4-m2-lower-q18": {
+    "response": "5.6",
+    "observation": "The positive intersection of y = x² and y = 4x + 9 occurs at x = 2 + √13 ≈ 5.60555. The other root is negative, and rounding to the nearest tenth gives 5.6."
+  },
+  "sat-4-m2-lower-q20": {
+    "choice": "A",
+    "observation": "The observer triangle gives mast height 24 sin 30° = 12 m. The cable is the hypotenuse with legs 12 m and 16 m, so its length is 20 m. The angle, distance, and level ground provide the needed dimensions."
+  }
+}

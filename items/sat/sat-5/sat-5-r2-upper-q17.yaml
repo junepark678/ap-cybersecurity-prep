@@ -1,0 +1,72 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: nested-parenthetical-punctuation
+  concept: paired-em-dash-boundaries-with-internal-comma
+  evidence_kind: nested-modifier-boundaries
+  direction: conventions-correctness
+passage:
+  kind: text
+  paragraphs:
+  - A mural team compared three cleaning solvents on test panels to find one that would lift dust
+    while leaving the paint unchanged. Only one solvent met both requirements. ______ was used for
+    the larger trial after conservators reviewed the results and recorded the test conditions.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 'That solvent—after a second test, an independent safety check—'
+  B: 'That solvent, after a second test, an independent safety check—'
+  C: 'That solvent—after a second test, an independent safety check, '
+  D: 'That solvent—after a second test an independent safety check—'
+key: A
+support:
+  quotes:
+  - That solvent—after a second test, an independent safety check—was used for the larger trial
+  convention: paired-em-dash-boundaries-around-interruption
+rationale:
+- type: paragraph
+  text: Choice A is correct. The interruption begins with an em dash and ends with a matching em
+    dash before the main verb was used. The appositive “an independent safety check” renames the
+    second test and is not a restrictive relative clause.
+- type: paragraph
+  text: Choice B is incorrect. A comma opens the interruption, but the em dash closes it; paired
+    boundaries must match.
+- type: paragraph
+  text: Choice C is incorrect. The comma closes the interruption even though it begins with an em
+    dash; paired boundaries must match.
+- type: paragraph
+  text: Choice D is incorrect. The appositive “an independent safety check” needs a comma after
+    “test.”
+distractors:
+- option: B
+  error: comma-dash-boundary-mismatch
+  note: A comma opens the interruption, but the em dash closes it; paired boundaries must match.
+- option: C
+  error: dash-comma-boundary-mismatch
+  note: The comma closes the interruption even though it begins with an em dash; paired boundaries must match.
+- option: D
+  error: missing-appositive-comma
+  note: The appositive “an independent safety check” needs a comma after “test.”

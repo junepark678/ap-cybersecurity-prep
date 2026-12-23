@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "17d4b321ef477af1fd5138ea3eecaca61af134c9a9c5fa6cdb405b15ca93ada9",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "revise",
+    "note": "The graph and alternative both give slope −2 and answer −4. The plotted endpoint (4, −2) presents a negative vertical clearance without defining a signed measure.",
+    "findings": [
+      "Replace ‘vertical clearance’ with a signed vertical position relative to a stated reference line, or shorten the plotted range and update its labels and text alternative so every shown clearance is nonnegative."
+    ]
+  }
+]

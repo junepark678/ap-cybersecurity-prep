@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-m2-upper-q22
+slot:
+  number: 22
+  module: m2-upper
+  domain: M-AM
+  skill: M-AM-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: graph
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: infer-shift-from-span-compare-left-ordinates
+  concept: nonlinear-equation
+  evidence_kind: graphical
+  direction: infer-then-compare-left-ordinates
+stem:
+- type: paragraph
+  text: Graph \(f(x)=(x-1)^2+5\) and \(L(x)=-5x+16\). For positive \(c\), the inputs where \(f(x)=L(x)+c\) differ by 8. When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
+rationale:
+- type: paragraph
+  text: >-
+    Choice D is correct. Setting the parabola equal to the third line gives
+    \(x^2+3x-(10+c)=0\). Its two roots are 8 units apart, so their difference
+    \(\sqrt{49+4c}\) is 8; therefore \(c=15/4=3.75\). Graph
+    \(y=(x-1)^2+5\), \(y=-5x+16\), and \(y=-5x+16+3.75\). The original
+    left intersection is \((-5,41)\), and the third graph's left intersection
+    is \((-5.5,47.25)\). Their y-coordinates differ by \(47.25-41=6.25\).
+- type: paragraph
+  text: >-
+    Choice A is incorrect. It reports the horizontal change between the two left crossings, \(|-5.5-(-5)|=0.50\), instead of comparing their y-coordinates.
+- type: paragraph
+  text: >-
+    Choice B is incorrect. It compares the right crossings: the original right ordinate is 6, and the third graph's is 7.25, so the change is 1.25.
+- type: paragraph
+  text: >-
+    Choice C is incorrect. It reports the inferred vertical translation, 3.75, without evaluating the changed left intersection.
+distractors:
+- option: A
+  error: reports-left-x-change
+  note: The left x-coordinate changes by \(|-5.5-(-5)|=0.50\), which is not the requested ordinate change.
+- option: B
+  error: compares-right-intersections
+  note: The right ordinate changes from 6 to 7.25, a change of 1.25.
+- option: C
+  error: reports-line-translation
+  note: Reports the inferred 3.75-unit line translation as the intersection ordinate change.
+skeleton: Infer a line translation from the distance between its two crossings, then compare the y-coordinates at the left crossings.
+params:
+  power: 2
+  p: 1
+  a: 5
+  m: 5
+  b: 16
+  gap: 8
+task: When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
+bindings:
+- in: stem
+  text: Graph \(f(x)=(x-<<p>>)^<<power>>+<<a>>\) and \(L(x)=-<<m>>x+<<b>>\). For positive \(c\), the inputs where \(f(x)=L(x)+c\) differ by <<gap>>. When the line shifts up by \(c\), by how much does the y-coordinate of its left crossing with the parabola increase?
+- in: path
+  text: (x-<<p>>)^<<power>>+<<a>>
+- in: path
+  text: -<<m>>*x+<<b>>
+- in: path
+  text: -<<m>>*x+<<b>>+3.75
+options:
+  A: '0.50'
+  B: '1.25'
+  C: '3.75'
+  D: '6.25'
+key: D
+calculator_path:
+- op: plot
+  expr: (x-1)^2+5
+  reads: The parabola has vertex (1, 5).
+- op: plot
+  expr: -5*x+16
+  reads: The intersections are (-5,41) and (2,6); select the one with smaller x-coordinate.
+- op: plot
+  expr: -5*x+16+3.75
+  reads: The intersections are (-5.5,47.25) and (2.5,7.25); select the one with smaller x-coordinate. The requested difference is 47.25-41=6.25.

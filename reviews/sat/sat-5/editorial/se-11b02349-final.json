@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "e50c3b6f1e73f2445d4cfa3ca45aab1b18d3bdba6d3f86a35bca411a24345a39",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "B. The compound subject denotes two records and requires plural passive agreement. A and D fail agreement, and C makes the records the agents.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "66b7accbfefe90858756fd08dbec9d2df0da6266087f586b70786fa90577ecfe",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "C. The mixed group-level results support a limited conclusion. A adds, B illustrates and D parallels, so each misstates the logical relation.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q25",
+    "item_hash": "69ab848d0360c0b8750493b4d4d01ff72ec264c0d82f04499e97ab7c210588ee",
+    "slot_hash": "b5c52a12c7faf155fba0e2f763bd669f3a44b94fc50c3cfc2087e34857e5698a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "A. Notes 2 and 3 connect job-role tagging with comparing hiring across occupations. B confuses sample geography with comparison scope. C narrows it and D introduces time.",
+    "findings": []
+  }
+]

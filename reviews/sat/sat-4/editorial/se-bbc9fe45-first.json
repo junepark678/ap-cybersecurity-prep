@@ -1,0 +1,33 @@
+{
+  "sat-4-r1-q22": {
+    "choice": "C",
+    "observation": "Singular revision takes makes and singular translated line takes retains. A and B each miss one agreement, and D leaves the main subject without a finite verb."
+  },
+  "sat-4-r2-lower-q21": {
+    "choice": "C",
+    "observation": "'Had the mesh kept' is inverted past perfect and pairs with 'would have recommended'; 'kept' is the past participle. The Wednesday finding leaves when the shift occurred unclear, although the grammar fixes the choice."
+  },
+  "sat-4-r2-upper-q16": {
+    "choice": "A",
+    "observation": "The identified lead researcher takes a supplementary relative clause set off with paired commas. B mixes punctuation, C adds an extraneous comma after the parenthesis, and D improperly places a closing comma after an unmarked clause."
+  },
+  "sat-4-r2-upper-q17": {
+    "choices": [
+      "B",
+      "D"
+    ],
+    "observation": "Both 'complete; therefore, a second clerk' and 'complete. Therefore, a second clerk' correctly delimit two independent clauses. Any concern about the causal inference applies equally to both."
+  },
+  "sat-4-r2-upper-q18": {
+    "choice": "A",
+    "observation": "The summaries are read, so the passive reduced clause 'When read side by side' modifies them. B and D wrongly make the summaries do the reading, and C cannot form the required clause."
+  },
+  "sat-4-r2-upper-q22": {
+    "choice": "B",
+    "observation": "B extends the tested comparison to the variable named in the next sentence, film thickness on the same cups. A changes cup design, C repeats the original comparison, and D substitutes time to room temperature for warmth after the same interval."
+  },
+  "sat-4-r2-upper-q23": {
+    "choice": "D",
+    "observation": "D preserves the tentative framing inference and maps better baseline condition to bends and fewer inspections to adjustments. A reverses the schedules, B claims causation, and C treats equal elapsed time as sufficient. The sentence before the blank already summarizes the same two factors."
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "7ad7ee3a7519a96be851aa01681f8c090e2151cad9ecde5e4966daba64f85aaa",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cce7ee9559d83a61b4456c1595aac9979352c7ad",
+    "verdict": "revise",
+    "note": "B gives the correct rates. The stem and options assess arithmetic from an experimental setup, with no central-idea judgment. The support quotes omit both time intervals needed to verify the rates.",
+    "findings": [
+      "For RW-I-01, ask which statement best captures the main experimental result. Use a key that synthesizes the smaller warming gain and the similar cooling losses, and rebuild the distractors as plausible misreadings of that result.",
+      "Add the source phrases establishing both observation intervals to the keyed support so the comparison is traceable to the passage."
+    ]
+  }
+]

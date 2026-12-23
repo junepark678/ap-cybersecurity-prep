@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "94faddb05f477b683f5f19222635464e1c08375160d56596ac10251cf25fc7eb",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "81585107e71822b80301717f236d8facb1a42409",
+    "verdict": "revise",
+    "note": "B = 9.0. The SVG and key agree. With sat-5-m1-q16, the two-point inversion gives the same 7-unit offset from x=2 and the same answer 9. Both numbers are choices in both items, so the earlier solve transfers.",
+    "findings": [
+      "sat-5-m1-q16 and this item both reduce to 2 + 7 = 9 after finding the rate, with 7 offered for omitting the anchor. Redesign the hopper task to ask which time–mass pair beyond the graph lies on the extension. Use four candidate pairs and verify that exactly one satisfies y=3x+5."
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "sat-4-m1-q01": "B. Adding gives 4x=20, so x=5 and y=2. The other pairs do not satisfy both equations.",
+  "sat-4-m1-q03": "B. The observed pass rates are 75% and 60%. Randomized assignment supports the within-study program conclusion, and the item gives no basis for extrapolation to all populations.",
+  "sat-4-m1-q09": "7.75. There are 8 participants and 4+12+16+30=62 completed tasks. The text alternative contains all four count-frequency pairs.",
+  "sat-4-m1-q10": "A. The two visible labels (1,4) and (4,13) establish slope 3, and extrapolating one step left gives 1. The SVG is straight and the labels match the text description. The description says curve, while the stem identifies it as a line. Zero is outside the graphic, so extrapolation is necessary.",
+  "sat-4-m1-q12": "C. Equating the displays gives x^2-3x-10=0, or (x-5)(x+2)=0. The positive root is 5 and its y-coordinate is 27. The printed equations use literal parentheses and a caret, but are intelligible.",
+  "sat-4-m1-q13": "D. For delta x=6, 3(6)+4 delta y=0, so delta y=-4.5. The question can be read as asking for the magnitude of the decrease, but the signed options establish the intended interpretation.",
+  "sat-4-m1-q16": "18. Substituting x=2y-1 gives 11y=33, so y=3, x=5 and 3x+y=18.",
+  "sat-4-m1-q18": "C. Combining the bounds gives -2.5<=x<12. The integers -2 through 11 inclusive total 14.",
+  "sat-4-m1-q19": "A. The SVG puts D on chord AC and shows perpendicular OD=15. The chord length in the stem is 16, so AD=8. Radius OA=sqrt(225+64)=17 and circumference is 34 pi. The description identifies the right angle and segments but could state outright that D is on AC, A and C are on the circle, and OD meets AC at D.",
+  "sat-4-m1-q20": "A if the target population is the 2000 library members, since (0.63-0.05)*2000=1160. The question calls the target residents, and the stem supplies neither a resident population nor a basis for inference to residents.",
+  "sat-4-m1-q21": "B. The roots are (3±sqrt(17))/2, and the smaller is approximately -0.5616, which rounds to -0.6.",
+  "sat-4-m1-q22": "D. Setting 4x+2=9 gives x=7/4 and 8x+6=20. The given input substitution is valid for every real x."
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "item": "sat-5-r2-lower-q16",
+    "item_hash": "f787ea106ad4cf47a69cc31338d52f617fef93649bc1399a017c5a8c97f1a5e1",
+    "slot_hash": "8ae4f980efd8f80c9b4f3bca801b38bba07a8c1d22c1a8a88a6f8e17122709e9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "pass",
+    "note": "A uniquely joins two independent clauses with a semicolon and sets off meanwhile with a comma. B breaks the while clause, C splices the clauses, and D gives a parallel action without support for an explanatory colon.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q22",
+    "item_hash": "68dc3999eb7ed977c9a9564320b4ec8fe99d7620d2bc58d8a2dd0a8342f67da1",
+    "slot_hash": "02ecd841508651ed099c6e92edc7fea393b04c6b6bd6464b965514423415bec6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "B introduces a measured outcome, but the passage nearly repeats the bus result verbatim and all choices are lowercase at the start of a sentence.",
+    "findings": [
+      "Replace the early result with context about the evaluation, such as what each measure was intended to capture. Save the faster-bus result for the sentence after the blank so it supplies a new example.",
+      "Capitalize all four transition choices so each can start the target sentence as printed."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q16",
+    "item_hash": "63b0f1f58e43ce7cd58ef2818196d448f379abe737610dac7408fffdfe6ac3ae",
+    "slot_hash": "28f474757ea56cb31dd5bdc9cf8582e32618e4deb64b79342135ecaa07e8e0a8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "A is correct, but sat-1-r2-lower-q16 repeats the same Although boundary and all four punctuation decisions. Sat-2-r1-q20 repeats the semicolon and colon eliminations.",
+    "findings": [
+      "Keep an introductory dependent-clause boundary, but move it into a sentence with a second plausible boundary, such as an embedded relative clause. Make the options vary where that clause closes so the earlier Although items do not eliminate all three distractors."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q17",
+    "item_hash": "625d2792e74fe080086cc29de00e50df7fe05d711d830bb62c8daf2081ff9cac",
+    "slot_hash": "5b7d6f3d38529ad190cc9190c7bfee41ae093a60271d8f2a2b34b3085e47050a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "A and D both close the interruption with a matching dash. D permits a restrictive which clause that identifies the safety test. The passage also leaves both requirements unstated.",
+    "findings": [
+      "Replace the relative clause in all choices with an appositive, such as “after a second test, an independent safety check.” Keep the missing internal comma in D and the mismatched delimiters in B and C. Update the rationale for D.",
+      "Name the two requirements, for example that the solvent lift dust and leave the paint unchanged. Refer to one solvent rather than one sample."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q19",
+    "item_hash": "ae755e2715e6c46549e4657735f79dd4bb8e0c1e93c15ef62b71cc5b9b78d4fe",
+    "slot_hash": "42c23145f1169f8941493682aa8b8e665e749c54f0d89841b8fade185e636154",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "A fits a past narrative and C can describe the copy’s current location. The singular postposed subject rules out B and D, but the completed check does not settle the time of the location.",
+    "findings": [
+      "Align the setup with a dated past account and tie the location to a bounded period. For example, place the copy on that shelf only during the 1996 inspection, then say it was moved into storage. Use nearby labeled boxes as the plural noun and update C’s rationale to cite the time limit."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q20",
+    "item_hash": "a992a52c6d5453961db19c5a0e1c9c4f03c4f1c460f5d13bbd5f5bc51c50d0b8",
+    "slot_hash": "4a9c5ea816c2a4456ed427c97e79e760191c679fefd51dd96dc6a172c475fc3e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "A and B are both grammatical. Before inspection began establishes the sequence with either slipped or had slipped. The earlier proof alone does not establish whether the slip was momentary or ongoing.",
+    "findings": [
+      "Anchor the earlier event to a later, dated inspection and give direct evidence of a single completed slip, such as a recording that shows one shift followed by no further movement. Replace simple-past A with a present-perfect alternative and revise the rationale to account for the explicit past frame and B’s completed aspect."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q21",
+    "item_hash": "28c9870c663fd73e10dde2d83ea6403974c65c1932c998b67f5da9d15dec356a",
+    "slot_hash": "5c937ed7248d65219bda0d8ef5bfb231f5cfdb6a4ddc3d276ba3727c48f1d78b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "pass",
+    "note": "C completes the inverted past counterfactual in the passive voice. A omits been, B adds a finite auxiliary after Had, and D leaves the perfect passive incomplete.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-upper-q24",
+    "item_hash": "e62f9d122cea1687c646e11c876d597352fb0282cfd470ede35e913b7f624d73",
+    "slot_hash": "d968ef2976587cebc5331f53c94228c372f52de65ef484b5982479d978fe1387",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "C draws the supported conclusion from the mixed results. The rationale for D compares the two metrics with each other instead of identifying what the final sentence would need to parallel.",
+    "findings": [
+      "Update the rationale and distractor note for D to explain that no earlier statement makes a comparable judgment about how well a prediction held up. The final sentence draws a conclusion from the stated result and prediction."
+    ]
+  },
+  {
+    "item": "sat-5-r2-upper-q26",
+    "item_hash": "0259fcd7292dcc6c07bbef228e6e85875fd0276d8b6f7bac8a943a4fb22c9e47",
+    "slot_hash": "99e9a2217fc42109e0a7894986eef2b19055faf0e4f15c2eaa53258c3e7ed0d1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a0f6c6cee82f6cafe371356685a2c8670ded7264",
+    "verdict": "revise",
+    "note": "C alone compares both diary-inventory pairs, but the court and street costumes establish a difference between productions. The evidence does not isolate a change over time in the same kind of costume.",
+    "findings": [
+      "Ask how the pairs document a contrast between costumes for the two productions. Revise C to say the 1912 diary omits the fabric and the inventory identifies a brocade robe. Carry the two-production scope through B and the rationale, and acknowledge that the 1928 diary supplies the garment description."
+    ]
+  }
+]

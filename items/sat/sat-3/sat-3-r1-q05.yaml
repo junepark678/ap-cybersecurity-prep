@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q05
+slot:
+  number: 5
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 60
+  subject_area: literature
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: function-of-opening
+  concept: retrospective-reframing
+  evidence_kind: chronological-contrast
+  direction: routine-to-loss
+passage:
+  kind: text
+  paragraphs:
+  - A short story opens with a baker measuring flour before dawn. The next paragraph describes the same
+    hands years later, sorting letters in a station after the bakery has closed. Only in the final paragraph
+    does the story explain that the letters were returned unopened after the baker's sibling moved abroad.
+stem:
+- type: paragraph
+  text: Which choice best describes the function of the opening in the text as a whole?
+options:
+  A: show that the baker has always preferred work to family relationships
+  B: suggest that the returned letters contain baking instructions
+  C: establish a routine that gains emotional meaning after the later loss is revealed
+  D: prove that the bakery closed because the baker stopped measuring accurately
+key: C
+support:
+  quotes:
+  - the same hands years later, sorting letters
+rationale:
+- type: paragraph
+  text: Choice C is correct. At first the measuring is an ordinary repeated task; the later account of
+    the sibling's departure lends the opening's routine a sense of what has since changed.
+- type: paragraph
+  text: Choice A is incorrect. The opening shows a work routine, but the later paragraphs do not establish
+    a lifelong preference over family.
+- type: paragraph
+  text: Choice B is incorrect. The letters are connected to the sibling's move, and nothing links their
+    contents to baking.
+- type: paragraph
+  text: Choice D is incorrect. The story gives no such cause for the closure; the opening presents careful
+    measuring.
+distractors:
+- option: A
+  error: unsupported-character-judgment
+  note: The opening shows a work routine, but the later paragraphs do not establish a lifelong preference
+    over family.
+- option: B
+  error: unsupported-object-link
+  note: The letters are connected to the sibling's move, and nothing links their contents to baking.
+- option: D
+  error: invented-cause
+  note: The story gives no such cause for the closure; the opening presents careful measuring.

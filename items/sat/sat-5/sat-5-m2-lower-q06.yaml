@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-lower-q06
+slot:
+  number: 6
+  module: m2-lower
+  domain: M-A
+  skill: M-A-01
+  difficulty: easy
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 55
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: solve-contextual-linear-equation
+  concept: inverse-operations
+  evidence_kind: symbolic-equation
+  direction: find-variable
+stem:
+- type: paragraph
+  text: A community garden has 113 beds in all. 5 beds are set aside for seedlings. If the remaining beds
+    are arranged in rows of 3 beds each, how many rows are there?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The equation is 3r + 5 = 113. Subtract 5 to get 3r = 108, then divide by 3
+    to get 36 rows. Checking, 3(36) + 5 = 113.
+- type: paragraph
+  text: 'Choice A is incorrect. Reports the 5 beds set aside as the number of rows, without converting beds to rows.'
+- type: paragraph
+  text: 'Choice B is incorrect. Divides the remaining beds by 3 twice: (113 − 5) ÷ 3 ÷ 3 = 12 rows.'
+- type: paragraph
+  text: 'Choice D is incorrect. Ignores the 5 beds set aside and counts complete rows from all 113 beds: 113 ÷ 3 = 37 remainder 2, so 37 rows.'
+distractors:
+- option: A
+  error: reports-reserved-beds
+  note: Reports the 5 beds set aside as rows without converting units.
+- option: B
+  error: divides-by-row-size-twice
+  note: 'Divides the remaining beds by 3 twice: (113 − 5) ÷ 3 ÷ 3 = 12 rows.'
+- option: D
+  error: ignores-seedling-reserve
+  note: 'Ignores the seedling reserve and counts complete rows from all 113 beds: 113 ÷ 3 = 37 remainder 2.'
+skeleton: Solve a one-variable linear equation by removing a constant term and dividing by the variable
+  coefficient.
+params:
+  perrow: 3
+  extra: 5
+  total: 113
+task: how many rows are there?
+bindings:
+- in: stem
+  text: A community garden has <<total>> beds in all. <<extra>> beds are set aside for seedlings. If the
+    remaining beds are arranged in rows of <<perrow>> beds each, how many rows are there?
+options:
+  A: '5'
+  B: '12'
+  C: '36'
+  D: '37'
+key: C

@@ -1,0 +1,34 @@
+[
+  {
+    "item": "sat-3-r2-upper-q06",
+    "item_hash": "6e05eb48b50103d52825638e7a032906c147f95506a9faaf060a0fdeac05ae65",
+    "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e38247734b4ac5227ebaf0971c69199b479e6bc7",
+    "verdict": "revise",
+    "note": "A is correct. It alone describes an outcome, and it closely restates the final sentence. The other choices ask why or how the engineer acted, undermining the frozen hard level. The support omits the target sentence and the fingerprint labels it motivation.",
+    "findings": [
+      "Replace at least two of B–D with plausible but textually incorrect descriptions of the outcome’s scope or significance. For example, one could claim the sentence establishes that isolated frequency bands were the only effective way to address the problem, an exclusivity the passage never tests.",
+      "Replace the background-only support with the independent-adjustment sentence and the final sentence, and recode the fingerprint direction as reporting an outcome that addresses both original problems."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "e50a000f3dbd16d1c1ece7d68430b53c26e5e675ac2375857d2799766a0f2797",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e38247734b4ac5227ebaf0971c69199b479e6bc7",
+    "verdict": "revise",
+    "note": "D follows from a shared calendar date and different departure dates. B’s distractor note repeats C’s sequencing objection, A’s says the labels name leaders, and the support omits the decisive departure-date contrast.",
+    "findings": [
+      "Rewrite B’s distractor note to explain that different departure dates imply different elapsed durations on the shared calendar date. Keep the sequencing objection with C.",
+      "Rewrite A’s distractor note to say the labels provide departure dates and cannot identify the leaders’ chosen pages. Replace the support about their original choices with the final sentence, which states both the common display date and the differing departure dates."
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q13
+slot:
+  number: 13
+  module: r1
+  domain: RW-I
+  skill: RW-I-03
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: bar-graph
+  seconds: 100
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: evaluate-prediction-absolute-and-relative
+  concept: compare-cover-reductions-across-plot-conditions
+  evidence_kind: paired-bar-graph-values-and-proportions
+  direction: dry-greater-in-absolute-and-relative-reduction
+passage:
+  kind: text
+  paragraphs:
+  - A field team tested whether lightweight covers conserve water around young plants. At dry and moist
+    plots, it placed one covered tray and one uncovered tray beside seedlings for the same interval.
+    The graph shows water lost from each tray. The team predicted that covers would reduce evaporation,
+    especially where soil was dry.
+stem:
+- type: paragraph
+  text: Which choice best evaluates the team's prediction using both the absolute and proportional reductions
+    in water loss when trays are covered? Use percentages rounded to the nearest whole percent.
+options:
+  A: The covers saved 24 mL in dry soil and 8 mL in moist soil. These savings represent 43% and 60%
+    of the losses without covers, so only the absolute amounts favor dry soil.
+  B: The covers saved 24 mL in dry soil and 8 mL in moist soil. These savings represent 57% and 40%
+    of the losses without covers, so both comparisons favor dry soil.
+  C: The covers saved 18 mL in dry soil and 12 mL in moist soil. The reductions were 43% and 60%, so
+    the stronger proportional effect occurred in moist soil.
+  D: The covers saved 22 mL in dry soil and 6 mL in moist soil. The reductions were 52% and 30%, so
+    both comparisons favor dry soil.
+key: B
+support:
+  quotes:
+  - At dry and moist plots, it placed one covered tray and one uncovered tray beside seedlings for the
+    same interval.
+  - The team predicted that covers would reduce evaporation, especially where soil was dry.
+rationale:
+- type: paragraph
+  text: Choice B is correct. Dry-soil trays lost 42 − 18 = 24 mL less with a cover, a reduction of about
+    57% of 42 mL. Moist-soil trays lost 20 − 12 = 8 mL less, or 40% of 20 mL. Both reductions support
+    the prediction, and the larger reduction in dry soil holds for both measures.
+- type: paragraph
+  text: Choice A is incorrect. Dividing 18 by 42 and 12 by 20 gives the fractions of water loss that
+    remain with covers. The fractions saved are their complements.
+- type: paragraph
+  text: Choice C is incorrect. The 18 mL and 12 mL are losses from covered trays. Savings require subtracting
+    these losses from the corresponding uncovered values. The prediction concerns relative effectiveness
+    across plots and requires no minimum percentage.
+- type: paragraph
+  text: Choice D is incorrect. Subtracting across soil conditions gives 42 − 20 = 22 mL for uncovered
+    trays and 18 − 12 = 6 mL for covered trays. Dividing those gaps by 42 and 20 gives about 52% and
+    30%, but those gaps cannot measure the effect of a cover within each soil condition.
+distractors:
+- option: A
+  error: compares-loss-remaining
+  note: Dividing 18 by 42 and 12 by 20 gives the fractions of water loss that remain with covers. The
+    fractions saved are their complements.
+- option: C
+  error: uses-covered-loss-as-savings
+  note: The 18 mL and 12 mL are losses from covered trays. Savings require subtracting these losses
+    from the corresponding uncovered values. The prediction concerns relative effectiveness across plots
+    and requires no minimum percentage.
+- option: D
+  error: compares-soils-within-treatment
+  note: Subtracting across soil conditions gives 42 − 20 = 22 mL for uncovered trays and 18 − 12 = 6
+    mL for covered trays. Dividing those gaps by 42 and 20 gives about 52% and 30%, but those gaps cannot
+    measure the effect of a cover within each soil condition.
+figure:
+  spec: figures/sat-4-r1-q13.fig.yaml
+  svg: figures/sat-4-r1-q13.svg
+  alt: 'Bar graph: Water lost from trays. The horizontal axis shows Plot condition, with the categories
+    Dry and Moist; the vertical axis shows Water lost (mL) from 0 to 50. It shows Covered and Uncovered.'
+  long_description: 'Covered by plot condition: Dry: 18; Moist: 12. Uncovered by plot condition: Dry:
+    42; Moist: 20.'

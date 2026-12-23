@@ -1,0 +1,50 @@
+[
+  {
+    "item": "sat-2-r1-q22",
+    "item_hash": "2a9a8bb5d927a2342622508977dfbcc4935c41919cabf3e4a9efb38d9121e3d2",
+    "slot_hash": "98d020c2c3ebe10666c3b81efbd0a3ba724bf440f2e47dfc8b7b5446c9dbd066",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "pass",
+    "note": "A matches plural measurements and the software’s requirement that conversion finish before comparison. B fails agreement, C shifts the time reference, and D conflicts with the acceptance rule. Revise q20 to remove the repeated completion cue.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q20",
+    "item_hash": "b11205e356cf563a08fa5aef02970b182f5a218bba61aafde6a013bc39ead0a2",
+    "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "revise",
+    "note": "A repeats q22’s “by the time” plus earlier completion solution and resembles sat-3-r2-lower-q20. Keep the hall records and test a present counterfactual. In the current explanation, B shifts to the narrator’s future and D lacks a prospective anchor.",
+    "findings": [
+      "The final sentence supplies the same “by the time” past anchor and had + participle answer as sat-2-r1-q22, with A keyed in both. The 1940 evidence also pre-eliminates the in-progress reading in C.",
+      "Sat-3-r2-lower-q20 shares the retrospective opening anchor and had + participle answer in A. Its present and future distractors reinforce the same selection strategy.",
+      "The B rationale should identify will complete as future relative to the narrator’s present, which clashes with the 1941 past reference. D’s would complete needs a prospective past viewpoint absent from this conclusion.",
+      "Retain the hall and archive context, but use a stated present condition contrary to fact and number-matched distractors that distinguish present hypothetical use, actual use, and an unrealized past use."
+    ]
+  },
+  {
+    "item": "sat-2-r2-upper-q21",
+    "item_hash": "3f3fb8ae344e5054d3787b4745c31d63413821b837ce7bafaa6284cc2c6de6c8",
+    "slot_hash": "73c261083feaf8187e15a7cd7f5d2becb1c9fa42bc7ddb969647f58421b739f8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "924d96df587194d76072c4f8e9de488e9d0ab7e2",
+    "verdict": "revise",
+    "note": "D is the sole singular verb, so one agreement check removes every distractor. Keep the nearer-singular case and add a coordinated case with a nearer-plural subject. Cross both forms in the options so both proximity decisions matter.",
+    "findings": [
+      "Literal substitution gives singular label show, have shown, and were showing in A–C. Their tense differences add no plausible competing reading once agreement is checked.",
+      "Sat-5-r2-upper-q19 similarly makes the simple-present singular form the only number match. It uses an additive phrase, while this item uses paired conjunctions, so the peer can transfer the shortcut even though the agreement rule differs.",
+      "Use two paired-conjunction clauses with opposite nearest-subject numbers and build four options by crossing singular and plural present forms for the two clauses. Keep the plural relative-clause noun as an attractor in one clause."
+    ]
+  }
+]

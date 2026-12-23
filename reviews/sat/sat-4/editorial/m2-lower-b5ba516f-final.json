@@ -1,0 +1,144 @@
+[
+  {
+    "item": "sat-4-m2-lower-q02",
+    "item_hash": "3e69f8ad18c54454ffec3dba98649a34d92496ffeb9a698a204c991c42ecd1d5",
+    "slot_hash": "863f32d2df1670634092c35e535ef8a9bb9266a7f1e1a233034ee635129b8821",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "revise",
+    "note": "C is correct. Same-route sat-4-m1-q01 already produces x=5 by canceling +y and −y from a two-equation system. Replace the target coordinate and regenerate choices.",
+    "findings": [
+      "Same-route sat-4-m1-q01 supplies the same x=5 through the same immediate elimination of +y and −y. Change the second right-hand side from −1 to 2 so x=6 and y=10. Recompute the choices as −6, 4.5, 6, and 10 and update the rationale."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q06",
+    "item_hash": "97c580663b2b3af2f8b4899763faf25a6f555fe1b4102c8e8e26ab7a771aca23",
+    "slot_hash": "664ac69b927c575de51eebf5a308b3c2eb966277b98187e1e404f973c041c186",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "pass",
+    "note": "B follows from 12+6x<72 and the stated integer domain. The distractors yield cutoffs 9, 11, and 12. The peer with the same residual uses an inclusive bound and asks for the unsolved model.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q09",
+    "item_hash": "e32d8e4141fd65c94c1a5aebafa6e1fc52db70c683990f46ab64af9fe229a3be",
+    "slot_hash": "852eefc4841c5251bcc0f709ab7f789f84ed348449d86ad61aeeffb820dae782",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "revise",
+    "note": "B is correct. The unit side makes the key a copied dimension. A assumes a side is zero and D adds an unsupported unit to perimeter, leaving only C as a straightforward misconception.",
+    "findings": [
+      "Use side lengths 2 and 11 cm so the area does not duplicate a printed side. Use 11 for copying a dimension, 13 for adding the dimensions, and 26 for confusing perimeter with area. Update the key value to 22, the rationale, and the calculator expression."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q10",
+    "item_hash": "d5531f0bbe7dd6cbbdcaa14b344fa1de77d126c810fda159f34863e4b2273997",
+    "slot_hash": "2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "pass",
+    "note": "D is the positive root of (x−8)(x+3)=0. The two supplied graph expressions agree at (8,36). A selects the negative root, B solves an altered equation, and C misreads the crossing.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q11",
+    "item_hash": "3cf63e3ed34253596aa35e6de755322aa34949a43f3dc7c5c5e64db2923411c8",
+    "slot_hash": "169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "revise",
+    "note": "B is correct. The SVG says x and y while the question uses t and W. The alt calls the line a curve and omits units. Sat-2-m2-lower-q02 choice A prints the exact model W=5t+3.",
+    "findings": [
+      "Label the SVG axes t (minutes) and W (kilograms). In the short alt and long description, identify the increasing straight line and use matching variables and units. Keep the plotted endpoints and labeled coordinate pairs available in the long description.",
+      "Sat-2-m2-lower-q02 choice A prints W=5t+3 verbatim as a candidate in a constant-rate filling problem. Use an unshared model such as W=7t+4, regenerate the SVG and both descriptions with points (2,18) and (5,39), and rederive every choice and explanation."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q15",
+    "item_hash": "8e1934363ff0ccf5fd1422f8dbffcf672397e6d3d43feb437ee24128574ba468",
+    "slot_hash": "1a7cd9317a3f17d4dec507dad9e185fc9e68d70599cb154cf60dc6cbed35982f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "pass",
+    "note": "The requested ordinate is 7. A 7-unit increase in x requires a 4-unit decrease in y. Substituting gives P=(−3,11) and Q=(4,7), and the three modeled wrong responses are distinct.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q16",
+    "item_hash": "cfb3ff7fe6fc3734ed0910ed6c248045dbddfd14144d6b8037bd8067ca67bc1f",
+    "slot_hash": "29e56139c3a590484d817ab7d611286de2fd4c062042a760f64c9b0e3beb91bb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "pass",
+    "note": "B follows from f(5)=31 and f(0)=16. The three modeled errors give 3, 21, and 27 as printed. The upper alternative shares a quadratic term but asks for a single output.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-m2-lower-q17",
+    "item_hash": "6f3b78f79b0e6d7bd2668cc88b77ef96e3e76c91ccbdaf8a916ccc6bc8e0fbe8",
+    "slot_hash": "a90a3df90173d40b2769c9d3d0df5afdb49b8966e98d664a9a5e12018beca1ee",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "revise",
+    "note": "B is correct. Sat-3-m1-q07 has the same controlling bound x<7, the same greatest integer 6, and all four choices in the same order.",
+    "findings": [
+      "Change the right-hand constant from 23 to 28. This gives x<8 and key 7. Recompute the incomplete-distribution, included-boundary, and wrong-divisor options as 6, 8, and 19 and update the rationale."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q18",
+    "item_hash": "94b3ef1e2e28c9bc142620a816212b39ffab07c4202330fea44b2c1e01884237",
+    "slot_hash": "e9c1c10359c49310ef4de2414a9e857282c2a9fd8c0f9b687efda6c86cd4187f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "revise",
+    "note": "5.6 is correct. The supplied graph step plots one difference curve but describes two plotted curves. The 2.0 distractor should name the difference parabola, whose axis is x=2.",
+    "findings": [
+      "Keep the plot x²−4x−9 and direct the reader to its positive x-intercept, approximately 5.6055. Use the same zero-of-the-difference approach in the rationale, or supply separate plot operations for y=x² and y=4x+9.",
+      "Specify that 2.0 is the axis-of-symmetry coordinate of y=x²−4x−9. The graph y=x² named in the current explanation has axis x=0."
+    ]
+  },
+  {
+    "item": "sat-4-m2-lower-q20",
+    "item_hash": "c8e817511a803e5ca528c23191978fe22c7c6a69e25b101d6464f1e324152655",
+    "slot_hash": "72acabc7c1338e9077290f3a5ddd9a90f4bcb5c9233fa7429e585607f72e7900",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "b5ba516f3e62b61440ab31d5c413ecd957372ec3",
+    "verdict": "pass",
+    "note": "A follows from a 12-meter height and cable legs 12 and 16. The distractors reproduce the sight length, sum the legs, and use an inverted sine ratio to obtain about 50.6.",
+    "findings": []
+  }
+]

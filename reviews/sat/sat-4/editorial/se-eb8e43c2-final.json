@@ -1,0 +1,44 @@
+[
+  {
+    "item": "sat-4-r2-upper-q19",
+    "item_hash": "17170453406f31a5635409e699a89d6b2b974734aef28bd27d0a3014939ed9ee",
+    "slot_hash": "9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "pass",
+    "note": "A is the base form in the mandative that-clause. B also conflicts with the plural subject, C shifts to a past or participial form, and D cannot serve as the verb of this that-clause.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q26",
+    "item_hash": "fe051dcb879561d7aa581fda325953975e659525425009e333d0f1991449bd31",
+    "slot_hash": "1e4129cbc2dde7ce6076d4e16ca1cadca7a94eee5be7b825c61f9adbd80c9fcf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "pass",
+    "note": "A gives the sample bowl, visitors moving between stalls, and continued availability of the traditional parcel. B falsely replaces the parcel, C misassigns the preference, and D omits the details.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q27",
+    "item_hash": "d53da137832b2664675f6d557782528bf811f6732aa5ca181e179054ecd0486f",
+    "slot_hash": "98b0e5468d3f7cf129b10406976836e72dd99f4340e232ea337546bb88d7cd8a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "eb8e43c2ba6e2ca1197960b0fd7c0dd56a455e17",
+    "verdict": "revise",
+    "note": "A and D both state the distinctive diagram placement and explicitly link it to connecting processes with events. The rationale attributes a two-way benefit to A and denies the benefit in D.",
+    "findings": [
+      "Rewrite D to give the supported placement detail while omitting the reading benefit. It currently says readers can connect ecosystem processes to events, which satisfies the same goal as A.",
+      "Make A and its rationale agree on the benefit stated. Base D’s explanation on what the replacement actually omits, and describe C as omitting scene-specific placement."
+    ]
+  }
+]

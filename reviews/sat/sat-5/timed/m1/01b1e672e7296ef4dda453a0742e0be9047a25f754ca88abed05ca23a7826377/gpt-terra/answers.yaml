@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: c59009f1e07658b12a1231a9db1f542dca075d3df313459d5609fd1c9491312d
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Adding 3 and dividing by 4 gives x > 6/4."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The marked values are 6 and 3, whose difference is 3."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Multiply 2.4 by 7 to get 16.8 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "A right angle is one quarter of 360 degrees, or 90 degrees."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Subtract 12 from 68 and divide by 4, giving 14 sessions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "5"
+  reasoning: "The positive square root of 25 is 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "3"
+  reasoning: "Slope is (13-1)/(5-1)=3."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Equating the expressions gives x²-x-20=0, with roots -4 and 5; both lie in (-5,6)."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "5"
+  reasoning: "The discounted price is 120, so the 6-dollar tax is 5% of 120."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Substitute x=4: 12+2y=46, so y=17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Expand and combine: 4x²+28x+49-3x²-6x-3=x²+22x+46."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "16/65"
+  reasoning: "Opposite and adjacent legs 16 and 63 give hypotenuse 65, so sine is 16/65."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Substitution gives x=4 and y=9, so x-2y=-14."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Among 40 registered participants, 19 completed the workshop."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The squared term has minimum zero, so c-4=9 and c=13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope is 28/4=7; increasing output from 31 to 52 requires 3 more input units, giving 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "58"
+  reasoning: "Equating costs yields x²-7x+10=0, so the smaller count is 2 and the cost is 58."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "-6"
+  reasoning: "The line is y=-2x+3; substituting into x+y=9 gives x=-6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The remaining area is 1050/5=210; 252-12-6h=210 gives h=5."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Random assignment supports causal estimation for volunteers with uncertainty; the random observational sample supports population association only."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "(p-q)²=(p+q)²-4pq=196-180=16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Let s=x+y and d=x-y. Solving gives s=11 and d=3, hence x=7, y=4, and xy=28."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

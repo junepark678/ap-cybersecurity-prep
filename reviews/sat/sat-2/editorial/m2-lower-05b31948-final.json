@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-2-m2-lower-q04",
+  "item_hash": "e6625434b4eaa1acc7dcba90893f3ed1f04a376b7f82579133ea6e2ebf6b7fa6",
+  "slot_hash": "4ef496265c81c66c378b74ee4f22ccfcd1c2ff907f0c4b24e82c3436f03ff826",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "05b319489accf62433bb085506bf159134b985c7",
+  "verdict": "pass",
+  "note": "C. Paired data give y=3.3x+1.5 and a day-5 prediction of 18 m. A uses day 4, B omits 1.5, and D repeats the last 4 m rise. The written fit, plot, evaluation, and accessible coordinates agree.",
+  "findings": []
+ }
+]

@@ -1,0 +1,75 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q17
+slot:
+  number: 17
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-shared-subject-compound-predicate
+  concept: shared-subject-compound-predicate-explicit-object
+  evidence_kind: clause-boundary
+  direction: punctuate-compound-predicate
+passage:
+  kind: text
+  paragraphs:
+  - During a survey of harbor records, archivists found that several shipping logs named the same
+    vessel differently. One clerk compared the dates in each log with port ______ against
+    newspaper reports. The paired checks helped archivists distinguish ships that shared similar
+    names.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: 'registers, another clerk checked the dates'
+  B: registers and then checked those dates
+  C: 'registers; the dates being checked'
+  D: 'registers, with another clerk checked the dates'
+key: B
+support:
+  quotes:
+  - with port registers and then checked those dates
+  - against newspaper reports
+  convention: compound-predicate-with-sequencing-adverb
+rationale:
+- type: paragraph
+  text: Choice B is correct. “and then checked those dates” shares the subject “One clerk” with “compared”
+    and makes “those dates” refer back to “the dates in each log”; no comma separates the compound
+    predicate.
+- type: paragraph
+  text: Choice A is incorrect. The comma alone joins the independent clauses “One clerk compared
+    ...” and “another clerk checked the dates.”
+- type: paragraph
+  text: Choice C is incorrect. “The dates being checked” is a phrase, not an independent clause
+    that can follow a semicolon.
+- type: paragraph
+  text: Choice D is incorrect. The preposition “with” cannot introduce the finite clause “another
+    clerk checked the dates.”
+distractors:
+- option: A
+  error: comma-splice
+  note: The comma alone joins the independent clauses “One clerk compared ...” and “another clerk
+    checked the dates.”
+- option: C
+  error: semicolon-before-fragment
+  note: “The dates being checked” is a phrase, not an independent clause that can follow a semicolon.
+- option: D
+  error: with-finite-clause
+  note: The preposition “with” cannot introduce the finite clause “another clerk checked the dates.”

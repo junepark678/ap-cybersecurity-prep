@@ -1,0 +1,68 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-m2-upper-q12
+slot:
+  number: 12
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: model-two-variable-capacity
+  concept: linear-inequality
+  evidence_kind: context-symbolic
+  direction: translate-upper-bound
+stem:
+- type: paragraph
+  text: A jeweler has 16 hours to fill an order that must include at least 4 necklaces. Each necklace takes 3 hours to make and each bracelet takes 2 hours to make. Which plan meets both limits?
+rationale:
+- type: paragraph
+  text: Choice A is correct. Four necklaces take 4×3=12 hours, and one bracelet takes 1×2=2 hours, for 14 hours total. This is within the 16-hour limit, and 4 necklaces meets the minimum order.
+- type: paragraph
+  text: Choice B is incorrect. Five necklaces and one bracelet take 5×3+1×2=17 hours, exceeding the 16-hour limit.
+- type: paragraph
+  text: Choice C is incorrect. Three necklaces and one bracelet take 3×3+1×2=11 hours, within the limit, but three necklaces do not meet the minimum order of four.
+- type: paragraph
+  text: Choice D is incorrect. Four necklaces and three bracelets take 4×3+3×2=18 hours, exceeding the 16-hour limit, even though the plan meets the minimum necklace order.
+distractors:
+- option: B
+  error: exceeds-time-limit
+  note: Five necklaces and one bracelet require 5×3+1×2=17 hours, above the 16-hour limit.
+- option: C
+  error: below-minimum-order
+  note: Three necklaces are one fewer than the required minimum of four, though the plan uses only 11 hours.
+- option: D
+  error: exceeds-time-limit-with-minimum-met
+  note: Four necklaces and three bracelets require 4×3+3×2=18 hours, above the 16-hour limit.
+skeleton: Evaluate proposed production plans against a labor limit and a minimum order.
+params:
+  bracelet_hours: 2
+  necklace_hours: 3
+  remaining_hours: 16
+  minimum_necklaces: 4
+task: Which plan meets both limits?
+bindings:
+- in: stem
+  text: A jeweler has <<remaining_hours>> hours to fill an order that must include at least <<minimum_necklaces>> necklaces. Each necklace takes <<necklace_hours>> hours to make and each bracelet takes <<bracelet_hours>> hours to make. Which plan meets both limits?
+options:
+  A: '4 necklaces and 1 bracelet'
+  B: '5 necklaces and 1 bracelet'
+  C: '3 necklaces and 1 bracelet'
+  D: '4 necklaces and 3 bracelets'
+key: A

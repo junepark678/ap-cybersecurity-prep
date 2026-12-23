@@ -1,0 +1,59 @@
+[
+  {
+    "item": "sat-5-m2-lower-q01",
+    "item_hash": "77a3a68fb2bab0438f356d8eb0a6e1ed5b0e4208fda5493e483f234b37cf7d0b",
+    "slot_hash": "a56955bef641ce9615c160157fc322cd17e5933bda340e329d525fe19a4877f3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "pass",
+    "note": "B. The plotted and described vertex is (3, −2). A takes the bottom axis tick, C takes the left endpoint’s output, and D takes the vertex input. Peer minima and marked output values differ.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-lower-q05",
+    "item_hash": "4df1d5a7de89ce0305c93eaa0e4ec3c873608d87ed2c41bb3fec5320b99a7f3f",
+    "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "revise",
+    "note": "A is correct: √121 − 3 = 8. B adds 1 after solving, and C silently changes the 3 to 2. Replace these with results of identifiable modeling or algebra errors and align the distractor tags.",
+    "findings": [
+      "B = 9 and C = 10 are consecutive filler. Replace B with 14 for adding the offset to 11 and C with 27.25 for interpreting 121 as the perimeter and computing 121 ÷ 4 − 3. Update both rationales and error tags to match.",
+      "D = 11 is the square root of 121. Rename its reports-radicand tag to reports-side-length to match the valid rationale."
+    ]
+  },
+  {
+    "item": "sat-5-m2-lower-q06",
+    "item_hash": "43b576bb861925d12f56fe31e48dffcaf59929bed5b5df2f5102b6fd4c0b0924",
+    "slot_hash": "eab77c86909adfb68873f8910f8d86c754aa0b82ae60c662752b49b2cba50118",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "pass",
+    "note": "C. (113 − 5) ÷ 3 = 36. A copies the seedling count, B divides twice, and D counts complete rows from all 113 beds. The closest peer uses the same coefficients with a different total.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-lower-q14",
+    "item_hash": "2994124071622a8333235ee5acc4c159145452f326a347ab85284dda33168c0c",
+    "slot_hash": "099bc42249a715212ef204376faca18004c010491bbcd52a1d8555051e6ecf6c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "863a01647238ebabdec22b1aba960ab18003621d",
+    "verdict": "revise",
+    "note": "C = 37/35 is correct. sat-3-m2-lower-q03 labels the same sides BC = 12, CA = 35, and AB = 37, supplying the missing hypotenuse and supporting A and B as well. Use a different triple.",
+    "findings": [
+      "sat-3-m2-lower-q03 supplies AB = 37 for the identical labelled 12–35–37 triangle. Use BC = 33 and CA = 56 with AB unlabelled, then set A = 33/65, B = 56/65, C = 65/56, and D = 65/33. Update the stem, figure, text alternative, bindings, key rationale, and distractor rationales together."
+    ]
+  }
+]

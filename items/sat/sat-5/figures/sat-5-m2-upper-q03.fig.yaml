@@ -1,0 +1,32 @@
+schema_version: 1
+id: sat-5-m2-upper-q03
+kind: geometry
+title: Right triangle
+scale: 30
+to_scale: false
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: B
+  x: 12
+  y: 0
+  label: B
+- id: C
+  x: 0
+  y: 4
+  label: C
+segments:
+- from: A
+  to: B
+- from: A
+  to: C
+  label: '5'
+- from: B
+  to: C
+angles:
+- at: A
+  from: B
+  to: C
+  right: true

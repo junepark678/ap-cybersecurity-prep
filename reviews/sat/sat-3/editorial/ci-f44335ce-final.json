@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-r2-upper-q06",
+    "item_hash": "09bf8424c02dbee27cfb12b538903c58d1196d261b8024fcdb54db0575930ef7",
+    "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "f44335ce67e9c0463bc9b1d3b6c2ee9340c0a8e6",
+    "verdict": "revise",
+    "note": "A and its support are sound. The final sentence explicitly supplies both halves of A, and B–D each contradict or add a fact. The choices give too little close reading for the frozen hard slot.",
+    "findings": [
+      "Make the outcome inferable from concrete listening results, then give the wrong choices a true part of the result and vary its attribution or scope. Preserve one fully supported sentence function for the hard slot."
+    ]
+  }
+]

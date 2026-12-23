@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-lower-q24
+slot:
+  number: 24
+  module: r2-lower
+  domain: RW-E
+  skill: RW-E-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 50
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: transition-choice
+  concept: prototype-finds-strength-limit-despite-fit
+  evidence_kind: design-test-and-result
+  direction: concession-to-revision
+passage:
+  kind: text
+  paragraphs:
+  - A theater workshop measured its stage door and designed hinged panels that would fit through it
+    and fold flat between shows. The crew built a cardboard model of a panel for an initial test. It
+    passed easily through the doorway, and it folded to the required size. ______ the crew decided to
+    revise the design after a performer brushed against the freestanding model and it toppled.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical transition?
+options:
+  A: As a result,
+  B: Likewise,
+  C: Nevertheless,
+  D: For instance,
+key: C
+support:
+  quotes:
+  - It passed easily through the doorway, and it folded to the required size.
+  - the crew decided to revise the design
+  - it toppled
+rationale:
+- type: paragraph
+  text: Choice C is correct. “Nevertheless” marks a decision that might seem unexpected after the panel
+    met both size requirements. A separate problem with stability explains the decision.
+- type: paragraph
+  text: Choice A is incorrect. Meeting the size requirements gave the crew no reason to revise the design.
+    The later stability problem prompted the revision.
+- type: paragraph
+  text: Choice B is incorrect. A decision to revise the panel does not parallel either successful test.
+- type: paragraph
+  text: Choice D is incorrect. The model’s instability does not illustrate how it fit through the door
+    or folded flat.
+distractors:
+- option: A
+  error: result-for-concession
+  note: Meeting the size requirements gave the crew no reason to revise the design. The later stability
+    problem prompted the revision.
+- option: B
+  error: parallel-for-concession
+  note: A decision to revise the panel does not parallel either successful test.
+- option: D
+  error: illustration-for-concession
+  note: The model’s instability does not illustrate how it fit through the door or folded flat.

@@ -1,0 +1,13 @@
+{
+  "sat-3-m2-upper-q08": "C. Distribution and collection give −10x≤4, so division by −10 reverses the sign and gives x≥−2/5.",
+  "sat-3-m2-upper-q09": "C. The displacements are 3 and 4, so the squared radius is 9+16=25 and the area is 25π.",
+  "sat-3-m2-upper-q10": "D. The factors in x−5 are (x−5−9)(x−5−17), so the solutions are 14 and 22. The requested root is 22.",
+  "sat-3-m2-upper-q13": "C. Coefficient equations p+2q=6 and 2p−q=2 give p=q=2. The target is 2(x−2)+2(3x+1)=8x−2.",
+  "sat-3-m2-upper-q15": "C under the intended linear extension. The SVG and text agree on (−4,−15) and (0,1), so f(x)=4x+1, k=4, and 8x+5=19 gives x=1.75. The plotted stroke ends at x=0 and the description calls these ends, although the calculation needs f(2) and f(3.5). This can read as a domain restriction.",
+  "sat-3-m2-upper-q16": "B. f(4)=56 gives k=12 and f(6)=88 independently gives k=12. Then f(x)=(x+3)²+7. The second value is redundant but consistent.",
+  "sat-3-m2-upper-q17": "−5/16. The system gives (4,−3), and scaling it in the target equation gives 28k−12k=−5. The nonzero coefficient makes k unique.",
+  "sat-3-m2-upper-q18": "3. If u=4, x=3 passes both signs. If u=−4, the positive candidate x=1 fails x+u>0. The negative candidates fail x>0.",
+  "sat-3-m2-upper-q19": "1. The chart and its text agree on counts 2,3,1 at 2,5,8 hours. The total must rise from 27 to 30, so the corrected value is 5. The six deviations sum to 6. The axes and bar labels make the discrete frequencies clear.",
+  "sat-3-m2-upper-q20": "C. Both base angles of RST are 66°, so its angle at R is 48°, as is the vertical angle in PQR. P+Q=132 and Q=P+28 give Q=80.",
+  "sat-3-m2-upper-q21": "D. With r=4 the equation is 10x−11=12x+22, giving x=−33/2 and 4x+9=−57. The stem separately commands finding r=10/3 for no solutions. This result is unused and the opening 'Find r and then evaluate' makes it sound required despite the choices checking only the r=4 case."
+}

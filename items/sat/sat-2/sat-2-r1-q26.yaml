@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-2
+id: sat-2-r1-q26
+slot:
+  number: 26
+  module: r1
+  domain: RW-E
+  skill: RW-E-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: notes
+    graphic: none
+  seconds: 75
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: goal-directed-synthesis
+  concept: radio-project-purpose-access
+  evidence_kind: selected-notes
+  direction: integrated-purpose
+passage:
+  kind: notes
+  lead: 'A student is writing a short museum label about a community radio project:'
+  notes:
+  - The project began in 2018 to record oral histories from the valley’s towns, preserving residents’
+    accounts for future listeners.
+  - Volunteers have recorded 140 interviews in four languages, creating a substantial collection that
+    reflects the valley’s linguistic range.
+  - The archive is available without charge at the regional library and online.
+stem:
+- type: paragraph
+  text: The student wants the label to explain the project’s purpose and show how the resulting archive
+    can be accessed. Which choice best uses relevant information from the notes to accomplish this goal?
+options:
+  A: The project began in 2018 to record valley oral histories; its free archive can now be consulted
+    at the regional library or online.
+  B: The archive is free to consult at the regional library and online, where visitors can explore materials
+    assembled by the community radio project.
+  C: The project began in 2018 to record oral histories from the valley’s towns, preserving residents’
+    accounts for future listeners.
+  D: Volunteers have recorded 140 interviews in four languages, creating a substantial collection that
+    reflects the valley’s linguistic range.
+key: A
+support:
+  notes:
+  - 1
+  - 2
+  - 3
+rationale:
+- type: paragraph
+  text: Choice A is correct. The sentence states why the project began and where readers can access the
+    collection, while the interview count and languages describe what it produced.
+- type: paragraph
+  text: Choice B is incorrect. This identifies access points but leaves out why the project began.
+- type: paragraph
+  text: Choice C is incorrect. This gives the project’s goal but not how readers can consult its archive.
+- type: paragraph
+  text: Choice D is incorrect. The interview total and languages describe the archive but omit the project’s
+    purpose and access.
+distractors:
+- option: B
+  error: access-only
+  note: This identifies access points but leaves out why the project began.
+- option: C
+  error: purpose-only
+  note: This gives the project’s goal but not how readers can consult its archive.
+- option: D
+  error: output-without-purpose
+  note: The interview total and languages describe the archive but omit the project’s purpose and access.

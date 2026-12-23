@@ -1,0 +1,73 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r1-q18
+slot:
+  number: 18
+  module: r1
+  domain: RW-S
+  skill: RW-S-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: punctuate-nested-supplement
+  concept: supplement-inside-dependent-clause
+  evidence_kind: archive-description
+  direction: qualification
+passage:
+  kind: text
+  paragraphs:
+  - A city archive offers readers a searchable transcript of a handwritten harbor log as well as a facsimile
+    of the same document. Because the ______ preserves the position of every handwritten note, historians
+    can use it to tell which entries a later reader marked.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+options:
+  A: facsimile, unlike the transcript
+  B: facsimile, unlike the transcript,
+  C: facsimile—unlike the transcript,
+  D: facsimile, unlike the transcript;
+key: B
+support:
+  quotes:
+  - Because the ______ preserves the position of every handwritten note, historians can use it
+  convention: paired-punctuation-for-nonessential-supplement
+rationale:
+- type: paragraph
+  text: Choice B is correct. The two commas enclose the comparison “unlike the transcript.” Removing
+    it leaves the opening clause with “the facsimile” as the subject of “preserves.”
+- type: paragraph
+  text: Choice A is incorrect. The comma after “facsimile” opens an interruption. A matching comma is
+    needed after “transcript” before the verb “preserves.”
+- type: paragraph
+  text: Choice C is incorrect. A dash and a comma cannot serve as the matching pair around the inserted
+    comparison here.
+- type: paragraph
+  text: Choice D is incorrect. A semicolon would separate the subject of the opening dependent clause
+    from its verb and leave the comparison without a closing comma.
+distractors:
+- option: A
+  error: missing-closing-comma
+  note: The comma after “facsimile” opens an interruption. A matching comma is needed after “transcript”
+    before the verb “preserves.”
+- option: C
+  error: unpaired-dash
+  note: A dash and a comma cannot serve as the matching pair around the inserted comparison here.
+- option: D
+  error: semicolon-splits-subject
+  note: A semicolon would separate the subject of the opening dependent clause from its verb and leave
+    the comparison without a closing comma.

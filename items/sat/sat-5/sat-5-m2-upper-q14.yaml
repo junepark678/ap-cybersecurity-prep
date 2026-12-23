@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q14
+slot:
+  number: 14
+  module: m2-upper
+  domain: M-GT
+  skill: M-GT-03
+  difficulty: hard
+  pretest: true
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: figure
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
+fingerprint:
+  task_shape: altitude-projection-cosine
+  concept: right-triangle-altitude-relations
+  evidence_kind: diagram-side-lengths
+  direction: find-trigonometric-ratio
+stem:
+- type: paragraph
+  text: In right triangle ABC, angle C is a right angle. The altitude CD meets hypotenuse AB at D. The figure shows AD = 4 units and DB = 9 units. What is the value of cosine A?
+- type: figure
+rationale:
+- type: paragraph
+  text: Choice C is correct. First AB=AD+DB=4+9=13. The leg adjacent to A satisfies AC²=AB·AD=13·4=52, so AC=2√13. Therefore cos A=AC/AB=2√13/13. The other leg satisfies BC²=AB·DB=13·9=117, so BC=3√13; then AC²+BC²=52+117=169=AB², confirming the triangle.
+- type: paragraph
+  text: Choice A is incorrect. The leg opposite A satisfies BC²=AB·DB=13·9=117, so BC=3√13. Using it over the hypotenuse gives 3√13/13, the sine of A.
+- type: paragraph
+  text: Choice B is incorrect. It uses the projection AD=4 as though it were the adjacent leg AC, giving 4/13 instead of first finding AC²=AB·AD.
+- type: paragraph
+  text: Choice D is incorrect. It uses the altitude CD=6 as the adjacent side and divides by AB=13, giving 6/13.
+distractors:
+- option: A
+  error: uses-opposite-leg
+  note: The leg opposite A satisfies BC²=AB·DB=13·9=117, so BC=3√13; using it over the hypotenuse gives 3√13/13.
+- option: B
+  error: uses-projection-as-leg
+  note: It uses the projection AD=4 as though it were the adjacent leg AC, giving 4/13 instead of first finding AC²=AB·AD.
+- option: D
+  error: uses-altitude-as-adjacent-leg
+  note: It uses the altitude CD=6 as the adjacent side and divides by AB=13, giving 6/13.
+skeleton: Use hypotenuse segments to derive a leg, then form the cosine ratio.
+params:
+  left: 4
+  right: 9
+task: What is the value of cosine A?
+bindings:
+- in: stem
+  text: In right triangle ABC, angle C is a right angle. The altitude CD meets hypotenuse AB at D. The figure shows AD = <<left>> units and DB = <<right>> units. What is the value of cosine A?
+- in: figure
+  at: title
+  text: Right triangle altitude
+- in: figure
+  at: segments.ad.label
+  text: '4'
+- in: figure
+  at: segments.db.label
+  text: '9'
+options:
+  A: 3√13/13
+  B: 4/13
+  C: 2√13/13
+  D: 6/13
+key: C
+figure:
+  spec: figures/sat-5-m2-upper-q14.fig.yaml
+  svg: figures/sat-5-m2-upper-q14.svg
+  alt: 'Diagram: Right triangle altitude. It shows 4 labelled points, 5 segments and 1 marked angle. It is not drawn to scale.'
+  long_description: The labelled points are A, D, B and C. Segment AD is labelled 4. Segment DB is labelled 9. Segment CA has no label. Segment CB has no label. Segment CD has no label. Angle ACB is marked as a right angle. The figure is not drawn to scale.

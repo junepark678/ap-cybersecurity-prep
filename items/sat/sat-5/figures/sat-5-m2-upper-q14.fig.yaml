@@ -1,0 +1,41 @@
+schema_version: 1
+id: sat-5-m2-upper-q14
+kind: geometry
+title: Right triangle altitude
+scale: 16
+to_scale: false
+points:
+- id: A
+  x: 0
+  y: 0
+  label: A
+- id: D
+  x: 4
+  y: 0
+  label: D
+- id: B
+  x: 13
+  y: 0
+  label: B
+- id: C
+  x: 4
+  y: 6
+  label: C
+segments:
+- from: A
+  to: D
+  label: '4'
+- from: D
+  to: B
+  label: '9'
+- from: C
+  to: A
+- from: C
+  to: B
+- from: C
+  to: D
+angles:
+- at: C
+  from: A
+  to: B
+  right: true

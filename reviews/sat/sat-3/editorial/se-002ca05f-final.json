@@ -1,0 +1,198 @@
+[
+  {
+    "item": "sat-3-r1-q19",
+    "item_hash": "118471f38c1702de88180a104b11f267d0eef327a9a4c80d1dd6e8fb969ef846",
+    "slot_hash": "0625e463452d12c0622306aeb8cb9713e0a249b2cb5dec40ec75273b96cad1df",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "pass",
+    "note": "D joins two independent clauses. A splices them with a comma, B introduces a dependent because-clause, and C puts a participial phrase after the semicolon.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r1-q24",
+    "item_hash": "721e2bc4a344f8e76a6b61962fb39e7c32f914988e0c458cc9f5bc99fac9ce1a",
+    "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "C, Therefore, links the acidity confound to controlling it. The rationale wrongly treats that transition as a claim that phosphate caused the difference.",
+    "findings": [
+      "Key C and explain that the need for a cleaner test follows from the acidity confound. Explain that Even so would concede a prior fact, whereas the immediately prior sentence gives the reason for the test.",
+      "Vary the ending if retaining the frog study in sat-3-r2-upper-q23. For a genuine concession, move the new test after a claim that the repeat already convinced the team and make the last sentence explicitly counter that expectation. Rebuild the options around that relation."
+    ]
+  },
+  {
+    "item": "sat-3-r2-lower-q18",
+    "item_hash": "9d262403f58bfe89b2da7c4426b67722ccd1bcbb9f55393d4b239bc25aa9eebf",
+    "slot_hash": "4f477f8bbc22915c7ce33628c95a78fe7671cd333fa603719990527a64db639a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "B correctly closes the interruption. The rationale for D misplaces the later even-though clause and misses the actual break before the subject’s predicate.",
+    "findings": [
+      "For D, show that the period strands 'The ridge listeners' and leaves 'still heard' without its subject. Describe the even-though clause as contrasting the courtyard’s muffled sound with the ridge listeners’ experience.",
+      "Use 'quiet at the ridge' or make the signal 'faint but recognizable' if revising the passage, so low volume and intelligibility can coexist clearly."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q16",
+    "item_hash": "8f005058a96d5a99631af13fc5e0452930a6415fc3d933e707426d436107912e",
+    "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "D correctly sets off the modifier. It is a participial phrase, and the item repeats Form 3’s earlier noun-plus-past-participial interruption and comma trap.",
+    "findings": [
+      "Change the convention and distractor label from appositive to supplementary past-participial modifier. To vary the solution, move the blank to a boundary where the choice turns on whether the following material is a clause, or write a restrictive modifier that identifies which of two same-period plans is displayed."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q17",
+    "item_hash": "9514b1b9997e827c88b3d50a4deb0ff6981ebafba9cad73d26f9ab64f273627c",
+    "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "C is the only semantically coherent completion. The comma and relative-clause boundary are fixed, so the operative tests are agreement, finiteness and units.",
+    "findings": [
+      "For the frozen RW-S-01 slot, redesign the alternatives so the decision actually depends on placing and punctuating a supplementary modifier for the proportion. Use percentage points consistently across the alternatives and retain the mixed-measure attachment challenge."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q18",
+    "item_hash": "ae5570df600985b58fd1b23cbae9df2e66772f374763dc7fe04b705bda9d5971",
+    "slot_hash": "1cd9b7e3d3ddecb1333bc5370318098360ad88d0dadb03bf8867a7e289352747",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "A is the valid choice as printed. The rationale overstates that direct questions need a colon and misidentifies C’s lone comma as a missing closing comma.",
+    "findings": [
+      "Say a colon works after this complete lead-in. For B, identify the unclosed supplementary clause. For C, explain that a lone comma before 'copy' improperly splits the subject from its predicate and that a supplementary reading requires paired commas."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q19",
+    "item_hash": "02e89b06de3e6445402911e471a46f17b1ee7eeeee4ddf1eb2e378884a242a0a",
+    "slot_hash": "d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "B agrees with sequence and uses from collecting. D actually uses 'to collect'; its rationale describes a different construction. The along-with scaffold recurs in Form 5.",
+    "findings": [
+      "For A, identify 'sequence' as singular without calling 'a final inspection' plural-sounding. For C and D, explicitly contrast the printed 'to collect' with 'from collecting'.",
+      "If revising the item, keep the complement decision and replace the 'singular head, along with …' frame with a different agreement construction to avoid sat-5-r2-upper-q19’s scaffold."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q20",
+    "item_hash": "ef357b68161cc7035a1d95f077f0593c40d54b0125b51ba8280f2d7b178cacf2",
+    "slot_hash": "63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "D is grammatical, but sat-3-r2-lower-q16 uses the same plural-subject choice scaffold in the same order: singular present, nonfinite, singular perfect, plural present.",
+    "findings": [
+      "Rebuild the four choices around a different Form, Structure, and Sense decision, or change the head number and option mechanisms so the earlier plural-subject solution and elimination order cannot be carried over. A new vocabulary setting alone leaves the duplication."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q22",
+    "item_hash": "f5f9ce8a732d6212b1ee3490bacf2c6b5b8230ba53219319e389fb69403d973d",
+    "slot_hash": "29e93ab3679ef2f51f7e52de11d6c861985474be092770a85f3cb131d0e06004",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "pass",
+    "note": "B signals that the limited identification still allows a qualified catalog description. The other transitions would need an example, a parallel case, or a specified temporal anchor.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q23",
+    "item_hash": "7d54361244badd7f40c3bcd6bc62845ebc63d5476d292d2c60571a8b97740569",
+    "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "C correctly links uncertainty to a follow-up. The rationale counts temperature as a third explanation while the passage says either and both. The transition recurs with the same option roles.",
+    "findings": [
+      "Name insect abundance and frog movement explicitly as the two unmeasured candidates, and clarify whether the follow-up should match or measure night temperature too.",
+      "Differentiate the reasoning from sat-3-r1-q24 and sat-2-r2-upper-q25, for example by giving a counter-expectation and asking for a concession rather than another uncertainty-to-follow-up result. Change the order and roles of the distractors shared with sat-3-r1-q23."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q24",
+    "item_hash": "8f34a9f5e076ea50da9fa74dc9def0ce87a89c23029ca6d96857d8793e4c8946",
+    "slot_hash": "f0136802df096048695c06ccd9c5ac1e149600050ea14017d674fe049bcc2b2e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "C explicitly combines the sources, but B also works: the conclusion results from matching locations to the ordered cards. The rationale wrongly limits result transitions to events.",
+    "findings": [
+      "Replace B with a transition that requires a temporal relation missing here, such as 'In the meantime,' and explain that neither record alone establishes the order of named stops."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q26",
+    "item_hash": "3d0cbb3d7576c96d7224d78d2192ec7e14ee7ffb4bf1be80ff59d78f0cc5bb9a",
+    "slot_hash": "728aa220c79417d2d0595789f95a22775ce76da4c8ed4034538a021482058e30",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "B is best, but a rise followed by a decline does not establish a temporary between-pond difference. The notes also describe shared weather and different rainfall.",
+    "findings": [
+      "Specify that the two ponds began at comparable algae concentrations and returned to comparable levels by day five, and say temperatures were similar but rain or runoff was local.",
+      "Explain that a one-event comparison without randomization leaves runoff causation unresolved and without nutrient data cannot isolate nutrients. For D, use the observed return to baseline and state that the comparison cannot confirm a runoff effect."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q27",
+    "item_hash": "0ecf59a0f2fc7dc89373e267cdf13a02de877b6cb45b3b38bbe4f4b77a2bc757",
+    "slot_hash": "def58ed920f0c4885d2afe241c455e6d862d7c94d10a5a967f12253e704c5683",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "002ca05f7c4d5f6484c10dd91dcaf9c488372f26",
+    "verdict": "revise",
+    "note": "C is correct. D correctly pairs the marker reset with the upright result, contrary to both its rationale and its distractor note.",
+    "findings": [
+      "Retain D if desired and explain its single flaw: the notes document flow after storms, while D asserts year-round flow. Credit both of D’s repair/outcome pairings."
+    ]
+  }
+]

@@ -1,0 +1,78 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: complete-with-relationship-adjective
+  concept: mural-designer-attribution-evidence
+  evidence_kind: dating-and-workshop-authorship-evidence
+  direction: distinguish-designer-from-executor
+passage:
+  kind: text
+  paragraphs:
+  - Pigment analysis dates a mural to 1518 or later. A preparatory sketch signed by a workshop master
+    matches its unusual design. Assistants routinely painted his designs, and no record identifies
+    the mural’s painter. The curator judged the evidence for the designer’s identity ______.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: stronger than that for the painter's identity
+  B: weaker than that for the exact date of execution
+  C: no more persuasive than that for the painter's identity
+  D: sufficient also to identify which assistant applied the paint
+key: A
+support:
+  quotes:
+  - A preparatory sketch signed by a workshop master matches its unusual design.
+  - Assistants routinely painted his designs
+rationale:
+- type: paragraph
+  text: Choice A is correct. The signed sketch directly connects the master to the mural's unusual
+    design, supporting his identity as designer. Because assistants routinely executed his
+    designs and no record names this mural's painter, the evidence for the designer is stronger than
+    the evidence for the person who applied the paint.
+- type: paragraph
+  text: Choice B is incorrect. Pigment analysis establishes only that the mural was made no earlier
+    than 1518, not its exact execution date, so the evidence for the designer is not weaker than
+    evidence for an exact date that the passage does not provide.
+- type: paragraph
+  text: Choice C is incorrect. The matching signed sketch supports the master's role as designer,
+    while the passage gives no comparable evidence identifying the painter; the two claims therefore
+    are not equally persuasive.
+- type: paragraph
+  text: Choice D is incorrect. Assistants routinely painted designs supplied by the master,
+    but the passage gives no evidence identifying which assistant executed this particular mural.
+distractors:
+- option: B
+  error: misstates-supported-detail
+  note: The pigment result sets only a lower date boundary, so no exact execution date is established
+    for comparison with the supported designer attribution.
+- option: C
+  error: contradicts-explicit-detail
+  note: The signed sketch supports the master's design role, while no evidence identifies the painter,
+    making the evidence for the two identities unequal.
+- option: D
+  error: unsupported-scope
+  note: The workshop practice explains why the painter's identity remains uncertain and does not name
+    the assistant who applied this mural's paint.

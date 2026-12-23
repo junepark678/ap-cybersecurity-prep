@@ -1,0 +1,30 @@
+# Independent Math editorial review
+
+OpenAI GPT-6.2 Sol (gpt-6.2-sol), 2026-12-22. SAT Form 5, Math Module 2 lower, revision `a552734ef594914eb05dd7d55826443222ea8928`. Decision 0009 editorial screening.
+
+I sealed the independent solutions for 22 items before opening the keyed and peer packets. I checked all four student SVGs against their figure descriptions, both student tables, the selected keys, the five exact numeric responses, the stated distractor calculations, and the supplied skill, difficulty and tool metadata. Calculator checks covered the written operations and expressions. I used the 258 supplied items from Forms 1–5, including alternate modules, as the comparison pool and checked items against the peers filed under their skill. The supplied items also surface exact matches across skill labels.
+
+## Transferable solutions
+
+| Reviewed item | Matched item | Shared work or answer and remedy |
+| --- | --- | --- |
+| sat-5-m2-lower-q05 | sat-3-m1-q12 | The peer’s `(x−2)²=49` calculation gives the same intermediate square root, 7, which is its option B and this item’s key. Use a fresh square and include its negative root as a distractor. The same-form sat-5-m1-q06 uses a different square and output. |
+| sat-5-m2-lower-q07 | sat-3-m1-q02 | Identical graphs `y=x²` and `y=2x+3` intersect at (−1, 1) and (3, 9). “Rightmost” and “in the first quadrant” select the same point. Peer C is 3, and its B and D give two local diagnostic responses, −1 and 9. Change the line to produce a different root pair. |
+| sat-5-m2-lower-q08 | sat-3-m2-lower-q15 | Both figures represent `y=3x+2`. The peer marks (3, 11) explicitly and also offers 11 as a distractor. That point supplies the reviewed item’s entire numeric response. Change the line and regenerate both representations and diagnostic responses. |
+| sat-5-m2-lower-q16 | sat-1-m1-q08 | Setting the peer’s `y=x²−5` and `y=4x` equal gives the identical polynomial `x²−4x−5`, which yields the reviewed key −1 and distractor D, 5. Both values appear among the peer’s alternatives. Use a fresh factor pair. |
+| sat-5-m2-lower-q20 | sat-2-m2-upper-q14 | Both items use chord 12 and the same bisected-chord triangle with sides 6, 8 and 10. The peer gives radius 10 and solves for 8. Its given radius directly supplies the main result needed for the reviewed area of 100π. Use a new chord and offset and regenerate the area distractors. |
+| sat-5-m2-lower-q21 | sat-4-m2-lower-q17 | Adding 5 to the reviewed equation gives the equality boundary `4(2x−3)=3x+28` of the peer’s strict inequality. The peer’s excluded endpoint 8, shown in its option C, is the reviewed key D. Change the two-sided equation and rederive the diagnostics. |
+
+## Similar items checked
+
+- **sat-5-m2-lower-q01.** The graph in sat-1-m1-q02 has the same minimum height and the same general shape with vertex x = 1. Its equation-selection task uses a different graph. Sat-2-m1-q11 reads and transforms a different minimum. The local issues are D’s incorrect endpoint and the label overlap.
+- **sat-5-m2-lower-q02 and q17.** Sat-5-m1-q01 repeats the inclusive single-inequality method. Sat-3-m1-q07 and sat-3-m2-lower-q08 repeat the strict upper-bound decision with different bounds. The q17 options all satisfy the lower-bound inequality, making that part of the system dispensable.
+- **sat-5-m2-lower-q03 and q04.** Sat-1-m2-lower-q03 has different trapezoid dimensions and a perpendicular exterior side as its height. Sat-4-m1-q14 asks for a regression prediction at the same time index with different data and a different fitted line. The local findings concern figure-description geometry and the missing calculator fit, respectively.
+- **sat-5-m2-lower-q06, q09 and q10.** Sat-4-m2-lower-q08 shares the (3x+5) left side with a different total and solution. Sat-2-m2-lower-q03 uses an exterior angle and different givens. Sat-4-m2-lower-q01 and sat-3-m2-lower-q05 repeat distribute-and-combine with different expressions and results.
+- **sat-5-m2-lower-q11 and q12.** Sat-2-m2-lower-q06 shares the delivery context and asks for a fee from different givens. Sat-5-m1-q17 also compares plans but asks for the common cost with different expressions. Sat-2-m1-q14 and sat-4-m1-q20 repeat the lower-endpoint operation with different counts or estimates, margins and answers. The q12 B arithmetic fails on its own.
+- **sat-5-m2-lower-q13 and q22.** Sat-3-m2-upper-q10 likewise selects the greater quadratic root with a different factor pair. Sat-4-m2-upper-q16 fits a different quadratic from symmetry and three known values. The 8 and 20 outputs in sat-5-m1-q16 belong to a linear calibration with different inputs. The q22 stem markup and B computation need local repair.
+- **sat-5-m2-lower-q14 and q15.** Sat-3-m1-q19 reuses the 7–24–25 triangle with the legs interchanged for angle A. Two alternatives overlap, 7/24 and 24/25, but the requested tangent and keyed result differ. The local issue is that only the reviewed secant key exceeds 1. Sat-4-m2-upper-q02 shares `x−y=1` and asks for the same variable sum from a different first equation. Its solution sum is −5, while the reviewed item gives 5.
+- **sat-5-m2-lower-q18 and q19.** Sat-1-m2-upper-q10 shares exponent-law operations with other variables and powers. Sat-1-m1-q14 and sat-2-m1-q03 share even-sample median work on different observations and tasks. The frequency table in sat-3-m2-lower-q19 measures a mean on different values.
+- **sat-5-m2-lower-q20.** Sat-4-m1-q19 shares the chord-to-radius construction but uses a different right triangle, 8–15–17, and asks for circumference. The Form 2 alternate above shares the actual triangle and radius.
+
+The peer packet contains stems, student-facing graphics descriptions and alternatives where supplied. Peer keys, rationales and acceptance rules were unavailable. Peer solution correspondences above follow from their printed mathematics. Difficulty judgments concern the task as written and the frozen slot. Empirical difficulty, timing, calculator UI behavior and numeric-entry normalization remain unverified.

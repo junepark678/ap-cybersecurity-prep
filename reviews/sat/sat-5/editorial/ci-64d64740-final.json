@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q10",
+    "item_hash": "58a8e2b716107da14106a9023125e87c646386a9e464524932d5247318f45520",
+    "slot_hash": "95c650a980caaf1da17465ba5aa6066748355a12c3e5c5309649b1012ce1da3a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "D restates the measured count. A and B concern unmeasured outcomes, and C claims an isolated cause and a rate the study cannot establish.",
+    "findings": []
+  }
+]

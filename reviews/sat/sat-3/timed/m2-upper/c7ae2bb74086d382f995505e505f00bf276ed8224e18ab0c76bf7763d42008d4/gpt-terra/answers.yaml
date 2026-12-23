@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 88ba71013398a7d7177584a6776f9227b5255ee97223ffd258f83d2d6330cd96
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The intersections have x − 5 = ±2, so x = 3 and 7; their sum is 10."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Substituting y = 2 gives 5x = 45 and x = 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The opposite side is the hypotenuse times sin A, or 20 × 4/5 = 16."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The combined margin is √(3.9² + 8²) = √79.21 = 8.9; the lower endpoint is 20 − 8.9 = 11.1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Expanding and subtracting gives (x² + 9x + 14) − (x² + 8x + 15) = x − 1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "6"
+  reasoning: "With b blue tokens, 4(b + 3) + 2b = 30 gives b = 3 and red = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "2"
+  reasoning: "The absolute changes are |5 − 1| = 4 and |1 − 3| = 2; the difference is 2."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The first inequality gives x ≥ −1, and the second gives x < 9/2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The squared diameter is 8² + 12² = 208, so r² = 52 and the area is 52π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Setting u = x − 5 gives (u − 9)(u − 17) = 0. The greater x is 17 + 5 = 22."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The price becomes 80 × 1.25 × 0.8 = 80 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "The drain rate is 20/5 = 4 liters per minute; removing 48 liters takes 12 minutes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Matching coefficients gives p + 2q = 6 and 2p − q = 2, hence p = q = 2. The requested expression is 8x − 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "The base has area 24 and perimeter 6 + 8 + 10 = 24. Surface area 48 + 24h = 288 gives h = 10, so volume is 240."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The line is f(x) = 4x + 1. Since g(1) = 13, k = 4, so g(x) = 8x + 5. Setting it to f(−4) + 34 = 19 gives x = 1.75."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Let u = x − 3. From 1 + k + c = 56 and 9 + 3k + c = 88, k = 12 and c = 43. Completing the square gives (u + 6)² + 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "-5/16"
+  reasoning: "Solving the system gives (x,y) = (4,−3). Then 7u + 4v = 16k = −5, so k = −5/16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "3"
+  reasoning: "u = 4 gives x² = 9 and x = 3; u = −4 gives x = 1 but x + u = −3, which is excluded."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "1"
+  reasoning: "The corrected total must be 30; the other five sum to 25, so the corrected lifetime is 5. Absolute deviations total 3 + 3 = 6 over six units, giving 1."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Isosceles triangle RST has vertex angle 180 − 2(66) = 48 degrees, vertically opposite angle R in PQR. Thus P + Q = 132 and Q − P = 28, giving Q = 80."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "No solution occurs when 3r = 10, so t = 10/3. With r = 4, 10x − 11 = 12x + 22 gives x = −16.5 and 4x + 9 = −57."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Intersections satisfy x² + 3x − 10 − c = 0; root separation 8 gives 49 + 4c = 64, c = 3.75. The left root moves from −5 to −5.5, and f increases from 41 to 47.25."
+  elapsed_seconds: 15
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []

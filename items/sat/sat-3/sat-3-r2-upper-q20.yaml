@@ -1,0 +1,69 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q20
+slot:
+  number: 20
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 55
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author
+    for this form; no published, practice or public-domain material was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: ash-moisture-trial-timeframe
+  evidence_kind: timeline-and-verb-aspect
+  direction: sequence-of-events-and-past-perfect
+passage:
+  kind: text
+  paragraphs:
+  - A botanist tracked moisture weekly in three ash plots during a trial. By its final week,
+    the records showed that moisture levels ______ since the trial began.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard
+    English?
+options:
+  A: would decline
+  B: have declined
+  C: declining
+  D: had declined
+key: D
+support:
+  quotes:
+  - A botanist tracked moisture weekly in three ash plots during a trial
+  - By its final week, the records showed that moisture levels had declined since the trial began
+  convention: past-perfect-for-change-before-a-past-reference-point
+rationale:
+- type: paragraph
+  text: Choice D is correct. “By its final week” gives a past reference point. “Had declined” places the change by that point, looking back to the trial’s beginning.
+- type: paragraph
+  text: Choice A is incorrect. “Would decline” projects a decline forward from a past point, whereas the sentence reports a change that had occurred by the final week.
+- type: paragraph
+  text: Choice B is incorrect. Have declined is present perfect, which anchors the change to the present, although the sentence frames the report and its reference point in the past.
+- type: paragraph
+  text: Choice C is incorrect. Declining is nonfinite and cannot serve as the clause’s predicate.
+distractors:
+- option: A
+  error: future-in-the-past
+  note: “Would decline” projects a decline forward from a past point, unlike the reported change that had occurred by the final week.
+- option: B
+  error: present-perfect-with-past-reference
+  note: Present perfect anchors the change to the present instead of the past report.
+- option: C
+  error: nonfinite-predicate
+  note: Declining is nonfinite and cannot serve as the sentence predicate.

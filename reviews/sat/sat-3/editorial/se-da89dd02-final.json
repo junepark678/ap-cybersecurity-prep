@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r1-q16",
+    "item_hash": "e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0",
+    "slot_hash": "68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "da89dd025bd72707e51c370b3f9d5f9915e0ab78",
+    "verdict": "pass",
+    "note": "D correctly coordinates two independent clauses. A splits subject from verb, B fuses the clauses, and C leaves although without a main clause. A single sentence-boundary decision fits the easy slot.",
+    "findings": []
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "sat-4-m2-upper-q05": {
+    "selected": "A",
+    "why": "The curve is below the axis from −6 to 0 and falls until x=−3. Their overlap contains all of (−5,−4) only.",
+    "observations": "The SVG and description agree on both crossings and the vertex. The graph has an unusually tall, unused negative y-range, but the x ticks are distinct."
+  },
+  "sat-4-m2-upper-q12": {
+    "selected": "B",
+    "why": "Last year’s count was 60,000/1.20=50,000. The projection is 52,500, and 7,500/60,000=12.5%.",
+    "observations": "Both comparison years are explicit and the requested denominator is this year. The ungrouped 60000 is readable."
+  },
+  "sat-4-m2-upper-q18": {
+    "submitted": 24.5,
+    "why": "The quadratic minus the line is 2x²−10x−12=2(x−6)(x+1), giving roots −1 and 6. At their midpoint x=2.5, the difference is −24.5, hence the distance is 24.5.",
+    "observations": "The requested response is the vertical distance. It is exactly 49/2. The unit coefficient in 1x is stylistic."
+  }
+}

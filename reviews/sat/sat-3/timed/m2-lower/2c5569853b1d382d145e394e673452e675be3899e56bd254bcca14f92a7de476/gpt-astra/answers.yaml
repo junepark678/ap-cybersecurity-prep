@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 8c82ec7dd302452438ff3f06923e6eafb4617fbbb0768a35c53fca61571567e3
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Substitute x = 9 - y to get y² + y - 20 = (y - 4)(y + 5) = 0. The square root requires y ≥ 0, so y = 4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "For (3, 4), 3(3) + 2(4) = 9 + 8 = 17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The opposite side is BC and the hypotenuse is AB, so sin A = 12/37 ≈ 0.3243, which rounds to 0.32."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Add the margin of 8 percentage points to 69% to obtain the upper endpoint of 77%."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Distributing gives 6x + 15 - 2x + 8, which simplifies to 4x + 23."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "6"
+  reasoning: "Subtract twice the count equation from the revenue equation to get y = 22 - 16 = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "231"
+  reasoning: "The labelled points give f(0) = 11 and f(5) = 21, so their product is 11 × 21 = 231."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The bounds are 3 ≤ x < 5. The greatest integer in this interval is 4."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The area is πr² = π(5²) = 25π."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Substituting b = -7 and c = 8 gives (-7)² - 4(8) = 49 - 32 = 17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "If the initial use was w, then 1.20 × 0.90 × w = 2700. Dividing by 1.08 gives w = 2500."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The rise was 5 × 6 = 30 meters. The starting elevation was 7 - 30 = -23 meters."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The linear terms are 2(x)(3) = 6x and 2(2x)(-4) = -16x. Their sum is -10x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "The missing leg AC is √(26² - 10²) = √576 = 24. The area is (1/2)(10)(24) = 120."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "The slope is (11 - 5)/(3 - 1) = 3. Starting from (3, 11) gives g(6) = 11 + 3(6 - 3) = 20."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Substituting -4 gives (-4)² + 3(-4) + 9 = 16 - 12 + 9 = 13."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "5"
+  reasoning: "Adding 3 times the second equation to the first gives 5x = 19 + 6 = 25, so x = 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "2"
+  reasoning: "Factoring gives 2(x - 2)(x + 1) = 0. Of the two roots, -1 and 2, the greater is 2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "20.25"
+  reasoning: "The total concentration is 3(12) + 4(18) + 5(27) = 243 across 12 samples. The mean is 243/12 = 20.25."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The exterior angle equals the sum of the remote interior angles. Thus 4x + 8 = 2x + 10 + x + 22 = 3x + 32, giving x = 24."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "With x = 6 the first equation gives 4p + 3 = 2p + 10, so p = 3.5. Then 7x - 6.5 = 3x + 11, so x = 17.5/4 = 4.375."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Since h(3) = 0, factoring gives (x - 3)(x² - 18x + 77) = (x - 3)(x - 7)(x - 11). Only 3 and 7 lie between 1 and 9, giving 3 × 7 = 21."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []

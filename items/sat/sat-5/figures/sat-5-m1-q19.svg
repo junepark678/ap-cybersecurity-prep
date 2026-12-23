@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="358" viewBox="0 0 412 358" role="img" font-family="sans-serif" font-size="14">
+<title>Panel with two cutouts</title>
+<rect width="412" height="358" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="18" data-xmin="0" data-ymax="14">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Panel with two cutouts</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="A" data-to="B" x1="44" y1="300" x2="368" y2="300"/>
+<line class="segment" data-from="B" data-to="C" x1="368" y1="300" x2="368" y2="246"/>
+<line class="segment" data-from="C" data-to="D" x1="368" y1="246" x2="296" y2="246"/>
+<line class="segment" data-from="D" data-to="E" x1="296" y1="246" x2="296" y2="192"/>
+<line class="segment" data-from="E" data-to="F" x1="296" y1="192" x2="368" y2="192"/>
+<line class="segment" data-from="F" data-to="G" x1="368" y1="192" x2="368" y2="48"/>
+<line class="segment" data-from="G" data-to="H" x1="368" y1="48" x2="206" y2="48"/>
+<line class="segment" data-from="H" data-to="I" x1="206" y1="48" x2="206" y2="102"/>
+<line class="segment" data-from="I" data-to="J" x1="206" y1="102" x2="98" y2="102"/>
+<line class="segment" data-from="J" data-to="K" x1="98" y1="102" x2="98" y2="48"/>
+<line class="segment" data-from="K" data-to="L" x1="98" y1="48" x2="44" y2="48"/>
+<line class="segment" data-from="L" data-to="A" x1="44" y1="48" x2="44" y2="300"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="A" cx="44" cy="300" r="3"/>
+<circle class="vertex" data-id="B" cx="368" cy="300" r="3"/>
+<circle class="vertex" data-id="C" cx="368" cy="246" r="3"/>
+<circle class="vertex" data-id="D" cx="296" cy="246" r="3"/>
+<circle class="vertex" data-id="E" cx="296" cy="192" r="3"/>
+<circle class="vertex" data-id="F" cx="368" cy="192" r="3"/>
+<circle class="vertex" data-id="G" cx="368" cy="48" r="3"/>
+<circle class="vertex" data-id="H" cx="206" cy="48" r="3"/>
+<circle class="vertex" data-id="I" cx="206" cy="102" r="3"/>
+<circle class="vertex" data-id="J" cx="98" cy="102" r="3"/>
+<circle class="vertex" data-id="K" cx="98" cy="48" r="3"/>
+<circle class="vertex" data-id="L" cx="44" cy="48" r="3"/>
+<text class="point-label" data-id="A" x="32.93" y="313.57">A</text>
+<text class="point-label" data-id="B" x="377.69" y="315.11">B</text>
+<text class="point-label" data-id="C" x="379.73" y="258.65">C</text>
+<text class="point-label" data-id="D" x="304.28" y="262.29">D</text>
+<text class="point-label" data-id="E" x="304.79" y="207.9">E</text>
+<text class="point-label" data-id="F" x="381.55" y="200.53">F</text>
+<text class="point-label" data-id="G" x="379.03" y="44.37">G</text>
+<text class="point-label" data-id="H" x="202.96" y="39.33">H</text>
+<text class="point-label" data-id="I" x="195.85" y="97.36">I</text>
+<text class="point-label" data-id="J" x="85.04" y="101.7">J</text>
+<text class="point-label" data-id="K" x="96.61" y="39.07">K</text>
+<text class="point-label" data-id="L" x="31.89" y="45.97">L</text>
+<text class="segment-label" data-from="A" data-to="B" x="206" y="318">18</text>
+<text class="segment-label" data-from="C" data-to="D" x="332" y="264">4</text>
+<text class="segment-label" data-from="I" data-to="J" x="152" y="92">6</text>
+</g>
+<text class="note" x="12" y="348" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

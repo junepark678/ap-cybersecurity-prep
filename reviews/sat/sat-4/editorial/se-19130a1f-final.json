@@ -1,0 +1,62 @@
+[
+  {
+    "item": "sat-4-r1-q18",
+    "item_hash": "1a52e90a9dbf39c523fe02bc0ea0bc857befe5c0d961aa76a6bf4a5c51125b3f",
+    "slot_hash": "15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "D supplies both commas, but every option prints ‘a measure debated months’ while the support and rationale quote ‘debated for months.’ C’s stacked comma and semicolon also give it away.",
+    "findings": [
+      "Insert ‘for’ immediately before the blank so each completion prints ‘a measure debated for months.’ Keep the support quote and D explanation aligned with the printed phrase.",
+      "Replace C’s immediately adjacent comma and semicolon with a single plausible boundary error, such as a colon after ‘levy’ that incorrectly separates the introductory because-clause from its main clause."
+    ]
+  },
+  {
+    "item": "sat-4-r1-q19",
+    "item_hash": "586ab08ae0fb7e40725a1f77bb398fbfb49b7f71ccc0bd94ac51ed48d97fa8ce",
+    "slot_hash": "d32dea5181f502ab390d329d2a039b3c49beeb7c3ebdb68c0e67e0860f7ba432",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "pass",
+    "note": "A continues the coordinated bare verbs under ‘how to.’ B uses an -ing form, C a finite present form, and D a finite perfect phrase. The other series in the packet require applying parallelism to their own governing words.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q16",
+    "item_hash": "ed97e05a478982090edd8ccf43842041194817b53566b905f2383c0c56323b4d",
+    "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "B agrees with the singular ‘each reading’ and fills the direct-object slot. The rationale for B and the explanation for A incorrectly claim the setup describes one reading, although it gives dawn and midday measurements.",
+    "findings": [
+      "Rewrite both the B rationale and A rationale/distractor note. The team takes readings at dawn and midday, but the sentence distributes the recording and filing over ‘each reading,’ a singular antecedent requiring ‘it.’ Describe ‘their’ as a possessive determiner if revising the terminology."
+    ]
+  },
+  {
+    "item": "sat-4-r2-lower-q17",
+    "item_hash": "2088ff00ebfde777a86343ce3c523105b4274a0a08bd49cfa657ad0363ea5383",
+    "slot_hash": "6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "revise",
+    "note": "A fits the twelve rows, but the passage leaves room for B if leaves from one row were checked. The rationale assumes the inspection covered every row and misprints the possessive in its model phrase.",
+    "findings": [
+      "Make the inspection explicitly span multiple rows, for example ‘To compare damage across the garden, volunteers checked the ______ leaves as they worked from the easternmost row to the westernmost.’",
+      "Use the completed phrase ‘rows’ leaves’ in the A rationale and explain that the inspection spanning multiple rows excludes the singular possessive in B. Refresh the support quote and B distractor note to cite the new evidence."
+    ]
+  }
+]

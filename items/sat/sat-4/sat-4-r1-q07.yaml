@@ -1,0 +1,77 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-r1-q07
+slot:
+  number: 7
+  module: r1
+  domain: RW-C
+  skill: RW-C-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 70
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: organizational-sequence
+  concept: proposal-objection-decision
+  evidence_kind: chronology-and-stakeholders
+  direction: trace-development
+passage:
+  kind: text
+  paragraphs:
+  - A city history describes a proposed canal that would have linked inland mills to the coast. The first
+    section follows petitions from mill owners and maps the route they favored. A later section turns
+    to testimony from farmers whose fields the canal would cross, then explains why lawmakers selected
+    a shorter route that served fewer mills. The author closes by noting that the chosen canal was never
+    built after a financial panic halted construction.
+stem:
+- type: paragraph
+  text: Which choice best describes the overall structure of the text?
+options:
+  A: It weighs mill owners’ and farmers’ interests, then says lawmakers kept their preferred route
+    until a panic stopped the work.
+  B: It presents mill owners’ preferred connection, introduces farmers’ concerns, then describes
+    lawmakers’ shorter plan before explaining why construction ended.
+  C: It sets out mill owners’ and farmers’ competing views, then reports that lawmakers chose the
+    farmers’ route before a panic delayed construction.
+  D: It describes mill owners’ and farmers’ competing proposals, then says lawmakers postponed a
+    route choice until after the panic halted the project.
+key: B
+support:
+  quotes:
+  - then explains why lawmakers selected a shorter route
+rationale:
+- type: paragraph
+  text: Choice B is correct. The account begins with mill owners' desired connection, adds farmers'
+    concerns about the route, then describes lawmakers selecting a shorter route and the panic that
+    later ended construction. This paraphrase preserves the sequence and the distinct roles of both
+    groups.
+- type: paragraph
+  text: Choice A is incorrect. Lawmakers did not retain the mill owners' preferred route; they selected
+    a shorter one that served fewer mills.
+- type: paragraph
+  text: Choice C is incorrect. The passage does not identify the shorter route as the farmers' preferred
+    route, and the panic halted construction rather than merely delaying it.
+- type: paragraph
+  text: Choice D is incorrect. Lawmakers made their route selection before the panic halted construction.
+distractors:
+- option: A
+  error: reverses-route-decision
+  note: Lawmakers selected a shorter route that served fewer mills instead of keeping the mill owners' preferred route.
+- option: C
+  error: assigns-farmers-route-preference
+  note: The passage does not identify the shorter route as the farmers' preferred route, and the panic halted construction rather than merely delaying it.
+- option: D
+  error: postpones-decision
+  note: Lawmakers selected the shorter route before the financial panic halted construction.

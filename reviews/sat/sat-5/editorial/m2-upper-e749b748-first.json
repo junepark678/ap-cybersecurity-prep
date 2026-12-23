@@ -1,0 +1,4 @@
+{
+ "sat-5-m2-upper-q05": "Selected B (15): x^2 - x - 6 = 5x + 129 gives x^2 - 6x - 135 = (x-15)(x+9) = 0; positive root 15. Unique, complete, readable.",
+ "sat-5-m2-upper-q16": "Selected C (13): x^2 - 16x + 48 + k = 0, double root needs 256 = 4(48+k), k = 16; with k - 25 = -9: x^2 - 16x + 39 = (x-3)(x-13), greater root 13. Unambiguous."
+}

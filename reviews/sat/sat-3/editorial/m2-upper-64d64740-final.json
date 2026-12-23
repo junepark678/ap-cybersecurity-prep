@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-upper-q04",
+    "item_hash": "a53e4fa5bb5de899a68c0c4d9f4e4b78999c46489946e89d70ebdba2c0f384da",
+    "slot_hash": "c03ee75adadb2d94154978214b7f5f366a629093e1a0f4cee3c0e9ca07c2614d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "A is exact: 3.9² + 8² = 79.21 = 8.9², so 20 − 8.9 = 11.1. Both calculator expressions and all distractor values check out.",
+    "findings": []
+  }
+]

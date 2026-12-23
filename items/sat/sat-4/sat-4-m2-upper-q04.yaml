@@ -1,0 +1,79 @@
+schema_version: 1
+revision: 1
+form: sat-4
+id: sat-4-m2-upper-q04
+slot:
+  number: 4
+  module: m2-upper
+  domain: M-PDA
+  skill: M-PDA-01
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: context
+    graphic: none
+  seconds: 90
+  calculator_use: arithmetic
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: convert-time-and-scale-rate
+  concept: constant-ratio
+  evidence_kind: contextual-quantities
+  direction: find-total-volume
+stem:
+- type: paragraph
+  text: A tank contains 168 liters of water. A dispenser adds water at a constant rate of 42 liters every
+    6 minutes. How many minutes will it take for the tank to contain 798 liters?
+rationale:
+- type: paragraph
+  text: Choice C is correct. The dispenser must add 798 − 168 = 630 liters. Its rate is 42 ÷ 6 = 7
+    liters per minute, so the required time is 630 ÷ 7 = 90 minutes. Equivalently, 630 liters is 15
+    batches of 42 liters, and 15 batches take 15 × 6 = 90 minutes.
+- type: paragraph
+  text: Choice A is incorrect. Dividing the required 630 liters by 42 gives 15 six-minute intervals;
+    reporting the number of intervals as minutes gives 15.
+- type: paragraph
+  text: Choice B is incorrect. Divides the target amount, 798 liters, by 42 liters per batch and
+    reports 19 batches as 19 minutes, without subtracting the water already in the tank.
+- type: paragraph
+  text: Choice D is incorrect. Subtracts 42 liters, rather than the starting 168 liters, from the
+    798-liter target. The resulting 756 liters correspond to 18 batches, or 108 minutes.
+distractors:
+- option: A
+  error: reports-batches-as-minutes
+  note: Dividing the required 630 liters by 42 gives 15 six-minute intervals; reporting the number of intervals as minutes gives 15.
+- option: B
+  error: ignores-starting-volume
+  note: Divides the target amount, 798 liters, by 42 liters per batch and reports 19 batches as 19 minutes, without subtracting the water already in the tank.
+- option: D
+  error: scales-target-instead-of-increase
+  note: Subtracts 42 liters, rather than the starting 168 liters, from the 798-liter target. The resulting 756 liters correspond to 18 batches, or 108 minutes.
+skeleton: Find the volume to add, then use a constant rate to find the required time.
+params:
+  rate: 42
+  minutes: 6
+  start: 168
+  target: 798
+task: How many minutes will it take for the tank to contain 798 liters?
+bindings:
+- in: stem
+  text: A tank contains <<start>> liters of water. A dispenser adds water at a constant rate of <<rate>> liters every
+    <<minutes>> minutes. How many minutes will it take for the tank to contain <<target>> liters?
+options:
+  A: '15'
+  B: '19'
+  C: '90'
+  D: '108'
+key: C
+calculator_path:
+- op: evaluate
+  expr: (798-168)/(42/6)
+  reads: '90'

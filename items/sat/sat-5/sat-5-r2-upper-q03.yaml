@@ -1,0 +1,80 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-r2-upper-q03
+slot:
+  number: 3
+  module: r2-upper
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: science
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: absolute-relative-directional-comparison
+  evidence_kind: comparison-across-conditions
+  direction: distinguish-gap-ratio-and-direction
+passage:
+  kind: text
+  paragraphs:
+  - At a restored marsh, ecologists planted salt-tolerant grass along one strip and left an equally
+    exposed neighboring strip bare. Before monitoring began, they marked the sediment boundary with
+    stakes and used the same collection method in both strips. During ordinary tides, the planted
+    strip retained 30 kg/m of sediment and the bare strip retained 18 kg/m. After a storm, the planted
+    strip retained 22 kg/m of sediment and the bare strip retained 10 kg/m. Ecologists say the planted
+    strip’s advantage, relative to the amount of sediment the bare strip retained, ______; the absolute
+    difference between the strips stayed at 12 kg/m.
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise phrase?
+options:
+  A: held constant in magnitude
+  B: weakened proportionally
+  C: reversed direction
+  D: strengthened proportionally
+key: D
+support:
+  quotes:
+  - During ordinary tides, the planted strip retained 30 kg/m of sediment and the bare strip retained
+    18 kg/m. After a storm, the planted strip retained 22 kg/m of sediment and the bare strip retained
+    10 kg/m.
+rationale:
+- type: paragraph
+  text: Choice D is correct. The planted strip retained 12 kg/m more sediment than the bare strip in each
+    condition. Relative to bare retention, that difference rose from 12/18 (two-thirds) during ordinary
+    tides to 12/10 (1.2 times) after the storm. “Strengthened proportionally” describes this larger
+    relative advantage; planted retention remained higher in both conditions.
+- type: paragraph
+  text: "Choice A is incorrect. The gap did hold constant in magnitude, but the sentence asks about the
+    relative advantage: the same 12 kg/m difference is a larger share of the amount the bare strip
+    retained after the storm."
+- type: paragraph
+  text: "Choice B is incorrect. The relative lead strengthened: the gap was 12/18 of bare retention during
+    ordinary tides and 12/10 after the storm."
+- type: paragraph
+  text: "Choice C is incorrect. The planted strip retained more in both conditions: 30 versus 18 kg/m,
+    then 22 versus 10 kg/m. The direction did not reverse."
+distractors:
+- option: A
+  error: confuses-absolute-and-relative-comparison
+  note: The absolute difference stayed at 12 kg/m, but that difference was a larger share of the bare
+    strip's sediment retention after the storm.
+- option: B
+  error: reverses-relative-comparison
+  note: The relative gap increased from 12/18 to 12/10 even though the absolute gap stayed at 12 kg/m.
+- option: C
+  error: reverses-direction-without-evidence
+  note: Planted retention remained higher by 12 kg/m after the storm.

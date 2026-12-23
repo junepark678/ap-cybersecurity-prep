@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 709bd652d5a98e637439a8141f5f00a4209b8c3784c3863d8cd1d27b4bfefab3
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Curling reduces sun exposure during the heat and helps save water. Conserve means to save or avoid wasting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The repeated appearances follow the stages of a changing attitude toward leaving. Trace means to follow that progression."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Adding an explanatory legend to a map means annotating it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The border was added decades later, making it subsequent to the original design."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Repeated brief dry periods helped the seedlings adjust to later drought, an environmental adjustment called acclimation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The speaker lists objects, imagines relatives taking them, and returns to the unchanged table, which now feels strangely crowded."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "The history proceeds from the owners’ route to farmer testimony, a shorter route chosen by lawmakers, and a financial panic that stopped construction."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Text 2 values the original staging and also calls for the revisions that show how subsequent audiences shaped the play."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The room initially feels protective. After the visit the walls seem to press inward and the stillness feels airless, suggesting confinement."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Violet traps caught more moths at each habitat, but the unmeasured illuminated area could account for the difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Delegates accepted slower collection because the levy guaranteed repair funds for every ward, including outlying ones."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Cocoa husks had the fewest weeds and coolest soil at 4 weeds and 19°C, both below gravel at 7 and 22°C and straw at 10 and 24°C."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Dry trays saved 42−18 = 24 mL, about 24/42 = 57% of uncovered loss. Moist trays saved 20−12 = 8 mL, or 8/20 = 40%. Both favor dry conditions."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Emil immediately questions his own statements and reopens the letter. His uncertainty about which tomorrow suggests hesitation over its meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The timing and temporary stays with relatives suggest short-term need. Unnamed district totals cannot show whether the same households later left."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The infinitive to see states the purpose of checking the label and follows it directly without punctuation."
+  elapsed_seconds: 25
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma followed by although introduces a dependent clause contrasting equal leaf area with a difference in leaf count."
+  elapsed_seconds: 33
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The comma after operation closes the appositive describing the pier. The comma after had shifted ends the introductory Because clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Spread is parallel to coat and align, all sharing the infinitive marker to."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Next spring places the evaluation in the future. With only then first, will precedes the subject the researchers."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Because introduces the full clause the records do not identify its cause to explain the limited report."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Both subjects are singular. The revision makes the identity clearer and the translated line retains the hesitation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Taken together combines quick selections and few requests for help as evidence of efficient use."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "The final sentence infers a possible effect of longer hours from the larger rise in visits. As a result signals a conclusion drawn from that comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "C names the phonograph and explains how the stylus recorded vibrations as grooves on its rotating cylinder."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "D gives all three requested details, the three apartment buildings, twelve weeks, and the fall in weekly landfill scraps from 84 to 51 kilograms."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B explains movement between water levels and documents the change from closure to 146 recreational passages in the first season after reopening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

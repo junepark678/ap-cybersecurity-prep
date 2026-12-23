@@ -1,0 +1,15 @@
+[
+ {
+  "item": "sat-5-m2-lower-q05",
+  "item_hash": "5ca0caa66a6518076d39054a5120cea864b16392b36943a1dd7cde3025b23e0a",
+  "slot_hash": "7416ba5b93f160e719dd5964460a4918cb35484bfb1566b3282be3eea3987243",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "73997d3ac9aa5ce1b13103f6dc4705ef4465c8aa",
+  "verdict": "pass",
+  "note": "9^3=729 keys 9.0; 27 (square root), 81 (9^2), 243 (729/3) match rationales. Easy M-AM-02 as slotted; no calculator needed. Same-skill peers do not reuse a cube-root solution.",
+  "findings": []
+ }
+]

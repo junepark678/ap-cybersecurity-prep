@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-lower-q07",
+    "item_hash": "1ab7fca1bb85bd109967e11b628ff1c144f9eeae91b32d44626ef1c96dd65ea7",
+    "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "pass",
+    "note": "The two plotted and described ordinates give 11 × 21 = 231. The coded errors give 32, 11 and 10. The integer key is exact and the easy graph task needs no calculator.",
+    "findings": []
+  }
+]

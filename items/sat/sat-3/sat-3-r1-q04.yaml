@@ -1,0 +1,71 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r1-q04
+slot:
+  number: 4
+  module: r1
+  domain: RW-C
+  skill: RW-C-01
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 65
+  subject_area: history-social-studies
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
+    no published, practice or public-domain material was consulted, quoted or adapted.
+fingerprint:
+  task_shape: contextual-word-choice
+  concept: accounting-classification
+  evidence_kind: competing-interpretations
+  direction: limit-inference
+passage:
+  kind: text
+  paragraphs:
+  - 'A historian comparing two early municipal budgets finds that both list a new night watch, yet only
+    one records its cost under public safety. In the other, the same sum appears among street repairs.
+    The historian argues that the second ledger’s categories should not be read as a transparent map of
+    officials’ priorities: the clerk may have grouped expenses by the office that paid them, not by the
+    service they funded. The classification is therefore ______ evidence about policy.'
+stem:
+- type: paragraph
+  text: Which choice completes the text with the most logical and precise word or phrase?
+options:
+  A: decisive
+  B: inconclusive
+  C: irrelevant
+  D: uniform
+key: B
+support:
+  quotes:
+  - may have grouped expenses by the office that paid them
+rationale:
+- type: paragraph
+  text: Choice B is correct. Because the amount may have been classified by paying office rather than
+    purpose, its placement does not settle what the officials prioritized.
+- type: paragraph
+  text: Choice A is incorrect. The disputed accounting convention prevents the category from decisively
+    revealing officials' priorities.
+- type: paragraph
+  text: Choice C is incorrect. The historian offers one possible explanation for the filing choice. The clerk could still have grouped costs by service, so the category may tell us something about policy.
+- type: paragraph
+  text: Choice D is incorrect. “Uniform” describes consistency, but the blank calls for a word expressing what this one classification can establish about policy. The passage limits that inference.
+distractors:
+- option: A
+  error: overstates-inference
+  note: The disputed accounting convention means the category does not decisively reveal officials’
+    priorities.
+- option: C
+  error: too-strong-dismissal
+  note: The clerk may have filed by service. The historian leaves that possibility open, so dismissing the category as irrelevant goes too far.
+- option: D
+  error: wrong-comparison
+  note: “Uniform” describes consistency; it does not express the inferential limit of this single classification.

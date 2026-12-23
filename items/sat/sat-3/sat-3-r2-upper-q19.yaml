@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-3
+id: sat-3-r2-upper-q19
+slot:
+  number: 19
+  module: r2-upper
+  domain: RW-S
+  skill: RW-S-02
+  difficulty: medium
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: text
+    graphic: none
+  seconds: 45
+  subject_area: humanities
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The passage, prompt, four choices and explanations were composed by the author
+    for this form; no published, practice or public-domain material was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: sentence-conventions
+  concept: printmaking-each-prevent-gerund
+  evidence_kind: sentence-structure
+  direction: each-agreement-and-gerund-complement-after-prevent
+passage:
+  kind: text
+  paragraphs:
+  - In a printmaking class, students clean a carved block between colors. Dried pigment can
+    lodge in its grooves and mark the next sheet. They compare successive prints to assess
+    the routine. Each cleaning cycle ______ in the block’s grooves. A final inspection can catch residue left on the block.
+stem:
+- type: paragraph
+  text: Which choice completes the text so that it conforms to the conventions of Standard
+    English?
+options:
+  A: prevent dried pigment from collecting
+  B: prevents dried pigment from collecting
+  C: prevents dried pigment to collect
+  D: prevent dried pigment to collect
+key: B
+support:
+  quotes:
+  - Each cleaning cycle ______ in the block’s grooves.
+  - A final inspection can catch residue left on the block
+  convention: each-agreement-and-gerund-complement-after-prevent
+rationale:
+- type: paragraph
+  text: Choice B is correct. “Each cleaning cycle” is singular, so it takes “prevents.” The construction “prevent [object] from collecting” uses “from” plus the gerund “collecting.”
+- type: paragraph
+  text: Choice A is incorrect. “Each cleaning cycle” is singular and takes “prevents,” not “prevent.”
+- type: paragraph
+  text: Choice C is incorrect. Although “prevents” agrees with the singular subject, “prevent” takes “from” before the gerund “collecting,” not the infinitive “to collect.”
+- type: paragraph
+  text: Choice D is incorrect. It uses “prevent” with the singular subject “each cleaning cycle” and uses “to collect” instead of “from collecting.”
+distractors:
+- option: A
+  error: each-subject-agreement
+  note: “Each cleaning cycle” is singular and takes “prevents.”
+- option: C
+  error: missing-preposition-before-gerund
+  note: The construction is “prevent [object] from collecting,” not “prevent [object] to collect.”
+- option: D
+  error: agreement-and-complement
+  note: “Each cleaning cycle” takes “prevents,” and “prevent [object]” takes “from collecting.”

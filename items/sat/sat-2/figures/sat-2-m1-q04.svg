@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="404.8" height="392" viewBox="0 0 404.8 392" role="img" font-family="sans-serif" font-size="14">
+<title>Sine ratio in triangle PQR</title>
+<rect width="404.8" height="392" fill="#ffffff"/>
+<g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="22" data-xmin="0" data-ymax="13">
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Sine ratio in triangle PQR</text>
+<g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
+<line class="segment" data-from="P" data-to="Q" x1="44" y1="334" x2="360.8" y2="334"/>
+<line class="segment" data-from="Q" data-to="R" x1="360.8" y1="334" x2="360.8" y2="48"/>
+<line class="segment" data-from="P" data-to="R" x1="44" y1="334" x2="360.8" y2="48"/>
+<polyline class="right-angle" data-at="Q" data-from="P" data-to="R" points="349.8,334 349.8,323 360.8,323"/>
+</g>
+<g class="labels" fill="#111111" text-anchor="middle">
+<circle class="vertex" data-id="P" cx="44" cy="334" r="3"/>
+<circle class="vertex" data-id="Q" cx="360.8" cy="334" r="3"/>
+<circle class="vertex" data-id="R" cx="360.8" cy="48" r="3"/>
+<text class="point-label" data-id="P" x="31.24" y="344.76">P</text>
+<text class="point-label" data-id="Q" x="371.19" y="348.38">Q</text>
+<text class="point-label" data-id="R" x="371.75" y="44.28">R</text>
+<text class="segment-label" data-from="P" data-to="Q" x="202.4" y="352">72</text>
+<text class="segment-label" data-from="Q" data-to="R" x="374.8" y="195">65</text>
+<text class="segment-label" data-from="P" data-to="R" x="193.02" y="184.61">97</text>
+</g>
+<text class="note" x="12" y="382" fill="#111111" font-style="italic">Not drawn to scale.</text>
+</g>
+</svg>

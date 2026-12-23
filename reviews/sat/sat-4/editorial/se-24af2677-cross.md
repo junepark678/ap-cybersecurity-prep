@@ -1,0 +1,20 @@
+# SE editorial screening
+
+OpenAI GPT-6.2 Sol (`gpt-6.2-sol`), 2026-12-22. Decision 0009, revision `24af2677abdb975a32e0072dc82ef1110588268b`.
+
+Reviewed seven Form 4 SE items. I sealed both packets’ student-only first passes before opening the keys, verdict templates and peer lists. The SE peer list contained 140 entries across Forms 1–5, including the initial module and both second-module routes. I checked the assigned skill, frozen difficulty, subject, no-calculator/no-reference settings, support, rationale and distractors for every assigned item. The SE packet has no student graphic.
+
+## Transfer between adjacent items
+
+- `sat-4-r2-upper-q16` and `sat-4-r2-upper-q17` use the same supplementary relative between a subject and its verb. All four options in each item end in a comma. The opening marks distinguish the options in the same way, with paired commas keyed as A and B, dash plus comma as B and A, parenthesis plus comma as C and C, and no opening mark plus comma as D and D. Solving either item gives the selection rule and every distractor elimination for the other without interpreting either passage. Retain the task in q16 after fixing its literal spacing and rationale, and replace q17 with a different RW-S-01 boundary task.
+- `sat-2-r1-q18` is the closest cross-form match. It also sets off a supplementary relative with commas between the subject and verb. Its alternatives include missing opening and closing commas, plus paired semicolons. `sat-3-r2-upper-q16` uses a supplementary appositive in the same position and varies which mark is missing. Both reinforce the same convention while testing different option sets. The adjacent Form 4 pair reproduces every wrong decision as well as the right one.
+
+## Other comparisons
+
+- `sat-4-r1-q22` resembles `sat-4-r1-q17` in using a contrastive subordinator. The latter’s punctuation and fragment choices test a clause boundary. In q22 the contrast alone selects “while,” even though the stem calls for Standard English usage. `sat-4-r1-q21` likewise uses a conjunction, but its foils do not introduce a finite clause correctly. Revising q22 to test usage within its clause pair addresses the skill concern without treating recurring conjunctions as duplication.
+- `sat-4-r2-lower-q21`, `sat-2-r2-upper-q20` and `sat-5-r1-q20` all present an event before a past reference point. The target offers a valid simple-past completion, A, alongside “had kept,” C. Neither of those peers supplies the target’s competing plain past. Its B rationale also misplaces the progressive at the inspection. The literal choice set creates the ambiguity. Past-perfect work can recur across forms.
+- `sat-4-r2-upper-q18` shares modifier attachment with `sat-1-r1-q21` and `sat-2-r2-lower-q18`. Those decisions require identifying engineers who performed an action or samples that equilibrated. Here a passive modifier attaches to the response patterns, although the key rationale names the label versions. The topic overlap with `sat-4-r2-upper-q03` and `sat-5-r2-upper-q10` supplies no attachment decision.
+- `sat-4-r2-upper-q22` and `sat-4-r2-lower-q09` each test a thin material affecting temperature after twenty minutes. The earlier item separates warming under light from cooling after the lamp is off. Its result gives no thickness comparison. `sat-3-r1-q24` makes replication the stated follow-up, which is a plausible but incorrect C in q22. The repeated thickness wording and unsubstantiated timing in D’s rationale are internal to q22.
+- `sat-4-r2-upper-q23` shares causal caution with `sat-4-r1-q24` and a conservation comparison with `sat-2-r2-upper-q10`. The bus study has one housing confound and the letters study asks for a controlled follow-up. Neither maps baseline map condition to bends and inspection frequency to adjustments. In q23, A and D both make those links, and the keyed rejection of A falsely reverses its inspection schedule.
+
+The peer comparison is bounded by the supplied records. This was editorial screening, with no production renderer, timing, difficulty calibration or blind-solve evidence.

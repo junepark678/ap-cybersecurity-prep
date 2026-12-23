@@ -1,0 +1,70 @@
+schema_version: 1
+revision: 1
+form: sat-5
+id: sat-5-m2-upper-q17
+slot:
+  number: 17
+  module: m2-upper
+  domain: M-A
+  skill: M-A-05
+  difficulty: hard
+  pretest: false
+  format: choice-4
+  stimulus:
+    kind: none
+    graphic: none
+  seconds: 105
+  calculator_use: none
+provenance:
+  author:
+    model: gpt-6-luna
+    family: openai
+  original: true
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
+    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
+    or adapted.
+fingerprint:
+  task_shape: least-parameter-for-integer-solutions-compound-inequality
+  concept: linear-inequalities
+  evidence_kind: symbolic-interval
+  direction: find-least-upper-bound
+stem:
+- type: paragraph
+  text: What is the least integer \(k\) for which \(-\frac{5}{2}<\frac{3x-1}{5}\leq\frac{k}{5}\) holds for exactly 19 integer values of \(x\)?
+rationale:
+- type: paragraph
+  text: Choice B is correct. The lower inequality gives x>−23/6, so the least integer x is −3. Exactly 19 consecutive integers then end at 15. For x=15, the upper expression is 44/5, so k must be at least 44. At k=44, x=15 is included and x=16 is excluded, giving exactly −3 through 15.
+- type: paragraph
+  text: Choice A is incorrect. Rounds −23/6 down to −4 as the first integer, then counts 19 integers through 14; the upper expression at x=14 is 41/5, so k=41.
+- type: paragraph
+  text: Choice D is incorrect. Counts one extra integer by treating 19 steps from −3 as 20 values, ending at 16; making x=16 satisfy the upper bound requires k=47.
+- type: paragraph
+  text: Choice C is incorrect. Treats the upper inequality as strict, so it requires k>44 and chooses 45 instead of including equality at x=15.
+distractors:
+- option: A
+  error: rounds-lower-bound-down
+  note: Rounds the strict lower bound −23/6 down to −4, then counts 19 integers through 14; 3(14)−1=41.
+- option: C
+  error: treats-inclusive-upper-bound-as-strict
+  note: Excludes equality at x=15 and chooses k=45 rather than 44.
+- option: D
+  error: counts-one-extra-integer
+  note: Treats 19 steps from −3 as 20 values, ending at 16; that requires k=47.
+skeleton: Find the first integer allowed by the lower bound, use the requested count to identify the last integer, then find the least k.
+params:
+  lower_num: 5
+  lower_den: 2
+  coef: 3
+  offset: 1
+  den: 5
+  count: 19
+task: What is the least integer \(k\) for which \(-\frac{5}{2}<\frac{3x-1}{5}\leq\frac{k}{5}\) holds for exactly 19 integer values of \(x\)?
+bindings:
+- in: stem
+  text: What is the least integer \(k\) for which \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq\frac{k}{<<den>>}\) holds for exactly <<count>> integer values of \(x\)?
+options:
+  A: '41'
+  B: '44'
+  C: '45'
+  D: '47'
+key: B

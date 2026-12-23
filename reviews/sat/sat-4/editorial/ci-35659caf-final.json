@@ -1,0 +1,48 @@
+[
+  {
+    "item": "sat-4-r2-upper-q03",
+    "item_hash": "9ba1c7195acfeea62e712fe5af0993d2fffd919948a0872642dea0902a637609",
+    "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "revise",
+    "note": "A fits the visitors’ requests. The B explanation says the director called the attribution precise. The text calls the label precise, and precision does not establish confidence. Explain that the passage gives no evidence of excessive caution.",
+    "findings": [
+      "Revise B’s rationale and distractor note. The director evaluates the whole label, and the wording does not indicate that the attribution is too tentative to be useful. Ground B’s rejection in the reported problem with specialist terms."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q05",
+    "item_hash": "5c0f959ddffa5572d5ab6bc870b9b1823e13e84c9a946c2c9906d1cf06ee3802",
+    "slot_hash": "88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "revise",
+    "note": "A recounts the scenes where the stem asks what they suggest. The keyed explanations for B, C, and D discuss claims absent from those choices. Make A interpret the shift from reluctance to public sharing and rewrite all three explanations.",
+    "findings": [
+      "Replace A with an inference such as “He grows more willing to share the line’s history, first with one person and then with the wider community.” Align its rationale with that inference.",
+      "Rewrite the B rationale and distractor note around the literal claim that photographs take over. The timetable remains on public display alongside the photographs. Replace the sequence-reversal label with one about unsupported replacement.",
+      "Rewrite the C rationale and distractor note around the literal claim of child-only use. The public waiting-room display makes the timetable available beyond the child. Label the error as contradicted audience restriction.",
+      "Rewrite the D rationale and distractor note around the literal claim about his main purpose. The sequence supports growing willingness to share the line’s history without establishing that the display chiefly proves the line once served the town."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q11",
+    "item_hash": "152a8f00a6ec00907e1356ed80be4b5d617a401338d3ba8639f6cc22bd80ed6b",
+    "slot_hash": "cae6c4b975dd08980da033d3a63b3f5160a472ee500ac07917df83e532c6a94c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "35659caf804f9c81d2a67e1b0451307d4ff2a3d8",
+    "verdict": "pass",
+    "note": "D identifies the absent untreated comparison. A documents the vent’s response, B records the treated outcome, and C names components. None of those details supplies the missing comparison.",
+    "findings": []
+  }
+]
