@@ -31,7 +31,7 @@ passage:
   kind: text
   paragraphs:
   - >-
-    In a recorded interview, former harbor pilot Captain Ruiz recalls guiding vessels through channels before the harbor entrance was widened. Interviewer Mara Venn asks about a landmark in an old log: “Can you tell us______ where the old pier stood?”
+    In a recorded interview, former harbor pilot Captain Ruiz recalls guiding vessels through channels before the harbor entrance was widened. Interviewer Mara Venn asks about a landmark in an old log: “Can you tell us, ______ where the old pier stood?”
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
@@ -43,13 +43,12 @@ options:
 key: C
 support:
   quotes:
-  - “Can you tell us”
-  - “where the old pier stood?”
+  - Can you tell us, ______ where the old pier stood?
   convention: comma-around-direct-address
 rationale:
 - type: paragraph
   text: >-
-    Choice C is correct. Captain Ruiz is addressed directly, so a comma separates the name from the rest of the question: “Can you tell us, Captain Ruiz, where the old pier stood?”
+    Choice C is correct. Mara Venn addresses Captain Ruiz directly. The comma after “us” begins the interruption, and the comma after “Ruiz” closes it. The completed question reads “Can you tell us, Captain Ruiz, where the old pier stood?”
 - type: paragraph
   text: Choice A is incorrect. Without a comma, the directly addressed name runs into “where,” obscuring the boundary between the address and the question.
 - type: paragraph

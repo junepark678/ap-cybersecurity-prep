@@ -36,14 +36,12 @@ passage:
     expectation.
 stem:
 - type: paragraph
-  text: Which choice uses graph evidence to support the team's first expectation and challenge its second,
-    and gives the difference between the largest and second-largest daily declines as a fraction of the
-    total Monday-to-Friday decrease?
+  text: Which choice best uses the graph to evaluate the two parts of the team’s prediction?
 options:
-  A: Tuesday to Wednesday drops 5 NTU, the largest; the later drops are 1 then 3 NTU, and the fraction is 2/11.
-  B: Tuesday to Wednesday drops 5 NTU, the largest; the later drops are 1 then 3 NTU, and the fraction is 5/11.
-  C: Thursday to Friday drops 3 NTU, the largest; the later drops are 5 then 1 NTU, and the fraction is 3/11.
-  D: Tuesday to Wednesday drops 5 NTU, the largest; the later drops are 1 then 3 NTU, and the fraction is 2/18.
+  A: The largest drop ended on Wednesday, as predicted, but the drop ending on Friday exceeded the one ending on Thursday.
+  B: The largest drop ended on Wednesday, as predicted, and each subsequent reading was lower, confirming the predicted pattern of declines.
+  C: The smallest reading occurred on Friday, placing the largest drop later than predicted, and the last drop was larger than the preceding one.
+  D: The first drop was smaller than the second, contradicting the predicted timing, and the drop ending on Friday exceeded the one ending on Thursday.
 key: A
 support:
   quotes:
@@ -51,23 +49,23 @@ support:
   - a smaller decline on each successive day
 rationale:
 - type: paragraph
-  text: Choice A is correct. The graph shows a 5-NTU Tuesday-to-Wednesday decline, the largest and before Thursday. After that, the declines are 1 NTU from Wednesday to Thursday and 3 NTU from Thursday to Friday, so they do not get smaller each successive day. The largest and second-largest declines differ by 5−3=2 NTU; the total decline is 18−7=11 NTU, giving 2/11.
+  text: Choice A is correct. The largest decline was 5 NTU, from 16 on Tuesday to 11 on Wednesday. That supports the timing prediction. The next declines were 1 NTU and 3 NTU. The increase from 1 to 3 contradicts the prediction of successively smaller declines.
 - type: paragraph
-  text: Choice B is incorrect. Its graph readings and challenge to the later-decline expectation are right, but 5/11 gives the largest decline's share of the total. The question asks for the difference between the 5-NTU and 3-NTU declines, giving 2/11.
+  text: Choice B is incorrect. The readings fell each day, but the size of the drop increased from Thursday to Friday.
 - type: paragraph
-  text: Choice C is incorrect. The 3-NTU Thursday-to-Friday decline is not the largest; Tuesday to Wednesday falls 5 NTU. The later declines are 1 then 3 NTU, and the difference between the largest and second-largest declines is 2 NTU, or 2/11 of the total.
+  text: Choice C is incorrect. Friday had the lowest reading, but the fall from 10 to 7 NTU was smaller than the fall from 16 to 11 NTU. The lowest reading does not locate the largest decline.
 - type: paragraph
-  text: Choice D is incorrect. The evidence identifies the largest decline and challenges the later-decline pattern, and the numerator 2 NTU is right. But 18 NTU is Monday's reading; the total decrease is 18−7=11 NTU, so the fraction is 2/11.
+  text: Choice D is incorrect. The first drop was 2 NTU and the second was 5 NTU. Both occurred before Thursday, so the second being larger is consistent with the predicted timing.
 distractors:
 - option: B
-  error: reports-largest-share
-  note: The graph evidence is right, but 5/11 is the largest decline's share, not the difference between the largest and second-largest declines.
+  error: confuses-level-with-change
+  note: Falling readings can reflect larger or smaller daily declines.
 - option: C
-  error: reports-second-largest-drop
-  note: The 3-NTU Thursday-to-Friday decline is not the largest; Tuesday to Wednesday falls 5 NTU. The correct difference is 2 NTU, or 2/11 of the total.
+  error: treats-minimum-as-largest-decline
+  note: The lowest level on Friday follows a 3-NTU drop, smaller than Wednesday’s 5-NTU drop.
 - option: D
-  error: uses-starting-reading
-  note: The numerator 2 NTU is right, but 18 NTU is Monday's starting reading; the total decrease is 11 NTU, so the fraction is 2/11.
+  error: misreads-predicted-window
+  note: The team allowed the largest drop to end on either Tuesday or Wednesday.
 figure:
   spec: figures/sat-3-r2-upper-q12.fig.yaml
   svg: figures/sat-3-r2-upper-q12.svg
