@@ -212,17 +212,21 @@ export async function verifyWindow(client, format, evidence, expected) {
   writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
   checkPage(page, expected);
   if (expected.programCards) {
-    for (const program of expected.programs.filter(item => item.id !== expected.activeProgram)) {
-      page = await client.execute(`(function(){const input=document.querySelector('input[name="home-program"][value=${JSON.stringify(program.id)}]'); if(!input) throw new Error('missing program '+${JSON.stringify(program.id)}); input.click(); return (${readPage.toString()})();})()`);
-      assert.equal(page.activeProgram, program.id, 'program selection did not update');
-      assert.deepEqual(page.items, expected.programCards[program.id].map(card => card.id), `wrong visible card ids for ${program.id}`);
-      assert.deepEqual(page.visibleCards, expected.programCards[program.id], `wrong visible cards for ${program.id}`);
+    // The WebDriver script that clicks the radio returns before Preact commits the next list.
+    // Read the cards in a separate command so the check sees the selected program's render.
+    const others = expected.programs.filter(item => item.id !== expected.activeProgram);
+    for (const id of [...others.map(item => item.id), expected.activeProgram]) {
+      await client.execute(`const radio = Array.from(document.querySelectorAll('input[name="home-program"]'))
+        .find(el => el.value === ${JSON.stringify(id)});
+        if (!radio) throw new Error('missing program control');
+        radio.click();`);
+      page = await client.execute('return (' + readPage.toString() + ')()');
+      assert.equal(page.activeProgram, id, 'program selection did not update');
+      assert.deepEqual(page.items, expected.programCards[id].map(card => card.id), `wrong visible card ids for ${id}`);
+      assert.deepEqual(page.visibleCards, expected.programCards[id], `wrong visible cards for ${id}`);
+      assert.equal(page.alerts, 0);
     }
-    const initial = expected.activeProgram;
-    page = await client.execute(`(function(){document.querySelector('input[name="home-program"][value=${JSON.stringify(initial)}]').click(); return (${readPage.toString()})();})()`);
-    assert.equal(page.activeProgram, initial, 'failed to restore initial program');
-    assert.deepEqual(page.items, expected.visibleCards.map(card => card.id), 'initial program card ids did not restore');
-    assert.deepEqual(page.visibleCards, expected.visibleCards, 'initial program did not restore');
+    checkPage(page, expected);
   }
   assert.ok(painted, 'blank release window');
 }

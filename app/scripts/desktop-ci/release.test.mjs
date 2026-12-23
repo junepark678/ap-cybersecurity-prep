@@ -170,9 +170,14 @@ test('program smoke checks the selected choices and exact five visible cards for
   const root = mkdtempSync(join(tmpdir(), 'program smoke '));
   context.after(() => rmSync(root, { recursive: true, force: true }));
   const selected = [];
+  let id = expected.activeProgram;
   const client = {
     execute: async source => {
-      const id = source.match(/value="([^"]+)"/g)?.at(-1)?.match(/"([^"]+)"/)?.[1] ?? expected.activeProgram;
+      if (source.includes('radio.click()')) {
+        id = JSON.parse(source.match(/el.value === ("[^"]+")/)[1]);
+        return;
+      }
+      assert.ok(source.startsWith('return '), 'WebDriver must return the rendered page');
       selected.push(id);
       return { ...page, activeProgram: id, programs: page.programs.map(item => ({ ...item, checked: item.id === id })),
         items: expected.programCards[id].map(card => card.id), visibleCards: expected.programCards[id] };

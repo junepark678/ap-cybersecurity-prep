@@ -204,6 +204,6 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
       if (file.isFile()) bytes += (await stat(resolve(file.parentPath, file.name))).size;
     }
-    console.log(`build: release dist/ ${bytes} bytes, ${exams.length} exams`);
+    console.log(`build: release dist/ ${bytes} bytes, ${exams.length + plans.length} exams`);
   }
 }
