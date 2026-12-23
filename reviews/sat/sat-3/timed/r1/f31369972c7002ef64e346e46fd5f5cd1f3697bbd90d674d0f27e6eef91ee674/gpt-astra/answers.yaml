@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 7dcf59720090ba0a34955c3e056a25d29988f974c3ac787da7d2d29611ee1987
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Preserving audience reactions gives the second transcript more information about residents’ responses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The jacket documents both adaptations over decades and continuity through its surviving cuff, giving it historical meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "Thickness adjustment erased the difference, leaving the coating’s own effect uncertain."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The categories might reflect the paying office, making them inconclusive about policy priorities."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "The opening establishes flour measuring at work before the time shift to letter sorting after the bakery closes. A gives the most explicit function."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "The repeated focus on the same hands invites C as well as A. The shift is explicit, but the opening routine can also gain meaning through its later parallel."}]
+- number: 6
+  answer: "A"
+  reasoning: "Chess games and low radios demonstrate human activity compatible with quiet, intermittent sound."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The archive separates readings by method and flags heavy spray specifically in the camera section."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "The proposed limited opening fits the planner’s desire for a pilot before likely usage is known."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Rhea’s routine maintenance, especially replacing the frayed rope, keeps the warning system dependable."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "She revised troublesome phrases after readings and annotated trade-offs between rhythm and literal meaning."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "High calm-weather detection and a sharp drop in wind directly demonstrate weather dependence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "North fell 60−35 = 25 percentage points and South fell 40−27 = 13 points."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "L leads by 6 in gravel, while M leads by 6 in litter. This reversal demonstrates dependence on cover."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She holds the bowls overnight for another firing to obtain even color."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The rising readings at a constant setting suggest drift, while their absolute relation to true pressure is unknown."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "D correctly joins two independent clauses with a comma and the conjunction and."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The phrase how to reproduce takes no intervening punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "The second dash closes the inserted list before the sentence resumes with the timing phrase."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "D uses a semicolon between two complete, closely related clauses."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The singular map is the object of enlarged and takes it."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Identify parallels enter after the shared infinitive marker to."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "A makes archivists the index users and clearly attaches the name information to the permit files."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The movement at the close results from adding the departing train."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Therefore introduces the team’s response to the competing explanation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A connects the earlier rough road haul with canal transport to the port after 1848."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A describes the stitching circle’s use of donated clothing and how each contributing household was represented."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C accurately reports both 18-meter movements in order, then names both annual measurements."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
