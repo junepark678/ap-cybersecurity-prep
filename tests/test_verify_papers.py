@@ -88,7 +88,60 @@ def test_verify_exam_requires_all_60_answer_rows(tmp_path, monkeypatch):
         ],
     )
 
-    with pytest.raises(verify_papers.VerificationError, match="expected 1–60"):
+    with pytest.raises(verify_papers.VerificationError, match="three-column rows"):
+        verify_papers.verify_exam(form, "pdf-a4")
+
+
+def test_verify_exam_rejects_swapped_rows_in_three_column_layout(tmp_path, monkeypatch):
+    form = tmp_path / "exam-1"
+    (form / "compiled").mkdir(parents=True)
+    (form / "compiled" / "package.json").write_text(
+        json.dumps({"answers": {"alignment": list(range(60))}}), encoding="utf-8"
+    )
+    rows = [f"{n:<3} A B C D   {n + 20:<3} A B C D   {n + 40:<3} A B C D" for n in range(1, 21)]
+    rows[1], rows[2] = rows[2], rows[1]
+    monkeypatch.setattr(
+        verify_papers,
+        "pdf_pages",
+        lambda path: ["Practice Exam 1\n" + "\n".join(rows)]
+        if path.name == "answer-sheet.pdf"
+        else "",
+    )
+
+    with pytest.raises(verify_papers.VerificationError, match="three-column rows"):
+        verify_papers.verify_exam(form, "pdf-a4")
+
+
+def test_verify_exam_rejects_title_only_student_booklet(tmp_path, monkeypatch):
+    form = tmp_path / "exam-1"
+    (form / "compiled").mkdir(parents=True)
+    package = {
+        "exam": "exam-1",
+        "section1": {"questions": [{"number": n} for n in range(1, 61)]},
+        "section2": {"sources": [], "parts": []},
+        "answers": {
+            "alignment": list(range(60)),
+            "keys": [{"number": n, "key": "A"} for n in range(1, 61)],
+        },
+    }
+    (form / "compiled" / "package.json").write_text(json.dumps(package), encoding="utf-8")
+    sheet = "Practice Exam 1\n" + "\n".join(
+        f"{n:<3} A B C D   {n + 20:<3} A B C D   {n + 40:<3} A B C D" for n in range(1, 21)
+    )
+    printed = "Practice Exam 1\n" + "\n".join(f"{n} A " for n in range(1, 61))
+    monkeypatch.setattr(
+        verify_papers,
+        "pdf_pages",
+        lambda path: [
+            sheet if path.name == "answer-sheet.pdf" else printed
+            if path.name == "answer-key.pdf"
+            else "Practice Exam 1"
+            if path.name == "section-i.pdf"
+            else "Practice Exam 1"
+        ],
+    )
+
+    with pytest.raises(verify_papers.VerificationError, match="numbered question sequence"):
         verify_papers.verify_exam(form, "pdf-a4")
 
 
