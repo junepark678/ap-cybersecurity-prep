@@ -34,10 +34,16 @@ function runBuild(repo: string, out: string, env: NodeJS.ProcessEnv = {}) {
   mkdirSync(cwd, { recursive: true });
   for (const name of ['src', 'node_modules']) symlinkSync(join(app, name), join(cwd, name), 'junction');
   for (const file of ['index.html', 'package.json']) copyFileSync(join(app, file), join(cwd, file));
-  return spawnSync(process.execPath, [join(app, 'scripts/build.mjs'), '--release', '--isolated-test-runner'], {
+  return spawnSync(process.execPath, [join(app, 'scripts/build-legacy-fixture.mjs')], {
     cwd, encoding: 'utf8', env: { ...process.env, ...env, APCY_BUILD_OUT: out, APCY_RUST_NOTICES: join(root, 'notices.txt') }
   });
 }
+
+it('does not expose the fixture runner as a release switch', () => {
+  const run = spawnSync(process.execPath, [join(app, 'scripts/build.mjs'), '--release', '--isolated-test-runner'], { encoding: 'utf8' });
+  expect(run.status).not.toBe(0);
+  expect(run.stderr).toContain('usage: node scripts/build.mjs [--release]');
+});
 
 function build(repo: string, out: string) {
   const result = runBuild(repo, out);

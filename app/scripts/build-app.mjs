@@ -125,9 +125,8 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, bytes);
   }
-  // Versioned forms (#435): a development build installs the compiled fixture plans under exams/ and lists them in the
-  // plan catalogue, named by their display input; a release installs none yet, and lists only plans whose profile is
-  // release-allowlisted (#446).
+  // Production packages have already passed the release inventory checks.
+  // Fixture packages are available only in development builds.
   const compiled = [];
   for (const entry of productionPlans) {
     await cp(entry.sourceDirectory, resolve(dist, 'exams', entry.id.split('/').at(-1)), { recursive: true });
@@ -147,6 +146,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   }
   const developmentProfiles = JSON.parse(await readFile(resolve(import.meta.dirname, '../src/content/generated/profiles.development.json'), 'utf8'));
   const { listed: plans, dropped } = planCatalogue(compiled, { release, developmentProfiles });
+  if (release && dropped.length) throw new Error('release catalogue dropped a required production profile');
   for (const plan of dropped) console.warn(`build: plan ${plan.id} left out of the release catalogue: profile ${plan.profile} is not release-allowlisted`);
   await writeFile(resolve(dist, 'exams/catalog.js'), catalogueScript({ schema_version: 1, exams }, plans));
 

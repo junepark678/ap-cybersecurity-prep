@@ -5,18 +5,17 @@ import { execFileSync } from 'node:child_process';
 import { buildApp } from './build-app.mjs';
 import { installedExams } from './read-package.ts';
 
-const release = process.argv.includes('--release');
-const isolatedTestRunner = process.argv.includes('--isolated-test-runner');
-if (process.argv.length !== (release ? (isolatedTestRunner ? 4 : 3) : 2)) throw new Error('usage: node scripts/build.mjs [--release [--isolated-test-runner]]');
-let staged;
+const release = process.argv[2] === '--release';
+if (process.argv.length !== (release ? 3 : 2)) throw new Error('usage: node scripts/build.mjs [--release]');
+const temporary = release ? await mkdtemp(join(tmpdir(), 'apcy-release-plans-')) : undefined;
 try {
-  if (release && !isolatedTestRunner) {
-    staged = await mkdtemp(join(tmpdir(), 'apcy-release-plans-'));
-    execFileSync(process.env.UV_BIN ?? 'uv', ['run', '--locked', '--offline', 'python', '-m', 'apcy.stage_plans', '--output', staged], {
+  const releasePlansRoot = temporary && join(temporary, 'plans');
+  if (releasePlansRoot) {
+    execFileSync('uv', ['run', '--locked', '--offline', 'python', '-m', 'apcy.stage_plans', '--output', releasePlansRoot], {
       cwd: resolve('..'), stdio: 'inherit',
     });
   }
-  await buildApp({ release, isolatedTestRunner, ...(staged ? { releasePlansRoot: staged } : {}), loadExams: () => installedExams(release, resolve('..')) });
+  await buildApp({ release, releasePlansRoot, loadExams: () => installedExams(release, resolve('..')) });
 } finally {
-  if (staged) await rm(staged, { recursive: true, force: true });
+  if (temporary) await rm(temporary, { recursive: true, force: true });
 }
