@@ -33,13 +33,13 @@ passage:
   paragraphs:
   - Pigment analysis dates a mural to 1518 or later. A preparatory sketch signed by a workshop master
     matches its unusual design. Assistants routinely painted his designs, and no record identifies
-    the mural’s painter. The curator judged the evidence for the designer’s identity ______.
+    the mural’s painter. Considering the dated pigment, the matching signed sketch, and the workshop practice, the curator judged the evidence for the designer’s identity ______.
 stem:
 - type: paragraph
-  text: Select an adjective for the blank that completes the text by describing the relationship.
+  text: Which phrase most logically and precisely completes the text?
 options:
   A: stronger than that for the painter's identity
-  B: weaker than that for the exact date of execution
+  B: more conclusive than the pigment analysis alone
   C: no more persuasive than that for the painter's identity
   D: sufficient also to identify which assistant applied the paint
 key: A
@@ -54,9 +54,8 @@ rationale:
     designs and no record names this mural's painter, the evidence for the designer is stronger than
     the evidence for the person who applied the paint.
 - type: paragraph
-  text: Choice B is incorrect. Pigment analysis establishes only that the mural was made no earlier
-    than 1518, not its exact execution date, so the evidence for the designer is not weaker than
-    evidence for an exact date that the passage does not provide.
+  text: Choice B is incorrect. Pigment analysis dates the mural but does not identify its designer. The matching signed sketch
+    provides more direct evidence for the designer’s identity than the pigment result alone.
 - type: paragraph
   text: Choice C is incorrect. The matching signed sketch supports the master's role as designer,
     while the passage gives no comparable evidence identifying the painter; the two claims therefore
@@ -67,8 +66,8 @@ rationale:
 distractors:
 - option: B
   error: misstates-supported-detail
-  note: The pigment result sets only a lower date boundary, so no exact execution date is established
-    for comparison with the supported designer attribution.
+  note: Pigment analysis gives a date boundary but does not identify the designer; the signed matching sketch
+    provides the more direct evidence for that role.
 - option: C
   error: contradicts-explicit-detail
   note: The signed sketch supports the master's design role, while no evidence identifies the painter,
