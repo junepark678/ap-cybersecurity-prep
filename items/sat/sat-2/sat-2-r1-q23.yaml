@@ -25,52 +25,51 @@ provenance:
   registered:
     people: [Alba]
 fingerprint:
-  task_shape: sentence-completion
-  concept: railway-and-inspector-travel
-  evidence_kind: historical-register
-  direction: inference
+  task_shape: transition-choice
+  concept: evidence-to-qualified-conclusion
+  evidence_kind: dated-rail-arrival-records
+  direction: inference-from-timing
 passage:
   kind: text
   paragraphs:
   - 'Historian Alba reviewed a port authority''s 1890s inspection register. Its entries list the
     names of inspectors and the dates of their visits; a note beside several dates records that
     the inspector arrived by rail. The register does not describe the condition of the docks or
-    the outcome of any inspection. One pattern is clear: rail arrivals appear only in entries from
-    after the new coastal line opened in 1894. ______'
+    the outcome of any inspection. Rail arrivals appear only in entries from after the new coastal
+    line opened in 1894. ______ the register suggests that the line changed how inspectors reached the port.'
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For example, the register lists inspectors' names and visit dates.
-  B: In contrast, the register shows that inspectors stopped visiting the port after 1894.
-  C: Meanwhile, the register explains why the railway was built along the coast.
-  D: The register therefore suggests that the railway changed how inspectors reached the port.
+  A: However,
+  B: For example,
+  C: Meanwhile,
+  D: Therefore,
 key: D
 support:
   quotes:
-  - rail arrivals appear only in entries from after the new coastal line opened in 1894.
+  - Rail arrivals appear only in entries from after the new coastal line opened in 1894.
   convention: conclusion-transition
 rationale:
 - type: paragraph
-  text: Choice D is correct. The dated entries place rail arrivals only after the coastal line opened,
-    supporting an inference about inspectors' travel to the port.
+  text: Choice D is correct. Therefore signals that the conclusion about inspectors' travel follows
+    from the timing of rail arrivals in the register.
 - type: paragraph
-  text: Choice A is incorrect. This gives examples of recorded information rather than the inference
-    requested.
+  text: Choice A is incorrect. However signals a contrast, while the conclusion follows from the
+    preceding record rather than opposing it.
 - type: paragraph
-  text: Choice B is incorrect. The register includes post-1894 rail-arrival entries, not an end
-    to visits.
+  text: Choice B is incorrect. For example introduces an instance, while the sentence draws a
+    conclusion from the pattern in the entries.
 - type: paragraph
-  text: Choice C is incorrect. The register records inspector arrivals and does not give a reason
-    for constructing the railway.
+  text: Choice C is incorrect. Meanwhile suggests simultaneous events, but the sentence infers a
+    consequence from the earlier timing pattern.
 distractors:
 - option: A
-  error: example-detail
-  note: This gives examples of recorded information rather than the inference requested.
+  error: contrast-transition
+  note: The conclusion follows from the preceding timing pattern rather than contrasting with it.
 - option: B
-  error: reversal-of-record
-  note: The register includes post-1894 rail-arrival entries, not an end to visits.
+  error: example-transition
+  note: The sentence draws a conclusion from the pattern rather than introducing an instance.
 - option: C
-  error: unsupported-cause
-  note: The register records inspector arrivals and does not give a reason for constructing the
-    railway.
+  error: simultaneous-transition
+  note: The sentence infers a consequence from the earlier pattern, not a simultaneous event.

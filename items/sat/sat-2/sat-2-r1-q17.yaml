@@ -24,49 +24,52 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: paired-commas-around-nonessential-appositive
-  evidence_kind: punctuation-boundaries
-  direction: enclose-supplementary-noun-phrase
+  concept: separators-in-complex-series
+  evidence_kind: phrases-with-internal-commas
+  direction: separate-series-items-with-semicolons
 passage:
   kind: text
   paragraphs:
   - 'In the early republic, county officials kept tax rolls to track property assessments. A clerk
     copied each entry into a bound volume so that later assessors could consult earlier valuations.
     The surviving books are uneven: some years are complete, while others have missing pages. In
-    the best-preserved volume, Ada Vale ______ recorded the township assessments.'
+    the best-preserved volume, each entry lists ______ before the clerk recorded the township assessments.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: ' the county surveyor,'
-  B: ', the county surveyor'
-  C: '; the county surveyor,'
-  D: ', the county surveyor,'
-key: D
+  A: 'the date, in local time, the port, as recorded by clerks, and the cargo, by category'
+  B: 'the date, in local time; the port, as recorded by clerks; and the cargo, by category'
+  C: 'the date; in local time, the port; as recorded by clerks, and the cargo; by category'
+  D: 'the date, in local time: the port, as recorded by clerks: and the cargo, by category'
+key: B
 support:
   quotes:
-  - Ada Vale
+  - each entry lists
   - recorded the township assessments
-  convention: nonessential-appositive-comma-pair
+  convention: semicolons-separate-series-items-containing-commas
 rationale:
 - type: paragraph
-  text: Choice D is correct. “The county surveyor” renames Ada Vale and adds nonessential information,
-    so commas must mark both boundaries before the sentence continues to “recorded.”
+  text: Choice B is correct. Each item contains an internal comma, so semicolons clearly separate
+    the three listed details; the conjunction joins the final item.
 - type: paragraph
-  text: Choice A is incorrect. Without an opening comma, the supplementary appositive is not separated
-    from “Ada Vale.”
+  text: Choice A is incorrect. Commas between these items would be hard to distinguish from the
+    commas within each item.
 - type: paragraph
-  text: Choice B is incorrect. Without a closing comma, the appositive runs into the verb “recorded.”
+  text: Choice C is incorrect. It places semicolons inside the items and commas between the items.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot separate the subject “Ada Vale” from its appositive
-    and the verb “recorded.”
+  text: Choice A is incorrect. Commas between these items would be hard to distinguish from the
+    commas within each item.
+- type: paragraph
+  text: Choice D is incorrect. Colons do not separate the listed items and would wrongly introduce
+    each later item as an explanation.
 distractors:
 - option: A
-  error: missing-opening-comma
-  note: The supplementary appositive needs an opening comma after “Ada Vale.”
-- option: B
-  error: missing-closing-comma
-  note: The appositive needs a closing comma before “recorded.”
+  error: ambiguous-comma-series
+  note: Commas between these items would be hard to distinguish from the commas within each item.
 - option: C
-  error: semicolon-subject-boundary
-  note: A semicolon cannot separate the subject “Ada Vale” from its appositive and verb.
+  error: misplaced-semicolons
+  note: Semicolons belong between the complex items, not within their phrases.
+- option: D
+  error: colon-series
+  note: Colons do not separate the listed items and imply an explanatory relationship.
