@@ -482,7 +482,7 @@ MUTANT_ANSWERS = [
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots = "
+            text=r"\(f(x) = "
             r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n}}{2n+1}\)"
         ),
         id="b-q04 a the exponent of the general term",
@@ -490,18 +490,17 @@ MUTANT_ANSWERS = [
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 9x^3 + 81x^5 - 729x^7 + \cdots = "
-            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+            text=r"\(f(x) = \sum_{n=0}^{\infty} (-9)^n x^{2n+1}\)"
         ),
-        id="b-q04 a terms not divided by the exponent",
+        id="b-q04 a missing divisor",
     ),
     pytest.param(
         B04,
-        lambda i: part_record(i, "b")["answer"].update(interval=["-1/3", "1/2"]),
+        lambda i: part_record(i, "b")["answer"].update(interval=["1", "4"]),
         id="b-q04 b interval",
     ),
     pytest.param(
-        B04, lambda i: part_record(i, "c")["answer"].update(value="1/480"), id="b-q04 c value"
+        B04, lambda i: part_record(i, "c")["answer"].update(value="2"), id="b-q04 c count"
     ),
     # Text-only changes of a reference answer, with every numeric field left as it was: the text
     # is compared with the recomputed value, so each one fails the check.
@@ -532,22 +531,31 @@ MUTANT_ANSWERS = [
     pytest.param(
         B04,
         lambda i: part_record(i, "a")["answer"].update(
-            text=r"\(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 = "
-            r"\sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
+            text=r"\(f(x) = \sum_{n=1}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)"
         ),
-        id="b-q04 a text without the ellipsis",
+        id="b-q04 a wrong starting index",
     ),
     pytest.param(
         B04,
         lambda i: part_record(i, "b")["answer"].update(
-            text=r"The interval of convergence is \(\left(-\frac{1}{3}, \frac{1}{3}\right)\)"
+            text=r"The interval of absolute convergence is \([1,3]\). "
+            "Both endpoints converge conditionally."
         ),
-        id="b-q04 b text open interval",
+        id="b-q04 b text closed absolute interval",
+    ),
+    pytest.param(
+        B04,
+        lambda i: part_record(i, "b")["answer"].update(
+            text=r"The interval of absolute convergence is \((1,3)\). "
+            "Only the right endpoint converges."
+        ),
+        id="b-q04 b text endpoint classification",
     ),
     pytest.param(
         B04,
         lambda i: part_record(i, "c")["answer"].update(
-            text=r"The error is at most \(\frac{1}{480}\), the magnitude of the first omitted term"
+            text=r"Three terms. The next-term bounds for three and two terms are "
+            r"\(\frac{1}{480}<\frac{1}{1000}<\frac{1}{2688}\)."
         ),
         id="b-q04 c text bound",
     ),
@@ -573,3 +581,11 @@ def test_each_check_is_registered_under_the_id_of_its_record() -> None:
 def test_a_three_part_question_has_no_part_d() -> None:
     parts = machine.records()[B04]
     assert sorted(parts) == ["a", "b", "c"]
+
+
+def test_the_series_records_give_the_absolute_interval_and_minimum_term_count(
+    recomputed: dict[str, dict[str, dict]],
+) -> None:
+    parts = recomputed[B04]
+    assert parts["b"]["reference"] == "(1,3); both endpoints conditional"
+    assert parts["c"]["reference"] == "3"

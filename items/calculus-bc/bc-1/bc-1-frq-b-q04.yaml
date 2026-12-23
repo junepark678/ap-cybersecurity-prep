@@ -9,266 +9,347 @@ slot:
   theme: series
   archetype: maclaurin-ratio-alt-error
   setting: none
-  representations:
-  - analytic
+  representations: [analytic]
   figure: none
-  practice_points:
-  - 2
-  - 1
-  - 5
-  - 1
+  practice_points: [2, 1, 5, 1]
 stem:
-- type: paragraph
-  text: Let \(f\) be the function with \(f(0) = 0\) and \(f'(x) = \frac{1}{1 + 9x^2}\) for all real numbers \(x\).
+  - type: paragraph
+    text: >-
+      The function \(f\) has \(f(0)=0\) and derivative \(f'(x)=\frac{1}{1+9x^2}\) for all real \(x\).
 params:
   f_init: 0
   one: 1
-  q_coef: 4
+  q_coef: 9
   q_pow: 2
 bindings:
-- in: stem
-  text: Let \(f\) be the function with \(f(<<f_init>>) = <<f_init>>\) and \(f'(x) = \frac{<<one>>}{<<one>> + <<q_coef>>x^<<q_pow>>}\) for all real numbers \(x\)
+  - in: stem
+    text: >-
+      The function \(f\) has \(f(<<f_init>>)=<<f_init>>\) and derivative
+      \(f'(x)=\frac{<<one>>}{<<one>>+<<q_coef>>x^<<q_pow>>}\) for all real \(x\).
 parts:
-- part: a
-  slot:
-    strand: u10-series-operations
-    calculator:
-      class: none
-      ops: []
-    answer_form: expression
-    check: structural
-    method_named: false
-    seconds: 270
-  tags:
-    unit: 10
-    skill_groups:
-    - 2.C-2.E
-    - 1.E-1.F
-    - 4.A-4.E
-  stem:
-  - type: paragraph
-    text: A proposed Maclaurin series for (f) is (sum_{n=0}^{infty}(-4)^n x^{2n+1}). The proposed general term omits a factor. Correct the general term and explain how it follows from (f'(x)).
-  task: Correct the proposed general term for the Maclaurin series of f and explain the correction
-  skeleton: Expand the derivative geometrically, integrate each power, and account for the exponent introduced by integration.
-  answer:
-    text: "The corrected series is (f(x)=sum_{n=0}^{infty}\frac{(-4)^n x^{2n+1}}{2n+1})."
-  solution:
-  - type: paragraph
-    text: For (|4x^2|<1), (f'(x)=sum_{n=0}^{infty}(-4)^n x^{2n}). Integrating each term from 0 to (x), and using (f(0)=0), divides the (n)th coefficient by (2n+1).
-  - type: math-display
-    tex: f(x)=\sum_{n=0}^{\infty}(-4)^n\frac{x^{2n+1}}{2n+1}
-  methods:
-  - name: integrate-geometric-derivative
-    summary: Expand f prime as a geometric series and integrate each term; the exponent 2n+1 supplies the denominator.
-  space:
-    pages: 1
-    fits: A short geometric expansion and one integration statement.
-  rubric:
-  - id: a1
-    skill_group: 2.C-2.E
-    kind: setup
-    earns: Explains that the derivative has geometric terms and that termwise integration divides the nth term by its new exponent (2n+1), producing the corrected general term.
-    not_earned: Repeats the proposed term without the denominator, gives an unsupported correction, or does not connect the denominator to integration.
+  - part: a
+    slot:
+      strand: u10-series-operations
+      calculator: {class: none, ops: []}
+      answer_form: expression
+      check: structural
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 10
+      skill_groups: ["2.C-2.E", "1.E-1.F", "4.A-4.E"]
+    stem:
+      - type: paragraph
+        text: >-
+          A student proposes \((-9)^n x^{2n+1}\), for \(n=0,1,\ldots\), as the general term of
+          the Maclaurin series for \(f\). Correct the proposed general term. Justify your
+          correction by integrating a geometric series and explain how \(f(0)=0\) is used.
+    task: Correct the proposed general term
+    skeleton: >-
+      Diagnose a missing factor in a proposed Maclaurin term by integrating a geometric expansion
+      of the derivative and using the initial value.
+    bindings:
+      - in: stem
+        text: >-
+          A student proposes \((-<<q_coef>>)^n x^{<<q_pow>>n+<<one>>}\), for
+          \(n=<<f_init>>,<<one>>,\ldots\), as the general term of the Maclaurin series for \(f\).
+      - {in: stem, text: 'explain how \(f(<<f_init>>)=<<f_init>>\) is used'}
+    answer:
+      text: '\(f(x) = \sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}\)'
+    solution:
+      - type: paragraph
+        text: >-
+          When \(|x|<\frac{1}{3}\), the ratio \(-9x^2\) has absolute value less than one, so
+          \(f'(x)=\sum_{n=0}^{\infty}(-9x^2)^n\). Inside this interval the power series may be
+          integrated term by term from \(0\) to \(x\).
+      - type: math-display
+        tex: 'f(x)=f(0)+\int_0^x f''(u)\,du=\sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}'
+      - type: paragraph
+        text: >-
+          Integrating \(u^{2n}\) introduces the divisor \(2n+1\) missing from the proposal.
+          The initial value makes the constant term zero.
     methods:
-    - integrate-geometric-derivative
-    examples:
-      earning:
-        response: Integrating ((-4)^n x^{2n}) gives ((-4)^n x^{2n+1}/(2n+1)).
-        verdict: 'Earned: the denominator follows from integrating the power.'
-      not_earning:
-        response: The term is ((-4)^n x^{2n+1}).
-        verdict: 'Not earned: this repeats the proposed term and omits the integration denominator.'
-  - id: a2
-    skill_group: 1.E-1.F
-    kind: procedure
-    earns: Explains that the derivative has geometric terms and that termwise integration divides the nth term by its new exponent (2n+1), producing the corrected general term.
-    not_earned: Repeats the proposed term without the denominator, gives an unsupported correction, or does not connect the denominator to integration.
+      - name: integrate-the-geometric-series
+        summary: Expand the derivative geometrically and integrate from zero to obtain the corrected term.
+    space:
+      pages: 1
+      fits: Three lines for the expansion, the integral, and the correction.
+    rubric:
+      - id: a1
+        skill_group: 2.C-2.E
+        kind: setup
+        earns: >-
+          Writes the geometric expansion of \(f'\) with ratio \(-9x^2\) and gives a valid
+          open interval for that expansion by imposing \(|-9x^2|<1\).
+        not_earned: Uses \(9x^2\) as the ratio or claims the expansion holds for every real \(x\).
+        setup: '\(f''(x)=\sum_{n=0}^{\infty}(-9x^2)^n\) for \(|x|<\frac{1}{3}\).'
+        methods: [integrate-the-geometric-series]
+        examples:
+          earning:
+            response: '\(f''(x)=\sum_{n=0}^{\infty}(-9x^2)^n\) for \(|x|<\frac{1}{3}\).'
+            verdict: >-
+              Earned: The ratio and its domain give the geometric representation.
+          not_earning:
+            response: '\(f''(x)=\sum_{n=0}^{\infty}(9x^2)^n\) for \(|x|<\frac{1}{3}\).'
+            verdict: >-
+              Not earned: The signs of the odd-index terms are incorrect.
+      - id: a2
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Integrates the power series term by term inside its radius, showing where the divisor
+          \(2n+1\) comes from and using \(f(0)=0\) to remove the integration constant.
+        not_earned: Raises the exponent without dividing or leaves the constant undetermined.
+        methods: [integrate-the-geometric-series]
+        depends: {rule: follows, point: a1}
+        examples:
+          earning:
+            response: >-
+              Inside the radius, \(\int_0^x u^{2n}\,du=x^{2n+1}/(2n+1)\).
+              Integrating the series from \(0\) gives \(f(x)-f(0)=f(x)\).
+            verdict: >-
+              Earned: The integral accounts for the divisor and the zero constant.
+          not_earning:
+            response: '\(\int_0^x u^{2n}\,du=x^{2n+1}\).'
+            verdict: >-
+              Not earned: The power rule requires division by the new exponent.
+      - id: a3
+        skill_group: 4.A-4.E
+        kind: notation
+        earns: >-
+          Gives \(\frac{(-9)^n x^{2n+1}}{2n+1}\) with \(n=0,1,\ldots\), or gives an
+          equivalent indexed term or sum.
+        not_earned: Leaves the starting index unspecified or repeats the term from the proposal.
+        methods: [integrate-the-geometric-series]
+        examples:
+          earning:
+            response: '\(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n=0,1,\ldots\).'
+            verdict: >-
+              Earned: The corrected term includes its range of indices.
+          not_earning:
+            response: '\(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n=1,2,\ldots\).'
+            verdict: >-
+              Not earned: The index range omits the linear term.
+  - part: b
+    slot:
+      strand: u10-interval
+      calculator: {class: none, ops: []}
+      answer_form: interval
+      check: exact
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 10
+      skill_groups: ["3.B-3.D"]
+    stem:
+      - type: paragraph
+        text: >-
+          Substitute \(x=\frac{t-2}{3}\) into the corrected series. Find the interval of absolute
+          convergence in \(t\). At each boundary of that interval, determine whether the
+          transformed series converges conditionally or diverges. Justify your conclusions.
+    task: Find the interval of absolute convergence in \(t\)
+    skeleton: >-
+      Determine absolute convergence after an affine substitution and classify both boundaries
+      by testing the signed and absolute series.
+    params:
+      t_center: 2
+      t_scale: 3
+    bindings:
+      - {in: stem, text: '\(x=\frac{t-<<t_center>>}{<<t_scale>>}\)'}
+    answer:
+      text: 'The interval of absolute convergence is \((1,3)\). Both endpoints converge conditionally.'
+      interval: ['1', '3']
+    solution:
+      - type: paragraph
+        text: >-
+          After substitution the term is \(\frac{(-1)^n(t-2)^{2n+1}}{3(2n+1)}\). For \(t\ne2\)
+          the absolute ratio of successive terms tends to \((t-2)^2\). The series converges
+          absolutely for \(|t-2|<1\) and diverges for \(|t-2|>1\). At \(t=2\) all terms are zero.
+      - type: paragraph
+        text: >-
+          At \(t=1\) and \(t=3\), the terms are \(-\frac{(-1)^n}{3(2n+1)}\) and
+          \(\frac{(-1)^n}{3(2n+1)}\), respectively. Both alternate with magnitudes decreasing to
+          zero, so both series converge by the alternating series test.
+      - type: paragraph
+        text: >-
+          For either endpoint the ratio of the magnitude to \(1/n\) tends to \(1/6\) as
+          \(n\to\infty\). Limit comparison with the harmonic series shows that the absolute
+          series diverges at both endpoints. Thus both converge conditionally, and the interval
+          of absolute convergence is \((1,3)\).
     methods:
-    - integrate-geometric-derivative
-    examples:
-      earning:
-        response: Integrating ((-4)^n x^{2n}) gives ((-4)^n x^{2n+1}/(2n+1)).
-        verdict: 'Earned: the denominator follows from integrating the power.'
-      not_earning:
-        response: The term is ((-4)^n x^{2n+1}).
-        verdict: 'Not earned: this repeats the proposed term and omits the integration denominator.'
-  - id: a3
-    skill_group: 4.A-4.E
-    kind: notation
-    earns: Explains that the derivative has geometric terms and that termwise integration divides the nth term by its new exponent (2n+1), producing the corrected general term.
-    not_earned: Repeats the proposed term without the denominator, gives an unsupported correction, or does not connect the denominator to integration.
+      - name: transformed-series-and-endpoints
+        summary: Use the ratio test on the transformed term, then test signs and magnitudes at both boundaries.
+    space:
+      pages: 1
+      fits: Room for the absolute ratio, the interval, and the two tests at the boundaries.
+    rubric:
+      - id: b1
+        skill_group: 3.B-3.D
+        kind: setup
+        earns: >-
+          Sets up an absolute ratio or root test for the transformed term, or uses the preserved
+          power series radius after integration with the stated substitution.
+        not_earned: Uses a signed ratio or computes only the radius in the original variable.
+        setup: >-
+          \(\lim_{n\to\infty}\frac{(t-2)^2(2n+1)}{2n+3}\) for \(t\ne2\), or an equivalent
+          convergence criterion in \(t\).
+        methods: [transformed-series-and-endpoints]
+        examples:
+          earning:
+            response: '\(\lim_{n\to\infty}\frac{|t-2|^2(2n+1)}{2n+3}\) for \(t\ne2\).'
+            verdict: >-
+              Earned: The limit uses the absolute ratio of consecutive transformed terms.
+          not_earning:
+            response: '\(\lim_{n\to\infty}-\frac{(t-2)^2(2n+1)}{2n+3}\).'
+            verdict: >-
+              Not earned: The signed ratio omits the absolute value required by the test.
+      - id: b2
+        skill_group: 3.B-3.D
+        kind: procedure
+        earns: >-
+          Derives \(1<t<3\) as the interior of absolute convergence, including the center,
+          and rules out convergence beyond the two boundaries.
+        not_earned: Gives only an interval in \(x\) or solves the inequality incorrectly.
+        methods: [transformed-series-and-endpoints]
+        depends: {rule: follows, point: b1}
+        examples:
+          earning:
+            response: >-
+              The absolute ratio limit is \((t-2)^2\) for \(t\ne2\). It is less than one on
+              \(1<t<3\) and greater than one outside \([1,3]\). At the center the sum is zero.
+            verdict: >-
+              Earned: The interior, exterior, and center are handled.
+          not_earning:
+            response: '\((t-2)^2<1\) gives \(-1<t<1\).'
+            verdict: >-
+              Not earned: The interval must be translated to the center \(t=2\).
+      - id: b3
+        skill_group: 3.B-3.D
+        kind: justification
+        earns: >-
+          Classifies both endpoints as conditional by showing alternating signs with decreasing
+          magnitudes tending to zero and showing divergence of the absolute series by limit
+          comparison or an equivalent valid argument. Concludes absolute convergence on \((1,3)\).
+        not_earned: Checks just one endpoint, omits the absolute series test, or includes an endpoint in the absolute interval.
+        methods: [transformed-series-and-endpoints]
+        examples:
+          earning:
+            response: >-
+              At \(t=1,3\), the terms are opposite in sign at each index and alternate with
+              magnitudes \(1/[3(2n+1)]\) decreasing to zero. Since \(n/[3(2n+1)]\to1/6\),
+              the harmonic limit comparison gives divergence of both absolute series.
+              Both endpoints are conditional, so the absolute interval is \((1,3)\).
+            verdict: >-
+              Earned: Both convergence tests apply to each endpoint.
+          not_earning:
+            response: The endpoint series alternate with magnitudes decreasing to zero, so both are conditional.
+            verdict: >-
+              Not earned: The alternating test establishes convergence but does not settle absolute convergence.
+  - part: c
+    slot:
+      strand: u10-alt-error
+      calculator: {class: none, ops: []}
+      answer_form: exact-number
+      check: exact
+      method_named: false
+      seconds: 270
+    tags:
+      unit: 10
+      skill_groups: ["1.E-1.F", "3.B-3.D", "3.E-3.G"]
+    stem:
+      - type: paragraph
+        text: >-
+          Approximate \(f(\frac{1}{6})\) by adding the first several nonzero terms of its Maclaurin
+          series. Find the fewest terms for which the magnitude of the next term certifies an
+          absolute error strictly less than \(\frac{1}{1000}\). Explain why this bound applies
+          and why a shorter sum cannot be certified by the same bound.
+    task: Find the fewest terms for which the magnitude of the next term certifies an absolute error
+    skeleton: >-
+      Choose the shortest partial sum whose next-term bound satisfies a strict tolerance and
+      verify the hypotheses of the remainder theorem.
+    params:
+      c_den: 6
+      c_tol_den: 1000
+    bindings:
+      - {in: stem, text: 'Approximate \(f(\frac{<<one>>}{<<c_den>>})\)'}
+      - {in: stem, text: 'absolute error strictly less than \(\frac{<<one>>}{<<c_tol_den>>}\)'}
+    answer:
+      text: 'Three terms. The next-term bounds for three and two terms are \(\frac{1}{2688}<\frac{1}{1000}<\frac{1}{480}\).'
+      value: '3'
+    solution:
+      - type: paragraph
+        text: >-
+          At \(x=\frac{1}{6}\) the terms have signs \((-1)^n\) and magnitudes
+          \(b_n=\frac{1}{6(2n+1)4^n}\). The denominator increases without bound, so the
+          magnitudes decrease to zero. After retaining the first \(k\) terms, with indices
+          \(0,\ldots,k-1\), the alternating series remainder bound is \(b_k\).
+      - type: math-display
+        tex: 'b_3=\frac{1}{2688}<\frac{1}{1000}<\frac{1}{480}=b_2'
+      - type: paragraph
+        text: >-
+          Three terms meet the tolerance. Since the bounds decrease with the number of retained
+          terms, the two-term bound and every earlier bound are too large to certify it.
     methods:
-    - integrate-geometric-derivative
-    examples:
-      earning:
-        response: Integrating ((-4)^n x^{2n}) gives ((-4)^n x^{2n+1}/(2n+1)).
-        verdict: 'Earned: the denominator follows from integrating the power.'
-      not_earning:
-        response: The term is ((-4)^n x^{2n+1}).
-        verdict: 'Not earned: this repeats the proposed term and omits the integration denominator.'
-- part: b
-  slot:
-    strand: u10-interval
-    calculator:
-      class: none
-      ops: []
-    answer_form: interval
-    check: exact
-    method_named: false
-    seconds: 270
-  tags:
-    unit: 10
-    skill_groups:
-    - 3.B-3.D
-  stem:
-  - type: paragraph
-    text: Consider the series obtained from the Maclaurin series for (f) by substituting (x=(t-2)/4). State the real values of (t) for which this transformed series converges absolutely, and the real values for which it converges (including conditional convergence). Justify both answers using the radius and the endpoints.
-  task: Find the real inputs for absolute convergence and convergence of the transformed series
-  skeleton: Translate the radius interval through the substitution; test transformed endpoints for absolute and ordinary convergence.
-  answer:
-    text: It converges absolutely for (0<t<4) and converges for (0le tle4), conditionally at (t=0,4).
-    interval:
-    - '0'
-    - '4'
-  solution:
-  - type: paragraph
-    text: The original power series has radius (1/2), so it converges absolutely when (|(t-2)/4|<1/2), or (0<t<4).
-  - type: paragraph
-    text: At (t=0) and (t=4), (x=-1/2) and (x=1/2). The terms have magnitudes (1/[2(2n+1)]), whose sum diverges, while the signed series are alternating with terms tending to zero. Thus both endpoints converge conditionally.
-  methods:
-  - name: radius-and-endpoint-classification
-    summary: Translate the absolute convergence radius under x=(t-2)/4, then classify each endpoint using its signed and absolute series.
-  space:
-    pages: 1
-    fits: A radius inequality and a brief classification of both endpoints.
-  rubric:
-  - id: b1
-    skill_group: 3.B-3.D
-    kind: setup
-    earns: Uses radius (1/2) with (x=(t-2)/4) to obtain absolute convergence for (0<t<4), then tests both endpoints and distinguishes conditional convergence from absolute convergence.
-    not_earned: Reports only the radius interval without classifying endpoints, or includes endpoints in the absolute convergence set.
-    methods:
-    - radius-and-endpoint-classification
-    examples:
-      earning:
-        response: Absolute convergence holds for (0<t<4); at (t=0,4) the signed series alternate and converge, but their absolute terms form a divergent odd harmonic series.
-        verdict: 'Earned: the radius is translated and both endpoints are classified.'
-      not_earning:
-        response: The radius gives (0<t<4), so this is the full convergence set.
-        verdict: 'Not earned: neither endpoint is tested.'
-  - id: b2
-    skill_group: 3.B-3.D
-    kind: procedure
-    earns: Uses radius (1/2) with (x=(t-2)/4) to obtain absolute convergence for (0<t<4), then tests both endpoints and distinguishes conditional convergence from absolute convergence.
-    not_earned: Reports only the radius interval without classifying endpoints, or includes endpoints in the absolute convergence set.
-    methods:
-    - radius-and-endpoint-classification
-    examples:
-      earning:
-        response: Absolute convergence holds for (0<t<4); at (t=0,4) the signed series alternate and converge, but their absolute terms form a divergent odd harmonic series.
-        verdict: 'Earned: the radius is translated and both endpoints are classified.'
-      not_earning:
-        response: The radius gives (0<t<4), so this is the full convergence set.
-        verdict: 'Not earned: neither endpoint is tested.'
-  - id: b3
-    skill_group: 3.B-3.D
-    kind: justification
-    earns: Uses radius (1/2) with (x=(t-2)/4) to obtain absolute convergence for (0<t<4), then tests both endpoints and distinguishes conditional convergence from absolute convergence.
-    not_earned: Reports only the radius interval without classifying endpoints, or includes endpoints in the absolute convergence set.
-    methods:
-    - radius-and-endpoint-classification
-    examples:
-      earning:
-        response: Absolute convergence holds for (0<t<4); at (t=0,4) the signed series alternate and converge, but their absolute terms form a divergent odd harmonic series.
-        verdict: 'Earned: the radius is translated and both endpoints are classified.'
-      not_earning:
-        response: The radius gives (0<t<4), so this is the full convergence set.
-        verdict: 'Not earned: neither endpoint is tested.'
-- part: c
-  slot:
-    strand: u10-alt-error
-    calculator:
-      class: none
-      ops: []
-    answer_form: exact-number
-    check: exact
-    method_named: false
-    seconds: 270
-  tags:
-    unit: 10
-    skill_groups:
-    - 1.E-1.F
-    - 3.B-3.D
-    - 3.E-3.G
-  stem:
-  - type: paragraph
-    text: At (x=1/4), use the alternating Maclaurin series for (f) to approximate (f(1/4)). What is the least number of nonzero terms that guarantees an error less than (1/1000)? Justify that the alternating series error bound applies and that your number of terms is least.
-  task: Find the least number of terms that guarantees the stated error tolerance
-  skeleton: Bound the error of a partial sum of an alternating series at a point by the first omitted term, and justify the bound from the three conditions of the alternating series test.
-  params:
-    c_den: 4
-    c_terms: 3
-  bindings:
-  - in: stem
-    text: The Maclaurin series for (f) evaluated at (x = \frac{<<one>>}{<<c_den>>}) is an alternating series
-  - in: stem
-    text: Find the least number of nonzero terms that guarantees an error less than (1/1000)
-  answer:
-    text: 'Three nonzero terms suffice, and two do not: the first omitted term after two terms has magnitude (1/320>1/1000), while after three it is (1/1792<1/1000).'
-    value: '3'
-  solution:
-  - type: paragraph
-    text: At (x=1/4), the term magnitudes are (b_n=1/[4(2n+1)4^n]). They decrease to zero and signs alternate, so the alternating series error is at most the first omitted term.
-  - type: math-display
-    tex: b_2=\frac{1}{320}>\frac{1}{1000},\qquad b_3=\frac{1}{1792}<\frac{1}{1000}
-  - type: paragraph
-    text: Therefore two terms cannot certify the tolerance, while three terms do; three is least.
-  methods:
-  - name: reverse-alternating-error-bound
-    summary: Compare the first omitted term for two and three retained terms with the requested tolerance and verify the alternating series conditions.
-  space:
-    pages: 1
-    fits: A monotonicity check and two exact comparisons establish sufficiency and minimality.
-  rubric:
-  - id: c1
-    skill_group: 1.E-1.F
-    kind: procedure
-    earns: Uses the first omitted term to show that two terms fail the tolerance and three terms satisfy it, and verifies alternating signs, decreasing magnitudes, and limit zero.
-    not_earned: Gives a term count without minimality, uses the last included term as the error bound, or omits a required alternating series condition.
-    methods:
-    - reverse-alternating-error-bound
-    examples:
-      earning:
-        response: (b_2=1/320>1/1000), while (b_3=1/1792<1/1000); terms alternate, decrease to zero, so three is least.
-        verdict: 'Earned: the bound applies and the adjacent counts establish minimality.'
-      not_earning:
-        response: Three terms should be enough because the series alternates.
-        verdict: 'Not earned: no error comparison or minimality is shown.'
-  - id: c2
-    skill_group: 3.B-3.D
-    kind: answer
-    earns: Uses the first omitted term to show that two terms fail the tolerance and three terms satisfy it, and verifies alternating signs, decreasing magnitudes, and limit zero.
-    not_earned: Gives a term count without minimality, uses the last included term as the error bound, or omits a required alternating series condition.
-    methods:
-    - reverse-alternating-error-bound
-    examples:
-      earning:
-        response: (b_2=1/320>1/1000), while (b_3=1/1792<1/1000); terms alternate, decrease to zero, so three is least.
-        verdict: 'Earned: the bound applies and the adjacent counts establish minimality.'
-      not_earning:
-        response: Three terms should be enough because the series alternates.
-        verdict: 'Not earned: no error comparison or minimality is shown.'
-  - id: c3
-    skill_group: 3.E-3.G
-    kind: justification
-    earns: Uses the first omitted term to show that two terms fail the tolerance and three terms satisfy it, and verifies alternating signs, decreasing magnitudes, and limit zero.
-    not_earned: Gives a term count without minimality, uses the last included term as the error bound, or omits a required alternating series condition.
-    methods:
-    - reverse-alternating-error-bound
-    examples:
-      earning:
-        response: (b_2=1/320>1/1000), while (b_3=1/1792<1/1000); terms alternate, decrease to zero, so three is least.
-        verdict: 'Earned: the bound applies and the adjacent counts establish minimality.'
-      not_earning:
-        response: Three terms should be enough because the series alternates.
-        verdict: 'Not earned: no error comparison or minimality is shown.'
+      - name: first-omitted-term
+        summary: Compare the two successive omitted-term magnitudes that straddle the tolerance.
+    space:
+      pages: 1
+      fits: Room for the term formula, the remainder test, and the two comparisons.
+    rubric:
+      - id: c1
+        skill_group: 1.E-1.F
+        kind: procedure
+        earns: >-
+          Evaluates the magnitude of the first omitted term for both the two-term and three-term
+          sums as \(1/480\) and \(1/2688\), respectively, or gives equivalent exact values.
+        not_earned: Uses the last retained term as either bound or swaps the two bounds.
+        methods: [first-omitted-term]
+        examples:
+          earning:
+            response: >-
+              With two terms the first omitted magnitude is \(b_2=1/480\).
+              With three terms it is \(b_3=1/2688\).
+            verdict: >-
+              Earned: Both bounds use the correct omitted index.
+          not_earning:
+            response: The three-term sum has next-term bound \(b_2=1/480\).
+            verdict: >-
+              Not earned: That is the third term, which is already retained.
+      - id: c2
+        skill_group: 3.B-3.D
+        kind: answer
+        earns: >-
+          Concludes that three terms are needed by showing \(b_3<1/1000\) and \(b_2\ge 1/1000\),
+          then using the decreasing bounds to exclude every shorter sum.
+        not_earned: States three terms without addressing shorter sums or treats equality as meeting the strict tolerance.
+        methods: [first-omitted-term]
+        depends: {rule: requires, point: c1}
+        examples:
+          earning:
+            response: '\(b_3<1/1000<b_2\). Since the bounds decrease, three terms are the minimum.'
+            verdict: >-
+              Earned: The comparisons certify success and minimality.
+          not_earning:
+            response: '\(b_3<1/1000\), so three terms are the minimum.'
+            verdict: >-
+              Not earned: This proves sufficiency alone.
+      - id: c3
+        skill_group: 3.E-3.G
+        kind: justification
+        earns: >-
+          Shows that at \(x=\frac{1}{6}\) the terms alternate and have magnitudes decreasing to zero,
+          and connects these facts to the alternating series remainder bound.
+        not_earned: Gives a next-term bound without checking monotonicity or the limit of the magnitudes.
+        methods: [first-omitted-term]
+        examples:
+          earning:
+            response: >-
+              The factor \((-1)^n\) alternates. The positive denominator \(6(2n+1)4^n\)
+              increases without bound, so the magnitudes decrease to zero. The remainder is
+              bounded in magnitude by the first omitted magnitude.
+            verdict: >-
+              Earned: All conditions for the claimed remainder bound are checked.
+          not_earning:
+            response: The signs alternate, so the next term bounds the error.
+            verdict: >-
+              Not earned: Alternating signs alone do not justify the bound.
