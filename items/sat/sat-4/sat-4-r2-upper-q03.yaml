@@ -23,20 +23,19 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-with-qualified-evaluation
+  task_shape: complete-with-relationship-adjective
   concept: mural-designer-attribution-evidence
   evidence_kind: dating-and-workshop-authorship-evidence
   direction: distinguish-designer-from-executor
 passage:
   kind: text
   paragraphs:
-  - Pigment analysis shows that a mural could not have been made before 1518, and a signed sketch
-    matches its rare design. Yet assistants in the master's workshop routinely painted designs he
-    supplied, and no record identifies the mural's painter. The curator therefore judged the evidence
-    for the designer's identity ______.
+  - Pigment analysis dates a mural to 1518 or later. A preparatory sketch signed by a workshop master
+    matches its unusual design. Assistants routinely painted his designs, and no record identifies
+    the mural’s painter. The curator judged the evidence for the designer’s identity ______.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: stronger than that for the painter's identity
   B: weaker than that for the exact date of execution
@@ -45,12 +44,12 @@ options:
 key: A
 support:
   quotes:
-  - a signed sketch matches its rare design
-  - assistants in the master's workshop routinely painted designs he supplied
+  - A preparatory sketch signed by a workshop master matches its unusual design.
+  - Assistants routinely painted his designs
 rationale:
 - type: paragraph
   text: Choice A is correct. The signed sketch directly connects the master to the mural's unusual
-    design, supporting his identity as designer. Because workshop assistants routinely executed his
+    design, supporting his identity as designer. Because assistants routinely executed his
     designs and no record names this mural's painter, the evidence for the designer is stronger than
     the evidence for the person who applied the paint.
 - type: paragraph
@@ -62,7 +61,7 @@ rationale:
     while the passage gives no comparable evidence identifying the painter; the two claims therefore
     are not equally persuasive.
 - type: paragraph
-  text: Choice D is incorrect. Workshop assistants routinely painted designs supplied by the master,
+  text: Choice D is incorrect. Assistants routinely painted designs supplied by the master,
     but the passage gives no evidence identifying which assistant executed this particular mural.
 distractors:
 - option: B
