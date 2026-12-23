@@ -30,6 +30,6 @@ points:
   mark: filled
   label:
     text: (2, 6)
-    dx: -47
+    dx: -42
     dy: -12
 scale: 24
