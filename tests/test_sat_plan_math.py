@@ -38,6 +38,13 @@ def test_plain_numeric_cube_root_projects_to_supported_inline_math() -> None:
     assert sat_items._project_math_text(r"\(∛729\)") == r"\(∛729\)"
 
 
+def test_cube_root_keeps_the_full_radicand_and_malformed_spans() -> None:
+    project = sat_items._project_math_text
+    assert project("∛0.125.") == r"\(\sqrt[3]{0.125}\)."
+    assert project("∛1,728 and ∛3x") == "∛1,728 and ∛3x"
+    assert project(r"\(a + ∛729") == r"\(a + ∛729"
+
+
 def test_projection_preserves_literals_and_sealed_blocks() -> None:
     raw = r"\text{± 2° * −²} + a±b"
     item = {"stem": [{"type": "math-inline", "tex": raw}]}

@@ -1244,7 +1244,7 @@ _PLAN_MATH_CHARS = str.maketrans(
     {"−": "-", "²": "^2", "°": r"^{\circ}", "±": r"\pm{}", "*": r"\times{}"}
 )
 _PLAN_TEXT_LITERAL = re.compile(r"(\\text\s*\{[^{}]*\})")
-_PLAN_NUMERIC_CUBE_ROOT = re.compile(r"∛(\d+)")
+_PLAN_NUMERIC_CUBE_ROOT = re.compile(r"∛([0-9]+(?:\.[0-9]+)?)(?!\w|[.,][0-9])")
 
 
 def _project_plain_math(text: str) -> str:
@@ -1262,7 +1262,9 @@ def _project_math_formula(tex: str) -> str:
 def _project_math_text(text: str) -> str:
     """Preserve prose, delimiters and any malformed spans for the compiler's diagnostics."""
     spans = split_math(text)
-    if isinstance(spans, MathProblem) or not spans:
+    if isinstance(spans, MathProblem):
+        return text
+    if not spans:
         return _project_plain_math(text)
     pieces = []
     previous = 0
