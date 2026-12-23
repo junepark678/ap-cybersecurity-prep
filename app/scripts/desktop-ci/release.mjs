@@ -114,7 +114,41 @@ export function expectedPage(catalogue, plans = []) {
     text.filesHeading, text.filesLead, text.importAttempt,
   ] : [text.heading, text.loadError, t('catalogueInvalid', { path: 'exams', reason: text.reasonSize })];
   const planItems = plans.map(plan => plan.id);
-  return { title: text.windowTitle, catalogue, planCatalogue: plans, items: [...items, ...planItems], lines, alerts: items.length || plans.length ? 0 : 1 };
+  const programRows = new Map();
+  for (const exam of catalogue.exams) {
+    const id = exam.program ?? 'cyber';
+    const row = programRows.get(id) ?? { id, title: exam.program_title ?? text.programLegacy, items: [] };
+    row.items.push(exam.id);
+    programRows.set(id, row);
+  }
+  for (const plan of plans) {
+    const [id] = plan.id.split('/');
+    const row = programRows.get(id) ?? { id, title: plan.program_title ?? id, items: [] };
+    row.items.push(plan.id);
+    programRows.set(id, row);
+  }
+  const programs = [...programRows.values()];
+  const mixed = programs.length > 1;
+  const active = programs[0];
+  const cardDetails = (program, allPlans) => program.items.map(id => {
+    const exam = catalogue.exams.find(item => item.id === id);
+    const plan = allPlans.find(item => item.id === id);
+    const number = exam ? Number(id.slice('exam-'.length)) : plan?.number;
+    return { id, title: number ? t('practiceExamTitle', { number }) : plan?.title,
+      meta: exam ? t('examQuestions', { count: exam.question_count }) : plan?.sections === 1 ? text.planCardMetaOne : t('planCardMeta', { count: plan?.sections }),
+      status: text.examNotStarted };
+  });
+  const radioChoices = programs.map(({ id, title }) => ({ id, title, checked: id === active?.id }));
+  return {
+    title: text.windowTitle, catalogue, planCatalogue: plans,
+    items: mixed ? active.items : [...items, ...planItems],
+    lines: mixed ? [text.windowTitle, text.homePrivacy, text.homeStorage, text.heading, text.examsLead,
+      text.homeProgram, ...radioChoices.map(choice => choice.title), ...cardDetails(active, plans).flatMap(card =>
+        [card.title, card.meta, text.choose, card.status]), text.filesHeading, text.filesLead, text.importAttempt] : lines,
+    alerts: items.length || plans.length ? 0 : 1,
+    ...(mixed ? { programs: radioChoices, activeProgram: active.id, visibleCards: cardDetails(active, plans),
+      programCards: Object.fromEntries(programs.map(program => [program.id, cardDetails(program, plans)])) } : {}),
+  };
 }
 
 export function checkPage(page, expected) {
@@ -123,6 +157,11 @@ export function checkPage(page, expected) {
   assert.deepEqual(page.catalogue, expected.catalogue);
   assert.deepEqual(page.planCatalogue ?? [], expected.planCatalogue ?? [], 'wrong release plan catalogue');
   assert.deepEqual(page.items, expected.items, 'wrong release cards or order');
+  if (expected.programs) {
+    assert.deepEqual(page.programs, expected.programs, 'wrong program radio choices');
+    assert.equal(page.activeProgram, expected.activeProgram, 'wrong initially selected program');
+    assert.deepEqual(page.visibleCards, expected.visibleCards, 'wrong initial visible cards');
+  }
   assert.equal(page.alerts, expected.alerts);
   assert.deepEqual(page.lines, expected.lines, 'wrong or missing visible release content');
 }
@@ -135,6 +174,17 @@ function readPage() {
   return {
     title: document.title, origin: self.origin, catalogue: self.APCY_DATA?.catalog,
     planCatalogue: self.APCY_DATA?.planCatalogue ?? [],
+    programs: Array.from(document.querySelectorAll('input[name="home-program"]'), input => ({
+      id: input.value, title: input.labels?.[0]?.innerText.trim(), checked: input.checked,
+    })),
+    activeProgram: document.querySelector('input[name="home-program"]:checked')?.value ?? null,
+    visibleCards: Array.from(document.querySelectorAll('.ExamList li')).filter(card =>
+      ['.ExamCard__title', '.ExamCard__meta', 'button:enabled', '.ExamCard__status']
+        .every(selector => visible(card.querySelector(selector)))).map(card => ({
+      id: card.dataset.exam, title: card.querySelector('.ExamCard__title').innerText.trim(),
+      meta: card.querySelector('.ExamCard__meta').innerText.trim(),
+      status: card.querySelector('.ExamCard__status').innerText.trim(),
+    })),
     items: Array.from(document.querySelectorAll('.ExamList li'), card =>
       card.dataset.status === 'notStarted' &&
         ['.ExamCard__title', '.ExamCard__meta', 'button:enabled', '.ExamCard__status']
@@ -161,6 +211,19 @@ export async function verifyWindow(client, format, evidence, expected) {
   writeFileSync(join(evidence, format + '-window.png'), png);
   writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
   checkPage(page, expected);
+  if (expected.programCards) {
+    for (const program of expected.programs.filter(item => item.id !== expected.activeProgram)) {
+      page = await client.execute(`(function(){const input=document.querySelector('input[name="home-program"][value=${JSON.stringify(program.id)}]'); if(!input) throw new Error('missing program '+${JSON.stringify(program.id)}); input.click(); return (${readPage.toString()})();})()`);
+      assert.equal(page.activeProgram, program.id, 'program selection did not update');
+      assert.deepEqual(page.items, expected.programCards[program.id].map(card => card.id), `wrong visible card ids for ${program.id}`);
+      assert.deepEqual(page.visibleCards, expected.programCards[program.id], `wrong visible cards for ${program.id}`);
+    }
+    const initial = expected.activeProgram;
+    page = await client.execute(`(function(){document.querySelector('input[name="home-program"][value=${JSON.stringify(initial)}]').click(); return (${readPage.toString()})();})()`);
+    assert.equal(page.activeProgram, initial, 'failed to restore initial program');
+    assert.deepEqual(page.items, expected.visibleCards.map(card => card.id), 'initial program card ids did not restore');
+    assert.deepEqual(page.visibleCards, expected.visibleCards, 'initial program did not restore');
+  }
   assert.ok(painted, 'blank release window');
 }
 
