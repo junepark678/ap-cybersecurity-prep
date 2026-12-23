@@ -53,8 +53,16 @@ def q10(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(spec["curves"][0]["expr"] == "-1*(x--1)*(x--1)+8", "graph expression differs")
     checks.need(spec["curves"][0]["domain"] == [-5, 1], "displayed curve domain differs")
     checks.need(
+        (spec["curves"][0]["label"]["x"], spec["curves"][0]["label"]["y"]) == ("1.4", 5),
+        "curve label overlaps the graph",
+    )
+    checks.need(
         [(point["x"], point["y"]) for point in spec["points"]] == [(-4, -1), (-1, 8)],
         "graph marked points differ",
+    )
+    checks.need(
+        (spec["points"][1]["label"]["dx"], spec["points"][1]["label"]["dy"]) == (-51, -10),
+        "vertex label overlaps the y-axis",
     )
     checks.need(
         item["figure"]["long_description"] == sat_figures.describe_long(spec),

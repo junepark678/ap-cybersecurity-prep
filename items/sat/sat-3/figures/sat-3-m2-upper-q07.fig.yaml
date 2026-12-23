@@ -21,7 +21,7 @@ curves:
   label:
     text: f
     x: 5
-    y: 4
+    y: 2
 points:
 - curve: f
   x: 0

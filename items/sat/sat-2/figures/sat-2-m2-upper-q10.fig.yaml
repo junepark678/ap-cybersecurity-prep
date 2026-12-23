@@ -21,8 +21,8 @@ curves:
   - 1
   label:
     text: g
-    x: 0
-    y: 7
+    x: 1.4
+    y: 5
 points:
 - curve: g
   x: -4
@@ -36,3 +36,5 @@ points:
   mark: filled
   label:
     text: (−1, 8)
+    dx: -51
+    dy: -10

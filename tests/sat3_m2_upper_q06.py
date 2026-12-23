@@ -84,6 +84,10 @@ def check_q07() -> dict:
     spec = load_yaml(c.ITEMS_ROOT / "sat-3" / i["figure"]["spec"])
     svg = (c.ITEMS_ROOT / "sat-3" / i["figure"]["svg"]).read_text(encoding="utf-8")
     c.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from source graphic")
+    c.need(
+        (spec["curves"][0]["label"]["x"], spec["curves"][0]["label"]["y"]) == (5, 2),
+        "curve label overlaps the graph",
+    )
     expr = bc_calc_expr.compile_expr(spec["curves"][0]["expr"])
     y_left, y_vertex, y_right = expr(F(left_x)), expr(F(vertex_x)), expr(F(right_x))
     left_change, right_change = abs(y_vertex - y_left), abs(y_right - y_vertex)
