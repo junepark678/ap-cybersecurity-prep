@@ -30,7 +30,7 @@ fingerprint:
   direction: find-variable
 stem:
 - type: paragraph
-  text: A cube-shaped container has an interior edge length of x centimeters and a volume of 729 cubic centimeters. The volume model is x^3 = 729, where the exponent is 3. What is the interior edge length, x, in centimeters?
+  text: A cube-shaped container has an interior volume of 729 cubic centimeters. Its interior edge length, \(x\), satisfies \(x^3=729\). What is the interior edge length, in centimeters?
 rationale:
 - type: paragraph
   text: Choice A is correct. Since the container is a cube, its volume is x³. Solving x³ = 729 gives x = ∛729 = 9 centimeters.
@@ -54,11 +54,11 @@ skeleton: Model the volume of a cube with a nonlinear equation and find its posi
 params:
   volume: 729
   power: 3
-task: What is the interior edge length, x, in centimeters?
+task: What is the interior edge length, in centimeters?
 bindings:
 - in: stem
   at: '0'
-  text: A cube-shaped container has an interior edge length of x centimeters and a volume of <<volume>> cubic centimeters. The volume model is x^<<power>> = <<volume>>, where the exponent is <<power>>. What is the interior edge length, x, in centimeters?
+  text: A cube-shaped container has an interior volume of <<volume>> cubic centimeters. Its interior edge length, \(x\), satisfies \(x^<<power>>=<<volume>>\). What is the interior edge length, in centimeters?
 options:
   A: '9.0'
   B: '27.0'

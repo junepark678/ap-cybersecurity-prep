@@ -230,21 +230,20 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "power",
         "volume",
-        task="What is the interior edge length, x, in centimeters?",
+        task="What is the interior edge length, in centimeters?",
         bindings=[
             checks.bound(
                 "stem",
-                "A cube-shaped container has an interior edge length of x centimeters "
-                "and a volume of <<volume>> cubic centimeters. The volume model is "
-                "x^<<power>> = <<volume>>, where the exponent is <<power>>. "
-                "What is the interior edge length, x, in centimeters?",
+                "A cube-shaped container has an interior volume of <<volume>> cubic centimeters. "
+                r"Its interior edge length, \(x\), satisfies \(x^<<power>>=<<volume>>\). "
+                "What is the interior edge length, in centimeters?",
                 "0",
             )
         ],
     )
     edge = 9
     checks.need(
-        power == 3 and edge**power == volume and edge == 9,
+        power == 3 and edge**power == volume,
         "cube volume/cube-root calculation fails",
     )
     opts = checks.numeric_options(item)
