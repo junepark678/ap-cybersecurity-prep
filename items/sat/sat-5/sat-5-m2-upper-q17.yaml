@@ -58,7 +58,7 @@ params:
   offset: 1
   den: 5
   count: 19
-task: What is the least integer
+task: What is the least integer \(k\) for which \(-\frac{5}{2}<\frac{3x-1}{5}\leq\frac{k}{5}\) holds for exactly 19 integer values of \(x\)?
 bindings:
 - in: stem
   text: What is the least integer \(k\) for which \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq\frac{k}{<<den>>}\) holds for exactly <<count>> integer values of \(x\)?

@@ -18,7 +18,11 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(17) if item is None else item
     ln, ld, a, off, den, count = checks.inputs(
         item, "lower_num", "lower_den", "coef", "offset", "den", "count",
-        task="What is the least integer",
+        task=(
+            r"What is the least integer \(k\) for which "
+            r"\(-\frac{5}{2}<\frac{3x-1}{5}\leq\frac{k}{5}\) "
+            r"holds for exactly 19 integer values of \(x\)?"
+        ),
         bindings=[checks.bound(
             "stem",
             r"What is the least integer \(k\) for which \(-\frac{<<lower_num>>}{<<lower_den>>}<\frac{<<coef>>x-<<offset>>}{<<den>>}\leq\frac{k}{<<den>>}\) holds for exactly <<count>> integer values of \(x\)?",  # noqa: E501
@@ -285,7 +289,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(22) if item is None else item
     x0, y0, x1, y1, x2, y2, target = checks.inputs(
         item, "x_zero", "y_zero", "x_one", "y_one", "x_two", "y_two", "x_target",
-        task="what is",
+        task=r"what is \(f(3)\)?",
         bindings=[checks.bound(
             "stem",
             r"A function is defined by \(f(x)=a b^x+c\), where \(a\), \(b\), and \(c\) are positive constants. If \(f(<<x_zero>>)=<<y_zero>>\), \(f(<<x_one>>)=<<y_one>>\), and \(f(<<x_two>>)=<<y_two>>\), what is \(f(<<x_target>>)\)?",  # noqa: E501

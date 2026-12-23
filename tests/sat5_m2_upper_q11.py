@@ -286,12 +286,16 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         "task changed",
     )
     # Tangency fixes k=16; shifting by 25 makes the difference equal 9.
-    roots = (Fraction(3), Fraction(13))
+    vertex = shift + slope / 2
+
     def difference(x: Fraction) -> Fraction:
         return (x - shift) ** power - slope * x - intercept
 
+    k = -difference(vertex)
+    level = subtract - k
+    roots = (vertex - 5, vertex + 5)
     checks.need(
-        difference(Fraction(8)) == -16 and all(difference(x) == 9 for x in roots),
+        (vertex, k, level) == (8, 16, 9) and all(difference(x) == level for x in roots),
         "tangent/level intersections differ",
     )
     opts = checks.numeric_options(i)
@@ -302,8 +306,8 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots)])
     wrong = {
         "chooses-smaller-intersection": roots[0],
-        "uses-midpoint-of-roots": Fraction(8),
-        "reports-tangent-ordinate": Fraction(17),
+        "uses-midpoint-of-roots": vertex,
+        "reports-tangent-ordinate": slope * vertex + intercept,
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
@@ -312,6 +316,7 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         path[0]["expr"] == "(x-7)^2-2*x-1" and path[1]["expr"] == "9",
         "difference graph/level changed",
     )
+    checks.need(f"({vertex}, {-k})" in path[0]["reads"], "tangent readout differs")
     checks.need("x=3 and x=13" in path[1]["reads"], "graph readout differs")
     return checks.record(
         "structural",

@@ -277,7 +277,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, value in opts.items() if value == positive])
     wrong = {
-        "chooses-negative-root": negative,
+        "reverses-linear-term-sign": (-total + radical) / 2,
         "divides-only-first-term-by-two": total / 2 + radical,
         "reports-constant-magnitude": magnitude,
     }

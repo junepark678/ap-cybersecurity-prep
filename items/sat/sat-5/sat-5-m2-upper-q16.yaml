@@ -68,7 +68,7 @@ key: C
 calculator_path:
 - op: plot
   expr: (x-7)^2-2*x-1
-  reads: Plot the difference of the two sides in a window with x from 0 to 16 and y from -20 to 60; the new solutions are the x-values where this graph meets the level y=9.
+  reads: Plot for x from 0 to 16 and y from -20 to 60. The minimum is (8, -16), so tangency requires -k=-16 and k=16. The new level is -(16-25)=9.
 - op: plot
   expr: "9"
   reads: The level intersects the difference graph at x=3 and x=13; select the larger x-coordinate, 13.
