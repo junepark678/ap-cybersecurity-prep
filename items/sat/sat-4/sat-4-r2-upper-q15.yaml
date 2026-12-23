@@ -20,52 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage, choices, and explanations retain the authorship recorded for this item; the revised direction was written by GPT-6 Luna for issue 517."
+  statement: "The passage, choices, and explanations retain the authorship recorded for this item; revised for issue #517 by GPT-6 Luna."
 fingerprint:
-  task_shape: punctuate-interrupted-quotation
-  concept: reporting-clause-within-quoted-sentence
-  evidence_kind: quoted-subject-and-predicate
-  direction: comma-after-reporting-clause
+  task_shape: punctuate-vocative
+  concept: mid-sentence-direct-address
+  evidence_kind: audience-of-spoken-reminder
+  direction: comma-both-sides-of-vocative
 passage:
   kind: text
   paragraphs:
-  - During a review of the station records, the archivist checked the timetable frame beside the ticket
-    window. “The chalk on this narrow shelf,” the archivist ______ “was used to mark delays on the board
-    above the ticket window.”
+  - 'At the ferry terminal, a crew member addresses passengers with a spoken reminder: “Please
+    ______ that the boarding ramp will close five minutes before departure.”'
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: said;
-  B: said.
-  C: said,
-  D: said
+  A: 'remember; passengers,'
+  B: 'remember, passengers'
+  C: 'remember, passengers,'
+  D: 'remember. Passengers,'
 key: C
 support:
-  convention: comma-after-reporting-clause-within-quotation
+  quotes:
+  - a crew member addresses passengers with a spoken reminder
+  - Please remember, passengers, that the boarding ramp will close five minutes before departure.
+  convention: commas-enclose-mid-sentence-vocative
 rationale:
 - type: paragraph
-  text: >-
-    Choice C is correct. The quoted words before and after the reporting clause make one sentence:
-    “The chalk on this narrow shelf” is the subject, and “was used to mark delays on the board above the
-    ticket window” is its predicate. A comma closes the reporting clause “the archivist said” and lets
-    the quotation continue as one sentence.
+  text: Choice C is correct. “Passengers” is the audience addressed by the crew member, so it is a
+    vocative between the verb “remember” and the “that” clause. Commas set off this direct address
+    on both sides.
 - type: paragraph
-  text: Choice A is incorrect. A semicolon wrongly separates the reporting clause from the quoted
-    sentence and does not mark the interruption correctly.
+  text: Choice A is incorrect. The semicolon wrongly separates “remember” from the direct address
+    and its following “that” clause.
 - type: paragraph
-  text: Choice B is incorrect. A period closes the first quotation, leaving “was used to mark delays on
-    the board above the ticket window” as a new quoted fragment with a lowercase beginning.
+  text: Choice B is incorrect. It omits the comma after “passengers,” so the mid-sentence direct
+    address is not set off on both sides.
 - type: paragraph
-  text: Choice D is incorrect. Without punctuation after “said,” the reporting clause is not properly
-    closed before the quotation resumes.
+  text: Choice D is incorrect. The period breaks the reminder into a fragment beginning with
+    “Passengers,” instead of keeping the direct address within one sentence.
 distractors:
 - option: A
-  error: semicolon-in-reporting-clause-interruption
-  note: A semicolon does not correctly separate the reporting clause from the continuing quotation.
+  error: semicolon-before-vocative
+  note: A semicolon incorrectly separates the verb from its direct-address vocative.
 - option: B
-  error: period-splits-quoted-sentence
-  note: The period leaves a new quoted fragment beginning with lowercase “was.”
+  error: missing-closing-vocative-comma
+  note: The comma after “passengers” is required to mark the end of the mid-sentence vocative.
 - option: D
-  error: missing-comma-after-reporting-clause
-  note: The reporting clause is not closed before the quotation resumes.
+  error: period-splits-reminder-clause
+  note: The period leaves “Passengers, that the boarding ramp will close” as an ungrammatical fragment.
