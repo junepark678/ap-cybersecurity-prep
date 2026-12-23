@@ -25,48 +25,46 @@ provenance:
     or adapted.
 fingerprint:
   task_shape: compare-taxed-linear-plan-costs
-  concept: linear-inequality-and-whole-number-threshold
+  concept: linear-equation-and-equal-cost
   evidence_kind: contextual-plan-comparison
-  direction: find-first-whole-number-threshold
+  direction: find-equal-cost
 stem:
 - type: paragraph
-  text: Plan A costs 25 dollars plus 0.08 dollars per minute, with 5% tax on the entire charge. Plan B costs 18 dollars plus
-    0.12 dollars per minute, with tax already included. What is the smallest whole number of minutes for which
-    Plan A costs less than Plan B?
+  text: Plan A charges a base fee of 20 dollars and 0.1 dollars per minute. A 10% tax is added to the entire Plan A charge. Plan B charges 13 dollars and 0.15 dollars per minute, including tax. For how many minutes do the plans cost exactly the same?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Let m be the number of minutes. Plan A costs 1.05(25+0.08m)=26.25+0.084m, while Plan B costs 18+0.12m. Solving 26.25+0.084m<18+0.12m gives m>229 1/6. Thus the smallest whole number is 230. At 230 minutes, A costs 45.57 dollars and B costs 45.60 dollars; at 229, A costs 45.486 dollars and B costs 45.48 dollars.'
+  text: Choice D is correct. Let m be the number of minutes. Equal costs require 1.10(20+0.10m)=13+0.15m. Distributing gives 22+0.11m=13+0.15m, so 9=0.04m and m=225. The rates differ by 0.04 dollars per minute, and the starting charges differ by 9 dollars; 225 minutes makes these differences equal.
 - type: paragraph
-  text: Choice A is incorrect. Omits the 5% tax and solves 25+0.08m<18+0.12m, giving m>175; it then reports the boundary value 175.
+  text: Choice A is incorrect. Omits tax, equates 20+0.10m with 13+0.15m, and gets 7=0.05m, or 140 minutes.
 - type: paragraph
-  text: Choice B is incorrect. Applies tax to Plan A’s 25-dollar base fee but not its per-minute charge, giving 26.25+0.08m<18+0.12m and a threshold above 206.25; the resulting minimum is 207.
+  text: Choice B is incorrect. Applies the 10% tax only to Plan A’s per-minute charge, so 20+0.11m=13+0.15m; then 7=0.04m, or 175 minutes.
 - type: paragraph
-  text: Choice C is incorrect. Solves the strict inequality correctly to get m>229 1/6 but rounds down to 229, where Plan A still costs slightly more.
+  text: Choice C is incorrect. Applies the 10% tax only to Plan A’s base fee, so 22+0.10m=13+0.15m; then 9=0.05m, or 180 minutes.
 distractors:
 - option: A
-  error: ignores-tax
-  note: Omits tax and gets the strict break-even boundary m>175, then reports 175 itself.
+  error: omits-tax
+  note: Equates untaxed costs, 20+0.10m=13+0.15m, which gives 140 minutes.
 - option: B
-  error: taxes-base-only
-  note: 'Taxes only the 25-dollar base fee: 26.25+0.08m<18+0.12m, so the smallest whole-minute result is 207.'
+  error: taxes-minutes-only
+  note: Equates 20+1.10(0.10m)=13+0.15m, which gives 175 minutes.
 - option: C
-  error: rounds-strict-threshold-down
-  note: Gets m>229 1/6 but rounds down to 229, where Plan A is not yet cheaper.
-skeleton: Express each plan’s total cost as a linear function of minutes, include the tax multiplier,
-  solve the strict cost inequality, and round up to the first whole minute.
+  error: taxes-base-only
+  note: Equates 1.10(20)+0.10m=13+0.15m, which gives 180 minutes.
+skeleton: Express both plan costs as linear functions of minutes, apply tax to the full Plan A charge,
+  and solve the equation for equal cost.
 params:
-  base_a: 25
-  rate_a: 0.08
-  tax_rate: 5
-  base_b: 18
-  rate_b: 0.12
-task: smallest whole number of minutes
+  base_a: 20
+  rate_a: 0.1
+  tax_rate: 10
+  base_b: 13
+  rate_b: 0.15
+task: For how many minutes do the plans cost exactly the same?
 bindings:
 - in: stem
-  text: Plan A costs <<base_a>> dollars plus <<rate_a>> dollars per minute, with <<tax_rate>>% tax on the entire charge. Plan B costs <<base_b>> dollars plus <<rate_b>> dollars per minute, with tax already included. What is the smallest whole number of minutes for which Plan A costs less than Plan B?
+  text: Plan A charges a base fee of <<base_a>> dollars and <<rate_a>> dollars per minute. A <<tax_rate>>% tax is added to the entire Plan A charge. Plan B charges <<base_b>> dollars and <<rate_b>> dollars per minute, including tax. For how many minutes do the plans cost exactly the same?
 options:
-  A: '175'
-  B: '207'
-  C: '229'
-  D: '230'
+  A: '140'
+  B: '175'
+  C: '180'
+  D: '225'
 key: D
