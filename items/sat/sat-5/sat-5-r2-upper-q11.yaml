@@ -56,7 +56,7 @@ stem:
 options:
   A: Exposed seedlings had fewer broken stems and more moisture; the one-week trial cannot show whether protection lasts all season.
   B: Both sides had 3 broken stems and 18% moisture; the one-week trial cannot show whether protection lasts all season.
-  C: Sheltered seedlings had fewer broken stems and more moisture, establishing that the wall will protect them all season.
+  C: Sheltered seedlings had fewer broken stems, but the table shows 11% moisture there; the one-week trial cannot establish season-long protection.
   D: Sheltered seedlings had fewer breaks and more moisture; one week cannot show season-long protection.
 key: D
 support:
@@ -73,8 +73,8 @@ rationale:
   text: Choice A is incorrect. Although it correctly limits what the weeklong trial can establish,
     the table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
 - type: paragraph
-  text: Choice B is incorrect. The table reports 3 broken stems and 18% moisture on the sheltered
-    side, versus 8 and 11% on the exposed side; the values are not equal.
+  text: Choice B is incorrect. It assigns the sheltered row's 3 broken stems and 18% moisture to
+    the exposed side, although that row shows 8 broken stems and 11% moisture.
 - type: paragraph
   text: Choice C is incorrect. The comparisons match the table, but the team says the short trial
     cannot show whether protection persists through a full growing season.
@@ -83,8 +83,8 @@ distractors:
   error: reverses-comparisons
   note: Although it correctly limits the trial's duration, the table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
 - option: B
-  error: misreads-moisture
-  note: 'Both table values are wrong: sheltered shows 3 breaks and 18% moisture, while exposed shows 8 and 11%.'
+  error: transposes-side-values
+  note: It assigns the sheltered values, 3 broken stems and 18% moisture, to the exposed side; the exposed row shows 8 and 11%.
 - option: C
-  error: overgeneralizes-duration
-  note: The table supports both comparisons, but the team says a one-week trial cannot establish protection through a full growing season.
+  error: misreads-moisture
+  note: It correctly describes the lower broken-stem count but reads the sheltered moisture as 11%; the table gives 18% sheltered and 11% exposed.
