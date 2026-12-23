@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: colon-before-explanation
   concept: colon-introducing-explanatory-list
@@ -30,41 +30,41 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Researchers track daily temperatures to monitor local conditions. A field log lists three
-    details from each midday reading______ the temperature, the time, and the instrument number.
+  - Researchers monitor temperature changes at a field station. The log for each midday reading includes
+    these three ______ the temperature, the time, and the instrument number.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ':'
-  C: ';'
-  D: .
+  A: details and
+  B: 'details:'
+  C: details;
+  D: details.
 key: B
 support:
   quotes:
-  - A field log lists three details from each midday reading______ the temperature, the time, and the instrument number.
+  - includes these three ______ the temperature, the time, and the instrument number.
   convention: colon-before-explanatory-list
 rationale:
 - type: paragraph
-  text: Choice B is correct. The clause before the blank is complete, and the words after it give
-    the promised three details; a colon correctly introduces that list.
+  text: Choice B is correct. The clause ending in “these three details” is complete. The colon introduces
+    the list that names those details.
 - type: paragraph
-  text: Choice A is incorrect. A comma cannot join the complete clause to the list without creating
-    a faulty boundary.
+  text: Choice A is incorrect. “And” would treat the three details and the list that names them as separate
+    entries. It also leaves a second “and” inside the list without a proper introduction.
 - type: paragraph
-  text: Choice C is incorrect. A semicolon separates independent clauses, but the list “the temperature,
-    the time, and the instrument number” is not a clause.
+  text: Choice C is incorrect. The three noun phrases do not form an independent clause that could follow
+    a semicolon here.
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the list as a fragment, since “the temperature,
-    the time, and the instrument number” has no verb.
+  text: Choice D is incorrect. A period would leave the list as a sentence fragment.
 distractors:
 - option: A
-  error: comma-before-list
-  note: A comma cannot join the complete clause to the list without creating a faulty boundary.
+  error: conjunction-before-list
+  note: “And” would treat the three details and the list that names them as separate entries. It also
+    leaves a second “and” inside the list without a proper introduction.
 - option: C
-  error: semicolon-before-fragment
-  note: A semicolon separates independent clauses, but the list “the temperature, the time, and the instrument number” is not a clause.
+  error: semicolon-before-list
+  note: The three noun phrases do not form an independent clause that could follow a semicolon here.
 - option: D
-  error: period-before-list-fragment
-  note: A period would leave the list as a fragment, since “the temperature, the time, and the instrument number” has no verb.
+  error: period-before-list
+  note: A period would leave the list as a sentence fragment.

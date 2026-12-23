@@ -10,13 +10,18 @@ slot:
   difficulty: medium
   pretest: false
   format: choice-4
-  stimulus: {kind: text, graphic: none}
+  stimulus:
+    kind: text
+    graphic: none
   seconds: 45
   subject_area: history-social-studies
 provenance:
-  author: {model: gpt-6-luna, family: openai}
+  author:
+    model: gpt-6-luna
+    family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: predicate-object-boundary
   concept: no-break-before-direct-object
@@ -25,31 +30,42 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In the 1880s, a coastal town council debated whether to fund a public weather station. Ship captains wanted daily wind reports before leaving the harbor, while merchants wanted records that could help them plan deliveries. The council authorized a trial station near the docks and asked its clerk to summarize the observations each month. The clerk prepared______ a monthly record for the council and a shorter wind report for captains.
+  - In the 1880s, a coastal town council debated whether to fund a public weather station. Ship captains
+    wanted daily wind reports before leaving the harbor, while merchants wanted records that could help
+    them plan deliveries. The council authorized a trial station near the docks and asked its clerk
+    to summarize the observations each month. The clerk ______ a monthly record for the council and
+    a shorter wind report for captains.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ' '
-  B: ', '
-  C: '; '
-  D: ': '
+  A: prepared
+  B: prepared,
+  C: prepared;
+  D: 'prepared:'
 key: A
 support:
   quotes:
-  - The clerk prepared
-  - a monthly record for the council
+  - The clerk ______ a monthly record for the council
   convention: punctuation-between-predicate-and-object
 rationale:
 - type: paragraph
-  text: Choice A is correct. Prepared takes the noun phrase a monthly record as its direct object, so no punctuation separates the verb from that object.
+  text: Choice A is correct. Prepared takes the noun phrase a monthly record as its direct object, so
+    no punctuation separates the verb from that object.
 - type: paragraph
   text: Choice B is incorrect. A comma cannot separate the main verb from its direct object.
 - type: paragraph
   text: Choice C is incorrect. A semicolon cannot divide a main clause from its direct object.
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot interrupt the verb-object construction; the object completes prepared.
+  text: Choice D is incorrect. A colon cannot interrupt the verb-object construction; the object completes
+    prepared.
 distractors:
-- {option: B, error: comma-splits-predicate-object, note: A comma cannot separate the main verb from its direct object.}
-- {option: C, error: semicolon-splits-predicate-object, note: A semicolon cannot divide a main clause from its direct object.}
-- {option: D, error: colon-splits-predicate-object, note: "The noun phrase is the direct object of prepared, not an introduced explanation."}
+- option: B
+  error: comma-splits-predicate-object
+  note: A comma cannot separate the main verb from its direct object.
+- option: C
+  error: semicolon-splits-predicate-object
+  note: A semicolon cannot divide a main clause from its direct object.
+- option: D
+  error: colon-splits-predicate-object
+  note: The noun phrase is the direct object of prepared, not an introduced explanation.

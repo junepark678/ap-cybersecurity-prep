@@ -20,54 +20,53 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuation-between-independent-clauses
-  concept: breakwater-test-protocol-review
-  evidence_kind: completed-test-and-next-step
-  direction: explain-following-review
+  concept: contrasting-measurements
+  evidence_kind: two-rounds-and-instruments
+  direction: separate-clauses-and-set-off-introduction
 passage:
   kind: text
   paragraphs:
-  - 'A coastal engineering team tests a porous breakwater in a flume, measuring wave force at several
-    heights and periods. Before testing, the team sets a pass criterion: the structure must reduce
-    force by a specified margin at every setting. It met that criterion in the completed trials______
-    the team will now review the measurements for instrument drift before scheduling stronger-wave
-    trials. Those trials are scheduled for winter.'
+  - A coastal engineering team tests a porous breakwater in a flume. The team plans two rounds of tests
+    using different instruments. A technician will record the force of each wave during the first ______
+    a camera will track the motion of the water behind the barrier. The researchers will compare these
+    measurements with readings from a flume without a barrier.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ':'
-  C: '—'
-  D: ';'
+  A: round, during the second round,
+  B: round during the second round,
+  C: round; during the second round;
+  D: round; during the second round,
 key: D
 support:
   quotes:
-  - It met that criterion in the completed trials
-  - the team will now review the measurements for instrument drift before scheduling stronger-wave trials.
+  - first ______ a camera will track the motion of the water behind the barrier
   convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. A semicolon joins the two independent clauses without adding a conjunction;
-    the second clause states the next step after the completed trials.
+  text: Choice D is correct. Each round is described in an independent clause. A semicolon separates
+    the clauses, and the comma after “second round” ends the introduction to the second clause.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone would create a comma splice between two independent clauses.
+  text: Choice A is incorrect. A comma alone cannot join the two complete statements about the technician
+    and the camera.
 - type: paragraph
-  text: Choice B is incorrect. A colon would promise an explanation or specification, but the next
-    independent clause gives a separate procedural next step.
+  text: Choice B is incorrect. The first statement ends after “first round.” Without punctuation the
+    two statements run together.
 - type: paragraph
-  text: Choice C is incorrect. An em dash creates an abrupt interruption or emphatic break that the
-    neutral procedural sequence does not call for.
+  text: Choice C is incorrect. The second semicolon follows a prepositional phrase, “during the second
+    round,” that cannot stand alone.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma alone cannot join the two complete statements about the technician and the camera.
 - option: B
-  error: colon-misrelation
-  note: The following clause is a separate procedural next step, not an explanation of the pass result.
+  error: fused-sentences
+  note: The first statement ends after “first round.” Without punctuation the two statements run together.
 - option: C
-  error: inappropriate-emphasis
-  note: An em dash adds an emphatic break that does not fit the neutral procedural sequence.
+  error: semicolon-after-phrase
+  note: The second semicolon separates an introductory phrase from the clause it modifies.

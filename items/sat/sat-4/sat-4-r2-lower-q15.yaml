@@ -20,55 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-dependent-clause-boundary
-  concept: comma-after-temporal-dependent-clause
-  evidence_kind: dependent-and-main-clause-boundary
-  direction: mark-clause-boundary
+  task_shape: link-terms-of-preposition
+  concept: between-and-pair
+  evidence_kind: finger-and-clay
+  direction: do-not-interrupt-phrase
 passage:
   kind: text
   paragraphs:
-  - At a neighborhood pottery studio, beginners learn to center clay on a wheel. Instructors explain
-    that clay rotates evenly when the clay itself is centered. Before they shape each piece______ students
-    check that the wheel turns steadily and that the clay stays centered. This quick check
-    helps prevent wobbling and keeps the rim even. The instructor records each piece's dimensions
-    after firing. Wet clay can make the floor slippery, so spills are wiped up at once. Unused clay
-    is covered tightly to keep it workable.
+  - At a neighborhood pottery studio, beginners learn to center clay on a wheel. An unevenly positioned
+    lump can wobble with each turn. The instructor demonstrates a simple check. She holds one finger
+    steady just outside the base of a turning pot. An uneven gap between her finger ______ the clay
+    indicates that the pot is off center. The students repeat the check as they adjust the position
+    of their own pots.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ';'
-  C: ':'
-  D: .
+  A: and
+  B: ; and
+  C: ': and'
+  D: . And
 key: A
 support:
   quotes:
-  - Before they shape each piece______ students check that the wheel turns steadily
-  convention: comma-after-introductory-dependent-clause
+  - An uneven gap between her finger ______ the clay indicates that the pot is off center.
+  convention: unbroken-between-and-phrase
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Before they shape each piece” is an introductory dependent clause; a comma
-    marks its boundary before the main clause “students check.”
+  text: Choice A is correct. “Between” introduces two connected terms, “her finger” and “the clay.”
+    The conjunction “and” links the terms without an intervening mark.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon requires an independent clause on each side, but the
-    opening “before” clause cannot stand alone.
+  text: Choice B is incorrect. The words before the proposed semicolon are an incomplete subject. They
+    cannot stand as an independent clause.
 - type: paragraph
-  text: Choice C is incorrect. A colon cannot separate an introductory dependent clause from its
-    main clause; it typically follows a complete clause.
+  text: Choice C is incorrect. A colon would interrupt the linked terms of “between” before the sentence
+    has even reached its verb, “indicates.”
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the opening dependent clause as a fragment,
-    and the following word is not capitalized to begin a new sentence.
+  text: Choice D is incorrect. A period would leave “An uneven gap between her finger” without a predicate.
 distractors:
 - option: B
-  error: semicolon-after-dependent-clause
-  note: A semicolon requires an independent clause on each side, but the opening “before” clause cannot stand alone.
+  error: semicolon-inside-phrase
+  note: The words before the proposed semicolon are an incomplete subject. They cannot stand as an independent
+    clause.
 - option: C
-  error: colon-after-dependent-clause
-  note: A colon cannot separate an introductory dependent clause from its main clause; it typically follows a complete clause.
+  error: colon-inside-phrase
+  note: A colon would interrupt the linked terms of “between” before the sentence has even reached its
+    verb, “indicates.”
 - option: D
-  error: period-after-dependent-fragment
-  note: A period would leave the opening dependent clause as a fragment, and the following word is not capitalized to begin a new sentence.
+  error: period-inside-phrase
+  note: A period would leave “An uneven gap between her finger” without a predicate.

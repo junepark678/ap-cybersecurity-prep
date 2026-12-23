@@ -10,13 +10,18 @@ slot:
   difficulty: hard
   pretest: false
   format: choice-4
-  stimulus: {kind: text, graphic: none}
+  stimulus:
+    kind: text
+    graphic: none
   seconds: 55
   subject_area: humanities
 provenance:
-  author: {model: gpt-6-luna, family: openai}
+  author:
+    model: gpt-6-luna
+    family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: punctuate-nested-supplement
   concept: supplement-inside-dependent-clause
@@ -25,31 +30,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A city archive compared two ways of presenting handwritten harbor logs. A searchable transcript let readers locate names quickly, while a facsimile displayed the original ink and marginal notes. Because the facsimile______ which preserves marks omitted from transcription, remains available in the reading room, visitors can inspect the original details.
+  - A city archive offers readers a searchable transcript of a handwritten harbor log as well as a facsimile
+    of the same document. Because the ______ preserves the position of every handwritten note, historians
+    can use it to tell which entries a later reader marked.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: '—'
-  B: ', '
-  C: ' ( '
-  D: ' ; '
+  A: facsimile, unlike the transcript
+  B: facsimile, unlike the transcript,
+  C: facsimile—unlike the transcript,
+  D: facsimile, unlike the transcript;
 key: B
 support:
   quotes:
-  - Because the facsimile
-  - remains available in the reading room
+  - Because the ______ preserves the position of every handwritten note, historians can use it
   convention: paired-punctuation-for-nonessential-supplement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The nonessential relative clause which preserves marks omitted from transcription is enclosed by the two commas, including the one supplied after the blank. The dependent Because-clause then continues to its main clause.
+  text: Choice B is correct. The two commas enclose the comparison “unlike the transcript.” Removing
+    it leaves the opening clause with “the facsimile” as the subject of “preserves.”
 - type: paragraph
-  text: Choice A is incorrect. An em dash opens a parenthetical interruption but the matching closing dash is absent.
+  text: Choice A is incorrect. The comma after “facsimile” opens an interruption. A matching comma is
+    needed after “transcript” before the verb “preserves.”
 - type: paragraph
-  text: Choice C is incorrect. An opening parenthesis requires a matching closing parenthesis, which the fixed comma does not provide.
+  text: Choice C is incorrect. A dash and a comma cannot serve as the matching pair around the inserted
+    comparison here.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot interrupt the dependent clause after its subject and cannot pair with the fixed comma.
+  text: Choice D is incorrect. A semicolon would separate the subject of the opening dependent clause
+    from its verb and leave the comparison without a closing comma.
 distractors:
-- {option: A, error: unpaired-dash, note: The opening dash has no matching closing dash before the clause resumes.}
-- {option: C, error: unpaired-parenthesis, note: The fixed comma cannot close the parenthetical phrase opened by the parenthesis.}
-- {option: D, error: semicolon-in-dependent-clause, note: The semicolon breaks the dependent clause and does not pair with the fixed comma.}
+- option: A
+  error: missing-closing-comma
+  note: The comma after “facsimile” opens an interruption. A matching comma is needed after “transcript”
+    before the verb “preserves.”
+- option: C
+  error: unpaired-dash
+  note: A dash and a comma cannot serve as the matching pair around the inserted comparison here.
+- option: D
+  error: semicolon-splits-subject
+  note: A semicolon would separate the subject of the opening dependent clause from its verb and leave
+    the comparison without a closing comma.

@@ -20,10 +20,13 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    settings: [Bayview, Glenwood, Maple]
+    settings:
+    - Bayview
+    - Glenwood
+    - Maple
 fingerprint:
   task_shape: compare-proportions
   concept: library-reminders
@@ -32,11 +35,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A regional library consortium tested three ways to remind borrowers about due dates. Each branch used
-    one method for a month, then counted returns received by the due date and late returns. Staff wanted
-    to compare the proportion returned on time, since branches differed in total circulation. They recorded
-    the counts below. No branch changed its reminder method during the month, and the consortium did not
-    track why individual borrowers returned books late.
+  - A regional library consortium tested three ways to remind borrowers about due dates. Each branch
+    used one method for a month, then counted returns received by the due date and late returns. Staff
+    wanted to compare the proportion returned on time, since branches differed in total circulation.
+    They recorded the counts below. No branch changed its reminder method during the month, and the
+    consortium did not track why individual borrowers returned books late.
   table:
     columns:
     - Branch
@@ -68,21 +71,22 @@ support:
   - total circulation
 rationale:
 - type: paragraph
-  text: Choice C is correct. Bayview had 180 of 200 returns on time (90%), more proportionally than Maple
-    (75%) or Glenwood (80%).
+  text: Choice C is correct. Bayview had 180 of 200 returns on time (90%), more proportionally than
+    Maple (75%) or Glenwood (80%).
 - type: paragraph
   text: Choice A is incorrect. Maple had the greatest raw count, 225, but that is 75% of its 300 returns.
 - type: paragraph
   text: 'Choice B is incorrect. The table gives different on-time shares: 90%, 75%, and 80%.'
 - type: paragraph
-  text: Choice D is incorrect. Glenwood had 160 of 200 returns on time, or 80%, below Bayview’s 90%.
+  text: Choice D is incorrect. Glenwood had 160 of 200 returns on time. Its 80% exceeds Maple’s 75%
+    but falls short of Bayview’s 90%.
 distractors:
 - option: A
   error: compares-raw-count
   note: Maple had the greatest raw count, 225, but that is 75% of its 300 returns.
 - option: B
-  error: ignores-denominators
+  error: assumes-equal-proportions
   note: 'The table gives different on-time shares: 90%, 75%, and 80%.'
 - option: D
-  error: compares-late-count
-  note: Glenwood had 160 of 200 returns on time, or 80%, below Bayview’s 90%.
+  error: selects-middle-proportion
+  note: Glenwood’s 80% exceeds Maple’s 75% but falls short of Bayview’s 90%.
