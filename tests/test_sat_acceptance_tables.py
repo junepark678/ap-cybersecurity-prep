@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 import sat_acceptance_tables as tables
+from apcy.sat_solves import SolveModule
 
 
 def test_sat2_tables_have_complete_live_evidence() -> None:
@@ -36,3 +37,15 @@ def test_cli_writer_requires_new_output_path(tmp_path: Path) -> None:
     assert {path.name for path in output.iterdir()} == {"slots.md", "blind-results.md", "pilot.md"}
     with pytest.raises(FileExistsError):
         tables.write_tables("sat-2", output)
+
+
+def test_blind_results_uses_current_source_even_with_historical_seals() -> None:
+    source = SolveModule.load("sat-2", "r1", repo=tables.ROOT)
+    historical = tables.ROOT / "reviews/sat/sat-2/timed/r1"
+    other_sources = {path.name for path in historical.iterdir() if path.is_dir()}
+    assert any(name != source.source_sha256 for name in other_sources)
+
+    digest, evidence, _ = tables._current_solves("sat-2", "r1")
+
+    assert digest == source.source_sha256
+    assert len(evidence["rows"]) == len(source.questions)
