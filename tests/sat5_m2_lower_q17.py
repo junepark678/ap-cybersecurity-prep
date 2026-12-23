@@ -154,33 +154,33 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(20) if item is None else item
-    chord, distance = checks.inputs(
+    op, pt = checks.inputs(
         item,
-        "chord",
-        "distance",
-        task="What is the area of the circle minus the area of the square?",
+        "op",
+        "pt",
+        task="What is the circle’s area minus the square’s area?",
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    "A chord of a circle has length <<chord>>. The perpendicular distance "
-                    "from the circle’s center to the chord is <<distance>>. A square has the chord "
-                    "as one side. What is the area of the circle minus the area of the square?"
-                ),
+                "A circle has center O, and P is outside the circle. Segment PT is tangent to the "
+                "circle at T. If OP=<<op>> and PT=<<pt>>, a square has side PT. What is the "
+                "circle’s area minus the square’s area?",
             )
         ],
     )
-    half = chord / 2
-    radius_sq = half**2 + distance**2
-    square_area = chord**2
+    radius_sq = op**2 - pt**2
+    square_area = pt**2
     answer = f"{radius_sq}\\pi-{square_area}"
-    checks.need(half == 5 and radius_sq == 106 and square_area == 100, "area calculations disagree")
+    checks.need(
+        (op, pt, radius_sq, square_area) == (17, 11, 168, 121),
+        "tangent right-triangle calculations disagree",
+    )
     opts = {k: checks.bc_items.plain_option(v).replace(" ", "") for k, v in item["options"].items()}
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-distance-as-radius": f"{distance**2}\\pi-{square_area}",
-        "uses-half-chord-as-square-side": f"{radius_sq}\\pi-{half**2}",
-        "uses-full-chord-as-triangle-leg": f"{distance**2 + chord**2}\\pi-{square_area}",
+        "tangent-as-radius": f"{pt**2}\\pi-{square_area}",
+        "center-distance-as-square-side": f"{radius_sq}\\pi-{op**2}",
+        "center-distance-as-radius": f"{op**2}\\pi-{square_area}",
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -188,8 +188,8 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "r²=5²+9²=106; subtract square area 10²",
-        ["bisect chord", "subtract square area"],
+        "OT²=17²−11²=168; subtract 11² for the square",
+        ["radius perpendicular to tangent", "difference of squares"],
         None,
     )
 
@@ -320,7 +320,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
         (q17, 17, "a"),
         (q18, 18, "a"),
         (q19, 19, "f5"),
-        (q20, 20, "chord"),
+        (q20, 20, "op"),
         (q21, 21, "base_a"),
         (q22, 22, "fone"),
     ],

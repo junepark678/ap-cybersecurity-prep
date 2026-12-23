@@ -24,55 +24,43 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: compare-circle-and-chord-square-areas
-  concept: right-triangle-and-composite-area
-  evidence_kind: chord-and-center-distance
+  task_shape: compare-circle-and-tangent-square-areas
+  concept: tangent-radius-and-composite-area
+  evidence_kind: tangent-length-and-center-distance
   direction: find-area-difference
 stem:
 - type: paragraph
-  text: A chord of a circle has length 10. The perpendicular distance from the circle’s center to the
-    chord is 9. A square has the chord as one side. What is the area of the circle minus the area
-    of the square?
+  text: A circle has center O, and P is outside the circle. Segment PT is tangent to the circle at T. If OP=17 and PT=11, a square has side PT. What is the circle’s area minus the square’s area?
 rationale:
 - type: paragraph
-  text: Choice C is correct. A perpendicular from a circle’s center to a chord bisects the chord. The
-    half-chord is 5, so the right triangle with the radius as hypotenuse has legs 5 and 9. Thus
-    r²=5²+9²=106, and the circle’s area is 106π. The square has side 10 and area 100, so the requested
-    difference is 106π−100. Checking the given geometry, r²−9²=106−81=25, giving half-chord 5 and
-    chord length 10.
+  text: Choice C is correct. A radius to the point of tangency is perpendicular to the tangent, so triangle OTP is right at T. By the Pythagorean theorem, OT²=OP²−PT²=17²−11²=289−121=168. The circle’s area is 168π, and the square’s area is 11²=121. Their difference is 168π−121.
 - type: paragraph
-  text: Choice A is incorrect. Uses the center-to-chord distance, 9, as the radius, giving circle area
-    81π, then subtracts the square area 100.
+  text: Choice A is incorrect. Treats PT=11 as the circle’s radius and subtracts the square’s area, giving 121π−121.
 - type: paragraph
-  text: Choice B is incorrect. Uses half the chord, 5, as the square’s side, giving an erroneous square
-    area of 25 and subtracts it from the correct circle area.
+  text: Choice B is incorrect. Uses OP=17 as the square’s side, while finding the circle’s radius squared correctly, giving 168π−289.
 - type: paragraph
-  text: Choice D is incorrect. Treats the full chord, 10, and center distance, 9, as both legs of the
-    right triangle, so it gets r²=10²+9²=181 before subtracting the square area.
+  text: Choice D is incorrect. Treats OP=17 as the circle’s radius and subtracts the correct square area, giving 289π−121.
 distractors:
 - option: A
-  error: uses-distance-as-radius
-  note: Uses center-to-chord distance 9 as radius and calculates 81π−100.
+  error: tangent-as-radius
+  note: Uses tangent PT=11 as the radius, giving 121π−121.
 - option: B
-  error: uses-half-chord-as-square-side
-  note: Uses half-chord 5 as the square side and calculates 106π−25.
+  error: center-distance-as-square-side
+  note: Uses OP=17 as the square side, giving 168π−289.
 - option: D
-  error: uses-full-chord-as-triangle-leg
-  note: Uses 10 and 9 as the right triangle legs, then calculates 181π−100.
-skeleton: Bisect the chord with the perpendicular from the center, use the resulting right triangle
-  to find the circle’s area, then subtract the area of the square built on the chord.
+  error: center-distance-as-radius
+  note: Uses OP=17 as the radius, giving 289π−121.
+skeleton: Use the right triangle formed by the center, external point, and tangency point to find the radius, then subtract the square’s area.
 params:
-  chord: 10
-  distance: 9
-task: What is the area of the circle minus the area of the square?
+  op: 17
+  pt: 11
+task: What is the circle’s area minus the square’s area?
 bindings:
 - in: stem
-  text: A chord of a circle has length <<chord>>. The perpendicular distance from the circle’s center
-    to the chord is <<distance>>. A square has the chord as one side. What is the area of the circle
-    minus the area of the square?
+  text: A circle has center O, and P is outside the circle. Segment PT is tangent to the circle at T. If OP=<<op>> and PT=<<pt>>, a square has side PT. What is the circle’s area minus the square’s area?
 options:
-  A: \(81\pi-100\)
-  B: \(106\pi-25\)
-  C: \(106\pi-100\)
-  D: \(181\pi-100\)
+  A: \(121\pi-121\)
+  B: \(168\pi-289\)
+  C: \(168\pi-121\)
+  D: \(289\pi-121\)
 key: C
