@@ -179,31 +179,61 @@ def _summary(root: Path, commit: str) -> dict:
             re.fullmatch(r"[a-z0-9][a-z0-9-]*/[^/]+/[a-z0-9][a-z0-9-]*", key)
             and re.fullmatch(r"exams/[a-z0-9][a-z0-9-]*", directory)
             and directory == f"exams/{form}"
-            and key not in plan_ids and type(plan["sections"]) is int and plan["sections"] > 0
-            and type(plan["number"]) is int and plan["number"] > 0
-            and all(_text(plan[field]) for field in ("title", "profile", "program_title", "edition_title"))
-            and _hash(plan["hash"]) and _hash(plan["manifestHash"]),
+            and key not in plan_ids
+            and type(plan["sections"]) is int
+            and plan["sections"] > 0
+            and type(plan["number"]) is int
+            and plan["number"] > 0
+            and all(
+                _text(plan[field])
+                for field in ("title", "profile", "program_title", "edition_title")
+            )
+            and _hash(plan["hash"])
+            and _hash(plan["manifestHash"]),
             "invalid versioned release plan",
         )
         plan_ids.add(key)
         for field in ("questions", "answers"):
-            expected.update(f"{directory}/{field}/{part}.js" for part in ("mcq-a", "mcq-b", "frq-a", "frq-b"))
+            expected.update(
+                f"{directory}/{field}/{part}.js" for part in ("mcq-a", "mcq-b", "frq-a", "frq-b")
+            )
         expected.add(f"{directory}/plan.js")
         prefix = directory + "/"
         _require(
             isinstance(assets, dict)
-            and all(re.fullmatch(re.escape(prefix) + r"(?:route-keys|figures)/[a-z0-9][a-z0-9._-]*\.js", name)
-                    for name in assets if name.startswith(prefix) and "/route-keys/" in name),
+            and all(
+                re.fullmatch(
+                    re.escape(prefix) + r"(?:route-keys|figures)/[a-z0-9][a-z0-9._-]*\.js", name
+                )
+                for name in assets
+                if name.startswith(prefix) and "/route-keys/" in name
+            ),
             "invalid versioned route key",
         )
-        expected.update(name for name in assets if name.startswith(prefix) and
-                        ("/route-keys/" in name or "/figures/" in name))
+        expected.update(
+            name
+            for name in assets
+            if name.startswith(prefix) and ("/route-keys/" in name or "/figures/" in name)
+        )
     for plan in plans:
         prefix = plan["directory"] + "/"
         for name in assets:
             if name.startswith(prefix):
-                _require(bool(re.fullmatch(re.escape(prefix) + r"(?:plan\.js|(?:questions|answers|route-keys)/[a-z0-9][a-z0-9._-]*\.js|figures/[a-z0-9][a-z0-9._-]*\.svg)", name)), "unexpected versioned asset")
-    _require(isinstance(assets, dict) and all(map(_hash, assets.values())), "invalid embedded hashes")
+                _require(
+                    bool(
+                        re.fullmatch(
+                            re.escape(prefix)
+                            + r"(?:plan\.js|(?:questions|answers|route-keys)/"
+                            + r"[a-z0-9][a-z0-9._-]*\.js|figures/"
+                            + r"[a-z0-9][a-z0-9._-]*\.svg)",
+                            name,
+                        )
+                    ),
+                    "unexpected versioned asset",
+                )
+    _require(
+        isinstance(assets, dict) and all(map(_hash, assets.values())), "invalid embedded hashes"
+    )
     _require(len(plan_ids) == len(plans), "duplicate versioned release plan")
     report["planCatalogue"] = plans
     return report
@@ -222,10 +252,17 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         and expected.get("catalogue") == catalogue
         and expected.get("items") == items
         and expected["alerts"] == (0 if items or expected.get("planCatalogue") else 1)
-        and (mixed_expected or expected == {
-            "title": "Practice Exam", "items": items, "catalogue": catalogue,
-            "lines": expected["lines"], "alerts": 0 if items else 1,
-        }),
+        and (
+            mixed_expected
+            or expected
+            == {
+                "title": "Practice Exam",
+                "items": items,
+                "catalogue": catalogue,
+                "lines": expected["lines"],
+                "alerts": 0 if items else 1,
+            }
+        ),
         "wrong expected-page.json",
     )
     page = _json(evidence / "appimage-page.json")
@@ -234,9 +271,12 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         lines = list(page.get("lines", []))
         index = expected["lines"].index("Program")
         if lines[index] == "Program" + expected["programs"][0]["title"]:
-            lines[index:index + 1] = ["Program", expected["programs"][0]["title"]]
-        _require(page == {**rendered, "origin": "tauri://localhost", "lines": page.get("lines")}
-                 and lines == expected["lines"], "wrong AppImage launch page")
+            lines[index : index + 1] = ["Program", expected["programs"][0]["title"]]
+        _require(
+            page == {**rendered, "origin": "tauri://localhost", "lines": page.get("lines")}
+            and lines == expected["lines"],
+            "wrong AppImage launch page",
+        )
     else:
         _require(page == {**expected, "origin": "tauri://localhost"}, "wrong AppImage launch page")
     release = _json(evidence / "release-data.json")
@@ -252,49 +292,124 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
         directory = plan["directory"]
         form = key.rsplit("/", 1)[-1]
         _require(
-            plan.keys() == {"id", "title", "directory", "hash", "manifestHash", "profile", "sections",
-                            "program_title", "edition_title", "number"}
+            plan.keys()
+            == {
+                "id",
+                "title",
+                "directory",
+                "hash",
+                "manifestHash",
+                "profile",
+                "sections",
+                "program_title",
+                "edition_title",
+                "number",
+            }
             and re.fullmatch(r"[a-z0-9][a-z0-9-]*/[^/]+/[a-z0-9][a-z0-9-]*", key)
-            and re.fullmatch(r"exams/[a-z0-9][a-z0-9-]*", directory) and directory == f"exams/{form}"
-            and key not in plan_ids and all(_text(plan[field]) for field in
-                                             ("title", "profile", "program_title", "edition_title"))
-            and _hash(plan["hash"]) and _hash(plan["manifestHash"])
-            and type(plan["sections"]) is int and plan["sections"] > 0
-            and type(plan["number"]) is int and plan["number"] > 0,
+            and re.fullmatch(r"exams/[a-z0-9][a-z0-9-]*", directory)
+            and directory == f"exams/{form}"
+            and key not in plan_ids
+            and all(
+                _text(plan[field])
+                for field in ("title", "profile", "program_title", "edition_title")
+            )
+            and _hash(plan["hash"])
+            and _hash(plan["manifestHash"])
+            and type(plan["sections"]) is int
+            and plan["sections"] > 0
+            and type(plan["number"]) is int
+            and plan["number"] > 0,
             "invalid versioned release plan",
         )
         plan_ids.add(key)
         expected_assets.add(directory + "/plan.js")
         modules = {}
+        profile_modules = {
+            "calculus-bc/1": {"mcq-a", "mcq-b", "frq-a", "frq-b"},
+            "sat/1": {"r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper"},
+        }.get(plan["profile"])
+        expected_profile = (
+            "calculus-bc/1"
+            if key.startswith("calculus-bc/")
+            else "sat/1"
+            if key.startswith("sat/")
+            else None
+        )
+        _require(
+            profile_modules is not None and plan["profile"] == expected_profile,
+            "unknown or mismatched production release profile",
+        )
+        route_modules = {"m1", "r1"} if plan["profile"] == "sat/1" else set()
         for name in summary["embeddedAssets"]:
-            match = re.fullmatch(re.escape(directory) + r"/(questions|answers)/([a-z0-9][a-z0-9-]*)\.js", name)
+            match = re.fullmatch(
+                re.escape(directory) + r"/(questions|answers)/([a-z0-9][a-z0-9-]*)\.js", name
+            )
             if match:
                 modules.setdefault(match[2], set()).add(match[1])
                 expected_assets.add(name)
             if name.startswith(directory + "/route-keys/"):
-                _require(bool(re.fullmatch(re.escape(directory) + r"/route-keys/[a-z0-9][a-z0-9-]*\.js", name)),
-                         "invalid route key asset")
+                _require(
+                    bool(
+                        re.fullmatch(
+                            re.escape(directory) + r"/route-keys/[a-z0-9][a-z0-9-]*\.js", name
+                        )
+                    ),
+                    "invalid route key asset",
+                )
                 expected_assets.add(name)
             if name.startswith(directory + "/figures/"):
-                _require(bool(re.fullmatch(re.escape(directory) + r"/figures/[a-z0-9][a-z0-9._-]*\.svg", name)),
-                         "invalid versioned figure")
+                _require(
+                    bool(
+                        re.fullmatch(
+                            re.escape(directory) + r"/figures/[a-z0-9][a-z0-9._-]*\.svg", name
+                        )
+                    ),
+                    "invalid versioned figure",
+                )
                 expected_assets.add(name)
-        _require(bool(modules) and all(kinds == {"questions", "answers"} for kinds in modules.values())
-                 and all(re.fullmatch(r"(?:mcq-[ab]|frq-[ab]|m1|m2-(?:lower|upper)|r1|r2-(?:lower|upper))", part)
-                         for part in modules), "incomplete or invalid versioned module inventory")
+        _require(
+            set(modules) == profile_modules
+            and all(kinds == {"questions", "answers"} for kinds in modules.values()),
+            "incomplete versioned question or answer inventory",
+        )
+        route_names = [
+            name
+            for name in summary["embeddedAssets"]
+            if name.startswith(directory + "/route-keys/")
+        ]
+        route_matches = [
+            re.fullmatch(re.escape(directory) + r"/route-keys/([a-z0-9][a-z0-9-]*)\.js", name)
+            for name in route_names
+        ]
+        _require(all(route_matches), "invalid versioned route key asset")
+        routes = {match[1] for match in route_matches}
+        _require(routes == route_modules, "wrong versioned route key inventory")
     _require(len(plan_ids) == len(plans), "duplicate release plan id")
     if not plans:
-        expected_assets.update(name for name in summary["embeddedAssets"]
-                               if re.fullmatch(r"exams/exam-[1-5]/figures/[a-z0-9][a-z0-9._-]*\.svg", name))
+        expected_assets.update(
+            name
+            for name in summary["embeddedAssets"]
+            if re.fullmatch(r"exams/exam-[1-5]/figures/[a-z0-9][a-z0-9._-]*\.svg", name)
+        )
     else:
-        expected_assets.update(name for name in summary["embeddedAssets"]
-                               if re.fullmatch(r"exams/exam-[1-5]/figures/[a-z0-9][a-z0-9._-]*\.svg", name))
-    _require(set(summary["embeddedAssets"]) == expected_assets,
-             "embedded assets do not match the complete catalogue inventory")
+        expected_assets.update(
+            name
+            for name in summary["embeddedAssets"]
+            if re.fullmatch(r"exams/exam-[1-5]/figures/[a-z0-9][a-z0-9._-]*\.svg", name)
+        )
+    _require(
+        set(summary["embeddedAssets"]) == expected_assets,
+        "embedded assets do not match the complete catalogue inventory",
+    )
     if plans:
         _require(
-            release == {"catalogue": catalogue, "planCatalogue": plans,
-                        "expected": expected, "hashes": summary["embeddedAssets"]},
+            release
+            == {
+                "catalogue": catalogue,
+                "planCatalogue": plans,
+                "expected": expected,
+                "hashes": summary["embeddedAssets"],
+            },
             "release data differs from the embedded asset summary or expected page",
         )
         _require(
@@ -307,16 +422,67 @@ def _launches(root: Path, summary: dict, hashes: dict, lock: bytes) -> None:
             and expected.get("visibleCards") == expected["programCards"][expected["activeProgram"]],
             "invalid selected program capture",
         )
-        all_ids = {row["id"] for row in catalogue["exams"]} | {row["id"] for row in plans}
+        grouped = {}
+        titles = {}
+        for exam in catalogue["exams"]:
+            program = exam.get("program", "cyber")
+            program_title = exam.get(
+                "program_title", "Cybersecurity" if program == "cyber" else None
+            )
+            _require(_text(program) and _text(program_title), "invalid legacy program metadata")
+            _require(
+                program not in titles or titles[program] == program_title,
+                "conflicting program titles",
+            )
+            titles[program] = program_title
+            grouped.setdefault(program, []).append(
+                {
+                    "id": exam["id"],
+                    "title": f"Practice Exam {int(exam['id'][5:])}",
+                    "meta": (
+                        f"{exam['question_count']} multiple-choice questions and a written section"
+                    ),
+                    "status": "Not started",
+                }
+            )
+        for plan in plans:
+            program = plan["id"].split("/", 1)[0]
+            program_title = plan["program_title"]
+            _require(
+                program not in titles or titles[program] == program_title,
+                "conflicting program titles",
+            )
+            titles[program] = program_title
+            grouped.setdefault(program, []).append(
+                {
+                    "id": plan["id"],
+                    "title": f"Practice Exam {plan['number']}",
+                    "meta": (
+                        "Versioned form in 1 section"
+                        if plan["sections"] == 1
+                        else f"Versioned form in {plan['sections']} sections"
+                    ),
+                    "status": "Not started",
+                }
+            )
+        derived_programs = [
+            {"id": program, "title": titles[program], "checked": index == 0}
+            for index, program in enumerate(grouped)
+        ]
+        derived_cards = {program: cards for program, cards in grouped.items()}
         _require(
-            set(expected["programCards"]) == {row["id"] for row in expected["programs"]}
-            and set(card.get("id") for cards in expected["programCards"].values() for card in cards) == all_ids
-            and expected["items"] == [row["id"] for row in catalogue["exams"]],
-            "program capture does not inventory all catalogue items",
+            expected["programs"] == derived_programs
+            and expected["programCards"] == derived_cards
+            and expected["activeProgram"] == derived_programs[0]["id"]
+            and expected["visibleCards"] == derived_cards[derived_programs[0]["id"]]
+            and expected["items"]
+            == [card["id"] for card in derived_cards[derived_programs[0]["id"]]],
+            "program selection or cards differ from the validated catalogue",
         )
     else:
         _require(
-            release == {"catalogue": catalogue, "expected": expected, "hashes": summary["embeddedAssets"]},
+            release
+            == {"catalogue": catalogue, "expected": expected, "hashes": summary["embeddedAssets"]},
             "release data differs from the embedded asset summary or expected page",
         )
     build = _json(evidence / "appimage-build.json")
