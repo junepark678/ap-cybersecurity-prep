@@ -80,8 +80,6 @@ try {
   await button('End Section');
   await css('.BreakScreen');
   await button('Skip Break');
-  await css('.SectionIntro');
-  await button('Start');
   const parts = [...new Set(pack.section2.parts.map(row => row.part))];
   for (const part of parts) {
     await css(`[data-part-section="${part}"]`);
