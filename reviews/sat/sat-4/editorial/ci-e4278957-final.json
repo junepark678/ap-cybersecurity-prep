@@ -1,0 +1,19 @@
+[
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "00dc350e48890e5fd8820ba8a27abdf7481fb8fbecd07bcd8723b3b1bc605b93",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "e427895769403c91aa7c340bc9ef392962e7c8b3",
+    "verdict": "revise",
+    "note": "B is best, but the final sentence supplies the conclusion. “Similar” cooling rates support no detected slowdown, and C invents a difference. Revise the passage, B, and the keyed explanations.",
+    "findings": [
+      "Delete the final interpretive sentence and retain the two observations so students must combine the warming and cooling evidence.",
+      "Revise B and its rationale to say the coating slowed warming under the lamp and the experiment showed no clear cooling-rate difference. Similar rates do not establish identical rates or rule out a small effect.",
+      "Relabel distractor C as an unsupported cooling-rate difference and revise its note. The passage gives no cooling-rate ordering to reverse."
+    ]
+  }
+]

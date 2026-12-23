@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m2-lower-q05",
+    "item_hash": "196165ced2edf5401ae3dae2ed392e6eb168c83e819f370f1bfca4b57787f000",
+    "slot_hash": "4fcfc85faa91a3d1d197cb264188eefac7b3477c3fc6b19cf2922a384c46048c",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "e427895769403c91aa7c340bc9ef392962e7c8b3",
+    "verdict": "pass",
+    "note": "C. −(−2.5 + 3.5)² + 10 = 9. The graph and text give (−2.5, 9). A reports x, B is one tick below, and D gives the vertex height.",
+    "findings": []
+  }
+]

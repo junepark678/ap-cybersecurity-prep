@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-r2-lower-q09",
+    "item_hash": "5e6a24d3c5dbab4b809e8bb97465bce7a04e6525aeda3cbc24f25239cef0a36a",
+    "slot_hash": "b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "da89dd025bd72707e51c370b3f9d5f9915e0ab78",
+    "verdict": "revise",
+    "note": "B is supported for interval-average rates. Endpoint readings leave the warming pattern unresolved, so A is defensible under an unqualified rate reading. State the average-rate comparison and the starting temperature.",
+    "findings": [
+      "Specify a common starting temperature below 26°C and compare average temperature change per minute during the 20-minute heating and 10-minute cooling intervals in B and its rationale.",
+      "Make A and D explicit claims about average warming over the shared interval, and make C claim faster average cooling over the observed ten minutes. Explain from equal starting readings and fixed elapsed times why the endpoint differences refute A and D, while similar drops fail to support C."
+    ]
+  }
+]

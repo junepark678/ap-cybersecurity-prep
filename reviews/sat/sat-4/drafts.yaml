@@ -1406,7 +1406,7 @@ rows:
   adjudication: null
 - item: sat-4-r2-lower-q09
   response_format: choice-4
-  item_hash: 6c7e15d0f1d7da3955c4261cbf858158e03de04de7e6136ef1c7bf40eb026453
+  item_hash: 640c30a610ab810aaa803aca5b6bf81b71c81422bc36f56a896efbfe269d2626
   slot_hash: b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9
   author:
     model: gpt-6-luna
@@ -1726,7 +1726,7 @@ rows:
   adjudication: null
 - item: sat-4-r2-lower-q17
   response_format: choice-4
-  item_hash: d6599187e0663fc3e03d40be53b371ff65d86e2d993ea3c7b739b30d0f8b9b31
+  item_hash: 3420e4803615f6836541bae39666ef0853149e71c18702181f3b335cb7c56569
   slot_hash: 6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090
   author:
     model: gpt-6-luna
@@ -1766,7 +1766,7 @@ rows:
   adjudication: null
 - item: sat-4-r2-lower-q18
   response_format: choice-4
-  item_hash: 78b5ad64fcfa6cd35eb97fc2dfe93e8b92882b7ecb30acbc6bd8573026e52605
+  item_hash: c1c9fd8b915106ddb343508aa9baae824be36fa4a5631082585396495cb82c70
   slot_hash: 8cb0f5af49f8d2e227fe4ef7ae06b61eca750f23727df81aeab59e7cce4baa1b
   author:
     model: gpt-6-luna
@@ -1806,7 +1806,7 @@ rows:
   adjudication: null
 - item: sat-4-r2-lower-q19
   response_format: choice-4
-  item_hash: b2e1a31fc9d00e82081e3f0c3ff29d9d505c708ef8eb368a35c5ead2e80376a1
+  item_hash: feeaf74bb050f3095d5145853ad0b23305604a6c5a8acf60f1cf8e57c4184592
   slot_hash: 071584ab2389303d0f6ca44339d789c7ba8aa958c2a8061c7d80b7beff90a2ef
   author:
     model: gpt-6-luna
@@ -1824,8 +1824,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-r2-lower-q21 and sat-4-r2-lower-q19: score 0.13'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -1846,7 +1846,7 @@ rows:
   adjudication: null
 - item: sat-4-r2-lower-q20
   response_format: choice-4
-  item_hash: ac6e026d6e3bbda9b90614e78c281be7832c727d6259f17d5292c21e854d236a
+  item_hash: 0aba391b7947ad1717aa0e01da879e5294a6e35236faedde3b7ae68fbcc84e23
   slot_hash: 712ea670fe23a39322704e6dd8393ffb3a3173f0d91a3885084b43227cd44375
   author:
     model: gpt-6-luna
@@ -3434,8 +3434,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m1-q05 and sat-5-m1-q01: score 0.06; sat-4-m1-q05 and sat-4-m2-upper-q17: score 0.05'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -3906,8 +3906,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m1-q16 and sat-5-m1-q13: score 0.58'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: n/a
       detail: no options
@@ -4013,7 +4013,7 @@ rows:
   adjudication: null
 - item: sat-4-m1-q19
   response_format: choice-4
-  item_hash: ef97d919e23e269960b271466f8f4146dd006e2fa74325224a77d56d871e7a53
+  item_hash: 9ab63b6aad112c6f4b511c98e084277c701147905f5841744dc97ba93b4e6a50
   slot_hash: badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29
   author:
     model: gpt-6-luna
@@ -4023,8 +4023,8 @@ rows:
     kind: exact
     methods:
     - bisect chord and apply the Pythagorean theorem
-    - use the diameter right triangle and circumference formula
-    reference: radius 17; circumference 34π
+    - compute the squared diameter in a larger right triangle
+    reference: radius squared 74, diameter \(2\sqrt{74}\)
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4033,9 +4033,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m1-q19 and sat-4-m2-lower-q03: score 0.06; sat-4-m1-q19 and sat-5-m2-lower-q20: score
-        0.04'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -4286,9 +4285,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m1-q19 and sat-4-m2-lower-q03: score 0.06; sat-4-m2-lower-q03 and sat-5-m2-lower-q20:
-        score 0.03'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -4351,7 +4349,7 @@ rows:
   adjudication: null
 - item: sat-4-m2-lower-q05
   response_format: choice-4
-  item_hash: 0eb5267c78f29984a648adf7a66fe34789c666546ecd1752a51d1974c318fc53
+  item_hash: 196165ced2edf5401ae3dae2ed392e6eb168c83e819f370f1bfca4b57787f000
   slot_hash: 4fcfc85faa91a3d1d197cb264188eefac7b3477c3fc6b19cf2922a384c46048c
   author:
     model: gpt-6-luna
@@ -4362,7 +4360,7 @@ rows:
     methods:
     - evaluate formula
     - read marked graph coordinate
-    reference: f(3)=(3-2)²+7=8
+    reference: f(-5/2)=−(-5/2+7/2)²+10=9
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4371,9 +4369,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m2-lower-q05 and sat-5-m2-lower-q01: score 0.50; sat-4-m2-lower-q05 and sat-5-m2-lower-q11:
-        score 0.02'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -5286,7 +5283,7 @@ rows:
   adjudication: null
 - item: sat-4-m2-upper-q05
   response_format: choice-4
-  item_hash: 1a951dfd762df7d2319e6c978e3e8ff88f6f7ceea7f23ae8b7e6495fdc779cc3
+  item_hash: 2d7720a3723a74657b3e8c734f2ada6de6318bf4f0addf289df1260df13424cf
   slot_hash: b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e
   author:
     model: gpt-6-luna
@@ -5295,8 +5292,8 @@ rows:
   machine:
     kind: exact
     methods:
-    - decreasing for x<−3
-    - below the x-axis for −6<x<0; overlap is −6<x<−3
+    - decreasing for x>2
+    - below the x-axis for x<−2 or x>6; overlap is x>6
     reference: combine the decreasing interval and below-axis interval
     accepted_forms: []
     distractors: reproduced
@@ -5457,7 +5454,7 @@ rows:
   adjudication: null
 - item: sat-4-m2-upper-q09
   response_format: choice-4
-  item_hash: f548bed9ae0935322c54127aefc5eb2c074e09fe801e399e4c047f939efc0d7c
+  item_hash: 1e020e00e7b37df752bcb004e5c11fb2950d817308215cade1872ed09be82c2d
   slot_hash: eb847e4d5d6017e97b141d06a9a04d9fc7cb4afda902eae5541184d5413fa5d2
   author:
     model: gpt-6-luna
@@ -5798,7 +5795,7 @@ rows:
   adjudication: null
 - item: sat-4-m2-upper-q17
   response_format: choice-4
-  item_hash: 893e56c8fd7f8b89936afc78697a642af4e77d7bdf261f2154d08eeead6ee3e3
+  item_hash: f9a8aa1444f733c745decfba2f45425833251d961193a052d0c57ad3dffe590f
   slot_hash: db8a4c093e7848a8bd2f74bf1fec49c66abc9aa01fad260d90e0a1604ad24f5c
   author:
     model: gpt-6-luna
@@ -5807,9 +5804,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - expand and isolate
-    - test boundary and adjacent values
-    reference: 4x≤32, hence x≤8
+    - match coefficient sign
+    - solve for the boundary
+    reference: a−5=−2 and (7−15)/(−2)=4, hence x>4
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -5818,9 +5815,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-4-m2-upper-q17 and sat-5-m1-q01: score 0.09; sat-4-m1-q05 and sat-4-m2-upper-q17: score
-        0.05'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -13294,6 +13290,250 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-4/editorial/se-344936b4-cross.md
   findings: []
+- id: sat-4-E495
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q19
+  source_sha256: e92f95a26f96598677004327d02c6c6ccaf09134430b027fb29166b31f09b123
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/se-6431c09d-cross.md
+  findings: []
+- id: sat-4-E496
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m1-q19
+  source_sha256: 20cb9967937193bf022f43f297b9be4dad755f3e2bb4b12bee0780e8a7975f01
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m1-6431c09d-cross.md
+  findings: []
+- id: sat-4-E497
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-lower-q05
+  source_sha256: 5e8d8b590acf1b252a557f7af5b80e2a0682b5de863e7ccd2c0de0508a7f42b8
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m2-lower-a38f3b49-cross.md
+  findings: []
+- id: sat-4-E498
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-upper-q05
+  source_sha256: 688cf8336c08df6bc46f0ee9b4e3604ee6864854e29ea35bf2001ba9c709766a
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m2-upper-a38f3b49-cross.md
+  findings: []
+- id: sat-4-E499
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-upper-q17
+  source_sha256: e3f85ed1ec9d781c62eb48a5cdd1696d5f5f41978b32c4ebd746b979c1e4cbbe
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/m2-upper-a38f3b49-cross.md
+  findings:
+  - sat-4-F322
+- id: sat-4-E500
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-upper-q17
+  source_sha256: f13472dab9a250ca824428c5919acd3ece07cccdbe79a65cb56130f2a1af1b69
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m2-upper-e4986fc3-cross.md
+  findings: []
+- id: sat-4-E501
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-lower-q05
+  source_sha256: 161f95c80440586b75a9649a6c030abeb52dd836f127d2c8496a664bb0c5189f
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m2-lower-e4278957-cross.md
+  findings: []
+- id: sat-4-E502
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q09
+  source_sha256: aa623d80e9da9d5a66ff4d2c421d59e16d63b2ac5e2dc45e1d389e5d9661b171
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/ci-e4278957-cross.md
+  findings:
+  - sat-4-F323
+- id: sat-4-E503
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q17
+  source_sha256: 0666ca35d0f398d6ab3aa8530da0347fd3282da45f46956d651ae0b5c035956a
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/se-e4278957-cross.md
+  findings: []
+- id: sat-4-E504
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q18
+  source_sha256: b3871b8f0d17566219a1912115bcac4f82f8b37c23527fdd7b52e1653808783e
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/se-e4278957-cross.md
+  findings: []
+- id: sat-4-E505
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q20
+  source_sha256: beafd346a820cc9d86f1aefdb5400ddaf717af37b5c4bd331b664d740444b0fd
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/se-e4278957-cross.md
+  findings:
+  - sat-4-F324
+- id: sat-4-E506
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q09
+  source_sha256: a494408c52f6aebceac7bd9895889a96908bd2cdb5425acd6db674172b3e2862
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/ci-8d1c0034-cross.md
+  findings:
+  - sat-4-F325
+- id: sat-4-E507
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q20
+  source_sha256: 3298dbbdbd27182f8337e1c667260de459931fc639c1d97e62804a9f837859ae
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/se-8d1c0034-cross.md
+  findings: []
+- id: sat-4-E508
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-m2-upper-q09
+  source_sha256: e77bd51997b4fd56cd7666935e77ee87ddfb93bf303a27d5bad2bda6a1b8c6b5
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/m2-upper-da89dd02-cross.md
+  findings: []
+- id: sat-4-E509
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q09
+  source_sha256: 6eb6e83c6aa3ab1ee1520ece5dab7a7a002a5a21bfa61a545520912bb8bb9a1b
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/ci-da89dd02-cross.md
+  findings:
+  - sat-4-F326
+- id: sat-4-E510
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q09
+  source_sha256: c45c2062b65d59d50b193b5beae23a12f8cda1050ec4199efd05e13584209828
+  verdict: revise
+  report: reviews/sat/sat-4/editorial/ci-cce7ee95-cross.md
+  findings:
+  - sat-4-F327
+- id: sat-4-E511
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-4-r2-lower-q09
+  source_sha256: 6fa7fab864e206123b2a9dc3b72749f10b199be73e50332f1694da995dc5ca5b
+  verdict: pass
+  report: reviews/sat/sat-4/editorial/ci-5514b406-cross.md
+  findings: []
 findings:
 - id: sat-4-F001
   item: sat-4-r1-q03
@@ -13385,7 +13625,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B states the heating and cooling results accurately, but the setup applies coating to the panels
-    before introducing an untreated group in the result. Rechecked in sat-4-E096.
+    before introducing an untreated group in the result. Rechecked in sat-4-E511.
 - id: sat-4-F016
   item: sat-4-r2-lower-q12
   kind: figure
@@ -13513,26 +13753,26 @@ findings:
   kind: rationale
   status: fixed
   summary: The context supports A's plural possession. The rationale calls D a 'doubled apostrophe form,'
-    although D has one apostrophe followed by an extra s. Rechecked in sat-4-E489.
+    although D has one apostrophe followed by an extra s. Rechecked in sat-4-E503.
 - id: sat-4-F037
   item: sat-4-r2-lower-q18
   kind: figure
   status: fixed
   summary: C is unique. The keyed explanation is a fragment, and the explanation for B relies on multiple
-    images rather than explaining that singular 'image' cannot take 'help.' Rechecked in sat-4-E163.
+    images rather than explaining that singular 'image' cannot take 'help.' Rechecked in sat-4-E504.
 - id: sat-4-F038
   item: sat-4-r2-lower-q19
   kind: figure
   status: fixed
   summary: A and D both have standard readings. The context does not make 'staff' a singular unit, despite
-    the rationale's categorical claim that 'provides' is required. Rechecked in sat-4-E478.
+    the rationale's categorical claim that 'provides' is required. Rechecked in sat-4-E495.
 - id: sat-4-F039
   item: sat-4-r2-lower-q20
   kind: rationale
   status: fixed
   summary: C agrees with both 'measure' and 'rotate.' B fails agreement, but the rationale invents a previously
     established plural actor. The greenhouse experiment is tagged history/social studies. Rechecked in
-    sat-4-E164.
+    sat-4-E507.
 - id: sat-4-F040
   item: sat-4-r2-lower-q21
   kind: ambiguity
@@ -13810,14 +14050,14 @@ findings:
   kind: rationale
   status: fixed
   summary: C is uniquely grammatical. The D explanation claims that the progressive would also need “helping,”
-    which D already contains. Rechecked in sat-4-E163.
+    which D already contains. Rechecked in sat-4-E504.
 - id: sat-4-F083
   item: sat-4-r2-lower-q20
   kind: scope
   status: fixed
   summary: C supplies the plural present verb in “measure … and rotate.” The greenhouse light, leaf-area
     and seedling-growth experiment fits science. The frozen subject is history-social-studies. Rechecked
-    in sat-4-E164.
+    in sat-4-E507.
 - id: sat-4-F084
   item: sat-4-r2-lower-q21
   kind: ambiguity
@@ -14555,7 +14795,7 @@ findings:
   status: fixed
   summary: A is 20π. sat-2-m2-upper-q14 gives the same 6–8–10 geometry in reverse and supplies radius
     10 directly. D is used in the stem and long description but is missing from the diagram’s point labels.
-    Rechecked in sat-4-E382.
+    Rechecked in sat-4-E496.
 - id: sat-4-F195
   item: sat-4-m1-q20
   kind: rationale
@@ -14602,7 +14842,7 @@ findings:
   kind: rationale
   status: fixed
   summary: A. Half-chord 8 and OD=15 give r=17 and circumference 34π. The keyed story for B calls 15 a
-    diameter but calculates 2π(30), which does not follow from that error. Rechecked in sat-4-E382.
+    diameter but calculates 2π(30), which does not follow from that error. Rechecked in sat-4-E496.
 - id: sat-4-F202
   item: sat-4-m1-q20
   kind: rationale
@@ -14730,7 +14970,7 @@ findings:
   kind: figure
   status: fixed
   summary: A follows from the right triangle with legs 8 and 15. The SVG explicitly shows D on AC, while
-    the text alternative lists D and the right angle without locating D on the chord. Rechecked in sat-4-E382.
+    the text alternative lists D and the right angle without locating D on the chord. Rechecked in sat-4-E496.
 - id: sat-4-F223
   item: sat-4-m1-q22
   kind: scope
@@ -14754,7 +14994,7 @@ findings:
   kind: figure
   status: fixed
   summary: A. At y=1 the plotted x-values are −3 and 5. The text alternative cannot supply the left crossing,
-    the curve label overlaps the y=1 tick, and D=9 is neither crossing nor endpoint. Rechecked in sat-4-E470.
+    the curve label overlaps the y=1 tick, and D=9 is neither crossing nor endpoint. Rechecked in sat-4-E498.
 - id: sat-4-F227
   item: sat-4-m2-upper-q07
   kind: rationale
@@ -14772,7 +15012,7 @@ findings:
   kind: rationale
   status: fixed
   summary: C. A third Form 4 rectangle-panel area prompt requires one multiplication in a medium slot.
-    B and D also describe replacing the wrong dimension. Rechecked in sat-4-E389.
+    B and D also describe replacing the wrong dimension. Rechecked in sat-4-E508.
 - id: sat-4-F230
   item: sat-4-m2-upper-q10
   kind: ambiguity
@@ -14892,7 +15132,7 @@ findings:
   status: fixed
   summary: A is 34π from the 8–15–17 triangle. The keyed check asserts a 16–30–34 diameter triangle without
     constructing it. Remove the redundant check or identify its vertices and justify its right angle and
-    legs. Rechecked in sat-4-E382.
+    legs. Rechecked in sat-4-E496.
 - id: sat-4-F249
   item: sat-4-m1-q22
   kind: scope
@@ -15176,7 +15416,7 @@ findings:
   status: fixed
   summary: C is 1. The rationale cites a displayed vertex equation, while the SVG supplies only a function
     label. The unmarked minimum is visible and its exact x is stated in the description, bypassing the
-    intended equal-output inference. Rechecked in sat-4-E470.
+    intended equal-output inference. Rechecked in sat-4-E498.
 - id: sat-4-F293
   item: sat-4-m2-upper-q12
   kind: duplicate
@@ -15244,7 +15484,7 @@ findings:
   status: fixed
   summary: C (0). The Form 2 upper q10 parabola, vertex, supplied input and reflected point map exactly
     to this subproblem by shifting left 2 and reversing y. The SVG and text give equivalent evidence.
-    Rechecked in sat-4-E470.
+    Rechecked in sat-4-E498.
 - id: sat-4-F303
   item: sat-4-m2-upper-q12
   kind: rationale
@@ -15311,7 +15551,7 @@ findings:
   kind: scope
   status: fixed
   summary: A is correct alone. The passage of sat-3-r2-lower-q16 supplies the exact form “maps'” in another
-    map-conservation and digitization context, cueing A over B, C and D. Rechecked in sat-4-E489.
+    map-conservation and digitization context, cueing A over B, C and D. Rechecked in sat-4-E503.
 - id: sat-4-F313
   item: sat-4-m2-upper-q18
   kind: rationale
@@ -15346,7 +15586,7 @@ findings:
   status: fixed
   summary: A fits the twelve rows, but the passage leaves room for B if leaves from one row were checked.
     The rationale assumes the inspection covered every row and misprints the possessive in its model phrase.
-    Rechecked in sat-4-E489.
+    Rechecked in sat-4-E503.
 - id: sat-4-F318
   item: sat-4-m2-lower-q10
   kind: rationale
@@ -15374,3 +15614,44 @@ findings:
   summary: '''them'' is also grammatical: ''record each reading, and file them'' naturally refers to the
     collected readings of ''both times''. Metadata calls the tested point pronoun case, yet A is rejected
     on number. Rechecked in sat-4-E494.'
+- id: sat-4-F322
+  item: sat-4-m2-upper-q17
+  kind: duplicate
+  status: fixed
+  summary: A is (−9/11, 3]. sat-3-m2-upper-q08 repeats the same stem and ordered algebra, including the
+    negative-division step and a left-ray distractor. Only the constants and endpoint inclusion pattern
+    change. Rechecked in sat-4-E500.
+- id: sat-4-F323
+  item: sat-4-r2-lower-q09
+  kind: ambiguity
+  status: fixed
+  summary: B is best, but the final sentence supplies the conclusion. “Similar” cooling rates support
+    no detected slowdown, and C invents a difference. Revise the passage, B, and the keyed explanations.
+    Rechecked in sat-4-E511.
+- id: sat-4-F324
+  item: sat-4-r2-lower-q20
+  kind: rationale
+  status: fixed
+  summary: C correctly completes the passive. The support quotes an absent version of the sentence. B’s
+    rationale should explain that the map receives the revision, since “was” can form a progressive. Rechecked
+    in sat-4-E507.
+- id: sat-4-F325
+  item: sat-4-r2-lower-q09
+  kind: scope
+  status: fixed
+  summary: B tracks both explicit results. The frozen medium slot is a direct paraphrase with A and D
+    ruled out by absolutes and C by an unsupported direction of cooling. Rechecked in sat-4-E511.
+- id: sat-4-F326
+  item: sat-4-r2-lower-q09
+  kind: rationale
+  status: fixed
+  summary: B is supported for interval-average rates. Endpoint readings leave the warming pattern unresolved,
+    so A is defensible under an unqualified rate reading. State the average-rate comparison and the starting
+    temperature. Rechecked in sat-4-E511.
+- id: sat-4-F327
+  item: sat-4-r2-lower-q09
+  kind: rationale
+  status: fixed
+  summary: B gives the correct rates. The stem and options assess arithmetic from an experimental setup,
+    with no central-idea judgment. The support quotes omit both time intervals needed to verify the rates.
+    Rechecked in sat-4-E511.

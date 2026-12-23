@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-m1-q19",
+    "item_hash": "9ab63b6aad112c6f4b511c98e084277c701147905f5841744dc97ba93b4e6a50",
+    "slot_hash": "badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "pass",
+    "note": "The perpendicular bisects the chord. Legs 5 and 7 give radius √74 and diameter 2√74. Each distractor matches its calculation, and the stem conveys the diagram’s essential geometry.",
+    "findings": []
+  }
+]

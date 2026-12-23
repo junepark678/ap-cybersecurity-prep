@@ -1,18 +1,18 @@
 {
  "sat-2-m1-q01": {
-  "hash": "b5a28cca1eff9476c16c3eed8dd1654bf34feecd91c8fb20cd6db9f70ef9ce75",
+  "hash": "831277af00f8b0f3e2888ec776b3e16b6db5587c75101fd2c25d84d21477d22c",
   "votes": [
    [
     1,
-    "The graph gives the vertical-axis crossing directly."
+    "The line starts on the y-axis, so its intercept can be read directly."
    ],
    [
     1,
-    "Read the y-value where the line meets the vertical axis."
+    "Read the y-value where the graph meets the y-axis."
    ],
    [
     1,
-    "Reads the vertical coordinate at zero input."
+    "Read the line's y-value at x = 0."
    ]
   ]
  },
@@ -51,19 +51,19 @@
   ]
  },
  "sat-2-m1-q04": {
-  "hash": "1bc21f38cd0444c5fa4f03c1b4022961c1c75842664f72450803ac7110e568e7",
+  "hash": "03b5f17d2d50e19219d3036a99dbef2aaf23d19f1f2be9be5f45227ac3da48fb",
   "votes": [
    [
     1,
-    "The labeled sides allow direct use of the opposite-to-hypotenuse ratio for angle A."
+    "The diagram labels both the side opposite P and the hypotenuse for the sine ratio."
    ],
    [
     1,
-    "Identify the opposite side and hypotenuse for the sine ratio."
+    "Read opposite side and hypotenuse for sine."
    ],
    [
     1,
-    "Reads the opposite side and hypotenuse for the requested sine ratio."
+    "Read the opposite side and hypotenuse for angle P."
    ]
   ]
  },
@@ -306,19 +306,19 @@
   ]
  },
  "sat-2-m1-q19": {
-  "hash": "5126189ea75bebe24f3ba8255365ca6ecad060f49ae7c7995369d54a786c5a05",
+  "hash": "9f13ed4bbe03738b5210a4fbe16e789c412f2e6f78cdab4f8998228be8beb3c0",
   "votes": [
    [
     2,
-    "Transfer the angle using parallel lines and apply the triangle angle sum."
+    "Use the parallel lines to find angle B, then combine the triangle angle sum with the relation between A and C."
    ],
    [
     2,
-    "Use triangle angle sum and parallel lines to relate the small and large triangles."
+    "Use parallel-line angles and the triangle angle sum with the given relationship."
    ],
    [
     2,
-    "Combines triangle angle sums with the corresponding angles made by parallel segments."
+    "Uses a supplementary angle and parallel lines before solving the angle-sum equation."
    ]
   ]
  },
@@ -510,11 +510,11 @@
   ]
  },
  "sat-2-m2-lower-q09": {
-  "hash": "ce9b3942c94b6f26e302a4560db6c2ec4c03df76240448e335bdf5213084a8ea",
+  "hash": "f2ff1293d66e307f0715aa1414ee484d3ea9a01f83ae9d13ddfe66a2f62fd4cb",
   "votes": [
    [
     1,
-    "The legs form a familiar scaled right-triangle triple."
+    "Apply the Pythagorean theorem directly to the two given legs."
    ],
    [
     1,
@@ -522,7 +522,7 @@
    ],
    [
     1,
-    "Applies the Pythagorean theorem to the two stated legs."
+    "Apply the Pythagorean theorem to the two given legs."
    ]
   ]
  },
@@ -1836,19 +1836,19 @@
   ]
  },
  "sat-2-r2-lower-q16": {
-  "hash": "6d93b21ebdc24d6c9f6c2b5b04d5cec873fce5c5d0254d9cb418043923a053e8",
+  "hash": "3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0",
   "votes": [
    [
     1,
-    "Two complete additive clauses and the lowercase continuation make this a routine punctuation choice."
-   ],
-   [
-    2,
-    "Recognize independent clauses and suitable punctuation; two choices appear grammatical."
+    "The opening comma signals that the captain's name in direct address needs a closing comma."
    ],
    [
     1,
-    "Recognize two independent clauses and use the boundary that permits the following lowercase pronoun."
+    "Set off direct address with commas."
+   ],
+   [
+    1,
+    "Close the direct address to Captain Ruiz with a comma."
    ]
   ]
  },
@@ -2091,19 +2091,19 @@
   ]
  },
  "sat-2-r2-upper-q04": {
-  "hash": "7dc0d6121d56d6d85ce58cb5923e2833c56181dedf6a29103b0423fd3386d01c",
+  "hash": "2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1",
   "votes": [
    [
-    3,
-    "Two preservation terms fit much of the passage, requiring a fine distinction between rebuilding a lost feature and protecting later work."
+    1,
+    "Rebuilding the balcony to its documented earlier design directly cues the word for restoration."
    ],
    [
     2,
-    "Distinguish documented restoration from broader conservation or adaptive changes."
+    "Infer restoration from reconstruction using documented design."
    ],
    [
-    2,
-    "Distinguish documented restoration from broader conservation by focusing on the proposed reconstruction."
+    1,
+    "Rebuilding from documented designs directly cues restorative."
    ]
   ]
  },
@@ -2278,19 +2278,19 @@
   ]
  },
  "sat-2-r2-upper-q15": {
-  "hash": "33ed63473fde9e6b82208519dc525a558768dfccf9ffae111257f443b2d03a1d",
+  "hash": "0c736079d50e8dd25e06aa78179a77009bfd67fc95642c687754084020179eb7",
   "votes": [
    [
     1,
-    "The reversed prediction clearly calls for a contrasting adverb after the semicolon."
+    "The semicolon already separates the clauses, so the contrasting transition takes a comma."
    ],
    [
     1,
-    "Choose the contrast between the prediction and test results."
+    "Choose a contrast transition with punctuation between independent clauses."
    ],
    [
-    2,
-    "Identifies both the contrast in meaning and the connector that fits the clause boundary."
+    1,
+    "Match the contrast to however and apply the standard semicolon-comma pattern."
    ]
   ]
  },
@@ -2363,19 +2363,19 @@
   ]
  },
  "sat-2-r2-upper-q20": {
-  "hash": "4119f6a7beca3396a354864b58346e9f0ec9ccc5a9112f58ef6f53870ce81db7",
+  "hash": "a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2",
   "votes": [
    [
     2,
-    "Students must match the hypothetical verb form to an action in progress and independently check agreement with the nearer subject in a nor construction."
+    "Match the ongoing hypothetical lecture to the present tense cues and check agreement with the singular director."
    ],
    [
     2,
-    "Applies present counterfactual tense and agreement with the nearer plural subject."
+    "Select a present counterfactual verb and agreement with the singular subject."
    ],
    [
     2,
-    "The options require checking both the ongoing action in the present counterfactual and verb agreement with the nearer plural subject."
+    "Checks the ongoing present counterfactual and agreement with director across an intervening phrase."
    ]
   ]
  },

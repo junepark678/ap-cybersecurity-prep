@@ -2726,7 +2726,7 @@ rows:
   adjudication: null
 - item: sat-2-r2-upper-q15
   response_format: choice-4
-  item_hash: 33ed63473fde9e6b82208519dc525a558768dfccf9ffae111257f443b2d03a1d
+  item_hash: 0c736079d50e8dd25e06aa78179a77009bfd67fc95642c687754084020179eb7
   slot_hash: 2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7
   author:
     model: gpt-6-luna
@@ -15724,6 +15724,20 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-2/editorial/se-da89dd02-cross.md
   findings: []
+- id: sat-2-E662
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q15
+  source_sha256: 3c7d12100a679dd18acc3ff10c70cac4ef7d9e7020203343e255e6086ab7f736
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-5514b406-cross.md
+  findings: []
 findings:
 - id: sat-2-F001
   item: sat-2-r1-q02
@@ -16083,7 +16097,7 @@ findings:
   status: fixed
   summary: Every option repeats the crab finding printed after the blank. With that repaired, B specifies
     the pattern, but A also joins complete related clauses. The A rationale falsely says “pattern” leaves
-    the verb without an object. Rechecked in sat-2-E243.
+    the verb without an object. Rechecked in sat-2-E662.
 - id: sat-2-F059
   item: sat-2-r2-upper-q16
   kind: rationale
@@ -16420,7 +16434,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: Every fill repeats the full crab-result clause left after the blank. B’s colon works only after
-    removing the overlap. Upper q16–18 repeat the same defect and intended cue. Rechecked in sat-2-E243.
+    removing the overlap. Upper q16–18 repeat the same defect and intended cue. Rechecked in sat-2-E662.
 - id: sat-2-F111
   item: sat-2-r2-upper-q16
   kind: duplicate
@@ -16662,7 +16676,7 @@ findings:
   status: fixed
   summary: B supplies the contrast. C's strongest defect is its false consequence relation. D's rationale
     calls the following clause independent while treating it as introduced by 'although.' Rechecked in
-    sat-2-E243.
+    sat-2-E662.
 - id: sat-2-F150
   item: sat-2-r2-upper-q16
   kind: rationale

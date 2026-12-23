@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-lower-q20",
+    "item_hash": "0aba391b7947ad1717aa0e01da879e5294a6e35236faedde3b7ae68fbcc84e23",
+    "slot_hash": "712ea670fe23a39322704e6dd8393ffb3a3173f0d91a3885084b43227cd44375",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8d1c00341af531039c62f0b9ac7595a7209b4452",
+    "verdict": "pass",
+    "note": "C supplies the passive participle for a map that receives the revision. B instead makes the map the actor, and A and D cannot follow was in this construction.",
+    "findings": []
+  }
+]
