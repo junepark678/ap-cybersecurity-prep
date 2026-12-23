@@ -1,11 +1,13 @@
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { pilotRoutes } from './support/sat-pilot-ledger.ts';
+import { integratedSatCandidates, pilotRoutes } from './support/sat-pilot-ledger.ts';
 import { beginPlan, chooseProgram, openReview, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const forms = process.env.APCY_INTEGRATED === '1' ? ['sat-1', 'sat-2', 'sat-3', 'sat-4', 'sat-5'] : ['sat-1'];
+const integratedCandidates = process.env.APCY_INTEGRATED === '1'
+  ? integratedSatCandidates(process.env.APCY_CANDIDATE_MANIFEST) : undefined;
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const figure = (page: Page, name: string) => page.locator(`[data-figure="${name}"]`);
 const snapshot = async (page: Page) => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot;
@@ -16,7 +18,8 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
     page.setDefaultTimeout(10_000);
     await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
     const revision = process.env.APCY_SAT_REVISION;
-    const planHash = process.env.APCY_SAT_PLAN_HASH;
+    const candidateId = `sat/1/${form}`;
+    const planHash = integratedCandidates?.[form] ?? process.env.APCY_SAT_PLAN_HASH;
     expect(revision, `${form} source revision`).toMatch(/^[0-9a-f]{40}$/);
     expect(planHash, `${form} plan hash`).toMatch(/^[0-9a-f]{64}$/);
     const now = () => page.evaluate(() => Date.now());
@@ -66,6 +69,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
         if (itemIndex === 1 && sectionIndex === 0) {
           await expect.poll(async () => (await snapshot(page)).state.items[item.id]?.response).toBe(item.entry);
           const before = await snapshot(page);
+          if (integratedCandidates) expect(before.examId).toBe(candidateId);
           expect(before.examHash).toBe(planHash);
           expect(before.options.clockOnExit).toBe('runs');
           expect(before.state.deadline).not.toBeNull();
@@ -80,6 +84,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
           recovery.resumedAt = await now();
           expect(recovery.resumedAt - recovery.interruptedAt).toBeGreaterThanOrEqual(75_000);
           expect(resumed.id).toBe(before.id);
+          if (integratedCandidates) expect(resumed.examId).toBe(candidateId);
           expect(resumed.examHash).toBe(planHash);
           expect(resumed.state.deadline).toBe(recovery.deadline);
           expect(resumed.state.items).toMatchObject(before.state.items);
@@ -111,6 +116,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
 
     await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
     const saved = await snapshot(page);
+    if (integratedCandidates) expect(saved.examId).toBe(candidateId);
     expect(saved.examHash).toBe(planHash);
     expect(saved.state.visited).toEqual(moduleIds);
     expect(saved.state.locked).toEqual(moduleIds);
@@ -176,7 +182,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
 
     await info.attach(`${form}-${route.name}-pilot-evidence`, {
       body: JSON.stringify({ form, title, route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
-        revision, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
+        revision, candidateId, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
       contentType: 'application/json',
     });
   });
