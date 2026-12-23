@@ -24,55 +24,54 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
     GPT-6 Luna wrote shared directions (#517).
 fingerprint:
-  task_shape: complete-with-relationship-adjective
+  task_shape: complete-with-relationship-phrase
   concept: mural-designer-attribution-evidence
   evidence_kind: dating-and-workshop-authorship-evidence
   direction: distinguish-designer-from-executor
 passage:
   kind: text
   paragraphs:
-  - Pigment analysis dates a mural to 1518 or later. A preparatory sketch signed by a workshop master
-    matches its unusual design. Assistants routinely painted his designs, and no record identifies
-    the mural’s painter. Considering the dated pigment, the matching signed sketch, and the workshop practice, the curator judged the evidence for the designer’s identity ______.
+  - Pigment analysis dates a mural to 1518 or later but cannot establish its execution year. A
+    preparatory sketch signed by a workshop master matches the mural’s unusual design. Assistants
+    routinely painted the master’s designs, and no record identifies this mural’s painter. Considering
+    all three findings, the curator judged the evidence ______.
 stem:
 - type: paragraph
   text: Which phrase most logically and precisely completes the text?
 options:
-  A: stronger than that for the painter's identity
-  B: more conclusive than the pigment analysis alone
-  C: no more persuasive than that for the painter's identity
-  D: sufficient also to identify which assistant applied the paint
+  A: sufficient to attribute the design to the master, but insufficient to identify the painter or execution year
+  B: sufficient to identify the painter and execution year, but insufficient to attribute the design to the master
+  C: insufficient to attribute the design to the master, the painter, or execution year
+  D: sufficient to attribute both the design and painting to the master, but insufficient to establish the execution year
 key: A
 support:
   quotes:
-  - A preparatory sketch signed by a workshop master matches its unusual design.
-  - Assistants routinely painted his designs
+  - Pigment analysis dates a mural to 1518 or later but cannot establish its execution year.
+  - A preparatory sketch signed by a workshop master matches the mural’s unusual design.
+  - Assistants routinely painted the master’s designs, and no record identifies this mural’s painter.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The signed sketch directly connects the master to the mural's unusual
-    design, supporting his identity as designer. Because assistants routinely executed his
-    designs and no record names this mural's painter, the evidence for the designer is stronger than
-    the evidence for the person who applied the paint.
+  text: Choice A is correct. The matching signed sketch connects the master to the design. The record
+    does not identify the painter, since assistants routinely painted the master's designs, and the
+    pigment result gives only a lower date boundary rather than the execution year. All three findings
+    are reflected in this assessment.
 - type: paragraph
-  text: Choice B is incorrect. Pigment analysis dates the mural but does not identify its designer. The matching signed sketch
-    provides more direct evidence for the designer’s identity than the pigment result alone.
+  text: Choice B is incorrect. The matching signed sketch supports the master's design role; the passage
+    neither names the painter nor establishes an execution year.
 - type: paragraph
-  text: Choice C is incorrect. The matching signed sketch supports the master's role as designer,
-    while the passage gives no comparable evidence identifying the painter; the two claims therefore
-    are not equally persuasive.
+  text: Choice C is incorrect. The matching sketch is direct evidence connecting the master to the design,
+    so the design attribution is supported.
 - type: paragraph
-  text: Choice D is incorrect. Assistants routinely painted designs supplied by the master,
-    but the passage gives no evidence identifying which assistant executed this particular mural.
+  text: Choice D is incorrect. The sketch connects the master to the design, but assistants routinely
+    painted his designs and no record identifies this mural's painter. The pigment analysis also does
+    not establish the year of execution.
 distractors:
 - option: B
-  error: misstates-supported-detail
-  note: Pigment analysis gives a date boundary but does not identify the designer; the signed matching sketch
-    provides the more direct evidence for that role.
+  error: reverses-evidence-limits
+  note: The matching signed sketch supports design attribution, while the pigment result supplies only a lower date boundary and no record names the painter.
 - option: C
   error: contradicts-explicit-detail
-  note: The signed sketch supports the master's design role, while no evidence identifies the painter,
-    making the evidence for the two identities unequal.
+  note: The matching sketch directly connects the master to the unusual design, contrary to the claim that design attribution is unsupported.
 - option: D
   error: unsupported-scope
-  note: The workshop practice explains why the painter's identity remains uncertain and does not name
-    the assistant who applied this mural's paint.
+  note: The sketch establishes a design connection, not that the master applied the paint; the passage also leaves the execution year undetermined.
