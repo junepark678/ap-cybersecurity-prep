@@ -226,6 +226,17 @@ async function walk(page: Page, presses: number) {
   return seen;
 }
 
+async function scrollFormulaToEnd(page: Page, formula: Locator) {
+  const atEnd = () => formula.evaluate(element => element.scrollLeft + element.clientWidth >= element.scrollWidth - 1);
+  // WebKit animates arrow-key scrolls. Give it a frame between presses and
+  // observe the final position after the last key's animation settles.
+  for (let press = 0; press < 40 && !(await atEnd()); press += 1) {
+    await page.keyboard.press('ArrowRight');
+    await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+  }
+  await expect.poll(atEnd, "the keyboard reaches the formula's end").toBe(true);
+}
+
 test.describe('formulas in schema-v2 content', () => {
   test.use({ viewport: LAB_SIZE, deviceScaleFactor: 1 });
 
@@ -402,9 +413,7 @@ test.describe('formulas in schema-v2 content', () => {
     await wide.focus();
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => wide.evaluate(element => element.scrollLeft), 'Right scrolls the focused formula').toBeGreaterThan(0);
-    const atEnd = () => wide.evaluate(element => element.scrollLeft + element.clientWidth >= element.scrollWidth - 1);
-    for (let press = 0; press < 40 && !(await atEnd()); press += 1) await page.keyboard.press('ArrowRight');
-    expect(await atEnd(), 'the keyboard reaches the formula\'s end').toBe(true);
+    await scrollFormulaToEnd(page, wide);
     await expect(wide, 'at the end, the hidden start is shaded').toHaveAttribute('data-overflow', 'start');
     // The diagram's second label holds a formula wider than the label: it scrolls inside the label, which keeps its width.
     await goTo(page, 9);
@@ -480,9 +489,7 @@ test.describe('formulas in schema-v2 content', () => {
     await scroller.focus();
     await page.keyboard.press('ArrowRight');
     await expect.poll(() => scroller.evaluate(element => element.scrollLeft), 'Right scrolls the focused formula').toBeGreaterThan(0);
-    const atEnd = () => scroller.evaluate(element => element.scrollLeft + element.clientWidth >= element.scrollWidth - 1);
-    for (let press = 0; press < 40 && !(await atEnd()); press += 1) await page.keyboard.press('ArrowRight');
-    expect(await atEnd(), 'the keyboard reaches the formula\'s end').toBe(true);
+    await scrollFormulaToEnd(page, scroller);
     await expect(scroller, 'at the end, the hidden start is shaded').toHaveAttribute('data-overflow', 'start');
     await shot('narrow-wide-scrolled');
     // A formula that fits takes no focus of its own.

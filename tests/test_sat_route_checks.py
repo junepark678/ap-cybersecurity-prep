@@ -10,8 +10,9 @@ from sat_route_checks import check_routes
 BASE = Path("reviews/sat/sat-2")
 
 
-def test_sat2_panel_and_four_paths() -> None:
-    result = check_routes("sat-2", reviews=BASE)
+@pytest.mark.parametrize("form", ["sat-2", "sat-3", "sat-4", "sat-5"])
+def test_panel_and_four_paths(form: str) -> None:
+    result = check_routes(form, reviews=BASE.parent / form)
     assert set(result["paths"]) == {"ll", "lu", "ul", "uu"}
     assert all(
         (p["presented"], p["scored"], p["pretest"], p["minutes"]) == (98, 90, 8, 134)

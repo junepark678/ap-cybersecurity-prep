@@ -161,11 +161,15 @@ def blind_results_markdown(form: str) -> str:
             "|---|---|---:|---:|---:|---|---|---:|---|",
         ]
         measured = {r["item"]: {s["solver"]["line"]: s for s in r["solves"]} for r in current["rows"]}
+        answer_entries_by_number = {
+            line: {answer["number"]: answer for answer in doc["answers"]}
+            for line, doc in answer_files.items()
+        }
         for slot in module["slots"]:
             solves = measured[slot["id"]]
             answer_entries = {
-                line: doc["answers"][slot["number"] - 1]
-                for line, doc in answer_files.items()
+                line: entries[slot["number"]]
+                for line, entries in answer_entries_by_number.items()
             }
             flags = []
             for solve in solves.values():

@@ -49,3 +49,27 @@ def test_blind_results_uses_current_source_even_with_historical_seals() -> None:
 
     assert digest == source.source_sha256
     assert len(evidence["rows"]) == len(source.questions)
+
+
+def test_blind_results_maps_reordered_answers_by_number(monkeypatch: pytest.MonkeyPatch) -> None:
+    original = tables._current_solves
+
+    def marked(form: str, module_id: str):
+        source, evidence, answer_files = original(form, module_id)
+        for document in answer_files.values():
+            document["answers"][0]["issues"] = [{"kind": "regression flag"}]
+        return source, evidence, answer_files
+
+    def reordered(form: str, module_id: str):
+        source, evidence, answer_files = marked(form, module_id)
+        for document in answer_files.values():
+            document["answers"].reverse()
+        return source, evidence, answer_files
+
+    monkeypatch.setattr(tables, "_current_solves", marked)
+    baseline = tables.blind_results_markdown("sat-2")
+    monkeypatch.setattr(tables, "_current_solves", reordered)
+
+    assert tables.blind_results_markdown("sat-2") == baseline
+    assert "measured" in baseline
+    assert "Astra: regression flag" in baseline
