@@ -37,38 +37,38 @@ passage:
     minutes later, both groups have lost about 3°C.
 stem:
 - type: paragraph
-  text: What are the average rates of warming during the 20-minute lamp interval and cooling during the 10-minute interval after the lamp is switched off, for each group?
+  text: Which choice best states the main finding of the experiment?
 options:
-  A: The 5°C gap at shutoff is the warming-rate difference; both groups cooled at 0.30°C/min.
-  B: Untreated panels warmed at 0.55°C/min, coated at 0.30°C/min; each cooled at about 0.30°C/min.
-  C: Coated panels warmed at 0.55°C/min and untreated at 0.30°C/min; cooling was faster untreated.
-  D: Warming averaged 0.30°C/min for each group; cooling averaged 0.55°C/min in both groups.
+  A: Coated panels reached a lower final temperature because they cooled faster after the lamp was switched off.
+  B: The coating limited warming under the lamp, while the groups showed no clear difference in average cooling after shutoff.
+  C: The coating limited temperature changes about equally during the lamp interval and the interval after shutoff.
+  D: The temperature gap at shutoff disappeared as untreated panels cooled more than coated panels.
 key: B
 support:
   quotes:
-  - Researchers apply the coating to half of a set of identical panels and leave the other half
-    untreated
   - Both groups start at 20°C
-  - untreated panels are at 31°C and coated panels are at 26°C
-  - both groups have lost about 3°C
+  - They place all panels under the same lamp for twenty minutes. Both groups start at 20°C.
+  - When the lamp is switched off, untreated panels are at 31°C and coated panels are at 26°C.
+  - Ten minutes later, both groups have lost about 3°C.
 rationale:
 - type: paragraph
-  text: Choice B is correct. From 20°C, untreated panels rose 11°C in 20 minutes, an average of
-    0.55°C per minute; coated panels rose 6°C, an average of 0.30°C per minute. Both groups then
-    fell about 3°C in 10 minutes, an average cooling rate of about 0.30°C per minute for each.
+  text: Choice B is correct. Both groups started at 20°C and were under the lamp for 20 minutes;
+    untreated panels reached 31°C and coated panels 26°C, showing less warming with the coating.
+    During the 10 minutes after shutoff, both groups lost about 3°C, so there was no clear difference
+    in average cooling.
 - type: paragraph
-  text: Choice A is incorrect. A 5°C difference in ending temperatures is not a rate; the increases from 20°C over 20 minutes are 11°C and 6°C.
+  text: Choice A is incorrect. The panels lost about 3°C each during the 10-minute interval after shutoff, so the passage does not show faster cooling for coated panels.
 - type: paragraph
-  text: Choice C is incorrect. The coated group gained less temperature during the shared heating interval, and the measured cooling losses are alike.
+  text: Choice C is incorrect. During the 20-minute lamp interval the coated panels warmed less, but the groups lost about the same amount during the following 10 minutes.
 - type: paragraph
-  text: Choice D is incorrect. The measured increases and losses are 11°C and 6°C over 20 minutes, and about 3°C over 10 minutes.
+  text: Choice D is incorrect. Both groups lost about 3°C during the 10 minutes after shutoff, so the temperature gap did not disappear.
 distractors:
 - option: A
   error: confuses-final-level-with-rate
-  note: Starting at 20°C, the 11°C and 6°C increases over 20 minutes give average warming rates of 0.55 and 0.30°C per minute.
+  note: Both groups lost about 3°C during the 10-minute post-shutoff interval, so faster cooling by coated panels is unsupported.
 - option: C
-  error: unsupported-comparison
-  note: Both groups lost about 3°C over 10 minutes, giving each an average cooling rate of about 0.30°C per minute.
+  error: reverses-comparison
+  note: During the 20-minute lamp interval the coated panels warmed less; during the following 10 minutes both groups lost about 3°C.
 - option: D
   error: misreads-warming-rate
-  note: Equal 20°C starts and the 20-minute interval make the respective 11°C and 6°C rises different average warming rates.
+  note: The 20-minute lamp interval showed different warming, while both groups lost about 3°C during the following 10 minutes.
