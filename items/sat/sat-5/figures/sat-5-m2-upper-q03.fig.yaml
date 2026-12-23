@@ -1,34 +1,32 @@
 schema_version: 1
 id: sat-5-m2-upper-q03
 kind: geometry
-title: Rectangular panel
-scale: 20
+title: Right triangle
+scale: 30
+to_scale: false
 points:
 - id: A
   x: 0
   y: 0
   label: A
 - id: B
-  x: 8
+  x: 12
   y: 0
   label: B
 - id: C
-  x: 8
-  y: 5
-  label: C
-- id: D
   x: 0
-  y: 5
-  label: D
+  y: 4
+  label: C
 segments:
 - from: A
   to: B
-  label: '8'
-- from: B
+- from: A
   to: C
   label: '5'
-- from: C
-  to: D
-- from: D
-  to: A
-to_scale: true
+- from: B
+  to: C
+angles:
+- at: A
+  from: B
+  to: C
+  right: true

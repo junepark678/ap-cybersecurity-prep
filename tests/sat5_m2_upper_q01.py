@@ -115,40 +115,47 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-upper-q03") if item is None else item
-    length, width = checks.inputs(
+    area, height = checks.inputs(
         item,
-        "length",
-        "width",
-        task="What is its area, in square units?",
+        "area",
+        "height",
+        task="What is the length of its base, in units?",
         bindings=[
             checks.bound(
                 "stem",
-                "A rectangular panel has dimensions <<length>> units by <<width>> "
-                "units, as shown in the figure. What is its area, in square units?",
+                "A right triangular piece has an area of <<area>> square units and a "
+                "perpendicular height of <<height>> units, as shown. What is the length "
+                "of its base, in units?",
             ),
-            checks.bound("path", "<<length>>*<<width>>"),
-            checks.bound("figure", "Rectangular panel", "title"),
-            checks.bound("figure", "8", "segments.ab.label"),
-            checks.bound("figure", "5", "segments.bc.label"),
+            checks.bound("path", "2*<<area>>/<<height>>"),
+            checks.bound("figure", "Right triangle", "title"),
+            checks.bound("figure", "5", "segments.ac.label"),
         ],
     )
     spec = checks.load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with geometry spec")
     checks.need(
-        [(p["x"], p["y"]) for p in spec["points"]] == [(0, 0), (8, 0), (8, 5), (0, 5)]
-        and spec["segments"][0]["label"] == str(length)
-        and spec["segments"][1]["label"] == str(width),
-        "rectangle dimensions or labels changed",
+        [(p["x"], p["y"]) for p in spec["points"]] == [(0, 0), (12, 0), (0, 4)]
+        and spec["scale"] == 30
+        and spec["segments"][1]["label"] == str(height)
+        and spec["angles"] == [{"at": "A", "from": "B", "to": "C", "right": True}]
+        and all("label" not in segment for segment in (spec["segments"][0], spec["segments"][2])),
+        "triangle dimensions, right angle or missing-base diagram changed",
     )
-    area = length * width
-    checks.need(area == 40 and sum([length] * int(width)) == area, "area methods disagree")
+    base = 2 * area / height
+    checks.need(
+        (area, height, base) == (30, 5, 12)
+        and Fraction(base * height, 2) == area
+        and 2 * area / height == base,
+        "triangle area methods disagree",
+    )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == area])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == base])
     wrong = {
-        "squares-shorter-side": Fraction(25),
-        "uses-perimeter": Fraction(26),
-        "squares-longer-side": Fraction(64),
+        "halves-area": Fraction(area, 2),
+        "subtracts-height-from-area": Fraction(area - height),
+        "adds-area-and-height": Fraction(area + height),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -156,11 +163,30 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
             f"unreproduced {distractor['error']}",
         )
     checks.need(
-        item["calculator_path"][0]["expr"] == "8*5" and item["calculator_path"][0]["reads"] == "40",
+        item["calculator_path"][0]["expr"] == "2*30/5"
+        and item["calculator_path"][0]["reads"] == "12",
         "calculator path differs",
     )
+    checks.need(
+        item["figure"]["alt"]
+        == (
+            "Diagram: Right triangle. It shows 3 labelled points, 3 segments and "
+            "1 marked angle. It is not drawn to scale."
+        )
+        and "12" not in item["figure"]["long_description"]
+        and "30" not in item["figure"]["long_description"]
+        and item["figure"]["long_description"]
+        == (
+            "The labelled points are A, B and C. The segments form the closed outline ABC. "
+            "Segment AB has no label. Segment AC is labelled 5. Segment BC has no label. "
+            "Angle BAC is marked as a right angle. The figure is not drawn to scale."
+        ),
+        "accessible figure description reveals the answer or solution data",
+    )
     return checks.record(
-        "exact", "8×5=40 square units", ["multiply dimensions", "count five rows of eight"]
+        "exact",
+        "30=(1/2)b(5), so b=12; substitution and doubling-area-then-dividing-by-height agree",
+        ["solve 30=(1/2)b(5)", "compute 2(30)/5 and verify (1/2)(12)(5)=30"],
     )
 
 
@@ -319,7 +345,8 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     [
         (q01, "sat-5-m2-upper-q01", "h"),
         (q02, "sat-5-m2-upper-q02", "coef"),
-        (q03, "sat-5-m2-upper-q03", "length"),
+        (q03, "sat-5-m2-upper-q03", "area"),
+        (q03, "sat-5-m2-upper-q03", "height"),
         (q04, "sat-5-m2-upper-q04", "xt"),
         (q05, "sat-5-m2-upper-q05", "a"),
     ],

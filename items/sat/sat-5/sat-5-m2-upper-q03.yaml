@@ -21,73 +21,70 @@ provenance:
     family: openai
   original: true
   statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+    from general mathematical knowledge; no published, practice or public-domain item was consulted,
+    quoted or adapted.
 fingerprint:
-  task_shape: rectangle-area-from-side-lengths
-  concept: area-formula
+  task_shape: triangle-missing-base-from-area-and-height
+  concept: triangle-area-formula
   evidence_kind: labelled-figure
-  direction: multiply-dimensions
+  direction: divide-twice-area-by-height
 stem:
 - type: paragraph
-  text: A rectangular panel has dimensions 8 units by 5 units, as shown in the figure. What is its area,
-    in square units?
+  text: A right triangular piece has an area of 30 square units and a perpendicular height of 5 units,
+    as shown. What is the length of its base, in units?
 - type: figure
 rationale:
 - type: paragraph
-  text: Choice C is correct. The figure labels adjacent side lengths 8 and 5. A rectangle's area is length
-    times width, so 8 × 5 = 40 square units. Counting five rows of eight unit squares gives the same total.
+  text: Choice A is correct. The area of a triangle is one-half the product of its base and perpendicular
+    height. Thus 30 = (1/2)b(5), so b = 60/5 = 12 units. Checking gives (1/2)(12)(5) = 30.
 - type: paragraph
-  text: Choice A is incorrect. Squares the shorter side, calculating 5² = 25, rather than multiplying
-    the two different side lengths.
+  text: Choice B is incorrect. Divides the area by 2 and reports 15, without accounting for the height.
 - type: paragraph
-  text: Choice B is incorrect. Finds the perimeter, 2(8 + 5) = 26, instead of the area.
+  text: Choice C is incorrect. Subtracts the height from the area, 30 − 5 = 25, instead of using the triangle area
+    formula.
 - type: paragraph
-  text: Choice D is incorrect. Squares the longer side, calculating 8² = 64, instead of multiplying the
-    two side lengths.
+  text: Choice D is incorrect. Adds the area and height, 30 + 5 = 35, rather than solving for the base.
 distractors:
-- option: A
-  error: squares-shorter-side
-  note: Squares the shorter side, calculating 5² = 25, rather than multiplying the two different side lengths.
 - option: B
-  error: uses-perimeter
-  note: Finds the perimeter, 2(8 + 5) = 26, instead of the area.
+  error: halves-area
+  note: Divides the area by 2 and reports 30/2 = 15, without accounting for the height.
+- option: C
+  error: subtracts-height-from-area
+  note: Subtracts the height from the area, giving 30 − 5 = 25.
 - option: D
-  error: squares-longer-side
-  note: Squares the longer side, calculating 8² = 64, instead of multiplying the two side lengths.
-skeleton: Use the two perpendicular side lengths of a rectangle to find its area.
+  error: adds-area-and-height
+  note: Adds the area and height, giving 30 + 5 = 35.
+skeleton: Use the area formula for a triangle and solve for its base from the area and perpendicular height.
 params:
-  length: 8
-  width: 5
-task: What is its area, in square units?
+  area: 30
+  height: 5
+task: What is the length of its base, in units?
 bindings:
 - in: stem
-  text: A rectangular panel has dimensions <<length>> units by <<width>> units, as shown in the figure.
-    What is its area, in square units?
+  text: A right triangular piece has an area of <<area>> square units and a perpendicular height of
+    <<height>> units, as shown. What is the length of its base, in units?
 - in: path
-  text: <<length>>*<<width>>
+  text: 2*<<area>>/<<height>>
 - in: figure
   at: title
-  text: Rectangular panel
+  text: Right triangle
 - in: figure
-  at: segments.ab.label
-  text: '8'
-- in: figure
-  at: segments.bc.label
+  at: segments.ac.label
   text: '5'
 options:
-  A: '25'
-  B: '26'
-  C: '40'
-  D: '64'
-key: C
+  A: '12'
+  B: '15'
+  C: '25'
+  D: '35'
+key: A
 figure:
   spec: figures/sat-5-m2-upper-q03.fig.yaml
   svg: figures/sat-5-m2-upper-q03.svg
-  alt: 'Diagram: Rectangular panel. It shows 4 labelled points and 4 segments.'
-  long_description: The labelled points are A, B, C and D. The segments form the closed outline ABCD.
-    Segment AB is labelled 8. Segment BC is labelled 5. Segment CD has no label. Segment DA has no label.
+  alt: 'Diagram: Right triangle. It shows 3 labelled points, 3 segments and 1 marked angle. It is not drawn to scale.'
+  long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment AB has
+    no label. Segment AC is labelled 5. Segment BC has no label. Angle BAC is marked as a right angle. The figure
+    is not drawn to scale.
 calculator_path:
 - op: evaluate
-  expr: 8*5
-  reads: '40'
+  expr: 2*30/5
+  reads: '12'
