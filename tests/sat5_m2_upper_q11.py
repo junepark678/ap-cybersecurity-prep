@@ -108,101 +108,117 @@ def q12(i: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q13(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q13") if i is None else i
-    h, a, b, k, v = checks.inputs(
-        i, "h", "a", "b", "k", "v", task="which input is greater?",
-        bindings=[checks.bound(
-            "stem",
-            r"The function is defined by \(f(x)=<<a>>(x-<<h>>)^2+<<b>>(x-<<h>>)+<<k>>\). "
-            r"If \(f(x)=<<v>>\), which input is greater?",
-        )],
+    k, left, right, known, target = checks.inputs(
+        i,
+        "k",
+        "left",
+        "right",
+        "known",
+        "target",
+        task="what is the greater value of x",
+        bindings=[
+            checks.bound(
+                "stem",
+                r"For constants a and h, \(f(x)=a(x-h)^2+<<k>>\). If \(f(<<left>>)=<<known>>\) "
+                r"and \(f(<<right>>)=<<known>>\), what is the greater value of x for which "
+                r"\(f(x)=<<target>>\)?",
+            )
+        ],
     )
-    checks.need((h, a, b, k, v) == (8, 2, 4, 7, 77), "quadratic values changed")
-    # Translate to t=x-h, then solve the resulting quadratic by factoring.
-    c = k - v
-    disc = b * b - 4 * a * c
-    # Factor the translated equation exactly after checking its discriminant.
-    roots_t = (Fraction(-7), Fraction(5))
-    roots_x = tuple(t + h for t in roots_t)
-    checks.need(disc == 576 and roots_x == (1, 13), "derived roots differ")
+    checks.need((k, left, right, known, target) == (7, 2, 14, 79, 169), "quadratic values changed")
     checks.need(
-        a * (roots_t[0] + 7) * (roots_t[0] - 5) == 0
-        and a * (roots_t[1] + 7) * (roots_t[1] - 5) == 0
-        and all(a*t*t + b*t + k == v for t in roots_t),
-        "factor/substitution checks differ",
+        set(i["params"]) == {"k", "left", "right", "known", "target"}, "parameter set changed"
     )
-    checks.need((a, b, c) == (2, 4, -70), "target equation differs")
+    checks.need(
+        "h" not in i["params"] and "a" not in i["params"], "derived values exposed as parameters"
+    )
+    h = Fraction(left + right, 2)
+    a = Fraction(known - k, (left - h) ** 2)
+    checks.need((h, a) == (8, 2), "derived axis or scale differs")
+    roots = (h - 9, h + 9)
+    checks.need(roots == (Fraction(-1), Fraction(17)), "target roots differ")
+    checks.need(all(a * (x - h) ** 2 + k == target for x in roots), "root substitution fails")
+    checks.need(
+        a * (left - h) ** 2 + k == known and a * (right - h) ** 2 + k == known, "given values fail"
+    )
     opts = checks.numeric_options(i)
     checks.need(
-        opts == {"A": Fraction(1), "B": Fraction(5), "C": Fraction(7), "D": Fraction(13)},
+        opts == {"A": Fraction(-1), "B": Fraction(9), "C": Fraction(14), "D": Fraction(17)},
         "options changed",
     )
-    checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots_x)])
+    checks.keyed(i, [letter for letter, value in opts.items() if value == max(roots)])
     wrong = {
-        "selects-smaller-preimage": roots_x[0],
-        "omits-horizontal-shift": roots_t[1],
-        "reports-vertex-input": h - Fraction(b, 2 * a),
+        "selects-smaller-preimage": roots[0],
+        "omits-horizontal-shift": Fraction(9),
+        "reuses-known-input": Fraction(14),
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        "2t²+4t−70=2(t+7)(t−5); x=1,13",
-        ["quadratic factoring", "substitution into function"],
+        "axis x=8; a=2; target roots −1 and 17",
+        ["symmetry from equal function values", "quadratic inversion"],
     )
+
 
 def q14(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q14") if i is None else i
-    left, right, hyp, = checks.inputs(
-        i, "left", "right", "hyp", task="What is the value of cosine A?",
+    left, right = checks.inputs(
+        i,
+        "left",
+        "right",
+        task="What is the value of cosine A?",
         bindings=[
             checks.bound(
                 "stem",
-                "In right triangle ABC, angle C is a right angle. The altitude from C meets "
-                "hypotenuse AB at D. The figure shows AD = <<left>> units, DB = <<right>> "
-                "units, and AB = <<hyp>> units. What is the value of cosine A?",
+                "In right triangle ABC, angle C is a right angle. The altitude CD meets "
+                "hypotenuse AB at D. The figure shows AD = <<left>> units and DB = <<right>> "
+                "units. What is the value of cosine A?",
             ),
-            checks.bound("figure", "Right triangle and altitude to hypotenuse", "title"),
+            checks.bound("figure", "Right triangle altitude", "title"),
             checks.bound("figure", "4", "segments.ad.label"),
             checks.bound("figure", "9", "segments.db.label"),
-            checks.bound("figure", "<<hyp>>", "segments.ef.label"),
         ],
     )
-    checks.need((left, right, hyp) == (4, 9, 13), "hypotenuse segments changed")
+    checks.need((left, right) == (4, 9), "hypotenuse segments changed")
     spec = checks.load_yaml(BASE / i["figure"]["spec"])
     svg = (BASE / i["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with figure spec")
     checks.need(
-        spec["segments"] == [
+        spec["segments"]
+        == [
             {"from": "A", "to": "D", "label": "4"},
             {"from": "D", "to": "B", "label": "9"},
-            {"from": "C", "to": "A"}, {"from": "C", "to": "B"},
-            {"from": "C", "to": "D"}, {"from": "E", "to": "F", "label": "13"},
-        ], "figure sides and separate full-length dimension changed",
+            {"from": "C", "to": "A"},
+            {"from": "C", "to": "B"},
+            {"from": "C", "to": "D"},
+        ],
+        "figure segments changed",
     )
-    checks.need(hyp == left + right, "hypotenuse segment sum differs")
+    hyp = left + right
     adjacent_sq, opposite_sq, altitude_sq = hyp * left, hyp * right, left * right
     checks.need(
-        hyp == 13 and adjacent_sq == 52 and opposite_sq == 117 and altitude_sq == 36
-        and adjacent_sq + opposite_sq == hyp**2,
-        "altitude projection/Pythagorean calculation differs",
+        (hyp, adjacent_sq, opposite_sq, altitude_sq) == (13, 52, 117, 36),
+        "projection calculations differ",
     )
     opts = i["options"]
-    checks.need(opts == {
-        "A": "3√13/13", "B": "3/2", "C": "2√13/13", "D": "√13/2",
-    }, "options changed")
+    checks.need(
+        opts == {"A": "3√13/13", "B": "4/13", "C": "2√13/13", "D": "6/13"}, "options changed"
+    )
     checks.keyed(i, ["C"])
     wrong = {
         "uses-opposite-leg": "3√13/13",
-        "uses-altitude-and-hypotenuse-segment": "3/2",
-        "inverts-cosine-ratio": "√13/2",
+        "uses-projection-as-leg": "4/13",
+        "uses-altitude-as-adjacent-leg": "6/13",
     }
     for d in i["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "structural",
-        "AB=4+9=13; AC²=AB·AD=52; cos A=2√13/13",
-        ["altitude projection theorem", "Pythagorean theorem and cosine definition"],
+        "AB=13; AC²=52; cos A=2√13/13",
+        ["altitude projection theorem", "cosine definition"],
     )
+
 
 def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
     i = checks.load("sat-5-m2-upper-q15") if i is None else i
@@ -356,7 +372,7 @@ def test_changed_key_is_rejected(fn: Any, n: int) -> None:
     [
         (q11, 11, "purchased"),
         (q12, 12, "supporters"),
-        (q13, 13, "h"),
+        (q13, 13, "target"),
         (q14, 14, "left"),
         (q15, 15, "r1"),
         (q16, 16, "slope"),

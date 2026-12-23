@@ -1,7 +1,7 @@
 schema_version: 1
 id: sat-5-m2-upper-q14
 kind: geometry
-title: Right triangle and altitude to hypotenuse
+title: Right triangle altitude
 scale: 16
 to_scale: false
 points:
@@ -21,12 +21,6 @@ points:
   x: 4
   y: 6
   label: C
-- id: E
-  x: 0
-  y: -3
-- id: F
-  x: 13
-  y: -3
 segments:
 - from: A
   to: D
@@ -40,9 +34,6 @@ segments:
   to: B
 - from: C
   to: D
-- from: E
-  to: F
-  label: '13'
 angles:
 - at: C
   from: A

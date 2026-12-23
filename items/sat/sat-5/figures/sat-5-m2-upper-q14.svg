@@ -1,15 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="296" height="250" viewBox="0 0 296 250" role="img" font-family="sans-serif" font-size="14">
-<title>Right triangle and altitude to hypotenuse</title>
-<rect width="296" height="250" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="202" viewBox="0 0 296 202" role="img" font-family="sans-serif" font-size="14">
+<title>Right triangle altitude</title>
+<rect width="296" height="202" fill="#ffffff"/>
 <g id="frame" data-kind="geometry" data-left="44" data-top="48" data-scale="16" data-xmin="0" data-ymax="6">
-<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle and altitude to hypotenuse</text>
+<text class="title" x="12" y="22" font-weight="bold" fill="#111111">Right triangle altitude</text>
 <g class="shapes" stroke="#111111" stroke-width="1.8" fill="none">
 <line class="segment" data-from="A" data-to="D" x1="44" y1="144" x2="108" y2="144"/>
 <line class="segment" data-from="D" data-to="B" x1="108" y1="144" x2="252" y2="144"/>
 <line class="segment" data-from="C" data-to="A" x1="108" y1="48" x2="44" y2="144"/>
 <line class="segment" data-from="C" data-to="B" x1="108" y1="48" x2="252" y2="144"/>
 <line class="segment" data-from="C" data-to="D" x1="108" y1="48" x2="108" y2="144"/>
-<line class="segment" data-from="E" data-to="F" x1="44" y1="192" x2="252" y2="192"/>
 <polyline class="right-angle" data-at="C" data-from="A" data-to="B" points="101.9,57.15 111.05,63.25 117.15,54.1"/>
 </g>
 <g class="labels" fill="#111111" text-anchor="middle">
@@ -17,14 +16,13 @@
 <circle class="vertex" data-id="D" cx="108" cy="144" r="3"/>
 <circle class="vertex" data-id="B" cx="252" cy="144" r="3"/>
 <circle class="vertex" data-id="C" cx="108" cy="48" r="3"/>
-<text class="point-label" data-id="A" x="30" y="149">A</text>
-<text class="point-label" data-id="D" x="98.1" y="139.1">D</text>
-<text class="point-label" data-id="B" x="266" y="149">B</text>
+<text class="point-label" data-id="A" x="30.54" y="152.85">A</text>
+<text class="point-label" data-id="D" x="99.04" y="159.76">D</text>
+<text class="point-label" data-id="B" x="265.74" y="151.66">B</text>
 <text class="point-label" data-id="C" x="104.25" y="39.51">C</text>
-<text class="segment-label" data-from="A" data-to="D" x="76" y="134">4</text>
-<text class="segment-label" data-from="D" data-to="B" x="180" y="134">9</text>
-<text class="segment-label" data-from="E" data-to="F" x="148" y="210">13</text>
+<text class="segment-label" data-from="A" data-to="D" x="76" y="162">4</text>
+<text class="segment-label" data-from="D" data-to="B" x="180" y="162">9</text>
 </g>
-<text class="note" x="12" y="240" fill="#111111" font-style="italic">Not drawn to scale.</text>
+<text class="note" x="12" y="192" fill="#111111" font-style="italic">Not drawn to scale.</text>
 </g>
 </svg>
