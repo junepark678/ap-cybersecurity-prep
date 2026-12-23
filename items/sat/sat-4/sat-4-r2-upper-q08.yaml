@@ -23,7 +23,7 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-restoration-priority
+  task_shape: summarize-repair-priorities
   concept: ceramic-repair-prioritizes-pattern-integrity
   evidence_kind: repair-order-and-preservation-constraint
   direction: visual-continuity-over-damage-size
@@ -37,7 +37,7 @@ passage:
     without covering any of the original brushwork.
 stem:
 - type: paragraph
-  text: What can most reasonably be inferred about the artist’s approach?
+  text: Which choice best summarizes how the artist decides which repairs to make first?
 options:
   A: She ranks repairs by the amount of missing clay, then checks whether the finished rim will look
     smooth.

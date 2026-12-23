@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Adela]
 fingerprint:
   task_shape: interpret-shift-in-tone
   concept: impression-shifts-after-social-visit
@@ -30,19 +32,19 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Before her cousins arrived that afternoon, Mara set her book beside the green-shaded lamp. Its
+  - Before her cousins arrived that afternoon, Adela set her book beside the green-shaded lamp. Its
     small pool of light made the sitting room seem private, almost protective. After the crowded
     visit, she returned to the same chair. The lamp still lit the same pages, but the close walls
     now seemed to press inward, and the hush felt airless. She opened the window and listened to
     the street.
 stem:
 - type: paragraph
-  text: Which conclusion about Mara is best supported by the passage?
+  text: Which choice best describes the main change in Adela’s experience of the room?
 options:
-  A: Mara discovers the lamp no longer lights her book.
-  B: Mara welcomes the silence and settles back into reading.
-  C: Mara decides to leave the house for good.
-  D: After the visit, Mara finds her protective room confining.
+  A: Adela discovers the lamp no longer lights her book.
+  B: Adela welcomes the silence and settles back into reading.
+  C: Adela decides to leave the house for good.
+  D: After the visit, Adela finds her protective room confining.
 key: D
 support:
   quotes:

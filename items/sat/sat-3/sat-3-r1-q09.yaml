@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Rhea]
 fingerprint:
   task_shape: main-idea
   concept: maintenance-as-care
@@ -30,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In a novel set on a tidal island, Mara keeps a ledger of the lighthouse’s daily chores. She records
+  - 'In a novel set on a tidal island, Rhea keeps a ledger of the lighthouse’s daily chores. She records
     polishing the lens, hauling lamp oil, and checking the fog bell, but rarely describes the surrounding
     sea. Near the end, she notes that the bell rope has frayed and quietly replaces it before a storm.
     The brief entry gives the routine a different weight: these small tasks are not merely habits but
@@ -39,17 +41,17 @@ stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: Mara is eager to leave the island and abandon her duties.
-  B: The lighthouse ledger is an unreliable record because Mara omits the sea.
-  C: The storm damages the lighthouse despite Mara’s preparations.
-  D: Mara’s practical attention to routine helps protect the island community.
+  A: Rhea is eager to leave the island and abandon her duties.
+  B: The lighthouse ledger is an unreliable record because Rhea omits the sea.
+  C: The storm damages the lighthouse despite Rhea’s preparations.
+  D: Rhea’s practical attention to routine helps protect the island community.
 key: D
 support:
   quotes:
   - quietly replaces it before a storm
 rationale:
 - type: paragraph
-  text: Choice D is correct. The passage presents Mara’s chores as ordinary actions whose importance becomes
+  text: Choice D is correct. The passage presents Rhea’s chores as ordinary actions whose importance becomes
     clear when she repairs the bell rope before a storm.
 - type: paragraph
   text: Choice A is incorrect. Her unannounced repair shows care for the warning system, not a desire

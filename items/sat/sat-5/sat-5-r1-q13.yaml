@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Alder, Juniper, Rowan]
 fingerprint:
   task_shape: choose-data-to-support-claim
   concept: endpoint-and-relative-change-comparison

@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Sumi]
 fingerprint:
   task_shape: word-in-context
   concept: fictional-photo-display-adjustable-layout
@@ -30,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'In a story set during a museum installation, curator Nia moves a sequence of photographs on
+  - 'In a story set during a museum installation, curator Sumi moves a sequence of photographs on
     hinged panels from a narrow gallery to a community hall. In the gallery, she sets the panels
     in a zigzag; in the hall, she opens them into a long row. In both venues, visitors see the photographs
     in the same order, with each caption beside its photograph. The display is ______: its layout

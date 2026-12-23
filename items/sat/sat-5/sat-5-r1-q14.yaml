@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Clara]
 fingerprint:
   task_shape: fictional-document-clue
   concept: program-mark-links-repair-date
@@ -30,11 +32,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a novel, a conservator lends Mara a box of old theater programs while she researches a vanished
+  - In a novel, a conservator lends Clara a box of old theater programs while she researches a vanished
     actor. One program bears a penciled triangle beside a date, an odd mark absent from the other
-    programs. Mara initially treats it as a printer’s blemish. Later, a stage manager’s diary describes
+    programs. Clara initially treats it as a printer’s blemish. Later, a stage manager’s diary describes
     the actor leaving rehearsal early on that date to help repair a torn curtain before opening
-    night. Mara finds a matching triangle beside the curtain repair in the theater’s maintenance
+    night. Clara finds a matching triangle beside the curtain repair in the theater’s maintenance
     ledger, which identifies the same date.
 stem:
 - type: paragraph
@@ -44,7 +46,7 @@ options:
   B: The diary proves that the actor left rehearsal because the program had been printed incorrectly.
   C: The maintenance ledger shows that the theater replaced the curtain before the actor joined
     the company.
-  D: The unusual mark helps Mara connect the program’s date to a documented curtain repair.
+  D: The unusual mark helps Clara connect the program’s date to a documented curtain repair.
 key: D
 support:
   quotes:

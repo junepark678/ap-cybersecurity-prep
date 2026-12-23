@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Marsh Alder, Marsh Birch]
 fingerprint:
   task_shape: compare-change
   concept: marsh-endpoint-gains
@@ -49,8 +51,8 @@ support:
   - The recorded counts are shown below
 rationale:
 - type: paragraph
-  text: Choice C is correct. Alder rose from 12 pairs at count 1 to 21 at count 4, a gain of 9;
-    Birch rose from 12 to 19, a gain of 7.
+  text: Choice C is correct. Marsh Alder rose from 12 pairs at count 1 to 21 at count 4, a gain of 9;
+    Marsh Birch rose from 12 to 19, a gain of 7.
 - type: paragraph
   text: Choice A is incorrect. Birch did gain 7 pairs, but Alder gained 9, so Birch did not have
     the greatest increase.

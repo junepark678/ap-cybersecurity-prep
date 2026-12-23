@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Bellweather Sound Archive]
 fingerprint:
   task_shape: contextual-word-choice
   concept: archival-playback-hiss-reduction

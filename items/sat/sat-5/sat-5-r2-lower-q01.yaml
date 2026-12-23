@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Reva Dalton]
 fingerprint:
   task_shape: word-in-context
   concept: annotated-maps-interpretive-clarity
@@ -30,9 +32,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Curator Lena Ortiz compares three early maps of a neighborhood. One marks a public well, another
+  - Curator Reva Dalton compares three early maps of a neighborhood. One marks a public well, another
     gives the market’s weekly closing day, and a third records a local name for a lane. Together,
-    the maps make the neighborhood’s past easier to understand than any one map does. Ortiz says
+    the maps make the neighborhood’s past easier to understand than any one map does. Dalton says
     their combined details make that past more ______.
 stem:
 - type: paragraph

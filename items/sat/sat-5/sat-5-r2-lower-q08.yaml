@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Niko]
 fingerprint:
   task_shape: inference-from-narrative-details
   concept: rehearsal-notebook-coordination
@@ -37,7 +39,7 @@ passage:
     left the notebook open on the piano for the cast to use.
 stem:
 - type: paragraph
-  text: Which conclusion about Niko’s notebook is best supported by the passage?
+  text: According to the passage, how did the cast use the notebook by the final rehearsal?
 options:
   A: It preserved only the accompanist’s original version of each phrase.
   B: It caused Niko to miss the cast’s final rehearsal.

@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Selma]
 fingerprint:
   task_shape: infer-purpose-from-response
   concept: repair-judgment-depends-on-interior-view
@@ -30,11 +32,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - While repairing a cracked ceramic bowl, Mara matched the glaze on the visible outer surface but left
+  - While repairing a cracked ceramic bowl, Selma matched the glaze on the visible outer surface but left
     the interior seam unpainted. At the next market, she placed the bowl with its opening turned toward
     the aisle. Visitors praised the vivid exterior, yet several noticed the pale line inside and asked
-    whether the bowl was unfinished. Mara began carrying a small mirror to show customers how the seam
-    looked from above before they decided whether to buy it. This suggests that Mara recognized ______
+    whether the bowl was unfinished. Selma began carrying a small mirror to show customers how the seam
+    looked from above before they decided whether to buy it. This suggests that Selma recognized ______
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
@@ -46,7 +48,7 @@ options:
 key: A
 support:
   quotes:
-  - Mara began carrying a small mirror to show customers how the seam looked from above before they decided
+  - Selma began carrying a small mirror to show customers how the seam looked from above before they decided
     whether to buy it.
 rationale:
 - type: paragraph
@@ -59,7 +61,7 @@ rationale:
   text: Choice C is incorrect. The passage says the opening faced the aisle; the mirror was used to show
     the seam from above.
 - type: paragraph
-  text: Choice D is incorrect. Mara used the mirror to show the seam before customers decided whether
+  text: Choice D is incorrect. Selma used the mirror to show the seam before customers decided whether
     to buy.
 distractors:
 - option: B
@@ -70,4 +72,4 @@ distractors:
   note: The passage says the opening faced the aisle; the mirror was used to show the seam from above.
 - option: D
   error: opposite-purpose
-  note: Mara used the mirror to show the seam before customers decided whether to buy.
+  note: Selma used the mirror to show the seam before customers decided whether to buy.

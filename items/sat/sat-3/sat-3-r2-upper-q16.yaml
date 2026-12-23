@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Lyra Penn]
 fingerprint:
   task_shape: sentence-conventions
   concept: restrictive-relative-clause-identification
@@ -32,29 +34,29 @@ passage:
   paragraphs:
   - 'The theater has two seating plans from before the 1980 renovation, drawn by different stage
     managers. The program will display the plan______ while visitors compare its aisle layout with the
-    current room. Mara Venn’s signed notes identify which manager drew each plan.'
+    current room. Lyra Penn’s signed notes identify which manager drew each plan.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', that was drawn by stage manager Mara Venn'
-  B: ' that stage manager Mara Venn, drew'
-  C: ', that stage manager Mara Venn drew,'
-  D: ' that stage manager Mara Venn drew'
+  A: ', that was drawn by stage manager Lyra Penn'
+  B: ' that stage manager Lyra Penn, drew'
+  C: ', that stage manager Lyra Penn drew,'
+  D: ' that stage manager Lyra Penn drew'
 key: D
 support:
   quotes:
   - The theater has two seating plans from before the 1980 renovation, drawn by different stage managers.
-  - Mara Venn’s signed notes identify which manager drew each plan.
+  - Lyra Penn’s signed notes identify which manager drew each plan.
   convention: restrictive-relative-clause
 rationale:
 - type: paragraph
   text: Choice D is correct. The program needs to identify which of the two plans it will display. The
-    restrictive clause “that stage manager Mara Venn drew” identifies which of the two pre-renovation plans the program will display and takes no commas.
+    restrictive clause “that stage manager Lyra Penn drew” identifies which of the two pre-renovation plans the program will display and takes no commas.
 - type: paragraph
   text: Choice A is incorrect. The comma detaches a clause introduced by “that”; Standard English uses “that” here as an integrated relative marker.
 - type: paragraph
-  text: Choice B is incorrect. The comma separates the subject “Mara Venn” from the verb “drew” in the identifying clause.
+  text: Choice B is incorrect. The comma separates the subject “Lyra Penn” from the verb “drew” in the identifying clause.
 - type: paragraph
   text: Choice C is incorrect. The paired commas detach a clause introduced by “that”; Standard English
     uses “that” here as an integrated relative marker.
@@ -67,4 +69,4 @@ distractors:
   note: The paired commas detach a clause introduced by “that,” which is an integrated relative marker here.
 - option: B
   error: comma-between-subject-and-verb
-  note: The comma separates the subject “Mara Venn” from the verb “drew” in the identifying clause.
+  note: The comma separates the subject “Lyra Penn” from the verb “drew” in the identifying clause.

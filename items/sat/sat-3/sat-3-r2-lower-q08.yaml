@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Tilford]
 fingerprint:
   task_shape: unstated-motive
   concept: timing-inference-from-outcome
@@ -30,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In the hill town of Merrow, a bell keeper was asked each morning to ring the market bell during
+  - In the hill town of Tilford, a bell keeper was asked each morning to ring the market bell during
     a week of heavy rain. The keeper watched the covered stalls from the tower and left the bell
     silent. On the final morning, the keeper rang once. Below, vendors came out carrying bundles
     wrapped in dry cloth; rain still stippled the square.

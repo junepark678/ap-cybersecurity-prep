@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Tali Quist]
 fingerprint:
   task_shape: choose-transition
   concept: revision-produces-narrative-closure
@@ -30,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - The poet Mara Venn drafted a sequence of short poems about a railway station at dawn. In early
+  - The poet Tali Quist drafted a sequence of short poems about a railway station at dawn. In early
     versions, each poem ended with a description of an empty platform. She later added a departing
     train to the final poem, giving the sequence a clear ending. ______ the collection now closes
     with the station changing from stillness to movement.

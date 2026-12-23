@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Vera]
 fingerprint:
   task_shape: infer-motivation
   concept: care-routine-and-disruption
@@ -30,33 +32,33 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Mara volunteers at a small aquarium whose seal pool has no natural sunlight. Each morning she
+  - Vera volunteers at a small aquarium whose seal pool has no natural sunlight. Each morning she
     opens the blinds in the adjoining office, though the glass wall admits only a pale glow. She
     says the animals seem calmer when the room brightens. One afternoon, during a power outage,
-    the pool lights went dark; Mara stayed beside the glass and spoke softly until backup lighting
+    the pool lights went dark; Vera stayed beside the glass and spoke softly until backup lighting
     returned. The seals clustered near her, then resumed swimming.
 stem:
 - type: paragraph
   text: Which choice best states the main idea of the text?
 options:
-  A: Mara is responsible for maintaining the aquarium’s electrical equipment.
-  B: Mara attends to the seals’ surroundings and stays near them during a disruption.
-  C: The seals cause a power failure and then gather around Mara.
-  D: Mara intends to transfer the seals to the office for more daylight.
+  A: Vera is responsible for maintaining the aquarium’s electrical equipment.
+  B: Vera attends to the seals’ surroundings and stays near them during a disruption.
+  C: The seals cause a power failure and then gather around Vera.
+  D: Vera intends to transfer the seals to the office for more daylight.
 key: B
 support:
   quotes:
   - Each morning she opens the blinds
-  - Mara stayed beside the glass and spoke softly until backup lighting returned
+  - Vera stayed beside the glass and spoke softly until backup lighting returned
 rationale:
 - type: paragraph
-  text: Choice B is correct. The passage describes Mara opening the blinds as part of her routine
+  text: Choice B is correct. The passage describes Vera opening the blinds as part of her routine
     and remaining beside the pool during the outage until lighting returns.
 - type: paragraph
   text: Choice A is incorrect. She waits by the glass during the outage; no repair or maintenance
     work is described.
 - type: paragraph
-  text: Choice C is incorrect. The outage is simply reported, and the seals cluster near Mara after
+  text: Choice C is incorrect. The outage is simply reported, and the seals cluster near Vera after
     she stays and speaks.
 - type: paragraph
   text: Choice D is incorrect. She opens the office blinds, but the passage gives no plan to move
@@ -67,7 +69,7 @@ distractors:
   note: She waits by the glass during the outage; no repair or maintenance work is described.
 - option: C
   error: misattributed-cause
-  note: The outage is simply reported, and the seals cluster near Mara after she stays and speaks.
+  note: The outage is simply reported, and the seals cluster near Vera after she stays and speaks.
 - option: D
   error: invented-plan
   note: She opens the office blinds, but the passage gives no plan to move the seals.

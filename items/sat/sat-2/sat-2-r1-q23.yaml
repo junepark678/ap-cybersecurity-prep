@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Alba]
 fingerprint:
   task_shape: sentence-completion
   concept: railway-and-inspector-travel
@@ -30,7 +32,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'Historian Mara reviewed a port authority''s 1890s inspection register. Its entries list the
+  - 'Historian Alba reviewed a port authority''s 1890s inspection register. Its entries list the
     names of inspectors and the dates of their visits; a note beside several dates records that
     the inspector arrived by rail. The register does not describe the condition of the docks or
     the outcome of any inspection. One pattern is clear: rail arrivals appear only in entries from

@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [North Ward, South Ward]
 fingerprint:
   task_shape: data-evidence-selection
   concept: same-interval-two-endpoint-change

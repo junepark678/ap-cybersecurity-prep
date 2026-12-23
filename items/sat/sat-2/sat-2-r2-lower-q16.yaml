@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    people: [Mara Venn, Captain Ruiz]
 fingerprint:
   task_shape: direct-address-punctuation
   concept: comma-around-direct-address

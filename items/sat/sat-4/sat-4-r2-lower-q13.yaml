@@ -22,6 +22,8 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+  registered:
+    settings: [Bayview, Glenwood, Maple]
 fingerprint:
   task_shape: compare-proportions
   concept: library-reminders
@@ -41,16 +43,16 @@ passage:
     - On time
     - Late
     rows:
-    - - Juniper
+    - - Bayview
       - '180'
       - '20'
     - - Maple
       - '225'
       - '75'
-    - - Rowan
+    - - Glenwood
       - '160'
       - '40'
-    alt: 'Table with the columns Branch and then On time, Late. Juniper: 180, 20; Maple: 225, 75; Rowan:
+    alt: 'Table with the columns Branch and then On time, Late. Bayview: 180, 20; Maple: 225, 75; Glenwood:
       160, 40.'
 stem:
 - type: paragraph
@@ -58,22 +60,22 @@ stem:
 options:
   A: Maple had the highest on-time proportion.
   B: All branches had the same on-time proportion.
-  C: Juniper had the highest on-time proportion.
-  D: Rowan had the highest on-time proportion.
+  C: Bayview had the highest on-time proportion.
+  D: Glenwood had the highest on-time proportion.
 key: C
 support:
   quotes:
   - total circulation
 rationale:
 - type: paragraph
-  text: Choice C is correct. Juniper had 180 of 200 returns on time (90%), more proportionally than Maple
-    (75%) or Rowan (80%).
+  text: Choice C is correct. Bayview had 180 of 200 returns on time (90%), more proportionally than Maple
+    (75%) or Glenwood (80%).
 - type: paragraph
   text: Choice A is incorrect. Maple had the greatest raw count, 225, but that is 75% of its 300 returns.
 - type: paragraph
   text: 'Choice B is incorrect. The table gives different on-time shares: 90%, 75%, and 80%.'
 - type: paragraph
-  text: Choice D is incorrect. Rowan had 160 of 200 returns on time, or 80%, below Juniper’s 90%.
+  text: Choice D is incorrect. Glenwood had 160 of 200 returns on time, or 80%, below Bayview’s 90%.
 distractors:
 - option: A
   error: compares-raw-count
@@ -83,4 +85,4 @@ distractors:
   note: 'The table gives different on-time shares: 90%, 75%, and 80%.'
 - option: D
   error: compares-late-count
-  note: Rowan had 160 of 200 returns on time, or 80%, below Juniper’s 90%.
+  note: Glenwood had 160 of 200 returns on time, or 80%, below Bayview’s 90%.
