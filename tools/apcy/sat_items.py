@@ -1244,6 +1244,12 @@ _PLAN_MATH_CHARS = str.maketrans(
     {"−": "-", "²": "^2", "°": r"^{\circ}", "±": r"\pm{}", "*": r"\times{}"}
 )
 _PLAN_TEXT_LITERAL = re.compile(r"(\\text\s*\{[^{}]*\})")
+_PLAN_NUMERIC_CUBE_ROOT = re.compile(r"∛(\d+)")
+
+
+def _project_plain_math(text: str) -> str:
+    """Render numeric cube roots with supported inline math in exported prose."""
+    return _PLAN_NUMERIC_CUBE_ROOT.sub(r"\\(\\sqrt[3]{\1}\\)", text)
 
 
 def _project_math_formula(tex: str) -> str:
@@ -1257,14 +1263,15 @@ def _project_math_text(text: str) -> str:
     """Preserve prose, delimiters and any malformed spans for the compiler's diagnostics."""
     spans = split_math(text)
     if isinstance(spans, MathProblem) or not spans:
-        return text
+        return _project_plain_math(text)
     pieces = []
     previous = 0
     for _, tex, start in spans:
-        pieces.append(text[previous : start + 2])
+        pieces.append(_project_plain_math(text[previous : start]))
+        pieces.append(text[start : start + 2])
         pieces.append(_project_math_formula(tex))
         previous = start + 2 + len(tex)
-    return "".join(pieces) + text[previous:]
+    return "".join(pieces) + _project_plain_math(text[previous:])
 
 
 def _project_plan_value(value: Any) -> Any:

@@ -31,6 +31,13 @@ def test_explicit_formula_projection_preserves_existing_tex() -> None:
     )
 
 
+def test_plain_numeric_cube_root_projects_to_supported_inline_math() -> None:
+    assert sat_items._project_math_text("Solving x³ = 729 gives x = ∛729 = 9.") == (
+        r"Solving x³ = 729 gives x = \(\sqrt[3]{729}\) = 9."
+    )
+    assert sat_items._project_math_text(r"\(∛729\)") == r"\(∛729\)"
+
+
 def test_projection_preserves_literals_and_sealed_blocks() -> None:
     raw = r"\text{± 2° * −²} + a±b"
     item = {"stem": [{"type": "math-inline", "tex": raw}]}
