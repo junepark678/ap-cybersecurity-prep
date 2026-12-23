@@ -23,52 +23,52 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: appositive-closure-and-introductory-clause-boundary
+  task_shape: nested-appositive-and-dependent-main-clause-boundaries
   concept: clause-boundary-and-introductory-dependent-clause
   evidence_kind: appositive-and-dependent-clause-structure
   direction: close-and-connect-clauses
 passage:
   kind: text
   paragraphs:
-  - The old canal bridge carried farm wagons along the eastern road, but its narrow deck had
-    become unsafe for heavier loads. In 1912, the town council approved a levy to repair it, a
-    measure debated for ______
+  - The old canal bridge carried farm wagons along the eastern road. Because its central pier,
+    an iron support installed when the nearby mill was still in ______ the council voted to
+    close the crossing for repairs.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "months, the council scheduled the work for summer because residents supported the levy."
-  B: "months, and because residents supported the levy; the council scheduled the work for summer."
-  C: "months, and because residents supported the levy: the council scheduled the work for summer."
-  D: "months, and because residents supported the levy, the council scheduled the work for summer."
+  A: "operation had shifted,"
+  B: "operation, had shifted;"
+  C: "operation had shifted;"
+  D: "operation, had shifted,"
 key: D
 support:
-  convention: appositive-comma-and-introductory-dependent-clause-comma
+  convention: appositive-comma-and-dependent-clause-boundary
   quotes:
-  - a measure debated for months
-  - because residents supported the levy
+  - its central pier, an iron support installed when the nearby mill was still in
+  - the council voted to close the crossing for repairs
 rationale:
 - type: paragraph
-  text: Choice D is correct. The comma after “measure debated for months” marks off the nonrestrictive
-    appositive and joins the complete clauses with “and.” The introductory dependent clause
-    “because residents supported the levy” is followed by a comma before the main clause.
+  text: Choice D is correct. “An iron support installed when the nearby mill was still in
+    operation” renames “its central pier,” so commas must enclose that appositive. The clause
+    beginning “Because” is dependent, and the comma after “had shifted” separates it from the
+    main clause “the council voted to close the crossing for repairs.”
 - type: paragraph
-  text: Choice A is incorrect. The comma after “months” separates two independent clauses,
-    “the town council approved a levy” and “the council scheduled the work,” without a
-    coordinating conjunction, creating a comma splice.
+  text: Choice A is incorrect. It omits the comma that must close the appositive after
+    “operation,” leaving the opening comma after “its central pier” unmatched.
 - type: paragraph
-  text: Choice B is incorrect. The clause beginning “because residents supported the levy” is
-    dependent, so it cannot stand on the left side of a semicolon before “the council scheduled.”
+  text: Choice B is incorrect. Although it closes the appositive, its semicolon separates the
+    dependent “Because” clause from the main clause; those clauses require a comma here.
 - type: paragraph
-  text: Choice C is incorrect. A colon cannot separate the introductory dependent clause
-    “because residents supported the levy” from its main clause, “the council scheduled the work.”
+  text: Choice C is incorrect. It omits the comma closing the appositive and uses a semicolon
+    between the dependent “Because” clause and its main clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma after “months” joins the independent clauses “the town council approved a levy” and “the council scheduled the work” without a conjunction.
+  error: missing-appositive-comma
+  note: The opening comma before “an iron support” must be paired with a comma after “operation” to close the nonrestrictive appositive.
 - option: B
   error: semicolon-after-dependent-clause
-  note: The “because” clause is dependent, so it cannot be separated from its main clause by a semicolon.
+  note: The clause beginning “Because” is dependent, so the semicolon after “had shifted” cannot separate it from the main clause.
 - option: C
-  error: colon-after-introductory-dependent-clause
-  note: A colon cannot separate the introductory dependent clause “because residents supported the levy” from its main clause.
+  error: missing-appositive-comma-and-semicolon
+  note: This choice fails to close the appositive after “operation” and uses a semicolon between the dependent “Because” clause and its main clause.

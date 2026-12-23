@@ -30,9 +30,10 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A field team studying tide pools measures the water temperature in a shallow pool at dawn and
-    midday. Because the pool absorbs sunlight quickly, the field team records each reading and files ______ in a log;
-    cloud cover and wind can affect the difference. Researchers use the same thermometer model at each site and wait
+  - A field team studying tide pools needs to track how much the water warms from dawn to midday.
+    Team members measure the temperature at both times, record each reading, and file ______ in
+    a log. Cloud cover and wind can affect the amount of warming. Researchers use the same
+    thermometer model at each site and wait
     for its display to stabilize. They also record pool depth, since deeper water may heat more
     slowly. After several weeks, the team compares patterns across locations instead of treating
     one unusual day as typical. A brief log entry explains any missing reading. Consistent procedures
@@ -48,15 +49,16 @@ options:
 key: B
 support:
   quotes:
-  - the field team records each reading and files ______ in a log
+  - measure the temperature at both times, record each reading, and file ______ in a log
   convention: pronoun-case
 rationale:
 - type: paragraph
-  text: Choice B is correct. The team takes measurements at dawn and midday, and ‘each reading’ refers
-    to one measurement at a time. ‘It’ is the object pronoun needed after the verb ‘files.’
+  text: Choice B is correct. “Each reading” refers to one temperature measurement at a time, so the
+    singular object pronoun “it” is needed after “file.” The team records a dawn reading and a
+    midday reading, then files each reading in the log.
 - type: paragraph
-  text: Choice A is incorrect. Although the team takes measurements at dawn and midday, ‘each reading’
-    refers to one measurement at a time, so plural ‘them’ does not agree.
+  text: Choice A is incorrect. “Each reading” refers to one measurement at a time, so plural “them”
+    does not agree with the singular antecedent.
 - type: paragraph
   text: Choice C is incorrect. ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
 - type: paragraph
@@ -64,7 +66,7 @@ rationale:
 distractors:
 - option: A
   error: pronoun-number
-  note: Although the team takes measurements at dawn and midday, ‘each reading’ refers to one measurement at a time, so plural ‘them’ does not agree.
+  note: “Each reading” refers to one temperature measurement at a time, so plural “them” does not agree with the singular antecedent.
 - option: C
   error: possessive-pronoun
   note: ‘Their’ is a possessive determiner and cannot serve as the object of ‘files.’
