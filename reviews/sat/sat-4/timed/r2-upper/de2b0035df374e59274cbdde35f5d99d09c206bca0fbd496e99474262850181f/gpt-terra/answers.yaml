@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 56cfb1262e49076f7a19137f8c6cb05d28b5a9ba408b5a546b87725029171762
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "She recommends testing extra crossings first, postponing a decision on the second ferry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She anticipates the passage and recognizes its rhythm, suggesting familiarity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The matching signed sketch supports the design attribution, while the painter and exact year remain unknown."
+  elapsed_seconds: 23
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The measurements provide different, mutually informative temporal and spatial perspectives."
+  elapsed_seconds: 30
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from concealing the timetable to sharing it with a child and then publicly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Most recreational visitors use the road on the closed days, identifying who is affected."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers, but actual work sessions still require advance booking."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The small chips interrupt the arcs; she delays the large one to protect brushwork."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The increase alone was insufficient; neither trial tests salt without the compound increase, so necessity remains open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Seasonal changes in dredging costs directly support adjusting the fee seasonally."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without a comparable untreated map, the trial cannot establish that the case prevented curling."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reached the minimum of 25°C; both beds ended at 28°C."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "31/17 is about 1.82, higher than the ratios for the other decades."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The consecutive scenes can show whether the differing reactions are clear to an audience."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A comma follows the interrupting attribution before the quotation resumes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "A comma separates the introductory although clause from the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Checked parallels compared as the second finite verb of the clerk."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "When read modifies the summaries, which are read side by side."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The technicians are the people who compare the labels, so the introductory phrase modifies them."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular subject clause takes depends, consistent with the present-tense discussion."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The future perfect passive expresses completion before the crates leave."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Accordingly connects the initial result to a logical follow-up comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Even so introduces limitations to the apparently favorable outcomes."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Accordingly introduces the qualified inference from fees and the absence of later diaries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "It states the resemblance and the specified evolutionary limitation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "It describes the bowl, visitors seeking smaller samples, and the retained leaf-wrapped parcel."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "It identifies diagram placement beside relevant scenes and explains the connection it supports."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

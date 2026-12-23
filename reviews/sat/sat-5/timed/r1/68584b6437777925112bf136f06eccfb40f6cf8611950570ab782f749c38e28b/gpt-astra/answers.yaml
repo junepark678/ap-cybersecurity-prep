@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: f504016af83980f950564c3cb7e5b1e860ce72e6a15df2352bd33e5399675909
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Publishing fees and making rules visible to shoppers makes the market transparent. Prices can still differ."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The revision keeps the quietness and adds a motive, making the portrayal more precise."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Both goals have strong support and compete for space, which complicates ranking the plans."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The exposed layers made a previously hidden sequence visible. The leaves supplied the dates."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Showing differences by age alongside the average adds nuance without establishing wider applicability or reproducibility."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "Lila recalls her mother’s rule, observes kindness during a flood, and revises the rule in light of that experience."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The absent groups had proposals on the very issue left open for a later session."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Text 2 accepts the benefit of wider access and adds that demonstrations help researchers use unfamiliar shared tools."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The audience laughs at the delayed reply, so the actor keeps the pause despite her initial plan to hurry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Earlier arrivals and routine inspections also contributed to the queue, so the lists cannot isolate the strike’s effect."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Maps document the wall and residents identify flooded streets, but conflicting memories leave storm details uncertain."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "With equal starting counts, the higher share sprouting on exposed trays means more seeds sprouted there by day ten."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "The drops are 68 − 20 = 48 and 18 − 4 = 14 points. The second relative drop, 14/18, exceeds 48/68."
+  elapsed_seconds: 15
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "time", "detail": "Measured time includes setting up a local SVG renderer after the first renderer was unavailable."}]
+- number: 14
+  answer: "D"
+  reasoning: "Margins beside individual scenes gave spectators space to write questions and comments for others who received the programs."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "Guests show interest beyond voting members. The minutes document conflicting views without reliably tying them to attendees."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "Both clauses can stand alone. The period separates them and the capitalized The starts the new sentence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The verb prepared directly governs the two objects, so no punctuation belongs after it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The parenthetical comparison unlike the transcript needs a matching pair of commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The completed study and past-tense reporting call for the simple past changed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "At the next meeting advances the past narrative to a later event, calling for simple past proposed."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Forms agrees with singular glass and parallels filters and focuses."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The repeated measurements continued over a span preceding a past report, fitting the past perfect progressive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "The recommendation follows from the watering benefits and staffing demands, so Accordingly signals the conclusion."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The glossary works and locating photos remains difficult. Therefore introduces a recommendation addressing both findings."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "Nevertheless also reads naturally if the one-page limit is an obstacle the recommendation overrides. The space needed for the index is unspecified."}]
+- number: 25
+  answer: "C"
+  reasoning: "Only C defines a labeled drawing and explains how scale bars and insets convey size and small details."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B gives an action to reduce intervening haze and explains why clearer masonry details help track changes over time."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B combines all three planning decisions with steady-distance photography and buddy air checks during the visit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

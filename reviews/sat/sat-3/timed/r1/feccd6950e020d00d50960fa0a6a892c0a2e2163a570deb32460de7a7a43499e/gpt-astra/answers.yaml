@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 1c1e5f6f0b10b6b1b0d3f89db689b3093a1a02f4fc2f1b0d93829898ad914a99
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The extra audience responses tell the historian more about reactions without settling the question conclusively."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Alterations show change while the stitched cuff shows continuity, giving the jacket significance as a historical record."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "Adjusting for panel thickness erased the difference, leaving the effect of the coating uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The categories could identify the paying office, so they cannot establish policy priorities on their own."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The repeated image of the hands links the earlier baking routine to the later sorting of returned letters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Chess and radios show that intermittent sound can signal activity on a quiet street. The traffic comparison reinforces this point."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The archive first groups by method and then flags spray within the camera section alone."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Both favor trying the route. Collecting use and safety data during the pilot fits the planner’s willingness to start before usage is known."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Replacing the frayed rope before a storm shows how routine maintenance protects the community by keeping its warning system working."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "She revised awkward phrases after readings with actors and explained tradeoffs between rhythm and meaning in print."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "The comparison of high detection in calm conditions with a sharp drop in wind directly demonstrates weather dependence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "North fell 60 minus 35 or 25 percentage points. South fell 40 minus 27 or 13 points."
+  elapsed_seconds: 18
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "time", "detail": "Measured time includes setting up the white-background SVG renderer after an unavailable library."}]
+- number: 13
+  answer: "D"
+  reasoning: "The lead reverses with cover. L leads by six in gravel and M by six in leaf litter."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "She keeps the bowls overnight for a second firing that evens out the colors before shipment."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The first reading climbs despite the steady chamber setting and stable second gauge. That shows possible drift without establishing the direction of error."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "A comma and the coordinating conjunction “and” join the two independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The phrase “how to reproduce” forms an uninterrupted unit after “wanted to know.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "A second em dash closes the inserted list before the sentence resumes with “before the first watering.”"
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The cross-check clause and “the receipts showed” clause can each stand alone, so a semicolon joins them correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The verb “enlarged” needs a singular object pronoun referring to the map, so “it” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "“Enter” and “identify” are parallel verbs sharing the infinitive marker “to.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Archivists use the index, so they belong directly after the opening modifier. The relative clause then clearly describes the permit files."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Adding a departing train causes the new ending to shift from stillness to movement."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The final sentence describes a consequence of the uncertainty raised in the preceding sentence, so “Therefore” fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "Only A links the earlier rough road to the later canal shipments reaching the coastal port."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A gives the construction method and explains how a square represented each household that donated fabric."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports both 18-meter changes in order and names the two quantities to be measured annually."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
