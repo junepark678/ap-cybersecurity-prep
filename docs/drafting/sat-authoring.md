@@ -100,11 +100,26 @@ outside #368, so notes use bullet paragraphs until someone decides it); one text
 
 ### 3. Provenance and names
 
-**Choice.** `provenance` holds the author's model and family, `original: true`, a statement
-(40 to 400 characters) of what was composed and what was consulted (nothing), and the registered
-`settings`, `objects` and `people` the item uses. They are entries of the form's `sat-N` namespace
-of `registry/scenarios.yaml`; each must occur in the item's own text and belongs to one item. `sat-1`
-is filled for the pilot and `sat-2` to `sat-4` are empty lists until those forms are drafted.
+**Choice.** `provenance` records the original author's model and family, `original: true`,
+a 40–400 character statement about authorship or edits, and the registered `settings`,
+`objects` and `people` used in the question. These names belong to the form's `sat-N`
+namespace in `registry/scenarios.yaml`. Each must occur in its own item.
+
+The source restriction at the start of this chapter applies to every item and
+every revision, including unscored questions. Clean editors could use their
+own question history, the frozen slot, internal review findings and general
+knowledge. Comparison reviewers worked separately. For #517 the
+[revision register](../../reviews/sat/batch/edits-517.md) identifies each
+editor and commit. Read that record alongside the item and this shared
+declaration. No external sample text was supplied for editing.
+
+At the #517 acceptance revision, 594 of 735 statements contain the word
+stem `consult` and 28 others specify `using only the original item`.
+The remaining 113 rely on this shared declaration for the source restriction
+(21, 24, 23, 23 and 22 by form). For `sat-5-r2-upper-q18`, the repeated
+GPT-6 wording credit records two edits by one coordinating editor,
+`035cbbfae` and `821f4ea3c`. Count that editor once. Luna's original
+authorship and earlier revisions remain in the register.
 
 **Reason.** The same registry that keeps invented names out of the other namespaces now keeps one
 invented place or person out of two questions, and `apcy dupes` masks registered names so a swap
