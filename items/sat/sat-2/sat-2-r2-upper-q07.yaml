@@ -54,15 +54,16 @@ support:
   - vegetation sheltered larvae
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. Text 1 pairs some successful reductions with a condition: broader insect
-    effects must be monitored. Managers’ convenience argument and uneven results do not justify making
-    releases routine.'
+  text: 'Choice C is correct. Text 1 allows releases where effects on other insects can be monitored,
+    while Text 2 recommends comparing fish with habitat changes before making releases standard.
+    Together, these recommendations support conditional use and oppose routine releases everywhere.'
 - type: paragraph
   text: Choice A is incorrect. Text 1 makes monitoring effects on other insects the condition; managers’
     convenience does not meet it.
 - type: paragraph
   text: Choice B is incorrect. Text 1 reports reductions in several ponds and allows releases when
-    broader effects can be monitored.
+    broader effects can be monitored. It does not synthesize that conditional recommendation with
+    Text 2’s call to compare fish introductions with habitat changes before adopting them as standard.
 - type: paragraph
   text: Choice D is incorrect. Text 2 says vegetation lets larvae shelter from fish, not that it helps
     fish reach them.
@@ -74,7 +75,7 @@ distractors:
 - option: B
   error: overgeneralized-rejection
   note: Text 1 reports reductions in several ponds and allows releases when broader effects can be
-    monitored.
+    monitored, but the texts together recommend monitored use and comparison before routine adoption.
 - option: D
   error: reverses-habitat-effect
   note: Text 2 says vegetation lets larvae shelter from fish, not that it helps fish reach them.
