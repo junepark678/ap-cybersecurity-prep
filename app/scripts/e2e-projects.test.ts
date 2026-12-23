@@ -31,9 +31,15 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
   });
 
   it('runs exactly the eight enumerated checks from file://', () => {
-    const titles = plain.tests.get('chromium-file') ?? [];
+    const titles = (plain.tests.get('chromium-file') ?? []).filter(title => /^\d+ /.test(title));
     expect(titles).toHaveLength(8);
     expect(titles.map(title => title.split(' ')[0])).toEqual(['1', '2', '3', '4', '5', '6', '7', '8']);
+  });
+
+  it('includes exactly one calculator worksheet case for each Unit 1 through Unit 10', () => {
+    const titles = (plain.tests.get('chromium-file') ?? []).filter(title => /^Unit .* worksheet\b/.test(title));
+    expect(titles).toHaveLength(10);
+    expect(titles.map(title => Number(/^Unit (\d+) worksheet\b/.exec(title)?.[1])).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
   it('runs the whole suite, eight checks included, in both HTTP projects', () => {
@@ -60,7 +66,10 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     const seeded = list({ APCY_E2E_SEED_NINTH: '1' });
     expect(seeded.tests.get('chromium-http')).toContain('seeded ninth spec');
     expect(seeded.tests.get('webkit-http')).toContain('seeded ninth spec');
-    expect(seeded.tests.get('chromium-file')).toHaveLength(8);
     expect(seeded.tests.get('chromium-file')).not.toContain('seeded ninth spec');
+    const legacyTitles = (titles: string[]) => titles.filter(title => /^\d+ /.test(title));
+    expect(legacyTitles(seeded.tests.get('chromium-file') ?? [])).toEqual(legacyTitles(plain.tests.get('chromium-file') ?? []));
+    const calculatorTitles = (titles: string[]) => titles.filter(title => /^Unit .* worksheet\b/.test(title));
+    expect(calculatorTitles(seeded.tests.get('chromium-file') ?? [])).toEqual(calculatorTitles(plain.tests.get('chromium-file') ?? []));
   });
 });
