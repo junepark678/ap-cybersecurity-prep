@@ -24,51 +24,51 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: choose-smaller-quadratic-root
-  concept: factor-monic-quadratic
+  task_shape: solve-absolute-value-equation-sum-solutions
+  concept: equal-absolute-values
   evidence_kind: symbolic-equation
-  direction: select-solution
+  direction: sum-solutions
 stem:
 - type: paragraph
-  text: Solve the equation \(x^2-6x-16=0\). What is the smaller solution?
+  text: What is the sum of the solutions of \(\lvert 2x-1\rvert=\lvert x+4\rvert\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. The expression factors as (x−8)(x+2)=0, so its roots are 8 and −2; the smaller
-    solution is −2. Plotting y=x²−6x−16 shows intercepts at −2 and 8.
+  text: Choice B is correct. Squaring both sides gives (2x−1)²=(x+4)², so 3x²−12x−15=0 and then
+    x²−4x−5=0. Its roots are 5 and −1, so their sum is 4. Plotting y=|2x−1|−|x+4| shows zeros at −1
+    and 5, confirming both solutions.
 - type: paragraph
-  text: Choice A is incorrect. Reports the negative constant term as the root, −16.
+  text: Choice A is incorrect. Multiplies the two solutions, (−1)(5)=−5, instead of adding them.
 - type: paragraph
-  text: Choice C is incorrect. Uses the magnitude of the smaller root, 2.
+  text: Choice C is incorrect. Gives only the positive solution, 5, and omits −1.
 - type: paragraph
-  text: Choice D is incorrect. Selects the larger of the two roots, 8.
+  text: Choice D is incorrect. Adds the magnitudes of the solutions, |−1|+|5|=6, instead of their signed values.
 distractors:
 - option: A
-  error: reports-negative-constant
-  note: Reports the negative constant term as the root, −16.
+  error: multiplies-solutions
+  note: Multiplies the two solutions, (−1)(5)=−5, instead of adding them.
 - option: C
-  error: drops-negative-root-sign
-  note: Uses the magnitude of the smaller root, 2.
+  error: omits-negative-solution
+  note: Gives only the positive solution, 5, and omits −1.
 - option: D
-  error: selects-larger-root
-  note: Selects the larger of the two roots, 8.
-skeleton: Set the quadratic equal to zero, factor it into linear factors, and identify the smaller root;
-  the plotted intercepts confirm the roots.
+  error: adds-solution-magnitudes
+  note: Adds the magnitudes of the solutions, |−1|+|5|=6, instead of their signed values.
+skeleton: Square both sides to obtain a quadratic, find both roots, and add their signed values; plot the
+  difference of the absolute-value expressions to confirm the zeros.
 params:
-  power: 2
-  sum: 6
-  prod: 16
-  zero: 0
-task: What is the smaller solution?
+  a: 2
+  b: 1
+  d: 4
+task: What is the sum of the solutions of \(\lvert 2x-1\rvert=\lvert x+4\rvert\)?
 bindings:
 - in: stem
-  text: Solve the equation \(x^<<power>>-<<sum>>x-<<prod>>=<<zero>>\). What is the smaller solution?
+  text: What is the sum of the solutions of \(\lvert <<a>>x-<<b>>\rvert=\lvert x+<<d>>\rvert\)?
 options:
-  A: '-16'
-  B: '-2'
-  C: '2'
-  D: '8'
+  A: '-5'
+  B: '4'
+  C: '5'
+  D: '6'
 key: B
 calculator_path:
 - op: plot
-  expr: x^2-6*x-16
-  reads: The x-intercepts are −2 and 8; the smaller solution is −2.
+  expr: abs(2*x-1)-abs(x+4)
+  reads: The zeros are −1 and 5; their sum is 4.
