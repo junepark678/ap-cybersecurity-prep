@@ -261,60 +261,61 @@ def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q16(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m2-lower-q16") if item is None else item
-    power, s, p, z = checks.inputs(
+    a, b, d = checks.inputs(
         item,
-        "power",
-        "sum",
-        "prod",
-        "zero",
-        task="What is the smaller solution?",
+        "a",
+        "b",
+        "d",
+        task=r"What is the sum of the solutions of \(\lvert 2x-1\rvert=\lvert x+4\rvert\)?",
         bindings=[
             checks.bound(
                 "stem",
-                r"Solve the equation \(x^<<power>>-<<sum>>x-<<prod>>=<<zero>>\). What is the smaller solution?",  # noqa: E501
+                r"What is the sum of the solutions of \(\lvert <<a>>x-<<b>>\rvert=\lvert x+<<d>>\rvert\)?",  # noqa: E501
             )
         ],
     )
-    expr = f"x^{power}-{s}*x-{p}"
     checks.need(
-        power == 2
+        (a, b, d) == (2, 1, 4)
         and item["calculator_path"]
         == [
             {
                 "op": "plot",
-                "expr": expr,
-                "reads": "The x-intercepts are −2 and 8; the smaller solution is −2.",
+                "expr": f"abs({a}*x-{b})-abs(x+{d})",
+                "reads": "The zeros are −1 and 5; their sum is 4.",
             }
         ],
-        "graphing path differs",
+        "parameters or graphing path differ",
     )
-    discriminant = s * s + 4 * p
-    root_gap = int(discriminant ** Fraction(1, 2))
-    answer = Fraction(s - root_gap, 2)
-    larger = Fraction(s + root_gap, 2)
+    c = 1
+    # Squaring yields ((a-c)x-(b+d))*((a+c)x+(d-b)) = 0.
+    roots = (Fraction(b + d, a - c), Fraction(b - d, a + c))
+    answer = sum(roots)
+    product = roots[0] * roots[1]
+    squared = (a * a - c * c, -2 * a * b - 2 * c * d, b * b - d * d)
     checks.need(
-        discriminant == 100
-        and answer == -2
-        and larger == 8
-        and (answer + larger) == s
-        and answer * larger == -p
-        and answer**2 - s * answer - p == 0
-        and larger**2 - s * larger - p == 0,
-        "roots fail factoring and substitution",
+        roots == (5, -1)
+        and answer == 4
+        and product == -5
+        and squared == (3, -12, -15)
+        and all(abs(a * r - b) == abs(c * r + d) for r in roots)
+        and all(squared[0] * r * r + squared[1] * r + squared[2] == 0 for r in roots),
+        "squared equation and absolute-value roots disagree",
     )
     opts = checks.numeric_options(item)
+    expected = {"A": product, "B": answer, "C": max(roots), "D": sum(abs(r) for r in roots)}
+    checks.need(opts == expected, "choices differ from parameter-derived results")
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "reports-negative-constant": -p,
-        "drops-negative-root-sign": abs(answer),
-        "selects-larger-root": larger,
+        "multiplies-solutions": product,
+        "omits-negative-solution": max(roots),
+        "adds-solution-magnitudes": sum(abs(r) for r in roots),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
-        "exact",
-        "intercepts −2,8; factor or use quadratic formula",
-        ["factor into roots", "quadratic formula and graph intercepts"],
+        "structural",
+        "squaring gives roots −1 and 5, whose sum is 4",
+        ["square and factor", "verify roots and plot"],
     )
 
 
