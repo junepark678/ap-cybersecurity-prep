@@ -23,52 +23,49 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: parallel-verb-forms
-  concept: coordinated-modal-verbs
-  evidence_kind: coordinated-actions
-  direction: base-form
+  task_shape: subjunctive-verb-form
+  concept: mandative-subjunctive
+  evidence_kind: recommendation
+  direction: base-form-after-recommendation
 passage:
   kind: text
   paragraphs:
   - At a community observatory, visitors borrow a small telescope for evening skywatching. Before
     going outside, each visitor learns how to focus it and avoid pointing it near the Sun. A volunteer
-    helps groups choose a viewing area away from streetlights. Visitors can borrow a telescope,
-    consult a chart, and ______ observations. Cloud cover sometimes interrupts a
-    session, so an indoor demonstration is also available. Families return the telescope the next
-    day with a note about what they observed. These steps help newcomers explore the night sky safely.
+    helps groups choose a viewing area away from streetlights. The observatory recommends that each
+    visitor ______ a brief note about the sky. Cloud cover sometimes interrupts a session, so an
+    indoor demonstration is also available. Families return the telescope the next day with a note
+    about what they observed. These steps help newcomers explore the night sky safely.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: recording
-  B: record
-  C: recorded
-  D: records
+  A: submitting
+  B: submit
+  C: submitted
+  D: submits
 key: B
 support:
   quotes:
-  - Visitors can borrow a telescope, consult a chart, and ______ observations.
-  convention: parallelism
+  - The observatory recommends that each visitor ______ a brief note about the sky.
+  convention: mandative-subjunctive
 rationale:
 - type: paragraph
   text: >-
-    Choice B is correct. After the modal ‘can,’ the coordinated verbs use the base form: ‘borrow,’
-    ‘consult,’ and ‘record.’
+    Choice B is correct. In the recommendation clause “recommends that each visitor submit,” the mandative subjunctive uses the base form “submit.”
 - type: paragraph
-  text: Choice A is incorrect. ‘Recording’ is a participle and does not match the base-form verbs
-    ‘borrow’ and ‘consult’ after ‘can.’
+  text: Choice A is incorrect. “Submitting” is a participle; the mandative clause requires the base form “submit.”
 - type: paragraph
-  text: Choice C is incorrect. ‘Recorded’ is past tense, but the modal ‘can’ takes a base-form verb.
+  text: Choice C is incorrect. “Submitted” is past tense, but the mandative clause requires the base form “submit.”
 - type: paragraph
-  text: Choice D is incorrect. ‘Records’ is a finite third-person singular form; the modal ‘can’ takes
-    the base form ‘record.’
+  text: Choice D is incorrect. “Submits” is third-person singular; the mandative clause requires the base form “submit.”
 distractors:
 - option: A
-  error: nonparallel-participle
-  note: ‘Recording’ is a participle and does not match the base-form verbs ‘borrow’ and ‘consult’ after ‘can.’
+  error: participle-in-mandative-clause
+  note: “Submitting” is a participle; the mandative clause requires the base form “submit.”
 - option: C
-  error: tense-after-modal
-  note: ‘Recorded’ is past tense, but the modal ‘can’ takes a base-form verb.
+  error: past-tense-in-mandative-clause
+  note: “Submitted” is past tense, but the mandative clause requires the base form “submit.”
 - option: D
-  error: agreement-after-modal
-  note: ‘Records’ is a finite third-person singular form; the modal ‘can’ takes the base form ‘record.’
+  error: agreement-in-mandative-clause
+  note: “Submits” is third-person singular; the mandative clause requires the base form “submit.”
