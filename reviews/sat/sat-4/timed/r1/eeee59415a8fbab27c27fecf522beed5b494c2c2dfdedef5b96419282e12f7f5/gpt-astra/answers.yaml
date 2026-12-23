@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 5b638e6ebaeec5ad7b719ca129b5a869f97b5a35d40139710eedaa4ffdbe353c
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Reducing sun exposure limits moisture loss and thus conserves water."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The appearances follow the narrator through a series of changing decisions, tracing her shift in attitude."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Adding an explanatory legend is a way of annotating the map."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The symbol first appeared twelve years after the first map, making it subsequent to that map."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Adjustment to repeated brief dry periods that later aids tolerance is acclimation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "A list of objects gives way to imagined departures and then a newly felt crowdedness at the unchanged table."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "The sequence is mill owners’ petitions, farmers’ testimony, a shorter route selected by lawmakers, then the financial panic."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Text 2 values the original staging but also wants the touring and radio changes included."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "What once felt private and protective becomes airless and oppressive after the visit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Violet traps led in both habitats, but illuminated area could explain the pattern because reach was unmeasured."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The levy guaranteed a share to every ward, which delegates valued enough to accept slower collection."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Cocoa husks had the fewest weeds at 4 and the coolest soil at 19°C, below gravel on both measures."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Dry savings were 42 − 18 = 24 mL, or about 57% of 42. Moist savings were 20 − 12 = 8 mL, or 40% of 20."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Emil questions his own statements and repeatedly handles the letter, suggesting uncertainty and hesitation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The temporary increase fits the clerk’s account, but district totals without names cannot trace individual families."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The infinitive to see states the purpose of checking the label and attaches without punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma and although attach the contrasting dependent clause to the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The comma after operation closes the description of the pier. The comma after shifted ends the introductory because clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Spread parallels the base forms coat and align in the series after how to."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The outdoor evaluation is in the future, and only then places will before the subject."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Because introduces a clause with its own subject and verb giving the reason for the limited report."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Singular revision takes makes and singular line takes retains in the present tense."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The final sentence draws one inference from both the quick selections and the few requests for help."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "The possible contribution of extended hours is an inference from the comparisons, which Thus introduces."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "C names the phonograph and explains how the stylus recorded vibrations in grooves on the rotating cylinder."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "D includes three apartment buildings, twelve weeks and the decline from 84 to 51 kilograms of weekly landfill scraps."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B gives the water-level function and contrasts prior closure with 146 recreational passages after reopening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

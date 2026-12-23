@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 9561f474e352d3e48971b12727d46b45bb0da9fbf9524c8641a0c576ed09b653
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment would remove dirt while protecting the sensitive pigment."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The mural independently confirms the names in the ledger, making it corroborative."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Surviving severe water loss and growing again after gradual rewatering demonstrates tolerance of drying."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Reconstructive most specifically describes recreating a lost balcony from plans and fragments."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "Restorative also fits the stated aim of recovering the documented earlier form. The passage explicitly uses reconstruct for the same work."}]
+- number: 5
+  answer: "B"
+  reasoning: "The second route lets the courier arrive, but the poem leaves open whether the letter arrived in time for the meeting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage moves from crowding and competing staff views to a trial, its result, and weekend adoption."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "C combines evidence of some benefit with the need to monitor other insects and compare alternatives given variable results."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The storm forced an early ending, and neither the records nor audience interpretations settle what the heroine would do."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The minutes record no dissent among voters. The note establishes three opposing petitions but supplies neither dates nor signers."
+  elapsed_seconds: 26
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment and consistent handling isolate the effect of folder type on new stains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily watering leads 20 to 18 near the window. Overall the third-day schedule leads 31 to 25, a difference of six."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both changes equal 36 percentage points (68 − 32 and 71 − 35). The new form could have affected the wording too."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The note and replacement support a revision, but its application to other performances remains uncertain."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The archive sought specific topic labels for the underserved language and preserved searchable volunteer text with review badges."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The attribution interrupts a single quoted sentence and needs a comma before the quotation resumes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "In a month-day-year date within a continuing sentence, commas go before and after the year."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who is the subject of had traced, and paired commas enclose the intervening phrase beginning with after."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A colon after a complete clause introduces the list of steps defining the protocol."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The unreal past condition leading to might have moved takes the past perfect had run."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The hypothetical lecture underway now takes would be presenting. The singular director takes is despite the intervening phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Each neither-nor pair agrees with its nearer subject. Label takes records and plots takes show."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Specifically introduces the precise point of agreement and the remaining uncertainty about navigability."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Affordable additional stops enabled the company to collect deposits there, making the final point a consequence."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The 34-meter recovery is a concrete example of meeting the stated distance threshold."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "Thus is also natural because meeting the threshold follows directly from 34 being greater than 30."}]
+- number: 25
+  answer: "D"
+  reasoning: "Accordingly signals a conclusion drawn from observations of bells of both equal and different widths."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B preserves the hole frequencies, the possible lower second tone, and uncertainty about the maker’s intention."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C includes controlled lamp and duration, the 18% decline, changed species mix, and lack of established causes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
