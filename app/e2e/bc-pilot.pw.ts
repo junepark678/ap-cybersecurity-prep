@@ -2,7 +2,7 @@ import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import type { TestInfo } from '@playwright/test';
-import { chooseProgram, endSection, exportFromMore, leavePlan, planCard, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
+import { beginPlan, chooseProgram, endSection, exportFromMore, leavePlan, planCard, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
 import { integratedCandidates } from './support/integrated-candidates.ts';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
@@ -23,6 +23,7 @@ const candidates = process.env.APCY_INTEGRATED === '1'
   ? integratedCandidates(process.env.APCY_CANDIDATE_MANIFEST, 'calculus-bc/may-2027/', FORMS, 'BC') : undefined;
 const displayTitle = (form: string) => `Practice Exam ${form.slice(-1)}`;
 const setupTitle = (form: string) => `Calculus BC practice form ${form.slice(-1)}`;
+const TITLE = setupTitle('bc-1');
 async function beginForm(page: import('@playwright/test').Page, form: string) {
   await planCard(page, displayTitle(form)).getByRole('button', { name: /^Choose / }).press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: setupTitle(form), exact: true })).toBeFocused();
@@ -115,8 +116,10 @@ for (const form of FORMS) {
     await page.goto(appUrl);
     await expect(page.locator('.Home')).toContainText(displayTitle(form));
     await chooseProgram(page, 'Calculus BC');
-    await beginForm(page, form);
+    if (candidates) await beginForm(page, form);
+    else await beginPlan(page, TITLE, 'Standard');
     const visited: string[] = [];
+    let earlyAnswerRequestCount = 0;
     for (const [index, module] of modules.entries()) {
       if (index === 2) {
         await expect(page.getByRole('heading', { name: 'Section 2 is over. Take a short break.' })).toBeVisible();
@@ -137,9 +140,10 @@ for (const form of FORMS) {
         visited.push(item);
         await expect(promptPane(page)).toHaveAttribute('data-item', item);
         if (module.kind === 'choice') {
-          const key = expectedKey(form, module.id, n);
-          const choice = page.getByRole('radio', { name: new RegExp(`^${key}\\s`) });
-          if (n === 1 && module.id === 'mcq-a') {
+          const choice = candidates
+            ? page.getByRole('radio', { name: new RegExp(`^${expectedKey(form, module.id, n)}\\s`) })
+            : page.getByRole('radio', { name: /^(A|B|C|D) / }).first();
+          if (candidates && n === 1 && module.id === 'mcq-a') {
             await choice.focus(); await page.keyboard.press('Space');
             await expect(choice).toBeChecked();
             await checkIntegratedZoom(page);
@@ -153,8 +157,9 @@ for (const form of FORMS) {
         }
         if (n < module.count) await page.getByRole('button', { name: 'Next', exact: true }).click();
       }
-      // Grading keys are requested only after the final section is submitted.
-      if (index < 3) expect(answerRequests).toEqual([]);
+      // Check the full pre-submission boundary, including the last module, using the observed count.
+      earlyAnswerRequestCount = answerRequests.length;
+      expect(earlyAnswerRequestCount).toBe(0);
       await endSection(page);
     }
     expect(visited).toHaveLength(48);
@@ -170,7 +175,8 @@ for (const form of FORMS) {
       const count = await criteria.count();
       expect(count).toBeGreaterThan(0);
       for (let i = 0; i < count; i++) {
-        await criteria.nth(i).getByRole('radio', { name: 'Earned', exact: true }).check();
+        const earned = candidates ? true : criterionCount % 2 === 0;
+        await criteria.nth(i).getByRole('radio', { name: earned ? 'Earned' : 'Not earned', exact: true }).check();
         criterionCount++;
       }
     }
@@ -181,25 +187,46 @@ for (const form of FORMS) {
     await resumeButton(page, setupTitle(form), 1).click();
     await expect(page.getByRole('tab', { name: 'Mark written questions' })).toBeVisible();
     await page.getByRole('tab', { name: 'Summary' }).click();
-    await expect(page.getByRole('region', { name: 'Keyed questions by section' })).toContainText('42/42');
-    await expect(page.getByRole('region', { name: 'Rubric-scored work' })).toContainText(`${criterionCount}/${criterionCount}`);
-    await expect(page.getByRole('region', { name: 'Practice composite (local estimate)' })).toContainText('100.0%');
+    const keyedCorrect = candidates ? 42 : 11;
+    const rubricPoints = candidates ? 54 : 27;
+    const score = Math.round((50 * keyedCorrect / 42 + 50 * rubricPoints / 54) * 10) / 10;
+    const expectedTally = !candidates && process.env.APCY_BC_NEGATIVE_SEED === '1' ? '12/42' : `${keyedCorrect}/42`;
+    await expect(page.getByRole('region', { name: 'Keyed questions by section' })).toContainText(expectedTally);
+    await expect(page.getByRole('region', { name: 'Rubric-scored work' })).toContainText(`${rubricPoints}/54`);
+    await expect(page.getByRole('region', { name: 'Practice composite (local estimate)' })).toContainText(`${score.toFixed(1)}%`);
     expect([...new Set(answerRequests)].sort()).toEqual([
       `/exams/${form}/answers/frq-a.js`, `/exams/${form}/answers/frq-b.js`,
       `/exams/${form}/answers/mcq-a.js`, `/exams/${form}/answers/mcq-b.js`,
     ]);
     await report(testInfo, form, process.env.APCY_INTEGRATED === '1' ? 'integrated' : 'pilot', {
-      itemIds: visited, itemCount: visited.length, frozenKeyCounts: { correct: 42, total: 42 },
-      frqQuestions: 6, frqCriteriaMarked: criterionCount, composite: '100.0%', earlyAnswerRequests: 0,
+      itemIds: visited, itemCount: visited.length, frozenKeyCounts: { correct: keyedCorrect, total: 42 },
+      frqQuestions: 6, frqCriteriaMarked: criterionCount, composite: `${score.toFixed(1)}%`, earlyAnswerRequests: earlyAnswerRequestCount,
       answerAssetsAfterCompletion: [...new Set(answerRequests)].sort(),
     });
+    if (!candidates) {
+      await page.getByRole('tab', { name: 'Mark written questions' }).click();
+      await questions.first().click();
+      await criteria.first().getByRole('radio', { name: 'Not earned', exact: true }).check();
+      await page.getByRole('tab', { name: 'Summary' }).click();
+      await expect(page.getByRole('region', { name: 'Rubric-scored work' })).toContainText('26/54');
+      await expect(page.getByRole('region', { name: 'Practice composite (local estimate)' })).toContainText('37.2%');
+      await page.reload();
+      await chooseProgram(page, 'Calculus BC');
+      await resumeButton(page, TITLE, 1).click();
+      await page.getByRole('tab', { name: 'Mark written questions' }).click();
+      await page.getByRole('tab', { name: 'Summary' }).click();
+      await expect(page.getByRole('region', { name: 'Keyed questions by section' })).toContainText('11/42');
+      await expect(page.getByRole('region', { name: 'Rubric-scored work' })).toContainText('26/54');
+      await expect(page.getByRole('region', { name: 'Practice composite (local estimate)' })).toContainText('37.2%');
+    }
   });
 
   test(`${form} simulated timing: limits, sleep recovery, return after reload, and locked tools`, async ({ page, appUrl }, testInfo) => {
     await page.clock.install();
     await page.goto(appUrl);
     await chooseProgram(page, 'Calculus BC');
-    await beginForm(page, form);
+    if (candidates) await beginForm(page, form);
+    else await beginPlan(page, TITLE, 'Standard');
     await startSection(page);
     const timer = page.getByRole('timer', { name: 'Time remaining' });
     await expect(timer).toHaveText('62:00');
@@ -213,17 +240,29 @@ for (const form of FORMS) {
     await expect(timer).toHaveText(/^(37:00|36:5[0-9])$/);
     await page.clock.runFor(37 * 60_000);
     await expect(page.getByRole('heading', { name: 'Section 2 is over. Take a short break.' })).toBeVisible();
-    await page.clock.runFor(10 * 60_000);
+    await expect(page.getByRole('button', { name: 'Skip Break' })).toBeVisible();
+    await page.clock.runFor(10 * 60_000 - 1_000);
+    await expect(page.getByRole('button', { name: 'Skip Break' })).toBeVisible();
+    await page.clock.runFor(1_000);
     await expect(page.getByRole('button', { name: 'Resume Testing' })).toBeVisible();
     await page.reload();
     await chooseProgram(page, 'Calculus BC');
-    await resumeButton(page, setupTitle(form), 1).click();
+    await resumeButton(page, candidates ? setupTitle(form) : TITLE, 1).click();
     await page.getByRole('button', { name: 'Resume Testing' }).click();
     await expect(page.getByRole('heading', { name: 'Section 3', exact: true })).toBeFocused();
     await startSection(page);
-    await expect(page.getByRole('button', { name: 'Calculator', exact: true })).toBeVisible();
-    await page.clock.runFor(30 * 60_000);
+    const calculator = page.getByRole('button', { name: 'Calculator', exact: true });
+    await calculator.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'Calculator' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.clock.runFor(30 * 60_000 - 5_000);
+    await calculator.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('dialog', { name: 'Calculator' })).toBeVisible();
+    await page.clock.runFor(5_000);
     await expect(page.getByRole('heading', { name: 'Section 4', exact: true })).toBeFocused();
+    await expect(page.getByRole('dialog', { name: 'Calculator' })).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Calculator', exact: true })).toHaveCount(0);
     await startSection(page);
     await expect(timer).toHaveText('60:00');
