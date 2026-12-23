@@ -1,13 +1,16 @@
 # Review protocols for BC and SAT forms 2–5
 
-New assignments go to GPT-6 Luna (`gpt-6-luna`), GPT-6.1 Terra (`gpt-6.1-terra`),
-GPT-6.2 Sol (`gpt-6.2-sol`) and GPT-6.3 Astra (`gpt-6.3-astra`). Record their
-`family` as `openai`. The shared registry also recognizes the Claude identities
-used in the existing evidence. Record the model that did the work and retain the
-actual historical attribution. Dotted and dashed versions such as `gpt-6.1-terra`
-and `gpt-6-1-terra` identify the same line, `gpt-terra`. Use independent sessions
-and give each blind solver only the student view. Model lines from one provider
-can have correlated errors and training overlap. See the [allocation in #336](https://github.com/junepark678/ap-cybersecurity-prep/issues/336#work-allocation) and [protocol decision in #490](https://github.com/junepark678/ap-cybersecurity-prep/issues/490).
+Luna implements new assignments as the top priority. Record the model that did
+the work, preserving actual historical model attribution in existing evidence.
+New Claude Sonnet and Opus assignments use `claude-sonnet-5-6` and
+`claude-opus-5-6`; their 5.5 historical identifiers remain recognized on the
+same respective review lines. Record Claude's `family` as `claude`. New GPT
+assignments use GPT-6 Luna (`gpt-6-luna`), GPT-6.1 Terra (`gpt-6.1-terra`),
+GPT-6.2 Sol (`gpt-6.2-sol`) and GPT-6.3 Astra (`gpt-6.3-astra`), with `family`
+`openai`. Dotted and dashed versions such as `gpt-6.1-terra` and `gpt-6-1-terra`
+identify the same line, `gpt-terra`. Use independent review sessions and give
+each blind solver only the student view. Model lines from one provider can have
+correlated errors and training overlap. See the [allocation in #336](https://github.com/junepark678/ap-cybersecurity-prep/issues/336#work-allocation) and [protocol decision in #490](https://github.com/junepark678/ap-cybersecurity-prep/issues/490).
 
 Both protocols require at least two distinct current-hash blind solver lines
 other than the author's if the author and all eligible solves share a provider.

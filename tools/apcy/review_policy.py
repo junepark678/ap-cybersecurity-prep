@@ -18,11 +18,18 @@ MODEL_LINES = {
     "gpt-terra": ("gpt-6.1-terra", "openai"),
     "gpt-luna": ("gpt-6-luna", "openai"),
 }
+VERSIONED_MODEL_LINES = {
+    "claude-opus": ("claude-opus-5.6", "claude-opus-5.5", "claude"),
+    "claude-sonnet": ("claude-sonnet-5.6", "claude-sonnet-5.5", "claude"),
+}
 REVISING_OUTCOMES = ("key-corrected", "item-revised", "slot-change", "withdrawn-replaced")
 
 
 def model_identity(model: str, *, legacy: bool = False) -> tuple[str, str] | None:
     """Return the registered line and provider of a model identifier."""
+    for line, (current, historical, family) in VERSIONED_MODEL_LINES.items():
+        if model in (current, current.replace(".", "-"), historical, historical.replace(".", "-")):
+            return line, family
     for line, (registered, family) in MODEL_LINES.items():
         if model in (registered, registered.replace(".", "-")):
             return line, family
