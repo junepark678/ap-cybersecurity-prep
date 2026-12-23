@@ -21,7 +21,7 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for #517.
+    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for issue 517.
 fingerprint:
   task_shape: rehearsal-narrative
   concept: interpreting-performance-note

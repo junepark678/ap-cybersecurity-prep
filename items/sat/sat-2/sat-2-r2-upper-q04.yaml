@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna revised this item for #517.
+    GPT-6 Luna revised this item for issue 517.
 fingerprint:
   task_shape: contextual-completion
   concept: evidence-based-theater-restoration
