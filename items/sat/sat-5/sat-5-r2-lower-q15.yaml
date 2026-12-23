@@ -23,48 +23,46 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
+  task_shape: sentence-ending-punctuation
   concept: greenhouse-ventilation-outcome
   evidence_kind: procedure-details
-  direction: result
+  direction: sentence-boundary
 passage:
   kind: text
   paragraphs:
   - During a humid afternoon, a power failure stopped the ventilation fans in a university greenhouse.
-    A backup generator restarted______the fans resumed within minutes.
+    A backup generator started within a few ______ The fans soon resumed their normal speed.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', '
-  B: ' because '
-  C: '; because '
-  D: '; as a result, '
+  A: 'minutes,'
+  B: minutes
+  C: 'minutes and'
+  D: minutes.
 key: D
 support:
   quotes:
-  - A backup generator restarted______the fans resumed within minutes.
-  convention: independent-clauses-semicolon-conjunctive-adverb
+  - A backup generator started within a few ______ The fans soon resumed their normal speed.
+  convention: end-of-sentence-period
 rationale:
 - type: paragraph
-  text: Choice D is correct. Both sides are complete sentences, and the fans resuming is the result
-    of the generator restarting.
+  text: Choice D is correct. A period ends the first sentence after minutes, and the next sentence
+    begins with The.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. A comma cannot end the sentence before the next complete sentence.
 - type: paragraph
-  text: Choice B is incorrect. Because makes the fans resuming the cause of the generator restarting,
-    reversing the stated order of events.
+  text: Choice B is incorrect. Without punctuation, the capitalized The incorrectly follows within
+    the same sentence.
 - type: paragraph
-  text: Choice C is incorrect. Because starts a dependent clause, so the semicolon cannot join it
-    to the first complete sentence.
+  text: Choice C is incorrect. And does not fit after few and makes the sentence ungrammatical.
 distractors:
 - option: A
   error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  note: A comma cannot end the sentence before the next complete sentence.
 - option: B
-  error: reversed-cause
-  note: Because makes the fans resuming the cause of the generator restarting, reversing the stated
-    order of events.
+  error: missing-period
+  note: Without punctuation, the capitalized The incorrectly follows within the same sentence.
 - option: C
-  error: dependent-clause-boundary
-  note: Because starts a dependent clause, so the semicolon cannot join it to the first complete sentence.
+  error: faulty-conjunction
+  note: And does not fit after few and makes the sentence ungrammatical.

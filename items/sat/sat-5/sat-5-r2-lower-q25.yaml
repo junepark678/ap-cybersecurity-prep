@@ -32,52 +32,46 @@ passage:
   lead: 'While researching how communities preserve local history, a student has taken the following notes:'
   notes:
   - A small town moved its weekly market from the river landing to a paved square in 1938.
-  - The landing had become difficult to reach after a new road redirected most cart traffic.
-  - At the square, sellers could set up under permanent awnings and buyers could reach a bus stop nearby.
-  - A neighborhood archive displays a hand-drawn map showing the old and new market locations.
+  - A new road redirected cart traffic, making the river landing hard to reach.
+  - The square had a nearby bus stop that buyers could reach.
+  - Sellers could use permanent awnings at the square.
 stem:
 - type: paragraph
-  text: The student wants to explain why the market moved and how the new location improved residents’
-    access. Which choice best uses the notes to meet this goal?
+  text: The student wants to explain why the market moved and how buyers could reach the new site.
+    Which choice best uses the notes to meet this goal?
 options:
-  A: When redirected cart traffic made the landing harder to reach, the town moved its market in 1938
-    to a paved square with awnings and a nearby bus stop.
-  B: The town’s archive displays a hand-drawn map of the two market locations, and the weekly market now
-    takes place in a paved square.
-  C: In 1938, the town moved its weekly market from the river landing to a paved square where sellers
-    could set up under permanent awnings.
-  D: Cart traffic was redirected onto a new road, and the town’s weekly market had previously been held
-    at its river landing.
+  A: After a new road made the landing hard to reach, the town moved its market to a square near a bus stop.
+  B: A new road redirected cart traffic, and sellers used permanent awnings when setting up at the square.
+  C: Buyers could reach a bus stop near the square, where sellers used permanent awnings for their stalls.
+  D: The town moved its weekly market to a paved square, and buyers could reach a nearby bus stop there.
 key: A
 support:
   quotes:
-  - The landing had become difficult to reach after a new road redirected most cart traffic.
+  - A new road redirected cart traffic, making the river landing hard to reach.
   notes:
-  - 1
   - 2
+  - 1
   - 3
 rationale:
 - type: paragraph
-  text: Choice A is correct. It gives the reason for the move and names the bus stop that improved
-    access at the new site.
+  text: Choice A is correct. It combines the landing’s access problem with the nearby bus stop at
+    the new site.
 - type: paragraph
-  text: Choice B is incorrect. The map does not explain why the market moved or how the new site improved
-    access.
+  text: Choice B is incorrect. It gives the road change and an awning detail, but not that the landing
+    became hard to reach or the buyers’ access to the new site.
 - type: paragraph
-  text: Choice C is incorrect. Awnings help sellers set up, but this choice omits why the market moved
-    and the bus stop that improved buyers’ access.
+  text: Choice C is incorrect. It describes access and an awning at the square, but does not say why
+    the market moved.
 - type: paragraph
-  text: Choice D is incorrect. It gives the cause of the landing’s access problem but does not say the
-    market moved or how the new site improved access.
+  text: Choice D is incorrect. It states the move and the bus stop, but omits why the landing became
+    hard to reach.
 distractors:
 - option: B
-  error: map-not-purpose
-  note: The map does not explain why the market moved or how the new site improved access.
+  error: reason-and-access-omitted
+  note: It gives the road change and awning detail without the landing access problem or buyers’ new access.
 - option: C
   error: reason-omitted
-  note: Awnings help sellers set up, but this choice omits why the market moved and the bus stop that
-    improved buyers’ access.
+  note: It describes access and an awning at the square, but omits why the market moved.
 - option: D
-  error: change-unexplained
-  note: It gives the cause of the landing’s access problem but does not say the market moved or how the
-    new site improved access.
+  error: cause-omitted
+  note: It states the move and bus stop, but omits why the landing became hard to reach.
