@@ -32,7 +32,7 @@ passage:
   - Marine ecologists studying patch reefs off a coastline hypothesized that a ban on fishing raises the number of fish species a reef supports, and that the gain is larger on bigger reefs, which offer more places to hide and feed. To test the idea, they counted the species on small, medium and large reefs inside a protected area and on reefs of the same three sizes in nearby open waters, then compared the averages.
 stem:
 - type: paragraph
-  text: "Which graph evidence shows that protected reefs gain more species than open-water reefs, especially at larger reef sizes?"
+  text: "Comparing the increases between adjacent reef sizes within each series, which graph evidence supports the ecologists’ hypothesis?"
 figure:
   spec: figures/sat-1-r1-q13.fig.yaml
   svg: figures/sat-1-r1-q13.svg
