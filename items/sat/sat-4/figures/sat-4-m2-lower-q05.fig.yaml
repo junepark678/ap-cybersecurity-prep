@@ -4,28 +4,28 @@ kind: function-graph
 title: Sensor response
 window:
   x:
-  - 0
-  - 5
+  - -5
+  - -1
   y:
   - 0
-  - 18
+  - 12
 grid:
   step: 1
 scale: 28
 curves:
 - id: f
-  expr: (x-2)^2+7
+  expr: -(x+3.5)^2+10
   domain:
-  - 0
-  - 5
+  - -5
+  - -1
   label:
     text: y = f(x)
-    x: '0.2'
-    y: '16'
+    x: '-4.8'
+    y: '7'
 points:
 - curve: f
-  x: 3
-  y: 8
+  x: -2.5
+  y: 9
   mark: filled
   label:
-    text: (3, 8)
+    text: (−2.5, 9)
