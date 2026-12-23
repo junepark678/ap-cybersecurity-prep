@@ -127,7 +127,9 @@ test.describe('timed modules', () => {
 
   test('each module runs its own clock to expiry, and the break between sections can be skipped', async ({ page, appUrl, shot }) => {
     test.setTimeout(90_000);
-    await page.clock.install();
+    const clockStart = new Date('2024-01-01T00:00:00.000Z');
+    await page.clock.install({ time: clockStart });
+    await page.clock.pauseAt(clockStart);
     await open(page, appUrl);
     await beginPlan(page, TITLE, 'Standard');
     const parts = [
