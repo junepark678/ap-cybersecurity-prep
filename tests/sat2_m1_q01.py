@@ -31,10 +31,10 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "student SVG disagrees with figure spec")
     # The generated description uses the visible interval, which now starts at the y-axis.
     checks.need(spec["window"]["x"][0] == 0, "description does not include x=0")
-    checks.need("(0, 3)" in item["figure"]["long_description"], "description omits the y-intercept")
+    checks.need("(0, 5)" in item["figure"]["long_description"], "description omits the y-intercept")
     checks.need(spec["curves"][0]["expr"] == f"{slope}*x+{intercept}", "line differs")
-    checks.need(slope == 2, "rationale's stated slope is not 2")
-    checks.need("slope is 2" in item["rationale"][0]["text"], "rationale omits the slope")
+    checks.need(intercept == 5 and slope == 2, "graph values changed")
+    checks.need("printed graph" in item["rationale"][0]["text"], "rationale must use the graph")
     options = checks.numeric_options(item)
     keyed = [letter for letter, value in options.items() if value == intercept]
     checks.keyed(item, keyed)
@@ -156,12 +156,12 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q04") if item is None else item
     opposite, adjacent, hypotenuse = checks.inputs(
         item, "opposite", "adjacent", "hypotenuse",
-        task=r"What is the sine of angle \(A\)?",
+        task=r"For angle \(P\), find \(\sin P\).",
         bindings=[
-            checks.bound("figure", "<<adjacent>>", "segments.ab.label"),
-            checks.bound("figure", "<<opposite>>", "segments.bc.label"),
-            checks.bound("figure", "<<hypotenuse>>", "segments.ac.label"),
-            checks.bound("figure", "Right triangle ABC", "title"),
+        checks.bound("figure", "<<adjacent>>", "segments.pq.label"),
+        checks.bound("figure", "<<opposite>>", "segments.qr.label"),
+        checks.bound("figure", "<<hypotenuse>>", "segments.pr.label"),
+        checks.bound("figure", "Sine ratio in triangle PQR", "title"),
         ],
     )
     base = ROOT / "items/sat/sat-2"
