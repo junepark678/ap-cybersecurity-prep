@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: d0bf72e9a80f276d2c5c0eeeaff6a099bdbd21ef2193e97bbe1dd30467df7ba8
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment removes grime without disturbing the softened pigment."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The mural independently agrees with and corroborates the ledger’s cove names."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The moss survives severe drying and resumes growth after gradual rewatering, indicating desiccation tolerance."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Reconstructing a documented earlier feature is restorative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The alternate route gets the courier to town, but arrival after a delay leaves timely delivery uncertain."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage presents crowding, competing views, a row-display trial, and its adoption on weekends."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Both texts support considering fish cautiously, monitoring non-target effects and comparing alternatives before routine use."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Storm damage shortened the performance, leaving the heroine’s eventual actions unresolved."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "The vote had no recorded dissent, while the undated note reports three opposing petitions without establishing their timing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Random assignment and consistent handling isolate folder type from handling differences."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily leads 20 to 18 near the window; pooled totals are 25 daily and 31 every third day."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Both increases are 36 percentage points, and the simultaneous form change prevents isolating the program’s effect."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The later copy suggests a revision, but the note does not establish whether it applied to every performance."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Specialists address missing topic labels while the catalog preserves volunteer text and marks unchecked entries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "A comma follows the interrupting attribution before the quotation resumes."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "A month-day-year date within a sentence takes commas before and after the year."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who serves as the clause’s subject, and commas set off the introductory modifying phrase."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A colon introduces the list of steps that explains the protocol."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The past counterfactual condition pairs had run with might have moved."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Would be presenting fits the present counterfactual; the singular subject director takes is."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "With neither/nor the verbs agree with the nearer subjects: singular label records, plural plots show."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Specifically introduces a restatement spelling out the preceding general conclusion."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The additional bookings enabled deposits, so consequently expresses the resulting opportunity."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "The seed recovered 34 meters away exemplifies the stated threshold."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "Accordingly introduces the conclusion drawn from the reported comparisons."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B accurately reports the hole counts, possible lower tone, and uncertainty about intent."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports the controlled equipment and duration, lower count, shifted mix, and unresolved causes."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 623c0ccbc46b86a741427ad513755387e7ac0043783c982b859dd937b8a50787
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The planner wants to test extra crossings first, so she urges postponing the decision."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She recognizes and anticipates the passage, taps along, and misses hearing it, indicating familiarity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The signed matching sketch supports design attribution, while assistants could have painted it any time from 1518 on."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "Choice C awkwardly treats execution year as a possible recipient of design attribution."}]
+- number: 4
+  answer: "D"
+  reasoning: "The local time series and wide spatial snapshots supply complementary information at different scales."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from hiding the timetable to sharing it with a child and then displaying it publicly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Inspection availability explains scheduling. The hiker detail identifies who bears most of the recreational impact."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers encounter tools, yet full work sessions still require advance booking."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "The smaller chips break the painted arcs, and waiting on the large gap protects the original brushwork."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "An isolated increase left growth unchanged. Neither trial applied salt while preventing the increase, so necessity remains open."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "A fee matching seasonal flow tracks the observed changes in dredging costs."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without a comparison group, the staff cannot tell whether the maps would have stayed flat anyway."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reaches the minimum of 25°C at 10 minutes, and both readings equal 28°C at 20 minutes."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The 1960s ratio 31/17 is above 1.8, while 12/9, 46/30 and 28/18 are all below 1.6."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Showing the scenes consecutively highlights the difference between the waiting actor’s pause and his informed sister’s response."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The comma goes inside the closing single quotation mark for the sign. The captain’s outer quotation continues."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The semicolon separates parallel clauses with the repeated verb understood. Commas set off near the bottom."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma precedes nor between independent clauses. Inverted could the historians requires no intervening commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The summaries are being read, so the passive reduced clause When read modifies them correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The object of for referring to people takes the objective relative pronoun whom."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular subject clause beginning What takes depends for a general statement in the present tense."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The work will be complete by a future date, and each costume receives both actions, requiring the future perfect passive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The single-thickness result motivates the proposed broader comparison, so Accordingly introduces a logical next step."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The final sentence qualifies the apparent benefits with alternative explanations, calling for a concessive transition."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The historian’s limited inference follows from the continued premium and lack of later diaries."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B states both the close resemblance and the limit on inferring recent shared ancestry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A gives the new bowl option, its usefulness to walking samplers, and the continuing traditional parcel option."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "A names the placement beside relevant scenes and directly explains how readers connect processes to events."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
