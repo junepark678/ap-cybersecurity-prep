@@ -45,7 +45,7 @@ options:
   A: For example,
   B: Earlier,
   C: Accordingly,
-  D: By the same evidence,
+  D: Conversely,
 key: C
 support:
   quotes:
@@ -65,10 +65,9 @@ rationale:
   text: Choice B is incorrect. The final sentence makes an inference about multiple seasons from the
     ledger; it does not move backward to an earlier event.
 - type: paragraph
-  text: 'Choice D is incorrect. The same evidence does not support both claims: the ledger supports the
-    continued fee premium across the later seasons, while surviving diaries support the claim about
-    merchants’ ranking only for the first season. The final sentence therefore draws one inference
-    from the later ledger entries and explicitly limits what can be claimed about merchants’ views.'
+  text: Choice D is incorrect. “Conversely” would signal a reverse claim about the same continuing ledger,
+    but the final sentence draws a qualified inference from that ledger and limits what it can establish
+    about merchants’ views.
 distractors:
 - option: A
   error: example-for-inference
@@ -77,5 +76,5 @@ distractors:
   error: time-shift-for-evidence-inference
   note: The sentence draws an inference from ledger entries across the seasons, not a backward shift to an earlier event.
 - option: D
-  error: overgeneralized-evidence
-  note: The final sentence infers continued commercial importance from later ledger fee premiums, then explicitly says those entries cannot establish whether merchants still considered the road busiest.
+  error: reverse-inference-for-qualified-inference
+  note: “Conversely” would signal a reverse claim about the same continuing ledger, but the final sentence draws a qualified inference from that ledger and limits what it can establish about merchants’ views.
