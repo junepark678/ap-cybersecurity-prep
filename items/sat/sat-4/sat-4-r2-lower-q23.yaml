@@ -23,52 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: logical-completion
-  concept: cradle-support-protects-and-aligns
+  task_shape: transition-choice
+  concept: cradle-design-enables-safe-scanning
   evidence_kind: physical-process-and-outcome
-  direction: two-purpose-bridge
+  direction: cause-to-effect
 passage:
   kind: text
   paragraphs:
-  - A regional history center is digitizing a collection of handwritten field diaries. Before scanning,
-    staff place each open volume in a cradle that supports its spine at a gentle angle. ______ The
-    position reduces strain on the binding while keeping both pages flat enough for clear images.
-    After each session, the diaries return to their protective boxes.
+  - A history center digitizes handwritten diaries by placing each open volume in a cradle that
+    supports its spine at a gentle angle. The cradle holds the book open without pressure on its
+    pages. ______ the binding experiences less strain while both pages stay flat for clear images.
+    After scanning, staff return each diary to its protective box.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: Staff record the diary’s date and location in the collection catalog.
-  B: Some diaries describe seasonal work, while others record journeys between towns.
-  C: A scanner converts each page into a digital image for researchers.
-  D: The cradle holds the book open without requiring staff to press on its pages.
-key: D
+  A: Nevertheless,
+  B: As a result,
+  C: For example,
+  D: By comparison,
+key: B
 support:
   quotes:
-  - The position reduces strain on the binding while keeping both pages flat enough for clear images.
+  - The cradle holds the book open without pressure on its pages.
+  - the binding experiences less strain while both pages stay flat for clear images
 rationale:
 - type: paragraph
-  text: Choice D is correct. The cradle’s support both avoids pressure on the fragile pages and
-    keeps them positioned for clear scanning, which explains the next sentence’s two effects.
+  text: Choice B is correct. Holding the diary open without pressure causes the two stated benefits,
+    so “As a result” links the cradle's function to its effects.
 - type: paragraph
-  text: Choice A is incorrect. Catalog information helps identify a diary but does not explain the
-    physical effects described next.
+  text: Choice A is incorrect. The benefits follow from the cradle's design and do not oppose the
+    fact that it holds the book open.
 - type: paragraph
-  text: Choice B is incorrect. The subject matter of the diaries does not explain how the cradle
-    affects handling or image quality.
+  text: Choice C is incorrect. The next sentence gives the consequences of the cradle's support,
+    not an example of it.
 - type: paragraph
-  text: Choice C is incorrect. Scanning explains the broad project, but it does not account for
-    the stated benefits of the cradle’s position.
+  text: Choice D is incorrect. The passage explains a causal connection within one process rather
+    than comparing the cradle with another method.
 distractors:
 - option: A
-  error: cataloging-not-positioning
-  note: Catalog information helps identify a diary but does not explain the physical effects described
-    next.
-- option: B
-  error: content-summary
-  note: The subject matter of the diaries does not explain how the cradle affects handling or image
-    quality.
+  error: cause-miscast-as-contrast
+  note: The benefits are caused by the cradle's support, rather than contrary to it.
 - option: C
-  error: general-process
-  note: Scanning explains the broad project, but it does not account for the stated benefits of
-    the cradle’s position.
+  error: consequence-miscast-as-example
+  note: The sentence explains effects of the described design, not a particular example.
+- option: D
+  error: causal-link-miscast-as-comparison
+  note: No second method is introduced for comparison.
