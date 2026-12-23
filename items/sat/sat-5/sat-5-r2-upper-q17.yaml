@@ -20,7 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517. GPT-6 Luna substantively revised the setup and explanations for #517."
 fingerprint:
   task_shape: nested-parenthetical-punctuation
   concept: paired-em-dash-boundaries-with-internal-comma
@@ -30,9 +30,8 @@ passage:
   kind: text
   paragraphs:
   - A mural team compared three cleaning solvents on test panels to find one that would lift dust
-    while leaving the paint unchanged. Only one solvent met both requirements; a second test checked
-    its safety. ______ was used for the larger trial after conservators reviewed the results and
-    recorded the test conditions.
+    while leaving the paint unchanged. The team wanted to identify a solvent suitable for a larger
+    trial, and only one met both requirements. ______ was used for the larger trial.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
@@ -49,8 +48,8 @@ support:
 rationale:
 - type: paragraph
   text: Choice A is correct. The interruption begins with an em dash and ends with a matching em
-    dash before the main verb was used. The appositive “an independent safety check” renames the
-    second test, which the passage identifies as a safety test.
+    dash before the main verb was used. The appositive “an independent safety check” is set off
+    from “a second test” with a comma.
 - type: paragraph
   text: Choice B is incorrect. A comma opens the interruption, but the em dash closes it; paired
     boundaries must match.

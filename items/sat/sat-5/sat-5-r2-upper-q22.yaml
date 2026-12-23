@@ -22,52 +22,55 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna wrote shared directions (#517).
+    GPT-6 Luna wrote shared directions (#517) and substantively revised the item for #517.
 fingerprint:
   task_shape: select-transition
-  concept: dated-maps-route-reclassification
-  evidence_kind: map-sequence
+  concept: accession-log-count-change
+  evidence_kind: matched-decade-counts
   direction: conclude-pattern
 passage:
   kind: text
   paragraphs:
-  - An archive digitized two maps of the same market district, one published before a streetcar
-    line opened and another published decades later. The earlier map labels a lane beside the station
-    as a service road; the later map labels the same route as a public street. The archive catalog
-    identifies the publication year of each map. ______
+  - A city museum's accession log lists 18 pottery fragments from the Eastbank excavation entered
+    between 1900 and 1909, and 31 pottery fragments from that same excavation entered between 1910
+    and 1919. Each figure counts entries over one ten-year interval. ______
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: Consequently, the maps document a change in how the route was classified.
-  B: In contrast, the maps document a change in how the route was classified.
-  C: Nevertheless, the maps document a change in how the route was classified.
-  D: Similarly, the maps document a change in how the route was classified.
+  A: Consequently, the log records more such fragments in the later decade.
+  B: In contrast, the log records more such fragments in the later decade.
+  C: Nevertheless, the log records more such fragments in the later decade.
+  D: Similarly, the log records more such fragments in the later decade.
 key: A
 support:
   quotes:
-  - The earlier map labels a lane beside the station as a service road; the later map labels the
-    same route as a public street.
+  - 18 pottery fragments from the Eastbank excavation entered between 1900 and 1909, and 31 pottery
+    fragments from that same excavation entered between 1910 and 1919.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The publication years and different labels establish that the same
-    route was classified differently at two points in time; consequently states that direct inference.
+  text: Choice A is correct. The log gives counts for the same excavation over two consecutive
+    ten-year intervals, and the later count is higher; consequently introduces that direct inference
+    without explaining its cause.
 - type: paragraph
-  text: Choice B is incorrect. The two dated labels build one comparison; the completion does not
-    set opposing claims against each other.
+  text: Choice B is incorrect. The two counts establish an increase over time, not opposing claims;
+    “in contrast” signals an opposition that the evidence does not provide.
 - type: paragraph
-  text: Choice C is incorrect. The passage gives no obstacle or counterclaim that the map comparison
-    must overcome.
+  text: Choice C is incorrect. The passage gives no obstacle or counterclaim that the higher later
+    count must overcome; “nevertheless” signals an unexpected concession.
 - type: paragraph
-  text: Choice D is incorrect. No second route or comparable case is introduced for a parallel claim.
+  text: Choice D is incorrect. No second site or separate comparable case is introduced for a
+    parallel claim; the two counts track one site across time.
 distractors:
 - option: B
   error: contrast-without-opposition
-  note: The two dated labels build one comparison; the completion does not set opposing claims against
-    each other.
+  note: The two counts establish an increase over time, not opposing claims; “in contrast” signals
+    an opposition that the evidence does not provide.
 - option: C
   error: concession-without-obstacle
-  note: The passage gives no obstacle or counterclaim that the map comparison must overcome.
+  note: The passage gives no obstacle or counterclaim that the higher later count must overcome;
+    “nevertheless” signals an unexpected concession.
 - option: D
   error: parallel-without-second-case
-  note: No second route or comparable case is introduced for a parallel claim.
+  note: No second site or separate comparable case is introduced for a parallel claim; the two counts
+    track one site across time.
