@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the town in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real library or council is described.
+  statement: 'The passage and the town in it are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted, and no real library or council is described. GPT-6 Luna wrote shared directions (#517).'
   registered:
     settings:
     - Brisken
@@ -35,7 +35,7 @@ passage:
   - When the roof of the old harbor library in the town of Brisken failed in 1962, many residents expected the town council to end library service in the town altogether. ______ the council voted to move the collection into the vacant post office, and within a year the new reading room was busier than the old one had ever been.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Likewise,
   B: For example,

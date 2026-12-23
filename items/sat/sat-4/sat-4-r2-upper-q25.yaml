@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: notes-synthesis
   concept: close-fingerprint-resemblance-with-inference-limit
@@ -38,9 +37,7 @@ passage:
   - Fingerprint similarity does not show that koalas and humans share a recent evolutionary ancestor.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to highlight the
-    resemblance between koala and human fingerprints and clarify what that resemblance does not
-    establish?
+  text: "Which version draws on the notes most effectively to highlight the resemblance between koala and human fingerprints and clarify what that resemblance does not establish?"
 options:
   A: Koala fingerprints closely resemble human ones, suggesting that the two species share a recent
     ancestor.

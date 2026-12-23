@@ -16,7 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: The passage and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described."
 fingerprint:
   task_shape: choose-data-to-illustrate
   concept: variable-effect-across-groups
@@ -36,7 +36,7 @@ passage:
     alt: 'Table with the columns Species and then Cool soil (days), Warm soil (days). Lupine: 21, 12; Yarrow: 14, 9; Sedge: 30, 28; Campion: 18, 17.'
 stem:
   - type: paragraph
-    text: "Which choice most effectively uses data from the table to illustrate the researchers' conclusion?"
+    text: "Which comparison in the table shows that warmer soil’s effect on sprouting time varies by species?"
 options:
   A: Lupine seeds sprouted 9 days sooner in warm soil than in cool soil, whereas sedge seeds sprouted only 2 days sooner.
   B: Sedge seeds were the slowest to sprout in both soils, needing 30 days in cool soil and 28 days in warm soil.

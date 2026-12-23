@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: evaluate-response-across-paired-claims
   concept: public-workshop-access
@@ -44,8 +43,7 @@ passage:
       where newcomers can learn about tools without occupying a full work session.
 stem:
 - type: paragraph
-  text: Based on the texts, how would the director in Text 1 most likely respond to the coordinator's
-    proposal in Text 2?
+  text: "How might the director assess the coordinator’s weekly drop-in orientation, given the director’s case for open workshop hours?"
 options:
   A: She would reject it because the coordinator's plan offers no way for newcomers to encounter the tools.
   B: She would agree it fully resolves scheduling concerns because each work session would be booked.

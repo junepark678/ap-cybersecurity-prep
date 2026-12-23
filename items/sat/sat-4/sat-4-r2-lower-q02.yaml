@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: contextual-word
   concept: temporary-light-on-decay
@@ -36,7 +37,7 @@ passage:
     seems to ______ in the fading light.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: flicker
   B: glow

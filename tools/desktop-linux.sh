@@ -25,6 +25,14 @@ case "$INPUTS/" in "$CACHE/"*) echo "the kept inputs must be outside the build d
 exec 9>"$CACHE/.lock"
 flock 9
 
+# The compiled release tree is scratch data: keep it outside the source and
+# remove it even when either locked compiler or the offline web build fails.
+COMPILED_RELEASE=
+cleanup_compiled_release() {
+  if [ -n "$COMPILED_RELEASE" ]; then rm -rf "$COMPILED_RELEASE"; fi
+}
+trap cleanup_compiled_release EXIT
+
 say() { printf '\n== %s\n' "$*"; }
 run() { podman run --rm --pull=never "$@"; }
 
@@ -70,10 +78,10 @@ prepare_cargo() {
 
 export_source() {
   rm -rf "$CACHE/src"; mkdir -p "$CACHE/src"
-  git -C "$ROOT" ls-files -z -- app schemas NOTICE.md exams/released.yaml exams/fixtures \
+  git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
   git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
-  git -C "$ROOT" diff --name-only HEAD -- app schemas NOTICE.md exams/released.yaml exams/fixtures > "$CACHE/src/CHANGED"
+  git -C "$ROOT" status --porcelain=v1 --untracked-files=all > "$CACHE/src/CHANGED"
 }
 
 step_web() {
@@ -90,14 +98,16 @@ step_web() {
 
   # Real exam releases still go through the locked compiler and council
   # checks, using reviewed render inventories from this checkout.
-  local ids=() compiled
+  local ids=()
   read -r -a ids < "$CACHE/web/released-ids"
-  compiled=$(mktemp -d "$CACHE/compiled-release.XXXXXXXX")
+  COMPILED_RELEASE=$(mktemp -d "$CACHE/compiled-release.XXXXXXXX")
   if [ "${#ids[@]}" -gt 0 ]; then
-    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$compiled")
+    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$COMPILED_RELEASE")
   fi
-  run --network=none "${mounts[@]}" -v "$compiled:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
-  rm -rf "$compiled"
+  (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.stage_plans --output "$COMPILED_RELEASE/plans")
+  run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
+  cleanup_compiled_release
+  COMPILED_RELEASE=
   local marker
   marker=$(mktemp "$CACHE/web/.success.XXXXXXXX")
   web_stamp "$(cat "$CACHE/src/REVISION")" > "$marker"
@@ -313,11 +323,12 @@ step_smoke() {
 }
 
 step_evidence() {
-  local destination=${1:?supply an empty destination path} matrix commit lock
+  local destination=${1:?supply an empty destination path} matrix commit lock changed
   matrix=${APCY_DESKTOP_MATRIX:-$(cat "$CACHE/matrix/latest")}
   commit=$(git -C "$ROOT" rev-parse HEAD)
   lock=$(git -C "$ROOT" show "$commit:app/scripts/desktop-alpine/apk.lock" | sha256sum | cut -d' ' -f1)
-  git -C "$ROOT" diff --quiet HEAD -- app schemas NOTICE.md exams/released.yaml exams/fixtures || {
+  changed=$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)
+  [ -z "$changed" ] || {
     echo "release evidence requires the clean reviewed checkout" >&2; return 1;
   }
   "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock" "$INPUTS_SHA"

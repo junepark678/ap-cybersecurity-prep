@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     people: [Vera]
 fingerprint:
@@ -39,7 +38,7 @@ passage:
     returned. The seals clustered near her, then resumed swimming.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: "What central idea about Vera’s care for the seals does the passage convey?"
 options:
   A: Vera is responsible for maintaining the aquarium’s electrical equipment.
   B: Vera attends to the seals’ surroundings and stays near them during a disruption.

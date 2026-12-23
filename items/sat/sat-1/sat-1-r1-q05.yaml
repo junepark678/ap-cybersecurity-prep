@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: complete-text-with-word
   concept: steady-source-intermittent-signal
@@ -33,7 +34,7 @@ passage:
   - Astronomers can predict the arrival of each pulse from one particular pulsar to within a fraction of a millisecond, because the star spins at a steady rate. An observer on Earth receives a signal only for the duration of each sweep of the beam across our planet; between sweeps, no signal is received. Reception is therefore ______.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Use the surrounding context to choose a precise single word or phrase for the blank that completes the text.
 options:
   A: continuous
   B: erratic

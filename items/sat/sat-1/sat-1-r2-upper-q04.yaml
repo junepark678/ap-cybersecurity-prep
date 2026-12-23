@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: 'The survey, the Orrin Karst and its ponds and every finding in the passage are invented
     for this form; no study or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna
-    (openai) revised the item following independent editorial review.'
+    (openai) revised the item following independent editorial review. GPT-6 Luna wrote shared directions (#517).'
   registered:
     settings:
     - Orrin Karst
@@ -41,7 +41,7 @@ passage:
     species did decline as salinity rose.'
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Select a single word or phrase that fits the blank and completes the text precisely.
 options:
   A: corroborate
   B: undermine

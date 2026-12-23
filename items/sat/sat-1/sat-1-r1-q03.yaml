@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and every name in it are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
   registered:
     settings:
     - Brannock Ford
@@ -35,7 +35,7 @@ passage:
   - Historians of small manufacturing towns often observe that a single employer can ______ the daily life of an entire community. In the mill town of Brannock Ford, for instance, the school day, the shopping hours and even the church bells were set to fit the mill's three shifts, and few residents arranged their lives around anything else.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Use the surrounding context to choose a precise single word or phrase for the blank that completes the text.
 options:
   A: dominate
   B: diversify

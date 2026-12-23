@@ -51,14 +51,14 @@ export async function chooseProgram(page: Page, program: string) {
 export type PlanTiming = 'Standard' | 'Time and a half' | 'Untimed';
 
 /** Choose on a form's card: its setup opens with the title focused. */
-export async function choosePlan(page: Page, title: string) {
+export async function choosePlan(page: Page, title: string, setupTitle = title) {
   await planCard(page, title).getByRole('button', { name: /^Choose / }).press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1, name: setupTitle, exact: true })).toBeFocused();
 }
 
 /** Choose a form on Home, pick its timing in the setup and Begin: the first section's intro opens. */
-export async function beginPlan(page: Page, title: string, timing: PlanTiming = 'Untimed') {
-  await choosePlan(page, title);
+export async function beginPlan(page: Page, title: string, timing: PlanTiming = 'Untimed', setupTitle = title) {
+  await choosePlan(page, title, setupTitle);
   await page.getByRole('radio', { name: timing, exact: true }).check();
   await page.getByRole('button', { name: 'Begin', exact: true }).press('Enter');
 }
@@ -82,17 +82,18 @@ export async function openReview(page: Page) {
 }
 
 /** On the review page, Next, then confirm the early end: the section ends. */
-export async function confirmEnd(page: Page) {
+export async function confirmEnd(page: Page, beforeSubmit?: () => void) {
   await page.getByRole('button', { name: 'Next', exact: true }).press('Enter');
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('checkbox').check();
+  beforeSubmit?.();
   await dialog.getByRole('button', { name: 'End Section', exact: true }).press('Enter');
 }
 
 /** End the open section from any prompt: review, Next, and the early-end confirmation. */
-export async function endSection(page: Page) {
+export async function endSection(page: Page, beforeSubmit?: () => void) {
   await openReview(page);
-  await confirmEnd(page);
+  await confirmEnd(page, beforeSubmit);
 }
 
 /** Leave from the frame: More, Leave Attempt, its acknowledgment and Leave Attempt. Back to Home unless `stay`. */

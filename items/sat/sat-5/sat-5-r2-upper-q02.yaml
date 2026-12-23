@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: complete-with-word
   concept: familiar-setting-dislocation
@@ -36,7 +37,7 @@ passage:
     ______, as if ordinary routines have slipped out of alignment.'
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Select a single word or phrase that fits the blank and completes the text precisely.
 options:
   A: nostalgic
   B: ominous

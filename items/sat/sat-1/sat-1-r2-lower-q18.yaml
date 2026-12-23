@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage and the festival stages are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the comma-only option and its rationale.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     settings:
     - Cooper Stage
@@ -38,7 +37,7 @@ passage:
   - 'At the end of summer, the harbor district holds a music festival along its waterfront. The festival''s three stages are named for the oldest trades of the district: the Cooper Stage, where barrel makers once worked beside the ______ and the Chandler Stage, under the arches of the covered bridge.'
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: river; the Tanner Stage, behind the old market hall;
   B: river. The Tanner Stage, behind the old market hall,

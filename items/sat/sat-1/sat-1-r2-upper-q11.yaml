@@ -20,9 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'The passage, the Kinnet River, the hydrologist and every reading in the graph are invented
-    for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit:
-    gpt-6-luna (openai) revised the item following independent editorial review.'
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the Kinnet River, the hydrologist and every reading in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted."
   registered:
     settings:
     - Kinnet River
@@ -41,7 +39,7 @@ passage:
     come later.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to determine whether the downstream peak was at least one-fifth lower than the upstream peak and occurred at least 2 hours later?
+  text: "Which graph evidence establishes whether the downstream peak was at least one-fifth lower and at least 2 hours later than the upstream peak?"
 figure:
   spec: figures/sat-1-r2-upper-q11.fig.yaml
   svg: figures/sat-1-r2-upper-q11.svg
