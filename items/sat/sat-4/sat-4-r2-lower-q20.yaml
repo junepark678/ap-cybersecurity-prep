@@ -44,15 +44,15 @@ options:
 key: C
 support:
   quotes:
-  - the harbor map was ______ to show the newly built rail spur.
+  - Before the exhibit opened, the later map was ______ to show the newly built rail spur.
   convention: passive-verb-form
 rationale:
 - type: paragraph
-  text: Choice C is correct. The passive construction ‘was revised’ uses the past participle ‘revised’ after the auxiliary ‘was.’
+  text: Choice C is correct. The later map receives the revision, so the sentence needs the passive ‘was revised.’ ‘Was revising’ would be an active progressive construction that makes the map the agent doing the revising.
 - type: paragraph
   text: Choice A is incorrect. ‘Revise’ is the base form and does not complete the passive construction after ‘was.’
 - type: paragraph
-  text: Choice B is incorrect. ‘Revising’ is a present participle, not the past participle required after ‘was.’
+  text: "Choice B is incorrect. ‘Was revising’ is active progressive: it would make the map the agent doing the revising. Here the map receives the revision, so the passive ‘was revised’ is needed."
 - type: paragraph
   text: Choice D is incorrect. ‘Revises’ is a present-tense form, not the past participle needed after ‘was.’
 distractors:
@@ -61,7 +61,7 @@ distractors:
   note: ‘Revise’ is the base form and does not complete the passive construction after ‘was.’
 - option: B
   error: present-participle-instead-of-past-participle
-  note: ‘Revising’ is a present participle, not the past participle required after ‘was.’
+  note: ‘Was revising’ makes the map the agent doing the revising; the context requires the map to receive the revision, as in the passive ‘was revised.’
 - option: D
   error: present-tense-instead-of-past-participle
   note: ‘Revises’ is a present-tense form, not the past participle needed after ‘was.’

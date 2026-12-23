@@ -34,14 +34,12 @@ passage:
     apply the coating to half of a set of identical panels and leave the other half untreated. They
     place all panels under the same lamp for twenty minutes. The coated panels warm more slowly
     than the untreated panels. After the lamp is switched off, both groups cool at similar rates.
-    The results suggest the coating affects heat gain during illumination, but offer no evidence
-    that it slows heat loss afterward.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the experiment?
 options:
   A: The coating prevented any temperature change in the panels.
-  B: The coating slowed warming under the lamp, but not cooling afterward.
+  B: The coating slowed warming, with no clear cooling-rate difference.
   C: Untreated panels cooled more slowly after the lamp was switched off.
   D: The coating kept greenhouse crops warm on every night.
 key: B
@@ -54,13 +52,15 @@ support:
 rationale:
 - type: paragraph
   text: Choice B is correct. Identical panels were split into coated and untreated groups under
-    the same lamp. The coating slowed heat gain during illumination, but the experiment found no
-    difference in heat loss after the lamp was turned off.
+    the same lamp. The coated panels warmed more slowly, while the groups' similar cooling rates
+    show no clear cooling difference. Similar rates do not prove identical rates or rule out a
+    small effect.
 - type: paragraph
   text: Choice A is incorrect. The coated panels warmed under the lamp and cooled after it was switched
     off.
 - type: paragraph
-  text: Choice C is incorrect. The passage reports similar cooling rates for the two groups.
+  text: Choice C is incorrect. It claims untreated panels cooled more slowly, but the passage gives
+    no cooling-rate ordering; it reports only similar rates.
 - type: paragraph
   text: Choice D is incorrect. The experiment compared panels under a lamp, not nighttime temperatures
     for crops.
@@ -69,8 +69,8 @@ distractors:
   error: overstates-effect
   note: The coated panels warmed under the lamp and cooled after it was switched off.
 - option: C
-  error: reverses-comparison
-  note: The passage reports no difference in cooling rates, so this reverses the result.
+  error: unsupported-comparison
+  note: The passage gives no cooling-rate ordering. Similar rates do not show that untreated panels cooled more slowly.
 - option: D
   error: unsupported-generalization
   note: The experiment compared panels under a lamp, not nighttime temperatures for crops.
