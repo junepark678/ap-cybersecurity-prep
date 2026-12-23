@@ -15,17 +15,16 @@ slot:
 stem:
   - type: paragraph
     text: >-
-      The function \(f\) has \(f(0)=0\) and derivative \(f'(x)=\frac{1}{1+9x^2}\) for all real \(x\).
+      Let \(F(x)=\sum_{n=1}^{\infty}\frac{x^n}{n^2}\) for \(-1 < x < 1\), and define
+      \(H(x)=\frac{F(x)+F(-x)}{2}\).
 params:
-  f_init: 0
   one: 1
-  q_coef: 9
-  q_pow: 2
+  two: 2
 bindings:
   - in: stem
     text: >-
-      The function \(f\) has \(f(<<f_init>>)=<<f_init>>\) and derivative
-      \(f'(x)=\frac{<<one>>}{<<one>>+<<q_coef>>x^<<q_pow>>}\) for all real \(x\).
+      Let \(F(x)=\sum_{n=<<one>>}^{\infty}\frac{x^n}{n^<<two>>}\) for \(-<<one>> < x < <<one>>\),
+      and define \(H(x)=\frac{F(x)+F(-x)}{<<two>>}\).
 parts:
   - part: a
     slot:
@@ -41,95 +40,90 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          A student proposes \((-9)^n x^{2n+1}\), for \(n=0,1,\ldots\), as the general term of
-          the Maclaurin series for \(f\). Correct the proposed general term. Justify your
-          correction by integrating a geometric series and explain how \(f(0)=0\) is used.
-    task: Correct the proposed general term
+          Find the Maclaurin series for \(xH'(x)\). Give a general term and its starting index.
+          Justify your result using the series for \(F\).
+    task: Find the Maclaurin series for \(xH'(x)\)
     skeleton: >-
-      Diagnose a missing factor in a proposed Maclaurin term by integrating a geometric expansion
-      of the derivative and using the initial value.
-    bindings:
-      - in: stem
-        text: >-
-          A student proposes \((-<<q_coef>>)^n x^{<<q_pow>>n+<<one>>}\), for
-          \(n=<<f_init>>,<<one>>,\ldots\), as the general term of the Maclaurin series for \(f\).
-      - {in: stem, text: 'explain how \(f(<<f_init>>)=<<f_init>>\) is used'}
+      Average a power series with its reflection, differentiate the surviving terms, and
+      multiply by the variable.
     answer:
-      text: '\(f(x) = \sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}\)'
+      text: '\(xH''(x) = \sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\)'
     solution:
       - type: paragraph
         text: >-
-          When \(|x|<\frac{1}{3}\), the ratio \(-9x^2\) has absolute value less than one, so
-          \(f'(x)=\sum_{n=0}^{\infty}(-9x^2)^n\). Inside this interval the power series may be
-          integrated term by term from \(0\) to \(x\).
-      - type: math-display
-        tex: 'f(x)=f(0)+\int_0^x f''(u)\,du=\sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}'
+          The coefficient of \(x^n\) in the average is \((1+(-1)^n)/(2n^2)\).
+          This coefficient is zero for odd \(n\) and \(1/n^2\) for even \(n\).
+          Thus \(H(x)=\sum_{n=1}^{\infty}x^{2n}/(2n)^2\).
       - type: paragraph
         text: >-
-          Integrating \(u^{2n}\) introduces the divisor \(2n+1\) missing from the proposal.
-          The initial value makes the constant term zero.
+          For \(|x|<1\), differentiate term by term. The derivative of the term with exponent
+          \(2n\) is \(x^{2n-1}/(2n)\). Multiplying by \(x\) gives
+          \(\sum_{n=1}^{\infty}x^{2n}/(2n)\).
     methods:
-      - name: integrate-the-geometric-series
-        summary: Expand the derivative geometrically and integrate from zero to obtain the corrected term.
+      - name: average-and-differentiate
+        summary: Cancel the odd powers, differentiate inside the radius, and multiply by \(x\).
     space:
       pages: 1
-      fits: Three lines for the expansion, the integral, and the correction.
+      fits: Room for the average, the derivative, and the indexed sum.
     rubric:
       - id: a1
         skill_group: 2.C-2.E
         kind: setup
         earns: >-
-          Writes the geometric expansion of \(f'\) with ratio \(-9x^2\) and gives a valid
-          open interval for that expansion by imposing \(|-9x^2|<1\).
-        not_earned: Uses \(9x^2\) as the ratio or claims the expansion holds for every real \(x\).
-        setup: '\(f''(x)=\sum_{n=0}^{\infty}(-9x^2)^n\) for \(|x|<\frac{1}{3}\).'
-        methods: [integrate-the-geometric-series]
+          Shows why odd powers cancel and even powers survive with their original coefficients.
+        not_earned: >-
+          The parity or surviving coefficient is incorrect.
+        setup: '\(H(x)=\sum_{n=1}^{\infty}\frac{1+(-1)^n}{2n^2}x^n\).'
+        methods: [average-and-differentiate]
         examples:
           earning:
-            response: '\(f''(x)=\sum_{n=0}^{\infty}(-9x^2)^n\) for \(|x|<\frac{1}{3}\).'
+            response: >-
+              \((1+(-1)^n)/(2n^2)\) is zero for odd \(n\) and \(1/n^2\) for even \(n\).
             verdict: >-
-              Earned: The ratio and its domain give the geometric representation.
+              Earned: Shows why odd powers cancel and even powers survive with their original coefficients.
           not_earning:
-            response: '\(f''(x)=\sum_{n=0}^{\infty}(9x^2)^n\) for \(|x|<\frac{1}{3}\).'
+            response: >-
+              All terms cancel because the input of the second series is \(-x\).
             verdict: >-
-              Not earned: The signs of the odd-index terms are incorrect.
+              Not earned: The parity or surviving coefficient is incorrect.
       - id: a2
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Integrates the power series term by term inside its radius, showing where the divisor
-          \(2n+1\) comes from and using \(f(0)=0\) to remove the integration constant.
-        not_earned: Raises the exponent without dividing or leaves the constant undetermined.
-        methods: [integrate-the-geometric-series]
-        depends: {rule: follows, point: a1}
+          Differentiates the surviving terms correctly inside the radius and multiplies the derivative by \(x\).
+        not_earned: >-
+          The derivative or the multiplication by \(x\) is missing.
+        methods: [average-and-differentiate]
         examples:
           earning:
             response: >-
-              Inside the radius, \(\int_0^x u^{2n}\,du=x^{2n+1}/(2n+1)\).
-              Integrating the series from \(0\) gives \(f(x)-f(0)=f(x)\).
+              For \(|x|<1\), \(x\frac{d}{dx}(x^{2n}/(2n)^2)=x^{2n}/(2n)\).
             verdict: >-
-              Earned: The integral accounts for the divisor and the zero constant.
+              Earned: Differentiates the surviving terms correctly inside the radius and multiplies the derivative by \(x\).
           not_earning:
-            response: '\(\int_0^x u^{2n}\,du=x^{2n+1}\).'
+            response: >-
+              \(xH(x)\) has terms \(x^{2n-1}/(2n)\).
             verdict: >-
-              Not earned: The power rule requires division by the new exponent.
+              Not earned: The derivative or the multiplication by \(x\) is missing.
       - id: a3
         skill_group: 4.A-4.E
         kind: notation
         earns: >-
-          Gives \(\frac{(-9)^n x^{2n+1}}{2n+1}\) with \(n=0,1,\ldots\), or gives an
-          equivalent indexed term or sum.
-        not_earned: Leaves the starting index unspecified or repeats the term from the proposal.
-        methods: [integrate-the-geometric-series]
+          States the correct general term with a valid starting index, or an equivalent series.
+        not_earned: >-
+          The starting index gives an undefined term or omits the first term.
+        methods: [average-and-differentiate]
         examples:
           earning:
-            response: '\(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n=0,1,\ldots\).'
+            response: >-
+              \(\sum_{n=1}^{\infty}\frac{x^{2n}}{2n}\).
             verdict: >-
-              Earned: The corrected term includes its range of indices.
+              Earned: States the correct general term with a valid starting index, or an equivalent series.
           not_earning:
-            response: '\(\frac{(-9)^n x^{2n+1}}{2n+1}\) for \(n=1,2,\ldots\).'
+            response: >-
+              \(\sum_{n=0}^{\infty}\frac{x^{2n}}{2n}\).
             verdict: >-
-              Not earned: The index range omits the linear term.
+              Not earned: The starting index gives an undefined term or omits the first term.
   - part: b
     slot:
       strand: u10-interval
@@ -144,107 +138,100 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Substitute \(x=\frac{t-2}{3}\) into the corrected series. Find the interval of absolute
-          convergence in \(t\). At each boundary of that interval, determine whether the
-          transformed series converges conditionally or diverges. Justify your conclusions.
-    task: Find the interval of absolute convergence in \(t\)
+          Find the set of real numbers \(t\) for which the Maclaurin series for \(xH'(x)\)
+          converges at both \(x=t\) and \(x=t-1\).
+          Justify your answer, including whether each boundary of your interval belongs to the set.
+    task: Find the set of real numbers \(t\)
     skeleton: >-
-      Determine absolute convergence after an affine substitution and classify both boundaries
-      by testing the signed and absolute series.
-    params:
-      t_center: 2
-      t_scale: 3
+      Intersect the convergence domains for two evaluations and check the series that
+      controls exclusion at each boundary.
     bindings:
-      - {in: stem, text: '\(x=\frac{t-<<t_center>>}{<<t_scale>>}\)'}
+      - {in: stem, text: 'at both \(x=t\) and \(x=t-<<one>>\)'}
     answer:
-      text: 'The interval of absolute convergence is \((1,3)\). Both endpoints converge conditionally.'
-      interval: ['1', '3']
+      text: 'Both series converge exactly on \((0,1)\).'
+      interval: ['0', '1']
     solution:
       - type: paragraph
         text: >-
-          After substitution the term is \(\frac{(-1)^n(t-2)^{2n+1}}{3(2n+1)}\). For \(t\ne2\)
-          the absolute ratio of successive terms tends to \((t-2)^2\). The series converges
-          absolutely for \(|t-2|<1\) and diverges for \(|t-2|>1\). At \(t=2\) all terms are zero.
+          For a nonzero input \(u\), the ratio of successive term magnitudes in the
+          series for \(xH'(x)\) tends to \(u^2\). The series converges absolutely for
+          \(|u|<1\), including \(u=0\) where all terms vanish, and diverges for \(|u|>1\).
       - type: paragraph
         text: >-
-          At \(t=1\) and \(t=3\), the terms are \(-\frac{(-1)^n}{3(2n+1)}\) and
-          \(\frac{(-1)^n}{3(2n+1)}\), respectively. Both alternate with magnitudes decreasing to
-          zero, so both series converge by the alternating series test.
+          The two interior conditions are \(-1<t<1\) and \(0<t<2\).
+          They hold simultaneously on \((0,1)\). Outside \([0,1]\) at least one
+          input has magnitude greater than one.
       - type: paragraph
         text: >-
-          For either endpoint the ratio of the magnitude to \(1/n\) tends to \(1/6\) as
-          \(n\to\infty\). Limit comparison with the harmonic series shows that the absolute
-          series diverges at both endpoints. Thus both converge conditionally, and the interval
-          of absolute convergence is \((1,3)\).
+          At \(t=0\) the shifted input is \(-1\), and at \(t=1\) the unshifted input is \(1\).
+          In each case that series is \(\sum_{n=1}^{\infty}1/(2n)\), which diverges
+          as half the harmonic series. The other series has input zero at each
+          boundary and converges, so neither boundary qualifies.
     methods:
-      - name: transformed-series-and-endpoints
-        summary: Use the ratio test on the transformed term, then test signs and magnitudes at both boundaries.
+      - name: intersect-and-test
+        summary: Apply the interior convergence test to both inputs and test the active boundary at each end.
     space:
       pages: 1
-      fits: Room for the absolute ratio, the interval, and the two tests at the boundaries.
+      fits: Room for the ratio, the two inequalities, and the boundary substitutions.
     rubric:
       - id: b1
         skill_group: 3.B-3.D
         kind: setup
         earns: >-
-          Sets up an absolute ratio or root test for the transformed term, or uses the preserved
-          power series radius after integration with the stated substitution.
-        not_earned: Uses a signed ratio or computes only the radius in the original variable.
-        setup: >-
-          \(\lim_{n\to\infty}\frac{(t-2)^2(2n+1)}{2n+3}\) for \(t\ne2\), or an equivalent
-          convergence criterion in \(t\).
-        methods: [transformed-series-and-endpoints]
+          Justifies convergence for \(|u|<1\) and divergence for \(|u|>1\) for a single input \(u\), including convergence at zero.
+        not_earned: >-
+          The convergence reasoning is incomplete or applies a test incorrectly.
+        setup: 'For \(u\ne0\), the ratio of successive term magnitudes tends to \(u^2\).'
+        methods: [intersect-and-test]
         examples:
           earning:
-            response: '\(\lim_{n\to\infty}\frac{|t-2|^2(2n+1)}{2n+3}\) for \(t\ne2\).'
+            response: >-
+              The ratio limit is \(u^2\) for \(u\ne0\), and the terms at zero all vanish.
             verdict: >-
-              Earned: The limit uses the absolute ratio of consecutive transformed terms.
+              Earned: Justifies convergence for \(|u|<1\) and divergence for \(|u|>1\) for a single input \(u\), including convergence at zero.
           not_earning:
-            response: '\(\lim_{n\to\infty}-\frac{(t-2)^2(2n+1)}{2n+3}\).'
+            response: >-
+              The ratio limit is \(u\), so all negative inputs converge.
             verdict: >-
-              Not earned: The signed ratio omits the absolute value required by the test.
+              Not earned: The convergence reasoning is incomplete or applies a test incorrectly.
       - id: b2
         skill_group: 3.B-3.D
         kind: procedure
         earns: >-
-          Derives \(1<t<3\) as the interior of absolute convergence, including the center,
-          and rules out convergence beyond the two boundaries.
-        not_earned: Gives only an interval in \(x\) or solves the inequality incorrectly.
-        methods: [transformed-series-and-endpoints]
-        depends: {rule: follows, point: b1}
+          Intersects the two interior conditions to give \(0<t<1\) and rules out \(t<0\) and \(t>1\).
+        not_earned: >-
+          The two convergence conditions must hold simultaneously.
+        methods: [intersect-and-test]
         examples:
           earning:
             response: >-
-              The absolute ratio limit is \((t-2)^2\) for \(t\ne2\). It is less than one on
-              \(1<t<3\) and greater than one outside \([1,3]\). At the center the sum is zero.
+              \(|t|<1\) and \(|t-1|<1\) overlap on \((0,1)\). Below zero or above one at least one magnitude exceeds one.
             verdict: >-
-              Earned: The interior, exterior, and center are handled.
+              Earned: Intersects the two interior conditions to give \(0<t<1\) and rules out \(t<0\) and \(t>1\).
           not_earning:
-            response: '\((t-2)^2<1\) gives \(-1<t<1\).'
+            response: >-
+              Either inequality suffices, giving \((-1,2)\).
             verdict: >-
-              Not earned: The interval must be translated to the center \(t=2\).
+              Not earned: The two convergence conditions must hold simultaneously.
       - id: b3
         skill_group: 3.B-3.D
         kind: justification
         earns: >-
-          Classifies both endpoints as conditional by showing alternating signs with decreasing
-          magnitudes tending to zero and showing divergence of the absolute series by limit
-          comparison or an equivalent valid argument. Concludes absolute convergence on \((1,3)\).
-        not_earned: Checks just one endpoint, omits the absolute series test, or includes an endpoint in the absolute interval.
-        methods: [transformed-series-and-endpoints]
+          Identifies the shifted series at the left boundary and the unshifted series at the right boundary, and excludes both by harmonic divergence.
+        not_earned: >-
+          At least one boundary is unsupported or classified incorrectly.
+        methods: [intersect-and-test]
         examples:
           earning:
             response: >-
-              At \(t=1,3\), the terms are opposite in sign at each index and alternate with
-              magnitudes \(1/[3(2n+1)]\) decreasing to zero. Since \(n/[3(2n+1)]\to1/6\),
-              the harmonic limit comparison gives divergence of both absolute series.
-              Both endpoints are conditional, so the absolute interval is \((1,3)\).
+              At \(t=0\), \(t-1=-1\), and at \(t=1\), the unshifted input is \(1\). The respective series both equal \(\sum 1/(2n)\), so both boundaries are excluded.
             verdict: >-
-              Earned: Both convergence tests apply to each endpoint.
+              Earned: Identifies the shifted series at the left boundary and the unshifted series at the right boundary, and excludes both by harmonic divergence.
           not_earning:
-            response: The endpoint series alternate with magnitudes decreasing to zero, so both are conditional.
+            response: >-
+              The series at input \(-1\) alternates, so \(t=0\) is included.
             verdict: >-
-              Not earned: The alternating test establishes convergence but does not settle absolute convergence.
+              Not earned: At least one boundary is unsupported or classified incorrectly.
   - part: c
     slot:
       strand: u10-alt-error
@@ -259,97 +246,102 @@ parts:
     stem:
       - type: paragraph
         text: >-
-          Approximate \(f(\frac{1}{6})\) by adding the first several nonzero terms of its Maclaurin
-          series. Find the fewest terms for which the magnitude of the next term certifies an
-          absolute error strictly less than \(\frac{1}{1000}\). Explain why this bound applies
-          and why a shorter sum cannot be certified by the same bound.
-    task: Find the fewest terms for which the magnitude of the next term certifies an absolute error
+          Use the sum of the first \(2\) terms of the series for \(F(-\frac{1}{3})\) and the
+          error in that approximation. Find the integer \(k\) satisfying
+          \(\frac{k}{100}<F(-\frac{1}{3})<\frac{k+1}{100}\).
+          Justify both strict inequalities.
+    task: Find the integer \(k\) satisfying \(\frac{k}{100}<F(-\frac{1}{3})<\frac{k+1}{100}\)
     skeleton: >-
-      Choose the shortest partial sum whose next-term bound satisfies a strict tolerance and
-      verify the hypotheses of the remainder theorem.
+      Enclose the target with a signed remainder bound for a fixed partial sum,
+      then identify the unique interval between consecutive hundredths containing it.
     params:
-      c_den: 6
-      c_tol_den: 1000
+      input_den: 3
+      grid_den: 100
     bindings:
-      - {in: stem, text: 'Approximate \(f(\frac{<<one>>}{<<c_den>>})\)'}
-      - {in: stem, text: 'absolute error strictly less than \(\frac{<<one>>}{<<c_tol_den>>}\)'}
+      - in: stem
+        text: 'first \(<<two>>\) terms of the series for \(F(-\frac{<<one>>}{<<input_den>>})\)'
+      - in: stem
+        text: '\(\frac{k}{<<grid_den>>}<F(-\frac{<<one>>}{<<input_den>>})<\frac{k+<<one>>}{<<grid_den>>}\)'
     answer:
-      text: 'Three terms. The next-term bounds for three and two terms are \(\frac{1}{2688}<\frac{1}{1000}<\frac{1}{480}\).'
-      value: '3'
+      text: '\(k=-31\), since \(-\frac{31}{100}<-\frac{301}{972}<F(-\frac{1}{3})<-\frac{11}{36}<-\frac{30}{100}\).'
+      value: '-31'
     solution:
       - type: paragraph
         text: >-
-          At \(x=\frac{1}{6}\) the terms have signs \((-1)^n\) and magnitudes
-          \(b_n=\frac{1}{6(2n+1)4^n}\). The denominator increases without bound, so the
-          magnitudes decrease to zero. After retaining the first \(k\) terms, with indices
-          \(0,\ldots,k-1\), the alternating series remainder bound is \(b_k\).
-      - type: math-display
-        tex: 'b_3=\frac{1}{2688}<\frac{1}{1000}<\frac{1}{480}=b_2'
+          The first two terms sum to \(S_2=-1/3+1/36=-11/36\).
+          The signed first omitted term is \(-1/243\).
       - type: paragraph
         text: >-
-          Three terms meet the tolerance. Since the bounds decrease with the number of retained
-          terms, the two-term bound and every earlier bound are too large to certify it.
+          The terms alternate and their magnitudes \(1/(3^n n^2)\) decrease strictly to zero.
+          The alternating series remainder has the sign of the first omitted term and
+          magnitude strictly smaller than its magnitude. Hence
+          \(-301/972=S_2-1/243<F(-1/3)<S_2=-11/36\).
+      - type: paragraph
+        text: >-
+          Since \(30100<31\cdot972=30132\) and \(11\cdot100>30\cdot36\), the bounds
+          lie strictly between \(-31/100\) and \(-30/100\). Therefore \(k=-31\).
+          The open intervals between consecutive hundredths are disjoint, so this integer is unique.
     methods:
-      - name: first-omitted-term
-        summary: Compare the two successive omitted-term magnitudes that straddle the tolerance.
+      - name: signed-remainder-enclosure
+        summary: Use the sign and size of the omitted term to enclose the value between consecutive hundredths.
     space:
       pages: 1
-      fits: Room for the term formula, the remainder test, and the two comparisons.
+      fits: Room for the partial sum, the signed remainder, and the comparisons.
     rubric:
       - id: c1
         skill_group: 1.E-1.F
         kind: procedure
         earns: >-
-          Evaluates the magnitude of the first omitted term for both the two-term and three-term
-          sums as \(1/480\) and \(1/2688\), respectively, or gives equivalent exact values.
-        not_earned: Uses the last retained term as either bound or swaps the two bounds.
-        methods: [first-omitted-term]
+          Computes \(S_2=-11/36\) and the signed first omitted term \(-1/243\).
+        not_earned: >-
+          The partial sum or the first omitted term is incorrect.
+        methods: [signed-remainder-enclosure]
         examples:
           earning:
             response: >-
-              With two terms the first omitted magnitude is \(b_2=1/480\).
-              With three terms it is \(b_3=1/2688\).
+              \(S_2=-1/3+1/36\), and the third term is \((-1/3)^3/9=-1/243\).
             verdict: >-
-              Earned: Both bounds use the correct omitted index.
+              Earned: Computes \(S_2=-11/36\) and the signed first omitted term \(-1/243\).
           not_earning:
-            response: The three-term sum has next-term bound \(b_2=1/480\).
+            response: >-
+              The first omitted term is \(1/36\).
             verdict: >-
-              Not earned: That is the third term, which is already retained.
+              Not earned: The partial sum or the first omitted term is incorrect.
       - id: c2
         skill_group: 3.B-3.D
         kind: answer
         earns: >-
-          Concludes that three terms are needed by showing \(b_3<1/1000\) and \(b_2\ge 1/1000\),
-          then using the decreasing bounds to exclude every shorter sum.
-        not_earned: States three terms without addressing shorter sums or treats equality as meeting the strict tolerance.
-        methods: [first-omitted-term]
-        depends: {rule: requires, point: c1}
+          Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
+        not_earned: >-
+          The comparison fails to establish both required inequalities.
+        methods: [signed-remainder-enclosure]
         examples:
           earning:
-            response: '\(b_3<1/1000<b_2\). Since the bounds decrease, three terms are the minimum.'
+            response: >-
+              \(-31/100<-301/972<F(-1/3)<-11/36<-30/100\), so \(k=-31\).
             verdict: >-
-              Earned: The comparisons certify success and minimality.
+              Earned: Uses a justified enclosure to compare with both hundredths and concludes \(k=-31\).
           not_earning:
-            response: '\(b_3<1/1000\), so three terms are the minimum.'
+            response: >-
+              \(F(-1/3)<-30/100\), so \(k=-31\).
             verdict: >-
-              Not earned: This proves sufficiency alone.
+              Not earned: The comparison fails to establish both required inequalities.
       - id: c3
         skill_group: 3.E-3.G
         kind: justification
         earns: >-
-          Shows that at \(x=\frac{1}{6}\) the terms alternate and have magnitudes decreasing to zero,
-          and connects these facts to the alternating series remainder bound.
-        not_earned: Gives a next-term bound without checking monotonicity or the limit of the magnitudes.
-        methods: [first-omitted-term]
+          Checks alternation and decreasing magnitudes tending to zero, then uses both the sign and size of the remainder.
+        not_earned: >-
+          The explanation omits a hypothesis or fails to determine the direction of the error.
+        methods: [signed-remainder-enclosure]
         examples:
           earning:
             response: >-
-              The factor \((-1)^n\) alternates. The positive denominator \(6(2n+1)4^n\)
-              increases without bound, so the magnitudes decrease to zero. The remainder is
-              bounded in magnitude by the first omitted magnitude.
+              The magnitudes \(1/(3^n n^2)\) decrease strictly to zero, and signs alternate. The third term is negative, so \(-1/243<F(-1/3)-S_2<0\).
             verdict: >-
-              Earned: All conditions for the claimed remainder bound are checked.
+              Earned: Checks alternation and decreasing magnitudes tending to zero, then uses both the sign and size of the remainder.
           not_earning:
-            response: The signs alternate, so the next term bounds the error.
+            response: >-
+              The signs alternate, so the error has magnitude less than \(1/243\).
             verdict: >-
-              Not earned: Alternating signs alone do not justify the bound.
+              Not earned: The explanation omits a hypothesis or fails to determine the direction of the error.
