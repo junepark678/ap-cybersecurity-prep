@@ -168,8 +168,11 @@ def pilot_markdown(form: str) -> str:
             for line in ("gpt-astra", "gpt-terra")
         }
 
-        def med(vals: list[int]) -> int:
-            return vals[len(vals) // 2]
+        def med(vals: list[int]) -> float:
+            middle = len(vals) // 2
+            if len(vals) % 2:
+                return float(vals[middle])
+            return (vals[middle - 1] + vals[middle]) / 2
 
         outliers = sum(
             s["seconds"] > 1.5 * slot["seconds"]
