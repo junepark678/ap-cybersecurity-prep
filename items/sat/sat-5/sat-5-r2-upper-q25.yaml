@@ -29,8 +29,7 @@ fingerprint:
   direction: connect-contribution-to-use
 passage:
   kind: notes
-  lead: 'A student is writing a short historical profile of a community archive and wants to show
-    how volunteers’ work helps historians study hiring practices:'
+  lead: 'The student is writing a short historical profile of a community archive:'
   notes:
   - The project began in 2019 to preserve accounts of work at a decommissioned harbor.
   - Volunteers transcribe recorded interviews with former dockworkers and tag references to job
@@ -39,14 +38,17 @@ passage:
   - The archive has collected 86 interviews from three waterfront neighborhoods.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish this
-    goal?
+  text: Which choice most effectively uses the notes to explain how volunteers’ work helps historians
+    compare hiring practices?
 options:
-  A: Volunteers’ interview transcripts and job tags let historians compare hiring across occupations.
-  B: The harbor archive holds 86 interviews gathered from three waterfront neighborhoods.
-  C: Volunteers transcribe recorded interviews with former dockworkers and tag references to job
-    roles.
-  D: Since 2019, volunteers have helped preserve accounts of work at the decommissioned harbor.
+  A: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
+    practices across occupations.
+  B: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
+    practices across the three waterfront neighborhoods.
+  C: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
+    practices within a single occupation.
+  D: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
+    practices over time.
 key: A
 support:
   quotes:
@@ -57,27 +59,24 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice A is correct. This combines the volunteers’ specific work with the historians’ use
-    of the tagged passages to compare hiring practices.
+  text: Choice A is correct. The notes link volunteers’ transcription and job-role tagging to historians’
+    comparison of hiring practices across occupations. The other choices change the stated comparison
+    to neighborhoods, one occupation, or a timeline.
 - type: paragraph
-  text: Choice B is incorrect. This gives the collection’s size and reach but omits what volunteers
-    do and how historians use the material.
+  text: Choice B is incorrect. The notes specify a comparison across occupations; the neighborhoods
+    describe where interviews were collected, not the hiring comparison.
 - type: paragraph
-  text: Choice C is incorrect. This states the volunteer procedure but omits the comparison historians
-    make with the tagged passages.
+  text: Choice C is incorrect. The notes compare hiring across occupations, not within one occupation.
 - type: paragraph
-  text: Choice D is incorrect. This gives the project’s general purpose and duration but not the
-    transcription and tagging work or its research use.
+  text: Choice D is incorrect. The notes give no time-based comparison; 2019 is when the project began.
 distractors:
 - option: B
-  error: scale-without-method-or-use
-  note: This gives the collection’s size and reach but omits what volunteers do and how historians
-    use the material.
+  error: collection-location-as-comparison
+  note: The neighborhoods describe where interviews were collected, not the hiring comparison, which
+    the notes place across occupations.
 - option: C
-  error: method-without-research-use
-  note: This states the volunteer procedure but omits the comparison historians make with the tagged
-    passages.
+  error: comparison-scope-narrowed
+  note: The notes compare hiring across occupations, not within one occupation.
 - option: D
-  error: background-without-specific-contribution
-  note: This gives the project’s general purpose and duration but not the transcription and tagging
-    work or its research use.
+  error: unsupported-time-comparison
+  note: The notes give no time-based comparison; 2019 marks the project’s start.
