@@ -60,8 +60,7 @@ rationale:
   text: Choice C is incorrect. A semicolon must join independent clauses, but which explains why
     is a dependent relative clause and cannot stand after the semicolon.
 - type: paragraph
-  text: Choice D is incorrect. After a comma, the supplementary relative clause requires which;
-    that does not introduce this nonrestrictive clause.
+  text: Choice D is incorrect. In “that explains why,” that is a demonstrative pronoun introducing an independent clause, so the comma creates a comma splice.
 distractors:
 - option: A
   error: comma-splice
@@ -73,5 +72,4 @@ distractors:
     clause and cannot stand after the semicolon.
 - option: D
   error: that-in-supplementary-clause
-  note: After a comma, the supplementary relative clause requires which; that does not introduce
-    this nonrestrictive clause.
+  note: In “that explains why,” that is a demonstrative pronoun introducing an independent clause, so the comma creates a comma splice.
