@@ -7,7 +7,7 @@ import { releasedIds } from './released.ts';
 import { releasePlans } from './release-plans.mjs';
 import { planCatalogue } from './plan-catalogue.mjs';
 import { checkCatalogue } from './desktop-ci/release.mjs';
-import { walk } from './check-no-python-files.mjs';
+import { sha256, walk } from './check-no-python-files.mjs';
 import { checkFonts, readManifest } from './fonts.mjs';
 
 const FORMS = ['bc-1','bc-2','bc-3','bc-4','bc-5','sat-1','sat-2','sat-3','sat-4','sat-5'];
@@ -31,7 +31,7 @@ export function makeManifest({ files, legacy, plans, planFiles, rootFiles }) {
   if (satModules !== 60 || bcModules !== 40) throw new Error(`unexpected compiled module file counts: SAT ${satModules}, BC ${bcModules}`);
   return {
     schema_version: 1,
-    files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => a.localeCompare(b))),
+    files: Object.fromEntries(Object.keys(files).sort().map(key => [key, files[key]])),
     legacy: legacy.map(({ id, hash }) => ({ id, exam_hash: hash })),
     plans: plans.map(({ id, hash, manifestHash }) => ({ id, exam_hash: hash, content_id: manifestHash })),
     exam_hashes: [...legacy.map(item => item.hash), ...plans.map(item => item.hash)],
@@ -56,15 +56,23 @@ export async function createCandidateManifest(dist, compiledPlans, appRoot) {
   const expectedPlans = planCatalogue(stagedPlans, { release: true, developmentProfiles: development }).listed
     .map(({ sourceDirectory, ...entry }) => entry);
   if (expectedPlans.length !== stagedPlans.length) throw new Error('unexpected non-release plan registration');
-  const checked = await checkCatalogue(output, ids, { packages, figures, releasePlans: stagedPlans, planCatalogue: expectedPlans });
-  const relativeFiles = await walk(output, () => {});
-  const planFiles = Object.keys(relativeFiles);
-  const files = Object.fromEntries(Object.entries(relativeFiles).map(([name, digest]) => [name, digest]));
-  const plans = stagedPlans.map(({ sourceDirectory, ...entry }) => entry);
+  await checkCatalogue(output, ids, { packages, figures, releasePlans: stagedPlans, planCatalogue: expectedPlans });
+  const files = await walk(output, () => {});
+  for (const { from, to } of fontCheck.copies) {
+    if (files[to] !== sha256(await readFile(from))) throw new Error(`vendored font file differs: ${to}`);
+  }
+  const notices = await readFile(resolve(output, 'THIRD-PARTY-LICENSES.txt'), 'utf8');
+  if (!notices.trim()) throw new Error('missing third-party notices');
+  const css = await readFile(resolve(output, 'app.css'), 'utf8');
+  for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
+    if (match[1].startsWith('data:')) continue;
+    const local = match[1].replace(/^\.\//, '');
+    if (!files[local]) throw new Error(`missing or external CSS resource: ${local}`);
+  }
   // Keep these derived from the checked compiler inputs, not the release tree under examination.
   const legacy = packages.map(pack => ({ id: pack.exam, hash: pack.exam_hash }));
   const rootFiles = Object.keys(files).filter(name => !name.startsWith('exams/'));
-  return makeManifest({ files, legacy, plans, planFiles, rootFiles, catalogue: checked.catalogue });
+  return makeManifest({ files, legacy, plans: expectedPlans, planFiles: Object.keys(files), rootFiles });
 }
 
 export async function main(args) {
@@ -74,7 +82,7 @@ export async function main(args) {
   return JSON.stringify(manifest, null, 2) + '\n';
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.main) {
   try { process.stdout.write(await main(process.argv.slice(2))); }
   catch (error) { process.stderr.write(`candidate-manifest: ${error.message}\n`); process.exitCode = 1; }
 }
