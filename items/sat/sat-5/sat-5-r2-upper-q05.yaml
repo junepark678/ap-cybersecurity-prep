@@ -32,7 +32,8 @@ passage:
   paragraphs:
   - Two former workers gave a historian different accounts of when the Riverton ferry service
     closed. One remembered the last crossing as occurring before the autumn festival; the other
-    recalled ferries still running after it. The historian then examined dated notices posted at
+    recalled ferries still running after it. The autumn festival was held on October 21. The historian
+    then examined dated notices posted at
     the landing. One notice scheduled the final crossing for October 18; another, dated October 19,
     announced that service had ended the previous evening.
 
@@ -54,14 +55,16 @@ support:
   quotes:
   - Two former workers gave a historian different accounts of when the Riverton ferry service
     closed.
+  - The autumn festival was held on October 21.
   - One notice scheduled the final crossing for October 18; another, dated October 19, announced
     that service had ended the previous evening.
 rationale:
 - type: paragraph
   text: "Choice D is correct. The passage first presents the workers' conflicting memories, then gives two
     dated notices: one schedules the final crossing for October 18, and the October 19 notice confirms
-    service ended the previous evening. Together, the notices establish the date and provide
-    contemporaneous evidence for evaluating the later recollections."
+    service ended the previous evening. Because the festival was October 21, the notices place the
+    final crossing before it, supporting the first worker’s recollection. Together, they establish the
+    date and let the historian evaluate both accounts."
 - type: paragraph
   text: "Choice A is incorrect. The October 18 notice schedules a crossing; on its own, a schedule does not
     confirm that the crossing occurred. The next day's notice supplies that confirmation."
@@ -74,7 +77,7 @@ rationale:
 distractors:
 - option: A
   error: treats-schedule-as-confirmed-event
-  note: The October 18 notice schedules the final crossing; the October 19 notice confirms it ended the previous evening.
+  note: The October 18 notice schedules the crossing, while the October 19 notice confirms it ended that evening, before the October 21 festival.
 - option: B
   error: mistakes-confirmation-date-for-event-date
   note: The October 19 notice says service ended the previous evening, October 18.
