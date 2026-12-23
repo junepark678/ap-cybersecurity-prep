@@ -57,8 +57,17 @@ echo "$run"
     (cd /tmp/app; /payload --appimage-extract >/dev/null)
     args=()
     if [[ "$PROFILE" == sat ]]; then args+=("$ROUTE"); fi
-    echo 'GNU time around dbus-run-session inside the container; CPU, elapsed wall time, and peak RSS are container process-tree measurements and exclude host Podman overhead.' > /evidence/resource-scope.txt
-    /usr/bin/time -v -o /evidence/resource-usage.txt dbus-run-session -- /node/bin/node "/smoke/$RUNNER" /tmp/app/squashfs-root/AppRun "${args[@]}"
+    echo "Elapsed time covers the dbus session. Peak bytes and CPU use cover the entire offline container, including extraction and Xvfb." > /evidence/resource-scope.txt
+    start=${EPOCHREALTIME/./}
+    dbus-run-session -- /node/bin/node "/smoke/$RUNNER" /tmp/app/squashfs-root/AppRun "${args[@]}"
+    elapsed=$((${EPOCHREALTIME/./} - start))
+    read -r peak < /sys/fs/cgroup/memory.peak
+    [[ "$peak" =~ ^[1-9][0-9]*$ && "$elapsed" -gt 0 ]]
+    {
+      echo "elapsed_usec $elapsed"
+      echo "memory_peak_bytes $peak"
+      cat /sys/fs/cgroup/cpu.stat
+    } > /evidence/resource-usage.txt
   ' > "$run/app.log" 2>&1
 [[ -s "$run/native.json" ]] || { echo "Sitting failed or native.json was not produced; see $run/app.log" >&2; exit 1; }
 [[ -s "$run/resource-usage.txt" && -s "$run/resource-scope.txt" ]] || { echo "Resource statistics were not produced; see $run/app.log" >&2; exit 1; }
