@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted.
+  statement: 'The passage is invented for this form and written from the author''s own ideas; no published text, study or reference was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
 fingerprint:
   task_shape: choose-transition
   concept: common-belief-corrected
@@ -32,7 +32,7 @@ passage:
   - Many people believe that bats cannot see. ______ bats can see, and some species can pick out shapes in dim light that a human eye would miss. Many bats also use echolocation to find their way in the dark, but sight remains useful to them at dusk.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: For instance,
   B: In fact,

@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and the two artists are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and the two artists are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
   registered:
     people:
     - Cleo Marchetti
@@ -36,7 +36,7 @@ passage:
   - The painter Cleo Marchetti built her portraits from dozens of thin layers of translucent color, letting each layer dry before she added the next. ______ her contemporary Anselm Roy built his sculptures from many thin sheets of glass, fusing them one at a time in a kiln until the work reached its full depth.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Similarly,
   B: However,

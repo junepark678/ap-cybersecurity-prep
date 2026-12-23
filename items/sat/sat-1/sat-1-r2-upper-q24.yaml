@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The passage, the Fenrow Regional Dictionary and its volunteers are invented for this form and written from the author's own ideas; no published text, reference work or editorial practice was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the whole-argument link.
+    GPT-6 Luna wrote shared directions (#517).
   registered:
     objects:
     - Fenrow Regional Dictionary
@@ -36,7 +37,7 @@ passage:
   - The Fenrow Regional Dictionary editor required a quotation showing actual use for each current word; for obsolete terms, a dated archival citation was accepted instead. In 1986, all 960 current entries had dated archival citations but no quotations showing actual use, while the 40 obsolete entries had dated archival citations. The editor accepted entries that met the applicable evidence rule and returned all others. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition and supporting inference?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: "Accordingly, the editor accepted the current entries and returned the obsolete ones."
   B: "Even so, the editor accepted the obsolete entries and returned the current ones."
