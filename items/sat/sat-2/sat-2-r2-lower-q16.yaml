@@ -23,49 +23,45 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: independent-clauses-and-unsupported-causal-link
+  task_shape: introductory-modifier-punctuation
+  concept: introductory-participial-phrase
   evidence_kind: archival-records
-  direction: clause-joining
+  direction: introductory-comma
 passage:
   kind: text
   paragraphs:
-  - For a public exhibit, a conservator summarized the pigment analysis in a short report. The conservator’s
-    report separates observations from interpretations______ it also lists the samples by room.
+  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
+    ______ the conservator recorded each color variation in the exhibit's catalog.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ':'
-  C: ;
-  D: .
+  A: Examining the pigment samples under magnification
+  B: "Examining the pigment samples under magnification:"
+  C: Examining the pigment samples under magnification,
+  D: Examining the pigment samples under magnification;
 key: C
 support:
   quotes:
   - For a public exhibit, a conservator summarized the pigment analysis in a short report.
-  - The conservator’s report separates observations from interpretations
-  - it also lists the samples by room.
-  convention: independent-clause-boundary
+  - Examining the pigment samples under magnification, the conservator recorded each color variation.
+  convention: introductory-participial-phrase-comma
 rationale:
 - type: paragraph
-  text: Choice C is correct. Both sides are independent clauses, so a semicolon joins the two statements.
+  text: Choice C is correct. The participial phrase “Examining the pigment samples under magnification” introduces the main clause and takes a comma before “the conservator.”
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join these two independent clauses.
+  text: Choice A is incorrect. Without a comma, the introductory participial phrase runs directly into the main clause.
 - type: paragraph
-  text: Choice B is incorrect. The second clause adds a related statement rather than explaining or
-    enumerating the first, so a colon does not fit.
+  text: Choice B is incorrect. A colon does not mark the boundary between an introductory participial phrase and its main clause.
 - type: paragraph
-  text: Choice D is incorrect. The period ends the first sentence, but the lowercase “it” cannot begin
-    a new sentence.
+  text: Choice D is incorrect. A semicolon cannot separate an introductory participial phrase from its main clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join these two independent clauses.
+  error: missing-introductory-comma
+  note: Without a comma, the introductory participial phrase runs directly into the main clause.
 - option: B
-  error: unsupported-explanation-colon
-  note: The second clause adds a related statement rather than explaining or enumerating the first,
-    so a colon does not fit.
+  error: colon-after-introductory-phrase
+  note: A colon does not mark the boundary between an introductory participial phrase and its main clause.
 - option: D
-  error: capitalization-after-period
-  note: The period ends the first sentence, but the lowercase “it” cannot begin a new sentence.
+  error: semicolon-after-introductory-phrase
+  note: A semicolon cannot separate an introductory participial phrase from its main clause.
