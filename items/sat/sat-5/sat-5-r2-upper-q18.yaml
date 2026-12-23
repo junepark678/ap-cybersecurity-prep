@@ -22,48 +22,49 @@ provenance:
   original: true
   statement: "Revised for issue #517 by GPT-6 Luna; the marsh-station context and choices are original to this item."
   registered:
-    settings: [North inlet, East cut]
+    settings: [North inlet]
 fingerprint:
-  task_shape: question-ending-punctuation
-  concept: question-mark-on-direct-question
-  evidence_kind: sentence-syntax
-  direction: punctuate-direct-question-ending
+  task_shape: integrated-degree-result-clause-with-intervening-phrase
+  concept: so-few-that-degree-construction
+  evidence_kind: quantifier-degree-modifies-noun-and-result-clause
+  direction: distinguish-result-clause-from-relative-clause
 passage:
   kind: text
   paragraphs:
-  - After a storm, marsh crews recorded water levels at fixed stakes so they could compare the readings
-    with field notes from nearby stations. The crews do not know how far the water rose during the storm.
-    Can the marks on the stakes at East cut, when compared with the field notes from North inlet, tell
-    them whether the tide reached the foot of the ______
+  - At North inlet, field crews tracked the number of marsh sparrows heard during the first hour
+    after sunrise. On three survey mornings, they heard ______ sparrows near the reed beds that
+    the crew could compare the station's dawn count only with records from the previous week.
+    Later surveys used the same route and listening period.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: dune.
-  B: 'dune,'
-  C: 'dune;'
-  D: 'dune?'
+  A: "few"
+  B: "so few of"
+  C: "so few sparrows"
+  D: "so few"
 key: D
 support:
   quotes:
-  - Can the marks on the stakes at East cut, when compared with the field notes from North inlet, tell them whether the tide reached the foot of the dune?
-  convention: question-mark-at-end-of-direct-question
+  - "they heard so few sparrows near the reed beds that the crew could compare the station's dawn count only with records from the previous week."
+  - "so few sparrows ... that the crew could compare the station's dawn count only with records from the previous week"
+  convention: integrated-so-few-that-degree-result-construction
 rationale:
 - type: paragraph
-  text: Choice D is correct. The sentence asks a direct yes/no question, so it ends with a question mark. The subordinate clause beginning “whether” remains part of that question and does not change the final punctuation.
+  text: "Choice D is correct. “So few” modifies the noun “sparrows,” and the that-clause states the resulting consequence of the small number heard. The intervening phrase “near the reed beds” separates “sparrows” from “that,” but it does not turn that-clause into a relative clause modifying the noun."
 - type: paragraph
-  text: Choice A is incorrect. A period would mark the direct question as a statement.
+  text: "Choice A is incorrect. Without “so,” “few sparrows” can describe a small number, but it does not form the degree construction that licenses the consequence clause beginning with “that.”"
 - type: paragraph
-  text: Choice B is incorrect. A comma cannot close the direct question.
+  text: "Choice B is incorrect. “Few of” requires a determiner or pronoun naming a defined set, such as “few of the sparrows”; the noun phrase here introduces an unmarked count of sparrows."
 - type: paragraph
-  text: Choice C is incorrect. A semicolon cannot close the direct question and has no clause to join after it.
+  text: "Choice C is incorrect. It repeats “sparrows,” leaving the later “sparrows near the reed beds” without a grammatical connection and obscuring the degree phrase's noun complement."
 distractors:
 - option: A
-  error: period-after-direct-question
-  note: A period would mark the direct question as a statement.
+  error: missing-degree-marker
+  note: Without “so,” the following that-clause is not licensed as the result clause of a degree construction.
 - option: B
-  error: comma-after-direct-question
-  note: A comma cannot close the direct question.
+  error: of-without-defined-set
+  note: “Few of” needs a determiner or pronoun for a defined set; none follows “of.”
 - option: C
-  error: semicolon-after-direct-question
-  note: A semicolon cannot close the direct question and has no clause to join after it.
+  error: duplicated-noun-and-broken-constituent
+  note: The option repeats the head noun before “near the reed beds,” leaving a second noun phrase without a grammatical role.

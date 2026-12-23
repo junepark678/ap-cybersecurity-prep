@@ -23,55 +23,53 @@ provenance:
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: sentence-completion
-  concept: present-passive-form-and-subject-number
-  evidence_kind: standing-policy-plus-nearest-subject-agreement
-  direction: select-present-passive-form
+  concept: fronted-restrictive-adverbial-inversion
+  evidence_kind: fronted-only-after-time-adverbial
+  direction: select-clause-with-inversion-after-restrictive-adverbial
 passage:
   kind: text
   paragraphs:
-  - Marine biologists map eelgrass in two shallow coves, where loose sediment often covers the bottom
-    after storms and seedlings are scarce, while adult plants persist where the seafloor stays firm.
-    As a standing policy, technicians verify the units before the software includes the survey numbers
-    in its summary. Neither the corrected depths from the first survey nor the final measurement from
-    each of the two coves ______ in the software’s summary unless a technician has verified the units.
+  - Only after the print shop's technicians compared the latest proofs with the archived design ______ that
+    the blue ink had been mixed incorrectly and had made the fine lines appear faint.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: is included
-  B: are included
-  C: including
-  D: have been included
+  A: did the technicians realize how subtly the new batch differed from earlier prints
+  B: the technicians did realize how subtly the new batch differed from earlier prints
+  C: did the technicians realized how subtly the new batch differed from earlier prints
+  D: did the technicians realize how subtle did the new batch differ from earlier prints
 key: A
 support:
   quotes:
-  - technicians verify the units before the software includes the survey numbers in its summary
-  - Neither the corrected depths from the first survey nor the final measurement from each of the two coves
-  convention: present-passive-and-nearest-subject-agreement
+  - Only after the print shop's technicians compared the latest proofs with the archived design
+  - that the blue ink had been mixed incorrectly
+  convention: fronted-restrictive-adverbial-inversion
 rationale:
 - type: paragraph
-  text: Choice A is correct. The sentence states a standing present-day policy in which a technician verifies
-    the units before the software includes the numbers in its summary. In the compound subject joined
-    by “neither … nor,” the subject nearest the blank is the singular noun “measurement,” so the
-    singular present passive “is included” agrees. “Corrected depths” is farther from the verb and
-    does not control agreement.
+  text: Choice A is correct. The restrictive adverbial beginning “Only after” is fronted, so the independent
+    clause that follows requires subject-auxiliary inversion, with the auxiliary “did” preceding the subject
+    “the technicians.” Because “did” carries past tense, the main verb remains the bare infinitive
+    “realize.” The embedded indirect question “how subtly the new batch differed” keeps ordinary
+    subject-before-verb order.
 - type: paragraph
-  text: Choice B is incorrect. “Are included” is plural, but the nearest subject, “measurement,” is
-    singular; the singular noun phrase “each … cove” confirms that number.
+  text: Choice B is incorrect. It leaves the subject before the auxiliary after the fronted restrictive
+    adverbial. The required inversion is “did the technicians realize,” not “the technicians did realize.”
 - type: paragraph
-  text: Choice C is incorrect. “Including” is a participle and cannot serve as the finite verb needed
-    to state what the software does under this policy.
+  text: Choice C is incorrect. Although it places “did” before the subject, it also marks the main verb
+    for past tense as “realized.” The auxiliary “did” already carries past tense and must be followed
+    by the bare infinitive “realize.”
 - type: paragraph
-  text: Choice D is incorrect. “Have been included” is plural and present perfect; the singular nearest
-    subject requires “is,” and the sentence describes a standing present-day policy rather than a
-    completed action tied to a past time.
+  text: Choice D is incorrect. The main clause correctly begins with “did the technicians realize,” but
+    the embedded indirect question incorrectly inverts its subject and verb (“did the new batch differ”).
+    Indirect questions retain statement order, as in “how subtly the new batch differed.”
 distractors:
 - option: B
-  error: plural-verb-with-singular-nearest-subject
-  note: In a “neither … nor” compound subject, “measurement” is nearest the verb and is singular, so “are included” does not agree.
+  error: missing-inversion-after-fronted-restrictive-adverbial
+  note: After the fronted “Only after” adverbial, the independent clause requires “did the technicians realize”; B leaves the subject before the auxiliary.
 - option: C
-  error: nonfinite-participle
-  note: “Including” is not a finite verb and cannot complete the clause.
+  error: past-tense-marked-main-verb-after-did
+  note: “Did” already marks past tense, so it must be followed by the bare infinitive “realize,” not “realized.”
 - option: D
-  error: plural-present-perfect-with-singular-subject
-  note: “Have been included” is plural and present perfect; the nearest subject “measurement” is singular and the policy is stated in the present.
+  error: inversion-in-indirect-question
+  note: The embedded indirect question “how subtly the new batch differed” uses statement word order, without subject-auxiliary inversion.

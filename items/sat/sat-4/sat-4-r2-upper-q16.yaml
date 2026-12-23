@@ -20,52 +20,49 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "The passage, choices, and explanations retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for issue 517."
 fingerprint:
-  task_shape: introductory-dependent-clause-punctuation
-  concept: comma-after-subordinate-opening
-  evidence_kind: dependent-clause-before-independent-clause
-  direction: mark-clause-boundary
+  task_shape: coordinate-parallel-measurement-elliptical-verb
+  concept: semicolon-and-elliptical-comma
+  evidence_kind: parallel-independent-clauses-with-omitted-predicate
+  direction: mark-clause-boundary-and-omitted-repeated-verb
 passage:
   kind: text
   paragraphs:
-  - At a coastal ecology lab, a lead researcher prepares a weekly summary of snail counts from several
-    marsh stations. Two technicians check the station labels before the data are entered, and the
-    lead verifies that each count is attached to the right tide record. Although the technicians
-    checked each station label against its tide record before entering the ______ the
-    lead researcher repeated the check when two readings looked unusually high.
+  - At a coastal ecology lab, technicians compared two instruments before using them to track
+    changes in a tidal marsh. The first instrument, after calibration in the lab and a check against
+    a certified reference, recorded the water temperature at the north platform as 17.4 degrees
+    Celsius ______ the second, after a rinse and a repeat calibration in the field, 16.9 degrees.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: "measurements,"
-  B: "measurements;"
-  C: "measurements."
-  D: "measurements:"
+  A: ";"
+  B: ","
+  C: "although"
+  D: ";,"
 key: A
 support:
   quotes:
-  - Although the technicians checked each station label against its tide record before entering the measurements,
-  - the lead researcher repeated the check
-  convention: comma-after-introductory-dependent-clause
+  - "The first instrument, after calibration in the lab and a check against a certified reference, recorded the water temperature at the north platform as 17.4 degrees Celsius; the second, after a rinse and a repeat calibration in the field, 16.9 degrees."
+  - "recorded the water temperature ... 17.4 degrees Celsius; the second ... 16.9 degrees"
+  convention: semicolon-and-elliptical-comma
 rationale:
 - type: paragraph
-  text: Choice A is correct. The although-clause is dependent, so a comma directly after “measurements” closes this introductory clause before the independent clause beginning “the lead researcher.”
+  text: "Choice A is correct. The material before the blank is an independent clause with the subject “The first instrument” and the predicate “recorded the water temperature ... as 17.4 degrees Celsius.” The parallel clause has “the second” as its subject and omits the repeated predicate “recorded the water temperature ... as”; the comma after “second” marks that ellipsis before the contrasting measurement. A semicolon separates these two independent clauses, each of which contains a long intervening phrase."
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from the independent clause it modifies.
+  text: "Choice B is incorrect. A comma alone joins the two independent clauses and creates a comma splice; the later comma marks ellipsis but cannot replace the clause boundary."
 - type: paragraph
-  text: Choice C is incorrect. A period would leave the opening although-clause without an independent
-    clause, and the following word “the” is not capitalized to begin a sentence.
+  text: "Choice C is incorrect. “Although” makes the second clause subordinate, but it has no predicate because the repeated verb is omitted; the comma after “the second” marks that ellipsis and cannot supply the missing finite verb in a subordinate clause."
 - type: paragraph
-  text: Choice D is incorrect. A colon cannot follow the dependent although-clause because it cannot
-    stand alone as a complete sentence.
+  text: "Choice D is incorrect. A semicolon cannot be followed immediately by a comma before the second independent clause; the comma belongs after the second clause's subject, following its intervening phrase."
 distractors:
 - option: B
-  error: semicolon-after-dependent-clause
-  note: A semicolon cannot separate the introductory dependent clause from its independent clause.
+  error: comma-splice-between-independent-clauses
+  note: A comma alone joins two independent clauses; the comma after “the second” marks the omitted repeated predicate and serves a different function.
 - option: C
-  error: period-after-dependent-clause
-  note: The introductory although-clause cannot stand as a sentence, and the following word is not capitalized.
+  error: subordinating-conjunction-with-elliptical-fragment
+  note: “Although” requires a subordinate clause with a predicate; the second parallel clause omits its repeated verb, as marked by the comma after “the second.”
 - option: D
-  error: colon-after-dependent-clause
-  note: The dependent although-clause cannot stand alone before a colon.
+  error: comma-after-semicolon
+  note: The comma immediately after the semicolon is misplaced; the elliptical comma follows the second clause's subject and its intervening phrase.

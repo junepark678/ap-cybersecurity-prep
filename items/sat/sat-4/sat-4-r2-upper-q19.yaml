@@ -20,55 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "Original item content: GPT-6 Luna. Revised for issue #517: GPT-6 Luna replaced the repeated verb-complement question with an introductory-modifier question while preserving the slot, label context, key A, and shared direction."
+  statement: "Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing context, key A, and shared direction are retained."
 fingerprint:
-  task_shape: modifier-attachment
-  concept: introductory-participial-modifier
-  evidence_kind: modifier-subject-agreement
+  task_shape: relative-pronoun-after-fronted-preposition
+  concept: object-of-preposition-in-relative-clause
+  evidence_kind: relative-clause-modifies-people
   direction: complete-in-edited-standard-english
 passage:
   kind: text
   paragraphs:
-  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
-    labels with a clear sealant and leave the others untreated. They place both groups outside for
-    a month, recording how much of each printed instruction remains legible after rain and sun.
-    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
-    After comparing the labels' condition at month's end, ______
+  - A conference organizer is preparing reusable name labels. She has selected all the invited
+    speakers, ______ each name label will be printed before the event.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
-  A: the technicians recommend applying a clear coating before the labels are installed.
-  B: a clear coating is recommended for the labels before installation.
-  C: the recommendation is to apply a clear coating before installing the labels.
-  D: it is recommended that the labels receive a clear coating before installation.
+  A: for whom
+  B: for who
+  C: for whose
+  D: for which
 key: A
 support:
   quotes:
-  - After comparing the labels' condition at month's end
-  - the technicians recommend applying a clear coating before the labels are installed
-  convention: introductory-participial-modifier
+  - all the invited speakers
+  - each name label will be printed before the event
+  convention: object-of-fronted-preposition-in-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The introductory phrase “After comparing the labels' condition at month's
-    end” describes the people who did the comparing. “The technicians” is the subject of the main
-    clause, so the modifier has a clear and logical subject.
+  text: Choice A is correct. The relative clause “for whom each label will be printed before the
+    event” modifies “speakers.” “Whom” is the object of the fronted preposition “for,” which refers
+    to the people who will receive the labels.
 - type: paragraph
-  text: Choice B is incorrect. This passive main clause makes “a clear coating” the grammatical
-    subject; a coating cannot compare the labels' condition.
+  text: Choice B is incorrect. “Who” is a subject form and cannot serve as the object of the
+    preposition “for” in this edited construction.
 - type: paragraph
-  text: Choice C is incorrect. “The recommendation” is the grammatical subject, but it did not compare
-    the labels' condition. The introductory phrase is left without a logical subject.
+  text: Choice C is incorrect. “Whose” is a possessive form and must precede a noun; it cannot serve
+    as the object of “for” here.
 - type: paragraph
-  text: Choice D is incorrect. The placeholder “it” is the grammatical subject and cannot be the
-    people who compared the labels. The modifier is left dangling.
+  text: Choice D is incorrect. “Which” refers to things, but the relative clause modifies “speakers,”
+    the people for whom the labels will be printed.
 distractors:
 - option: B
-  error: introductory-modifier-attached-to-inanimate-subject
-  note: The passive main clause makes “a clear coating” the subject, though it could not compare the labels.
+  error: subject-pronoun-as-prepositional-object
+  note: The objective case “whom” is required after the fronted preposition “for.”
 - option: C
-  error: dangling-introductory-modifier
-  note: “The recommendation” did not compare the labels; the people who did are missing from the main clause.
+  error: possessive-pronoun-without-noun
+  note: “Whose” is possessive and has no noun to modify in the relative clause.
 - option: D
-  error: placeholder-subject-cannot-perform-action
-  note: The placeholder “it” cannot be the people who compared the labels.
+  error: inanimate-relative-pronoun-for-people
+  note: “Which” does not refer to the speakers, the people receiving the labels.
