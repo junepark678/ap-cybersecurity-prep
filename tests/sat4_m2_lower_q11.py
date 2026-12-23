@@ -196,11 +196,11 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact",
-        "(x^3+2x^2−3x+5)=(x+3)(x^2−x)+5; coefficient tuples: "
+        "(x^3+2x^2−3x+5)=(x+3)(x^2−x)+5; A-D "
         "A (1,2,−3,2), B (1,4,3,5), C (1,2,−3,5), D (1,2,−3,−5)",
         [
             "polynomial division with remainder",
-            "multiply each choice by the denominator and compare coefficients",
+            "expand each choice times x+3 and compare coefficients",
         ],
     )
 
