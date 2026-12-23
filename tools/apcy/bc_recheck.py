@@ -32,13 +32,23 @@ OLD_SEALS = {
     "6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a",
     "147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256",
 }
-SOLVERS = {"gpt-astra", "gpt-terra"}
+# The two replacement tables were committed before scoring in 0e6081bb.
+SOLVER_SEALS = {
+    "gpt-astra": "c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a",
+    "gpt-terra": "8050e52ceb3ed5753cd884e6338ca4ecf79f5d2769dbf1f9d8a61e9af75f5cd8",
+}
 
 
 def history_digest(ledger: dict[str, Any]) -> str:
     """Pin the other 62 responses, their original decisions, and the form history."""
     preserved = [
-        [row["item"], row.get("part"), row["item_hash"], row["author"], row["adjudication"]]
+        [
+            row["item"],
+            row.get("part"),
+            row["item_hash"],
+            row["author"],
+            row.get("prior_adjudication", row["adjudication"]),
+        ]
         for row in ledger["rows"]
         if row["item"] != SERIES
     ]
@@ -61,6 +71,14 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
         "the approved BC-1 predecessor ledger",
     )
     require(history_digest(ledger) == HISTORY, "bc-1", "the 62 retained rows and their history")
+    for row in ledger["rows"]:
+        if "prior_adjudication" in row:
+            require(
+                row["item"] != SERIES
+                and (row["adjudication"] or {}).get("outcome") == "solver-error",
+                row["item"],
+                "a preserved decision only on an unchanged response with new dissent",
+            )
     slots = [entry["slot_sha256"] for entry in ledger["inventory"] if entry["id"] == SERIES]
     require(slots == [SLOT], SERIES, "the frozen series slot")
     rows = [row for row in ledger["rows"] if row["item"] == SERIES]
@@ -88,12 +106,12 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
 
 def check_returns(ledger: dict[str, Any]) -> list[Violation]:
     """A form-wide seal identifies one whole student table, including the new parts."""
-    seals: dict[str, str] = {}
+    seals = SOLVER_SEALS.copy()
     problems = []
     for row in ledger["rows"]:
         solves = row["solves"]
         lines = {actor_line(solve["solver"]) for solve in solves}
-        if not SOLVERS <= lines:
+        if not SOLVER_SEALS.keys() <= lines:
             problems.append(
                 Violation(
                     "ledger replacement",
@@ -115,15 +133,17 @@ def check_returns(ledger: dict[str, Any]) -> list[Violation]:
                             "one new whole-form seal per line",
                         )
                     )
+            # The original pair was scored by Luna before the additional sitting.
+            expected = "gpt-astra" if line == "gpt-luna" else "gpt-luna"
             if "part" in row and (
-                not solve.get("scorer") or actor_line(solve["scorer"]) != "gpt-luna"
+                not solve.get("scorer") or actor_line(solve["scorer"]) != expected
             ):
                 problems.append(
                     Violation(
                         "ledger replacement",
                         row["item"],
                         "invalid scorer",
-                        "independent Luna scoring",
+                        f"independent scoring by {expected}",
                     )
                 )
     return problems

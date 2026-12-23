@@ -73,7 +73,13 @@ hash pairs are pinned in `tools/apcy/bc_recheck.py`. Use the version 3
 independence, count and dissent rules, plus separate fresh student-only
 packets for Astra and Terra covering every response. Neither line authored or
 edited the items. Commit both complete tables and their seals before Luna
-scores the written work independently. Both solvers must agree on all
+scores the written work independently. In case of dissent, a fresh,
+isolated Luna session may supply a third blind whole-form return. Commit
+that table and its seal before a separate Astra session scores it. No
+line scores its own work. The solver, scorer and adjudicator for any
+dissent must be distinct. Retain the original decision for each unchanged
+response with new dissent in `prior_adjudication`, including a null value
+where no earlier decision existed. All solvers must agree on all
 revised parts. Retain any dissent elsewhere and require two eligible
 agreeing lines before attributing a solver error. Run completion with the
 current hashes. This review uses a single provider and carries the associated

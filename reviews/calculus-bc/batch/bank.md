@@ -6,9 +6,48 @@ are present at `b7d7064b`. The last #405 score import is in `3dc88d68`.
 Use this inventory for a bank build. The individual assembly reports and
 their inventories describe the earlier builds on their recorded revisions.
 
-## Series replacement and full BC-1 retest for #516
+## BC-1 series replacement under #516
 
-The inventory now includes the replacement at `97d8b8022`. Earlier
+The current bank uses Sol's question at `50fbcf299` with the rubric
+at `c38b75bf0`. Retain the frozen `maclaurin-ratio-alt-error` slot,
+all three strands and all nine point IDs. The task decisions now differ
+from those of the rejected pattern. Students filter coefficients by
+reflection, test simultaneous convergence for two inputs, and enclose a
+value tightly enough to establish a particular integer. A direct
+intersection argument suffices in (b). A signed remainder or an absolute
+bound works in (c). See [Astra's initial review](comparison/series-astra.md)
+and the [final rubric decision](../bc-1/rubric-516.md). The
+[comparison supplement](../../../audits/acceptance/recheck-me2/me2-516-terra.md)
+cleared the new task structure before the rubric refinement.
+
+The #336 decision authorizes [a single replacement ledger](../../../docs/drafting/review-model-lines.md#bc-1-series-replacement).
+The frozen predecessor is `81f5369f`. The 62 other response hashes and the
+historical plan, finding and adjudication records remain unchanged. The
+three new revision decisions name their predecessors. The former solves
+and scores stay in Git with the original pilot policy.
+
+Astra and Terra took 377 and 348 measured seconds in separate student-only
+sessions. [Both signed tables](../bc-1/solves) and [their seals](../bc-1/seals.yaml)
+were committed at `0e6081bb` before scoring. Both matched 42/42 keys.
+Terra used descriptions in the timed run. A [separate visual check](../bc-1/figures-516.md)
+covered all eight figures. The two model lines share a provider and may
+make correlated errors. Their times do not estimate human pacing.
+
+The five-form duplicate scan reported zero pairs, failures or waivers.
+The 45 phrase candidates exclude this question. The five numeric screens
+contain 36,463 directed hits. Astra examined the 1,111 involving this
+question. The study screen covered 1,433 passages with 278 candidate
+pairs and none involving the replacement. The eight screen outputs were
+byte-identical before and after the rubric change. Retain the partial
+study exposure for other questions documented below. The BC-1 plan hash
+is `c53b2cb238a99685b34de6d57a45b62b5825598e01d1235a5cbdbb14d72eadcc`.
+The [paper check](../bc-1/print-516.md) supplements the automated checks
+in A4 and Letter.
+
+## Earlier attempt at #516 (historical)
+
+The first attempt at `97d8b8022` reached `81f5369f` but retained a
+[task-pattern hold](../../../audits/acceptance/recheck-me2/me2-414-terra-supplement.md). Earlier
 comparisons, proof inventories and the original pilot results are preserved
 in Git at `537e86a3`. The historical counts below describe #405.
 

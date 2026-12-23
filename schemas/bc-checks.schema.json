@@ -17,7 +17,10 @@
   ],
   "if": { "properties": { "protocol": { "const": "bc-checks/4" } } },
   "then": { "required": ["predecessor_sha256"] },
-  "else": { "not": { "required": ["predecessor_sha256"] } },
+  "else": {
+    "not": { "required": ["predecessor_sha256"] },
+    "properties": { "rows": { "items": { "not": { "required": ["prior_adjudication"] } } } }
+  },
   "additionalProperties": false,
   "properties": {
     "schema_version": { "$ref": "common.schema.json#/$defs/schema_version" },
@@ -234,6 +237,7 @@
         "machine": { "$ref": "#/$defs/machine" },
         "screens": { "$ref": "#/$defs/screens" },
         "status": { "enum": ["agree", "disputed", "adjudicated"] },
+        "prior_adjudication": { "$ref": "#/$defs/adjudication" },
         "adjudication": { "$ref": "#/$defs/adjudication" }
       }
     },
