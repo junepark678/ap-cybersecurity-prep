@@ -151,6 +151,16 @@ export function expectedPage(catalogue, plans = []) {
   };
 }
 
+// WebKitGTK can join the fieldset legend to its first radio label in innerText.
+function visibleLines(page, expected) {
+  const index = expected.lines.indexOf(text.homeProgram);
+  const first = expected.programs?.[0]?.title;
+  if (first && index >= 0 && page.lines[index] === text.homeProgram + first) {
+    return page.lines.toSpliced(index, 1, text.homeProgram, first);
+  }
+  return page.lines;
+}
+
 export function checkPage(page, expected) {
   assert.equal(page.origin, 'tauri://localhost');
   assert.equal(page.title, expected.title);
@@ -163,7 +173,7 @@ export function checkPage(page, expected) {
     assert.deepEqual(page.visibleCards, expected.visibleCards, 'wrong initial visible cards');
   }
   assert.equal(page.alerts, expected.alerts);
-  assert.deepEqual(page.lines, expected.lines, 'wrong or missing visible release content');
+  assert.deepEqual(visibleLines(page, expected), expected.lines, 'wrong or missing visible release content');
 }
 
 // WebDriver executes this in the installed app. Nothing is injected at build time.
@@ -205,7 +215,7 @@ export async function verifyWindow(client, format, evidence, expected) {
     png = await client.screenshot();
     const stats = contentStats(decodePng(png));
     painted = stats.colours >= 4 && stats.foregroundRatio > 0.001;
-    if (painted && page.lines.length >= expected.lines.length) break;
+    if (painted && visibleLines(page, expected).length >= expected.lines.length) break;
     await delay(200);
   } while (Date.now() < deadline);
   writeFileSync(join(evidence, format + '-window.png'), png);

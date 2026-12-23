@@ -162,7 +162,12 @@ test('program smoke checks the selected choices and exact five visible cards for
     items: expected.items, programs: expected.programs, activeProgram: expected.activeProgram,
     visibleCards: expected.visibleCards, lines: expected.lines, alerts: 0 };
   checkPage(page, expected);
+  const label = page.lines.indexOf('Program');
+  assert.ok(label >= 0);
+  checkPage({ ...page, lines: page.lines.toSpliced(label, 2, 'ProgramCybersecurity') }, expected);
   for (const defect of [
+    { lines: page.lines.toSpliced(label, 2, 'ProgramCalculus BC') },
+    { lines: page.lines.toSpliced(label, 1) },
     { programs: page.programs.toReversed() }, { programs: page.programs.map((p, i) => ({ ...p, checked: i === 1 })) },
     { activeProgram: 'calculus-bc' }, { visibleCards: page.visibleCards.toReversed() },
     { visibleCards: page.visibleCards.slice(1) }, { visibleCards: page.visibleCards.map((card, i) => i ? card : { ...card, id: 'exam-99' }) },
