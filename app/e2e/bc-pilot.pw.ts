@@ -3,6 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import type { TestInfo } from '@playwright/test';
 import { chooseProgram, endSection, planCard, promptPane, resumeButton, startSection } from './support/plan-flow';
+import { integratedCandidates } from './support/integrated-candidates.ts';
+import { savedPlans } from './support/plan-flow';
+import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const modules = [
   { id: 'mcq-a', count: 29, kind: 'choice' }, { id: 'mcq-b', count: 13, kind: 'choice' },
@@ -17,6 +20,8 @@ const KEYS: Record<string, [string, string]> = {
   'bc-5': ['ABACDACDADCDCBDCBACADBDBBAACB', 'CBDAACCDDBBCA'],
 };
 const FORMS = process.env.APCY_INTEGRATED === '1' ? Object.keys(KEYS) : ['bc-1'];
+const candidates = process.env.APCY_INTEGRATED === '1'
+  ? integratedCandidates(process.env.APCY_CANDIDATE_MANIFEST, 'calculus-bc/may-2027/', FORMS, 'BC') : undefined;
 const displayTitle = (form: string) => `Practice Exam ${form.slice(-1)}`;
 const setupTitle = (form: string) => `Calculus BC practice form ${form.slice(-1)}`;
 async function beginForm(page: import('@playwright/test').Page, form: string) {
@@ -31,7 +36,10 @@ const expectedKey = (form: string, module: string, q: number) => {
 };
 const report = async (testInfo: TestInfo, form: string, mode: string, details: object) => {
   const path = testInfo.outputPath(`${form}-${mode}-coverage-score.json`);
-  writeFileSync(path, JSON.stringify({ form, mode, ...details }, null, 2));
+  const identity = candidates ? {
+    planId: `calculus-bc/may-2027/${form}`, planHash: candidates[form], revision: process.env.APCY_INTEGRATED_REVISION,
+  } : {};
+  writeFileSync(path, JSON.stringify({ form, mode, ...identity, ...details }, null, 2));
   await testInfo.attach(`${form}-${mode}-coverage-score`, { path, contentType: 'application/json' });
 };
 
@@ -43,6 +51,13 @@ for (const form of FORMS) {
       await chooseProgram(page, 'Calculus BC');
       await beginForm(page, form);
       await startSection(page);
+      const saved = (await savedPlans(page))[0] as { snapshot: PlanSnapshot };
+      const candidateId = `calculus-bc/may-2027/${form}`;
+      const candidateHash = candidates?.[form];
+      if (candidates) {
+        expect(saved.snapshot.examId).toBe(candidateId);
+        expect(saved.snapshot.examHash).toBe(candidateHash);
+      }
       const response = page.getByRole('radio', { name: new RegExp(`^${expectedKey(form, 'mcq-a', 1)}\\s`) });
       await response.check();
       await expect(page.getByRole('timer', { name: 'Time remaining' })).toHaveText('62:00');
@@ -52,6 +67,7 @@ for (const form of FORMS) {
       await exportFromMore(page);
       const exported = JSON.parse(readFileSync((await (await download).path())!, 'utf8'));
       expect(exported).toMatchObject({ format: 'apcy-attempt', version: 2, examId: 'calculus-bc/may-2027/bc-1', examHash: expect.any(String) });
+      if (candidates) expect(exported.examHash).toBe(candidates[form]);
       const exportedState = exported.snapshot.state;
       const firstItem = `${form}-mcq-a-q01`;
       expect(exportedState.items[firstItem].response).toBe(expectedKey(form, 'mcq-a', 1));
@@ -84,6 +100,7 @@ for (const form of FORMS) {
         expect(recovered[0].snapshot.id).toBe(exported.snapshot.id);
         expect(recovered[0].snapshot.examId).toBe(exported.examId);
         expect(recovered[0].snapshot.examHash).toBe(exported.examHash);
+        expect(recovered[0].snapshot.examHash).toBe(candidateHash);
         expect(recovered[0].snapshot.state.items).toEqual(exportedState.items);
         expect(recovered[0].snapshot.state.phase).toEqual(exportedState.phase);
         expect(recovered[0].snapshot.state.deadline).toBe(exportedState.deadline);
@@ -102,6 +119,13 @@ for (const form of FORMS) {
     await expect(page.locator('.Home')).toContainText(displayTitle(form));
     await chooseProgram(page, 'Calculus BC');
     await beginForm(page, form);
+    const candidateId = `calculus-bc/may-2027/${form}`;
+    const candidateHash = candidates?.[form];
+    if (candidates) {
+      const saved = (await savedPlans(page))[0] as { snapshot: PlanSnapshot };
+      expect(saved.snapshot.examId).toBe(candidateId);
+      expect(saved.snapshot.examHash).toBe(candidateHash);
+    }
     const visited: string[] = [];
     for (const [index, module] of modules.entries()) {
       if (index === 2) {
@@ -160,6 +184,7 @@ for (const form of FORMS) {
         criterionCount++;
       }
     }
+    expect(criterionCount).toBe(54);
     await expect(page.getByRole('status').first()).toBeVisible();
     await page.reload();
     await chooseProgram(page, 'Calculus BC');
