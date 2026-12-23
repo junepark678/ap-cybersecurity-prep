@@ -19,9 +19,12 @@ export const expectations = {
       [`bc-${form} simulated timing: limits, sleep recovery, return after reload, and locked tools`, BC_PROJECTS],
     ]),
   ],
-  sat: [1, 2, 3, 4, 5].flatMap(form => routes.map(route => [
-    `SAT-${form} pilot ${route}: timed adaptive sitting and complete results`, SAT_PROJECTS,
-  ])),
+  sat: [1, 2, 3, 4, 5].flatMap(form => [
+    ...routes.map(route => [
+      `SAT-${form} pilot ${route}: timed adaptive sitting and complete results`, SAT_PROJECTS,
+    ]),
+    ...(form === 1 ? [['SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', SAT_PROJECTS]] : []),
+  ]),
 };
 
 function fail(label, message) { throw new Error(`${label}: ${message}`); }

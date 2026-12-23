@@ -45,3 +45,10 @@ test('rejects a SAT-3/5 subset even with every route and engine on both forms', 
   assert.equal(report.suites[0].specs.length, 8);
   assert.throws(() => verifyReport(report, 'sat', expectations.sat), /missing case/);
 });
+
+test('rejects a missing SAT tools case from the integrated matrix', () => {
+  const report = fixture(expectations.sat);
+  report.suites[0].specs = report.suites[0].specs.filter(spec =>
+    spec.title !== 'SAT-1 pilot Math tools: reference, regression, calculator modes and SPR');
+  assert.throws(() => verifyReport(report, 'sat', expectations.sat), /missing case SAT-1 pilot Math tools/);
+});

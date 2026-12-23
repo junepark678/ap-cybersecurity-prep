@@ -9,7 +9,7 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
   await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
   await page.goto(appUrl);
   await chooseProgram(page, 'Reading, Writing and Math');
-  await beginPlan(page, title, 'Standard');
+  await beginPlan(page, process.env.APCY_INTEGRATED === '1' ? 'Practice Exam 1' : title, 'Standard', title);
 
   await startSection(page);
   await expect(page.getByRole('button', button('Calculator'))).toHaveCount(0);
