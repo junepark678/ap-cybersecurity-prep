@@ -20,53 +20,48 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The mathematical task, values, prompt, answers and explanations were composed for this form
-    from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
-    or adapted.
+  statement: The mathematical task, values, prompt, answers and explanations were composed for this form from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted or adapted.
 fingerprint:
-  task_shape: two-equation-elimination
+  task_shape: parameterized-linear-system-product
   concept: linear-system
-  evidence_kind: paired-equations
-  direction: solve-for-coordinate
+  evidence_kind: paired-equations-and-sum-condition
+  direction: find-coordinate-product
 stem:
 - type: paragraph
-  text: A pair of values x and y satisfies both equations below.
+  text: The system below has a constant \(a\), and its solution satisfies \(x+y=8\).
 - type: paragraph
-  text: \(3x+2y=20\)
+  text: \(ax+2y=23\)
 - type: paragraph
-  text: \(2x−y=11\)
+  text: \(2x+ay=17\)
 - type: paragraph
-  text: What is the value of x?
+  text: What is the value of \(xy\)?
 rationale:
 - type: paragraph
-  text: From 2x − y = 11, y = 2x − 11. Substituting into 3x + 2y = 20 gives 3x + 4x − 22 = 20, so 7x =
-    42 and x = 6. Then y = 1, and substitution checks 3(6)+2(1)=20 and 2(6)−1=11. Independently, double
-    the second equation and add it to the first equation, giving 7x = 42, so x = 6; substituting x = 6
-    into 2x − y = 11 again gives y = 1 and verifies both equations.
+  text: Adding the equations gives \((a+2)(x+y)=40\). Since \(x+y=8\), \(a+2=5\), so \(a=3\). Subtracting the second equation from the first then gives \(x-y=6\). Solving \(x+y=8\) and \(x-y=6\) gives \(x=7\) and \(y=1\), so \(xy=7\). Substitution checks \(3(7)+2(1)=23\) and \(2(7)+3(1)=17\). Independently, with \(a=3\), the equations become \(3x+2y=23\) and \(2x+3y=17\); adding yields \(5(x+y)=40\), while subtracting yields \(x-y=6\), confirming the same values and product.
 distractors:
-- value: '2'
-  error: reverses-isolated-variable-sign
-  note: From 2x − y = 11, incorrectly rearranges to y = 11 − 2x. Substitution gives 3x + 22 − 4x = 20,
-    so x = 2.
-- value: '7'
-  error: division-arithmetic-slip
-  note: Elimination correctly gives 7x = 42, but dividing 42 by 7 incorrectly as 7 produces this response.
-- value: '9'
-  error: drops-remaining-variable
-  note: Subtracting the equations gives x + 3y = 9, then incorrectly treats the right side 9 as x while
-    ignoring the 3y term.
-skeleton: Eliminate one variable from a linear system, then verify the ordered pair in both equations.
+- value: '8'
+  error: reports-given-sum
+  note: Uses the given sum \(x+y=8\) as the requested product \(xy\).
+- value: '6'
+  error: reports-difference
+  note: Finds \(x-y=6\) but reports that difference as the product.
+- value: '48'
+  error: multiplies-sum-and-difference
+  note: Uses \((x+y)(x-y)=8\cdot6=48\) as \(xy\), confusing that product of expressions with the product of the variables.
+skeleton: Find the constant from the sum condition, solve the resulting system, and multiply its coordinates.
 params:
-  ax: 3
+  sum: 8
+  rhs1: 23
   ay: 2
-  r1: 20
   bx: 2
-  r2: 11
-task: What is the value of x?
+  rhs2: 17
+task: What is the value of \(xy\)?
 bindings:
 - in: stem
-  text: \(<<ax>>x+<<ay>>y=<<r1>>\)
+  text: The system below has a constant \(a\), and its solution satisfies \(x+y=<<sum>>\).
 - in: stem
-  text: \(<<bx>>x−y=<<r2>>\)
+  text: \(ax+<<ay>>y=<<rhs1>>\)
+- in: stem
+  text: \(<<bx>>x+ay=<<rhs2>>\)
 key:
-- '6'
+- '7'
