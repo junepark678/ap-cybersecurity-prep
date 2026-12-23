@@ -38,20 +38,19 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, is reviewing patient files
+    talk. At today’s staff meeting, the director, along with two nurses, is reviewing patient files
   B: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, are reviewing patient files
+    talk. At today’s staff meeting, the director, along with two nurses, are reviewing patient files
   C: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, is reviewing patient files
+    talk. At today’s staff meeting, the director, along with two nurses, is reviewing patient files
   D: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, are reviewing patient files
+    talk. At today’s staff meeting, the director, along with two nurses, are reviewing patient files
 key: A
 support:
   quotes:
   - If the hall were still a lecture venue today
   - right now, midway through the scheduled talk
   - the director, along with two nurses, is reviewing patient files
-  - meanwhile, at today’s staff meeting
   convention: counterfactual-and-subject-verb-agreement
 rationale:
 - type: paragraph
