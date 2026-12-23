@@ -158,32 +158,29 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "chord",
         "distance",
-        task="What is the area of the circle?",
+        task="What is the area of the circle minus the area of the square?",
         bindings=[
             checks.bound(
                 "stem",
                 (
                     "A chord of a circle has length <<chord>>. The perpendicular distance "
-                    "from the circle’s center to the chord is <<distance>>. "
-                    "What is the area of the circle?"
+                    "from the circle’s center to the chord is <<distance>>. A square has the chord "
+                    "as one side. What is the area of the circle minus the area of the square?"
                 ),
             )
         ],
     )
     half = chord / 2
     radius_sq = half**2 + distance**2
-    checks.need(
-        half == 5 and radius_sq == 106 and radius_sq == 106, "radius calculations disagree"
-    )
-    opts = {
-        k: Fraction(checks.bc_items.plain_option(v).replace(r"\pi", "").strip())
-        for k, v in item["options"].items()
-    }
-    checks.keyed(item, [k for k, v in opts.items() if v == radius_sq])
+    square_area = chord**2
+    answer = f"{radius_sq}\\pi-{square_area}"
+    checks.need(half == 5 and radius_sq == 106 and square_area == 100, "area calculations disagree")
+    opts = {k: checks.bc_items.plain_option(v).replace(" ", "") for k, v in item["options"].items()}
+    checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-half-chord-as-radius": half**2,
-        "uses-full-chord-as-radius": chord**2,
-        "adds-right-triangle-legs": (half + distance) ** 2,
+        "uses-half-chord-as-radius": f"{half**2}\\pi",
+        "uses-full-chord-as-radius": f"{chord**2}\\pi",
+        "adds-square-area": f"{radius_sq}\\pi+{square_area}",
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -191,45 +188,50 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "r²=5²+9²=106; area=106π",
-        ["Pythagorean theorem", "verify chord from radius"],
-        [radius_sq],
+        "r²=5²+9²=106; subtract square area 10²",
+        ["use chord midpoint", "subtract square area"],
+        None,
     )
 
 
 def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = _base(21) if item is None else item
-    a, b, c, d, e, f, g = checks.inputs(
+    base_a, rate_a, tax_rate, base_b, rate_b = checks.inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        "f",
-        "g",
-        task="Solve the equation",
+        "base_a",
+        "rate_a",
+        "tax_rate",
+        "base_b",
+        "rate_b",
+        task="smallest whole number of minutes",
         bindings=[
             checks.bound(
                 "stem",
-                (
-                    r"Solve the equation \(<<a>>(<<b>>x-<<c>>)-<<d>>="
-                    r"<<e>>(x+<<f>>)+<<g>>\). What is the value of \(x\)?"
-                ),
+                "Plan A costs <<base_a>> dollars plus <<rate_a>> dollars per minute, with "
+                "<<tax_rate>>% tax on the entire charge. Plan B costs <<base_b>> dollars plus "
+                "<<rate_b>> dollars per minute, with tax already included. What is the smallest "
+                "whole number of minutes for which Plan A costs less "
+                "than Plan B?",
             )
         ],
     )
-    lhs_m, lhs_c = a * b, -a * c - d
-    rhs_m, rhs_c = e, e * f + g
-    ans = (rhs_c - lhs_c) / (lhs_m - rhs_m)
-    check_lhs, check_rhs = a * (b * ans - c) - d, e * (ans + f) + g
-    checks.need(ans == 5 and check_lhs == check_rhs == 32, "equation solutions disagree")
+    tax_a = 1 + tax_rate / 100
+    taxed_base, taxed_rate = tax_a * base_a, tax_a * rate_a
+    boundary = (base_b - taxed_base) / (taxed_rate - rate_b)
+    ans = int(boundary) + 1
+    checks.need(
+        (taxed_base, taxed_rate, boundary, ans)
+        == (Fraction(105, 4), Fraction(21, 250), Fraction(6875, 30), 230)
+        and tax_a * (base_a + rate_a * ans) < base_b + rate_b * ans
+        and tax_a * (base_a + rate_a * (ans - 1)) >= base_b + rate_b * (ans - 1),
+        "plan threshold calculations disagree",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "drops-right-constant": Fraction(13, 4),
-        "reverses-left-constant-sign": Fraction(17, 4),
-        "partial-distribution-left": Fraction(7, 2),
+        "ignores-tax": 175,
+        "taxes-base-only": 207,
+        "rounds-strict-threshold-down": 229,
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -237,8 +239,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "10x−18=2x+22; x=5",
-        ["expand and isolate x", "substitute into original equation"],
+        "26.25+0.084m<18+0.12m; first integer m=230",
+        ["form taxed plan costs", "solve strict inequality and round up"],
         [ans],
     )
 
@@ -316,7 +318,7 @@ def test_changed_key_rejected(fn: Any, n: int) -> None:
         (q18, 18, "a"),
         (q19, 19, "f5"),
         (q20, 20, "chord"),
-        (q21, 21, "a"),
+        (q21, 21, "base_a"),
         (q22, 22, "fone"),
     ],
 )
