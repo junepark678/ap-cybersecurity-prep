@@ -34,15 +34,15 @@ passage:
     ago. Conservators photographed each surface before removing loose dust, then compared the images
     with notes from earlier repairs. Several layers of paint hid portions of the original designs.
     The team tested a solvent on small samples before choosing a method for the full collection.
-  - After documenting each flat, the conservators ______ the earlier repair notes.
+  - In 2018, after documenting each flat, the conservators ______ the earlier repair notes.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: reviews
+  A: review
   B: reviewed
   C: reviewing
-  D: has reviewed
+  D: have reviewed
 key: B
 support:
   quotes:
@@ -54,19 +54,19 @@ rationale:
   text: Choice B is correct. Reviewed is the finite past-tense verb agreeing with conservators and
     matching the completed restoration work.
 - type: paragraph
-  text: Choice A is incorrect. Reviews is singular and does not agree with plural conservators.
+  text: Choice A is incorrect. Review is present tense, which does not match the completed 2018 work.
 - type: paragraph
-  text: Choice C is incorrect. Reviewing is a participle and leaves the sentence without a finite
+  text: Choice C is incorrect. Reviewing is a nonfinite participle and leaves the sentence without a finite
     verb.
 - type: paragraph
-  text: Choice D is incorrect. Has reviewed pairs a singular auxiliary with plural conservators.
+  text: Choice D is incorrect. Have reviewed is present perfect, which does not match the finished event in 2018.
 distractors:
 - option: A
   error: present-tense
-  note: Reviews is singular and does not agree with plural conservators.
+  note: Review is present tense, which does not match the completed work in 2018.
 - option: C
-  error: past-progressive
+  error: nonfinite-participle
   note: Reviewing is a participle and leaves the sentence without a finite verb.
 - option: D
   error: present-perfect
-  note: Has reviewed pairs a singular auxiliary with plural conservators.
+  note: Have reviewed is present perfect, which does not match the finished event in 2018.

@@ -30,48 +30,39 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A municipal archive recently cataloged a set of workshop logs from a clock-repair cooperative.
-    Entries from one winter show that apprentices increasingly handled routine cleaning, while senior
-    repairers took on more complicated cases. The logs record who did each task but do not explain
-    why assignments shifted. A historian is comparing this pattern with staffing records from the
-    following year.
-  - The logs show apprentices taking on more routine cleaning; ______, senior repairers handled
-    increasingly complicated cases.
+  - A municipal archive cataloged workshop assignments from a clock-repair cooperative. Its logs
+    list monthly assignments for apprentices and senior repairers. A historian compares the January
+    and February records.
+  - Apprentices’ routine-cleaning assignments rose from 12 in January to 18 in February; ______,
+    senior repairers’ complex-repair assignments rose from 4 to 7.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical transition?
 options:
-  A: at the same time
+  A: likewise
   B: as a result
-  C: in other words
-  D: for instance
+  C: afterward
+  D: for example
 key: A
 support:
   quotes:
-  - apprentices increasingly handled routine cleaning, while senior repairers took on more complicated
-    cases
-  - do not explain why assignments shifted
+  - Its logs list monthly assignments for apprentices and senior repairers.
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. Both clauses describe concurrent changes in the division of work:
-    apprentices took routine tasks as senior repairers handled harder cases.'
+  text: Choice A is correct. Likewise connects the increases over the same months for the two groups.
 - type: paragraph
-  text: Choice B is incorrect. The logs show the two changes together but do not establish that
-    one caused the other.
+  text: Choice B is incorrect. The records show parallel increases, not that one assignment change caused the other.
 - type: paragraph
-  text: Choice C is incorrect. The second clause adds a different group and task rather than restating
-    the apprentices’ work.
+  text: Choice C is incorrect. The second clause describes the same months, not an event that happened afterward.
 - type: paragraph
-  text: Choice D is incorrect. The second clause describes a parallel change, not an example of
-    apprentices’ routine cleaning.
+  text: Choice D is incorrect. The senior repair assignments are a second comparison, not an example of the apprentices’ assignments.
 distractors:
 - option: B
   error: causal-claim
-  note: The logs show the two changes together but do not establish that one caused the other.
+  note: The records show parallel increases, not that one assignment change caused the other.
 - option: C
   error: restatement-mismatch
-  note: The second clause adds a different group and task rather than restating the apprentices’
-    work.
+  note: The second clause describes the same months, not an event that happened afterward.
 - option: D
   error: example-mismatch
-  note: The second clause describes a parallel change, not an example of apprentices’ routine cleaning.
+  note: The senior repair assignments are a second comparison, not an example of the apprentices’ assignments.
