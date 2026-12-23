@@ -40,7 +40,7 @@ options:
   A: The council revised the map, and added the latest high-water mark.
   B: The council revised the map; and the survey team checked the tide records.
   C: The council revised the map, and the survey team checked the tide records.
-  D: The council revised the map, because the survey team checked the tide records.
+  D: The council revised the map, the survey team checked the tide records.
 key: C
 support:
   quotes:
@@ -55,7 +55,7 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. A semicolon cannot be followed by the coordinating conjunction “and” in this construction; the two clauses should be joined with a comma and conjunction.
 - type: paragraph
-  text: Choice D is incorrect. “Because” makes the second clause subordinate and changes the stated relationship between the two independent actions.
+  text: Choice D is incorrect. A comma alone cannot join the two independent clauses; this is a comma splice.
 distractors:
 - option: A
   error: comma-between-compound-predicates
@@ -64,5 +64,5 @@ distractors:
   error: semicolon-before-coordinating-conjunction
   note: The semicolon is misplaced before “and”; the independent clauses take a comma before the conjunction.
 - option: D
-  error: subordinating-conjunction-changes-clause-relation
-  note: “Because” makes the second clause subordinate and asserts a causal relation absent from the sentence.
+  error: comma-splice
+  note: The comma alone joins two independent clauses; a coordinating conjunction or stronger punctuation is needed.
