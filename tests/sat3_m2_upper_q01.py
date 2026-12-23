@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from fractions import Fraction
-from math import isqrt
 from pathlib import Path
 from typing import Any
 
@@ -169,31 +168,51 @@ def check_q04(item: dict[str, Any]) -> dict[str, Any]:
             bound("path", "<<diff>>-sqrt(<<moe_a>>^2+<<moe_b>>^2)"),
         ],
     )
-    margin = isqrt(int(a * a + b * b))
-    need(margin * margin == a * a + b * b and margin == 25, "combined margin is not exact")
-    answer = diff - margin
+    exact_diff, exact_a, exact_b = (Fraction(str(value)) for value in (diff, a, b))
+    margin_squared = exact_a**2 + exact_b**2
+    margin = Fraction(89, 10)
     need(
-        answer == 15 and (diff - margin) < diff < (diff + margin), "lower endpoint is inconsistent"
+        (exact_diff, exact_a, exact_b, margin_squared, margin**2)
+        == (Fraction(20), Fraction(39, 10), Fraction(8), Fraction(7921, 100), Fraction(7921, 100)),
+        "combined margin is not exactly 8.9",
+    )
+    answer = exact_diff - margin
+    need(
+        answer == Fraction(111, 10) and exact_diff - margin < exact_diff < exact_diff + margin,
+        "lower endpoint is inconsistent",
     )
     options = numeric_options(item)
+    need(
+        options
+        == {
+            "A": Fraction(111, 10),
+            "B": Fraction(12),
+            "C": Fraction(161, 10),
+            "D": Fraction(20),
+        },
+        "options differ",
+    )
     keyed(item, [k for k, value in options.items() if value == answer])
     wrong = {
-        "subtracts-larger-margin": diff - max(a, b),
-        "subtracts-smaller-margin": diff - min(a, b),
-        "reports-estimate": diff,
+        "subtracts-larger-margin": exact_diff - max(exact_a, exact_b),
+        "subtracts-smaller-margin": exact_diff - min(exact_a, exact_b),
+        "reports-estimate": exact_diff,
     }
     for d in item["distractors"]:
         need(options[d["option"]] == wrong[d["error"]], f"{d['error']} does not reproduce")
     path = item["calculator_path"]
     need(
-        path[0]["expr"] == f"sqrt({int(a)}^2+{int(b)}^2)"
-        and path[1]["expr"] == f"{int(diff)}-sqrt({int(a)}^2+{int(b)}^2)",
-        "calculator path disagrees with parameters",
+        path
+        == [
+            {"op": "evaluate", "expr": "sqrt(3.9^2+8^2)", "reads": "8.9"},
+            {"op": "evaluate", "expr": "20-sqrt(3.9^2+8^2)", "reads": "11.1"},
+        ],
+        "calculator path disagrees with exact arithmetic",
     )
     return record(
         "exact",
-        "Pythagorean combination of margins, then subtract from estimate",
-        ["square root of sum of squares", "integer square-root of squared margins"],
+        "combined margin sqrt(3.9^2+8^2)=8.9; lower endpoint 20-8.9=11.1",
+        ["evaluate the square root of summed squares", "subtract combined margin from estimate"],
     )
 
 

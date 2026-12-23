@@ -177,16 +177,29 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "A district plans to study a new reading app for <<weeks>> weeks and determine "
-                "whether it improves students' reading scores. Which change to its study design "
-                "would best support a causal conclusion about the app?",
+                "For <<weeks>> weeks, students may choose either a new reading app or "
+                "the district's "
+                "usual reading program. The district will compare their reading scores afterward. "
+                "Which change to its study design would best support a causal conclusion "
+                "about the app?",
             )
         ],
     )
     checks.need(weeks == 6, "study duration changed")
+    stem = item["stem"][0]["text"]
+    checks.need(
+        (
+            "students may choose either a new reading app or the district's usual reading program"
+            in stem
+        )
+        and "compare their reading scores afterward" in stem,
+        "existing choice-based design is not stated",
+    )
     checks.need(item["key"] == "D", "causal design key changed")
     checks.need(
-        "Randomly assign" in item["options"]["D"] and "compare" in item["options"]["D"],
+        "Randomly assign" in item["options"]["D"]
+        and "usual reading program" in item["options"]["D"]
+        and "compare" in item["options"]["D"],
         "key does not specify random assignment and comparison",
     )
     expected = {
@@ -196,9 +209,16 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for d in item["distractors"]:
         checks.need(d["option"] == expected[d["error"]], f"unreproduced {d['error']}")
+    rationale = " ".join(block["text"] for block in item["rationale"])
+    checks.need(
+        "usual reading program" in rationale
+        and "test quality" in rationale
+        and "confounding" in rationale,
+        "rationale does not distinguish assignment from test quality",
+    )
     return checks.record(
         "structural",
-        "random assignment supports causal attribution",
+        "randomly assign students to app or usual program before comparing scores",
         ["identify random assignment", "compare outcomes between assigned groups"],
     )
 
