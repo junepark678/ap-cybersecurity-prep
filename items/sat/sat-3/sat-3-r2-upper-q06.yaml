@@ -23,50 +23,55 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-function
-  concept: failed-first-approach
-  evidence_kind: method-sequence
-  direction: outcome-addresses-both-problems
+  task_shape: overall-structure
+  concept: listening-result-after-independent-adjustment
+  evidence_kind: before-and-after-results
+  direction: instrument-identified-at-unchanged-volume
 passage:
   kind: text
   paragraphs:
   - A sound engineer restoring an old concert recording found that some instruments were hard to hear
     when the ensemble played together. Raising the whole track made already-loud passages harsh, so she
     separated it into frequency bands. The quiet woodwinds were clearer in a higher band, while bass
-    and percussion dominated the low range. She adjusted the bands independently. The woodwinds
-    became easier to hear without making the already-loud passages harsh.
+    and percussion dominated the low range. In a listening session, listeners could not identify the
+    woodwinds in the full ensemble and turned down playback during its loudest passages. She then
+    adjusted the bands independently. At the same volume settings, listeners identified the woodwinds,
+    and the loudest passages no longer prompted them to turn playback down.
 stem:
 - type: paragraph
-  text: What is the function of the final sentence in the text?
+  text: Which choice best describes what the listening results show about the engineer's second adjustment?
 options:
-  A: It shows that the second approach met the original aim while avoiding the drawback of the first.
-  B: It credits the improvement to the initial adjustment and the control of its side effect to the later one.
-  C: It identifies a change in the balance of the lower instruments as the reason the later adjustment worked.
-  D: It indicates that the second approach improved audibility at the cost already observed with the first.
+  A: At unchanged volume settings, the independent band adjustments let listeners identify the woodwinds and avoid turning down the loudest passages.
+  B: The initial separation made the woodwinds identifiable, while the independent adjustments only stopped listeners from turning down loud passages.
+  C: The independent adjustments made the bass and percussion easier to identify, which kept listeners from turning down loud passages.
+  D: Listeners identified the woodwinds after the independent adjustments, but only after turning playback up from its earlier setting.
 key: A
 support:
   quotes:
-  - She adjusted the bands independently.
-  - The woodwinds became easier to hear without making the already-loud passages harsh.
+  - listeners could not identify the woodwinds in the full ensemble and turned down playback during its loudest passages
+  - At the same volume settings, listeners identified the woodwinds,
+  - the loudest passages no longer prompted them to turn playback down.
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The final sentence reports that the second approach, adjusting the bands
-    independently, made the woodwinds easier to hear without making already-loud passages harsh.
-    It met the aim of improving audibility while avoiding the drawback of raising the whole track.
+    Choice A is correct. Initially, listeners could not identify the woodwinds and turned down playback
+    during the loudest passages. After the independent band adjustments, they identified the woodwinds
+    at the same volume settings and no longer turned the loudest passages down. The reader must connect
+    this result to the earlier detail that the woodwinds were clearer in a higher band, while bass and
+    percussion dominated the low range.
 - type: paragraph
-  text: Choice B is incorrect. Raising the whole track caused the harshness, while the later independent band adjustments made the woodwinds easier to hear and avoided making already-loud passages harsh. The final sentence attributes both parts of the outcome to those later adjustments.
+  text: Choice B is incorrect. The listening results follow the independent band adjustments. The earlier separation revealed where the woodwinds were clearer, but the text does not say listeners identified them before the second adjustment.
 - type: paragraph
-  text: Choice C is incorrect. The passage says bass and percussion dominated the low range, but it does not identify a change in their balance as the reason the independent adjustments worked. The final sentence reports improved woodwind audibility without added harshness in already-loud passages.
+  text: Choice C is incorrect. Bass and percussion are described as dominating the low range, but the listening result names the woodwinds as the newly identified instruments. The text does not say listeners identified the lower instruments or that a changed balance caused the result.
 - type: paragraph
-  text: Choice D is incorrect. The final sentence says the woodwinds became easier to hear without making already-loud passages harsh. It therefore does not describe the earlier harshness trade-off as a cost of the second approach.
+  text: Choice D is incorrect. The text explicitly holds the volume settings unchanged when listeners identify the woodwinds. They also stop turning down the loudest passages, so the second adjustment is not reported to require raising playback.
 distractors:
 - option: B
   error: misattributes-outcome-to-earlier-method
-  note: Raising the whole track made already-loud passages harsh. The final sentence attributes improved woodwind audibility without added harshness to the independent band adjustments.
+  note: This assigns woodwind identification to the initial separation even though listeners identify the woodwinds after the independent band adjustments.
 - option: C
   error: misattributes-cause-of-method-success
-  note: Although bass and percussion dominated the low range, the passage does not say that changing their balance made the later adjustment work. It reports improved woodwind audibility without added harshness.
+  note: Bass and percussion dominate the low range, but the listening result names the woodwinds as the newly identified instruments.
 - option: D
   error: retains-earlier-tradeoff
-  note: The second approach made the woodwinds easier to hear without making already-loud passages harsh, so the sentence does not report the earlier harshness as its cost.
+  note: The listeners identify the woodwinds at unchanged volume settings, so the text does not report that they had to turn playback up.
