@@ -24,6 +24,29 @@ def test_sat2_checked_ledger_uses_all_verified_module_returns() -> None:
     )
 
 
+def test_second_import_reverifies_checked_ledger(monkeypatch: pytest.MonkeyPatch) -> None:
+    first = checked.checked_drafts("sat-2")
+    monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(first))
+    second = checked.checked_drafts("sat-2")
+    assert second == first
+
+
+def test_rejects_tampered_stored_solve(monkeypatch: pytest.MonkeyPatch) -> None:
+    stored = checked.checked_drafts("sat-2")
+    stored["rows"][0]["solves"][0]["answer"] = "tampered"
+    monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
+    with pytest.raises(SolveError, match="stored solve evidence does not match"):
+        checked.checked_drafts("sat-2")
+
+
+def test_rejects_checked_state_without_evidence(monkeypatch: pytest.MonkeyPatch) -> None:
+    stored = checked.sat_form_checks.ledger("sat-2")
+    stored["rows"][0]["status"] = "checked"
+    monkeypatch.setattr(checked.sat_form_checks, "ledger", lambda _form: copy.deepcopy(stored))
+    with pytest.raises(SolveError, match="checked state has no verified"):
+        checked.checked_drafts("sat-2")
+
+
 def test_sat2_has_six_current_returns_and_panel() -> None:
     reviews = checked.ROOT / "reviews/sat/sat-2"
     assert (reviews / "panel.json").is_file()
