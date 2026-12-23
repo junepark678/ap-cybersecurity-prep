@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: 'Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing
     context, key A, and shared direction are retained. GPT-6 edited the wording and explanations for #517.
-    GPT-6 clarified the reference in the passage for #517.'
+    GPT-6 clarified the reference in the passage for #517. GPT-6 clarified the science setting for #517.'
 fingerprint:
   task_shape: relative-pronoun-after-fronted-preposition
   concept: object-of-preposition-in-relative-clause
@@ -31,8 +31,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A conference organizer is preparing reusable name labels. She has just spoken with the three invited
-    speakers, ______ she will print the first set of labels before registration opens.
+  - A botanist is preparing waterproof labels for seed samples collected at different elevations. She
+    has just spoken with three field researchers, ______ she will print a set of labels showing the altitude
+    and location of each collection site.
 stem:
 - type: paragraph
   text: Select the option that completes the text in edited Standard English.
@@ -44,14 +45,14 @@ options:
 key: A
 support:
   quotes:
-  - spoken with the three invited speakers
-  - she will print the first set of labels before registration opens.
+  - spoken with three field researchers
+  - she will print a set of labels showing the altitude and location of each collection site.
   convention: object-of-fronted-preposition-in-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. In “for whom she will print the first set of labels,” the relative pronoun
-    refers to the invited speakers. The fronted preposition “for” takes an object, so the objective form
-    “whom” fits.
+  text: Choice A is correct. The relative pronoun refers to the field researchers. As the object of the
+    preposition “for,” it takes the objective form “whom.” The botanist will print the labels for those
+    researchers.
 - type: paragraph
   text: Choice B is incorrect. “Who” is a subject form and cannot serve as the object of the preposition
     “for” in this edited construction.
@@ -59,8 +60,8 @@ rationale:
   text: Choice C is incorrect. The possessive “whose” would need a noun to modify here. Instead, the pronoun
     “she” starts the subject and predicate of the relative clause.
 - type: paragraph
-  text: Choice D is incorrect. “Which” refers to things, but the relative clause modifies “speakers,”
-    the people for whom the labels will be printed.
+  text: Choice D is incorrect. The relative clause describes people, the three researchers. “Which” cannot
+    refer to those individuals here.
 distractors:
 - option: B
   error: subject-pronoun-as-prepositional-object
@@ -70,4 +71,4 @@ distractors:
   note: “Whose” is possessive and has no noun to modify in the relative clause.
 - option: D
   error: inanimate-relative-pronoun-for-people
-  note: “Which” does not refer to the speakers, the people receiving the labels.
+  note: The antecedent is the three field researchers, who will receive the labels.

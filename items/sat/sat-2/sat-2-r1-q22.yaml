@@ -22,7 +22,7 @@ provenance:
   original: true
   statement: 'The passage and choices retain the authorship and edits recorded for this item; this shared
     direction was written for the bank by GPT-6 Luna for #517. GPT-6 edited the wording and explanations
-    for #517.'
+    for #517. GPT-6 clarified the science setting for #517.'
 fingerprint:
   task_shape: sentence-completion
   concept: fronted-restrictive-adverbial-inversion
@@ -31,8 +31,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At first, the proofs looked right to everyone at the print shop. Only after the technicians compared
-    them with the archived design ______ in the areas printed with blue ink.
+  - In a laboratory test of pigment stability, prints from a new batch exposed to ultraviolet light initially
+    appeared unchanged. Only after the technicians compared them with the archived design ______ in the
+    areas printed with blue ink.
 stem:
 - type: paragraph
   text: Select the option that completes the text in edited Standard English.
