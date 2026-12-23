@@ -20,7 +20,10 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "Original item content and answer choices: GPT-6 Luna. Revised item content and question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
+  statement: 'Original item content and answer choices: GPT-6 Luna. Revised item content and question
+    direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored
+    by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted
+    or adapted. GPT-6 edited the wording and explanations for #517.'
 fingerprint:
   task_shape: summarize-main-point
   concept: shortened-performance-leaves-character-choice-unresolved
@@ -29,36 +32,37 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a novel about a traveling theater company, a storm damages scenery shortly before a performance.
-    The actors omit the final scene and end with an earlier exchange in which the heroine has promised
-    to stay away from her village. The stage manager’s ledger records the shortened performance, while
-    the printed program lists the complete play. Afterward, listeners disagree about what the missing
-    scene would have resolved. One thinks the heroine would return, while another expects her to send
-    help from the city without breaking her promise. The storm explains the omission, but neither record
-    nor the debate reveals which choice the heroine would have made.
+  - In a novel, a storm damages a theater company’s scenery. The actors omit the final scene, ending with
+    the heroine’s promise to stay away from her village. The stage manager’s ledger records the shortened
+    performance, while the printed program lists the complete play. One listener thinks she will return,
+    but another expects her to send help from the city. Neither record nor the listeners’ debate settles
+    what the heroine would have done.
 stem:
 - type: paragraph
   text: Which choice best states the main claim about the performance and its aftermath?
 options:
-  A: A storm led the company to omit the final scene, leaving the heroine’s promised course unresolved despite the program’s listing of the full play.
-  B: The company intentionally omitted the final scene to preserve the heroine’s promise, as confirmed by the stage manager’s ledger.
-  C: The audience agreed that the heroine would return to the village, although the printed program supplied no account of her decision.
+  A: A storm led the company to omit the final scene, leaving the heroine’s promised course unresolved
+    despite the program’s listing of the full play.
+  B: The company intentionally omitted the final scene to preserve the heroine’s promise, as confirmed
+    by the stage manager’s ledger.
+  C: The audience agreed that the heroine would return to the village, although the printed program supplied
+    no account of her decision.
   D: The ledger and program conflict about whether the heroine had promised to stay away from the village.
 key: A
 support:
   quotes:
   - The actors omit the final scene
   - ledger records the shortened performance, while the printed program lists the complete play
-  - neither record nor the debate reveals which choice the heroine would have made
+  - Neither record nor the listeners’ debate settles what the heroine would have done.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The storm damaged the scenery, so the company omitted the final scene;
-    the ledger records the shortened performance even though the printed program lists the complete
-    play. Listeners predict different actions for the heroine, including a return that would break her
-    promise, and the missing scene leaves unresolved what she would do and whether she would keep it.
+  text: Choice A is correct. The storm damaged the scenery, so the company omitted the final scene; the
+    ledger records the shortened performance even though the printed program lists the complete play.
+    Listeners predict different actions for the heroine, including a return that would break her promise,
+    and the missing scene leaves unresolved what she would do and whether she would keep it.
 - type: paragraph
-  text: Choice B is incorrect. The passage attributes the omission to storm damage, not a deliberate
-    decision about the heroine, and the ledger records what was performed rather than why.
+  text: Choice B is incorrect. The passage attributes the omission to storm damage, not a deliberate decision
+    about the heroine, and the ledger records what was performed rather than why.
 - type: paragraph
   text: Choice C is incorrect. Listeners disagree; one predicts a return, while another proposes sending
     help from the city. The program lists the full play but does not record the audience’s conclusion.

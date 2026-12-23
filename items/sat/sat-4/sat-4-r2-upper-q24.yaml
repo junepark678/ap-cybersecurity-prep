@@ -20,24 +20,24 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna wrote shared directions (#517).
+  statement: 'The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 Luna
+    wrote shared directions (#517). GPT-6 clarified the reference in the passage for #517.'
 fingerprint:
   task_shape: select-transition
-  concept: distinguish-overlapping-from-independent-evidence
-  evidence_kind: two-record-series-with-overlap-and-independent-cross-check
+  concept: infer-continuity-with-limited-evidence
+  evidence_kind: one-continuous-record-and-a-single-season-of-diaries
   direction: track-what-each-evidence-sequence-establishes
 passage:
   kind: text
   paragraphs:
-  - A council ledger lists the east road’s stall fees for three market seasons. Merchants’ diaries
-    from the first season describe the road as the market’s busiest section, and the ledger shows
-    that its fees were then higher than those elsewhere. The diaries and ledger therefore overlap in
-    what they establish about that season. For the next two seasons, however, the ledger records a
-    continued fee premium while no diaries survive. ______ the historian can extend the claim about
-    the road’s commercial importance across those seasons, but cannot use the ledger to claim that
-    merchants still considered it the busiest section.
+  - A council ledger lists the east road’s stall fees for three market seasons. Merchants’ diaries from
+    the first season describe the road as the market’s busiest section, and the ledger shows that its
+    fees were then higher than those elsewhere. Both sources suggest that the road was commercially important
+    that season. Only the diaries record what merchants thought about it. For the next two seasons, however,
+    the ledger records a continued fee premium while no diaries survive. ______ the historian can extend
+    the claim about the road’s commercial importance across those seasons, but cannot use the ledger to
+    claim that merchants still considered it the busiest section.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
@@ -55,15 +55,15 @@ support:
   - cannot use the ledger to claim that merchants still considered it the busiest section
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Accordingly” presents the inference warranted by the continued fee
-    premium in the ledger. The missing diaries limit the historian’s claim about merchants’ views;
-    they do not erase the ledger’s evidence that fees remained higher than elsewhere.
+  text: Choice C is correct. “Accordingly” presents the inference warranted by the continued fee premium
+    in the ledger. The missing diaries limit the historian’s claim about merchants’ views; they do not
+    erase the ledger’s evidence that fees remained higher than elsewhere.
 - type: paragraph
-  text: Choice A is incorrect. The final sentence draws an inference from the fee record; it does
-    not introduce a specific example of the prior claim.
+  text: Choice A is incorrect. The final sentence draws an inference from the fee record; it does not
+    introduce a specific example of the prior claim.
 - type: paragraph
-  text: Choice B is incorrect. The final sentence makes an inference about multiple seasons from the
-    ledger; it does not move backward to an earlier event.
+  text: Choice B is incorrect. The final sentence makes an inference about multiple seasons from the ledger;
+    it does not move backward to an earlier event.
 - type: paragraph
   text: Choice D is incorrect. “Conversely” would signal a reverse claim about the same continuing ledger,
     but the final sentence draws a qualified inference from that ledger and limits what it can establish
@@ -71,10 +71,13 @@ rationale:
 distractors:
 - option: A
   error: example-for-inference
-  note: The text draws an inference from the ledger across seasons; it does not give an instance of the preceding claim.
+  note: The text draws an inference from the ledger across seasons; it does not give an instance of the
+    preceding claim.
 - option: B
   error: time-shift-for-evidence-inference
-  note: The sentence draws an inference from ledger entries across the seasons, not a backward shift to an earlier event.
+  note: The sentence draws an inference from ledger entries across the seasons, not a backward shift to
+    an earlier event.
 - option: D
   error: reverse-inference-for-qualified-inference
-  note: “Conversely” would signal a reverse claim about the same continuing ledger, but the final sentence draws a qualified inference from that ledger and limits what it can establish about merchants’ views.
+  note: “Conversely” would signal a reverse claim about the same continuing ledger, but the final sentence
+    draws a qualified inference from that ledger and limits what it can establish about merchants’ views.

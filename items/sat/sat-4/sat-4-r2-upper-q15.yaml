@@ -20,52 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage, choices, and explanations retain the authorship recorded for this item; revised for issue #517 by GPT-6 Luna."
+  statement: 'The passage, choices, and explanations retain the authorship recorded for this item; revised
+    for issue #517 by GPT-6 Luna. GPT-6 edited the wording and explanations for #517.'
 fingerprint:
-  task_shape: punctuate-vocative
-  concept: mid-sentence-direct-address
-  evidence_kind: audience-of-spoken-reminder
-  direction: comma-both-sides-of-vocative
+  task_shape: punctuate-nested-quotation
+  concept: closing-quotation-mark
+  evidence_kind: quoted-sign-within-a-message
+  direction: close-inner-quotation-only
 passage:
   kind: text
   paragraphs:
-  - 'At the ferry terminal, a crew member addresses passengers with a spoken reminder: “Please
-    ______ that the boarding ramp will close five minutes before departure.”'
+  - A clerk transcribed a message from the ferry captain. In the message, the captain quoted the exact
+    words of a sign. The captain wrote, “The old sign read ‘Foot passengers ______ but the new one also
+    welcomes cyclists.”
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: 'remember; passengers,'
-  B: 'remember, passengers'
-  C: 'remember, passengers,'
-  D: 'remember. Passengers,'
+  A: only,”
+  B: only,
+  C: only,’
+  D: only,’”
 key: C
 support:
   quotes:
-  - a crew member addresses passengers with a spoken reminder
-  - Please remember, passengers, that the boarding ramp will close five minutes before departure.
-  convention: commas-enclose-mid-sentence-vocative
+  - The captain wrote, “The old sign read ‘Foot passengers
+  - but the new one also welcomes cyclists.”
+  convention: single-quotation-within-double-quotation
 rationale:
 - type: paragraph
-  text: Choice C is correct. “Passengers” is the audience addressed by the crew member, so it is a
-    vocative between the verb “remember” and the “that” clause. Commas set off this direct address
-    on both sides.
+  text: Choice C is correct. The sign’s wording begins with a single quotation mark inside the captain’s
+    message. A single mark closes the sign’s wording after the comma. The closing double mark comes after
+    the period at the end of the captain’s message.
 - type: paragraph
-  text: Choice A is incorrect. The semicolon wrongly separates “remember” from the direct address
-    and its following “that” clause.
+  text: Choice A is incorrect. The double mark closes the captain’s message prematurely and leaves the
+    single quotation around the sign’s words unfinished.
 - type: paragraph
-  text: Choice B is incorrect. It omits the comma after “passengers,” so the mid-sentence direct
-    address is not set off on both sides.
+  text: Choice B is incorrect. A comma alone fails to mark where the sign’s wording ends and the captain’s
+    comment resumes.
 - type: paragraph
-  text: Choice D is incorrect. The period breaks the reminder into a fragment beginning with
-    “Passengers,” instead of keeping the direct address within one sentence.
+  text: Choice D is incorrect. The single mark correctly closes the wording on the sign. The double mark
+    then ends the message before the captain’s contrast with the new sign, leaving the final double mark
+    unmatched.
 distractors:
 - option: A
-  error: semicolon-before-vocative
-  note: A semicolon incorrectly separates the verb from its direct-address vocative.
+  error: closes-outer-quotation-first
+  note: The sign’s opening single quotation mark needs a matching single mark.
 - option: B
-  error: missing-closing-vocative-comma
-  note: The comma after “passengers” is required to mark the end of the mid-sentence vocative.
+  error: omits-inner-closing-quotation
+  note: The sign’s wording has no closing quotation mark.
 - option: D
-  error: period-splits-reminder-clause
-  note: The period leaves “Passengers, that the boarding ramp will close” as an ungrammatical fragment.
+  error: closes-both-quotations-early
+  note: The outer quotation must remain open during the captain’s contrast.

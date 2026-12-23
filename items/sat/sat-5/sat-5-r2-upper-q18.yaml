@@ -21,55 +21,59 @@ provenance:
     family: openai
   original: true
   statement: 'Revised for issue #517 by GPT-6 Luna; the marsh-station context and choices are original
-    to this item. GPT-6 edited the wording and explanations for #517.'
+    to this item. GPT-6 edited the wording and explanations for #517. GPT-6 edited the wording and explanations
+    for #517.'
   registered:
     settings:
     - North inlet
 fingerprint:
   task_shape: integrated-degree-result-clause-with-intervening-phrase
-  concept: so-few-that-degree-construction
+  concept: so-many-that-degree-construction
   evidence_kind: quantifier-degree-modifies-noun-and-result-clause
-  direction: distinguish-result-clause-from-relative-clause
+  direction: integrate-the-result-with-the-degree-phrase
 passage:
   kind: text
   paragraphs:
-  - At North inlet, a team recorded bird calls at dawn. So few of the calls that the microphones picked
-    up near the reed ______ that the team could not estimate the number of sparrows present.
+  - At North inlet, researchers used recordings to estimate the number of nesting sparrows. In the last
+    survey, wind rattling the reeds masked so many of the calls from the eastern ______ distinguish individual
+    birds, even after filtering the recordings.
 stem:
 - type: paragraph
   text: Select the option that completes the text in edited Standard English.
 options:
-  A: beds; were identifiable
-  B: beds were identifiable;
-  C: 'beds, were identifiable:'
-  D: beds were identifiable
+  A: bank; that the researchers could not
+  B: bank that the researchers; could not
+  C: bank. That the researchers could not
+  D: bank that the researchers could not
 key: D
 support:
   quotes:
-  - So few of the calls that the microphones picked up near the reed
-  - that the team could not estimate the number of sparrows present.
-  convention: integrated-so-few-that-degree-result-construction
+  - masked so many of the calls from the eastern
+  - distinguish individual birds, even after filtering the recordings.
+  convention: so-many-that-result-clause
 rationale:
 - type: paragraph
-  text: Choice D is correct. The first “that” introduces a clause identifying the calls. The subject beginning
-    with “So few” ends at “beds” and takes the verb “were” without a break. The second “that” introduces
-    the result of so few calls being identifiable. It completes the “so few … that” construction directly.
+  text: Choice D is correct. The sentence gives a degree and its result. “So many” modifies “calls,” and
+    the phrase “from the eastern bank” identifies the calls. The clause beginning with “that” then tells
+    what happened because so many were masked. The construction continues across both parts of the blank
+    without punctuation.
 - type: paragraph
-  text: Choice A is incorrect. The verb “picked up” belongs to the clause modifying “calls.” The subject
-    beginning with “So few” still needs “were,” so a semicolon cannot follow “beds.”
+  text: Choice A is incorrect. A semicolon would require an independent clause on the right here. “That
+    the researchers could not distinguish individual birds” is dependent on the degree expressed by “so
+    many.”
 - type: paragraph
-  text: Choice B is incorrect. The words “that the team could not estimate” begin a dependent result clause.
-    A semicolon cannot join it to the preceding clause.
+  text: Choice B is incorrect. The semicolon falls inside the result clause. It divides the subject “the
+    researchers” from its verb phrase “could not distinguish individual birds.”
 - type: paragraph
-  text: Choice C is incorrect. The comma cuts the entire subject off from “were.” The colon also interrupts
-    the connection between “So few” and the clause introduced by the second “that.”
+  text: Choice C is incorrect. A period leaves the clause beginning “That the researchers could not distinguish”
+    on its own. It lacks a main clause to complete the thought.
 distractors:
 - option: A
-  error: semicolon-before-main-verb
-  note: This treats the verb inside the modifier as the verb of a complete main clause.
+  error: semicolon-before-dependent-result
+  note: A dependent result clause cannot stand on the right of this semicolon.
 - option: B
-  error: semicolon-before-result
-  note: The semicolon incorrectly treats the dependent result as a separate statement.
+  error: semicolon-within-result
+  note: This places a clause boundary within the dependent result clause.
 - option: C
-  error: splitting-subject-and-result
-  note: This breaks both the subject–verb connection and the integrated result construction.
+  error: fragment-starting-with-that
+  note: Capitalizing “That” does not turn the detached result into a full sentence.

@@ -21,7 +21,8 @@ provenance:
     family: openai
   original: true
   statement: 'Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing
-    context, key A, and shared direction are retained. GPT-6 edited the wording and explanations for #517.'
+    context, key A, and shared direction are retained. GPT-6 edited the wording and explanations for #517.
+    GPT-6 clarified the reference in the passage for #517.'
 fingerprint:
   task_shape: relative-pronoun-after-fronted-preposition
   concept: object-of-preposition-in-relative-clause
@@ -30,7 +31,7 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A conference organizer is preparing reusable name labels. She has just received the list of invited
+  - A conference organizer is preparing reusable name labels. She has just spoken with the three invited
     speakers, ______ she will print the first set of labels before registration opens.
 stem:
 - type: paragraph
@@ -43,7 +44,7 @@ options:
 key: A
 support:
   quotes:
-  - the list of invited speakers
+  - spoken with the three invited speakers
   - she will print the first set of labels before registration opens.
   convention: object-of-fronted-preposition-in-relative-clause
 rationale:
