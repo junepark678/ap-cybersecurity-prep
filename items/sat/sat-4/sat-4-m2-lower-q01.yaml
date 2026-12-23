@@ -24,50 +24,57 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: distribute-and-combine
+  task_shape: factor-common-monomial
   concept: equivalent-expressions
   evidence_kind: symbolic-expression
-  direction: simplify-expression
+  direction: factor-expression
 stem:
 - type: paragraph
-  text: Which expression is equivalent to 4(2x+3)-2x?
+  text: Which expression is equivalent to \(14x^2+21x\)?
 rationale:
 - type: paragraph
-  text: Choice B is correct. Distributing 4 gives 8x+12; subtracting 2x leaves 6x+12. Checking by factoring
-    gives 2(3x+6), which expands to the same expression.
+  text: >-
+    Choice B is correct. The greatest common factor of \(14x^2\) and \(21x\) is \(7x\), so
+    \(14x^2+21x=7x(2x+3)\). Expanding choice B gives \(7x(2x+3)=14x^2+21x\); the quadratic and
+    linear coefficients are \(14\) and \(21\), respectively.
 - type: paragraph
   text: >-
-    Choice A is incorrect. After distributing, subtracts the 2x term twice: 8x+12−2x−2x=4x+12.
+    Choice A is incorrect. It divides the quadratic coefficient by \(7\) but leaves \(21\) unchanged
+    inside the parentheses. Expanding gives \(7x(2x+21)=14x^2+147x\), with linear coefficient \(147\)
+    instead of \(21\).
 - type: paragraph
-  text: Choice C is incorrect. Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead
-    of multiplying them.
+  text: >-
+    Choice C is incorrect. It reverses the coefficients inside the parentheses. Expanding gives
+    \(7x(2+3x)=14x+21x^2\), with quadratic coefficient \(21\) and linear coefficient \(14\).
 - type: paragraph
-  text: Choice D is incorrect. Distributes 4 correctly but leaves the resulting 8x unchanged, omitting
-    the subtraction of 2x.
+  text: >-
+    Choice D is incorrect. It leaves an \(x\) in the constant term inside the parentheses. Expanding
+    gives \(7x(2x+3x)=14x^2+21x^2=35x^2\), so it has no linear term.
 distractors:
 - option: A
-  error: subtracts-term-twice
+  error: leaves-linear-coefficient-unfactored
   note: >-
-    After distributing, subtracts the 2x term twice: 8x+12−2x−2x=4x+12.
+    Expanding \(7x(2x+21)\) gives \(14x^2+147x\), so the linear coefficient is \(147\), not \(21\).
 - option: C
-  error: adds-constant-to-coefficient
-  note: Combines the x terms correctly but adds 4 and 3 to get the constant 7 instead of multiplying them.
+  error: swaps-inner-coefficients
+  note: >-
+    Expanding \(7x(2+3x)\) gives \(14x+21x^2\), swapping the quadratic and linear coefficients.
 - option: D
-  error: omits-subtracted-term
-  note: Distributes 4 correctly but leaves the resulting 8x unchanged, omitting the subtraction of 2x.
-skeleton: Distribute a factor across a binomial and combine the resulting like terms.
+  error: retains-x-in-constant-term
+  note: >-
+    Expanding \(7x(2x+3x)\) gives \(14x^2+21x^2=35x^2\), with no linear term.
+skeleton: Factor the greatest common monomial from a two-term polynomial and verify by expansion.
 params:
-  outer: 4
-  inner_x: 2
-  inner_constant: 3
-  subtracted_x: 2
+  quadratic_coefficient: 14
+  linear_coefficient: 21
+  power: 2
 task: Which expression is equivalent to
 bindings:
 - in: stem
-  text: Which expression is equivalent to <<outer>>(<<inner_x>>x+<<inner_constant>>)-<<subtracted_x>>x?
+  text: Which expression is equivalent to \(<<quadratic_coefficient>>x^<<power>>+<<linear_coefficient>>x\)?
 options:
-  A: 4x + 12
-  B: 6x + 12
-  C: 6x + 7
-  D: 8x + 12
+  A: \(7x(2x+21)\)
+  B: \(7x(2x+3)\)
+  C: \(7x(2+3x)\)
+  D: \(7x(2x+3x)\)
 key: B
