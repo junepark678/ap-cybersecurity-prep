@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: ec87fb41829973230e2e959714fff3e82a0acdafbc494118fc455ea5606345ad
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Arriving at exactly noon every Thursday makes the coach punctual."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Studying and returning every week despite twelve losses shows determination."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "C"
+  reasoning: "The architect explored several possibilities before committing to a design."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The recordings distinguish types of intruders, contradicting the original belief that calls were indiscriminate."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "Nadia laughs off the accident and speaks in her own words, leaving her notes on the floor."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The question asks what the response shows, but all four choices are infinitives stating a purpose. Ask for the passage's main purpose or use declarative choices."}]
+- number: 6
+  answer: "B"
+  reasoning: "Travelers found lodging directions at the fountain, where locals also shared news and notices."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Ilka copying Bruna's wrist movements exemplifies learning a craft through observation and imitation."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Ten past four reminds Leona of her uncle closing the shop and walking her home."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "Changing otter numbers altered urchin grazing and caused the kelp forest to disappear and return."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Visiting friends and gathering wedding news alongside buying salt shows the market's social and commercial roles."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The sunny hive leads 4 to 2 at 6am and 8 to 4 at 8am. Both hives reach 10 at noon."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Dunn has a lower pH and only one species, compared with six at the less acidic Alder Pond."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Steaming cider suggests a recent departure, and the scarf left behind suggests she plans to return."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "Most new household heads previously lived outside the county, while local births remained steady."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "A comma separates silent comedies from the next item in the list of three film categories."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The introductory dependent clause beginning with Although ends after distance and takes a comma."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "The restrictive relative clause ends at generations. No punctuation separates the complete subject from sold."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "Each stage has a descriptive phrase preceded by a comma, so semicolons separate the three complete entries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "The ice broke free before the helicopter landed, so the past perfect had broken fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "Better is the comparative of good and fits the comparison of two roads using than."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "To convey parallels to memorize in the paired construction not only ... but also."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "In fact introduces a correction to the belief that bats cannot see."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Instead signals that the council moved the library despite predictions of closure."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "Both artists build up their work one thin layer at a time, so Similarly connects the examples."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "C introduces the bird's appearance and habitat and describes the shape, materials and location of its nest."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "D compares lighting lamps individually by hand before 1911 with switching them on together from one box."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B contrasts 1952 criticism with 1991 praise of both pacing and structure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

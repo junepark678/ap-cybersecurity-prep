@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 4450cb931d0cf52b86bd365c11ca18d7ca7939eaea3aa103510a515f94add7d5
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Animals must be able to withstand rapidly changing conditions. Hardy means resilient enough to do so."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Hints and half sentences leave the meaning unclear, which is ambiguity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The mill sets the schedules for virtually every activity, so it dominates daily life."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Growing doubts lead to more cautious praise, so the enthusiasm has been moderated."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "Predictable gaps separate the received pulses, making reception intermittent."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Tomas goes from longing to leave to enjoying the weather. A alone addresses a change in feeling about his new home."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "ambiguity", "detail": "The stem asks what change occurs, but the choices describe authorial purposes. A restates that feelings change without giving the direction of the change."}]
+- number: 7
+  answer: "B"
+  reasoning: "Different scales give conflicting weights for a single sack, setting up the dispute and the need for inspections."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "B repeats the stem about identifying the problem the council later addressed, without naming the inconsistent measurements."}]
+- number: 8
+  answer: "C"
+  reasoning: "Aldous gives priority to preserving the original pronunciation record even if standardization makes songs easier to learn."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Keeping the doorstep clean makes Lucia feel the bakery awaits her grandfather, expressing hope for his return."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Isolated birds still produce the backbone. Phrases track the valleys heard, including both valleys for mixed exposure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "A sharp drop in boats unloading after the railway opened matches the predicted loss of dock trade and its timing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Warming saves 21 − 12 = 9 days for lupine but only 30 − 28 = 2 days for sedge, demonstrating different effects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The protected series rises 8 to 14 to 22, gains of 6 and 8. Open waters rise 7 to 9 to 10, gains of 2 and 1."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "Her smile after the first flawless performance shows pleasure at the orchestra’s improvement."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Orlen routinely documented trade and Dunmere rarely did, so document counts cannot establish relative trade volumes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The two independent clauses need a semicolon, and the introductory transition however takes a following comma."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "D"
+  reasoning: "The comma closes the appositive about the plateau, and the conjunction links two complete clauses."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "A comma closes the nonessential which clause before the main verb remains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "Production is singular, and since June signals an ongoing period from the past to now, requiring has been."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "Whose is the possessive relative determiner indicating that the hives belong to the beekeeper."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The engineers performed the survey, so they must be the subject immediately following the opening modifier."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "In the two inverted clauses the lamps and mortar require were, while a single account book requires was. Both match the past narrative."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Drawing water across a large area is a consequence of the wide, shallow root system."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "In fact introduces the unexpected value the notes actually have, correcting the archivists’ initial expectation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B links the ten o’clock closing time to the original dock workers’ ability to visit after work."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A reports both comparisons, 11 versus 17 degrees and 14 versus 7 insect species, with the shaded sites identified."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C pairs the ferry’s limited capacity with the fourfold rise in shipments after the bridge opened, suggesting a plausible cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

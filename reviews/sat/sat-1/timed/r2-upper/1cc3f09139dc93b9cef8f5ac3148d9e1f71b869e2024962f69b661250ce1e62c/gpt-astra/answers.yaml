@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: d38e862b509743b10d13d59c9e39743ac3900523f9fe5ca6d6365e9321e65234
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The farmers distrusted the creamery and held back until they saw its profits, showing reluctance."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "The specific count and color suggest painstaking attention to detail even though the account is narrow, plain, and partly uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Weighing the strengths, intent, and shortcomings of the portraits shows balanced judgment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "The most saline pond initially yielded the most species, apparently weakening the hypothesis until size was controlled."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The contrast between measured alleys and directions based on businesses explains why a spatially accurate model could omit a familiar landmark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The 1409 spending and dispute suggest toll administration, while accounts after the first recorded raid document later defense work."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Brandt favors a deciding vote. Ekwueme considers suggestions alongside what passersby see from the site and keeps the final decision."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "Blur could obscure the identifying border, and the dye pooling on the earlier cloth shows why the blur alone cannot identify its cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Both groups recalled 80% of marked pairs. For unmarked pairs, sleep and awake groups recalled 75% and 50% respectively."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Dairy accounts for 360 plus 160 tons, or 520 of 1,000 tons across the whole season, a majority."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Upstream peaked at 12 feet at hour 4 and downstream at 10 at hour 6. The drop of 2/12 is one-sixth, and the delay was 2 hours."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The minimum of 6 saves 8 cracks compared with 14. The high share saves 2, losing 6 of the 8 saved, or three-quarters."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The warning gains influence over the plot as the hero gets fewer lines in his main speech. Neither replacement nor causation is shown."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Prices stayed level after repeal. The guild ended and charges fell before the price dropped, making the separate tax effect uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins the two independent clauses about spring and autumn. Adding while would make the second clause dependent."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The paired dashes enclose the description and leave brightened as the main verb. The period separates two independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Odile identifies which sister is meant, so the name is essential and takes no commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The complete introductory clause takes a colon before two parallel noun phrases naming the causes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Singular sensor takes records. The unreal past condition requires had shown with would have stayed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Who refers to plural historians. Have studied fits the present context, which gives no later past event anchoring had studied."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "Those stands for plural arguments, and which refers to the plural later essays, requiring were revised."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The 9 minus 4 day difference illustrates the preceding claim, so for instance fits the five extra days."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Nevertheless qualifies the apparent support. Admiration and the vote date cannot establish that the speech influenced the text."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Only obsolete entries met their evidence rule. Accordingly signals the direct result of applying that rule."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "The 2019 garden contributed 3,600 of 12,000 liters, or 30%, across both phases. D limits this evidence to the 2022 storm."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "Subtracting the 52 shared loans from 166 plus 84 gives 198 of 412. D includes the dates and quotes the paper without assigning a motive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C gives both the proposed blower for convenience and the decision to preserve the bellows, attributing the sound judgment to the team."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: d9b42c04b79937edb772b8569240b4a4c5eaf9e5bf290d5a63143b3ddbf4feb7
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "C"
+  reasoning: "Legible means understandable here, matching the clarity gained by combining the maps."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "A display that can change layout to suit the space is flexible."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The bead was faster where students expected it to be slower, making the result counterintuitive."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "By inviting his daughter's opinion on a choice he usually makes alone, the father shares the decision."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The stem asks what the request shows about a relationship, but the infinitive answer choices describe purposes. Rephrase the stem or choices for a direct fit."}]
+- number: 5
+  answer: "B"
+  reasoning: "The final sentence identifies the comparison by local interest and the inability to measure popular support."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Both authors explicitly agree that native plants can support local insects."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Vale would compare rock layers first because fossilization can alter the structures used to infer color."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "The cast began comparing notes with one another before Niko arrived."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "C"
+  reasoning: "The first month brought more loans and fewer damaged focus rings, without establishing a single cause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Stays were longer on performance evenings, while return reading showed no consistent change."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "B's seven spots are fewer than eleven or eighteen. One panel per coating limits the comparison to this trial."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Email had the highest count at 31, above 24 and 18. Exposure and causal effects were unmeasured."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Elian consulted the conservator and tested the support sheet before preparing the torn letter for display."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The backdrop moved less with the rail, but calmer conditions may also have contributed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "D"
+  reasoning: "How long could the plants safely go is a direct question requiring a question mark."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The prepositional phrases on the surface of each scanned map need no internal commas."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "A semicolon links independent clauses, and nevertheless followed by a comma signals the contrast."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "Closing after wall keeps tank wall together and lets checks and records share the same subject."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "C also yields a grammatical sentence if wall modifies nothing inside the parenthesis and the following noun phrase is read as sensors (one on the barrier and one on the tank) wall, though that reading is strained."}]
+- number: 19
+  answer: "C"
+  reasoning: "The singular subject register requires confirms for its current function, consistent with does not always preserve."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "In 2018 specifies a completed past event, so reviewed fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The two records form a plural subject and receive the filing action, calling for are filed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The five-minute reduction on Route 8 exemplifies the general statement about shorter bus trips."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "Likewise connects parallel increases in both groups' assignments over the same months."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Specifically introduces the precise definition of the reported observation durations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A explains how the road made the landing inaccessible and identifies bus access to the new square."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B introduces the exhibit and gives two different practical uses for discarded materials, carrying shellfish and drying gloves."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B compares both mulch treatments under both light conditions while holding water amount and measurement time constant."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

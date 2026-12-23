@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 6b52ef63067ae7b9bba726d688d144008c1f081099bf26a6447f940eee1f9bd1
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The two methods initially coexisted, so printing did not immediately replace, or supplant, hand copying."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "Catching the last orange light makes the dome appear to glow against the darkening hill."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Shared materials do not uniquely identify the maker, so they cannot establish who made the print."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The trigger repeats within a narrow range. This supports dependability even without a reference check for calibration."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "Rain makes the journey difficult until the welcoming market prompts the group to linger."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "other", "detail": "The stem asks what shift occurs, while the infinitive choices answer a question about purpose."}]
+- number: 6
+  answer: "C"
+  reasoning: "The passage describes flooded streets, uses the map to explain raising curbs, and reports fewer homes taking on water."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The educator appreciates hearing makers but wants audio to guide close observation of the objects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Opening the blinds and remaining by the pool during the outage show care for the surroundings and the seals during disruptions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Coated panels warmed 6 degrees versus 11 for untreated panels. Both then lost about 3 degrees over ten minutes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "An inspection note on a trip that sailed supplies a direct counterexample to the claim that such notes require cancellation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The mapped drainage revealed a risk to basements, prompting the addition of a basin and narrower paths."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Alder gained 21 minus 12, or nine pairs, exceeding the seven gained at Birch."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Bayview returned 180 of 200 on time, or 90%. Maple achieved 75% and Glenwood 80%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Asking about warmth and dryness before assigning defects shows that the volunteers consider storage a possible factor."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "Between her finger and the clay is one prepositional phrase requiring an uninterrupted pair of objects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A colon after the complete clause introduces the three details named in the list."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The two teams each have an independent clause, so a comma followed by and joins them correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "The plural subject images agrees with help."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Recommends that introduces a mandative subjunctive clause, which takes the base form submit even after each visitor."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The map received the action, so the passive construction uses was plus revised."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Had the mesh kept is an inverted unreal past condition matching would have recommended and the eventual discovery of shifting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The final sentence draws a conclusion from the comparative counts, so thus connects the evidence to the inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Reduced strain follows from the support the cradle provides, so as a result expresses the relationship."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Revising the model despite success on both size tests creates the contrast signaled by nevertheless."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B combines interception and infiltration with the cooling effect of shade on pavement."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A explicitly links the canal and inland farms to the depot and describes transfer of grain from barges to trains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D connects both the enlarged face and lamps to passengers being able to read the clock from the platforms."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
