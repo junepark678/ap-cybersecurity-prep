@@ -102,8 +102,10 @@ def check_q07():
     need(disc == 41, f"unexpected discriminant {disc}")
     need(bcoef == 9 and cterm == 10, "rearranged quadratic differs")
     roots = ((bcoef - sqrt(disc)) / 2, (bcoef + sqrt(disc)) / 2)
-    need(disc == 41 and abs(roots[0] - 1.29844) < 0.00001 and abs(roots[1] - 7.70156) < 0.00001,
-         "approximate intersection readings disagree")
+    need(
+        disc == 41 and abs(roots[0] - 1.29844) < 0.00001 and abs(roots[1] - 7.70156) < 0.00001,
+        "approximate intersection readings disagree",
+    )
     need(abs(sum(roots) - bcoef) < 1e-12, "quadratic formula and root sum disagree")
     value = bcoef
     need(value == 9 and item["key"] == ["9"], "incorrect intersection sum")
@@ -121,48 +123,58 @@ def check_q07():
 
 def check_q08():
     item = load(U.format(8))
-    x, intercept, slope = inputs(
+    rx, ry, increase, slope, intercept = inputs(
         item,
-        "input",
-        "intercept",
+        "reference_x",
+        "reference_y",
+        "increase",
         "slope",
-        task="What is the value of",
+        "intercept",
+        task="At what position is the clearance 4 inches greater?",
         bindings=[
             bound(
                 "stem",
                 (
-                    r"The graph shows a straight line for the function \(f\). What is the value of "
-                    r"\(f(<<input>>)\) if the line continues linearly beyond the displayed segment?"
+                    r"A gate moves along a track. The graph shows its vertical clearance, "
+                    r"in inches, "
+                    r"as a linear function of horizontal position. At position <<reference_x>>, "
+                    r"the clearance is <<reference_y>> inches. At what position is the clearance "
+                    r"<<increase>> inches greater?"
                 ),
             ),
-            bound("figure", "<<intercept>>+<<slope>>*x", "curves.f.expr"),
+            bound("figure", "<<intercept>>-<<slope>>*x", "curves.f.expr"),
         ],
     )
     spec = load_yaml(ITEMS / item["figure"]["spec"])
     svg = (ITEMS / item["figure"]["svg"]).read_text(encoding="utf-8")
     need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with graph spec")
-    pts = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"] if p["curve"] == "f"]
+    need((rx, ry, increase, slope, intercept) == (-2, 10, 4, 2, 6), "linear data changed")
+    pts = [(Fraction(p["x"]), Fraction(p["y"])) for p in spec["points"]]
     need(
-        len(pts) == 2 and all(y == intercept + slope * xx for xx, y in pts),
-        "labeled points disagree",
+        len(pts) == 3 and all(y == intercept - slope * x for x, y in pts), "point readings disagree"
     )
-    (x1, y1), (x2, y2) = pts
-    m = (y2 - y1) / (x2 - x1)
-    value = intercept + slope * x
+    target = ry + increase
+    answer = rx - Fraction(increase, slope)
     need(
-        m == slope and value == 16 and x > x2 and value == y2 + (x - x2) * m,
-        "linear continuation fails",
+        target == 14 and answer == -4 and intercept - slope * answer == target,
+        "inverse reading fails",
     )
-    need(item["key"] == ["16"], "incorrect SPR key")
+    need(item["key"] == ["-4"], "incorrect SPR key")
+    wrong = {
+        "uses-input-as-output": Fraction(4),
+        "reuses-reference-input": Fraction(-2),
+        "extends-two-units": Fraction(0),
+    }
     need(
-        [Fraction(d["value"]) for d in item["distractors"]] == [x, y2, intercept + slope * (x + 1)],
-        "graph errors do not reproduce",
+        [Fraction(d["value"]) for d in item["distractors"]]
+        == [wrong[d["error"]] for d in item["distractors"]],
+        "distractor errors do not reproduce",
     )
     return record(
-        "structural",
-        "linear continuation from labeled segment",
-        ["derive slope/intercept", "extend endpoint by one unit"],
-        [value],
+        "exact",
+        "output 14 is 4 above 10; input −4",
+        ["compare output change", "read inverse input"],
+        [answer],
     )
 
 
@@ -289,7 +301,7 @@ def test_real_items_pass():
     [
         (6, "key: C", "key: A"),
         (7, "key:\n- '9'", "key:\n- '8'"),
-        (8, "key:\n- '16'", "key:\n- '8'"),
+        (8, "key:\n- '-4'", "key:\n- '8'"),
         (9, "key: D", "key: A"),
         (10, "key: B", "key: A"),
     ],
@@ -308,7 +320,7 @@ def test_changed_key_fails(copied_items, number, old, new):
     [
         (6, "m: 4", "m: 5"),
         (7, "coef: 6", "coef: 5"),
-        (8, "slope: 5", "slope: 6"),
+        (8, "slope: 2", "slope: 3"),
         (9, "a: 15", "a: 16"),
         (10, "inner: 3", "inner: 5"),
     ],

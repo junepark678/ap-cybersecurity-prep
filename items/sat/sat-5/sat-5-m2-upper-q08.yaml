@@ -24,43 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: evaluate-linear-function-from-graph
+  task_shape: infer-input-from-output-change
   concept: linear-functions
   evidence_kind: labeled-points
-  direction: find-output
+  direction: find-input
 stem:
 - type: paragraph
-  text: The graph shows a straight line for the function \(f\). What is the value of \(f(3)\) if the line continues linearly beyond the displayed segment?
+  text: A gate moves along a track. The graph shows its vertical clearance, in inches, as a linear function of horizontal position. At position −2, the clearance is 10 inches. At what position is the clearance 4 inches greater?
 - type: figure
 rationale:
 - type: paragraph
-  text: The slope from the labeled points is (6−(−9))/(1−(−2))=5. Using (1,6), the rule is f(x)=5x+1. Since x=3 is two units beyond the displayed segment, linear continuation gives f(3)=6+2(5)=16.
+  text: "The labeled point is (−2, 10). An output 4 greater is 14. Along the segment, each decrease of 1 in input raises the output by 2, so the input must decrease by 2: −2−2=−4."
 distractors:
-- value: '3'
+- value: '4'
   error: uses-input-as-output
-  note: Uses the input value as the function output.
-- value: '6'
-  error: stops-at-segment-end
-  note: Reports the labeled output at the segment endpoint x=1 without continuing to x=3.
-- value: '21'
+  note: Confuses the output increase with the input change and reports 4.
+- value: '-2'
+  error: reuses-reference-input
+  note: Reports the input change of 2 instead of the resulting input −4.
+- value: '0'
   error: extends-two-units
-  note: Continues one unit beyond the requested input and reports f(4)=21.
-skeleton: Read the output of a linear function at a specified input from its graph.
+  note: Moves in the wrong direction and adds 2 to the labeled input, reporting 0.
+skeleton: Compare outputs on a decreasing linear segment and infer the input from an output change.
 params:
-  input: 3
-  intercept: 1
-  slope: 5
-task: What is the value of
+  reference_x: -2
+  reference_y: 10
+  increase: 4
+  slope: 2
+  intercept: 6
+task: At what position is the clearance 4 inches greater?
 bindings:
 - in: stem
-  text: The graph shows a straight line for the function \(f\). What is the value of \(f(<<input>>)\) if the line continues linearly beyond the displayed segment?
+  text: A gate moves along a track. The graph shows its vertical clearance, in inches, as a linear function of horizontal position. At position <<reference_x>>, the clearance is <<reference_y>> inches. At what position is the clearance <<increase>> inches greater?
 - in: figure
   at: curves.f.expr
-  text: <<intercept>>+<<slope>>*x
+  text: <<intercept>>-<<slope>>*x
 key:
-- '16'
+- '-4'
 figure:
   spec: figures/sat-5-m2-upper-q08.fig.yaml
   svg: figures/sat-5-m2-upper-q08.svg
-  alt: Graph of the curve f on the interval from x = −2 to 1, with 2 marked points.
-  long_description: Reading from left to right, the curve f starts at (−2, −9), rises to (1, 6). The curve f crosses the x-axis from below to above at x = −0.2. The curve f has the marked points (−2, −9) (labelled) and (1, 6) (labelled).
+  alt: Graph of the curve f on the interval from x = −6 to 4, with 3 marked points.
+  long_description: Reading from left to right, the curve f starts at (−6, 18), falls to (4, −2). The curve f crosses the x-axis from above to below at x = 3. The curve f has the marked points (−6, 18) (labelled), (−2, 10) (labelled) and (4, −2) (labelled).

@@ -30,59 +30,56 @@ fingerprint:
   direction: find-vertical-coordinate
 stem:
 - type: paragraph
-  text: The displayed graph is of \(p(x)=(x-1)^2-16\).
+  text: The displayed graph is of \(p(x)=(x+3)^2-10\).
 - type: figure
 - type: paragraph
-  text: What is the y-coordinate of the point on the graph whose x-coordinate is 2?
+  text: What is the y-coordinate of the point on the graph whose x-coordinate is 0?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. At x = 2, the graph has y-coordinate −15. Substitution confirms this: \(p(2)=(2-1)^2-16=1-16=-15\).'
+  text: 'Choice A is correct. At x = 0, the graph has y-coordinate −1. Substitution confirms this: \(p(0)=(0+3)^2-10=9-10=-1\).'
 - type: paragraph
-  text: 'Choice B is incorrect. Evaluates the curve at x = 3 instead of the specified x = 2: \(p(3)=(3-1)^2-16=-12\).'
+  text: 'Choice B is incorrect. It reports the y-coordinate 0 of an x-intercept instead of the point at x = 0; the x-intercepts are approximately 0.16 and −6.16.'
 - type: paragraph
-  text: 'Choice C is incorrect. Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
+  text: 'Choice C is incorrect. It evaluates the curve at x = 1 instead of the specified x = 0: p(1)=(1+3)²−10=6.'
 - type: paragraph
-  text: Choice D is incorrect. It reports the y-coordinate 0 of an x-intercept instead of the point at x
-    = 2. In fact, p(−3)=(−3−1)²−16=0 and p(5)=(5−1)²−16=0.
+  text: 'Choice D is incorrect. It evaluates at x = 2 instead of x = 0: \(p(2)=(2+3)^2−10=15\).'
 distractors:
-- option: B
-  error: uses-neighboring-coordinate
-  note: 'Evaluates the curve at x = 3 instead of the specified x = 2: \(p(3)=(3-1)^2-16=-12\).'
 - option: C
-  error: uses-different-horizontal-coordinate
-  note: 'Evaluates at x = 4 instead of x = 2: \(p(4)=(4-1)^2-16=9-16=-7\).'
-- option: D
+  error: uses-neighboring-coordinate
+  note: 'Evaluates the curve at x = 1 instead of x = 0: \(p(1)=(1+3)^2−10=6\).'
+- option: B
   error: reports-horizontal-coordinate
-  note: Reports the y-coordinate 0 of an x-intercept instead of the point at x = 2; p(−3)=p(5)=0.
+  note: Reports the y-coordinate 0 of an x-intercept instead of the point at x = 0; p(−3−√10)=p(−3+√10)=0.
+- option: D
+  error: uses-different-horizontal-coordinate
+  note: 'Evaluates at x = 2 instead of x = 0: \(p(2)=(2+3)^2−10=15\).'
 skeleton: Locate the point on the curve at the specified horizontal coordinate, then substitute that coordinate
   into the quadratic expression to verify its vertical coordinate.
 params:
-  h: 1
+  h: 3
   power: 2
-  k: 16
-  xval: 2
-task: What is the y-coordinate of the point on the graph whose x-coordinate is 2?
+  k: 10
+  xval: 0
+task: What is the y-coordinate of the point on the graph whose x-coordinate is 0?
 bindings:
 - in: stem
-  text: The displayed graph is of \(p(x)=(x-<<h>>)^<<power>>-<<k>>\).
+  text: The displayed graph is of \(p(x)=(x+<<h>>)^<<power>>-<<k>>\).
 - in: stem
   text: What is the y-coordinate of the point on the graph whose x-coordinate is <<xval>>?
 - in: figure
   at: curves.p.expr
-  text: (x-<<h>>)^<<power>>-<<k>>
+  text: (x+<<h>>)^<<power>>-<<k>>
 - in: figure
   at: curves.p.label
   text: y = p(x)
 options:
-  A: \(-15\)
-  B: \(-12\)
-  C: \(-7\)
-  D: \(0\)
+  A: \(-1\)
+  B: \(0\)
+  C: \(6\)
+  D: \(15\)
 key: A
 figure:
   spec: figures/sat-5-m2-upper-q01.fig.yaml
   svg: figures/sat-5-m2-upper-q01.svg
-  alt: Graph of the curve y = p(x) on the interval from x = −4 to 6, with no marked points.
-  long_description: Reading from left to right, the curve y = p(x) starts at (−4, 9), falls to a low point
-    at (1, −16) and rises to (6, 9). The curve y = p(x) crosses the x-axis from above to below at x =
-    −3 and crosses the x-axis from below to above at x = 5.
+  alt: Graph of the curve y = p(x) on the interval from x = −5 to 5, with no marked points.
+  long_description: Reading from left to right, the curve y = p(x) starts at (−5, −6), falls to a low point at (−3, −10) and rises to (5, 54). The curve y = p(x) crosses the x-axis from below to above at x = about 0.16.
