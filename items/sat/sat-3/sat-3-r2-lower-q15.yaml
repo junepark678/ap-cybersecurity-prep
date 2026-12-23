@@ -20,46 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: supplementary-date-phrase-boundary
-  concept: paired-comma-boundary
-  evidence_kind: syntax
-  direction: interruption-boundary
+  task_shape: sentence-conventions
+  concept: essential-quoted-word
+  evidence_kind: sentence-syntax
+  direction: attach-word-to-subject
 passage:
   kind: text
   paragraphs:
-  - "The local archive has finished cataloging a set of letters about the town's first public library. The final letter, dated May 12, ______ describes the opening ceremony."
+  - A historian searched a town’s early ordinances for two words associated with collective decision
+    making. In the first ordinance she found “vote.” The word ______ appeared only in later ordinances.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: "1912,"
-  B: "1912"
-  C: "1912;"
-  D: "1912:"
+  A: “ballot”
+  B: “ballot,”
+  C: ': “ballot”'
+  D: “ballot”;
 key: A
 support:
-  convention: paired-commas-around-supplementary-date-phrase
+  convention: identifying-quotation-in-subject
   quotes:
-  - "The final letter, dated May 12, ______ describes the opening ceremony."
+  - two words associated with collective decision making
+  - The word ______ appeared only in later ordinances.
 rationale:
 - type: paragraph
-  text: "Choice A is correct. The date is supplementary information within the sentence, so a comma after 1912 closes it before the main verb describes."
+  text: Choice A is correct. “Ballot” identifies which word is meant. The subject ends with the quoted
+    word and connects directly to “appeared” without a separator.
 - type: paragraph
-  text: "Choice B is incorrect. Without a comma after 1912, the supplementary date phrase is not closed before the main verb describes."
+  text: Choice B is incorrect. The comma would separate the complete subject from its verb “appeared.”
 - type: paragraph
-  text: "Choice C is incorrect. A semicolon cannot separate the subject letter from its verb describes."
+  text: Choice C is incorrect. “The word” is not an independent clause that can introduce the quoted
+    term with a colon.
 - type: paragraph
-  text: "Choice D is incorrect. A colon cannot separate the subject letter from its verb describes."
+  text: Choice D is incorrect. A semicolon cannot stand between the subject and “appeared.” Neither
+    part would form a complete sentence.
 distractors:
 - option: B
-  error: missing-closing-comma-after-date
-  note: Without a comma after 1912, the supplementary date phrase is not closed before the main verb describes.
+  error: comma-after-subject
+  note: The comma would separate the complete subject from its verb “appeared.”
 - option: C
-  error: semicolon-between-subject-and-verb
-  note: A semicolon cannot separate the subject letter from its verb describes.
+  error: colon-before-identifying-word
+  note: “The word” is not an independent clause that can introduce the quoted term with a colon.
 - option: D
-  error: colon-between-subject-and-verb
-  note: A colon cannot separate the subject letter from its verb describes.
+  error: semicolon-before-verb
+  note: A semicolon cannot stand between the subject and “appeared.” Neither part would form a complete
+    sentence.

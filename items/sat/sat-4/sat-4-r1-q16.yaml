@@ -26,50 +26,50 @@ provenance:
     people:
     - Leena Ortiz
 fingerprint:
-  task_shape: introductory-phrase-boundary
-  concept: comma-after-introductory-participial-phrase
-  evidence_kind: phrase-and-main-clause-boundary
-  direction: mark-introduction
+  task_shape: sentence-conventions
+  concept: infinitive-purpose
+  evidence_kind: sentence-syntax
+  direction: connect-action-to-purpose
 passage:
   kind: text
   paragraphs:
   - At a mountain weather station, technician Leena Ortiz prepared a display of a handwritten snow log
-    and the brass gauge used to take the measurements. Checking the ______ visitors can see which marks
+    and the brass gauge used to take the measurements. Visitors can check the ______ see which marks
     on the gauge correspond to the numbers in the log.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: label,
-  B: label;
-  C: 'label:'
-  D: label.
+  A: label to
+  B: label; to
+  C: 'label: to'
+  D: label. To
 key: A
 support:
-  convention: comma-after-introductory-phrase
+  convention: infinitive-of-purpose
   quotes:
-  - Checking the ______ visitors can see
+  - Visitors can check the ______ see which marks on the gauge correspond to the numbers in the log.
 rationale:
 - type: paragraph
-  text: Choice A is correct. The opening phrase “Checking the label” describes the visitors. A comma
-    marks the end of that phrase before the subject “visitors.”
+  text: Choice A is correct. The infinitive “to see” explains the purpose of checking the label and
+    continues the clause without punctuation.
 - type: paragraph
-  text: Choice B is incorrect. “Checking the label” has no finite verb and cannot stand as an independent
-    clause before a semicolon.
+  text: Choice B is incorrect. “To see which marks on the gauge correspond to the numbers in the log”
+    cannot stand as an independent clause after a semicolon.
 - type: paragraph
-  text: Choice C is incorrect. The opening participial phrase cannot stand alone as a statement introducing
-    an explanation.
+  text: Choice C is incorrect. The infinitive gives the purpose of checking the label. A colon would
+    separate that closely connected phrase as if it were an independent explanation or list.
 - type: paragraph
-  text: Choice D is incorrect. A period leaves “Checking the label” as a fragment and separates the
-    phrase from the people it describes.
+  text: Choice D is incorrect. A period would leave the infinitive phrase beginning “To see” as a fragment.
 distractors:
 - option: B
-  error: semicolon-after-phrase
-  note: “Checking the label” has no finite verb and cannot stand as an independent clause before a semicolon.
+  error: semicolon-before-infinitive
+  note: “To see which marks on the gauge correspond to the numbers in the log” cannot stand as an independent
+    clause after a semicolon.
 - option: C
-  error: colon-after-phrase
-  note: The opening participial phrase cannot stand alone as a statement introducing an explanation.
+  error: colon-within-purpose-phrase
+  note: The infinitive gives the purpose of checking the label. A colon would separate that closely
+    connected phrase as if it were an independent explanation or list.
 - option: D
-  error: period-after-phrase
-  note: A period leaves “Checking the label” as a fragment and separates the phrase from the people
-    it describes.
+  error: infinitive-fragment
+  note: A period would leave the infinitive phrase beginning “To see” as a fragment.

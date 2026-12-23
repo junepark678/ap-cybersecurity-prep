@@ -20,54 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: paired-nonrestrictive-clause-boundaries
-  concept: paired-commas-around-nonrestrictive-clause
-  evidence_kind: clause-boundary
-  direction: conventions-correctness
+  task_shape: sentence-conventions
+  concept: colon-specifying-change
+  evidence_kind: sentence-syntax
+  direction: introduce-explanation-in-clause
 passage:
   kind: text
   paragraphs:
-  - In the early eighteenth century, mapmakers surveyed a coastal inlet after a storm shifted its
-    sandbars. Although the chart______ showed two channels where earlier maps showed one, the
-    harbor pilot waited for a second survey before directing ships through the inlet.
+  - In the early eighteenth century, mapmakers surveyed a coastal inlet after a storm shifted its sandbars.
+    Their new chart recorded one striking ______ two channels now ran where earlier maps had shown one.
+    The harbor pilot waited for a second survey before directing ships through the inlet.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', which the surveyors completed at low tide,'
-  B: ', which the surveyors completed at low tide'
-  C: ' which the surveyors completed at low tide,'
-  D: ', which the surveyors completed at low tide;'
+  A: 'change:'
+  B: change,
+  C: change
+  D: change because of
 key: A
 support:
   quotes:
-  - Although the chart, which the surveyors completed at low tide, showed two channels where earlier maps showed one, the harbor pilot waited for a second survey before directing ships through the inlet.
-  convention: embedded-nonrestrictive-clause-boundaries
+  - Their new chart recorded one striking ______ two channels now ran where earlier maps had shown one.
+  convention: colon-before-explanatory-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The phrase “which the surveyors completed at low tide” adds information
-    about the chart and needs a comma at each boundary. The comma after “one” separates the
-    introductory Although clause from the main clause “the harbor pilot waited.”
+  text: Choice A is correct. The clause ending with “one striking change” is complete. The colon introduces
+    the clause that specifies what changed.
 - type: paragraph
-  text: Choice B is incorrect. The comma after “chart” opens a supplementary clause. A second comma
-    must close it after “tide,” before the verb “showed.”
+  text: Choice B is incorrect. A comma alone cannot join the complete statement about the chart to the
+    independent clause beginning “two channels.”
 - type: paragraph
-  text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause after
-    “chart.”
+  text: Choice C is incorrect. The clauses have separate subjects and verbs, so running them together
+    leaves the sentence boundary unmarked.
 - type: paragraph
-  text: Choice D is incorrect. The semicolon separates the subject “the chart” from its verb
-    “showed,” and it leaves the nonrestrictive which clause without a closing comma.
+  text: Choice D is incorrect. The preposition “because of” requires a noun or noun phrase as its complement.
+    “Two channels now ran” begins a finite clause instead.
 distractors:
 - option: B
-  error: missing-closing-comma-for-nonrestrictive-clause
-  note: The nonrestrictive which clause needs a closing comma before “showed.”
+  error: comma-splice
+  note: A comma alone cannot join the complete statement about the chart to the independent clause beginning
+    “two channels.”
 - option: C
-  error: missing-opening-comma-for-nonrestrictive-clause
-  note: The nonrestrictive which clause needs an opening comma after “chart.”
+  error: fused-explanation
+  note: The clauses have separate subjects and verbs, so running them together leaves the sentence boundary
+    unmarked.
 - option: D
-  error: semicolon-between-subject-and-verb
-  note: The semicolon separates the subject “the chart” from its verb “showed,” and leaves the
-    nonrestrictive which clause without a closing comma.
+  error: preposition-before-clause
+  note: The preposition “because of” requires a noun or noun phrase as its complement. “Two channels
+    now ran” begins a finite clause instead.

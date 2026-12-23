@@ -23,50 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: punctuation-between-independent-clauses
-  concept: contrasting-measurements
-  evidence_kind: two-rounds-and-instruments
-  direction: separate-clauses-and-set-off-introduction
+  task_shape: sentence-conventions
+  concept: parenthetical-inside-indirect-question
+  evidence_kind: sentence-syntax
+  direction: close-description-before-verb-and-mark-main-clause
 passage:
   kind: text
   paragraphs:
-  - A coastal engineering team tests a porous breakwater in a flume. The team plans two rounds of tests
-    using different instruments. A technician will record the force of each wave during the first ______
-    a camera will track the motion of the water behind the barrier. The researchers will compare these
-    measurements with readings from a flume without a barrier.
+  - A coastal engineering team is studying a model breakwater in a wave tank. Two sensors measure the
+    force of the water on the barrier. To check whether the more sensitive sensor (the one closest to
+    the ______ the team compares its readings with those of a third sensor placed beside it.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: round, during the second round,
-  B: round during the second round,
-  C: round; during the second round;
-  D: round; during the second round,
+  A: barrier), is reliable,
+  B: barrier) is reliable;
+  C: barrier, is reliable),
+  D: barrier) is reliable,
 key: D
 support:
   quotes:
-  - first ______ a camera will track the motion of the water behind the barrier
-  convention: semicolon-between-independent-clauses
+  - whether the more sensitive sensor (the one closest to the ______
+  - the team compares its readings
+  convention: parenthesis-and-introductory-phrase
 rationale:
 - type: paragraph
-  text: Choice D is correct. Each round is described in an independent clause. A semicolon separates
-    the clauses, and the comma after “second round” ends the introduction to the second clause.
+  text: Choice D is correct. The parenthesis closes after “barrier,” leaving “whether the more sensitive
+    sensor is reliable” intact. The comma after “reliable” marks the end of the opening purpose phrase
+    before “the team compares.”
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two complete statements about the technician
-    and the camera.
+  text: Choice A is incorrect. The closing parenthesis ends the description of the sensor. A comma at
+    that point would split “the more sensitive sensor” from its verb “is.”
 - type: paragraph
-  text: Choice B is incorrect. The first statement ends after “first round.” Without punctuation the
-    two statements run together.
+  text: Choice B is incorrect. Everything through “is reliable” belongs to the introductory phrase beginning
+    “To check.” It cannot stand as the independent clause required before a semicolon.
 - type: paragraph
-  text: Choice C is incorrect. The second semicolon follows a prepositional phrase, “during the second
-    round,” that cannot stand alone.
+  text: Choice C is incorrect. Closing the parenthesis after “is reliable” leaves “whether the more
+    sensitive sensor” without its verb when the aside is removed.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join the two complete statements about the technician and the camera.
+  error: comma-after-parenthesis
+  note: The closing parenthesis ends the description of the sensor. A comma at that point would split
+    “the more sensitive sensor” from its verb “is.”
 - option: B
-  error: fused-sentences
-  note: The first statement ends after “first round.” Without punctuation the two statements run together.
+  error: semicolon-after-infinitive
+  note: Everything through “is reliable” belongs to the introductory phrase beginning “To check.” It
+    cannot stand as the independent clause required before a semicolon.
 - option: C
-  error: semicolon-after-phrase
-  note: The second semicolon separates an introductory phrase from the clause it modifies.
+  error: predicate-inside-parenthesis
+  note: Closing the parenthesis after “is reliable” leaves “whether the more sensitive sensor” without
+    its verb when the aside is removed.
