@@ -30,11 +30,11 @@ fingerprint:
   direction: find-product
 stem:
 - type: paragraph
-  text: The graph shows the function f. What is the value of f(0) × f(5)?
+  text: A sensor records signal strength f(x), in arbitrary units, x minutes after startup. What is the product of its readings at 0 and 5 minutes after startup, in squared signal units?
 - type: figure
 rationale:
 - type: paragraph
-  text: 'The marked points show f(0) = 11 and f(5) = 21. Therefore, f(0) × f(5) = 11 × 21 = 231.'
+  text: 'At startup and after 5 minutes, the graph gives signal strengths of 11 and 21 units. Their product is 11 × 21 = 231 squared signal units.'
 distractors:
 - value: '32'
   error: adds-ordinates
@@ -42,10 +42,9 @@ distractors:
 - value: '11'
   error: uses-one-ordinate
   note: 'Reads f(0) correctly but reports it without using f(5): f(0) = 11.'
-- value: '36'
-  error: omits-scale-and-vertical-shift
-  note: Treats each squared horizontal distance as the function value, omitting the scale and minimum;
-    2² × 3² = 36.
+- value: '10'
+  error: subtracts-readings
+  note: 'Subtracts the startup reading from the 5-minute reading instead of multiplying: 21 − 11 = 10.'
 skeleton: Read two values of a nonlinear function from its graph and multiply them.
 params:
   left_x: 0
@@ -53,10 +52,10 @@ params:
   vertex_x: 2
   minimum: 3
   scale: 2
-task: What is the value of f(0) × f(5)?
+task: A sensor records signal strength f(x), in arbitrary units, x minutes after startup. What is the product of its readings at 0 and 5 minutes after startup, in squared signal units?
 bindings:
 - in: stem
-  text: The graph shows the function f. What is the value of f(<<left_x>>) × f(<<right_x>>)?
+  text: A sensor records signal strength f(x), in arbitrary units, x minutes after startup. What is the product of its readings at <<left_x>> and <<right_x>> minutes after startup, in squared signal units?
 - in: figure
   at: curves.f.expr
   text: <<scale>>*(x-<<vertex_x>>)*(x-<<vertex_x>>)+<<minimum>>

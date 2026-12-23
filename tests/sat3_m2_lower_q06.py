@@ -60,13 +60,19 @@ def check_q07() -> dict:
         "vertex_x",
         "minimum",
         "scale",
-        task="What is the value of f(0) × f(5)?",
+        task=(
+            "A sensor records signal strength f(x), in arbitrary units, x minutes after startup. "
+            "What is the product of its readings at 0 and 5 minutes after startup, "
+            "in squared signal units?"
+        ),
         bindings=[
             c.bound(
                 "stem",
                 (
-                    "The graph shows the function f. What is the value of "
-                    "f(<<left_x>>) × f(<<right_x>>)?"
+                    "A sensor records signal strength f(x), in arbitrary units, "
+                    "x minutes after startup. What is the product of its readings at "
+                    "<<left_x>> and <<right_x>> minutes after startup, "
+                    "in squared signal units?"
                 ),
             ),
             c.bound(
@@ -122,12 +128,12 @@ def check_q07() -> dict:
     )
     c.need((fleft, fright, product) == (11, 21, 231), "graph readings or product differ")
     c.need(
-        [F(32), F(11), F(36)] == [fleft + fright, fleft, (lx - vx) ** 2 * (rx - vx) ** 2],
+        [F(32), F(11), F(10)] == [fleft + fright, fleft, fright - fleft],
         "distractors do not reproduce",
     )
     c.need(
         [d["error"] for d in i["distractors"]]
-        == ["adds-ordinates", "uses-one-ordinate", "omits-scale-and-vertical-shift"],
+        == ["adds-ordinates", "uses-one-ordinate", "subtracts-readings"],
         "distractor error codes differ",
     )
     key = c.entry_checks(i, [product])
