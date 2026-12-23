@@ -7,7 +7,7 @@ import { findDuplicateKey } from '../../src/content/strict-json.ts';
 
 /** Resolve the five independent SAT candidates from candidate-manifest.mjs output. */
 export function integratedSatCandidates(path: string | undefined): Record<string, string> {
-  assert(path?.trim(), 'APCY_CANDIDATE_MANIFEST is required in integrated mode');
+  assert(typeof path === 'string' && path.trim() !== '', 'APCY_CANDIDATE_MANIFEST is required in integrated mode');
   const raw = readFileSync(path, 'utf8');
   assert.equal(findDuplicateKey(raw), null, 'candidate manifest contains duplicate JSON keys');
   const manifest: unknown = JSON.parse(raw);
@@ -19,7 +19,7 @@ export function integratedSatCandidates(path: string | undefined): Record<string
     (entry as { id: string }).id.startsWith('sat/1/'));
   const ids = Array.from({ length: 5 }, (_, index) => `sat/1/sat-${index + 1}`);
   assert.deepEqual(sat.map(entry => entry.id).sort(), ids, 'candidate manifest must contain each SAT form exactly once');
-  assert(sat.every(entry => /^[a-f0-9]{64}$/.test(entry.exam_hash)), 'invalid SAT candidate exam_hash');
+  assert(sat.every(entry => typeof entry.exam_hash === 'string' && /^[a-f0-9]{64}$/.test(entry.exam_hash)), 'invalid SAT candidate exam_hash');
   assert.equal(new Set(sat.map(entry => entry.exam_hash)).size, ids.length, 'SAT candidate hashes must be distinct');
   return Object.fromEntries(sat.map(entry => [entry.id.slice('sat/1/'.length), entry.exam_hash]));
 }
