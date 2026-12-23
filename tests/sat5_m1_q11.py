@@ -15,7 +15,10 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q11") if item is None else item
     a, b, c, d = checks.inputs(
         item,
-        "a", "b", "c", "d",
+        "a",
+        "b",
+        "c",
+        "d",
         task="Which expression is equivalent to (2x + 7)² − 3(x + 1)² for all values of x?",
         bindings=[
             checks.bound(
@@ -25,7 +28,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    value = (a * a - c)  # coefficient of x²
+    value = a * a - c  # coefficient of x²
     linear = 2 * a * b - 2 * c * d
     constant = b * b - c * d * d
     checks.need((value, linear, constant) == (1, 22, 46), "polynomial expansion disagrees")
@@ -51,13 +54,16 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q12") if item is None else item
     opp, adj = checks.inputs(
         item,
-        "opp", "adj",
+        "opp",
+        "adj",
         task="What is the sine of the angle?",
-        bindings=[checks.bound(
-            "stem",
-            "In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. "
-            "What is the sine of the angle?",
-        )],
+        bindings=[
+            checks.bound(
+                "stem",
+                "In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. "
+                "What is the sine of the angle?",
+            )
+        ],
     )
     hyp = isqrt(int(opp * opp + adj * adj))
     value = Fraction(opp, hyp)
@@ -82,40 +88,41 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q13") if item is None else item
-    a, b, c, d, e = checks.inputs(
+    a, b, c, d = checks.inputs(
         item,
         "a",
         "b",
         "c",
         "d",
-        "e",
-        task="What is the value of \\(x\\)?",
+        task=r"What is the value of \(x-2y\)?",
         bindings=[
             checks.bound(
                 "stem",
-                "Solve the system \\(<<a>>x+<<b>>y=<<c>>\\) and "
-                "\\(x-<<d>>y=<<e>>\\). What is the value of \\(x\\)?",
+                (
+                    r"Solve the system \(y=<<a>>x+<<b>>\) and "
+                    r"\(<<c>>x+y=<<d>>\). What is the value of \(x-2y\)?"
+                ),
             )
         ],
     )
-    x = (c + e) / (a + 1)
-    checks.need(
-        x == -5 and a * x + b * 11 == c and x - d * 11 == e, "elimination/substitution fails"
-    )
-    checks.need(
-        (c - b * 11) / a == x and (e + d * 11) == x, "solving each equation gives different x"
-    )
+    x = Fraction(d - b, a + c)
+    y = a * x + b
+    target = x - 2 * y
+    checks.need((x, y, target) == (4, 9, -14), "system or requested expression changed")
+    checks.need(c * x + y == d, "substitution into second equation fails")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == x])
+    checks.keyed(item, [k for k, v in opts.items() if v == target])
     wrong = {
-        "copies-right-side": c,
-        "subtracts-right-sides": (c - e) / (a + 1),
-        "reports-eliminated-variable": Fraction(11),
+        "copies-equation-constant": d,
+        "reports-x-only": x,
+        "reverses-expression-order": 2 * y - x,
     }
     for d0 in item["distractors"]:
         checks.need(opts[d0["option"]] == wrong[d0["error"]], f"unreproduced {d0['error']}")
     return checks.record(
-        "exact", "Adding equations gives 4x=−20", ["eliminate y", "solve each equation via y=11"]
+        "exact",
+        "y=2x+1, 3x+y=21 gives (4,9), target −14",
+        ["substitution", "evaluate requested expression"],
     )
 
 
@@ -197,50 +204,42 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q15(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q15") if item is None else item
-    a, p, b, c, n = checks.inputs(
+    a, r1, r2, k = checks.inputs(
         item,
         "a",
-        "power",
-        "b",
-        "c",
-        "input",
-        task="What is the product",
+        "r1",
+        "r2",
+        "k",
+        task=r"What is the minimum value of \(h\)?",
         bindings=[
             checks.bound(
                 "stem",
-                "The function \\(g\\) is defined by "
-                "\\(g(x)=<<a>>x^<<power>>-<<b>>x+<<c>>\\). "
-                "What is the product of \\(g(<<input>>)\\) and the minimum "
-                "value of \\(g\\)?",
+                (
+                    r"The function \(h\) is defined by "
+                    r"\(h(x)=<<a>>(x+<<r1>>)(x−<<r2>>) + <<k>>\). "
+                    r"What is the minimum value of \(h\)?"
+                ),
             )
         ],
     )
-    vertex = b / (2 * a)
-    minimum = c - b * b / (4 * a)
-    output = a * n * n - b * n + c
-    product = minimum * output
-    checks.need(
-        vertex == 3 and minimum == 4 and output == 16 and product == 64,
-        "quadratic calculation disagrees",
-    )
-    checks.need(
-        a * (n - vertex) ** 2 + minimum == output
-        and a * vertex * vertex - b * vertex + c == minimum,
-        "vertex form and direct evaluation disagree",
-    )
+    left_root = -r1
+    axis = (left_root + r2) / 2
+    minimum = a * (axis - left_root) * (axis - r2) + k
+    checks.need(a > 0 and axis == 3 and minimum == 3, "factored quadratic minimum changed")
+    checks.need(a * (axis - left_root) * (axis - r2) + k == minimum, "midpoint evaluation fails")
     opts = checks.numeric_options(item)
-    checks.keyed(item, [k for k, v in opts.items() if v == product])
+    checks.keyed(item, [k for k, v in opts.items() if v == minimum])
     wrong = {
-        "minimum-only": minimum,
-        "specified-output-only": output,
-        "adjacent-input-output": minimum * (a * (n - 1) ** 2 - b * (n - 1) + c),
+        "omits-added-constant": a * (0 - left_root) * (0 - r2),
+        "reports-leading-coefficient": a,
+        "adds-vertex-terms-incorrectly": 8,
     }
     for d0 in item["distractors"]:
         checks.need(opts[d0["option"]] == wrong[d0["error"]], f"unreproduced {d0['error']}")
     return checks.record(
         "exact",
-        "g(x)=3(x−3)²+4; 16·4=64",
-        ["complete square and evaluate", "vertex formula and substitution"],
+        "Roots −1 and 7 give axis 3 and h(3)=3",
+        ["midpoint of roots", "evaluate factored function"],
     )
 
 
@@ -320,9 +319,9 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
     "fn,item_id,param",
     [
         (q11, "sat-5-m1-q11", "a"),
-        (q13, "sat-5-m1-q13", "e"),
+        (q13, "sat-5-m1-q13", "d"),
         (q14, "sat-5-m1-q14", "reg_total"),
-        (q15, "sat-5-m1-q15", "c"),
+        (q15, "sat-5-m1-q15", "r2"),
         (q16, "sat-5-m1-q16", "target"),
     ],
 )

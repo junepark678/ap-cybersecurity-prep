@@ -24,51 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: solve-system-eliminate-variable
+  task_shape: use-solved-equation-in-linear-system
   concept: linear-system-addition
   evidence_kind: symbolic
   direction: find-variable
 stem:
 - type: paragraph
-  text: Solve the system \(3x+2y=7\) and \(x-2y=-27\). What is the value of \(x\)?
+  text: Solve the system \(y=2x+1\) and \(3x+y=21\). What is the value of \(x-2y\)?
 rationale:
 - type: paragraph
-  text: 'Choice A is correct. Adding the equations cancels the (y)-terms: (4x=7+(−27)=−20), so (x=−5).
-    As a second derivation, the first equation gives (y=(7−3x)/2), while the second gives (y=(x+27)/2).
-    Equating these expressions gives (7−3x=x+27), so (−4x=20) and (x=−5).'
+  text: Choice A is correct. Substitute y = 2x + 1 into 3x + y = 21 to get 5x + 1 = 21, so x = 4 and y = 9. Thus x − 2y = 4 − 18 = −14. Substitution verifies both equations.
 - type: paragraph
-  text: Choice B is incorrect. Copies the right side of the first equation as the requested value instead
-    of solving the system.
+  text: Choice B is incorrect. Finds x = 4 but reports x rather than evaluating x − 2y.
 - type: paragraph
-  text: 'Choice C is incorrect. Adds the left sides to cancel (y), but subtracts the right-side values:
-    (7−(−27)=34), then divides by (4) to get (8.5).'
+  text: Choice C is incorrect. Reverses the subtraction and calculates 2y − x = 14.
 - type: paragraph
-  text: Choice D is incorrect. Solves the system but reports (y=11) instead of the requested (x=−5).
+  text: Choice D is incorrect. Reports the value 21 from the second equation instead of finding the requested expression.
 distractors:
-- option: B
-  error: copies-right-side
-  note: Copies the right side of the first equation as the requested value instead of solving the system.
-- option: C
-  error: subtracts-right-sides
-  note: 'Adds the left sides to cancel (y), but subtracts the right-side values: (7−(−27)=34), then divides
-    by (4) to get (8.5).'
 - option: D
-  error: reports-eliminated-variable
-  note: Solves the system but reports (y=11) instead of the requested (x=−5).
-skeleton: Combine the equations to eliminate one variable, then solve for the requested variable.
+  error: copies-equation-constant
+  note: Reports the value 21 from the second equation instead of finding the requested expression.
+- option: B
+  error: reports-x-only
+  note: Finds x = 4 but reports x rather than evaluating x − 2y.
+- option: C
+  error: reverses-expression-order
+  note: Reverses the subtraction and calculates 2y − x = 14.
+skeleton: Substitute the equation already solved for y into the other equation, then evaluate the requested expression.
 params:
-  a: 3
-  b: 2
-  c: 7
-  d: 2
-  e: -27
-task: What is the value of \(x\)?
+  a: 2
+  b: 1
+  c: 3
+  d: 21
+task: What is the value of \(x-2y\)?
 bindings:
 - in: stem
-  text: Solve the system \(<<a>>x+<<b>>y=<<c>>\) and \(x-<<d>>y=<<e>>\). What is the value of \(x\)?
+  text: Solve the system \(y=<<a>>x+<<b>>\) and \(<<c>>x+y=<<d>>\). What is the value of \(x-2y\)?
 options:
-  A: −5.0
-  B: '7.0'
-  C: '8.5'
-  D: '11.0'
+  A: −14
+  B: '4'
+  C: '14'
+  D: '21'
 key: A

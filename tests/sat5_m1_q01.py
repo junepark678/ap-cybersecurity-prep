@@ -24,22 +24,21 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
         task="What is the solution?",
         bindings=[
             checks.bound(
-                "stem", "Solve the inequality <<a>>x + <<b>> ≤ <<c>>. What is the solution?"
+                "stem", "Solve the inequality <<a>>x − <<b>> > <<c>>. What is the solution?"
             )
         ],
     )
-    boundary = (c - b) / a
-    checks.need(a > 0 and boundary == 5, "inequality boundary changed")
+    boundary = (c + b) / a
+    checks.need((a, b, c, boundary) == (4, 3, 3, Fraction(3, 2)), "fractional boundary changed")
     checks.need(
-        a * boundary + b == c and a * (boundary - 1) + b <= c, "boundary substitution fails"
+        a * boundary - b == c and a * 2 - b > c and a * 1 - b <= c, "inequality checks fail"
     )
-    checks.need((c - b) / a == boundary and (c - (a + b)) / a < boundary, "isolation check differs")
     opts = item["options"]
-    checks.keyed(item, [k for k, v in opts.items() if v.replace(" ", "") == f"x≤{boundary}"])
+    checks.keyed(item, [k for k, v in opts.items() if v.replace(" ", "") == "x>3/2"])
     wrong = {
-        "reports-coefficient-as-bound": "x≤3",
-        "reverses-direction": "x≥5",
-        "omits-division": "x≤15",
+        "reverses-direction": "x<3/2",
+        "divides-by-wrong-coefficient": "x>3",
+        "includes-excluded-endpoint": "x≥3/2",
     }
     for d in item["distractors"]:
         checks.need(
@@ -47,7 +46,7 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
             f"unreproduced {d['error']}",
         )
     return checks.record(
-        "exact", "3x+6≤21 gives x≤5", ["inverse operations", "boundary substitution"]
+        "exact", "4x−3>3 gives x>3/2", ["isolate variable", "test around strict boundary"]
     )
 
 
