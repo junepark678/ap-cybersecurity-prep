@@ -23,55 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-evidence-conclusion
+  task_shape: select-transition
   concept: adaptive-schedule-evidence
   evidence_kind: soil-moisture-and-weather
   direction: evidence-to-conclusion
 passage:
   kind: text
   paragraphs:
-  - 'An agricultural extension office is comparing two ways to advise orchard managers. One plan
-    sends the same irrigation calendar to every farm in early spring. The other asks managers to
-    measure soil moisture and revise watering after unusually dry or rainy weeks. A report finds
-    that the second plan can respond to conditions that vary across orchards: ______. The report
-    therefore recommends that managers use the measurements when setting each week’s watering schedule.'
+  - 'An agricultural extension office compared a fixed irrigation calendar with a plan that uses
+    soil-moisture readings and recent weather. Across orchards, the second plan reduced excess watering
+    after rainy weeks without increasing dry-soil days during dry spells. Managers also reported
+    that weekly readings took more staff time than following a preset calendar. ______, the office
+    recommends the measurement-based plan for orchards where staff can maintain the weekly checks.'
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: it sends every orchard the same weekly watering dates throughout the growing season
-  B: it adjusts watering with current soil readings and recent weather, rather than preset calendar
-    dates
-  C: it stops field checks after managers receive the first seasonal watering schedule
-  D: it makes farms with different soils use an identical amount of water each week
+  A: Even so
+  B: Accordingly
+  C: For example
+  D: Likewise
 key: B
 support:
   quotes:
-  - The other asks managers to measure soil moisture and revise watering after unusually dry or
-    rainy weeks.
-  - A report finds that the second plan can respond to conditions that vary across orchards
+  - Across orchards, the second plan reduced excess watering after rainy weeks without increasing
+    dry-soil days during dry spells.
+  - weekly readings took more staff time than following a preset calendar
+  - the office recommends the measurement-based plan for orchards where staff can maintain the
+    weekly checks.
 rationale:
 - type: paragraph
-  text: Choice B is correct. The text says the second plan measures soil moisture and revises watering
-    after unusually dry or rainy weeks, which is the relevant evidence for its responsiveness.
+  text: Choice B is correct. The plan improved water use in both rainy and dry conditions, while
+    the added staff time limits where it is practical. Accordingly introduces the recommendation
+    that follows from weighing those benefits against the workload.
 - type: paragraph
-  text: Choice A is incorrect. That describes a fixed calendar, whereas the second plan uses changing
-    field conditions.
+  text: Choice A is incorrect. Even so would suggest that the recommendation runs against a preceding
+    point; instead, the reported advantages support it, with workload limiting its scope.
 - type: paragraph
-  text: Choice C is incorrect. The second plan depends on measuring soil moisture to adjust watering;
-    it does not end checks after one schedule.
+  text: Choice C is incorrect. The passage gives evidence and a recommendation, not an example
+    illustrating a prior general claim.
 - type: paragraph
-  text: Choice D is incorrect. The report says conditions vary across orchards; it does not claim
-    that farms use identical amounts.
+  text: Choice D is incorrect. No parallel recommendation or second plan follows; the final clause
+    draws a qualified conclusion from the reported outcomes.
 distractors:
 - option: A
-  error: opposite-method
-  note: That describes a fixed calendar, whereas the second plan uses changing field conditions.
+  error: concession-without-reversal
+  note: Even so would suggest that the recommendation runs against a preceding point; the benefits
+    support it, with workload limiting its scope.
 - option: C
-  error: contradicts-method
-  note: The second plan depends on measuring soil moisture to adjust watering; it does not end checks
-    after one schedule.
+  error: example-for-conclusion
+  note: The passage gives evidence and a recommendation, not an example illustrating a prior general
+    claim.
 - option: D
-  error: unsupported-guarantee
-  note: The report says conditions vary across orchards; it does not claim that farms use identical
-    amounts.
+  error: parallel-without-second-case
+  note: No parallel recommendation or second plan follows; the final clause draws a qualified conclusion
+    from the reported outcomes.

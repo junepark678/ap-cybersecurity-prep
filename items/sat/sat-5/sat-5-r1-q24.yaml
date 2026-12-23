@@ -23,54 +23,57 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: revise-for-audience-need
+  task_shape: select-transition
   concept: dual-survey-needs-retain-and-navigate
   evidence_kind: glossary-and-catalog-navigation
-  direction: concession-and-targeted-revision
+  direction: weigh-benefit-and-shortcoming
 passage:
   kind: text
   paragraphs:
   - A municipal history center surveyed visitors after introducing a guide to its exhibit catalog.
-    Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
-    find a photograph’s catalog entry among several sections. The center should revise the guide
-    to ______. In follow-up interviews, visitors said they often gave up before reaching the photograph
-    they wanted.
+    Many said its glossary clarified unfamiliar archival terms. However, some visitors still could
+    not locate a photograph’s catalog entry among several sections, and interviews found that these
+    visitors often gave up before reaching the image. Staff can add a cross-reference index, but
+    the printed guide has room for only one new page. ______, the center should add an index that
+    points to photograph entries while preserving the glossary in its current form.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: add routes to photograph entries and retain the glossary for unfamiliar terms
-  B: add a photograph index that replaces the glossary with simpler labels
-  C: add more definitions and a pronunciation key to the glossary
-  D: replace individual photograph entries with a general description of the entire collection
-key: A
+  A: For example
+  B: Nevertheless
+  C: Therefore
+  D: Similarly
+key: C
 support:
   quotes:
-  - Many visitors said the glossary clarified unfamiliar archival terms, yet some still could not
-    find a photograph’s catalog entry among several sections.
-  - In follow-up interviews, visitors said they often gave up before reaching the photograph they
-    wanted.
+  - Many said its glossary clarified unfamiliar archival terms.
+  - some visitors still could not locate a photograph’s catalog entry among several sections
+  - the printed guide has room for only one new page
 rationale:
 - type: paragraph
-  text: Choice A is correct. Visitors need help locating photograph entries, while they already
-    find the glossary useful; this revision addresses both findings.
+  text: Choice C is correct. The glossary already helps visitors, the indexing problem remains,
+    and page space constrains the revision. Therefore introduces the decision that follows from
+    those combined findings.
 - type: paragraph
-  text: Choice B is incorrect. An index may help visitors find photographs, but replacing the glossary
-    removes the feature visitors said clarified archival terms.
+  text: Choice A is incorrect. For example would introduce an illustration, but the final clause
+    states a decision based on the preceding evidence.
 - type: paragraph
-  text: Choice C is incorrect. This builds on the glossary visitors value but does not help them
-    locate photograph entries.
+  text: Choice B is incorrect. Nevertheless signals a turn against the preceding point; the decision
+    follows from the evidence about both visitor needs and the page limit.
 - type: paragraph
-  text: Choice D is incorrect. A general description removes the individual entries visitors are
-    trying to find.
+  text: Choice D is incorrect. Similarly would need a parallel decision or case, but the passage
+    presents evidence leading to one decision.
 distractors:
+- option: A
+  error: example-for-decision
+  note: For example would introduce an illustration, but the final clause states a decision based
+    on the preceding evidence.
 - option: B
-  error: navigation-tradeoff
-  note: An index may help visitors find photographs, but replacing the glossary removes the feature
-    visitors said clarified archival terms.
-- option: C
-  error: addresses-only-strength
-  note: This builds on the glossary visitors value but does not help them locate photograph entries.
+  error: concession-without-reversal
+  note: Nevertheless signals a turn against the preceding point; the decision follows from visitor
+    needs and the page limit.
 - option: D
-  error: removes-needed-detail
-  note: A general description removes the individual entries visitors are trying to find.
+  error: parallel-without-second-case
+  note: Similarly would need a parallel decision or case, but the passage presents evidence leading
+    to one decision.
