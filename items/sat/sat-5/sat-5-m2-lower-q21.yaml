@@ -24,49 +24,49 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: solve-distributed-linear-equation
-  concept: distributive-and-equality-properties
-  evidence_kind: two-sided-linear-equation
-  direction: find-variable-value
+  task_shape: compare-taxed-linear-plan-costs
+  concept: linear-inequality-and-whole-number-threshold
+  evidence_kind: contextual-plan-comparison
+  direction: find-first-whole-number-threshold
 stem:
 - type: paragraph
-  text: Solve the equation \(5(2x-3)-3=2(x+4)+14\). What is the value of \(x\)?
+  text: Plan A costs 25 dollars plus 0.08 dollars per minute, with 5% tax on the entire charge. Plan B costs 18 dollars plus
+    0.12 dollars per minute, with tax already included. What is the smallest whole number of minutes for which
+    Plan A costs less than Plan B?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Distribute to get 10x−15−3=2x+8+14, so 10x−18=2x+22. Subtract 2x and add 18: 8x=40, hence x=5. Substitution gives 5(10−3)−3=32 and 2(5+4)+14=32. The simplified sides also agree: 50−18=32 and 10+22=32.'
+  text: 'Choice D is correct. Let m be the number of minutes. Plan A costs 1.05(25+0.08m)=26.25+0.084m, while Plan B costs 18+0.12m. Solving 26.25+0.084m<18+0.12m gives m>229 1/6. Thus the smallest whole number is 230. At 230 minutes, A costs 45.57 dollars and B costs 45.60 dollars; at 229, A costs 45.486 dollars and B costs 45.48 dollars.'
 - type: paragraph
-  text: Choice A is incorrect. Omits +14, obtaining 10x−18=2x+8; then 8x=26 and x=3.25.
+  text: Choice A is incorrect. Omits the 5% tax and solves 25+0.08m<18+0.12m, giving m>175; it then reports the boundary value 175.
 - type: paragraph
-  text: Choice B is incorrect. Distributes 5 to 2x but not to −3, obtaining 10x−3−3=2x+22; then 8x=28 and x=3.5.
+  text: Choice B is incorrect. Applies tax to Plan A’s 25-dollar base fee but not its per-minute charge, giving 26.25+0.08m<18+0.12m and a threshold above 206.25; the resulting minimum is 207.
 - type: paragraph
-  text: Choice C is incorrect. Changes the outside subtraction to addition, obtaining 10x−12=2x+22; then 8x=34 and x=4.25.
+  text: Choice C is incorrect. Solves the strict inequality correctly to get m>229 1/6 but rounds down to 229, where Plan A still costs slightly more.
 distractors:
 - option: A
-  error: drops-right-constant
-  note: Omits +14, obtaining 10x−18=2x+8; then 8x=26 and x=3.25.
+  error: ignores-tax
+  note: Omits tax and gets the strict break-even boundary m>175, then reports 175 itself.
 - option: B
-  error: partial-distribution-left
-  note: Distributes 5 to 2x but not to −3, obtaining 10x−3−3=2x+22; then 8x=28 and x=3.5.
+  error: taxes-base-only
+  note: 'Taxes only the 25-dollar base fee: 26.25+0.08m<18+0.12m, so the smallest whole-minute result is 207.'
 - option: C
-  error: reverses-left-constant-sign
-  note: Changes the outside subtraction to addition, obtaining 10x−12=2x+22; then 8x=34 and x=4.25.
-skeleton: Distribute on both sides, collect variable terms on one side and constants on the other, then
-  divide by the remaining coefficient.
+  error: rounds-strict-threshold-down
+  note: Gets m>229 1/6 but rounds down to 229, where Plan A is not yet cheaper.
+skeleton: Express each plan’s total cost as a linear function of minutes, include the tax multiplier,
+  solve the strict cost inequality, and round up to the first whole minute.
 params:
-  a: 5
-  b: 2
-  c: 3
-  d: 3
-  e: 2
-  f: 4
-  g: 14
-task: Solve the equation
+  base_a: 25
+  rate_a: 0.08
+  tax_rate: 5
+  base_b: 18
+  rate_b: 0.12
+task: smallest whole number of minutes
 bindings:
 - in: stem
-  text: Solve the equation \(<<a>>(<<b>>x-<<c>>)-<<d>>=<<e>>(x+<<f>>)+<<g>>\). What is the value of \(x\)?
+  text: Plan A costs <<base_a>> dollars plus <<rate_a>> dollars per minute, with <<tax_rate>>% tax on the entire charge. Plan B costs <<base_b>> dollars plus <<rate_b>> dollars per minute, with tax already included. What is the smallest whole number of minutes for which Plan A costs less than Plan B?
 options:
-  A: '3.25'
-  B: '3.50'
-  C: '4.25'
-  D: '5.00'
+  A: '175'
+  B: '207'
+  C: '229'
+  D: '230'
 key: D

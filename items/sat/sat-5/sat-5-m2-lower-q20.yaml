@@ -24,49 +24,55 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: infer-circle-radius-from-chord
-  concept: right-triangle-and-area
+  task_shape: compare-circle-and-chord-square-areas
+  concept: right-triangle-and-composite-area
   evidence_kind: chord-and-center-distance
-  direction: find-area
+  direction: find-area-difference
 stem:
 - type: paragraph
   text: A chord of a circle has length 10. The perpendicular distance from the circle’s center to the
-    chord is 9. What is the area of the circle?
+    chord is 9. A square has the chord as one side. What is the area of the circle minus the area
+    of the square?
 rationale:
 - type: paragraph
   text: Choice C is correct. The perpendicular from the center to a chord bisects it, so half the chord
-    is 10/2=5. The radius is the hypotenuse of a right triangle with legs 5 and 9, so r²=5²+9²=106.
-    Thus the area is 106π. Conversely, a circle with r²=106 and center-to-chord distance 9 has half-chord
+    is 10/2=5. The radius is the hypotenuse of a right triangle with legs 5 and 9, so r²=5²+9²=106
+    and the circle’s area is 106π. The square’s side is the full chord, 10, so its area is 100. The
+    difference is 106π−100. Conversely, r²=106 and center-to-chord distance 9 give half-chord
     √(106−81)=5, hence chord length 10.
 - type: paragraph
-  text: Choice A is incorrect. Treats half the chord, 5, as the radius and calculates π(5²)=25π.
+  text: Choice A is incorrect. Treats half the chord, 5, as the radius and calculates the circle area
+    as π(5²)=25π, then leaves out the square’s area.
 - type: paragraph
-  text: Choice B is incorrect. Treats the full chord length, 10, as the radius and calculates π(10²)=100π.
+  text: Choice B is incorrect. Treats the full chord length, 10, as the radius and calculates the circle
+    area as π(10²)=100π, then leaves out the square’s area.
 - type: paragraph
-  text: Choice D is incorrect. Adds the two legs, 5+9=14, and uses 14 as the radius, giving π(14²)=196π.
+  text: Choice D is incorrect. Finds the circle area as 106π and the square area as 100, but adds the
+    square area instead of subtracting it.
 distractors:
 - option: A
   error: uses-half-chord-as-radius
-  note: Treats half the chord, 5, as the radius and calculates π(5²)=25π.
+  note: Treats half the chord, 5, as the radius and calculates the circle area as 25π, then omits the square area.
 - option: B
   error: uses-full-chord-as-radius
-  note: Treats the full chord length, 10, as the radius and calculates π(10²)=100π.
+  note: Treats the full chord length, 10, as the radius and calculates the circle area as 100π, then omits the square area.
 - option: D
-  error: adds-right-triangle-legs
-  note: Adds the two legs, 5+9=14, and uses 14 as the radius, giving π(14²)=196π.
-skeleton: Use the perpendicular from the center to a chord to form a right triangle, infer the radius
-  from half the chord and the center-to-chord distance, then find the circle’s area.
+  error: adds-square-area
+  note: Finds the circle area as 106π and square area as 100, but adds the square area instead of subtracting it.
+skeleton: Bisect the chord with the perpendicular from the center, use the resulting right triangle
+  to find the circle’s area, then subtract the area of the square built on the chord.
 params:
   chord: 10
   distance: 9
-task: What is the area of the circle?
+task: What is the area of the circle minus the area of the square?
 bindings:
 - in: stem
   text: A chord of a circle has length <<chord>>. The perpendicular distance from the circle’s center
-    to the chord is <<distance>>. What is the area of the circle?
+    to the chord is <<distance>>. A square has the chord as one side. What is the area of the circle
+    minus the area of the square?
 options:
   A: \(25\pi\)
   B: \(100\pi\)
-  C: \(106\pi\)
-  D: \(196\pi\)
+  C: \(106\pi-100\)
+  D: \(106\pi+100\)
 key: C
