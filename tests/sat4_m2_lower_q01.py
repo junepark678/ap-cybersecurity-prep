@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fractions import Fraction
+from math import gcd
 from pathlib import Path
 from typing import Any
 
@@ -15,43 +16,82 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q01") if item is None else item
-    outer, inner, constant, subtract = checks.inputs(
+    quadratic, linear, power = checks.inputs(
         item,
-        "outer",
-        "inner_x",
-        "inner_constant",
-        "subtracted_x",
+        "quadratic_coefficient",
+        "linear_coefficient",
+        "power",
         task="Which expression is equivalent to",
         bindings=[
             checks.bound(
                 "stem",
                 r"Which expression is equivalent to "
-                r"<<outer>>(<<inner_x>>x+<<inner_constant>>)-<<subtracted_x>>x?",
+                r"\(<<quadratic_coefficient>>x^<<power>>+<<linear_coefficient>>x\)?",
             )
         ],
     )
-    coefficient, term = outer * inner - subtract, outer * constant
-    answer = f"{coefficient}x + {term}"
-    options = {k: v.replace(" ", "") for k, v in item["options"].items()}
-    checks.keyed(item, [k for k, v in options.items() if v == answer.replace(" ", "")])
-    for x in (Fraction(0), Fraction(5, 2)):
-        checks.need(
-            outer * (inner * x + constant) - subtract * x == coefficient * x + term,
-            "equivalent-expression substitution failed",
-        )
-    wrong = {
-        "subtracts-term-twice": f"{outer * inner - 2 * subtract}x + {term}",
-        "adds-constant-to-coefficient": f"{coefficient}x + {outer + constant}",
-        "omits-subtracted-term": f"{outer * inner}x + {term}",
+    common = gcd(int(quadratic), int(linear))
+    quadratic_inner, linear_inner = quadratic // common, linear // common
+    checks.need(power == 2, "the factored expression must start with a quadratic term")
+    options = {
+        k: v.replace("\\(", "").replace("\\)", "").replace(" ", "")
+        for k, v in item["options"].items()
     }
+    expanded = {
+        "A": (common * quadratic_inner, common * linear),
+        "B": (common * quadratic_inner, common * linear_inner),
+        "C": (common * linear_inner, common * quadratic_inner),
+        "D": (common * (quadratic_inner + linear_inner), 0),
+    }
+    checks.keyed(
+        item,
+        [
+            letter
+            for letter, (x2_coef, x_coef) in expanded.items()
+            if (x2_coef, x_coef) == (quadratic, linear)
+        ],
+    )
+    checks.need(
+        expanded["B"] == (quadratic, linear),
+        "factored key does not expand to the prompt coefficients",
+    )
+    checks.need(
+        (quadratic, linear) == (14, 21), "item coefficients changed from the intended expression"
+    )
+    expected_options = {
+        "A": "7x(2x+21)",
+        "B": "7x(2x+3)",
+        "C": "7x(2+3x)",
+        "D": "7x(2x+3x)",
+    }
+    checks.need(options == expected_options, "factored choices changed")
+    wrong = {
+        "leaves-linear-coefficient-unfactored": (14, 147),
+        "swaps-inner-coefficients": (21, 14),
+        "retains-x-in-constant-term": (35, 0),
+    }
+    checks.need(
+        expanded["A"] == wrong["leaves-linear-coefficient-unfactored"],
+        "choice A expansion does not reproduce its stated error",
+    )
+    checks.need(
+        expanded["C"] == (21, 14),
+        "choice C expansion does not swap the quadratic and linear coefficients",
+    )
+    checks.need(
+        expanded["D"] == wrong["retains-x-in-constant-term"],
+        "choice D expansion does not reproduce its stated error",
+    )
     for d in item["distractors"]:
         checks.need(
-            options[d["option"]] == wrong[d["error"]].replace(" ", ""), f"unreproduced {d['error']}"
+            d["option"] != item["key"] and expanded[d["option"]] == wrong[d["error"]],
+            f"unreproduced {d['error']}",
         )
     return checks.record(
         "exact",
-        f"{outer}({inner}x+{constant})-{subtract}x={coefficient}x+{term}",
-        ["distribute then combine", "substitute x=0 and x=5/2"],
+        f"{quadratic}x^{power}+{linear}x={common}x({quadratic_inner}x+{linear_inner}); "
+        f"expansion gives coefficients {quadratic} and {linear}",
+        ["factor the greatest common monomial", "expand each option and compare coefficients"],
     )
 
 
@@ -257,7 +297,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
 @pytest.mark.parametrize(
     "fn,item_id,param",
     [
-        (q01, "sat-4-m2-lower-q01", "outer"),
+        (q01, "sat-4-m2-lower-q01", "power"),
         (q02, "sat-4-m2-lower-q02", "a_x"),
         (q03, "sat-4-m2-lower-q03", "diameter"),
         (q04, "sat-4-m2-lower-q04", "length"),
