@@ -30,55 +30,54 @@ fingerprint:
   direction: combine-monotonicity-and-sign
 stem:
 - type: paragraph
-  text: A trail marker divides a straight path. Signed position \(x\) measures distance
-    from the marker in meters, with negative values on one side and positive values
-    on the other. The graph shows one parabola, \(y=g(x)\), for positions along the path.
+  text: A sensor records the value of \(g(x)\) as its input \(x\) varies. The graph shows a downward-opening parabola.
 - type: figure
 - type: paragraph
   text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. The graph decreases to its vertex at x=−3 and is below the x-axis between its intercepts at x=−6 and x=0. Their overlap is −6<x<−3, so every x-value in (−5,−4) meets both conditions.
+    Choice A is correct. The graph decreases for x>2 and is below the x-axis when x<−2 or x>6. Their overlap includes every x-value in (7,8), so throughout that interval g is decreasing and below the x-axis.
 - type: paragraph
-  text: Choice B is incorrect. The interval (−2,−1) is below the x-axis but lies to the right of the vertex, where g is increasing.
+  text: Choice B is incorrect. The interval (−4,−3) is below the x-axis but lies left of the vertex, where g is increasing.
 - type: paragraph
-  text: Choice C is incorrect. The interval (−7,−6) is to the left of the vertex, where g is decreasing, but it is above the x-axis.
+  text: Choice C is incorrect. The interval (3,4) is right of the vertex, where g is decreasing, but above the x-axis.
 - type: paragraph
-  text: Choice D is incorrect. The interval (−5,−1) extends to both sides of the vertex, so g is not decreasing throughout it.
+  text: Choice D is incorrect. The interval (1,3) straddles the vertex at x=2, so g is not decreasing throughout it.
 distractors:
 - option: B
   error: below-but-increasing
-  note: The interval (−2,−1) is below the x-axis but lies to the right of the vertex, where g is increasing.
+  note: The interval (−4,−3) is below the x-axis but lies left of the vertex, where g is increasing.
 - option: C
   error: decreasing-but-above
-  note: The interval (−7,−6) is to the left of the vertex, where g is decreasing, but it is above the x-axis.
+  note: The interval (3,4) is right of the vertex, where g is decreasing, but above the x-axis.
 - option: D
   error: spans-vertex
-  note: The interval (−5,−1) extends to both sides of the vertex, so g is not decreasing throughout it.
-skeleton: Identify the overlap of a parabola's decreasing interval and its below-axis interval.
+  note: The interval (1,3) straddles the vertex at x=2, so g is not decreasing throughout it.
+skeleton: Combine the decreasing interval and below-axis interval for a downward-opening parabola.
 params:
-  h: 3
+  h: 2
+  a: -0.25
   power: 2
-  t: -7
+  t: 4
 task: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 bindings:
 - in: stem
   text: Which interval contains only x-values for which g is both decreasing and below the x-axis?
 - in: figure
   at: curves.g.expr
-  text: (x+<<h>>)^<<power>>+(<<t>>)-2
+  text: <<a>>*(x-<<h>>)^<<power>>+<<t>>
 - in: figure
   at: curves.g.label
   text: y = g(x)
 options:
-  A: '(−5,−4)'
-  B: '(−2,−1)'
-  C: '(−7,−6)'
-  D: '(−5,−1)'
+  A: '(7,8)'
+  B: '(−4,−3)'
+  C: '(3,4)'
+  D: '(1,3)'
 key: A
 figure:
   spec: figures/sat-4-m2-upper-q05.fig.yaml
   svg: figures/sat-4-m2-upper-q05.svg
-  alt: Graph of the curve y = g(x) on the interval from x = −7 to 1, with no marked points.
-  long_description: Reading from left to right, the curve y = g(x) starts at (−7, 7), falls to a low point at (−3, −9) and rises to (1, 7). The curve y = g(x) crosses the x-axis from above to below at x = −6 and crosses the x-axis from below to above at x = 0.
+  alt: Graph of the curve y = g(x) on the interval from x = −5 to 9, with no marked points.
+  long_description: Reading from left to right, the curve y = g(x) starts at (−5, −8.25), rises to a high point at (2, 4) and falls to (9, −8.25). The curve y = g(x) crosses the x-axis from below to above at x = −2 and crosses the x-axis from above to below at x = 6.

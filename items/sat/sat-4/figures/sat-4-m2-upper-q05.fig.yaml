@@ -4,23 +4,23 @@ kind: function-graph
 title: Graph of y = g(x)
 window:
   x:
-  - -7
-  - 1
+  - -5
+  - 9
   y:
-  - -22
-  - 8
+  - -10
+  - 5
 grid:
   step: 1
 label_every: 1
-scale: 16
+scale: 28
 curves:
 - id: g
-  expr: (x+3)^2+(-7)-2
+  expr: -0.25*(x-2)^2+4
   domain:
-  - -7
-  - 1
+  - -5
+  - 9
   label:
     text: y = g(x)
-    x: '-5'
-    y: '5'
+    x: '-4.5'
+    y: '-7'
 points: []

@@ -212,8 +212,8 @@ def q04(i: dict[str, Any]) -> dict[str, Any]:
 
 
 def q05(i: dict[str, Any]) -> dict[str, Any]:
-    h, power, shift = inputs(
-        i, "h", "power", "t",
+    a, h, power, shift = inputs(
+        i, "a", "h", "power", "t",
         task=(
             "Which interval contains only x-values for which g is both decreasing and below the "
             "x-axis?"
@@ -224,7 +224,7 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
                 "Which interval contains only x-values for which g is both decreasing and "
                 "below the x-axis?",
             ),
-            bound("figure", "(x+<<h>>)^<<power>>+(<<t>>)-2", "curves.g.expr"),
+            bound("figure", "<<a>>*(x-<<h>>)^<<power>>+<<t>>", "curves.g.expr"),
             bound("figure", "y = g(x)", "curves.g.label"),
         ],
     )
@@ -233,31 +233,34 @@ def q05(i: dict[str, Any]) -> dict[str, Any]:
     need(sat_figures.check_svg(spec, svg) == [], "graph SVG differs from source")
     curve = spec["curves"][0]
     need(
-        curve["expr"] == f"(x+3)^{int(power)}+(-7)-2" and curve["domain"] == [-7, 1],
+        curve["expr"] == "-0.25*(x-2)^2+4" and curve["domain"] == [-5, 9],
         "graph equation/domain differs",
     )
     need(spec["points"] == [], "unexpected marked graph points")
-    need((h, power, shift) == (3, 2, -7), "graph parameters differ")
-    need(spec["window"]["y"] == [-22, 8], "graph window differs")
-    # g(x)=(x+3)^2-9 has vertex x=-3 and roots -6 and 0.
-    vertex_x, left_root, right_root = -h, -h - 3, -h + 3
-    overlap = (left_root, vertex_x)
-    need((vertex_x, left_root, right_root, overlap) == (-3, -6, 0, (-6, -3)), "interval differs")
+    need((a, h, power, shift) == (Fraction(-1, 4), 2, 2, 4), "graph parameters differ")
+    need(spec["window"]["y"] == [-10, 5], "graph window differs")
+    # g(x)=-0.25(x-2)^2+4 has vertex x=2 and roots -2 and 6.
+    vertex_x, left_root, right_root = h, h - 4, h + 4
+    overlap = (right_root, float("inf"))
+    need(
+        (vertex_x, left_root, right_root, overlap) == (2, -2, 6, (6, float("inf"))),
+        "interval differs",
+    )
     opts = i["options"]
-    expected = {"A": "(−5,−4)", "B": "(−2,−1)", "C": "(−7,−6)", "D": "(−5,−1)"}
+    expected = {"A": "(7,8)", "B": "(−4,−3)", "C": "(3,4)", "D": "(1,3)"}
     need(opts == expected, "options differ")
     keyed(i, ["A"])
     wrong = {
-        "below-but-increasing": "(−2,−1)",
-        "decreasing-but-above": "(−7,−6)",
-        "spans-vertex": "(−5,−1)",
+        "below-but-increasing": "(−4,−3)",
+        "decreasing-but-above": "(3,4)",
+        "spans-vertex": "(1,3)",
     }
     for z in i["distractors"]:
         need(opts[z["option"]] == wrong[z["error"]], f"{z['error']} differs")
     return record(
         "exact",
         "combine the decreasing interval and below-axis interval",
-        ["decreasing for x<−3", "below the x-axis for −6<x<0; overlap is −6<x<−3"],
+        ["decreasing for x>2", "below the x-axis for x<−2 or x>6; overlap is x>6"],
     )
 
 CHECKS = {f"sat-4-m2-upper-q{n:02}": fn for n, fn in enumerate((q01, q02, q03, q04, q05), 1)}

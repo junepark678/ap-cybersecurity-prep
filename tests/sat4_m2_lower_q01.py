@@ -181,19 +181,21 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q05") if item is None else item
-    h, k, xq = checks.inputs(
+    h, k, xq, power = checks.inputs(
         item,
         "h",
         "k",
         "xq",
-        task="What is the output when x equals 3?",
+        "power",
+        task="What is the output when x equals −2.5?",
         bindings=[
             checks.bound(
                 "stem",
-                "A sensor response is represented by the graph of f. What is the output "
+                "The graph shows the decreasing branch of a downward-opening parabola. "
+                "What is the output "
                 "when x equals <<xq>>?",
             ),
-            checks.bound("figure", "(x-<<h>>)^2+<<k>>", "curves.f.expr"),
+            checks.bound("figure", "-(x+<<h>>)^<<power>>+<<k>>", "curves.f.expr"),
             checks.bound("figure", "y = f(x)", "curves.f.label"),
         ],
     )
@@ -203,14 +205,14 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with graph spec")
     curve = spec["curves"][0]
     checks.need(
-        curve["expr"] == f"(x-{h})^2+{k}"
-        and spec["points"][0]["x"] == xq
-        and spec["points"][0]["y"] == (xq - h) ** 2 + k,
+        curve["expr"] == "-(x+3.5)^2+10"
+        and Fraction(spec["points"][0]["x"]) == xq
+        and spec["points"][0]["y"] == -(xq + h) ** power + k,
         "graph source point differs from function/prompt",
     )
-    value = (xq - h) ** 2 + k
+    value = -(xq + h) ** 2 + k
     checks.need(
-        value == Fraction((xq - h) ** 2) + k and value == spec["points"][0]["y"],
+        value == -Fraction((xq + h) ** power) + k and value == spec["points"][0]["y"],
         "function and plotted point disagree",
     )
     opts = checks.numeric_options(item)
@@ -218,13 +220,13 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
     wrong = {
         "reports-input": Fraction(xq),
         "reads-vertex-height": Fraction(k),
-        "misreads-grid-step": Fraction(value + 1),
+        "misreads-grid-step": Fraction(value - 1),
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact",
-        f"f({xq})=({xq}-{h})²+{k}={value}",
+        f"f({xq})=−({xq}+{h})²+{k}={value}",
         ["evaluate formula", "read marked graph coordinate"],
     )
 
@@ -255,7 +257,7 @@ def test_changed_key_is_rejected(fn: Any, item_id: str) -> None:
         (q02, "sat-4-m2-lower-q02", "a_x"),
         (q03, "sat-4-m2-lower-q03", "diameter"),
         (q04, "sat-4-m2-lower-q04", "length"),
-        (q05, "sat-4-m2-lower-q05", "xq"),
+        (q05, "sat-4-m2-lower-q05", "power"),
     ],
 )
 def test_changed_param_is_rejected(fn: Any, item_id: str, param: str) -> None:
