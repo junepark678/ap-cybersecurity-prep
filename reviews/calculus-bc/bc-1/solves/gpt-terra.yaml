@@ -5,19 +5,19 @@ answers:
   item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
   answer: D
   value: null
-  method: 'Product rule: derivative of x^3-2x is 3x^2-2 and derivative of cos x is -sin x.'
+  method: 'Product rule: derivative is (3x^2-2)cos x -(x^3-2x)sin x.'
   seconds: 3
 - item: bc-1-mcq-a-q02
   item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
   answer: A
   value: null
-  method: Rationalizing gives 24/[3(sqrt(25+24x)+5)], which tends to 24/30=0.8.
+  method: Rationalizing gives 24/[3(sqrt(25+24x)+5)], tending to 24/30=0.80.
   seconds: 3
 - item: bc-1-mcq-a-q03
   item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
   answer: B
   value: null
-  method: An antiderivative is 2e^(3x); evaluation gives 2(4^3-1)=126.
+  method: An antiderivative is 2e^(3x); the bounds give 2(4^3-1)=126.
   seconds: 3
 - item: bc-1-mcq-a-q04
   item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
@@ -29,381 +29,385 @@ answers:
   item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
   answer: C
   value: null
-  method: At x=3 the derivative changes from positive to negative, so f has a relative maximum.
-  seconds: 3
+  method: The graph of f prime changes from positive to negative at x=3, giving a relative maximum.
+  seconds: 9
 - item: bc-1-mcq-a-q06
   item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
   answer: C
   value: null
-  method: Chain rule gives f-prime(f(3)) times f-prime(3) = f-prime(8) times 7 = 77.
+  method: The chain rule gives g prime(3)=f prime(f(3)) f prime(3)=f prime(8) times 7=77.
   seconds: 3
 - item: bc-1-mcq-a-q07
   item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
   answer: B
   value: null
-  method: Slopes vanish throughout x=0 and y=1, and the sign agrees with x(y-1).
-  seconds: 3
+  method: Slopes vanish on x=0 and y=1, and are positive at (1,2), matching x(y-1).
+  seconds: 8
 - item: bc-1-mcq-a-q08
   item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
   answer: D
   value: null
-  method: dy/dx=(7cos t+13)/(2cos t+3), which equals 20/5=4 at t=0.
+  method: dy/dx=(7 cos t+13)/(2 cos t+3), which equals 20/5=4 at t=0.
   seconds: 3
 - item: bc-1-mcq-a-q09
   item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
   answer: B
   value: null
-  method: Substitute u=1-3x^2, so du=-6x dx; the integral is -ln|u|/6.
-  seconds: 3
+  method: With u=1-3x^2, du=-6x dx, so the integral is -ln|1-3x^2|/6+C.
+  seconds: 4
 - item: bc-1-mcq-a-q10
   item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
   answer: D
   value: null
-  method: n/(n^2+4) tends to zero and eventually decreases, while it is asymptotic to 1/n; thus convergence is conditional.
+  method: n/(n^2+4) tends to 0 and decreases for n>2, so the alternating series converges; limit comparison with 1/n proves absolute divergence.
   seconds: 3
 - item: bc-1-mcq-a-q11
   item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
   answer: C
   value: null
-  method: The exponential expansion has e^(10x)-1-10x = 50x^2+o(x^2), giving limit 10.
+  method: The exponential expansion gives e^(10x)-1-10x=50x^2+O(x^3), so the limit is 10.
   seconds: 3
 - item: bc-1-mcq-a-q12
   item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
   answer: D
   value: null
-  method: The left limit is 3 and the right limit is 1, so the two-sided limit does not exist.
-  seconds: 3
+  method: The left-hand limit is 3 and the right-hand limit is 1, so the two-sided limit does not exist.
+  seconds: 9
 - item: bc-1-mcq-a-q13
   item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
   answer: D
   value: null
-  method: Both squared trigonometric functions average 1/2 over three half-periods, so the average is 9+7+11=27.
+  method: Over [0,1], both sin squared and cos squared average 1/2 over three periods, so the average is 9+7+11=27.
   seconds: 3
 - item: bc-1-mcq-a-q14
   item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
   answer: B
   value: null
-  method: f double-prime is (x-5)e^x, which is positive precisely for x>5.
-  seconds: 3
+  method: f prime=(x-6)e^x and f double prime=(x-5)e^x; the latter is positive exactly when x>5.
+  seconds: 5
 - item: bc-1-mcq-a-q15
   item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
   answer: C
   value: null
-  method: Integrating velocity yields (3/2)e^(2t)+C and 2t^2+D; initial position gives C=-1/2 and D=5.
-  seconds: 15
+  method: Integrating velocity and applying x(0)=1, y(0)=5 gives x=(3/2)e^(2t)-1/2 and y=2t^2+5.
+  seconds: 3
 - item: bc-1-mcq-a-q16
   item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
   answer: C
   value: null
-  method: The numerator has derivative 12/8 at h=0; dividing by 5 gives 3/10.
-  seconds: 8
+  method: The numerator has derivative 12/8 at h=0; dividing by 5 yields 12/40=0.300.
+  seconds: 3
 - item: bc-1-mcq-a-q17
   item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
   answer: A
   value: null
-  method: Integration by parts with u=x and dv=sin(3x)dx gives -x cos(3x)/3+sin(3x)/9+C.
-  seconds: 4
+  method: Integration by parts with u=x and dv=sin(3x)dx yields -x cos(3x)/3+sin(3x)/9+C.
+  seconds: 3
 - item: bc-1-mcq-a-q18
   item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
   answer: B
   value: null
-  method: Absolute convergence holds when |2x+1|<3; at x=-2 the alternating harmonic series converges, while at x=1 the harmonic series diverges.
-  seconds: 21
+  method: Absolute convergence holds for |2x+1|<3. At x=-2 the series is alternating harmonic and converges; at x=1 it is harmonic and diverges.
+  seconds: 3
 - item: bc-1-mcq-a-q19
   item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
   answer: A
   value: null
-  method: Implicit differentiation gives 2x+10y y-prime+7=0, hence y-prime=-13/20=-0.65.
-  seconds: 3
+  method: Implicit differentiation gives 2x+10y y prime+7=0, so at (3,2), y prime=-(6+7)/20=-0.65.
+  seconds: 4
 - item: bc-1-mcq-a-q20
   item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
   answer: B
   value: null
-  method: By the mean value theorem on [2,6], f-prime(c)=(16-10)/(6-2)=3/2 for some interior c.
-  seconds: 3
+  method: By the mean value theorem on [2,6], some c in (2,6) has f prime(c)=(16-10)/(6-2)=3/2.
+  seconds: 6
 - item: bc-1-mcq-a-q21
   item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
   answer: D
   value: null
-  method: An antiderivative is -500/(x+5)^3; its improper limit gives 500/125=4.
-  seconds: 3
+  method: An antiderivative is -500/(x+5)^3. Its limit at infinity is 0, giving 500/125=4.
+  seconds: 4
 - item: bc-1-mcq-a-q22
   item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
   answer: A
   value: null
-  method: Separating variables gives ln P = (1/2)sin(2t)+C; P(0)=3 gives P=3 exp((1/2)sin(2t)).
-  seconds: 3
+  method: Separating variables gives ln P=(1/2)sin(2t)+C; P(0)=3 gives P=3e^((1/2)sin(2t)).
+  seconds: 4
 - item: bc-1-mcq-a-q23
   item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
   answer: A
   value: null
-  method: Cable length is 20, so 12y-prime=20(-1.5)=-30. Distance to dolly is 15, with rate (9(7)+12(-2.5))/15=2.2.
-  seconds: 3
+  method: Cable length is 20, so 12 h prime=20(-1.5), giving h prime=-2.5. The dolly distance is 15 and its rate is (9(7)+12(-2.5))/15=2.2 ft/s.
+  seconds: 5
 - item: bc-1-mcq-a-q24
   item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
   answer: C
   value: null
   method: Expand e^(-3t^2) as sum (-3)^n t^(2n)/n! and integrate term by term from 0 to x.
-  seconds: 17
+  seconds: 3
 - item: bc-1-mcq-a-q25
   item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
   answer: A
   value: null
-  method: Using horizontal slices, the right boundary is x=3y and the left is x=y^2, for 0<=y<=3.
-  seconds: 4
+  method: Horizontal slices run from x=y^2 to x=3y for 0<=y<=3, so area is the integral of 3y-y^2.
+  seconds: 9
 - item: bc-1-mcq-a-q26
   item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
   answer: C
   value: null
-  method: The ratio to 1/n^2 is n^3/(n^3-2), which tends to 1; the p-series with p=2 converges.
-  seconds: 3
+  method: The ratio to 1/n^2 is n^3/(n^3-2), which tends to 1; the p-series converges, so limit comparison applies.
+  seconds: 5
 - item: bc-1-mcq-a-q27
   item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
   answer: A
   value: null
-  method: From -3 to 8, signed area under f is 6+4-1-5=4; adding 2 over width 11 gives 26, then reverse bounds.
-  seconds: 3
+  method: On [-3,8], signed triangular areas for f total 6+4-1-5=4; adding 2 over length 11 gives 26, and reversing bounds gives -26.
+  seconds: 10
 - item: bc-1-mcq-a-q28
   item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
   answer: D
   value: null
-  method: Taylor coefficients are f^(n)(2)/n! = (-1)^n(n+1)/3^n, multiplying (x-2)^n.
+  method: The Taylor coefficient is f^(n)(2)/n!=(-1)^n(n+1)/3^n and powers are (x-2)^n.
   seconds: 3
 - item: bc-1-mcq-a-q29
   item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
   answer: A
   value: null
-  method: dy/dx=(r-prime sin theta+r cos theta)/(r-prime cos theta-r sin theta). At pi/4 this is 16/(-10)=-1.6.
-  seconds: 3
+  method: At pi/4, r=13/sqrt(2), r prime=3/sqrt(2); dy/dtheta=8 and dx/dtheta=-5, so dy/dx=-8/5.
+  seconds: 4
 - item: bc-1-mcq-b-q01
   item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
   answer: A
   value: null
-  method: f-prime(x)=e^(x/4)(1+x/4), so f-prime(3)=1.75e^0.75 approximately 3.705.
-  seconds: 18
+  method: f prime(x)=e^(x/4)(1+x/4), so f prime(3)=1.75e^0.75 approximately 3.705.
+  seconds: 4
 - item: bc-1-mcq-b-q02
   item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
   answer: D
   value: null
-  method: The trapezoids give 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2 = 111.5 liters.
-  seconds: 3
+  method: The trapezoidal estimate is 4(18+13)/2+2(13+11)/2+3(11+6)/2=111.5 liters.
+  seconds: 5
 - item: bc-1-mcq-b-q03
   item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
   answer: D
   value: null
-  method: The first nine positive sine lobes each give a negative-to-positive crossing; the partial tenth lobe stays positive for f-prime, giving 9 minima.
-  seconds: 5
+  method: On each of the first nine positive sine lobes, f prime crosses from negative to positive once; in the final partial lobe through x=19 it stays
+    positive. Hence there are 9 minima.
+  seconds: 6
 - item: bc-1-mcq-b-q04
   item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
   answer: A
   value: null
-  method: Continuity and sign changes on (0,2), (4,6), and (6,8) guarantee three distinct zeros; more are possible.
-  seconds: 3
+  method: Continuity and sign changes guarantee distinct zeros in (0,2), (4,6), and (6,8); the table does not exclude further zeros.
+  seconds: 5
 - item: bc-1-mcq-b-q05
   item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
   answer: B
   value: null
-  method: Distance is integral from 0 to 3 of sqrt(4t^2+25cos^2 t) dt, numerically 14.052.
-  seconds: 10
+  method: Integrate speed sqrt((2t)^2+(5 cos t)^2) from 0 to 3; numerical integration gives 14.052.
+  seconds: 7
 - item: bc-1-mcq-b-q06
   item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
   answer: D
   value: null
-  method: R-prime is the instantaneous change in the drainage rate; its negative value means a decrease of 2.4 thousand gallons per hour per hour.
-  seconds: 10
+  method: R prime measures instantaneous change in the draining rate, and its negative value means that rate is decreasing by 2.4 thousand gallons per hour
+    per hour.
+  seconds: 4
 - item: bc-1-mcq-b-q07
   item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
   answer: C
   value: null
-  method: F(x)=3+4sin x-x^2/4. Checking endpoints and stationary points where 4cos x=x/2 gives maximum 6.452 at x approximately 1.395.
-  seconds: 9
+  method: F=3+4 sin x-x^2/4. Critical points solve 4 cos x=x/2; comparing their values and endpoints gives maximum F(1.395...) approximately 6.452.
+  seconds: 12
 - item: bc-1-mcq-b-q08
   item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
   answer: A
   value: null
-  method: The logistic growth rate is largest at half the carrying capacity, A=65, so the increase is 65-47=18 square millimeters.
-  seconds: 3
+  method: The logistic growth rate is maximized at half the carrying capacity, A=65. From the starting area 47, the increase is 18 square millimeters.
+  seconds: 4
 - item: bc-1-mcq-b-q09
   item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
   answer: C
   value: null
-  method: With intersection a approximately 2.503516, the washer volume is pi integral_0^a [(8-x)^2-(2+e^(x/2))^2]dx = 232.802.
-  seconds: 8
+  method: The intersection is x=2.503516. Washers give pi integral from 0 to 2.503516 of [(8-x)^2-(e^(x/2)+2)^2] dx, approximately 232.802.
+  seconds: 20
 - item: bc-1-mcq-b-q10
   item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
   answer: B
   value: null
-  method: Solve f-prime=2x-4ln x-4=0 to get x approximately 5.357. Comparing that value with the endpoints gives minimum 6.733.
-  seconds: 7
+  method: f prime=2x-4 ln x-4 has its root at x=5.356694 in the interval. Comparing f there with f(3) and f(8) gives minimum 6.733.
+  seconds: 8
 - item: bc-1-mcq-b-q11
   item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
   answer: C
   value: null
-  method: The outer loop is traced for -a<=theta<=a, where a=arccos(-2/3). Its area is half the integral of (2+3cos theta)^2 there, or 26.263.
-  seconds: 6
+  method: The large loop is traced for -alpha<=theta<=alpha, where alpha=arccos(-2/3). Its area is (1/2) integral of (2+3 cos theta)^2 over those bounds,
+    approximately 26.263.
+  seconds: 13
 - item: bc-1-mcq-b-q12
   item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
   answer: C
   value: null
-  method: Solve 3x+e^(x/2)=8 to find x approximately 1.8331, then g-prime(8)=1/(3+0.5e^(x/2)) approximately 0.235.
+  method: Solving 3x+e^(x/2)=8 gives x=1.833112; the inverse derivative is 1/(3+e^(x/2)/2), approximately 0.235.
   seconds: 7
 - item: bc-1-mcq-b-q13
   item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
   answer: B
   value: null
-  method: P(x)=2x-(2x)^3/6, so |sin(2.2)-(2.2-2.2^3/6)|=0.383163.
-  seconds: 6
+  method: P(x)=2x-(2x)^3/6, so |sin(2.2)-(2.2-2.2^3/6)|=0.383163..., approximately 0.383.
+  seconds: 7
 - item: bc-1-frq-a-q01
   part: a
   item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
   answer: 106.472 tons
-  solution: Net change = integral from 0 to 6 of (L(t)-S(t)) dt = integral_0^6 (14+18 sin(t/3)-3t) dt = [14t-54 cos(t/3)-3t^2/2]_0^6 = 30+54(1-cos 2) =
-    106.472 tons.
-  seconds: 6
+  solution: Net change = integral from 0 to 6 of (L(t)-S(t)) dt = [14t-1.5t^2-54 cos(t/3)]_0^6 = 30+54(1-cos 2) = 106.472 tons.
+  seconds: 9
 - item: bc-1-frq-a-q01
   part: b
   item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
   answer: Increasing
-  solution: The amount G has derivative G-prime(t)=L(t)-S(t)=14+18sin(t/3)-3t. At 7.7, G-prime(7.7) approximately 0.688 tons per hour, which is positive,
-    so the amount is increasing.
-  seconds: 6
+  solution: If G is the amount of grain, G prime(7.7)=L(7.7)-S(7.7)=14+18 sin(7.7/3)-3(7.7) approximately 0.688 tons per hour, which is positive; therefore
+    the amount is increasing.
+  seconds: 8
 - item: bc-1-frq-a-q01
   part: c
   item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-  answer: 268.213 tons
-  solution: 'G(t)=150+14t+54(1-cos(t/3))-1.5t^2. G-prime(t)=14+18sin(t/3)-3t has its only zero on [0,10] at t=7.785127: G-prime is strictly decreasing since
-    6cos(t/3)-3<0 for t>pi, while G-prime>0 for 0<=t<=pi. Compare G(0)=150, G(10)=247.010, and G(7.785127)=268.213 tons; the greatest is 268.213 tons.'
-  seconds: 9
+  answer: 268.213 tons at t=7.785 hours
+  solution: G(t)=150+14t-1.5t^2+54(1-cos(t/3)). G prime=14+18 sin(t/3)-3t. Its derivative 6 cos(t/3)-3 is positive for 0<t<pi and negative for pi<t<=10.
+    Thus G prime rises then falls, from G prime(0)=14 to a negative value at 10, and has one zero, t=7.785127. G rises then falls, so its absolute maximum
+    is G(7.785127)=268.213 tons.
+  seconds: 16
 - item: bc-1-frq-a-q01
   part: d
   item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
   answer: 2.728 tons per hour per hour
-  solution: (L(6)-L(0))/6 = 18 sin(2)/6 = 2.728 tons per hour per hour. Over the first six hours, the loading rate increased on average by 2.728 tons per
+  solution: (L(6)-L(0))/6=18 sin(2)/6=2.728 tons per hour per hour. Over the first six hours, the loading rate increases by an average of 2.728 tons per
     hour for each hour elapsed.
-  seconds: 6
+  seconds: 7
 - item: bc-1-frq-a-q02
   part: a
   item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
   answer: '5.210'
-  solution: dy/dx = y-prime(t)/x-prime(t) = (1+3sin(t/3))/(2+3cos(t/2)); at t=4 this is 5.210251, or 5.210.
-  seconds: 6
+  solution: dy/dx=y prime(t)/x prime(t). At t=4 the denominator 2+3 cos 2 is nonzero, so dy/dx=(1+3 sin(4/3))/(2+3 cos 2)=5.210.
+  seconds: 8
 - item: bc-1-frq-a-q02
   part: b
   item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
   answer: Decreasing
-  solution: Acceleration is <-1.5sin(t/2), cos(t/3)>. At t=2, velocity is approximately <3.621,2.855> and acceleration is <-1.262,0.786>, so v dot a approximately
-    -2.327<0. Since d|v|/dt=(v dot a)/|v|, speed is decreasing.
+  solution: Acceleration is <-1.5 sin(t/2), cos(t/3)>. At t=2, velocity is approximately <3.621,2.855> and acceleration <-1.262,0.786>; their dot product
+    is -2.327. Since speed is positive, its derivative is (v dot a)/|v|<0, so speed is decreasing.
   seconds: 9
 - item: bc-1-frq-a-q02
   part: c
   item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
   answer: 22.367 meters
-  solution: Distance = integral_0^5 sqrt((2+3cos(t/2))^2+(1+3sin(t/3))^2) dt = 22.367288..., or 22.367 meters.
-  seconds: 9
+  solution: Distance is the integral from 0 to 5 of sqrt((2+3 cos(t/2))^2+(1+3 sin(t/3))^2) dt. Numerical integration gives 22.367 meters.
+  seconds: 8
 - item: bc-1-frq-a-q02
   part: d
   item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-  answer: y=28.745 meters; above
-  solution: y(6)=10+integral_0^6 [1+3sin(t/3)]dt = 16+9(1-cos 2)=28.745 meters. Since 28.745>25, the robot is above the rail.
-  seconds: 6
+  answer: 28.745 meters; above
+  solution: y(6)=10+integral from 0 to 6 of (1+3 sin(t/3)) dt=10+6+9(1-cos 2)=28.745 meters. Since 28.745>25, the robot is above the rail.
+  seconds: 7
 - item: bc-1-frq-b-q01
   part: a
   item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
   answer: g(-3)=-2; g(4)=-4
-  solution: g(-3)=-integral_-3^0 f-prime(t)dt=-(2+0)=-2, since the sloped segment from -2 to 0 has cancelling triangular signed areas. g(4)=integral_0^2
-    (-2)dt+integral_2^4 f-prime(t)dt=-4+0=-4.
-  seconds: 4
+  solution: On [-3,-2] the area is 2, while the positive and negative triangles on [-2,0] cancel; reversing bounds gives g(-3)=-2. On [0,2] the signed area
+    is -4, and the triangles on [2,4] cancel, so g(4)=-4.
+  seconds: 10
 - item: bc-1-frq-b-q01
   part: b
   item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
   answer: x=3
-  solution: The graph of f-prime crosses zero at x=3 from negative to positive, so f changes from decreasing to increasing and has a relative minimum there.
-  seconds: 3
+  solution: The graph of f prime crosses the axis from negative to positive at x=3. Thus f changes from decreasing to increasing there and has a relative
+    minimum.
+  seconds: 4
 - item: bc-1-frq-b-q01
   part: c
   item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
   answer: (-2,0)
-  solution: The derivative f-prime is strictly decreasing on (-2,0), so f is concave down there.
+  solution: f prime is strictly decreasing on (-2,0), so f is concave down on that interval.
   seconds: 3
 - item: bc-1-frq-b-q01
   part: d
   item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-  answer: f(3)=-2
-  solution: Critical points are x=-1 and 3. Using f(0)=3 and signed areas, f(-4)=3-4=-1, f(-1)=4, f(3)=3-4-1=-2, and f(6)=3-4+4=3. The smallest candidate
-    is -2 at x=3.
-  seconds: 4
+  answer: Absolute minimum value -2 at x=3
+  solution: f prime is positive on (-4,-1), negative on (-1,3), and positive on (3,6), so the only interior minimum candidate is x=3. Using signed areas
+    from 0, f(-4)=3-4=-1, f(3)=3-4-1=-2, and f(6)=3-4+4=3. The smallest is -2 at x=3.
+  seconds: 5
 - item: bc-1-frq-b-q02
   part: a
   item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
   answer: dy/dx=(y-x)/(3y-x)
-  solution: 'Differentiate implicitly: 2x-2(y+xy-prime)+6y y-prime=0. Thus (6y-2x)y-prime=2y-2x and y-prime=(y-x)/(3y-x), where 3y-x is nonzero.'
-  seconds: 4
+  solution: Implicit differentiation gives 2x-2y-2x y prime+6y y prime=0. Therefore (6y-2x)y prime=2y-2x, and y prime=(y-x)/(3y-x) where 3y-x is nonzero.
+  seconds: 5
 - item: bc-1-frq-b-q02
   part: b
   item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-  answer: y-2=2(x-10); y approximately 1.8
-  solution: At (10,2), y-prime=(2-10)/(6-10)=2. Hence the tangent line is y-2=2(x-10), giving y approximately 2+2(9.9-10)=1.8.
-  seconds: 4
+  answer: y-2=2(x-10); y(9.9) approximately 1.8
+  solution: At (10,2), y prime=(2-10)/(6-10)=2. The tangent line is y-2=2(x-10), so at x=9.9 it gives y approximately 2+2(-0.1)=1.8.
+  seconds: 5
 - item: bc-1-frq-b-q02
   part: c
   item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
   answer: x=6
-  solution: A horizontal tangent requires y-x=0 and 3y-x nonzero. Setting y=x in the curve gives 2x^2=72, so x=6 in the first quadrant, y=6, and 3y-x=12
-    is nonzero.
-  seconds: 3
+  solution: A horizontal tangent requires y-x=0 and 3y-x nonzero. Substituting y=x into the curve gives 2x^2=72. In the first quadrant x=y=6; the denominator
+    3y-x=12 is nonzero, so the tangent is horizontal there.
+  seconds: 5
 - item: bc-1-frq-b-q02
   part: d
   item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
   answer: Concave up
-  solution: 'Differentiate 2x-2y-2xy-prime+6y y-prime=0: 2-4y-prime+6(y-prime)^2+(6y-2x)y-double-prime=0. At (10,2), y-prime=2, so 18-8y-double-prime=0
-    and y-double-prime=9/4>0. Thus the curve is concave up.'
-  seconds: 4
+  solution: Differentiating 2x-2y-2x y prime+6y y prime=0 again gives 2-4y prime+6(y prime)^2+(6y-2x)y double prime=0. At (10,2), y prime=2, so 18-8y double
+    prime=0 and y double prime=9/4>0; the curve is concave up.
+  seconds: 6
 - item: bc-1-frq-b-q03
   part: a
-  item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-  answer: '3.8671875'
-  solution: With step h=1/2, y0=3. First y1=3+(1/2)(3(4-3)/2)=15/4. Then y2=15/4+(1/2)((15/4)(1/4)/2)=495/128=3.8671875.
-  seconds: 4
+  item_hash: a13a77ef7378f518f068aab2235dc40c4bbb67ad9f6f3ac875f54104e5690568
+  answer: f(1) approximately 255/64
+  solution: Use step size h=1/2. At (0,3), the slope is 3(4-3)/2=3/2, giving y1=3+(1/2)(3/2)=15/4 at x=1/2. The next slope is (15/4)(1/4)/2=15/32, giving
+    y2=15/4+(1/2)(15/32)=255/64 at x=1.
+  seconds: 6
 - item: bc-1-frq-b-q03
   part: b
-  item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-  answer: Less than f(1)
-  solution: For 2<y<4, y-double-prime=(2-y)y-prime<0, and the solution beginning at 3 stays in (3,4), so it lies below its first tangent. The first Euler
-    value 15/4 remains in (2,4); its solution also stays concave down. Since the Euler step map E(y)=y+y(4-y)/4 is increasing for 2<y<4, the second Euler
-    value is also below the true solution value. Thus the approximation is less than f(1).
-  seconds: 5
+  item_hash: 8ae847aa64f4f595fb1c2f74c1242efcd476d1ac51cecee8ae0b543290ec30b8
+  answer: 255/64 > f(1)
+  solution: 'The solution stays between 3 and 4 and increases, so y double prime=(2-y)y prime<0: it is strictly concave down. Thus f(1/2)<15/4. Define the
+    Euler update H(y)=y+(1/2)y(4-y)/2; H prime(y)=2-y/2>0 for 3<=y<4. The exact second-step tangent estimate H(f(1/2)) is less than H(15/4)=255/64, and
+    concavity gives f(1)<H(f(1/2)). Hence f(1)<255/64.'
+  seconds: 8
 - item: bc-1-frq-b-q03
   part: c
   item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
-  answer: f(x)=4/(1+e^(-2x)/3)
-  solution: 'Separate: dy/[y(4-y)]=dx/2. Partial fractions give (1/4)ln|y/(4-y)|=x/2+C, hence y/(4-y)=Ce^(2x). Using y(0)=3 gives C=3. Solving yields y=12e^(2x)/(1+3e^(2x))=4/(1+e^(-2x)/3).'
-  seconds: 4
+  answer: f(x)=4/(1+(1/3)e^(-2x))
+  solution: 'Separate variables: dy/[y(4-y)]=dx/2. Partial fractions give (1/4)ln|y/(4-y)|=x/2+C, hence y/(4-y)=Ce^(2x). The initial condition y(0)=3 gives
+    C=3, so solving for y yields f(x)=4/(1+(1/3)e^(-2x)).'
+  seconds: 5
 - item: bc-1-frq-b-q03
   part: d
   item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
   answer: '4'
-  solution: From f(x)=4/(1+e^(-2x)/3), e^(-2x) tends to 0 as x tends to infinity, so f(x) tends to 4.
-  seconds: 3
+  solution: From f(x)=4/(1+(1/3)e^(-2x)), e^(-2x) tends to 0 as x tends to infinity, so f(x) tends to 4.
+  seconds: 4
 - item: bc-1-frq-b-q04
   part: a
   item_hash: 607e22e34cee84163777f1cbb2dfa59e7bc84094e0d837c467c3f5147c745e17
-  answer: sum from k=1 to infinity of x^(2k)/(2k)
-  solution: Averaging F(x) and F(-x) cancels odd powers, so H(x)=sum_{k=1}^infinity x^(2k)/(2k)^2 for |x|<1. Differentiating term by term inside the interval
-    of convergence and multiplying by x gives xH-prime(x)=sum_{k=1}^infinity x^(2k)/(2k).
-  seconds: 4
+  answer: xH prime(x)=sum from k=1 to infinity of x^(2k)/(2k), for |x|<1
+  solution: Averaging F(x) and F(-x) cancels odd terms and retains even terms, giving H(x)=sum from k=1 to infinity x^(2k)/(2k)^2. Termwise differentiation
+    inside the radius of convergence and multiplication by x give xH prime(x)=sum from k=1 to infinity x^(2k)/(2k).
+  seconds: 5
 - item: bc-1-frq-b-q04
   part: b
   item_hash: ba64fc1ca168db0f68358a02c1db6a4a5e15abed0c24bead1c02cfd9f0188d71
   answer: 0<t<1
-  solution: The series sum x^(2k)/(2k) converges for |x|<1 and diverges at x=1 and x=-1 by the harmonic series; it also diverges for |x|>1 since terms fail
-    to approach zero. Therefore require |t|<1 and |t-1|<1, whose intersection is (0,1). At t=0 the second argument is -1; at t=1 the first is 1, so both
-    endpoints are excluded.
-  seconds: 4
+  solution: The terms x^(2k)/(2k) converge absolutely for |x|<1, diverge by the term test for |x|>1, and at x=1 or -1 become the divergent series sum 1/(2k).
+    Thus both series converge exactly when -1<t<1 and -1<t-1<1, whose intersection is (0,1). At t=0, x=t-1=-1 diverges; at t=1, x=t=1 diverges.
+  seconds: 6
 - item: bc-1-frq-b-q04
   part: c
   item_hash: 5dd63458a36765b8c69c4fd6bd0c28dc1efa973b7055c6009ddc707d53f37040
   answer: k=-31
-  solution: 'The first two terms sum to -1/3+1/36=-11/36. The alternating terms decrease strictly to zero, so the actual sum lies strictly between the second
-    partial sum and the third: -11/36-1/243 < F(-1/3) < -11/36. These bounds lie strictly between -31/100 and -30/100 respectively: -11/36-1/243=-301/972>
-    -31/100 and -11/36< -30/100. Hence -31/100<F(-1/3)<-30/100 and k=-31.'
-  seconds: 5
+  solution: The first two terms give S2=-1/3+1/36=-11/36. The alternating terms decrease strictly in magnitude, so the error F(-1/3)-S2 is strictly between
+    -1/243 and 0. Thus -301/972 < F(-1/3) < -11/36. Since -31/100 < -301/972 and -11/36 < -30/100, we have -31/100 < F(-1/3) < -30/100, so k=-31.
+  seconds: 7
