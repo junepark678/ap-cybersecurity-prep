@@ -20,9 +20,12 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517. GPT-6 Luna edited this item for #517."
+  statement: 'The passage and choices retain the authorship and edits recorded for this item; this shared
+    direction was written for the bank by GPT-6 Luna for #517. GPT-6 Luna edited this item for #517. GPT-6
+    edited the wording and explanations for #517.'
   registered:
-    people: [Nerin]
+    people:
+    - Nerin
 fingerprint:
   task_shape: punctuation-before-question-tag
   concept: comma-separates-clause-and-question-tag
@@ -31,16 +34,16 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At the observatory, Nerin showed an assistant the telescope she uses to track planets. The
-    assistant asked, “Your telescope has a built-in ______ it?”
+  - At the observatory, Nerin showed an assistant the telescope she uses to track planets. The assistant
+    asked, “Your telescope has a built-in ______ it?”
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: "clock, doesn’t"
-  B: 'clock; doesn’t'
+  A: clock, doesn’t
+  B: clock; doesn’t
   C: 'clock: doesn’t'
-  D: 'clock. doesn’t'
+  D: clock. doesn’t
 key: A
 support:
   quotes:
@@ -48,20 +51,25 @@ support:
   convention: comma-before-question-tag
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Your telescope has a built-in clock” is a statement followed by the matching question tag “doesn’t it?” A comma separates the statement from its tag.
+  text: Choice A is correct. “Your telescope has a built-in clock” is a statement followed by the matching
+    question tag “doesn’t it?” A comma separates the statement from its tag.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon separates independent clauses; it does not join a statement to its question tag.
+  text: Choice B is incorrect. A semicolon separates independent clauses; it does not join a statement
+    to its question tag.
 - type: paragraph
-  text: Choice C is incorrect. A colon can introduce an explanation or list, but it does not separate a statement from its question tag.
+  text: Choice C is incorrect. A colon can introduce an explanation or list, but it does not separate
+    a statement from its question tag.
 - type: paragraph
-  text: Choice D is incorrect. A period ends the statement, leaving “doesn’t it?” as a detached fragment instead of a question tag.
+  text: Choice D is incorrect. A period ends the statement. The lowercase “doesn’t” that follows it cannot
+    begin a new sentence as printed.
 distractors:
 - option: B
   error: semicolon-before-question-tag
   note: A semicolon separates independent clauses; it does not join a statement to its question tag.
 - option: C
   error: colon-before-question-tag
-  note: A colon can introduce an explanation or list, but it does not separate a statement from its question tag.
+  note: A colon can introduce an explanation or list, but it does not separate a statement from its question
+    tag.
 - option: D
   error: period-before-question-tag
-  note: A period ends the statement, leaving “doesn’t it?” as a detached fragment instead of a question tag.
+  note: After a period, “doesn’t” would need an initial capital. The tag belongs to the preceding statement.

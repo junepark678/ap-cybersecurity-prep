@@ -20,9 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "Revised for issue #517 by GPT-6 Luna; the marsh-station context and choices are original to this item."
+  statement: 'Revised for issue #517 by GPT-6 Luna; the marsh-station context and choices are original
+    to this item. GPT-6 edited the wording and explanations for #517.'
   registered:
-    settings: [North inlet]
+    settings:
+    - North inlet
 fingerprint:
   task_shape: integrated-degree-result-clause-with-intervening-phrase
   concept: so-few-that-degree-construction
@@ -31,40 +33,43 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At North inlet, field crews tracked the number of marsh sparrows heard during the first hour
-    after sunrise. On three survey mornings, they heard ______ sparrows near the reed beds that
-    the crew could compare the station's dawn count only with records from the previous week.
-    Later surveys used the same route and listening period.
+  - At North inlet, a team recorded bird calls at dawn. So few of the calls that the microphones picked
+    up near the reed ______ that the team could not estimate the number of sparrows present.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: "few"
-  B: "so few of"
-  C: "so few sparrows"
-  D: "so few"
+  A: beds; were identifiable
+  B: beds were identifiable;
+  C: 'beds, were identifiable:'
+  D: beds were identifiable
 key: D
 support:
   quotes:
-  - "they heard so few sparrows near the reed beds that the crew could compare the station's dawn count only with records from the previous week."
-  - "so few sparrows ... that the crew could compare the station's dawn count only with records from the previous week"
+  - So few of the calls that the microphones picked up near the reed
+  - that the team could not estimate the number of sparrows present.
   convention: integrated-so-few-that-degree-result-construction
 rationale:
 - type: paragraph
-  text: "Choice D is correct. “So few” modifies the noun “sparrows,” and the that-clause states the resulting consequence of the small number heard. The intervening phrase “near the reed beds” separates “sparrows” from “that,” but it does not turn that-clause into a relative clause modifying the noun."
+  text: Choice D is correct. The first “that” introduces a clause identifying the calls. The subject beginning
+    with “So few” ends at “beds” and takes the verb “were” without a break. The second “that” introduces
+    the result of so few calls being identifiable. It completes the “so few … that” construction directly.
 - type: paragraph
-  text: "Choice A is incorrect. Without “so,” “few sparrows” can describe a small number, but it does not form the degree construction that licenses the consequence clause beginning with “that.”"
+  text: Choice A is incorrect. The verb “picked up” belongs to the clause modifying “calls.” The subject
+    beginning with “So few” still needs “were,” so a semicolon cannot follow “beds.”
 - type: paragraph
-  text: "Choice B is incorrect. “Few of” requires a determiner or pronoun naming a defined set, such as “few of the sparrows”; the noun phrase here introduces an unmarked count of sparrows."
+  text: Choice B is incorrect. The words “that the team could not estimate” begin a dependent result clause.
+    A semicolon cannot join it to the preceding clause.
 - type: paragraph
-  text: "Choice C is incorrect. It repeats “sparrows,” leaving the later “sparrows near the reed beds” without a grammatical connection and obscuring the degree phrase's noun complement."
+  text: Choice C is incorrect. The comma cuts the entire subject off from “were.” The colon also interrupts
+    the connection between “So few” and the clause introduced by the second “that.”
 distractors:
 - option: A
-  error: missing-degree-marker
-  note: Without “so,” the following that-clause is not licensed as the result clause of a degree construction.
+  error: semicolon-before-main-verb
+  note: This treats the verb inside the modifier as the verb of a complete main clause.
 - option: B
-  error: of-without-defined-set
-  note: “Few of” needs a determiner or pronoun for a defined set; none follows “of.”
+  error: semicolon-before-result
+  note: The semicolon incorrectly treats the dependent result as a separate statement.
 - option: C
-  error: duplicated-noun-and-broken-constituent
-  note: The option repeats the head noun before “near the reed beds,” leaving a second noun phrase without a grammatical role.
+  error: splitting-subject-and-result
+  note: This breaks both the subject–verb connection and the integrated result construction.

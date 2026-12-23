@@ -20,7 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing context, key A, and shared direction are retained."
+  statement: 'Original item content: GPT-6 Luna. Revised for issue #517 by GPT-6 Luna; the slot, label-printing
+    context, key A, and shared direction are retained. GPT-6 edited the wording and explanations for #517.'
 fingerprint:
   task_shape: relative-pronoun-after-fronted-preposition
   concept: object-of-preposition-in-relative-clause
@@ -29,11 +30,11 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A conference organizer is preparing reusable name labels. She has selected all the invited
-    speakers, ______ each name label will be printed before the event.
+  - A conference organizer is preparing reusable name labels. She has just received the list of invited
+    speakers, ______ she will print the first set of labels before registration opens.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
   A: for whom
   B: for who
@@ -42,20 +43,20 @@ options:
 key: A
 support:
   quotes:
-  - all the invited speakers
-  - each name label will be printed before the event
+  - the list of invited speakers
+  - she will print the first set of labels before registration opens.
   convention: object-of-fronted-preposition-in-relative-clause
 rationale:
 - type: paragraph
-  text: Choice A is correct. The relative clause “for whom each label will be printed before the
-    event” modifies “speakers.” “Whom” is the object of the fronted preposition “for,” which refers
-    to the people who will receive the labels.
+  text: Choice A is correct. In “for whom she will print the first set of labels,” the relative pronoun
+    refers to the invited speakers. The fronted preposition “for” takes an object, so the objective form
+    “whom” fits.
 - type: paragraph
-  text: Choice B is incorrect. “Who” is a subject form and cannot serve as the object of the
-    preposition “for” in this edited construction.
+  text: Choice B is incorrect. “Who” is a subject form and cannot serve as the object of the preposition
+    “for” in this edited construction.
 - type: paragraph
-  text: Choice C is incorrect. “Whose” is a possessive form and must precede a noun; it cannot serve
-    as the object of “for” here.
+  text: Choice C is incorrect. The possessive “whose” would need a noun to modify here. Instead, the pronoun
+    “she” starts the subject and predicate of the relative clause.
 - type: paragraph
   text: Choice D is incorrect. “Which” refers to things, but the relative clause modifies “speakers,”
     the people for whom the labels will be printed.

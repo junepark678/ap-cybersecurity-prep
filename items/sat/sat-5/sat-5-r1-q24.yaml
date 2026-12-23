@@ -20,9 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
-    GPT-6 Luna wrote shared directions (#517).
+  statement: 'The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 Luna
+    wrote shared directions (#517). GPT-6 clarified the layout constraint in #517.'
 fingerprint:
   task_shape: select-transition
   concept: dual-survey-needs-retain-and-navigate
@@ -31,13 +31,12 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A municipal history center surveyed visitors after introducing a guide to its exhibit catalog.
-    Many said its glossary clarified unfamiliar archival terms. However, some visitors still could
-    not locate a photograph’s catalog entry among several sections, and interviews found that these
-    visitors often gave up before reaching the image. Staff can add a cross-reference index, and
-    the center has confirmed that it will fit on the one available new page while the glossary
-    remains in its current form. ______, the center should add an index that
-    points to photograph entries while preserving the glossary in its current form.
+  - A municipal history center surveyed visitors after introducing a guide to its exhibit catalog. Many
+    said its glossary clarified unfamiliar archival terms. However, some visitors still could not locate
+    a photograph’s catalog entry among several sections, and interviews found that these visitors often
+    gave up before reaching the image. A layout test showed that a cross-reference index would fit on
+    the one blank page at the back of the guide. ______, the center should add an index that points to
+    photograph entries while preserving the glossary in its current form.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
@@ -51,31 +50,32 @@ support:
   quotes:
   - Many said its glossary clarified unfamiliar archival terms.
   - some visitors still could not locate a photograph’s catalog entry among several sections
-  - the center has confirmed that it will fit on the one available new page while the glossary remains in its current form
+  - A layout test showed that a cross-reference index would fit on the one blank page at the back of the
+    guide.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The glossary helps visitors, the indexing problem remains, and the
-    center has confirmed that the index fits on the one available page while preserving the glossary.
-    Therefore introduces the decision supported by those findings.
+  text: Choice C is correct. The glossary helps visitors, the indexing problem remains, and the center
+    has confirmed that the index fits on the one available page while preserving the glossary. Therefore
+    introduces the decision supported by those findings.
 - type: paragraph
-  text: Choice A is incorrect. For example would introduce an illustration, but the final clause
-    states a decision based on the preceding evidence.
+  text: Choice A is incorrect. For example would introduce an illustration, but the final clause states
+    a decision based on the preceding evidence.
 - type: paragraph
-  text: Choice B is incorrect. Beforehand places an action before a later event, but the center
-    should add the index after reviewing visitor feedback and confirming that it fits on the page.
+  text: Choice B is incorrect. Beforehand places an action before a later event, but the center should
+    add the index after reviewing visitor feedback and confirming that it fits on the page.
 - type: paragraph
-  text: Choice D is incorrect. Similarly would need a parallel decision or case, but the passage
-    presents evidence leading to one decision.
+  text: Choice D is incorrect. Similarly would need a parallel decision or case, but the passage presents
+    evidence leading to one decision.
 distractors:
 - option: A
   error: example-for-decision
-  note: For example would introduce an illustration, but the final clause states a decision based
-    on the preceding evidence.
+  note: For example would introduce an illustration, but the final clause states a decision based on the
+    preceding evidence.
 - option: B
   error: wrong-temporal-sequence
-  note: Beforehand places an action before a later event, but the center should add the index after
-    reviewing visitor feedback and confirming that it fits on the page.
+  note: Beforehand places an action before a later event, but the center should add the index after reviewing
+    visitor feedback and confirming that it fits on the page.
 - option: D
   error: parallel-without-second-case
-  note: Similarly would need a parallel decision or case, but the passage presents evidence leading
-    to one decision.
+  note: Similarly would need a parallel decision or case, but the passage presents evidence leading to
+    one decision.

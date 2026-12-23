@@ -20,7 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "Edited by GPT-6 Luna for #517; the shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: 'Edited by GPT-6 Luna for #517; the shared direction was written for the bank by GPT-6 Luna
+    for #517. GPT-6 edited the wording and explanations for #517.'
 fingerprint:
   task_shape: distinguish-coordinated-clause-boundaries
   concept: finite-clause-boundary-and-coordination
@@ -29,42 +30,44 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Historians studying a disputed nineteenth-century border settlement found that the surviving
-    maps had not identified the commission’s final boundary by the time the commission dissolved; the
-    meeting minutes had also failed to record which delegates approved the survey ______ could the researchers determine whether the
-    published account accurately described the agreement. They therefore compared the documents with
-    contemporaneous legislative records.
+  - Historians investigating a disputed border settlement consulted two sets of records. The commission’s
+    minutes did not establish which delegates had approved the original ______ the historians determine
+    from the published maps whether the boundary had later shifted.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
-  A: ", nor, could"
-  B: ", nor could"
-  C: "; nor could"
-  D: ", and nor could"
+  A: survey, nor, could
+  B: survey, nor could
+  C: survey nor, could
+  D: survey, nor could,
 key: B
 support:
   quotes:
-  - "the meeting minutes failed to record which delegates had approved the survey, nor could the researchers determine whether the published account accurately described the agreement"
-  - "failed to record"
-  - "could the researchers determine"
+  - The commission’s minutes did not establish which delegates had approved the original
+  - the historians determine from the published maps whether the boundary had later shifted.
   convention: comma-before-coordinating-nor-between-independent-clauses
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. The independent clause before the blank says the meeting minutes had failed to record which delegates approved the survey; the clause after “nor” is the inverted “could the researchers determine whether the published account accurately described the agreement.” Both clauses are negative, and the comma belongs before the coordinating conjunction “nor.” No comma separates A comma belongs before the coordinating conjunction “nor.” No comma separates “could” from its subject and verb phrase.'
+  text: Choice B is correct. The first independent clause reports what the minutes did not establish.
+    A comma followed by “nor” introduces a second negative independent clause. Its auxiliary “could” comes
+    before its subject “the historians,” and no comma separates those two words from the rest of the clause.
 - type: paragraph
-  text: 'Choice A is incorrect. The comma before “could” interrupts the inverted clause between its modal verb and subject. “Nor” must immediately precede “could the researchers determine.”'
+  text: Choice A is incorrect. The first comma marks the clause boundary correctly. The comma after “nor”
+    interrupts the beginning of the second clause without introducing an aside.
 - type: paragraph
-  text: 'Choice C is incorrect. The two independent clauses are joined by the coordinating conjunction “nor,” which takes a comma before it here; the semicolon cannot replace that comma while “nor” remains.'
+  text: Choice C is incorrect. The comma belongs at the end of the first clause, before “nor.” Moving
+    it after “nor” divides the conjunction from the clause it introduces.
 - type: paragraph
-  text: 'Choice D is incorrect. “And nor” adds two coordinating conjunctions at the same boundary. The intended negative coordination uses “nor” alone, preceded by a comma.'
+  text: Choice D is incorrect. The comma before “nor” is appropriate. The comma after “could” wrongly
+    separates that auxiliary from the subject “the historians” in the inverted clause.
 distractors:
 - option: A
-  error: comma-between-inverted-verb-and-subject
-  note: The comma after “nor” splits the inverted sequence “could the researchers determine.”
+  error: comma-after-coordinator
+  note: A second comma after “nor” would require an interruption that is absent.
 - option: C
-  error: semicolon-before-coordinating-conjunction
-  note: A semicolon cannot stand immediately before “nor” in this coordination; the clause boundary takes a comma.
+  error: comma-on-wrong-side
+  note: The comma follows the conjunction instead of preceding it.
 - option: D
-  error: doubled-coordination
-  note: “And nor” improperly stacks coordinators at the boundary; “nor” alone joins the two negative independent clauses.
+  error: comma-after-inverted-auxiliary
+  note: A comma breaks the inverted sequence “could the historians determine.”

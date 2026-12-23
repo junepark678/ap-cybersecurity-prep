@@ -20,7 +20,9 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: 'The passage and choices retain the authorship and edits recorded for this item; this shared
+    direction was written for the bank by GPT-6 Luna for #517. GPT-6 edited the wording and explanations
+    for #517.'
 fingerprint:
   task_shape: sentence-completion
   concept: fronted-restrictive-adverbial-inversion
@@ -29,29 +31,29 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - Only after the print shop's technicians compared the latest proofs with the archived design ______ that
-    the blue ink had been mixed incorrectly and had made the fine lines appear faint.
+  - At first, the proofs looked right to everyone at the print shop. Only after the technicians compared
+    them with the archived design ______ in the areas printed with blue ink.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Select the option that completes the text in edited Standard English.
 options:
   A: did the technicians realize how subtly the new batch differed from earlier prints
   B: the technicians did realize how subtly the new batch differed from earlier prints
   C: did the technicians realized how subtly the new batch differed from earlier prints
-  D: did the technicians realize how subtle did the new batch differ from earlier prints
+  D: did the technicians realize how subtly did the new batch differ from earlier prints
 key: A
 support:
   quotes:
-  - Only after the print shop's technicians compared the latest proofs with the archived design
-  - that the blue ink had been mixed incorrectly
+  - Only after the technicians compared them with the archived design
+  - in the areas printed with blue ink.
   convention: fronted-restrictive-adverbial-inversion
 rationale:
 - type: paragraph
   text: Choice A is correct. The restrictive adverbial beginning “Only after” is fronted, so the independent
     clause that follows requires subject-auxiliary inversion, with the auxiliary “did” preceding the subject
-    “the technicians.” Because “did” carries past tense, the main verb remains the bare infinitive
-    “realize.” The embedded indirect question “how subtly the new batch differed” keeps ordinary
-    subject-before-verb order.
+    “the technicians.” Because “did” carries past tense, the main verb remains the bare infinitive “realize.”
+    The embedded indirect question “how subtly the new batch differed” keeps ordinary subject-before-verb
+    order.
 - type: paragraph
   text: Choice B is incorrect. It leaves the subject before the auxiliary after the fronted restrictive
     adverbial. The required inversion is “did the technicians realize,” not “the technicians did realize.”
@@ -66,10 +68,12 @@ rationale:
 distractors:
 - option: B
   error: missing-inversion-after-fronted-restrictive-adverbial
-  note: After the fronted “Only after” adverbial, the independent clause requires “did the technicians realize”; B leaves the subject before the auxiliary.
+  note: After the fronted “Only after” adverbial, the independent clause requires “did the technicians
+    realize”; B leaves the subject before the auxiliary.
 - option: C
   error: past-tense-marked-main-verb-after-did
   note: “Did” already marks past tense, so it must be followed by the bare infinitive “realize,” not “realized.”
 - option: D
   error: inversion-in-indirect-question
-  note: The embedded indirect question “how subtly the new batch differed” uses statement word order, without subject-auxiliary inversion.
+  note: The embedded indirect question “how subtly the new batch differed” uses statement word order,
+    without subject-auxiliary inversion.
