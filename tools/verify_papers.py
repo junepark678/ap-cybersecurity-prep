@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Check the expected offline print inventory and extracted PDF contents."""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+SIZES = ("pdf-a4", "pdf-letter")
+FAMILIES = ("sat", "bc", "exam")
+SAT_MODULES = ("r1", "r2-lower", "r2-upper", "m1", "m2-lower", "m2-upper")
+BC_MODULES = ("mcq-a", "mcq-b", "frq-a", "frq-b")
+MODULE_COUNTS = {
+    "r1": 27,
+    "r2-lower": 27,
+    "r2-upper": 27,
+    "m1": 22,
+    "m2-lower": 22,
+    "m2-upper": 22,
+    "mcq-a": 29,
+    "mcq-b": 13,
+    "frq-a": 2,
+    "frq-b": 4,
+}
+EXPECTED_GROUPS = 110
+LEGACY_QUESTIONS = 60
+
+
+class VerificationError(ValueError):
+    """A print artifact is missing or differs from its expected inventory."""
+
+
+def run(args: list[str]) -> str:
+    try:
+        process = subprocess.run(args, text=True, capture_output=True, check=False)
+    except OSError as exc:
+        raise VerificationError(f"cannot run {args[0]}: {exc}") from exc
+    if process.returncode:
+        raise VerificationError(
+            f"{args[0]} failed ({process.returncode}): {process.stderr.strip()}"
+        )
+    return process.stdout
+
+
+def pdf_pages(path: Path) -> list[str]:
+    if not path.is_file() or path.stat().st_size < 100:
+        raise VerificationError(f"missing or empty PDF: {path.name}")
+    info = run(["pdfinfo", str(path)])
+    match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
+    if not match or int(match.group(1)) < 1:
+        raise VerificationError(f"invalid page count in {path.name}")
+    pages = run(["pdftotext", "-layout", str(path), "-"]).split("\f")
+    if pages and not pages[-1].strip():
+        pages.pop()
+    if len(pages) != int(match.group(1)):
+        raise VerificationError(f"page extraction mismatch in {path.name}")
+    return pages
+
+
+def expected_ids(form: str, module: str, count: int) -> list[str]:
+    return [f"{form}-{module}-q{number:02d}" for number in range(1, count + 1)]
+
+
+def id_sequence(text: str, form: str, module: str) -> list[str]:
+    prefix = re.escape(f"{form}-{module}-q")
+    return re.findall(prefix + r"\d{2}\b", text, re.IGNORECASE)
+
+
+def verify_plan(form: Path, size: str, family: str) -> tuple[int, list[str]]:
+    plan_path = form / size / "print-plan.json"
+    try:
+        data = json.loads(plan_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise VerificationError(f"cannot read {plan_path.name}: {exc}") from exc
+    expected_modules = SAT_MODULES if family == "sat" else BC_MODULES
+    modules = data.get("plan", {}).get("modules")
+    if not isinstance(modules, list):
+        raise VerificationError("print plan has no module list")
+    found_modules = [module.get("id") for module in modules if isinstance(module, dict)]
+    if found_modules != list(expected_modules):
+        raise VerificationError(
+            f"module inventory mismatch: expected {list(expected_modules)}, found {found_modules}"
+        )
+
+    report: list[str] = []
+    for module in modules:
+        module_id = module["id"]
+        expected = expected_ids(form.name, module_id, MODULE_COUNTS[module_id])
+        items = module.get("items")
+        ids = [item.get("id") for item in items] if isinstance(items, list) else []
+        if ids != expected:
+            raise VerificationError(
+                f"{module_id}: planned question IDs/count mismatch; expected {len(expected)} "
+                f"sequential IDs, found {len(ids)} (first difference or swapped sheet ID)"
+            )
+        sheet = form / size / f"sheet-{module_id}.pdf"
+        sheet_pages = pdf_pages(sheet)
+        sheet_text = "\n".join(sheet_pages)
+        if id_sequence(sheet_text, form.name, module_id) != expected:
+            raise VerificationError(
+                f"{sheet.name}: answer-sheet IDs missing, duplicated, or swapped; "
+                f"expected {len(expected)} IDs for {module_id}"
+            )
+        if "Answer sheet" not in sheet_text or module_id not in sheet_text:
+            raise VerificationError(f"{sheet.name}: missing answer-sheet/module label")
+
+        booklet_path = form / size / f"booklet-{module_id}.pdf"
+        booklet_pages = pdf_pages(booklet_path)
+        booklet_text = "\n".join(booklet_pages)
+        if id_sequence(booklet_text, form.name, module_id) != expected:
+            raise VerificationError(f"{booklet_path.name}: question ID sequence/count mismatch")
+        if re.search(r"(?i)answer\s*(key|guide)|correct\s+answer|答案", booklet_text):
+            raise VerificationError(f"{booklet_path.name}: answer-key marker found")
+
+        dense_sheet = (
+            max(range(len(sheet_pages)), key=lambda i: len(re.sub(r"\s", "", sheet_pages[i]))) + 1
+        )
+        dense_booklet = (
+            max(range(len(booklet_pages)), key=lambda i: len(re.sub(r"\s", "", booklet_pages[i])))
+            + 1
+        )
+        report.append(
+            f"{form.name}/{size}/{module_id}: {len(expected)} questions; "
+            f"sheet pages={len(sheet_pages)}, densest={dense_sheet}; "
+            f"booklet pages={len(booklet_pages)}, densest={dense_booklet}"
+        )
+    return len(modules), report
+
+
+def verify_exam(form: Path, size: str) -> tuple[int, list[str]]:
+    try:
+        package = json.loads((form / "compiled/package.json").read_text(encoding="utf-8"))
+        alignment = package["answers"]["alignment"]
+    except (OSError, json.JSONDecodeError, KeyError, TypeError) as exc:
+        raise VerificationError(f"cannot read legacy answer inventory: {exc}") from exc
+    if len(alignment) != LEGACY_QUESTIONS:
+        raise VerificationError(
+            f"legacy expected {LEGACY_QUESTIONS} questions, found {len(alignment)}"
+        )
+
+    answer_pages = pdf_pages(form / size / "answer-sheet.pdf")
+    answer_text = "\n".join(answer_pages)
+    rows = [int(number) for number in re.findall(r"(?<!\d)(\d{1,2})\s+A\s+B\s+C\s+D", answer_text)]
+    expected_rows = list(range(1, LEGACY_QUESTIONS + 1))
+    if sorted(rows) != expected_rows:
+        raise VerificationError(
+            "answer-sheet IDs/rows missing, duplicated, or swapped: "
+            f"expected 1–{LEGACY_QUESTIONS}, "
+            f"found {len(rows)} rows"
+        )
+    for name in ("section-i.pdf", "section-ii.pdf"):
+        pages = pdf_pages(form / size / name)
+        body = "\n".join(pages)
+        if re.search(r"(?i)answer\s*key|correct\s+answer", body):
+            raise VerificationError(f"{name}: answer-key marker found")
+    dense = max(range(len(answer_pages)), key=lambda i: len(re.sub(r"\s", "", answer_pages[i]))) + 1
+    return 1, [
+        f"{form.name}/{size}/answer-sheet: {LEGACY_QUESTIONS} questions; "
+        f"pages={len(answer_pages)}, densest={dense}"
+    ]
+
+
+def verify(root: Path) -> tuple[list[str], list[str], int]:
+    errors: list[str] = []
+    report: list[str] = []
+    groups = 0
+    form_count = 0
+    for family in FAMILIES:
+        for number in range(1, 6):
+            form = root / f"{family}-{number}"
+            if not form.is_dir():
+                errors.append(f"missing form {form.name}")
+                continue
+            form_count += 1
+            for size in SIZES:
+                try:
+                    count, lines = (
+                        verify_exam(form, size)
+                        if family == "exam"
+                        else verify_plan(form, size, family)
+                    )
+                except VerificationError as exc:
+                    errors.append(f"{form.name}/{size}: {exc}")
+                else:
+                    groups += count
+                    report.extend(lines)
+    if form_count != 15:
+        errors.append(f"form count mismatch: expected 15, found {form_count}")
+    if groups != EXPECTED_GROUPS * len(SIZES):
+        errors.append(
+            f"sheet group count mismatch: expected {EXPECTED_GROUPS * len(SIZES)} "
+            "across A4/Letter, "
+            f"verified {groups}"
+        )
+    return errors, report, groups
+
+
+def main() -> int:
+    if len(sys.argv) != 2 or not Path(sys.argv[1]).is_absolute():
+        print("usage: verify_papers.py ABSOLUTE_PRINT_ROOT", file=sys.stderr)
+        return 2
+    root = Path(sys.argv[1])
+    if not root.is_dir():
+        print("print root is not a directory", file=sys.stderr)
+        return 2
+    errors, report, groups = verify(root)
+    print(
+        f"verified sheet groups={groups}; "
+        f"expected={EXPECTED_GROUPS * len(SIZES)} across A4 and Letter"
+    )
+    for line in report:
+        print("OK " + line)
+    if errors:
+        for error in errors:
+            print("FAIL " + error, file=sys.stderr)
+        return 1
+    print("PASS: structural checks completed; booklet scans and densest pages are reported")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
