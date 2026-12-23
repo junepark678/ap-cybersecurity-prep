@@ -24,49 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: intersect-linear-inequality-constraints
+  task_shape: infer-linear-inequality-parameters
   concept: linear-inequality
   evidence_kind: symbolic
-  direction: find-solution-interval
+  direction: infer-coefficient-and-bound
 stem:
 - type: paragraph
-  text: Which interval represents the solution set of the system −2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?
+  text: For constants a and b, the solution set of \((a-2)x+b < 3x+7\) is exactly \(x>4\). Which of the following could be the ordered pair \((a,b)\)?
 rationale:
 - type: paragraph
-  text: Choice A is correct. The first inequality gives −6x−8 < 5x+1, so −11x < 9 and x > −9/11 after division by a negative number. The second gives x ≤ 3. Their intersection is (−9/11, 3]. The first endpoint is open because its inequality is strict; the second is closed because equality is allowed.
+  text: Choice A is correct. The coefficient of x after collecting terms is a−5. For the solution to extend to the right, a−5 must be negative, so a<5. The boundary is x=(7−b)/(a−5); setting it equal to 4 gives b=27−4a. The pair (3,15) satisfies both conditions, and the strict inequality gives exactly x>4.
 - type: paragraph
-  text: Choice B is incorrect. It includes −9/11, ignoring the strict sign in the first inequality.
+  text: Choice B is incorrect. It has the same boundary x=4, but a−5 is positive, so the solution is x<4.
 - type: paragraph
-  text: Choice C is incorrect. It makes the second endpoint open even though x=3 satisfies both inequalities.
+  text: Choice C is incorrect. With a=5 and b=7, both sides are identical, so the strict inequality has no solutions.
 - type: paragraph
-  text: Choice D is incorrect. It fails to reverse the first inequality after division by −11, then intersects x < −9/11 with x ≤ 3.
+  text: Choice D is incorrect. For a=3, the boundary condition requires b=15; b=−1 instead uses the wrong offset sign and gives x>−4.
 distractors:
 - option: B
-  error: includes-strict-boundary
-  note: Includes −9/11 even though the first inequality is strict.
+  error: coefficient-sign-reversed
+  note: The boundary is 4, but the positive coefficient gives x<4.
 - option: C
-  error: excludes-allowed-equality
-  note: Excludes x=3 even though equality satisfies both constraints.
+  error: zero-coefficient-identical-sides
+  note: Both sides match, making the strict inequality false for every x.
 - option: D
-  error: fails-to-reverse-on-negative-division
-  note: Divides −11x < 9 by a negative number without reversing the sign.
-skeleton: Solve each inequality separately, then intersect their solution sets while tracking whether each endpoint is included.
+  error: offset-sign-error
+  note: Uses the wrong sign for the offset when solving for b.
+skeleton: Match the boundary and direction of the solution set after collecting the x-terms.
 params:
-  a: -2
-  b: 3
-  c: 4
-  d: 5
-  e: 1
-  second_coef: 3
-  second_shift: 2
-  second_bound: 11
-task: Which interval represents the solution set of the system −2(3x + 4) < 5x + 1 and 3x + 2 ≤ 11?
+  left_shift: 2
+  right_coef: 3
+  right_const: 7
+  boundary: 4
+task: For constants a and b, the solution set of \((a-2)x+b < 3x+7\) is exactly \(x>4\). Which of the following could be the ordered pair \((a,b)\)?
 bindings:
 - in: stem
-  text: Which interval represents the solution set of the system <<a>>(<<b>>x + <<c>>) < <<d>>x + <<e>> and <<second_coef>>x + <<second_shift>> ≤ <<second_bound>>?
+  text: For constants a and b, the solution set of \((a-<<left_shift>>)x+b < <<right_coef>>x+<<right_const>>\) is exactly \(x><<boundary>>\). Which of the following could be the ordered pair \((a,b)\)?
 options:
-  A: '(−9/11, 3]'
-  B: '[−9/11, 3]'
-  C: '(−9/11, 3)'
-  D: '(−∞, −9/11)'
+  A: '(3,15)'
+  B: '(6,3)'
+  C: '(5,7)'
+  D: '(3,−1)'
 key: A
