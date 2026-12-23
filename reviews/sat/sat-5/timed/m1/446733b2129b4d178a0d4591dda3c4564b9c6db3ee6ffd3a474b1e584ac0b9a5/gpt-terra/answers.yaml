@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: c9be4c33f26c6496a0888c04853ade958e597a81bf8761c761e9c373c3df1009
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Adding 3 and dividing by 4 gives x > 6/4 = 3/2."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The graph shows f(2)=6 and f(1)=3, so the difference is 3."
+  elapsed_seconds: 12
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Multiply 2.4 dollars per kilogram by 7 kilograms to get 16.8 dollars."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "A right angle is one quarter of 360 degrees, or 90 degrees."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Solve 12 + 4s = 68: s = 56/4 = 14."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "5"
+  reasoning: "The positive square root of 25 is 5."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "3"
+  reasoning: "Slope is (13-1)/(5-1) = 12/4 = 3."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Equating gives x²-x-20=0, so x=-4 or x=5; both lie in (-5,6)."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "5"
+  reasoning: "Discounted price is 150(0.8)=120; tax is 6, which is 6/120=5%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Substitution gives 12+2y=46, so y=17."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Expanding gives 4x²+28x+49 - (3x²+6x+3) = x²+22x+46."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "16/65"
+  reasoning: "Opposite and adjacent legs can be 16 and 63; the hypotenuse is 65, so sine is 16/65."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Substitution gives 5x=20, so x=4 and y=9; x-2y=-14."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "Among 40 registered participants, 19 completed the workshop, giving 19/40."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "The square has minimum zero, so the minimum is -4+c=9 and c=13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "D"
+  reasoning: "The slope is (31-3)/(6-2)=7. From input 6, increasing output by 21 requires 3 more input units, giving 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "58"
+  reasoning: "Equating and dividing by 2 yields x²-7x+10=0, with smaller root 2; the cost is 50+2(2²)=58."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "-6"
+  reasoning: "The line has slope -2 and equation y=-2x+3. Thus x+y=3-x=9, giving x=-6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The coating covers 1050/5=210 cm². The original area is 252; subtracting the 12 cm² right cutout leaves 30 cm² for the top cutout, so its depth is 30/6=5."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The randomized volunteer experiment supports a causal estimate for volunteers with chance uncertainty. The separate observational random sample supports population association, not causation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Use (p-q)²=(p+q)²-4pq=196-180=16."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "From y=4x-31, substitution gives 14x=168, so x=12 and y=17; their sum is 29."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

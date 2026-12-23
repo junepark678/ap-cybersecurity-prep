@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 83b422bb10c3a2b232eac2bd7707c0c9a1ae17a9c3da78d36f4b67c808277d98
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The newer visible pigment would make the original work seem younger, understating its age."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Uncanny describes something familiar yet subtly strange or unsettling."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The 12 kg/m advantage rose from 12/18 to 12/10 of the bare strip retention."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Rereading the old street lines shows Irene now attends to details she previously dismissed."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The two notices establish an October 18 final crossing, supporting the recollection that it preceded the festival."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "She accepts some improvement in clarity but questions generalizability and whether the intended ambiguity survived."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Cooler surfaces and greater retained water fit the proposed effects, but the test did not isolate mechanisms or establish broad applicability."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Equal watering and moist soil weaken a watering explanation; the ribbon suggests airflow, which closing the door can test."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales increased by 26 and distinct passholders by 25, but untracked ticket buyers prevent determining total unique riders."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The passage directly states that more readers of the second label identified the repair correctly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 rather than 8 breaks and 18% rather than 11% moisture; a week does not establish season-long effects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The evening gain is 18 of the total 24, and the gap shrank from 16 to 4; these counts do not prove cause."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The scratches are connected to the surveyor’s account of his detour and return, making the compass a reminder of his story."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log identifies the broadcast as a warning, but box reuse and the undated attribution leave the reel content uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A colon correctly introduces the independent clause explaining the clear pattern; a period also joins two grammatical sentences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "A period also creates two grammatical sentences, so both A and D conform to Standard English."}]
+- number: 16
+  answer: "A"
+  reasoning: "The nonrestrictive which clause is enclosed in a pair of commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes set off the parenthetical phrase, with a comma separating the two checks."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A semicolon joins the independent clauses, and commas enclose the interrupting however."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The singular subject is the only copy, and the inspection occurred in the past, so was agrees."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Past perfect had slipped places the completed slip before the past inspection."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Had the negatives been kept is the passive past-perfect conditional construction."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The labels differ, but none of the listed transitions logically relates the conclusion to the preceding catalog-year sentence; consequently incorrectly implies causation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "ambiguity", "detail": "The catalog identifying publication years does not cause the maps to document a classification change; no transition fits clearly."}]
+- number: 23
+  answer: "C"
+  reasoning: "The reprise links scenes, while the varied audience readings leave its meaning open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Accordingly signals that the partially improved results justify the team’s assessment."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "It connects transcription and tagging directly to historians’ comparisons of hiring across occupations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "The combined records support the specified contrast between the two productions without claiming a theater-wide trend."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "It invites participation and specifies both the monthly measurements and database submission."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

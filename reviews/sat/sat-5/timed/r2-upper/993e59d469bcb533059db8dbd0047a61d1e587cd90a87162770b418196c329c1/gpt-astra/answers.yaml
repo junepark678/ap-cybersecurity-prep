@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 9a51a8dbdb43570d68cec625ad4a4a48b2b8090cbb6d1cc6cda2b7734b1e224c
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The visible pigment is newer, so dating it would make the original painting seem too young."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "“Uncanny” captures the strangeness of familiar places with small, disorienting changes."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The relative advantage grew from 12/18 to 12/10 because the same difference was measured against a smaller amount."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Irene now puts the gallery pages aside to reread the neighborhood details she used to skim."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The notices establish October 18 as the final evening of service, supporting the first of the two conflicting accounts."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The designer accepts the improvement for some viewers but questions whether it extends to newcomers and preserves the intended ambiguity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Gravel trays were cooler and wetter, but the trial varied both features together and tested only one variety under shelter."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Matching irrigation and moist soil weaken the watering explanation. The ribbon points to a draft whose effect the door test could assess."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales rose by 26 and distinct passholders by 25. Unknown repeat purchases prevent a count of all distinct riders."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "More second-label readers identified the repair correctly, so fewer first-label readers did."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 breaks versus 8 and 18% moisture versus 11%. One week cannot establish season-long protection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening attendance gained 18 of the 24 additional visits, or three quarters. The gap shrank from 16 to 4. Both thresholds were met, but the cause is uncertain."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The mapmaker explains the compass’s significance by recalling the surveyor’s detour, when the casing was scratched, and his return home."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log dates the warning, but reused boxes weaken the link to the reel. The undated note and clerk’s attribution leave its content uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A colon after the complete clause introduces the explanation of the pattern. A period would require capitalizing “plants.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "Paired commas enclose the extra information about when the chart was completed, leaving “the chart showed” intact."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The dashes enclose the interruption between the subject and verb. A comma introduces “an independent safety check” as a description of the second test."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A semicolon separates the independent clauses, and commas set off “however” inside the second clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The inverted subject “the only copy” is singular, and the inspection took place in the past, so “was” fits."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "“Had slipped” marks one completed event before another past event, the start of the inspection."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The inverted past condition means “if the negatives had been kept,” which requires the passive form “been kept.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The dated maps give the same route different labels. “Consequently” introduces the conclusion drawn from that evidence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The repeated tune links similar choices, while viewers’ differing impressions show that its meaning is open to interpretation."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Only one of the two predicted gains occurred, so “Accordingly” introduces the resulting assessment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A directly links volunteers’ transcripts and tags to historians’ comparisons of hiring across occupations."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "C uses both sources to compare the train and heavy brocade with the plain cotton outfit, limiting the claim to the two productions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B invites readers to join and specifies the monthly measurements and database submissions members will contribute."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
