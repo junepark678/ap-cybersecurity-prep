@@ -35,6 +35,26 @@ export function candidates(raw: string | undefined): Record<string, string> {
   return map;
 }
 
+export function integratedCandidates(manifestRaw: string, legacyRaw: string, revision: string | undefined) {
+  assert.match(revision ?? '', /^[a-f0-9]{40}$/, 'APCY_INTEGRATED_REVISION must be 40 lowercase hex characters');
+  assert(!findDuplicateKey(manifestRaw), 'duplicate candidate manifest key');
+  const manifest: unknown = JSON.parse(manifestRaw);
+  assert(manifest && typeof manifest === 'object' && Array.isArray((manifest as { legacy?: unknown }).legacy),
+    'invalid candidate manifest legacy list');
+  const entries = (manifest as { legacy: unknown[] }).legacy;
+  assert.deepEqual(entries.map(item => item && typeof item === 'object' ? (item as { id?: unknown }).id : undefined),
+    SLOTS.map(n => `exam-${n}`), 'candidate manifest must list production legacy exams in order');
+  const declared = Object.fromEntries(entries.map(item => {
+    assert(item && typeof item === 'object', 'invalid candidate manifest legacy entry');
+    const { id, exam_hash } = item as { id?: unknown; exam_hash?: unknown };
+    assert(typeof id === 'string' && typeof exam_hash === 'string', 'invalid candidate manifest legacy entry');
+    return [id, exam_hash];
+  }));
+  const expected = candidates(legacyRaw);
+  assert.deepEqual(declared, expected, 'candidate manifest legacy hashes differ from pinned legacy packages');
+  return { expected, revision };
+}
+
 export function verifyCandidates(expected: Record<string, string>, packages: ExamPackage[]) {
   assert.deepEqual(packages.map(p => p.exam).sort(), Object.keys(expected).sort(), 'release must contain all five candidates');
   for (const pack of packages) assert.equal(pack.exam_hash, expected[pack.exam], `${pack.exam}: tracker hash mismatch`);

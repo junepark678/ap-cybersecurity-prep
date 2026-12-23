@@ -51,14 +51,14 @@ export async function chooseProgram(page: Page, program: string) {
 export type PlanTiming = 'Standard' | 'Time and a half' | 'Untimed';
 
 /** Choose on a form's card: its setup opens with the title focused. */
-export async function choosePlan(page: Page, title: string) {
+export async function choosePlan(page: Page, title: string, setupTitle = title) {
   await planCard(page, title).getByRole('button', { name: /^Choose / }).press('Enter');
-  await expect(page.getByRole('heading', { level: 1, name: title, exact: true })).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1, name: setupTitle, exact: true })).toBeFocused();
 }
 
 /** Choose a form on Home, pick its timing in the setup and Begin: the first section's intro opens. */
-export async function beginPlan(page: Page, title: string, timing: PlanTiming = 'Untimed') {
-  await choosePlan(page, title);
+export async function beginPlan(page: Page, title: string, timing: PlanTiming = 'Untimed', setupTitle = title) {
+  await choosePlan(page, title, setupTitle);
   await page.getByRole('radio', { name: timing, exact: true }).check();
   await page.getByRole('button', { name: 'Begin', exact: true }).press('Enter');
 }

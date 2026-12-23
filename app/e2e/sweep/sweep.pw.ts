@@ -144,7 +144,7 @@ for (const slot of SLOTS) {
     });
   }
 
-  test(sittingTitle(slot), async ({ page, appUrl }) => {
+  test(sittingTitle(slot), async ({ page, appUrl, browser }) => {
     const pack = reference(slot);
     await page.setViewportSize(VIEWS[1]);
     const rows = recorder(page, slot, pack, size(VIEWS[1]));
@@ -189,7 +189,7 @@ for (const slot of SLOTS) {
       row.score = Number.parseInt(await summary.innerText(), 10);
       await expect(summary).toHaveText(t('summaryCorrect', { correct: correct(slot, pack), total: 60 }));
       await expect(page.locator('[data-figure="mcq-blank"]')).toHaveText(t('summaryBlank', { count: 0 }));
-      if (process.env.APCY_SWEEP_QUALIFICATION) {
+      if (process.env.APCY_SWEEP_QUALIFICATION || process.env.APCY_INTEGRATED === '1') {
         const ids = pack.answers.scoring.parts.flatMap(part => part.earn_rules
           .filter(rule => rule.points === 1).map(rule => criterionId(part, rule.id)));
         expect(new Set(ids).size).toBe(14);
@@ -221,6 +221,33 @@ for (const slot of SLOTS) {
         const exported = JSON.parse(readFileSync(await (await downloaded).path(), 'utf8'));
         expect(exported).toMatchObject({ format: 'apcy-attempt', version: 1, examId: pack.exam, examHash: pack.exam_hash });
         expect(exported.snapshot).toEqual(judged);
+
+        // Home rejects a malformed file without changing the saved, scored attempt.
+        const savedBeforeReject = await storedRecord(page, id!);
+        await page.locator('.Home__file').setInputFiles({ name: 'malformed.json', mimeType: 'application/json', buffer: Buffer.from('{not json') });
+        await expect(page.locator('.Notice--action')).toHaveText(text.attemptInvalid);
+        expect(await storedRecord(page, id!)).toEqual(savedBeforeReject);
+
+        // Import the real export into a clean context, then check the recovered record and rendered score.
+        const cleanContext = await browser.newContext();
+        try {
+          const cleanPage = await cleanContext.newPage();
+          await cleanPage.goto(appUrl);
+          await cleanPage.locator('.Home__file').setInputFiles({ name: 'recovery.json', mimeType: 'application/json',
+            buffer: readFileSync(await (await downloaded).path()) });
+          await expect(cleanPage.locator('.Notice--action')).toHaveText(text.importDone);
+          const recovered = await storedRecord(cleanPage, id!);
+          expect(recovered?.attempt).toMatchObject({ id, examId: pack.exam, examHash: pack.exam_hash,
+            questions: saved.questions, responses: saved.responses, decisions: judgments });
+          expect(recovered?.attempt).toEqual(judged?.attempt);
+          await cleanPage.locator('[data-attempt]').getByRole('button', { name: /^Results,/ }).click();
+          await expect(cleanPage.locator('[data-figure="mcq-correct"]')).toHaveText(t('summaryCorrect', {
+            correct: correct(slot, pack), total: 60,
+          }));
+          await expect(cleanPage.locator('[data-figure="composite"]')).toHaveText(expected + '%');
+        } finally {
+          await cleanContext.close();
+        }
       }
 
     });
