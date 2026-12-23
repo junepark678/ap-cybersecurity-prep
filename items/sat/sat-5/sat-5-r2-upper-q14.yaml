@@ -31,7 +31,7 @@ passage:
   kind: text
   paragraphs:
   - A city archive received a reel that a retired council clerk identified as the mayor’s address
-    after the 1968 river flood. The station often reused boxes, leaving old labels on reels; this box
+    after the 1968 river flood. The station often reused boxes without removing their old labels; this box
     carries a station label dated October 3 at 8 p.m. Its handwritten “mayor” note has no date or named
     writer. The station’s broadcast log for October 3 lists a river warning at 8 p.m. and places the
     mayor’s address two days later. The intake note preserves the clerk’s attribution alongside the
@@ -43,13 +43,13 @@ options:
   A: The archivist can provisionally identify the recording as the river warning because the dated station label and log agree on what aired at 8 p.m.
   B: The archivist can provisionally identify it as the mayor’s address because the clerk’s familiarity with council records
     makes the undated note reliable.
-  C: The label and log support that a warning aired at 8 p.m., but a reused box may carry an old label; the undated “mayor” note cannot identify this reel.
+  C: The log supports an 8 p.m. warning, but neither the date on a potentially reused box nor the undated “mayor” note settles what the reel contains.
   D: The archivist can conclude that the station mislabeled the reel because the clerk names the mayor but the
     log places the address later.
 key: C
 support:
   quotes:
-  - The station often reused boxes, leaving old labels on reels
+  - The station often reused boxes without removing their old labels
   - this box carries a station label dated October 3 at 8 p.m.
   - Its handwritten “mayor” note has no date or named writer
   - lists a river warning at 8 p.m.
@@ -57,7 +57,7 @@ rationale:
 - type: paragraph
   text: Choice C is correct. The log supports that a river warning aired at 8 p.m. on October 3, but that evidence about the broadcast does not identify what is on this reel. Because the station often reused boxes, the October 3, 8 p.m. label may be old; the undated “mayor” note and the clerk’s attribution do not resolve the reel’s identity. The attribution therefore remains provisional.
 - type: paragraph
-  text: Choice A is incorrect. The dated label and log agree that the river warning aired at 8 p.m., but the station often reused boxes, so the label may be old and does not establish that this reel contains the warning. The intake note preserves the clerk’s identification, and the reel’s identity remains unresolved.
+  text: Choice A is incorrect. The label gives a time, not a program. The log identifies what aired then, but a reused box can bear a date unrelated to the reel inside it. The intake note preserves the clerk’s identification, and the reel’s identity remains unresolved.
 - type: paragraph
   text: Choice B is incorrect. The clerk’s experience does not date the handwritten “mayor” note or establish the reel’s identity. The log places the mayor’s address two days after the river warning, but the box label may be old because boxes were often reused.
 - type: paragraph
@@ -65,7 +65,7 @@ rationale:
 distractors:
 - option: A
   error: overweights-dated-label
-  note: The label and log support that the warning aired at 8 p.m., but often-reused boxes may carry old labels, so that broadcast evidence does not identify this reel; the intake note preserves the clerk’s attribution.
+  note: Only the log names the warning. A time on a reused box need not match the recording inside.
 - option: B
   error: treats-credential-as-proof
   note: Familiarity does not date the handwritten “mayor” note or identify the reel; the log places the address two days after the warning, and a reused box may carry an old label.

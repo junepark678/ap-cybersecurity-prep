@@ -37,10 +37,10 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', which the surveyors completed at low tide, '
-  B: ', which the surveyors completed at low tide '
-  C: ' which the surveyors completed at low tide, '
-  D: ', which the surveyors completed at low tide; '
+  A: ', which the surveyors completed at low tide,'
+  B: ', which the surveyors completed at low tide'
+  C: ' which the surveyors completed at low tide,'
+  D: ', which the surveyors completed at low tide;'
 key: A
 support:
   quotes:
@@ -52,8 +52,8 @@ rationale:
     about the chart and needs a comma at each boundary. The comma after “one” separates the
     introductory Although clause from the main clause “the harbor pilot waited.”
 - type: paragraph
-  text: Choice B is incorrect. It leaves the nonrestrictive which clause without a closing comma,
-    incorrectly enclosing the verb “showed.”
+  text: Choice B is incorrect. The comma after “chart” opens a supplementary clause. A second comma
+    must close it after “tide,” before the verb “showed.”
 - type: paragraph
   text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause after
     “chart.”

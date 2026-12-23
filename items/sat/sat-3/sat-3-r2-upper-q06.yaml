@@ -34,19 +34,19 @@ passage:
     passages harsh, so she separated it into bands; woodwinds were clearer in a higher band. Before
     adjusting the bands independently, she played the original mix in a listening session. Listeners could not identify woodwinds
     in the ensemble and turned down playback during loud passages. After the adjustments, they identified
-    the woodwinds at the same volume, and no longer turned it down.
+    the woodwinds at the same volume and no longer turned it down.
 stem:
 - type: paragraph
   text: "What is the main function of the description of the listening session before the engineer adjusted the bands independently?"
 options:
-  A: "It records two baseline problems for judging the later adjustment."
-  B: It tests whether boosting the higher band makes woodwinds identifiable.
-  C: It tests whether separation alone makes woodwinds identifiable.
-  D: It tests whether independent adjustments solve both baseline problems.
+  A: "It establishes a basis for evaluating two effects of the later adjustment."
+  B: It establishes which band the engineer should adjust to bring out the woodwinds.
+  C: It records the effect of separating the bands before changing their levels.
+  D: It compares two ways of controlling harshness while preserving the woodwind sound.
 key: A
 support:
   quotes:
-  - Raising the whole track made loud passages harsh
+  - she played the original mix in a listening session
   - Listeners could not identify woodwinds in the ensemble and turned down playback during loud passages
   - they identified the woodwinds at the same volume
 rationale:
@@ -54,18 +54,21 @@ rationale:
   text: >-
     Choice A is correct. The session records the original mix’s two problems: woodwinds were not identifiable, and listeners turned down loud passages. The later adjustment can be judged against both.
 - type: paragraph
-  text: Choice B is incorrect. The session can assess whether boosting the higher band makes the woodwinds identifiable, but it does not show that identifying the band did so; listeners still could not identify them before independent adjustments.
+  text: Choice B is incorrect. The engineer had already located a band in which the woodwinds were
+    clearer. Listeners heard the original mix and did not compare individual bands.
 - type: paragraph
-  text: Choice C is incorrect. Separation revealed a clearer band, but listeners still could not identify woodwinds in the original mix before independent adjustments.
+  text: Choice C is incorrect. The session used the original mix. No separate listening result is
+    reported for a recording with the bands separated but their levels unchanged.
 - type: paragraph
-  text: Choice D is incorrect. The session provides a baseline for judging the later adjustment’s effect; it does not explain successful whole-track increases in selected passages.
+  text: Choice D is incorrect. The engineer tried different adjustments, but listeners heard only
+    the original mix in this session. Comparing the methods was not the session’s function.
 distractors:
 - option: B
-  error: confuses-diagnostic-clue-with-listening-outcome
-  note: The session can assess a higher-band boost, but listeners still could not identify woodwinds in the original mix before independent adjustments.
+  error: attributes-band-identification-to-listeners
+  note: The engineer identified the higher band before the listeners heard the original mix.
 - option: C
-  error: mistakes-partial-intervention-for-completed-fix
-  note: Separation revealed a clearer band, but woodwinds remained unidentified in the original mix until independent adjustments.
+  error: mistakes-original-mix-for-intermediate-test
+  note: No comparison isolates the effect of separating the bands.
 - option: D
-  error: invents-selective-success-for-failed-approach
-  note: The session tests later independent adjustments against the original mix; it does not describe selective success from raising the whole track.
+  error: mistakes-baseline-for-method-comparison
+  note: The session describes responses to one mix, so it cannot compare two adjustments.
