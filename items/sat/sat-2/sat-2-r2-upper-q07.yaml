@@ -61,7 +61,7 @@ rationale:
   text: Choice A is incorrect. Text 1 makes monitoring effects on other insects the condition; managers’
     convenience does not meet it.
 - type: paragraph
-  text: Choice B is incorrect. Text 1 reports reductions in several ponds and allows releases when
+  text: Choice B is incorrect. Text 1 reports reductions in some ponds and allows releases when
     broader effects can be monitored.
 - type: paragraph
   text: Choice D is incorrect. Text 2 says vegetation lets larvae shelter from fish, not that it helps
@@ -73,7 +73,7 @@ distractors:
     not meet it.
 - option: B
   error: overgeneralized-rejection
-  note: Text 1 reports reductions in several ponds and allows releases when broader effects can be
+  note: Text 1 reports reductions in some ponds and allows releases when broader effects can be
     monitored.
 - option: D
   error: reverses-habitat-effect

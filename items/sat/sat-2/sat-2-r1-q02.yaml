@@ -25,7 +25,7 @@ provenance:
     GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: contextual-word-choice
-  concept: greenhouse-light-adaptation
+  concept: purposeful-preparation-for-anticipated-visitor
   evidence_kind: purpose-specific-evidence
   direction: separate-growth-from-tolerance
 passage:

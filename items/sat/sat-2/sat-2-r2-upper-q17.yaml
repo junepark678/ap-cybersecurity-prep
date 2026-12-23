@@ -60,9 +60,8 @@ rationale:
     comma after “magnification” before “had traced.” The comma following the blank closes the larger
     relative clause, not the interruption inside it.
 - type: paragraph
-  text: Choice D is incorrect. Its word order makes “the shared underlayer” the subject of “traced,”
-    although the passage identifies the conservator as the person who made the comparison and traced
-    the connection.
+  text: Choice D is incorrect. After the interruption, “the shared underlayer traced” does not form a
+    valid relative clause modifying “conservator”; the clause needs “who” as the subject of “traced.”
 distractors:
 - option: A
   error: relative-pronoun-case
@@ -73,5 +72,5 @@ distractors:
     The comma after the blank closes the full relative clause.
 - option: D
   error: misplaced-relative-subject
-  note: This order makes “the shared underlayer” the subject of “traced,” though the sentence assigns
-    the investigation to the conservator.
+  note: After the interruption, “the shared underlayer traced” is not a valid relative clause modifying
+    “conservator”; it needs “who” as the subject of “traced.”

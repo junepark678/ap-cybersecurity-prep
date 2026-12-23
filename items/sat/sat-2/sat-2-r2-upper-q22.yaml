@@ -41,7 +41,7 @@ stem:
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Specifically,
-  B: For example,
+  B: As a result,
   C: By contrast,
   D: Meanwhile,
 key: A
@@ -51,11 +51,11 @@ support:
   - neither establishes whether the channel beyond it remained navigable
 rationale:
 - type: paragraph
-  text: Choice A is correct. The final sentence specifies the maps’ shared finding and the limit
-    of what their differing channel marks establish.
+  text: 'Choice A is correct. The final sentence restates the two propositions already given: the maps
+    share a basin location, and they do not settle the channel’s later navigability.'
 - type: paragraph
-  text: Choice B is incorrect. The sentence does not give an instance of a broader claim; it specifies
-    the maps’ shared finding and evidentiary limit.
+  text: Choice B is incorrect. The final sentence does not state a consequence of the preceding claims;
+    it restates those claims more specifically.
 - type: paragraph
   text: Choice C is incorrect. The sentence does not set the maps’ agreement against a conflicting
     conclusion; it specifies what the evidence establishes.
@@ -64,9 +64,8 @@ rationale:
     it specifies what the maps show.
 distractors:
 - option: B
-  error: example-for-conclusion
-  note: The sentence does not give an instance of a broader claim; it specifies the maps’ shared
-    finding and evidentiary limit.
+  error: result-transition
+  note: The final sentence restates the preceding claims rather than stating their consequence.
 - option: C
   error: contrast-for-inference
   note: The sentence does not set the maps’ agreement against a conflicting conclusion; it specifies

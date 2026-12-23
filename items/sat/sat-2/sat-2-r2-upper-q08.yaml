@@ -37,9 +37,9 @@ passage:
     program lists the full play.
 stem:
 - type: paragraph
-  text: "What central idea about the storm-shortened performance and the surviving records does the passage convey?"
+  text: Which choice best states the main claim about the performance?
 options:
-  A: Storm damage shortened the performance, leaving audience members to debate how the heroine might keep her promise.
+  A: Storm damage forced the company to end the performance before its final scene.
   B: The company deliberately changed the play so the heroine would break her promise.
   C: Audience members preferred the heroine’s plan to return to the village over sending help from the city.
   D: The stage manager’s ledger and printed program offered different accounts of the play’s ending.
@@ -50,8 +50,8 @@ support:
   - One listener favors the return; another points out
 rationale:
 - type: paragraph
-  text: Choice A is correct. The storm led to a shortened performance, and the audience’s debate
-    shows that the heroine’s response to her promise remained unresolved.
+  text: Choice A is correct. Storm damage led the actors to skip the final scene, so the performance
+    ended early.
 - type: paragraph
   text: Choice B is incorrect. The passage attributes the shortened performance to storm damage,
     not to a deliberate change meant to break the heroine’s promise.
@@ -59,8 +59,8 @@ rationale:
   text: Choice C is incorrect. The audience is divided about the heroine’s actions; the passage does
     not establish a shared preference for returning.
 - type: paragraph
-  text: Choice D is incorrect. Those records identify the full and shortened versions, but the
-    passage’s main focus is the audience’s debate over the heroine’s promise.
+  text: Choice D is incorrect. The records differ, but that detail does not state the central claim
+    about what happened during the performance.
 distractors:
 - option: B
   error: invents-motive

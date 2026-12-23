@@ -50,18 +50,18 @@ rationale:
 - type: paragraph
   text: Choice D is correct. In the first neither…nor construction, singular “map’s label” is nearer than plural “survey notes,” so “records” agrees with the singular subject. In the second, plural “eastern plots” is nearer than singular “cove’s marker,” so “show” agrees with the plural subject. “Observers” is inside a relative clause and does not control agreement. Both proximity decisions are needed.
 - type: paragraph
-  text: Choice A is incorrect. “Record” agrees with the more distant “survey notes,” not the nearer singular “map’s brief label”; “shows” likewise fails to agree with the nearer plural “eastern plots.”
+  text: Choice A is incorrect. “Record” agrees with the more distant “survey notes,” not the nearer singular “map’s label”; “shows” likewise fails to agree with the nearer plural “eastern plots.”
 - type: paragraph
-  text: Choice B is incorrect. Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
+  text: Choice B is incorrect. Although “records” agrees with singular “map’s label,” “shows” does not agree with plural “eastern plots.”
 - type: paragraph
-  text: Choice C is incorrect. The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”
+  text: Choice C is incorrect. The first verb “record” does not agree with singular “map’s label,” although the second verb “show” correctly agrees with plural “eastern plots.”
 distractors:
 - option: A
   error: plural-verb-with-nearest-singular
-  note: “Record” fails to agree with the nearer singular subject “map’s brief label,” and “shows” fails to agree with the nearer plural subject “eastern plots.”
+  note: “Record” fails to agree with the nearer singular subject “map’s label,” and “shows” fails to agree with the nearer plural subject “eastern plots.”
 - option: B
   error: second-verb-mismatch-nearest-subject
-  note: Although “records” agrees with singular “map’s brief label,” “shows” does not agree with plural “eastern plots.”
+  note: Although “records” agrees with singular “map’s label,” “shows” does not agree with plural “eastern plots.”
 - option: C
   error: first-verb-mismatch-nearest-subject
-  note: The first verb “record” does not agree with singular “map’s brief label,” although the second verb “show” correctly agrees with plural “eastern plots.”
+  note: The first verb “record” does not agree with singular “map’s label,” although the second verb “show” correctly agrees with plural “eastern plots.”
