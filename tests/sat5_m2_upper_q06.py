@@ -130,14 +130,13 @@ def check_q08():
         "increase",
         "slope",
         "intercept",
-        task="At what horizontal position is the vertical position 4 inches greater?",
+        task="Where is it 4 inches greater?",
         bindings=[
             bound(
                 "stem",
-                "The graph gives vertical position relative to a reference line, in inches "
-                "(negative means below), versus horizontal position. At horizontal position "
-                "<<reference_x>>, the vertical position is <<reference_y>> inches. At what "
-                "horizontal position is the vertical position <<increase>> inches greater?",
+                "The graph is a straight line segment. At horizontal position <<reference_x>>, "
+                "vertical position is <<reference_y>> inches. Where is it <<increase>> "
+                "inches greater? Negative vertical positions are below the reference line.",
             ),
             bound("figure", "<<intercept>>-<<slope>>*x", "curves.f.expr"),
         ],
