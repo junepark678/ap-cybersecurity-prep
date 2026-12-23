@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     objects: [The Glass Orchard]
 fingerprint:
@@ -44,8 +43,7 @@ passage:
       but treating it as the complete account can hide how new audiences reshaped the work.
 stem:
 - type: paragraph
-  text: Based on the texts, how would the author of Text 2 most likely respond to the view in Text
-    1?
+  text: "How would the author of Text 2 answer the view that the play should be introduced through its first performance?"
 options:
   A: The play belongs in an account of its first staging; later versions belong in a separate account.
   B: A radio adaptation matters more than a live performance because it reached listeners beyond
