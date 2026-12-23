@@ -20,49 +20,45 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: GPT-6 Luna rewrote the passage, task, choices, and explanations, and wrote the shared direction for the bank under #517.
 fingerprint:
-  task_shape: verb-tense
-  concept: past-perfect-sequence
-  evidence_kind: actions-before-past-event
-  direction: show-prior-completion
+  task_shape: pronoun-agreement
+  concept: reflexive-pronoun-agreement
+  evidence_kind: singular-third-person-antecedent
+  direction: complete-standard-english-sentence
 passage:
   kind: text
   paragraphs:
-  - In 2008, a volunteer group began restoring a neglected orchard beside a railway station. By the time
-    the station reopened in 2016, the group ______ more than forty fruit trees and built paths among them.
+  - In a small orchard, one apple blossom opens before most insects arrive. Its pollen can reach the stigma within the same flower, allowing ______ to produce seeds without pollen from another plant.
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: had planted
-  B: plants
-  C: has planted
-  D: will plant
+  A: itself
+  B: themselves
+  C: ourselves
+  D: yourself
 key: A
 support:
   quotes:
-  - In 2008, a volunteer group began restoring a neglected orchard beside a railway station. By the time
-    the station reopened in 2016, the group ______ more than forty fruit trees and built paths among them.
-  convention: past-perfect
+  - In a small orchard, one apple blossom opens before most insects arrive. Its pollen can reach the stigma within the same flower, allowing ______ to produce seeds without pollen from another plant.
+  convention: reflexive-pronoun-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The planting was completed before the later past event, so the past perfect
-    ‘had planted’ is appropriate.
+  text: Choice A is correct. The singular, third-person antecedent “one apple blossom” takes the singular, third-person reflexive pronoun “itself.”
 - type: paragraph
-  text: Choice B is incorrect. The sentence recounts events completed before 2016, not a present action.
+  text: Choice B is incorrect. “Themselves” is plural, but “one apple blossom” is singular.
 - type: paragraph
-  text: Choice C is incorrect. The phrase ‘By the time ... reopened in 2016’ establishes a finished past
-    time frame.
+  text: Choice C is incorrect. “Ourselves” refers to a first-person plural antecedent, and the antecedent here is a singular blossom.
 - type: paragraph
-  text: Choice D is incorrect. The trees were planted before the station reopened, not in the future.
+  text: Choice D is incorrect. “Yourself” refers to a second-person singular antecedent, and the antecedent here is a third-person blossom.
 distractors:
 - option: B
-  error: tense-shift
-  note: The sentence recounts events completed before 2016, not a present action.
+  error: number-agreement
+  note: “Themselves” is plural and does not agree in number with the singular antecedent “one apple blossom.”
 - option: C
-  error: present-perfect-time-frame
-  note: The phrase ‘By the time ... reopened in 2016’ establishes a finished past time frame.
+  error: first-person-agreement
+  note: “Ourselves” is first person, while “one apple blossom” is third person.
 - option: D
-  error: future-tense
-  note: The trees were planted before the station reopened, not in the future.
+  error: second-person-agreement
+  note: “Yourself” is second person, while “one apple blossom” is third person.
