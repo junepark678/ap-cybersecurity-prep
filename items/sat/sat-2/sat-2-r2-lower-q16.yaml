@@ -23,44 +23,46 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-modifier-punctuation
-  concept: participial-phrase-boundary
-  evidence_kind: historical-records
-  direction: introductory-comma
+  task_shape: direct-address-punctuation
+  concept: comma-around-direct-address
+  evidence_kind: recorded-interview
+  direction: vocative-comma
 passage:
   kind: text
   paragraphs:
-  - Reviewing harbor logs from several decades______ historian Mara Venn mapped the old waterfront and marked where the wharves once stood. The records note shifting channels and vanished piers, helping her trace the shoreline’s gradual retreat.
+  - >-
+    In a recorded interview, former harbor pilot Captain Ruiz recalls guiding vessels through channels before the harbor entrance was widened. Interviewer Mara Venn asks about a landmark in an old log: “Can you tell us______ where the old pier stood?”
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ':'
-  B: ;
-  C: ','
-  D: .
+  A: Captain Ruiz
+  B: Captain Ruiz;
+  C: Captain Ruiz,
+  D: "Captain Ruiz:"
 key: C
 support:
   quotes:
-  - Reviewing harbor logs from several decades
-  - historian Mara Venn mapped the old waterfront and marked where the wharves once stood.
-  convention: introductory-comma
+  - “Can you tell us”
+  - “where the old pier stood?”
+  convention: comma-around-direct-address
 rationale:
 - type: paragraph
-  text: Choice C is correct. A comma separates the introductory participial phrase “Reviewing harbor logs from several decades” from the main clause, whose subject is historian Mara Venn.
+  text: >-
+    Choice C is correct. Captain Ruiz is addressed directly, so a comma separates the name from the rest of the question: “Can you tell us, Captain Ruiz, where the old pier stood?”
 - type: paragraph
-  text: Choice A is incorrect. A colon cannot separate an introductory modifier from the main clause.
+  text: Choice A is incorrect. Without a comma, the directly addressed name runs into “where,” obscuring the boundary between the address and the question.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot separate an introductory modifier from the main clause.
+  text: Choice B is incorrect. A semicolon cannot mark a direct-address boundary within a question.
 - type: paragraph
-  text: Choice D is incorrect. A period would separate the introductory phrase from its main clause, and the lowercase “historian” cannot begin a new sentence.
+  text: Choice D is incorrect. A colon cannot mark a direct-address boundary within a question.
 distractors:
 - option: A
-  error: colon-after-introductory-phrase
-  note: A colon cannot separate an introductory modifier from the main clause.
+  error: missing-direct-address-comma
+  note: Without a comma, the directly addressed name runs into “where,” obscuring the boundary between the address and the question.
 - option: B
-  error: semicolon-after-introductory-phrase
-  note: A semicolon cannot separate an introductory modifier from the main clause.
+  error: semicolon-at-direct-address
+  note: A semicolon cannot mark a direct-address boundary within a question.
 - option: D
-  error: fragment-before-period
-  note: A period would separate the introductory phrase from its main clause, and the lowercase “historian” cannot begin a new sentence.
+  error: colon-at-direct-address
+  note: A colon cannot mark a direct-address boundary within a question.
