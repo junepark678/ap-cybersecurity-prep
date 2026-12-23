@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: sentence-completion
   concept: reversible-adhesive-trial-choice
@@ -37,7 +38,7 @@ passage:
     the next test must assess clean removal without yet committing the full backdrop. ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Conversely, the team selected the second adhesive for its next small trial.
   B: Meanwhile, the team selected the first adhesive for its next small trial.

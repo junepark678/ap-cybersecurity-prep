@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: evaluate-sufficiency-test
   concept: compound-and-salt-root-response-by-soil
@@ -33,7 +32,7 @@ passage:
   - Researchers asked whether increasing the concentration of a leaf compound alone slows root growth. In both sand and clay, adding salt raised the compound’s concentration by the same amount relative to matched controls. Only in sand did salt slow root growth. In a second trial in sand, researchers induced the same increase without adding salt. Roots grew as fast as in the untreated group.
 stem:
 - type: paragraph
-  text: Which choice best states the main finding?
+  text: "What do the two trials show about whether the leaf-compound increase alone slows root growth in sand?"
 options:
   A: The increase alone did not slow root growth in sand, but it might still be required for salt to slow growth there.
   B: The increase was necessary for shorter roots in sand, though the second trial did not show that it was sufficient.

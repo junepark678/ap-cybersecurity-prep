@@ -7,7 +7,7 @@ import { dirname, resolve } from 'node:path';
 import { build } from 'esbuild';
 import { catalogueScript, FIXTURE_DISPLAY, FIXTURE_PLANS, planCatalogue, readCompiledPlan, readPlanDisplay } from './plan-catalogue.mjs';
 
-export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], includeFixturePlans = true, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
+export async function buildApp({ release, loadExams, extraFixturePlans = [], compiledPlanDirectories = [], releasePlansRoot, isolatedTestRunner = false, includeFixturePlans = true, output = process.env.APCY_BUILD_OUT ?? 'dist' }) {
   // APCY_BUILD_OUT builds elsewhere (the build tests write a release build to a temporary directory).
   const dist = resolve(output);
   // ADR 0002 section 6: a release build fails before it writes anything unless every type role resolves to a vendored
@@ -18,6 +18,20 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     cwd: resolve(import.meta.dirname, '..'), stdio: 'inherit',
   });
   const { packages, figures, define } = await loadExams();
+  if (release && !isolatedTestRunner) {
+    const expected = ['exam-1', 'exam-2', 'exam-3', 'exam-4', 'exam-5'];
+    if (packages.map(pack => pack.exam).join('\n') !== expected.join('\n')) throw new Error('release legacy forms must be exactly exam-1 through exam-5 in order');
+    if (!releasePlansRoot) throw new Error('release builds require staged versioned plans');
+  }
+  let productionPlans = [];
+  if (releasePlansRoot) {
+    if (!release) throw new Error('releasePlansRoot is only valid for release builds');
+    const { releasePlans } = await import('./release-plans.mjs');
+    // The web release compiles only after the inexpensive asset checks.
+    // Desktop packaging supplies a directory compiled outside the container.
+    const root = typeof releasePlansRoot === 'function' ? releasePlansRoot() : releasePlansRoot;
+    productionPlans = await releasePlans(root);
+  }
 
   await rm(dist, { recursive: true, force: true });
   await mkdir(resolve(dist, 'exams'), { recursive: true });
@@ -114,10 +128,14 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, bytes);
   }
-  // Versioned forms (#435): a development build installs the compiled fixture plans under exams/ and lists them in the
-  // plan catalogue, named by their display input; a release installs none yet, and lists only plans whose profile is
-  // release-allowlisted (#446).
+  // Production packages have already passed the release inventory checks.
+  // Fixture packages are available only in development builds.
   const compiled = [];
+  for (const entry of productionPlans) {
+    await cp(entry.sourceDirectory, resolve(dist, 'exams', entry.id.split('/').at(-1)), { recursive: true });
+    const { sourceDirectory, ...catalogueEntry } = entry;
+    compiled.push(catalogueEntry);
+  }
   if (!release) {
     const display = await readPlanDisplay(resolve(FIXTURE_DISPLAY));
     for (const form of (includeFixturePlans ? [...FIXTURE_PLANS, ...extraFixturePlans] : extraFixturePlans)) {
@@ -131,6 +149,7 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
   }
   const developmentProfiles = JSON.parse(await readFile(resolve(import.meta.dirname, '../src/content/generated/profiles.development.json'), 'utf8'));
   const { listed: plans, dropped } = planCatalogue(compiled, { release, developmentProfiles });
+  if (release && dropped.length) throw new Error('release catalogue dropped a required production profile');
   for (const plan of dropped) console.warn(`build: plan ${plan.id} left out of the release catalogue: profile ${plan.profile} is not release-allowlisted`);
   await writeFile(resolve(dist, 'exams/catalog.js'), catalogueScript({ schema_version: 1, exams }, plans));
 
@@ -188,6 +207,6 @@ export async function buildApp({ release, loadExams, extraFixturePlans = [], com
     for (const file of await readdir(dist, { recursive: true, withFileTypes: true })) {
       if (file.isFile()) bytes += (await stat(resolve(file.parentPath, file.name))).size;
     }
-    console.log(`build: release dist/ ${bytes} bytes, ${exams.length} exams`);
+    console.log(`build: release dist/ ${bytes} bytes, ${exams.length + plans.length} exams`);
   }
 }

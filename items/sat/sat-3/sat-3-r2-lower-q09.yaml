@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: central-claim
   concept: historical-records
@@ -37,7 +36,7 @@ passage:
     property documents.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the text?
+  text: "What explanation does the historian offer for the maps’ different labels for the same lane?"
 options:
   A: The lane may have been officially changed from public to private use.
   B: Residents could have given false directions to every surveyor who asked.

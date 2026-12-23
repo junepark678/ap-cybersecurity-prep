@@ -20,9 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author
-    for this form; no published, practice or public-domain material was consulted, quoted
-    or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: sentence-conventions
   concept: ash-moisture-trial-timeframe
@@ -35,8 +33,7 @@ passage:
     the records showed that moisture levels ______ since the trial began.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard
-    English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: would decline
   B: have declined

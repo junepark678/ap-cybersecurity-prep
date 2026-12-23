@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: synthesize-notes-advice
   concept: underwater-site-visit-advice
@@ -39,8 +38,7 @@ passage:
   - After surfacing, visitors can compare images and record where each feature was found.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to advise visitors
-    on preparing for and documenting a submerged heritage site?
+  text: "Which version draws on the notes most effectively to advise visitors on preparing for and documenting a submerged heritage site?"
 options:
   A: After surfacing, compare photographs and record each feature’s location; during the visit,
     keep a steady distance from the structures.

@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: nested-parenthetical-punctuation
   concept: paired-em-dash-boundaries-with-internal-comma
@@ -35,7 +34,7 @@ passage:
     the larger trial after conservators reviewed the results and recorded the test conditions.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: 'That solvent—after a second test, an independent safety check—'
   B: 'That solvent, after a second test, an independent safety check—'

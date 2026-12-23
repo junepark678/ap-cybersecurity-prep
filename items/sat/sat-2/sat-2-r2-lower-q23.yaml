@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: select-transition
   concept: contrast-and-result-of-orientation-recording
@@ -36,7 +37,7 @@ passage:
     floor plan and volunteer schedule throughout both weeks. ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: 'For example, the orientation may help visitors locate the map, so the museum could continue offering it.'
   B: 'Therefore, the orientation may help visitors locate the map, so the museum could continue offering it.'

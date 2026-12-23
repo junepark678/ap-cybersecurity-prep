@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
   registered:
     settings: [North Quay Assembly Hall]
 fingerprint:
@@ -42,8 +41,7 @@ passage:
     their original arrangement.
 stem:
 - type: paragraph
-  text: The student wants to explain how the restoration changed what visitors can learn about the
-    hall's past. Which choice best uses relevant information from the notes to accomplish this goal?
+  text: "The student wants to explain how the restoration changed what visitors can learn about the hall's past. Which version best draws on the notes to achieve this goal?"
 options:
   A: The hall opened in 1908 and hosted neighborhood meetings for decades before a renovation covered
     its painted ceiling.

@@ -34,7 +34,7 @@ the UI set: it keeps its own colours, and `tauri icon` renders the platform icon
 | `eliminator.svg` | Option Eliminator: switches answer-elimination mode on and off for the question. |
 | `exit.svg` | Exit the Exam: leaves the attempt so that it can be resumed later. |
 | `eye-off.svg` | Hidden: the entry's result is hidden; pressing shows it again. |
-| `eye.svg` | Shown: the entry's result is shown; pressing hides it. |
+| `eye.svg` | Shown: the entry's result is shown; pressing hides it. Original faceted aperture and solid pupil drawn for issue #518 by the implementation agent on 2026-12-24, from the control's function alone; not traced or adapted from another drawing. |
 | `flag.svg` | Flag: marks an item that needs the student's attention in a list or summary. |
 | `grip.svg` | Grip: the handle of a draggable divider between two panes. |
 | `help.svg` | Help: opens the help view. |
