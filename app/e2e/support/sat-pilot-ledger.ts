@@ -3,25 +3,11 @@ import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
-import { findDuplicateKey } from '../../src/content/strict-json.ts';
+import { integratedCandidates } from './integrated-candidates.ts';
 
 /** Resolve the five independent SAT candidates from candidate-manifest.mjs output. */
 export function integratedSatCandidates(path: string | undefined): Record<string, string> {
-  assert(typeof path === 'string' && path.trim() !== '', 'APCY_CANDIDATE_MANIFEST is required in integrated mode');
-  const raw = readFileSync(path, 'utf8');
-  assert.equal(findDuplicateKey(raw), null, 'candidate manifest contains duplicate JSON keys');
-  const manifest: unknown = JSON.parse(raw);
-  assert(manifest && typeof manifest === 'object' && Array.isArray((manifest as { plans?: unknown }).plans),
-    'candidate manifest must contain a plans array');
-  const plans = (manifest as { plans: unknown[] }).plans;
-  const sat = plans.filter((entry): entry is { id: string; exam_hash: string } =>
-    !!entry && typeof entry === 'object' && typeof (entry as { id?: unknown }).id === 'string' &&
-    (entry as { id: string }).id.startsWith('sat/1/'));
-  const ids = Array.from({ length: 5 }, (_, index) => `sat/1/sat-${index + 1}`);
-  assert.deepEqual(sat.map(entry => entry.id).sort(), ids, 'candidate manifest must contain each SAT form exactly once');
-  assert(sat.every(entry => typeof entry.exam_hash === 'string' && /^[a-f0-9]{64}$/.test(entry.exam_hash)), 'invalid SAT candidate exam_hash');
-  assert.equal(new Set(sat.map(entry => entry.exam_hash)).size, ids.length, 'SAT candidate hashes must be distinct');
-  return Object.fromEntries(sat.map(entry => [entry.id.slice('sat/1/'.length), entry.exam_hash]));
+  return integratedCandidates(path, 'sat/1/', Array.from({ length: 5 }, (_, index) => `sat-${index + 1}`), 'SAT');
 }
 
 // This oracle reads frozen slots and keys directly. It shares no loader or grader with the runner.
