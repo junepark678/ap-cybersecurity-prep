@@ -10,70 +10,46 @@ slot:
   difficulty: medium
   pretest: false
   format: choice-4
-  stimulus:
-    kind: text
-    graphic: none
+  stimulus: {kind: text, graphic: none}
   seconds: 45
   subject_area: history-social-studies
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: join-related-clauses
-  concept: complementary-civic-uses
-  evidence_kind: parallel-benefits
+  task_shape: predicate-object-boundary
+  concept: no-break-before-direct-object
+  evidence_kind: station-function
   direction: addition
 passage:
   kind: text
   paragraphs:
-  - 'In the 1880s, a coastal town council debated whether to fund a public weather station. Ship
-    captains wanted daily wind reports before leaving the harbor, while merchants wanted records
-    that could help them plan deliveries. The council authorized a trial station near the docks
-    and asked its clerk to summarize the observations each month.
-
-    The station could serve captains preparing a voyage______ it could also give merchants a record
-    of local conditions.'
+  - In the 1880s, a coastal town council debated whether to fund a public weather station. Ship captains wanted daily wind reports before leaving the harbor, while merchants wanted records that could help them plan deliveries. The council authorized a trial station near the docks and asked its clerk to summarize the observations each month. The clerk prepared______ a monthly record for the council and a shorter wind report for captains.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', and'
-  B: ; and
-  C: ; however,
-  D: ; because
+  A: ' '
+  B: ', '
+  C: '; '
+  D: ': '
 key: A
 support:
   quotes:
-  - The station could serve captains preparing a voyage
-  - it could also give merchants a record of local conditions
-  convention: clause-boundary
+  - The clerk prepared
+  - a monthly record for the council
+  convention: punctuation-between-predicate-and-object
 rationale:
 - type: paragraph
-  text: Choice A is correct. The two independent clauses present complementary benefits, so comma
-    plus and joins them correctly.
+  text: Choice A is correct. Prepared takes the noun phrase a monthly record as its direct object, so no punctuation separates the verb from that object.
 - type: paragraph
-  text: Choice B is incorrect. The semicolon before and is redundant, and the conjunction should
-    be preceded by a comma rather than a semicolon.
+  text: Choice B is incorrect. A comma cannot separate the main verb from its direct object.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon and however are grammatical, but however signals contrast
-    where the passage presents complementary uses.
+  text: Choice C is incorrect. A semicolon cannot divide a main clause from its direct object.
 - type: paragraph
-  text: Choice D is incorrect. Because would make the merchants’ use a reason the station served
-    captains, which the passage does not establish.
+  text: Choice D is incorrect. A colon cannot interrupt the verb-object construction; the object completes prepared.
 distractors:
-- option: B
-  error: misplaced-comma
-  note: The semicolon before and is redundant, and the conjunction should be preceded by a comma
-    rather than a semicolon.
-- option: C
-  error: comma-splice
-  note: The semicolon and however are grammatical, but however signals contrast where the passage
-    presents complementary uses.
-- option: D
-  error: unsupported-cause
-  note: Because would make the merchants’ use a reason the station served captains, which the passage
-    does not establish.
+- {option: B, error: comma-splits-predicate-object, note: A comma cannot separate the main verb from its direct object.}
+- {option: C, error: semicolon-splits-predicate-object, note: A semicolon cannot divide a main clause from its direct object.}
+- {option: D, error: colon-splits-predicate-object, note: "The noun phrase is the direct object of prepared, not an introduced explanation."}
