@@ -56,8 +56,7 @@ rationale:
   text: Choice C is incorrect. The comma wrongly separates the preposition on from its object, the
     surface.
 - type: paragraph
-  text: Choice D is incorrect. The comma wrongly separates the prepositional phrase from each scanned
-    map, its object.
+  text: Choice D is incorrect. The comma wrongly separates of from its object, each scanned map.
 distractors:
 - option: B
   error: interrupted-phrase
@@ -67,4 +66,4 @@ distractors:
   note: The comma wrongly separates the preposition on from its object, the surface.
 - option: D
   error: separated-object
-  note: The comma wrongly separates the prepositional phrase from each scanned map, its object.
+  note: The comma wrongly separates of from its object, each scanned map.

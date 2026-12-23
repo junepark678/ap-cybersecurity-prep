@@ -23,52 +23,44 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-conventions
-  concept: colon-specifying-change
+  task_shape: restrictive-subject-punctuation
+  concept: archive-catalog-subject-boundary
   evidence_kind: sentence-syntax
-  direction: introduce-explanation-in-clause
+  direction: keep-restrictive-clause-attached
 passage:
   kind: text
   paragraphs:
-  - In the early eighteenth century, mapmakers surveyed a coastal inlet after a storm shifted its sandbars.
-    Their new chart recorded one striking ______ two channels now ran where earlier maps had shown one.
-    The harbor pilot waited for a second survey before directing ships through the inlet.
+  - The maps that the county archivist, after comparing three damaged copies, identified as showing the
+    old ferry ______ remained in storage until conservators could stabilize their brittle paper.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: 'change:'
-  B: change,
-  C: change
-  D: change because of
-key: A
+  A: 'crossing,'
+  B: crossing
+  C: 'crossing;'
+  D: 'crossing—'
+key: B
 support:
   quotes:
-  - Their new chart recorded one striking ______ two channels now ran where earlier maps had shown one.
-  convention: colon-before-explanatory-clause
+  - The maps that the county archivist, after comparing three damaged copies, identified as showing the old ferry ______ remained in storage until conservators could stabilize their brittle paper.
+  convention: no-separation-between-restrictive-subject-and-predicate
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause ending with “one striking change” is complete. The colon introduces
-    the clause that specifies what changed.
+  text: Choice B is correct. The long restrictive subject ends at crossing; the predicate remained in storage follows directly, without punctuation separating subject and verb.
 - type: paragraph
-  text: Choice B is incorrect. A comma alone cannot join the complete statement about the chart to the
-    independent clause beginning “two channels.”
+  text: Choice A is incorrect. A comma incorrectly separates the complete but lengthy subject from its predicate.
 - type: paragraph
-  text: Choice C is incorrect. The clauses have separate subjects and verbs, so running them together
-    leaves the sentence boundary unmarked.
+  text: Choice C is incorrect. A semicolon cannot separate a subject from its predicate.
 - type: paragraph
-  text: Choice D is incorrect. The preposition “because of” requires a noun or noun phrase as its complement.
-    “Two channels now ran” begins a finite clause instead.
+  text: Choice D is incorrect. A dash interrupts the direct connection between the restrictive subject and its predicate.
 distractors:
-- option: B
-  error: comma-splice
-  note: A comma alone cannot join the complete statement about the chart to the independent clause beginning
-    “two channels.”
+- option: A
+  error: subject-predicate-comma
+  note: A comma incorrectly separates the complete but lengthy subject from its predicate.
 - option: C
-  error: fused-explanation
-  note: The clauses have separate subjects and verbs, so running them together leaves the sentence boundary
-    unmarked.
+  error: semicolon-subject-predicate
+  note: A semicolon cannot separate a subject from its predicate.
 - option: D
-  error: preposition-before-clause
-  note: The preposition “because of” requires a noun or noun phrase as its complement. “Two channels
-    now ran” begins a finite clause instead.
+  error: misplaced-dash
+  note: A dash interrupts the direct connection between the restrictive subject and its predicate.
