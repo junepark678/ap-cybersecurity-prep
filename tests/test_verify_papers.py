@@ -16,7 +16,13 @@ def make_plan(tmp_path: Path, ids: list[str] | None = None) -> Path:
     questions = ids or ["sat-1-r1-q01", "sat-1-r1-q02"]
     (size_dir / "print-plan.json").write_text(
         json.dumps(
-            {"plan": {"modules": [{"id": "r1", "items": [{"id": item} for item in questions]}]}}
+            {
+                "plan": {
+                    "modules": [
+                        {"id": "r1", "items": [{"id": item, "pretest": True} for item in questions]}
+                    ]
+                }
+            }
         ),
         encoding="utf-8",
     )
@@ -37,6 +43,7 @@ def test_verify_plan_accepts_expected_sheet_and_booklet(tmp_path, monkeypatch):
     }
     monkeypatch.setattr(verify_papers, "pdf_pages", lambda path: texts[path.name])
 
+    monkeypatch.setattr(verify_papers, "verify_keys", lambda *args: None)
     count, report = verify_papers.verify_plan(form, "pdf-a4", "sat")
 
     assert count == 1
@@ -83,3 +90,32 @@ def test_verify_exam_requires_all_60_answer_rows(tmp_path, monkeypatch):
 
     with pytest.raises(verify_papers.VerificationError, match="expected 1–60"):
         verify_papers.verify_exam(form, "pdf-a4")
+
+
+def test_two_sizes_include_110_groups(tmp_path, monkeypatch):
+    for family in ("exam", "bc", "sat"):
+        for n in range(1, 6):
+            (tmp_path / f"{family}-{n}").mkdir()
+    monkeypatch.setattr(
+        verify_papers, "verify_plan", lambda form, size, family: (6 if family == "sat" else 4, [])
+    )
+    monkeypatch.setattr(verify_papers, "verify_exam", lambda *args: (1, []))
+    assert verify_papers.verify(tmp_path) == ([], [], 110)
+    (tmp_path / "bc-1").rmdir()
+    errors, _, count = verify_papers.verify(tmp_path)
+    assert errors and count == 102
+
+
+def test_printed_key_must_match_compiled_answer(tmp_path, monkeypatch):
+    form = tmp_path / "sat-1"
+    folder = form / "package/answers"
+    folder.mkdir(parents=True)
+    q = "sat-1-r1-q01"
+    payload = {"exam_id": "sat/1/sat-1", "kind": "answers", "payload": {"items": {q: {"key": "C"}}}}
+    (folder / "r1.js").write_text("JSON.parse(" + json.dumps(json.dumps(payload)) + ")")
+    page = [f"1 {q}\n Answer: C"]
+    monkeypatch.setattr(verify_papers, "pdf_pages", lambda path: page)
+    verify_papers.verify_keys(form, "pdf-a4", "r1", [q], set())
+    page[0] = f"1 {q}\n Answer: A"
+    with pytest.raises(verify_papers.VerificationError, match="printed keys"):
+        verify_papers.verify_keys(form, "pdf-a4", "r1", [q], set())

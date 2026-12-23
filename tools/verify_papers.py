@@ -69,6 +69,40 @@ def id_sequence(text: str, form: str, module: str) -> list[str]:
     return re.findall(prefix + r"\d{2}\b", text, re.IGNORECASE)
 
 
+def verify_keys(
+    form: Path, size: str, module: str, expected: list[str], unscored: set[str]
+) -> None:
+    folder = "package" if form.name.startswith("sat-") else "compiled"
+    answers = form / folder / "answers" / f"{module}.js"
+    try:
+        # Read the literal JSON string in the package registration without executing JS.
+        encoded = answers.read_text(encoding="utf-8").split("JSON.parse(", 1)[1]
+        envelope = json.loads(json.JSONDecoder().raw_decode(encoded)[0])
+        items = envelope["payload"]["items"]
+        if envelope["kind"] != "answers" or not envelope["exam_id"].endswith("/" + form.name):
+            raise VerificationError(f"{answers.name}: unexpected package identity")
+        scored = [q for q in expected if q not in unscored]
+        if sorted(items) != scored:
+            raise VerificationError(f"{answers.name}: compiled answer inventory differs")
+        keys = {} if module.startswith("frq") else {q: items[q]["key"] for q in scored}
+    except (OSError, IndexError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise VerificationError(f"{module}: cannot read compiled answers: {exc}") from exc
+    review = form / size / f"review-{module}.pdf"
+    text = "\n".join(pdf_pages(review))
+    if id_sequence(text, form.name, module) != expected:
+        raise VerificationError(f"{review.name}: answer references missing or out of order")
+    entries = re.findall(r"(?m)^\s*\d+\s+(\S+-q\d{2})\s*\n\s*([^\n]+)", text.replace("−", "-"))
+    if keys:
+        for q, line in entries:
+            if q in unscored:
+                if line.strip() != "Unscored practice item":
+                    raise VerificationError(f"{review.name}: missing unscored label for {q}")
+            elif line.strip() != f"Answer: {keys[q]}":
+                raise VerificationError(f"{review.name}: printed keys differ at {q}: {line}")
+        if [q for q, _ in entries] != expected:
+            raise VerificationError(f"{review.name}: missing answer rows")
+
+
 def verify_plan(form: Path, size: str, family: str) -> tuple[int, list[str]]:
     plan_path = form / size / "print-plan.json"
     try:
@@ -115,6 +149,10 @@ def verify_plan(form: Path, size: str, family: str) -> tuple[int, list[str]]:
         if re.search(r"(?i)answer\s*(key|guide)|correct\s+answer|答案", booklet_text):
             raise VerificationError(f"{booklet_path.name}: answer-key marker found")
 
+        unscored = {item["id"] for item in items if item.get("pretest")}
+        if len(unscored) != (2 if family == "sat" else 0):
+            raise VerificationError(f"{module_id}: wrong number of unscored items")
+        verify_keys(form, size, module_id, expected, unscored)
         dense_sheet = (
             max(range(len(sheet_pages)), key=lambda i: len(re.sub(r"\s", "", sheet_pages[i]))) + 1
         )
@@ -151,9 +189,19 @@ def verify_exam(form: Path, size: str) -> tuple[int, list[str]]:
             f"expected 1–{LEGACY_QUESTIONS}, "
             f"found {len(rows)} rows"
         )
+    title = f"Practice Exam {form.name.split('-')[-1]}"
+    if title not in answer_text or package.get("exam") != form.name:
+        raise VerificationError("legacy answer-sheet form label mismatch")
+    review = "\n".join(pdf_pages(form / size / "answer-key.pdf"))
+    printed = re.findall(r"(?m)^\s*(\d+)\s+([ABCD])\s+", review)
+    compiled = [(str(row["number"]), row["key"]) for row in package["answers"]["keys"]]
+    if title not in review or printed != compiled or len(compiled) != LEGACY_QUESTIONS:
+        raise VerificationError("legacy printed answer keys do not match the compiled form")
     for name in ("section-i.pdf", "section-ii.pdf"):
         pages = pdf_pages(form / size / name)
         body = "\n".join(pages)
+        if title not in body:
+            raise VerificationError(f"{name}: incorrect form label")
         if re.search(r"(?i)answer\s*key|correct\s+answer", body):
             raise VerificationError(f"{name}: answer-key marker found")
     dense = max(range(len(answer_pages)), key=lambda i: len(re.sub(r"\s", "", answer_pages[i]))) + 1
@@ -189,9 +237,9 @@ def verify(root: Path) -> tuple[list[str], list[str], int]:
                     report.extend(lines)
     if form_count != 15:
         errors.append(f"form count mismatch: expected 15, found {form_count}")
-    if groups != EXPECTED_GROUPS * len(SIZES):
+    if groups != EXPECTED_GROUPS:
         errors.append(
-            f"sheet group count mismatch: expected {EXPECTED_GROUPS * len(SIZES)} "
+            f"sheet group count mismatch: expected {EXPECTED_GROUPS} "
             "across A4/Letter, "
             f"verified {groups}"
         )
@@ -207,10 +255,7 @@ def main() -> int:
         print("print root is not a directory", file=sys.stderr)
         return 2
     errors, report, groups = verify(root)
-    print(
-        f"verified sheet groups={groups}; "
-        f"expected={EXPECTED_GROUPS * len(SIZES)} across A4 and Letter"
-    )
+    print(f"verified sheet groups={groups}; expected={EXPECTED_GROUPS} across A4 and Letter")
     for line in report:
         print("OK " + line)
     if errors:

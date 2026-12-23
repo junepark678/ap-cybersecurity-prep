@@ -145,6 +145,10 @@ while IFS= read -r -d '' file; do
   (cd "$out" && sha256sum "${file#"$out"/}")
 done < <(find "$out" -type f \( -name '*.pdf' -o -name '*.json' -o -name '*.csv' -o -name '*.js' -o -name '*.svg' \) -print0 | LC_ALL=C sort -z) > "$out/stable.sha256"
 (cd "$out" && sha256sum --quiet -c stable.sha256) || overall=1
+python3 tools/verify_papers.py "$out" > "$out/logs/answer-check.log" 2>&1 || {
+  echo "Answer inventory failed (see logs/answer-check.log)" >&2
+  overall=1
+}
 echo "output: $out"
 echo "status: $([[ $overall == 0 ]] && echo PASS || echo FAIL)"
 exit "$overall"
