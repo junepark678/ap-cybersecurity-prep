@@ -2,9 +2,8 @@ import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import type { TestInfo } from '@playwright/test';
-import { chooseProgram, endSection, planCard, promptPane, resumeButton, startSection } from './support/plan-flow';
+import { chooseProgram, endSection, exportFromMore, leavePlan, planCard, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
 import { integratedCandidates } from './support/integrated-candidates.ts';
-import { savedPlans } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
 const modules = [
@@ -29,6 +28,13 @@ async function beginForm(page: import('@playwright/test').Page, form: string) {
   await expect(page.getByRole('heading', { level: 1, name: setupTitle(form), exact: true })).toBeFocused();
   await page.getByRole('radio', { name: 'Standard', exact: true }).check();
   await page.getByRole('button', { name: 'Begin', exact: true }).press('Enter');
+  if (candidates) {
+    expect(process.env.APCY_INTEGRATED_REVISION).toMatch(/^[a-f0-9]{40}$/);
+    await expect.poll(async () => {
+      const record = (await savedPlans(page))[0] as { snapshot: PlanSnapshot } | undefined;
+      return [record?.snapshot.examId, record?.snapshot.examHash];
+    }).toEqual([`calculus-bc/may-2027/${form}`, candidates[form]]);
+  }
 }
 const expectedKey = (form: string, module: string, q: number) => {
   const keyIndex = module === 'mcq-a' ? 0 : 1;
@@ -51,19 +57,11 @@ for (const form of FORMS) {
       await chooseProgram(page, 'Calculus BC');
       await beginForm(page, form);
       await startSection(page);
-      const saved = (await savedPlans(page))[0] as { snapshot: PlanSnapshot };
-      const candidateId = `calculus-bc/may-2027/${form}`;
-      const candidateHash = candidates?.[form];
-      if (candidates) {
-        expect(saved.snapshot.examId).toBe(candidateId);
-        expect(saved.snapshot.examHash).toBe(candidateHash);
-      }
       const response = page.getByRole('radio', { name: new RegExp(`^${expectedKey(form, 'mcq-a', 1)}\\s`) });
       await response.check();
       await expect(page.getByRole('timer', { name: 'Time remaining' })).toHaveText('62:00');
 
       const download = page.waitForEvent('download');
-      const { exportFromMore, leavePlan, resumeButton, savedPlans } = await import('./support/plan-flow');
       await exportFromMore(page);
       const exported = JSON.parse(readFileSync((await (await download).path())!, 'utf8'));
       expect(exported).toMatchObject({ format: 'apcy-attempt', version: 2, examId: 'calculus-bc/may-2027/bc-1', examHash: expect.any(String) });
@@ -100,7 +98,6 @@ for (const form of FORMS) {
         expect(recovered[0].snapshot.id).toBe(exported.snapshot.id);
         expect(recovered[0].snapshot.examId).toBe(exported.examId);
         expect(recovered[0].snapshot.examHash).toBe(exported.examHash);
-        expect(recovered[0].snapshot.examHash).toBe(candidateHash);
         expect(recovered[0].snapshot.state.items).toEqual(exportedState.items);
         expect(recovered[0].snapshot.state.phase).toEqual(exportedState.phase);
         expect(recovered[0].snapshot.state.deadline).toBe(exportedState.deadline);
@@ -119,13 +116,6 @@ for (const form of FORMS) {
     await expect(page.locator('.Home')).toContainText(displayTitle(form));
     await chooseProgram(page, 'Calculus BC');
     await beginForm(page, form);
-    const candidateId = `calculus-bc/may-2027/${form}`;
-    const candidateHash = candidates?.[form];
-    if (candidates) {
-      const saved = (await savedPlans(page))[0] as { snapshot: PlanSnapshot };
-      expect(saved.snapshot.examId).toBe(candidateId);
-      expect(saved.snapshot.examHash).toBe(candidateHash);
-    }
     const visited: string[] = [];
     for (const [index, module] of modules.entries()) {
       if (index === 2) {
