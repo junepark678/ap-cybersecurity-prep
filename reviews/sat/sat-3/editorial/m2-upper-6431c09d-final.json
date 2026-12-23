@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-3-m2-upper-q03",
+    "item_hash": "6fac742a243d98e991fb6d83ae1af9ba98852c1aa9154b4cc38024666349c713",
+    "slot_hash": "2ee15ad8dbc8e548de7acb7165257054c80d5572917837c10426d2f3cec5423a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "pass",
+    "note": "C = 16 from 20 × 4/5. A uses 20/5, B uses 5 and D uses 20 + 4. The figure and text agree. The easy inverse sine-ratio task needs no calculator.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-m2-upper-q04",
+    "item_hash": "1a3786e9c45f5531d7638d7a8e0dec29666032164f83ac9e6f43d54c94fd6f64",
+    "slot_hash": "c03ee75adadb2d94154978214b7f5f366a629093e1a0f4cee3c0e9ca07c2614d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+    "verdict": "revise",
+    "note": "A = 15. The calculator expressions give 25 and 15. B and C subtract one margin and D gives the estimate. The same-route M1 triangle uses the identical square-sum triple.",
+    "findings": [
+      "Use margins from a different pair and regenerate the options, rationale and calculator path. sat-3-m1-q19 already links 7, 24 and 25 through the same square-sum relationship, supplying the combined margin."
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+[
+ {
+  "item": "sat-2-r2-lower-q16",
+  "item_hash": "45b2fc6cda2c024bb3205819da17a4fa59be749daac1b3db9d9d04de84ca0df0",
+  "slot_hash": "524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+  "verdict": "revise",
+  "note": "C is correct, but upper q17 repeats the conservator’s examination under magnification and displays the lower item’s missing comma in three choices.",
+  "findings": [
+   "Replace the lower item’s conservator and magnification phrase with a different actor and action. In sat-2-r2-upper-q17, A/C/D visibly supply a comma after the nearly identical phrase ending in “under magnification,” directly cueing lower C over A/B/D."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q20",
+  "item_hash": "31e4872cc25ce1ed10c521648eb024220bee45ed72678f6f9b7d1383c2802514",
+  "slot_hash": "f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "6431c09d04baf87c77d12d68e6bae0775c5b2ef6",
+  "verdict": "pass",
+  "note": "A matches the ongoing hypothetical lecture and singular director. B loses singular agreement, C loses the ongoing reading, and D loses both.",
+  "findings": []
+ }
+]

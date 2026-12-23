@@ -126,7 +126,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q04
   response_format: choice-4
-  item_hash: eac0433d7c69acc0920eb4f44aca161f55c53ed20b0c561289f720654eb35dea
+  item_hash: f0459b2e97bb3a270588e5a4bfffa99325a91e85ba0c0d97801af58cfb904a46
   slot_hash: b1e69a257d01e601f9f9142816d88d9d9c5f38bfd56b13ddab3ca36c46c52b3e
   author:
     model: gpt-6-luna
@@ -606,7 +606,7 @@ rows:
   adjudication: null
 - item: sat-3-r1-q16
   response_format: choice-4
-  item_hash: c22a1586b402217ba9126cb0e0622381a3565c27865b59fe004d5ee55f365007
+  item_hash: e0bef5c27b34c7f418cf6b73ee9a19dbb533b721a0c548eae673fcec2dbbaaa0
   slot_hash: 68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca
   author:
     model: gpt-6-luna
@@ -2286,7 +2286,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q04
   response_format: choice-4
-  item_hash: 48e89dc760ead8143990395e618a8468ca94982c4212483d9ec3a446b3320c4f
+  item_hash: 4137df93bfe051d6c313822b4b6e5a0df1b900ebe7fc57bba68a72d3d19e9dff
   slot_hash: ef501308f01e94fa9de5419619a8b1d7694e41ddad8f3a1ee6f4f3a05106239c
   author:
     model: gpt-6-luna
@@ -2606,7 +2606,7 @@ rows:
   adjudication: null
 - item: sat-3-r2-upper-q12
   response_format: choice-4
-  item_hash: 4351b93f96c51b9d2ed6270ff07ee198d96b8f0e38667b4866cb799d43552d64
+  item_hash: 0e4c24139a99b6b33bf39591b5b8cf729183689ee771a4a261a54843aac547bf
   slot_hash: a8872887cd18f2e149d7a84b9241e5e1844821835c20e71de2f951956ab4e979
   author:
     model: gpt-6-luna
@@ -3584,7 +3584,7 @@ rows:
   adjudication: null
 - item: sat-3-m1-q09
   response_format: choice-4
-  item_hash: ef9c5b521919893876cc2c9488751f08c1ed9b546fc8cd8a9034d78dbb2a6989
+  item_hash: a5d97d8b6b7d467678d06fd6bc7b1c2421bec14d32d796914a718c2aad4442b2
   slot_hash: 57bce249cb646aa95db6246535c768c7faead25cb17739fb2e2331ec950ae075
   author:
     model: gpt-6-luna
@@ -3595,7 +3595,7 @@ rows:
     methods:
     - identify random assignment
     - compare outcomes between assigned groups
-    reference: random assignment supports causal attribution
+    reference: randomly assign students to app or usual program before comparing scores
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4028,8 +4028,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-m1-q04 and sat-3-m1-q19: score 0.51'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -4428,7 +4428,7 @@ rows:
   adjudication: null
 - item: sat-3-m2-lower-q07
   response_format: spr
-  item_hash: 3cc67d6a0ab1a707e720b26456a0d3a69897bab7d052b5f534faac97261fd59d
+  item_hash: 1ab7fca1bb85bd109967e11b628ff1c144f9eeae91b32d44626ef1c96dd65ea7
   slot_hash: 434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d
   author:
     model: gpt-6-luna
@@ -4449,9 +4449,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-3-m2-lower-q07 and sat-5-m2-lower-q08: score 0.59; sat-2-m2-lower-q10 and sat-3-m2-lower-q07:
-        score 0.50'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: n/a
       detail: no options
@@ -5188,7 +5187,7 @@ rows:
   adjudication: null
 - item: sat-3-m2-upper-q03
   response_format: choice-4
-  item_hash: 6ce607f97b661211b70bce95cfa2abb10eb80081ce217f1f19745f1c9ce2ad13
+  item_hash: 6fac742a243d98e991fb6d83ae1af9ba98852c1aa9154b4cc38024666349c713
   slot_hash: 2ee15ad8dbc8e548de7acb7165257054c80d5572917837c10426d2f3cec5423a
   author:
     model: gpt-6-luna
@@ -5201,7 +5200,7 @@ rows:
     - Pythagorean sides
     reference: sine ratio and source triangle
     accepted_forms:
-    - '8'
+    - '16'
     distractors: reproduced
     result: pass
   screens:
@@ -5231,7 +5230,7 @@ rows:
   adjudication: null
 - item: sat-3-m2-upper-q04
   response_format: choice-4
-  item_hash: fe2a8465d602a3718149911df0367f259b59c479aeeef2eb9f5fb44c21c20edd
+  item_hash: a53e4fa5bb5de899a68c0c4d9f4e4b78999c46489946e89d70ebdba2c0f384da
   slot_hash: c03ee75adadb2d94154978214b7f5f366a629093e1a0f4cee3c0e9ca07c2614d
   author:
     model: gpt-6-luna
@@ -5240,9 +5239,9 @@ rows:
   machine:
     kind: exact
     methods:
-    - square root of sum of squares
-    - 5-12-13 right triangle
-    reference: Pythagorean combination of margins, then subtract from estimate
+    - evaluate the square root of summed squares
+    - subtract combined margin from estimate
+    reference: combined margin sqrt(3.9^2+8^2)=8.9; lower endpoint 20-8.9=11.1
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -14561,6 +14560,178 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-3/editorial/ci-344936b4-cross.md
   findings: []
+- id: sat-3-E584
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q04
+  source_sha256: 29e2b240391ec59a8a0b618562a25ca52f2bcb6cc9156b88cec9aa773381ac5a
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/ci-6431c09d-cross.md
+  findings:
+  - sat-3-F362
+- id: sat-3-E585
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q04
+  source_sha256: 0490beb829bed4785ac152959cad253f965187817948eea81755f2584f43ef39
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-6431c09d-cross.md
+  findings: []
+- id: sat-3-E586
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m1-q09
+  source_sha256: 5a0c00b0834d3bf627dce8bb65605efc8403df633c3a75c42dc0f9513eba2fba
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/m1-6431c09d-cross.md
+  findings:
+  - sat-3-F363
+- id: sat-3-E587
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m2-lower-q07
+  source_sha256: 1b4fb75a60e1ba6267c0540a48f96a2e2c6b8ca7eeffe82e4ed789d49f46d184
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/m2-lower-6431c09d-cross.md
+  findings: []
+- id: sat-3-E588
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m2-upper-q03
+  source_sha256: 1e9714a347a5ad7ee77bfbdae154e4321a217ada4e6e2c10c9882d4947ce3408
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/m2-upper-6431c09d-cross.md
+  findings: []
+- id: sat-3-E589
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m2-upper-q04
+  source_sha256: f1364f145e356d685b8f0dd6f724625d7acd8fc7fcaed2b32bd76c0a4956589a
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/m2-upper-6431c09d-cross.md
+  findings:
+  - sat-3-F364
+- id: sat-3-E590
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q04
+  source_sha256: 8f2ba486868a71e04e68355a193c7c8ff503463ebf598625b1520eeff528eca7
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-64d64740-cross.md
+  findings: []
+- id: sat-3-E591
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m1-q09
+  source_sha256: 099131e75238028fbe4184e558ecbba2ce19167613fe12745192edf4097264ac
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/m1-64d64740-cross.md
+  findings: []
+- id: sat-3-E592
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-m2-upper-q04
+  source_sha256: 16e2e1dce3aee480bdac01f793c96f4fc10691601d28a119ab7e001a2a473525
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/m2-upper-64d64740-cross.md
+  findings: []
+- id: sat-3-E593
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r2-upper-q12
+  source_sha256: 2974d62842d00b9ee4fdcaee5a6fe7dcfcef081de3ac19ee0347301249032f27
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/ci-d250c268-cross.md
+  findings: []
+- id: sat-3-E594
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q16
+  source_sha256: 6d6ecad4d96121a416494380bece0e74907f86e7cfe402f5436dc919e9f965ac
+  verdict: revise
+  report: reviews/sat/sat-3/editorial/se-8d1c0034-cross.md
+  findings:
+  - sat-3-F365
+- id: sat-3-E595
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-3-r1-q16
+  source_sha256: 83251c8e8ad9ba095ef235f0fe15a2a45c034ded062299942471fdcfaf71b999
+  verdict: pass
+  report: reviews/sat/sat-3/editorial/se-da89dd02-cross.md
+  findings: []
 findings:
 - id: sat-3-F001
   item: sat-3-r1-q01
@@ -14700,7 +14871,7 @@ findings:
   status: fixed
   summary: B follows directly from adding the index while retaining the system. Two distractors reverse
     the stated gain and the remaining distractor requires a uniform rule never in play. The hard vocabulary
-    task needs a closer distinction. Rechecked in sat-3-E487.
+    task needs a closer distinction. Rechecked in sat-3-E585.
 - id: sat-3-F022
   item: sat-3-r2-upper-q05
   kind: scope
@@ -14739,7 +14910,7 @@ findings:
   status: fixed
   summary: D uses the endpoints and the sole rise, 7.1 to 7.3. This repeats sat-3-r2-upper-q11’s adjacent
     nonmonotonic-trend task at hard difficulty, with a local reversal and a causal-overclaim distractor.
-    Rechecked in sat-3-E491.
+    Rechecked in sat-3-E593.
 - id: sat-3-F028
   item: sat-3-r2-upper-q14
   kind: rationale
@@ -14752,7 +14923,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: D correctly encloses the relative clause. The A explanation mislocates the missing comma, and
-    the closely matched punctuation drills give away the same answer pattern. Rechecked in sat-3-E222.
+    the closely matched punctuation drills give away the same answer pattern. Rechecked in sat-3-E595.
 - id: sat-3-F030
   item: sat-3-r1-q17
   kind: ambiguity
@@ -15046,7 +15217,7 @@ findings:
   status: fixed
   summary: B is unique. The final clause immediately glosses “supplemented,” and the text explicitly rules
     out the strongest distractor, “replaced.” The task makes a weak fit for the frozen hard slot. Rechecked
-    in sat-3-E487.
+    in sat-3-E585.
 - id: sat-3-F077
   item: sat-3-r2-upper-q05
   kind: figure
@@ -15078,13 +15249,13 @@ findings:
   kind: rationale
   status: fixed
   summary: D correctly identifies the 5 NTU drop. A, B and C all cite real smaller decreases, but their
-    codes refer to a rebound, overall change and causation. Rechecked in sat-3-E491.
+    codes refer to a rebound, overall change and causation. Rechecked in sat-3-E593.
 - id: sat-3-F082
   item: sat-3-r1-q16
   kind: duplicate
   status: fixed
   summary: B and D both make sense after the different stages are named. The D and C rationales are exchanged,
-    and the support names a relative-clause rule absent from the item. Rechecked in sat-3-E222.
+    and the support names a relative-clause rule absent from the item. Rechecked in sat-3-E595.
 - id: sat-3-F083
   item: sat-3-r1-q18
   kind: figure
@@ -15320,7 +15491,7 @@ findings:
   status: fixed
   summary: B. The day index adds an access route while artist pages remain. The operation, answer position,
     and keep-versus-replace frame recur in sat-2-r1-q03, and the hard slot states both facts directly.
-    Rechecked in sat-3-E487.
+    Rechecked in sat-3-E585.
 - id: sat-3-F120
   item: sat-3-r2-upper-q08
   kind: duplicate
@@ -15341,13 +15512,13 @@ findings:
   status: fixed
   summary: D. The drops are 2, 5, 1 and 3 NTU. The prose lists all the graph values, and the options pair
     each interval with its true drop, so the reader can simply select the largest printed number. Rechecked
-    in sat-3-E491.
+    in sat-3-E593.
 - id: sat-3-F123
   item: sat-3-r1-q16
   kind: scope
   status: fixed
   summary: D is grammatical. The item is driven by finite subject–verb form under a boundaries slot, and
-    “plans and report” changes the names of the two cataloged records. Rechecked in sat-3-E222.
+    “plans and report” changes the names of the two cataloged records. Rechecked in sat-3-E595.
 - id: sat-3-F124
   item: sat-3-r1-q19
   kind: rationale
@@ -15530,7 +15701,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B is supported, but sat-2-r2-lower-q02 also keys B to sparse/spare from a nearly empty background
-    that directs attention to the subject, with ornate as a distractor in both. Rechecked in sat-3-E487.
+    that directs attention to the subject, with ornate as a distractor in both. Rechecked in sat-3-E585.
 - id: sat-3-F153
   item: sat-3-r2-upper-q08
   kind: duplicate
@@ -15551,7 +15722,7 @@ findings:
   status: fixed
   summary: D is uniquely correct and the equivalents match. On evenly spaced days, the answer is the visibly
     steepest of four declining segments, with a 5 NTU drop. The single lookup falls short of the frozen
-    hard slot. Rechecked in sat-3-E491.
+    hard slot. Rechecked in sat-3-E593.
 - id: sat-3-F156
   item: sat-3-r1-q19
   kind: scope
@@ -15697,7 +15868,7 @@ findings:
   kind: scope
   status: fixed
   summary: B is unique but the final clause defines the target almost directly. The deliberate/accidental
-    decision also recurs as purposeful/coincidental here and in sat-2-r1-q02. Rechecked in sat-3-E487.
+    decision also recurs as purposeful/coincidental here and in sat-2-r1-q02. Rechecked in sat-3-E585.
 - id: sat-3-F178
   item: sat-3-r1-q19
   kind: rationale
@@ -15982,7 +16153,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D is correct. sat-2-m2-upper-q11 gives the same inference for unassigned exposure, while sat-1-m2-upper-q19
-    repeats the district app and self-selection setup. Rechecked in sat-3-E367.
+    repeats the district app and self-selection setup. Rechecked in sat-3-E591.
 - id: sat-3-F223
   item: sat-3-m1-q12
   kind: rationale
@@ -16057,7 +16228,7 @@ findings:
   status: fixed
   summary: The SVG gives 25. The text alternative omits the queried ordinates, the rationale assumes unit
     stretch, and the graph anchors match sat-3-m1-q08 with a one-unit shift and a shared input. Rechecked
-    in sat-3-E580.
+    in sat-3-E587.
 - id: sat-3-F235
   item: sat-3-m2-lower-q08
   kind: rationale
@@ -16152,7 +16323,7 @@ findings:
   kind: figure
   status: fixed
   summary: C = 8. SVG BC/AB is 108/180 = 3/5 while the stem gives sin A = 4/5. The text alternative identifies
-    the correct segments. Rechecked in sat-3-E427.
+    the correct segments. Rechecked in sat-3-E588.
 - id: sat-3-F250
   item: sat-3-m2-upper-q05
   kind: rationale
@@ -16257,7 +16428,7 @@ findings:
   kind: figure
   status: fixed
   summary: 231. The visible list makes the graph optional, and the 276×1470 SVG labels 41 y-ticks. The
-    long description omits f(5). The secondary explanation assumes a quadratic rule. Rechecked in sat-3-E580.
+    long description omits f(5). The secondary explanation assumes a quadratic rule. Rechecked in sat-3-E587.
 - id: sat-3-F267
   item: sat-3-m2-lower-q14
   kind: rationale
@@ -16803,7 +16974,7 @@ findings:
   status: fixed
   summary: 231 matches both marked coordinates. The diagnostic code for 36 names only omission of the
     vertical shift, which gives 144 with the scale retained. Getting 36 drops the scale as well. Rechecked
-    in sat-3-E580.
+    in sat-3-E587.
 - id: sat-3-F353
   item: sat-3-r2-lower-q24
   kind: rationale
@@ -16867,3 +17038,28 @@ findings:
   summary: Key A is the only survivor, but the passage never says listeners heard the whole-track-raised
     version, so the session cannot show the harshness A says it was caused by. B-D each fail on one plain
     sentence, weak for hard. Rechecked in sat-3-E583.
+- id: sat-3-F362
+  item: sat-3-r1-q04
+  kind: rationale
+  status: fixed
+  summary: B fits the uncertain filing rule. C’s explanation conflates the expense with its placement,
+    and D’s explanation treats the two ledgers as the referent of a blank about one classification. Rechecked
+    in sat-3-E590.
+- id: sat-3-F363
+  item: sat-3-m1-q09
+  kind: rationale
+  status: fixed
+  summary: D supports causal inference. The stem never establishes the current groups or their assignment,
+    although B and C assume groups and the rationale for C assumes self-selection. Rechecked in sat-3-E591.
+- id: sat-3-F364
+  item: sat-3-m2-upper-q04
+  kind: rationale
+  status: fixed
+  summary: A = 15. The calculator expressions give 25 and 15. B and C subtract one margin and D gives
+    the estimate. The same-route M1 triangle uses the identical square-sum triple. Rechecked in sat-3-E592.
+- id: sat-3-F365
+  item: sat-3-r1-q16
+  kind: duplicate
+  status: fixed
+  summary: D is sound. Same-module sat-3-r1-q19 repeats the A comma splice, B semicolon before a subordinate
+    clause, C missing independent clause, and D as the only valid join. Rechecked in sat-3-E595.

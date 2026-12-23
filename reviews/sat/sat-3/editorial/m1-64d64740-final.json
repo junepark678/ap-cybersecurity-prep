@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m1-q09",
+    "item_hash": "a5d97d8b6b7d467678d06fd6bc7b1c2421bec14d32d796914a718c2aad4442b2",
+    "slot_hash": "57bce249cb646aa95db6246535c768c7faead25cb17739fb2e2331ec950ae075",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "D replaces self-selection with random assignment. Larger enrollment, longer follow-up, and a more detailed test leave assignment unchanged.",
+    "findings": []
+  }
+]

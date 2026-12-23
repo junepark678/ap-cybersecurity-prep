@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-2-m1-q19",
+    "item_hash": "b6defeb968d63d01b6bee2aef7245dfea0fa239035890647c671d98a46d5f1d7",
+    "slot_hash": "5d169e0915aa5cd62e7826785430fb57e054662872f593ba95ebe2c1e90a636f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8d1c00341af531039c62f0b9ac7595a7209b4452",
+    "verdict": "revise",
+    "note": "B is 70°, and every distractor calculation checks. The frozen hard slot asks for one direct corresponding-angle match and subtraction of the two visible givens from 180°.",
+    "findings": [
+      "Increase the reasoning demand for the hard slot by making one input require an additional justified angle relationship, then recompute all options and rationales."
+    ]
+  }
+]

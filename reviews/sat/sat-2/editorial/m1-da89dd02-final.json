@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-2-m1-q19",
+    "item_hash": "9f13ed4bbe03738b5210a4fbe16e789c412f2e6f78cdab4f8998228be8beb3c0",
+    "slot_hash": "5d169e0915aa5cd62e7826785430fb57e054662872f593ba95ebe2c1e90a636f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "da89dd025bd72707e51c370b3f9d5f9915e0ab78",
+    "verdict": "pass",
+    "note": "The linear pair and corresponding angles give 68° at B, then 1.5x = 105 gives B (70°). All three distractors reproduce their stated errors. The stem gives every geometric relation needed without the figure.",
+    "findings": []
+  }
+]

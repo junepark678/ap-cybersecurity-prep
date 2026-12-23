@@ -624,8 +624,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-r1-q16 and sat-2-r2-lower-q16: score 0.09'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -1686,7 +1686,7 @@ rows:
   adjudication: null
 - item: sat-2-r2-lower-q16
   response_format: choice-4
-  item_hash: 6d93b21ebdc24d6c9f6c2b5b04d5cec873fce5c5d0254d9cb418043923a053e8
+  item_hash: 3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0
   slot_hash: 524905c581caf3136088478b82d952dfa6f3a075ab45884e2dad002944c0cb56
   author:
     model: gpt-6-luna
@@ -1704,8 +1704,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-r1-q16 and sat-2-r2-lower-q16: score 0.09'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -1904,8 +1904,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-r2-lower-q21 and sat-4-r2-lower-q19: score 0.13'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -2286,7 +2286,7 @@ rows:
   adjudication: null
 - item: sat-2-r2-upper-q04
   response_format: choice-4
-  item_hash: 7dc0d6121d56d6d85ce58cb5923e2833c56181dedf6a29103b0423fd3386d01c
+  item_hash: 2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1
   slot_hash: 85d9ead33ece7fc904ff95a70eaeda0964b14a92549a06b767d8955d96f9bcbf
   author:
     model: gpt-6-luna
@@ -2926,7 +2926,7 @@ rows:
   adjudication: null
 - item: sat-2-r2-upper-q20
   response_format: choice-4
-  item_hash: 4119f6a7beca3396a354864b58346e9f0ec9ccc5a9112f58ef6f53870ce81db7
+  item_hash: a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2
   slot_hash: f2fab9f501b5cae18936db7f7f8014549101170b323ffc06abf921a48f469441
   author:
     model: gpt-6-luna
@@ -3246,7 +3246,7 @@ rows:
   adjudication: null
 - item: sat-2-m1-q01
   response_format: choice-4
-  item_hash: b5a28cca1eff9476c16c3eed8dd1654bf34feecd91c8fb20cd6db9f70ef9ce75
+  item_hash: 831277af00f8b0f3e2888ec776b3e16b6db5587c75101fd2c25d84d21477d22c
   slot_hash: 1b811ff5a5a28428054cd08bcd8845dc531585c537a034d63a9b93932fb5490e
   author:
     model: gpt-6-luna
@@ -3372,7 +3372,7 @@ rows:
   adjudication: null
 - item: sat-2-m1-q04
   response_format: choice-4
-  item_hash: 1bc21f38cd0444c5fa4f03c1b4022961c1c75842664f72450803ac7110e568e7
+  item_hash: 03b5f17d2d50e19219d3036a99dbef2aaf23d19f1f2be9be5f45227ac3da48fb
   slot_hash: b3a9e7ca713ddd38a8f43ca30575553a3bd514f61aec7774ca176f7190f9e627
   author:
     model: gpt-6-luna
@@ -3383,7 +3383,7 @@ rows:
     methods:
     - opposite over hypotenuse
     - verify ratio by multiplication
-    reference: sin(A)=8/17
+    reference: sin(P)=65/97
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -3392,8 +3392,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-m1-q04 and sat-3-m1-q19: score 0.51'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -4012,7 +4012,7 @@ rows:
   adjudication: null
 - item: sat-2-m1-q19
   response_format: choice-4
-  item_hash: 5126189ea75bebe24f3ba8255365ca6ecad060f49ae7c7995369d54a786c5a05
+  item_hash: 9f13ed4bbe03738b5210a4fbe16e789c412f2e6f78cdab4f8998228be8beb3c0
   slot_hash: 5d169e0915aa5cd62e7826785430fb57e054662872f593ba95ebe2c1e90a636f
   author:
     model: gpt-6-luna
@@ -4021,9 +4021,9 @@ rows:
   machine:
     kind: structural
     methods:
-    - corresponding angles then triangle sum
-    - subtract the two interior angles from 180
-    reference: angle ACB = 180 - 42 - 68 = 70
+    - supplementary and corresponding angles
+    - substitute the apex relation in the triangle sum
+    reference: ADE=68; ABC=68; x+(x/2+7)+68=180; x=70
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4519,7 +4519,7 @@ rows:
   adjudication: null
 - item: sat-2-m2-lower-q09
   response_format: choice-4
-  item_hash: ce9b3942c94b6f26e302a4560db6c2ec4c03df76240448e335bdf5213084a8ea
+  item_hash: f2ff1293d66e307f0715aa1414ee484d3ea9a01f83ae9d13ddfe66a2f62fd4cb
   slot_hash: fd0d7d4b8dbefd5a8d9aa4767d810ccb0958c97eef2045d6a99a9039a894e56a
   author:
     model: gpt-6-luna
@@ -4530,7 +4530,7 @@ rows:
     methods:
     - Pythagorean theorem
     - scaled 3-4-5 triple
-    reference: √(9²+12²)=15
+    reference: √(20²+99²)=101
     accepted_forms: []
     distractors: reproduced
     result: pass
@@ -4581,8 +4581,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-m2-lower-q10 and sat-3-m2-lower-q07: score 0.50'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -5178,8 +5178,8 @@ rows:
       result: clear
       detail: every `items check` rule holds
     duplicate:
-      result: flagged
-      detail: 'sat-2-m2-upper-q02 and sat-5-m2-upper-q08: score 0.75'
+      result: clear
+      detail: no pair reported by `apcy dupes` over items/sat
     clues:
       result: clear
       detail: option length, wording, article and stem-echo screens
@@ -15522,6 +15522,208 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-2/editorial/m2-upper-17dbd89a-cross.md
   findings: []
+- id: sat-2-E648
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q16
+  source_sha256: 0524cc853fc1be7b8b89cb88edf75e0a5adbebf3e74ba767dc06ac9dec96872e
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-6431c09d-cross.md
+  findings:
+  - sat-2-F416
+- id: sat-2-E649
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q20
+  source_sha256: 63e70deec21cd5a2824dfc30e4d04c98714cff488dd5d3075f742bb4443b71e4
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-6431c09d-cross.md
+  findings: []
+- id: sat-2-E650
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m1-q01
+  source_sha256: 7208c56f5cc35fff5be10a2473d87437e9c05548f09a5b8d9daf0050d20afb83
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/m1-6431c09d-cross.md
+  findings: []
+- id: sat-2-E651
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m1-q04
+  source_sha256: 1b61be5f255867273ac4a45c0d69627d6d96a42eb4dbfcac0cfd7e7150d64e9c
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/m1-6431c09d-cross.md
+  findings:
+  - sat-2-F417
+- id: sat-2-E652
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m2-lower-q09
+  source_sha256: 319beed8fbe225f6789ba2773b303c12720fb9aaa288b168e507195ba4be21ed
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/m2-lower-6431c09d-cross.md
+  findings:
+  - sat-2-F418
+- id: sat-2-E653
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q16
+  source_sha256: ed3b717a951c02c2ff5302ddf9fda0aed99e3a43d229ad3921c229cbd1792b48
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-64d64740-cross.md
+  findings:
+  - sat-2-F419
+- id: sat-2-E654
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m1-q04
+  source_sha256: e269272ac778dffb81d760a7882e6dec0a4661ff15b7ed8bb2c2acddbe4d6345
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/m1-64d64740-cross.md
+  findings: []
+- id: sat-2-E655
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m2-lower-q09
+  source_sha256: 2fdd425879c34eedbc0a2021e239c13af7c5d22194840d2f63b774c8faf8d0f6
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/m2-lower-64d64740-cross.md
+  findings:
+  - sat-2-F420
+- id: sat-2-E656
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m2-lower-q09
+  source_sha256: 2fdd425879c34eedbc0a2021e239c13af7c5d22194840d2f63b774c8faf8d0f6
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/m2-lower-e4986fc3-cross.md
+  findings: []
+- id: sat-2-E657
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q16
+  source_sha256: 1d9cd3356533f6db73b7a04d77e4bb6f60e0f5b923ddf44f0082d33568603787
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-d250c268-cross.md
+  findings: []
+- id: sat-2-E658
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q04
+  source_sha256: b2fbbc76dccfe5ecb4eb5bb475392f9e971facc3877ec6538b647ed858494f42
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-d250c268-cross.md
+  findings: []
+- id: sat-2-E659
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m1-q19
+  source_sha256: 82110155733b9e7a0ae848ec29f3d5d43d12e2f42b924b17cc6267e69402abaf
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/m1-8d1c0034-cross.md
+  findings:
+  - sat-2-F421
+- id: sat-2-E660
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m1-q19
+  source_sha256: ac749f8d5369e4a268609b7ff652726d6b87b972deada54831ac4b946919269e
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/m1-da89dd02-cross.md
+  findings: []
+- id: sat-2-E661
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q20
+  source_sha256: 1f5cc91fcf3377d7f4f95f5e8cee1494ee2d1a31f22e43fc54fff0b3c11595a7
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-da89dd02-cross.md
+  findings: []
 findings:
 - id: sat-2-F001
   item: sat-2-r1-q02
@@ -15674,7 +15876,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D is directly cued by “restore the original waiting hall” and a closing definition. The two
-    cues make the frozen hard item a root match. Rechecked in sat-2-E511.
+    cues make the frozen hard item a root match. Rechecked in sat-2-E658.
 - id: sat-2-F026
   item: sat-2-r2-upper-q05
   kind: rationale
@@ -15812,7 +16014,7 @@ findings:
   status: fixed
   summary: C matches the past-tense account of the survey. A requires a shift to a present-day protocol
     that the text never establishes. The task is verb form and tense in a boundaries slot. Rechecked in
-    sat-2-E540.
+    sat-2-E657.
 - id: sat-2-F048
   item: sat-2-r2-lower-q17
   kind: clue
@@ -15907,7 +16109,7 @@ findings:
   status: fixed
   summary: A agrees with “plants” and reports production by a past endpoint. Every distractor already
     fails plural agreement, so the hard item never requires the advertised tense distinction. Rechecked
-    in sat-2-E634.
+    in sat-2-E661.
 - id: sat-2-F063
   item: sat-2-r2-upper-q21
   kind: duplicate
@@ -16180,7 +16382,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B and keyed C both join the two ledger clauses. The B rationale says “comma alone,” though
-    the actual choice has comma + and. Compare r1-q19. Rechecked in sat-2-E540.
+    the actual choice has comma + and. Compare r1-q19. Rechecked in sat-2-E657.
 - id: sat-2-F105
   item: sat-2-r2-lower-q18
   kind: figure
@@ -16243,7 +16445,7 @@ findings:
   kind: rationale
   status: fixed
   summary: A correctly supplies the past perfect for leaf production by the end of the week. Greenhouse
-    botany conflicts with the humanities subject tag. Rechecked in sat-2-E634.
+    botany conflicts with the humanities subject tag. Rechecked in sat-2-E661.
 - id: sat-2-F115
   item: sat-2-r2-upper-q21
   kind: rationale
@@ -16429,7 +16631,7 @@ findings:
   kind: rationale
   status: fixed
   summary: A already contains the comma its rationale says is missing. Both A's comma plus 'and' and C's
-    semicolon correctly join the ledger descriptions. Rechecked in sat-2-E540.
+    semicolon correctly join the ledger descriptions. Rechecked in sat-2-E657.
 - id: sat-2-F145
   item: sat-2-r2-lower-q18
   kind: rationale
@@ -16478,7 +16680,7 @@ findings:
   kind: clue
   status: fixed
   summary: A gives a completed total by 1942. D also fits if the final lecture was part of finishing the
-    five-season run. The passage does not independently fix when those seasons ended. Rechecked in sat-2-E634.
+    five-season run. The passage does not independently fix when those seasons ended. Rechecked in sat-2-E661.
 - id: sat-2-F153
   item: sat-2-r2-upper-q21
   kind: scope
@@ -16618,13 +16820,13 @@ findings:
   kind: scope
   status: fixed
   summary: A repeats the earlier-event past perfect from Forms 1, 3 and 5. The explicit 1940 ending and
-    1941 conversion narrow this hard slot to one local tense distinction. Rechecked in sat-2-E634.
+    1941 conversion narrow this hard slot to one local tense distinction. Rechecked in sat-2-E661.
 - id: sat-2-F175
   item: sat-2-m1-q01
   kind: rationale
   status: fixed
   summary: A = 3. The graph lets a reader read the axis crossing directly, while the text gives endpoints
-    and the x-intercept, requiring extra algebra. Rechecked in sat-2-E470.
+    and the x-intercept, requiring extra algebra. Rechecked in sat-2-E650.
 - id: sat-2-F176
   item: sat-2-m1-q02
   kind: scope
@@ -16642,7 +16844,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B = 5/13. q19 repeats angle A, the 5–12–13 lengths and the two sine/cosine choices. The bold
-    SVG title overruns its 280 px viewport. Rechecked in sat-2-E351.
+    SVG title overruns its 280 px viewport. Rechecked in sat-2-E654.
 - id: sat-2-F179
   item: sat-2-m1-q05
   kind: rationale
@@ -16720,7 +16922,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: B = 12/13. This repeats q04’s 5–12–13 angle-A sine task with the legs swapped. The title is
-    clipped, and the hard M-GT-02 item tests a direct trig ratio. Rechecked in sat-2-E364.
+    clipped, and the hard M-GT-02 item tests a direct trig ratio. Rechecked in sat-2-E660.
 - id: sat-2-F192
   item: sat-2-m1-q20
   kind: scope
@@ -17023,7 +17225,7 @@ findings:
   kind: ambiguity
   status: fixed
   summary: A and B are both standard. With present-tense 'writes', simple past completed reports the finished
-    event, whose order is established by the dates. The rationale does not eliminate B. Rechecked in sat-2-E634.
+    event, whose order is established by the dates. The rationale does not eliminate B. Rechecked in sat-2-E661.
 - id: sat-2-F240
   item: sat-2-r2-lower-q04
   kind: rationale
@@ -17687,7 +17889,7 @@ findings:
   status: fixed
   summary: Literal C leaves a space before the semicolon. D supplies a grammatical because-clause once
     spacing is fixed, and the support quote includes the absent phrase ‘its pages are numbered.’ Rechecked
-    in sat-2-E540.
+    in sat-2-E657.
 - id: sat-2-F341
   item: sat-2-r2-lower-q22
   kind: rationale
@@ -17699,7 +17901,7 @@ findings:
   kind: rationale
   status: fixed
   summary: A correctly places completion before the 1941 opening. Two support entries quote absent wording
-    about a ‘last surviving program’ and ‘When the clinic opened in 1941.’ Rechecked in sat-2-E634.
+    about a ‘last surviving program’ and ‘When the clinic opened in 1941.’ Rechecked in sat-2-E661.
 - id: sat-2-F343
   item: sat-2-r2-upper-q21
   kind: figure
@@ -17745,7 +17947,7 @@ findings:
   status: fixed
   summary: A places completion before the clinic opening. The explanation for D incorrectly says “would
     complete” places completion after the opening, though the by-clause supplies a deadline. Rechecked
-    in sat-2-E634.
+    in sat-2-E661.
 - id: sat-2-F350
   item: sat-2-r2-upper-q21
   kind: scope
@@ -17779,7 +17981,7 @@ findings:
   status: fixed
   summary: A repeats q22’s “by the time” plus earlier completion solution and resembles sat-3-r2-lower-q20.
     Keep the hall records and test a present counterfactual. In the current explanation, B shifts to the
-    narrator’s future and D lacks a prospective anchor. Rechecked in sat-2-E634.
+    narrator’s future and D lacks a prospective anchor. Rechecked in sat-2-E661.
 - id: sat-2-F355
   item: sat-2-r2-upper-q21
   kind: duplicate
@@ -17882,7 +18084,7 @@ findings:
   status: fixed
   summary: A and D both fit. “Today” anchors the hypothetical condition, while “this year” allows D to
     place the presentation earlier in the year. The sixth-season count and the lowercase duplicate support
-    quote need repair. Rechecked in sat-2-E634.
+    quote need repair. Rechecked in sat-2-E661.
 - id: sat-2-F371
   item: sat-2-r2-upper-q21
   kind: figure
@@ -17909,7 +18111,7 @@ findings:
   status: fixed
   summary: A is intended. The 1941 record establishes historical conversion, while the rationale claims
     documented present use. The completed sentence leaves “this year” and “in progress” poorly anchored.
-    Establish a current scene and clarify the ongoing result. Rechecked in sat-2-E634.
+    Establish a current scene and clarify the ongoing result. Rechecked in sat-2-E661.
 - id: sat-2-F375
   item: sat-2-r2-upper-q03
   kind: rationale
@@ -18050,7 +18252,7 @@ findings:
   status: fixed
   summary: A supplies the ongoing hypothetical result and agrees with nurses. The option's 'in the clinic’s
     current records' is illogical as the setting for staff actively reviewing a sheet, and the two halves
-    read as unrelated. Rechecked in sat-2-E634.
+    read as unrelated. Rechecked in sat-2-E661.
 - id: sat-2-F396
   item: sat-2-r2-upper-q23
   kind: duplicate
@@ -18113,7 +18315,7 @@ findings:
   status: fixed
   summary: A has the ongoing conditional and agrees with “two nurses.” The student choices say “seeing
     patients.” All four keyed rationale entries instead quote “reviewing,” and A describes a clinic-records
-    clause. Rechecked in sat-2-E634.
+    clause. Rechecked in sat-2-E661.
 - id: sat-2-F405
   item: sat-2-r2-upper-q23
   kind: rationale
@@ -18190,3 +18392,39 @@ findings:
   summary: D is uniquely logical. Every insertion leaves “With” incorrectly capitalized after a comma,
     and the stem names a link already stated before the blank. Lowercase “with” and ask about the link
     from new stops to advance deposits. Rechecked in sat-2-E646.
+- id: sat-2-F416
+  item: sat-2-r2-lower-q16
+  kind: clue
+  status: fixed
+  summary: C is correct, but upper q17 repeats the conservator’s examination under magnification and displays
+    the lower item’s missing comma in three choices. Rechecked in sat-2-E657.
+- id: sat-2-F417
+  item: sat-2-m1-q04
+  kind: figure
+  status: fixed
+  summary: B = 20/29. A is cosine, C tangent, D reciprocal sine. The 20–21–29 diagram supplies the missing
+    leg needed by sat-4-m2-upper-q20. Rechecked in sat-2-E654.
+- id: sat-2-F418
+  item: sat-2-m2-lower-q09
+  kind: rationale
+  status: fixed
+  summary: B = 41. A subtracts, C adds, D omits the square root. The 9–40–41 calculation is the exact
+    intermediate needed by sat-2-m2-upper-q09. Rechecked in sat-2-E656.
+- id: sat-2-F419
+  item: sat-2-r2-lower-q16
+  kind: rationale
+  status: fixed
+  summary: C correctly closes the introductory modifier. Form 2 R1 q16 already gives the same punctuation
+    decision with the identical four marks reordered. Rechecked in sat-2-E657.
+- id: sat-2-F420
+  item: sat-2-m2-lower-q09
+  kind: rationale
+  status: fixed
+  summary: B is correct and the rationale computes 119 for option C. The keyed distractor note gives 49.
+    Replace it with 20 + 99 = 119. Rechecked in sat-2-E656.
+- id: sat-2-F421
+  item: sat-2-m1-q19
+  kind: scope
+  status: fixed
+  summary: B is 70°, and every distractor calculation checks. The frozen hard slot asks for one direct
+    corresponding-angle match and subtraction of the two visible givens from 180°. Rechecked in sat-2-E660.

@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-3-r1-q16",
+    "item_hash": "21237c4606abb664fdb6621fa9e86da0b1b8548fbaf8c10ab61ca0e02142da59",
+    "slot_hash": "68b23ee41738293deb1053c305fbb6c093356eb6acabae1eb111b48f51ee3aca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8d1c00341af531039c62f0b9ac7595a7209b4452",
+    "verdict": "revise",
+    "note": "D is sound. Same-module sat-3-r1-q19 repeats the A comma splice, B semicolon before a subordinate clause, C missing independent clause, and D as the only valid join.",
+    "findings": [
+      "Rework the option set of sat-3-r1-q16 so its A–D elimination pattern differs from sat-3-r1-q19, including replacing at least one repeated error and changing its position."
+    ]
+  }
+]
