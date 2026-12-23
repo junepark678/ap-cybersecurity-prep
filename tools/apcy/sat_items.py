@@ -30,6 +30,7 @@ from apcy import bc_items as bc
 from apcy import sat_blueprint_constants as K
 from apcy import sat_clues, sat_figures
 from apcy.blueprint import schema_violations
+from apcy.mathtex import MathProblem, split_math
 from apcy.package import canonical_json
 from apcy.rulelib import Violation
 from apcy.versioned import enterable_numeric_key, numeric_key_value
@@ -239,7 +240,14 @@ def _payload_strings(value: Any, path: str) -> list[tuple[str, str]]:
 def _unresolved_parameter_rules(item: dict[str, Any]) -> list[Violation]:
     """Reject template markers in authored content while allowing bindings and comparisons."""
     fields = (
-        "passage", "stem", "rationale", "options", "key", "support", "calculator_path", "figure"
+        "passage",
+        "stem",
+        "rationale",
+        "options",
+        "key",
+        "support",
+        "calculator_path",
+        "figure",
     )
     found = []
     for field in fields:
@@ -1186,20 +1194,14 @@ def passage_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     passage = item["passage"]
     blocks: list[dict[str, Any]] = []
     if passage["kind"] == "text":
-        blocks += [
-            {"type": "paragraph", "text": _project_math_text(p)} for p in passage["paragraphs"]
-        ]
+        blocks += [{"type": "paragraph", "text": p} for p in passage["paragraphs"]]
     elif passage["kind"] == "paired-text":
         for text in passage["texts"]:
             blocks.append({"type": "paragraph", "text": text["label"]})
-            blocks += [
-                {"type": "paragraph", "text": _project_math_text(p)} for p in text["paragraphs"]
-            ]
+            blocks += [{"type": "paragraph", "text": p} for p in text["paragraphs"]]
     else:
-        blocks.append({"type": "paragraph", "text": _project_math_text(passage["lead"])})
-        blocks += [
-            {"type": "paragraph", "text": _project_math_text("• " + n)} for n in passage["notes"]
-        ]
+        blocks.append({"type": "paragraph", "text": passage["lead"]})
+        blocks += [{"type": "paragraph", "text": "• " + n} for n in passage["notes"]]
     if "table" in passage:
         table = passage["table"]
         blocks.append(
@@ -1234,51 +1236,47 @@ def stem_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
         if block["type"] == "figure":
             blocks.append(figure_block(item, base))
         else:
-            projected = dict(block)
-            if projected["type"] == "paragraph":
-                projected["text"] = _project_math_text(projected["text"])
-            elif projected["type"] in ("math-inline", "math-display"):
-                projected["tex"] = _project_math_formula(projected["tex"])
-            blocks.append(projected)
+            blocks.append(dict(block))
     return blocks
 
 
-_PLAN_MATH_DELIMITED = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
 _PLAN_MATH_CHARS = str.maketrans(
-    {"−": "-", "²": "^2", "°": r"^\circ", "±": r"\pm", "*": r"\times{}"}
+    {"−": "-", "²": "^2", "°": r"^{\circ}", "±": r"\pm{}", "*": r"\times{}"}
 )
+_PLAN_TEXT_LITERAL = re.compile(r"(\\text\s*\{[^{}]*\})")
 
 
 def _project_math_formula(tex: str) -> str:
-    """Normalize equivalent Unicode and ASCII symbols for the plan compiler's TeX subset."""
-    return tex.translate(_PLAN_MATH_CHARS)
+    """Map equivalent operator spellings without translating literal text in a formula."""
+    parts = _PLAN_TEXT_LITERAL.split(tex)
+    parts[::2] = [part.translate(_PLAN_MATH_CHARS) for part in parts[::2]]
+    return "".join(parts)
 
 
 def _project_math_text(text: str) -> str:
-    """Normalize supported symbols only inside delimited formulas in projected prose."""
-    return _PLAN_MATH_DELIMITED.sub(
-        lambda match: (
-            match.group(0)[:2]
-            + _project_math_formula(
-                match.group(1) if match.group(1) is not None else match.group(2)
-            )
-            + match.group(0)[-2:]
-        ),
-        text,
-    )
+    """Preserve prose, delimiters and any malformed spans for the compiler's diagnostics."""
+    spans = split_math(text)
+    if isinstance(spans, MathProblem) or not spans:
+        return text
+    pieces = []
+    previous = 0
+    for _, tex, start in spans:
+        pieces.append(text[previous : start + 2])
+        pieces.append(_project_math_formula(tex))
+        previous = start + 2 + len(tex)
+    return "".join(pieces) + text[previous:]
 
 
 def _project_plan_value(value: Any) -> Any:
-    """Normalize delimited formulas throughout the derived plan, without editing source records."""
+    """Translate math only on export. Sealed student packets use the original blocks."""
     if isinstance(value, str):
         return _project_math_text(value)
     if isinstance(value, list):
         return [_project_plan_value(child) for child in value]
     if isinstance(value, dict):
-        projected = {name: _project_plan_value(child) for name, child in value.items()}
-        if projected.get("type") in ("math-inline", "math-display"):
-            projected["tex"] = _project_math_formula(projected["tex"])
-        return projected
+        if value.get("type") in ("math-inline", "math-display"):
+            return {**value, "tex": _project_math_formula(value["tex"])}
+        return {name: _project_plan_value(child) for name, child in value.items()}
     return value
 
 
@@ -1386,13 +1384,11 @@ def plan_source(
             if "passage" in item:
                 entry["passage"] = passage_blocks(item, base)
             if slot["format"] == "choice-4":
-                entry["options"] = [
-                    _project_math_text(item["options"][letter]) for letter in LETTERS
-                ]
+                entry["options"] = [item["options"][letter] for letter in LETTERS]
                 key: Any = item["key"]
             else:
                 key = item["key"][0] if len(item["key"]) == 1 else list(item["key"])
-            entries.append(entry)
+            entries.append(_project_plan_value(entry))
             if not slot["pretest"]:
                 # A pretest question is presented and not scored: the package carries no key for
                 # it (the compiler's `keys.mismatch` rule), while the record keeps its key and
@@ -1452,7 +1448,7 @@ def plan_source(
         "slots": plan_slots,
         "modules": modules,
     }
-    write_json(out / "plan.json", _project_plan_value(plan))
+    write_json(out / "plan.json", plan)
     return out
 
 
