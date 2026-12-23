@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-lower-q13",
+    "item_hash": "86afc930d5b20e9e45849d894e1696bc5ea634c8d0c1aae6a8e8b035c4a1f489",
+    "slot_hash": "65453cac1d11f8491baa2555753109fc74b7020caba420feb0fe20c65d7f1d46",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "C. On-time shares are Bayview 90%, Maple 75%, and Glenwood 80%. The accessible table gives the needed counts. A takes the raw maximum, B asserts a tie, and D takes the middle share.",
+    "findings": []
+  }
+]

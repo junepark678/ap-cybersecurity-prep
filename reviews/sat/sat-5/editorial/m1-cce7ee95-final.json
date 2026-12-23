@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-5-m1-q22",
+    "item_hash": "44f3e2b1b6df0edd9b079fbb5bb2ef4b0fd8ebba818b0b7852875b3dc0bab1fe",
+    "slot_hash": "56f4a8c55fca3749385a78cc2114939f156b54c4e22e8702e2925b2c96ebee6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "cce7ee9559d83a61b4456c1595aac9979352c7ad",
+    "verdict": "revise",
+    "note": "D is correct: y=4, x=7, xy=28. Direct substitution and simple arithmetic underfill the hard slot. C copies 26, so its subtraction error label is inaccurate.",
+    "findings": [
+      "Increase the reasoning demand within M-A-04 for the frozen hard slot. Require students to derive a useful relation before solving, then rebuild the distractors from distinct error paths.",
+      "If retaining C = 26, label its error as copying the right-hand constant and keep the explanation aligned with that label."
+    ]
+  }
+]

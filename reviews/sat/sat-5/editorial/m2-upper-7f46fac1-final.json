@@ -1,0 +1,17 @@
+[
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "e2ac119d3f7456feb9a2df0cec501f20b3e14b3754f42c17e4dd67bf98e6dd87",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "7f46fac106606e4f75a6ac5246e99a50e205a824",
+    "verdict": "revise",
+    "note": "The plotted line gives x=−4 at y=14. The text alternative omits that the graph is straight, leaving the input at y=14 undetermined from the supplied coordinates.",
+    "findings": [
+      "State in the alt text and long description that the graph is a straight line segment. Retain the endpoints and marked coordinates so text-only readers can infer the input at y=14."
+    ]
+  }
+]

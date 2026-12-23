@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 2973694e576b77b895417a9e4c4e86a667e98381cf84d6fc669ab0699802b08f
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The printed ledger did not immediately replace the handwritten method; supplant means replace."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The dome catches orange light, so its surface seems to glow."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Shared materials cannot establish the identity of the maker."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The trigger occurs consistently within a narrow sensor range, supporting dependable; calibration has not been checked."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The rain initially hinders the group, but the market offers an unexpectedly comfortable pause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The text identifies flooding, explains why curbs were raised, and reports fewer flooded homes afterward."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "The educator values makers’ voices but favors audio that directs attention back to the object."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Vera adjusts the light in the surroundings and remains with the seals during the outage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Coated panels warmed by 6°C versus 11°C, while both groups subsequently cooled about 3°C."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "The passage says the high-resolution scans make faint marks legible and permit comparisons of reasons across decades."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The maps revealed drainage and runoff risks, prompting a design with a planted basin and narrow paths."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Alder increased from 12 to 21, a gain of 9; Birch increased from 12 to 19, a gain of 7."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Bayview returned 180 of 200 on time, or 90%, versus 75% at Maple and 80% at Glenwood."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "Their request to check storage conditions suggests they consider those conditions a possible cause of slow germination."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The paired construction is between her finger and the clay, with no intervening punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "A colon follows the complete clause and introduces the list of three details."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "A comma and coordinating conjunction join the two independent clauses."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "C"
+  reasoning: "The plural subject images takes the plural verb help."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "After recommends that, the standard mandative form is the base verb submit."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "C"
+  reasoning: "The passive construction was revised uses the past participle."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The counterfactual past condition uses inverted past perfect: Had the mesh kept the chart in position, the team would have recommended it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "The final sentence draws a conclusion from the survival counts, so Thus fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "Reduced strain and flat pages are presented as results of using the cradle."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Nevertheless signals that the design needed revision despite passing the initial fit and folding tests."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "The choice combines rainfall interception and infiltration with the cooling effect of shade on pavement."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "The sentence explicitly connects inland farms to East Junction and explains transfer of grain from barges to trains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "The enlarged face and illuminated numerals address visibility from the platforms, including after sunset."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

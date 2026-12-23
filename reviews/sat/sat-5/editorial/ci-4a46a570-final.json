@@ -1,0 +1,43 @@
+[
+  {
+    "item": "sat-5-r1-q14",
+    "item_hash": "0c6f782a9f3743f924e9b1e499b06a69d14642cf642b235a6cf7f9f34214ba9a",
+    "slot_hash": "8f50c727b60c0f75471938f9ec73a4e41347789a71ee378eb2e75e06399b748f",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "revise",
+    "note": "D matches the final sentence, which explicitly reports Clara’s inference. The item currently rewards retrieval under RW-I-02.",
+    "findings": [
+      "Remove Clara’s stated conclusion. Keep the margins and the review’s evidence of annotating and sharing, then have students infer the new social use."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q02",
+    "item_hash": "654677130e0cfca290910e646ebae69d5e70ea6f25d05e6a427e78f8743f70c5",
+    "slot_hash": "33bfd210fcbf99f5ab92dba542f7bb6e05ad6f2cb72758f44284457ec6fa4ab5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "A precisely describes an adjustable layout with the order preserved. The gloss makes the easy item direct. B concerns duration, C decoration and D clarity.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q08",
+    "item_hash": "4b9eaadda59289fa116d043d259c17d9a4da9c557d315668dad953c56a225ca0",
+    "slot_hash": "fd4978d8e68ec01fcf962de6a156267f4c1e08973a8c2f2ee6eb5f90b3e41fa2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "4a46a57060898090b2c154d431f984f87e91b4e0",
+    "verdict": "pass",
+    "note": "D retrieves the action before Niko arrives, fitting RW-I-01. A misstates what was marked. B and C both invoke earlier reliance on Niko, a minor distractor overlap.",
+    "findings": []
+  }
+]

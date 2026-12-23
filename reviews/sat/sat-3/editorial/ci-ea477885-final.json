@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-r2-upper-q10",
+    "item_hash": "406d31f2614fe925b543ace7257f1a5f88548bf434ed811e521dfde00003b301",
+    "slot_hash": "edca633d52e1a828477f2b5004035b1130284320f0c5420b87cbd7b65fb115a3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "ea477885aec4b04c8bc8cd55e585cfc2aa97d9c5",
+    "verdict": "pass",
+    "note": "B directly tests the full-group mean over three weeks. A measures height, C selects a subset, and D gives a range. The control and outcome are specified, and the evidence task fits easy RW-I-03.",
+    "findings": []
+  }
+]

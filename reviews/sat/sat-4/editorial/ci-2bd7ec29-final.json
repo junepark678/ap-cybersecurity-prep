@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r2-upper-q09",
+    "item_hash": "ac5fc5561fd8942b0b4325cd471d815b4073c478034edc8bf0c4c9e381aab6e1",
+    "slot_hash": "fca801b2df965242e90b27abef7c5dd8f0d991bfcd404b863ff8c6ae6903f0d3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "2bd7ec290adf9e75b2865b80631f02aa87149af6",
+    "verdict": "pass",
+    "note": "A retains both within-soil results and the full sand replication. B adds an unsupported soil contrast, C drops the clay compound response, and D drops the replicated root result. Closest peers supply none of these outcomes.",
+    "findings": []
+  }
+]

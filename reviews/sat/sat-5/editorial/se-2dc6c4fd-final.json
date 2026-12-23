@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-r2-upper-q15",
+    "item_hash": "7d8e5a6bae945f50c864e676e15346a2000771dbd896cea2daa1a613f53f1f8a",
+    "slot_hash": "75538b22e786bca2f26eeade1950c7fefbb9773f672e884377f66b36175aa90a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "2dc6c4fd2157b397b8051fe198a3f0d6f359c3b6",
+    "verdict": "pass",
+    "note": "A introduces the clause specifying the recorded pattern. B splices independent clauses, C introduces an unattached interrogative, and D leaves “plants” lowercase. The direct clause boundary fits easy RW-S-01.",
+    "findings": []
+  }
+]

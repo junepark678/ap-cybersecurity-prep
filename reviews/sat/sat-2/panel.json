@@ -901,19 +901,19 @@
   ]
  },
  "sat-2-m2-upper-q10": {
-  "hash": "5081946da172ee2292bb2cf5d4d4432709f32d0d4a3eea6ad5d526f0b61a62de",
+  "hash": "b7cbfd052a323e0dad5a6039eb59164affac8f7da2967ce02fd60b5a92aad9c5",
   "votes": [
    [
     2,
-    "The symmetry cue guides students to reflect the marked input across an off-center vertex and then sum three signed coordinates."
+    "Reflect x = -4 across x = -1 to find the unseen input, then add all three x-values."
    ],
    [
     2,
-    "Reflects the marked input across the axis of symmetry and sums three coordinates."
+    "Use symmetry about the vertex to find the other input, then sum three coordinates."
    ],
    [
     2,
-    "Reflect the marked input across the vertex's vertical axis, then add the resulting input and the two given x-coordinates."
+    "Reflect the marked input across the vertex axis, then add both inputs and the vertex input."
    ]
   ]
  },
@@ -1224,19 +1224,19 @@
   ]
  },
  "sat-2-r1-q07": {
-  "hash": "f37c232e5de76a582a262e662f6744de6ccbe1fbb04fa96afd91cecb654045be",
+  "hash": "310b0aafe2d782b9eb656419cd759a4e8ec4688e7383b569f02408d2b04cc51e",
   "votes": [
    [
     2,
-    "Closely matched summaries require checking both the limits of relabeling and the separate roles of trays and records."
-   ],
-   [
-    3,
-    "Track the distinct roles and limits of labels, trays, and catalog records across close choices."
+    "Two choices describe the same sequence, so students must distinguish what the catalog establishes from what the curator observes."
    ],
    [
     2,
-    "Track what each change accomplished and distinguish what the catalog records from what curators compare."
+    "Track the sequence and distinguish catalog provenance from visual comparison."
+   ],
+   [
+    2,
+    "Track two storage changes and distinguish catalog provenance from visual comparison."
    ]
   ]
  },
@@ -1394,19 +1394,19 @@
   ]
  },
  "sat-2-r1-q17": {
-  "hash": "13e114ea223bd083d0a9a5aa6b204f80f251232cfd6c029cbc6156688e684657",
+  "hash": "09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0",
   "votes": [
    [
     1,
-    "The familiar “each of” construction takes a singular verb despite the intervening plural noun."
+    "Three earlier role and occupation pairs model the comma after tenant."
    ],
    [
-    1,
-    "Agree the singular verb with each schedule."
+    2,
+    "Recognize commas within a semicolon-separated series"
    ],
    [
-    1,
-    "Matches the verb to the singular subject despite the intervening plural noun."
+    2,
+    "Distinguish the occupation comma from separators between list items."
    ]
   ]
  },
@@ -1428,36 +1428,36 @@
   ]
  },
  "sat-2-r1-q19": {
-  "hash": "9d55d4480cde54ee6b26da098c6618552a0de96451ffcad4b385aecf184dbf75",
+  "hash": "0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c",
   "votes": [
    [
     1,
-    "Two complete clauses can be joined using the standard comma and coordinating conjunction."
+    "Removing the other subject makes the required pronoun case clear."
    ],
    [
     1,
-    "Join two independent clauses with a coordinating conjunction."
+    "Choose the subject pronoun in a compound subject."
    ],
    [
     1,
-    "Uses a coordinating conjunction and comma to join independent clauses."
+    "Choose the subject pronoun in a compound subject."
    ]
   ]
  },
  "sat-2-r1-q20": {
-  "hash": "18b6d1d0b7df7e229a7952001ea443cd6b32a6f757dad8383078cd2795e58ace",
+  "hash": "e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62",
   "votes": [
    [
     1,
-    "The opening “Although” clause requires a comma before the main clause."
+    "Only the curator can logically perform the opening inventory check."
    ],
    [
     1,
-    "Use a comma after an introductory dependent clause."
+    "Recognize the introductory modifier’s actor"
    ],
    [
     1,
-    "Punctuates an introductory subordinate clause."
+    "Match the introductory checking phrase to the curator."
    ]
   ]
  },
@@ -1496,19 +1496,19 @@
   ]
  },
  "sat-2-r1-q23": {
-  "hash": "905b49aec7bc8d4a0b68e2141d853834ab8742b3b01c65d8f0364a010c8554ce",
+  "hash": "a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750",
   "votes": [
    [
     1,
-    "The immediately preceding timing pattern directly suggests a change in inspectors’ travel."
+    "The timing of rail arrivals directly supports the final inference."
    ],
    [
-    2,
-    "Infer a possible change in travel mode without claiming inspection outcomes."
+    1,
+    "Choose the inference transition from the rail evidence"
    ],
    [
-    2,
-    "Draws a bounded inference about inspectors' travel from the timing of the recorded rail arrivals."
+    1,
+    "Connect the timing of rail arrivals to the concluding inference."
    ]
   ]
  },
@@ -1717,36 +1717,36 @@
   ]
  },
  "sat-2-r2-lower-q09": {
-  "hash": "8367bfea5e19275ccd401da9e8118b145c02d1eb42cfdb9755e8e5f83a94b6dd",
+  "hash": "8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b",
   "votes": [
    [
-    2,
-    "Distinguish a plausible grant effect from the fuller documented association and possible selection differences."
+    1,
+    "The passage explicitly gives both the survival gap and a possible prior difference."
    ],
    [
     2,
-    "Distinguish the observed association from possible selection effects."
+    "Distinguish association from a causal explanation"
    ],
    [
-    3,
-    "Distinguishes a supported association with plausible confounding from a tempting qualified claim of a grant effect."
+    2,
+    "Preserve the survival association and recognize possible selection effects."
    ]
   ]
  },
  "sat-2-r2-lower-q10": {
-  "hash": "41afb169500c4da852fee99d9870101837a7ce5bb7b5ae1a29df482f4b4baaea",
+  "hash": "e25f73a40a9e6325d30510507ec21c1413357b789ba8283f0a45510cf89c3f72",
   "votes": [
    [
     1,
-    "Only one result directly compares residue in the two groups at the requested time."
+    "The rinse hypothesis calls for a direct comparison of salt residue in the two groups after three cycles."
    ],
    [
     1,
-    "Identify the treatment-control comparison after repeated rinses."
+    "Identify lower residue versus matched controls after repeated rinses."
    ],
    [
     1,
-    "Match the proposed delayed effect to the residue comparison after repeated rinsing."
+    "Identify the result with less residue in rinsed fragments than in matched controls."
    ]
   ]
  },
@@ -1870,19 +1870,19 @@
   ]
  },
  "sat-2-r2-lower-q18": {
-  "hash": "9ac34a5b59137d916c4696e4fcd3c73fabe8a714bbdaed1d4b57d1233967192b",
+  "hash": "6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be",
   "votes": [
    [
+    1,
+    "The two complete actions clearly need a clause boundary after gauge."
+   ],
+   [
+    1,
+    "Separate independent clauses with a semicolon"
+   ],
+   [
     2,
-    "Check which noun underwent equilibration and give the introductory clause a subject distinct from the main actor."
-   ],
-   [
-    1,
-    "Choose the introductory clause that correctly identifies the samples."
-   ],
-   [
-    1,
-    "Uses an introductory clause with an explicit subject to attach the action to the samples."
+    "Recognize an introductory phrase and two independent clauses."
    ]
   ]
  },
@@ -1955,19 +1955,19 @@
   ]
  },
  "sat-2-r2-lower-q23": {
-  "hash": "eaf4368dc7c1616cf03570a23ec88146cf1cc10139c209b4196e038b552434cb",
+  "hash": "63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c",
   "votes": [
    [
     1,
-    "The before-and-after observations directly support a cautious claim about finding the map."
+    "The recommendation follows directly from visitors finding the map more easily."
    ],
    [
     1,
-    "Infer a cautious practical conclusion from the observed improvement."
+    "Identify a conclusion transition"
    ],
    [
-    2,
-    "Infer a limited practical benefit from the visitor observations and keep the recommendation within that evidence."
+    1,
+    "Recognize that the recommendation follows from the visitor observations."
    ]
   ]
  },
@@ -2057,19 +2057,19 @@
   ]
  },
  "sat-2-r2-upper-q02": {
-  "hash": "7f329e6029e831355a8a473377f35e65ae6f99dd3ab821542f791436e6a96ecc",
+  "hash": "9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1",
   "votes": [
    [
     2,
-    "The shared place names call for distinguishing independent confirmation from simply adding information."
+    "The repeated cove names signal agreement, but distinguishing corroborative from supplementary requires precise vocabulary."
+   ],
+   [
+    1,
+    "Recognizing corroborative as confirming agreement requires a straightforward vocabulary choice."
    ],
    [
     2,
-    "Identify agreement between independent records as corroboration."
-   ],
-   [
-    2,
-    "Recognizes independent agreement as confirmation of a specific detail."
+    "Requires knowing that corroborative means confirming and distinguishing it from supplementary."
    ]
   ]
  },
@@ -2159,36 +2159,36 @@
   ]
  },
  "sat-2-r2-upper-q08": {
-  "hash": "fc3a15e0f9a571f607166070f81b3bad2dd22ebf8697176e2b06e5f218e56b73",
+  "hash": "83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce",
   "votes": [
    [
     1,
-    "The reported debate directly describes the two interpretations of keeping the promise."
+    "The storm and ensuing debate dominate the story, with the ledger a minor detail."
    ],
    [
-    2,
-    "Infer uncertainty about the promise from the audience's competing interpretations."
+    1,
+    "Summarize the shortened play and audience debate"
    ],
    [
-    2,
-    "Connects the omitted scene to the audience's competing interpretations of how the promise could be kept."
+    1,
+    "Link the storm-shortened performance to the audience debate."
    ]
   ]
  },
  "sat-2-r2-upper-q09": {
-  "hash": "8e2a5ee469a27a04e25027498360381d304da79e1cbfaacb8514ae08ec96d5dd",
+  "hash": "0e0a06e3b9ee85b048103ba172a034d914b5dc97102add156adc28e28c1f8e51",
   "votes": [
    [
     2,
-    "Use attendance to limit the vote claim and recognize that the petition note supplies neither dates nor identities."
+    "The student must limit agreement to voters and avoid assuming when the petitions appeared."
    ],
    [
-    3,
-    "Separate the vote record from undated petitions and avoid unsupported scope claims."
+    2,
+    "Separate votes actually cast from undated petitions"
    ],
    [
-    3,
-    "Separates voters from absent delegates and limits what undated petitions establish about opposition."
+    2,
+    "Limit unanimity to voters and avoid assigning dates to petitions."
    ]
   ]
  },
@@ -2278,36 +2278,36 @@
   ]
  },
  "sat-2-r2-upper-q15": {
-  "hash": "0c736079d50e8dd25e06aa78179a77009bfd67fc95642c687754084020179eb7",
+  "hash": "02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366",
   "votes": [
    [
     1,
-    "The semicolon already separates the clauses, so the contrasting transition takes a comma."
+    "A single punctuation rule applies to the speech tag interrupting one quoted sentence."
    ],
    [
     1,
-    "Choose a contrast transition with punctuation between independent clauses."
+    "Punctuate the reporting clause within an interrupted quotation."
    ],
    [
     1,
-    "Match the contrast to however and apply the standard semicolon-comma pattern."
+    "Apply the comma rule for a dialogue tag interrupting one quoted sentence."
    ]
   ]
  },
  "sat-2-r2-upper-q16": {
-  "hash": "680621d8d4d641b9f59b362c535a3fb7d4d48131848786fed35d3804a68355ae",
+  "hash": "3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93",
   "votes": [
    [
-    1,
-    "The named town identifies a single council, so only the routine possessive form is needed."
-   ],
-   [
     2,
-    "Identifies the singular council as owner and chooses its possessive form."
+    "An embedded full date requires remembering the comma after the year as well as after the day."
    ],
    [
     1,
-    "The named town identifies a single council, so the blank calls for the singular possessive."
+    "Apply commas to a complete date"
+   ],
+   [
+    1,
+    "Apply both commas in a full date within a sentence."
    ]
   ]
  },
@@ -2465,19 +2465,19 @@
   ]
  },
  "sat-2-r2-upper-q26": {
-  "hash": "9fb34fa26d1a22bd1beaeee5ddf97c3a6d978599b1f1feeccdacc9c64268a714",
+  "hash": "d560bf4bb0a1c594b1701e6a6a5fe9c55eb102f0ec7aa495914b925ef7a5ab28",
   "votes": [
    [
-    2,
-    "Combine the hole counts and experimental result while excluding unsupported claims about intent or firing."
+    1,
+    "The notes explicitly state both the hole counts and the uncertainty about intent."
    ],
    [
     2,
-    "Combine the hole counts and experimental result while preserving uncertainty about intent."
+    "Match several notes while avoiding an unsupported intent"
    ],
    [
     2,
-    "Combines artifact frequencies with the reconstruction result while preserving uncertainty about intent."
+    "Combine hole counts with the experimental result and its limit on intent."
    ]
   ]
  },

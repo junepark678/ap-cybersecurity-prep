@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: f793c756be7b33c5cf9a3dc56f3a4e278cac535bbe68ad482b97f4ec65535ea6
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The exposed pigment is newer, so dating it would make the original painting seem younger than it is."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Familiar surroundings made subtly strange by small changes feel uncanny. There is no suggestion of danger."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The same 12 kg/m advantage is a larger fraction of 10 than of 18, so the proportional advantage increased."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Setting the gallery pages aside to reread the street passages shows the reversal of what Irene formerly skimmed and valued."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The notices establish October 18 as the last crossing, supporting the first of the two conflicting accounts because the festival came later."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The designer accepts improved clarity for some viewers but questions how prior familiarity and the intended ambiguity affect the judgment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Gravel changed temperature and water retention together. Testing one variety under shelter neither isolates the mechanisms nor establishes broader effects."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "B"
+  reasoning: "Etta observes similar watering and a draft when the door opens. She plans a test of the draft hypothesis and has yet to establish causation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales increased by 26 and distinct passholders by 25. Untracked repeat purchases prevent a comparison of total distinct riders."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "More correct identifications with the second label means fewer with the paragraph alone. The study did not isolate the diagram or measure time or recall."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 versus 8 breaks and 18% versus 11% moisture. A week supplies no evidence of season-long persistence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening contributed 18 of 24 added visits, or 75%. The gap shrank from 16 to 4, exceeding the required reduction. The comparison cannot establish cause."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: [{"kind": "time", "detail": "Measured time includes local figure rendering setup and viewing."}]
+- number: 13
+  answer: "B"
+  reasoning: "She explains the compass through the story of the detour that marked its case, making those scratches a reminder of the experience."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log identifies the scheduled warning. A reused box might have an unrelated label, and the undated note and attribution cannot verify the contents."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A colon follows the complete clause and introduces the specific pattern. A period would leave the next sentence beginning with lowercase plants."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The restrictive clause through crossing modifies maps. No punctuation separates that full subject from its predicate remained in storage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes set off the inserted phrase, and the comma introduces an independent safety check as an appositive for a second test."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A semicolon separates the two independent clauses, and the interrupting word however takes a comma on either side."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The inverted subject is the singular only copy. The inspection and subsequent move occurred in the past, requiring was."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The grooves run across the block, so the relative clause needs run. The singular spacing is the main subject and takes matches."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The unreal past condition uses inverted had plus the passive been kept, since the negatives were the objects of storage."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The dated maps show different labels for the same route. Consequently introduces the inference drawn from that evidence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Despite recognizing the same scene, viewers disagreed about meaning. Even so signals this departure from the prediction."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The mixed outcomes and aggregate reporting warrant a limited conclusion. Accordingly expresses that consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The notes specify transcription and job-role tagging, which enable comparison of hiring practices across occupations."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "The combined sources support a specific contrast between the 1912 brocade train and 1928 plain cotton outfit. The 1912 diary alone omits those details."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "The invitation specifies the monthly measurements at three sites and the student role in uploading the results."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

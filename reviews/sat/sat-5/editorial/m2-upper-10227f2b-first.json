@@ -1,0 +1,7 @@
+{
+  "sat-5-m2-upper-q08": {
+    "answer": -4,
+    "reasoning": "The target is 14 inches, 4 above 10. The line falls 2 inches per unit of x, so move left 2 units from −2 to −4.",
+    "concerns": []
+  }
+}

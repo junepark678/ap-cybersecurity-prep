@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-2-r2-lower-q09",
+    "item_hash": "8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b",
+    "slot_hash": "4da76e64e1d0dcc7e023d36d9af82a65c0900b47c1c3ea79dd0a94802a19a35a",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "D captures both the survival association and the competing selection explanation. A and C claim causal certainty in opposite directions; B invents a restriction.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q08",
+    "item_hash": "83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce",
+    "slot_hash": "525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+    "verdict": "pass",
+    "note": "A connects the storm-shortened performance with the unresolved promise debate. B invents intent, C claims consensus, and D isolates documentation.",
+    "findings": []
+  }
+]

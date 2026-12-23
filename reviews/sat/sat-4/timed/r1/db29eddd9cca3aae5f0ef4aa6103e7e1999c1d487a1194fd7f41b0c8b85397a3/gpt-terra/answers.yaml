@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 0a06156bb0219044096441c5dd46ee4c943b886348c24419c281394a2d067f91
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Reducing sun exposure and moisture loss helps the plant conserve water."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "The recurring clock marks successive stages in the narrators changing attitude and thus traces it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "Adding an explanatory legend annotates the map."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "The border was added decades later, making it subsequent to the original design."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "Prior recoverable drying appears to have prepared the seedlings for later drought, consistent with acclimation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The poem lists objects, imagines their removal, and returns to the table with a different emotional sense."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "It follows the owners proposal, farmers testimony, the shorter selected route, and the panic that halted construction."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Text 2 retains the original performance while emphasizing subsequent revisions and audiences."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The room changes from feeling protective to feeling close and airless."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Violet caught more in both habitats, but different illuminated areas may explain the result."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "The minutes say delegates accepted slower collection in return for a guaranteed share for every ward."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "Cocoa husks have the fewest weeds and coolest soil, with accurate comparison to gravel."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The reductions are 42-18=24 and 20-12=8 mL; 24/42 rounds to 57% and 8/20 is 40%."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "His questions and repeated handling of the letter convey uncertainty and hesitation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "The temporal pattern may indicate temporary relief seeking, but aggregate unnamed counts cannot trace individual households."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The infinitive phrase to see expresses why visitors can check the label and needs no intervening punctuation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A comma and although introduce a dependent clause contrasting the leaf counts and areas."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A comma closes the appositive after operation and another separates the introductory because clause."
+  elapsed_seconds: 25
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Spread parallels coat and align after how to."
+  elapsed_seconds: 33
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The evaluation will take place next spring, so the future auxiliary will fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Because introduces the complete clause explaining the limited report."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "The singular subjects revision and line take makes and retains."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Taken together joins the two observations to the overall inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "As a result connects the comparison to the cautious inference drawn from it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 25
+  answer: "C"
+  reasoning: "It names the phonograph and describes the stylus tracing grooves on its rotating cylinder."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "D"
+  reasoning: "It provides the three-building location, twelve-week duration, and landfill change from 84 to 51 kilograms."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "It explains the lock moving boats between levels and contrasts closure with 146 passages after reopening."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

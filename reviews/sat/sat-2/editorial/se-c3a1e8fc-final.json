@@ -1,0 +1,117 @@
+[
+ {
+  "item": "sat-2-r1-q17",
+  "item_hash": "bf1616382817fe8f362ee34d5e76e0e846d5ed2ebecbe215254c429d6e935d7b",
+  "slot_hash": "7105019fc835b27ef4c41c0e15292850e7b9e758a3dff5091e0343a8120afdf2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "revise",
+  "note": "D is grammatical. Form 3 upper q17 repeats the same mid-sentence appositive scaffold and both one-comma omissions.",
+  "findings": [
+   "Rework the appositive position or replace the mirrored one-comma options A and B with distinct boundary errors so the Form 3 solution pattern does not transfer."
+  ]
+ },
+ {
+  "item": "sat-2-r1-q19",
+  "item_hash": "612c02c9222c4c5ac9783787cd3bbf9fa13c7ba4bd1f12903f5fd0045f99ff9e",
+  "slot_hash": "3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "pass",
+  "note": "C fits the closed date and final visit. The other tenses conflict with the completed 2021 event in this context.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q20",
+  "item_hash": "e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62",
+  "slot_hash": "6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "pass",
+  "note": "A attaches the opening modifier to the curator. B dangles it, C supplies no main clause, and D splices two independent clauses.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r1-q23",
+  "item_hash": "e6345eb2dc07893ef7cf365e15f01d47851765be38d8fedab18fb05a5183b569",
+  "slot_hash": "5832737ada959d62a1d2341d26fffd848bccd9fff5d9ae4dbd7250948b0696df",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "revise",
+  "note": "D is the supported inference, but content and choice formatting give it away without testing the assigned transition skill.",
+  "findings": [
+   "Use a common supported conclusion in all choices and vary only the transition in the same position, then revise the rationale to explain the transition relationships."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q18",
+  "item_hash": "d40fe9864b6b713d60b4a20fba3880655ef79da422e82b04ca912088be29e257",
+  "slot_hash": "a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "revise",
+  "note": "B is sound. The keyed explanation for C cites commas absent from the option, and the introductory comma is not inherently required.",
+  "findings": [
+   "For C, explain that the comma after checked interrupts the verb and its object, and that no separator follows gauge before the next clause. Update its distractor label and note.",
+   "For A, identify the comma splice as the decisive error. Describe the introductory comma in B as acceptable rather than treating omission after the short phrase as necessarily incorrect."
+  ]
+ },
+ {
+  "item": "sat-2-r2-lower-q23",
+  "item_hash": "63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c",
+  "slot_hash": "268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "pass",
+  "note": "B signals a qualified conclusion from the two weeks. The later so joins the conclusion to a separate recommendation.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-upper-q16",
+  "item_hash": "a762e1a37c303a3341776efc5de57f87d3ff5e30490557eabb11d0b1ec22def5",
+  "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "revise",
+  "note": "C works, but D can use a detached explanatory because-clause. The stem asks for Standard English and does not specify a noncausal relationship.",
+  "findings": [
+   "Replace D with an unmistakable clause-boundary error, such as two independent clauses joined by a comma alone. Update its error label and rationale."
+  ]
+ },
+ {
+  "item": "sat-2-r2-upper-q26",
+  "item_hash": "b5ab83c949a346ee27e442aef868ebb9d98f7dc9ae7e6c90628d7979e39938d9",
+  "slot_hash": "8467017d228fff4f2d1f3e5b21bb7fda7bee773d136f6270e68438a7e005d6b2",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "c3a1e8fc52996c0638dd3244538b28d74727f160",
+  "verdict": "revise",
+  "note": "B is intended, but its museum-label summary omits the noun whistles and generalizes the hole count beyond the surviving examples.",
+  "findings": [
+   "Start B with ‘Most surviving whistles have one finger hole, and a few have two.’ Preserve the qualified tone finding and say the experiment did not establish Dena’s intent."
+  ]
+ }
+]

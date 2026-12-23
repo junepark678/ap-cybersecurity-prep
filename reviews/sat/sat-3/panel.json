@@ -850,19 +850,19 @@
   ]
  },
  "sat-3-m2-upper-q07": {
-  "hash": "8ff99d95fc0f66fa77861d9545df8faba8871a5c259af33459fe44eb7bd2bd3b",
+  "hash": "dba77a8a3ee43e85f764178032d58354c146fb1e1c0a46869d1471f413f6151c",
   "votes": [
    [
     2,
-    "Read the three marked outputs, take both change magnitudes and compare them in the requested order."
-   ],
-   [
-    1,
-    "Read both changes and subtract their absolute magnitudes."
+    "Find the sizes of the drop and rise separately, then subtract the smaller change from the larger."
    ],
    [
     2,
-    "Read the three marked heights, compute both absolute changes and compare them."
+    "Find two absolute changes from the graph and compare them."
+   ],
+   [
+    2,
+    "Compute the absolute changes over two intervals, then compare their magnitudes."
    ]
   ]
  },
@@ -1207,19 +1207,19 @@
   ]
  },
  "sat-3-r1-q06": {
-  "hash": "bf67a53bf2d82a9d956ef0105e0079fcdb7d4b88e7856853d127faea8f9be9c8",
+  "hash": "2aa2f1b2672ede857e473fd9efea0e5d4c325cd7ef046ebc670b5bb283aae3d2",
   "votes": [
    [
-    3,
-    "Distinguish the examples' role in supporting the opening claim from the equally factual traffic contrast introduced at the close."
+    1,
+    "The chess games and low radios directly illustrate activity on a quiet street."
    ],
    [
     2,
-    "Relate both examples to the claim about activity on quiet streets."
+    "Connect both sound examples to the opening claim and distinguish a partial answer."
    ],
    [
     2,
-    "Connect both examples to the opening claim about activity on quiet streets and the closing distinction about steady noise."
+    "Connect both examples to the opening claim and distinguish their function from the traffic comparison."
    ]
   ]
  },
@@ -1258,19 +1258,19 @@
   ]
  },
  "sat-3-r1-q09": {
-  "hash": "8aa068ef4140e49e3103fd9dc4e35e39f1ff592da3bb4bc9906d01ad47ac4b69",
+  "hash": "fc08132b22681ceb4d0b4e322188d994241a31fe441975892befc4f0b10f8ad2",
   "votes": [
    [
     1,
-    "The final sentence directly interprets the significance of the chores."
+    "The final sentence explains how routine chores maintain the island warning system."
    ],
    [
     1,
-    "Identify the stated connection between routine maintenance and safety."
+    "Connect routine maintenance to community protection"
    ],
    [
     1,
-    "Match the conclusion's explicit connection between lighthouse chores and the warning system."
+    "Use the final sentence to link routine duties to community safety."
    ]
   ]
  },
@@ -1394,36 +1394,36 @@
   ]
  },
  "sat-3-r1-q17": {
-  "hash": "68c372dc0d3ab558dae3720baace0f78a5a72fb6466e1aa5433f560571b40b78",
+  "hash": "748ab6f5ced746eb755f149bce667c7a70ad825b6a7a01ac67b8b9b1eec17cc0",
   "votes": [
    [
     1,
-    "The stated group ownership directly determines the plural possessive form."
+    "The familiar phrase how to reproduce needs no internal punctuation."
    ],
    [
     1,
-    "Use the plural possessive for a record jointly held by several cooks."
+    "Leave the indirect question unpunctuated internally"
    ],
    [
     1,
-    "Apply the plural possessive to the cooks who share the record."
+    "Keep how directly attached to its infinitive."
    ]
   ]
  },
  "sat-3-r1-q18": {
-  "hash": "1c1003ba8fccefde81d52c24ff38a09b3a52f09375fea3f18e63eeb7c1969896",
+  "hash": "5c98b1bc5825631862e696d5cb9999b7335806b85b63b8e48f6ec2f182f923e5",
   "votes": [
    [
+    1,
+    "An opening dash clearly signals how to close the inserted list of properties."
+   ],
+   [
     2,
-    "Check paired punctuation around the modifier and the verb form required by the subject and narrative."
+    "Close the interrupting list with a matching dash"
    ],
    [
     1,
-    "Use matching commas around the interrupting modifier and a correct verb."
-   ],
-   [
-    2,
-    "Check agreement and tense on the main verb and the punctuation around the interrupting phrase."
+    "Close the inserted list with a matching dash."
    ]
   ]
  },
@@ -1445,19 +1445,19 @@
   ]
  },
  "sat-3-r1-q20": {
-  "hash": "9c243ee53bee1e7c7779b533008ea57d0fcb6afb09519f5109672980f9873fea",
+  "hash": "cd4b0df898fa53a7a8cec4fba31e95cf6b38801921a13ca13d59b9cd8cda0955",
   "votes": [
    [
     1,
-    "A routine clause boundary check connects the action to its reason."
+    "A single map calls for a singular object pronoun after enlarged."
    ],
    [
     1,
-    "Choose the sentence with a correctly attached causal clause."
+    "Select a singular object pronoun"
    ],
    [
     1,
-    "Use a subordinating conjunction to join the action to its reason."
+    "Choose the singular object pronoun for the map."
    ]
   ]
  },
@@ -1496,19 +1496,19 @@
   ]
  },
  "sat-3-r1-q23": {
-  "hash": "e2f5a4c43a2e4c96a48f82515aac476b5c8d9fc515d2d976ca8a3c0354b417ab",
+  "hash": "3294c2e768f6269c2c33f7e590baa766ce051bd338062cfc0a45f7fa669ac89a",
   "votes": [
    [
     1,
-    "The new closing image directly follows from adding the departing train."
+    "Adding a departing train directly explains the shift to movement."
    ],
    [
     1,
-    "Recognize that the new ending causes the stated result."
+    "Choose a result transition"
    ],
    [
     1,
-    "Identify the closing effect as a direct result of the poet's revision."
+    "Identify the new ending as a result of adding the departing train."
    ]
   ]
  },
@@ -1700,19 +1700,19 @@
   ]
  },
  "sat-3-r2-lower-q08": {
-  "hash": "01623a9d78816f35fa5c07d7120436f2cfe4a79aa9a1953e032a087c5f5f0231",
+  "hash": "b551f9d8197cd8c715a92097b828e5a7b7619cbcdd2f4a67317a9c87b563e041",
   "votes": [
    [
     1,
-    "The closing sentences explicitly recount the two events on the specified morning."
+    "The final two sentences directly recount the bell and the vendors emerging."
    ],
    [
     1,
-    "Locate the explicitly stated events of the final morning."
+    "Locate the explicitly stated final events"
    ],
    [
     1,
-    "Retrieve the two actions explicitly reported for the final morning."
+    "Locate the explicit actions on the final morning."
    ]
   ]
  },
@@ -1785,19 +1785,19 @@
   ]
  },
  "sat-3-r2-lower-q13": {
-  "hash": "ce2ece42128affdde874ab18eb4302e18fbde0c3b9150995cbeba4e599b72ba6",
+  "hash": "22c4c585f853cbb0398537b82be65e3d17d84fdc51324633b89d13c3870bf1f4",
   "votes": [
    [
     1,
-    "One action directly suggests readiness to leave, while the other details give little evidence of mood."
+    "The hand on the doorknob and the question about company both suggest unease."
    ],
    [
     1,
-    "Identify the behavior most directly indicating unease."
+    "Infer apprehension from cautious behavior"
    ],
    [
-    2,
-    "Connect the visitor's simultaneous gesture and question to unease while weighing a less diagnostic departure detail."
+    1,
+    "Infer apprehension from the hand on the knob and the visitor's question."
    ]
   ]
  },
@@ -1819,36 +1819,36 @@
   ]
  },
  "sat-3-r2-lower-q15": {
-  "hash": "bb5d7c07ea27621f4b950cddea9e1faacae6afc2a578d3ec53c4ecc84f6d287d",
+  "hash": "aceb6043d3c18ddb37010b2aeced816e52774d1fe946d3d6056c98c30fbada78",
   "votes": [
    [
     1,
-    "Two nouns joined by a conjunction form the plural subject."
+    "The short subject “The word ‘ballot’” leads straight into the verb “appeared.”"
    ],
    [
     1,
-    "Use a plural verb for the compound subject."
+    "Recognize that the subject needs no punctuation before the verb."
    ],
    [
     1,
-    "Apply plural verb agreement to a subject joined by and."
+    "Recognize the quoted word as part of the subject and leave it unpunctuated."
    ]
   ]
  },
  "sat-3-r2-lower-q16": {
-  "hash": "c8e200beecbcbbc17b2b2712e262abe0624acf30880f0b9570767a02f8a800b5",
+  "hash": "9e580f51bb1eaa556506ae7c6bb9bc2a8ef6f991bc29bbf1c9851327ed140f37",
   "votes": [
    [
     1,
-    "The adjacent plural subject clearly controls the main verb."
+    "The quoted words form a direct question, fixing the mark inside the quotation."
    ],
    [
     1,
-    "Match the plural subject annotations with a plural finite verb."
+    "Place question mark inside the quotation"
    ],
    [
     1,
-    "Match the finite verb to the plural subject annotations."
+    "Place the question mark inside the quoted question."
    ]
   ]
  },
@@ -2040,19 +2040,19 @@
   ]
  },
  "sat-3-r2-upper-q01": {
-  "hash": "cd3433a3ee2b1373a2b51ee08c60fe78ba64807029075062c933421c970beb34",
+  "hash": "8f8d431080c89040ffa4d16bec534816b8361552caf545f58a8532bc38e42e19",
   "votes": [
    [
     1,
-    "The early leaf response provides a clear positive clue about research usefulness."
-   ],
-   [
-    2,
-    "Infer the pulse's research value from the early difference in leaf development."
+    "Faster ice release and the need for outdoor tests directly signal cautious optimism."
    ],
    [
     1,
-    "Match the favorable description to the stated use for studying early changes."
+    "Choose the word matching encouraging preliminary results and the need for further tests."
+   ],
+   [
+    1,
+    "Faster ice release and pending outdoor tests directly cue a favorable but tentative judgment."
    ]
   ]
  },
@@ -2159,53 +2159,53 @@
   ]
  },
  "sat-3-r2-upper-q08": {
-  "hash": "0c0407b78e62e108f53979ce5a992fdf2ece447b6ecd96f70f0abdf973c23198",
+  "hash": "6d434bdf6f2d4d85cae0fcc8bbc4d1dbcabf844e598d3b66d5189ace2067b654",
   "votes": [
    [
-    2,
-    "Connect the recurring phrase to the plan annotation to infer why Nera grouped the documents."
+    1,
+    "The last sentence links the repeated room name to the filing decision."
    ],
    [
     2,
-    "Connect repeated wording and the marked plan to the archive filing decision."
+    "Connect the repeated phrase to the filing decision"
    ],
    [
     2,
-    "Use the recurring phrase and marked plan to infer why the letters were filed with building records."
+    "Track the repeated room phrase through the records to the filing decision."
    ]
   ]
  },
  "sat-3-r2-upper-q09": {
-  "hash": "3a14645c419290d8e9891a4e5d6584a464650a45f0612ee0e3d881442b411bdb",
+  "hash": "f58cfb0b45f350c6860aaa50eb37aea59f0352a22e8b54a9999cfeaccd235730",
   "votes": [
    [
     2,
-    "Students must infer how different departure dates affect elapsed time on a shared calendar date."
+    "Two close summaries require distinguishing a common calendar date from equal time since departure."
    ],
    [
     2,
-    "Infer how a common calendar date and differing departure dates relate to elapsed stages."
+    "Distinguish shared calendar date from elapsed time"
    ],
    [
     2,
-    "Distinguish a shared calendar date from the different elapsed times since departure."
+    "Distinguish a shared calendar date from a shared expedition stage."
    ]
   ]
  },
  "sat-3-r2-upper-q10": {
-  "hash": "309682b88a2aad4a107aea12079bd41f0a212fbf09e17ddc0a27cfdb398c3c5a",
+  "hash": "406d31f2614fe925b543ace7257f1a5f88548bf434ed811e521dfde00003b301",
   "votes": [
    [
     1,
-    "The group difference in average leaf count is explicitly reported."
+    "The prediction names the exact measure and time period, and one choice directly compares the two group means."
    ],
    [
     1,
-    "Identify the reported difference in average leaf count."
+    "Directly compare the groups’ average new leaf counts with the prediction."
    ],
    [
     1,
-    "Select the directly reported comparison of average leaf counts."
+    "Compare the two reported means for new leaves directly."
    ]
   ]
  },
@@ -2244,19 +2244,19 @@
   ]
  },
  "sat-3-r2-upper-q13": {
-  "hash": "d825abfd9ee8597b609cf46189473105aadcc1856042b9b51d22188fbcfeac24",
+  "hash": "6b35910c145ecb053baa49b8065c8d1a56bcf65611531cc045c322d3e3d3aec4",
   "votes": [
    [
     1,
-    "Customers' questions and the mirror's stated use directly indicate why the viewing angle matters."
+    "Customers questioning the seam explain why Selma offers a view from above."
    ],
    [
-    2,
-    "Infer why the customer's view of the seam matters from the mirror and visitors' reactions."
+    1,
+    "Infer why the mirror shows the seam"
    ],
    [
-    2,
-    "Connect customer reactions to the exposed seam with Mara's later decision to offer a view from above."
+    1,
+    "Connect the visible seam and mirror to buyers' judgments."
    ]
   ]
  },
@@ -2295,19 +2295,19 @@
   ]
  },
  "sat-3-r2-upper-q16": {
-  "hash": "65fe32b2ca28838caa03cfba8e94a9252ae0ffef676705d98be7f1e522da645d",
+  "hash": "96e65cb9bb86f290fc0493938db341d20d743064a7104b3bc7b8242dcc8e054e",
   "votes": [
    [
     1,
-    "The two possible plans make the identifying clause necessary, so a routine punctuation rule applies."
+    "The two plans make the clause identifying the chosen plan essential."
    ],
    [
     2,
-    "Identify a restrictive clause distinguishing one plan and apply its punctuation and internal grammar."
+    "Identify a restrictive clause without commas"
    ],
    [
-    1,
-    "Use an unpunctuated identifying clause to specify which of the two plans will be displayed."
+    2,
+    "Identify the defining clause selecting one of two plans."
    ]
   ]
  },

@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-5-m2-lower-q11",
+    "item_hash": "506f38749a8cb04180baf3c75dd3a29fee6da2aac949c9bed713d539c648104c",
+    "slot_hash": "28b6e2e28be9c081d72f32e9cf0710d6c8f52772cc6378576344edcdbf89c305",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "5cff1f5696e45063f6f7b558bc8ab2a8c79e1c49",
+    "verdict": "revise",
+    "note": "D follows for one order with linear express pricing: 15/3 = 5 and 102 − 12 = 90. State the pricing rule. The upper-route counterpart repeats the budget equation and two distractor mechanisms.",
+    "findings": [
+      "Specify one order and either state that express deliveries cost $5 each, with the bundle as an example, or state that all express deliveries are bought in complete bundles and y is a multiple of 3. Align the rationale with the chosen rule.",
+      "Change the required reasoning in one route. sat-5-m2-upper-q11 gives both rates directly but repeats the two-count equation after subtracting a fixed amount, including swapped coefficients and an unadjusted right-hand side."
+    ]
+  }
+]

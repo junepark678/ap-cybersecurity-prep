@@ -41,8 +41,28 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id001
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: f12ae6ffefb62b92e4933cdeae7f77012c09cb5363d2e644f9cc6834971cbe73
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: &id002
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: f12ae6ffefb62b92e4933cdeae7f77012c09cb5363d2e644f9cc6834971cbe73
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q02
   response_format: choice-4
@@ -81,8 +101,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: ede4e9795cb768a0e74400dbf9da5a5f0501a4eb3d321b8e636092a08d944648
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: ede4e9795cb768a0e74400dbf9da5a5f0501a4eb3d321b8e636092a08d944648
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q03
   response_format: choice-4
@@ -121,9 +155,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 814dfeb3059625d866c8f2642f60ac0896c3597428aa766cdaa84ddbec64d83d
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 814dfeb3059625d866c8f2642f60ac0896c3597428aa766cdaa84ddbec64d83d
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A001
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 8ce65cff96702a80571c7009fa1f2cbbcba3527ed20b7249c64a5a7dd612ee79
+    superseded_dissenting_lines: []
+    rationale: timed2-opening.md calls for identifying one playback filter to resolve the passage reference
 - item: sat-2-r1-q04
   response_format: choice-4
   item_hash: e351ec90c0a4b9963db82e7ae5425c88c52dfbccfd5c5db15133b5d268f72104
@@ -161,8 +217,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: e351ec90c0a4b9963db82e7ae5425c88c52dfbccfd5c5db15133b5d268f72104
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: C
+    seconds: 2
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: e351ec90c0a4b9963db82e7ae5425c88c52dfbccfd5c5db15133b5d268f72104
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q05
   response_format: choice-4
@@ -201,8 +271,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: fde6d55d28331fcb87ad69a75d5baf8012dff18079da48852e5f8fee5dbb5014
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 4
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: fde6d55d28331fcb87ad69a75d5baf8012dff18079da48852e5f8fee5dbb5014
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q06
   response_format: choice-4
@@ -241,12 +325,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 50ca446c7b7abf706505ffd5dd217a43f5ab9816bdb7529bee0731d3f3ca24b1
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 50ca446c7b7abf706505ffd5dd217a43f5ab9816bdb7529bee0731d3f3ca24b1
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q07
   response_format: choice-4
-  item_hash: f37c232e5de76a582a262e662f6744de6ccbe1fbb04fa96afd91cecb654045be
+  item_hash: 310b0aafe2d782b9eb656419cd759a4e8ec4688e7383b569f02408d2b04cc51e
   slot_hash: 14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6
   author:
     model: gpt-6-luna
@@ -281,9 +379,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 310b0aafe2d782b9eb656419cd759a4e8ec4688e7383b569f02408d2b04cc51e
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 310b0aafe2d782b9eb656419cd759a4e8ec4688e7383b569f02408d2b04cc51e
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A002
+    by:
+    - gpt-6.2-sol
+    outcome: item-revised
+    date: '2026-12-24'
+    supersedes_hash: f37c232e5de76a582a262e662f6744de6ccbe1fbb04fa96afd91cecb654045be
+    superseded_dissenting_lines: []
+    rationale: timed2-skill-recheck.md records the independent decision. Rebalance outlines so finding
+      provenance alone cannot identify the answer.
 - item: sat-2-r1-q08
   response_format: choice-4
   item_hash: 34e53e880e7ce1507424c4c11bcfea46e4f98536c774971b976fe1738ff86f33
@@ -321,8 +442,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 34e53e880e7ce1507424c4c11bcfea46e4f98536c774971b976fe1738ff86f33
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 34e53e880e7ce1507424c4c11bcfea46e4f98536c774971b976fe1738ff86f33
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q09
   response_format: choice-4
@@ -361,8 +496,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 623a14d3e048e310b550a86f3bb989405f158e1aec6f5e32a224c74e331646bf
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 623a14d3e048e310b550a86f3bb989405f158e1aec6f5e32a224c74e331646bf
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q10
   response_format: choice-4
@@ -401,8 +550,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 0e6174c582c13bd6ea8d76f37c6701117c10e668be958bd6d837401aec40f5ef
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 0e6174c582c13bd6ea8d76f37c6701117c10e668be958bd6d837401aec40f5ef
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q11
   response_format: choice-4
@@ -441,8 +604,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: f4c885eace41aea3415567900794736ca295009cb1c5fe4d2d42eae34abf227b
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: C
+    seconds: 10
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: f4c885eace41aea3415567900794736ca295009cb1c5fe4d2d42eae34abf227b
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: C
+    seconds: 10
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q12
   response_format: choice-4
@@ -481,8 +658,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: f1e3bccd2052286986e09c4aef379877c97931f0f439afad32b5187aaf5e2048
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 7
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: f1e3bccd2052286986e09c4aef379877c97931f0f439afad32b5187aaf5e2048
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 12
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q13
   response_format: choice-4
@@ -521,8 +712,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 7d87403f9e22ef7c84c86ca17229f7c455dccd8deb2c8d0d789b46de943f2b1c
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 7d87403f9e22ef7c84c86ca17229f7c455dccd8deb2c8d0d789b46de943f2b1c
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q14
   response_format: choice-4
@@ -561,8 +766,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 470a11025baf0ff3f3a1175416fa47a86624b8c55ce8e938354171b07db7f7c0
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 470a11025baf0ff3f3a1175416fa47a86624b8c55ce8e938354171b07db7f7c0
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q15
   response_format: choice-4
@@ -601,8 +820,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: c94286f3dd156f3b45023c8e46e4e3240056bb0ea16d760e5e33236b0e51015e
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: c94286f3dd156f3b45023c8e46e4e3240056bb0ea16d760e5e33236b0e51015e
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q16
   response_format: choice-4
@@ -641,12 +874,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: f71b77e70afab4b2cd2a6a156aca8f859e0261175be303848bd5b4dec98237b7
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: f71b77e70afab4b2cd2a6a156aca8f859e0261175be303848bd5b4dec98237b7
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q17
   response_format: choice-4
-  item_hash: 13e114ea223bd083d0a9a5aa6b204f80f251232cfd6c029cbc6156688e684657
+  item_hash: 09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0
   slot_hash: 7105019fc835b27ef4c41c0e15292850e7b9e758a3dff5091e0343a8120afdf2
   author:
     model: gpt-6-luna
@@ -681,8 +928,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q18
   response_format: choice-4
@@ -721,12 +982,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: de08fe9d7d5d49eb0b64c06e9321679dca4b3162e21e4a707104f49c563e8be9
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: de08fe9d7d5d49eb0b64c06e9321679dca4b3162e21e4a707104f49c563e8be9
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q19
   response_format: choice-4
-  item_hash: 9d55d4480cde54ee6b26da098c6618552a0de96451ffcad4b385aecf184dbf75
+  item_hash: 0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c
   slot_hash: 3d744b1d60969a9bf0573ef7925c5b7cb0bf957e8e6e7ecef91e4bf7dd59c8d0
   author:
     model: gpt-6-luna
@@ -761,12 +1036,35 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 0401bd90fccddabc23ec8f8693ec8aeed9524a7e7621178d2ca56a921b98a15c
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A003
+    by:
+    - gpt-6.2-sol
+    outcome: item-revised
+    date: '2026-12-24'
+    supersedes_hash: 612c02c9222c4c5ac9783787cd3bbf9fa13c7ba4bd1f12903f5fd0045f99ff9e
+    superseded_dissenting_lines: []
+    rationale: timed2-skill-recheck.md records the independent decision. The narration admitted the historical
+      present. Test the subject pronoun in the field journal instead.
 - item: sat-2-r1-q20
   response_format: choice-4
-  item_hash: 18b6d1d0b7df7e229a7952001ea443cd6b32a6f757dad8383078cd2795e58ace
+  item_hash: e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62
   slot_hash: 6464ad0d376df97d0340078bdf485390f53a308d60b8c45b9ae4166fc06aa935
   author:
     model: gpt-6-luna
@@ -801,8 +1099,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: e14183379405be8977183ea0412a4314bafe87b4a5947c2f0ceceb5dd3b45d62
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q21
   response_format: choice-4
@@ -841,9 +1153,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 763dbe7112566df2a6243bb46665cc1b0ac4e484e11a2761bd3cf9c033604aeb
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 6
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 763dbe7112566df2a6243bb46665cc1b0ac4e484e11a2761bd3cf9c033604aeb
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A004
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 8eafac545550d3e46ba0be88eabf5a1383b9b689f6e121968c924ca6424dc688
+    superseded_dissenting_lines: []
+    rationale: timed2-opening.md calls for revising distractor D and reducing the keyed option echo
 - item: sat-2-r1-q22
   response_format: choice-4
   item_hash: 2a9a8bb5d927a2342622508977dfbcc4935c41919cabf3e4a9efb38d9121e3d2
@@ -881,12 +1215,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 2a9a8bb5d927a2342622508977dfbcc4935c41919cabf3e4a9efb38d9121e3d2
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 2a9a8bb5d927a2342622508977dfbcc4935c41919cabf3e4a9efb38d9121e3d2
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q23
   response_format: choice-4
-  item_hash: 905b49aec7bc8d4a0b68e2141d853834ab8742b3b01c65d8f0364a010c8554ce
+  item_hash: a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750
   slot_hash: 5832737ada959d62a1d2341d26fffd848bccd9fff5d9ae4dbd7250948b0696df
   author:
     model: gpt-6-luna
@@ -921,8 +1269,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: a77326f72366e2671cc0e16367483e137c6b5d3d05ec9326352fad0f53466750
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: D
+    seconds: 5
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q24
   response_format: choice-4
@@ -961,8 +1323,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 209439bc281a4c7908e096eaa2cd8785e4c580fe37c4d86931ce3c4d37ec73fd
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 209439bc281a4c7908e096eaa2cd8785e4c580fe37c4d86931ce3c4d37ec73fd
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q25
   response_format: choice-4
@@ -1001,8 +1377,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: c73cc28d3e25686f6c5f69e5f4c0f726b4df970e7ca534152ce6cada8876ebab
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: c73cc28d3e25686f6c5f69e5f4c0f726b4df970e7ca534152ce6cada8876ebab
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q26
   response_format: choice-4
@@ -1041,8 +1431,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: 4ae1fbfbf267585330e10406840f49a71313691e3fe741cd28948d940628c92d
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: 4ae1fbfbf267585330e10406840f49a71313691e3fe741cd28948d940628c92d
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r1-q27
   response_format: choice-4
@@ -1081,8 +1485,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id001
+    blind: true
+    item_hash: b0253eaab94b14d664da3280de94ca50ca7a22a275055af01af8ce943b7358fc
+    sealed_sha256: 4a42614e86cf5300ca4b16e33d03f21d3b35822488ac534fb67322a4fe13d231
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id002
+    blind: true
+    item_hash: b0253eaab94b14d664da3280de94ca50ca7a22a275055af01af8ce943b7358fc
+    sealed_sha256: 1e0ad58723bceb76a335472323e2f514afe649b78ae171647b8b2ff32d21df55
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q01
   response_format: choice-4
@@ -1121,8 +1539,28 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id003
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: d484cfbd27cb115f6f63bfa8a3d0631e507e379de7ec52f388ac8151a82f05c5
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: &id004
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: d484cfbd27cb115f6f63bfa8a3d0631e507e379de7ec52f388ac8151a82f05c5
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q02
   response_format: choice-4
@@ -1161,8 +1599,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 4e0342919dabad1f24a5fd2de0bc70c44df3011ad958287dabb67377844a8f39
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 4e0342919dabad1f24a5fd2de0bc70c44df3011ad958287dabb67377844a8f39
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q03
   response_format: choice-4
@@ -1201,8 +1653,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: f2621539e039caa348f5935ef7acee5ed3a2c5f3b05e6e21b3bf4ac34b3aab53
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: f2621539e039caa348f5935ef7acee5ed3a2c5f3b05e6e21b3bf4ac34b3aab53
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q04
   response_format: choice-4
@@ -1241,8 +1707,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: a3e4b784ab7fed1d124b015c58534a85d8f76c47b47158c04e244d65cf3c2f37
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: a3e4b784ab7fed1d124b015c58534a85d8f76c47b47158c04e244d65cf3c2f37
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q05
   response_format: choice-4
@@ -1281,8 +1761,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 59119050afa173986ad52c15f3a6a50e0353925fd4ce4ea51ba6b72913c15e4b
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 59119050afa173986ad52c15f3a6a50e0353925fd4ce4ea51ba6b72913c15e4b
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q06
   response_format: choice-4
@@ -1321,8 +1815,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: b6944485400d5786b14b46c157246d7a0e77c08349e20b901ed3d6e5cb15a847
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: b6944485400d5786b14b46c157246d7a0e77c08349e20b901ed3d6e5cb15a847
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 5
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q07
   response_format: choice-4
@@ -1361,8 +1869,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 6681c1817eb7b07b5de390ef94e30ca3ae781208a7613db6f42ccd8c68cca460
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 6681c1817eb7b07b5de390ef94e30ca3ae781208a7613db6f42ccd8c68cca460
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q08
   response_format: choice-4
@@ -1401,12 +1923,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: eb8e8fc5d7a79e79dde6c1c20eb7deaa58568a25ffbf2623d2fedea003cbb3b0
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: eb8e8fc5d7a79e79dde6c1c20eb7deaa58568a25ffbf2623d2fedea003cbb3b0
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q09
   response_format: choice-4
-  item_hash: 8367bfea5e19275ccd401da9e8118b145c02d1eb42cfdb9755e8e5f83a94b6dd
+  item_hash: 8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b
   slot_hash: 4da76e64e1d0dcc7e023d36d9af82a65c0900b47c1c3ea79dd0a94802a19a35a
   author:
     model: gpt-6-luna
@@ -1441,12 +1977,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 8dde11ce565a75b5d409cd43f5b0e0ce9ba5212fbc91fd072a32beb1d3d9a07b
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q10
   response_format: choice-4
-  item_hash: 41afb169500c4da852fee99d9870101837a7ce5bb7b5ae1a29df482f4b4baaea
+  item_hash: e25f73a40a9e6325d30510507ec21c1413357b789ba8283f0a45510cf89c3f72
   slot_hash: 878d88d88a1a084f683eeb8dc41c478bd8226c738e331f2f39b07ee6ed84b4d4
   author:
     model: gpt-6-luna
@@ -1481,9 +2031,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: e25f73a40a9e6325d30510507ec21c1413357b789ba8283f0a45510cf89c3f72
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: e25f73a40a9e6325d30510507ec21c1413357b789ba8283f0a45510cf89c3f72
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 4
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A005
+    by:
+    - gpt-6.2-sol
+    outcome: item-revised
+    date: '2026-12-24'
+    supersedes_hash: 41afb169500c4da852fee99d9870101837a7ce5bb7b5ae1a29df482f4b4baaea
+    superseded_dissenting_lines: []
+    rationale: timed2-skill-recheck.md records the independent decision. Compare all alternatives after
+      three cycles, requiring attention to matched controls.
 - item: sat-2-r2-lower-q11
   response_format: choice-4
   item_hash: fd83adb0313e2531d590e71d83b2529461109f46321be38b91dc35defffd9401
@@ -1521,8 +2094,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: fd83adb0313e2531d590e71d83b2529461109f46321be38b91dc35defffd9401
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: fd83adb0313e2531d590e71d83b2529461109f46321be38b91dc35defffd9401
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q12
   response_format: choice-4
@@ -1561,8 +2148,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 68aa4657c00c23141079d2ecb97dae297ea505d045ef580728d6c0c6685a7220
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 6
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 68aa4657c00c23141079d2ecb97dae297ea505d045ef580728d6c0c6685a7220
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q13
   response_format: choice-4
@@ -1601,8 +2202,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 7b39a9df56ce115bef14618d0d3f598898583ba0ae962777d2e5e3c47bdef7a8
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 7b39a9df56ce115bef14618d0d3f598898583ba0ae962777d2e5e3c47bdef7a8
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q14
   response_format: choice-4
@@ -1641,8 +2256,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 598a4347f6925b5739459a5e50b82782cf58472da24e5dc4520e121dd5ff6fd3
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 598a4347f6925b5739459a5e50b82782cf58472da24e5dc4520e121dd5ff6fd3
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q15
   response_format: choice-4
@@ -1681,8 +2310,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 6b85b64c05ba5f282349528d0f1472d1e1191efe900839ece00b32023683dc4c
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 6b85b64c05ba5f282349528d0f1472d1e1191efe900839ece00b32023683dc4c
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q16
   response_format: choice-4
@@ -1721,8 +2364,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 3cd7210fce5b9a6f36a6c5f15583b56f6308cfcca17a45a556387d3ee378e7c0
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q17
   response_format: choice-4
@@ -1761,12 +2418,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: ee046d4d7a0d01b87e5acd3febc55f6dd34ca07cd26ba72a8d2e563cb3eade2c
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: ee046d4d7a0d01b87e5acd3febc55f6dd34ca07cd26ba72a8d2e563cb3eade2c
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q18
   response_format: choice-4
-  item_hash: 9ac34a5b59137d916c4696e4fcd3c73fabe8a714bbdaed1d4b57d1233967192b
+  item_hash: 6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be
   slot_hash: a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471
   author:
     model: gpt-6-luna
@@ -1801,8 +2472,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q19
   response_format: choice-4
@@ -1841,8 +2526,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 4770cb38dae560147334d3694697acd9cfd9ec10ff28249a7765c9e5a25c1c92
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 4770cb38dae560147334d3694697acd9cfd9ec10ff28249a7765c9e5a25c1c92
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q20
   response_format: choice-4
@@ -1881,9 +2580,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: b6b21c1f21daa6102523ba97db08fc4d679400241323946e695dee2b83cf3a9e
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: b6b21c1f21daa6102523ba97db08fc4d679400241323946e695dee2b83cf3a9e
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A006
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 5a654356948cc3ff7ea7759ba590954a794b82430ac5c4c905700493fa4f22f3
+    superseded_dissenting_lines: []
+    rationale: timed2-balance.md replaces option C because its absolute phrase remains grammatically valid
 - item: sat-2-r2-lower-q21
   response_format: choice-4
   item_hash: 0915136e7300070d25ae4bb616b6ffbce30119fc35a9790d84a13c5eac8213da
@@ -1921,8 +2642,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 0915136e7300070d25ae4bb616b6ffbce30119fc35a9790d84a13c5eac8213da
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 5
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 0915136e7300070d25ae4bb616b6ffbce30119fc35a9790d84a13c5eac8213da
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q22
   response_format: choice-4
@@ -1961,12 +2696,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 4638ee692be7de5464a7a26761f8fb208d72ca2b4ab508f1f3d1278e8c6d1a61
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 4638ee692be7de5464a7a26761f8fb208d72ca2b4ab508f1f3d1278e8c6d1a61
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q23
   response_format: choice-4
-  item_hash: eaf4368dc7c1616cf03570a23ec88146cf1cc10139c209b4196e038b552434cb
+  item_hash: 63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c
   slot_hash: 268f6f4836c3a1cf6372b5ce1ecfc316cc8b594b7939d84cacfae03b837dc23f
   author:
     model: gpt-6-luna
@@ -2001,9 +2750,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 63c7a0a05990d670e1d6600862daedd25b1e33f0dc691861e2b24a2d70b5c98c
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A007
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: eb61c0174e1ec91716a179e4047b8bf45aaf6fbda6a7cf8514a7c4b77f07214a
+    superseded_dissenting_lines: []
+    rationale: timed2-followup.md replaces the orchestra scenario because its prior sentence cues the
+      recommendation
 - item: sat-2-r2-lower-q24
   response_format: choice-4
   item_hash: b0fa659954bf4a929f8624679c82f1b7b028220e3dd3b3e023842fcb3e80d059
@@ -2041,8 +2813,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: b0fa659954bf4a929f8624679c82f1b7b028220e3dd3b3e023842fcb3e80d059
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: b0fa659954bf4a929f8624679c82f1b7b028220e3dd3b3e023842fcb3e80d059
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: C
+    seconds: 5
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q25
   response_format: choice-4
@@ -2081,8 +2867,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 1886e32c761b4d57b9cb5d3ddbc7cba449537064fc768d6e0b7b81bd65179d80
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 1886e32c761b4d57b9cb5d3ddbc7cba449537064fc768d6e0b7b81bd65179d80
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q26
   response_format: choice-4
@@ -2121,8 +2921,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 8b96d0e9e39ad929232edd8dda8e39c03ef98aa7d68da3ccd37da705aa59f0be
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 8b96d0e9e39ad929232edd8dda8e39c03ef98aa7d68da3ccd37da705aa59f0be
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-lower-q27
   response_format: choice-4
@@ -2161,8 +2975,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id003
+    blind: true
+    item_hash: 7528f790f82211f7f8b201ef647a276c09821f482a21b58a33a7b173c1f4e508
+    sealed_sha256: 023e5ce48b31cd1e8798f5ba958f189112894063239bc88e7cba0a5b8060d2d1
+    answer: D
+    seconds: 2
+    agrees: true
+  - solver: *id004
+    blind: true
+    item_hash: 7528f790f82211f7f8b201ef647a276c09821f482a21b58a33a7b173c1f4e508
+    sealed_sha256: d3041353c17e540b2852e3fa5bcd121825fe41cb8e16b7609160dcc6cf9683eb
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q01
   response_format: choice-4
@@ -2201,12 +3029,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id005
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: 4f506f1f651dcea9d709490ef2b6bbe683ef031c0dd806d64180c089ecfa4a5e
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: &id006
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: 4f506f1f651dcea9d709490ef2b6bbe683ef031c0dd806d64180c089ecfa4a5e
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: B
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q02
   response_format: choice-4
-  item_hash: 7f329e6029e831355a8a473377f35e65ae6f99dd3ab821542f791436e6a96ecc
+  item_hash: 9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1
   slot_hash: 1d39d77fe5eab7043c47f39a9c67bd2b986d4075d4a93cbdd0a4ee84b4a77154
   author:
     model: gpt-6-luna
@@ -2241,8 +3089,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 9925547a1d10329fca196165c3aaf8eab39e1a5cac3a06084a3f6f313cbe73e1
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q03
   response_format: choice-4
@@ -2281,8 +3143,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: bc35d8885d5d5742a819af3dec28536aea379a6965536c19873c0f354f524a0a
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: bc35d8885d5d5742a819af3dec28536aea379a6965536c19873c0f354f524a0a
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q04
   response_format: choice-4
@@ -2321,9 +3197,33 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 2b6e1b6e8a522defa02faaf3fd98e7a49d23dd95e0b847062f5a074041e674b1
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A008
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-23'
+    outcome: item-revised
+    supersedes_hash: 7dc0d6121d56d6d85ce58cb5923e2833c56181dedf6a29103b0423fd3386d01c
+    superseded_dissenting_lines:
+    - gpt-terra
+    rationale: timed2-balcony.md finds restorative and conservation-minded both defensible and calls for
+      focusing the blank or replacing the overlapping distractor
 - item: sat-2-r2-upper-q05
   response_format: choice-4
   item_hash: 66b569af7808c80ec00e9ae3573a85e60472c2aa40262b8503dfbaa1e7b82e0b
@@ -2361,8 +3261,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 66b569af7808c80ec00e9ae3573a85e60472c2aa40262b8503dfbaa1e7b82e0b
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 66b569af7808c80ec00e9ae3573a85e60472c2aa40262b8503dfbaa1e7b82e0b
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q06
   response_format: choice-4
@@ -2401,8 +3315,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 5742ab6c733cebbdd8652c1ca85845e26caba87d85608b0482262b871f018593
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 5742ab6c733cebbdd8652c1ca85845e26caba87d85608b0482262b871f018593
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q07
   response_format: choice-4
@@ -2441,12 +3369,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 643b5b2d0809c64932847d42522b709c0c94c8affb2f1d91d258e0f81443ca7a
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 643b5b2d0809c64932847d42522b709c0c94c8affb2f1d91d258e0f81443ca7a
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q08
   response_format: choice-4
-  item_hash: fc3a15e0f9a571f607166070f81b3bad2dd22ebf8697176e2b06e5f218e56b73
+  item_hash: 83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce
   slot_hash: 525b0604bbcf7e73d8bd1186d853e0da4a9c8b4a26c609064a04b7fff8647390
   author:
     model: gpt-6-luna
@@ -2481,12 +3423,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 83955db5ec0514d3f4a580f808f0a3f372711ea1bee38b661d14e85efe8659ce
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q09
   response_format: choice-4
-  item_hash: 8e2a5ee469a27a04e25027498360381d304da79e1cbfaacb8514ae08ec96d5dd
+  item_hash: 0e0a06e3b9ee85b048103ba172a034d914b5dc97102add156adc28e28c1f8e51
   slot_hash: b7f663c6922149ab44599cbc5ca844be57e4e167e5dbb7ae4da261fe40c26aaf
   author:
     model: gpt-6-luna
@@ -2521,8 +3477,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 0e0a06e3b9ee85b048103ba172a034d914b5dc97102add156adc28e28c1f8e51
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 0e0a06e3b9ee85b048103ba172a034d914b5dc97102add156adc28e28c1f8e51
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q10
   response_format: choice-4
@@ -2561,8 +3531,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 3f1db1cc1cf5dcc8e08d047e8e09316fce1ab81ce08b872946b7e33bd34905fe
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 3f1db1cc1cf5dcc8e08d047e8e09316fce1ab81ce08b872946b7e33bd34905fe
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q11
   response_format: choice-4
@@ -2601,8 +3585,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 210b39bf00e3a966e2ba9ce5970107067e02fe3324fb6bd0e95476af13674f6a
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 210b39bf00e3a966e2ba9ce5970107067e02fe3324fb6bd0e95476af13674f6a
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q12
   response_format: choice-4
@@ -2641,8 +3639,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 159ff9e9222dacdf1590808d1759c2a744af84e9640d304fe6bf380f7e77cb01
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 9
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 159ff9e9222dacdf1590808d1759c2a744af84e9640d304fe6bf380f7e77cb01
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q13
   response_format: choice-4
@@ -2681,8 +3693,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 32639bf976cf7d83142421772d61116f335adb1b921742d502025fe7d487ade2
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 32639bf976cf7d83142421772d61116f335adb1b921742d502025fe7d487ade2
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q14
   response_format: choice-4
@@ -2721,12 +3747,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: d758ae1f90a6932fd868237a64332e6db4c694b19b35671bcfd9a4d1408a8902
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: d758ae1f90a6932fd868237a64332e6db4c694b19b35671bcfd9a4d1408a8902
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q15
   response_format: choice-4
-  item_hash: 0c736079d50e8dd25e06aa78179a77009bfd67fc95642c687754084020179eb7
+  item_hash: 02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366
   slot_hash: 2fe3eebaf4ee9dd031118d4f8677291d440bb79f197a1a6e0ad9a73e1deb7ea7
   author:
     model: gpt-6-luna
@@ -2761,12 +3801,35 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 02d546dd317cf7f79262e3567fefadfd408960f7c7421e9080aacafc6ce0f366
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A009
+    by:
+    - gpt-6.2-sol
+    outcome: item-revised
+    date: '2026-12-23'
+    supersedes_hash: 33ed63473fde9e6b82208519dc525a558768dfccf9ffae111257f443b2d03a1d
+    superseded_dissenting_lines: []
+    rationale: timed2-filter.md records the independent review. Two adverbs fit the boundary grammatically.
+      The replacement makes the punctuation decisive.
 - item: sat-2-r2-upper-q16
   response_format: choice-4
-  item_hash: 680621d8d4d641b9f59b362c535a3fb7d4d48131848786fed35d3804a68355ae
+  item_hash: 3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93
   slot_hash: 241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0
   author:
     model: gpt-6-luna
@@ -2801,8 +3864,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q17
   response_format: choice-4
@@ -2841,8 +3918,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 9f4175bf9421f61f5aea4ba7af141dc56f3c590d0e9231b3e606053f85027d43
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 9f4175bf9421f61f5aea4ba7af141dc56f3c590d0e9231b3e606053f85027d43
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q18
   response_format: choice-4
@@ -2881,8 +3972,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 922c0e2f5116ad3aea3b47c509a1575f2ffeaacdc990f46aff971c3367849929
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 922c0e2f5116ad3aea3b47c509a1575f2ffeaacdc990f46aff971c3367849929
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q19
   response_format: choice-4
@@ -2921,8 +4026,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 13bc830b46c008f775c8f4325c27ab7f09bf26a432bb33bac49fa0e59fd78ad2
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 13bc830b46c008f775c8f4325c27ab7f09bf26a432bb33bac49fa0e59fd78ad2
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q20
   response_format: choice-4
@@ -2961,8 +4080,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: a1c1fab0ec6cce50f29940bd6567b9364f674ff683f9d0131669f604a5d285a2
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q21
   response_format: choice-4
@@ -3001,8 +4134,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: bc729f4fd6453ef558b9a3529aeb8e80f9c30137a754334642acea59921a072f
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: bc729f4fd6453ef558b9a3529aeb8e80f9c30137a754334642acea59921a072f
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q22
   response_format: choice-4
@@ -3041,8 +4188,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 6e81ca8a472c4f094db33d4d4f96d29898258cda0c8855da448c364d89bbf793
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 6e81ca8a472c4f094db33d4d4f96d29898258cda0c8855da448c364d89bbf793
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q23
   response_format: choice-4
@@ -3081,8 +4242,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: af368eaa41b6252051d0089e9660ba7713c39ae91996fe0de6e50646f4ae1d3c
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: af368eaa41b6252051d0089e9660ba7713c39ae91996fe0de6e50646f4ae1d3c
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q24
   response_format: choice-4
@@ -3121,8 +4296,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: b9ea337e51847e8e4dc2b2bad6c53d5303d6b4a23c86aaa3f585179f6de0c8cf
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: b9ea337e51847e8e4dc2b2bad6c53d5303d6b4a23c86aaa3f585179f6de0c8cf
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: A
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q25
   response_format: choice-4
@@ -3161,12 +4350,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: be03dd289a6e38bb40a0831191ac50313c021a41aac5625559108d0c9a647e3e
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: be03dd289a6e38bb40a0831191ac50313c021a41aac5625559108d0c9a647e3e
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q26
   response_format: choice-4
-  item_hash: 9fb34fa26d1a22bd1beaeee5ddf97c3a6d978599b1f1feeccdacc9c64268a714
+  item_hash: d560bf4bb0a1c594b1701e6a6a5fe9c55eb102f0ec7aa495914b925ef7a5ab28
   slot_hash: 8467017d228fff4f2d1f3e5b21bb7fda7bee773d136f6270e68438a7e005d6b2
   author:
     model: gpt-6-luna
@@ -3201,8 +4404,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: d560bf4bb0a1c594b1701e6a6a5fe9c55eb102f0ec7aa495914b925ef7a5ab28
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: B
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: d560bf4bb0a1c594b1701e6a6a5fe9c55eb102f0ec7aa495914b925ef7a5ab28
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-r2-upper-q27
   response_format: choice-4
@@ -3241,8 +4458,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id005
+    blind: true
+    item_hash: 3acaa30aeaec1fe84594c8a7ed825b36ffae328efd093957d673aff389b0c71a
+    sealed_sha256: 2862c1e97260a575eb9a75fbaa3b91212c81de87b098474e9c7113db28ff3ee4
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id006
+    blind: true
+    item_hash: 3acaa30aeaec1fe84594c8a7ed825b36ffae328efd093957d673aff389b0c71a
+    sealed_sha256: 5c677b71c6e9bc8c00aab5bd1b95a9d9c923c0367b6da21139be1f42e76238a8
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q01
   response_format: choice-4
@@ -3283,8 +4514,28 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id007
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: 831277af00f8b0f3e2888ec776b3e16b6db5587c75101fd2c25d84d21477d22c
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: A
+    seconds: 16
+    agrees: true
+  - solver: &id008
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: 831277af00f8b0f3e2888ec776b3e16b6db5587c75101fd2c25d84d21477d22c
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: A
+    seconds: 5
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q02
   response_format: choice-4
@@ -3325,8 +4576,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: d8943232584aeba2e482d845820282f9c519c4dd65353272023d865a46a6b789
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: d8943232584aeba2e482d845820282f9c519c4dd65353272023d865a46a6b789
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: D
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q03
   response_format: choice-4
@@ -3367,8 +4632,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 6f5b7ac95eb10a46d8d79f8c9e6047440ca0503856e68cafa8ad3d4b8b3311bc
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 6f5b7ac95eb10a46d8d79f8c9e6047440ca0503856e68cafa8ad3d4b8b3311bc
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q04
   response_format: choice-4
@@ -3409,8 +4688,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 03b5f17d2d50e19219d3036a99dbef2aaf23d19f1f2be9be5f45227ac3da48fb
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: B
+    seconds: 6
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 03b5f17d2d50e19219d3036a99dbef2aaf23d19f1f2be9be5f45227ac3da48fb
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: B
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q05
   response_format: spr
@@ -3452,8 +4745,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 5f78f31c3d6a3c3d0a34793ae5472b233fe8a00c9f5ef953749a1ed0a496b572
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: '2'
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 5f78f31c3d6a3c3d0a34793ae5472b233fe8a00c9f5ef953749a1ed0a496b572
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: '2'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q06
   response_format: spr
@@ -3469,7 +4776,8 @@ rows:
     - equate quadratic and constant outputs
     - find the positive quadratic x-intercept
     reference: x²-b=zero gives positive x=2; the plotted positive root agrees
-    accepted_forms: []
+    accepted_forms:
+    - '2'
     distractors: reproduced
     result: pass
   screens:
@@ -3494,8 +4802,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: fbe1ee62e2ed10f5958d3fa9f585a0a8e8dea8a12eb48e51130e9b99cfcf0fd5
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: '2'
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: fbe1ee62e2ed10f5958d3fa9f585a0a8e8dea8a12eb48e51130e9b99cfcf0fd5
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: '2'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q07
   response_format: choice-4
@@ -3536,8 +4858,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 4d42354c0ef7771667263668263facdb76cf66f569653f90400e9287cb06f662
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: C
+    seconds: 2
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 4d42354c0ef7771667263668263facdb76cf66f569653f90400e9287cb06f662
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: C
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q08
   response_format: choice-4
@@ -3578,8 +4914,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 25c26d3e85cc8c7db2bc6ca5e12a8a039e85473f8dc663fa3b32059070fd37b9
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 25c26d3e85cc8c7db2bc6ca5e12a8a039e85473f8dc663fa3b32059070fd37b9
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: C
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q09
   response_format: spr
@@ -3601,7 +4951,6 @@ rows:
     - '0.666'
     - '0.667'
     - 2/3
-    - 40/60
     distractors: reproduced
     result: pass
   screens:
@@ -3626,8 +4975,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: a1360119da995b07639b5fd024f837807856998a37c6aef993f9523a3d96b25b
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: 2/3
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: a1360119da995b07639b5fd024f837807856998a37c6aef993f9523a3d96b25b
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: 2/3
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q10
   response_format: choice-4
@@ -3668,8 +5031,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: a16bb7f8b32b4d81b212a28b07dd6b15db4226ce0c330512fa38fe6809426b5c
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: a16bb7f8b32b4d81b212a28b07dd6b15db4226ce0c330512fa38fe6809426b5c
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q11
   response_format: choice-4
@@ -3710,8 +5087,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 32bece3ca329e2d7b207eead8b190f8c1015606890b7d818dd2fbbd7964297ec
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: A
+    seconds: 7
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 32bece3ca329e2d7b207eead8b190f8c1015606890b7d818dd2fbbd7964297ec
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: A
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q12
   response_format: spr
@@ -3753,8 +5144,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 4b9438656f579790b55707ae19fdb6e02e3c56c297b33565969affbbf2da2999
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: '44'
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 4b9438656f579790b55707ae19fdb6e02e3c56c297b33565969affbbf2da2999
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: '44'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q13
   response_format: choice-4
@@ -3795,8 +5200,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: b6297e0231a3035c49293e31c3101ec0698f410a56f7e46b9af0a646315e0f66
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: b6297e0231a3035c49293e31c3101ec0698f410a56f7e46b9af0a646315e0f66
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q14
   response_format: choice-4
@@ -3837,8 +5256,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: d398cac7376688677148f9d617ac25acec0d64a2b3229deaf98a1fdd6d053f75
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: d398cac7376688677148f9d617ac25acec0d64a2b3229deaf98a1fdd6d053f75
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q15
   response_format: choice-4
@@ -3879,8 +5312,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 9279e12d1528f07e89acd655b67bca1f206701227825cd45634a1d0a19d7dc10
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: B
+    seconds: 10
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 9279e12d1528f07e89acd655b67bca1f206701227825cd45634a1d0a19d7dc10
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q16
   response_format: choice-4
@@ -3921,8 +5368,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 284239c524d7bfd73266b7b57e6c6cb7318af33dabaf077bff4b93c549acd5df
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: D
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 284239c524d7bfd73266b7b57e6c6cb7318af33dabaf077bff4b93c549acd5df
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q17
   response_format: spr
@@ -3964,8 +5425,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 9c6c1808f2918aed072c82a97a1d247d5a62af5b9d943da16e9b82ecf02ebe2f
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: '11'
+    seconds: 5
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 9c6c1808f2918aed072c82a97a1d247d5a62af5b9d943da16e9b82ecf02ebe2f
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: '11'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q18
   response_format: spr
@@ -4007,8 +5482,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 21da03ebd379e1d7510b00540fc20f84d4ecfe88298e5bb7275a15fe85a3e43b
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: '1.5'
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 21da03ebd379e1d7510b00540fc20f84d4ecfe88298e5bb7275a15fe85a3e43b
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: '1.5'
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q19
   response_format: choice-4
@@ -4049,9 +5538,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 9f13ed4bbe03738b5210a4fbe16e789c412f2e6f78cdab4f8998228be8beb3c0
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: B
+    seconds: 7
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 9f13ed4bbe03738b5210a4fbe16e789c412f2e6f78cdab4f8998228be8beb3c0
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: B
+    seconds: 10
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A010
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-23'
+    outcome: item-revised
+    supersedes_hash: 5126189ea75bebe24f3ba8255365ca6ecad060f49ae7c7995369d54a786c5a05
+    superseded_dissenting_lines: []
+    rationale: timed2-angle.md calls for redrawing the triangle because its right-angle appearance conflicts
+      with the stated 42 degree angle
 - item: sat-2-m1-q20
   response_format: choice-4
   item_hash: bba936a5ba2c408f61ccd6ef388982ccc21f77829de3e3ba078d007c38773517
@@ -4066,8 +5578,7 @@ rows:
     - subtract known account gain from total gain
     - solve the weighted-average equation
     reference: combined gain 2400, known gain 600, second rate 10%
-    accepted_forms:
-    - '10'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -4092,8 +5603,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: bba936a5ba2c408f61ccd6ef388982ccc21f77829de3e3ba078d007c38773517
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: C
+    seconds: 3
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: bba936a5ba2c408f61ccd6ef388982ccc21f77829de3e3ba078d007c38773517
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q21
   response_format: choice-4
@@ -4134,8 +5659,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: 70525214903fbbc657ca0c36e17e106024ec8dc67fbda8ee3788a3696690b90c
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: B
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: 70525214903fbbc657ca0c36e17e106024ec8dc67fbda8ee3788a3696690b90c
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m1-q22
   response_format: choice-4
@@ -4176,8 +5715,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id007
+    blind: true
+    item_hash: c3313f098fe253599943dbfdc920525fd97828343cfa0dc355a9351a6b1f9f29
+    sealed_sha256: 6bbd18347a59a788702d4f04e9797615b7f2d2a3c763043fd99468d431833b71
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id008
+    blind: true
+    item_hash: c3313f098fe253599943dbfdc920525fd97828343cfa0dc355a9351a6b1f9f29
+    sealed_sha256: 03e9536b76a8571c853b8fc81b41a1953f579ceaeafb5adb828b0e13324ec066
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q01
   response_format: choice-4
@@ -4218,8 +5771,28 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id009
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: ec7f40001720da72c9940aceb04fea58b5b86b5d9a63b8dc070daa76a67486a9
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: &id010
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: ec7f40001720da72c9940aceb04fea58b5b86b5d9a63b8dc070daa76a67486a9
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q02
   response_format: choice-4
@@ -4260,9 +5833,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: b849dbf1fe87c51bb3ef5c8058b91aadb298c86378b4fc1a94fb741405fee7fb
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: C
+    seconds: 16
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: b849dbf1fe87c51bb3ef5c8058b91aadb298c86378b4fc1a94fb741405fee7fb
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: C
+    seconds: 7
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A011
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 754dd3c22e8221e79e312d4eaa82ab3cb5aeeb92ba2e8cf197ee9aaa593be0c8
+    superseded_dissenting_lines: []
+    rationale: timed2-balance.md moves the upper coordinate label clear of the plot border
 - item: sat-2-m2-lower-q03
   response_format: choice-4
   item_hash: 8014c62cb210e59907c2e50712c1af4695570530ff58b769c6371ae00b09df53
@@ -4302,8 +5897,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 8014c62cb210e59907c2e50712c1af4695570530ff58b769c6371ae00b09df53
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: D
+    seconds: 6
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 8014c62cb210e59907c2e50712c1af4695570530ff58b769c6371ae00b09df53
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: D
+    seconds: 10
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q04
   response_format: choice-4
@@ -4344,8 +5953,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: e6625434b4eaa1acc7dcba90893f3ed1f04a376b7f82579133ea6e2ebf6b7fa6
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: C
+    seconds: 9
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: e6625434b4eaa1acc7dcba90893f3ed1f04a376b7f82579133ea6e2ebf6b7fa6
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: C
+    seconds: 11
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q05
   response_format: choice-4
@@ -4386,8 +6009,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 326dbe4db1ce09c878bc50635b05eefb24b5772a51eb5335a5b3e511b710ac46
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: D
+    seconds: 14
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 326dbe4db1ce09c878bc50635b05eefb24b5772a51eb5335a5b3e511b710ac46
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: D
+    seconds: 13
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q06
   response_format: spr
@@ -4429,8 +6066,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: b7c718f6bf6c367a032e115e9b9f74b95128fc9ac7197d9614817296d4b9120e
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: '7'
+    seconds: 4
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: b7c718f6bf6c367a032e115e9b9f74b95128fc9ac7197d9614817296d4b9120e
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: '7'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q07
   response_format: spr
@@ -4472,8 +6123,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 034772a583cb94d0cba190e24bd33c3a1070a8e3445587c15f6b4a8eb7ff6674
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: '20'
+    seconds: 6
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 034772a583cb94d0cba190e24bd33c3a1070a8e3445587c15f6b4a8eb7ff6674
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: '20'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q08
   response_format: choice-4
@@ -4514,8 +6179,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: f273f3770f5e37a8b216cac25053976abdab2baa4e8dc626fe83045ddcb25d00
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: f273f3770f5e37a8b216cac25053976abdab2baa4e8dc626fe83045ddcb25d00
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: C
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q09
   response_format: choice-4
@@ -4556,8 +6235,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: f2ff1293d66e307f0715aa1414ee484d3ea9a01f83ae9d13ddfe66a2f62fd4cb
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: f2ff1293d66e307f0715aa1414ee484d3ea9a01f83ae9d13ddfe66a2f62fd4cb
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q10
   response_format: choice-4
@@ -4598,9 +6291,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 2e69507da48d1393c33413dbd321817543c302744f61e14c8283e2f61dbd287e
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: C
+    seconds: 6
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 2e69507da48d1393c33413dbd321817543c302744f61e14c8283e2f61dbd287e
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: C
+    seconds: 7
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A012
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 59df4eef1b079d66881554694d5af1fe9826b49c513be1124c8d122db58cb6c3
+    superseded_dissenting_lines: []
+    rationale: timed2-balance.md widens the plot window so its right border no longer crosses the coordinate
+      label
 - item: sat-2-m2-lower-q11
   response_format: choice-4
   item_hash: 9a46a8ef3c750914fb5b2baeb0950345ef4e891d700941107ae144d993d03674
@@ -4640,8 +6356,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 9a46a8ef3c750914fb5b2baeb0950345ef4e891d700941107ae144d993d03674
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 9a46a8ef3c750914fb5b2baeb0950345ef4e891d700941107ae144d993d03674
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q12
   response_format: choice-4
@@ -4682,8 +6412,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: ee649618f6b2ca545f2439f6a8bcf9632b3d168780e3caa56ea787dabd6359e7
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: ee649618f6b2ca545f2439f6a8bcf9632b3d168780e3caa56ea787dabd6359e7
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q13
   response_format: choice-4
@@ -4725,8 +6469,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: cc1d27f037cbf2731cdd881da57d67f3766d47f877bc392f9b52f6f430c6f888
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: cc1d27f037cbf2731cdd881da57d67f3766d47f877bc392f9b52f6f430c6f888
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q14
   response_format: spr
@@ -4768,9 +6526,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 6d1703d0d0027ecb35f874d40377afe317b77cb572416b4000337548b21f0ed7
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: '7'
+    seconds: 6
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 6d1703d0d0027ecb35f874d40377afe317b77cb572416b4000337548b21f0ed7
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: '7'
+    seconds: 8
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A013
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: f1fe87c162e3307aebc4a0ec7054e8823b9d744e79f991f37f78dc5d2217575c
+    superseded_dissenting_lines: []
+    rationale: timed2-balance.md labels OQ directly to prevent its length being mistaken for PQ
 - item: sat-2-m2-lower-q15
   response_format: spr
   item_hash: fc29182f0731abb7fba02427de4818c0312d02dfd3a306b377063a7e2479e62c
@@ -4811,8 +6591,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: fc29182f0731abb7fba02427de4818c0312d02dfd3a306b377063a7e2479e62c
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: '19'
+    seconds: 5
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: fc29182f0731abb7fba02427de4818c0312d02dfd3a306b377063a7e2479e62c
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: '19'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q16
   response_format: choice-4
@@ -4854,8 +6648,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 12b946b06a4455ed3200a8028e1dc486cc858780a4188451d25cb03de2a5b5d9
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 4
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 12b946b06a4455ed3200a8028e1dc486cc858780a4188451d25cb03de2a5b5d9
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q17
   response_format: choice-4
@@ -4869,6 +6677,7 @@ rows:
     kind: exact
     methods:
     - substitute point into slope-intercept form
+    - derive and check the intercept from the point
     reference: f(x)=3x+(-1)
     accepted_forms: []
     distractors: reproduced
@@ -4895,8 +6704,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 3aa2843c9843d84c9fc30ad421ddb6689027c61eeb3e06b39a8975bc3cd04b20
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 4
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 3aa2843c9843d84c9fc30ad421ddb6689027c61eeb3e06b39a8975bc3cd04b20
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q18
   response_format: spr
@@ -4909,7 +6732,8 @@ rows:
   machine:
     kind: exact
     methods:
-    - vertex value and vertical translation
+    - evaluate at the vertex and translate
+    - complete the square and negate the minimum
     reference: vertex minimum=-9; upward shift=9
     accepted_forms:
     - '9'
@@ -4937,8 +6761,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 6a737d279400d2d8774376eae080f42ce5d21371d0ef29cc44f33545107a1e08
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: '9'
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 6a737d279400d2d8774376eae080f42ce5d21371d0ef29cc44f33545107a1e08
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: '9'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q19
   response_format: choice-4
@@ -4954,8 +6792,7 @@ rows:
     - retained percentage
     - subtract computed discount
     reference: 3×4×(1−25/100)=9
-    accepted_forms:
-    - '9'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -4980,8 +6817,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 56f3e72153a597d70357296eee5ecfbe1c4601313901b9ee2434925f04d5faa6
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: A
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 56f3e72153a597d70357296eee5ecfbe1c4601313901b9ee2434925f04d5faa6
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q20
   response_format: choice-4
@@ -4998,8 +6849,7 @@ rows:
     - infer height from volume
     - sum three face pairs
     reference: w=30/2-9=6; h=810/(9×6)=15; 2(54+135+90)=558
-    accepted_forms:
-    - '558'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -5024,8 +6874,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 465a6d6c6ed892886ba47e2e844d005e91daaa887eee938bc7a29d0f6f637195
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 6
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 465a6d6c6ed892886ba47e2e844d005e91daaa887eee938bc7a29d0f6f637195
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q21
   response_format: choice-4
@@ -5042,8 +6906,7 @@ rows:
     - use the x-domain endpoint
     - retain strictness at the integer threshold
     reference: k>4x+8; x≥2 gives k>16, so least integer k=17
-    accepted_forms:
-    - '17'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -5068,8 +6931,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: 721e31555ded19e545ab65a240a90188996befc45b12b994f01b60d731f5e2fb
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: D
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: 721e31555ded19e545ab65a240a90188996befc45b12b994f01b60d731f5e2fb
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-lower-q22
   response_format: choice-4
@@ -5111,8 +6988,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id009
+    blind: true
+    item_hash: c806eb77f7ba551d0ba4f4df6ddb9a4ef16514d766050c0245d7e004038e5b6d
+    sealed_sha256: 378914341750c5ab5e7121fb426f173c2f370d0dec5e5e221bfa1d24be5614f3
+    answer: B
+    seconds: 3
+    agrees: true
+  - solver: *id010
+    blind: true
+    item_hash: c806eb77f7ba551d0ba4f4df6ddb9a4ef16514d766050c0245d7e004038e5b6d
+    sealed_sha256: c33af3257eb1072997e820269f864e184e2e4eb148f2577fcb95586cd3144c01
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q01
   response_format: choice-4
@@ -5153,8 +7044,28 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: &id011
+      model: gpt-6.3-astra
+      line: gpt-astra
+      family: openai
+    blind: true
+    item_hash: c912af38af0f1f97dec233c9875562a2075f09c9abf789614949a2333b24234e
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: A
+    seconds: 6
+    agrees: true
+  - solver: &id012
+      model: gpt-6.1-terra
+      line: gpt-terra
+      family: openai
+    blind: true
+    item_hash: c912af38af0f1f97dec233c9875562a2075f09c9abf789614949a2333b24234e
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q02
   response_format: choice-4
@@ -5195,8 +7106,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: ca17c22295fc2a7601fe3891f7b44ec27cccd567941bbe95c7498a8b66261150
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: D
+    seconds: 11
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: ca17c22295fc2a7601fe3891f7b44ec27cccd567941bbe95c7498a8b66261150
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: D
+    seconds: 6
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q03
   response_format: choice-4
@@ -5237,8 +7162,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 13ddb62a1f841cf835142d5b0400fb86c8627d84594aedc66d62099575abca3e
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: D
+    seconds: 8
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 13ddb62a1f841cf835142d5b0400fb86c8627d84594aedc66d62099575abca3e
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: D
+    seconds: 6
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q04
   response_format: choice-4
@@ -5279,8 +7218,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: c918f55e5aa34adc6e7a0267786694acb99232ecab7407b2803df6b9c3e82aad
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: C
+    seconds: 4
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: c918f55e5aa34adc6e7a0267786694acb99232ecab7407b2803df6b9c3e82aad
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q05
   response_format: choice-4
@@ -5321,8 +7274,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 01ce276cea4cc3f1c681c71ffaadb560b8a7c117e245d9a9f56880955182e5f9
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: B
+    seconds: 19
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 01ce276cea4cc3f1c681c71ffaadb560b8a7c117e245d9a9f56880955182e5f9
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: B
+    seconds: 22
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q06
   response_format: spr
@@ -5364,8 +7331,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 871b9ac233af662cb50b9105597ca6d10a052f673e8157628faaf440d2be0439
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: '79'
+    seconds: 4
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 871b9ac233af662cb50b9105597ca6d10a052f673e8157628faaf440d2be0439
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: '79'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q07
   response_format: spr
@@ -5407,8 +7388,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 4156ca9a49c775a10097e62290d604d276e7995d38dacaaba13abfdbdebd716b
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: '-3'
+    seconds: 4
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 4156ca9a49c775a10097e62290d604d276e7995d38dacaaba13abfdbdebd716b
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: '-3'
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q08
   response_format: choice-4
@@ -5449,8 +7444,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: ef97e565d016d190a75b24135ae00a4d392e023846174e02c246d8d4057aa65f
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: D
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: ef97e565d016d190a75b24135ae00a4d392e023846174e02c246d8d4057aa65f
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: D
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q09
   response_format: choice-4
@@ -5491,12 +7500,26 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: e5a7c55dc7151c9ed23139c0bd0b9aa92d47ed2395210b4968abf049083126e4
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: C
+    seconds: 6
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: e5a7c55dc7151c9ed23139c0bd0b9aa92d47ed2395210b4968abf049083126e4
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q10
   response_format: choice-4
-  item_hash: 5081946da172ee2292bb2cf5d4d4432709f32d0d4a3eea6ad5d526f0b61a62de
+  item_hash: b7cbfd052a323e0dad5a6039eb59164affac8f7da2967ce02fd60b5a92aad9c5
   slot_hash: 118cbcb785fecbabc0278c1f7edec07e2384d0109ad915e451e573fc02b07723
   author:
     model: gpt-6-luna
@@ -5533,8 +7556,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: b7cbfd052a323e0dad5a6039eb59164affac8f7da2967ce02fd60b5a92aad9c5
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: B
+    seconds: 8
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: b7cbfd052a323e0dad5a6039eb59164affac8f7da2967ce02fd60b5a92aad9c5
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: B
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q11
   response_format: choice-4
@@ -5575,8 +7612,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: fbe2f394dfefe9465da1fefabe1552f55daabac1e79edb4e8c16e633f0deb12e
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: A
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: fbe2f394dfefe9465da1fefabe1552f55daabac1e79edb4e8c16e633f0deb12e
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: A
+    seconds: 2
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q12
   response_format: choice-4
@@ -5617,9 +7668,31 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 249ff7737cffef39bb55671a0bce47914727f48d1ae96a93b4cf5e4b324e4e8b
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 249ff7737cffef39bb55671a0bce47914727f48d1ae96a93b4cf5e4b324e4e8b
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: A
+    seconds: 3
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A014
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 1be2f0e7467af8f5118b2584a68f201ce837c1d88e8a56a8ad2385bcb7038672
+    superseded_dissenting_lines: []
+    rationale: timed2-upper.md specifies hours and bracelets to remove the ambiguous unit in the plan
 - item: sat-2-m2-upper-q13
   response_format: choice-4
   item_hash: 470a2d512ac2c060010406ebaf742ddbbe6916f8b8c73db61990fd8bc4202ade
@@ -5634,8 +7707,7 @@ rows:
     - solve intersection quadratic
     - apply Vieta to transformed y-values
     reference: y-product = m²(x₁x₂)+mb(x₁+x₂)+b²=121
-    accepted_forms:
-    - '121'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -5660,8 +7732,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 470a2d512ac2c060010406ebaf742ddbbe6916f8b8c73db61990fd8bc4202ade
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: D
+    seconds: 8
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 470a2d512ac2c060010406ebaf742ddbbe6916f8b8c73db61990fd8bc4202ade
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: D
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q14
   response_format: spr
@@ -5703,8 +7789,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 084a57fa47c474355a591396734ca4d31789a5a26a3cc39c98b3af0414a1543a
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: '8'
+    seconds: 7
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 084a57fa47c474355a591396734ca4d31789a5a26a3cc39c98b3af0414a1543a
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: '8'
+    seconds: 7
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q15
   response_format: spr
@@ -5746,8 +7846,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: bd860963bc75eda727fab3aca2fec22f64c587024f2d8893fddc65b6e8faa7c5
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: '16'
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: bd860963bc75eda727fab3aca2fec22f64c587024f2d8893fddc65b6e8faa7c5
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: '16'
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q16
   response_format: choice-4
@@ -5788,8 +7902,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 41a0ebb1a9a10a7d20de9f7d69dfd62a04ecaededddcdc0e64afd9c1a097bf36
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: B
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 41a0ebb1a9a10a7d20de9f7d69dfd62a04ecaededddcdc0e64afd9c1a097bf36
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q17
   response_format: choice-4
@@ -5830,8 +7958,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: a1b81499caddb8add773c643bec4a15824624c0947c406e5d7a54e8c6460de45
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: A
+    seconds: 4
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: a1b81499caddb8add773c643bec4a15824624c0947c406e5d7a54e8c6460de45
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: A
+    seconds: 5
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q18
   response_format: spr
@@ -5873,8 +8015,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 9204e0c0a2611b2c184a68d8a62ad1194a8f72e85bc9202757cbf72e90634281
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: '20'
+    seconds: 3
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 9204e0c0a2611b2c184a68d8a62ad1194a8f72e85bc9202757cbf72e90634281
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: '20'
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q19
   response_format: choice-4
@@ -5890,8 +8046,7 @@ rows:
     - solve the time and weighted-volume relations
     - apply drain and conversion in either order
     reference: x+y=10; 5x and 14y differ by 26; x=6, y=4; 86 L × (1−3/5) ÷ 4=43/5
-    accepted_forms:
-    - '8.6'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -5916,8 +8071,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 16287b2fe80591c890446188d05950ff035512bc6c6ee46a90ed28f5a5254fb3
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: A
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 16287b2fe80591c890446188d05950ff035512bc6c6ee46a90ed28f5a5254fb3
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: A
+    seconds: 4
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q20
   response_format: choice-4
@@ -5933,8 +8102,7 @@ rows:
     - infer dimensions and radius from the vertical clearance
     - check the radius independently with the horizontal clearance
     reference: h=12, w=14; d_v=10; d_h=10; remaining area=93
-    accepted_forms:
-    - '93'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -5959,9 +8127,32 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
-  adjudication: null
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 873a58aa8356424c553c996fb30afa9e867a09e498be8158741415b95313fafb
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: B
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 873a58aa8356424c553c996fb30afa9e867a09e498be8158741415b95313fafb
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: B
+    seconds: 4
+    agrees: true
+  status: checked
+  adjudication:
+    id: sat-2-A015
+    by:
+    - gpt-6.2-sol
+    date: '2026-12-22'
+    outcome: item-revised
+    supersedes_hash: 4268403bea9bc902ff8aca4bc3d598a155b2a0c44cf30d5d3400f1f4a258862b
+    superseded_dissenting_lines: []
+    rationale: timed2-upper.md specifies a rectangular panel because the area and perimeter depend on
+      its shape
 - item: sat-2-m2-upper-q21
   response_format: choice-4
   item_hash: eaf1a0979c702af8e3fc11cf615ddd5753caed9bfd168b225a46f0254bb493e6
@@ -5976,8 +8167,7 @@ rows:
     - solve both bounds then count
     - test the inclusive and strict endpoints
     reference: -5/2≤x<5; integers=[-2, -1, 0, 1, 2, 3, 4]; count=7
-    accepted_forms:
-    - '7'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -6002,8 +8192,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: eaf1a0979c702af8e3fc11cf615ddd5753caed9bfd168b225a46f0254bb493e6
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: B
+    seconds: 5
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: eaf1a0979c702af8e3fc11cf615ddd5753caed9bfd168b225a46f0254bb493e6
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: B
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 - item: sat-2-m2-upper-q22
   response_format: choice-4
@@ -6019,8 +8223,7 @@ rows:
     - infer positive shift then translate both roots
     - expand then use the negative linear-to-leading ratio
     reference: f(0) gives u²+u=20; positive shift=4; x roots [Fraction(1, 1), Fraction(-10, 1)], sum -9
-    accepted_forms:
-    - '-9'
+    accepted_forms: []
     distractors: reproduced
     result: pass
   screens:
@@ -6045,8 +8248,22 @@ rows:
     time:
       result: n/a
       detail: 'sealed blind solves belong to #384'
-  solves: []
-  status: drafted
+  solves:
+  - solver: *id011
+    blind: true
+    item_hash: 37388cc22c7868e702f2f47e62b00c0e1aa66830a4ccf503b3f4672588834f6b
+    sealed_sha256: 2048f5863dd95b3107246f3afadd987d3820bc4e942ea7197f3189d4552a6409
+    answer: C
+    seconds: 7
+    agrees: true
+  - solver: *id012
+    blind: true
+    item_hash: 37388cc22c7868e702f2f47e62b00c0e1aa66830a4ccf503b3f4672588834f6b
+    sealed_sha256: 786830f3e2592088a83515fd60a02f050cd85e590917dc2574464a0473e643c5
+    answer: C
+    seconds: 3
+    agrees: true
+  status: checked
   adjudication: null
 editorial:
 - id: sat-2-E001
@@ -15738,6 +17955,394 @@ editorial:
   verdict: pass
   report: reviews/sat/sat-2/editorial/se-5514b406-cross.md
   findings: []
+- id: sat-2-E663
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q15
+  source_sha256: add518cfe711e234924aa91681e30447854d22bb6d9c087cbd845c14fa845d76
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-2c1615f9-cross.md
+  findings: []
+- id: sat-2-E664
+  date: '2026-12-23'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-m2-upper-q10
+  source_sha256: 340fea2ba230f81602ed0b887623dad70bb5c23d1c8f57f1bb82739642707470
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/m2-upper-22f0042f-cross.md
+  findings: []
+- id: sat-2-E665
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q09
+  source_sha256: fac8996fa785862005e3e63e10fda724358f627450abb7eb07cbb2705939bcda
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-c3a1e8fc-cross.md
+  findings: []
+- id: sat-2-E666
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q08
+  source_sha256: d1a6a69687fe6f142334069e9135bf968d16acf8a4cdc851a7530db7518740e0
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-c3a1e8fc-cross.md
+  findings: []
+- id: sat-2-E667
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q17
+  source_sha256: b027962dfa343725dd86696c4dd0084f21961779149d316bdac0a2733e9f604d
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings:
+  - sat-2-F422
+- id: sat-2-E668
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q19
+  source_sha256: 99fe7d33faf52eaa6863c5499516da32398e84bd173fbc929cc6f1f906476674
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings: []
+- id: sat-2-E669
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q20
+  source_sha256: e160f39c3671460d1cf49f804198d74269a041910d3a5fe38a1798d2817e7af0
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings: []
+- id: sat-2-E670
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q23
+  source_sha256: 467024b258f6b7e722b0128ff3a5a9feea78cc1dd573482e3f4020e18f17944f
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings:
+  - sat-2-F423
+- id: sat-2-E671
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q18
+  source_sha256: 72e8c9e8f71be2c5e30d2e587603a4aec04b4f6cbb8eecda42a832ac41d338ad
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings:
+  - sat-2-F424
+- id: sat-2-E672
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q23
+  source_sha256: 25e3fdeb41c15fbf0b481f86f3836fc5145fe485352145e1860744b183e2b426
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings: []
+- id: sat-2-E673
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q16
+  source_sha256: a86867e1508b2d1eacf92e3643b83248383d1b2c00ee83d16645575185021b4f
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings:
+  - sat-2-F425
+- id: sat-2-E674
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q26
+  source_sha256: d5c2efd013556bee47f33ba6e2c96c48a518a485121bf66ac3266117ee5d3790
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-c3a1e8fc-cross.md
+  findings:
+  - sat-2-F426
+- id: sat-2-E675
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q09
+  source_sha256: 575f7bffb464da11dd14d0e6416bfae14116d7a10dda6c5e1fc735ae318fb399
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-4df44c0b-cross.md
+  findings: []
+- id: sat-2-E676
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q17
+  source_sha256: 0969fa9da93e74b0a80430dfd9d18e0d5705b00542bd710f1e3fb4119995a373
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-4df44c0b-cross.md
+  findings:
+  - sat-2-F427
+- id: sat-2-E677
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q23
+  source_sha256: 73c98cc56b90b2198790127aad43204d6f3bea88d9ad1721116468ad0abdf926
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-4df44c0b-cross.md
+  findings: []
+- id: sat-2-E678
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q18
+  source_sha256: c8881e05800315f04e953e8ec5bfe7e7e9a1beb6a2b1e3caa86ac1a10b065082
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-4df44c0b-cross.md
+  findings:
+  - sat-2-F428
+- id: sat-2-E679
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q16
+  source_sha256: b209c59843ca271d38f7756af2d33c2167973c03faada6c32ad3bc98cdb6b96b
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-4df44c0b-cross.md
+  findings:
+  - sat-2-F429
+- id: sat-2-E680
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q26
+  source_sha256: f582f5fb001d9ef8dc78c034814fe59daa296ad4e1be95a069ffe694a6c076e4
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-4df44c0b-cross.md
+  findings:
+  - sat-2-F430
+- id: sat-2-E681
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q17
+  source_sha256: 5cef709c6b3ae01ea9bb422ac843eceffcc4025c86324207b59c3fd9a3bed34f
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-1d1d922c-cross.md
+  findings: []
+- id: sat-2-E682
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q18
+  source_sha256: c10e53d70699ff9c379a71c3f4245445c7a637af5e5073e0b2f972fa766ff3bd
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-1d1d922c-cross.md
+  findings: []
+- id: sat-2-E683
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q16
+  source_sha256: 9a55927b5c080a16bb062b31c5acdf4557bcc3edc465605c5b4c20c15cfac243
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-1d1d922c-cross.md
+  findings: []
+- id: sat-2-E684
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q26
+  source_sha256: e330a585e4c741559f24265041000d7e8072a98582102ba5f5f46ff5ea67bb56
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-1d1d922c-cross.md
+  findings: []
+- id: sat-2-E685
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q07
+  source_sha256: 7e6ff2c62679ab023b380c0ab774d18e40a0e5b661e5928f1c9a3912ed8aea47
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-05bab2e4-cross.md
+  findings: []
+- id: sat-2-E686
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-lower-q10
+  source_sha256: cf84ce27b905bf09b19d125d4032a15769b961338c73d5718ccfa69452d4aab9
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-05bab2e4-cross.md
+  findings: []
+- id: sat-2-E687
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q19
+  source_sha256: 1b6606b4d72ca28f70786d1658dbe34a917054f3008db04b2a2efc717a4eb6a7
+  verdict: revise
+  report: reviews/sat/sat-2/editorial/se-05bab2e4-cross.md
+  findings:
+  - sat-2-F431
+- id: sat-2-E688
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r1-q19
+  source_sha256: 7a92a576021c522c1ef66182f13f5a5fd931d870e0beadfc953fa13da4aa4fe9
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/se-5f8db56e-cross.md
+  findings: []
+- id: sat-2-E689
+  date: '2026-12-24'
+  author_lines:
+  - gpt-luna
+  reviewer:
+    model: gpt-6.2-sol
+    family: openai
+    line: gpt-sol
+  items:
+  - sat-2-r2-upper-q02
+  source_sha256: 54c8bc94dd586df904303a30f79130164d6d47f9e3db569df10ac1125de4b906
+  verdict: pass
+  report: reviews/sat/sat-2/editorial/ci-87e6d8dd-cross.md
+  findings: []
 findings:
 - id: sat-2-F001
   item: sat-2-r1-q02
@@ -15768,7 +18373,7 @@ findings:
   kind: figure
   status: fixed
   summary: B fits problem, partial fix and broader revision. The hard designation is undermined by three
-    distractors that introduce plainly absent rankings, evolution or reversal. Rechecked in sat-2-E564.
+    distractors that introduce plainly absent rankings, evolution or reversal. Rechecked in sat-2-E685.
 - id: sat-2-F006
   item: sat-2-r1-q09
   kind: scope
@@ -15836,13 +18441,13 @@ findings:
   status: fixed
   summary: D best captures the full caveat. A already says “may have helped,” but the rationale and distractor
     label treat it as asserting causation. The support omits shop-selection differences. Rechecked in
-    sat-2-E105.
+    sat-2-E665.
 - id: sat-2-F017
   item: sat-2-r2-lower-q10
   kind: scope
   status: fixed
   summary: A simply repeats the reported delay, despite “if true” asking for a finding to support it.
-    C likewise repeats a stated control. The botany trial is assigned humanities. Rechecked in sat-2-E508.
+    C likewise repeats a stated control. The botany trial is assigned humanities. Rechecked in sat-2-E686.
 - id: sat-2-F018
   item: sat-2-r2-lower-q11
   kind: rationale
@@ -15878,7 +18483,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D follows from the traces of family cooks. sat-5-r2-upper-q04 reaches essentially the same
-    conclusion from recipe stains and edits versus instructional use. Rechecked in sat-2-E391.
+    conclusion from recipe stains and edits versus instructional use. Rechecked in sat-2-E689.
 - id: sat-2-F024
   item: sat-2-r2-upper-q03
   kind: rationale
@@ -15915,13 +18520,13 @@ findings:
   status: fixed
   summary: D is closest, but the stem says “both passages” while the stimulus is one two-paragraph text.
     The rationale assigns the navigation concession to the diary instead of the novelist. Rechecked in
-    sat-2-E339.
+    sat-2-E666.
 - id: sat-2-F030
   item: sat-2-r2-upper-q09
   kind: rationale
   status: fixed
   summary: B respects the evidence’s limits. The inference stem and source-scope fingerprint merit checking
-    against RW-I-01. The support omits the two delegates leaving before the vote. Rechecked in sat-2-E340.
+    against RW-I-01. The support omits the two delegates leaving before the vote. Rechecked in sat-2-E675.
 - id: sat-2-F031
   item: sat-2-r2-upper-q10
   kind: rationale
@@ -15971,13 +18576,13 @@ findings:
   kind: rationale
   status: fixed
   summary: B coordinates parallel findings, but D’s “because” clause is dependent and the rationale wrongly
-    applies the comma-splice rule. The tested distinction is clause boundaries. Rechecked in sat-2-E231.
+    applies the comma-splice rule. The tested distinction is clause boundaries. Rechecked in sat-2-E688.
 - id: sat-2-F039
   item: sat-2-r1-q20
   kind: duplicate
   status: fixed
   summary: A correctly delimits the nonessential warehouse detail. The A–D punctuation pattern duplicates
-    r1-q18 exactly and appears reordered in r1-q22. Rechecked in sat-2-E410.
+    r1-q18 exactly and appears reordered in r1-q22. Rechecked in sat-2-E669.
 - id: sat-2-F040
   item: sat-2-r1-q21
   kind: rationale
@@ -15995,7 +18600,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D correctly draws a soil-loss conclusion, but the opening asks about runoff speed. The field-test
-    setup, conclusion and distractor functions closely mirror sat-4-r1-q23. Rechecked in sat-2-E234.
+    setup, conclusion and distractor functions closely mirror sat-4-r1-q23. Rechecked in sat-2-E677.
 - id: sat-2-F043
   item: sat-2-r1-q24
   kind: rationale
@@ -16040,7 +18645,7 @@ findings:
   kind: scope
   status: fixed
   summary: A and B both work. A is a complete passive time clause and needs no attachment to the researchers
-    as an introductory participial phrase would. Rechecked in sat-2-E329.
+    as an introductory participial phrase would. Rechecked in sat-2-E682.
 - id: sat-2-F050
   item: sat-2-r2-lower-q19
   kind: scope
@@ -16064,7 +18669,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B draws a supported recommendation. The conservation setup and final move closely repeat sat-3-r2-lower-q24,
-    including keyed position B and the concession and example distractors. Rechecked in sat-2-E520.
+    including keyed position B and the concession and example distractors. Rechecked in sat-2-E672.
 - id: sat-2-F054
   item: sat-2-r2-lower-q24
   kind: rationale
@@ -16097,14 +18702,14 @@ findings:
   status: fixed
   summary: Every option repeats the crab finding printed after the blank. With that repaired, B specifies
     the pattern, but A also joins complete related clauses. The A rationale falsely says “pattern” leaves
-    the verb without an object. Rechecked in sat-2-E662.
+    the verb without an object. Rechecked in sat-2-E663.
 - id: sat-2-F059
   item: sat-2-r2-upper-q16
   kind: rationale
   status: fixed
   summary: The options already contain “predecessor,” which is also printed after the blank. C is the
     singular possessive form the item appears to intend. The support quotation does not appear in the
-    delivered passage. Rechecked in sat-2-E618.
+    delivered passage. Rechecked in sat-2-E683.
 - id: sat-2-F060
   item: sat-2-r2-upper-q17
   kind: scope
@@ -16158,7 +18763,7 @@ findings:
   status: fixed
   summary: B preserves uncertainty about intention. “Nemm” is undelivered elsewhere in the item, and the
     lead and first note have duplicated placeholders. The distractors telegraph the answer through direct
-    contradiction. Rechecked in sat-2-E248.
+    contradiction. Rechecked in sat-2-E684.
 - id: sat-2-F068
   item: sat-2-r2-upper-q27
   kind: rationale
@@ -16238,7 +18843,7 @@ findings:
   status: fixed
   summary: A repeats the stated overnight result and C repeats the stated use of the same weight. An ‘if
     true’ evidence item needs a new result. The stem also changes one conservator to multiple researchers.
-    Rechecked in sat-2-E508.
+    Rechecked in sat-2-E686.
 - id: sat-2-F080
   item: sat-2-r2-lower-q11
   kind: rationale
@@ -16271,7 +18876,7 @@ findings:
   status: fixed
   summary: D fits, but sat-4-r2-upper-q03 keys the same ‘provisional’ label for a useful result held pending
     firmer evidence. The radar survey is science, while the frozen subject is literature. Rechecked in
-    sat-2-E391.
+    sat-2-E689.
 - id: sat-2-F085
   item: sat-2-r2-upper-q05
   kind: scope
@@ -16295,14 +18900,14 @@ findings:
   kind: clue
   status: fixed
   summary: D fits, but sat-1-r2-upper-q05 asks readers to draw the same practical-map-versus-local-landmarks
-    distinction from a model town. This is a cross-skill match. Rechecked in sat-2-E339.
+    distinction from a model town. This is a cross-skill match. Rechecked in sat-2-E666.
 - id: sat-2-F089
   item: sat-2-r2-upper-q09
   kind: rationale
   status: fixed
   summary: B captures the revised scope. D can ordinarily mean the council’s participating voters were
     unanimous, which the rationale also allows. Specify the whole delegation if that is the intended overreach.
-    Rechecked in sat-2-E340.
+    Rechecked in sat-2-E675.
 - id: sat-2-F090
   item: sat-2-r2-upper-q10
   kind: rationale
@@ -16334,7 +18939,7 @@ findings:
   kind: scope
   status: fixed
   summary: D gives the reason for clamping, but A also gives a standard concession if clamping was a precaution.
-    The support quote ends midword and omits the tested relation. Rechecked in sat-2-E188.
+    The support quote ends midword and omits the tested relation. Rechecked in sat-2-E681.
 - id: sat-2-F095
   item: sat-2-r1-q18
   kind: rationale
@@ -16347,13 +18952,13 @@ findings:
   kind: scope
   status: fixed
   summary: B and keyed C are valid boundaries for the two ledger clauses. The rationale admits B is grammatical.
-    The support quote and science tag reflect a different stimulus. Rechecked in sat-2-E231.
+    The support quote and science tag reflect a different stimulus. Rechecked in sat-2-E688.
 - id: sat-2-F097
   item: sat-2-r1-q20
   kind: figure
   status: fixed
   summary: A is grammatical, but the preceding sentence models the exact solution and the entire option
-    pattern repeats r1-q18. The support quote describes unrelated shipping records. Rechecked in sat-2-E410.
+    pattern repeats r1-q18. The support quote describes unrelated shipping records. Rechecked in sat-2-E669.
 - id: sat-2-F098
   item: sat-2-r1-q22
   kind: figure
@@ -16365,7 +18970,7 @@ findings:
   kind: rationale
   status: fixed
   summary: D is supported, but A–C all repeat the same unsupported claim that Mara made the argument.
-    That leaves D identifiable without comparing the transitions. Rechecked in sat-2-E234.
+    That leaves D identifiable without comparing the transitions. Rechecked in sat-2-E677.
 - id: sat-2-F100
   item: sat-2-r1-q24
   kind: rationale
@@ -16402,7 +19007,7 @@ findings:
   kind: figure
   status: fixed
   summary: Both A and B establish when the comparison happened. A has its own finite subject and verb,
-    so the rationale incorrectly applies a dangling-modifier rule. Rechecked in sat-2-E329.
+    so the rationale incorrectly applies a dangling-modifier rule. Rechecked in sat-2-E682.
 - id: sat-2-F106
   item: sat-2-r2-lower-q20
   kind: rationale
@@ -16434,14 +19039,14 @@ findings:
   kind: duplicate
   status: fixed
   summary: Every fill repeats the full crab-result clause left after the blank. B’s colon works only after
-    removing the overlap. Upper q16–18 repeat the same defect and intended cue. Rechecked in sat-2-E662.
+    removing the overlap. Upper q16–18 repeat the same defect and intended cue. Rechecked in sat-2-E663.
 - id: sat-2-F111
   item: sat-2-r2-upper-q16
   kind: duplicate
   status: fixed
   summary: Every fill repeats the coating clause. With the overlap removed, B fits and keyed C remains
     faulty. The rationale itself explains why C fails, and the fingerprint refers to a possessive. Rechecked
-    in sat-2-E618.
+    in sat-2-E683.
 - id: sat-2-F112
   item: sat-2-r2-upper-q17
   kind: duplicate
@@ -16473,7 +19078,7 @@ findings:
   status: fixed
   summary: B keeps the sound result and avoids claiming intent, but generalizes from surviving whistles
     to “most whistles.” The D rationale also rebuts a claim about firing roof tiles that D never makes.
-    Rechecked in sat-2-E248.
+    Rechecked in sat-2-E684.
 - id: sat-2-F117
   item: sat-2-r2-upper-q27
   kind: rationale
@@ -16547,7 +19152,7 @@ findings:
   kind: clue
   status: fixed
   summary: D fits a useful chart pending verification. The exact key and useful-now/pending-further-checks
-    evidence pattern recur in sat-4-r2-upper-q03 and sat-3-r2-upper-q03. Rechecked in sat-2-E391.
+    evidence pattern recur in sat-4-r2-upper-q03 and sat-3-r2-upper-q03. Rechecked in sat-2-E689.
 - id: sat-2-F129
   item: sat-2-r2-upper-q06
   kind: scope
@@ -16560,13 +19165,13 @@ findings:
   status: fixed
   summary: D tracks the actor’s account of attention at the next show. A is true but outside the stem’s
     focus. The B explanation addresses deliberate failure instead of deliberate nonrepair. Rechecked in
-    sat-2-E339.
+    sat-2-E666.
 - id: sat-2-F131
   item: sat-2-r2-upper-q09
   kind: rationale
   status: fixed
   summary: B is the final sentence’s express distinction between votes and wider opinion. A/C/D all overstate
-    the record, leaving little discrimination for frozen hard. Rechecked in sat-2-E340.
+    the record, leaving little discrimination for frozen hard. Rechecked in sat-2-E675.
 - id: sat-2-F132
   item: sat-2-r2-upper-q10
   kind: rationale
@@ -16602,13 +19207,13 @@ findings:
   kind: rationale
   status: fixed
   summary: C is clearest. D has a main clause and can link separate dragonfly logging to separate visit-by-visit
-    vegetation records. All four endings lack a final period. Rechecked in sat-2-E231.
+    vegetation records. All four endings lack a final period. Rechecked in sat-2-E688.
 - id: sat-2-F138
   item: sat-2-r1-q20
   kind: rationale
   status: fixed
   summary: A, C and D all produce coherent Standard English. B does not double up on a printed comma because
-    there is none. None of the supplied endings has a final period. Rechecked in sat-2-E410.
+    there is none. None of the supplied endings has a final period. Rechecked in sat-2-E669.
 - id: sat-2-F139
   item: sat-2-r1-q22
   kind: figure
@@ -16620,7 +19225,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: D is supported, but sat-2-r2-lower-q24 repeats the same combined-evidence inference and the
-    same example, opposition and earlier-time distractor roles. Rechecked in sat-2-E234.
+    same example, opposition and earlier-time distractor roles. Rechecked in sat-2-E677.
 - id: sat-2-F141
   item: sat-2-r1-q25
   kind: rationale
@@ -16651,7 +19256,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B and D both attach a plausible preparatory action to 'they.' The researchers can check observer
-    counts before comparing them with the sensor logs. Rechecked in sat-2-E329.
+    counts before comparing them with the sensor logs. Rechecked in sat-2-E682.
 - id: sat-2-F146
   item: sat-2-r2-lower-q25
   kind: scope
@@ -16676,13 +19281,13 @@ findings:
   status: fixed
   summary: B supplies the contrast. C's strongest defect is its false consequence relation. D's rationale
     calls the following clause independent while treating it as introduced by 'although.' Rechecked in
-    sat-2-E662.
+    sat-2-E663.
 - id: sat-2-F150
   item: sat-2-r2-upper-q16
   kind: rationale
   status: fixed
   summary: C gives a singular possessive, and D works as the noun compound 'council request.' The rationale
-    incorrectly requires a possessive ending. Rechecked in sat-2-E618.
+    incorrectly requires a possessive ending. Rechecked in sat-2-E683.
 - id: sat-2-F151
   item: sat-2-r2-upper-q18
   kind: rationale
@@ -16706,7 +19311,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B is closest, but 'whose reconstruction' leaves its antecedent unclear and 'a lower tone' drops
-    the specific finding of a lower second tone. Rechecked in sat-2-E248.
+    the specific finding of a lower second tone. Rechecked in sat-2-E684.
 - id: sat-2-F155
   item: sat-2-r1-q03
   kind: rationale
@@ -16746,21 +19351,21 @@ findings:
   status: fixed
   summary: D is intended, but A concerns reliability for older place-names and its rationale only challenges
     shoreline reconstruction. The text gives no corresponding limit on the name evidence's completeness
-    or accuracy. Rechecked in sat-2-E391.
+    or accuracy. Rechecked in sat-2-E689.
 - id: sat-2-F161
   item: sat-2-r2-upper-q08
   kind: scope
   status: fixed
   summary: D links one show's ending to the next show's silence without evidence of returning listeners
     or a connection between audiences. A and B concern backstage decisions, leaving only C as an audience-response
-    alternative. Rechecked in sat-2-E339.
+    alternative. Rechecked in sat-2-E666.
 - id: sat-2-F162
   item: sat-2-r2-upper-q09
   kind: rationale
   status: fixed
   summary: B fits the revised account. A and C rationales confuse a clerk's omission of dates and names
     with the petitions themselves being undated or unsigned, misstating the evidence limit the item tests.
-    Rechecked in sat-2-E340.
+    Rechecked in sat-2-E675.
 - id: sat-2-F163
   item: sat-2-r2-upper-q10
   kind: rationale
@@ -16792,7 +19397,7 @@ findings:
   kind: scope
   status: fixed
   summary: A uses the conventional comma. D also reads as acceptable coordination of two short, closely
-    related clauses. The rationale treats the comma as mandatory in that context. Rechecked in sat-2-E410.
+    related clauses. The rationale treats the comma as mandatory in that context. Rechecked in sat-2-E669.
 - id: sat-2-F168
   item: sat-2-r2-lower-q15
   kind: duplicate
@@ -16804,7 +19409,7 @@ findings:
   kind: rationale
   status: fixed
   summary: B clearly identifies the samples. D is also grammatical and can describe comparing the readings
-    with one another before comparing each with a collection-site measure. Rechecked in sat-2-E329.
+    with one another before comparing each with a collection-site measure. Rechecked in sat-2-E682.
 - id: sat-2-F170
   item: sat-2-r2-lower-q25
   kind: rationale
@@ -16822,7 +19427,7 @@ findings:
   kind: rationale
   status: fixed
   summary: C is the singular possessive. The previous sentence already prints council’s copy, giving away
-    the apostrophe placement in council’s own copy. Rechecked in sat-2-E618.
+    the apostrophe placement in council’s own copy. Rechecked in sat-2-E683.
 - id: sat-2-F173
   item: sat-2-r2-upper-q18
   kind: figure
@@ -17093,7 +19698,7 @@ findings:
   kind: figure
   status: fixed
   summary: B is correct. The marked vertex and supplied vertex form make this a direct read for the medium
-    slot. A claims a read at −8, beyond the plotted grid, which ends at −7. Rechecked in sat-2-E625.
+    slot. A claims a read at −8, beyond the plotted grid, which ends at −7. Rechecked in sat-2-E664.
 - id: sat-2-F217
   item: sat-2-m2-upper-q13
   kind: ambiguity
@@ -17180,21 +19785,21 @@ findings:
   status: fixed
   summary: D is correct. The 'some survives, much is missing' clue selects partial over comprehensive
     here and in sat-3-r2-upper-q03. The same correct word and foil transfer across forms. Rechecked in
-    sat-2-E391.
+    sat-2-E689.
 - id: sat-2-F231
   item: sat-2-r2-upper-q08
   kind: rationale
   status: fixed
   summary: D alone is hedged and restates the report that listeners wondered how the promise would be
     kept. The stem asks for an inference and the medium item is answerable by that paraphrase. Rechecked
-    in sat-2-E339.
+    in sat-2-E666.
 - id: sat-2-F232
   item: sat-2-r2-upper-q09
   kind: rationale
   status: fixed
   summary: B is uniquely best, but the draft quotation already states its two halves. A and C rely on
     signers or dates explicitly ruled out, and D repeats the rejected claim. That leaves little work for
-    the hard slot. Rechecked in sat-2-E340.
+    the hard slot. Rechecked in sat-2-E675.
 - id: sat-2-F233
   item: sat-2-r2-upper-q12
   kind: duplicate
@@ -17213,7 +19818,7 @@ findings:
   kind: duplicate
   status: fixed
   summary: A works, but sat-3-r2-upper-q16 repeats the full option pattern with and in place of but. Every
-    choice here can be adjudicated by boundary punctuation. Rechecked in sat-2-E410.
+    choice here can be adjudicated by boundary punctuation. Rechecked in sat-2-E669.
 - id: sat-2-F236
   item: sat-2-r2-lower-q25
   kind: figure
@@ -17253,7 +19858,7 @@ findings:
   status: fixed
   summary: D fits the matching names. A’s rationale mistakes “supplementary” for illustrative, and C’s
     calls the ledger former. Explain added detail versus confirmation and say the dates are unstated.
-    Rechecked in sat-2-E391.
+    Rechecked in sat-2-E689.
 - id: sat-2-F242
   item: sat-2-r1-q16
   kind: duplicate
@@ -17267,7 +19872,7 @@ findings:
   status: fixed
   summary: A (“but”) and C (“and”) both form grammatical, coherent sentences. Put the comma in the option
     set and test clause-boundary syntax with one valid answer. Describe the remaining volumes as unscanned.
-    Rechecked in sat-2-E410.
+    Rechecked in sat-2-E669.
 - id: sat-2-F244
   item: sat-2-r2-lower-q25
   kind: duplicate
@@ -17374,14 +19979,14 @@ findings:
   status: fixed
   summary: D is the most precise choice. A’s rationale wrongly treats supplementary evidence as necessarily
     adding new facts. The shared names establish agreement about the coves directly, and the passage leaves
-    the records’ independence unstated. Rechecked in sat-2-E391.
+    the records’ independence unstated. Rechecked in sat-2-E689.
 - id: sat-2-F260
   item: sat-2-r1-q20
   kind: duplicate
   status: fixed
   summary: A and D both work. D yields “that decade. However, staff have…”. However starts the new sentence
     and staff stays lowercase. A uses a semicolon before however and one comma after it. Rechecked in
-    sat-2-E410.
+    sat-2-E669.
 - id: sat-2-F261
   item: sat-2-r2-lower-q25
   kind: duplicate
@@ -17406,7 +20011,7 @@ findings:
   kind: figure
   status: fixed
   summary: B is correct. Form 2 module 1 q11 asks for the same graph feature, with the same minimum −5
-    and shared distractor 11. The SVG also places the g label on the x-axis. Rechecked in sat-2-E625.
+    and shared distractor 11. The SVG also places the g label on the x-axis. Rechecked in sat-2-E664.
 - id: sat-2-F265
   item: sat-2-m2-upper-q13
   kind: figure
@@ -17465,7 +20070,7 @@ findings:
   status: fixed
   summary: A sets off concessive “still.” D can read “still” temporally, and sat-5-r2-upper-q20 repeats
     the colon, comma splice, and missing-comma traps around the same keyed punctuation pattern. Rechecked
-    in sat-2-E410.
+    in sat-2-E669.
 - id: sat-2-F274
   item: sat-2-r2-lower-q25
   kind: duplicate
@@ -17577,7 +20182,7 @@ findings:
   status: fixed
   summary: B=4. The text alternative supplies two-decimal zeros absent from the SVG labels. The same-form
     M1 graph is this parabola shifted one unit right and its description supplies the shifted zero pair.
-    Rechecked in sat-2-E625.
+    Rechecked in sat-2-E664.
 - id: sat-2-F292
   item: sat-2-m2-upper-q13
   kind: rationale
@@ -17664,7 +20269,7 @@ findings:
   status: fixed
   summary: B = 4. This repeats Form 1 upper q01’s read-two-inputs-and-subtract task. The right label clips
     with DejaVu Sans, the singular prompt conflicts with two roots, and the skeleton describes a different
-    task. Rechecked in sat-2-E625.
+    task. Rechecked in sat-2-E664.
 - id: sat-2-F305
   item: sat-2-m2-upper-q19
   kind: duplicate
@@ -17723,7 +20328,7 @@ findings:
   kind: figure
   status: fixed
   summary: B is correct by symmetry about x=2. C and D are ruled out by the visible right branch, and
-    C’s explanation omits the coefficient 2 from the offset calculation. Rechecked in sat-2-E625.
+    C’s explanation omits the coefficient 2 from the offset calculation. Rechecked in sat-2-E664.
 - id: sat-2-F314
   item: sat-2-m2-upper-q19
   kind: rationale
@@ -17850,7 +20455,7 @@ findings:
   status: fixed
   summary: B maps the labels, trays, and catalog correctly. A’s second museum, C’s release, and D’s list
     of catalog features are absent, leaving B as the only option with a recognizable account of the passage
-    in a hard slot. Rechecked in sat-2-E564.
+    in a hard slot. Rechecked in sat-2-E685.
 - id: sat-2-F333
   item: sat-2-r2-lower-q07
   kind: rationale
@@ -17936,7 +20541,7 @@ findings:
   status: fixed
   summary: B accurately maps the three roles. It is the sole option framed as an account of structure,
     while all three distractors recycle a comparison-role error and C and D both assign it to the catalog.
-    Rechecked in sat-2-E564.
+    Rechecked in sat-2-E685.
 - id: sat-2-F346
   item: sat-2-r2-upper-q03
   kind: rationale
@@ -17974,7 +20579,7 @@ findings:
   status: fixed
   summary: B tracks the label, tray, and catalog roles. The final line repeats two roles almost verbatim
     and only B includes the first fix’s limit. Imply the catalog’s separate role through an example and
-    make every option cover the first fix and its limit. Rechecked in sat-2-E564.
+    make every option cover the first fix and its limit. Rechecked in sat-2-E685.
 - id: sat-2-F352
   item: sat-2-r2-upper-q03
   kind: rationale
@@ -18039,7 +20644,7 @@ findings:
   kind: figure
   status: fixed
   summary: Key B (6) and the graph descriptions agree. sat-4-m1-q06 and sat-3-m1-q17 reuse the exact x=0,2,4
-    symmetry relation, supplying the missing reflected input needed here. Rechecked in sat-2-E625.
+    symmetry relation, supplying the missing reflected input needed here. Rechecked in sat-2-E664.
 - id: sat-2-F362
   item: sat-2-m2-upper-q11
   kind: figure
@@ -18167,7 +20772,7 @@ findings:
   status: fixed
   summary: B is −3. Choice A’s explanation gives no operation yielding −6, which falls outside the plotted
     x-range. Use an explicit coordinate-reading error. Both level crossings are visible, and the sum can
-    be read as three times the axis. Rechecked in sat-2-E625.
+    be read as three times the axis. Rechecked in sat-2-E664.
 - id: sat-2-F381
   item: sat-2-m2-upper-q15
   kind: scope
@@ -18214,7 +20819,7 @@ findings:
   status: fixed
   summary: B. The visual gives −4, −1, and 2, summing to −3. The student text alternative omits the right-hand
     y=−1 crossing and gives neither the quadratic shape nor the symmetry needed to recover it. Rechecked
-    in sat-2-E625.
+    in sat-2-E664.
 - id: sat-2-F388
   item: sat-2-m2-upper-q15
   kind: rationale
@@ -18247,7 +20852,7 @@ findings:
   kind: rationale
   status: fixed
   summary: C is the singular possessive. The keyed rationale describes B as plural and D as singular,
-    reversing the printed forms and contradicting the separate distractor notes. Rechecked in sat-2-E618.
+    reversing the printed forms and contradicting the separate distractor notes. Rechecked in sat-2-E683.
 - id: sat-2-F393
   item: sat-2-r2-upper-q17
   kind: scope
@@ -18294,7 +20899,7 @@ findings:
   status: fixed
   summary: B is −3 and all distractor arithmetic checks. The SVG exposes (2, −1) at an exact grid crossing;
     the long description omits that readable intersection, requiring a separate symmetry inference. Rechecked
-    in sat-2-E625.
+    in sat-2-E664.
 - id: sat-2-F400
   item: sat-2-r2-upper-q06
   kind: rationale
@@ -18442,3 +21047,66 @@ findings:
   status: fixed
   summary: B is 70°, and every distractor calculation checks. The frozen hard slot asks for one direct
     corresponding-angle match and subtraction of the two visible givens from 180°. Rechecked in sat-2-E660.
+- id: sat-2-F422
+  item: sat-2-r1-q17
+  kind: duplicate
+  status: fixed
+  summary: D is grammatical. Form 3 upper q17 repeats the same mid-sentence appositive scaffold and both
+    one-comma omissions. Rechecked in sat-2-E681.
+- id: sat-2-F423
+  item: sat-2-r1-q23
+  kind: rationale
+  status: fixed
+  summary: D is the supported inference, but content and choice formatting give it away without testing
+    the assigned transition skill. Rechecked in sat-2-E677.
+- id: sat-2-F424
+  item: sat-2-r2-lower-q18
+  kind: figure
+  status: fixed
+  summary: B is sound. The keyed explanation for C cites commas absent from the option, and the introductory
+    comma is not inherently required. Rechecked in sat-2-E682.
+- id: sat-2-F425
+  item: sat-2-r2-upper-q16
+  kind: figure
+  status: fixed
+  summary: C works, but D can use a detached explanatory because-clause. The stem asks for Standard English
+    and does not specify a noncausal relationship. Rechecked in sat-2-E683.
+- id: sat-2-F426
+  item: sat-2-r2-upper-q26
+  kind: rationale
+  status: fixed
+  summary: B is intended, but its museum-label summary omits the noun whistles and generalizes the hole
+    count beyond the surviving examples. Rechecked in sat-2-E684.
+- id: sat-2-F427
+  item: sat-2-r1-q17
+  kind: scope
+  status: fixed
+  summary: B is grammatical. The same two-gap list construction and internally misplaced semicolon in
+    C recur in sat-1-r2-lower-q18. Rechecked in sat-2-E681.
+- id: sat-2-F428
+  item: sat-2-r2-lower-q18
+  kind: rationale
+  status: fixed
+  summary: B uniquely fixes the clause break. Its rationale implies an obligatory introductory comma while
+    A allows omission. The fingerprint describes a subject–verb boundary that no option tests. Rechecked
+    in sat-2-E682.
+- id: sat-2-F429
+  item: sat-2-r2-upper-q16
+  kind: scope
+  status: fixed
+  summary: C is grammatical. The paired-record context, full-sentence options, comma-plus-and key, and
+    subject–verb comma error closely mirror sat-3-r1-q16. Rechecked in sat-2-E683.
+- id: sat-2-F430
+  item: sat-2-r2-upper-q26
+  kind: rationale
+  status: fixed
+  summary: B is best but omits which whistles yielded the lower second tone and states intent more broadly
+    than the notes. Its rationale claims a qualification the option does not explicitly make. Rechecked
+    in sat-2-E684.
+- id: sat-2-F431
+  item: sat-2-r1-q19
+  kind: duplicate
+  status: fixed
+  summary: C is unique. The Form 5 completed-study peer repeats the tense shortcut and answer pattern.
+    The B rationale misquotes the time cue, and D claims an exact visit year the passage does not give.
+    Rechecked in sat-2-E688.

@@ -1,0 +1,31 @@
+[
+  {
+    "item": "sat-4-r1-q07",
+    "item_hash": "dd2e7d629eb2a0341ac546ed390cda227eee95ab3f60cfeeeefcd69110e7f35e",
+    "slot_hash": "dee70187bd5a84901d198336a5a6d72784691cd98ebda2a735d19c1e574fa9d6",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "pass",
+    "note": "B follows the mill owners’ petitions, farm testimony, shorter route choice, and construction halt. A, C, and D misstate the route or timing. The chronology task fits Text Structure and Purpose.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "c3eb5647d80ab155bafc660383dcee47e926b0f05c6124f83b2e287f34232b2f",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "fd531cd03fe94c920be270242537adf955d00289",
+    "verdict": "revise",
+    "note": "B is correct (24/42≈57%, 8/20=40%). All choices give the absolute drops, and B alone gives both percentages. C’s rationale also leaves its invented 50% criterion unaddressed.",
+    "findings": [
+      "To make the hard item test both requested measures, vary the absolute results as well and give comparable percentage calculations in the key and distractors.",
+      "Explain in C’s rationale and distractor note that the prediction sets no 50% threshold and that any positive drop supports the general prediction."
+    ]
+  }
+]

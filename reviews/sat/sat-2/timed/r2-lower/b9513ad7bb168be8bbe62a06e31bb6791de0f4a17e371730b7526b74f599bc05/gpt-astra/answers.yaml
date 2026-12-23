@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 302457a88e4234c2b8e15703e87d466af9d1b830dc2240bdfa1ab93d16ab2f0f
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "The entry reports documented dates and materials while avoiding speculation about motives, so documentary fits."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "B"
+  reasoning: "The nearly empty platform and few descriptive details make the setting sparse."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "A missed early bloom could make the reported onset appear later than the actual onset, misrepresenting it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The council approved reopening subject to a dated permit, which requires a successful inspection. This makes the authorization conditional."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The final sentence explains that her revision shows a preference for accuracy over polish, revealing her priorities."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The talk asks why the doors were wide, presents plans and council records, then relates the design to deliveries and meetings."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "A"
+  reasoning: "Juveniles reaching cover through clear gaps matches the proposed benefit of open channels for movement."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "A essentially repeats the only juvenile observation in Text 2. The stem specifies juvenile movement, making Text 1 largely unnecessary."}]
+- number: 8
+  answer: "B"
+  reasoning: "Harbor views, maps and tide charts draw visitors who stay to read, illustrating the value of the setting."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "Participating shops stayed open more often, but preexisting financial or ownership differences could explain the association."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Less residue on rinsed fragments after three cycles would demonstrate the predicted delayed benefit relative to controls."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "Only A explicitly reports a salt comparison after three cycles, the time specified in the question."}]
+- number: 11
+  answer: "D"
+  reasoning: "Comparing both liners on day 8 controls for duration. C retained 91% and A retained 84%, indicating less loss with C."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The center rose by 2/12, about 17%, while outlying rides went from 4 to 12 tens, tripling. B directly compares proportional changes."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "She rejects the expected performance but embraces a modified version of the family tune, showing selective continuity."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "duplicate", "detail": "Question 2 also uses a fictional violinist, though the scenes and tested skills differ."}]
+- number: 14
+  answer: "C"
+  reasoning: "The archive still needs people to verify some entries even though overall errors declined."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "Choice C closely restates the explicit reason for human review, leaving little to infer."}]
+- number: 15
+  answer: "B"
+  reasoning: "The three simple list items pH, moisture level and shade are correctly separated by commas in B."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "Captain Ruiz is a direct address within the question, so it requires a comma on each side."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "The restrictive clause that had a maker’s stamp identifies the subset of tiles and needs no preceding punctuation."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "B uses a comma after the introductory phrase and a semicolon between the two independent clauses."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Each volunteer is singular, so the past-tense passive verb requires was."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The introductory infinitive To address that gap correctly states why the historian consulted diaries."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The coordinated verbs checked and recorded describe actions by the same team in the past."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "Even so introduces the concession that the market can still operate despite favoring a weekday design with benches and trees."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "B"
+  reasoning: "The improved independent map finding supports a tentative conclusion about the orientation, introduced by Therefore."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Taken together signals that the recurring contrasts across audiences and decades jointly support the interpretation."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "The gauge was finished in November 2022 and installed after winter in spring 2023, the following year."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B gives the requested clear-night visibility range of up to 27 kilometers for ships approaching the bay."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "Only B mentions a visibility distance or clear nights, allowing selection from the stated goal alone."}]
+- number: 27
+  answer: "D"
+  reasoning: "D gives the monthly summer schedule and accurately attributes the stated motivation to 81 percent of participating residents."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

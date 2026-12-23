@@ -1,0 +1,7 @@
+{
+  "sat-2-m2-upper-q10": {
+    "answer": "B (−3)",
+    "reasoning": "Reflect −4 across the vertex axis x = −1 to get 2. The sum is −1 − 4 + 2 = −3.",
+    "concerns": []
+  }
+}

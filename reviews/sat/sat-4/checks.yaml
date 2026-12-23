@@ -1,3 +1,2803 @@
 schema_version: 1
 form: sat-4
-rounds: []
+rounds:
+- revision: 1
+  blueprint_hash: 80b4fb1ac6cbb4e5e0212cc4c0e4762001806339a56831ee4dc26950a893df03
+  date: '2026-12-24'
+  reviewer_model: gpt-6.3-astra
+  report: reviews/sat/batch/all-forms.md
+  covered_items:
+  - id: sat-4-r1-q01
+    hash: bea74c61e3aa59c5a7eb3dd4bb69fece4f0d6099df119ebad11dcea46eab2ecf
+    full_solve: true
+    slot_hash: 12456e0ec369d59aeab7403628e3d9004a2f17dd91d5adcd01a9ff81b0fe7183
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-sentence
+      concept: water-retention-response
+      evidence_kind: causal-context
+      direction: reduce-loss
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q02
+    hash: f97f92bb1a03e4d18ae84bc4462a1d4f65b848406f316842636f88a9020f6632
+    full_solve: true
+    slot_hash: 8f208087a52c02a2b56d7d390e04b0c18188d969f28c644ee6b7e348ad81caba
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: repeated-image-function
+      concept: symbolic-development
+      evidence_kind: sequence-of-scenes
+      direction: track-change
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q03
+    hash: 1ffc027d3490ff78f8822f67677fc3d98c271033d25e041d5f15b3f38682fc5d
+    full_solve: true
+    slot_hash: b377029a733caadaa95b0059f0b849579ce1853e6ee175087ae9d2be567f9fad
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-sentence
+      concept: add-explanatory-legend-to-historical-map
+      evidence_kind: planned-curatorial-action
+      direction: explain-map-labels
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q04
+    hash: 96d3fe5254fca0ef4e9979ce07e20cac93843e52c57e5d71dcefe9c76de19ca8
+    full_solve: true
+    slot_hash: c96b1c26254772505ca34c0be7c8f82e36279dadc1898ff38c49fb34c6ff6926
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: chronology-in-context
+      concept: material-stratigraphy
+      evidence_kind: layering-and-records
+      direction: later
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q05
+    hash: db2285317ff53bcc8b5a657fe7681a55199e90a43088aad743bff31a6fec3867
+    full_solve: true
+    slot_hash: 2634eea1693749a3dc66e67299c33052355da01a57129cf3936df01ee0ee7cdd
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: interpret-evidence
+      concept: stress-response-acclimation
+      evidence_kind: controlled-comparison
+      direction: adaptation
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q06
+    hash: cffe6eb2d3fc14b94cfd15f64a1e0a275cd87fbef87dc0ca76fdd667d5eb8ddd
+    full_solve: true
+    slot_hash: 860150f9bbaefe4d256136502bb252cb16b79181faafc03ed092aebafcc95b29
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: structural-progression
+      concept: image-to-interpretation
+      evidence_kind: inventory-and-return
+      direction: reframe
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q07
+    hash: dd2e7d629eb2a0341ac546ed390cda227eee95ab3f60cfeeeefcd69110e7f35e
+    full_solve: true
+    slot_hash: dee70187bd5a84901d198336a5a6d72784691cd98ebda2a735d19c1e574fa9d6
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: organizational-sequence
+      concept: proposal-objection-decision
+      evidence_kind: chronology-and-stakeholders
+      direction: trace-development
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q08
+    hash: c3908999656f69ec760bc64253352c0c9b41de3b886f61c8d22738bb986280c1
+    full_solve: true
+    slot_hash: 2dcb8c7f81e5855cb011662e5436f1c3587cb123f8ce3b0698799985d8317d03
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: paired-response
+      concept: programming-play-across-versions
+      evidence_kind: contrasting-performance-history
+      direction: qualify-and-extend
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q09
+    hash: 541e5c6417dfa5e6f82053ae5851a25cfa109f912ff5002bffba7d2da82ed035
+    full_solve: true
+    slot_hash: 3783e32beebee8e1488ae701807a5865267ac70f9d1018f17a6f6b39495d59f5
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: interpret-shift-in-tone
+      concept: impression-shifts-after-social-visit
+      evidence_kind: contrasting-setting-impressions
+      direction: sheltered-becomes-confining
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q10
+    hash: 9d7fd70657ef0a1dd061e67b817c3d390064a73a7693ac10cce4a566b4b08602
+    full_solve: true
+    slot_hash: a5a4c0c5bc920372859fde0648619a891f0be7095e61b1360e96546d25c81471
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: interpret-result-and-limit
+      concept: violet-advantage-both-sites-reach-unmeasured
+      evidence_kind: experimental-results
+      direction: both-sites-advantage-cause-unresolved
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q11
+    hash: 057e806cc4933ba0acdb6f1435904ab24956a6ebb253733313a237644d43bd9b
+    full_solve: true
+    slot_hash: 53137564e9d724fdb8596430c532099b568863f74bc3a7226fb473cb6c3da35d
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-choice-from-constraints
+      concept: citywide-levy-guarantees-ward-shares
+      evidence_kind: method-comparison
+      direction: coverage-over-speed
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q12
+    hash: 0d116ad747da9504ebd08df50418c88228194497e26fd368a1d4187258ddb092
+    full_solve: true
+    slot_hash: 0c95759e446b6cd6246af42cc68f3637077b6c823f9625a37090123e3b04cf37
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-data-for-two-part-goal
+      concept: mulch-weed-and-temperature
+      evidence_kind: table
+      direction: minimum-weeds-with-cool-soil
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q13
+    hash: 1afabe2f4f00b044ff7e20353241c3a4ee3c2136ba5f61c9df887abfa132cd23
+    full_solve: true
+    slot_hash: 9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-prediction-absolute-and-relative
+      concept: compare-cover-reductions-across-plot-conditions
+      evidence_kind: paired-bar-graph-values-and-proportions
+      direction: dry-greater-in-absolute-and-relative-reduction
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q14
+    hash: 74c7e12510e0bcb67c5c4e61e3b9bb130956a457db104d7713c3943a09f6d9bb
+    full_solve: true
+    slot_hash: 042172ad17599bd28074d30d15db0e3d3e01e13cc729bb7526528f5ee9b294f6
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-distinct-causes
+      concept: repeated-questioning-signals-uncertainty
+      evidence_kind: dramatic-dialogue-and-stage-direction
+      direction: hesitation-at-departure
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q15
+    hash: bf14ca2063b0db5030ced5f702f50c5c9a12431035519fb3c7f42bfbf4cfe314
+    full_solve: true
+    slot_hash: 49b51563406521f87e58bdcf62a971e5987a4f27d8ee9525a64475315fcc04b8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-pattern-from-aggregate-records
+      concept: aggregate-timing-suggests-shift-not-household-trajectories
+      evidence_kind: monthly-district-totals
+      direction: temporary-eastward-pattern-without-household-tracking
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: hard
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q16
+    hash: a2da08ba03d6ea94af4ffcd93213565d6535f2bcbbc76a7d325b4b1c866c7642
+    full_solve: true
+    slot_hash: dae35e1aed7ff065c3c96be06ecb77e4435056625d4aea2b241e91456feff2a3
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: sentence-conventions
+      concept: infinitive-purpose
+      evidence_kind: sentence-syntax
+      direction: connect-action-to-purpose
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 25
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q17
+    hash: 9cb487900bf6e3ea562b30c94eb1a884de1b4d45b4a2de4c337e826d448fcb92
+    full_solve: true
+    slot_hash: 84caef31b1628a576549d8278d5bdb477c45c92fa2417477e84fc1d8db86b1a0
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: dependent-clause-boundary
+      concept: dependent-concessive-clause-boundary
+      evidence_kind: sentence-boundary
+      direction: mark-contrast
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 33
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q18
+    hash: f66b821ff154667eb9509ed57facf9871259cfef183be3c4d1aa2f9def7dc068
+    full_solve: true
+    slot_hash: 15538e2e6fe4a02b8b9023def3dc01daff12e1c2bfb4c8a029d3e3cee4cb3b0c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: nested-appositive-and-dependent-main-clause-boundaries
+      concept: clause-boundary-and-introductory-dependent-clause
+      evidence_kind: appositive-and-dependent-clause-structure
+      direction: close-and-connect-clauses
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 25
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q19
+    hash: 586ab08ae0fb7e40725a1f77bb398fbfb49b7f71ccc0bd94ac51ed48d97fa8ce
+    full_solve: true
+    slot_hash: d32dea5181f502ab390d329d2a039b3c49beeb7c3ebdb68c0e67e0860f7ba432
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-parallel-series
+      concept: coordinated-base-verbs
+      evidence_kind: neighboring-verbs
+      direction: preserve-form
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 33
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q20
+    hash: 1d7b43f2424c91c0222164fd618cc9611174f3becb8297142cca7c320732fa97
+    full_solve: true
+    slot_hash: 9b19145be80d8dbddd12dfdcb179eee3ce1057c54a917ec2700a258d81809ab0
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-verb-form
+      concept: future-inversion-outdoor-phase
+      evidence_kind: time-cue-and-subject
+      direction: match-number-and-time
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q21
+    hash: 12c4b426c490f006930915c443889044d09deaaebd30df3395a592b21922d438
+    full_solve: true
+    slot_hash: a329929d7451a668848130c53e5130783c9cf9121308c406134cd6d3f0c37ed0
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-clause-relationship
+      concept: causal-subordinator-with-finite-clause
+      evidence_kind: evidence-limitation
+      direction: qualify-claim
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q22
+    hash: b62ca5c1c5178d4d420f751d4b1d106fc66423d9e502f76e847a6b20394a9ac2
+    full_solve: true
+    slot_hash: d84b5fe6b270c9dcb340865ae9d97ad32bd787bfd81b90fdf8921af2ed2b8592
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-contrasted-independent-clauses
+      concept: parallel-present-verbs-agree-with-subjects
+      evidence_kind: verb-form-and-context
+      direction: preserve-contrast
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q23
+    hash: ebc04c45c4dc80564cc727cfb4427bc05a8f82a8eeadb44d105d781c073e737b
+    full_solve: true
+    slot_hash: 8f9aed2a7af7e79c925bc1872af87cd55d8a54583efa75f90ed245ad0ac41561
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: transition-choice
+      concept: museum-sign-use-inference
+      evidence_kind: evidence-to-conclusion
+      direction: result
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q24
+    hash: b6c00f6da2293ebb220babfe3476d7497f83effd6dfeb9c6ef494c90a1aed022
+    full_solve: true
+    slot_hash: 1ff07f006573a7a90b38bec5ede7ecbaee990abeee88ce628b4014863069917e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: transition-choice
+      concept: synthesize-matched-change-comparisons
+      evidence_kind: three-group-before-after-comparison
+      direction: infer-adjusted-conclusion
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q25
+    hash: eaff36e2570fac795ea03f971a3421ae5dd353f0c5842d997432fff99b663d05
+    full_solve: true
+    slot_hash: c370027e57063d5956354ff60a84e07b1e09d775b18d5bde6c0978d29080bbd3
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: device-mechanism
+      evidence_kind: named-and-explained
+      direction: combine-purpose
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q26
+    hash: f9805d7a7474553bcec47633966babcfdb5885bd674ad9197e75be0d0038ed22
+    full_solve: true
+    slot_hash: 4367e60f4dd29d0f01974e96c6b77a75cca616232aaf5355cc884e165a831141
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: pilot-outcome
+      evidence_kind: location-duration-measure
+      direction: report-introduction
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r1-q27
+    hash: cb308ca0728171b9e94a3a73d764d02bf1611ea43a2c7a399b5f1b80aa129b4e
+    full_solve: true
+    slot_hash: ff935bcb6d54191d25f1c9fe91f66e60455b0730bf98ee495b37aa0c0d40b1cc
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: restoration-evidence
+      evidence_kind: operation-and-use
+      direction: explain-change
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q01
+    hash: a3e781805d21aba14b576b563183a9600ad820e8d08c2e3fa40fea3db9a888e4
+    full_solve: true
+    slot_hash: 5faa171a0a1d5708fde119ac2daf2fce7c6efe1589e8c4ce06e958de040ae2c7
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-sentence-word-choice
+      concept: parallel-records-before-replacement
+      evidence_kind: coexisting-methods
+      direction: delayed-replacement
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q02
+    hash: 36b2b0ad3f47c4be60351a3ac603bbbbb50220af98811910bbb3e64d67b1e664
+    full_solve: true
+    slot_hash: edb2a2ec3de0f682a99cdd4d28b6db74bb4ddc0447aa9e781b75f1cb57b42449
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: contextual-word
+      concept: temporary-light-on-decay
+      evidence_kind: visual-light-cue
+      direction: brief-glow
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q03
+    hash: ba54fcbebcf65516bd1f379f6a81ab6b8785d07ea330fe2f00e5c242ae3d9fad
+    full_solve: true
+    slot_hash: 919ac58dc2075be039f3e246884c2ea9ff7d05dcc48743fb9b27daa7399abd12
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: contextual-precision
+      concept: shared-materials-limit-attribution
+      evidence_kind: nonunique-material-traits
+      direction: cannot-identify-maker
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q04
+    hash: dd87ce1229e0445350a09caa9ce36abffccd5013c633f19a63b435dcf9950c21
+    full_solve: true
+    slot_hash: 839556a5012decacdd01f82bce363a37063fe2ace07aa7c2b2c8133b9ed4b0b7
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: contextual-precision
+      concept: repeatable-trigger-unverified-calibration
+      evidence_kind: repeated-trigger-under-variable-conditions
+      direction: dependable-trigger-not-fixed-output
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: hard
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q05
+    hash: a51505fbbeb8a97977a121dad066e2e5b2d909553096a86215c4933b4c129526
+    full_solve: true
+    slot_hash: ccbcc53b277bb53cc5b22c370589f43bb095cf76dc5e774243b05857d17128e8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: purpose-of-short-narrative
+      concept: obstacle-to-respite
+      evidence_kind: change-in-situation
+      direction: relief-after-disruption
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q06
+    hash: 45fcd302d15047365c3094ce9ee8335c3ad5d1f22d7cafc5dbe6ec071a940d45
+    full_solve: true
+    slot_hash: 79a39822ef1cc148b5ed2516fcbd464728c514cb880fde534972fa29c8626e71
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: organization-of-explanatory-text
+      concept: evidence-guided-intervention
+      evidence_kind: sequence-of-policy-and-result
+      direction: response-supported-by-observation
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q07
+    hash: db4205cf6129de7a9dff35a47c0aa488ddd7a30e7974048e8e580afa5bc92b3c
+    full_solve: true
+    slot_hash: ab17eecb1d76fd27d10637498f969d8bebaf4a6c8f719946c360f1a392441b19
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: compare-and-reconcile-viewpoints
+      concept: audio-and-object-attention
+      evidence_kind: qualified-agreement
+      direction: shared-benefit-with-condition
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q08
+    hash: 077d3013b62eb2484ddf63e7afb199729afcc320d625d0c7bd8cab09fbcba6c7
+    full_solve: true
+    slot_hash: 1864d3763a221a8bbe1374335f759f036e2d16e59b8be6c9a8b221ae7086f25e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-motivation
+      concept: care-routine-and-disruption
+      evidence_kind: behavioral-evidence
+      direction: comfort-through-presence
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q09
+    hash: 640c30a610ab810aaa803aca5b6bf81b71c81422bc36f56a896efbfe269d2626
+    full_solve: true
+    slot_hash: b69e48192883d31bd76e4e3e81b1a11ddf182942720f75b7ef85e9b83f86b8f9
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: interpret-experiment
+      concept: coating-warming-cooling
+      evidence_kind: comparative-result
+      direction: warming-versus-cooling
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q10
+    hash: 47c207ce8197c110246aabdbf5f6c9615f5796d1e064bc71eb27a6cbf769aa7c
+    full_solve: true
+    slot_hash: e159ead9ebc859a245bb84962c1c2e94a6b6079abab7ed7901772935e9eea239
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: test-historical-hypothesis
+      concept: archival-records
+      evidence_kind: marking-convention
+      direction: uncancelled-inspection-note-undermines-rule
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q11
+    hash: ac32072c38679e6dcc71f256eecfdb4f36f8675aad164b434af3916835ac6d8c
+    full_solve: true
+    slot_hash: fbee7377751653236cfd232a21deec6ef51de6c6af70f7141d953746ec8583ab
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: trace-design-revision
+      concept: community-planning
+      evidence_kind: mapped-observation
+      direction: evidence-shapes-response
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q12
+    hash: f85c2a2e2c863ab83a7f16f6f3881fc364b96c8354e6ffd6e22a5baecc115a84
+    full_solve: true
+    slot_hash: e85e6b5535b9786810bd3dee199fae3e3c19477c09f4c26d55f867ed183e1a22
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: compare-change
+      concept: marsh-endpoint-gains
+      evidence_kind: line-graph-endpoints
+      direction: greatest-net-increase
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q13
+    hash: 86afc930d5b20e9e45849d894e1696bc5ea634c8d0c1aae6a8e8b035c4a1f489
+    full_solve: true
+    slot_hash: 65453cac1d11f8491baa2555753109fc74b7020caba420feb0fe20c65d7f1d46
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: compare-proportions
+      concept: library-reminders
+      evidence_kind: table-ratios
+      direction: highest-on-time-share
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q14
+    hash: 770405531413e22ec8974ea4dc94817fff34c6eae3f3c633a7d9b6e8364ed86a
+    full_solve: true
+    slot_hash: 2c1b04864337a97eb37794f6a973f61c771c486014d7526c6e74ace070474b8f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-caution
+      concept: seed-germination
+      evidence_kind: response-to-variation
+      direction: test-alternative-cause
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q15
+    hash: 4b8a4e90ac6d8fff92220364113cf7b43bb4130495233240f2bd9a33bfe40552
+    full_solve: true
+    slot_hash: db6b37ea8add212430bb048215f6bf0d932fe2bc2660014b49af9a7cb26a01d5
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: link-terms-of-preposition
+      concept: between-and-pair
+      evidence_kind: finger-and-clay
+      direction: do-not-interrupt-phrase
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q16
+    hash: c0d40eadcc381717d8b0e9a5beae39db7c769d71dc7a9403269395b771e723bc
+    full_solve: true
+    slot_hash: be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: colon-before-explanation
+      concept: colon-introducing-explanatory-list
+      evidence_kind: independent-clause-to-list-boundary
+      direction: introduce-specifics
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q17
+    hash: 68cf81db420c6615627324816e37af2b828d4943ae5b16fa1ca8cced9be4588f
+    full_solve: true
+    slot_hash: 6be6e2b0ddaf63409749dd936cac4392b5f5a7644dca0ef8ff7f1f02d03ff090
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: connect-two-teams-actions
+      concept: compound-predicate-and-independent-clause
+      evidence_kind: dual-action-and-new-subject
+      direction: mark-change-of-subject
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q18
+    hash: c1c9fd8b915106ddb343508aa9baae824be36fa4a5631082585396495cb82c70
+    full_solve: true
+    slot_hash: 8cb0f5af49f8d2e227fe4ef7ae06b61eca750f23727df81aeab59e7cce4baa1b
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: subject-verb-agreement
+      concept: plural-subject
+      evidence_kind: present-tense
+      direction: verb-form
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q19
+    hash: feeaf74bb050f3095d5145853ad0b23305604a6c5a8acf60f1cf8e57c4184592
+    full_solve: true
+    slot_hash: 071584ab2389303d0f6ca44339d789c7ba8aa958c2a8061c7d80b7beff90a2ef
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: subjunctive-verb-form
+      concept: mandative-subjunctive
+      evidence_kind: recommendation
+      direction: base-form-after-recommendation
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 26
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q20
+    hash: 0aba391b7947ad1717aa0e01da879e5294a6e35236faedde3b7ae68fbcc84e23
+    full_solve: true
+    slot_hash: 712ea670fe23a39322704e6dd8393ffb3a3173f0d91a3885084b43227cd44375
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: passive-participle
+      concept: regular-past-participle-after-passive-auxiliary
+      evidence_kind: past-tense-passive
+      direction: verb-form
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q21
+    hash: 14942799ec3db3d03da371ae4f206bad9e3e6c601e305939eaf4bd87ea0fae8b
+    full_solve: true
+    slot_hash: f50ce6b08b8e293848bde98c7abe103bfb333492bdf4f294d2cedffc396bb6ff
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: past-perfect-before-past-reference
+      concept: inverted-past-counterfactual-with-would-have
+      evidence_kind: past-event-sequence
+      direction: predicate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q22
+    hash: c2e31469958db8bd7935ebdda28f5d784cc57e50f487cc1ff94306f18c2c24e3
+    full_solve: true
+    slot_hash: d1062a5e1fbe8bbcd462cad693dc4eca0f8090cd6e672b99eafe4971cb3fdfac
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: transition-choice
+      concept: compare-surviving-seedling-counts
+      evidence_kind: time-submerged-and-survival
+      direction: evidence-to-result
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q23
+    hash: 7d7075904912b6f622140f1fc23b4310015eb567011a4383930763fba6dc0e6f
+    full_solve: true
+    slot_hash: 09ba436d106e978bd727bf522047cdaed3c98bdf4eeb7e07cdb2a7ecca32dd91
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: transition-choice
+      concept: cradle-design-enables-safe-scanning
+      evidence_kind: physical-process-and-outcome
+      direction: cause-to-effect
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q24
+    hash: a519118670d1bd61c3c0626274f77b7b72b07c8976782db1e92f47b83590ad35
+    full_solve: true
+    slot_hash: 373669d0b13507c4f461d0a7a5f7537a57c4c8235df42f8a902de34d02133b17
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: transition-choice
+      concept: prototype-finds-strength-limit-despite-fit
+      evidence_kind: design-test-and-result
+      direction: concession-to-revision
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q25
+    hash: 84dcf70fec1e2f5f0000b1521cdba58108e11777f6e250bc31cb70be53739e6c
+    full_solve: true
+    slot_hash: b582f556c0ae145fd86647458b3fa20bba3af58fd5046440c12d53813016cc0e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: rainfall-pathways-and-shade-cooling
+      evidence_kind: urban-ecology-notes
+      direction: specified-two-goal-explanation
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 17
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q26
+    hash: eacee3cb99224e908c9b5b9e55bb8c1c3882b7540cf49ec58534a694b9462977
+    full_solve: true
+    slot_hash: 44e90a358da6fb5d962780cbbc6ac42e15407bf4af8679e24e2d4b26aebfcfda
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: canal-link-enables-barge-to-rail-shipment
+      evidence_kind: trade-route
+      direction: historical-caption
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-lower-q27
+    hash: 72fb2ed4875ed9a8e4ea03bece55c34f2e5f4441462c28663a8add63e8bfbf67
+    full_solve: true
+    slot_hash: d31635a8696e590946a4bc7cc22e98295e6cde45c522a1c52602d4259bed7c73
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: clock-design-solves-platform-visibility
+      evidence_kind: design-purpose
+      direction: visitor-label
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q01
+    hash: 49a0dad458bc39e7226cb80074c809683b87b4149bc716c14f66e96ca154c7cc
+    full_solve: true
+    slot_hash: 84c7259a9bf5ac19cb8a01ab5a47c7c68908a7a756f973b042652a1f22a7e0dc
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-with-contextual-verb
+      concept: conditional-public-investment
+      evidence_kind: proposal-and-trial
+      direction: delay-before-evidence
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q02
+    hash: 062c91af335b12e357e1a27274d9594c5f1237546c1f57b7a1a37f4c2807bef6
+    full_solve: true
+    slot_hash: 75d05adc4de3ac0325c652de3fd59b6d4b8f6bbd8d509a0007cf30b88a044c93
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-with-adjective
+      concept: neighboring-piano-lessons
+      evidence_kind: behavioral-shift
+      direction: annoyance-to-recognition
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q03
+    hash: 98d9f9f28182f825d5d2a466c605a7cdf752ac80b27cf3f83ceb4161eb1f32ed
+    full_solve: true
+    slot_hash: 0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-with-relationship-adjective
+      concept: mural-designer-attribution-evidence
+      evidence_kind: dating-and-workshop-authorship-evidence
+      direction: distinguish-designer-from-executor
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q04
+    hash: 46d346a98c4d0d091dbf8131ea4059b2dcf277aec73d3c406a8bedf7d6acc466
+    full_solve: true
+    slot_hash: 37b84bad03ebe07a760840efd8c8c525d80d15a5ac8b352eab4c6f1ce7aafb6c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complete-with-relationship-adjective
+      concept: marsh-water-monitoring
+      evidence_kind: sampling-scale
+      direction: local-temporal-plus-wide-spatial
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q05
+    hash: dc558407706f39cbef8e726af5e285c5f631430176fd67c9cd4f5d1f2286103a
+    full_solve: true
+    slot_hash: 88d149a292246acf969ed3621cb9d9f20a57174bcc7bb220ade03ee0ba622afb
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: track-repeated-object-development
+      concept: timetable-progresses-from-withholding-to-public-sharing
+      evidence_kind: repeated-object-changing-treatment
+      direction: reluctance-then-teaching-then-public-memory
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q06
+    hash: 571845f4360b25a5632b1ef5426faaced4c0bed685ece43f22374721febcc37a
+    full_solve: true
+    slot_hash: ce6177c85c5bd6f3284695e7f7bdcc5ef80897069510c3e581539f8551806bb9
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: explain-detail-function
+      concept: weekend-hiker-detail-identifies-affected-users
+      evidence_kind: usage-detail-and-split-schedule
+      direction: connect-user-pattern-to-access-rule
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q07
+    hash: 571356555916d16d7d78fd6150fb73adeb1fc2c3d47e18577a0ac5db2b2ddc21
+    full_solve: true
+    slot_hash: 0b221664627594ecf3a528cd186ecac27452dbf6522baef86019a359f5ed7f30
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-response-across-paired-claims
+      concept: public-workshop-access
+      evidence_kind: partly-addressed-concern
+      direction: credit-introduction-question-session-access
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q08
+    hash: 8cc9b63271baf75b86be4e7683ee0198dbdd6719ad9024b6a2af342f6840f2d9
+    full_solve: true
+    slot_hash: 9fdf570dcf89ac2482a3090fb8ef8a19f3c82254ece0d3ac56dceeb1479b508d
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: summarize-repair-priorities
+      concept: ceramic-repair-prioritizes-pattern-integrity
+      evidence_kind: repair-order-and-preservation-constraint
+      direction: visual-continuity-over-damage-size
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q09
+    hash: 49e6662ff1d761e1bdd1f3b19011f3a508880c69631a437045b740f9a0955286
+    full_solve: true
+    slot_hash: fca801b2df965242e90b27abef7c5dd8f0d991bfcd404b863ff8c6ae6903f0d3
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-sufficiency-test
+      concept: compound-and-salt-root-response-by-soil
+      evidence_kind: matched-control-and-second-trial
+      direction: reject-sufficiency-without-resolving-necessity
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: hard
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q10
+    hash: 9e15ad99160bbc06bf68f004bbf4bc45fafd90477319dae564f3ad2acdd12273
+    full_solve: true
+    slot_hash: d29b8271295ffbebd599e0626d10c4d9c015d5ea6725d4c116408dcd4a9f3581
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-supporting-finding
+      concept: canal-seasonal-costs
+      evidence_kind: report-evidence
+      direction: seasonal-cost-flow
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q11
+    hash: 152a8f00a6ec00907e1356ed80be4b5d617a401338d3ba8639f6cc22bd80ed6b
+    full_solve: true
+    slot_hash: cae6c4b975dd08980da033d3a63b3f5160a472ee500ac07917df83e532c6a94c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-supporting-finding
+      concept: case-comparison-limit
+      evidence_kind: trial-limitation
+      direction: missing-control
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q12
+    hash: 8d08745636978039188f1c901b3f7030c6c21e0aefa71d33988406f405e81e90
+    full_solve: true
+    slot_hash: 88c3c5f9c0ab8a543a08bfee76c077499cb6a184ea10a3ee8154dfb7379da37b
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-series-minimum-and-endpoint
+      concept: mist-setting
+      evidence_kind: line-graph
+      direction: minimum-not-persistent
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 8
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q13
+    hash: 27547ae0781baa562b833c5acd91c378b00ffbdb54ca1a7fa7204333dddf045b
+    full_solve: true
+    slot_hash: da55ea1ee9aaef5a4f3335c39979c7ff03a2074d6309a1730ad75b01dbcf5d78
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: compare-ratios-and-report-counts
+      concept: leaflets-per-date-maximum-ratio
+      evidence_kind: table
+      direction: maximum-ratio
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q14
+    hash: c760220ba58ea0ef3e6f920dec9586077b6f31723f91d0426894918eaf0d0813
+    full_solve: true
+    slot_hash: 469f58b3e4438b5197c3d243a4d9254e964872f6c0f7af3233aee3e1bc2f9479
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-character-contrast
+      concept: juxtaposed-character-reactions
+      evidence_kind: staging-choice
+      direction: infer-purpose-of-juxtaposition
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q15
+    hash: 07e502b8ab45c0d3a65f23755590a50d14d25bf4f75d29a0d435b4582fed4d7e
+    full_solve: true
+    slot_hash: 832c0daee9f55c8c5baef538bec7548335c75ac634602d5e5d98f50da5d9c569
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: choose-boundary-punctuation
+      concept: independent-clause-boundary
+      evidence_kind: parallel-clause-structure
+      direction: semicolon-join
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q16
+    hash: 58f550a7d8426d1b719088137864159e4932c7859dab9aa7e9043b66bacf0995
+    full_solve: true
+    slot_hash: e5898ae64ebb1d9a975d346554df22fd5eeb4a8b4cc06e49897d82530d5df7dc
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: paired-punctuation-boundary
+      concept: paired-relative-clause-delimiters
+      evidence_kind: nonessential-relative-clause
+      direction: enclose-modifier
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q17
+    hash: 1fcf0ceca7ecbd7435d2c5da47a222c7721e1f814434393a944f27e0f69b2c98
+    full_solve: true
+    slot_hash: 3402743338319e50c3a103871f0854b1cd53053ace5dcd99fa4dc3aadeb8d2b7
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: punctuate-shared-subject-compound-predicate
+      concept: shared-subject-compound-predicate-explicit-object
+      evidence_kind: clause-boundary
+      direction: punctuate-compound-predicate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q18
+    hash: 3dbedbcf10d844962bc4edffd487227170d0815b4e0ad3380017303b759ea1e8
+    full_solve: true
+    slot_hash: 2d8dfbed2f5a545f25079a97a1d3e099b028c1b53cdcf99294fb99600eacc0c0
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: participial-modifier-completion
+      concept: passive-participial-modifier
+      evidence_kind: explicit-subject-and-modifier-form
+      direction: match-modifier-to-summaries
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q19
+    hash: 17170453406f31a5635409e699a89d6b2b974734aef28bd27d0a3014939ed9ee
+    full_solve: true
+    slot_hash: 9ed637062751851f827ac95b84ad4918de8eeb38a6c4827f5fe070eba0767fe3
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: complement-form
+      concept: subjunctive-after-recommend
+      evidence_kind: mandative-that-clause
+      direction: select-required-complement
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q20
+    hash: 35f8e68f7bd43697e4397cbb657ae67eb60e4f474be912654b1744304385a664
+    full_solve: true
+    slot_hash: 351f4304695b64e407076463dc4ed0901d03b6dee2a20f475d37c2fd59400f54
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: subject-clause-agreement
+      concept: agreement-with-subject-clause
+      evidence_kind: clausal-subject
+      direction: match-finite-verb-to-subject-clause
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q21
+    hash: 5561bc19c4e406c941b9f23132190277292a885faa8b68b4dfbac9057a0b6072
+    full_solve: true
+    slot_hash: 0b3c0d8a5d9e437cb7520849d98867db1b2665a2be3db5e9f64a7e3480ace693
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: tense-and-aspect
+      concept: future-perfect-passive-at-shipping-deadline
+      evidence_kind: future-deadline-and-completed-action
+      direction: mark-prior-completion
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q22
+    hash: d6b65f3053cdeddfa2f2dc55b06454e84f8278b48b81f4e88c3b646a13c8d8de
+    full_solve: true
+    slot_hash: 369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evidence-based-recommendation
+      concept: infer-consequence-of-planned-controlled-comparison
+      evidence_kind: measured-temperature-difference-and-matched-follow-up-design
+      direction: signal-logical-consequence
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q23
+    hash: 73a8ba814b68506274a7789799a90a075df88ca84728af10ee2f7aef87e652cd
+    full_solve: true
+    slot_hash: 451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evidence-synthesis
+      concept: qualify-two-outcomes-with-distinct-confounds
+      evidence_kind: endpoint-bend-count-and-inspection-dependent-adjustment-logs
+      direction: signal-qualification-despite-apparent-support
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q24
+    hash: 0526f021997025885f381f38756e90e0e0f22fd190746d868e8b661a61747eaa
+    full_solve: true
+    slot_hash: 7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-transition
+      concept: limit-historical-duration
+      evidence_kind: fee-ledger-and-crowd-diaries-with-limited-surviving-sample
+      direction: shift-from-corroboration-to-longer-term-limit
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q25
+    hash: 25ce8f4446e15bc8be7f986384839702eae692c51d43802e8d171ccf041ef4a1
+    full_solve: true
+    slot_hash: 68b5b341edc7beba1601f45358f337be685d4b42fa410d90b516d397ba234c20
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: close-fingerprint-resemblance-with-inference-limit
+      evidence_kind: research-findings-and-caveat
+      direction: introduce-and-qualify
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q26
+    hash: c2d5392566dbb807c0c6532c3a2ca697266921a8abd9b521bcd2015b7e90bf79
+    full_solve: true
+    slot_hash: 1e4129cbc2dde7ce6076d4e16ca1cadca7a94eee5be7b825c61f9adbd80c9fcf
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: portable-rice-parcel-presentation
+      evidence_kind: vendor-adaptation-and-audience
+      direction: explain-purpose-and-retention
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-r2-upper-q27
+    hash: ac34da973004bac46b9685e8a5b069be5e502d0789416a8811a998cb15365c45
+    full_solve: true
+    slot_hash: 98b0e5468d3f7cf129b10406976836e72dd99f4340e232ea337546bb88d7cd8a
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: notes-synthesis
+      concept: ecosystem-story-side-diagrams
+      evidence_kind: editorial-design-notes
+      direction: introduce-distinction-and-benefit
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q01
+    hash: 08ef51a88f235ee132fd7db596234ad2829994d7ec808bbc1bc2f6c002096c6a
+    full_solve: true
+    slot_hash: aa34a2cccda3a0ded9e261f1f309e304178bd1ed0d075330d221f0d46837396f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-two-equation-system
+      concept: linear-system
+      evidence_kind: ordered-pair
+      direction: find-solution
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q02
+    hash: b579311425b5a661bb3756aa1622b5dbfb5370acf2275e4875bf94fd43fcbbe3
+    full_solve: true
+    slot_hash: 8a4ac7a4241d9a4a97bae7d466db90ca2ee49b88411a423d77ea9b8c3134726d
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: distribute-and-combine-like-terms
+      concept: equivalent-expressions
+      evidence_kind: symbolic-expression
+      direction: simplify-linear-expression
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q03
+    hash: 83c90f4ec37bb0d20a1542b73ad3ea75d42214be2f837a0dc8cace2dc843a198
+    full_solve: true
+    slot_hash: c4d88aae7ebc41c8d238e03961efbe995fa1ce001042cb65aca57dae2594687d
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: randomized-assignment-causal-conclusion
+      concept: evaluate-experimental-evidence
+      evidence_kind: randomized-group-outcomes
+      direction: infer-treatment-effect
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q04
+    hash: 9f3c56f723b24043f6e68da539d2121853ca2fd1f9bf8dd06a7b2b6d362f14bc
+    full_solve: true
+    slot_hash: b4401b348c3e48fe9c8b31540cdce5622a2d63da94503689d7154a001ba3ebcc
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: rectangle-area-from-side-lengths
+      concept: area-formula
+      evidence_kind: labeled-figure
+      direction: find-area
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 15
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q05
+    hash: 0d942093518352a3d06f38a217f56771531221acd24971fc21dd00570ee3c95e
+    full_solve: true
+    slot_hash: 4aff67fcf17210e410f366203d8f99984ce34fc24a1d0de942376db2e1259e16
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: fixed-plus-per-unit-budget
+      concept: linear-inequality
+      evidence_kind: contextual-constraints
+      direction: find-feasible-values
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q06
+    hash: 10a3c72cc078973d4ce2bd8c6cb779455143867f7aaf4d3bdfac603c8b174ae7
+    full_solve: true
+    slot_hash: 07884fa553ebac59eef4faf3a50568fdb21fda26e50aab08634a7b14cc07a924
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-plotted-quadratic
+      concept: vertex-form-function
+      evidence_kind: graph-coordinate
+      direction: find-output
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q07
+    hash: 53c8182c6ff42828815bce73f31d8c1495a44f4e165d4ae895077a9ca68a1e35
+    full_solve: true
+    slot_hash: 3aa4b81c6d18117dccdd5cf091ff264f467aa52a422848facd874081d74f16ab
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-context-linear-equation
+      concept: fixed-plus-rate
+      evidence_kind: symbolic-equation
+      direction: find-count
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q08
+    hash: 75ee53ac182e5f416499b70f18eaa88b1991b3c6522fa6baffaff2567974db9e
+    full_solve: true
+    slot_hash: dcafe2aacf9445566d8c60a22b12933f394a82ab9b003cbff0bfa734529201d9
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-factorable-quadratic-greater-root
+      concept: quadratic-formula
+      evidence_kind: symbolic-equation
+      direction: find-greater-solution
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q09
+    hash: 15ab86596c202bb01a377b107837256da11655e50a09ac0a269cb4a78c7b6461
+    full_solve: true
+    slot_hash: fccfcb763a04c9f6fe905434b6c73829f5202aa6fbbeeabf424e20d6038c48f8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: weighted-mean-from-frequency-table
+      concept: mean-with-frequencies
+      evidence_kind: two-column-frequency-table
+      direction: divide-weighted-sum-by-total-frequency
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q10
+    hash: db639516dff2a8037e8f8a6d9ddcb0124a6de6a5329cd1561aac4e068c6d142b
+    full_solve: true
+    slot_hash: e0a78e897f8bc26cc7a252d567c3272c2a08ff73bbec2fd5de0447990c641228
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: linear-model-output-at-interior-input
+      concept: evaluate-linear-function
+      evidence_kind: coordinate-graph-with-marked-points
+      direction: interpolate-output-from-two-points
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 8
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q11
+    hash: dbd893b0432f3da5044b5169efaeedd229ddf101b4da96f48d1b89e6c8704de5
+    full_solve: true
+    slot_hash: 02dd7a74920cc83a97a266728f97e61d322898755c23d16998f3874f664400e8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: isosceles-triangle-base-angle
+      concept: triangle-angle-sum
+      evidence_kind: exact-angle-measure
+      direction: find-base-angle
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q12
+    hash: c36aed0fbdd40362852b13b693211f543fb53d70200bc43d17ab2957bbbba5c5
+    full_solve: true
+    slot_hash: eb6c7c2cf189ab397e35ed9bc973df3b8480f90647e7de9d9763251cebe19269
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: radical-line-intersection
+      concept: nonlinear-system
+      evidence_kind: graphical-and-algebraic
+      direction: reject-extraneous-intersection-root
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 10
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q13
+    hash: 70d25d92484421eade714677f8f96dfe409e3b6636f1d8da5529f32d02995a8c
+    full_solve: true
+    slot_hash: 21c3ccd83c067835d0ce48536c44321fe9bb86ed8a3194b5cf2d3ff0a34d7f7f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: linear-equation-change-of-variable
+      concept: linear-equations-two-variables
+      evidence_kind: symbolic
+      direction: determine-change-in-y
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q14
+    hash: 28f4c0149ae65c63f60309dab5ae6e4365cb7c3b76662cd60ea2595789cc9d71
+    full_solve: true
+    slot_hash: 303f955748bdb87d53845f71d0dbf698bba937ce17ff3fbfaec78f3d47c1d405
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: least-squares-prediction-from-paired-data
+      concept: linear-regression
+      evidence_kind: two-variable-data-display
+      direction: evaluate-fitted-response
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q15
+    hash: bd5d409e09f3742cca0a4a3e344c4eb4f1f80b0c65f6dc2fa1d6ff0c00f57c99
+    full_solve: true
+    slot_hash: 06fe31dd3bdddeabf5497ad221617ec4b35e88ac7385a6312ee0f715277372e9
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: factor-quadratic-difference-of-squares
+      concept: equivalent-expressions
+      evidence_kind: symbolic-polynomial
+      direction: factor-completely
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q16
+    hash: 43607bfa133ea36567c1f4a35cf8cc3acb9485371cad22b7d0ff7f60db8cf3fa
+    full_solve: true
+    slot_hash: 6ffaa5426e19cf0a6b0db10b405e0d4fe67b770331a930b80d1ad5b6f675d828
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-system-evaluate-expression
+      concept: linear-system-substitution
+      evidence_kind: symbolic
+      direction: solve-then-evaluate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q17
+    hash: 7cd63d8d325699deabb9ff1db167a88b4d3bef860141221c7f1703b93e1b74c0
+    full_solve: true
+    slot_hash: 021ea80f5e2c1faf4f2207d9a46c74bbb2b88f1a1f55a2e99496316f99a8ff8c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: select-root-evaluate-shifted-function
+      concept: quadratic-factor-and-root-condition
+      evidence_kind: symbolic
+      direction: choose-root-then-substitute
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q18
+    hash: 861942c809b72e72a3cf8bec1f19ddcd56b91d1cf9adc1f98fa3f0eadb07b896
+    full_solve: true
+    slot_hash: cc98f567472d958c7a49b2f4b45210d459daba5baad0e0951c039b20c0815061
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: intersect-linear-inequality-bounds
+      concept: compound-linear-inequality
+      evidence_kind: symbolic
+      direction: combine-bounds
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q19
+    hash: 9ab63b6aad112c6f4b511c98e084277c701147905f5841744dc97ba93b4e6a50
+    full_solve: true
+    slot_hash: badbbb56c68abeb09f50fc9bdf77463aa7d79afbd15c1ecbacf6ee1b3e2eae29
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: perpendicular-chord-diameter
+      concept: circle-radius-from-chord
+      evidence_kind: figure-lengths
+      direction: find-diameter
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 8
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q20
+    hash: 07ca40b97eb45ab1b442458093490cf3d3cf5cc61e2fc23ebb7097b2b43c0d44
+    full_solve: true
+    slot_hash: 2fb17916c1b2edc0883ba9c88e1ee731ad6f40dafa8c88a4247118a0e7d634ef
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: population-proportion-lower-bound
+      concept: margin-of-error-interval
+      evidence_kind: sample-count-and-population-size
+      direction: estimate-minimum-count
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q21
+    hash: e8c0ce7bc49bea5cc87b4e29c40ad5c2bdb23df8618d4f73049c80e7c6bf7a44
+    full_solve: true
+    slot_hash: cdbc84b584765d136f0d1b8635a29a66063f0f7af6ecf96b0257a4779b200c64
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: standalone-quadratic-root
+      concept: nonlinear-equation
+      evidence_kind: graph-and-root-selection
+      direction: find-smaller-solution
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m1-q22
+    hash: fc36c34901ae7f58b8745ac82c056b58e4f96f02109c287422ef8cceb5f8ac90
+    full_solve: true
+    slot_hash: 39804b0235acdd50b6d3ef8b1fd529cf229dae31b7716a651af1d2bf05214e6d
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-linear-rate-from-linked-function-values
+      concept: linear-functions
+      evidence_kind: linked-function-values
+      direction: compare-output-change
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q01
+    hash: 2da238e40bf7cef19f693703fe8485712ccf9f736947ddc65ce4790d25dc1e53
+    full_solve: true
+    slot_hash: 457fb36b6caf2f6b019b6f8d72ded21e8ab1fd85a37bb5d4f03582bff9278350
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: factor-common-monomial
+      concept: equivalent-expressions
+      evidence_kind: symbolic-expression
+      direction: factor-expression
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q02
+    hash: abd0b944cdabc5be72203273c09db76c60f816a37c30b788c2dfb145d7c9c6fd
+    full_solve: true
+    slot_hash: 863f32d2df1670634092c35e535ef8a9bb9266a7f1e1a233034ee635129b8821
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: eliminate-variable-system
+      concept: linear-system
+      evidence_kind: symbolic-equations
+      direction: find-x-coordinate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q03
+    hash: 7895bea16e43c48f778a2120937af244ec52b234966eb8318ec6dd718c8136e8
+    full_solve: true
+    slot_hash: 661b0bda2e662c173b995b0f7354e404781a005cd8e838657f69a98f6d7a56aa
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: context-diameter-circumference
+      concept: circle-circumference
+      evidence_kind: figure-length
+      direction: find-boundary-length
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q04
+    hash: f3d2af02b492830bff98acb3597fb4314fa6d02c10330aa4e22f6eb31493c888
+    full_solve: true
+    slot_hash: 78dbf68eb2c6a604c46a9a960547478d6088ecf9383b387c4c366048dffe33e8
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: metric-unit-scale
+      concept: length-conversion
+      evidence_kind: contextual-measurement
+      direction: convert-to-larger-unit
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q05
+    hash: 6c4ec121ad531054693f4c5a285ecacca741a233e1f8db1f23a2c8a421ad866c
+    full_solve: true
+    slot_hash: 4fcfc85faa91a3d1d197cb264188eefac7b3477c3fc6b19cf2922a384c46048c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: quadratic-graph-reading
+      concept: function-input-output
+      evidence_kind: marked-coordinate
+      direction: read-output
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q06
+    hash: cfe98dd3b6af25935348792b38cc7e02d15cfd85ba57a70c39fbfff8fb2e36b6
+    full_solve: true
+    slot_hash: 664ac69b927c575de51eebf5a308b3c2eb966277b98187e1e404f973c041c186
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: linear-inequality-context
+      concept: translate-changing-quantities
+      evidence_kind: two-quantity-comparison
+      direction: model-context
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 18
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q07
+    hash: 1919554710986538e0e6122f8004a2463fe31c1eb9fad3252dd9ea6f80d91894
+    full_solve: true
+    slot_hash: 52ac0a23066abf4d75c37962ef29dbc9733ca7b5d95305f9c070ac0575b2b748
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: factor-quadratic-root
+      concept: signed-integer-root-pair
+      evidence_kind: symbolic-polynomial
+      direction: positive-solution
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 18
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q08
+    hash: b9d2ed49c5e5b8d245ac234633ea82425f4c1fe6a42fa848de11569af0ddcd21
+    full_solve: true
+    slot_hash: 8d0dd63fb63281cc37f1e166fc34f78c159a145e1c03aada56b4c0922b76ad35
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-linear-equation
+      concept: inverse-operations
+      evidence_kind: symbolic-equation
+      direction: find-variable
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q09
+    hash: 5c4d6f651c89eabae813c5ace96a9dc644aa4839e35aa04617bebc3d5727897d
+    full_solve: true
+    slot_hash: 852eefc4841c5251bcc0f709ab7f789f84ed348449d86ad61aeeffb820dae782
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: rectangle-area
+      concept: length-times-width
+      evidence_kind: geometric-measurements
+      direction: find-area
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 55
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q10
+    hash: deb7253480c2287e8c2d1a069698f9b9d205759cdb9472a11002edfbb41cc02b
+    full_solve: true
+    slot_hash: 2448e9ec8001cf85171ea0b6114e4c59d90ceae69f8dc0e080e06ab3e4f81f25
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: graph-linear-quadratic-system
+      concept: positive-intersection
+      evidence_kind: two-function-plots
+      direction: find-coordinate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 81
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q11
+    hash: 3644e7504617d5848a53011b7b6b8ca4eca9ea31409245c25b843a2a397cb756
+    full_solve: true
+    slot_hash: 169c6d7777908b7ba23f7605ca61add475c16852f08ae936367f878e780489f2
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: linear-model-from-coordinate-graph
+      concept: slope-and-intercept
+      evidence_kind: plotted-coordinate-pairs
+      direction: solve-for-input
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 21
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q12
+    hash: aa7376732fc91c7821122ea83555b4f4fe0210d977d7cd148f5e1b52138d99d6
+    full_solve: true
+    slot_hash: 3a14a3ed4a67a172bce28b1ed8a4910360e459e5dc6ed0563efd2c740e389ae2
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: successive-percent-change
+      concept: percent-of-reduced-base
+      evidence_kind: price-calculation
+      direction: find-final-amount
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 16
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q13
+    hash: 8f3eee960956af4868ba4ede341719b0b0bd5ce2be6f2a0eda55fd83190d96bb
+    full_solve: true
+    slot_hash: e7ca3a227a7a465dac84285192545e168e08ae0f6db8d8432292e538d404e81f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: divide-cubic-by-linear-with-remainder
+      concept: polynomial-division
+      evidence_kind: symbolic-expression
+      direction: select-equivalent-form
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 16
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q14
+    hash: 7e807fae622a9916deac7f76df2bc92eb37d4d5ce0eea564254838f4859e620e
+    full_solve: true
+    slot_hash: 21f2af284d6fa17847b99666a9cb5b2cf01a9af722aeff104fc98439e21e4386
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: triangle-exterior-angle-subtraction
+      concept: exterior-angle-theorem
+      evidence_kind: labelled-angle-measures
+      direction: find-interior-angle
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 26
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q15
+    hash: 8e1934363ff0ccf5fd1422f8dbffcf672397e6d3d43feb437ee24128574ba468
+    full_solve: true
+    slot_hash: 1a7cd9317a3f17d4dec507dad9e185fc9e68d70599cb154cf60dc6cbed35982f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: recover-coordinate-from-two-points-on-line
+      concept: linear-equation-two-variables
+      evidence_kind: coordinate-constraint
+      direction: find-coordinate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 16
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q16
+    hash: cfb3ff7fe6fc3734ed0910ed6c248045dbddfd14144d6b8037bd8067ca67bc1f
+    full_solve: true
+    slot_hash: 29e56139c3a590484d817ab7d611286de2fd4c062042a760f64c9b0e3beb91bb
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: quadratic-output-difference
+      concept: vertex-form
+      evidence_kind: symbolic
+      direction: evaluate-function
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q17
+    hash: 34f77407c586f526392d9a72db1d2aa1219f4772db567b8c442e08935af41396
+    full_solve: true
+    slot_hash: a90a3df90173d40b2769c9d3d0df5afdb49b8966e98d664a9a5e12018beca1ee
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: linear-inequality-integer-bound
+      concept: distributive-property
+      evidence_kind: symbolic
+      direction: find-greatest-integer
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q18
+    hash: a3a0983f91b59b55db3e8d1f98ea66c8f898d0e48750b97b1dd5440f378c07aa
+    full_solve: true
+    slot_hash: e9c1c10359c49310ef4de2414a9e857282c2a9fd8c0f9b687efda6c86cd4187f
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: graph-quadratic-line-intersection
+      concept: quadratic-equation
+      evidence_kind: function-graph
+      direction: find-positive-root
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 12
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q19
+    hash: 40b76a2cef7d5264d47f88cd46c4d9778ea1911f34735022fe42b65807cdb6a3
+    full_solve: true
+    slot_hash: 52d9e519a47bbed82e36f2422dec673b022afa9b09914e3541496949701a49a9
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: conditional-probability-from-two-way-table
+      concept: conditional-probability
+      evidence_kind: frequency-table
+      direction: find-proportion
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q20
+    hash: c8e817511a803e5ca528c23191978fe22c7c6a69e25b101d6464f1e324152655
+    full_solve: true
+    slot_hash: 72acabc7c1338e9077290f3a5ddd9a90f4bcb5c9233fa7429e585607f72e7900
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: two-triangle-height-and-cable
+      concept: right-triangle-trigonometry
+      evidence_kind: angle-and-lengths
+      direction: find-hypotenuse
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q21
+    hash: a290ca8ae26b3d83a964a975d86efb16b9f2112d08cb72b4c52b6751a441b5b9
+    full_solve: true
+    slot_hash: 609d94a73583d242f31985fac577490a7ded28701aee342a5f56022229afae4e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-fractional-distributed-equation
+      concept: clear-distinct-denominators
+      evidence_kind: symbolic
+      direction: find-variable
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-lower-q22
+    hash: ad67d7b87f8c994497e28294d162c6483087c031fc6b6305d6f3dc7913cc0c3f
+    full_solve: true
+    slot_hash: 908cbc97eb9ce659b3cad0adeb293367ef3a8051078004aa0d7e66d54b01f6ea
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: rewrite-product-of-shifted-square
+      concept: difference-of-squares-inside-product
+      evidence_kind: symbolic-expression
+      direction: identify-equivalent-polynomial
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q01
+    hash: 339e7189ffd9bdfd39f003c8514e9503b5a276e41f8b0a668cce239db97fb349
+    full_solve: true
+    slot_hash: 6e5db848a1b91664134fcca4658698da34f98084bb1c71a2620d0832167d1c41
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: simplify-two-binomial-expression
+      concept: distribution-and-like-terms
+      evidence_kind: symbolic
+      direction: equivalent-expression
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 5
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q02
+    hash: c4066ca79f9b3109913ebbcbab813a7dd660d0c3a866dd860cbef40a3265c54e
+    full_solve: true
+    slot_hash: f2a5769ef279c4e98eb934b0bcc32f46ebb9497153a163ada2d2351942f0f994
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: solve-system-then-sum-coordinates
+      concept: linear-system-elimination
+      evidence_kind: symbolic
+      direction: compute-requested-expression
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q03
+    hash: efdb549922a7196463de24ad534cf9f0408a5d697952dc7501129f0b3e502b92
+    full_solve: true
+    slot_hash: 898ee497c500a357f7deb5a916f22fd1aea4e0223247b8a72b226566bf2fc98b
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: sector-area-from-central-angle
+      concept: circle-sector-proportion
+      evidence_kind: diagram-and-context
+      direction: find-sector-area
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 9
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q04
+    hash: 942c4d7cb0bcd7983f7b507d46fe94d8f659307bd380df610a400cc2bcac4023
+    full_solve: true
+    slot_hash: edd50ef0a0ac6de09368bd443055dc7130c28e3e8844da626c2737bc426607f3
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: convert-time-and-scale-rate
+      concept: constant-ratio
+      evidence_kind: contextual-quantities
+      direction: find-total-volume
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q05
+    hash: 2d7720a3723a74657b3e8c734f2ada6de6318bf4f0addf289df1260df13424cf
+    full_solve: true
+    slot_hash: b4b316eaf92088cbbae73c3e01d450c3fb66fd3d4c739bf7e83fe71f3dbe5a3e
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: identify-interval-meeting-two-graph-conditions
+      concept: quadratic-function
+      evidence_kind: coordinate-graph
+      direction: combine-monotonicity-and-sign
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 11
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q06
+    hash: 3036efc4679ea01dede43e6c13273f017212e82a76c40bae5db70188ebdb537d
+    full_solve: true
+    slot_hash: 65b2233690f5b5c1064ec300a2cc9d3d6c39001cca65b83ebefa81ced64835aa
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: remaining-capacity-inequality
+      concept: linear-inequality
+      evidence_kind: contextual-constraint
+      direction: maximize-whole-units
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q07
+    hash: 4d3baa4ee02251769e0d09c77f63c41cff09c5aba1199993da2b0f36acadc591
+    full_solve: true
+    slot_hash: 67c6feded0c27117120137b0001408771bd95847e00fd4790752ba0fe5c3db75
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: model-quadratic-domain-filter
+      concept: nonlinear-equation
+      evidence_kind: symbolic-equation
+      direction: solve-variable
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: easy
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q08
+    hash: 27ff020d0b5edce1c63390053bc355a331107cdfeaf330ad2f06231b3ac9093b
+    full_solve: true
+    slot_hash: cadb0a1ae3d352cf42cfdf36e708c26a7d7595ba8a5f5e78b77f4f9c7a720483
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: rational-linear-equation
+      concept: common-denominator
+      evidence_kind: symbolic-equation
+      direction: solve-variable
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q09
+    hash: 1e020e00e7b37df752bcb004e5c11fb2950d817308215cade1872ed09be82c2d
+    full_solve: true
+    slot_hash: eb847e4d5d6017e97b141d06a9a04d9fc7cb4afda902eae5541184d5413fa5d2
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: rectangle-area-from-perimeter
+      concept: derive-missing-side
+      evidence_kind: contextual-measurement
+      direction: find-area
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q10
+    hash: e4eed31e22717f75df1a0bcb8c45a5943f2662b934701d96bbd8c33488d1359d
+    full_solve: true
+    slot_hash: 3f672f33439cb88583b95060154cfddd76c9cb12a88f2feeeeb79aa9d2833db2
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: vertical-separation-of-line-parabola-intersections
+      concept: vertical-distance-between-intersection-heights
+      evidence_kind: nonlinear-system
+      direction: find-vertical-distance
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 8
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q11
+    hash: 744c67221ab4eaa1185435674705bba95f75750513e474d69b0bb6da80c1b27e
+    full_solve: true
+    slot_hash: 274b514cf8d6717ceafb96607700c1163ef1b996a5fa8a865e238d1795d17374
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: evaluate-contextual-linear-function-from-graph
+      concept: slope-and-intercept
+      evidence_kind: coordinate-graph
+      direction: predict-output
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 8
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q12
+    hash: 3ad81d52e28989837132777ebedf129882941bb30676a6d93f0b1a837705e888
+    full_solve: true
+    slot_hash: d3a712069c2526df2ba7a301dd45d8b93b480d486ed68f882dd04e0736ac1139
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: reverse-percentage-followed-by-change
+      concept: successive-percentage-changes
+      evidence_kind: contextual-numeric-data
+      direction: reverse-and-compare
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q13
+    hash: 1ec8c4041cc3dc0d1014be0f1bb394fd604bb29bfc2cafa4b7c79a8a2ad4980b
+    full_solve: true
+    slot_hash: c6c8b03a2e8059d92445dbbfbd90d7ffe3fcfc7c23e22c59eab989594696ecd6
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: paired-difference-of-squares
+      concept: equivalent-polynomial-expressions
+      evidence_kind: symbolic-identities
+      direction: find-simplified-expression
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q14
+    hash: 9320bda9a54261473858e55834aab45e5bd19309ee2e6f9245b9da5a58b9ea03
+    full_solve: true
+    slot_hash: 04f16c5a5de75bf1161e7a4c9e53eb55d26d516b1203ad153e97e0548647e8a6
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: exterior-angle-isosceles-triangle-base-angle
+      concept: linear-pair-and-equal-base-angles
+      evidence_kind: labeled-geometry-figure-and-side-equality
+      direction: find-base-angle
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 10
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q15
+    hash: 1b3f0522ca6177d7f8c57f7ff8deae13355d340608f9ea37bb5282b5fa23ca7f
+    full_solve: true
+    slot_hash: 8e3e38b38b5f36f12c1fc9abc5b5f24d0ad7504ed68297349e54ed9ed4520002
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-coefficient-from-indexed-solution
+      concept: linear-equation-in-two-variables
+      evidence_kind: coefficient-and-one-solution
+      direction: solve-for-coordinate-under-new-condition
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q16
+    hash: 68aeeca917b1cf479707ae93590ee4f31eebc9ed88c352c1e9bd684358aca66d
+    full_solve: true
+    slot_hash: 2b52c6287513e779c9e64d2f9911a6a7220473edbc67f8a0896e3816f65a5e13
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-axis-then-jointly-fit-quadratic-from-off-axis-value
+      concept: nonlinear-functions-and-symmetry
+      evidence_kind: equal-output-pair-and-off-axis-reference-value
+      direction: infer-axis-scale-offset-and-evaluate
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: hard
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q17
+    hash: f9a8aa1444f733c745decfba2f45425833251d961193a052d0c57ad3dffe590f
+    full_solve: true
+    slot_hash: db8a4c093e7848a8bd2f74bf1fec49c66abc9aa01fad260d90e0a1604ad24f5c
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: infer-linear-inequality-parameters
+      concept: linear-inequality
+      evidence_kind: symbolic
+      direction: infer-coefficient-and-bound
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 3
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q18
+    hash: c94fbf9f8b79a7733d5afe0f6366c98e65d37d9350865d9022b92aafa3a261ff
+    full_solve: true
+    slot_hash: b106eb8f13358dd00d6a0ae3b019a7a37a8d0401639fb841f064e653e1505f96
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: quadratic-line-intersection-and-midpoint-gap
+      concept: intersection-of-functions
+      evidence_kind: graphical-numeric
+      direction: midpoint-vertical-gap
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 11
+    review_band: hard
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q19
+    hash: 6a14a0121892720dc319e98d6d8d926dad1bfd641620fb51d7a5e24d87c09b91
+    full_solve: true
+    slot_hash: 1bc3540ed81108efc5bb2d12fcf3f5d85ac108a3bcd6ae5d15b52901c48eb7c2
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: conditional-probability-restricted-groups
+      concept: conditional-probability
+      evidence_kind: two-way-frequency-table
+      direction: find-proportion
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q20
+    hash: 16a89c56a1bb81c3d270ef1e22eb452dae7cf95e4c599d68cf586dd53d1e6b11
+    full_solve: true
+    slot_hash: 00688ce5587c2cf88735b771c7f967b3c50cb7db6b4f7162cce65d68f31e47c5
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: recover-sine-from-linked-right-triangles
+      concept: right-triangle-ratios
+      evidence_kind: altitude-projection-and-side-ratio
+      direction: infer-hypotenuse-then-find-sine
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 7
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q21
+    hash: 049dd335caa8e39818118b959c1fc999092cb6142f631938ef7ea0f6c7e4eb12
+    full_solve: true
+    slot_hash: 4f1589de9f188440d646ef93aab720656083c440e64c20dcd7fae8fc8df68418
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: fractional-equation-then-constrained-solution
+      concept: linear-equations-in-one-variable
+      evidence_kind: symbolic
+      direction: solve-variable
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 6
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  - id: sat-4-m2-upper-q22
+    hash: 89255e757ed65f6262882fcbbb53026a51e09fa53428ce10cc94edcad5affd91
+    full_solve: true
+    slot_hash: 63656b3f8485b80dbff275082bfa1acc8870f921faaa3429b6dbfd91e3762da4
+    author: gpt-6-luna
+    provenance: original
+    fingerprint:
+      task_shape: coefficient-condition-polynomial-subtraction
+      concept: equivalent-expressions
+      evidence_kind: symbolic
+      direction: select-equivalent-form
+    blind_result_ref: reviews/sat/sat-4/blind-results.md
+    elapsed_seconds: 4
+    review_band: medium
+    answer_ok: true
+    rationale_ok: true
+    independence_ok: true
+    accessibility_ok: true
+    clue_ok: true
+  findings: []

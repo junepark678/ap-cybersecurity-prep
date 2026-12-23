@@ -1,0 +1,61 @@
+[
+  {
+    "item": "sat-5-r2-lower-q19",
+    "item_hash": "ad2e314db9870347c7224119b659d1eb2763c5ec942e2bf892f66090b243d875",
+    "slot_hash": "e5ed36e8bb7cd42d0f47da38c4410bd505175c99a9f04b6ab1bea79c22d605e1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8708e1590ef754ddd36a96aebedadb3f86fdc10e",
+    "verdict": "pass",
+    "note": "C agrees with singular register and the present-time context. A and D fail agreement, and B shifts to the past despite currently and does not preserve.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-r2-lower-q20",
+    "item_hash": "4d044c370573c8df5b30a226a750d0e00ea31c296ecd184fb708c3ae03e15b87",
+    "slot_hash": "be15a1ebb733de5a7e538ac7f7b5d26257858afc6bd56f68bf0ef402d0dc5f26",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8708e1590ef754ddd36a96aebedadb3f86fdc10e",
+    "verdict": "revise",
+    "note": "B is uniquely grammatical, but the options let students answer without using tense. C is mislabeled as past progressive in the keyed distractor metadata.",
+    "findings": [
+      "Replace A or D with an agreement-correct form such as review so the past narrative distinguishes B from at least one finite distractor.",
+      "Change C’s past-progressive error label to nonfinite-participle. Reviewing has no auxiliary. Update the other error labels to match the resulting distractors."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q21",
+    "item_hash": "3786556fe6fba024c212008802f0de0b4fa2afae7b9932bc501dffc5ef8ef8ba",
+    "slot_hash": "994530e5723271deaebe35242309b1e823537c9e5e131e37a3c3c7b812580175",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8708e1590ef754ddd36a96aebedadb3f86fdc10e",
+    "verdict": "revise",
+    "note": "B is the only plural option and the nearest noun is plural. This allows immediate elimination without recognizing the compound subject, weakening the frozen medium task.",
+    "findings": [
+      "Set the blank so identifying both parts of the compound subject matters. For example, use two singular record names joined by and with a nearby singular noun, and compare singular and plural passive forms. Quote that compound subject in support."
+    ]
+  },
+  {
+    "item": "sat-5-r2-lower-q23",
+    "item_hash": "cdded7841d6ca1bd8598fdeb11d1d97a532f51d603ed6a4241a590f08730bdf3",
+    "slot_hash": "e780e3d90219005cd044dda079dabbefb0916fbc4dd70a4e3e8ac60ef25619e5",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "8708e1590ef754ddd36a96aebedadb3f86fdc10e",
+    "verdict": "revise",
+    "note": "A expresses the relation already given by while in the same comparison. The next sentence specifically excludes B, and C and D are structurally weak for a frozen medium transition task.",
+    "findings": [
+      "Establish the common time window through dated entries or separate observations. Remove the direct while paraphrase and use plausible competing transitions for parallel change, sequence, and contrast."
+    ]
+  }
+]

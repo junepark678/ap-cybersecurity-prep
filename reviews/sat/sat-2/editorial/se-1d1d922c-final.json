@@ -1,0 +1,54 @@
+[
+  {
+    "item": "sat-2-r1-q17",
+    "item_hash": "09354cc5f22d3d9079aa50ea678498c42d9b76699025b4d0096f6d65e6e145c0",
+    "slot_hash": "7105019fc835b27ef4c41c0e15292850e7b9e758a3dff5091e0343a8120afdf2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "B preserves the comma within the role–occupation pair. The semicolon breaks the pair, the colon breaks parallel structure, and the period leaves an occupation fragment.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-lower-q18",
+    "item_hash": "6cdbee90cd9f74fa6544334de60b8a2fc369102692a3b9f25d8e7390bf7754be",
+    "slot_hash": "a2b4079f8610cf0694a5900046f0a05efc24ad711c66cc9e9e75842de9112471",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "B separates the independent clauses. A splices them, C misplaces a comma and omits the boundary, and D breaks off the opener and splices the clauses.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q16",
+    "item_hash": "3e1c2abadc92bdaff5bcf1217f7bb2abe2d02de9e751b918ca81d438d4b6ac93",
+    "slot_hash": "241a215f578023b5ba3353bcb0a729c8099eedd1434534a39eb5ba6c67e593b0",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "C sets off the year in the embedded month-day-year date. A and B each omit a required comma. D uses a semicolon within the date.",
+    "findings": []
+  },
+  {
+    "item": "sat-2-r2-upper-q26",
+    "item_hash": "d560bf4bb0a1c594b1701e6a6a5fe9c55eb102f0ec7aa495914b925ef7a5ab28",
+    "slot_hash": "8467017d228fff4f2d1f3e5b21bb7fda7bee773d136f6270e68438a7e005d6b2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "1d1d922cb37b2cb6280d3e473dc0da12009feba5",
+    "verdict": "pass",
+    "note": "B preserves the artifact distribution and qualified result. A reverses counts and universalizes the finding, C claims intent, and D invents a firing cause.",
+    "findings": []
+  }
+]

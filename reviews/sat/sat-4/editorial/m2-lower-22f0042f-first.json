@@ -1,0 +1,7 @@
+{
+  "sat-4-m2-lower-q05": {
+    "answer": "C (9)",
+    "reasoning": "The marked coordinate (−2.5, 9) gives 9 as the output.",
+    "concerns": []
+  }
+}

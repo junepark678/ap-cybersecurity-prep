@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: f9b7386c09026de58d2e20feb16070a217815757d99c69f48bcecc0de2feb44a
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "A"
+  reasoning: "Substitute x=0: 3 squared minus 10 equals -1."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "At the boundary, 6x - 12 = 168, so x = 30."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Using area = base times height divided by 2 gives base = 60/5 = 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "The least-squares line has slope 2.6 and intercept 2.5, giving 18.1 at x=6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "Equating and factoring gives x² - 6x - 135 = (x-15)(x+9) = 0; the positive root is 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "Simplifying gives 8x - 7 = 3x + 20, so 5x = 27 and x = 5.4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "9"
+  reasoning: "Equating gives x² - 9x + 10 = 0; the sum of its roots is 9."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "-4"
+  reasoning: "The line has slope -2, so increasing y by 4 decreases x by 2, from -2 to -4."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The angles sum to 180, so 6x + 24 = 180 and x = 26; the third angle is 81°."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Expanding and combining terms yields 12x² - 20x + 14x - 7x² = 5x² - 6x."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "There are 68 - 9 = 59 usable sheets, consumed as 3x + 7y."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "258/600 = 43%; adding 6 percentage points gives 49%."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "Equal readings at 2 and 14 give h=8; then a=2. For f(x)=169, (x-8)²=81, giving greater root 17."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "AB=13 and the right-triangle altitude theorem gives AC²=AD·AB=52. Thus cos A=AC/AB=2√13/13."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "Adding equations gives (a+2)8=40, so a=3. Then 3x+2y=23 with x+y=8 gives x=7, y=1, and xy=7."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "Rearranging gives (x-8)² + k - 16 = 0, so k=16. Replacing it by -9 yields (x-8)²=25 and greater root 13."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The lower inequality gives x ≥ -3 for integers. Exactly 19 values end at x=15, requiring k ≥ 3(15)-1 = 44; 44 is least."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "19"
+  reasoning: "Comparing x² coefficients gives b=3; comparing constants gives -2a+3=-7, so a=5. Thus 2a+3b=19."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "1/3"
+  reasoning: "The original total is 189; the corrected total is 12(14.75)=177. Each correction reduces the total by 6, so two of three are corrected and 1/3 remain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "The perpendicular bisector of the segment joining the points is y=x+5. Intersecting y=2x+7 gives (-2,3)."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "Substituting x=4, c=2 gives 3k+3=18, so k=5. With c=-34, 10x-22=4x-34, giving x=-2."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Successive differences are 6 and 18, so b=3 and the next difference is 54. Therefore f(3)=31+54=85."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

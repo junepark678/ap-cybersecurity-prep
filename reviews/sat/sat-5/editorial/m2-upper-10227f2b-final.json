@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "09670056444310b7dff3ff1007039faa4f6f658c3c22e5d2fa6cb39f4b1bcfde",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "10227f2b2a85d1a577166054e417a8297033ea3d",
+    "verdict": "pass",
+    "note": "The target height is 14 and the plotted slope is −2, giving the keyed position −4. The labels and accessible data agree, and the three modeled responses reproduce the stated errors.",
+    "findings": []
+  }
+]

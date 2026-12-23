@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-4-r1-q13",
+    "item_hash": "1afabe2f4f00b044ff7e20353241c3a4ee3c2136ba5f61c9df887abfa132cd23",
+    "slot_hash": "9e983087913c16fa94045696586ee0743a1a18c09c70a9de184960f501e7ce70",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "cdfd875d6ef4ef91b2a865e89c8f93981d656a2d",
+    "verdict": "pass",
+    "note": "B uses within-condition savings of 24/42 (57%) and 8/20 (40%), supporting both measures. A/C use remaining loss and D crosses conditions. The labeled bars and text alternative agree.",
+    "findings": []
+  }
+]

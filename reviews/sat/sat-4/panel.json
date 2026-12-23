@@ -374,19 +374,19 @@
   ]
  },
  "sat-4-m2-lower-q01": {
-  "hash": "bbbb57df589bfa0364af4682d41018ee84ea8ab3a8d6a885de8cb0f74e7d02a4",
+  "hash": "2da238e40bf7cef19f693703fe8485712ccf9f736947ddc65ce4790d25dc1e53",
   "votes": [
    [
     1,
-    "Distribute the small integer and combine the two x terms."
+    "Factoring out the greatest common factor is a routine step."
    ],
    [
     1,
-    "Distribute and combine like terms."
+    "Routine factoring of a common factor."
    ],
    [
     1,
-    "Distribute once and combine the two variable terms."
+    "Factor out a common monomial in one routine step."
    ]
   ]
  },
@@ -442,19 +442,19 @@
   ]
  },
  "sat-4-m2-lower-q05": {
-  "hash": "196165ced2edf5401ae3dae2ed392e6eb168c83e819f370f1bfca4b57787f000",
+  "hash": "6c4ec121ad531054693f4c5a285ecacca741a233e1f8db1f23a2c8a421ad866c",
   "votes": [
    [
     1,
-    "Read the marked point's y-coordinate at x = −2.5."
+    "The point labelled (-2.5, 9) gives the requested output directly."
    ],
    [
     1,
-    "Read the labeled output at x = −2.5."
+    "Read the output directly from the labeled point."
    ],
    [
     1,
-    "Reads the output directly from the labeled point at −2.5."
+    "Read the output directly from the labeled point."
    ]
   ]
  },
@@ -578,19 +578,19 @@
   ]
  },
  "sat-4-m2-lower-q13": {
-  "hash": "e887d1f3bc106362737576f19bf1ce099bcb7f012bddc2e90290663759fa73e5",
+  "hash": "8f3eee960956af4868ba4ede341719b0b0bd5ce2be6f2a0eda55fd83190d96bb",
   "votes": [
    [
-    1,
-    "Apply distribution to both short terms and combine signed constants and coefficients."
+    2,
+    "Polynomial division requires tracking the quotient and remainder across several steps."
    ],
    [
-    1,
-    "Distribute and combine like terms."
+    2,
+    "Polynomial division requires several linked steps."
    ],
    [
-    1,
-    "Distribute the constants and combine the corresponding like terms."
+    2,
+    "Track the quotient and remainder across several polynomial division steps."
    ]
   ]
  },
@@ -1224,19 +1224,19 @@
   ]
  },
  "sat-4-r1-q07": {
-  "hash": "542940c36a8a6192dac929be79a9bfa4aac91981c94bc6ff0673d654477b470a",
+  "hash": "dd2e7d629eb2a0341ac546ed390cda227eee95ab3f60cfeeeefcd69110e7f35e",
   "votes": [
    [
     1,
-    "Explicit section markers give the sequence from petitions through the construction halt."
+    "Explicit time cues put the petitions, testimony, shorter route, and financial panic in order."
    ],
    [
-    1,
-    "Trace the stated sequence of proposals, testimony, and outcome."
+    2,
+    "Track the sequence of interests, route selection, and construction ending."
    ],
    [
-    1,
-    "Match the sequence of events to the explicitly signaled order of the sections."
+    2,
+    "Track the order of the two groups' perspectives, the route decision, and the end of construction."
    ]
   ]
  },
@@ -1258,19 +1258,19 @@
   ]
  },
  "sat-4-r1-q09": {
-  "hash": "92ed136762a14e9c2699ebd871973fb31e3a28f5d02df88ae892d11fb872962e",
+  "hash": "541e5c6417dfa5e6f82053ae5851a25cfa109f912ff5002bffba7d2da82ed035",
   "votes": [
    [
-    2,
-    "Interpret the changed imagery and the open window as evidence of a shift in how Mara feels."
+    1,
+    "The contrast between protective and airless directly conveys the emotional shift."
    ],
    [
     1,
-    "Recognize the room's shift from protective to confining."
+    "Identify the shift from comfort to confinement"
    ],
    [
-    2,
-    "Interpret the change in Mara’s perception from the contrasting descriptions of the same room."
+    1,
+    "Track the room's change from protective to confining."
    ]
   ]
  },
@@ -1326,36 +1326,36 @@
   ]
  },
  "sat-4-r1-q13": {
-  "hash": "bbfe1ea58d9b60b2edabe7e2fea459974d480e759addf3663a3e94f0d84cbb2c",
+  "hash": "1afabe2f4f00b044ff7e20353241c3a4ee3c2136ba5f61c9df887abfa132cd23",
   "votes": [
    [
     2,
-    "Compare covered losses to half of each baseline, then compare the absolute reductions in milliliters."
+    "Students must compare two differences and divide each by the uncovered loss, distinguishing the percentage saved from the percentage remaining."
    ],
    [
     2,
-    "Compare percentage reductions and calculate the difference in absolute reductions."
+    "Compare absolute reductions and calculate percentages relative to uncovered trays."
    ],
    [
     2,
-    "Calculate both reductions, test them against their respective starting amounts, and compare the absolute changes."
+    "Compute two differences and divide each by its uncovered baseline to compare percentage reductions."
    ]
   ]
  },
  "sat-4-r1-q14": {
-  "hash": "3b6e269638a7e770e022964c8589db908b3dce3b3212490aeb3b368c591d821d",
+  "hash": "74c7e12510e0bcb67c5c4e61e3b9bb130956a457db104d7713c3943a09f6d9bb",
   "votes": [
    [
-    2,
-    "Interpret short questions in light of the repeated letter handling and delayed boarding."
+    1,
+    "Emil repeatedly questions his own statements and reopens the letter, signaling hesitation."
    ],
    [
     2,
-    "Infer hesitation from repeated questions and surrounding action."
+    "Interpret repeated questions as hesitation"
    ],
    [
     2,
-    "Connect the clipped statements and repeated questions to the character’s uncertainty about the letter."
+    "Infer hesitation from clipped statements and repeated questions."
    ]
   ]
  },
@@ -1377,19 +1377,19 @@
   ]
  },
  "sat-4-r1-q16": {
-  "hash": "bb5cd57443bdbe3c9a6949e8996d71d4eeb50fbecb8b3c2ee3260d245740c217",
+  "hash": "a2da08ba03d6ea94af4ffcd93213565d6535f2bcbbc76a7d325b4b1c866c7642",
   "votes": [
    [
     1,
-    "A complete clause follows the blank and needs a purpose conjunction."
+    "The purpose phrase “to see” follows “check the label” without a break."
    ],
    [
     1,
-    "Choose the purpose conjunction that introduces a complete clause."
+    "Recognize the purpose phrase needs no punctuation after the noun."
    ],
    [
     1,
-    "Pick the connector that can introduce the complete purpose clause."
+    "Recognize the infinitive of purpose and keep it attached to the clause."
    ]
   ]
  },
@@ -1513,19 +1513,19 @@
   ]
  },
  "sat-4-r1-q24": {
-  "hash": "0af0ad90c8edcddd6f2fe0fd0363cfa753fc71cbe194605d96896d2b1d583874",
+  "hash": "b6c00f6da2293ebb220babfe3476d7497f83effd6dfeb9c6ef494c90a1aed022",
   "votes": [
    [
     2,
-    "Students must hold tutoring constant and distinguish the change attributable to hours from a gap in final visit counts."
+    "The student must distinguish a tentative inference about hours from a restatement of the visit counts."
    ],
    [
     2,
-    "Choose a comparison that holds tutoring constant when estimating the additional effect of hours."
+    "Track three comparisons and the qualified conclusion"
    ],
    [
-    3,
-    "Isolate the effect of hours within tutoring branches and distinguish a comparison of changes from a comparison of final visit counts."
+    2,
+    "Recognize a qualified inference from the comparison of three branch groups."
    ]
   ]
  },
@@ -1700,19 +1700,19 @@
   ]
  },
  "sat-4-r2-lower-q08": {
-  "hash": "95b44180027500e5b59511b491358f5b5162defaed1a9f53b04893f0856f8e85",
+  "hash": "077d3013b62eb2484ddf63e7afb199729afcc320d625d0c7bd8cab09fbcba6c7",
   "votes": [
    [
     1,
-    "The two actions in the summary are directly described and competing accounts invent events."
+    "Opening the blinds and staying by the glass clearly illustrate Vera's care."
    ],
    [
     1,
-    "Identify the shared focus of the volunteer's actions."
+    "Summarize care for surroundings and response to outage"
    ],
    [
     1,
-    "Choose the broad description that accounts for Mara’s actions in both episodes."
+    "Connect Vera's routine care to her response during the outage."
    ]
   ]
  },
@@ -1734,19 +1734,19 @@
   ]
  },
  "sat-4-r2-lower-q10": {
-  "hash": "1e9d7989a6e2d7d29c9b5ee588e584d056af75e7dd42b78ea8d3e388c5965d9d",
+  "hash": "47c207ce8197c110246aabdbf5f6c9615f5796d1e064bc71eb27a6cbf769aa7c",
   "votes": [
    [
     1,
-    "The final sentence directly states both benefits of the high-resolution scans."
+    "A single inspection note beside a trip explicitly described as sailing on schedule directly contradicts the only-when claim."
    ],
    [
-    1,
-    "Retrieve the stated benefit of the high-resolution scans."
+    2,
+    "Recognize that an inspection note for an uncanceled trip contradicts the only-when condition."
    ],
    [
-    1,
-    "Retrieve the stated benefits of seeing the faint marks in high resolution."
+    2,
+    "Track the direction of only when and identify a noted inspection on a trip that sailed."
    ]
   ]
  },
@@ -1768,36 +1768,36 @@
   ]
  },
  "sat-4-r2-lower-q12": {
-  "hash": "9bb4e3aea0aa55ea564f4485396e218b51c586067c0f9f7a8a9fea9d731f50b7",
+  "hash": "f85c2a2e2c863ab83a7f16f6f3881fc364b96c8354e6ffd6e22a5baecc115a84",
   "votes": [
    [
     1,
-    "Equal starting counts allow a direct comparison of endpoints and a simple subtraction."
+    "Both marshes start at 12, so the labeled endpoints settle the comparison."
    ],
    [
     1,
-    "Compare the differences between first and last graph values."
+    "Subtract first counts from fourth counts"
    ],
    [
     1,
-    "Compare the endpoint changes, using the graph’s equal starting counts."
+    "Subtract labeled endpoints and compare the two gains."
    ]
   ]
  },
  "sat-4-r2-lower-q13": {
-  "hash": "7f412aa272db103ca27f863426ccafa063bf3272bcb1375a0989fbb7bc728725",
+  "hash": "86afc930d5b20e9e45849d894e1696bc5ea634c8d0c1aae6a8e8b035c4a1f489",
   "votes": [
    [
     2,
-    "Form comparable on-time proportions from different branch totals despite the tempting raw counts."
+    "Each branch needs its own total before comparing on-time shares, and raw counts mislead."
    ],
    [
     2,
-    "Compare on-time proportions using each branch's total returns."
+    "Calculate and compare on-time proportions"
    ],
    [
     2,
-    "Compare return rates using each branch’s own total rather than the raw on-time counts."
+    "Calculate and compare on-time shares using three different totals."
    ]
   ]
  },
@@ -1819,53 +1819,53 @@
   ]
  },
  "sat-4-r2-lower-q15": {
-  "hash": "6f02fd45cab0ff6769418fb448daf54f0ec398c4e94573e393b398a5cbac9f37",
+  "hash": "4b8a4e90ac6d8fff92220364113cf7b43bb4130495233240f2bd9a33bfe40552",
   "votes": [
    [
     1,
-    "The singular head noun requires a singular verb."
+    "The familiar between and construction joins two nouns without a break."
    ],
    [
     1,
-    "Match the singular subject with its present-tense verb."
+    "Complete the paired construction between and"
    ],
    [
     1,
-    "Identify the singular head noun despite the intervening prepositional phrase."
+    "Keep the paired terms in the between phrase unpunctuated."
    ]
   ]
  },
  "sat-4-r2-lower-q16": {
-  "hash": "9f7c879c44aabaed85dd12ea1a802ae87d57341066bdcb3e1023d4cd62b9a67c",
+  "hash": "c0d40eadcc381717d8b0e9a5beae39db7c769d71dc7a9403269395b771e723bc",
   "votes": [
    [
     1,
-    "The single reading supplies the singular antecedent for the object pronoun."
+    "The complete clause announces a three-item list, a standard colon cue."
    ],
    [
     1,
-    "Match the singular pronoun to a temperature reading."
+    "Introduce a list after an independent clause"
    ],
    [
     1,
-    "Match the singular object pronoun to a single reading."
+    "Introduce a list with a colon after a complete clause."
    ]
   ]
  },
  "sat-4-r2-lower-q17": {
-  "hash": "3420e4803615f6836541bae39666ef0853149e71c18702181f3b335cb7c56569",
+  "hash": "68cf81db420c6615627324816e37af2b828d4943ae5b16fa1ca8cced9be4588f",
   "votes": [
    [
     1,
-    "The leaves belong to multiple bean plants, so the noun takes a plural possessive."
+    "Each team has a complete clause, so the coordinating conjunction fits readily."
    ],
    [
     1,
-    "Use the plural possessive for leaves belonging to multiple plants."
+    "Join independent clauses with comma and conjunction"
    ],
    [
     1,
-    "Places the possessive apostrophe after the plural plants."
+    "Join the two independent clauses with a comma and conjunction."
    ]
   ]
  },
@@ -1938,53 +1938,53 @@
   ]
  },
  "sat-4-r2-lower-q22": {
-  "hash": "6ab6108199aa725bbd5023cf00eccf343874e763ffb02136e322baf3430bb042",
+  "hash": "c2e31469958db8bd7935ebdda28f5d784cc57e50f487cc1ff94306f18c2c24e3",
   "votes": [
    [
     1,
-    "Only one continuation stays with the sequence of field visits and observations."
+    "The contrast of four survivors with at least twelve directly supports the conclusion."
    ],
    [
     1,
-    "Connect a final visit's documentation with subsequent records."
+    "Choose a conclusion from the survival counts"
    ],
    [
     1,
-    "Choose a continuation about documenting the same plots that leads into the later findings."
+    "Recognize the last sentence as a conclusion from the seedling counts."
    ]
   ]
  },
  "sat-4-r2-lower-q23": {
-  "hash": "966dc64eeb2f5e76276819b29618e785e4d31b37fd51a7ff8b4cf5b3a0e4c8e0",
+  "hash": "7d7075904912b6f622140f1fc23b4310015eb567011a4383930763fba6dc0e6f",
   "votes": [
    [
     1,
-    "Repeated references to the cradle and position directly cue the missing handling detail."
+    "The cradle's gentle support directly explains the reduced strain."
    ],
    [
     1,
-    "Connect the cradle's support with the following explanation."
+    "Choose a cause-and-effect transition"
    ],
    [
     1,
-    "Choose the description of the cradle that connects the setup with the next sentence about the book’s position."
+    "Recognize reduced binding strain as the result of the cradle's support."
    ]
   ]
  },
  "sat-4-r2-lower-q24": {
-  "hash": "6858b44c50ee11c1ef86f262a1627e32cf3b733b498a5050b8c3cee3d7338c69",
+  "hash": "a519118670d1bd61c3c0626274f77b7b72b07c8976782db1e92f47b83590ad35",
   "votes": [
    [
     1,
-    "The word therefore and the corner test directly identify the missing concern."
+    "The model toppling clearly reverses the initial success of the test."
    ],
    [
     1,
-    "Link an untested design weakness to the subsequent corner test."
+    "Contrast initial success with the stability problem"
    ],
    [
     1,
-    "Recognize that the cardboard test addresses an unresolved question about the hinge."
+    "Contrast the successful fit and folding tests with the decision to revise."
    ]
   ]
  },
@@ -2074,19 +2074,19 @@
   ]
  },
  "sat-4-r2-upper-q03": {
-  "hash": "976b12e881215883aa72d18192f962c627d1ad7a99ad4744ae5fb9346649a70d",
+  "hash": "98d9f9f28182f825d5d2a466c605a7cdf752ac80b27cf3f83ceb4161eb1f32ed",
   "votes": [
    [
     1,
-    "The visitors’ requests for help with specialist terms directly identify the label’s shortcoming."
+    "The signed sketch links the master to the design, while the passage explicitly leaves the painter unidentified."
    ],
    [
-    1,
-    "Identify specialist terminology as a barrier to readers without training."
+    2,
+    "Connects the signed design evidence with workshop practice to distinguish designer from painter."
    ],
    [
-    1,
-    "Use the visitors' requests for explanations as a direct clue to the label's readability."
+    2,
+    "Connects the signed matching sketch to design and workshop practice to uncertainty about who painted it."
    ]
   ]
  },
@@ -2159,53 +2159,53 @@
   ]
  },
  "sat-4-r2-upper-q08": {
-  "hash": "13d92dc0ca656699b760f3805a60edc01538928f3948a9cde12734abe298d9dc",
+  "hash": "8cc9b63271baf75b86be4e7683ee0198dbdd6719ad9024b6a2af342f6840f2d9",
   "votes": [
    [
     1,
-    "The artist explicitly explains both the priority of the smaller chips and the delay of the largest repair."
-   ],
-   [
-    2,
-    "Infer repair priorities from the order of work and the stated concern for original decoration."
+    "The artist explicitly explains both the priority of the arcs and the delay."
    ],
    [
     1,
-    "Match the stated reasons for the repair order to a close paraphrase of both priorities."
+    "Summarize repair priorities and preservation"
+   ],
+   [
+    1,
+    "Follow the explicit repair priorities and reason for delaying the largest repair."
    ]
   ]
  },
  "sat-4-r2-upper-q09": {
-  "hash": "6d7d7e45126005c209634e21079a4dd4a6e9f849c0343c744b4580aeb525acc1",
+  "hash": "49e6662ff1d761e1bdd1f3b19011f3a508880c69631a437045b740f9a0955286",
   "votes": [
    [
-    1,
-    "The observations and the explicit caution about causation are directly restated."
+    2,
+    "The salt-free trial rules out sufficiency in sand, but deciding whether the compound is necessary requires a separate inference."
    ],
    [
-    2,
-    "Combine the observed association with the stated causal limitation."
+    3,
+    "Integrates two trials and soil conditions to distinguish sufficiency from necessity."
    ],
    [
-    2,
-    "Preserve the repeated observation while respecting the unresolved mechanism and the limits of greenhouse evidence."
+    3,
+    "Combines the soil comparison and compound-only trial to distinguish insufficiency from unresolved necessity."
    ]
   ]
  },
  "sat-4-r2-upper-q10": {
-  "hash": "fe8b8d03f15adc0a554ddaa7b77ef1738dff6153cdbd09c22f170de8c0183e91",
+  "hash": "9e15ad99160bbc06bf68f004bbf4bc45fafd90477319dae564f3ad2acdd12273",
   "votes": [
    [
     1,
-    "A single explicit finding directly connects seasonal flow with the expense the fee would cover."
-   ],
-   [
-    1,
-    "Identify the finding connecting costs to seasonal flow."
+    "One report finding explicitly links costs to seasonal flow."
    ],
    [
     2,
-    "Identify the finding that aligns costs with a seasonal basis for fees, among the findings and proposals described."
+    "Connect seasonal costs to a seasonal fee"
+   ],
+   [
+    2,
+    "Find the observed seasonal cost pattern among several policy details."
    ]
   ]
  },
@@ -2397,53 +2397,53 @@
   ]
  },
  "sat-4-r2-upper-q22": {
-  "hash": "02e8a0103d0177ceaa11bffadbb11bd106023e691a36b7aba28ed7c6230bbf46",
+  "hash": "d6b65f3053cdeddfa2f2dc55b06454e84f8278b48b81f4e88c3b646a13c8d8de",
   "votes": [
    [
     2,
-    "Match the proposed question to the new variable, the retained comparison group and the original outcome."
+    "The student must connect a result for one thickness to the rationale for a broader trial."
    ],
    [
     2,
-    "Connect the observed comparison to the specific proposed follow-up."
+    "Connect a single-thickness result to further testing"
    ],
    [
     2,
-    "Use the next test’s design to choose the follow-up question with the matching variable and comparison."
+    "Connect a single-thickness result to the proposed broader comparison."
    ]
   ]
  },
  "sat-4-r2-upper-q23": {
-  "hash": "5e9043d724646f0d5d3067fcb2ade88934f6e3eb787966d4bcc63a1838f2955e",
+  "hash": "73a8ba814b68506274a7789799a90a075df88ca84728af10ee2f7aef87e652cd",
   "votes": [
    [
-    3,
-    "Separate the single bend assessment from repeated adjustment logs and assign the correct limitation to each outcome."
+    1,
+    "The two caveats directly challenge the apparent advantage of framing."
    ],
    [
-    3,
-    "Separate baseline confounding from inspection frequency and the common endpoint assessment."
+    2,
+    "Recognize contrasting limitations in two measurements"
    ],
    [
-    3,
-    "Track the separate measurement procedures and match each outcome to the limitation that affects its interpretation."
+    2,
+    "Recognize that two measurement caveats qualify the apparent framing benefit."
    ]
   ]
  },
  "sat-4-r2-upper-q24": {
-  "hash": "28ca1151bbb24b5833199d15127b20200b602a815ccad826dcd11a9a445b6ffe",
+  "hash": "0526f021997025885f381f38756e90e0e0f22fd190746d868e8b661a61747eaa",
   "votes": [
    [
-    2,
-    "Combine the agreement between fees and crowds with the limited time span of the records."
+    1,
+    "The shift from a single season to a decades-long claim signals a qualification."
    ],
    [
-    2,
-    "Synthesize the two records while respecting their limited coverage."
+    1,
+    "Contrast one season with a decades-long claim"
    ],
    [
-    2,
-    "Combine the records’ shared evidence while limiting the conclusion to the season they cover."
+    1,
+    "Recognize the limitation on extending one season's evidence to decades."
    ]
   ]
  },
@@ -2465,19 +2465,19 @@
   ]
  },
  "sat-4-r2-upper-q26": {
-  "hash": "fe051dcb879561d7aa581fda325953975e659525425009e333d0f1991449bd31",
+  "hash": "c2d5392566dbb807c0c6532c3a2ca697266921a8abd9b521bcd2015b7e90bf79",
   "votes": [
    [
-    2,
-    "Track which serving suits each group and check that the wording preserves the original option alongside the adaptation."
+    1,
+    "The notes explicitly pair each serving option with its intended customers."
    ],
    [
     2,
-    "Combine the bowl's purpose and the retained traditional serving while checking competing summaries."
+    "Match the adaptation, audience, and retained option"
    ],
    [
     2,
-    "Check the choices for the serving change, the visitors it accommodates, and retention of the customary option."
+    "Match the serving change, intended visitors, and retained option to the notes."
    ]
   ]
  },

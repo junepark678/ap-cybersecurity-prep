@@ -1,0 +1,160 @@
+schema_version: 1
+packet_sha256: 8f3850f1c28d3dcde54b0c791ea52511b1a608777590f41c7f6f382d360b5c2d
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "Distributing and combining gives 8x + 12 − 2x = 6x + 12."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Adding the equations gives 3x = 18, so x = 6."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The circumference equals π times the diameter, or 22π meters."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "A"
+  reasoning: "There are 1000 millimeters per meter, so 3500 mm is 3.5 m."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The marked point is (−2.5, 9), so the output is 9."
+  elapsed_seconds: 8
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "B"
+  reasoning: "After x minutes the amounts are 87 − 5x and 24 + 2x; less than uses <."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "7"
+  reasoning: "Factoring gives (x − 7)(x + 2) = 0, so the positive root is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "8"
+  reasoning: "Subtracting 5 gives 3x = 24, so x = 8."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Area is length times width: 3 × 11 = 33 square centimeters."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Equating gives x² − 4x − 2.25 = 0, whose roots are (4 ± 5)/2; the positive crossing is x = 4.5."
+  elapsed_seconds: 14
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "The line has slope (23 − 11)/(6 − 2) = 3 and intercept 5; 50 = 3x + 5 gives x = 15."
+  elapsed_seconds: 9
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "D"
+  reasoning: "The reduced price is 80 × 0.85 = 68; applying tax gives 68 × 1.08 = 73.44."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Distributing gives 6x − 8 + 5x + 10 = 11x + 2."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "85"
+  reasoning: "The exterior angle equals the sum of the two remote interior angles, so angle P = 125 − 40 = 85 degrees."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "7"
+  reasoning: "At P, 4x + 77 = 65, so x = −3. Q has x = 4; 16 + 7y = 65 gives y = 7."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "f(5) = 31 and f(0) = 16, so their difference is 15."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "Simplifying gives 5x < 40, or x < 8; the greatest integer is 7."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "5.6"
+  reasoning: "The positive intersection is x = 2 + √13 ≈ 5.6056, which rounds to 5.6."
+  elapsed_seconds: 13
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Among 6 + 14 = 20 reminder recipients, 6 attended, so the fraction is 6/20 = 0.300."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The mast height is 24 sin 30° = 12 m. The cable is the hypotenuse of a right triangle with legs 12 and 16, giving 20 m."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Simplifying yields 2x − 2 = (3x + 1)/2; multiplying by 2 gives x = 5."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "D"
+  reasoning: "First simplify the second factor to x² + 2x − 8; multiplying by x − 2 gives x³ − 12x + 16."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

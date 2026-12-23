@@ -1,0 +1,28 @@
+[
+  {
+    "item": "sat-5-m2-upper-q08",
+    "item_hash": "1cec4742ff6e206dc49c1dca73bfe68699ad2f6b37430cdd9e3d37ca99ec4a66",
+    "slot_hash": "42a38234ad2b0a8b5bf7b73bc583fdd55eb5dd2d250b11f8c7fcf4c8c16876ca",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "−4. A rise from 10 to 14 takes a horizontal move of −2. The text alternative gives enough coordinates, and 4, −2 and 0 track the stated confusions.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m2-upper-q22",
+    "item_hash": "1e51b6d260cdb49895de5a27698ddaed8b3dc2a48b14cb9be598c4c6382303aa",
+    "slot_hash": "240b4f30ad457f35bc6546b78dcf25bba1a3404eec62d62aeb6ab4fb7f2c99c1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "11b023495efffb977c503775f54ba7154382b278",
+    "verdict": "pass",
+    "note": "B (85). The increments 6 and 18 give a growth factor of 3, then a=3 and c=4. The stated error operations give 49, 93 and 97.",
+    "findings": []
+  }
+]

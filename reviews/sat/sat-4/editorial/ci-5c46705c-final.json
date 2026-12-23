@@ -1,0 +1,18 @@
+[
+  {
+    "item": "sat-4-r2-upper-q09",
+    "item_hash": "3acc86cba3546dbd7d5e711ef92abff49089c2192ef50580a001187e9fea0b6a",
+    "slot_hash": "fca801b2df965242e90b27abef7c5dd8f0d991bfcd404b863ff8c6ae6903f0d3",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "5c46705c8e2a57db63f18143bb66b94d2b44035c",
+    "verdict": "revise",
+    "note": "A is uniquely supported, but the explicit causal caveat and three readily rejected distractors undercut the hard slot. Form 4 R1 Q10 also keys A for the same result-plus-unresolved-cause pattern and uses B for causal overreach.",
+    "findings": [
+      "The passage explicitly states the causal limitation, while B contradicts it, C claims every field and substitutes yields for root length, and D turns a comparative amount into absence. For the hard slot, distribute the evidence across trial details and use plausible distractors that each misread a different part of the comparison.",
+      "Earlier sat-4-r1-q10 uses A to combine the observed difference with unresolved causation and B to overclaim causation. Rework the salt item around what the replication in fresh soil adds and which uncertainty it leaves, and vary the option roles so the earlier A/B decision does not carry over."
+    ]
+  }
+]

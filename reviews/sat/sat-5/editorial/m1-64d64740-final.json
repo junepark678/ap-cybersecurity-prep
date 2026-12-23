@@ -1,0 +1,41 @@
+[
+  {
+    "item": "sat-5-m1-q01",
+    "item_hash": "4abad510072fcb14a0257b272ea5f4bf89a52d8da0d231f8c1c3d1e8f5864254",
+    "slot_hash": "7251386c3b3bc9550a7be01aefd0619c1a3ddfb4ec2215211c20a0b61d9af00d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "Add 3 and divide by positive 4 to get x > 3/2 (D). A reverses direction, B uses divisor 2, and C includes equality.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q13",
+    "item_hash": "4a8ef3358d6a42b3708f3ff073fc47367720b5def931885a41e05b2f11e00665",
+    "slot_hash": "dd371330024b723cdc3345e05b67e1f064acde20139a434ef14db04837943626",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "Substitution gives (4, 9) and x − 2y = −14 (A). B reports x, C reverses subtraction, and D copies 21.",
+    "findings": []
+  },
+  {
+    "item": "sat-5-m1-q15",
+    "item_hash": "93bf0b9c06966567483a9b5b2d776baf459daeaf60c9c20a2dc7756fc399b1c0",
+    "slot_hash": "e9399229546b12c3cfacf6adf08ca4a884d095190c1b97f60d3923cd681c3ecb",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "64d64740c6dfc37c2d7c8cf8a961eae87d796050",
+    "verdict": "pass",
+    "note": "The squared term vanishes at x = 4, so −4 + c = 9 and c = 13 (C). A reverses the adjustment, B uses 4, and D adds 9 to the adjustment.",
+    "findings": []
+  }
+]

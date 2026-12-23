@@ -1,0 +1,28 @@
+[
+ {
+  "item": "sat-2-r1-q07",
+  "item_hash": "310b0aafe2d782b9eb656419cd759a4e8ec4688e7383b569f02408d2b04cc51e",
+  "slot_hash": "14dfb3122b30526aafb337e8fb5c7742af571b5dba3f417fe0201907c03ee8e6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "05bab2e4011b436b5822da91e637be7447212b87",
+  "verdict": "pass",
+  "note": "B preserves the sequence from labels to trays and separates provenance from visual comparison. A assigns visual judgment to records, C invents replacement of trays, and D invents a provenance problem and all-wing grouping.",
+  "findings": []
+ },
+ {
+  "item": "sat-2-r2-lower-q10",
+  "item_hash": "e25f73a40a9e6325d30510507ec21c1413357b789ba8283f0a45510cf89c3f72",
+  "slot_hash": "878d88d88a1a084f683eeb8dc41c478bd8226c738e331f2f39b07ee6ed84b4d4",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-24",
+  "revision": "05bab2e4011b436b5822da91e637be7447212b87",
+  "verdict": "pass",
+  "note": "A supports a delayed rinse effect through lower residue against matched dry controls. B reverses the predicted difference, C shows parity, and D shows equal declines. The conservation context supports the humanities tag.",
+  "findings": []
+ }
+]

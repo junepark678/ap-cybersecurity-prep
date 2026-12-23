@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m1-q22",
+    "item_hash": "f37dacae2e859b3a661ecd2d285dd36356ad6342198685c769393c1e956bc07d",
+    "slot_hash": "56f4a8c55fca3749385a78cc2114939f156b54c4e22e8702e2925b2c96ebee6d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "2c1615f97089390731a2134e2051ea51b90dd540",
+    "verdict": "pass",
+    "note": "D. Elimination gives x+y=11 and x−y=3, so (x,y)=(7,4) and xy=28. A=11−3, B=3×4, and C=7×3, as stated. The nested system and coordinate product fit the hard algebra slot.",
+    "findings": []
+  }
+]

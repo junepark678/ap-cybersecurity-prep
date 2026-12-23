@@ -1,0 +1,95 @@
+[
+  {
+    "item": "sat-4-r2-lower-q16",
+    "item_hash": "c0d40eadcc381717d8b0e9a5beae39db7c769d71dc7a9403269395b771e723bc",
+    "slot_hash": "be1a0c963b4f6a361f981f4890c83ffbc7e2e97bc3a5edb5629e15bea27d776b",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "B introduces the three promised details after a complete clause. A treats the list as additional material. C and D leave the bare list after a clause or sentence boundary.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q22",
+    "item_hash": "c2e31469958db8bd7935ebdda28f5d784cc57e50f487cc1ff94306f18c2c24e3",
+    "slot_hash": "d1062a5e1fbe8bbcd462cad693dc4eca0f8090cd6e672b99eafe4971cb3fdfac",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "D draws the observed ranking from four survivors versus at least twelve per other square. It summarizes the data without extending them to a causal claim.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-lower-q24",
+    "item_hash": "a519118670d1bd61c3c0626274f77b7b72b07c8976782db1e92f47b83590ad35",
+    "slot_hash": "373669d0b13507c4f461d0a7a5f7537a57c4c8235df42f8a902de34d02133b17",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "C concedes that the prototype met both size constraints before reporting the revision prompted by instability. A wrongly ties the revision to the successful tests.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q22",
+    "item_hash": "b48ad370c6dcc0c2fa7e975bc00991a615687a51e6798f1c6b497cf92c64b946",
+    "slot_hash": "369ec9085eb733cbf4d10147971f66ddcbb53874297de6caacaf5092a0003a11",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "revise",
+    "note": "Both B and D fit: the next test follows from the temperature gap and can also qualify the apparent advantage from a single thickness. The D rationale misses the second reading.",
+    "findings": [
+      "D can mark the limitation of the apparent advantage because the evidence covers only one thickness. Replace D with a distinct relation such as “In other words,” and explain why the planned test goes beyond restating the result."
+    ]
+  },
+  {
+    "item": "sat-4-r2-upper-q23",
+    "item_hash": "73a8ba814b68506274a7789799a90a075df88ca84728af10ee2f7aef87e652cd",
+    "slot_hash": "451f02d23429adc6777e1e806e3305d7248a2e36fea31068606ff930b27e9e42",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "D qualifies both apparent advantages. Initial condition complicates new bends, while the inspection-dependent logging rule explains why adjustment counts may differ.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q24",
+    "item_hash": "0526f021997025885f381f38756e90e0e0f22fd190746d868e8b661a61747eaa",
+    "slot_hash": "7568221596ce8b0cea859e4fbb04af924727ba54467425b8c9ec9202de2ea13e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "C limits corroboration to one season. A shifts time, B promises a narrower detail, and D implies parallel support where the sources give none.",
+    "findings": []
+  },
+  {
+    "item": "sat-4-r2-upper-q26",
+    "item_hash": "6621c7ba626ac34136fe7df56e74f9f8ca553898bcdca10ae39a518e721810d2",
+    "slot_hash": "1e4129cbc2dde7ce6076d4e16ca1cadca7a94eee5be7b825c61f9adbd80c9fcf",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-24",
+    "revision": "999568c557bf8e90b1b38de1af62fa5aceadd158",
+    "verdict": "pass",
+    "note": "A combines the bowl format, smaller sample, visitors moving between stalls, and retention of the wrapped parcel. B implies replacement, C swaps audience preferences, and D omits the specific adaptation.",
+    "findings": []
+  }
+]

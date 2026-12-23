@@ -1,0 +1,28 @@
+[
+ {
+  "item": "sat-4-r2-upper-q03",
+  "item_hash": "98d9f9f28182f825d5d2a466c605a7cdf752ac80b27cf3f83ceb4161eb1f32ed",
+  "slot_hash": "0ddb6807fcfbf2a7d3ba85cd58382b4e9010f9ed9e05bd3f4d3340c474e15bc8",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "e2c03300319142cd601a09e73890732d7d016cab",
+  "verdict": "pass",
+  "note": "A weighs the signed design match against absent painter identification. B overreads the date bound, C understates the designer evidence, and D invents an assistant attribution.",
+  "findings": []
+ },
+ {
+  "item": "sat-4-r2-upper-q09",
+  "item_hash": "49e6662ff1d761e1bdd1f3b19011f3a508880c69631a437045b740f9a0955286",
+  "slot_hash": "fca801b2df965242e90b27abef7c5dd8f0d991bfcd404b863ff8c6ae6903f0d3",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-23",
+  "revision": "e2c03300319142cd601a09e73890732d7d016cab",
+  "verdict": "pass",
+  "note": "A reflects the sand trial: the isolated increase did not slow roots. B and D claim necessity is resolved in opposite directions, and C contradicts the sand result.",
+  "findings": []
+ }
+]

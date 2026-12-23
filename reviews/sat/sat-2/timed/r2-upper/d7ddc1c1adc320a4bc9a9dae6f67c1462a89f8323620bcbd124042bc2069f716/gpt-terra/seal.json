@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "form": "sat-2",
+  "module": "r2-upper",
+  "source_sha256": "d7ddc1c1adc320a4bc9a9dae6f67c1462a89f8323620bcbd124042bc2069f716",
+  "packet_sha256": "362bf4fcca857c4e7b445130e7033a57e57619ff7e2354ffdc62e0f71a168911",
+  "solver": {
+    "model": "gpt-6.1-terra",
+    "line": "gpt-terra",
+    "family": "openai"
+  },
+  "answers_sha256": "729fa2f901d4dc82b3bee95e24044bfa747a28e61b9461b4107fda24e8d2f1e4"
+}

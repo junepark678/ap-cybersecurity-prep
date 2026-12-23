@@ -53,5 +53,3 @@ def test_rejects_incomplete_pair(evidence: tuple[Path, Path], tmp_path: Path) ->
     (changed / "r1" / source.source_sha256 / "gpt-terra" / "seal.json").unlink()
     with pytest.raises(SolveError, match="astra and terra"):
         imported_module("sat-2", "r1", reviews=reviews, timed=changed)
-
-

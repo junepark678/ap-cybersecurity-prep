@@ -1,0 +1,12 @@
+{
+  "sat-4-m2-lower-q01": {
+    "answer": "B",
+    "reasoning": "Divide each term by the common factor 7x to get 2x+3. By expansion A gives 14x²+147x, B gives 14x²+21x, C gives 21x²+14x, and D gives 35x².",
+    "concerns": "No ambiguity. A retains the original second coefficient, C gives the wrong term the remaining x, and D retains an extra x in the second term."
+  },
+  "sat-4-m2-lower-q13": {
+    "answer": "C",
+    "reasoning": "(x+3)(x²−x)=x³+2x²−3x, so the remainder is 5. On multiplying back by x+3, A produces x³+2x²−3x+2, B produces x³+4x²+3x+5, C reproduces the numerator, and D produces x³+2x²−3x−5.",
+    "concerns": "The domain restriction is correct. A can come from using the x² coefficient as the remainder, B from reversing the sign of the linear quotient term, and D from reversing the remainder sign. Substituting x=1 into the stem and options also distinguishes C immediately."
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-5-m2-lower-q20",
+    "item_hash": "200a002b8a442cff525c067bd5d2b9a743a8d7b98dea868e5684fe6bf6a5a4cc",
+    "slot_hash": "5e90be6a04138dd0d84a58decc0ba14f20d60c8c52740af10fa72e0fb2445ef2",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-23",
+    "revision": "7f46fac106606e4f75a6ac5246e99a50e205a824",
+    "verdict": "pass",
+    "note": "C follows from the perpendicular tangent and radius: OT²=289−121=168. The square area is 121. A, B and D each match the stated length substitution.",
+    "findings": []
+  }
+]
