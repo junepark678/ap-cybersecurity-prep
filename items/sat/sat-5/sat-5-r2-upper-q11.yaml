@@ -54,10 +54,10 @@ stem:
 - type: paragraph
   text: Which conclusion best integrates the two measures while respecting the trial’s limit?
 options:
-  A: Exposed seedlings had fewer broken stems and more moisture; the one-week trial cannot show whether protection lasts all season.
-  B: Both sides had 3 broken stems and 18% moisture; the one-week trial cannot show whether protection lasts all season.
+  A: Sheltered seedlings had fewer broken stems and more moisture, proving that the wall protects seedlings throughout the growing season.
+  B: Sheltered seedlings had fewer broken stems, and the two sides had the same soil moisture; the one-week trial cannot establish season-long protection.
   C: Sheltered seedlings had fewer broken stems, but the table shows 11% moisture there; the one-week trial cannot establish season-long protection.
-  D: Sheltered seedlings had fewer breaks and more moisture; one week cannot show season-long protection.
+  D: Sheltered seedlings had fewer breaks and more moisture in this weeklong trial; these paired observations do not establish season-long protection.
 key: D
 support:
   quotes:
@@ -70,21 +70,19 @@ rationale:
     8 and 11% on the exposed side. Those paired observations describe this weeklong trial, but do
     not establish season-long protection or isolate the cause of either difference.
 - type: paragraph
-  text: Choice A is incorrect. Although it correctly limits what the weeklong trial can establish,
-    the table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
+  text: Choice A is incorrect. Its table comparisons are accurate, but a one-week trial cannot prove that the pattern lasts throughout a growing season.
 - type: paragraph
-  text: Choice B is incorrect. It assigns the sheltered row's 3 broken stems and 18% moisture to
-    the exposed side, although that row shows 8 broken stems and 11% moisture.
+  text: Choice B is incorrect. It correctly notes the lower sheltered break count, but the table
+    shows different moisture values; 18% sheltered and 11% exposed.
 - type: paragraph
-  text: Choice C is incorrect. The comparisons match the table, but the team says the short trial
-    cannot show whether protection persists through a full growing season.
+  text: Choice C is incorrect. It misreads the sheltered soil moisture; the table gives 18% sheltered and 11% exposed.
 distractors:
 - option: A
-  error: reverses-comparisons
-  note: Although it correctly limits the trial's duration, the table gives the exposed side 8 broken stems and 11% moisture, versus 3 and 18% sheltered.
+  error: overclaims-duration
+  note: The one-week trial cannot prove that the lower break count and higher moisture on the sheltered side persist throughout the growing season.
 - option: B
-  error: transposes-side-values
-  note: It assigns the sheltered values, 3 broken stems and 18% moisture, to the exposed side; the exposed row shows 8 and 11%.
+  error: collapses-moisture-difference
+  note: The table shows 18% moisture on the sheltered side and 11% on the exposed side, rather than equal moisture.
 - option: C
   error: misreads-moisture
   note: It correctly describes the lower broken-stem count but reads the sheltered moisture as 11%; the table gives 18% sheltered and 11% exposed.

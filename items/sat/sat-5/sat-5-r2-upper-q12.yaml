@@ -26,60 +26,44 @@ fingerprint:
   task_shape: combine-total-and-gap
   concept: session-count-change
   evidence_kind: two-year-bar-counts
-  direction: describe-change-without-causal-claim
+  direction: assess-causal-prediction-against-two-changes
 passage:
   kind: text
   paragraphs:
   - A historian compared attendance at two public sessions across two years. Before Year 2, the
     council moved the evening session later, hoping to help residents with daytime jobs attend; the
-    daytime session stayed at its hour. Counts give attendance at each session, not whether the same
-    people came or why.
+    daytime session stayed at its hour. Counts give attendance at each session.
 stem:
 - type: paragraph
-  text: Which choice accurately combines the change in combined session attendance with the change in the gap
-    between sessions, without claiming what caused either change?
+  text: Which conclusion best assesses the prediction that moving the evening session later accounts for at least two thirds of the combined increase and that the gap between session counts has at least halved?
 options:
-  A: Combined attendance across the two sessions was 80 in Year 1 and 100 in Year 2; their counts went from 16 apart
-    to 4 apart.
-  B: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 16 apart
-    to 4 apart.
-  C: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 22 apart
-    to 4 apart.
-  D: Moving the evening session later raised combined session attendance from 80 to 104; the counts went from 16
-    apart to 4 apart.
-key: B
+  A: Evening attendance rose by 18 of the combined increase of 24, and the gap fell from 16 to 4. This matches the prediction, though the counts do not establish cause.
+  B: The prediction is not supported; the evening count rose by 18 of the combined increase of 24, but the gap fell only from 16 to 12.
+  C: The prediction is supported because evening attendance accounts for exactly two thirds of the increase, while the gap fell from 16 to 4.
+  D: The prediction is supported, and the counts establish that the later hour caused the combined increase of 24 and the gap's fall from 16 to 4.
+key: A
 support:
   quotes:
   - Counts give attendance at each session
-  - not whether the same people came or why
 rationale:
 - type: paragraph
-  text: Choice B is correct. Combined session attendance in Year 1 is 48 + 32 = 80 and in Year 2 is 54 + 50 =
-    104. The gap falls from 48 - 32 = 16 to 54 - 50 = 4. These are session attendances, not necessarily
-    unique residents; the counts show both changes, but do not
-    establish a cause.
+  text: Choice A is correct. Combined attendance rises from 48 + 32 = 80 to 54 + 50 = 104, an increase of 24. Evening attendance rises by 50 - 32 = 18, which is three quarters of 24 and therefore at least two thirds. The gap falls from 48 - 32 = 16 to 54 - 50 = 4, more than halving. The comparison is consistent with the prediction but does not establish causation.
 - type: paragraph
-  text: Choice A is incorrect. The Year 1 total and both gaps are right, but the Year 2 total is
-    54 + 50 = 104, not 100; 100 results from counting the evening-session value twice and omitting
-    the daytime-session value.
+  text: Choice B is incorrect. The gap is 54 - 50 = 4, not 12; and 18 of the 24-count combined increase comes from the evening session.
 - type: paragraph
-  text: Choice C is incorrect. It gets the totals and direction right, but the Year 1 gap is
-    48 - 32 = 16, not 22; the Year 2 gap is 54 - 50 = 4.
+  text: Choice C is incorrect. Evening attendance accounts for 18 of the 24-count increase, or three quarters, not exactly two thirds; the prediction is supported by the data.
 - type: paragraph
-  text: Choice D is incorrect. Combined session attendance is higher and the gap is smaller, but the counts cannot establish
-    that the later hour caused the increase.
+  text: Choice D is incorrect. The counts show the increase and smaller gap, but cannot establish that the later hour caused either change.
 distractors:
-- option: A
-  error: double-counts-evening-session
-  note: The Year 2 total is 54 + 50 = 104. Counting the evening-session value twice and omitting the daytime value gives 100; both gaps are otherwise correct.
+- option: B
+  error: misreads-gap-change
+  note: The Year 2 gap is 54 - 50 = 4, not 12; evening attendance supplies 18 of the combined increase of 24.
 - option: C
-  error: wrong-year-one-gap
-  note: It gets the totals and direction right, but the Year 1 gap is 48 - 32 = 16, not 22; the
-    Year 2 gap is 54 - 50 = 4.
+  error: understates-evening-share
+  note: Evening attendance rose by 18 while the combined count rose by 24, so its share is three quarters, not exactly two thirds.
 - option: D
   error: causal-overclaim
-  note: The counts show a higher total and smaller gap, but cannot establish that the later hour
-    caused the increase.
+  note: The counts show a higher total and smaller gap, but cannot establish that the later hour caused either change.
 figure:
   spec: figures/sat-5-r2-upper-q12.fig.yaml
   svg: figures/sat-5-r2-upper-q12.svg
