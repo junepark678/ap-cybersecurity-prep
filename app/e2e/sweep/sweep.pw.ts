@@ -1,3 +1,4 @@
+import { checkIntegratedZoom } from '../support/integrated-zoom';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
@@ -153,6 +154,7 @@ for (const slot of SLOTS) {
       for (const { number } of pack.section1.questions) {
         await expect(page.locator('.QuestionPane')).toHaveAttribute('data-question', String(number));
         const option = page.locator(`[data-option="${answer(slot, number)}"]`);
+        if (number === 1) await checkIntegratedZoom(page);
         await option.click();
         await expect(option).toBeChecked();
         if (number < 60) await button(page, text.next).click();

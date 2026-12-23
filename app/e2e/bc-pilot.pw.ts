@@ -1,3 +1,4 @@
+import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
 import type { TestInfo } from '@playwright/test';
@@ -127,7 +128,7 @@ for (const form of FORMS) {
           if (n === 1 && module.id === 'mcq-a') {
             await choice.focus(); await page.keyboard.press('Space');
             await expect(choice).toBeChecked();
-            await page.keyboard.press('Control+Equal');
+            await checkIntegratedZoom(page);
           } else await choice.check();
         } else {
           await expect(promptPane(page)).toBeVisible();

@@ -1,3 +1,4 @@
+import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
@@ -59,6 +60,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
       for (const [itemIndex, item] of module.items.entries()) {
         await expect(promptPane(page)).toHaveAttribute('data-item', item.id);
         presented.push(item.id);
+        if (itemIndex === 0) await checkIntegratedZoom(page);
         if (item.entry !== null) {
           if (item.numeric) await page.getByRole('textbox').fill(item.entry);
           else await page.locator(`[role="radio"][data-option="${item.entry}"]`).press('Space');
