@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: notes-synthesis
   concept: device-mechanism
@@ -38,8 +37,7 @@ passage:
   - Some later models used flat discs instead of cylinders.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish the educator's
-    goal?
+  text: "Which version best draws on the notes to achieve the educator's goal?"
 options:
   A: Some later phonographs used flat discs, a recording surface that differed from the cylinder used
     by earlier models.

@@ -1,15 +1,17 @@
+import { integratedRun } from './support/integrated-run.ts';
+import { integratedSatCandidates } from './support/sat-pilot-ledger.ts';
 import { expect, test } from './fixtures';
-import { beginPlan, chooseProgram, confirmEnd, openReview, promptPane, startSection } from './support/plan-flow';
+import { beginPlan, chooseProgram, confirmEnd, openReview, promptPane, savedPlans, startSection } from './support/plan-flow';
 
 const title = 'Reading, Writing and Math Practice, form 1';
 const button = (name: string) => ({ name, exact: true });
 
-test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', async ({ page, appUrl }) => {
+test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', async ({ page, appUrl }, info) => {
   page.setDefaultTimeout(10_000);
   await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
   await page.goto(appUrl);
   await chooseProgram(page, 'Reading, Writing and Math');
-  await beginPlan(page, title, 'Standard');
+  await beginPlan(page, process.env.APCY_INTEGRATED === '1' ? 'Practice Exam 1' : title, 'Standard', title);
 
   await startSection(page);
   await expect(page.getByRole('button', button('Calculator'))).toHaveCount(0);
@@ -75,4 +77,12 @@ test('SAT-1 pilot Math tools: reference, regression, calculator modes and SPR', 
   await expect(graph).toHaveAccessibleName(/Fitted curve.*8 data points/);
   await expect(graph).toHaveAttribute('data-render', 'done');
   await expect(calculator.locator('output')).toHaveText('Predicted y = 25.5');
+  if (process.env.APCY_INTEGRATED === '1') {
+    const planHash = integratedSatCandidates(process.env.APCY_CANDIDATE_MANIFEST)['sat-1'];
+    const candidateId = 'sat/1/sat-1';
+    await expect.poll(async () => (await savedPlans(page))[0]?.snapshot).toMatchObject({ examId: candidateId, examHash: planHash });
+    await info.attach('sat-1-tools', { contentType: 'application/json', body: JSON.stringify({
+      ...integratedRun()?.metadata, project: info.project.name, form: 'sat-1', planHash, candidateId, predicted: 25.5,
+    }) });
+  }
 });

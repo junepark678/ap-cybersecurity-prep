@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the four ponds and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the four ponds and every number in the table are invented for this form; no field study, data set or published text was consulted, and no real research team is described."
   registered:
     settings:
     - Alder Pond
@@ -57,7 +57,7 @@ passage:
     alt: 'Table with the columns Pond and then pH, Frog species. Alder Pond: 7.0, 6; Birch Pond: 6.0, 4; Cedar Pond: 5.0, 2; Dunn Pond: 4.5, 1.'
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the table to support the ecologists' suspicion?
+  text: "Which table evidence supports the suspicion that more acidic ponds have fewer frog species?"
 options:
   A: Cedar Pond, the less acidic at pH 5.0, had 2 species of frog, while Birch Pond, the more acidic at pH 6.0, had 4.
   B: Birch Pond, with a pH of 6.0, had 4 species of frog heard calling at the pond over the course of the season.

@@ -20,9 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'The passage, the playwright and the drafts it describes are invented for this form and written
-    from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or
-    adapted. Editorial revision: gpt-6-luna (openai).'
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the playwright and the drafts it describes are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
   registered:
     people:
     - Ivo Kessar
@@ -37,7 +35,7 @@ passage:
   - In an early draft of Ivo Kessar's last comedy, the gardener's brief warning is ignored and the characters continue with their plan to open the floodgate. In a later draft, the gardener warns that the gate will flood the lower stage; the others then postpone opening it until the stagehands can move their equipment. Across the same drafts, the hero's longest speech contracts from forty lines to four. These changes suggest that Kessar came to regard ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Choose the ending that completes the text by interpreting both revisions to Kessar’s comedy."
 options:
   A: the gardener's warning as more convincing, though the characters open the gate at the originally planned time in both drafts.
   B: the gardener as more consequential, since his later warning changes the plan and the hero's longest speech contracts.

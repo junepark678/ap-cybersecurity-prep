@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: synthesize-notes-for-goal
   concept: market-relocation-access
@@ -29,7 +28,7 @@ fingerprint:
   direction: explain-cause-and-effect
 passage:
   kind: notes
-  lead: 'While researching how communities preserve local history, a student has taken the following notes:'
+  lead: "A student gathered this information on how a community preserves local history:"
   notes:
   - A small town moved its weekly market from the river landing to a paved square in 1938.
   - A new road redirected cart traffic, making the river landing hard to reach.

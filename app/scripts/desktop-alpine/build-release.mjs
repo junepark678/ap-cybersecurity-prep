@@ -3,4 +3,8 @@ import { resolve } from 'node:path';
 import { buildApp } from '../build-app.mjs';
 import { desktopExams } from '../read-package.ts';
 
-await buildApp({ release: true, loadExams: () => desktopExams(resolve('..'), '/compiled') });
+await buildApp({
+  release: true,
+  releasePlansRoot: '/compiled/plans',
+  loadExams: () => desktopExams(resolve('..'), '/compiled'),
+});

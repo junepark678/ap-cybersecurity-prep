@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage and the historian it names are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised sentence structure or distractors and explanations while retaining the original task.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     people:
     - Anneke Vos
@@ -36,7 +35,7 @@ passage:
   - Anneke Vos works alongside the few historians who, despite relying on the same catalogue that her mentor assembled from the surviving election pamphlets of the 1840s, ______ studied those pamphlets in full. Her catalogue is the one other scholars cite most often, since most researchers read only the dozen pamphlets reprinted in later collections.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: have
   B: has

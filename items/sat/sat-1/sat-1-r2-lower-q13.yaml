@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the festival and the two siblings are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the festival and the two siblings are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
   registered:
     people:
     - Soren
@@ -35,7 +35,7 @@ passage:
   - When the lantern festival began, Soren searched the crowd for his sister, who had promised to meet him by the fountain in the square. He found only her blue scarf folded on the stone rim, with a paper cup of cider beside it, still steaming. Soren looked at the cup and concluded that his sister ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Choose the ending that completes the text by drawing the best inference from the warm cider."
 options:
   A: had stepped away only a moment earlier and would soon return.
   B: had forgotten the festival and gone home without him.
