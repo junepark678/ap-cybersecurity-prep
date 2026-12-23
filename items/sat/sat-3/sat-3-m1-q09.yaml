@@ -44,8 +44,8 @@ rationale:
   text: Choice B is incorrect. Measuring scores for longer does not prevent preexisting differences
     between students from explaining a score gap.
 - type: paragraph
-  text: Choice C is incorrect. Matching students on initial scores can address that measured factor but
-    leaves other factors uncontrolled if students choose their condition.
+  text: Choice C is incorrect. A longer, more detailed reading test may measure outcomes more precisely,
+    but it does not prevent students who choose different conditions from differing in other ways.
 distractors:
 - option: A
   error: larger-self-selected-sample
@@ -54,8 +54,8 @@ distractors:
   error: longer-observation-only
   note: Longer observation does not prevent preexisting differences from explaining a score gap.
 - option: C
-  error: matches-only-one-factor
-  note: Matching initial scores leaves other factors uncontrolled when students choose their condition.
+  error: improves-measurement-only
+  note: A more detailed test can improve measurement but leaves self-selection and its confounding unresolved.
 skeleton: Select an experimental design change that supports a causal conclusion about an intervention.
 params:
   weeks: 6
@@ -68,6 +68,6 @@ bindings:
 options:
   A: Recruit more students and let each student choose whether to use the app.
   B: Keep the groups as they are and measure their scores for a longer period.
-  C: Match app users and nonusers by initial score, then let students choose their group.
-  D: Randomly assign students to use the app or a comparison condition, then compare scores.
+  C: Use a longer, more detailed reading test for both groups.
+  D: Randomly assign students to the app or comparison group, then compare scores.
 key: D

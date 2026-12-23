@@ -192,7 +192,7 @@ def q09(item: dict[str, Any] | None = None) -> dict[str, Any]:
     expected = {
         "larger-self-selected-sample": "A",
         "longer-observation-only": "B",
-        "matches-only-one-factor": "C",
+        "improves-measurement-only": "C",
     }
     for d in item["distractors"]:
         checks.need(d["option"] == expected[d["error"]], f"unreproduced {d['error']}")
