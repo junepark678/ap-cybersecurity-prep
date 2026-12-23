@@ -20,49 +20,46 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for
+    this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: complete-sentence
-  concept: plural-subject-verb
-  evidence_kind: subject-number
-  direction: agreement
+  task_shape: comma-between-coordinate-adjectives
+  concept: coordinate-adjective-boundary
+  evidence_kind: syntax
+  direction: modifier-boundary
 passage:
   kind: text
   paragraphs:
-  - A conservator cataloging a set of maps found that the ink on several sheets had faded unevenly. Although
-    the paper remained sturdy, the maps' delicate annotations ______ careful handling during digitization.
+  - "A conservator prepared a display about a collection of handmade paper. Visitors could see how fibers were pressed into sheets and how a watermark helped identify the workshop. Before opening the case, the conservator adjusted the lighting and placed a small label beside the sample. The exhibit featured a ______ sheet beside the tools used to make it."
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: requires
-  B: requiring
-  C: has required
-  D: require
-key: D
+  A: "thin, pale"
+  B: "thin; pale"
+  C: "thin: pale"
+  D: "thin pale"
+key: A
 support:
+  convention: comma-between-coordinate-adjectives
   quotes:
-  - A conservator cataloging a set of maps found that the ink on several sheets had faded unevenly. Although
-    the paper remained sturdy, the maps' delicate annotations ______ careful handling during digitization.
-  convention: subject-verb-agreement
+  - "a watermark helped identify the workshop"
 rationale:
 - type: paragraph
-  text: Choice D is correct. The plural subject ‘annotations’ takes the plural verb ‘require.’
+  text: "Choice A is correct. \"Thin and pale independently describe the sheet, and their order can be reversed, so a comma separates the coordinate adjectives.\""
 - type: paragraph
-  text: Choice A is incorrect. ‘Requires’ is singular, but the subject ‘annotations’ is plural.
+  text: "Choice B is incorrect. \"A semicolon separates independent clauses, not coordinate modifiers.\""
 - type: paragraph
-  text: Choice B is incorrect. The clause needs a finite verb; ‘requiring’ cannot serve as its predicate
-    here.
+  text: "Choice C is incorrect. \"The following adjective is not an explanation or list introduced by a colon.\""
 - type: paragraph
-  text: Choice C is incorrect. ‘Has’ is singular and does not agree with plural ‘annotations.’
+  text: "Choice D is incorrect. \"The adjectives equally and independently modify sheet.\""
 distractors:
-- option: A
-  error: subject-verb-agreement
-  note: ‘Requires’ is singular, but the subject ‘annotations’ is plural.
 - option: B
-  error: finite-verb-needed
-  note: The clause needs a finite verb; ‘requiring’ cannot serve as its predicate here.
+  error: semicolon-between-adjectives
+  note: "Choice B is incorrect. \"A semicolon separates independent clauses, not coordinate modifiers.\""
 - option: C
-  error: number-and-tense
-  note: ‘Has’ is singular and does not agree with plural ‘annotations.’
+  error: colon-between-adjectives
+  note: "Choice C is incorrect. \"The following adjective is not an explanation or list introduced by a colon.\""
+- option: D
+  error: missing-comma-between-coordinate-adjectives
+  note: "Choice D is incorrect. \"The adjectives equally and independently modify sheet.\""

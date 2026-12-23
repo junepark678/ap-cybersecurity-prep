@@ -23,46 +23,43 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-boundary
-  concept: dependent-clause-connector
+  task_shape: parallel-gerund-objects
+  concept: parallel-verb-complements
   evidence_kind: syntax
-  direction: sentence-boundary
+  direction: parallel-structure
 passage:
   kind: text
   paragraphs:
-  - A stage designer planned a set with a working drawbridge for a historical play. During rehearsals,
-    the mechanism jammed whenever actors crossed in a group. ______
+  - "A museum educator planned a short activity for visitors examining a set of historical maps. The activity asked each group to compare a route shown on two maps and to explain why the route changed. After testing the instructions with volunteers, the educator revised the final step so that every group would perform the same kind of task. The revised directions ask visitors to identify a landmark, measure the distance to it, and ______."
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The designer removed the mechanism, it could endanger the actors.
-  B: The designer removed the mechanism because it could endanger the actors.
-  C: The designer removed the mechanism; because it could endanger the actors.
-  D: The designer removed the mechanism it could endanger the actors.
-key: B
+  A: "a brief note about its importance"
+  B: "explaining why it matters to the route"
+  C: "explains why it matters to the route"
+  D: "explain why it matters to the route"
+key: D
 support:
-  convention: sentence-boundary
+  convention: parallel-structure-in-coordinated-verb-complements
   quotes:
-  - the mechanism jammed whenever actors crossed in a group
+  - "compare a route shown on two maps and to explain why the route changed"
 rationale:
 - type: paragraph
-  text: Choice B is correct. Because properly makes the reason a dependent clause joined to the
-    main clause.
+  text: "Choice D is correct. \"The three coordinated instructions use parallel base-form verbs: identify, measure, and explain.\""
 - type: paragraph
-  text: Choice A is incorrect. The comma alone joins two independent clauses.
+  text: "Choice A is incorrect. \"The list calls for another verb complement, not a noun phrase.\""
 - type: paragraph
-  text: Choice C is incorrect. Because introduces a dependent clause, not an independent clause
-    that can follow a semicolon.
+  text: "Choice B is incorrect. \"The coordinated verbs need matching forms.\""
 - type: paragraph
-  text: Choice D is incorrect. Two independent clauses run together without punctuation or a conjunction.
+  text: "Choice C is incorrect. \"The singular finite verb explains does not match the coordinated base-form verbs.\""
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone joins two independent clauses.
+  error: noun-phrase-breaks-verb-parallelism
+  note: "Choice A is incorrect. \"The list calls for another verb complement, not a noun phrase.\""
+- option: B
+  error: participle-breaks-parallelism
+  note: "Choice B is incorrect. \"The coordinated verbs need matching forms.\""
 - option: C
-  error: semicolon-before-dependent-clause
-  note: Because introduces a dependent clause, not an independent clause that can follow a semicolon.
-- option: D
-  error: fused-sentence
-  note: Two independent clauses run together without punctuation or a conjunction.
+  error: finite-verb-breaks-parallelism
+  note: "Choice C is incorrect. \"The singular finite verb explains does not match the coordinated base-form verbs.\""
