@@ -55,10 +55,9 @@ rationale:
   text: Choice A is incorrect. The disputed accounting convention prevents the category from decisively
     revealing officials' priorities.
 - type: paragraph
-  text: Choice C is incorrect. The entry still concerns a funded service; its placement bears on policy without settling officials’ priorities.
+  text: Choice C is incorrect. The historian offers one possible explanation for the filing choice. The clerk could still have grouped costs by service, so the category may tell us something about policy.
 - type: paragraph
-  text: Choice D is incorrect. The two ledgers place the cost in different categories, so the evidence
-    is not uniform in that respect.
+  text: Choice D is incorrect. “Uniform” describes consistency, but the blank calls for a word expressing what this one classification can establish about policy. The passage limits that inference.
 distractors:
 - option: A
   error: overstates-inference
@@ -66,8 +65,7 @@ distractors:
     priorities.
 - option: C
   error: too-strong-dismissal
-  note: The entry still concerns a funded service; its placement still bears on policy, though it does not settle officials’ priorities.
+  note: The clerk may have filed by service. The historian leaves that possibility open, so dismissing the category as irrelevant goes too far.
 - option: D
   error: wrong-comparison
-  note: The two ledgers place the cost in different categories, so the evidence is not uniform in that
-    respect.
+  note: “Uniform” describes consistency; it does not express the inferential limit of this single classification.

@@ -42,7 +42,7 @@ options:
   A: Visitors spent more time studying the second label during the visit.
   B: Readers remembered the repaired handle one week after the visit.
   C: The diagram alone caused a higher rate of correct identification.
-  D: More readers of the second label correctly identified the repaired handle.
+  D: The paragraph-only label had fewer readers who located the repair correctly.
 key: D
 support:
   quotes:
@@ -50,8 +50,7 @@ support:
   - not how long visitors looked at either label or what they remembered a week later
 rationale:
 - type: paragraph
-  text: Choice D is correct. The report says more readers of that label correctly identified the
-    handle; it gives a count comparison without group sizes.
+  text: Choice D is correct. The study reports that more readers of the second label identified the repaired handle correctly, so fewer readers of the paragraph-only label did so. This is a count comparison; group sizes are not given for comparing rates.
 - type: paragraph
   text: Choice A is incorrect. The study did not record how long visitors looked at either label.
 - type: paragraph

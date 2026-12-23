@@ -24,44 +24,43 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: introductory-modifier-punctuation
-  concept: introductory-participial-phrase
-  evidence_kind: archival-records
+  concept: participial-phrase-boundary
+  evidence_kind: historical-records
   direction: introductory-comma
 passage:
   kind: text
   paragraphs:
-  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
-    ______ the conservator recorded each color variation in the exhibit's catalog.
+  - Reviewing harbor logs from several decades______ historian Mara Venn mapped the old waterfront and marked where the wharves once stood. The records note shifting channels and vanished piers, helping her trace the shoreline’s gradual retreat.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: Examining the pigment samples under magnification
-  B: "Examining the pigment samples under magnification:"
-  C: Examining the pigment samples under magnification,
-  D: Examining the pigment samples under magnification;
+  A: ':'
+  B: ;
+  C: ','
+  D: .
 key: C
 support:
   quotes:
-  - For a public exhibit, a conservator summarized the pigment analysis in a short report.
-  - ______ the conservator recorded each color variation in the exhibit's catalog.
-  convention: introductory-participial-phrase-comma
+  - Reviewing harbor logs from several decades
+  - historian Mara Venn mapped the old waterfront and marked where the wharves once stood.
+  convention: introductory-comma
 rationale:
 - type: paragraph
-  text: Choice C is correct. The participial phrase “Examining the pigment samples under magnification” introduces the main clause and takes a comma before “the conservator.”
+  text: Choice C is correct. A comma separates the introductory participial phrase “Reviewing harbor logs from several decades” from the main clause, whose subject is historian Mara Venn.
 - type: paragraph
-  text: Choice A is incorrect. Without a comma, the introductory participial phrase runs directly into the main clause.
+  text: Choice A is incorrect. A colon cannot separate an introductory modifier from the main clause.
 - type: paragraph
-  text: Choice B is incorrect. A colon does not mark the boundary between an introductory participial phrase and its main clause.
+  text: Choice B is incorrect. A semicolon cannot separate an introductory modifier from the main clause.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate an introductory participial phrase from its main clause.
+  text: Choice D is incorrect. A period would separate the introductory phrase from its main clause, and the lowercase “historian” cannot begin a new sentence.
 distractors:
 - option: A
-  error: missing-introductory-comma
-  note: Without a comma, the introductory participial phrase runs directly into the main clause.
-- option: B
   error: colon-after-introductory-phrase
-  note: A colon does not mark the boundary between an introductory participial phrase and its main clause.
-- option: D
+  note: A colon cannot separate an introductory modifier from the main clause.
+- option: B
   error: semicolon-after-introductory-phrase
-  note: A semicolon cannot separate an introductory participial phrase from its main clause.
+  note: A semicolon cannot separate an introductory modifier from the main clause.
+- option: D
+  error: fragment-before-period
+  note: A period would separate the introductory phrase from its main clause, and the lowercase “historian” cannot begin a new sentence.
