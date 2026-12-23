@@ -6,8 +6,9 @@ import { parse } from 'yaml';
 import { findDuplicateKey } from '../../src/content/strict-json.ts';
 
 /** Resolve the five independent SAT candidates from candidate-manifest.mjs output. */
-export function integratedSatCandidates(raw: string | undefined): Record<string, string> {
-  assert(raw?.trim(), 'APCY_CANDIDATE_MANIFEST is required in integrated mode');
+export function integratedSatCandidates(path: string | undefined): Record<string, string> {
+  assert(path?.trim(), 'APCY_CANDIDATE_MANIFEST is required in integrated mode');
+  const raw = readFileSync(path, 'utf8');
   assert.equal(findDuplicateKey(raw), null, 'candidate manifest contains duplicate JSON keys');
   const manifest: unknown = JSON.parse(raw);
   assert(manifest && typeof manifest === 'object' && Array.isArray((manifest as { plans?: unknown }).plans),

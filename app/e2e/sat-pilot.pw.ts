@@ -35,7 +35,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
 
     await page.goto(appUrl);
     await chooseProgram(page, 'Reading, Writing and Math');
-    await beginPlan(page, title, 'Standard');
+    await beginPlan(page, integratedCandidates ? `Practice Exam ${form.slice(-1)}` : title, 'Standard', title);
 
     for (const [sectionIndex, module] of route.modules.entries()) {
       if (sectionIndex === 2) {
