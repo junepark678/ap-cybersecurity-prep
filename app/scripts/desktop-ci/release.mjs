@@ -9,6 +9,7 @@ import { findDuplicateKey } from '../../src/content/strict-json.ts';
 import { text, t } from '../../src/text/catalogue.ts';
 import { readHtml } from '../check-desktop-config.mjs';
 import { sha256, walk } from '../check-no-python-files.mjs';
+import { scriptJson } from '../plan-catalogue.mjs';
 
 // Check the complete classic-script wrapper without executing release data.
 function registration(bytes, key, expected) {
@@ -24,7 +25,7 @@ function registration(bytes, key, expected) {
 
 // The caller recompiles through the same ledger and page gates as build:release.
 // Never take the expected order, titles or hashes from the tree under test.
-export async function checkCatalogue(dist, ids, { packages, figures }) {
+export async function checkCatalogue(dist, ids, { packages, figures, releasePlans = [], planCatalogue: expectedPlans = releasePlans }) {
   assert.equal(readHtml(readFileSync(join(dist, 'index.html'), 'utf8')).title, text.windowTitle);
   assert.deepEqual(packages.map(pack => pack.exam), ids, 'release manifest order');
   const files = new Map();
@@ -41,7 +42,36 @@ export async function checkCatalogue(dist, ids, { packages, figures }) {
       questions: 'exams/' + id + '.questions.js', answers: 'exams/' + id + '.answers.js' };
   });
   const catalogue = { schema_version: 1, exams };
-  files.set('catalog.js', bytes => registration(bytes, '.catalog', catalogue));
+  const planIds = releasePlans.map(plan => plan.id);
+  assert.equal(new Set(planIds).size, planIds.length, 'duplicate compiled release plan id');
+  for (const plan of releasePlans) {
+    const form = plan.id.split('/').at(-1);
+    assert.ok(plan.sourceDirectory, `compiled release plan ${plan.id} has no independent source directory`);
+    const compiledFiles = await walk(plan.sourceDirectory, (name, _path, bytes) => {
+      files.set(`${form}/${name}`, asset => assert.ok(asset.equals(bytes), `wrong release plan asset exams/${form}/${name}`));
+    });
+    assert.ok(Object.keys(compiledFiles).length > 0, `compiled release plan ${plan.id} has no assets`);
+  }
+  const expectedPlanIds = expectedPlans.map(plan => plan.id);
+  assert.deepEqual(expectedPlanIds, planIds, 'release plan catalogue order');
+  files.set('catalog.js', bytes => {
+    const source = bytes.toString('utf8');
+    const wrapper = '(function(r){r.catalog=JSON.parse(';
+    const middle = ');';
+    const tail = '})(self.APCY_DATA=self.APCY_DATA||{});\n';
+    assert.ok(source.startsWith(wrapper) && source.endsWith(tail), 'bad catalogue registration');
+    const rest = source.slice(wrapper.length, -tail.length);
+    const split = rest.indexOf(middle);
+    assert.notEqual(split, -1, 'catalogue registration is incomplete');
+    const actual = JSON.parse(JSON.parse(rest.slice(0, split)));
+    assert.ok(isDeepStrictEqual(actual, JSON.parse(scriptJson(catalogue))), 'legacy release catalogue differs from compiled inputs');
+    const planSource = rest.slice(split + middle.length);
+    if (expectedPlans.length) {
+      assert.ok(planSource.startsWith('r.planCatalogue=JSON.parse(') && planSource.endsWith(');'), 'missing release plan catalogue');
+      const encoded = planSource.slice('r.planCatalogue=JSON.parse('.length, -2);
+      assert.ok(isDeepStrictEqual(JSON.parse(JSON.parse(encoded)), JSON.parse(scriptJson(expectedPlans))), 'release plan catalogue differs from compiled inputs');
+    } else assert.equal(planSource, '', 'unexpected release plan catalogue');
+  });
   for (const [name, figure] of figures) {
     files.set(name, bytes => assert.ok(bytes.equals(figure), 'wrong release figure ' + name));
   }
@@ -52,7 +82,7 @@ export async function checkCatalogue(dist, ids, { packages, figures }) {
   assert.deepEqual(Object.keys(examFiles).sort(), [...files.keys()].sort(), 'missing release files');
   const hashes = { 'app.js': sha256(readFileSync(join(dist, 'app.js'))) };
   for (const [name, hash] of Object.entries(examFiles)) hashes['exams/' + name] = hash;
-  return { catalogue, hashes };
+  return { catalogue, planCatalogue: expectedPlans, hashes };
 }
 
 // Tauri embeds Brotli streams. Match their decoded bytes to the verified files
@@ -71,7 +101,7 @@ export function checkEmbedded(native, build, hashes) {
   assert.equal(embedded.size, new Set(Object.values(hashes)).size, 'unexpected embedded script or figure');
 }
 
-export function expectedPage(catalogue) {
+export function expectedPage(catalogue, plans = []) {
   const items = catalogue.exams.map(exam => exam.id);
   // Home uses the form number, independently of the package title. An empty
   // registration has a specific detail that a missing script does not show.
@@ -83,13 +113,15 @@ export function expectedPage(catalogue) {
     ]),
     text.filesHeading, text.filesLead, text.importAttempt,
   ] : [text.heading, text.loadError, t('catalogueInvalid', { path: 'exams', reason: text.reasonSize })];
-  return { title: text.windowTitle, catalogue, items, lines, alerts: items.length ? 0 : 1 };
+  const planItems = plans.map(plan => plan.id);
+  return { title: text.windowTitle, catalogue, planCatalogue: plans, items: [...items, ...planItems], lines, alerts: items.length || plans.length ? 0 : 1 };
 }
 
 export function checkPage(page, expected) {
   assert.equal(page.origin, 'tauri://localhost');
   assert.equal(page.title, expected.title);
   assert.deepEqual(page.catalogue, expected.catalogue);
+  assert.deepEqual(page.planCatalogue ?? [], expected.planCatalogue ?? [], 'wrong release plan catalogue');
   assert.deepEqual(page.items, expected.items, 'wrong release cards or order');
   assert.equal(page.alerts, expected.alerts);
   assert.deepEqual(page.lines, expected.lines, 'wrong or missing visible release content');
@@ -102,6 +134,7 @@ function readPage() {
     node.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) !== false;
   return {
     title: document.title, origin: self.origin, catalogue: self.APCY_DATA?.catalog,
+    planCatalogue: self.APCY_DATA?.planCatalogue ?? [],
     items: Array.from(document.querySelectorAll('.ExamList li'), card =>
       card.dataset.status === 'notStarted' &&
         ['.ExamCard__title', '.ExamCard__meta', 'button:enabled', '.ExamCard__status']

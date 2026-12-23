@@ -9,6 +9,7 @@ import { text } from '../../src/text/catalogue.ts';
 import { releasedIds } from '../released.ts';
 import { checksums, one } from './install.mjs';
 import { checkCatalogue, checkEmbedded, checkPackedNotices, checkPage, expectedPage, verifyWindow } from './release.mjs';
+import { catalogueScript } from '../plan-catalogue.mjs';
 
 const ids = ['exam-3', 'exam-1'];
 const registration = (key, data) => '(function(r){r' + key + '=JSON.parse(' + JSON.stringify(JSON.stringify(data)) +
@@ -43,7 +44,7 @@ function fixture(context, selected) {
   });
   const catalogue = { schema_version: 1, exams };
   const file = join(dist, 'exams/catalog.js');
-  writeFileSync(file, registration('.catalog', catalogue));
+  writeFileSync(file, catalogueScript(catalogue, []));
   const check = async () => checkCatalogue(dist, await releasedIds(root), { packages, figures });
   return { root, dist, file, manifest, catalogue, figures, check };
 }
@@ -73,10 +74,10 @@ test('manifest order, package metadata and both data scripts must agree exactly'
     ...[{ hash: second.hash }, { title: 'Practice Exam 3' }, { order: 1 }, { question_count: 59 },
       { answers: second.answers }, { questions: second.questions }, { extra: true }]
       .map(change => [{ ...first, ...change }, second])]) {
-    writeFileSync(file, registration('.catalog', { ...catalogue, exams }));
+    writeFileSync(file, catalogueScript({ ...catalogue, exams }, []));
     await assert.rejects(check, /differs from compiled/);
   }
-  writeFileSync(file, registration('.catalog', catalogue));
+  writeFileSync(file, catalogueScript(catalogue, []));
   for (const script of [first.questions, second.answers]) {
     const path = join(dist, script);
     const good = readFileSync(path, 'utf8');
