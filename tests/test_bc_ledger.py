@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -775,20 +776,25 @@ def test_the_complete_flag_gates_the_committed_pilot_ledger(
 ) -> None:
     """bc-1 is complete since the third whole-form re-solve of #357, so the committed ledger
     passes `--complete`; the same ledger with one slot back in `drafted` still fails it."""
-    ledger = "reviews/calculus-bc/bc-1/checks.yaml"
-    assert blueprint_main(["bc", "ledger", ledger]) == 0
-    assert blueprint_main(["bc", "ledger", ledger, "--complete"]) == 0
+    source = Path("reviews/calculus-bc/bc-1")
+    fixture = tmp_path / "reviews/calculus-bc/bc-1"
+    shutil.copytree(source, fixture)
+    ledger = fixture / "checks.yaml"
+    assert blueprint_main(["bc", "ledger", str(ledger)]) == 0
+    assert blueprint_main(["bc", "ledger", str(ledger), "--complete"]) == 0
     capsys.readouterr()
-    data = load_yaml(Path(ledger))
+    data = load_yaml(ledger)
     slot = data["inventory"][0]
     slot["state"] = "drafted"
-    path = tmp_path / "checks.yaml"
-    path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
-    assert blueprint_main(["bc", "ledger", str(path)]) == 0
+    ledger.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    assert blueprint_main(["bc", "ledger", str(ledger)]) == 0
     capsys.readouterr()
-    assert blueprint_main(["bc", "ledger", str(path), "--complete"]) == 1
+    assert blueprint_main(["bc", "ledger", str(ledger), "--complete"]) == 1
     err = capsys.readouterr().err
-    assert "ledger complete" in err and slot["id"] in err
+    assert (
+        f"bc-1 {slot['id']}: ledger complete: measured inventory state drafted, "
+        "limit checked or accepted; a form is complete only when no slot is planned or drafted"
+    ) in err
 
 
 # -- the keyed option of an exact-number row is compared with the exact reference ---------------
