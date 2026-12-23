@@ -2,19 +2,20 @@ schema_version: 1
 id: sat-5-m2-lower-q14
 kind: geometry
 title: Right triangle ABC
-scale: 18
+scale: 24
+to_scale: false
 points:
 - id: C
   x: 0
   y: 0
   label: C
 - id: A
-  x: 56
+  x: 14
   y: 0
   label: A
 - id: B
   x: 0
-  y: 33
+  y: 8.25
   label: B
 segments:
 - from: C
