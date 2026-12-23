@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: complete-with-relationship-adjective
   concept: mural-designer-attribution-evidence
@@ -35,7 +36,7 @@ passage:
     the mural’s painter. The curator judged the evidence for the designer’s identity ______.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Select an adjective for the blank that completes the text by describing the relationship.
 options:
   A: stronger than that for the painter's identity
   B: weaker than that for the exact date of execution

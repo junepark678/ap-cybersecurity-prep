@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this
     form; no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition-choice
   concept: compare-surviving-seedling-counts
@@ -37,7 +38,7 @@ passage:
     time underwater had the fewest surviving seedlings.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: For example,
   B: In contrast,

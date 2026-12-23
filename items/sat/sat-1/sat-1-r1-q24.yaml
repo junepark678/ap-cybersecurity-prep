@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+    GPT-6 Luna wrote shared directions (#517).
   registered:
     settings:
     - Daybrook Library
@@ -36,7 +37,7 @@ passage:
   - Archivists at the Daybrook Library expected the donated letters to reveal little. Most were short notes about household errands, many of them listing what was paid for goods. ______ read together, the notes show how one family's spending changed over thirty years, giving economic historians a rare record of ordinary prices.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: Conversely,
   B: For instance,

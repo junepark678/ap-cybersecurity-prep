@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition
   concept: infer-installation-year-from-use-duration-and-site-access
@@ -36,7 +37,7 @@ passage:
     footpath reopened in spring, the volunteers carried it to the channel and fixed it to a post.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: The following year
   B: Meanwhile

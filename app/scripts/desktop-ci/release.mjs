@@ -9,6 +9,7 @@ import { findDuplicateKey } from '../../src/content/strict-json.ts';
 import { text, t } from '../../src/text/catalogue.ts';
 import { readHtml } from '../check-desktop-config.mjs';
 import { sha256, walk } from '../check-no-python-files.mjs';
+import { scriptJson } from '../plan-catalogue.mjs';
 
 // Check the complete classic-script wrapper without executing release data.
 function registration(bytes, key, expected) {
@@ -24,7 +25,7 @@ function registration(bytes, key, expected) {
 
 // The caller recompiles through the same ledger and page gates as build:release.
 // Never take the expected order, titles or hashes from the tree under test.
-export async function checkCatalogue(dist, ids, { packages, figures }) {
+export async function checkCatalogue(dist, ids, { packages, figures, releasePlans = [], planCatalogue: expectedPlans = releasePlans }) {
   assert.equal(readHtml(readFileSync(join(dist, 'index.html'), 'utf8')).title, text.windowTitle);
   assert.deepEqual(packages.map(pack => pack.exam), ids, 'release manifest order');
   const files = new Map();
@@ -41,7 +42,36 @@ export async function checkCatalogue(dist, ids, { packages, figures }) {
       questions: 'exams/' + id + '.questions.js', answers: 'exams/' + id + '.answers.js' };
   });
   const catalogue = { schema_version: 1, exams };
-  files.set('catalog.js', bytes => registration(bytes, '.catalog', catalogue));
+  const planIds = releasePlans.map(plan => plan.id);
+  assert.equal(new Set(planIds).size, planIds.length, 'duplicate compiled release plan id');
+  for (const plan of releasePlans) {
+    const form = plan.id.split('/').at(-1);
+    assert.ok(plan.sourceDirectory, `compiled release plan ${plan.id} has no independent source directory`);
+    const compiledFiles = await walk(plan.sourceDirectory, (name, _path, bytes) => {
+      files.set(`${form}/${name}`, asset => assert.ok(asset.equals(bytes), `wrong release plan asset exams/${form}/${name}`));
+    });
+    assert.ok(Object.keys(compiledFiles).length > 0, `compiled release plan ${plan.id} has no assets`);
+  }
+  const expectedPlanIds = expectedPlans.map(plan => plan.id);
+  assert.deepEqual(expectedPlanIds, planIds, 'release plan catalogue order');
+  files.set('catalog.js', bytes => {
+    const source = bytes.toString('utf8');
+    const wrapper = '(function(r){r.catalog=JSON.parse(';
+    const middle = ');';
+    const tail = '})(self.APCY_DATA=self.APCY_DATA||{});\n';
+    assert.ok(source.startsWith(wrapper) && source.endsWith(tail), 'bad catalogue registration');
+    const rest = source.slice(wrapper.length, -tail.length);
+    const split = rest.indexOf(middle);
+    assert.notEqual(split, -1, 'catalogue registration is incomplete');
+    const actual = JSON.parse(JSON.parse(rest.slice(0, split)));
+    assert.ok(isDeepStrictEqual(actual, JSON.parse(scriptJson(catalogue))), 'legacy release catalogue differs from compiled inputs');
+    const planSource = rest.slice(split + middle.length);
+    if (expectedPlans.length) {
+      assert.ok(planSource.startsWith('r.planCatalogue=JSON.parse(') && planSource.endsWith(');'), 'missing release plan catalogue');
+      const encoded = planSource.slice('r.planCatalogue=JSON.parse('.length, -2);
+      assert.ok(isDeepStrictEqual(JSON.parse(JSON.parse(encoded)), JSON.parse(scriptJson(expectedPlans))), 'release plan catalogue differs from compiled inputs');
+    } else assert.equal(planSource, '', 'unexpected release plan catalogue');
+  });
   for (const [name, figure] of figures) {
     files.set(name, bytes => assert.ok(bytes.equals(figure), 'wrong release figure ' + name));
   }
@@ -52,7 +82,7 @@ export async function checkCatalogue(dist, ids, { packages, figures }) {
   assert.deepEqual(Object.keys(examFiles).sort(), [...files.keys()].sort(), 'missing release files');
   const hashes = { 'app.js': sha256(readFileSync(join(dist, 'app.js'))) };
   for (const [name, hash] of Object.entries(examFiles)) hashes['exams/' + name] = hash;
-  return { catalogue, hashes };
+  return { catalogue, planCatalogue: expectedPlans, hashes };
 }
 
 // Tauri embeds Brotli streams. Match their decoded bytes to the verified files
@@ -71,7 +101,7 @@ export function checkEmbedded(native, build, hashes) {
   assert.equal(embedded.size, new Set(Object.values(hashes)).size, 'unexpected embedded script or figure');
 }
 
-export function expectedPage(catalogue) {
+export function expectedPage(catalogue, plans = []) {
   const items = catalogue.exams.map(exam => exam.id);
   // Home uses the form number, independently of the package title. An empty
   // registration has a specific detail that a missing script does not show.
@@ -83,16 +113,67 @@ export function expectedPage(catalogue) {
     ]),
     text.filesHeading, text.filesLead, text.importAttempt,
   ] : [text.heading, text.loadError, t('catalogueInvalid', { path: 'exams', reason: text.reasonSize })];
-  return { title: text.windowTitle, catalogue, items, lines, alerts: items.length ? 0 : 1 };
+  const planItems = plans.map(plan => plan.id);
+  const programRows = new Map();
+  for (const exam of catalogue.exams) {
+    const id = exam.program ?? 'cyber';
+    const row = programRows.get(id) ?? { id, title: exam.program_title ?? text.programLegacy, items: [] };
+    row.items.push(exam.id);
+    programRows.set(id, row);
+  }
+  for (const plan of plans) {
+    const [id] = plan.id.split('/');
+    const row = programRows.get(id) ?? { id, title: plan.program_title ?? id, items: [] };
+    row.items.push(plan.id);
+    programRows.set(id, row);
+  }
+  const programs = [...programRows.values()];
+  const mixed = programs.length > 1;
+  const active = programs[0];
+  const cardDetails = (program, allPlans) => program.items.map(id => {
+    const exam = catalogue.exams.find(item => item.id === id);
+    const plan = allPlans.find(item => item.id === id);
+    const number = exam ? Number(id.slice('exam-'.length)) : plan?.number;
+    return { id, title: number ? t('practiceExamTitle', { number }) : plan?.title,
+      meta: exam ? t('examQuestions', { count: exam.question_count }) : plan?.sections === 1 ? text.planCardMetaOne : t('planCardMeta', { count: plan?.sections }),
+      status: text.examNotStarted };
+  });
+  const radioChoices = programs.map(({ id, title }) => ({ id, title, checked: id === active?.id }));
+  return {
+    title: text.windowTitle, catalogue, planCatalogue: plans,
+    items: mixed ? active.items : [...items, ...planItems],
+    lines: mixed ? [text.windowTitle, text.homePrivacy, text.homeStorage, text.heading, text.examsLead,
+      text.homeProgram, ...radioChoices.map(choice => choice.title), ...cardDetails(active, plans).flatMap(card =>
+        [card.title, card.meta, text.choose, card.status]), text.filesHeading, text.filesLead, text.importAttempt] : lines,
+    alerts: items.length || plans.length ? 0 : 1,
+    ...(mixed ? { programs: radioChoices, activeProgram: active.id, visibleCards: cardDetails(active, plans),
+      programCards: Object.fromEntries(programs.map(program => [program.id, cardDetails(program, plans)])) } : {}),
+  };
+}
+
+// WebKitGTK can join the fieldset legend to its first radio label in innerText.
+function visibleLines(page, expected) {
+  const index = expected.lines.indexOf(text.homeProgram);
+  const first = expected.programs?.[0]?.title;
+  if (first && index >= 0 && page.lines[index] === text.homeProgram + first) {
+    return page.lines.toSpliced(index, 1, text.homeProgram, first);
+  }
+  return page.lines;
 }
 
 export function checkPage(page, expected) {
   assert.equal(page.origin, 'tauri://localhost');
   assert.equal(page.title, expected.title);
   assert.deepEqual(page.catalogue, expected.catalogue);
+  assert.deepEqual(page.planCatalogue ?? [], expected.planCatalogue ?? [], 'wrong release plan catalogue');
   assert.deepEqual(page.items, expected.items, 'wrong release cards or order');
+  if (expected.programs) {
+    assert.deepEqual(page.programs, expected.programs, 'wrong program radio choices');
+    assert.equal(page.activeProgram, expected.activeProgram, 'wrong initially selected program');
+    assert.deepEqual(page.visibleCards, expected.visibleCards, 'wrong initial visible cards');
+  }
   assert.equal(page.alerts, expected.alerts);
-  assert.deepEqual(page.lines, expected.lines, 'wrong or missing visible release content');
+  assert.deepEqual(visibleLines(page, expected), expected.lines, 'wrong or missing visible release content');
 }
 
 // WebDriver executes this in the installed app. Nothing is injected at build time.
@@ -102,6 +183,18 @@ function readPage() {
     node.checkVisibility?.({ checkOpacity: true, checkVisibilityCSS: true }) !== false;
   return {
     title: document.title, origin: self.origin, catalogue: self.APCY_DATA?.catalog,
+    planCatalogue: self.APCY_DATA?.planCatalogue ?? [],
+    programs: Array.from(document.querySelectorAll('input[name="home-program"]'), input => ({
+      id: input.value, title: input.labels?.[0]?.innerText.trim(), checked: input.checked,
+    })),
+    activeProgram: document.querySelector('input[name="home-program"]:checked')?.value ?? null,
+    visibleCards: Array.from(document.querySelectorAll('.ExamList li')).filter(card =>
+      ['.ExamCard__title', '.ExamCard__meta', 'button:enabled', '.ExamCard__status']
+        .every(selector => visible(card.querySelector(selector)))).map(card => ({
+      id: card.dataset.exam, title: card.querySelector('.ExamCard__title').innerText.trim(),
+      meta: card.querySelector('.ExamCard__meta').innerText.trim(),
+      status: card.querySelector('.ExamCard__status').innerText.trim(),
+    })),
     items: Array.from(document.querySelectorAll('.ExamList li'), card =>
       card.dataset.status === 'notStarted' &&
         ['.ExamCard__title', '.ExamCard__meta', 'button:enabled', '.ExamCard__status']
@@ -122,12 +215,29 @@ export async function verifyWindow(client, format, evidence, expected) {
     png = await client.screenshot();
     const stats = contentStats(decodePng(png));
     painted = stats.colours >= 4 && stats.foregroundRatio > 0.001;
-    if (painted && page.lines.length >= expected.lines.length) break;
+    if (painted && visibleLines(page, expected).length >= expected.lines.length) break;
     await delay(200);
   } while (Date.now() < deadline);
   writeFileSync(join(evidence, format + '-window.png'), png);
   writeFileSync(join(evidence, format + '-page.json'), JSON.stringify(page, null, 2) + '\n');
   checkPage(page, expected);
+  if (expected.programCards) {
+    // The WebDriver script that clicks the radio returns before Preact commits the next list.
+    // Read the cards in a separate command so the check sees the selected program's render.
+    const others = expected.programs.filter(item => item.id !== expected.activeProgram);
+    for (const id of [...others.map(item => item.id), expected.activeProgram]) {
+      await client.execute(`const radio = Array.from(document.querySelectorAll('input[name="home-program"]'))
+        .find(el => el.value === ${JSON.stringify(id)});
+        if (!radio) throw new Error('missing program control');
+        radio.click();`);
+      page = await client.execute('return (' + readPage.toString() + ')()');
+      assert.equal(page.activeProgram, id, 'program selection did not update');
+      assert.deepEqual(page.items, expected.programCards[id].map(card => card.id), `wrong visible card ids for ${id}`);
+      assert.deepEqual(page.visibleCards, expected.programCards[id], `wrong visible cards for ${id}`);
+      assert.equal(page.alerts, 0);
+    }
+    checkPage(page, expected);
+  }
   assert.ok(painted, 'blank release window');
 }
 

@@ -20,10 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: 'The passage and its characters are invented for this form and written from the author''s
-    own ideas; no published, practice or public-domain text was consulted, quoted or adapted. Copy edit:
-    gpt-6-luna (openai) revised the item following independent editorial review. Editorial revision: gpt-6-luna
-    (openai).'
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and its characters are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
   registered:
     people:
     - Hollis
@@ -42,7 +39,7 @@ passage:
     when giving directions.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the final sentence in the text as a whole?
+  text: "How does the final sentence explain the missing bakery in Hollis’s model?"
 options:
   A: It returns to the care Hollis gave the model by recalling his measured alley layout.
   B: It reveals a gap between the model’s precise layout and the landmarks residents used to know the

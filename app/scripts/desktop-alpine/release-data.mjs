@@ -15,7 +15,16 @@ if (compiled === '--embedded') {
 } else {
   const { releasedIds } = await import('../released.ts');
   const { desktopExams } = await import('../read-package.ts');
+  const { releasePlans } = await import('../release-plans.mjs');
+  const { planCatalogue } = await import('../plan-catalogue.mjs');
   const root = resolve('..');
-  const { catalogue, hashes } = await checkCatalogue('dist', await releasedIds(root), await desktopExams(root, compiled));
-  await writeFile(report, JSON.stringify({ catalogue, hashes, expected: expectedPage(catalogue) }, null, 2) + '\n');
+  const stagedPlans = await releasePlans(resolve(compiled, 'plans'));
+  const allowed = JSON.parse(await readFile(resolve(import.meta.dirname, '../../src/content/generated/profiles.development.json'), 'utf8'));
+  const expectedPlans = planCatalogue(stagedPlans, { release: true, developmentProfiles: allowed }).listed
+    .map(({ sourceDirectory, ...plan }) => plan);
+  if (expectedPlans.length !== stagedPlans.length) throw new Error('release plan catalogue dropped a production plan');
+  const { catalogue, planCatalogue: plans, hashes } = await checkCatalogue('dist', await releasedIds(root), {
+    ...await desktopExams(root, compiled), releasePlans: stagedPlans, planCatalogue: expectedPlans,
+  });
+  await writeFile(report, JSON.stringify({ catalogue, planCatalogue: plans, hashes, expected: expectedPage(catalogue, plans) }, null, 2) + '\n');
 }

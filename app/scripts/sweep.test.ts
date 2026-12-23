@@ -9,7 +9,7 @@ import type { ExamPackage } from '../src/content/types.ts';
 import type { CoverageEntry } from '../e2e/support/coverage.ts';
 import { repoRoot } from '../e2e/support/paths.ts';
 import {
-  SLOTS, VIEWS, answer, candidates, correct, expectedRows, formPlan, screenshotErrors, screenshotSha256, shotName,
+  SLOTS, VIEWS, answer, candidates, correct, expectedRows, formPlan, integratedCandidates, screenshotErrors, screenshotSha256, shotName,
   size, verifyBuild, verifyCandidates, type Plan, type Row,
 } from '../e2e/sweep/plan.ts';
 import { checkPng, reconcile } from '../e2e/sweep/report.ts';
@@ -35,6 +35,22 @@ describe('sweep inputs', () => {
       raw.replace('exam-1', 'fx-full'), raw.replace(hashes['exam-3'], hashes['exam-1']),
       raw.replace(hashes['exam-1'], 'invalid'), JSON.stringify({ ...hashes, 'exam-6': 'a'.repeat(64) })])
       expect(() => candidates(input)).toThrow();
+  });
+
+  it('accepts a pinned production manifest and rejects malformed revisions or package declarations', () => {
+    const legacy = readFileSync(join(repoRoot, 'tests/fixtures/legacy-package-hashes.json'), 'utf8');
+    const expected = JSON.parse(legacy);
+    const manifest = { schema_version: 1, legacy: Object.entries(expected).map(([id, exam_hash]) => ({ id, exam_hash })) };
+    expect(integratedCandidates(JSON.stringify(manifest), legacy, 'a'.repeat(40))).toEqual({
+      expected, revision: 'a'.repeat(40),
+    });
+    for (const revision of [undefined, 'A'.repeat(40), 'a'.repeat(39), 'a'.repeat(41), 'g'.repeat(40)])
+      expect(() => integratedCandidates(JSON.stringify(manifest), legacy, revision)).toThrow(/REVISION/);
+    expect(() => integratedCandidates('{', legacy, 'a'.repeat(40))).toThrow();
+    expect(() => integratedCandidates(JSON.stringify({ legacy: manifest.legacy.slice(1) }), legacy, 'a'.repeat(40))).toThrow(/order/);
+    const changed = structuredClone(manifest);
+    changed.legacy[0].exam_hash = '0'.repeat(64);
+    expect(() => integratedCandidates(JSON.stringify(changed), legacy, 'a'.repeat(40))).toThrow(/pinned legacy/);
   });
 
   it('rejects a changed built option or key even when the catalogue and envelopes still claim the compiled hash', () => {
