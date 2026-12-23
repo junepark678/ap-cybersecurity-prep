@@ -38,37 +38,37 @@ figure:
   spec: figures/sat-2-m1-q04.fig.yaml
   svg: figures/sat-2-m1-q04.svg
   alt: 'Diagram: Sine ratio in triangle PQR. It shows 3 labelled points, 3 segments and 1 marked angle. It is not drawn to scale.'
-  long_description: The labelled points are P, Q and R. The segments form the closed outline PQR. Segment PQ is labelled 21. Segment QR is labelled 20. Segment PR is labelled 29. Angle PQR is marked as a right angle. The figure is not drawn to scale.
+  long_description: The labelled points are P, Q and R. The segments form the closed outline PQR. Segment PQ is labelled 72. Segment QR is labelled 65. Segment PR is labelled 97. Angle PQR is marked as a right angle. The figure is not drawn to scale.
 options:
-  A: \(\frac{21}{29}\)
-  B: \(\frac{20}{29}\)
-  C: \(\frac{20}{21}\)
-  D: \(\frac{29}{20}\)
+  A: \(\frac{72}{97}\)
+  B: \(\frac{65}{97}\)
+  C: \(\frac{65}{72}\)
+  D: \(\frac{97}{65}\)
 key: B
 rationale:
 - type: paragraph
   text: Choice B is correct. In a right triangle, the sine of an angle is the length of the opposite side
-    divided by the hypotenuse. For angle \(P\), the opposite side is \(QR=20\) and the hypotenuse is \(PR=29\),
-    so \(\sin P=\frac{20}{29}\).
+    divided by the hypotenuse. For angle \(P\), the opposite side is \(QR=65\) and the hypotenuse is \(PR=97\),
+    so \(\sin P=\frac{65}{97}\).
 - type: paragraph
   text: Choice A gives adjacent over hypotenuse, which is the cosine. Choice C gives opposite over adjacent,
     which is the tangent. Choice D reverses the sine ratio.
 distractors:
 - option: A
   error: cosine-instead-of-sine
-  note: Uses adjacent over hypotenuse, 21/29, which is the cosine.
+  note: Uses adjacent over hypotenuse, 72/97, which is the cosine.
 - option: C
   error: tangent-instead-of-sine
-  note: Uses opposite over adjacent, 20/21, which is the tangent.
+  note: Uses opposite over adjacent, 65/72, which is the tangent.
 - option: D
   error: inverted-sine-ratio
-  note: Reverses opposite and hypotenuse, giving 29/20.
+  note: Reverses opposite and hypotenuse, giving 97/65.
 skeleton: Identify the opposite side and hypotenuse from the labelled right-triangle diagram, then form
   their ratio.
 params:
-  opposite: 20
-  adjacent: 21
-  hypotenuse: 29
+  opposite: 65
+  adjacent: 72
+  hypotenuse: 97
 task: For angle \(P\), find \(\sin P\).
 bindings:
 - in: figure

@@ -30,17 +30,17 @@ fingerprint:
   direction: find-length
 stem:
 - type: paragraph
-  text: A right triangle has legs of lengths 9 and 40. What is the length of its hypotenuse?
+  text: A right triangle has legs of lengths 20 and 99. What is the length of its hypotenuse?
 rationale:
 - type: paragraph
-  text: Choice B is correct. By the Pythagorean theorem, c² = 9² + 40² = 81 + 1600 = 1681, so the positive
-    length is c = 41.
+  text: Choice B is correct. By the Pythagorean theorem, c² = 20² + 99² = 400 + 9801 = 10201, so the positive
+    length is c = 101.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the shorter leg from the longer leg, 40 − 9 = 31, instead of finding the hypotenuse.
+  text: Choice A is incorrect. Subtracts the shorter leg from the longer leg, 99 − 20 = 79, instead of finding the hypotenuse.
 - type: paragraph
-  text: Choice C is incorrect. Adds the leg lengths, 9 + 40 = 49, which is not the hypotenuse length.
+  text: Choice C is incorrect. Adds the leg lengths, 20 + 99 = 119, which is not the hypotenuse length.
 - type: paragraph
-  text: Choice D is incorrect. Calculates the sum of the squared legs, 1681, but does not take its square root.
+  text: Choice D is incorrect. Calculates the sum of the squared legs, 10201, but does not take its square root.
 distractors:
 - option: A
   error: subtracts-legs
@@ -53,15 +53,15 @@ distractors:
   note: Calculates the sum of the squared legs but does not take its square root.
 skeleton: Use the Pythagorean theorem to find a right triangle’s hypotenuse.
 params:
-  leg1: 9
-  leg2: 40
+  leg1: 20
+  leg2: 99
 task: What is the length of its hypotenuse?
 bindings:
 - in: stem
   text: A right triangle has legs of lengths <<leg1>> and <<leg2>>. What is the length of its hypotenuse?
 options:
-  A: '31'
-  B: '41'
-  C: '49'
-  D: '1681'
+  A: '79'
+  B: '101'
+  C: '119'
+  D: '10201'
 key: B
