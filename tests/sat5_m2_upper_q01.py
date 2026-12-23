@@ -62,7 +62,7 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     }
     for distractor in item["distractors"]:
         got = opts[distractor["option"]]
-        if distractor["error"] == "reports-horizontal-coordinate":
+        if distractor["error"] == "reports-y-value-at-x-intercept":
             checks.need(
                 got == 0
                 and all(abs((r + h) ** 2 - k) < 1e-12 for r in (-3 - 10**0.5, -3 + 10**0.5)),
