@@ -32,13 +32,15 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need((lo, first, last, ans) == (Fraction(-23, 6), -3, 15, 44), "least bound disagrees")
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
+    rounded_first = lo.numerator // lo.denominator
+    rounded_last = rounded_first + count - 1
     wrong = {
-        "subtracts-endpoints-without-inclusive-one": 41,
-        "treats-inclusive-upper-bound-as-strict": 45,
-        "counts-one-extra-integer": 47,
+        "rounds-lower-bound-down": a * rounded_last - off,
+        "treats-inclusive-upper-bound-as-strict": ans + 1,
+        "counts-one-extra-integer": a * (last + 1) - off,
     }
     for d in item["distractors"]:
-        checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")
+        checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     return checks.record(
         "exact", "First integer −3; 19 values end at 15, so k=44",
         ["count consecutive integers", "test the upper endpoint"], [Fraction(ans)],
@@ -298,9 +300,9 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = checks.numeric_options(item)
     checks.keyed(item, [label for label, v in opts.items() if v == ans])
     wrong = {
-        "adds-latest-difference": 49,
-        "omits-offset-after-multiplying-function-value": 93,
-        "multiplies-whole-output-and-adds-offset": 97,
+        "adds-latest-difference": y2 + d2,
+        "omits-offset-after-multiplying-function-value": b * y2,
+        "multiplies-whole-output-and-adds-offset": b * y2 + c,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], "unreproduced distractor")

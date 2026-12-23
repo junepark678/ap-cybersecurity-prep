@@ -8,6 +8,7 @@ from typing import Any
 
 import pytest
 import sat_form_checks as checks
+from apcy.versioned import numeric_entry_matches
 
 
 def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -48,20 +49,22 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q12") if item is None else item
-    checks.inputs(
+    opp, adj = checks.inputs(
         item,
+        "opp", "adj",
         task="What is the sine of the angle?",
         bindings=[checks.bound(
             "stem",
             "In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. "
-            "What is the sine of the angle? Enter the fraction in lowest terms.",
+            "What is the sine of the angle?",
         )],
     )
-    opp, adj = 16, 63
-    hyp = isqrt(opp * opp + adj * adj)
+    hyp = isqrt(int(opp * opp + adj * adj))
     value = Fraction(opp, hyp)
     checks.need(hyp == 65 and value == Fraction(16, 65), "tangent triangle and sine disagree")
     checks.entry_checks(item, [value])
+    checks.need(numeric_entry_matches(".2462", item["key"]), "rounded decimal should be accepted")
+    checks.need(numeric_entry_matches("0.246", item["key"]), "truncated decimal should be accepted")
     wrong = {
         "uses-adjacent-as-hypotenuse": Fraction(16, 63),
         "uses-adjacent-as-opposite": Fraction(63, 65),

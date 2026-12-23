@@ -30,8 +30,7 @@ fingerprint:
   direction: find-exact-sine
 stem:
 - type: paragraph
-  text: In a right triangle, the tangent of an acute angle is 16/63. What is the sine of the angle? Enter
-    the fraction in lowest terms.
+  text: In a right triangle, the tangent of an acute angle is 16/63. What is the sine of the angle?
 rationale:
 - type: paragraph
   text: Tangent is opposite divided by adjacent, so the legs can be represented as 16 and 63. The hypotenuse
@@ -55,7 +54,6 @@ skeleton: Represent the legs using the tangent ratio, find the hypotenuse with t
 task: What is the sine of the angle?
 bindings:
 - in: stem
-  text: In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. What is the sine of the angle? Enter
-    the fraction in lowest terms.
+  text: In a right triangle, the tangent of an acute angle is <<opp>>/<<adj>>. What is the sine of the angle?
 key:
 - 16/65

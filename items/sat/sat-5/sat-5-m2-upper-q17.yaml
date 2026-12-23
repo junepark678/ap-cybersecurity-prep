@@ -35,15 +35,15 @@ rationale:
 - type: paragraph
   text: Choice B is correct. The lower inequality gives x>−23/6, so the least integer x is −3. Exactly 19 consecutive integers then end at 15. For x=15, the upper expression is 44/5, so k must be at least 44. At k=44, x=15 is included and x=16 is excluded, giving exactly −3 through 15.
 - type: paragraph
-  text: Choice A is incorrect. Subtracts the endpoints as 15−(−3)=18 and treats that difference as the count; k=41 is the least value that puts the upper endpoint at 14, yielding 18 integers.
+  text: Choice A is incorrect. Rounds −23/6 down to −4 as the first integer, then counts 19 integers through 14; the upper expression at x=14 is 41/5, so k=41.
 - type: paragraph
   text: Choice D is incorrect. Counts one extra integer by treating 19 steps from −3 as 20 values, ending at 16; making x=16 satisfy the upper bound requires k=47.
 - type: paragraph
   text: Choice C is incorrect. Treats the upper inequality as strict, so it requires k>44 and chooses 45 instead of including equality at x=15.
 distractors:
 - option: A
-  error: subtracts-endpoints-without-inclusive-one
-  note: Subtracts 15−(−3)=18 and treats the difference as the count, giving least k=41 for 18 integers.
+  error: rounds-lower-bound-down
+  note: Rounds the strict lower bound −23/6 down to −4, then counts 19 integers through 14; 3(14)−1=41.
 - option: C
   error: treats-inclusive-upper-bound-as-strict
   note: Excludes equality at x=15 and chooses k=45 rather than 44.
