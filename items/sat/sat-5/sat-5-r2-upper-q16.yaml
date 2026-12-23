@@ -23,8 +23,8 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: introductory-dependent-clause-boundary
-  concept: comma-after-subordinate-introduction
+  task_shape: paired-nonrestrictive-clause-boundaries
+  concept: paired-commas-around-nonrestrictive-clause
   evidence_kind: clause-boundary
   direction: conventions-correctness
 passage:
@@ -58,8 +58,8 @@ rationale:
 - type: paragraph
   text: Choice C is incorrect. It has no opening comma for the nonrestrictive which clause.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot separate the introductory dependent clause from
-    its main clause; that boundary requires a comma.
+  text: Choice D is incorrect. The semicolon separates the subject “the solvent” from its verb
+    “removed,” and it leaves the nonrestrictive which clause without a closing comma.
 distractors:
 - option: B
   error: missing-closing-comma-for-nonrestrictive-clause
@@ -68,5 +68,6 @@ distractors:
   error: missing-opening-comma-for-nonrestrictive-clause
   note: The nonrestrictive which clause needs an opening comma after “solvent.”
 - option: D
-  error: semicolon-after-introductory-dependent-clause
-  note: A semicolon cannot separate the introductory dependent clause from its main clause.
+  error: semicolon-between-subject-and-verb
+  note: The semicolon separates the subject “the solvent” from its verb “removed,” and leaves the
+    nonrestrictive which clause without a closing comma.
