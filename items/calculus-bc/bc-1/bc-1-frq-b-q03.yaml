@@ -44,7 +44,8 @@ parts:
       - type: paragraph
         text: >-
           Use Euler's method, starting at \(x = 0\) with two steps of equal size, to approximate
-          \(f(1)\).
+          \(f(1)\). Show the slope used and the new value of \(y\) at each step. Give the final
+          approximation as an exact fraction or an equivalent exact decimal.
     task: "Use Euler's method, starting at \\(x = 0\\) with two steps of equal size, to approximate \\(f(1)\\)"
     skeleton: >-
       Approximate a value of the solution of a differential equation with Euler's method, taking
@@ -142,9 +143,11 @@ parts:
       - type: paragraph
         text: >-
           Euler's method, starting at \(x = 0\) with two steps of equal size, is used to approximate
-          \(f(1)\). Is the approximation less than \(f(1)\) or greater than \(f(1)\)? Give a reason
-          for your answer that accounts for both steps.
-    task: "Is the approximation less than \\(f(1)\\) or greater than \\(f(1)\\)"
+          \(f(1)\). State and justify an inequality
+          between the final Euler estimate and \(f(1)\).
+          If your justification analyzes the steps individually, explain how starting the
+          second step from the first Euler estimate affects the final comparison.
+    task: 'State and justify an inequality between the final Euler estimate and \(f(1)\)'
     skeleton: >-
       Decide whether a two-step Euler approximation is an underestimate or an overestimate from the
       sign of the second derivative of the solution, and account for the second step, which starts
@@ -158,7 +161,7 @@ parts:
           approximate \(f(<<b_end>>)\)
       - in: stem
         text: >-
-          Is the approximation less than \(f(<<b_end>>)\) or greater than \(f(<<b_end>>)\)
+          between the final Euler estimate and \(f(<<b_end>>)\)
     answer:
       text: 'Greater than f(1): f is concave down (d²y/dx² = (2 − y)·dy/dx < 0), so each step ends above the graph, and the second step, which starts higher than the graph, still ends above it because 2y − y²/4 is strictly increasing on [3, 4] (its derivative 2 − y/2 is positive on [3, 4))'
     solution:
