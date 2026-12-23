@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 6c33615dd25bfa5a2d4993acfbe1d999d7da8667c034cc04539b1d08560e1695
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "The planner wants to test extra crossings before deciding whether to buy a boat. To defer the proposal is to postpone that decision."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "She anticipates the passage, taps its rhythm, and misses it when it stops. These details show how familiar it has become."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The visitors need explanations of technical vocabulary. The label gives precise information that nonspecialists struggle to understand."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The sensor shows change over time at one spot, while the drone shows variation across many spots. The two views complement each other."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from hiding the timetable to sharing it with one child and finally displaying it publicly. Each step opens the history to more people."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Staff availability explains the schedule. The detail about hikers shows which recreational users lose the most access under that schedule."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers learn about tools, but residents with unpredictable schedules would still need reservations to work on projects. The director cares about both needs."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "She fixes the breaks in the painted arcs first and waits to fill the largest gap until she can protect the original strokes."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Both trials link salt with shorter roots and more compound. The comparison leaves open whether the compound causes the growth change or responds to stress."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "The fee pays for dredging, and the report finds that this expense varies with seasonal flow even when mills operate steadily."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without comparable maps exposed to humidity outside the vented case, staff cannot tell whether the maps would have stayed flat anyway."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The solid fine-mist line hits the overall minimum of 25°C at 10 minutes. The lines meet at 28°C at 20 minutes, so the advantage ends."
+  elapsed_seconds: 16
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "Only the 1960s exceed 1.75 leaflets per date. Their 31 leaflets across 17 dates give about 1.82, while each other ratio is below 1.6."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Only the sibling still awaiting news pauses in the revision. Running the scenes together lets the playwright see how clearly the different reactions convey what each sibling knows."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "Both the archivist finding the frame intact and the shelf still holding chalk form complete clauses. A semicolon correctly joins them."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The lead researcher is already identified. Paired commas set off the supplementary who clause and let the main subject connect to considers."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The clerk is the subject of both compared and checked. Connecting those verbs with and then forms a grammatical compound predicate."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The summaries are the things being read. “When read side by side” is the reduced passive form of “when they are read side by side.”"
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The recommendation uses the base verb in the clause “that technicians apply a clear coating.”"
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The entire what clause is a singular subject. The general statement and present-tense context call for “depends.”"
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The staff will complete both actions on each costume by a future deadline. “Will have been” supplies the future perfect passive for both cataloged and assigned."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "The film kept the water warmer. Asking whether that advantage holds across thicknesses leads directly to varying film thickness while keeping the sleeve and cup design fixed."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Both groups had one bend assessment, but initial condition could affect susceptibility to bends. Adjustments were logged only at inspections, so monthly checks gave staff fewer chances to log them."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "High fees and reports of heavy crowds both point to the east road as a hub that season. The limited diaries give little basis for generalizing to other seasons."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "B states the close resemblance and gives the exact limit on the inference in the notes. Similar prints do not establish recent shared ancestry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A describes the small bowl, identifies visitors moving between stalls as its audience, and confirms that the customary leaf-wrapped parcel remains available."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "A explains both the distinctive placement of diagrams beside relevant scenes and how that placement helps readers link processes with story events."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
