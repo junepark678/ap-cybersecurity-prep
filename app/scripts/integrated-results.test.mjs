@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { expectations, verifyReport } from './integrated-results.mjs';
+import { expectations, verifyReport, verifyIdentity, verifyPlanCase, verifyLegacy } from './integrated-results.mjs';
 
 function fixture(expected) {
   return { errors: [], suites: [{ specs: expected.map(([title, projects]) => ({ title,
@@ -51,4 +51,47 @@ test('rejects a missing SAT tools case from the integrated matrix', () => {
   report.suites[0].specs = report.suites[0].specs.filter(spec =>
     spec.title !== 'SAT-1 pilot Math tools: reference, regression, calculator modes and SPR');
   assert.throws(() => verifyReport(report, 'sat', expectations.sat), /missing case SAT-1 pilot Math tools/);
+});
+
+const identity = { revision: '1'.repeat(40), manifestSha256: '2'.repeat(64) };
+const run = { ...identity, integrated: true, runId: '87aec366-ecbe-4d38-8c92-52d349218ea0' };
+
+test('rejects the right titles from development, unrelated manifests or mixed revisions', () => {
+  const report = { ...fixture(expectations.legacy), config: { metadata: run } };
+  verifyIdentity(report, run, identity);
+  assert.throws(() => verifyIdentity(fixture(expectations.legacy), run, identity));
+  for (const patch of [{ integrated: false }, { revision: '3'.repeat(40) },
+    { manifestSha256: '4'.repeat(64) }, { runId: 'f'.repeat(36) }]) {
+    const other = { ...run, ...patch };
+    assert.throws(() => verifyIdentity(report, other, identity));
+    assert.throws(() => verifyIdentity({ config: { metadata: other } }, run, identity));
+  }
+  assert.throws(() => verifyLegacy({ ...run, development: true }, run, []));
+  assert.throws(() => verifyLegacy({ ...run, development: false, qualification: true }, run, []));
+});
+
+test('requires evidence for the actual BC form, run and engine', () => {
+  const plan = { id: 'calculus-bc/may-2027/bc-1', exam_hash: '4'.repeat(64) };
+  const project = 'webkit-bc-pilot';
+  const timing = { ...run, project, form: 'bc-1', mode: 'timing', planId: plan.id, planHash: plan.exam_hash,
+    sectionMinutes: [62, 38, 30, 60], breakMinutes: 10, reloadVerified: true, toolAccessVerified: true };
+  const attached = data => ({ name: 'bc-1-timing-coverage-score', contentType: 'application/json',
+    body: Buffer.from(JSON.stringify(data)).toString('base64') });
+  const verify = files => verifyPlanCase('.', expectations.bc[2][0], files, run, [plan], project);
+  verify([attached(timing)]);
+  assert.throws(() => verify([]));
+  assert.throws(() => verify([attached(timing), attached(timing)]));
+  for (const patch of [{ project: 'chromium-bc-pilot' }, { planHash: '5'.repeat(64) }, { revision: '6'.repeat(40) },
+    { form: 'bc-2' }, { runId: '7'.repeat(36) }, { breakMinutes: 0 }, { reloadVerified: false }])
+    assert.throws(() => verify([attached({ ...timing, ...patch })]));
+});
+
+test('a SAT result with the correct plan hash still needs the actual route inventory', () => {
+  const plan = { id: 'sat/1/sat-1', exam_hash: 'a'.repeat(64) };
+  const project = 'chromium-sat-pilot';
+  const proof = { ...run, project, form: 'sat-1', candidateId: plan.id, planHash: plan.exam_hash,
+    route: 'lower-lower', presented: Array(98).fill('sat-1-r1-q01') };
+  const file = { name: 'sat-1-lower-lower-pilot-evidence', contentType: 'application/json',
+    body: Buffer.from(JSON.stringify(proof)).toString('base64') };
+  assert.throws(() => verifyPlanCase('.', expectations.sat[0][0], [file], run, [plan], project), /deep-equal/);
 });

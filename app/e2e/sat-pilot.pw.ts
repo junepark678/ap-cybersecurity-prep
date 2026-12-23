@@ -1,3 +1,4 @@
+import { integratedRun } from './support/integrated-run.ts';
 import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
@@ -222,7 +223,7 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
 
     await info.attach(`${form}-${route.name}-pilot-evidence`, {
       body: JSON.stringify({ form, title, route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
-        revision, candidateId, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
+        ...integratedRun()?.metadata, project: info.project.name, revision, candidateId, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
       contentType: 'application/json',
     });
   });

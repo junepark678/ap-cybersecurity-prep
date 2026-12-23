@@ -1,3 +1,4 @@
+import { integratedRun } from './support/integrated-run.ts';
 import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { expect, test } from './fixtures';
@@ -44,7 +45,7 @@ const expectedKey = (form: string, module: string, q: number) => {
 const report = async (testInfo: TestInfo, form: string, mode: string, details: object) => {
   const path = testInfo.outputPath(`${form}-${mode}-coverage-score.json`);
   const identity = candidates ? {
-    planId: `calculus-bc/may-2027/${form}`, planHash: candidates[form], revision: process.env.APCY_INTEGRATED_REVISION,
+    ...integratedRun()?.metadata, project: testInfo.project.name, planId: `calculus-bc/may-2027/${form}`, planHash: candidates[form], revision: process.env.APCY_INTEGRATED_REVISION,
   } : {};
   writeFileSync(path, JSON.stringify({ form, mode, ...identity, ...details }, null, 2));
   await testInfo.attach(`${form}-${mode}-coverage-score`, { path, contentType: 'application/json' });
@@ -52,7 +53,7 @@ const report = async (testInfo: TestInfo, form: string, mode: string, details: o
 
 for (const form of FORMS) {
   if (form === 'bc-1' && process.env.APCY_INTEGRATED === '1') {
-    test('bc-1 exported attempt rejects a damaged file and recovers in a clean context', async ({ page, appUrl, browser }) => {
+    test('bc-1 exported attempt rejects a damaged file and recovers in a clean context', async ({ page, appUrl, browser }, info) => {
       await page.clock.install();
       await page.goto(appUrl);
       await chooseProgram(page, 'Calculus BC');
@@ -106,6 +107,7 @@ for (const form of FORMS) {
       } finally {
         await cleanContext.close();
       }
+      await report(info, form, 'recovery', { rejectedMalformed: true, restored: true });
     });
   }
 
