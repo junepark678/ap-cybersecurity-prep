@@ -23,57 +23,58 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: past-perfect-event-order
-  evidence_kind: contextual-sequence-of-past-events
-  direction: earlier-event-before-past-discovery
+  task_shape: compound-sentence-completion
+  concept: past-perfect-passive-and-subject-verb-agreement
+  evidence_kind: event-order-agent-and-intervening-noun
+  direction: identify-earlier-reset-then-agree-with-plural-subject
 passage:
   kind: text
   paragraphs:
   - During a 2024 inspection, a printmaker found a double line on a block’s border. A dated recording
-    showed that the clamp ______ once before inspection began, then stayed still; its pins were
-    seated during the inspection. An earlier proof showed the same shift.
+    showed that ______. The brass pins sat evenly in their slots during the inspection, and an
+    earlier proof showed the resulting shift.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: has slipped
-  B: had slipped
-  C: had been slipping
-  D: would slip
-key: B
+  A: before the inspection, the clamp had been reset by an assistant, and the brass pins, despite the
+    nearby clamp, were seated evenly in their slots
+  B: before the inspection, the clamp was reset by an assistant, and the brass pins, despite the
+    nearby clamp, were seated evenly in their slots
+  C: before the inspection, the clamp had been reset by an assistant, and the brass pins, despite the
+    nearby clamp, was seated evenly in their slots
+  D: before the inspection, the clamp had reset an assistant, and the brass pins, despite the nearby
+    clamp, were seated evenly in their slots
+key: A
 support:
   quotes:
-  - During a 2024 inspection, a printmaker found a double line on a block’s border. A dated recording
-    showed that the clamp
-  - before inspection began.
-  convention: past-perfect-for-earlier-past-event
+  - the dated recording
+  - The brass pins sat evenly in their slots during the inspection
+  convention: past-perfect-passive-and-subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The dated 2024 inspection is the past reference point, and the recording
-    shows one completed shift before it, followed by no further movement. Had slipped places that
-    completed event before the inspection.
+  text: Choice A is correct. The assistant reset the clamp before the 2024 inspection, so the earlier
+    event takes the past perfect; because the assistant acted on the clamp, the verb must be passive.
+    The plural subject pins takes were, even with the singular clamp between subject and verb.
 - type: paragraph
-  text: Choice A is incorrect. Has slipped is present perfect and does not fit the explicitly dated
-    past frame of the 2024 inspection. The recording shows one completed shift before that
-    inspection, which the past perfect expresses.
+  text: Choice B is incorrect. The pins clause agrees with its plural subject, but was reset places the
+    clamp reset only in the inspection's simple-past frame instead of marking it as the earlier event.
 - type: paragraph
-  text: Choice C is incorrect. Had been slipping presents a continuing or repeated movement, but the
-    evidence points to a completed clamp movement before the inspection.
+  text: Choice C is incorrect. Had been reset correctly marks the earlier passive reset, but was
+    seated incorrectly agrees with the intervening singular clamp rather than the plural pins.
 - type: paragraph
-  text: Choice D is incorrect. Would slip suggests a conditional or future-in-the-past event, not the
-    completed earlier movement evidenced by the proof.
+  text: Choice D is incorrect. Were seated agrees with pins, but had reset makes the clamp the agent
+    and the assistant the object of the reset; the recording identifies the assistant as the agent.
 distractors:
-- option: A
-  error: sequence-mismatch
-  note: Has slipped is present perfect and does not fit the explicitly dated past frame of the 2024
-    inspection. The recording shows one completed shift before that inspection, which the past
-    perfect expresses.
+- option: B
+  error: past-perfect-sequence-mismatch
+  note: The pins clause agrees with its plural subject, but was reset does not mark the clamp's reset as
+    earlier than the inspection.
 - option: C
-  error: progressive-aspect-mismatch
-  note: Had been slipping presents a continuing or repeated movement, but the evidence points to a
-    completed clamp movement before the inspection.
+  error: agreement-with-intervening-noun
+  note: Had been reset correctly marks the earlier passive reset, but was seated agrees with clamp
+    instead of the plural subject pins.
 - option: D
-  error: conditional-form-mismatch
-  note: Would slip suggests a conditional or future-in-the-past event, not the completed earlier
-    movement evidenced by the proof.
+  error: active-voice-agent-mismatch
+  note: Were seated agrees with pins, but had reset makes the clamp the agent; the recording says an
+    assistant reset it.
