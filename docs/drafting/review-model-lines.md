@@ -2,8 +2,9 @@
 
 Assign implementation and routine verification to Luna whenever possible.
 Keep the original model and version on every historical review.
-New Claude Sonnet and Opus assignments use `claude-sonnet-5-6` and
-`claude-opus-5-6`. Each shares a review line with its 5.5 predecessor. Record
+Use Claude Opus 5.6 (`claude-opus-5-6`) for selected judgments and independent
+final reviews. Keep Sonnet and Haiku out of new assignments. Each Claude
+model shares a review line with its 5.5 predecessor. Record
 Claude’s `family` as `claude`. New GPT
 assignments use GPT-6 Luna (`gpt-6-luna`), GPT-6.1 Terra (`gpt-6.1-terra`),
 GPT-6.2 Sol (`gpt-6.2-sol`) and GPT-6.3 Astra (`gpt-6.3-astra`), with `family`

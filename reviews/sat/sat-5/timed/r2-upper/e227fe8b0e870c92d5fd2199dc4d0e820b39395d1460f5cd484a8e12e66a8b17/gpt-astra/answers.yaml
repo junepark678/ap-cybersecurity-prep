@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 1a613272a1a97d3c50201b90a231dffe6bea8aa0ae49f076b6d85cea7b2ed2ab
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Dating the newer layer would make the original painting seem younger than it is, understating its age."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Small departures from familiar routines make the scene strangely unsettling, the sense of uncanny. No threat is implied."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "D"
+  reasoning: "The same 12 kg/m advantage rose from 12/18 to 12/10 of the bare strip’s retention, so it strengthened proportionally."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Irene sets aside the gallery accounts she once preferred to reread the childhood details she had previously skimmed."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "D"
+  reasoning: "The workers disagree. The October 19 notice confirms the scheduled October 18 closing, supporting the account that places it before the festival."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "The designer accepts the reported improvement for some viewers but raises concerns about prior familiarity and the play’s intended ambiguity."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Cooler and wetter trays fit both proposals, but testing gravel against bare soil cannot isolate the mechanisms. Wind and variety remain untested."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "D"
+  reasoning: "Similar moisture and watering weaken a watering explanation. The ribbon suggests a draft, and keeping the door shut could test its role without proving causation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "Sales increased by 438 − 412 = 26 and distinct passholders by 121 − 96 = 25. Repeat ticket buyers prevent a count of distinct riders overall."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "The study counted correct identifications for each label. It did not measure time or later recall, and the labels differed in both text and diagram."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "D repeats the reported finding nearly word for word, making it easy to match by wording alone."}]
+- number: 11
+  answer: "D"
+  reasoning: "The sheltered side had 3 versus 8 breaks and 18% versus 11% moisture. One week of data cannot establish protection across a season."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "Evening attendance contributed 18 of 24 new visits (75%), and the gap fell from 16 to 4 (75% lower). Both thresholds were met. Counts alone cannot establish the cause."
+  elapsed_seconds: 11
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "She explains the compass’s significance by telling the surveyor’s story. The scratches are a tangible reminder of the detour he described."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "C"
+  reasoning: "The log supports a warning at 8 p.m. on October 3. Reused boxes and an undated annotation make the connection between the broadcast schedule and this reel uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A colon after the complete clause introduces the explanation of the pattern. A period would require capitalizing the following word, plants."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The supplemental which clause interrupts the subject, chart, and its verb, showed. It needs a comma on each side."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "A"
+  reasoning: "Paired dashes enclose the interruption. The inner comma introduces an independent safety check as an appositive identifying the second test."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "A semicolon separates two independent clauses. The interrupting adverb however needs commas on both sides."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "The inverted subject is the singular copy. The inspection took place in the past, so the verb is was."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "B"
+  reasoning: "Had slipped marks one completed event before the past inspection. Once and then stayed still favor a completed action over a continuing one."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "The counterfactual condition inverts the passive past perfect form the negatives had been kept to Had the negatives been kept."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "The different labels and publication years support a conclusion about classification over time. Consequently signals that inference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "The recognizable recurrence links similar choices, and the viewers’ different reactions show that its changed tone has no single agreed meaning."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Only one of the two predicted gains occurred, so the team’s assessment follows from the results. Accordingly signals that consequence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A connects the volunteers’ transcription and tagging to the historians’ comparison of hiring practices across occupations, covering both parts of the goal."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "C"
+  reasoning: "C combines the records to contrast the 1912 brocade and train with the 1928 cotton jacket and skirt, without extending the trend to other productions."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "B"
+  reasoning: "B invites members directly and specifies their work measuring temperature and turbidity at three sites each month and submitting the readings."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
