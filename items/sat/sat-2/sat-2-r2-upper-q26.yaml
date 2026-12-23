@@ -45,8 +45,8 @@ stem:
   text: Which choice summarizes the artifacts and the reconstruction study accurately?
 options:
   A: Most whistles had two holes, and every reconstruction produced a lower second tone.
-  B: Most had one hole, a few two; reconstructions of two-hole whistles could yield a lower second
-    tone, but Dena’s intent was unknown.
+  B: Most surviving whistles have one finger hole, and a few have two. Reconstructions could yield
+    a lower second tone; intent was unknown.
   C: Most whistles had one hole and a few two; Dena deliberately designed the two-hole whistles
     to produce a lower second tone.
   D: Most whistles had one hole and a few two; shallow-pit firing caused the two-hole whistles to
@@ -63,8 +63,7 @@ support:
   - The experiment did not establish whether Dena intended the lower tone.
 rationale:
 - type: paragraph
-  text: Choice B is correct. It reports the observed hole pattern and qualified experimental result
-    without attributing an intention the study could not establish.
+  text: Choice B is correct. It limits the hole-count claim to surviving whistles, reports the qualified experimental result, and says the experiment did not establish Dena’s intent.
 - type: paragraph
   text: Choice A is incorrect. The notes say most had one hole, and two-hole whistles could produce
     a lower second tone, not that every trial did.

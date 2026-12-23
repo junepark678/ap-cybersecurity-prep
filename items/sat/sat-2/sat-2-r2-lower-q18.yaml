@@ -49,18 +49,18 @@ rationale:
 - type: paragraph
   text: Choice B is correct. The introductory phrase “Before the first reading” takes a comma, and the semicolon separates the two independent clauses. No punctuation separates the subject “the team” from its verb “checked.”
 - type: paragraph
-  text: Choice A is incorrect. It omits the comma after the introductory phrase and uses only a comma between two independent clauses, creating a comma splice.
+  text: Choice A is incorrect. The comma between “the team checked the gauge” and “the technician recorded the water level” joins two independent clauses, creating a comma splice. The short introductory phrase may appear with or without a comma.
 - type: paragraph
-  text: Choice C is incorrect. It puts commas between “team” and “checked” and between “gauge” and the following independent clause, disrupting both clause boundaries.
+  text: Choice C is incorrect. The comma after “checked” interrupts the verb and its object, and no separator follows “gauge” before the next independent clause.
 - type: paragraph
-  text: Choice D is incorrect. It uses a semicolon after a dependent introductory phrase and a comma splice between the independent clauses.
+  text: Choice D is incorrect. A semicolon cannot separate the introductory phrase from its main clause, and the comma between the independent clauses creates a comma splice.
 distractors:
 - option: A
-  error: missing-introductory-comma-and-comma-splice
-  note: The introductory phrase lacks its comma, and the comma alone joins two independent clauses.
+  error: comma-splice
+  note: A comma alone joins two independent clauses. The short introductory phrase may appear with or without a comma.
 - option: C
-  error: subject-verb-comma-and-clause-comma
-  note: The commas split the subject from its verb and create a comma splice before the second clause.
+  error: verb-object-comma-and-missing-clause-separator
+  note: The comma splits “checked” from its object “the gauge,” and no separator marks the next independent clause.
 - option: D
   error: semicolon-after-introductory-phrase-and-comma-splice
   note: A semicolon wrongly follows the introductory phrase, while a comma wrongly joins the independent clauses.
