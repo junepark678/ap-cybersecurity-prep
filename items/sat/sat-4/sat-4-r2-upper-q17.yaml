@@ -20,58 +20,51 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "Edited by GPT-6 Luna for #517; the shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: distinguish-coordinated-clause-boundaries
   concept: finite-clause-boundary-and-coordination
-  evidence_kind: independent-clause-and-subordinate-clause-structure
+  evidence_kind: independent-clause-and-coordinating-conjunction-structure
   direction: complete-sentence-with-correct-clause-boundary
 passage:
   kind: text
   paragraphs:
-  - During a survey of harbor records, archivists found that several shipping logs named the same
-    vessel differently. One clerk, after matching each log’s dates against both port registers and
-    newspaper reports, compared the vessel descriptions ______ whether each description matched the
-    vessel named in its log. A second clerk then grouped records that referred to the same vessel
-    despite differences in its recorded name.
+  - Historians studying a disputed nineteenth-century border settlement found that the surviving
+    maps had not identified the commission’s final boundary by the time the commission dissolved; the
+    meeting minutes had also failed to record which delegates approved the survey ______ could the researchers determine whether the
+    published account accurately described the agreement. They therefore compared the documents with
+    contemporaneous legislative records.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: and checking
-  B: and checked
-  C: '; checking'
-  D: ', the clerk checked'
+  A: ", nor, could"
+  B: ", nor could"
+  C: "; nor could"
+  D: ", and nor could"
 key: B
 support:
   quotes:
-  - One clerk ... compared the vessel descriptions and checked whether each description matched the vessel named in its log
-  - after matching each log’s dates against both port registers and newspaper reports
-  convention: compound-predicate-with-sequencing-adverb
+  - "the meeting minutes failed to record which delegates had approved the survey, nor could the researchers determine whether the published account accurately described the agreement"
+  - "failed to record"
+  - "could the researchers determine"
+  convention: comma-before-coordinating-nor-between-independent-clauses
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. “Compared” and “checked” are coordinated finite verbs sharing the
-    subject “One clerk.” The intervening introductory phrase does not change that shared subject,
-    and the two verbs take distinct objects: “the vessel descriptions” and the following whether-clause.'
+  text: 'Choice B is correct. The independent clause before the blank says the meeting minutes had failed to record which delegates approved the survey; the clause after “nor” is the inverted “could the researchers determine whether the published account accurately described the agreement.” Both clauses are negative, and the comma belongs before the coordinating conjunction “nor.” No comma separates A comma belongs before the coordinating conjunction “nor.” No comma separates “could” from its subject and verb phrase.'
 - type: paragraph
-  text: Choice A is incorrect. “Compared” is a finite verb, while “checking” is a participle; they
-    are not parallel forms in a compound predicate after the shared subject “One clerk.” “Checking”
-    is a participle, but it still governs the following whether-clause; the error is the faulty
-    coordination with the finite verb “compared.”
+  text: 'Choice A is incorrect. The comma before “could” interrupts the inverted clause between its modal verb and subject. “Nor” must immediately precede “could the researchers determine.”'
 - type: paragraph
-  text: Choice C is incorrect. “Checking” is a participial phrase, not an independent clause that
-    can follow a semicolon. It can still govern the following whether-clause, so the problem is the
-    semicolon before a nonindependent phrase, not a missing governor for that clause.
+  text: 'Choice C is incorrect. The two independent clauses are joined by the coordinating conjunction “nor,” which takes a comma before it here; the semicolon cannot replace that comma while “nor” remains.'
 - type: paragraph
-  text: Choice D is incorrect. The comma alone separates the independent clauses “One clerk ... compared
-    the vessel descriptions” and “the clerk checked whether...”.
+  text: 'Choice D is incorrect. “And nor” adds two coordinating conjunctions at the same boundary. The intended negative coordination uses “nor” alone, preceded by a comma.'
 distractors:
 - option: A
-  error: nonparallel-coordination
-  note: “Checking” governs the whether-clause, but it is a participle and is not parallel with the finite verb “compared” in the compound predicate.
+  error: comma-between-inverted-verb-and-subject
+  note: The comma after “nor” splits the inverted sequence “could the researchers determine.”
 - option: C
-  error: semicolon-before-fragment
-  note: “Checking” is a participial phrase rather than an independent clause, though it governs the following whether-clause; the semicolon is the clause-boundary error.
+  error: semicolon-before-coordinating-conjunction
+  note: A semicolon cannot stand immediately before “nor” in this coordination; the clause boundary takes a comma.
 - option: D
-  error: comma-splice
-  note: A comma alone joins the independent clauses “One clerk ... compared the vessel descriptions” and “the clerk checked whether...”.
+  error: doubled-coordination
+  note: “And nor” improperly stacks coordinators at the boundary; “nor” alone joins the two negative independent clauses.
