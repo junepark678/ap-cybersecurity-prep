@@ -26,9 +26,9 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "Courier makes x standard and y express deliveries, at least one each, "
-                "no other types. Rates are <<standard_rate>> dollars and <<express_rate>> dollars. "
-                "Earns <<earnings>> dollars, with no other charges; "
+                "One order includes x standard deliveries at <<standard_rate>> dollars each "
+                "and y express deliveries at <<express_rate>> dollars each. "
+                "Both counts are positive and "
                 r"\(<<standard_rate>>x+<<express_rate>>y=<<earnings>>\). "
                 "How many ordered pairs (x,y) are possible?",
             )
