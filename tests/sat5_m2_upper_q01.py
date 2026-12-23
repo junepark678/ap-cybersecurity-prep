@@ -262,24 +262,24 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
             )
         ],
     )
-    roots = [-b - 4, a + 11]
-    checks.need((a, b, c) == (2, 3, 85), "equation parameters changed")
+    roots = [-b - 6, a + 13]
+    checks.need((a, b, c) == (2, 3, 129), "equation parameters changed")
     checks.need(
         line_slope == 5
-        and (a + 11) == 13
-        and (a + 11 + a) * (a + 11 - b) == line_slope * (a + 11) + c,
+        and (a + 13) == 15
+        and (a + 13 + a) * (a + 13 - b) == line_slope * (a + 13) + c,
         "positive root substitution fails",
     )
     checks.need(
-        (-b - 4 + a) * (-b - 4 - b) == line_slope * (-b - 4) + c and roots == [-7, 13],
+        (-b - 6 + a) * (-b - 6 - b) == line_slope * (-b - 6) + c and roots == [-9, 15],
         "factor roots disagree",
     )
     opts = checks.numeric_options(item)
-    checks.keyed(item, [letter for letter, value in opts.items() if value == 13])
+    checks.keyed(item, [letter for letter, value in opts.items() if value == 15])
     wrong = {
-        "chooses-negative-root": Fraction(-7),
-        "doubles-discriminant-square-root": Fraction(40),
-        "reports-constant-magnitude": Fraction(91),
+        "chooses-negative-root": Fraction(-9),
+        "miscomputes-discriminant-and-omits-division": Fraction(26),
+        "reports-constant-magnitude": Fraction(135),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -288,7 +288,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "(x+2)(x−3)=5x+85; positive root 13",
+        "(x+2)(x−3)=5x+129; roots −9, 15; common reading 204",
         ["expand and factor", "verify roots in equation"],
     )
 

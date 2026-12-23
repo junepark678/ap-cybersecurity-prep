@@ -278,7 +278,11 @@ def q16(i: dict[str, Any] | None = None) -> dict[str, Any]:
         (shift, power, slope, intercept, subtract) == (7, 2, 2, 1, 25), "equation values changed"
     )
     checks.need(
-        i["task"] == r"What is the larger solution when 25 is subtracted from \(k\)?",
+        i["task"]
+        == (
+            r"If \(k\) is replaced by \(k-25\), what is the greater solution "
+            r"of the resulting equation?"
+        ),
         "task changed",
     )
     # Tangency fixes k=16; shifting by 25 makes the difference equal 9.

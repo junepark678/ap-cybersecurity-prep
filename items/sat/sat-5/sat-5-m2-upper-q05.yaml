@@ -30,40 +30,40 @@ fingerprint:
   direction: find-positive-root
 stem:
 - type: paragraph
-  text: Two instruments report readings of \((x+2)(x−3)\) and \(5x+85\) for a setting \(x\). At what positive setting do their readings agree?
+  text: Two instruments report readings of \((x+2)(x−3)\) and \(5x+129\) for a setting \(x\). At what positive setting do their readings agree?
 rationale:
 - type: paragraph
-  text: "Choice B is correct. Set the readings equal and collect terms: x²−x−6=5x+85, so x²−6x−91=0. The quadratic formula gives x=(6±√400)/2. Since √400=20, the roots are 13 and −7; the positive setting is 13. Substitution gives 120 on each instrument."
+  text: "Choice B is correct. Set the readings equal and collect terms: x²−x−6=5x+129, so x²−6x−135=0=(x−15)(x+9). The solutions are 15 and −9, so the positive setting is 15. Substitution gives 204 on each instrument: (15+2)(15−3)=204 and 5(15)+129=204."
 - type: paragraph
-  text: Choice A is incorrect. Chooses the negative root −7 instead of the positive root 13.
+  text: Choice A is incorrect. Chooses the negative root −9 instead of the positive root 15.
 - type: paragraph
-  text: Choice C is incorrect. Uses twice the square root of the discriminant, 2√400=40, without dividing by 2.
+  text: Choice C is incorrect. Miscomputes √576 as 20 and reports 6+20=26 without dividing by 2.
 - type: paragraph
-  text: Choice D is incorrect. Reports the magnitude 91 of the constant term in the collected quadratic as the value
+  text: Choice D is incorrect. Reports the magnitude 135 of the constant term in the collected quadratic as the value
     of x.
 distractors:
 - option: A
   error: chooses-negative-root
-  note: Chooses the negative root −7 instead of the positive root 13.
+  note: Chooses the negative root −9 instead of the positive root 15.
 - option: C
-  error: doubles-discriminant-square-root
-  note: Uses twice the square root of the discriminant, 2√400=40, without dividing by 2.
+  error: miscomputes-discriminant-and-omits-division
+  note: Miscomputes √576 as 20 and reports 6+20=26 without dividing by 2.
 - option: D
   error: reports-constant-magnitude
-  note: Reports the magnitude 91 of the constant term in the collected quadratic as the value of x.
+  note: Reports the magnitude 135 of the constant term in the collected quadratic as the value of x.
 skeleton: Equate two instrument readings, collect terms into a quadratic equation, and select its positive solution.
 params:
   a: 2
   b: 3
-  c: 85
+  c: 129
   line_slope: 5
 task: At what positive setting do their readings agree?
 bindings:
 - in: stem
   text: Two instruments report readings of \((x+<<a>>)(x−<<b>>)\) and \(<<line_slope>>x+<<c>>\) for a setting \(x\). At what positive setting do their readings agree?
 options:
-  A: '-7'
-  B: '13'
-  C: '40'
-  D: '91'
+  A: '-9'
+  B: '15'
+  C: '26'
+  D: '135'
 key: B
