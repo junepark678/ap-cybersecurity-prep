@@ -6,14 +6,56 @@
 from __future__ import annotations
 
 import argparse
-import json
+import shutil
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from apcy.sat_solves import SolveModule, import_solves
 from apcy.yamlio import load_yaml
 from sat_checked_forms import ROOT, checked_drafts
 from sat_route_checks import check_routes
+
+
+def _cell(value: Any) -> str:
+    return str(value).replace("\\", r"\textbackslash{}").replace("|", r"\|").replace("\n", " ").replace("\r", " ")
+
+
+def _current_solves(form: str, module_id: str) -> tuple[str, dict[str, Any], dict[str, dict[str, Any]]]:
+    source = SolveModule.load(form, module_id, repo=ROOT, reviews=Path("reviews/sat"))
+    source_dir = ROOT / "reviews/sat" / form / "timed" / module_id / source.source_sha256
+    lines = ("gpt-astra", "gpt-terra")
+    seals = [source_dir / line / "seal.json" for line in lines]
+    if not all(path.is_file() and not path.is_symlink() for path in seals):
+        raise ValueError(f"{form}/{module_id}: current source must have both verified seals")
+    with tempfile.TemporaryDirectory(prefix="sat-acceptance-evidence-") as temporary:
+        staged = []
+        for seal in seals:
+            target = Path(temporary) / seal.parent.name
+            shutil.copytree(seal.parent, target)
+            staged.append(target / "seal.json")
+        result = import_solves(source, staged)
+    answers = {line: load_yaml(path.parent / "answers.yaml") for line, path in zip(lines, seals)}
+    return source.source_sha256, result, answers
+
+
+def _passage_words(item: dict[str, Any], base: Path) -> int:
+    from apcy.sat_items import passage_blocks
+
+    words = []
+    for block in passage_blocks(item, base):
+        if block["type"] == "paragraph":
+            words.append(block["text"])
+        elif block["type"] == "table":
+            words.extend(block["columns"])
+            words.extend(cell for row in block["rows"] for cell in row)
+            words.append(block["alt"])
+        elif block["type"] == "figure":
+            words.extend((block["alt"], block["long_description"]))
+        elif block["type"] in {"math-inline", "math-display"}:
+            words.append(block["tex"])
+    return sum(len(text.split()) for text in words)
 
 
 @lru_cache(maxsize=4)
@@ -84,7 +126,7 @@ def slots_markdown(form: str) -> str:
         )
     out += [
         "",
-        "Second-module text-length balance uses actual student passage text, including R8; ambiguous segmentation remains a flag pending review.",
+        "Passage words count whitespace-separated tokens in every student-facing passage block, including paired-text labels, table cells and descriptions, and figure alt text and descriptions. Math expressions count as whitespace-separated tokens from their TeX source.",
         "",
         "| Module | Student text words |",
         "|---|---:|",
@@ -94,31 +136,22 @@ def slots_markdown(form: str) -> str:
             count = 0
             for item in ROOT.joinpath("items/sat", form).glob(f"{form}-{mid}-q*.yaml"):
                 record = load_yaml(item)
-                passage = record.get("passage", {})
-                paragraphs = passage.get("paragraphs", []) if isinstance(passage, dict) else []
-                count += sum(len(str(paragraph).split()) for paragraph in paragraphs)
+                count += _passage_words(record, ROOT / "items/sat" / form)
             out.append(f"| {mid} | {count} |")
     return "\n".join(out) + "\n"
 
 
 def blind_results_markdown(form: str) -> str:
     blueprint, modules, ledger = _context(form)
-    evidence_dir = ROOT / "reviews/sat" / form / "timed"
     out = [
         f"# {form.upper()} sealed student results",
         "",
-        "Each row reports the two verified blind lines, exact measured elapsed seconds, and the current three-rater panel median including pretests. Seals establish provenance and information boundaries; they do not establish human approval. Times include solver and tool latency.",
+        "Each row reports the two verified blind lines, exact elapsed seconds and time provenance from the current signed answer files, plus the current three-rater panel median. Seals verify source and answer provenance. Solve timings include model inference and tool latency and do not estimate student completion time. Panel medians are ordinal ratings, not calibrated difficulty.",
         "",
     ]
+    panel = check_routes(form, reviews=ROOT / "reviews/sat" / form)["bands"]
     for mid, module in modules.items():
-        source = None
-        for path in evidence_dir.glob(f"{mid}/*/gpt-astra/seal.json"):
-            seal = json.loads(path.read_text())
-            if seal.get("source_sha256") == path.parent.parent.name:
-                source = seal["source_sha256"]
-                break
-        if not source:
-            raise ValueError(f"{form}/{mid}: current sealed source missing")
+        source, current, answer_files = _current_solves(form, mid)
         out += [
             f"## {mid}",
             "",
@@ -127,23 +160,30 @@ def blind_results_markdown(form: str) -> str:
             "| Item | P | Planned s | gpt-astra s | gpt-terra s | Astra | Terra | Panel median | Provenance / flags |",
             "|---|---|---:|---:|---:|---|---|---:|---|",
         ]
-        panel = check_routes(form, reviews=ROOT / "reviews/sat" / form)["bands"]
+        measured = {r["item"]: {s["solver"]["line"]: s for s in r["solves"]} for r in current["rows"]}
         for slot in module["slots"]:
-            row = next(r for r in ledger["rows"] if r["item"] == slot["id"])
-            solves = {s["solver"]["line"]: s for s in row["solves"]}
-            kinds = row.get("time_kinds", {})
+            solves = measured[slot["id"]]
+            answer_entries = {
+                line: doc["answers"][slot["number"] - 1]
+                for line, doc in answer_files.items()
+            }
             flags = []
             for solve in solves.values():
                 if not solve.get("agrees", True):
                     flags.append("answer disagreement")
                 if solve["seconds"] > 1.5 * slot["seconds"]:
                     flags.append("150% time outlier")
-            out.append(
-                f"| {slot['id']} | {'P' if slot['pretest'] else ''} | {slot['seconds']} | {solves['gpt-astra']['seconds']} ({kinds.get('gpt-astra', 'unknown')}) | {solves['gpt-terra']['seconds']} ({kinds.get('gpt-terra', 'unknown')}) | {solves['gpt-astra'].get('answer', '—')} | {solves['gpt-terra'].get('answer', '—')} | {panel[slot['id']]['median']} | `{solves['gpt-astra']['sealed_sha256'][:12]}`, `{solves['gpt-terra']['sealed_sha256'][:12]}`; {'; '.join(flags) if flags else 'no solve flag'} |"
-            )
+            notes = []
+            for line, label in (("gpt-astra", "Astra"), ("gpt-terra", "Terra")):
+                issues = answer_entries[line].get("issues", [])
+                if issues:
+                    notes.append(f"{label}: " + ", ".join(i["kind"] for i in issues))
+            provenance = ", ".join(f"{line} {solves[line]['sealed_sha256'][:12]}" for line in solves)
+            flags_text = ", ".join(flags + notes) if flags or notes else "none"
+            out.append(f"| {_cell(slot['id'])} | {'P' if slot['pretest'] else ''} | {slot['seconds']} | {solves['gpt-astra']['seconds']} ({answer_entries['gpt-astra']['time_kind']}) | {solves['gpt-terra']['seconds']} ({answer_entries['gpt-terra']['time_kind']}) | {_cell(solves['gpt-astra']['answer'])} | {_cell(solves['gpt-terra']['answer'])} | {panel[slot['id']]['median']} | {_cell(provenance + ', ' + flags_text)} |")
     out += [
         "",
-        "Observed time is the exact sealed elapsed time; planned time is the blueprint budget. A 150% outlier is observed > 1.5 × planned. No equivalence between model solve time and student time is implied. Panel medians are ordinal editorial ratings, not calibrated difficulty.",
+        "Observed time is the elapsed time recorded in the signed answer file. Planned time is the blueprint budget. A 150% outlier means elapsed time exceeds 1.5 times that budget. Solve timings include inference and tool latency and do not estimate student completion time. Panel medians are ordinal ratings and do not estimate calibrated difficulty.",
     ]
     return "\n".join(out) + "\n"
 
@@ -154,7 +194,7 @@ def pilot_markdown(form: str) -> str:
     out = [
         f"# {form.upper()} route and timing summary",
         "",
-        "Observed module timing is summarized from measured sealed returns; planned timing is the blueprint budget. This does not attest to student completion time.",
+        "Observed module timing summarizes signed model solve elapsed times, including inference and tool latency. Planned timing is the blueprint budget. These solve times do not estimate student completion time. Panel ratings are ordinal and do not estimate calibrated difficulty.",
         "",
         "| Module | Budget minutes | Planned seconds | Median Astra seconds | Median Terra seconds | 150% outliers | Panel presented mean | Panel scored mean |",
         "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -187,7 +227,7 @@ def pilot_markdown(form: str) -> str:
         )
     out += [
         "",
-        "Route totals, domain counts, and panel vote medians are generated by the route checker. Panel means include pretests in presented means; scored means exclude them. Limitations: model timings include inference and tool latency; ordinal panel ratings are not student calibration; ambiguous evidence is a flag pending human review.",
+        "Route totals, domain counts and panel vote medians come from the route checker. Panel means include pretests in presented means and exclude them in scored means. Model solve times include inference and tool latency and do not estimate student completion time. Panel ratings are ordinal and do not estimate calibrated difficulty.",
     ]
     return "\n".join(out) + "\n"
 
