@@ -22,52 +22,46 @@ provenance:
   original: true
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
-  task_shape: restrictive-subject-punctuation
-  concept: archive-catalog-subject-boundary
+  task_shape: coordinated-verb-parallelism
+  concept: archive-catalog-parallel-verbs
   evidence_kind: sentence-syntax
-  direction: keep-restrictive-clause-attached
+  direction: complete-the-parallel-verb-phrase
 passage:
   kind: text
   paragraphs:
-  - The maps that the county archivist, after comparing three damaged copies, identified as showing
-    the old ferry ______ remained in storage until conservators could stabilize their brittle paper.
+  - After comparing three damaged copies, the county archivist not only labeled the maps by region
+    but also ______ each one’s faded ferry crossing before conservators stabilized the brittle paper.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: crossing
-  B: crossing,
-  C: crossing;
-  D: crossing.
-key: A
+  A: document
+  B: documenting
+  C: documented
+  D: to document
+key: C
 support:
   quotes:
-  - The maps that the county archivist, after comparing three damaged copies, identified as showing
-    the old ferry ______ remained in storage until conservators could stabilize their brittle paper.
-  convention: no-separation-between-restrictive-subject-and-predicate
+  - After comparing three damaged copies, the county archivist not only labeled the maps by region
+    but also documented each one’s faded ferry crossing before conservators stabilized the brittle paper.
+  convention: parallel-correlative-verb-forms
 rationale:
 - type: paragraph
-  text: Choice A is correct. The subject starts with “The maps” and includes the clause specifying which
-    maps the archivist identified. Its verb “remained” follows without punctuation.
+  text: Choice C is correct. “Labeled” is a past-tense verb, so “documented” keeps the two actions in
+    the not only…but also construction parallel.
 - type: paragraph
-  text: Choice B is incorrect. The two commas around “after comparing three damaged copies” already
-    close that interruption. A comma after “crossing” would separate the subject from “remained.”
+  text: Choice A is incorrect. “Document” is a base-form verb and does not match the past-tense “labeled.”
 - type: paragraph
-  text: Choice C is incorrect. The words ending in “crossing” identify the maps but lack a main verb.
-    A semicolon cannot separate this subject from its verb.
+  text: Choice B is incorrect. “Documenting” is a participle and does not match the past-tense “labeled.”
 - type: paragraph
-  text: Choice D is incorrect. A period would leave the maps without a main verb and the words beginning
-    with “remained” without a subject.
+  text: Choice D is incorrect. “To document” is an infinitive and does not match the past-tense “labeled.”
 distractors:
+- option: A
+  error: base-form-not-parallel
+  note: “Document” is a base-form verb and does not match the past-tense “labeled.”
 - option: B
-  error: comma-before-verb
-  note: The two commas around “after comparing three damaged copies” already close that interruption.
-    A comma after “crossing” would separate the subject from “remained.”
-- option: C
-  error: semicolon-before-verb
-  note: The words ending in “crossing” identify the maps but lack a main verb. A semicolon cannot separate
-    this subject from its verb.
+  error: nonparallel-gerund
+  note: “Documenting” is a participle and does not match the past-tense “labeled.”
 - option: D
-  error: period-before-verb
-  note: A period would leave the maps without a main verb and the words beginning with “remained” without
-    a subject.
+  error: infinitive-not-parallel
+  note: “To document” is an infinitive and does not match the past-tense “labeled.”
