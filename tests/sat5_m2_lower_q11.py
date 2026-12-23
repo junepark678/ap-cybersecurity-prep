@@ -62,7 +62,7 @@ def q11(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "4x+5y+12=102, so 4x+5y=90",
         [
             "convert bundle price then model total",
-            "price 15 standard and two express bundles directly and check all four equations",
+            "test all options with 15 standard and 2 express bundles",
         ],
     )
 
