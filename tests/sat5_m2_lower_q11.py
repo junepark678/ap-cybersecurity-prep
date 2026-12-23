@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
@@ -161,6 +162,11 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = load_yaml(BASE / item["figure"]["spec"])
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure source")
+    width = re.search(r'<svg[^>]*width="(\d+)"', svg)
+    checks.need(
+        width is not None and int(width.group(1)) <= 450,
+        "figure exceeds question-column width",
+    )
     checks.need(
         spec["segments"]
         == [
@@ -168,7 +174,10 @@ def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {"from": "C", "to": "B", "label": "33"},
             {"from": "A", "to": "B"},
         ]
-        and spec["angles"][0]["right"],
+        and spec["angles"][0]["right"]
+        and spec["to_scale"] is False
+        and spec["points"][1]["x"] == 14
+        and spec["points"][2]["y"] == "8.25",
         "figure side labels or right angle differ",
     )
     hyp = 65
