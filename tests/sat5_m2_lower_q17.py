@@ -178,9 +178,9 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     opts = {k: checks.bc_items.plain_option(v).replace(" ", "") for k, v in item["options"].items()}
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-half-chord-as-radius": f"{half**2}\\pi",
-        "uses-full-chord-as-radius": f"{chord**2}\\pi",
-        "adds-square-area": f"{radius_sq}\\pi+{square_area}",
+        "uses-distance-as-radius": f"{distance**2}\\pi-{square_area}",
+        "uses-half-chord-as-square-side": f"{radius_sq}\\pi-{half**2}",
+        "uses-full-chord-as-triangle-leg": f"{distance**2 + chord**2}\\pi-{square_area}",
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -189,7 +189,7 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     return checks.record(
         "exact",
         "r²=5²+9²=106; subtract square area 10²",
-        ["use chord midpoint", "subtract square area"],
+        ["bisect chord", "subtract square area"],
         None,
     )
 
@@ -203,35 +203,38 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "tax_rate",
         "base_b",
         "rate_b",
-        task="smallest whole number of minutes",
+        task="For how many minutes do the plans cost exactly the same?",
         bindings=[
             checks.bound(
                 "stem",
-                "Plan A costs <<base_a>> dollars plus <<rate_a>> dollars per minute, with "
-                "<<tax_rate>>% tax on the entire charge. Plan B costs <<base_b>> dollars plus "
-                "<<rate_b>> dollars per minute, with tax already included. What is the smallest "
-                "whole number of minutes for which Plan A costs less "
-                "than Plan B?",
+                "Plan A charges a base fee of <<base_a>> dollars and "
+                "<<rate_a>> dollars per minute. A <<tax_rate>>% tax is added to the entire "
+                "Plan A charge. Plan B charges "
+                "<<base_b>> dollars and <<rate_b>> dollars per minute, including tax. For how many "
+                "minutes do the plans cost exactly the same?",
             )
         ],
     )
     tax_a = 1 + tax_rate / 100
     taxed_base, taxed_rate = tax_a * base_a, tax_a * rate_a
-    boundary = (base_b - taxed_base) / (taxed_rate - rate_b)
-    ans = int(boundary) + 1
+    ans = (base_b - taxed_base) / (taxed_rate - rate_b)
+    no_tax = (base_b - base_a) / (rate_a - rate_b)
+    minutes_taxed = (base_b - base_a) / (taxed_rate - rate_b)
+    base_taxed = (base_b - taxed_base) / (rate_a - rate_b)
     checks.need(
-        (taxed_base, taxed_rate, boundary, ans)
-        == (Fraction(105, 4), Fraction(21, 250), Fraction(6875, 30), 230)
-        and tax_a * (base_a + rate_a * ans) < base_b + rate_b * ans
-        and tax_a * (base_a + rate_a * (ans - 1)) >= base_b + rate_b * (ans - 1),
-        "plan threshold calculations disagree",
+        (taxed_base, taxed_rate, ans)
+        == (Fraction(22), Fraction(11, 100), Fraction(225))
+        and (no_tax, minutes_taxed, base_taxed)
+        == (Fraction(140), Fraction(175), Fraction(180))
+        and tax_a * (base_a + rate_a * ans) == base_b + rate_b * ans,
+        "equal-cost calculations disagree",
     )
     opts = checks.numeric_options(item)
     checks.keyed(item, [k for k, v in opts.items() if v == ans])
     wrong = {
-        "ignores-tax": 175,
-        "taxes-base-only": 207,
-        "rounds-strict-threshold-down": 229,
+        "omits-tax": Fraction(140),
+        "taxes-minutes-only": Fraction(175),
+        "taxes-base-only": Fraction(180),
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -239,8 +242,8 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        "26.25+0.084m<18+0.12m; first integer m=230",
-        ["form taxed plan costs", "solve strict inequality and round up"],
+        "22+0.11m=13+0.15m; m=225",
+        ["tax full Plan A charge", "solve equal-cost equation"],
         [ans],
     )
 

@@ -35,30 +35,30 @@ stem:
     of the square?
 rationale:
 - type: paragraph
-  text: Choice C is correct. The perpendicular from the center to a chord bisects it, so half the chord
-    is 10/2=5. The radius is the hypotenuse of a right triangle with legs 5 and 9, so r²=5²+9²=106
-    and the circle’s area is 106π. The square’s side is the full chord, 10, so its area is 100. The
-    difference is 106π−100. Conversely, r²=106 and center-to-chord distance 9 give half-chord
-    √(106−81)=5, hence chord length 10.
+  text: Choice C is correct. A perpendicular from a circle’s center to a chord bisects the chord. The
+    half-chord is 5, so the right triangle with the radius as hypotenuse has legs 5 and 9. Thus
+    r²=5²+9²=106, and the circle’s area is 106π. The square has side 10 and area 100, so the requested
+    difference is 106π−100. Checking the given geometry, r²−9²=106−81=25, giving half-chord 5 and
+    chord length 10.
 - type: paragraph
-  text: Choice A is incorrect. Treats half the chord, 5, as the radius and calculates the circle area
-    as π(5²)=25π, then leaves out the square’s area.
+  text: Choice A is incorrect. Uses the center-to-chord distance, 9, as the radius, giving circle area
+    81π, then subtracts the square area 100.
 - type: paragraph
-  text: Choice B is incorrect. Treats the full chord length, 10, as the radius and calculates the circle
-    area as π(10²)=100π, then leaves out the square’s area.
+  text: Choice B is incorrect. Uses half the chord, 5, as the square’s side, giving an erroneous square
+    area of 25 and subtracts it from the correct circle area.
 - type: paragraph
-  text: Choice D is incorrect. Finds the circle area as 106π and the square area as 100, but adds the
-    square area instead of subtracting it.
+  text: Choice D is incorrect. Treats the full chord, 10, and center distance, 9, as both legs of the
+    right triangle, so it gets r²=10²+9²=181 before subtracting the square area.
 distractors:
 - option: A
-  error: uses-half-chord-as-radius
-  note: Treats half the chord, 5, as the radius and calculates the circle area as 25π, then omits the square area.
+  error: uses-distance-as-radius
+  note: Uses center-to-chord distance 9 as radius and calculates 81π−100.
 - option: B
-  error: uses-full-chord-as-radius
-  note: Treats the full chord length, 10, as the radius and calculates the circle area as 100π, then omits the square area.
+  error: uses-half-chord-as-square-side
+  note: Uses half-chord 5 as the square side and calculates 106π−25.
 - option: D
-  error: adds-square-area
-  note: Finds the circle area as 106π and square area as 100, but adds the square area instead of subtracting it.
+  error: uses-full-chord-as-triangle-leg
+  note: Uses 10 and 9 as the right triangle legs, then calculates 181π−100.
 skeleton: Bisect the chord with the perpendicular from the center, use the resulting right triangle
   to find the circle’s area, then subtract the area of the square built on the chord.
 params:
@@ -71,8 +71,8 @@ bindings:
     to the chord is <<distance>>. A square has the chord as one side. What is the area of the circle
     minus the area of the square?
 options:
-  A: \(25\pi\)
-  B: \(100\pi\)
+  A: \(81\pi-100\)
+  B: \(106\pi-25\)
   C: \(106\pi-100\)
-  D: \(106\pi+100\)
+  D: \(181\pi-100\)
 key: C
