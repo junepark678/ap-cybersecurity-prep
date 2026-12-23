@@ -23,53 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: dual-agreement
-  concept: inversion-and-partitive-subject
-  evidence_kind: postposed-subject-and-one-of-which
-  direction: plural-then-singular
+  task_shape: relative-and-main-verb-agreement
+  concept: identifying-a-defect-in-a-print
+  evidence_kind: plural-antecedent-and-singular-head
+  direction: agree-two-verbs-with-distinct-subjects
 passage:
   kind: text
   paragraphs:
-  - In 2024 a printmaker took apart a press to find the cause of a double line along the border of a
-    print. According to the repair log, the assistant had already replaced the block by the time of
-    the inspection. Beneath the edge of the replacement block ______ uneven pressure on the paper.
+  - A printmaker is trying to determine whether a faint double line in a series of prints came from
+    a defect in the press. The spacing of the two grooves that ______ exactly the distance between the
+    two lines on each print.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: was two brass pins, one of which had bent and was causing
-  B: were two brass pins, one of which had bent and was causing
-  C: were two brass pins, one of which had bent and were causing
-  D: was two brass pins, one of which had bent and were causing
+  A: runs across the underside of the block matches
+  B: run across the underside of the block matches
+  C: run across the underside of the block match
+  D: runs across the underside of the block match
 key: B
 support:
   quotes:
-  - Beneath the edge of the replacement block ______ uneven pressure on the paper.
-  convention: inverted-subject-and-partitive-agreement
+  - The spacing of the two grooves that ______ exactly the distance
+  - a faint double line
+  convention: subject-verb-agreement-in-restrictive-and-main-clauses
 rationale:
 - type: paragraph
-  text: Choice B is correct. In the inverted main clause, the verb precedes its plural subject, “two
-    brass pins,” so “were” is correct. In the relative clause, singular “one” is the subject of both
-    “had bent” and “was causing.”
+  text: Choice B is correct. The relative clause describes the two grooves, so its verb is “run.” The
+    subject of the main clause is the singular “spacing,” which takes “matches.”
 - type: paragraph
-  text: Choice A is incorrect. The opening phrase ends in the singular noun “block,” but the subject
-    of the inverted main clause is the plural “two brass pins.” It takes “were.”
+  text: Choice A is incorrect. The two grooves run across the block. The singular “runs” fails to agree
+    with the plural antecedent of “that.”
 - type: paragraph
-  text: Choice C is incorrect. “Were” agrees with “two brass pins” in the main clause, but only one
-    pin had bent. Singular “one” requires “was causing.”
+  text: Choice C is incorrect. “Run” agrees with the grooves, but it is their spacing that matches the
+    distance. The singular subject requires “matches.”
 - type: paragraph
-  text: Choice D is incorrect. Both numbers are reversed. The main verb agrees with “two brass pins,”
-    and the auxiliary before “causing” agrees with “one.”
+  text: Choice D is incorrect. “Runs” treats the grooves as singular, and “match” treats their spacing
+    as plural. Both forms reverse the required agreement.
 distractors:
 - option: A
-  error: agreement-with-block
-  note: The opening phrase ends in the singular noun “block,” but the subject of the inverted main clause
-    is the plural “two brass pins.” It takes “were.”
+  error: singular-relative-verb
+  note: The two grooves run across the block. The singular “runs” fails to agree with the plural antecedent
+    of “that.”
 - option: C
-  error: agreement-with-pins-in-relative-clause
-  note: “Were” agrees with “two brass pins” in the main clause, but only one pin had bent. Singular
-    “one” requires “was causing.”
+  error: plural-main-verb
+  note: “Run” agrees with the grooves, but it is their spacing that matches the distance. The singular
+    subject requires “matches.”
 - option: D
-  error: reversed-agreement
-  note: Both numbers are reversed. The main verb agrees with “two brass pins,” and the auxiliary before
-    “causing” agrees with “one.”
+  error: switched-agreement
+  note: “Runs” treats the grooves as singular, and “match” treats their spacing as plural. Both forms
+    reverse the required agreement.

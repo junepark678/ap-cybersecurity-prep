@@ -24,53 +24,51 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: parenthetical-inside-indirect-question
+  concept: parenthetical-within-object
   evidence_kind: sentence-syntax
-  direction: close-description-before-verb-and-mark-main-clause
+  direction: close-aside-and-coordinate-predicates
 passage:
   kind: text
   paragraphs:
-  - A coastal engineering team is studying a model breakwater in a wave tank. Two sensors measure the
-    force of the water on the barrier. To check whether the more sensitive sensor (the one closest to
-    the ______ the team compares its readings with those of a third sensor placed beside it.
+  - A coastal engineering team studies waves in a tank. Before each test, the team checks the calibration
+    of both sensors (one on the barrier and one on the ______ and records the water level in the tank.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: barrier), is reliable,
-  B: barrier) is reliable;
-  C: barrier, is reliable),
-  D: barrier) is reliable,
+  A: tank wall.)
+  B: tank wall);
+  C: tank) wall
+  D: tank wall)
 key: D
 support:
   quotes:
-  - whether the more sensitive sensor (the one closest to the ______
-  - the team compares its readings
-  convention: parenthesis-and-introductory-phrase
+  - checks the calibration of both sensors (one on the barrier and one on the ______ and records the
+    water level
+  convention: parenthetical-locations-and-compound-predicate
 rationale:
 - type: paragraph
-  text: Choice D is correct. The parenthesis closes after “barrier,” leaving “whether the more sensitive
-    sensor is reliable” intact. The comma after “reliable” marks the end of the opening purpose phrase
-    before “the team compares.”
+  text: Choice D is correct. The words in parentheses locate both sensors. Closing the parenthesis after
+    “wall” lets “and” link “checks” and “records,” the team’s two actions.
 - type: paragraph
-  text: Choice A is incorrect. The closing parenthesis ends the description of the sensor. A comma at
-    that point would split “the more sensitive sensor” from its verb “is.”
+  text: Choice A is incorrect. The parenthesis encloses a description of the sensors, not a separate
+    sentence. The period would also interrupt the sentence before its second verb.
 - type: paragraph
-  text: Choice B is incorrect. Everything through “is reliable” belongs to the introductory phrase beginning
-    “To check.” It cannot stand as the independent clause required before a semicolon.
+  text: Choice B is incorrect. The two actions “checks” and “records” share the subject “the team.”
+    A semicolon cannot introduce “and records” because the words after it have no subject of their own.
 - type: paragraph
-  text: Choice C is incorrect. Closing the parenthesis after “is reliable” leaves “whether the more
-    sensitive sensor” without its verb when the aside is removed.
+  text: Choice C is incorrect. Closing the parenthesis after “tank” strands “wall” outside the sensor
+    description. Removing the aside would leave “both sensors wall.”
 distractors:
 - option: A
-  error: comma-after-parenthesis
-  note: The closing parenthesis ends the description of the sensor. A comma at that point would split
-    “the more sensitive sensor” from its verb “is.”
+  error: period-in-aside
+  note: The parenthesis encloses a description of the sensors, not a separate sentence. The period would
+    also interrupt the sentence before its second verb.
 - option: B
-  error: semicolon-after-infinitive
-  note: Everything through “is reliable” belongs to the introductory phrase beginning “To check.” It
-    cannot stand as the independent clause required before a semicolon.
+  error: semicolon-before-second-verb
+  note: The two actions “checks” and “records” share the subject “the team.” A semicolon cannot introduce
+    “and records” because the words after it have no subject of their own.
 - option: C
-  error: predicate-inside-parenthesis
-  note: Closing the parenthesis after “is reliable” leaves “whether the more sensitive sensor” without
-    its verb when the aside is removed.
+  error: early-close-of-parenthesis
+  note: Closing the parenthesis after “tank” strands “wall” outside the sensor description. Removing
+    the aside would leave “both sensors wall.”
