@@ -30,8 +30,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a community garden, volunteers planted twelve rows of beans. The ______ leaves were checked
-    for signs of insect damage, and gardeners noted which rows needed water. A weekly chart tracks
+  - At a community garden, volunteers planted twelve rows of beans. To compare damage across the
+    garden, volunteers checked the ______ leaves as they worked from the easternmost row to the
+    westernmost. Gardeners also noted which rows needed water. A weekly chart tracks
     the growth of each variety. The volunteers rotate watering duties so that the soil stays evenly
     moist. At the end of the season, they compare the harvests and share seeds with a nearby school.
     Their notes help the next group plan the beds.
@@ -46,13 +47,13 @@ options:
 key: A
 support:
   quotes:
-  - volunteers planted twelve rows of beans. The ______ leaves were checked
-    for signs of insect damage, and gardeners noted which rows needed water.
+  - To compare damage across the garden, volunteers checked the ______ leaves as they worked from
+    the easternmost row to the westernmost.
   convention: plural-possessive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The plural possessive form ‘rows’ leaves the noun phrase ‘rows’ leaves
-    with an apostrophe after the plural noun, showing that the leaves belong to the twelve rows.
+  text: Choice A is correct. The completed phrase is “rows’ leaves.” Because the inspection spans
+    multiple rows, the plural possessive “rows’” takes an apostrophe after the plural noun.
 - type: paragraph
   text: Choice B is incorrect. The singular possessive ‘row’s’ refers to one row, but the passage
     describes twelve rows.
@@ -65,7 +66,7 @@ rationale:
 distractors:
 - option: B
   error: singular-possessive
-  note: The singular possessive ‘row’s’ refers to one row, but the passage describes twelve rows.
+  note: The inspection spans from the easternmost row to the westernmost, so the singular possessive “row’s” cannot refer to all the checked leaves.
 - option: C
   error: missing-possessive-apostrophe
   note: The noun phrase needs a possessive marker to show that the leaves belong to the rows.

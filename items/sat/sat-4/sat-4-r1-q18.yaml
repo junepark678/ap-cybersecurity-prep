@@ -32,14 +32,14 @@ passage:
   paragraphs:
   - The old canal bridge carried farm wagons along the eastern road, but its narrow deck had
     become unsafe for heavier loads. In 1912, the town council approved a levy to repair it, a
-    measure debated ______
+    measure debated for ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: "months, the council scheduled the work for summer because residents supported the levy."
   B: "months, and because residents supported the levy; the council scheduled the work for summer."
-  C: "months, and because residents supported the levy,; the council scheduled the work for summer."
+  C: "months, and because residents supported the levy: the council scheduled the work for summer."
   D: "months, and because residents supported the levy, the council scheduled the work for summer."
 key: D
 support:
@@ -60,8 +60,8 @@ rationale:
   text: Choice B is incorrect. The clause beginning “because residents supported the levy” is
     dependent, so it cannot stand on the left side of a semicolon before “the council scheduled.”
 - type: paragraph
-  text: Choice C is incorrect. A comma cannot be followed immediately by a semicolon; this
-    punctuation sequence cannot mark the boundary before “the council scheduled the work.”
+  text: Choice C is incorrect. A colon cannot separate the introductory dependent clause
+    “because residents supported the levy” from its main clause, “the council scheduled the work.”
 distractors:
 - option: A
   error: comma-splice
@@ -70,5 +70,5 @@ distractors:
   error: semicolon-after-dependent-clause
   note: The “because” clause is dependent, so it cannot be separated from its main clause by a semicolon.
 - option: C
-  error: invalid-comma-semicolon-sequence
-  note: A comma immediately followed by a semicolon cannot mark this clause boundary.
+  error: colon-after-introductory-dependent-clause
+  note: A colon cannot separate the introductory dependent clause “because residents supported the levy” from its main clause.
