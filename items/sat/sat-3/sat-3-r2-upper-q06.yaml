@@ -23,55 +23,53 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: overall-structure
-  concept: listening-result-after-independent-adjustment
-  evidence_kind: before-and-after-results
-  direction: instrument-identified-at-unchanged-volume
+  task_shape: purpose
+  concept: listening-session-as-baseline-for-adjustment
+  evidence_kind: paired-problem-and-drawback
+  direction: woodwind-audibility-and-whole-track-loudness
 passage:
   kind: text
   paragraphs:
-  - A sound engineer restoring an old concert recording found that some instruments were hard to hear
-    when the ensemble played together. Raising the whole track made already-loud passages harsh, so she
-    separated it into frequency bands. The quiet woodwinds were clearer in a higher band, while bass
-    and percussion dominated the low range. In a listening session, listeners could not identify the
-    woodwinds in the full ensemble and turned down playback during its loudest passages. She then
-    adjusted the bands independently. At the same volume settings, listeners identified the woodwinds,
-    and the loudest passages no longer prompted them to turn playback down.
+  - An engineer found woodwinds hard to hear in a concert recording. Raising the whole track made loud
+    passages harsh, so she separated it into bands; woodwinds were clearer in a higher band. Before
+    adjusting bands independently, she held a listening session. Listeners could not identify woodwinds
+    in the ensemble and turned down playback during loud passages. After the adjustments, they identified
+    the woodwinds at the same volume, and no longer turned down the loud passages.
 stem:
 - type: paragraph
-  text: Which choice best describes what the listening results show about the engineer's second adjustment?
+  text: "What is the main function of the description of the listening session before the engineer adjusted the bands independently?"
 options:
-  A: At unchanged volume settings, the independent band adjustments let listeners identify the woodwinds and avoid turning down the loudest passages.
-  B: The initial separation made the woodwinds identifiable, while the independent adjustments only stopped listeners from turning down loud passages.
-  C: The independent adjustments made the bass and percussion easier to identify, which kept listeners from turning down loud passages.
-  D: Listeners identified the woodwinds after the independent adjustments, but only after turning playback up from its earlier setting.
+  A: "It establishes two criteria for judging the later adjustment: making the woodwinds identifiable and avoiding the harshness caused by raising the whole track."
+  B: It supplies evidence that diagnosing which frequency bands masked the woodwinds had already made them identifiable to listeners.
+  C: It shows that separating the recording into bands had already solved the woodwind problem, leaving only the loud passages to address.
+  D: It explains why raising the whole track worked in passages where listeners could hear the woodwinds without turning playback down.
 key: A
 support:
   quotes:
-  - listeners could not identify the woodwinds in the full ensemble and turned down playback during its loudest passages
-  - At the same volume settings, listeners identified the woodwinds,
-  - the loudest passages no longer prompted them to turn playback down.
+  - Raising the whole track made loud passages harsh
+  - Listeners could not identify woodwinds in the ensemble and turned down playback during loud passages
+  - they identified the woodwinds at the same volume
+  - no longer turned down the loud passages.
 rationale:
 - type: paragraph
   text: >-
-    Choice A is correct. Initially, listeners could not identify the woodwinds and turned down playback
-    during the loudest passages. After the independent band adjustments, they identified the woodwinds
-    at the same volume settings and no longer turned the loudest passages down. The reader must connect
-    this result to the earlier detail that the woodwinds were clearer in a higher band, while bass and
-    percussion dominated the low range.
+    Choice A is correct. The session records both the original audibility problem and the response to
+    loud passages. These provide criteria for judging the independent adjustment: the woodwinds should
+    become identifiable without raising the whole track and making loud passages harsh. The later
+    results address both criteria.
 - type: paragraph
-  text: Choice B is incorrect. The listening results follow the independent band adjustments. The earlier separation revealed where the woodwinds were clearer, but the text does not say listeners identified them before the second adjustment.
+  text: Choice B is incorrect. The higher band is described as clearer for woodwinds, but the session reports that listeners still could not identify them in the full ensemble before the independent adjustments.
 - type: paragraph
-  text: Choice C is incorrect. Bass and percussion are described as dominating the low range, but the listening result names the woodwinds as the newly identified instruments. The text does not say listeners identified the lower instruments or that a changed balance caused the result.
+  text: Choice C is incorrect. Separation revealed which band held clearer woodwinds, but the text says listeners could not identify them until after the bands were adjusted independently.
 - type: paragraph
-  text: Choice D is incorrect. The text explicitly holds the volume settings unchanged when listeners identify the woodwinds. They also stop turning down the loudest passages, so the second adjustment is not reported to require raising playback.
+  text: Choice D is incorrect. Listeners turned playback down during the loudest passages; the text gives no passage where raising the whole track worked. It says that approach made already-loud passages harsh.
 distractors:
 - option: B
-  error: misattributes-outcome-to-earlier-method
-  note: This assigns woodwind identification to the initial separation even though listeners identify the woodwinds after the independent band adjustments.
+  error: confuses-diagnostic-clue-with-listening-outcome
+  note: The higher band held clearer woodwinds, but listeners still could not identify them in the full ensemble during the session.
 - option: C
-  error: misattributes-cause-of-method-success
-  note: Bass and percussion dominate the low range, but the listening result names the woodwinds as the newly identified instruments.
+  error: mistakes-partial-intervention-for-completed-fix
+  note: The session records that woodwinds remained unidentified; their later identification follows the independent band adjustments.
 - option: D
-  error: retains-earlier-tradeoff
-  note: The listeners identify the woodwinds at unchanged volume settings, so the text does not report that they had to turn playback up.
+  error: invents-selective-success-for-failed-approach
+  note: The text reports harshness from raising the whole track and listeners turning playback down, not successful passages for that approach.
