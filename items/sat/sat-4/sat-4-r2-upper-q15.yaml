@@ -20,48 +20,52 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "The passage, choices, and explanations retain the authorship recorded for this item; the revised direction was written by GPT-6 Luna for issue 517."
 fingerprint:
-  task_shape: choose-boundary-punctuation
-  concept: independent-clause-boundary
-  evidence_kind: parallel-clause-structure
-  direction: semicolon-join
+  task_shape: punctuate-interrupted-quotation
+  concept: reporting-clause-within-quoted-sentence
+  evidence_kind: quoted-subject-and-predicate
+  direction: comma-after-reporting-clause
 passage:
   kind: text
   paragraphs:
-  - During a survey of a restored ferry terminal, the archivist found a brass timetable frame above the
-    ticket window ______ beside it, a narrow shelf still held the chalk used to mark delayed departures.
-    The terminal's ledger records that staff updated the board by hand until the ferry service ended.
+  - During a review of the station records, the archivist checked the timetable frame beside the ticket
+    window. “The chalk on this narrow shelf,” the archivist ______ “was used to mark delays on the board
+    above the ticket window.”
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: "Which choice completes the text so that it conforms to the conventions of Standard English?"
 options:
-  A: intact,
-  B: intact
-  C: intact;
-  D: intact; although
+  A: said;
+  B: said.
+  C: said,
+  D: said
 key: C
 support:
-  convention: semicolon-between-independent-clauses
+  convention: comma-after-reporting-clause-within-quotation
 rationale:
 - type: paragraph
-  text: Choice C is correct. The phrase before the blank forms an independent clause, as does the phrase
-    beginning “beside it”; a semicolon correctly joins them.
+  text: >-
+    Choice C is correct. The quoted words before and after the reporting clause make one sentence:
+    “The chalk on this narrow shelf” is the subject, and “was used to mark delays on the board above the
+    ticket window” is its predicate. A comma closes the reporting clause “the archivist said” and lets
+    the quotation continue as one sentence.
 - type: paragraph
-  text: Choice A is incorrect. A comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. A semicolon wrongly separates the reporting clause from the quoted
+    sentence and does not mark the interruption correctly.
 - type: paragraph
-  text: Choice B is incorrect. Without punctuation, the two independent clauses run together.
+  text: Choice B is incorrect. A period closes the first quotation, leaving “was used to mark delays on
+    the board above the ticket window” as a new quoted fragment with a lowercase beginning.
 - type: paragraph
-  text: Choice D is incorrect. A semicolon cannot precede although here because “although beside it, a
-    narrow shelf still held the chalk” is a dependent clause and cannot stand alone.
+  text: Choice D is incorrect. Without punctuation after “said,” the reporting clause is not properly
+    closed before the quotation resumes.
 distractors:
 - option: A
-  error: comma-splice
-  note: A comma alone cannot join the two independent clauses.
+  error: semicolon-in-reporting-clause-interruption
+  note: A semicolon does not correctly separate the reporting clause from the continuing quotation.
 - option: B
-  error: run-on
-  note: Without punctuation, the two independent clauses run together.
+  error: period-splits-quoted-sentence
+  note: The period leaves a new quoted fragment beginning with lowercase “was.”
 - option: D
-  error: semicolon-before-dependent-clause
-  note: The words after the semicolon begin with although and form a dependent clause, which cannot stand
-    alone.
+  error: missing-comma-after-reporting-clause
+  note: The reporting clause is not closed before the quotation resumes.
