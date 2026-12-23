@@ -33,5 +33,5 @@ points:
   mark: filled
   label:
     text: "(5, 13)"
-    dx: 8
+    dx: -48
     dy: -8

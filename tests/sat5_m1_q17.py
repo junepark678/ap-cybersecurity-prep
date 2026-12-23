@@ -320,7 +320,7 @@ def q21(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"For real numbers (p) and (q), \(p+q=<<total>>\) and \(pq=<<product>>\). What is the value of \((p-q)^{<<power>>}\)?",  # noqa: E501
+                r"For real numbers \(p\) and \(q\), \(p+q=<<total>>\) and \(pq=<<product>>\). What is the value of \((p-q)^{<<power>>}\)?",  # noqa: E501
             )
         ],
     )
@@ -358,7 +358,7 @@ def q22(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "The solution ((x,y)) to the system (<<a>>x+<<b>>y=<<c>>) and (<<d>>x-<<e>>y=<<f>>) is shown by these equations. What is the value of (x+y)?",  # noqa: E501
+                r"The ordered pair \( (x,y) \) is the solution to the system of equations \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x-<<e>>y=<<f>>\). What is the value of \(x+y\)?",  # noqa: E501
             )
         ],
     )

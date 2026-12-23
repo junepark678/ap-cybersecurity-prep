@@ -30,8 +30,7 @@ fingerprint:
   direction: evaluate-coordinate-sum
 stem:
 - type: paragraph
-  text: The solution ((x,y)) to the system (2x+3y=75) and (4x-1y=31) is shown by these equations. What
-    is the value of (x+y)?
+  text: The ordered pair \( (x,y) \) is the solution to the system of equations \(2x+3y=75\) and \(4x-1y=31\). What is the value of \(x+y\)?
 rationale:
 - type: paragraph
   text: 'Choice D is correct. Multiply the second equation by 3: 12x−3y=93. Add the first equation 2x+3y=75
@@ -67,8 +66,7 @@ params:
 task: What is the value
 bindings:
 - in: stem
-  text: The solution ((x,y)) to the system (<<a>>x+<<b>>y=<<c>>) and (<<d>>x-<<e>>y=<<f>>) is shown by
-    these equations. What is the value of (x+y)?
+  text: The ordered pair \( (x,y) \) is the solution to the system of equations \(<<a>>x+<<b>>y=<<c>>\) and \(<<d>>x-<<e>>y=<<f>>\). What is the value of \(x+y\)?
 options:
   A: '5'
   B: '12'
