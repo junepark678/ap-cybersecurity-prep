@@ -33,45 +33,44 @@ passage:
   - A city is planning work on a century-old theater. One proposal would update the lobby and repaint
     the street-facing facade while keeping the current auditorium. Another would use surviving blueprints
     and fragments to rebuild the lost balcony, while leaving a later-added wing intact because records
-    show it belongs to a distinct phase of the theater's history. Preservationists favored the second
-    plan as the more ______ approach, since the changes followed documented features of the earlier
-    design without treating every later addition as damage to be erased.
+    show it belongs to a distinct phase of the theater's history. Preservationists described the
+    balcony reconstruction as ______, since it followed that feature's documented earlier design.
 stem:
 - type: paragraph
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
-  A: conservation-minded
+  A: cosmetic
   B: conjectural
   C: adaptive
   D: restorative
 key: D
 support:
   quotes:
-  - changes followed documented features
   - use surviving blueprints and fragments to rebuild the lost balcony
+  - belongs to a distinct phase of the theater's history
 rationale:
 - type: paragraph
-  text: Choice D is correct. Rebuilding the documented lost balcony recovers an earlier feature,
-    while retaining the separately documented wing avoids reducing the building's history to one period.
+  text: Choice D is correct. “Restorative” precisely describes rebuilding the lost balcony to its
+    documented earlier design. The later-added wing remains intact because records identify it as a
+    distinct historical phase; that context does not change the nature of the balcony reconstruction.
 - type: paragraph
-  text: Choice A is incorrect. Careful preservation is relevant, but the plan actively reconstructs
-    a missing feature rather than only conserving what survives.
+  text: Choice A is incorrect. “Cosmetic” describes surface-level changes such as repainting the
+    street-facing facade in the first proposal, not rebuilding a lost architectural feature from records.
 - type: paragraph
-  text: Choice B is incorrect. Both the balcony's design and the wing's later date are documented,
-    so the distinction between restoring and retaining is evidence-based.
+  text: Choice B is incorrect. The surviving blueprints and fragments document the balcony's earlier
+    design, so the reconstruction is not based on conjecture.
 - type: paragraph
-  text: Choice C is incorrect. The first proposal updates the building for current use; the second
-    instead follows evidence about its earlier design.
+  text: Choice C is incorrect. “Adaptive” suggests changing a feature to suit a new use; this proposal
+    rebuilds the balcony according to its documented earlier design.
 distractors:
 - option: A
-  error: confuses-conservation-with-restoration
-  note: Careful preservation is relevant, but the plan actively reconstructs a missing feature rather
-    than only conserving what survives.
+  error: confuses-cosmetic-with-restorative
+  note: “Cosmetic” describes repainting the facade in the first proposal, not rebuilding a lost feature
+    from records.
 - option: B
   error: ignores-documentation
-  note: Both the balcony's design and the wing's later date are documented, so the distinction between
-    restoring and retaining is evidence-based.
+  note: Surviving blueprints and fragments document the balcony's earlier design, so rebuilding it is
+    not conjectural.
 - option: C
   error: criterion-substitution
-  note: The first proposal updates the building for current use; the second instead follows evidence
-    about its earlier design.
+  note: The balcony is rebuilt to its documented earlier design, not changed to suit a new use.
