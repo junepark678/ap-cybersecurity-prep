@@ -32,48 +32,43 @@ passage:
   paragraphs:
   - A materials lab tests a thin coating meant to limit heat entering small greenhouses. Researchers
     apply the coating to half of a set of identical panels and leave the other half untreated. They
-    place all panels under the same lamp for twenty minutes. The groups start at the same temperature.
+    place all panels under the same lamp for twenty minutes. Both groups start at 20°C.
     When the lamp is switched off, untreated panels are at 31°C and coated panels are at 26°C. Ten
     minutes later, both groups have lost about 3°C.
 stem:
 - type: paragraph
-  text: Which conclusion is best supported by the experiment?
+  text: What are the average rates of warming during the 20-minute lamp interval and cooling during the 10-minute interval after the lamp is switched off, for each group?
 options:
-  A: The lower temperature at shutoff may reflect a lower final level, with warming-rate differences still unclear.
-  B: The coated panels warmed more slowly, while their similar losses show no clear difference in cooling rate.
-  C: The coated panels may have cooled faster after shutoff, despite the similar temperature losses.
-  D: The groups appear to have warmed at similar rates, although the coated panels ended at a lower temperature.
+  A: The 5°C gap at shutoff is the warming-rate difference; both groups cooled at 0.30°C/min.
+  B: Untreated panels warmed at 0.55°C/min, coated at 0.30°C/min; each cooled at about 0.30°C/min.
+  C: Coated panels warmed at 0.55°C/min and untreated at 0.30°C/min; cooling was faster untreated.
+  D: Warming averaged 0.30°C/min for each group; cooling averaged 0.55°C/min in both groups.
 key: B
 support:
   quotes:
   - Researchers apply the coating to half of a set of identical panels and leave the other half
     untreated
-  - The groups start at the same temperature
+  - Both groups start at 20°C
   - untreated panels are at 31°C and coated panels are at 26°C
   - both groups have lost about 3°C
 rationale:
 - type: paragraph
-  text: Choice B is correct. Identical panels were split into coated and untreated groups under
-    the same lamp and began at the same temperature. After the same heating period, untreated panels
-    reached 31°C while coated panels reached 26°C, supporting slower warming in the coated group.
-    Both groups then lost about 3°C over ten minutes, so the observations show no clear difference
-    in cooling rate; the similar losses do not prove the rates were identical.
+  text: Choice B is correct. From 20°C, untreated panels rose 11°C in 20 minutes, an average of
+    0.55°C per minute; coated panels rose 6°C, an average of 0.30°C per minute. Both groups then
+    fell about 3°C in 10 minutes, an average cooling rate of about 0.30°C per minute for each.
 - type: paragraph
-  text: Choice A is incorrect. The equal starting temperatures, shared heating interval, and different
-    shutoff temperatures support a difference in warming; the readings do more than compare final levels.
+  text: Choice A is incorrect. A 5°C difference in ending temperatures is not a rate; the increases from 20°C over 20 minutes are 11°C and 6°C.
 - type: paragraph
-  text: Choice C is incorrect. Both groups lost about 3°C in the same ten-minute interval, so the
-    observations do not support faster cooling by the coated panels.
+  text: Choice C is incorrect. The coated group gained less temperature during the shared heating interval, and the measured cooling losses are alike.
 - type: paragraph
-  text: Choice D is incorrect. With equal starting temperatures and the same heating interval, the
-    different shutoff readings support slower warming in the coated group.
+  text: Choice D is incorrect. The measured increases and losses are 11°C and 6°C over 20 minutes, and about 3°C over 10 minutes.
 distractors:
 - option: A
   error: confuses-final-level-with-rate
-  note: Equal starting temperatures and a shared heating interval mean the lower coated reading supports slower warming, not merely a lower final level.
+  note: Starting at 20°C, the 11°C and 6°C increases over 20 minutes give average warming rates of 0.55 and 0.30°C per minute.
 - option: C
   error: unsupported-comparison
-  note: Both groups lost about 3°C during the same interval, which does not support faster cooling by the coated panels.
+  note: Both groups lost about 3°C over 10 minutes, giving each an average cooling rate of about 0.30°C per minute.
 - option: D
   error: misreads-warming-rate
-  note: Equal starting temperatures and different shutoff readings indicate different warming over the shared interval.
+  note: Equal 20°C starts and the 20-minute interval make the respective 11°C and 6°C rises different average warming rates.
