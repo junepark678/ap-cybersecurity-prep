@@ -10,12 +10,13 @@ For calculus, start with the [Calculus BC study plan](study-bc/plan.md).
 For SAT practice, use the [SAT study plan](study-sat/plan.md) to choose a
 worksheet and review the corresponding skills.
 
-**For a full practice sitting, [print the pilot](#print-the-pilot).**
-The print instructions use `exam-1`. Each draft with a print manifest has
-build instructions in its own README.
-The [app release build](app/README.md#release-exam-packaging-96) includes the
-five exams in the [release catalogue](exams/released.yaml). Home lists them
-in order as **Practice Exam 1** through **Practice Exam 5**.
+**For a full practice sitting, [open the desktop app](#open-practice-exam).**
+The app offers 15 selectable forms in three groups. The five legacy
+cybersecurity forms appear first, followed by five Calculus BC forms and five
+SAT forms. There are no Calculus AB forms in this release. For printable
+practice, use the [legacy pilot instructions](#print-the-pilot), the
+[Calculus BC study plan](study-bc/plan.md), or the
+[SAT study plan](study-sat/plan.md).
 
 ## What's here
 
@@ -52,12 +53,12 @@ PDFs, or start in the `pdf/` folder if you already have them.
    `explanations.pdf`. Use `scoring-guidelines.pdf` to assess your written work
    and `score-worksheet.pdf` to combine the results.
 
-## Open Practice Exam offline
+## Open Practice Exam
 
-The Practice Exam desktop app is built on Alpine Linux and ships as a Linux x86-64 AppImage.
-Distribution approval is pending. The static web build supports development
-and tests. [Desktop build instructions](app/README.md#desktop-builds) ·
-[Native verification](docs/app/native-verification.md)
+Practice Exam is available as a Linux x86-64 AppImage. It includes the
+production forms described above. The app is for practice and self-review.
+Its scores and timing are not official exam results or predictions. See the
+[app guide](app/README.md) for setup, saved work, printing, and limits.
 
 ### Open the AppImage
 
@@ -73,20 +74,29 @@ try compositing with the bundled Mesa software renderer.
 
 ### Start a sitting and keep your work
 
-On Home, select **Choose**, enter a name or alias, select timing and press
-**Begin**. Read the directions before selecting **Start**. A running clock
-continues while the app is closed. Return through **Resume**. Open **Results**
-after finishing to review choices and score your written work.
+On Home, choose a form from the legacy, Calculus BC, or SAT group. Enter a
+name or alias, choose standard time, time and a half, or untimed, then press
+**Begin**. Practice mode is on by default and permits an early finish. Turn it
+off for timed sections that should run to the deadline. Untimed always permits
+an early finish. Read the directions before selecting **Start**. A running
+clock continues while the app is closed. Return through **Resume**.
 
-Attempts stay on this device. They survive an update only if the storage
-profile and origin stay the same. Before updating or moving devices, use
-**Export** on Home and check that the JSON file was saved. Keep it private.
-Use **Import an attempt file** with the same exam version to bring it back.
+Results show multiple-choice performance and let you judge the written
+responses against their supplied criteria. This is self-scoring for practice.
+There are no official cut scores, and written scoring is not automatic.
+
+Attempts stay in this app's storage on this device. Before updating or moving
+devices, use **Export** on Home and check that the JSON file was saved. Keep it
+private. Use **Import an attempt file** to restore an export made for the same
+form version. Malformed or unsupported files cannot be restored. A readable
+export from a changed or unavailable form can still be exported for recovery,
+but it cannot be resumed until that exact form version is available.
 
 ## Limitations
 
-- **Platform.** The desktop app runs only on Linux x86-64, as an AppImage.
-  There is no desktop build for any other system.
+- **Platform.** The desktop app runs on Linux x86-64 as an AppImage. The
+  repository also has a static development build, but it is not the production
+  app.
 - **Limited calibration.** We had a small published sample and no released
   exam forms to draw on. Difficulty and pacing are estimates.
 - **Blueprint assumptions (R6).** Unit weights, skill mix, question grouping,
@@ -103,6 +113,9 @@ Use **Import an attempt file** with the same exam version to bring it back.
   run to expiry. Untimed sittings always allow an early finish.
 - **Answer visibility.** The app loads answers at Results, but the answer
   data ships in the static files. Anyone inspecting those files can read it.
+- **Graphing.** The built-in graph is a local practice aid. Sampling can miss
+  features at some viewing scales, and some expressions cannot be graphed.
+  Check results independently when precision matters.
 
 ## Build from source
 
@@ -161,6 +174,7 @@ separately from the default suite because they invoke that suite themselves.
 
 This project is not affiliated with or endorsed by College Board.
 See the [clean-room protocol](docs/clean-room/protocol.md) for how we develop
-the material and [NOTICE.md](NOTICE.md) for third-party notices.
+the material, [NOTICE.md](NOTICE.md) for project and third-party notices, and
+the app's **Help** screen for bundled library notices.
 
 All rights reserved.
