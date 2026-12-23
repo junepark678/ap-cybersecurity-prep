@@ -88,8 +88,12 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "the positive root must be integral",
     )
     x = Fraction(root)
-    by_intersection = Fraction(root)
-    need(x == by_intersection and x * x - b == zero, "intersection and x-intercept disagree")
+    # Independently search positive integer inputs that make the two outputs equal.
+    by_intersection = next(
+        (candidate for candidate in range(1, root + 2) if candidate * candidate - b == zero),
+        None,
+    )
+    need(x == by_intersection, "intersection and positive x-intercept disagree")
     need(
         item.get("calculator_path")
         == [
@@ -111,10 +115,12 @@ def check_q06(item: dict[str, Any] | None = None) -> dict[str, Any]:
     need(wrong["omits-square-root"] == radicand, "omitted-root distractor is not reproduced")
     need(wrong["ignores-positive-condition"] == -x, "negative-root distractor is not reproduced")
     need(x == 2, f"the frozen graphs should intersect at positive x=2, got {x}")
+    key = entry_checks(item, [x])
     return record(
         "exact",
         f"x²-b=zero gives positive x={x}; the plotted positive root agrees",
         ["equate quadratic and constant outputs", "find the positive quadratic x-intercept"],
+        key,
     )
 
 
@@ -236,6 +242,27 @@ def test_changed_param_fails() -> None:
     except CheckFailure:
         return
     raise AssertionError("changed parameter passed")
+
+
+def test_q06_changed_key_fails() -> None:
+    item = deepcopy(load("sat-2-m1-q06"))
+    item["key"] = ["3"]
+    try:
+        check_q06(item)
+    except CheckFailure:
+        return
+    raise AssertionError("changed q06 key passed")
+
+
+def test_q07_q08_changed_keys_fail() -> None:
+    for item_id, checker in (("sat-2-m1-q07", check_q07), ("sat-2-m1-q08", check_q08)):
+        item = deepcopy(load(item_id))
+        item["key"] = "A" if item["key"] != "A" else "B"
+        try:
+            checker(item)
+        except CheckFailure:
+            continue
+        raise AssertionError(f"changed key passed for {item_id}")
 
 
 def test_q06_read_and_param_mutations_fail() -> None:
