@@ -1,10 +1,13 @@
 // Offline release fixture: complete the real legacy Cybersecurity exam-1 sitting in its AppImage.
 import assert from 'node:assert/strict';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { startDriver } from './driver.mjs';
 
 const out = '/evidence';
+const downloads = '/evidence/home/Downloads';
 mkdirSync(out, { recursive: true });
+mkdirSync(downloads, { recursive: true });
 assert(!readFileSyncSafe(`${out}/native.json`), 'Use a fresh evidence directory');
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
 const manifest = readJson('/test-plan/candidate.json');
@@ -51,6 +54,14 @@ const attemptSnapshot = () => js(id => {
   }
   return null;
 }, 'exam-1');
+const setFile = (name, contents) => js(([filename, text]) => {
+  const input = document.querySelector('.Home__file[type="file"]');
+  if (!input) throw new Error('Home attempt file input is missing');
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([text], filename, { type: 'application/json' }));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event('change', { bubbles: true }));
+}, [name, contents]);
 
 try {
   await client.newSession({ 'webkitgtk:browserOptions': { binary: process.argv[2], args: [] } });
@@ -110,10 +121,74 @@ try {
   const displayed = await js(() => document.querySelector('[data-figure="mcq-correct"]')?.textContent.trim());
   assert.equal(Number.parseInt(displayed, 10), rawScore, `raw score mismatch; UI displayed ${displayed}`);
   timings.resultsMs = Date.now() - started;
+  await client.refresh();
+  await css('.Home');
+  const beforeExport = await attemptSnapshot();
+  const exportButton = await wait(() => js(id => {
+    const row = document.querySelector(`[data-attempt="${CSS.escape(id)}"]`);
+    const button = row && [...row.querySelectorAll('button,a')].find(item => /Export/.test(item.textContent));
+    if (!button) return null;
+    button.dataset.nativeFixture = 'export';
+    return '[data-native-fixture="export"]';
+  }, saved.attempt.id), 'attempt export control');
+  await click(exportButton);
+  await css('[role="dialog"]');
+  const confirmExport = await wait(() => js(() => {
+    const dialog = document.querySelector('[role="dialog"]');
+    const target = dialog && [...dialog.querySelectorAll('button')].find(item => item.textContent.trim() === 'Export');
+    if (!target) return null;
+    target.dataset.nativeFixture = 'confirm-export';
+    return '[data-native-fixture="confirm-export"]';
+  }), 'export confirmation button');
+  await click(confirmExport);
+  const deadline = Date.now() + 15000;
+  let exportedName;
+  while (Date.now() < deadline) {
+    exportedName = readdirSync(downloads).find(name => /^practice-attempt-.*\.json$/.test(name));
+    if (exportedName) break;
+    await sleep(50);
+  }
+  assert(exportedName, 'real app export did not appear in isolated Downloads');
+  const exportedText = readFileSync(join(downloads, exportedName), 'utf8');
+  const exported = JSON.parse(exportedText);
+  assert.equal(exported.format, 'apcy-attempt');
+  assert.equal(exported.version, 1);
+  assert.equal(exported.examId, 'exam-1');
+  assert.equal(exported.examHash, candidate.exam_hash);
+  assert.deepEqual(exported.snapshot, beforeExport.value.snapshot ?? beforeExport.value);
+  assert.deepEqual(exported.snapshot.attempt.questions, saved.attempt.questions);
+
+  const beforeMalformed = await attemptSnapshot();
+  await setFile('malformed.json', '{not json');
+  await wait(async () => js(() => document.body.innerText.includes('practice attempt')), 'malformed import notice');
+  assert.deepEqual(await attemptSnapshot(), beforeMalformed, 'malformed import changed stored attempt');
+
+  await js(() => localStorage.clear());
+  await wait(async () => js(() => !Object.keys(localStorage).some(key => {
+    try { return JSON.parse(localStorage.getItem(key))?.attempt?.examId === 'exam-1'; } catch { return false; }
+  })), 'fresh isolated smoke home');
+  await setFile(exportedName, exportedText);
+  await wait(async () => (await attemptSnapshot())?.value, 'valid imported attempt');
+  const restored = await attemptSnapshot();
+  const restoredSnapshot = restored.value.snapshot ?? restored.value;
+  assert.equal(restoredSnapshot.attempt.id, saved.attempt.id);
+  assert.equal(restoredSnapshot.attempt.examId, 'exam-1');
+  assert.equal(restoredSnapshot.attempt.examHash, candidate.exam_hash);
+  assert.deepEqual(restoredSnapshot.attempt.questions, saved.attempt.questions);
+  assert.deepEqual(restoredSnapshot.attempt.responses, saved.attempt.responses);
+  await click(`[data-attempt="${saved.attempt.id}"] button`);
+  await css('.Results');
+  const restoredScore = await js(() => document.querySelector('[data-figure="mcq-correct"]')?.textContent.trim());
+  assert.equal(Number.parseInt(restoredScore, 10), rawScore, `restored score mismatch; UI displayed ${restoredScore}`);
+  timings.backupRestoreMs = Date.now() - started;
   writeFileSync(`${out}/native.json`, JSON.stringify({ examId: 'exam-1', examHash: candidate.exam_hash,
-    timings, rawScore, displayedScore: displayed, results: await js(() => document.body.innerText.slice(0, 5000)),
-    limitations: ['Section II responses are deterministic fixture text; legacy raw score comparison covers the independently keyed 60 multiple-choice questions.'] }, null, 2));
-  console.log('PASS', JSON.stringify({ examId: 'exam-1', rawScore, displayed, timings }));
+    timings, rawScore, displayedScore: displayed, restoredScore, export: { name: exportedName, format: exported.format,
+      version: exported.version, answerCount: Object.keys(exported.snapshot.attempt.questions).length,
+      exactSnapshot: true, malformedImportPreservedAttempt: true },
+    results: await js(() => document.body.innerText.slice(0, 5000)),
+    limitations: ['Section II responses are deterministic fixture text; legacy raw score comparison covers the independently keyed 60 multiple-choice questions.',
+      'The native driver cannot operate an OS file chooser; import was exercised through the real Home file input with DOM File and DataTransfer objects.'] }, null, 2));
+  console.log('PASS', JSON.stringify({ examId: 'exam-1', rawScore, displayed, restoredScore, export: exportedName, timings }));
 } finally {
   if (client.sessionId) await client.deleteSession().catch(() => {});
   await runner.stop();
