@@ -1,133 +1,87 @@
-# SAT batch screen: final independent review at the current digest (#408)
+# SAT batch screen: keyed delta review at ledger 412da83e (#408)
 
 - Reviewer: Claude Opus 5.6 (`claude-opus-5-6`), acting as review sub-agent
 - Date: 2026-12-24
-- Subject: terminal screen dispositions attributed to `gpt-6.2-sol`, and the record changes since the previous screen
-- **Disposition: ACCEPTED. No blocking issues.** Both earlier blockers are resolved.
+- Subject: `gpt-6.2-sol` dispositions changed since ledger `68b2ee02`, at revision `afe32b37`
+- **Disposition: ACCEPTED, with one non-blocking wording error in `sat-d-28958`.**
+- **Attribution: clearance of the Sol decisions is AUTHORIZED** at this exact ledger digest, within the scope and limits below.
 
-The acceptance covers the 10,136 Sol dispositions of current detector matches and the seven Sol manual dispositions at the ledger digest below. It gives no blind-solve, timing or form-check credit. It does not judge any row attributed to `claude-opus-5-6`, including the 41 current detector matches those rows close and the Opus-attributed opening rows in round 26. Those rows were used only to check coverage and links.
+The three reasons that caused the previous hold now describe the items their rows name. All 43 new Sol closures in round 34 reach the right outcome. This was an offline keyed review and gives no solve, timing or form-check credit. No Opus-attributed decision was judged.
 
 ## Digests
 
 | Input | SHA256 |
 |---|---|
-| `reviews/sat/batch/screen.yaml` | `663cc47f576fae4a5d0d474a9b6b4964044fc7d2c52b44d17cb53e73b207c49c` |
-| Round 27 inventory hash | `7cabc3e5c0612d418348cc140d80580d13a9256f73b2fe030e6a8009f55cd8de` |
-| Previous screen ledger | `40d73fddf6fffe3e1d20cf50dd0d9307e2d115e1d4f9dc3e9493ca9be36a3654` |
-| `registry/scenarios.yaml` | `b6a0dd0263091b1e3341d0bc10b34aa3899b85b7795cf8c4359d2c4108b977ca` |
+| `reviews/sat/batch/screen.yaml` (uncommitted) | `412da83e49089d0e61c9a4a754631635f29cb77c3751aaa15e96d9ac066ec2f3` |
+| Previous reviewed ledger, rounds 1 to 33 | `68b2ee0269711761e39813df4a1fe2716cc9ed27d25857b8d03a5202cbf48184` |
+| Round 34 inventory hash | `6f77029cf9d7d874447e4722733122a19db097d2acbc966de23c249651b47f5b` |
+| Supplied detector output (`screen9b.json`) | `4036f7c8c6df8ba5951384adb4dcf2e1d99ae8603e772cffcdcfe926cf2597ce` |
+| `registry/scenarios.yaml` | `35f38e2e2e644843e4ff3ddfcfd8ace7936305b03b38c504ee15fb0da7ab6525` |
 | `tools/apcy/dupes/sat_screen.py` | `83c53d40f04bb9f7170e8dfa82aaa09da971a3599db40a92478300598457e094` |
 | `tools/apcy/dupes/sat_screen_text.py` | `0128f95fad08ee89f4978d6eba9f1e180cc6775f4522e4cda791888b0524d9be` |
-| `tests/test_sat_manifests.py` | `76f9c1218d44c89d23e8697060d6cd2d2a5ba9b1a1dfb3bc5b6f54919fce6e04` |
 
-HEAD was `1c9f84882be8f6bc9fe0e44c29c88d12cdd2b0c9`. The ledger was uncommitted. At the start, items, registry, tools and tests had no uncommitted changes. During the review a staged change appeared in `tests/test_sat_multi_evidence.py`; I did not run or review that file. The digests in this table did not change.
+The registry and both detector files are unchanged from the previous review. Items, registry and tools had no uncommitted changes. The ledger digest was the same before and after the checks.
 
-## Earlier blockers
-
-### 1. Missing numeric clone: resolved
-
-`sat-4-m2-lower-q01` now asks for the factored form of `14x^2+21x` (answer `7x(2x+3)`). `sat-5-m2-lower-q10` is unchanged and still simplifies `3(4x+5)-7x` to `5x+15`. The operation, the answer form and the distractors differ.
-
-- The masked-prompt score fell from 1,000,000 to 105,263 ppm, which is 2 of 19 shingles. I recomputed this value and it matches row `sat-d-22912`.
-- The math templates differ.
-- The original clone is recorded in round 26 under three rules (manual, math-template, prompt-similarity). Each has a linked closing row in round 27.
-- The detector now recognizes a plain-text polynomial at the end of an "equivalent to" question, which was the cause of the miss.
-
-### 2. Stale 13-point margin: resolved
-
-I checked `sat-d-7218`, `sat-d-7220`, `sat-d-7226` and `sat-d-7228` against both current items in each pair. The 13-point sentence is gone, and each reason now compares only its two named items. The calculations are correct: 43 + 6 = 49, 58 − 4 = 54, 69 + 8 = 77, 0.58 × 2,000 = 1,160 and 46 − 7 = 39. No endpoint supplies an input to the other item.
-
-Only the `reason` field changed in these rows. They were in uncommitted round 25, so the in-place correction rewrites no committed history.
-
-## Record changes
-
-- All 17 rounds committed at HEAD are unchanged at the start of the ledger.
-- Rounds 1 to 24 match the previous screen. Round 25 differs only in the four reasons above.
-- Round 26 adds nine opening rows at the old hashes. Round 27 adds 103 rows: seven manual closures, two detector-rule closures, and 47 pairs of opening and closing rows for new stem matches.
-- The previous and current inventories differ in exactly three items: `sat-4-m2-lower-q01`, `sat-4-m2-lower-q13` and `sat-3-r2-upper-q01`.
-
-## Coverage at current hashes
-
-I ran the full scan offline and joined it to the ledger by rule, ordered items and ordered hashes.
+## Integrity checks (complete, by script)
 
 | Check | Result |
 |---|---|
-| Items and unordered pairs | 735 and 269,745 |
-| Inventory rows, inventory hash and pair count against round 27 | identical |
-| Current detector matches | 10,177 |
-| Exactly one unsuperseded, closed resolution at current hashes | 10,177 of 10,177 |
-| Closed by Sol; closed by Opus-attributed rows | 10,136; 41 |
+| Fresh full detector run against the supplied output | identical |
+| Items; unordered pairs; current matches | 735; 269,745; 10,182 |
+| Item hashes and inventory hash against round 34 | identical |
+| Matches with exactly one unsuperseded closed row at current hashes | 10,182 of 10,182 |
+| Closed by Sol; by Opus-attributed rows | 10,135; 47 |
 | Score mismatches | 0 |
-| Raw detector evidence preserved in the row chain, Sol rows | 10,136 of 10,136 |
+| Detector evidence preserved in the row chain, Sol rows | 10,135 of 10,135 |
+| Rows superseded twice; dangling links; live open or disputed rows | 0; 0; 0 |
+| Round 34 closures linked to an open row with the same rule, items and hashes | 43 of 43 |
 | `check_screen` violations | 0 |
-| Unsuperseded rows still open or disputed | 0 |
+| Rounds 1 to 33 against the previous ledger | identical except the three reasons below |
 
-| Rule | Sol terminal rows on current matches |
-|---|---:|
-| stem-identical | 6,831 |
-| answer-phrase | 2,203 |
-| key-leak | 765 |
-| option-multiset | 278 |
-| stimulus-similarity | 47 |
-| fingerprint-match | 5 |
-| math-template | 5 |
-| prompt-similarity | 2 |
+`test_sat_manifests.py`, `test_sat_pair_screen.py` and `test_sat_multi_evidence.py` gave 46 passed, 0 failed.
 
-The total fell by two from the previous 10,179. The rewrites removed two answer-phrase matches, `sat-4-m2-lower-q13` with `sat-3-m2-lower-q13` and `sat-3-r2-upper-q01` with `sat-3-r2-upper-q10`. No new detector identity appeared. The 47 stem matches involving the rewritten vocabulary item recur at its new hash.
+The Opus-attributed row `sat-d-3483` still lacks the current raw evidence string in its chain. It is outside this review.
 
-### Tests
+## Revised reasons in round 33
 
-`tests/test_sat_manifests.py` and `tests/test_sat_pair_screen.py`: 40 passed, 0 failed. The earlier stale-ledger failure in `test_all_eleven_strict_freeze_files_and_the_batch_screen_exist` is repaired. Current per-form check hashes agree with the screen inventory.
+Only the `reason` field changed, in place. I compared each with the passage, choices and key of both items.
 
-## Changed items: complete review
-
-| Item | Current detector matches |
-|---|---:|
-| `sat-4-m2-lower-q01` | 0 |
-| `sat-4-m2-lower-q13` | 0 |
-| `sat-3-r2-upper-q01` | 47, all `stem-identical` |
-
-I read all 47 closing reasons against both items. Each has a distinct, accurate comparison, and all 94 cited keys match the current files. The shared stem is the standard vocabulary direction. No partner passage supplies "promising" or its supporting evidence.
-
-The two closest cases are correctly handled:
-
-- `sat-3-r1-q03` is another coating trial, and a student can meet it in the same sitting. Its apparent effect disappears after correction, while the ice-shedding advantage remains. The answers and distractors differ.
-- `sat-3-r1-q01` shares the distractor "routine". It is rejected there on different grounds, so no elimination transfers.
-
-I also calculated every changed-item comparison below the reporting level. The highest score was 181,818 ppm for lower q01 and 214,285 ppm for lower q13. The new vocabulary passage shares no five-word shingle with any other passage. I read the closest algebra items and the items with related ice, film or coating contexts, and found no clone or answer transfer.
-
-## Seven manual dispositions
-
-| Closing row | Pair | Finding |
+| Row | Pair | Finding |
 |---|---|---|
-| `sat-d-22904` | `sat-4-m2-lower-q01`, `sat-5-m2-lower-q10` | Accepted. Common-factor extraction replaces the clone. |
-| `sat-d-22905` | `sat-4-m2-lower-q13`, `sat-4-m2-upper-q01` | Accepted. Lower q13 now divides a cubic and keeps a remainder. Upper q01 still distributes and combines. |
-| `sat-d-22906` | `sat-2-m1-q05`, `sat-3-m1-q01` | Accepted. Routine substitution gives 2 and 5 from different totals. No answer or elimination transfers. |
-| `sat-d-22907` | `sat-3-r2-upper-q01`, `sat-4-r1-q17` | Accepted. The old passage repeated the bean trial and modeled the comma-plus-"although" answer. The new passage has neither. |
-| `sat-d-22908` | `sat-3-r1-q23`, `sat-3-r2-upper-q16` | Accepted. The repeated name gives no clue to the transition or the clause punctuation. |
-| `sat-d-22909` | `sat-2-m1-q14`, `sat-3-m2-lower-q04` | Accepted. Different estimates, margins and directions give 54 and 77. The method is a routine skill. |
-| `sat-d-22910` | `sat-4-m1-q04`, `sat-5-m2-upper-q03` | Accepted. The figure sources confirm 3 by 4 and 8 by 5. The areas are 12 and 40. |
+| `sat-d-28716` | `sat-2-r2-upper-q02`, `sat-3-r2-upper-q01` | Resolved. It describes the coated-plate trial and the cautious judgment behind "promising". |
+| `sat-d-28722` | `sat-2-r2-upper-q02`, `sat-3-r2-upper-q04` | Resolved. It describes the luggage-tag rack and fixed dial, made for separate productions, behind "bespoke". |
+| `sat-d-28726` | `sat-2-r2-upper-q02`, `sat-4-r1-q02` | Resolved. It describes the recurring station clock and the change from leaving to staying behind "trace". |
 
-## Diversity and remaining risk
+## Round 34 closures
 
-The revisions improve variety. SAT-4 loses two repeated distribute-and-combine tasks and gains factoring and polynomial division. The bean-seedling scenario no longer repeats.
+Exactly four item hashes changed: `sat-3-r2-upper-q10`, `sat-4-r2-lower-q10`, `sat-5-m2-lower-q11` and `sat-5-m2-lower-q16`. Round 34 has 86 rows: 43 opened and 43 closed, all by Sol. They cover every current match that involves a changed item.
 
-Observations, not blockers:
+I read all 43 closing reasons beside the text, choices, key and explanation of both items, and beside the detector evidence.
 
-- `sat-4-m1-q15` and `sat-4-m2-lower-q01` can occur in one sitting, and both extract a common factor. The first also needs a difference of squares. The factors, answers and distractors differ.
-- SAT-3 has several material-coating contexts. Two are in the lower Reading route, which cannot occur with the rewritten upper-route item. The Module 1 case is discussed above.
-- Mara Venn still appears with two occupations in one possible SAT-3 sitting. This is a continuity point only.
-- Some older reasons give two correct solutions without stating the conclusion. The conclusion can be inferred.
+| Group | Rows | Finding |
+|---|---:|---|
+| Answer-phrase, Reading and Writing changed items | 17 | Accepted. Each reason names the right items, and the shared wording gives no usable clue. |
+| Answer-phrase, math changed items | 5 | Accepted. |
+| Key-leak | 3 | Accepted. The 7 dollars, 4 dollars and y = 0 matches are given values or an excluded endpoint, not transferred answers. |
+| Option-multiset | 18 | Accepted. The evidence is only a shared pattern of one negative and three other numbers. One reason has the wording error below. |
 
-## Sampling and limitations
+I recalculated both changed math items. The delivery equation has exactly the positive pairs (14, 4) and (7, 8), so key D (two pairs) is right. The absolute-value equation has roots 5 and −1, so key B (4) is right. The calculations and key letters cited in the reasons agree with the items.
 
-- Read for this review: every closing reason in round 27, every manual opening reason in round 26, the four corrected rows, and the student text, choices and keys of both items in every manual and changed-item match. The 47 stem-match opening rows carry identical boilerplate and were checked by script.
-- The other 10,085 Sol dispositions of current matches are unchanged in every field. For these I rely on my previous screen, which combined complete category checks, targeted reading and random samples. I did not read all of their reasons in full, then or now.
-- The detector cannot find every paraphrase or algebraic equivalent. Its new plain-text handling covers one question form, so other undelimited math still depends on manual reading.
-- Figures were checked through their sources and descriptions, not by visual inspection.
-- I used no network, reference material or other reviewer's decision. The `all-forms.md` report cited by the rounds was not opened and is not covered by this acceptance.
+**Wording error, not blocking: `sat-d-28958`** (`sat-3-m2-upper-q02`, `sat-5-m2-lower-q16`). The reason calls 5 and 6 "coincident choices". The substitution item offers −9, 2, 5 and 9, so only 5 is a choice in both items. The 6 is a term in its worked solution. The row names the right items, solves the system correctly and gives the right roles for 5 and 6 in the absolute-value item. The two keys, 9 and 4, come from unrelated work, so the `withdrawn` outcome stands. This differs from the earlier hold, where the reasons described other items altogether. Correcting it is recommended when the ledger next changes; that would create a new digest needing a check of this row.
 
-## Clearance
+A word-overlap ranking of the four changed items against the bank gave no near copy. The closest related task is `sat-1-m2-upper-q16`, another absolute-value equation. It is on a different form, asks for a product of four solutions and is keyed −25.
 
-Opus acceptance of the Sol screen dispositions may be recorded at ledger digest `663cc47f576fae4a5d0d474a9b6b4964044fc7d2c52b44d17cb53e73b207c49c` only. A later change to an item, the registry, the detector or the ledger needs a new scan and a review of the affected rows. The Opus-attributed rows still need an independent reviewer from another model.
+## Scope and limits
+
+- Accepted here: the three revised reasons and all 43 new Sol closures.
+- The other 10,092 current Sol closures include the three revised rows. Apart from those three, they are unchanged, as are the seven Sol manual comparisons and the earlier dispute closures. For them I rely on my two previous reports.
+- Those reports carry their limits forward. Hashes, scores, evidence and links were checked completely, but not every reason from rounds 1 to 27 was read in full. Item naming in round 32 was tested by a word-matching script plus reading of weak results, which is strong evidence but not a proof.
+- Neither the detector nor the word-overlap ranking finds every paraphrase or algebraic equivalent.
+- I did not inspect figures visually, or review the registry gate, form records, package evidence or aggregate narrative. Some of those files were changing during this review.
+- I used no network, third-party material or delegate.
+
+## Permitted statement
+
+The record may state that Claude Opus 5.6 independently reviewed and accepted the Sol screen decisions at ledger digest `412da83e49089d0e61c9a4a754631635f29cb77c3751aaa15e96d9ac066ec2f3`, relying on its earlier reviews for unchanged rows, and noted one non-blocking wording error in `sat-d-28958`. It must not state that this review approved any Opus-attributed decision, read every earlier reason in full, or solved any item blind. A change to an item, the registry, the detector or the ledger needs a new scan where applicable and a review of the affected rows.
 
 Signed: Claude Opus 5.6 (`claude-opus-5-6`), 2026-12-24
