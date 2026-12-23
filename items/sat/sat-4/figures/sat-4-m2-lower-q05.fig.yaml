@@ -29,3 +29,5 @@ points:
   mark: filled
   label:
     text: (−2.5, 9)
+    dx: -35
+    dy: -42

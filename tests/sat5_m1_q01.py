@@ -79,6 +79,8 @@ def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     points = {(p["x"], p["y"]) for p in spec["points"]}
     checks.need({(x, value), (other_x, other)} <= points, "both outputs are not marked")
+    label = next(p["label"] for p in spec["points"] if (p["x"], p["y"]) == (x, value))
+    checks.need((label["dx"], label["dy"]) == (-47, -12), "marked point label placement changed")
     checks.need(
         "(1, 3)" in item["figure"]["long_description"]
         and "(2, 6)" in item["figure"]["long_description"],

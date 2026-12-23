@@ -215,6 +215,10 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         value == -Fraction((xq + h) ** power) + k and value == spec["points"][0]["y"],
         "function and plotted point disagree",
     )
+    checks.need(
+        (spec["points"][0]["label"]["dx"], spec["points"][0]["label"]["dy"]) == (-35, -42),
+        "marked point label placement changed",
+    )
     opts = checks.numeric_options(item)
     checks.keyed(item, [letter for letter, v in opts.items() if v == value])
     wrong = {
