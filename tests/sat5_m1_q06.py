@@ -107,16 +107,17 @@ def q07(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q08") if item is None else item
-    constant, intercept = checks.inputs(
+    constant, intercept, power = checks.inputs(
         item,
         "quadratic_constant",
         "line_intercept",
+        "quadratic_power",
         task="Which open interval contains the x-coordinates of both intersections?",
         bindings=[
             checks.bound(
                 "stem",
                 "A graphing calculator displays the graphs of "
-                "\\(y=x*x-<<quadratic_constant>>\\) and "
+                "\\(y=x^<<quadratic_power>>-<<quadratic_constant>>\\) and "
                 "\\(y=x+<<line_intercept>>\\). "
                 "Which open interval contains the x-coordinates of both intersections?",
             ),
@@ -147,7 +148,7 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
         "calculator paths differ",
     )
-    checks.need((constant, intercept) == (4, 16), "system parameters changed")
+    checks.need((constant, intercept, power) == (4, 16, 2), "system parameters changed")
     # Equating the curves gives x*x - x - 20 = (x + 4)(x - 5).
     left_x, right_x = Fraction(-4), Fraction(5)
     left_curve = left_x**2 - constant
@@ -285,7 +286,7 @@ def test_real_items() -> None:
 
 @pytest.mark.parametrize(
     "fn,item_id",
-    [(q06, f"sat-5-m1-q{n:02d}") for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))],
+    [(fn, f"sat-5-m1-q{n:02d}") for n, fn in ((6, q06), (7, q07), (8, q08), (9, q09), (10, q10))],
 )
 def test_changed_key_rejected(fn: Any, item_id: str) -> None:
     item = deepcopy(checks.load(item_id))

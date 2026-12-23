@@ -37,7 +37,7 @@ rationale:
 - type: paragraph
   text: Choice A is incorrect. Adds the latest difference, 18, to f(2)=31 rather than multiplying the difference by 3; this gives 49.
 - type: paragraph
-  text: Choice C is incorrect. Takes the arithmetic midpoint \((4+100)/2=52\), although consecutive exponential values have a geometric, not arithmetic, midpoint.
+  text: Choice C is incorrect. Multiplies f(2)=31 by 3 but omits the additive constant 4, giving 93.
 - type: paragraph
   text: Choice D is incorrect. Multiplies f(2)=31 by 3 and adds c=4, rather than applying the exponential factor to a alone; this gives 97.
 distractors:
