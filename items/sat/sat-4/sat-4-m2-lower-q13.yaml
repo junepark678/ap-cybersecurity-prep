@@ -24,48 +24,45 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: distribute-and-collect-linear-terms
-  concept: distributive-property
+  task_shape: divide-cubic-by-linear-with-remainder
+  concept: polynomial-division
   evidence_kind: symbolic-expression
   direction: select-equivalent-form
 stem:
 - type: paragraph
-  text: Which expression is equivalent to (2(3x−4)+5(x+2))?
+  text: For \(x\ne -3\), which expression is equivalent to \((x^3+2x^2-3x+5)/(x+3)\)?
 rationale:
 - type: paragraph
-  text: Choice C is correct. Distributing gives 6x − 8 + 5x + 10. Combining like terms yields 11x + 2.
+  text: Choice C is correct. Dividing \(x^3+2x^2-3x+5\) by \(x+3\) gives quotient \(x^2-x\) and remainder \(5\). Thus the expression is \(x^2-x+5/(x+3)\). Multiplying this choice by \(x+3\) gives \((x^2-x)(x+3)+5=x^3+2x^2-3x+5\), matching every coefficient.
 - type: paragraph
-  text: Choice A is incorrect. Distributes correctly but combines −8 and 10 as −18 instead of adding them.
+  text: Choice A is incorrect. It drops the remainder and gives only the quotient, with an unnecessary zero fraction. Multiplying this choice by \(x+3\) gives \(x^3+2x^2-3x\), with constant term 0 instead of 5.
 - type: paragraph
-  text: Choice B is incorrect. Distributes correctly, then subtracts the constants as 10 − 8 while retaining
-    the negative sign, giving a constant term of −2.
+  text: Choice B is incorrect. It reverses the sign of the linear term in the quotient. Multiplying \(x^2+x+5/(x+3)\) by \(x+3\) gives \(x^3+4x^2+3x+5\), whose quadratic and linear coefficients do not match.
 - type: paragraph
-  text: Choice D is incorrect. Distributes 2(3x−4) as 6x+8, then combines 8 and 10 to get 18.
+  text: Choice D is incorrect. Its fraction cancels to adding the remainder as a constant instead of dividing it by \(x+3\). Multiplying this choice by \(x+3\) gives \(x^3+2x^2+2x+15\), which does not match the numerator.
 distractors:
 - option: A
-  error: combines-constants-by-subtraction
-  note: Distributes correctly but combines −8 and 10 as −18 instead of adding them.
+  error: drops-remainder
+  note: Keeps the quotient but omits the nonzero remainder.
 - option: B
-  error: subtracts-constant-terms
-  note: Distributes correctly, then subtracts the constants as 10 − 8 while retaining the negative sign,
-    giving a constant term of −2.
+  error: reverses-quotient-linear-term
+  note: Uses a positive rather than negative linear term in the quotient.
 - option: D
-  error: loses-negative-constant
-  note: Distributes 2(3x−4) as 6x+8, then combines 8 and 10 to get 18.
-skeleton: Distribute two factors and combine like terms in a linear expression.
+  error: adds-remainder-without-dividing
+  note: Adds the remainder as a constant rather than as a fraction over the divisor.
+skeleton: Divide a cubic polynomial by a linear binomial and retain the remainder as a rational term.
 params:
-  a: 2
-  b: 3
-  c: 4
-  d: 5
-  e: 2
-task: Which expression is equivalent to
+  numerator_quadratic: 2
+  numerator_linear: -3
+  remainder: 5
+  divisor_addend: 3
+task: which expression is equivalent to
 bindings:
 - in: stem
-  text: Which expression is equivalent to (<<a>>(<<b>>x−<<c>>)+<<d>>(x+<<e>>))?
+  text: For \(x\ne -<<divisor_addend>>\), which expression is equivalent to \((x^3+<<numerator_quadratic>>x^2<<numerator_linear>>x+<<remainder>>)/(x+<<divisor_addend>>)\)?
 options:
-  A: 11x−18
-  B: 11x−2
-  C: 11x+2
-  D: 11x+18
+  A: \(x^2-x+0/(x+3)\)
+  B: \(x^2+x+5/(x+3)\)
+  C: \(x^2-x+5/(x+3)\)
+  D: \(x^2-x+5(x+3)/(x+3)\)
 key: C

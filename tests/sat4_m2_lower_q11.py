@@ -134,42 +134,72 @@ def q12(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q13") if item is None else item
-    a, b, c, d, e = checks.inputs(
+    quadratic, linear, remainder, divisor = checks.inputs(
         item,
-        "a",
-        "b",
-        "c",
-        "d",
-        "e",
-        task="Which expression is equivalent to",
+        "numerator_quadratic",
+        "numerator_linear",
+        "remainder",
+        "divisor_addend",
+        task="which expression is equivalent to",
         bindings=[
             checks.bound(
-                "stem", r"Which expression is equivalent to (<<a>>(<<b>>x−<<c>>)+<<d>>(x+<<e>>))?"
+                "stem",
+                r"For \(x\ne -<<divisor_addend>>\), which expression is equivalent to "
+                r"\((x^3+<<numerator_quadratic>>x^2<<numerator_linear>>x+<<remainder>>)/(x+<<divisor_addend>>)\)?",
             )
         ],
     )
-    coefficient, constant = a * b + d, -a * c + d * e
-    opts = {k: v.replace(" ", "").replace("−", "-") for k, v in item["options"].items()}
-    answer = f"{coefficient}x+{constant}"
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.need((quadratic, linear, remainder, divisor) == (2, -3, 5, 3), "division inputs differ")
+    # Synthetic division by x+3 gives quotient x^2-x and remainder 5.
+    quotient = (1, -1, 0)
     checks.need(
-        (coefficient, constant) == (11, 2)
-        and a * (b * 3 - c) + d * (3 + e) == coefficient * 3 + constant,
-        "expansion or substitution differs",
+        (quotient[0], quotient[1] + divisor * quotient[0],
+         quotient[2] + divisor * quotient[1], divisor * quotient[2] + remainder)
+        == (1, quadratic, linear, remainder),
+        "polynomial division coefficient comparison differs",
     )
-    wrong = {
-        "combines-constants-by-subtraction": "11x-18",
-        "subtracts-constant-terms": "11x-2",
-        "loses-negative-constant": "11x+18",
+    opts = {
+        k: v.replace(" ", "").replace("<<remainder>>", str(remainder))
+        for k, v in item["options"].items()
     }
-    for dis in item["distractors"]:
-        checks.need(opts[dis["option"]] == wrong[dis["error"]], f"unreproduced {dis['error']}")
+    # Expand each option times x+3 and retain its cubic-through-constant coefficients.
+    quotient_times_divisor = (1, divisor - 1, -divisor, 0)
+    quotient_plus_fraction = (
+        quotient_times_divisor[0],
+        quotient_times_divisor[1],
+        quotient_times_divisor[2],
+        remainder,
+    )
+    products = {
+        "A": (*quotient_times_divisor[:3], 0),
+        "B": (1, divisor + 1, divisor, remainder),
+        "C": quotient_plus_fraction,
+        "D": (
+            quotient_times_divisor[0],
+            quotient_times_divisor[1],
+            quotient_times_divisor[2] + remainder,
+            divisor * remainder,
+        ),
+    }
+    checks.need(opts == {
+        "A": r"\(x^2-x+0/(x+3)\)",
+        "B": r"\(x^2+x+5/(x+3)\)",
+        "C": r"\(x^2-x+5/(x+3)\)",
+        "D": r"\(x^2-x+5(x+3)/(x+3)\)",
+    }, "option text differs")
+    checks.keyed(
+        item,
+        [k for k, value in products.items() if value == (1, quadratic, linear, remainder)],
+    )
     return checks.record(
         "exact",
-        "2(3x−4)+5(x+2)=11x+2",
-        ["distribute and collect", "compare coefficients and substitute x=3"],
+        "(x^3+2x^2−3x+5)=(x+3)(x^2−x)+5; coefficient tuples: "
+        "A (1,2,−3,0), B (1,4,3,5), C (1,2,−3,5), D (1,2,2,15)",
+        [
+            "polynomial division with remainder",
+            "multiply each choice by the denominator and compare coefficients",
+        ],
     )
-
 
 def q14(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-4-m2-lower-q14") if item is None else item
