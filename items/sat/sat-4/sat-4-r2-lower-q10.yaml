@@ -23,50 +23,54 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: identify-evidence
+  task_shape: test-historical-hypothesis
   concept: archival-records
   evidence_kind: marking-convention
-  direction: digitization-enables-comparison
+  direction: uncancelled-inspection-note-undermines-rule
 passage:
   kind: text
   paragraphs:
-  - A city archive recently digitized thousands of handwritten ferry schedules. Early researchers had
-    assumed that a canceled trip would be marked with a large cross, but the scanned pages show that clerks
-    usually drew a narrow line through the departure time and wrote a short note in the margin. Some notes
-    cite fog; others mention a mechanical inspection. Because the archive preserves the pages at high
-    resolution, researchers can now distinguish those faint marks and compare the reasons recorded across
-    decades.
+  - A city archive recently digitized thousands of handwritten ferry schedules, allowing historians to
+    compare entries across several decades without handling each fragile page. The schedules list
+    departure times, and clerks marked cancellations by drawing a narrow line through a time and adding a
+    short note in the margin. The notes include references to fog and mechanical inspection. Some cite
+    fog, while others mention a mechanical inspection. The digitized images preserve the handwriting and surrounding entries, including marks
+    that are faint on the paper. Historian Mara Lee proposes that clerks recorded a mechanical inspection
+    in the margin only when that inspection caused a scheduled ferry trip to be canceled. She is reviewing
+    the original schedule entries alongside their scans to see whether the wording and cancellation marks
+    support that interpretation.
 stem:
 - type: paragraph
-  text: What does the passage indicate about the digitized schedules?
+  text: Which new observation from the records would most directly undermine Lee's hypothesis?
 options:
-  A: High-resolution scans reveal faint cancellation marks and help compare recorded reasons over time.
-  B: The notes show that fog was the cause of every canceled trip in the archive.
-  C: The scans confirm that clerks marked each canceled departure with a large cross.
-  D: The scans make original schedules unnecessary for every kind of historical research.
+  A: One schedule has a mechanical-inspection note beside a departure time that has no cancellation line.
+  B: Several schedules have fog notes beside departure times crossed out with narrow lines.
+  C: The scanned pages show that the clerks used different handwriting styles in different decades.
+  D: A few inspection notes appear in the margin close to the date written at the top of a schedule.
 key: A
 support:
   quotes:
-  - high resolution, researchers can now distinguish those faint marks
+  - only when that inspection caused a scheduled ferry trip to be canceled
 rationale:
 - type: paragraph
-  text: Choice A is correct. The high-resolution scans make faint marks distinguishable and allow researchers
-    to compare recorded reasons over time.
+  text: Choice A is correct. An inspection note beside an uncanceled departure is a record instance in
+    which the note does not accompany a canceled trip, directly contradicting Lee's proposed rule.
 - type: paragraph
-  text: Choice B is incorrect. Fog is only one of the reasons noted; some notes mention mechanical inspections.
+  text: Choice B is incorrect. Fog notes on canceled trips do not test whether inspection notes occur
+    only with cancellations.
 - type: paragraph
-  text: Choice C is incorrect. Clerks usually drew a narrow line through the departure time, not a large
-    cross.
+  text: Choice C is incorrect. Changes in handwriting across decades do not bear on the relationship
+    between inspection notes and cancellations.
 - type: paragraph
-  text: Choice D is incorrect. The passage explains what scans enable, not that originals are unnecessary
-    for every question.
+  text: Choice D is incorrect. The position of an inspection note relative to a date does not show whether
+    the associated trip was canceled.
 distractors:
 - option: B
-  error: overgeneralizes-examples
-  note: Fog is only one of the reasons noted; some notes mention mechanical inspections.
+  error: irrelevant-cause
+  note: Fog notes do not test the proposed link between inspection notes and cancellations.
 - option: C
-  error: contradicts-evidence
-  note: Clerks usually drew a narrow line through the departure time, not a large cross.
+  error: irrelevant-handwriting
+  note: Handwriting variation does not bear on whether inspection notes accompany cancellations.
 - option: D
-  error: overstates-access
-  note: The passage explains what scans enable, not that originals are unnecessary for every question.
+  error: irrelevant-position
+  note: Note position relative to a date does not indicate the trip's cancellation status.
