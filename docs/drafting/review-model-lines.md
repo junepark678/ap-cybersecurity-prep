@@ -1,10 +1,10 @@
 # Review protocols for BC and SAT forms 2–5
 
-Luna implements new assignments as the top priority. Record the model that did
-the work, preserving actual historical model attribution in existing evidence.
+Assign implementation and routine verification to Luna whenever possible.
+Keep the original model and version on every historical review.
 New Claude Sonnet and Opus assignments use `claude-sonnet-5-6` and
-`claude-opus-5-6`; their 5.5 historical identifiers remain recognized on the
-same respective review lines. Record Claude's `family` as `claude`. New GPT
+`claude-opus-5-6`. Each shares a review line with its 5.5 predecessor. Record
+Claude’s `family` as `claude`. New GPT
 assignments use GPT-6 Luna (`gpt-6-luna`), GPT-6.1 Terra (`gpt-6.1-terra`),
 GPT-6.2 Sol (`gpt-6.2-sol`) and GPT-6.3 Astra (`gpt-6.3-astra`), with `family`
 `openai`. Dotted and dashed versions such as `gpt-6.1-terra` and `gpt-6-1-terra`
