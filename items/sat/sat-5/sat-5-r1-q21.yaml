@@ -20,17 +20,17 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "GPT-6 Luna revised the passage and explanations and completed prior rewrites credited under #517; the original author is preserved."
 fingerprint:
   task_shape: subject-verb-agreement
-  concept: singular-subject-parallel-series
-  evidence_kind: guide-instruction
+  concept: singular-artist-composition-series
+  evidence_kind: art-critic-description
   direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - A camera lens bends incoming light toward a sensor. Its curved glass filters some wavelengths,
-    focuses the remaining light, and ______ a sharp image on the sensor.
+  - In a charcoal drawing of a harbor, the artist uses a single sweeping line. The line curves
+    around the boats, follows the edge of the pier, and ______ the outline of a distant hill.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
@@ -42,30 +42,30 @@ options:
 key: B
 support:
   quotes:
-  - Its curved glass filters some wavelengths, focuses the remaining light
+  - The line curves around the boats, follows the edge of the pier
   convention: subject-verb-agreement
 rationale:
 - type: paragraph
-  text: Choice B is correct. The singular subject curved glass governs the third-person singular
-    present verb forms filters, focuses, and forms.
+  text: Choice B is correct. The singular subject the line governs the third-person singular
+    present verb forms curves, follows, and forms.
 - type: paragraph
-  text: Choice A is incorrect. The singular subject curved glass requires the third-person singular
-    form forms.
+  text: Choice A is incorrect. The singular subject the line requires the third-person singular
+    form forms; curves and follows establish the parallel series.
 - type: paragraph
-  text: Choice C is incorrect. The sentence coordinates this verb with finite present-tense verbs,
-    so the participle forming does not fit.
+  text: Choice C is incorrect. The sentence coordinates this verb with the finite present-tense verbs
+    curves and follows, so the participle forming does not fit the series.
 - type: paragraph
-  text: Choice D is incorrect. The plural auxiliary have disagrees with the singular subject, and
-    the present perfect breaks the parallel series.
+  text: Choice D is incorrect. The plural auxiliary have disagrees with the singular subject the line,
+    and the present perfect breaks the series with curves and follows.
 distractors:
 - option: A
   error: agreement-error
-  note: The singular subject curved glass requires the third-person singular form forms.
+  note: The singular subject the line requires the third-person singular form forms.
 - option: C
   error: nonfinite-form
-  note: The sentence coordinates this verb with finite present-tense verbs, so the participle forming
-    does not fit.
+  note: The sentence coordinates this verb with finite present-tense verbs curves and follows, so
+    the participle forming does not fit.
 - option: D
   error: agreement-and-parallelism
-  note: The plural auxiliary have disagrees with the singular subject, and the present perfect breaks
-    the parallel series.
+  note: The plural auxiliary have disagrees with the singular subject the line, and the present perfect
+    breaks the series with curves and follows.
