@@ -3,19 +3,19 @@ id: sat-2-m1-q04
 kind: geometry
 to_scale: false
 title: Sine ratio in triangle PQR
-scale: 16
+scale: 22
 points:
 - id: P
   x: 0
   y: 0
   label: P
 - id: Q
-  x: 72
+  x: 14.4
   y: 0
   label: Q
 - id: R
-  x: 72
-  y: 65
+  x: 14.4
+  y: 13
   label: R
 segments:
 - from: P

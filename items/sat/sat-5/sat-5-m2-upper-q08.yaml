@@ -37,13 +37,13 @@ rationale:
   text: "The labeled point is (−2, 10). An output 4 greater is 14. Along the segment, each decrease of 1 in input raises the output by 2, so the input must decrease by 2: −2−2=−4."
 distractors:
 - value: '4'
-  error: uses-input-as-output
+  error: reports-output-change
   note: Confuses the output increase with the input change and reports 4.
 - value: '-2'
-  error: reuses-reference-input
-  note: Reports the input change of 2 instead of the resulting input −4.
+  error: reports-signed-input-change
+  note: Reports the signed change of −2 without adding it to the initial position of −2 to get −4.
 - value: '0'
-  error: extends-two-units
+  error: moves-in-wrong-direction
   note: Moves in the wrong direction and adds 2 to the labeled input, reporting 0.
 skeleton: Compare outputs on a decreasing linear segment and infer the input from an output change.
 params:

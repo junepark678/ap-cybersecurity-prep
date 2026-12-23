@@ -60,7 +60,10 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q02(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q02") if item is None else item
     positive_factor, negative_factor, zero = checks.inputs(
-        item, "positive", "negative", "zero",
+        item,
+        "positive",
+        "negative",
+        "zero",
         task="What is the positive solution to the equation",
         bindings=[
             checks.bound(
@@ -155,13 +158,16 @@ def q03(item: dict[str, Any] | None = None) -> dict[str, Any]:
 def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-2-m1-q04") if item is None else item
     opposite, adjacent, hypotenuse = checks.inputs(
-        item, "opposite", "adjacent", "hypotenuse",
+        item,
+        "opposite",
+        "adjacent",
+        "hypotenuse",
         task=r"For angle \(P\), find \(\sin P\).",
         bindings=[
-        checks.bound("figure", "<<adjacent>>", "segments.pq.label"),
-        checks.bound("figure", "<<opposite>>", "segments.qr.label"),
-        checks.bound("figure", "<<hypotenuse>>", "segments.pr.label"),
-        checks.bound("figure", "Sine ratio in triangle PQR", "title"),
+            checks.bound("figure", "<<adjacent>>", "segments.pq.label"),
+            checks.bound("figure", "<<opposite>>", "segments.qr.label"),
+            checks.bound("figure", "<<hypotenuse>>", "segments.pr.label"),
+            checks.bound("figure", "Sine ratio in triangle PQR", "title"),
         ],
     )
     base = ROOT / "items/sat/sat-2"
@@ -174,8 +180,10 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     answer = Fraction(int(opposite), int(hypotenuse))
     opts = item["options"]
+
     def fraction(value: str) -> Fraction:
         return Fraction(*map(int, re.findall(r"\d+", value)))
+
     values = {letter: fraction(value) for letter, value in opts.items()}
     checks.keyed(item, [letter for letter, value in values.items() if value == answer])
     wrong = {
@@ -195,7 +203,7 @@ def q04(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact",
-        f"sin(A)={opposite}/{hypotenuse}",
+        f"sin(P)={opposite}/{hypotenuse}",
         ["opposite over hypotenuse", "verify ratio by multiplication"],
     )
 

@@ -154,16 +154,17 @@ def check_q08():
         len(pts) == 3 and all(y == intercept - slope * x for x, y in pts), "point readings disagree"
     )
     target = ry + increase
-    answer = rx - Fraction(increase, slope)
+    change = -increase / slope
+    answer = rx + change
     need(
         target == 14 and answer == -4 and intercept - slope * answer == target,
         "inverse reading fails",
     )
     need(item["key"] == ["-4"], "incorrect SPR key")
     wrong = {
-        "uses-input-as-output": Fraction(4),
-        "reuses-reference-input": Fraction(-2),
-        "extends-two-units": Fraction(0),
+        "reports-output-change": increase,
+        "reports-signed-input-change": change,
+        "moves-in-wrong-direction": rx - change,
     }
     need(
         [Fraction(d["value"]) for d in item["distractors"]]

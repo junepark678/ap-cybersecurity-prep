@@ -1,6 +1,7 @@
 """Independent mathematical checks for SAT-4 module 1 questions 16–19."""
 
 from fractions import Fraction
+from math import isclose
 from pathlib import Path
 from typing import Any
 
@@ -182,7 +183,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         item,
         "chord",
         "distance",
-        task=r"What is the circumference of the circle?",
+        task=r"What is the diameter of the circle?",
         bindings=[
             checks.bound(
                 "stem",
@@ -193,7 +194,7 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
                 r"The chord has length <<chord>>, and \(OD\) has length <<distance>>.",
             ),
             checks.bound("figure", "Circle with chord AC and center O", "title"),
-            checks.bound("figure", "15", "segments.od.label"),
+            checks.bound("figure", "7", "segments.od.label"),
         ],
     )
     base = ROOT / "items/sat/sat-4"
@@ -211,35 +212,21 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     checks.need(ay == cy == dy and ax < dx < cx, "D is not where OD meets chord AC")
     radius2 = (chord / 2) ** 2 + distance**2
-    from math import isqrt
-
     checks.need(
-        radius2.denominator == 1 and isqrt(radius2.numerator) ** 2 == radius2.numerator,
-        "radius is not integral",
+        spec["circles"][0]["center"] == "O"
+        and isclose(float(spec["circles"][0]["radius"]) ** 2, radius2),
+        "plotted radius disagrees with the two legs",
     )
-    radius = Fraction(isqrt(radius2.numerator))
-    checks.need(
-        radius * radius == radius2 and spec["circles"][0]["radius"] == radius,
-        "radius data disagree",
-    )
-    answer = 2 * radius
-    # Let E be antipodal to C. Triangle CAE is right at A by Thales; O
-    # bisects CE, and D bisects AC, so OD is its midsegment and AE=2·OD.
-    ae = 2 * distance
-    via_diameter = chord**2 + ae**2
-    checks.need(
-        via_diameter == (2 * radius) ** 2 and answer == 34,
-        "constructed diameter triangle and half-chord calculations disagree",
-    )
-    opts = {
-        k: Fraction(v.replace(r"\(", "").replace(r"\)", "").replace(r"\pi", ""))
-        for k, v in item["options"].items()
-    }
+    # Completing a diameter through C gives a right triangle whose
+    # other leg is twice OD. Check the squared diameter independently.
+    checks.need(4 * radius2 == chord**2 + (2 * distance) ** 2 == 296, "diameter mismatch")
+    answer = rf"\(2\sqrt{{{radius2}}}\)"
+    opts = item["options"]
     checks.keyed(item, [k for k, v in opts.items() if v == answer])
     wrong = {
-        "uses-distance-as-diameter": distance,
-        "adds-chord-and-distance": 2 * (chord + distance),
-        "doubles-circumference": 2 * answer,
+        "uses-full-chord": rf"\(\sqrt{{{chord**2 + distance**2}}}\)",
+        "reports-radius": rf"\(\sqrt{{{radius2}}}\)",
+        "adds-perpendicular-lengths": rf"\({chord + 2 * distance}\)",
     }
     for distractor in item["distractors"]:
         checks.need(
@@ -248,10 +235,10 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
     return checks.record(
         "exact",
-        f"radius {radius}; circumference {answer}π",
+        f"radius squared {radius2}, diameter {answer}",
         [
             "bisect chord and apply the Pythagorean theorem",
-            "use the diameter right triangle and circumference formula",
+            "compute the squared diameter in a larger right triangle",
         ],
     )
 
@@ -268,7 +255,7 @@ def test_q16_changed_key_is_rejected():
     item = checks.load("sat-4-m1-q16")
     item["key"] = ["17"]
     with pytest.raises(checks.CheckFailure):
-        q18(item)
+        q16(item)
 
 
 def test_changed_q18_parameter_is_rejected():
@@ -283,3 +270,19 @@ def test_changed_parameter_is_rejected():
     item["params"]["c"] += 1
     with pytest.raises(checks.CheckFailure):
         q16(item)
+
+
+@pytest.mark.parametrize("field", ["chord", "distance"])
+def test_q19_changed_input_fails(field: str) -> None:
+    item = checks.load("sat-4-m1-q19")
+    item["params"][field] += 1
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
+
+
+@pytest.mark.parametrize("letter", "ABCD")
+def test_q19_changed_option_fails(letter: str) -> None:
+    item = checks.load("sat-4-m1-q19")
+    item["options"][letter] = "42"
+    with pytest.raises(checks.CheckFailure):
+        q19(item)
