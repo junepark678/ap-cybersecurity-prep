@@ -20,48 +20,55 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "Original item content: GPT-6 Luna. Revised for issue #517: GPT-6 Luna replaced the repeated verb-complement question with an introductory-modifier question while preserving the slot, label context, key A, and shared direction."
 fingerprint:
-  task_shape: gerund-after-preposition
-  concept: gerund-as-object-of-by
-  evidence_kind: preposition-followed-by-gerund
-  direction: select-verb-form
+  task_shape: modifier-attachment
+  concept: introductory-participial-modifier
+  evidence_kind: modifier-subject-agreement
+  direction: complete-in-edited-standard-english
 passage:
   kind: text
   paragraphs:
-  - Technicians at a print lab apply a protective coating to some labels and leave matched labels
-    untreated. They expose both groups to the same conditions to see how much ink remains. The
-    technicians measure the coating’s effectiveness by ______ the proportion of ink remaining on
-    each treated label with the proportion remaining on its untreated counterpart.
+  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
+    labels with a clear sealant and leave the others untreated. They place both groups outside for
+    a month, recording how much of each printed instruction remains legible after rain and sun.
+    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
+    After comparing the labels' condition at month's end, ______
 stem:
 - type: paragraph
-  text: "Select the option that completes the text in edited Standard English."
+  text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: comparing
-  B: compare
-  C: compared
-  D: to compare
+  A: the technicians recommend applying a clear coating before the labels are installed.
+  B: a clear coating is recommended for the labels before installation.
+  C: the recommendation is to apply a clear coating before installing the labels.
+  D: it is recommended that the labels receive a clear coating before installation.
 key: A
 support:
   quotes:
-  - by comparing the proportion of ink remaining on each treated label with the proportion remaining on its untreated counterpart
-  convention: gerund-as-object-of-preposition
+  - After comparing the labels' condition at month's end
+  - the technicians recommend applying a clear coating before the labels are installed
+  convention: introductory-participial-modifier
 rationale:
 - type: paragraph
-  text: Choice A is correct. Comparing is a gerund, the verb form required as the object of the preposition “by.”
+  text: Choice A is correct. The introductory phrase “After comparing the labels' condition at month's
+    end” describes the people who did the comparing. “The technicians” is the subject of the main
+    clause, so the modifier has a clear and logical subject.
 - type: paragraph
-  text: Choice B is incorrect. Compare is a base-form verb and cannot serve as the object of the preposition “by.”
+  text: Choice B is incorrect. This passive main clause makes “a clear coating” the grammatical
+    subject; a coating cannot compare the labels' condition.
 - type: paragraph
-  text: Choice C is incorrect. Compared is a past-tense or past-participial form, not the gerund needed as the object of “by.”
+  text: Choice C is incorrect. “The recommendation” is the grammatical subject, but it did not compare
+    the labels' condition. The introductory phrase is left without a logical subject.
 - type: paragraph
-  text: Choice D is incorrect. To compare is an infinitive phrase, which cannot serve as the object of “by” in this construction.
+  text: Choice D is incorrect. The placeholder “it” is the grammatical subject and cannot be the
+    people who compared the labels. The modifier is left dangling.
 distractors:
 - option: B
-  error: base-form-after-preposition
-  note: Compare is a base-form verb and cannot serve as the object of “by.”
+  error: introductory-modifier-attached-to-inanimate-subject
+  note: The passive main clause makes “a clear coating” the subject, though it could not compare the labels.
 - option: C
-  error: past-form-after-preposition
-  note: Compared is not the gerund required as the object of “by.”
+  error: dangling-introductory-modifier
+  note: “The recommendation” did not compare the labels; the people who did are missing from the main clause.
 - option: D
-  error: infinitive-after-preposition
-  note: To compare is an infinitive, not the gerund required as the object of “by.”
+  error: placeholder-subject-cannot-perform-action
+  note: The placeholder “it” cannot be the people who compared the labels.
