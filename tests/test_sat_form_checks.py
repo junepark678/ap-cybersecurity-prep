@@ -56,3 +56,28 @@ def test_spr_multiple_answers_and_rejected_distractors() -> None:
     item["distractors"][0]["value"] = "1.5"
     with pytest.raises(checks.CheckFailure, match="would be accepted"):
         checks.entry_checks(item, values)
+
+
+@pytest.mark.parametrize(
+    ("kind", "key", "invalid"),
+    [
+        ("choice-4", "A", ["1"]),
+        ("spr", ["2"], []),
+        ("spr", ["2"], ["2", "2"]),
+        ("spr", ["2/3"], ["2/3", "40/60", ".6666", ".6667", "0.666", "0.667"]),
+        ("spr", ["2/3"], ["2/3"]),
+        ("spr", ["-1", "3"], ["-1"]),
+    ],
+)
+def test_reject_incorrect_credit_inventory(kind: str, key: str | list[str], invalid: list[str]):
+    item = {"id": "example", "slot": {"format": kind}, "key": key}
+    machine = {"methods": ["eliminate", "substitute"], "accepted_forms": invalid}
+    with pytest.raises(checks.CheckFailure, match="example: expected accepted_forms"):
+        checks.check_machine_evidence(item, machine)
+
+
+@pytest.mark.parametrize("methods", [[], ["factor"], ["factor", "factor "]])
+def test_reject_missing_or_repeated_solution_methods(methods: list[str]) -> None:
+    item = {"id": "example", "slot": {"format": "choice-4"}, "key": "B"}
+    with pytest.raises(checks.CheckFailure, match="two distinct"):
+        checks.check_machine_evidence(item, {"methods": methods, "accepted_forms": []})

@@ -35,14 +35,12 @@ def package_inventory(
     with tempfile.TemporaryDirectory() as temporary:
         work = Path(temporary)
         source = sat_items.plan_source(record, items, base, work / "source", complete=True)
-        plan_hash = hashlib.sha256((source / "plan.json").read_bytes()).hexdigest()
         compiled_digest = versioned.compile_plan(source, work / "package")
         files = {
-            f"package/{p.relative_to(work / 'package').as_posix()}": sha256(p)
-            for p in (work / "package").rglob("*")
-            if p.is_file()
+            path.relative_to(work).as_posix(): sha256(path)
+            for path in work.rglob("*")
+            if path.is_file()
         }
-        files["source/plan.json"] = plan_hash
         return compiled_digest, files
 
 
@@ -66,6 +64,8 @@ def read_proof(path: Path) -> dict[str, str]:
             digest, name = line.split("  ", 1)
         except ValueError as error:
             raise ValueError(f"malformed proof line in {path}") from error
+        if Path(name).is_absolute() or ".." in Path(name).parts or name != Path(name).as_posix():
+            raise ValueError(f"invalid proof path in {path}")
         if name in result or len(digest) != 64 or any(c not in "0123456789abcdef" for c in digest):
             raise ValueError(f"invalid or duplicate proof entry {name}")
         result[name] = digest
@@ -121,6 +121,11 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         problems = sat_evidence.check_checks(record, check_data)
         if problems:
             raise ValueError(f"{name} checks validation failed: {problems[0]}")
+        rounds = check_data["rounds"]
+        if not rounds or {
+            r["id"]: r["hash"] for r in rounds[-1]["covered_items"]
+        } != item_hashes:
+            raise ValueError(f"{name}: missing or stale item review")
         compiled_digest, package_files = package_inventory(record, items, base)
         packages[name] = package_files
         slots = sat_items.reservations(record)
@@ -151,16 +156,16 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         raise ValueError("unexpected authored item total")
     review_files = sorted((root / REVIEWS).glob("sat-*/**/*"))
     review_files = [
-        p for p in review_files if p.is_file() and p.suffix in {".yaml", ".json", ".md"}
+        p for p in review_files if p.is_file() and p.suffix in {".yaml", ".json", ".md", ".sha256"}
     ]
     evidence = [entry(p, root) for p in review_files]
     for name in FORMS:
         proof_path = root / REVIEWS / name / "proof.sha256"
         proof = read_proof(proof_path)
         expected = packages[name]
-        prefixed = {f"package/{p.removeprefix('package/')}": d for p, d in expected.items()}
-        # Historical proof records bind the complete package bytes; retain their package namespace.
-        if any(proof.get(key) != digest for key, digest in prefixed.items()):
+        if proof.keys() != set(expected) | expected_pdfs():
+            raise ValueError(f"{name}: incomplete or unexpected proof inventory")
+        if any(proof.get(key) != digest for key, digest in expected.items()):
             raise ValueError(f"{name}: proof.sha256 does not match freshly compiled package")
         if artifacts is not None:
             check_artifacts(artifacts / name, proof)
@@ -194,6 +199,9 @@ def build_manifest(root: Path = ROOT, artifacts: Path | None = None) -> dict[str
         "forms": forms,
         "reviews": evidence,
         "screen": entry(root / BATCH / "screen.yaml", root),
+        "study_map": entry(root / BATCH / "study-map.md", root),
+        "drill_sources": entry(root / REVIEWS / "study/drills/sources.sha256", root),
+        "drill_print": entry(root / REVIEWS / "study/drills/print.sha256", root),
         "study_sources": entry(root / REVIEWS / "study/sources.sha256", root),
         "study_print": entry(root / REVIEWS / "study/print.sha256", root),
     }

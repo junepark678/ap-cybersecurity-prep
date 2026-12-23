@@ -40,3 +40,9 @@ def test_artifact_check_rejects_missing_and_changed_files(tmp_path: Path) -> Non
     path.write_bytes(b"changed")
     with pytest.raises(ValueError, match="changed proof file"):
         check_artifacts(tmp_path / "sat-1", {"package/plan.js": digest})
+
+
+def test_manifest_matches_all_accepted_sources_and_print_inventories() -> None:
+    from sat_bank_manifest import main
+
+    assert main([]) == 0

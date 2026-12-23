@@ -123,6 +123,25 @@ def _chunks(form: str) -> dict[str, dict[str, Any]]:
     return found
 
 
+def check_machine_evidence(item: dict[str, Any], machine: dict[str, Any]) -> None:
+    """Enforce the ledger contract independently of the per-question checker's output."""
+    name = item["id"]
+    methods = {method.strip() for method in machine["methods"] if method.strip()}
+    need(len(methods) >= 2, f"{name}: two distinct solution methods required")
+    expected = set()
+    if item["slot"]["format"] == "spr":
+        for entry in item["key"]:
+            value = lib.parse(entry)
+            need(value is not None, f"{name}: invalid numeric key {entry!r}")
+            expected.update(lib.forms_of(value))
+        need(bool(expected), f"{name}: no accepted numeric entries")
+    actual = machine["accepted_forms"]
+    need(
+        len(actual) == len(expected) and set(actual) == expected,
+        f"{name}: expected accepted_forms {sorted(expected)}, found {actual}",
+    )
+
+
 def records(form: str) -> dict[str, dict[str, Any]]:
     need(form in FORM_IDS, f"unknown form {form!r}")
     checked = _chunks(form)
@@ -133,6 +152,8 @@ def records(form: str) -> dict[str, dict[str, Any]]:
     missing = expected - set(checked)
     need(not unknown, f"unknown checker IDs: {sorted(unknown)}")
     need(not missing, f"missing Math checker coverage: {sorted(missing)}")
+    for name in sorted(expected):
+        check_machine_evidence(items[name], checked[name])
     return {name: checked[name] for name in sorted(expected)}
 
 

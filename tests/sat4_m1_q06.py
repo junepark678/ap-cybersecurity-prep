@@ -144,7 +144,6 @@ def q08(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"roots {roots[0]}, {roots[1]}; greater is {roots[1]}",
         ["factor quadratic", "quadratic formula"],
-        [roots[1]],
     )
 
 

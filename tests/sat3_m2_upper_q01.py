@@ -67,7 +67,6 @@ def check_q01(i: dict[str, Any]) -> dict[str, Any]:
 
 
 def check_q02(i: dict[str, Any]) -> dict[str, Any]:
-    need(i.get("accepted_forms", []) == [], "choice item must have no accepted forms")
     y, a, b, total = inputs(
         i,
         "y",
@@ -105,12 +104,11 @@ def check_q02(i: dict[str, Any]) -> dict[str, Any]:
         "reference arithmetic differs",
     )
     return record(
-        "exact", "substitution and isolation", ["substitution", "equation verification"], [x]
+        "exact", "substitution and isolation", ["substitution", "equation verification"]
     )
 
 
 def check_q03(i: dict[str, Any]) -> dict[str, Any]:
-    need(i.get("accepted_forms", []) == [], "choice item must have no accepted forms")
     hyp, num, den = inputs(
         i,
         "hyp",
@@ -160,7 +158,6 @@ def check_q03(i: dict[str, Any]) -> dict[str, Any]:
         "exact",
         "sine ratio and source triangle",
         ["ratio scaling", "Pythagorean sides"],
-        [opposite],
     )
 
 
