@@ -128,16 +128,19 @@ def check_q03(i: dict[str, Any]) -> dict[str, Any]:
     ab2 = sum((pts["B"][j] - pts["A"][j]) ** 2 for j in (0, 1))
     ac2 = sum((pts["C"][j] - pts["A"][j]) ** 2 for j in (0, 1))
     bc2 = sum((pts["B"][j] - pts["C"][j]) ** 2 for j in (0, 1))
-    need((ab2, ac2, bc2) == (100, 36, 64) and ac2 + bc2 == ab2, "graphic is not 6-8-10")
-    opposite = Fraction(hyp * num, den)
-    need((hyp, num, den, opposite) == (10, 4, 5, 8), "sine calculation differs")
     need(
-        Fraction(2) == hyp / den and Fraction(14) == hyp + num and Fraction(5) == den,
+        (ab2, ac2, bc2) == (400, 144, 256) and ac2 + bc2 == ab2,
+        "graphic is not a scaled 3-4-5 triangle",
+    )
+    opposite = Fraction(hyp * num, den)
+    need((hyp, num, den, opposite) == (20, 4, 5, 16), "sine calculation differs")
+    need(
+        Fraction(4) == hyp / den and Fraction(24) == hyp + num and Fraction(5) == den,
         "wrong answers differ",
     )
     opts = numeric_options(i)
     need(
-        opts == {"A": Fraction(2), "B": Fraction(5), "C": Fraction(8), "D": Fraction(14)},
+        opts == {"A": Fraction(4), "B": Fraction(5), "C": Fraction(16), "D": Fraction(24)},
         "options differ",
     )
     keyed(i, [k for k, v in opts.items() if v == opposite])
@@ -167,10 +170,10 @@ def check_q04(item: dict[str, Any]) -> dict[str, Any]:
         ],
     )
     margin = isqrt(int(a * a + b * b))
-    need(margin * margin == a * a + b * b and margin == 13, "combined margin is not exact")
+    need(margin * margin == a * a + b * b and margin == 25, "combined margin is not exact")
     answer = diff - margin
     need(
-        answer == 17 and (diff - margin) < diff < (diff + margin), "lower endpoint is inconsistent"
+        answer == 15 and (diff - margin) < diff < (diff + margin), "lower endpoint is inconsistent"
     )
     options = numeric_options(item)
     keyed(item, [k for k, value in options.items() if value == answer])
@@ -190,7 +193,7 @@ def check_q04(item: dict[str, Any]) -> dict[str, Any]:
     return record(
         "exact",
         "Pythagorean combination of margins, then subtract from estimate",
-        ["square root of sum of squares", "5-12-13 right triangle"],
+        ["square root of sum of squares", "integer square-root of squared margins"],
     )
 
 

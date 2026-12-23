@@ -30,37 +30,36 @@ fingerprint:
   direction: find-opposite-side
 stem:
 - type: paragraph
-  text: In the figure, triangle \(ABC\) is right at \(C\), and its hypotenuse is 10 units. If \(\sin A=4/5\),
+  text: In the figure, triangle \(ABC\) is right at \(C\), and its hypotenuse is 20 units. If \(\sin A=4/5\),
     what is the length, in units, of the side opposite angle \(A\)?
 - type: figure
 rationale:
 - type: paragraph
   text: 'Choice C is correct. For angle A, sine is opposite divided by hypotenuse. Let the opposite side
-    have length s. Then s/10 = 4/5, so s = 10(4/5) = 8 units. This is consistent with the displayed right
-    triangle: its sides can be 6, 8, and 10.'
+    have length s. Then s/20 = 4/5, so s = 20(4/5) = 16 units.'
 - type: paragraph
-  text: 'Choice A is incorrect. Divides the hypotenuse by the denominator and ignores the numerator: 10/5
-    = 2.'
+  text: 'Choice A is incorrect. Divides the hypotenuse by the denominator and ignores the numerator: 20/5
+    = 4.'
 - type: paragraph
   text: Choice B is incorrect. Reports the denominator of the sine ratio as the side length, without scaling
     the ratio by the hypotenuse.
 - type: paragraph
   text: 'Choice D is incorrect. Adds the numerator to the hypotenuse instead of taking that fraction of
-    it: 10 + 4 = 14.'
+    it: 20 + 4 = 24.'
 distractors:
 - option: A
   error: uses-only-denominator
-  note: 'Divides the hypotenuse by the denominator and ignores the numerator: 10/5 = 2.'
+  note: 'Divides the hypotenuse by the denominator and ignores the numerator: 20/5 = 4.'
 - option: B
   error: reports-denominator
   note: Reports the denominator of the sine ratio as the side length, without scaling the ratio by the
     hypotenuse.
 - option: D
   error: adds-numerator-to-hypotenuse
-  note: 'Adds the numerator to the hypotenuse instead of taking that fraction of it: 10 + 4 = 14.'
+  note: 'Adds the numerator to the hypotenuse instead of taking that fraction of it: 20 + 4 = 24.'
 skeleton: Use the sine ratio and the hypotenuse to find the side opposite the marked acute angle.
 params:
-  hyp: 10
+  hyp: 20
   num: 4
   den: 5
 task: what is the length, in units, of the side opposite angle \(A\)?
@@ -75,15 +74,15 @@ bindings:
   at: segments.ab.label
   text: <<hyp>>
 options:
-  A: '2'
+  A: '4'
   B: '5'
-  C: '8'
-  D: '14'
+  C: '16'
+  D: '24'
 key: C
 figure:
   spec: figures/sat-3-m2-upper-q03.fig.yaml
   svg: figures/sat-3-m2-upper-q03.svg
   alt: 'Diagram: Right triangle ABC. It shows 3 labelled points, 3 segments and 2 marked angles.'
   long_description: The labelled points are A, B and C. The segments form the closed outline ABC. Segment
-    AB is labelled 10. Segment AC has no label. Segment BC has no label. Angle ACB is marked as a right
+    AB is labelled 20. Segment AC has no label. Segment BC has no label. Angle ACB is marked as a right
     angle. Angle BAC is marked with an arc.
