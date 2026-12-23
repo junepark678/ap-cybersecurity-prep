@@ -39,6 +39,19 @@ def q01(item: dict[str, Any] | None = None) -> dict[str, Any]:
     svg = (BASE / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG disagrees with graph spec")
     checks.need(spec["curves"][0]["expr"] == f"(x+{h})^{power}-{k}", "graph expression differs")
+    curve = spec["curves"][0]
+    checks.need(
+        spec["window"] == {"x": [-5, 2], "y": [-12, 16]}
+        and curve["domain"] == [-5, 2]
+        and curve["label"]["x"] == "-4"
+        and curve["label"]["y"] == "10",
+        "graph window or label placement changed",
+    )
+    checks.need(
+        abs(float(curve["label"]["x"])) >= 3
+        and abs(float(curve["label"]["y"]) - (-1)) >= 8,
+        "curve label collides with the requested intercept",
+    )
     value = (xval + h) ** power - k
     checks.need((h, power, k, xval, value) == (3, 2, 10, 0, -1), "quadratic changed")
     opts = checks.numeric_options(item)
