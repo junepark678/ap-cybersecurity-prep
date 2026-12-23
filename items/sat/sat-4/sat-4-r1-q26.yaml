@@ -75,7 +75,7 @@ distractors:
     change.
 - option: B
   error: missing-location-and-endpoint
-  note: This gives the duration and reduction but omits the pilot's location and the final amount.
+  note: The notes report 84 kilograms at the start and 51 kilograms at the end of the pilot; they do not say that the 33-kilogram reduction occurred anew each week. This also omits the pilot’s location and final amount.
 - option: C
   error: unsupported-link-and-outcome
   note: The notes do not connect courtyard availability to the pilot, and this sentence omits the measured
