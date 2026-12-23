@@ -30,7 +30,7 @@ fingerprint:
   direction: read-output
 stem:
 - type: paragraph
-  text: The graph shows the decreasing branch of a downward-opening parabola. What is the output when x equals −2.5?
+  text: The marked point lies on the decreasing part of the downward-opening parabola. What is the output when x equals −2.5?
 - type: figure
 rationale:
 - type: paragraph
@@ -51,7 +51,7 @@ distractors:
 - option: B
   error: misreads-grid-step
   note: Counts one grid interval below the marked height of 9.
-skeleton: Read the output of a function from a marked point on a decreasing parabola branch.
+skeleton: Read the output at a marked point on the decreasing part of a downward-opening parabola.
 params:
   h: 3.5
   k: 10
@@ -60,7 +60,7 @@ params:
 task: What is the output when x equals −2.5?
 bindings:
 - in: stem
-  text: The graph shows the decreasing branch of a downward-opening parabola. What is the output when x equals <<xq>>?
+  text: The marked point lies on the decreasing part of the downward-opening parabola. What is the output when x equals <<xq>>?
 - in: figure
   at: curves.f.expr
   text: -(x+<<h>>)^<<power>>+<<k>>

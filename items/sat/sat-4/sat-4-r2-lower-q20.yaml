@@ -23,53 +23,45 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: subject-verb-agreement
-  concept: plural-researchers-map-analysis
-  evidence_kind: present-tense
-  direction: verb-number
+  task_shape: passive-participle
+  concept: regular-past-participle-after-passive-auxiliary
+  evidence_kind: past-tense-passive
+  direction: verb-form
 passage:
   kind: text
   paragraphs:
-  - A local-history project compares two maps of the same harbor, one printed in 1890 and another
-    in 1910. The older map marks a customs house near the wharf; the later one shows a new rail
-    spur beside it. Each week, two student researchers ______ the map legends and compare the labels
-    for nearby streets. Their notes distinguish features printed on the maps from details mentioned
-    only in later recollections. A historian cautions that a map can record planned construction
-    without proving that the work was completed. The class will present its findings with both maps
-    displayed side by side.
+  - A local history exhibit displays two maps of the harbor from different years. Before the exhibit
+    opened, the later map was ______ to show the newly built rail spur. A caption explains when the
+    addition appeared on the map.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: inspects
-  B: inspecting
-  C: inspect
-  D: is inspecting
+  A: revise
+  B: revising
+  C: revised
+  D: revises
 key: C
 support:
   quotes:
-  - two student researchers ______ the map legends and compare the labels for nearby streets.
-  convention: subject-verb-agreement
+  - the harbor map was ______ to show the newly built rail spur.
+  convention: passive-verb-form
 rationale:
 - type: paragraph
-  text: Choice C is correct. The plural subject ‘two student researchers’ takes the base-form present
-    verb ‘inspect,’ parallel to ‘and compare.’
+  text: Choice C is correct. The passive construction ‘was revised’ uses the past participle ‘revised’ after the auxiliary ‘was.’
 - type: paragraph
-  text: Choice A is incorrect. The plural subject ‘two student researchers’ takes ‘inspect,’ not
-    ‘inspects.’
+  text: Choice A is incorrect. ‘Revise’ is the base form and does not complete the passive construction after ‘was.’
 - type: paragraph
-  text: Choice B is incorrect. The clause needs a finite verb; ‘inspecting’ alone cannot serve as
-    its predicate.
+  text: Choice B is incorrect. ‘Revising’ is a present participle, not the past participle required after ‘was.’
 - type: paragraph
-  text: Choice D is incorrect. The singular auxiliary ‘is’ does not agree with the plural subject
-    ‘two student researchers.’
+  text: Choice D is incorrect. ‘Revises’ is a present-tense form, not the past participle needed after ‘was.’
 distractors:
 - option: A
-  error: agreement-number
-  note: The plural subject ‘two student researchers’ takes ‘inspect,’ not ‘inspects.’
+  error: base-form-after-passive-auxiliary
+  note: ‘Revise’ is the base form and does not complete the passive construction after ‘was.’
 - option: B
-  error: nonfinite-verb-form
-  note: The clause needs a finite verb; ‘inspecting’ alone cannot serve as its predicate.
+  error: present-participle-instead-of-past-participle
+  note: ‘Revising’ is a present participle, not the past participle required after ‘was.’
 - option: D
-  error: auxiliary-agreement
-  note: The singular auxiliary ‘is’ does not agree with the plural subject ‘two student researchers.’
+  error: present-tense-instead-of-past-participle
+  note: ‘Revises’ is a present-tense form, not the past participle needed after ‘was.’

@@ -191,7 +191,7 @@ def q05(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "The graph shows the decreasing branch of a downward-opening parabola. "
+                "The marked point lies on the decreasing part of the downward-opening parabola. "
                 "What is the output "
                 "when x equals <<xq>>?",
             ),
