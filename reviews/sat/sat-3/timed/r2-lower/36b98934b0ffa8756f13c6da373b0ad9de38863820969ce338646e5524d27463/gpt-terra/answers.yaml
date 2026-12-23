@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 909a2f36c83df0a48f162b79578a3805cca8f8daf27aefac3607240d27b0b24c
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "The nesting difference suggests continuous cover made the first habitat more appealing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "The schedule frees her evenings, so she regards it as liberating."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Recording both sides without the clerk’s judgment makes the account impartial."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Repeated related shapes create cohesion across otherwise varied tiles."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The unchanged setting is described through different details and attention."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "The passage moves from a single sensor’s limitation to added sensors and improved forecasts."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "Both historians explicitly recognize that the circles provided small loans."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The keeper rang once and vendors emerged with wrapped bundles while rain continued."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "The historian attributes the difference possibly to the surveyors’ distinct sources."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Treated pots gained less weight in this test; performance in wet moving soil remains untested."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "The difference is 0.7 tens, or 7 residents."
+  elapsed_seconds: 10
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "The long-light measurements exceed short-light measurements at day 4 and every later recorded day."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "Keeping a hand on the doorknob and asking about others suggests possible apprehension."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "The warm jars softened faster under the controlled conditions, but field performance was not tested."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "The quoted word identifies the subject and needs no intervening punctuation."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The question mark belongs inside the closing quotation mark for the quoted question."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The comma and which introduce a nonrestrictive clause explaining the comparison."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "B"
+  reasoning: "The parenthetical although clause needs a closing comma before the main verb."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "D"
+  reasoning: "The singular subject index takes places."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Past perfect expresses planting completed by the station’s reopening."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "C"
+  reasoning: "Comparing parallels checking after the repeated preposition by."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "C"
+  reasoning: "Consequently signals the result of adding both searchable tags."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "A"
+  reasoning: "The nearest-inlet pair exemplifies the pattern reported in every pair."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "D"
+  reasoning: "Even so contrasts the useful interior lever with the remaining exterior bottleneck."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A gives the opening location and year along with the resident-donated first collection."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B identifies the air channels remaining open during flooding."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D includes the ridge east of town, river-to-reservoir route, and steam pump."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

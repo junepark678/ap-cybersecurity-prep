@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The teaching case, the town of Tarrow, its mayor and its water law are invented for this form; no historical account or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the transition choices, explanation and distractor notes to clarify the argument structure.
+    GPT-6 Luna wrote shared directions (#517).
   registered:
     settings:
     - Tarrow
@@ -36,7 +37,7 @@ passage:
   - In a teaching case about the invented town of Tarrow, popular accounts credit the wording of the town's clean-water law specifically to the mayor's 1891 speech. Council minutes show that a committee approved a draft in 1889 and that no substantive textual changes were recorded after the speech. Still, the speech was widely admired, and the council passed the law three months later, apparent evidence for that popular account. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition and supporting inference?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: "Nevertheless, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."
   B: "Therefore, those facts establish only that the speech was admired and preceded the vote; they do not show that it shaped the law's wording."

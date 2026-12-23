@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: 798163b57c8a860db8541c680aedc08c2fd2cf4b071362ba8abe219ce71077e7
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "A gentle treatment can remove grime while protecting the easily softened pigment."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Corroborative precisely describes how the mural confirms the same three names recorded in the ledger."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "Moss that loses most of its water yet resumes growth after gradual rewatering tolerates drying. Sudden soaking damages it."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "Reconstructing the lost balcony according to its prior design restores that feature."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The detour gets the courier to town, but the meeting may already have taken place."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "C"
+  reasoning: "The passage moves from crowding and differing opinions to a trial and weekend adoption."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "The ecologists allow releases only where effects on other insects can be tracked."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The storm damage explains the early ending. The audience dispute and records provide supporting details."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "B limits the no-dissent finding to voters and leaves petition dates and authors unspecified."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "A"
+  reasoning: "Randomization and constant handling isolate the effect of folder type."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "A"
+  reasoning: "Daily leads 20 to 18 near the window. Pooled totals favor every third day by 31 to 25."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "C"
+  reasoning: "68−32 and 71−35 are both 36 percentage points. The simultaneous form change complicates causal attribution."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "D"
+  reasoning: "The later correction suggests a revision, but the note leaves its applicability to other performances open."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "D links specialist review to the missing topic labels and accounts for searchable originals and unchecked badges."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "B"
+  reasoning: "A comma closes the attribution within one continuous quoted sentence."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "C"
+  reasoning: "In a full month-day-year date within the sentence, commas surround the year."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "Who is the subject of had traced. Paired commas set off the intervening after phrase."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 18
+  answer: "D"
+  reasoning: "The complete introductory clause takes a colon before the list of actions defining the protocol."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "The unreal past condition paired with might have moved takes had run."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "Midway through a hypothetical current talk requires would be presenting. The singular director takes is reviewing."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 21
+  answer: "D"
+  reasoning: "The nearer subjects in the two neither-or constructions are singular label and plural plots, requiring records and show."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Specifically introduces the precise point of agreement and the unresolved issue of navigability."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "The newly affordable stops made collecting advance deposits possible, a consequence."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "A"
+  reasoning: "A recovery at 34 meters gives an example exceeding the 30-meter threshold."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "Accordingly signals the conclusion drawn from both patterns of width and sustain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "B preserves the hole frequencies, the possible lower tone, and uncertainty about intent."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C reports the controlled equipment and duration, lower count and species shifts, and absence of a causal finding."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

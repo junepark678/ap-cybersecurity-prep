@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: summarize-main-point
   concept: shared-date-notebook-display-and-departure-labels
@@ -33,7 +32,7 @@ passage:
   - A conservator compared two plans for displaying field notebooks. One opened each to a page its expedition leader had chosen; the other opened every notebook to the same date. Letters show leaders chose pages from different stages of their work, and a visitor survey found comparisons difficult when notebooks covered different periods. The curator chose the shared date and labeled each notebook with its leader’s departure date; the dates differ.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the passage?
+  text: "Which choice best summarizes the passage’s central idea?"
 options:
   A: The curator used each leader’s selected page to compare the expeditions and labeled those pages with their selection dates.
   B: The curator aligned notebooks to a shared calendar date to compare the same elapsed stage and labeled each expedition’s start date.

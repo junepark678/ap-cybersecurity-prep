@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: notes-synthesis
   concept: rainfall-pathways-and-shade-cooling
@@ -37,8 +36,7 @@ passage:
   - Several local trees produce small berries eaten by birds.
 stem:
 - type: paragraph
-  text: Which choice most effectively combines relevant information from the notes to explain how
-    street trees both manage rainfall and affect pavement temperature?
+  text: "Which version draws on the notes most effectively to explain how street trees both manage rainfall and affect pavement temperature?"
 options:
   A: Tree roots help rain soak into soil, while several local trees produce berries that birds eat.
   B: Trees intercept rain, roots help it soak into soil, and shade can keep pavement cooler.

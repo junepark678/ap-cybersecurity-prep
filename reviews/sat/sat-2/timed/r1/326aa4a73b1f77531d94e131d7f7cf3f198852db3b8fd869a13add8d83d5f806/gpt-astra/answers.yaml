@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: cfab91ec6519a6ebe8dcbaa24f5cf6936d3d9f63df4ebf8d301270b34ab03deb
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "An equal chance for each vendor makes access equitable."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "A"
+  reasoning: "Preparing the gate and planting bulbs in anticipation of a visitor suggest deliberate intent."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "Attenuated means reduced in intensity, matching the reductions of 18 and 4 units."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "C"
+  reasoning: "Testing few atmospheric conditions restricts generalization of the findings."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "B"
+  reasoning: "The materials support attribution, but uncertainty about the signature warrants a qualification."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "She reunites the cup and saucer, then expresses care by asking whether her brother has eaten."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "B"
+  reasoning: "Relabeling preceded tray grouping. Records established origin, while the curator compared the wings visually."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "Text 2 finds wind conditions affect reliability, supporting wind measurement before relocation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "B"
+  reasoning: "Repeated stops and prolonged silence emphasize how difficult and slow the crossing feels."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "D"
+  reasoning: "Increases with presenters despite unchanged hours support a plausible alternative explanation."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "C"
+  reasoning: "Shoreline-following saves 12, 17 and 8 minutes at the respective sites."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Daily minus larger doses gives 82−68, 68−54, 55−43 and 46−32, or 14, 14, 12 and 14 mL."
+  elapsed_seconds: 6
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "C"
+  reasoning: "Waiting and patient suggest expectation, consistent with making the orchard seem less empty."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "A"
+  reasoning: "The shared issue and seasons permit comparison of reporting across different election rules."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "Cover placement increases visibility, but the reports show no clear change in boardings."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "B"
+  reasoning: "The introductory phrase beginning with Before takes a comma before the main clause."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "The comma sets off a baker as an appositive, matching the earlier role and occupation pairs."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The nonessential which clause requires paired commas, leaving the window frames as the main structure."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "C"
+  reasoning: "I is the subject form needed as part of the compound subject of counted."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The curator performs the checking, and A supplies a complete clause without a comma splice."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "A"
+  reasoning: "The inverted subject two interviews is plural and takes are."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "A"
+  reasoning: "Conversion was completed before the past comparison began, requiring the past perfect passive."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Therefore introduces an inference from rail arrivals appearing only after the line opened."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "The second adhesive lifted cleanly and met the trial minimum, so accordingly introduces the resulting choice."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "D"
+  reasoning: "D connects access through scans to the protection of the fragile original in storage."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "A states the oral history purpose and both free ways to access the archive."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "D"
+  reasoning: "D pairs what restoration revealed with what guides say remains uncertain."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

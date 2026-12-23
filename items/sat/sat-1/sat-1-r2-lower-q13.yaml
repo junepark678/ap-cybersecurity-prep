@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the festival and the two siblings are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the festival and the two siblings are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     people:
     - Soren
@@ -35,9 +35,9 @@ passage:
   - When the lantern festival began, Soren searched the crowd for his sister, who had promised to meet him by the fountain in the square. He found only her blue scarf folded on the stone rim, with a paper cup of cider beside it, still steaming. Soren looked at the cup and concluded that his sister ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Select the inference that completes the text most plausibly."
 options:
-  A: had stepped away only a moment earlier and would soon return.
+  A: had been at the fountain only a short time earlier.
   B: had forgotten the festival and gone home without him.
   C: had left the square hours ago and was not coming back.
   D: had never intended to meet him by the fountain at all.
@@ -47,7 +47,7 @@ support:
   - a paper cup of cider beside it, still steaming
 rationale:
 - type: paragraph
-  text: Choice A is correct. Her scarf is folded at the agreed meeting place and her cider is still steaming, which together make it most likely that she set them down only minutes earlier and meant to come back.
+  text: Choice A is correct. Her scarf is folded at the agreed meeting place and her cider is still steaming, which together make it most likely that she set them down only minutes earlier.
 - type: paragraph
   text: Choice B fits the clues poorly, since someone who went home would be unlikely to leave her scarf and her drink at the fountain. Choice C fits poorly with the steaming cider, which was poured recently. Choice D fits poorly with her promise to meet him there and with the belongings left at the spot.
 distractors:

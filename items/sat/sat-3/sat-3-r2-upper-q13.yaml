@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     people: [Selma]
 fingerprint:
@@ -39,7 +38,7 @@ passage:
     looked from above before they decided whether to buy it. This suggests that Selma recognized ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Which choice most logically completes the text?"
 options:
   A: buyers' view of the bowl from above could affect their judgment of the repair.
   B: the bowl's exterior glaze was too vivid for visitors to assess.

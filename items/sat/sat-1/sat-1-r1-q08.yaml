@@ -16,7 +16,7 @@ slot:
 provenance:
   author: {model: claude-sonnet-5-5, family: claude}
   original: true
-  statement: Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. Both texts, the songbook and the three people are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 clarified the wording for #517."
   registered:
     settings: [Harlow Valley]
     objects: [Harlow Valley songbook]
@@ -37,11 +37,11 @@ passage:
         - "Reviewing Voss's edition, the critic Dev Aldous writes that an edition's first duty is to the people who sang the songs rather than to those who will sing them next. Calloway's odd spellings, he points out, are the only surviving trace of how those people spoke a century and a half ago. Replace them, he warns, and that trace is gone from the printed page for good."
 stem:
   - type: paragraph
-    text: "Based on the texts, how would Dev Aldous most likely respond to Marit Voss's reason for replacing Ines Calloway's spellings?"
+    text: "How would Dev Aldous answer Marit Voss’s claim that unfamiliar spellings may discourage choirs from learning the songs?"
 options:
   A: He would agree that choirs deserve first consideration and add that old spellings should be modernised in modern editions.
   B: He would deny that choirs ever stumble over unfamiliar spellings and say that the new edition solves a problem that does not exist.
-  C: He would allow that standard spellings help singers but hold that this benefit ranks below preserving how the original singers spoke.
+  C: He would argue that even if standard spellings help choirs, preserving evidence of the original singers’ speech matters more.
   D: He would agree that preserving how the original singers spoke comes first and charge Voss with replacing the spellings only to make the new edition cheaper to print.
 key: C
 support:
@@ -50,7 +50,7 @@ support:
     - gone from the printed page for good
 rationale:
   - type: paragraph
-    text: "Choice C is correct. Text 1 gives Voss's reason: a choir reading at sight stumbles over unfamiliar spellings, so standard ones help singers. Text 2 does not answer that reason directly; it says an edition's first duty is to the people who sang the songs rather than to those who will sing them next, and that replacing Calloway's spellings loses the only trace of how those people spoke. Putting the two together, Aldous would count the benefit to singers as real but rank it below preserving that record."
+    text: "Choice C is correct. Text 1 gives Voss's reason: a choir reading at sight stumbles over unfamiliar spellings, so standard ones help singers. Text 2 does not answer that reason directly; it says an edition's first duty is to the people who sang the songs rather than to those who will sing them next, and that replacing Calloway's spellings loses the only trace of how those people spoke. Even if Voss is right that unfamiliar spellings can discourage choirs, Aldous would rank that concern below preserving the record of how the original singers spoke."
   - type: paragraph
     text: "Choice A reverses the ranking in Text 2, which puts the original singers before the singers of the future. Choice B denies Voss's observation about choirs, which Text 2 never disputes. Choice D shares Aldous's priority but misstates Voss's reason: Text 1 says she replaced the spellings because choirs stumble over them, and neither text mentions the cost of printing."
 distractors:

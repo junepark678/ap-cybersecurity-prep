@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the reefs and every count in the graph are invented for this form; no survey, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the question, distractors and explanations while retaining the original data and task.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the reefs and every count in the graph are invented for this form; no survey, data set or published text was consulted, quoted or adapted."
 fingerprint:
   task_shape: choose-data-to-support-hypothesis
   concept: protection-and-reef-size
@@ -33,7 +32,7 @@ passage:
   - Marine ecologists studying patch reefs off a coastline hypothesized that a ban on fishing raises the number of fish species a reef supports, and that the gain is larger on bigger reefs, which offer more places to hide and feed. To test the idea, they counted the species on small, medium and large reefs inside a protected area and on reefs of the same three sizes in nearby open waters, then compared the averages.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the ecologists' hypothesis?
+  text: "Comparing the increases between adjacent reef sizes within each series, which graph evidence supports the ecologists’ hypothesis?"
 figure:
   spec: figures/sat-1-r1-q13.fig.yaml
   svg: figures/sat-1-r1-q13.svg

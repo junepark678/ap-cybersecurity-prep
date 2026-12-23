@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the beekeeper and every count in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the beekeeper and every count in the graph are invented for this form; no field study, data set or published text was consulted, quoted or adapted."
 fingerprint:
   task_shape: choose-data-to-support-hypothesis
   concept: sun-and-early-foraging
@@ -33,7 +32,7 @@ passage:
   - A beekeeper wondered whether sunlight on a hive's entrance affects how many bees leave it to forage. She set up two hives of the same size, one in full morning sun and one in shade, and counted the bees that left each hive during a 10-second period at eight times of day. She hypothesized that in the early morning the sunny hive would send out more foragers than the shaded hive, while at midday the two hives would send out equal numbers. The graph shows the sunny hive as a solid line with filled circles and the shaded hive as a dashed line with open circles.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the beekeeper's hypothesis?
+  text: "Which graph evidence supports both parts of the beekeeper’s hypothesis: more early foragers from the sunny hive and equal midday counts?"
 figure:
   spec: figures/sat-1-r2-lower-q11.fig.yaml
   svg: figures/sat-1-r2-lower-q11.svg

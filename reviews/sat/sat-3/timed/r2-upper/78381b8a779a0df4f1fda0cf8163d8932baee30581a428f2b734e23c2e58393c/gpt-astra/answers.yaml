@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: d0d1df11ac0f27faf0a19f5543e28cd67b68fe47a942083fea04074415972dcc
+signature:
+  model: gpt-6.3-astra
+  blind: true
+answers:
+- number: 1
+  answer: "D"
+  reasoning: "Favorable early results with more testing needed justify calling the film promising."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 2
+  answer: "C"
+  reasoning: "Her behavior implies feelings she dismisses verbally, revealing character indirectly and subtly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "B"
+  reasoning: "The two kinds of evidence differ in geographic coverage, making the resulting account uneven."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 4
+  answer: "B"
+  reasoning: "Each piece was commissioned to match particular production needs, making it bespoke."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "C"
+  reasoning: "The passage introduces an heirloom key and then describes how it opens the chart cabinet after the flood."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 6
+  answer: "A"
+  reasoning: "Initial identification and volume behavior provide baselines for judging both later improvements."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "D"
+  reasoning: "The first plan presents original handwriting, while the second allows handling and comparing copies."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 8
+  answer: "A"
+  reasoning: "The repeated blue room reference also appears on the plan, connecting the letters to the building."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "D"
+  reasoning: "A shared date helps comparison, and the labels show differing departure dates, hence different elapsed times."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 10
+  answer: "B"
+  reasoning: "Six new leaves per treated plant versus four per control directly matches the predicted mean difference."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "B"
+  reasoning: "Changes are +13, −5 and +4, ending at 54, one below the earlier peak of 55."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 12
+  answer: "A"
+  reasoning: "The daily drops are 2, 5, 1 and 3. The largest ends Wednesday, but the final drop grows from 1 to 3."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 13
+  answer: "A"
+  reasoning: "She shows customers the interior seam from above before purchase because that view may influence their assessment."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 14
+  answer: "B"
+  reasoning: "Most moths resumed the hedgerow route when ultraviolet light was blocked, supporting its possible role in circling."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 15
+  answer: "A"
+  reasoning: "A comma after decade sets off the introductory dependent clause from the main clause."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: [{"kind": "clue", "detail": "The immediately preceding sentence already says the curators grouped entries by decade and gives nearly the same purpose, making the insertion conspicuously repetitive."}]
+- number: 16
+  answer: "D"
+  reasoning: "The clause identifying which of two plans will be displayed is restrictive and takes no commas."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "C"
+  reasoning: "A singular appositive explaining the proportion needs commas at both ends."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "A colon introduces the direct question, and paired commas enclose the added description of the clerk."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 19
+  answer: "B"
+  reasoning: "Each cycle takes singular prevents, and the idiom is prevents something from collecting."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "D"
+  reasoning: "The decline occurred before a past reporting point, so the past perfect had declined fits."
+  elapsed_seconds: 5
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "The plural possessive ledgers’ modifies categories, which takes complicate, and singular pattern takes requires."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Still signals that despite incomplete identification, the catalog can describe consistency with the records."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "C"
+  reasoning: "Even so marks the contrast between an expected advantage for the clearing and more calls at the edge."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "Bringing together the directory’s locations and the cards’ sequence gives the ordered stops."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "A"
+  reasoning: "A gives the repeated counting method on fixed blocks and the observed changes by location."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "B"
+  reasoning: "Matched mornings reveal a temporary divergence, while a single storm and absent nutrient data limit causal attribution."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 27
+  answer: "C"
+  reasoning: "C pairs resetting with standing upright and clearing the channel with water flow after storms."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

@@ -1,0 +1,195 @@
+schema_version: 1
+packet_sha256: b6bc81527abe2639d1dbae9df7c8c8fbb2760368e45ef3d603117233db38ffe9
+signature:
+  model: gpt-6.1-terra
+  blind: true
+answers:
+- number: 1
+  answer: "B"
+  reasoning: "She recommends a trial first, so the decision on a second boat should be deferred."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 2
+  answer: "D"
+  reasoning: "Her anticipation and tapping show that the passage has become familiar."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 3
+  answer: "A"
+  reasoning: "The signed matching sketch supports the designer, but the painter is unrecorded and assistants worked from designs."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 4
+  answer: "D"
+  reasoning: "The methods provide different useful temporal and spatial information."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 5
+  answer: "A"
+  reasoning: "He moves from putting it away to teaching a child and then displaying it publicly."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 6
+  answer: "D"
+  reasoning: "Weekend hikers are the recreational users most affected by weekend closures."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 7
+  answer: "C"
+  reasoning: "Orientation helps newcomers but does not offer flexible walk-in work sessions."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 8
+  answer: "C"
+  reasoning: "She fills chips disrupting arcs first and waits to preserve original brushwork at the large gap."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 9
+  answer: "A"
+  reasoning: "The induced increase alone did not slow roots; the trials do not rule out its being required in the salt response."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "hard"
+  issues: []
+- number: 10
+  answer: "C"
+  reasoning: "Seasonal variation in dredging costs with flow supports varying the fee by season."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 11
+  answer: "D"
+  reasoning: "Without untreated comparison maps, the trial cannot establish that the case prevented curling."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 12
+  answer: "B"
+  reasoning: "Fine mist reaches the minimum of 25 at 10 minutes; both return to 28 at 20 minutes."
+  elapsed_seconds: 7
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 13
+  answer: "B"
+  reasoning: "The ratios are about 1.33, 1.82, 1.53, and 1.56; 31 over 17 is greatest."
+  elapsed_seconds: 4
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 14
+  answer: "D"
+  reasoning: "Performing the scenes consecutively can reveal whether their different reactions read clearly."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 15
+  answer: "C"
+  reasoning: "A semicolon joins the two independent clauses."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 16
+  answer: "A"
+  reasoning: "The nonessential relative clause is enclosed in matching commas."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 17
+  answer: "B"
+  reasoning: "A compound verb shares the subject one clerk without a comma splice."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 18
+  answer: "A"
+  reasoning: "The summaries are read side by side, requiring the passive participle read."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 19
+  answer: "A"
+  reasoning: "Recommends that takes the base-form subjunctive apply."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 20
+  answer: "A"
+  reasoning: "The singular noun clause what a transcript preserves takes depends."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 21
+  answer: "B"
+  reasoning: "Future perfect passive describes the cataloging completed before the crates leave."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 22
+  answer: "B"
+  reasoning: "Accordingly introduces a sensible follow-up to the limited thickness test."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 23
+  answer: "D"
+  reasoning: "Even so introduces limitations despite the apparent advantages of framing."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 24
+  answer: "C"
+  reasoning: "However contrasts evidence for one season with the stronger decades-long claim."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 25
+  answer: "B"
+  reasoning: "It states the resemblance and explicitly rejects a conclusion of recent shared ancestry."
+  elapsed_seconds: 3
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []
+- number: 26
+  answer: "A"
+  reasoning: "The bowl serves walking visitors seeking a smaller sample, while the traditional parcel remains."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "medium"
+  issues: []
+- number: 27
+  answer: "A"
+  reasoning: "It connects placement beside relevant scenes to understanding processes through story events."
+  elapsed_seconds: 2
+  time_kind: "measured"
+  blind_band: "easy"
+  issues: []

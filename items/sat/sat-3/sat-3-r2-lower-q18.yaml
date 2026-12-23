@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: embedded-dependent-clause
   concept: embedded-concession-boundaries
@@ -31,12 +30,12 @@ passage:
   kind: text
   paragraphs:
   - The conservator compared recordings from several positions around the old fort. The ridge
-    listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+    listeners, ______ still heard the recovered signal bell, even though a stone passage
     muffled the notes for visitors beside the lower courtyard wall. Recordings from open ground
     confirmed that the bell carried beyond the outer wall.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors
   B: although the signal was faint but recognizable at the ridge and they stood farther from the bell than the courtyard visitors,
@@ -45,7 +44,7 @@ options:
 key: B
 support:
   quotes:
-  - The ridge listeners, ______ still heard the recovered signal bell clearly, even though a stone passage
+  - The ridge listeners, ______ still heard the recovered signal bell, even though a stone passage
     muffled the notes for visitors beside the lower courtyard wall.
   convention: dependent-clause-boundary
 rationale:

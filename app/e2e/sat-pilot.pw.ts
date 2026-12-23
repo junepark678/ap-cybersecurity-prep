@@ -1,26 +1,29 @@
+import { integratedRun } from './support/integrated-run.ts';
+import { checkIntegratedZoom } from './support/integrated-zoom';
 import { readFile } from 'node:fs/promises';
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
-import { pilotRoutes } from './support/sat-pilot-ledger.ts';
+import { integratedSatCandidates, pilotRoutes } from './support/sat-pilot-ledger.ts';
 import { beginPlan, chooseProgram, openReview, promptPane, resumeButton, savedPlans, startSection } from './support/plan-flow';
 import type { PlanSnapshot } from '../src/engine/plan-snapshot';
 
-const form = 'sat-1';
-const title = 'Reading, Writing and Math Practice, form 1';
+const forms = process.env.APCY_INTEGRATED === '1' ? ['sat-1', 'sat-2', 'sat-3', 'sat-4', 'sat-5'] : ['sat-1'];
+const integratedCandidates = process.env.APCY_INTEGRATED === '1'
+  ? integratedSatCandidates(process.env.APCY_CANDIDATE_MANIFEST) : undefined;
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true });
 const figure = (page: Page, name: string) => page.locator(`[data-figure="${name}"]`);
 const snapshot = async (page: Page) => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot;
-const routes = pilotRoutes();
-
-for (const route of routes) {
-  test(`SAT-1 pilot ${route.name}: timed adaptive sitting and complete results`, async ({ page, appUrl }, info) => {
+for (const form of forms) for (const route of pilotRoutes(form)) {
+  const title = `Reading, Writing and Math Practice, form ${form.slice(-1)}`;
+  test(`${form.toUpperCase()} pilot ${route.name}: timed adaptive sitting and complete results`, async ({ page, appUrl, browser }, info) => {
     test.setTimeout(300_000);
     page.setDefaultTimeout(10_000);
     await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
     const revision = process.env.APCY_SAT_REVISION;
-    const planHash = process.env.APCY_SAT_PLAN_HASH;
-    expect(revision).toMatch(/^[0-9a-f]{40}$/);
-    expect(planHash).toMatch(/^[0-9a-f]{64}$/);
+    const candidateId = `sat/1/${form}`;
+    const planHash = integratedCandidates?.[form] ?? process.env.APCY_SAT_PLAN_HASH;
+    expect(revision, `${form} source revision`).toMatch(/^[0-9a-f]{40}$/);
+    expect(planHash, `${form} plan hash`).toMatch(/^[0-9a-f]{64}$/);
     const now = () => page.evaluate(() => Date.now());
     const recovery = { deadline: 0, interruptedAt: 0, resumedAt: 0, liveAt: 0, expiredAt: 0 };
     const moduleIds = route.modules.map(module => module.id);
@@ -34,7 +37,7 @@ for (const route of routes) {
 
     await page.goto(appUrl);
     await chooseProgram(page, 'Reading, Writing and Math');
-    await beginPlan(page, title, 'Standard');
+    await beginPlan(page, integratedCandidates ? `Practice Exam ${form.slice(-1)}` : title, 'Standard', title);
 
     for (const [sectionIndex, module] of route.modules.entries()) {
       if (sectionIndex === 2) {
@@ -44,13 +47,24 @@ for (const route of routes) {
       await expect(page.getByRole('heading', { name: `Section ${sectionIndex + 1}`, exact: true })).toBeFocused();
       await startSection(page);
       await expect(page.getByRole('timer', { name: 'Time remaining' })).toHaveText(`${module.minutes}:00`);
+      if (sectionIndex === 2) {
+        await expect(button(page, 'Calculator')).toBeVisible();
+        await expect(button(page, 'Reference')).toBeVisible();
+        await button(page, 'Reference').press('Enter');
+        await expect(page.getByRole('heading', { name: 'Reference Sheet' })).toBeVisible();
+        await button(page, 'Close reference sheet').press('Enter');
+        await button(page, 'Calculator').press('Enter');
+        await expect(page.getByRole('dialog', { name: 'Calculator' })).toBeVisible();
+        await page.keyboard.press('Escape');
+      }
 
       for (const [itemIndex, item] of module.items.entries()) {
         await expect(promptPane(page)).toHaveAttribute('data-item', item.id);
         presented.push(item.id);
+        if (itemIndex === 0) await checkIntegratedZoom(page);
         if (item.entry !== null) {
           if (item.numeric) await page.getByRole('textbox').fill(item.entry);
-          else await page.locator(`[role="radio"][data-option="${item.entry}"]`).check();
+          else await page.locator(`[role="radio"][data-option="${item.entry}"]`).press('Space');
           answers[item.id] = item.entry;
         } else answers[item.id] = null;
 
@@ -58,6 +72,7 @@ for (const route of routes) {
         if (itemIndex === 1 && sectionIndex === 0) {
           await expect.poll(async () => (await snapshot(page)).state.items[item.id]?.response).toBe(item.entry);
           const before = await snapshot(page);
+          if (integratedCandidates) expect(before.examId).toBe(candidateId);
           expect(before.examHash).toBe(planHash);
           expect(before.options.clockOnExit).toBe('runs');
           expect(before.state.deadline).not.toBeNull();
@@ -72,6 +87,7 @@ for (const route of routes) {
           recovery.resumedAt = await now();
           expect(recovery.resumedAt - recovery.interruptedAt).toBeGreaterThanOrEqual(75_000);
           expect(resumed.id).toBe(before.id);
+          if (integratedCandidates) expect(resumed.examId).toBe(candidateId);
           expect(resumed.examHash).toBe(planHash);
           expect(resumed.state.deadline).toBe(recovery.deadline);
           expect(resumed.state.items).toMatchObject(before.state.items);
@@ -103,6 +119,7 @@ for (const route of routes) {
 
     await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeFocused();
     const saved = await snapshot(page);
+    if (integratedCandidates) expect(saved.examId).toBe(candidateId);
     expect(saved.examHash).toBe(planHash);
     expect(saved.state.visited).toEqual(moduleIds);
     expect(saved.state.locked).toEqual(moduleIds);
@@ -158,16 +175,55 @@ for (const route of routes) {
       await expect(cards.locator('[data-figure="review-outcome"]')).toHaveText(outcomes);
     }
     expect(reviewed).toEqual(presented);
-    expect(new Set(presented).size, 'distinct presented SAT-1 items').toBe(98);
+    expect(presented).toEqual(route.modules.flatMap(module => module.items.map(item => item.id)));
+    expect(new Set(presented).size, `distinct presented ${form} items`).toBe(98);
 
     const expectedQuestionAssets = moduleIds.map(id => `questions/${id}.js`);
     expect(new Set(requests.filter(asset => asset.startsWith('questions/')))).toEqual(new Set(expectedQuestionAssets));
     const unseen = ['r2-lower', 'r2-upper', 'm2-lower', 'm2-upper'].filter(id => !moduleIds.includes(id));
     for (const id of unseen) expect(JSON.stringify(exported)).not.toContain(id);
 
-    await info.attach('sat-1-pilot-evidence', {
-      body: JSON.stringify({ route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
-        revision, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
+    if (integratedCandidates && form === 'sat-1' && route.name === 'lower-lower') {
+      await button(page, 'Back to Home').press('Enter');
+      const storedBefore = await snapshot(page);
+      await page.locator('.Home__file').setInputFiles({
+        name: 'malformed-attempt.json', mimeType: 'application/json', buffer: Buffer.from('{"snapshot":'),
+      });
+      await expect(page.locator('.Notice--warning')).toHaveText('This file does not contain a readable practice attempt.');
+      const afterMalformed = await snapshot(page);
+      expect(afterMalformed.id).toBe(storedBefore.id);
+      expect(afterMalformed.examId).toBe(storedBefore.examId);
+      expect(afterMalformed.examHash).toBe(storedBefore.examHash);
+      expect(afterMalformed.state.items, 'malformed import must leave saved responses unchanged').toEqual(storedBefore.state.items);
+      expect(afterMalformed.state.times).toEqual(storedBefore.state.times);
+      expect(afterMalformed.state.locked).toEqual(storedBefore.state.locked);
+
+      const recoveryContext = await browser.newContext();
+      try {
+        const recoveryPage = await recoveryContext.newPage();
+        await recoveryPage.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
+        await recoveryPage.goto(appUrl);
+        await chooseProgram(recoveryPage, 'Reading, Writing and Math');
+        await recoveryPage.locator('.Home__file').setInputFiles({
+          name: 'sat-1-lower-lower.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)),
+        });
+        await expect(recoveryPage.locator('.Notice--action')).toHaveText('The attempt file was imported.');
+        const recovered = await snapshot(recoveryPage);
+        expect(recovered.id).toBe(saved.id);
+        expect(recovered.examId).toBe(candidateId);
+        expect(recovered.examHash).toBe(planHash);
+        expect(recovered.state.items).toEqual(saved.state.items);
+        expect(recovered.state.times).toEqual(saved.state.times);
+        expect(recovered.state.times).toEqual(Object.fromEntries(route.modules.map(module =>
+          [module.id, { used: module.minutes * 60_000, endedBy: 'timeUp' }])));
+      } finally {
+        await recoveryContext.close();
+      }
+    }
+
+    await info.attach(`${form}-${route.name}-pilot-evidence`, {
+      body: JSON.stringify({ form, title, route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
+        ...integratedRun()?.metadata, project: info.project.name, revision, candidateId, planHash, recovery, presented, reviewed, exported, requests }, null, 2),
       contentType: 'application/json',
     });
   });

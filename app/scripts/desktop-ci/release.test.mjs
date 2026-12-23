@@ -9,6 +9,7 @@ import { text } from '../../src/text/catalogue.ts';
 import { releasedIds } from '../released.ts';
 import { checksums, one } from './install.mjs';
 import { checkCatalogue, checkEmbedded, checkPackedNotices, checkPage, expectedPage, verifyWindow } from './release.mjs';
+import { catalogueScript } from '../plan-catalogue.mjs';
 
 const ids = ['exam-3', 'exam-1'];
 const registration = (key, data) => '(function(r){r' + key + '=JSON.parse(' + JSON.stringify(JSON.stringify(data)) +
@@ -43,9 +44,9 @@ function fixture(context, selected) {
   });
   const catalogue = { schema_version: 1, exams };
   const file = join(dist, 'exams/catalog.js');
-  writeFileSync(file, registration('.catalog', catalogue));
+  writeFileSync(file, catalogueScript(catalogue, []));
   const check = async () => checkCatalogue(dist, await releasedIds(root), { packages, figures });
-  return { root, dist, file, manifest, catalogue, figures, check };
+  return { root, dist, file, manifest, catalogue, figures, packages, check };
 }
 
 test('empty means a single registered empty list, with no stale exam scripts', async context => {
@@ -73,10 +74,10 @@ test('manifest order, package metadata and both data scripts must agree exactly'
     ...[{ hash: second.hash }, { title: 'Practice Exam 3' }, { order: 1 }, { question_count: 59 },
       { answers: second.answers }, { questions: second.questions }, { extra: true }]
       .map(change => [{ ...first, ...change }, second])]) {
-    writeFileSync(file, registration('.catalog', { ...catalogue, exams }));
+    writeFileSync(file, catalogueScript({ ...catalogue, exams }, []));
     await assert.rejects(check, /differs from compiled/);
   }
-  writeFileSync(file, registration('.catalog', catalogue));
+  writeFileSync(file, catalogueScript(catalogue, []));
   for (const script of [first.questions, second.answers]) {
     const path = join(dist, script);
     const good = readFileSync(path, 'utf8');
@@ -115,6 +116,81 @@ test('installed bytes must contain exactly the verified scripts and figures, eve
   assert.throws(() => checkEmbedded(native, root, hashes), /unexpected embedded/);
   writeFileSync(native, Buffer.concat(encoded.slice(0, -1)));
   assert.throws(() => checkEmbedded(native, root, hashes), /missing embedded/);
+});
+
+test('release catalogue includes staged plan assets and rejects missing or malformed plan assets', async context => {
+  const { root, dist, file, catalogue, packages } = fixture(context, ids);
+  const sourceDirectory = join(root, 'staged-plan');
+  mkdirSync(join(sourceDirectory, 'questions'), { recursive: true });
+  const relative = 'bc-1/questions/mcq-a.js';
+  const asset = Buffer.from('plan question asset');
+  mkdirSync(join(dist, 'exams/bc-1/questions'), { recursive: true });
+  writeFileSync(join(sourceDirectory, 'questions/mcq-a.js'), asset);
+  writeFileSync(join(dist, 'exams', relative), asset);
+  const plan = { id: 'calculus-bc/may-2027/bc-1', title: 'BC form', number: 1, sections: 4,
+    program_title: 'Calculus BC', sourceDirectory };
+  const publicPlan = { id: plan.id, title: plan.title, number: 1, sections: 4, program_title: plan.program_title };
+  const goodCatalogue = catalogueScript(catalogue, [publicPlan]);
+  writeFileSync(file, goodCatalogue);
+  const check = () => checkCatalogue(dist, ids, { packages, figures: new Map(), releasePlans: [plan], planCatalogue: [publicPlan] });
+  const good = await check();
+  assert.deepEqual(good.planCatalogue, [publicPlan]);
+  writeFileSync(join(dist, 'exams', relative), Buffer.from('malformed plan asset'));
+  await assert.rejects(check, /wrong release plan asset/);
+  rmSync(join(dist, 'exams', relative));
+  await assert.rejects(check, /missing release files/);
+  writeFileSync(join(dist, 'exams', relative), asset);
+  writeFileSync(file, goodCatalogue.replace('BC form', 'Malformed'));
+  await assert.rejects(check, /differs from compiled inputs/);
+  writeFileSync(file, goodCatalogue);
+  writeFileSync(join(sourceDirectory, 'questions/mcq-a.js'), Buffer.from('staged corruption'));
+  await assert.rejects(check, /wrong release plan asset/);
+});
+
+test('program smoke checks the selected choices and exact five visible cards for every program', async context => {
+  const legacy = ['exam-1', 'exam-2', 'exam-3', 'exam-4', 'exam-5'].map((id, index) => ({
+    id, title: `Practice Exam ${index + 1}`, question_count: 60,
+  }));
+  const plans = ['calculus-bc', 'sat'].flatMap(program => Array.from({ length: 5 }, (_, index) => ({
+    id: `${program}/${program === 'sat' ? '1' : 'may-2027'}/${program === 'sat' ? 'sat' : 'bc'}-${index + 1}`,
+    title: `${program} ${index + 1}`, number: index + 1, sections: 4,
+    program_title: program === 'sat' ? 'Reading, Writing and Math' : 'Calculus BC',
+  })));
+  const catalogue = { schema_version: 1, exams: legacy };
+  const expected = expectedPage(catalogue, plans);
+  const page = { title: expected.title, origin: 'tauri://localhost', catalogue, planCatalogue: plans,
+    items: expected.items, programs: expected.programs, activeProgram: expected.activeProgram,
+    visibleCards: expected.visibleCards, lines: expected.lines, alerts: 0 };
+  checkPage(page, expected);
+  const label = page.lines.indexOf('Program');
+  assert.ok(label >= 0);
+  checkPage({ ...page, lines: page.lines.toSpliced(label, 2, 'ProgramCybersecurity') }, expected);
+  for (const defect of [
+    { lines: page.lines.toSpliced(label, 2, 'ProgramCalculus BC') },
+    { lines: page.lines.toSpliced(label, 1) },
+    { programs: page.programs.toReversed() }, { programs: page.programs.map((p, i) => ({ ...p, checked: i === 1 })) },
+    { activeProgram: 'calculus-bc' }, { visibleCards: page.visibleCards.toReversed() },
+    { visibleCards: page.visibleCards.slice(1) }, { visibleCards: page.visibleCards.map((card, i) => i ? card : { ...card, id: 'exam-99' }) },
+  ]) assert.throws(() => checkPage({ ...page, ...defect }, expected));
+  const root = mkdtempSync(join(tmpdir(), 'program smoke '));
+  context.after(() => rmSync(root, { recursive: true, force: true }));
+  const selected = [];
+  let id = expected.activeProgram;
+  const client = {
+    execute: async source => {
+      if (source.includes('radio.click()')) {
+        id = JSON.parse(source.match(/el.value === ("[^"]+")/)[1]);
+        return;
+      }
+      assert.ok(source.startsWith('return '), 'WebDriver must return the rendered page');
+      selected.push(id);
+      return { ...page, activeProgram: id, programs: page.programs.map(item => ({ ...item, checked: item.id === id })),
+        items: expected.programCards[id].map(card => card.id), visibleCards: expected.programCards[id] };
+    },
+    screenshot: async () => fakePng({ blank: false }),
+  };
+  await verifyWindow(client, 'linux', root, expected);
+  assert.deepEqual(selected, ['cyber', 'calculus-bc', 'sat', 'cyber']);
 });
 
 for (const selected of [[], ids]) {

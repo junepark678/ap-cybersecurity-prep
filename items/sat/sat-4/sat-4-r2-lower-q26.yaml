@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
   registered:
     settings: [Alder Canal, East Junction]
 fingerprint:
@@ -39,8 +38,7 @@ passage:
   - A stone marker near the former lock lists the names of four construction crews.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to show how the canal
-    connected inland farms to rail transport and enabled grain shipments?
+  text: "Which version draws on the notes most effectively to show how the canal connected inland farms to rail transport and enabled grain shipments?"
 options:
   A: The Alder Canal linked inland farms to East Junction, where grain from barges could be loaded
     onto trains.

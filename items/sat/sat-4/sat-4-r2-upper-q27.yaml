@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage, four choices and explanations were composed by the author for this form. The editor (GPT-6) wrote the revised directions for this bank in #517 using only the original item."
 fingerprint:
   task_shape: notes-synthesis
   concept: ecosystem-story-side-diagrams
@@ -37,7 +36,7 @@ passage:
   - Editors say placement helps readers connect processes with story events, while scenes give the diagrams context.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish the goal?
+  text: "Which version best draws on the notes to achieve the goal?"
 options:
   A: The series places ecosystem diagrams beside relevant scenes, helping readers connect scientific processes
     with events in each distinct habitat.

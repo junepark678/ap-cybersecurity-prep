@@ -20,7 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: 'The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
 fingerprint:
   task_shape: transition
   concept: synthesis-of-observations
@@ -32,7 +32,7 @@ passage:
   - A linguist studying handwritten letters found that writers often shortened a particular phrase when writing to close friends. In formal letters, the same writers usually spelled it out. The pattern appeared across several decades of correspondence. ______ these contrasts led the linguist to argue that the shortened form signaled familiarity rather than simply reflecting a change in spelling habits.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: For example,
   B: On the contrary,

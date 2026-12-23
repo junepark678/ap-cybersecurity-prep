@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: 'The passage and every name in it are invented for this form and written from the author''s own ideas; no published, practice or public-domain text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
 fingerprint:
   task_shape: word-meaning-in-context
   concept: critic-weighing-praise-and-doubt
@@ -32,7 +32,7 @@ passage:
   - The critic's early enthusiasm for the young composer was tempered by a doubt that grew each time she heard the new symphony. The melodies were lovely, she admitted, yet the ending of each movement seemed to arrive before the music had earned it, and by the third performance she was praising the work only with careful reservations.
 stem:
 - type: paragraph
-  text: As used in the text, what does the word "tempered" most nearly mean?
+  text: Determine the meaning of “tempered” as it is used in the passage.
 options:
   A: hardened
   B: strengthened

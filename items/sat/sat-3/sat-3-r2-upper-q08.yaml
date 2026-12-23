@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     people: [Nera]
 fingerprint:
@@ -40,7 +39,7 @@ passage:
     the curator asked why, Nera pointed to a penciled mark on a plan that matched the odd phrase.
 stem:
 - type: paragraph
-  text: Which choice best states the main idea of the passage?
+  text: "What best explains why Nera filed the unsigned letters beside the building plans?"
 options:
   A: Nera filed unsigned letters beside plans because a repeated room reference matched a mark there.
   B: Nera established that the former caretaker wrote the letters by matching an invoice to the building plans.

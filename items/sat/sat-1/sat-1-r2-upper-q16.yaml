@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the Corvane Observatory and the comet Aldane are invented for this form and written from the author's own ideas; no published text, observing record or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised three non-key punctuation options, their explanations, and distractor codes.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
   registered:
     settings:
     - Corvane Observatory
@@ -38,7 +37,7 @@ passage:
   - Astronomers at the invented Corvane Observatory tracked the comet Aldane through the winter and reported that its brightness changed in an unexpected way. The comet______
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: —a ball of ice, dust, and frozen gas barely three kilometers across—brightened sharply in March as it neared the Sun, it then faded again within days.
   B: —a ball of ice, dust, and frozen gas barely three kilometers across brightened—sharply in March as it neared the Sun. It then faded again within days.

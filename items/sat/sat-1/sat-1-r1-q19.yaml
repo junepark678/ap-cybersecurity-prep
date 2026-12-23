@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: choose-verb-form
   concept: agreement-with-intervening-noun
@@ -32,7 +32,7 @@ passage:
   - The new community theater will open in October with a season of plays chosen by its members. The first production, a comedy about two rival bakers, ______ in rehearsal since June, and the cast promises that the audience will laugh from the very first scene.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: have been
   B: were

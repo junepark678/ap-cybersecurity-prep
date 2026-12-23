@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition-choice
   concept: synthesize-matched-change-comparisons
@@ -40,12 +41,12 @@ passage:
     although it cannot rule out other differences between the branches.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: In other words,
   B: For instance,
   C: By contrast,
-  D: As a result,
+  D: Thus,
 key: D
 support:
   quotes:
@@ -56,8 +57,8 @@ support:
 rationale:
 - type: paragraph
   text: Choice D is correct. The comparison of all three groups supports the qualified conclusion
-    that extended hours may have contributed to additional visits; “As a result” marks that inference
-    from the findings.
+    that extended hours may have contributed to additional visits; “Thus” signals that inference
+    from the group comparison.
 - type: paragraph
   text: Choice A is incorrect. The final claim draws a cautious implication from the comparisons,
     rather than restating the preceding sentences in different words.

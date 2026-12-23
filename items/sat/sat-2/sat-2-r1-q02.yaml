@@ -22,9 +22,10 @@ provenance:
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for this form;
     no published, practice or public-domain material was consulted, quoted or adapted.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: contextual-word-choice
-  concept: greenhouse-light-adaptation
+  concept: purposeful-preparation-for-anticipated-visitor
   evidence_kind: purpose-specific-evidence
   direction: separate-growth-from-tolerance
 passage:
@@ -36,7 +37,7 @@ passage:
     small preparations seem ______: they anticipate a welcome that the story has not yet shown.'
 stem:
 - type: paragraph
-  text: Which choice best completes the text?
+  text: Read for context, then select a precise single word or phrase for the blank that completes the text.
 options:
   A: deliberate
   B: accidental

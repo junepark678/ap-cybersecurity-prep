@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; GPT-6 Luna edited this item for #517."
 fingerprint:
   task_shape: sentence-conventions
   concept: canal-ledger-introductory-boundary
@@ -32,31 +31,31 @@ passage:
   paragraphs:
   - At a town museum, visitors follow a canal from inland mills to the harbor. A painted map marks
     the locks where barges paused, and a ledger lists the tolls collected at each stop. Clerks recorded
-    each vessel's date, cargo, and payment. The curators grouped the entries by decade so visitors
-    can compare traffic before and after a new lock opened. ______ A nearby exhibit displays a model
+    each vessel's date, cargo, and payment. A conservator recently repaired a torn page in the
+    ledger, preserving a record of one vessel's final toll. ______ A nearby exhibit displays a model
     barge beside the ledger. The model helps younger visitors picture how cargo fit on the boats.
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
-  A: After reviewing the ledger, visitors can trace how goods moved through the region.
-  B: After reviewing the ledger visitors can trace how goods moved through the region.
-  C: After reviewing, the ledger visitors can trace how goods moved through the region.
-  D: After reviewing the ledger; visitors can trace how goods moved through the region.
+  A: Because the curators grouped the entries by decade, visitors can trace how goods moved through the region.
+  B: Because the curators grouped the entries by decade visitors can trace how goods moved through the region.
+  C: Because the curators grouped, the entries by decade visitors can trace how goods moved through the region.
+  D: Because the curators grouped the entries by decade; visitors can trace how goods moved through the region.
 key: A
 support:
   quotes:
-  - grouped the entries by decade
-  - After reviewing the ledger, visitors can trace how goods moved through the region.
+  - Clerks recorded each vessel's date, cargo, and payment.
+  - Because the curators grouped the entries by decade, visitors can trace how goods moved through the region.
   convention: introductory-element-comma
 rationale:
 - type: paragraph
   text: Choice A is correct. The introductory phrase ends before the independent clause, so a comma
     marks its boundary.
 - type: paragraph
-  text: Choice B is incorrect. Without the comma, the introductory phrase runs into the main clause.
+  text: Choice B is incorrect. Without the comma, the long introductory dependent clause runs into the main clause.
 - type: paragraph
-  text: Choice C is incorrect. This comma separates reviewing from its object and leaves the sentence
+  text: Choice C is incorrect. This comma separates grouped from its object and leaves the sentence
     structure unclear.
 - type: paragraph
   text: Choice D is incorrect. The opening phrase is not an independent clause, so a semicolon cannot
@@ -64,10 +63,10 @@ rationale:
 distractors:
 - option: B
   error: missing-introductory-comma
-  note: Without the comma, the introductory phrase runs into the main clause.
+  note: Without the comma, the long introductory dependent clause runs into the main clause.
 - option: C
   error: misplaced-boundary-comma
-  note: This comma separates reviewing from its object and leaves the sentence structure unclear.
+  note: This comma separates the verb grouped from its object, the entries, and disrupts the dependent clause.
 - option: D
   error: semicolon-after-dependent-intro
   note: The opening phrase is not an independent clause, so a semicolon cannot join it to the main

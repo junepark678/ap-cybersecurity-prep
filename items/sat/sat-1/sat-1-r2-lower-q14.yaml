@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the two towns and every figure in it are invented for this form; no census, study or published text was consulted, quoted or adapted, and no real towns are described. Copy edit: gpt-6-luna (openai) revised the item following independent editorial review.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the two towns and every figure in it are invented for this form; no census, study or published text was consulted, quoted or adapted, and no real towns are described."
   registered:
     settings:
     - Harrow Bend
@@ -37,7 +36,7 @@ passage:
   - Demographers comparing the census returns of two neighboring river towns, Harrow Bend and Wick Crossing, found that between 1880 and 1900 the number of households recorded in each town rose by about half. During the same years, the number of births recorded in each town stayed almost exactly the same. The 1900 returns also ask where each head of household lived in 1880, and most of the heads of the households added since then gave a place outside the county. These findings suggest that most of the increase in the number of households came from ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Choose the ending that completes the text by explaining most of the household increase."
 options:
   A: a rise in the number of children born in the towns each year.
   B: households headed by people who moved in from outside the county, not births.
