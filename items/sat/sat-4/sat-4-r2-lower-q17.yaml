@@ -30,20 +30,17 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - At a community garden, volunteers planted twelve rows of beans. To compare damage across the
-    garden, volunteers checked the ______ leaves as they worked from the easternmost row to the
-    westernmost. Gardeners also noted which rows needed water. A weekly chart tracks
-    the growth of each variety. The volunteers rotate watering duties so that the soil stays evenly
-    moist. At the end of the season, they compare the harvests and share seeds with a nearby school.
-    Their notes help the next group plan the beds.
+  - At a community garden, volunteers planted twelve rows of bean plants. To compare damage across
+    the garden, volunteers checked the ______ leaves as they worked from the easternmost row to the
+    westernmost. They recorded which plants showed damage.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: rows'
-  B: row's
-  C: rows
-  D: rows's
+  A: plants'
+  B: plant's
+  C: plants
+  D: plants's
 key: A
 support:
   quotes:
@@ -52,24 +49,24 @@ support:
   convention: plural-possessive
 rationale:
 - type: paragraph
-  text: Choice A is correct. The completed phrase is “rows’ leaves.” Because the inspection spans
-    multiple rows, the plural possessive “rows’” takes an apostrophe after the plural noun.
+  text: Choice A is correct. The completed phrase is “plants’ leaves.” The volunteers inspect
+    leaves on multiple plants, so the regular plural possessive takes an apostrophe after s.
 - type: paragraph
-  text: Choice B is incorrect. The singular possessive ‘row’s’ refers to one row, but the passage
-    describes twelve rows.
+  text: Choice B is incorrect. The singular possessive “plant’s” refers to one plant, but the
+    volunteers inspect plants across the garden.
 - type: paragraph
   text: Choice C is incorrect. The noun phrase needs a possessive marker to show that the leaves
-    belong to the rows.
+    belong to the plants.
 - type: paragraph
   text: Choice D is incorrect. A regular plural noun ending in s takes an apostrophe after that
-    s; adding another s after the apostrophe is nonstandard.
+    s; another s after the apostrophe is nonstandard.
 distractors:
 - option: B
   error: singular-possessive
-  note: The inspection spans from the easternmost row to the westernmost, so the singular possessive “row’s” cannot refer to all the checked leaves.
+  note: The inspection spans plants across the garden, so “plant’s” cannot refer to all the checked leaves.
 - option: C
   error: missing-possessive-apostrophe
-  note: The noun phrase needs a possessive marker to show that the leaves belong to the rows.
+  note: The noun phrase needs a possessive marker to show that the leaves belong to the plants.
 - option: D
   error: malformed-plural-possessive
   note: A regular plural noun ending in s takes an apostrophe after that s; adding another s after
