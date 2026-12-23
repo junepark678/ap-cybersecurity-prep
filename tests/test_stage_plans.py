@@ -3,20 +3,12 @@
 from __future__ import annotations
 
 import hashlib
-import importlib.util
-import os
 from pathlib import Path
 
 import pytest
+from apcy import stage_plans
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = importlib.util.spec_from_file_location(
-    "stage_plans_under_test", ROOT / "tools/apcy/stage_plans.py"
-)
-assert SPEC and SPEC.loader
-stage_plans = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(stage_plans)
-SAT_ROOT = Path("/home/june/.t3/worktrees/ap_cy/t3-944288a3-126d613edb0fe0ff")
 
 
 def sha(data: bytes) -> str:
@@ -72,10 +64,8 @@ def test_output_must_be_new(tmp_path: Path) -> None:
 
 
 def test_complete_build_preserves_compiled_assets_and_exact_directories(tmp_path: Path) -> None:
-    if not (SAT_ROOT / "reviews/sat/batch/manifest.json").is_file():
-        pytest.skip("read-only SAT source worktree is unavailable")
     output = tmp_path / "plans"
-    stage_plans.build(SAT_ROOT, output)
+    stage_plans.build(ROOT, output)
     assert {path.name for path in output.iterdir()} == {
         *(f"bc-{n}" for n in range(1, 6)),
         *(f"sat-{n}" for n in range(1, 6)),
@@ -89,9 +79,14 @@ def test_complete_build_preserves_compiled_assets_and_exact_directories(tmp_path
             "figures",
             "route-keys",
         }
-        assert all(path.is_file() for path in form.rglob("*"))
-        assert all(any((form / folder).iterdir()) for folder in ("answers", "questions"))
-    assert os.listdir(tmp_path) == ["plans"]
+        assert not any(path.is_symlink() for path in form.rglob("*"))
+        for folder in ("answers", "questions", "figures", "route-keys"):
+            assets = form / folder
+            assert assets.is_dir()
+            assert all(path.is_file() for path in assets.iterdir())
+            if folder in ("answers", "questions"):
+                assert len(list(assets.iterdir())) == (6 if form.name.startswith("sat-") else 4)
+    assert list(tmp_path.iterdir()) == [output]
 
 
 def test_sat_manifest_rejects_malformed_reviews(
