@@ -22,53 +22,54 @@ provenance:
   original: true
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
-  task_shape: punctuate-shared-subject-compound-predicate
-  concept: shared-subject-compound-predicate-explicit-object
-  evidence_kind: clause-boundary
-  direction: punctuate-compound-predicate
+  task_shape: distinguish-coordinated-clause-boundaries
+  concept: finite-clause-boundary-and-coordination
+  evidence_kind: independent-clause-and-subordinate-clause-structure
+  direction: complete-sentence-with-correct-clause-boundary
 passage:
   kind: text
   paragraphs:
   - During a survey of harbor records, archivists found that several shipping logs named the same
-    vessel differently. One clerk compared the dates in each log with port ______ against
-    newspaper reports. The paired checks helped archivists distinguish ships that shared similar
-    names.
+    vessel differently. One clerk, after matching each log’s dates against both port registers and
+    newspaper reports, compared the vessel descriptions ______ whether each description matched the
+    vessel named in its log. A second clerk then grouped records that referred to the same vessel
+    despite differences in its recorded name.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: 'registers, another clerk checked the dates'
-  B: registers and then checked those dates
-  C: 'registers; the dates being checked'
-  D: 'registers, with another clerk checked the dates'
+  A: and checking
+  B: and checked
+  C: '; checking'
+  D: ', the clerk checked'
 key: B
 support:
   quotes:
-  - with port registers and then checked those dates
-  - against newspaper reports
+  - One clerk ... compared the vessel descriptions and checked whether each description matched the vessel named in its log
+  - after matching each log’s dates against both port registers and newspaper reports
   convention: compound-predicate-with-sequencing-adverb
 rationale:
 - type: paragraph
-  text: Choice B is correct. “and then checked those dates” shares the subject “One clerk” with “compared”
-    and makes “those dates” refer back to “the dates in each log”; no comma separates the compound
-    predicate.
+  text: 'Choice B is correct. “Compared” and “checked” are coordinated finite verbs sharing the
+    subject “One clerk.” The intervening introductory phrase does not change that shared subject,
+    and the two verbs take distinct objects: “the vessel descriptions” and the following whether-clause.'
 - type: paragraph
-  text: Choice A is incorrect. The comma alone joins the independent clauses “One clerk compared
-    ...” and “another clerk checked the dates.”
+  text: Choice A is incorrect. “Compared” is a finite verb, while “checking” is a participle; they
+    cannot serve as parallel coordinated verbs after the shared subject “One clerk.” The whether-clause
+    is left without a finite verb.
 - type: paragraph
-  text: Choice C is incorrect. “The dates being checked” is a phrase, not an independent clause
-    that can follow a semicolon.
+  text: Choice C is incorrect. “Checking” is a participial phrase, not an independent clause that
+    can follow a semicolon; the whether-clause is also left without a governing verb.
 - type: paragraph
-  text: Choice D is incorrect. The preposition “with” cannot introduce the finite clause “another
-    clerk checked the dates.”
+  text: Choice D is incorrect. The comma alone separates the independent clauses “One clerk ... compared
+    the vessel descriptions” and “the clerk checked whether...”.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone joins the independent clauses “One clerk compared ...” and “another clerk
-    checked the dates.”
+  error: nonparallel-coordination
+  note: The finite verb “compared” is incorrectly coordinated with the participle “checking,” leaving the whether-clause without a finite governing verb.
 - option: C
   error: semicolon-before-fragment
-  note: “The dates being checked” is a phrase, not an independent clause that can follow a semicolon.
+  note: “Checking” is a participial phrase, not an independent clause, and the whether-clause has no governing verb.
 - option: D
-  error: with-finite-clause
-  note: The preposition “with” cannot introduce the finite clause “another clerk checked the dates.”
+  error: comma-splice
+  note: A comma alone joins the independent clauses “One clerk ... compared the vessel descriptions” and “the clerk checked whether...”.
