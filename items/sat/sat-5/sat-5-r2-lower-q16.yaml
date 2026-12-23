@@ -23,50 +23,48 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
-  concept: archive-parallel-actions
-  evidence_kind: editing-policy
-  direction: parallel-actions
+  task_shape: punctuation-within-phrase
+  concept: archive-map-labels
+  evidence_kind: sentence-punctuation
+  direction: location
 passage:
   kind: text
   paragraphs:
-  - The county archive preserves surveyors’ pencil marks on scanned road maps______staff members
-    add current road names as digital labels. The labels show today’s names.
+  - The county archive places its labels ______ each scanned map. The labels show today’s road names
+    for visitors who compare old routes with current streets.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: '; meanwhile, '
-  B: ' while; '
-  C: ', meanwhile, '
-  D: ': meanwhile, '
+  A: 'on the surface of'
+  B: 'on the surface, of'
+  C: 'on, the surface of'
+  D: 'on the surface of,'
 key: A
 support:
   quotes:
-  - The county archive preserves surveyors’ pencil marks on scanned road maps
-  - staff members add current road names as digital labels.
-  convention: conjunctive-adverb-semicolon
+  - The county archive places its labels ______ each scanned map.
+  convention: no-punctuation-within-prepositional-phrase
 rationale:
 - type: paragraph
-  text: Choice A is correct. A semicolon joins the two independent clauses, and a comma follows
-    the introductory transition meanwhile.
+  text: Choice A is correct. The phrase on the surface of each scanned map is unbroken, so it takes
+    no punctuation inside it.
 - type: paragraph
-  text: Choice B is incorrect. While makes the second clause dependent, so the semicolon directly
-    after while cannot join it to the first independent clause.
+  text: Choice B is incorrect. The comma wrongly interrupts the prepositional phrase between surface
+    and of.
 - type: paragraph
-  text: Choice C is incorrect. A comma alone cannot join these two complete sentences; meanwhile
-    does not fix that boundary.
+  text: Choice C is incorrect. The comma wrongly separates the preposition on from its object, the
+    surface.
 - type: paragraph
-  text: Choice D is incorrect. The second sentence gives another action, not an explanation of the
-    first, so the colon is not appropriate.
+  text: Choice D is incorrect. The comma wrongly separates the prepositional phrase from each scanned
+    map, its object.
 distractors:
 - option: B
-  error: misplaced-semicolon
-  note: While introduces a dependent clause, so the semicolon after it cannot separate the two clauses.
+  error: interrupted-phrase
+  note: The comma wrongly interrupts the prepositional phrase between surface and of.
 - option: C
-  error: comma-splice
-  note: A comma alone cannot join these two complete sentences; meanwhile does not fix that boundary.
+  error: separated-preposition
+  note: The comma wrongly separates the preposition on from its object, the surface.
 - option: D
-  error: misused-colon
-  note: The second sentence gives another action, not an explanation of the first, so the colon is
-    not appropriate.
+  error: separated-object
+  note: The comma wrongly separates the prepositional phrase from each scanned map, its object.
