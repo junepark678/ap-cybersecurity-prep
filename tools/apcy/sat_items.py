@@ -1186,14 +1186,20 @@ def passage_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
     passage = item["passage"]
     blocks: list[dict[str, Any]] = []
     if passage["kind"] == "text":
-        blocks += [{"type": "paragraph", "text": p} for p in passage["paragraphs"]]
+        blocks += [
+            {"type": "paragraph", "text": _project_math_text(p)} for p in passage["paragraphs"]
+        ]
     elif passage["kind"] == "paired-text":
         for text in passage["texts"]:
             blocks.append({"type": "paragraph", "text": text["label"]})
-            blocks += [{"type": "paragraph", "text": p} for p in text["paragraphs"]]
+            blocks += [
+                {"type": "paragraph", "text": _project_math_text(p)} for p in text["paragraphs"]
+            ]
     else:
-        blocks.append({"type": "paragraph", "text": passage["lead"]})
-        blocks += [{"type": "paragraph", "text": "• " + n} for n in passage["notes"]]
+        blocks.append({"type": "paragraph", "text": _project_math_text(passage["lead"])})
+        blocks += [
+            {"type": "paragraph", "text": _project_math_text("• " + n)} for n in passage["notes"]
+        ]
     if "table" in passage:
         table = passage["table"]
         blocks.append(
@@ -1228,8 +1234,52 @@ def stem_blocks(item: dict[str, Any], base: Path) -> list[dict[str, Any]]:
         if block["type"] == "figure":
             blocks.append(figure_block(item, base))
         else:
-            blocks.append(dict(block))
+            projected = dict(block)
+            if projected["type"] == "paragraph":
+                projected["text"] = _project_math_text(projected["text"])
+            elif projected["type"] in ("math-inline", "math-display"):
+                projected["tex"] = _project_math_formula(projected["tex"])
+            blocks.append(projected)
     return blocks
+
+
+_PLAN_MATH_DELIMITED = re.compile(r"\\\((.*?)\\\)|\\\[(.*?)\\\]", re.DOTALL)
+_PLAN_MATH_CHARS = str.maketrans(
+    {"−": "-", "²": "^2", "°": r"^\circ", "±": r"\pm", "*": r"\times{}"}
+)
+
+
+def _project_math_formula(tex: str) -> str:
+    """Normalize equivalent Unicode and ASCII symbols for the plan compiler's TeX subset."""
+    return tex.translate(_PLAN_MATH_CHARS)
+
+
+def _project_math_text(text: str) -> str:
+    """Normalize supported symbols only inside delimited formulas in projected prose."""
+    return _PLAN_MATH_DELIMITED.sub(
+        lambda match: (
+            match.group(0)[:2]
+            + _project_math_formula(
+                match.group(1) if match.group(1) is not None else match.group(2)
+            )
+            + match.group(0)[-2:]
+        ),
+        text,
+    )
+
+
+def _project_plan_value(value: Any) -> Any:
+    """Normalize delimited formulas throughout the derived plan, without editing source records."""
+    if isinstance(value, str):
+        return _project_math_text(value)
+    if isinstance(value, list):
+        return [_project_plan_value(child) for child in value]
+    if isinstance(value, dict):
+        projected = {name: _project_plan_value(child) for name, child in value.items()}
+        if projected.get("type") in ("math-inline", "math-display"):
+            projected["tex"] = _project_math_formula(projected["tex"])
+        return projected
+    return value
 
 
 def write_json(path: Path, value: Any) -> None:
@@ -1336,7 +1386,9 @@ def plan_source(
             if "passage" in item:
                 entry["passage"] = passage_blocks(item, base)
             if slot["format"] == "choice-4":
-                entry["options"] = [item["options"][letter] for letter in LETTERS]
+                entry["options"] = [
+                    _project_math_text(item["options"][letter]) for letter in LETTERS
+                ]
                 key: Any = item["key"]
             else:
                 key = item["key"][0] if len(item["key"]) == 1 else list(item["key"])
@@ -1345,7 +1397,10 @@ def plan_source(
                 # A pretest question is presented and not scored: the package carries no key for
                 # it (the compiler's `keys.mismatch` rule), while the record keeps its key and
                 # rationale for review.
-                keys[item["id"]] = {"key": key, "rationale": rationale_text(item)}
+                keys[item["id"]] = {
+                    "key": key,
+                    "rationale": _project_math_text(rationale_text(item)),
+                }
             if "figure" in item:
                 target = out / item["figure"]["svg"]
                 target.parent.mkdir(exist_ok=True)
@@ -1397,7 +1452,7 @@ def plan_source(
         "slots": plan_slots,
         "modules": modules,
     }
-    write_json(out / "plan.json", plan)
+    write_json(out / "plan.json", _project_plan_value(plan))
     return out
 
 
