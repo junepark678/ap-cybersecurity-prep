@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: select-transition
+  task_shape: select-transition-before-conclusion
   concept: reprise-link-with-open-interpretation
-  evidence_kind: temporal-sequence
-  direction: state-result
+  evidence_kind: recurring-melody-and-divergent-readings
+  direction: synthesize-evidence
 passage:
   kind: text
   paragraphs:
@@ -34,44 +34,43 @@ passage:
     character who appears only briefly. The melody returns later when the protagonist faces a similar
     choice, but its rhythm is slower and its final note is omitted. Reviewers note that audiences
     may recognize the recurrence before they can name its meaning. In interviews, some viewers describe
-    the tune as a warning, while others associate it with hesitation. ______
+    the tune as a warning, while others associate it with hesitation. ______ the reprise links the
+    scenes while resisting a single settled meaning.
 stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: For instance, the slower rhythm confirms that the protagonist will make the same choice again.
-  B: However, the returning melody separates the scenes despite the audience’s recognition of it.
-  C: Thus, the reprise connects the scenes while leaving its changed tone open to interpretation.
-  D: Likewise, another adaptation uses the same melody to signal a character’s hesitation.
+  A: For example,
+  B: By contrast,
+  C: Taken together,
+  D: In addition,
 key: C
 support:
   quotes:
-  - The melody returns later when the protagonist faces a similar choice, but its rhythm is slower
-    and its final note is omitted.
+  - its rhythm is slower and its final note is omitted.
   - some viewers describe the tune as a warning, while others associate it with hesitation.
+  - the reprise links the scenes while resisting a single settled meaning.
 rationale:
 - type: paragraph
-  text: Choice C is correct. The recurring melody links the two scenes, while the changed rhythm
-    and ending, along with viewers’ differing interpretations, make the reprise’s meaning less settled.
+  text: Choice C is correct. Taken together signals a synthesis of the returning melody, its altered
+    rhythm and ending, and viewers’ differing interpretations; the conclusion states both the scene
+    link and the unresolved meaning.
 - type: paragraph
-  text: Choice A is incorrect. The slower reprise is a valid detail, but the passage does not say
-    that it confirms a repeated choice.
+  text: Choice A is incorrect. For example introduces an instance, but the final sentence synthesizes
+    several details into a conclusion.
 - type: paragraph
-  text: Choice B is incorrect. The altered sound may distinguish the reprise, but the melody’s return
-    links the scenes rather than separating them.
+  text: Choice B is incorrect. By contrast requires an opposing idea, while the conclusion gathers
+    details that support one combined reading.
 - type: paragraph
-  text: Choice D is incorrect. Some viewers associate this reprise with hesitation, but the passage
-    provides no information about another adaptation.
+  text: Choice D is incorrect. In addition signals another supporting point, but the conclusion
+    draws together the passage’s evidence rather than adding a separate point.
 distractors:
 - option: A
-  error: unsupported-inference
-  note: The slower reprise is a valid detail, but the passage does not say that it confirms a repeated
-    choice.
+  error: example-transition
+  note: The final sentence synthesizes several details instead of providing an instance.
 - option: B
-  error: contradicts-recurrence
-  note: The altered sound may distinguish the reprise, but the melody’s return links the scenes
-    rather than separating them.
+  error: contrast-transition
+  note: The final sentence gathers supporting details and presents no opposing idea.
 - option: D
-  error: unsupported-comparison
-  note: Some viewers associate this reprise with hesitation, but the passage provides no information
-    about another adaptation.
+  error: additive-transition
+  note: The conclusion synthesizes existing evidence instead of adding a separate supporting point.

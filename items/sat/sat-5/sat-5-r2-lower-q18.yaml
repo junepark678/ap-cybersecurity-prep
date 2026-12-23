@@ -23,57 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: clause-boundary
-  concept: breakwater-pass-versus-required-test
-  evidence_kind: preplanned-test-protocol
-  direction: contrast
+  task_shape: punctuation-between-independent-clauses
+  concept: breakwater-test-protocol-review
+  evidence_kind: completed-test-and-next-step
+  direction: explain-following-review
 passage:
   kind: text
   paragraphs:
   - 'A coastal engineering team tests a porous breakwater in a flume, measuring wave force at several
     heights and periods. Before testing, the team sets a pass criterion: the structure must reduce
     force by a specified margin at every setting. It met that criterion in the completed trials______
-    the protocol still calls for a separate series with stronger waves before the team recommends
-    the design. Those trials are scheduled for winter.'
+    the team will now review the measurements for instrument drift before scheduling stronger-wave
+    trials. Those trials are scheduled for winter.'
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', because'
-  B: ', so'
-  C: ', however,'
-  D: ', but'
+  A: ','
+  B: ':'
+  C: '—'
+  D: ';'
 key: D
 support:
   quotes:
   - It met that criterion in the completed trials
-  - the protocol still calls for a separate series with stronger waves before the team recommends
-    the design.
-  convention: comma-before-coordinating-conjunction
+  - the team will now review the measurements for instrument drift before scheduling stronger-wave trials.
+  convention: semicolon-between-independent-clauses
 rationale:
 - type: paragraph
-  text: Choice D is correct. The comma and coordinating conjunction but correctly join the independent
-    clauses and mark the contrast between passing the tested settings and the protocol’s remaining
-    requirement.
+  text: Choice D is correct. A semicolon joins the two independent clauses without adding a conjunction;
+    the second clause states the next step after the completed trials.
 - type: paragraph
-  text: Choice A is incorrect. Because wrongly makes the future stronger-wave series the reason
-    the breakwater met the criterion in the completed trials.
+  text: Choice A is incorrect. A comma alone would create a comma splice between two independent clauses.
 - type: paragraph
-  text: Choice B is incorrect. So wrongly presents the protocol’s remaining test requirement as
-    a consequence of passing the completed trials.
+  text: Choice B is incorrect. A colon would promise an explanation or specification, but the next
+    independent clause gives a separate procedural next step.
 - type: paragraph
-  text: Choice C is incorrect. However is a conjunctive adverb, not a coordinating conjunction;
-    a comma alone cannot join these independent clauses.
+  text: Choice C is incorrect. An em dash creates an abrupt interruption or emphatic break that the
+    neutral procedural sequence does not call for.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: Because wrongly makes the future stronger-wave series the reason the breakwater met the
-    criterion in the completed trials.
-- option: B
-  error: unsupported-consequence
-  note: So wrongly presents the protocol’s remaining test requirement as a consequence of passing
-    the completed trials.
-- option: C
   error: comma-splice
-  note: However is a conjunctive adverb, not a coordinating conjunction; a comma alone cannot join
-    these independent clauses.
+  note: A comma alone cannot join the two independent clauses.
+- option: B
+  error: colon-misrelation
+  note: The following clause is a separate procedural next step, not an explanation of the pass result.
+- option: C
+  error: inappropriate-emphasis
+  note: An em dash adds an emphatic break that does not fit the neutral procedural sequence.

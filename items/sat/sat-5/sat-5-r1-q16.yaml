@@ -10,68 +10,46 @@ slot:
   difficulty: easy
   pretest: false
   format: choice-4
-  stimulus:
-    kind: text
-    graphic: none
+  stimulus: {kind: text, graphic: none}
   seconds: 35
   subject_area: science
 provenance:
-  author:
-    model: gpt-6-luna
-    family: openai
+  author: {model: gpt-6-luna, family: openai}
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: join-related-clauses
-  concept: matched-observation-comparison
-  evidence_kind: measurement-procedure
-  direction: result
+  task_shape: sentence-boundary-punctuation
+  concept: capitalized-independent-sentence
+  evidence_kind: field-procedure
+  direction: sequence
 passage:
   kind: text
   paragraphs:
-  - In a dryland ecology study, technicians measured soil moisture in two neighboring plots every
-    morning for six weeks. One plot had a shallow layer of gravel; the other had bare soil. After
-    a brief rain, moisture declined more slowly in the gravel-covered plot. The team plans to repeat
-    the measurements in another season, when rainfall patterns differ. Both plots were checked at
-    the same time each day______ the researchers could compare their moisture readings without a
-    timing difference.
+  - In a dryland ecology study, technicians measured soil moisture in two neighboring plots every morning for six weeks. One plot had a shallow layer of gravel; the other had bare soil. After a brief rain, moisture declined more slowly in the gravel-covered plot. The team plans to repeat the measurements in another season, when rainfall patterns differ. The technicians packed their instruments______ the team will return when the next rainy season begins.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ; so
-  B: ; therefore,
-  C: ; instead,
-  D: ; however,
+  A: ', the'
+  B: '. The'
+  C: '; The'
+  D: ', and The'
 key: B
 support:
   quotes:
-  - Both plots were checked at the same time each day
-  - the researchers could compare their moisture readings without a timing difference
-  convention: clause-boundary
+  - The technicians packed their instruments
+  - the team will return when the next rainy season begins
+  convention: sentence-boundary-punctuation-and-capitalization
 rationale:
 - type: paragraph
-  text: 'Choice B is correct. Therefore introduces the consequence of matching observation times:
-    the researchers can compare the moisture readings without a timing difference. The semicolon
-    joins the two independent clauses.'
+  text: Choice B is correct. A period ends the first complete sentence, and The begins a new sentence with a capital letter.
 - type: paragraph
-  text: Choice A is incorrect. So is a coordinating conjunction and cannot follow a semicolon here.
+  text: Choice A is incorrect. A comma between these independent clauses creates a comma splice, and the second sentence begins without a capital.
 - type: paragraph
-  text: Choice C is incorrect. Instead signals replacement or an alternative, but the second clause
-    states the consequence of the matched checks.
+  text: Choice C is incorrect. A semicolon can join the clauses, but the word after it must begin with lowercase the.
 - type: paragraph
-  text: Choice D is incorrect. However signals contrast, but the second clause gives a consequence
-    of matching the observation times.
+  text: Choice D is incorrect. The coordinator and requires lowercase the, not capitalized The, after it.
 distractors:
-- option: A
-  error: semicolon-before-coordinator
-  note: So is a coordinating conjunction and cannot follow a semicolon here.
-- option: C
-  error: substitution-for-result
-  note: Instead signals replacement or an alternative, but the second clause states the consequence
-    of the matched checks.
-- option: D
-  error: contrast-for-result
-  note: However signals contrast, but the second clause gives a consequence of matching the observation
-    times.
+- {option: A, error: comma-splice, note: "A comma between independent clauses creates a comma splice; the second sentence also needs capitalization."}
+- {option: C, error: capitalization-after-semicolon, note: "A semicolon joins the clauses, so the following word stays lowercase."}
+- {option: D, error: capitalization-after-coordinator, note: "The coordinator and requires lowercase the, not capitalized The, after it."}
