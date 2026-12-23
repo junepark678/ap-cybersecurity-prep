@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage, the research station and every observation in it are invented for this form and written from the author's own ideas; no study, recording or published text was consulted, quoted or adapted.
+  statement: 'The passage, the research station and every observation in it are invented for this form and written from the author''s own ideas; no study, recording or published text was consulted, quoted or adapted. GPT-6 Luna wrote shared directions (#517).'
   registered:
     settings:
     - Tessin Flats
@@ -35,7 +35,7 @@ passage:
   - Observers at the Tessin Flats research station at first treated the alarm call of the resident prairie dogs as ______, a view that the station's later recordings did not support. Across three hundred recorded calls, the pitch and the length of each sound changed with whether the intruder was a hawk, a coyote or a person on foot.
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical and precise word or phrase?
+  text: Use the surrounding context to choose a precise single word or phrase for the blank that completes the text.
 options:
   A: indiscriminate
   B: context-dependent

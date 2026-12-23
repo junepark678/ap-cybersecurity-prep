@@ -22,6 +22,7 @@ provenance:
   original: true
   statement: >-
     The passage is invented for this form and written from the author's own ideas; no published text, study or reference was consulted, quoted or adapted. Copy edit: gpt-6-luna (openai) revised the example and transition choices to test an evidence-based distinction.
+    GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: choose-transition
   concept: statement-followed-by-example
@@ -33,7 +34,7 @@ passage:
   - Drought can halt moss growth without killing it. Greening marks renewed activity; survival means the moss stayed alive while dormant. In one study, the same proportions of moss survived six and twelve months of drying. After identical watering, the six-month group greened in 4 days and the twelve-month group in 9 days. A survival-only summary can therefore hide differences in recovery time. ______
 stem:
 - type: paragraph
-  text: Which choice completes the text with the most logical transition and supporting inference?
+  text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: "For instance, despite the tie in survival, the twelve-month group needed 5 more days to green than the six-month group did."
   B: "Therefore, despite the tie in survival, the twelve-month group needed 5 fewer days to green than the six-month group did."

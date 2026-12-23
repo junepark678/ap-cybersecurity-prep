@@ -20,7 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage and every name in it are invented for this form and written from the author's own ideas; no published, practice or public-domain text was consulted, quoted or adapted."
 fingerprint:
   task_shape: infer-from-details
   concept: conductor-relief-and-pride
@@ -32,7 +32,7 @@ passage:
   - After weeks of rehearsal, the school orchestra finally played the new piece from beginning to end without a single stumble. The conductor, who had spent most of the term frowning at her music stand, set down her baton and smiled at the players. It was clear that she was ______
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: "Choose the ending that completes the text logically."
 options:
   A: disappointed that the piece had taken the orchestra so many weeks to learn.
   B: pleased that the orchestra had improved so much since the term began.

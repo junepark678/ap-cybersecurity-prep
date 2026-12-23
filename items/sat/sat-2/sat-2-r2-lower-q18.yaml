@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this
-    form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: introductory-and-clause-boundaries
   concept: semicolon-between-independent-clauses
@@ -35,7 +34,7 @@ passage:
     ______
 stem:
 - type: paragraph
-  text: Which choice completes the text so that it conforms to the conventions of Standard English?
+  text: "Select the option that completes the text in edited Standard English."
 options:
   A: Before the first reading the team checked the gauge, the technician recorded the water level.
   B: Before the first reading, the team checked the gauge; the technician recorded the water level.

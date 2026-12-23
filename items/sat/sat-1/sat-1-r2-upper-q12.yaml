@@ -20,8 +20,7 @@ provenance:
     model: claude-sonnet-5-5
     family: claude
   original: true
-  statement: >-
-    The passage, the Vantry Road trial, the test sections and every number in the table are invented for this form; no engineering study, data set or published text was consulted, and no real road trial is described. Copy edit: gpt-6-luna (openai) clarified the comparison of moderate- and high-share results.
+  statement: "Original item content and answer choices: Claude Sonnet 5.5. New question direction: GPT-6 Luna for #517. The passage, the Vantry Road trial, the test sections and every number in the table are invented for this form; no engineering study, data set or published text was consulted, and no real road trial is described."
   registered:
     objects:
     - Vantry Road trial
@@ -52,7 +51,7 @@ passage:
     alt: 'Table with the columns Glass in the mix (percent) and then Cracks per kilometer. 0: 14; 5: 9; 10: 6; 20: 7; 30: 12.'
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the table to support the engineers' suspicion?
+  text: "Which table comparison supports both claims that a moderate glass share reduces cracking most and a high share still brings a measurable benefit?"
 options:
   A: At 10 percent, the reduction was 8 of 14 cracks; at 30 percent, three-quarters of those 8 fewer cracks were lost, though some reduction remained.
   B: At 10 percent, the reduction was 6 of 14 cracks; at 30 percent, three-quarters of those 6 fewer cracks were lost, though some reduction remained.

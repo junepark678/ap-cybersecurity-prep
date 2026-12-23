@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
   registered:
     settings: [North Ward, South Ward]
 fingerprint:
@@ -38,7 +37,7 @@ passage:
     Ward’s share declined more from month two to month four than South Ward’s did.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses data from the graph to support the report’s claim?
+  text: "Which graph evidence supports the report’s claim that North Ward’s unresolved-case share fell more than South Ward’s from month 2 to month 4?"
 options:
   A: From month 2 to month 4, North Ward fell 25 percentage points and South Ward fell 15 points.
   B: From month 2 to month 4, North Ward fell 25 percentage points and South Ward fell 13 points.

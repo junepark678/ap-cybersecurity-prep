@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: function-of-opening
   concept: retrospective-reframing
@@ -35,7 +34,7 @@ passage:
     does the story explain that the letters were returned unopened after the baker's sibling moved abroad.
 stem:
 - type: paragraph
-  text: Which choice best describes the function of the opening in the text as a whole?
+  text: "How does the opening image of the baker measuring flour contribute to the story’s later account of the returned letters?"
 options:
   A: show that the baker has always preferred work to family relationships
   B: suggest that the returned letters contain baking instructions

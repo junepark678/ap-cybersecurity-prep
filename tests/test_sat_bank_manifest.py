@@ -46,3 +46,34 @@ def test_manifest_matches_all_accepted_sources_and_print_inventories() -> None:
     from sat_bank_manifest import main
 
     assert main([]) == 0
+
+
+@pytest.mark.parametrize(
+    "flag",
+    ["full_solve", "answer_ok", "rationale_ok", "independence_ok", "accessibility_ok", "clue_ok"],
+)
+def test_current_review_must_pass_even_when_the_hash_matches(flag: str) -> None:
+    from apcy.sat_bank_manifest import ROOT, require_accepted_review
+    from apcy.yamlio import load_yaml
+
+    review = load_yaml(ROOT / "reviews/sat/sat-2/checks.yaml")["rounds"][-1]
+    hashes = {row["id"]: row["hash"] for row in review["covered_items"]}
+    require_accepted_review("sat-2", review, hashes)
+    review["covered_items"][0][flag] = False
+    with pytest.raises(ValueError, match=flag):
+        require_accepted_review("sat-2", review, hashes)
+
+
+def test_unresolved_review_or_stale_item_stops_manifest() -> None:
+    from apcy.sat_bank_manifest import ROOT, require_accepted_review
+    from apcy.yamlio import load_yaml
+
+    review = load_yaml(ROOT / "reviews/sat/sat-2/checks.yaml")["rounds"][-1]
+    hashes = {row["id"]: row["hash"] for row in review["covered_items"]}
+    review["findings"].append({"id": "missing-proof", "status": "disputed"})
+    with pytest.raises(ValueError, match="missing-proof"):
+        require_accepted_review("sat-2", review, hashes)
+    review["findings"][0]["status"] = "fixed"
+    hashes["sat-2-r1-q01"] = "0" * 64
+    with pytest.raises(ValueError, match="stale item"):
+        require_accepted_review("sat-2", review, hashes)

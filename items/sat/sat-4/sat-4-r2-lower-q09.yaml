@@ -20,8 +20,7 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: "Original item content and answer choices: GPT-6 Luna. New question direction: GPT-6 Luna for #517. The passage, answer choices, and explanations were originally authored by GPT-6 Luna for this form; no published, practice or public-domain material was consulted, quoted or adapted."
 fingerprint:
   task_shape: interpret-experiment
   concept: coating-warming-cooling
@@ -37,7 +36,7 @@ passage:
     minutes later, both groups have lost about 3°C.
 stem:
 - type: paragraph
-  text: Which choice best states the main finding of the experiment?
+  text: "What did the coating change during heating, and what comparison after shutoff does the experiment report?"
 options:
   A: Coated panels reached a lower final temperature because they cooled faster after the lamp was switched off.
   B: The coating limited warming under the lamp, while the groups showed no clear difference in average cooling after shutoff.

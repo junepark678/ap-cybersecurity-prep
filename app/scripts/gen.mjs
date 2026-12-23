@@ -203,7 +203,7 @@ async function generateProfiles() {
     `export const ${name(profile.id)}: VersionedManifest['profile'] = ${JSON.stringify(profile, null, 2)};\n`).join('');
   // Release membership is an explicit policy list. The compile-time flag lets esbuild remove the development map
   // and its profile constants from release bundles; profile naming alone never decides what ships.
-  const releaseIds = ['cyber/1', 'calculus-bc/1'];
+  const releaseIds = ['cyber/1', 'calculus-bc/1', 'sat/1'];
   for (const id of releaseIds) if (!profiles[id]) throw new Error(`Missing release profile ${id}`);
   const mapFor = ids => ids.map(id => `  ${JSON.stringify(id)}: ${name(id)},`).join('\n');
   const allMap = mapFor(Object.keys(profiles));
