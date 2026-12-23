@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: causal-inference
-  concept: selection-confound-in-observational-program
+  task_shape: summarize-main-point
+  concept: grant-participation-and-shop-survival
   evidence_kind: observational-comparison
-  direction: qualify-causal-claim
+  direction: summarize-association-and-limitation
 passage:
   kind: text
   paragraphs:
@@ -38,12 +38,12 @@ passage:
     a modest public investment can help preserve businesses that otherwise face pressure to close.'
 stem:
 - type: paragraph
-  text: Which conclusion is best supported by the passage?
+  text: Which choice best states the main idea of the passage?
 options:
-  A: The grant may have contributed to the participating shops’ higher survival rate.
-  B: The application process ensured that only financially stable shops received grants.
-  C: The difference in survival proves the grants were ineffective.
-  D: The records show an association, but shop differences may explain some of the survival gap.
+  A: The grants raised participating shops’ survival, though the records cannot measure the size of any effect.
+  B: Shops with steadier finances alone could complete applications and receive grants in the program.
+  C: The survival gap proves that restoring signs made no difference to whether shops remained open.
+  D: Participation was associated with greater survival, and existing shop differences offer another explanation.
 key: D
 support:
   quotes:
@@ -52,27 +52,24 @@ support:
     owners
 rationale:
 - type: paragraph
-  text: Choice D is correct. The records establish a survival difference, while the application-related
-    differences could also contribute; the evidence cannot separate those possibilities.
+  text: Choice D is correct. The passage reports an association between participation and survival,
+    while noting that existing differences between shops also offer an explanation.
 - type: paragraph
-  text: Choice A is incorrect. The association is compatible with a grant effect, but the passage
-    also raises a possible selection difference, so this omits an important qualification.
+  text: Choice A is incorrect. It treats the association as an increase caused by the grants, which
+    the passage says the comparison cannot establish.
 - type: paragraph
-  text: Choice B is incorrect. The passage suggests applicants may have been steadier beforehand;
-    it does not say the process ensured that or establish who received grants.
+  text: Choice B is incorrect. The passage raises possible differences among applicants, but does
+    not say that only financially steadier shops could apply.
 - type: paragraph
-  text: Choice C is incorrect. The passage leaves the grant’s effect unresolved; it does not show
-    that the program had no effect.
+  text: Choice C is incorrect. The observed difference does not prove the grants ineffective; their
+    effect remains unresolved.
 distractors:
 - option: A
   error: incomplete-qualification
-  note: The association is compatible with a grant effect, but the passage also raises a possible
-    selection difference, so this omits an important qualification.
+  note: Treats the association as a grant-caused increase, which the passage says is not established.
 - option: B
   error: certainty-invention
-  note: The passage suggests applicants may have been steadier beforehand; it does not say the process
-    ensured that or establish who received grants.
+  note: Converts possible preexisting differences into a definite restriction on who could apply.
 - option: C
   error: unsupported-null
-  note: The passage leaves the grant’s effect unresolved; it does not show that the program had
-    no effect.
+  note: Treats the observed difference as proof of no grant effect, which the passage does not establish.

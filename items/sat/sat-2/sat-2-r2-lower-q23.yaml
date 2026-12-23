@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: transition
-  concept: orientation-recording-navigation-evidence
+  task_shape: select-transition
+  concept: contrast-and-result-of-orientation-recording
   evidence_kind: test-results
-  direction: policy-inference
+  direction: transition-logic
 passage:
   kind: text
   paragraphs:
@@ -38,12 +38,10 @@ stem:
 - type: paragraph
   text: Which choice most logically completes the text?
 options:
-  A: The museum should replace its floor plan because visitors could not locate the map before the
-    recording was added.
-  B: The orientation may help visitors locate the canal map, so the museum could continue offering
-    it.
-  C: The recording has made volunteers unnecessary throughout the museum.
-  D: The canal map should be moved closer to the gallery entrance to attract more visitors.
+  A: 'For example, the orientation may help visitors locate the map, so the museum could continue offering it.'
+  B: 'Therefore, the orientation may help visitors locate the map, so the museum could continue offering it.'
+  C: 'However, the orientation may help visitors locate the map, so the museum could continue offering it.'
+  D: 'Similarly, the orientation may help visitors locate the map, so the museum could continue offering it.'
 key: B
 support:
   quotes:
@@ -53,26 +51,20 @@ support:
   convention: logical-transition
 rationale:
 - type: paragraph
-  text: Choice B is correct. Because the floor plan and volunteer schedule stayed constant, the
-    comparison supports the inference that the recording may help visitors find the map.
+  text: Choice B is correct. “Therefore” introduces the reasonable conclusion from the comparison; with the layout and schedule unchanged, the recording may help visitors find the map.
 - type: paragraph
-  text: Choice A is incorrect. The floor plan stayed the same; the comparison supports a possible
-    benefit from the recording, not replacing the layout.
+  text: Choice A is incorrect. “For example” introduces an instance, but the sentence draws a conclusion from the comparison.
 - type: paragraph
-  text: Choice C is incorrect. The evidence concerns one map and one gallery; it says nothing about
-    volunteer needs elsewhere.
+  text: Choice C is incorrect. “However” signals a contrast, while the sentence states a conclusion consistent with the preceding comparison.
 - type: paragraph
-  text: Choice D is incorrect. The comparison measures whether visitors locate the map, not whether
-    its position attracts visitors.
+  text: Choice D is incorrect. “Similarly” signals a parallel point, but the sentence draws a result from the preceding comparison.
 distractors:
 - option: A
-  error: unsupported-cause
-  note: The floor plan stayed the same; the comparison supports a possible benefit from the recording,
-    not replacing the layout.
+  error: example-transition
+  note: “For example” does not introduce the conclusion drawn from the comparison.
 - option: C
-  error: overgeneralization
-  note: The evidence concerns one map and one gallery; it says nothing about volunteer needs elsewhere.
+  error: contrast-transition
+  note: “However” signals contrast, while the sentence presents a result consistent with the preceding comparison.
 - option: D
-  error: unrelated-recommendation
-  note: The comparison measures whether visitors locate the map, not whether its position attracts
-    visitors.
+  error: parallel-transition
+  note: “Similarly” signals a parallel point, while the sentence draws a result from the comparison.

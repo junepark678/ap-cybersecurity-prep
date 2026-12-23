@@ -23,22 +23,22 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: infer-dual-purpose-from-display-design
-  concept: shared-date-comparison-across-expedition-stages
+  task_shape: summarize-main-point
+  concept: shared-date-notebook-display-and-departure-labels
   evidence_kind: survey-and-departure-dates
-  direction: characterize-dual-purpose
+  direction: summarize-display-rationale-and-label-context
 passage:
   kind: text
   paragraphs:
   - A conservator compared two plans for displaying field notebooks. One opened each to a page its expedition leader had chosen; the other opened every notebook to the same date. Letters show leaders chose pages from different stages of their work, and a visitor survey found comparisons difficult when notebooks covered different periods. The curator chose the shared date and labeled each notebook with its leader’s departure date; the dates differ.
 stem:
 - type: paragraph
-  text: Which conclusion about the curator’s display choice is best supported by the text?
+  text: Which choice best states the main idea of the passage?
 options:
-  A: It aligns pages by date and uses departure dates to identify each leader’s chosen page.
-  B: It aligns pages for comparison and uses departure dates to match expeditions at the same elapsed stage.
-  C: It aligns pages by date and uses departure dates to arrange each expedition’s entries in sequence.
-  D: It aligns pages for comparison and uses departure dates to show entries at different elapsed stages.
+  A: The curator used each leader’s selected page to compare the expeditions and labeled those pages with their selection dates.
+  B: The curator aligned notebooks to a shared calendar date to compare the same elapsed stage and labeled each expedition’s start date.
+  C: The curator arranged each notebook in chronological order and used departure dates to show where each sequence began.
+  D: The curator aligned notebooks to a shared calendar date to ease comparison and labeled different expedition start dates.
 key: D
 support:
   quotes:
@@ -47,11 +47,10 @@ support:
 rationale:
 - type: paragraph
   text: >-
-    Choice D is correct. The survey explains the shared calendar date: it makes notebooks covering
-    different periods easier to compare. Because the leaders departed on different dates, entries
-    recorded on the same calendar date can fall at different elapsed stages of their expeditions.
+    Choice D is correct. The survey motivates aligning entries to one calendar date for comparison;
+    the departure labels identify different expedition start dates.
 - type: paragraph
-  text: Choice A is incorrect. The labels provide the expeditions’ departure dates; they cannot identify which pages the leaders originally chose for display.
+  text: Choice A is incorrect. The display uses a shared date rather than each leader’s selected page, and the labels give departure dates rather than page-selection dates.
 - type: paragraph
   text: Choice B is incorrect. Different departure dates mean that a shared calendar date can fall
     at different elapsed stages, not the same stage, across expeditions.
@@ -62,9 +61,9 @@ distractors:
 - option: A
   error: misreads-label-purpose
   note: The labels provide departure dates, not information about which pages the expedition leaders originally chose for display.
-- option: B
-  error: misreads-common-date
-  note: Because the notebooks have different departure dates, a shared calendar date falls at different elapsed durations in the expeditions; it cannot match them at the same elapsed stage.
 - option: C
   error: confuses-comparison-with-sequence
-  note: A shared date aligns entries across notebooks, but it does not arrange each expedition’s entries in sequence.
+  note: The passage describes aligning the notebooks to one date, not arranging each notebook’s entries in sequence.
+- option: B
+  error: confuses-calendar-date-with-elapsed-stage
+  note: The same calendar date falls at different elapsed stages because the expeditions began on different dates.
