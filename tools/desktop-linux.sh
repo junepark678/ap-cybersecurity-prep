@@ -25,6 +25,14 @@ case "$INPUTS/" in "$CACHE/"*) echo "the kept inputs must be outside the build d
 exec 9>"$CACHE/.lock"
 flock 9
 
+# The compiled release tree is scratch data: keep it outside the source and
+# remove it even when either locked compiler or the offline web build fails.
+COMPILED_RELEASE=
+cleanup_compiled_release() {
+  if [ -n "$COMPILED_RELEASE" ]; then rm -rf "$COMPILED_RELEASE"; fi
+}
+trap cleanup_compiled_release EXIT
+
 say() { printf '\n== %s\n' "$*"; }
 run() { podman run --rm --pull=never "$@"; }
 
@@ -90,14 +98,16 @@ step_web() {
 
   # Real exam releases still go through the locked compiler and council
   # checks, using reviewed render inventories from this checkout.
-  local ids=() compiled
+  local ids=()
   read -r -a ids < "$CACHE/web/released-ids"
-  compiled=$(mktemp -d "$CACHE/compiled-release.XXXXXXXX")
+  COMPILED_RELEASE=$(mktemp -d "$CACHE/compiled-release.XXXXXXXX")
   if [ "${#ids[@]}" -gt 0 ]; then
-    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$compiled")
+    (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.release "$ROOT" "${ids[@]}" --output "$COMPILED_RELEASE")
   fi
-  run --network=none "${mounts[@]}" -v "$compiled:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
-  rm -rf "$compiled"
+  (cd "$ROOT" && "${UV_BIN:-uv}" run --locked --offline python -m apcy.stage_plans --output "$COMPILED_RELEASE/plans")
+  run --network=none "${mounts[@]}" -v "$COMPILED_RELEASE:/compiled:ro" "$web_image" sh /src/app/scripts/desktop-alpine/web.sh
+  cleanup_compiled_release
+  COMPILED_RELEASE=
   local marker
   marker=$(mktemp "$CACHE/web/.success.XXXXXXXX")
   web_stamp "$(cat "$CACHE/src/REVISION")" > "$marker"
