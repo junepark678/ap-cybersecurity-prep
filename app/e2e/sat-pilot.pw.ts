@@ -13,7 +13,7 @@ const figure = (page: Page, name: string) => page.locator(`[data-figure="${name}
 const snapshot = async (page: Page) => ((await savedPlans(page))[0] as { snapshot: PlanSnapshot }).snapshot;
 for (const form of forms) for (const route of pilotRoutes(form)) {
   const title = `Reading, Writing and Math Practice, form ${form.slice(-1)}`;
-  test(`${form.toUpperCase()} pilot ${route.name}: timed adaptive sitting and complete results`, async ({ page, appUrl }, info) => {
+  test(`${form.toUpperCase()} pilot ${route.name}: timed adaptive sitting and complete results`, async ({ page, appUrl, browser }, info) => {
     test.setTimeout(300_000);
     page.setDefaultTimeout(10_000);
     await page.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
@@ -179,6 +179,44 @@ for (const form of forms) for (const route of pilotRoutes(form)) {
     expect(new Set(requests.filter(asset => asset.startsWith('questions/')))).toEqual(new Set(expectedQuestionAssets));
     const unseen = ['r2-lower', 'r2-upper', 'm2-lower', 'm2-upper'].filter(id => !moduleIds.includes(id));
     for (const id of unseen) expect(JSON.stringify(exported)).not.toContain(id);
+
+    if (integratedCandidates && form === 'sat-1' && route.name === 'lower-lower') {
+      await button(page, 'Back to Home').press('Enter');
+      const storedBefore = await snapshot(page);
+      await page.locator('.Home__file').setInputFiles({
+        name: 'malformed-attempt.json', mimeType: 'application/json', buffer: Buffer.from('{"snapshot":'),
+      });
+      await expect(page.locator('.Notice--warning')).toHaveText('This file does not contain a readable practice attempt.');
+      const afterMalformed = await snapshot(page);
+      expect(afterMalformed.id).toBe(storedBefore.id);
+      expect(afterMalformed.examId).toBe(storedBefore.examId);
+      expect(afterMalformed.examHash).toBe(storedBefore.examHash);
+      expect(afterMalformed.state.items, 'malformed import must leave saved responses unchanged').toEqual(storedBefore.state.items);
+      expect(afterMalformed.state.times).toEqual(storedBefore.state.times);
+      expect(afterMalformed.state.locked).toEqual(storedBefore.state.locked);
+
+      const recoveryContext = await browser.newContext();
+      try {
+        const recoveryPage = await recoveryContext.newPage();
+        await recoveryPage.clock.install({ time: new Date('2026-12-01T00:00:00Z') });
+        await recoveryPage.goto(appUrl);
+        await chooseProgram(recoveryPage, 'Reading, Writing and Math');
+        await recoveryPage.locator('.Home__file').setInputFiles({
+          name: 'sat-1-lower-lower.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(exported)),
+        });
+        await expect(recoveryPage.locator('.Notice--action')).toHaveText('The attempt file was imported.');
+        const recovered = await snapshot(recoveryPage);
+        expect(recovered.id).toBe(saved.id);
+        expect(recovered.examId).toBe(candidateId);
+        expect(recovered.examHash).toBe(planHash);
+        expect(recovered.state.items).toEqual(saved.state.items);
+        expect(recovered.state.times).toEqual(saved.state.times);
+        expect(recovered.state.times).toEqual(Object.fromEntries(route.modules.map(module =>
+          [module.id, { used: module.minutes * 60_000, endedBy: 'timeUp' }])));
+      } finally {
+        await recoveryContext.close();
+      }
+    }
 
     await info.attach(`${form}-${route.name}-pilot-evidence`, {
       body: JSON.stringify({ form, title, route: route.name, modules: route.modules, correct: route.correct, domains: route.domains,
