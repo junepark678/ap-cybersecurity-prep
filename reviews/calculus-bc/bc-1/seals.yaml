@@ -2,6 +2,10 @@
   model: gpt-6.3-astra
   date: '2026-12-24'
   sha256: c9dc6e94119748b6aa7cf6bd1a1aef30adff623bc68403b73267ebbc33e8967a
+- line: gpt-luna
+  model: gpt-6-luna
+  date: '2026-12-24'
+  sha256: 263c2dd200379c9c4182820adb6475c5bc8ecfaae7eba1a22218cf05ad4edd42
 - line: gpt-terra
   model: gpt-6.1-terra
   date: '2026-12-24'
