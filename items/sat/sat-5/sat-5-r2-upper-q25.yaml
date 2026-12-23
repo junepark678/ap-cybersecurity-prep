@@ -24,9 +24,9 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: synthesize-notes-for-goal
-  concept: oral-history-tagging-comparative-use
-  evidence_kind: notes-method-and-purpose
-  direction: connect-contribution-to-use
+  concept: hiring-comparison-and-volunteer-method
+  evidence_kind: notes-goal-method-and-comparison-dimension
+  direction: connect-transcription-tagging-to-cross-occupation-comparison
 passage:
   kind: notes
   lead: 'The student is writing a short historical profile of a community archive:'
@@ -38,17 +38,18 @@ passage:
   - The archive has collected 86 interviews from three waterfront neighborhoods.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses the notes to explain how volunteers’ work helps historians
-    compare hiring practices?
+  text: A student wants to explain both what volunteers do with the interviews and which comparison
+    their tagging enables historians to make. Which choice most effectively uses the notes to meet
+    that goal?
 options:
-  A: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
+  A: The volunteers transcribe interviews and tag job roles, allowing historians to compare hiring
     practices across occupations.
-  B: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
-    practices across the three waterfront neighborhoods.
-  C: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
-    practices within a single occupation.
-  D: By transcribing interviews and tagging job roles, volunteers help historians compare hiring
-    practices over time.
+  B: The volunteers transcribe interviews and tag neighborhood names, allowing historians to compare
+    hiring practices across occupations.
+  C: The volunteers transcribe interviews and tag job roles, allowing historians to compare hiring
+    practices among the three waterfront neighborhoods.
+  D: The volunteers summarize interviews and tag job roles, allowing historians to compare hiring
+    practices across occupations.
 key: A
 support:
   quotes:
@@ -59,24 +60,28 @@ support:
   - 3
 rationale:
 - type: paragraph
-  text: Choice A is correct. The notes link volunteers’ transcription and job-role tagging to historians’
-    comparison of hiring practices across occupations. The other choices change the stated comparison
-    to neighborhoods, one occupation, or a timeline.
+  text: "Choice A is correct. It combines the volunteers’ actual work, transcribing interviews and
+    tagging job roles, with the comparison the notes say those tags support: hiring practices across
+    occupations."
 - type: paragraph
-  text: Choice B is incorrect. The notes specify a comparison across occupations; the neighborhoods
-    describe where interviews were collected, not the hiring comparison.
+  text: Choice B is incorrect. It gives the stated comparison, but the volunteers tag job roles, not
+    neighborhood names; neighborhood locations describe the interview collection.
 - type: paragraph
-  text: Choice C is incorrect. The notes compare hiring across occupations, not within one occupation.
+  text: Choice C is incorrect. It names the volunteers’ work accurately, but the notes use those tags
+    to compare hiring across occupations, not among neighborhoods.
 - type: paragraph
-  text: Choice D is incorrect. The notes give no time-based comparison; 2019 is when the project began.
+  text: Choice D is incorrect. It names the right tags and comparison, but volunteers transcribe
+    interviews rather than summarize them.
 distractors:
 - option: B
-  error: collection-location-as-comparison
-  note: The neighborhoods describe where interviews were collected, not the hiring comparison, which
-    the notes place across occupations.
+  error: wrong-tag-field
+  note: The notes say volunteers tag job roles; neighborhood locations describe where interviews were
+    collected.
 - option: C
-  error: comparison-scope-narrowed
-  note: The notes compare hiring across occupations, not within one occupation.
+  error: collection-location-as-comparison
+  note: The notes compare hiring across occupations; the three neighborhoods describe interview
+    collection locations.
 - option: D
-  error: unsupported-time-comparison
-  note: The notes give no time-based comparison; 2019 marks the project’s start.
+  error: task-method-mismatch
+  note: Volunteers transcribe the interviews and tag job roles; the notes do not say they summarize
+    the interviews.
