@@ -268,20 +268,17 @@ def check_q10():
     )
 
 
+CHECKS = {
+    U.format(6): check_q06,
+    U.format(7): check_q07,
+    U.format(8): check_q08,
+    U.format(9): check_q09,
+    U.format(10): check_q10,
+}
+
+
 def records():
-    return {
-        U.format(n): f()
-        for n, f in [
-            (6, check_q06),
-            (7, check_q07),
-            (8, check_q08),
-            (9, check_q09),
-            (10, check_q10),
-        ]
-    }
-
-
-CHECKS = dict(zip(records(), [check_q06, check_q07, check_q08, check_q09, check_q10], strict=True))
+    return {item_id: check() for item_id, check in CHECKS.items()}
 
 
 @pytest.fixture

@@ -42,6 +42,14 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     expect(titles.map(title => Number(/^Unit (\d+) worksheet\b/.exec(title)?.[1])).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   });
 
+  it('registers the four opt-in BC replays and no other file tests', () => {
+    const titles = plain.tests.get('chromium-file') ?? [];
+    expect(titles.filter(title => title.startsWith('replays '))).toEqual(
+      [2, 3, 4, 5].map(n => `replays bc-${n} through the standalone graphing calculator`),
+    );
+    expect(titles).toHaveLength(8 + 10 + 4);
+  });
+
   it('runs the whole suite, eight checks included, in both HTTP projects', () => {
     const http = plain.tests.get('chromium-http') ?? [];
     expect(http.length).toBeGreaterThan(8);
@@ -67,9 +75,6 @@ describe('playwright projects (ADR 0002 section 7, R20)', () => {
     expect(seeded.tests.get('chromium-http')).toContain('seeded ninth spec');
     expect(seeded.tests.get('webkit-http')).toContain('seeded ninth spec');
     expect(seeded.tests.get('chromium-file')).not.toContain('seeded ninth spec');
-    const legacyTitles = (titles: string[]) => titles.filter(title => /^\d+ /.test(title));
-    expect(legacyTitles(seeded.tests.get('chromium-file') ?? [])).toEqual(legacyTitles(plain.tests.get('chromium-file') ?? []));
-    const calculatorTitles = (titles: string[]) => titles.filter(title => /^Unit .* worksheet\b/.test(title));
-    expect(calculatorTitles(seeded.tests.get('chromium-file') ?? [])).toEqual(calculatorTitles(plain.tests.get('chromium-file') ?? []));
+    expect(seeded.tests.get('chromium-file')).toEqual(plain.tests.get('chromium-file'));
   });
 });
