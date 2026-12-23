@@ -30,8 +30,7 @@ fingerprint:
   direction: find-total-material
 stem:
 - type: paragraph
-  text: "Panel: 18 cm by 14 cm. Top: 6 cm wide, bottom 9 cm above panel bottom. Right: 4 by 3 cm. Rate:\
-    \ 5 ml/cm\xB2."
+  text: Panel is 18×14 cm. A cutout extends down from the top edge; it is 6 cm wide and ends 9 cm above bottom. Another cutout extends left from the right edge; it measures 4 by 3 cm. Rate is 5 ml/cm².
 - type: figure
 - type: paragraph
   text: How many milliliters of coating are needed for the remaining panel?
@@ -72,12 +71,10 @@ params:
 task: How many milliliters of coating are needed for the remaining panel?
 bindings:
 - in: stem
-  text: "Panel: <<width>> cm by <<height>> cm. Top: <<top_opening_width>> cm wide, bottom <<top_opening_bottom>>\
-    \ cm above panel bottom. Right: <<side_opening_width>> by <<side_opening_height>> cm. Rate: <<rate>>\
-    \ ml/cm\xB2."
+  text: Panel is <<width>>×<<height>> cm. A cutout extends down from the top edge; it is <<top_opening_width>> cm wide and ends <<top_opening_bottom>> cm above bottom. Another cutout extends left from the right edge; it measures <<side_opening_width>> by <<side_opening_height>> cm. Rate is <<rate>> ml/cm².
 - in: figure
   at: title
-  text: Panel with two rectangular openings
+  text: Panel with a rectangular cutout at the top edge and a separate rectangular cutout at the right edge
 - in: figure
   at: segments.ab.label
   text: <<width>>
@@ -103,7 +100,7 @@ calculator_path:
 figure:
   spec: figures/sat-5-m1-q19.fig.yaml
   svg: figures/sat-5-m1-q19.svg
-  alt: 'Diagram: Panel with two rectangular openings. It shows 12 labelled points and 12 segments.'
+  alt: 'Diagram: Panel with a rectangular cutout at the top edge and a separate rectangular cutout at the right edge. It shows 12 labelled points and 12 segments.'
   long_description: The labelled points are A, B, C, D, E, F, G, H, I, J, K and L. The segments form the
     closed outline ABCDEFGHIJKL. The outline turns inward at D, E, I and J. Segment AB is labelled 18.
     Segment BC has no label. Segment CD is labelled 4. Segment DE has no label. Segment EF has no label.

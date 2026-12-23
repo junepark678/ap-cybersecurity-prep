@@ -38,7 +38,10 @@ def q17(item: dict[str, Any] | None = None) -> dict[str, Any]:
             {
                 "op": "plot",
                 "expr": "50+2*x^2",
-                "reads": "This curve and the line 30+14*x cross at x = 2 and x = 5; the smaller positive whole-number input is x = 2.",
+                "reads": (
+                    "This curve and the line 30+14*x cross at x = 2 and x = 5; "
+                    "the smaller positive whole-number input is x = 2."
+                ),
             },  # noqa: E501
             {
                 "op": "plot",
@@ -84,7 +87,9 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and \((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has \(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?",
+                r"In the \(xy\)-plane, a line passes through \((<<x_one>>,<<y_one>>)\) and "
+                r"\((<<x_two>>,<<y_two>>)\). A point \((x,y)\) on the line has "
+                r"\(x+y=<<coordinate_sum>>\). What is the point’s x-coordinate?",
             )
         ],  # noqa: E501
     )
@@ -133,9 +138,17 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
         bindings=[
             checks.bound(
                 "stem",
-                "Panel: <<width>> cm by <<height>> cm. Top: <<top_opening_width>> cm wide, bottom <<top_opening_bottom>> cm above panel bottom. Right: <<side_opening_width>> by <<side_opening_height>> cm. Rate: <<rate>> ml/cm².",
+                "Panel is <<width>>×<<height>> cm. A cutout extends down from the top edge; it is "
+                "<<top_opening_width>> cm wide and ends <<top_opening_bottom>> cm above bottom. "
+                "Another cutout extends left from the right edge; it measures "
+                "<<side_opening_width>> by <<side_opening_height>> cm. Rate is <<rate>> ml/cm².",
             ),
-            checks.bound("figure", "Panel with two rectangular openings", "title"),
+            checks.bound(
+                "figure",
+                "Panel with a rectangular cutout at the top edge and a separate rectangular "
+                "cutout at the right edge",
+                "title",
+            ),
             checks.bound("figure", "<<width>>", "segments.ab.label"),
             checks.bound("figure", "<<side_opening_width>>", "segments.cd.label"),
             checks.bound("figure", "<<top_opening_width>>", "segments.ij.label"),
@@ -169,7 +182,13 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
     stem_text = item["stem"][0]["text"]
-    checks.need(all(value in stem_text for value in ("18 cm", "14 cm", "6 cm", "9 cm", "4 cm", "3 cm", "5 ml")), "stem omits dimensions or rate")
+    checks.need(
+        all(
+            value in stem_text
+            for value in ("18×14 cm", "6 cm", "9 cm", "4 by 3 cm", "5 ml")
+        ),
+        "stem omits dimensions or rate",
+    )
     return checks.record(
         "exact",
         f"area={area} cm2; coating={answer} ml",
@@ -182,11 +201,11 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q20") if item is None else item
-    n, t, c, sample_n, sample_t, sample_c, sample_usual_n = checks.inputs(
+    n, t, c, sample_n, sample_new_n, sample_t, sample_c, sample_usual_n = checks.inputs(
         item,
         "n",
         "success_t",
-        "success_c", "sample_n", "sample_t", "sample_c", "sample_usual_n",
+        "success_c", "sample_n", "sample_new_n", "sample_t", "sample_c", "sample_usual_n",
         task="Which conclusion about the two studies is best supported?",
         bindings=[
             checks.bound(
@@ -199,8 +218,9 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
             ),
             checks.bound(
                 "stem",
-                "A separate random sample included <<sample_n>> adults: <<sample_t>> using the new "
-                "reminder completed all shifts; <<sample_c>> of <<sample_usual_n>> using the usual "
+                "A separate random sample included <<sample_n>> adults scheduled for shifts: "
+                "<<sample_t>> of the <<sample_new_n>> adults using the new reminder completed "
+                "all shifts, and <<sample_c>> of the <<sample_usual_n>> adults using the usual "
                 "reminder did so. Researchers assigned no reminders.",
             ),
         ],
@@ -210,7 +230,9 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
     pc = c / size
     diff = pt - pc
     checks.need(
-        size == 60 and pt == Fraction(13, 20) and pc == Fraction(1, 2) and diff == Fraction(3, 20),
+        size == 60 and pt == Fraction(13, 20) and pc == Fraction(1, 2) and diff == Fraction(3, 20)
+        and sample_n == 300 and sample_t / sample_new_n == Fraction(11, 20)
+        and sample_c / sample_usual_n == Fraction(1, 2),
         "study proportions disagree",
     )
     checks.keyed(item, [k for k, v in item["options"].items() if k == "B"])
@@ -232,16 +254,17 @@ def q20(item: dict[str, Any] | None = None) -> dict[str, Any]:
         )
         and "65%" in item["options"]["A"]
         and "50%" in item["options"]["A"]
-        and "all adults" in item["options"]["A"]
+        and "population of adults scheduled for shifts" in item["options"]["A"]
         and "65%" in item["options"]["B"] and "50%" in item["options"]["B"]
         and "chance remains" in item["options"]["B"]
-        and "supports a generalizable association" in item["options"]["B"]
+        and "supporting an observed association" in item["options"]["B"]
         and "not causation" in item["options"]["B"]
         and "65%" in item["options"]["C"] and "50%" in item["options"]["C"]
         and "proves the full 15-point gap" in item["options"]["C"]
         and "eliminates chance" in item["options"]["C"]
         and "60%" in item["options"]["D"] and "50%" in item["options"]["D"]
-        and "among these volunteers" in item["options"]["D"],
+        and "among these volunteers" in item["options"]["D"]
+        and all("adults scheduled for shifts" in text for text in item["options"].values()),
         "parallel choices or stated errors do not match",
     )
     return checks.record(
