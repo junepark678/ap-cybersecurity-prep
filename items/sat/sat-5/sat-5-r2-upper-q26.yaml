@@ -25,8 +25,8 @@ provenance:
 fingerprint:
   task_shape: synthesize-notes-for-goal
   concept: paired-costume-records-compare-productions
-  evidence_kind: notes-measurement-and-result
-  direction: explain-added-value
+  evidence_kind: diaries-and-costume-inventories
+  direction: compare-costume-styles-between-productions
 passage:
   kind: notes
   lead: 'While researching a theater’s costume archive, a student has taken the following notes:'
