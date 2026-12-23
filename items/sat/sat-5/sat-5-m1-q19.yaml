@@ -30,24 +30,19 @@ fingerprint:
   direction: find-total-material
 stem:
 - type: paragraph
-  text: Panel is 18×14 cm. A cutout extends down from the top edge; it is 6 cm wide and ends 9 cm above bottom. Another cutout extends left from the right edge; it measures 4 by 3 cm. Rate is 5 ml/cm².
+  text: A rectangular panel is 18 cm wide and 14 cm high. Two separate rectangular cutouts extend inward from its edges. The top cutout is 6 cm wide and ends 9 cm above the bottom. The right cutout is 4 cm wide and 3 cm high. Coating 7 cm² takes 35 mL.
 - type: figure
 - type: paragraph
-  text: How many milliliters of coating are needed for the remaining panel?
+  text: How many milliliters coat the remaining area of one face?
 rationale:
 - type: paragraph
-  text: "Choice A is correct. The top opening is 14\u22129=5 cm deep, so its area is 6\xD75=30 cm\xB2\
-    . The separate side opening has area 4\xD73=12 cm\xB2. Subtracting both nonoverlapping openings from\
-    \ the 18\xD714=252 cm\xB2 panel leaves 252\u221230\u221212=210 cm\xB2. At 5 ml per square centimeter,\
-    \ 210\xD75=1,050 ml."
+  text: "Choice A is correct. The top cutout is 14−9=5 cm deep, so its area is 6×5=30 cm². The right cutout has area 4×3=12 cm². The cutouts do not overlap, so the remaining area is 18×14−30−12=210 cm². The coating rate is 35÷7=5 mL per cm², so 210×5=1,050 mL coats one face."
 - type: paragraph
-  text: "Choice B is incorrect. Subtracts only the top opening: (252\u221230)\xD75=1,110 ml."
+  text: "Choice B is incorrect. It subtracts only the top cutout: (252−30)×5=1,110 mL."
 - type: paragraph
-  text: "Choice C is incorrect. Uses 9 cm as the top opening depth, giving (252\u22126\xD79\u22124\xD7\
-    3)\xD75=930 ml."
+  text: "Choice C is incorrect. It treats the 9 cm distance above the bottom as the top cutout's depth, giving (252−6×9−4×3)×5=930 mL."
 - type: paragraph
-  text: "Choice D is incorrect. Uses the full panel area without subtracting either opening: 252\xD75=1,260\
-    \ ml."
+  text: "Choice D is incorrect. It coats the full panel without subtracting either cutout: 252×5=1,260 mL."
 distractors:
 - option: B
   error: omits-side-opening
@@ -61,29 +56,36 @@ distractors:
 skeleton: Infer the depth of the top opening from its bottom alignment, subtract the areas of both nonoverlapping
   openings from the panel area, then apply the coating rate.
 params:
-  width: 18
-  height: 14
-  top_opening_width: 6
-  top_opening_bottom: 9
-  side_opening_width: 4
-  side_opening_height: 3
-  rate: 5
-task: How many milliliters of coating are needed for the remaining panel?
+  w: 18
+  h: 14
+  tw: 6
+  bottom: 9
+  sw: 4
+  sh: 3
+  area: 7
+  ml: 35
+task: How many milliliters coat the remaining area of one face?
 bindings:
 - in: stem
-  text: Panel is <<width>>×<<height>> cm. A cutout extends down from the top edge; it is <<top_opening_width>> cm wide and ends <<top_opening_bottom>> cm above bottom. Another cutout extends left from the right edge; it measures <<side_opening_width>> by <<side_opening_height>> cm. Rate is <<rate>> ml/cm².
+  text: A rectangular panel is <<w>> cm wide and <<h>> cm high. Two separate rectangular cutouts extend inward from its edges.
+- in: stem
+  text: The top cutout is <<tw>> cm wide and ends <<bottom>> cm above the bottom.
+- in: stem
+  text: The right cutout is <<sw>> cm wide and <<sh>> cm high.
+- in: stem
+  text: Coating <<area>> cm² takes <<ml>> mL.
 - in: figure
   at: title
-  text: Panel with a rectangular cutout at the top edge and a separate rectangular cutout at the right edge
+  text: Panel with two cutouts
 - in: figure
   at: segments.ab.label
-  text: <<width>>
+  text: <<w>>
 - in: figure
   at: segments.cd.label
-  text: <<side_opening_width>>
+  text: <<sw>>
 - in: figure
   at: segments.ij.label
-  text: <<top_opening_width>>
+  text: <<tw>>
 options:
   A: 1,050
   B: 1,110
@@ -100,9 +102,5 @@ calculator_path:
 figure:
   spec: figures/sat-5-m1-q19.fig.yaml
   svg: figures/sat-5-m1-q19.svg
-  alt: 'Diagram: Panel with a rectangular cutout at the top edge and a separate rectangular cutout at the right edge. It shows 12 labelled points and 12 segments.'
-  long_description: The labelled points are A, B, C, D, E, F, G, H, I, J, K and L. The segments form the
-    closed outline ABCDEFGHIJKL. The outline turns inward at D, E, I and J. Segment AB is labelled 18.
-    Segment BC has no label. Segment CD is labelled 4. Segment DE has no label. Segment EF has no label.
-    Segment FG has no label. Segment GH has no label. Segment HI has no label. Segment IJ is labelled
-    6. Segment JK has no label. Segment KL has no label. Segment LA has no label.
+  alt: 'Diagram: Panel with two cutouts. It shows 12 labelled points and 12 segments.'
+  long_description: The labelled points are A, B, C, D, E, F, G, H, I, J, K and L. The segments form the closed outline ABCDEFGHIJKL. The outline turns inward at D, E, I and J. Segment AB is labelled 18. Segment BC has no label. Segment CD is labelled 4. Segment DE has no label. Segment EF has no label. Segment FG has no label. Segment GH has no label. Segment HI has no label. Segment IJ is labelled 6. Segment JK has no label. Segment KL has no label. Segment LA has no label.

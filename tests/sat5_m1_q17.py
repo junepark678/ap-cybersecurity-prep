@@ -125,33 +125,24 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q19") if item is None else item
-    w, h, tw, bottom, sw, sh, rate = checks.inputs(
-        item,
-        "width",
-        "height",
-        "top_opening_width",
-        "top_opening_bottom",
-        "side_opening_width",
-        "side_opening_height",
-        "rate",
-        task="How many milliliters of coating are needed for the remaining panel?",
+    w, h, tw, bottom, sw, sh, sample_area, sample_ml = checks.inputs(
+        item, "w", "h", "tw", "bottom", "sw", "sh", "area", "ml",
+        task="How many milliliters coat the remaining area of one face?",
         bindings=[
             checks.bound(
                 "stem",
-                "Panel is <<width>>×<<height>> cm. A cutout extends down from the top edge; it is "
-                "<<top_opening_width>> cm wide and ends <<top_opening_bottom>> cm above bottom. "
-                "Another cutout extends left from the right edge; it measures "
-                "<<side_opening_width>> by <<side_opening_height>> cm. Rate is <<rate>> ml/cm².",
+                "A rectangular panel is <<w>> cm wide and <<h>> cm high. Two separate rectangular "
+                "cutouts extend inward from its edges.",
             ),
             checks.bound(
-                "figure",
-                "Panel with a rectangular cutout at the top edge and a separate rectangular "
-                "cutout at the right edge",
-                "title",
+                "stem", "The top cutout is <<tw>> cm wide and ends <<bottom>> cm above the bottom."
             ),
-            checks.bound("figure", "<<width>>", "segments.ab.label"),
-            checks.bound("figure", "<<side_opening_width>>", "segments.cd.label"),
-            checks.bound("figure", "<<top_opening_width>>", "segments.ij.label"),
+            checks.bound("stem", "The right cutout is <<sw>> cm wide and <<sh>> cm high."),
+            checks.bound("stem", "Coating <<area>> cm² takes <<ml>> mL."),
+            checks.bound("figure", "Panel with two cutouts", "title"),
+            checks.bound("figure", "<<w>>", "segments.ab.label"),
+            checks.bound("figure", "<<sw>>", "segments.cd.label"),
+            checks.bound("figure", "<<tw>>", "segments.ij.label"),
         ],
     )
     base = ROOT / "items/sat/sat-5"
@@ -165,9 +156,11 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     depth = h - bottom
     area = w * h - tw * depth - sw * sh
+    rate = Fraction(sample_ml, sample_area)
     answer = area * rate
     checks.need(
-        (depth, area, answer) == (5, 210, 1050), "opening-area or coating calculation disagrees"
+        (sample_area, sample_ml, depth, area, rate, answer) == (7, 35, 5, 210, 5, 1050),
+        "opening-area or inferred coating calculation disagrees",
     )
     opts = {
         k: Fraction(checks.bc_items.plain_option(v).replace(",", ""))
@@ -185,16 +178,20 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     checks.need(
         all(
             value in stem_text
-            for value in ("18×14 cm", "6 cm", "9 cm", "4 by 3 cm", "5 ml")
+            for value in ("rectangular panel", "separate rectangular cutouts", "7 cm²", "35 mL")
         ),
-        "stem omits dimensions or rate",
+        "stem omits shape, rate evidence, or coated face",
+    )
+    checks.need(
+        len(spec["title"]) == 22 and spec["title"] in svg,
+        "SVG title is not the short specified title",
     )
     return checks.record(
         "exact",
-        f"area={area} cm2; coating={answer} ml",
+        f"area={area} cm2; inferred rate={rate} ml/cm2; coating={answer} ml",
         [
             "infer opening depth then subtract both openings",
-            "subtract both opening areas from bounding rectangle",
+            "infer rate from sample then apply to remaining area",
         ],
     )
 
@@ -389,7 +386,7 @@ def test_q18_changed_param_is_rejected() -> None:
 
 def test_changed_q19_parameter_is_rejected() -> None:
     item = deepcopy(checks.load("sat-5-m1-q19"))
-    item["params"]["lower_height"] = 8
+    item["params"]["bottom"] = 8
     with pytest.raises(checks.CheckFailure):
         q19(item)
 
