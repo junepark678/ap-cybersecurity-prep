@@ -241,12 +241,16 @@ def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
         ],
     )
     checks.need((total, r1, ay, bx, r2) == (8, 23, 2, 2, 17), "system values changed")
-    # Addition determines a; subtraction then determines the coordinate difference.
+    # Addition determines a; subtraction derives the coordinate difference.
+    checks.need(ay == bx and total != 0, "symmetric coefficients or nonzero sum changed")
     a = Fraction(r1 + r2, total) - ay
-    x, y = Fraction(total + 6, 2), Fraction(total - 6, 2)
+    checks.need(a != ay, "coordinate difference coefficient is zero")
+    difference = Fraction(r1 - r2, a - ay)
+    x, y = Fraction(total + difference, 2), Fraction(total - difference, 2)
+    product = x * y
     checks.need(a == 3 and (x, y) == (7, 1), "sum/difference solution differs")
     checks.need(
-        a * x + ay * y == r1 and bx * x + a * y == r2 and x * y == 7, "substitution/product fails"
+        a * x + ay * y == r1 and bx * x + a * y == r2 and product == 7, "substitution/product fails"
     )
     checks.need((a + bx) * x + (ay + a) * y == r1 + r2, "equation addition differs")
     checks.need((a - bx) * x + (ay - a) * y == r1 - r2, "equation subtraction differs")
@@ -265,7 +269,7 @@ def q15(i: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         "add: 5(x+y)=40; subtract: x−y=6; xy=7",
         ["equation sum and difference", "substitution"],
-        checks.entry_checks(i, [Fraction(7)]),
+        checks.entry_checks(i, [product]),
     )
 
 

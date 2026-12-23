@@ -37,7 +37,7 @@ stem:
   text: What is the value of \(xy\)?
 rationale:
 - type: paragraph
-  text: Adding the equations gives \((a+2)(x+y)=40\). Since \(x+y=8\), \(a+2=5\), so \(a=3\). Subtracting the second equation from the first then gives \(x-y=6\). Solving \(x+y=8\) and \(x-y=6\) gives \(x=7\) and \(y=1\), so \(xy=7\). Substitution checks \(3(7)+2(1)=23\) and \(2(7)+3(1)=17\). Independently, with \(a=3\), the equations become \(3x+2y=23\) and \(2x+3y=17\); adding yields \(5(x+y)=40\), while subtracting yields \(x-y=6\), confirming the same values and product.
+  text: Adding the equations gives \((a+2)(x+y)=40\). Since \(x+y=8\), \(a+2=5\), so \(a=3\). Subtracting the second equation from the first then gives \(x-y=6\). Solving \(x+y=8\) and \(x-y=6\) gives \(x=7\) and \(y=1\), so \(xy=7\). Substitution checks \(3(7)+2(1)=23\) and \(2(7)+3(1)=17\). Alternatively, rewrite the left sides as \((a-2)x+2(x+y)\) and \((a-2)y+2(x+y)\). Subtracting 16 from each right side gives \((a-2)x=7\) and \((a-2)y=1\). Since \(a-2=1\ne0\), \(x=7y\); the given sum then gives \(y=1\) and \(x=7\), so \(xy=7\). These values force \(a=3\) and satisfy both equations.
 distractors:
 - value: '8'
   error: reports-given-sum
