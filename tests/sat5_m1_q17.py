@@ -146,7 +146,8 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
             checks.bound("stem", "The right cutout is <<sw>> cm wide and <<sh>> cm high."),
             checks.bound(
                 "stem",
-                "Coating <<area>> cm² takes <<ml>> mL. Coating the remaining area of one face "
+                "Coating is applied at a constant rate of <<ml>> mL per <<area>> cm². "
+                "After both cutouts are removed, coating one entire face of the panel "
                 "takes <<coated>> mL.",
             ),
             checks.bound("figure", "Panel with two cutouts", "title"),

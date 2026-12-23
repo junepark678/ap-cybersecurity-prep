@@ -30,7 +30,7 @@ fingerprint:
   direction: infer-dimension-from-area-and-rate
 stem:
 - type: paragraph
-  text: A rectangular panel is 18 cm wide and 14 cm high. Two separate rectangular cutouts extend inward from its edges. The top cutout is 6 cm wide. The right cutout is 4 cm wide and 3 cm high. Coating 7 cm² takes 35 mL. Coating the remaining area of one face takes 1050 mL.
+  text: A rectangular panel is 18 cm wide and 14 cm high. Two separate rectangular cutouts extend inward from its edges. The top cutout is 6 cm wide. The right cutout is 4 cm wide and 3 cm high. Coating is applied at a constant rate of 35 mL per 7 cm². After both cutouts are removed, coating one entire face of the panel takes 1050 mL.
 - type: figure
 - type: paragraph
   text: How far does the top cutout extend down into the panel, in centimeters?
@@ -72,7 +72,7 @@ bindings:
 - in: stem
   text: The right cutout is <<sw>> cm wide and <<sh>> cm high.
 - in: stem
-  text: Coating <<area>> cm² takes <<ml>> mL. Coating the remaining area of one face takes <<coated>> mL.
+  text: Coating is applied at a constant rate of <<ml>> mL per <<area>> cm². After both cutouts are removed, coating one entire face of the panel takes <<coated>> mL.
 - in: figure
   at: title
   text: Panel with two cutouts

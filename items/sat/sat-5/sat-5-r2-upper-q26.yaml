@@ -29,8 +29,7 @@ fingerprint:
   direction: explain-added-value
 passage:
   kind: notes
-  lead: 'A student is preparing a museum label explaining how paired archive records show a change
-    in street-scene costume style across two productions:'
+  lead: 'While researching a theater’s costume archive, a student has taken the following notes:'
   notes:
   - The archive holds stage managers’ diaries for six productions staged from 1910 to 1930.
   - In a 1912 diary, a manager described a “street scene” costume without specifying its fabric or
@@ -42,17 +41,18 @@ passage:
     construction details.
 stem:
 - type: paragraph
-  text: Which choice most effectively uses relevant information from the notes to accomplish this
-    goal?
+  text: The student wants to use the diaries and inventories to illustrate a change in street-scene
+    costume style between the 1912 and 1928 productions. Which choice most effectively uses
+    relevant information from the notes to accomplish this goal?
 options:
-  A: The archive’s six diaries document productions staged from 1910 to 1930, offering a record
-    of the theater’s work across two decades.
-  B: Across the 1912 and 1928 street scenes, the diaries describe a costume and a plain jacket and
-    skirt, respectively, showing a contrast in costume styles.
-  C: 'Paired records show that street-scene costuming shifted from heavy brocade with a long train in
-    the 1912 production to a plain lightweight-cotton jacket and skirt in the 1928 production.'
-  D: The 1928 diary describes a plain jacket and skirt, and its matching inventory identifies lightweight
-    cotton, documenting one later production’s street-scene costume.
+  A: For the 1912 and 1928 productions, the archive’s inventories supplement the managers’
+    descriptions of street-scene costumes with details about the fabrics used.
+  B: The diaries describe a long train in the 1912 street scene and a plain jacket and skirt in
+    the 1928 street scene, a contrast the inventories help explain.
+  C: Read together, the diaries and inventories document a shift from heavy brocade with a long
+    train in the 1912 street scene to a plain cotton jacket and skirt in 1928.
+  D: The heavy brocade recorded for the 1912 street scene and the lightweight cotton documented
+    in 1928 illustrate a theater-wide move toward lighter fabrics across the six productions.
 key: C
 support:
   quotes:
@@ -71,29 +71,29 @@ support:
   - 5
 rationale:
 - type: paragraph
-  text: Choice C is correct. Both diary entries concern street-scene costumes. Read with their
-    inventories, the paired records show that street-scene costuming shifted from heavy brocade
-    with a long train in the 1912 production to a plain lightweight-cotton jacket and skirt in the
-    1928 production. Each diary and its matching inventory supplies one side of that comparison.
+  text: Choice C is correct. The 1912 inventory supplies the brocade and long train missing from
+    the diary’s description. The 1928 diary describes a plain jacket and skirt, and its inventory
+    identifies the fabric as lightweight cotton. Together these details show a change in style
+    between the two street scenes.
 - type: paragraph
-  text: Choice A is incorrect. This gives the archive’s scope but does not use the paired diary
-    and inventory evidence to explain the change.
+  text: Choice A is incorrect. The inventories add fabric details, but the sentence never
+    identifies the fabrics or describes how the two costumes differed.
 - type: paragraph
-  text: Choice B is incorrect. The diaries identify the two street-scene garments but omit the
-    materials and construction details that show the change; the inventories supply them.
+  text: Choice B is incorrect. The 1928 diary describes the jacket and skirt. The 1912 diary gives
+    no fabric or cut, so the detail about the long train must come from the inventory.
 - type: paragraph
-  text: Choice D is incorrect. This accurately combines the 1928 diary and inventory but does not
-    compare them with the 1912 pair to state the change.
+  text: Choice D is incorrect. The records describe two street-scene costumes. They do not
+    establish a theater-wide trend across all six productions.
 distractors:
 - option: A
-  error: background-only
-  note: This gives the archive’s scope but does not use the paired diary and inventory evidence
-    to explain the change.
+  error: omits-style-comparison
+  note: The inventories add fabric details, but the sentence never identifies the fabrics or
+    describes how the two costumes differed.
 - option: B
-  error: diaries-only
-  note: The diaries identify the two street-scene garments but omit the materials and construction
-    details that show the change; the inventories supply them.
+  error: attributes-inventory-detail-to-diary
+  note: The 1928 diary describes the jacket and skirt. The 1912 diary gives no fabric or cut, so
+    the detail about the long train must come from the inventory.
 - option: D
-  error: one-pair-only
-  note: This accurately combines the 1928 diary and inventory but does not compare them with the
-    1912 pair to state the change.
+  error: generalizes-beyond-two-productions
+  note: The records describe two street-scene costumes. They do not establish a theater-wide trend
+    across all six productions.
