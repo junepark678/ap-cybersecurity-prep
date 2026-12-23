@@ -17,6 +17,10 @@ case "${TIMED:-}" in
   0|1) ;;
   *) echo 'TIMED must be 0 or 1' >&2; exit 2 ;;
 esac
+if [[ "$TIMED" == 1 && ( "$PROFILE" == legacy || "$PROFILE" == bc ) ]]; then
+  echo "TIMED=1 is unsupported for PROFILE=$PROFILE because that driver finishes early" >&2
+  exit 2
+fi
 ROUTE=${ROUTE:-lower-lower}
 if [[ "$PROFILE" == sat ]]; then
   case "$ROUTE" in lower-lower|lower-upper|upper-lower|upper-upper) ;; *) echo 'Invalid SAT ROUTE' >&2; exit 2 ;; esac
@@ -26,18 +30,44 @@ for file in "${required[@]}"; do
 done
 [[ -d "$build/out/kit" ]] || { echo "Missing release kit: $build/out/kit" >&2; exit 2; }
 [[ -x "$inputs/tools/node" ]] || { echo "Missing offline node: $inputs/tools/node" >&2; exit 2; }
-mapfile -t appimages < <(find "$build/out" -maxdepth 1 -type f -name '*.AppImage' -print | sort)
-if (( ${#appimages[@]} != 1 )); then
-  echo "Expected exactly one release AppImage in $build/out; found ${#appimages[@]}" >&2
-  exit 2
-fi
-appimage=${appimages[0]}
+appimage="$build/out/Practice_Exam-release-x86_64.AppImage"
+[[ -f "$appimage" ]] || { echo "Missing release AppImage: $appimage" >&2; exit 2; }
 [[ -x "$appimage" ]] || { echo "Release AppImage is not executable: $appimage" >&2; exit 2; }
+build_report="$build/out/work-release/report/appimage-build.json"
+build_index="$plan/../index"
+candidate_manifest="$plan/candidate.json"
+revision_file="$build/src/REVISION"
+for file in "$build_report" "$build_index" "$candidate_manifest" "$revision_file" "$build/web/dist-release/app.js"; do
+  [[ -s "$file" ]] || { echo "Missing release identity input: $file" >&2; exit 2; }
+done
+reported_appimage=$(jq -er '.appimage | select(type == "string" and test("^[0-9a-f]{64}$"))' "$build_report") || { echo 'Invalid appimage digest in release build report' >&2; exit 2; }
+reported_commit=$(jq -er '.commit | select(type == "string" and test("^[0-9a-f]{40}$"))' "$build_report") || { echo 'Invalid commit in release build report' >&2; exit 2; }
+[[ $(jq -er '.clean == true' "$build_report") == true ]] || { echo 'Release build report is not clean' >&2; exit 2; }
+index_commit=$(tr -d '\r\n' < "$build_index")
+revision=$(tr -d '\r\n' < "$revision_file")
+[[ "$index_commit" =~ ^[0-9a-f]{40}$ ]] || { echo 'Test-plan sibling index must contain a 40-hex commit' >&2; exit 2; }
+[[ "$revision" =~ ^[0-9a-f]{40}$ ]] || { echo 'Source REVISION must contain a 40-hex commit' >&2; exit 2; }
+[[ "$reported_commit" == "$index_commit" && "$reported_commit" == "$revision" ]] || { echo 'Release commit does not match test-plan index and source REVISION' >&2; exit 2; }
+expected_appimage=$(sha256sum "$appimage" | cut -d ' ' -f 1)
+[[ "$expected_appimage" == "$reported_appimage" ]] || { echo 'Release AppImage SHA-256 does not match build report' >&2; exit 2; }
+expected_appjs=$(jq -er '.files["app.js"] | select(type == "string" and test("^[0-9a-f]{64}$"))' "$candidate_manifest") || { echo 'Invalid app.js digest in candidate manifest' >&2; exit 2; }
+actual_appjs=$(sha256sum "$build/web/dist-release/app.js" | cut -d ' ' -f 1)
+[[ "$actual_appjs" == "$expected_appjs" ]] || { echo 'Release app.js SHA-256 does not match candidate manifest' >&2; exit 2; }
 mkdir -p "$evidence_root"
 evidence_root=$(realpath "$evidence_root")
 run=$(mktemp -d "$evidence_root/native-$PROFILE-$ROUTE-XXXXXXXX")
 chmod 700 "$run"
 mkdir -m 700 "$run"/{tmp,home}
+{
+  echo "profile $PROFILE"
+  echo "timed $TIMED"
+  echo "route $ROUTE"
+  echo "appimage $appimage"
+  echo "appimage_sha256 $reported_appimage"
+  echo "release_commit $reported_commit"
+  echo "release_clean true"
+  echo "app_js_sha256 $actual_appjs"
+} | tee "$run/release-identity.txt"
 echo "$run"
 
 engine=${PODMAN:-podman}
