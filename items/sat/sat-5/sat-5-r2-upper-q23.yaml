@@ -24,53 +24,54 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: select-transition-before-conclusion
-  concept: reprise-link-with-open-interpretation
+  concept: recognition-with-divergent-interpretations
   evidence_kind: recurring-melody-and-divergent-readings
-  direction: synthesize-evidence
+  direction: contrast-outcome-with-prediction
 passage:
   kind: text
   paragraphs:
-  - In a stage adaptation of a nineteenth-century novel, the director gives a short melody to a character
-    who appears only briefly. The melody returns later when the protagonist faces a similar choice,
-    but its rhythm is slower and its final note is omitted. Reviewers note that audiences may recognize
-    the recurrence before they can name its meaning. In interviews, some viewers describe the tune as
-    a warning, while others associate it with hesitation. ______ these details suggest that the reprise
-    links the scenes while resisting a single settled meaning.
+  - In a stage adaptation of a novel, a brief melody accompanies a minor character’s refusal to betray
+    a friend. The melody returns at a slower tempo when the protagonist faces a similar choice. A critic
+    argues that viewers who recognize the connection between the scenes will agree about what the music
+    conveys. At a discussion, all twelve viewers who spoke identified the earlier scene on hearing the
+    reprise. ______ six heard the altered melody as a warning against betrayal and six heard it as an
+    expression of indecision.
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: For example,
-  B: By contrast,
-  C: Taken together,
-  D: In addition,
+  A: For this reason,
+  B: To put it another way,
+  C: Even so,
+  D: For instance,
 key: C
 support:
   quotes:
-  - its rhythm is slower and its final note is omitted.
-  - some viewers describe the tune as a warning, while others associate it with hesitation.
-  - these details suggest that the reprise links the scenes while resisting a single settled meaning.
+  - viewers who recognize the connection between the scenes will agree about what the music conveys
+  - all twelve viewers who spoke identified the earlier scene
+  - six heard the altered melody as a warning against betrayal and six heard it as an expression of
+    indecision.
 rationale:
 - type: paragraph
-  text: Choice C is correct. Taken together signals a synthesis of the returning melody, its altered
-    rhythm and ending, and viewers’ differing interpretations; the conclusion states both the scene
-    link and the unresolved meaning.
+  text: Choice C is correct. “Even so” marks a departure from the critic’s prediction. The viewers all
+    recognized the link between the scenes, yet their interpretations of the music were evenly divided.
 - type: paragraph
-  text: Choice A is incorrect. For example introduces an instance, but the final sentence synthesizes
-    several details into a conclusion.
+  text: Choice A is incorrect. Nothing indicates that recognition of the scene caused the split in interpretation.
 - type: paragraph
-  text: Choice B is incorrect. By contrast requires an opposing idea, while the conclusion gathers details
-    that support one combined reading.
+  text: Choice B is incorrect. The last sentence reports what viewers thought the music meant, a different
+    question from which scene they recognized.
 - type: paragraph
-  text: Choice D is incorrect. In addition signals another supporting point, but the conclusion draws
-    together the passage’s evidence rather than adding a separate point.
+  text: Choice D is incorrect. The two interpretations do not illustrate agreement on the music’s meaning
+    or identify which earlier scene the viewers recalled.
 distractors:
 - option: A
-  error: example-transition
-  note: The final sentence synthesizes several details instead of providing an instance.
+  error: causal-link
+  note: Nothing indicates that recognition of the scene caused the split in interpretation.
 - option: B
-  error: contrast-transition
-  note: The final sentence gathers supporting details and presents no opposing idea.
+  error: restatement
+  note: The last sentence reports what viewers thought the music meant, a different question from which
+    scene they recognized.
 - option: D
-  error: additive-transition
-  note: The conclusion synthesizes existing evidence instead of adding a separate supporting point.
+  error: example-for-counterevidence
+  note: The two interpretations do not illustrate agreement on the music’s meaning or identify which
+    earlier scene the viewers recalled.

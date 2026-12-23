@@ -26,49 +26,50 @@ provenance:
     settings:
     - Alder Bay
 fingerprint:
-  task_shape: conjunction-between-independent-clauses
-  concept: comma-before-coordinating-conjunction
-  evidence_kind: clause-boundary-punctuation
-  direction: distinguish-independent-clauses-from-predicates
+  task_shape: punctuate-embedded-date
+  concept: commas-around-year
+  evidence_kind: month-day-year
+  direction: mark-year-in-continuing-sentence
 passage:
   kind: text
   paragraphs:
-  - The Alder Bay council reviewed a shoreline map and a set of tide records after residents reported
-    that the spring tides had reached a footpath near the harbor. ______
+  - Archivists at the Alder Bay historical society found a collection of unsigned letters about the
+    founding of a public library. They used references to local events to arrange the letters in chronological
+    order. One writer described the dedication on October ______ as the largest gathering held in the
+    town that year.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The council revised the map and the survey team, checked the tide records.
-  B: The council revised the map and. The survey team checked the tide records.
-  C: The council revised the map, and the survey team checked the tide records.
-  D: The council revised the map, the survey team checked the tide records.
+  A: 12 1895,
+  B: 12, 1895
+  C: 12, 1895,
+  D: 12; 1895,
 key: C
 support:
   quotes:
-  - The council revised the map
-  - the survey team checked the tide records
-  convention: comma-before-conjunction-between-independent-clauses
+  - the dedication on October ______ as the largest gathering
+  convention: commas-around-year-in-month-day-year-date
 rationale:
 - type: paragraph
-  text: Choice C is correct. “The council revised the map” and “the survey team checked the tide records”
-    are independent clauses, so a comma precedes the coordinating conjunction “and.”
+  text: Choice C is correct. In the month-day-year format, the year is set off with commas when the
+    date occurs in the middle of the sentence. The date reads “October 12, 1895,” before “as.”
 - type: paragraph
-  text: Choice A is incorrect. The comma separates the subject “the survey team” from its verb “checked.”
+  text: Choice A is incorrect. In a month-day-year date, a comma separates the day of the month from
+    the year.
 - type: paragraph
-  text: Choice B is incorrect. The period after “and” cuts off the coordination before the second clause
-    begins.
+  text: Choice B is incorrect. The sentence continues after the year. A second comma should follow “1895”
+    before the phrase beginning with “as.”
 - type: paragraph
-  text: Choice D is incorrect. A comma alone cannot join the two independent clauses; this is a comma
-    splice.
+  text: Choice D is incorrect. A semicolon cannot separate the day and year within a date.
 distractors:
 - option: A
-  error: break-subject-and-verb
-  note: The comma separates the subject “the survey team” from its verb “checked.”
+  error: missing-comma-after-day
+  note: In a month-day-year date, a comma separates the day of the month from the year.
 - option: B
-  error: stranded-coordinator
-  note: The period after “and” cuts off the coordination before the second clause begins.
+  error: missing-comma-after-year
+  note: The sentence continues after the year. A second comma should follow “1895” before the phrase
+    beginning with “as.”
 - option: D
-  error: comma-splice
-  note: The comma alone joins two independent clauses; a coordinating conjunction or stronger punctuation
-    is needed.
+  error: semicolon-within-date
+  note: A semicolon cannot separate the day and year within a date.

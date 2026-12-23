@@ -20,10 +20,11 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
   registered:
-    people: [Dena]
+    people:
+    - Dena
 fingerprint:
   task_shape: notes-synthesis
   concept: whistle-hole-pattern-and-experimental-tone
@@ -31,8 +32,8 @@ fingerprint:
   direction: describe-without-intent-inference
 passage:
   kind: notes
-  lead: 'A student is preparing a short museum label about an invented ceramicist named Dena and
-    has gathered these notes:'
+  lead: 'A student is preparing a short museum label about an invented ceramicist named Dena and has
+    gathered these notes:'
   notes:
   - Dena made small clay whistles in a coastal settlement.
   - The whistles were fired in shallow pits rather than large kilns.
@@ -44,13 +45,14 @@ stem:
 - type: paragraph
   text: Which choice summarizes the artifacts and the reconstruction study accurately?
 options:
-  A: Most whistles had two holes, and every reconstruction produced a lower second tone.
-  B: Most surviving whistles have one finger hole, and a few have two. Reconstructions could yield
-    a lower second tone; intent was unknown.
-  C: Most whistles had one hole and a few two; Dena deliberately designed the two-hole whistles
-    to produce a lower second tone.
-  D: Most whistles had one hole and a few two; shallow-pit firing caused the two-hole whistles to
-    produce a lower second tone.
+  A: Most surviving whistles have two holes and a few have one. Every reconstructed two-hole whistle
+    produced a lower second tone.
+  B: Most surviving whistles have one hole and a few have two. Two-hole replicas could yield a lower
+    second tone, but the test left Dena’s intent unclear.
+  C: Most surviving whistles have one hole and a few have two. The experiment showed that Dena designed
+    the two-hole whistles to produce a lower second tone.
+  D: Most surviving whistles have one hole and a few have two. The lower second tone of two-hole replicas
+    resulted from firing the clay in shallow pits.
 key: B
 support:
   notes:
@@ -63,21 +65,21 @@ support:
   - The experiment did not establish whether Dena intended the lower tone.
 rationale:
 - type: paragraph
-  text: Choice B is correct. It limits the hole-count claim to surviving whistles, reports the qualified experimental result, and says the experiment did not establish Dena’s intent.
+  text: Choice B is correct. It limits the hole-count claim to surviving whistles, reports the qualified
+    experimental result, and says the experiment did not establish Dena’s intent.
 - type: paragraph
   text: Choice A is incorrect. The notes say most had one hole, and two-hole whistles could produce
     a lower second tone, not that every trial did.
 - type: paragraph
-  text: Choice C is incorrect. The experiment did not establish whether Dena intended the lower
-    tone.
+  text: Choice C is incorrect. The experiment did not establish whether Dena intended the lower tone.
 - type: paragraph
   text: Choice D is incorrect. The notes give no link between firing method and tone; the tone result
     came from a reconstruction experiment.
 distractors:
 - option: A
   error: reversed-count-and-certainty
-  note: The notes say most had one hole, and two-hole whistles could produce a lower second tone,
-    not that every trial did.
+  note: The notes say most had one hole, and two-hole whistles could produce a lower second tone, not
+    that every trial did.
 - option: C
   error: unsupported-intention
   note: The experiment did not establish whether Dena intended the lower tone.

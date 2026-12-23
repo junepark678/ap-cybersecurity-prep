@@ -24,9 +24,9 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: introductory-and-clause-boundaries
-  concept: introductory-comma-and-subject-verb-boundary
+  concept: semicolon-between-independent-clauses
   evidence_kind: sentence-punctuation
-  direction: mark-introduction-not-subject-verb
+  direction: preserve-verb-object-and-separate-clauses
 passage:
   kind: text
   paragraphs:
@@ -49,9 +49,9 @@ support:
   convention: introductory-comma-and-independent-clause-boundary
 rationale:
 - type: paragraph
-  text: Choice B is correct. The introductory phrase “Before the first reading” takes a comma, and the
-    semicolon separates the two independent clauses. No punctuation separates the subject “the team”
-    from its verb “checked.”
+  text: Choice B is correct. The semicolon after “gauge” separates two complete clauses. The comma after
+    the short introductory phrase is acceptable here, and “checked” leads directly into its object “the
+    gauge.”
 - type: paragraph
   text: Choice A is incorrect. The comma between “the team checked the gauge” and “the technician recorded
     the water level” joins two independent clauses, creating a comma splice. The short introductory

@@ -24,51 +24,52 @@ provenance:
     form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: sentence-conventions
-  concept: separators-in-complex-series
+  concept: occupation-within-last-entry
   evidence_kind: phrases-with-internal-commas
-  direction: separate-series-items-with-semicolons
+  direction: distinguish-internal-comma-from-series-semicolon
 passage:
   kind: text
   paragraphs:
-  - A county’s oldest surviving tax rolls contain an entry for each property. The entries mention three
-    people in a fixed order, with each person’s occupation immediately following the role. One entry
-    lists the owner, a ______ and the tenant, a carpenter.
+  - A county’s oldest tax rolls list the people responsible for maintaining each stretch of road. A
+    clerk recorded each person’s role followed by an occupation. For a stretch near a river, the clerk
+    listed the owner, a weaver; the overseer, a carpenter; the assessor, a miller; and the ______ a
+    baker.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to Standard English?
 options:
-  A: weaver, the assessor, a miller;
-  B: weaver; the assessor, a miller;
-  C: weaver; the assessor; a miller,
-  D: 'weaver: the assessor, a miller:'
+  A: tenant;
+  B: tenant,
+  C: 'tenant:'
+  D: tenant.
 key: B
 support:
   quotes:
-  - three people in a fixed order
-  - the owner, a ______ and the tenant, a carpenter.
-  convention: semicolons-separate-series-items-containing-commas
+  - the assessor, a miller; and the ______ a baker.
+  - each person’s role followed by an occupation
+  convention: comma-within-complex-series
 rationale:
 - type: paragraph
-  text: Choice B is correct. Each of the three role–occupation pairs contains a comma. Semicolons after
-    “weaver” and “miller” separate the pairs consistently.
+  text: Choice B is correct. The semicolons divide entries, and each entry uses a comma to introduce
+    an occupation. “A baker” describes the tenant and takes the same internal comma as “a miller” after
+    “the assessor.”
 - type: paragraph
-  text: Choice A is incorrect. A comma after “weaver” and a semicolon after “miller” would mark the
-    same kind of boundary in two different ways. The occupations are already set off by commas.
+  text: Choice A is incorrect. The semicolons separate whole entries for different people. A semicolon
+    after “tenant” would separate that person from the occupation “a baker.”
 - type: paragraph
-  text: Choice C is incorrect. A semicolon after “assessor” would separate the assessor from that person’s
-    occupation, “a miller.”
+  text: Choice C is incorrect. The words before the blank end within the final entry in a parallel series.
+    A colon would break that pattern and introduce the occupation as if it explained the preceding list.
 - type: paragraph
-  text: Choice D is incorrect. The three pairs have equal standing in a list. A colon would wrongly
-    introduce the next pair as an explanation of the preceding one.
+  text: Choice D is incorrect. A period would leave “a baker” as a separate sentence without a verb.
 distractors:
 - option: A
-  error: inconsistent-series-separators
-  note: A comma after “weaver” and a semicolon after “miller” would mark the same kind of boundary in
-    two different ways. The occupations are already set off by commas.
+  error: separator-inside-pair
+  note: The semicolons separate whole entries for different people. A semicolon after “tenant” would
+    separate that person from the occupation “a baker.”
 - option: C
-  error: separates-role-from-occupation
-  note: A semicolon after “assessor” would separate the assessor from that person’s occupation, “a miller.”
+  error: colon-within-series
+  note: The words before the blank end within the final entry in a parallel series. A colon would break
+    that pattern and introduce the occupation as if it explained the preceding list.
 - option: D
-  error: colons-between-parallel-items
-  note: The three pairs have equal standing in a list. A colon would wrongly introduce the next pair
-    as an explanation of the preceding one.
+  error: occupation-fragment
+  note: A period would leave “a baker” as a separate sentence without a verb.

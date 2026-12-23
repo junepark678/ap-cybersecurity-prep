@@ -41,7 +41,7 @@ options:
   A: Meanwhile,
   B: Accordingly,
   C: For example,
-  D: Nevertheless,
+  D: In other words,
 key: B
 support:
   quotes:
@@ -59,8 +59,8 @@ rationale:
   text: Choice C is incorrect. For example introduces an illustration, but the next sentence gives a
     planned test and its purpose.
 - type: paragraph
-  text: Choice D is incorrect. Nevertheless signals unexpected contrast, while the comparison follows
-    logically from the observed difference.
+  text: Choice D is incorrect. “In other words” introduces a restatement. The proposed comparison adds
+    film thickness as a variable and goes beyond the original test.
 distractors:
 - option: A
   error: signals-simultaneity
@@ -70,6 +70,6 @@ distractors:
   error: signals-example
   note: For example introduces an illustration, but the next sentence gives a planned test and its purpose.
 - option: D
-  error: signals-contrast
-  note: Nevertheless signals unexpected contrast, while the comparison follows logically from the observed
-    difference.
+  error: restatement-for-follow-up
+  note: “In other words” introduces a restatement. The proposed comparison adds film thickness as a
+    variable and goes beyond the original test.
