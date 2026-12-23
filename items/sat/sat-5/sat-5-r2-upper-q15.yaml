@@ -31,10 +31,9 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - In a greenhouse trial, botanist Nerin varied the duration of a seedling's exposure to a low-intensity
-    lamp. The seedlings in each group received the same water and soil mixture. At the end of the
-    week, the team recorded a clear pattern______ plants under the longest exposure had produced
-    the most new leaves.
+  - At an observatory, astronomer Nerin tracked a brief lunar occultation with a small telescope.
+    The event lasted less than a minute. Nerin's notes captured a useful detail______ the star
+    reappeared several seconds earlier than the model predicted.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
@@ -46,22 +45,22 @@ options:
 key: A
 support:
   quotes:
-  - the team recorded a clear pattern
-  - plants under the longest exposure had produced the most new leaves.
+  - Nerin's notes captured a useful detail
+  - the star reappeared several seconds earlier than the model predicted.
   convention: colon-between-independent-clause-and-explanation
 rationale:
 - type: paragraph
-  text: Choice A is correct. The clause after the blank explains the pattern named in the complete
+  text: Choice A is correct. The clause after the blank explains the detail named in the complete
     clause before it, so a colon properly introduces the explanation.
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. “Which plants under the longest exposure had produced the most
-    new leaves” is an interrogative clause asking which plants produced the most new leaves.
-    Without a boundary or a construction that licenses a question, this clause cannot attach
-    to the preceding complete clause, and it does not explain “a clear pattern.”
+  text: Choice C is incorrect. “Which the star reappeared several seconds earlier than the model
+    predicted” is an interrogative clause asking which star reappeared. Without a boundary or a
+    construction that licenses a question, this clause cannot attach to the preceding complete
+    clause, and it does not explain “a useful detail.”
 - type: paragraph
-  text: Choice D is incorrect. A period would end the sentence before the lowercase word plants,
+  text: Choice D is incorrect. A period would end the sentence before the lowercase word the,
     which cannot begin the next sentence as printed.
 distractors:
 - option: B
@@ -69,10 +68,10 @@ distractors:
   note: A comma alone cannot join the two independent clauses.
 - option: C
   error: interrogative-clause-boundary
-  note: “Which plants under the longest exposure had produced the most new leaves” asks which
-    plants produced the most new leaves; it is an interrogative clause, not a relative clause,
-    and cannot attach to the preceding complete clause or explain “a clear pattern” as printed.
+  note: “Which the star reappeared several seconds earlier than the model predicted” asks which
+    star reappeared; it is an interrogative clause, not a relative clause, and cannot attach to
+    the preceding complete clause or explain “a useful detail” as printed.
 - option: D
   error: lowercase-after-period
-  note: A period would end the sentence before the lowercase word plants, which cannot begin the
+  note: A period would end the sentence before the lowercase word the, which cannot begin the
     next sentence as printed.

@@ -29,49 +29,47 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - 'A city health department compared three ways of collecting residents’ reports of nighttime
-    noise exposure: a phone line, a mailed form, and an online survey. After the mailed forms arrived,
-    analysts began coding them and comparing the groups reached by each method. By the time the
-    department presented its findings at a 2020 meeting, analysts ______ the paper responses for
-    several months.'
+  - 'A conservation crew monitored how quickly a limestone sample lost moisture under controlled
+    airflow. The sample began drying when the chamber was switched on. For four hours before the
+    2022 report, technicians ______ its mass every ten minutes.'
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: coded
-  B: have coded
-  C: were coding
-  D: had been coding
+  A: measured
+  B: have measured
+  C: were measuring
+  D: had been measuring
 key: D
 support:
   quotes:
-  - After the mailed forms arrived, analysts began coding them
-  - By the time the department presented its findings at a 2020 meeting
-  - for several months
+  - began drying when the chamber was switched on
+  - For four hours before the 2022 report
+  - its mass every ten minutes
   convention: verb-tense
 rationale:
 - type: paragraph
-  text: Choice D is correct. Had been coding marks an activity that began earlier and continued
-    for several months up to the past presentation.
+  text: Choice D is correct. Had been measuring marks an activity that began earlier and continued
+    over the four hours leading up to the past report.
 - type: paragraph
-  text: Choice A is incorrect. Coded does not convey that the activity had continued for several
-    months before the later past event.
+  text: Choice A is incorrect. Measured does not convey the ongoing activity across the four hours
+    before the later past event.
 - type: paragraph
-  text: Choice B is incorrect. Have coded links the activity to the present, but the sentence anchors
-    the presentation in the past.
+  text: Choice B is incorrect. Have measured links the activity to the present, but the sentence
+    anchors the report in the past.
 - type: paragraph
-  text: Choice C is incorrect. Were coding does not establish that the activity began before the
-    presentation and had continued for several months.
+  text: Choice C is incorrect. Were measuring does not establish that the activity began before
+    the report and had continued across the stated four hours.
 distractors:
 - option: A
   error: simple-past-duration
-  note: Coded does not convey that the activity had continued for several months before the later
-    past event.
+  note: Measured does not convey the ongoing activity across the four hours before the later past
+    event.
 - option: B
   error: present-perfect
-  note: Have coded links the activity to the present, but the sentence anchors the presentation
-    in the past.
+  note: Have measured links the activity to the present, but the sentence anchors the report in
+    the past.
 - option: C
   error: past-progressive-duration
-  note: Were coding does not establish that the activity began before the presentation and had continued
-    for several months.
+  note: Were measuring does not establish that the activity began before the report and had continued
+    across the stated four hours.
