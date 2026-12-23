@@ -1,10 +1,58 @@
 # Calculus BC bank review and internal manifest
 
 Issue #405 covers the five forms of `bc-2027-r1` and the study pack.
-The comparison starts at `740f86ab`. The accepted item and study sources
-are present at `b7d7064b`. The last score import is in `3dc88d68`.
+The comparison starts at `740f86ab`. The original accepted item and study sources
+are present at `b7d7064b`. The last #405 score import is in `3dc88d68`.
 Use this inventory for a bank build. The individual assembly reports and
 their inventories describe the earlier builds on their recorded revisions.
+
+## Series replacement and full BC-1 retest for #516
+
+The inventory now includes the replacement at `97d8b8022`. Earlier
+comparisons, proof inventories and the original pilot results are preserved
+in Git at `537e86a3`. The historical counts below describe #405.
+
+Retain the frozen `maclaurin-ratio-alt-error` slot and all nine point IDs.
+The three skills still fit. Sol rewrote the investigation after Luna's
+draft. Part (a) asks students to repair a proposed term by integrating a
+geometric expansion. Part (b) requires separate absolute and conditional
+classifications after substitution, including both endpoints. Part (c)
+asks for the *minimum* number of terms certified by the alternating
+bound. Two terms give a bound of 1/480 and three give 1/2688, so the
+strict tolerance of 1/1000 first follows with three. These decisions
+replace the previous sequence of tasks. The executable checks cover
+the new derivations, rubric and incorrect variants.
+
+The form seal covers all 65 responses. Fresh independent Astra and
+Opus 5.6 attempts (`9aadc94e1`) took 354 and 215 seconds respectively.
+Each matched all 42 keys. [Terra scored](../bc-1/scoring-516.md) the
+written returns independently (`ed6205618`) and awarded 54/54 to each.
+Opus computed some later numerical parts alongside earlier ones and
+submitted six responses from figure descriptions while viewing the
+renders. The figures agreed. Per-part timing therefore has limited
+precision. These are model timings and give no human pacing estimate.
+The fresh ledger, package and both paper formats supersede the pilot
+evidence. Page totals and render check counts stayed unchanged.
+
+The new duplicate scan has zero reported pairs, failures or waivers.
+The [overlap recheck](comparison/series-terra.md) assesses the 46
+phrase candidates, 36,567 numeric hits and unchanged study comparisons.
+The BC question and study sources at the observed checkout matched
+`97d8b8022`. The remaining A24 cue supplies part of the integration
+pattern. The factorial coefficient cannot answer the geometric problem.
+Keep the partial BC-5 and Unit 10 exposure recorded below when interpreting
+practice results. The other four forms retain their original solve records.
+
+For the five additional comparison findings in #414, retain the questions.
+BC-1 FRQ B01 uses its own piecewise graph and four-part reasoning.
+BC-1 MCQ B05 tests planar distance through a separate choice problem.
+BC-1 FRQ B02(b) uses standard tangent-line terminology and BC-1 MCQ A06
+introduces tabular values in ordinary mathematical language. In each case
+the particular data and required reasoning distinguish the exercise.
+BC-5 FRQ B04 uses a second integration, with new powers and denominators,
+and a separate justification. Related series skills alone do not supply
+its solution. Independent comparison of the rebuilt candidate remains
+a distinct acceptance step.
 
 ## What the inventory covers
 
@@ -148,8 +196,8 @@ Some Unit 10 examples still supply creditable intermediate work. The
 [arctangent series](../../../study-bc/guides/unit-10.md#L171) gives BC-5
 FRQ B04(a)'s a1 criterion directly. Students must still integrate it and
 justify the new series. Recognizing the scaling to `arctan(3x)/3` lets
-a student recover all three criteria for BC-1 B04(a) by writing the
-first four terms and the indexed general term. The cosine example gives
+a student recover the corrected term for BC-1 B04(a). The student
+must still explain the integration and use the initial condition. The cosine example gives
 the quadratic used in BC-4 B11, leaving the graph selection. Reflecting
 the logarithmic series and changing its sign gives the BC-4 B04
 coefficients. The worked key uses repeated differentiation. Students
@@ -233,7 +281,7 @@ The offline calculator inventory and precision suite passed 82 tests.
 Four Chromium file runs replayed 78 operations for BC-2 through BC-5.
 The changed active calculation is BC-5 B01. Its two evaluations agree
 at the specified precision. The arithmetic clarification on BC-3 A01(b)
-keeps the same input and readout. BC-1 retains its pilot evidence.
+keeps the same input and readout. BC-1 was retested in full for #516.
 The bank contains 77 active answers, which can each require several
 operations. No external calculator service was used.
 

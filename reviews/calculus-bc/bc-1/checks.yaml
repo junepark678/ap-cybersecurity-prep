@@ -187,27 +187,26 @@ rows:
   key: D
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
     answer: D
     value: null
     method: 'Product rule: (3x^2-2)cos x + (x^3-2x)(-sin x).'
-    seconds: 45
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: ad60777d2783f83d7119bc3bf9938b4a6f8f44bedb41c733376a87bbb13e9e13
     answer: D
     value: null
-    method: Apply the product rule with derivatives 3x² − 2 and −sin x, retaining
-      the other factor in each term.
-    seconds: 35
+    method: Use the product rule with (x^3-2x)'=3x^2-2 and (cos x)'=-sin x.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -241,8 +240,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 45 s, gpt-astra 35 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 3 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q02
@@ -255,28 +254,27 @@ rows:
   key_value: '0.80'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
     answer: A
     value: '0.8'
-    method: 'Recognise (1/3) times the derivative of sqrt(25+24x) at 0: (1/3)(24/(2*5))
-      = 0.8 (or multiply by the conjugate).'
-    seconds: 75
+    method: 'Rationalize: 24x/(3x(sqrt(25+24x)+5)) -> 8/10.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 2343476f05a3fb8a34637c5861b524aaced8955e42cf18f81ce5fa3855072160
     answer: A
-    value: '0.8'
-    method: Multiply by the conjugate and cancel x to obtain 8/(√(25+24x)+5), which
+    value: '0.80'
+    method: Multiply by the conjugate. The quotient becomes 8/(sqrt(25+24x)+5), which
       tends to 8/10.
-    seconds: 50
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -306,8 +304,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 50 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q03
@@ -320,26 +318,26 @@ rows:
   key_value: '126'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
     answer: B
     value: '126'
-    method: Antiderivative 2e^(3x); 2(e^(3 ln 4) - 1) = 2(64 - 1) = 126.
-    seconds: 75
+    method: Antiderivative 2e^{3x}; 2(64-1).
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 7018743fd644606fd186c5972579f98dbaed64a36f404c7c9ce953b55c420c6d
     answer: B
     value: '126'
-    method: Evaluate 2e^(3x) at the bounds to obtain 2(4³ − 1).
-    seconds: 40
+    method: Evaluate 2e^(3x) at the bounds to get 2(4^3-1).
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -369,8 +367,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 40 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q04
@@ -383,28 +381,27 @@ rows:
   key_value: '18.0'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
     answer: B
-    value: '18.0'
-    method: 'Geometric series with first term 140(0.3)^2 = 12.6 and ratio 0.3: 12.6/0.7
-      = 18.'
-    seconds: 75
+    value: '18'
+    method: 'Geometric: first term 140(.09)=12.6, ratio .3; 12.6/.7.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: f8af03ad6d07d191b9fc0dd9dcb0d787d6a2302cc1ccc5c6a7a7e1a7a4de5ef2
     answer: B
     value: '18'
-    method: The first term is 140(0.3)² = 12.6. Divide by 1 − 0.3 for the geometric
-      sum.
-    seconds: 40
+    method: The geometric series has first term 140(0.3)^2=12.6 and ratio 0.3. Its
+      sum is 12.6/(1-0.3).
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -434,8 +431,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 40 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q05
@@ -448,29 +445,27 @@ rows:
   key_value: '3'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
     answer: C
     value: '3'
-    method: 'f has a relative maximum where f'' changes from positive to negative:
-      f'' > 0 on (0,3) and f'' < 0 on (3,5), so x = 3. At x = 5, f'' touches 0 without
-      changing sign.'
-    seconds: 60
+    method: f' changes from positive to negative only at x=3.
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: cef086bbc66631b7281a2d20a457b047b957a098c01968fca034298bf6b7e094
     answer: C
     value: '3'
-    method: Only at x = 3 does f′ cross from positive to negative. At 5 it touches
-      zero without changing sign.
-    seconds: 40
+    method: At x=3, f' changes from positive to negative, so f changes from increasing
+      to decreasing.
+    seconds: 14
     agrees: true
   machine:
     kind: exact
@@ -506,8 +501,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 40 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 5 s and Astra recorded 14 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A001
@@ -532,26 +527,26 @@ rows:
   key_value: '77'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
     answer: C
     value: '77'
-    method: 'Chain rule: g''(3) = f''(f(3)) f''(3) = f''(8)*7 = 11*7 = 77.'
-    seconds: 60
+    method: 'Chain rule: f''(f(3))f''(3)=f''(8)*7=11*7.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 6709a7cbaa72521cd2ab11d5bee55736d052969e911e07c11615c01417a9619c
     answer: C
     value: '77'
-    method: By the chain rule, g′(3) = f′(8)f′(3) = 11·7.
-    seconds: 35
+    method: By the chain rule, g'(3)=f'(f(3))f'(3)=f'(8)·7=11·7.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -581,8 +576,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 35 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q07
@@ -594,28 +589,27 @@ rows:
   key: B
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
     answer: B
     value: null
-    method: Slopes are zero along x = 0 and along y = 1, and are negative for x <
-      0, y > 1; this matches dy/dx = x(y-1). Steepness grows with |x| and |y-1|.
-    seconds: 90
+    method: 'Slopes zero along x=0 and y=1, positive for x>0,y>1: x(y-1).'
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 9de86f72b4257e843404aa6e302cff8e8f736cdab7c92574279c5907c26d1ed9
     answer: B
     value: null
-    method: The slopes vanish all along x = 0 and y = 1, and they are positive for
-      x > 0 and y > 1. This matches x(y − 1).
-    seconds: 45
+    method: Slopes vanish along x=0 and y=1, and are positive when x>0 and y>1. Only
+      x(y-1) fits.
+    seconds: 7
     agrees: true
   machine:
     kind: structural
@@ -649,8 +643,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 45 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 4 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q08
@@ -663,27 +657,26 @@ rows:
   key_value: '4.00'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
     answer: D
-    value: '4.0'
-    method: dy/dx = (dy/dt)/(dx/dt) = (7cos t + 13)/(2cos t + 3); at t = 0 this is
-      20/5 = 4.
-    seconds: 60
+    value: '4'
+    method: dy/dx=(7cos t+13)/(2cos t+3)=20/5 at t=0.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 57467bc50b95e1540dbc601e51290d7dd72978faed813f7f520d36fb91c94582
     answer: D
     value: '4'
-    method: Divide dy/dt by dx/dt at zero to get (7 + 13)/(2 + 3).
-    seconds: 40
+    method: dy/dx=(7cos t+13)/(2cos t+3). At t=0 this is 20/5.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -713,8 +706,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 40 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q09
@@ -726,26 +719,26 @@ rows:
   key: B
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
     answer: B
     value: null
-    method: Substitution u = 1 - 3x^2, du = -6x dx, giving -(1/6) ln|1 - 3x^2|.
-    seconds: 75
+    method: u=1-3x^2, du=-6x dx gives -1/6 ln|u|.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 2885cf4a4f4ffc7b48c4ca2f0a3e362847df60b7b6f42546420d68669a4183ab
     answer: B
     value: null
-    method: Use u = 1 − 3x² and du = −6x dx to integrate −1/(6u) with respect to u.
-    seconds: 40
+    method: Let u=1-3x^2, so du=-6x dx. The integral is -(1/6)ln|u|+C.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -780,8 +773,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 40 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q10
@@ -793,29 +786,27 @@ rows:
   key: D
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
     answer: D
     value: null
-    method: Terms n/(n^2+4) decrease for n >= 2 and tend to 0, so the alternating
-      series test gives convergence; limit comparison of |a_n| with 1/n shows the
-      absolute series diverges. Conditional convergence.
-    seconds: 100
+    method: Terms decrease for n>=2 to 0 so AST converges; |terms| ~ 1/n diverges.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: fb1c00586b318e751d95b523f92b6e626cf2a387b8e36e0428a5e5c528eea48d
     answer: D
     value: null
-    method: The magnitudes decrease for n > 2 and tend to zero, giving alternating
-      convergence. Their ratio to 1/n tends to 1, so absolute convergence fails.
-    seconds: 80
+    method: n/(n^2+4) decreases for n>2 and tends to zero, so the alternating series
+      converges. Limit comparison with 1/n gives 1, so absolute convergence fails.
+    seconds: 3
     agrees: true
   machine:
     kind: none
@@ -847,8 +838,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 80 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q11
@@ -861,28 +852,27 @@ rows:
   key_value: '10.00'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
     answer: C
-    value: '10.0'
-    method: 'L''Hospital twice (or the series e^(10x) = 1 + 10x + 50x^2 + ...): 50x^2/(5x^2)
-      -> 10.'
-    seconds: 80
+    value: '10'
+    method: e^{10x}-1-10x ~ 50x^2; divide by 5x^2.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 81fba06989f833c03b8a49605423cd8c088b6fbd3b6f23424207271874e5be89
     answer: C
     value: '10'
-    method: The first surviving Maclaurin term in the numerator is (10x)²/2. Divide
-      by 5x² and take the limit.
-    seconds: 55
+    method: The exponential series starts with 1+10x+50x^2. After cancellation and
+      division by 5x^2 the constant is 10 and higher terms vanish at zero.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -912,8 +902,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 55 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q12
@@ -925,28 +915,27 @@ rows:
   key: D
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
     answer: D
     value: null
-    method: Left-hand limit is 3 (hollow point) and right-hand limit is 1 = f(2);
-      the one-sided limits differ, so the two-sided limit does not exist.
-    seconds: 60
+    method: Left limit 3, right limit 1, so the two-sided limit fails to exist.
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 633f71ea9b01df405ecdd5c0ab104ebf048d1e30b83f94ea4c2f07eb933b195e
     answer: D
     value: null
-    method: The left limit is 3 and the right limit is 1, so the two-sided limit fails
-      to exist.
-    seconds: 35
+    method: At 2 the left limit is 3 and the right limit is 1. The two-sided limit
+      does not exist, so f is discontinuous there.
+    seconds: 7
     agrees: true
   machine:
     kind: none
@@ -980,8 +969,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 35 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 4 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q13
@@ -994,29 +983,27 @@ rows:
   key_value: '27'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
     answer: D
     value: '27'
-    method: 'Average of cos^2(3 pi x) and of sin^2(3 pi x) over [0,1] (three full
-      periods) is 1/2 each: 9 + 14/2 + 22/2 = 27. Equivalently write 14 + 8 sin^2
-      and integrate.'
-    seconds: 110
+    method: 'cos^2 and sin^2 average 1/2 over whole periods: 9+7+11.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: a41a7f295e7061b54bcedbfb774e6ebad427d0676de4d64014d3c496dc1b2dac
     answer: D
     value: '27'
-    method: Each squared trigonometric factor averages 1/2 over three full periods.
-      The mean is 9 + 7 + 11.
-    seconds: 60
+    method: Both squared trig functions average 1/2 over the three full periods on
+      [0,1], so the mean is 9+7+11.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1046,8 +1033,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 110 s, gpt-astra 60 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q14
@@ -1060,27 +1047,27 @@ rows:
   key_value: (5,\infty)
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
     answer: B
     value: null
-    method: f'(x) = (x-6)e^x, f''(x) = (x-5)e^x > 0 exactly when x > 5.
-    seconds: 90
+    method: f'=(x-6)e^x, f''=(x-5)e^x >0 for x>5.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: be48ecdcb85f7ff122ba636ee1dcc52289909e2085aa525c066b4fff57f90fc4
     answer: B
-    value: null
-    method: Differentiate twice to get f″(x) = (x − 5)e^x, which is positive exactly
-      for x > 5.
-    seconds: 45
+    value: (5,infinity)
+    method: f'=(x-6)e^x, so f''=(x-5)e^x. Since e^x is positive, f''>0 exactly when
+      x>5.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1110,8 +1097,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 45 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A002
@@ -1133,28 +1120,27 @@ rows:
   key: C
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
     answer: C
     value: null
-    method: 'Integrate each component and use the initial point: x = (3/2)e^(2t) +
-      C with x(0) = 1 gives C = -1/2; y = 2t^2 + 5.'
-    seconds: 80
+    method: 'Integrate: x=1.5e^{2t}+C, 1.5+C=1, C=-1/2; y=2t^2+5.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 9c0f785959908771e3f1c22c485215942a538110f3f2837dc43b8eef2cdc06b8
     answer: C
     value: null
-    method: Integrate the components to get (3/2)e^(2t) and 2t² plus constants. The
-      initial position fixes the constants at −1/2 and 5.
-    seconds: 60
+    method: Integrating gives x=(3/2)e^(2t)+C and y=2t^2+D. The initial point requires
+      C=-1/2 and D=5.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -1188,8 +1174,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 60 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q16
@@ -1202,28 +1188,27 @@ rows:
   key_value: '0.300'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
     answer: C
     value: '0.3'
-    method: 'The limit is (12/5) times the derivative of ln x at x = 8: (12/5)(1/8)
-      = 0.3.'
-    seconds: 80
+    method: (12/5)*(ln)'(8)=(12/5)(1/8).
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 6233289aa6d27f66fd58b0d3cb33de1dfc9fcd6f9250b3326013142f9aec4b9b
     answer: C
-    value: '0.3'
-    method: Set u = 12h. The limit is 12/5 times the derivative of ln x at 8, giving
-      12/40.
-    seconds: 45
+    value: '0.300'
+    method: Write the limit as 12/5 times the derivative of ln x at x=8. This gives
+      12/(5·8).
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1253,8 +1238,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 45 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q17
@@ -1266,28 +1251,27 @@ rows:
   key: A
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
     answer: A
     value: null
-    method: 'Integration by parts with u = x, dv = sin 3x dx: -(x/3)cos 3x + (1/3)
-      integral of cos 3x = -(x/3)cos 3x + (1/9) sin 3x + C.'
-    seconds: 100
+    method: 'Parts u=x, v=-cos3x/3: -x cos3x/3 + (1/3)∫cos3x = +sin3x/9.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 5eb6465a4f22373c208c2e753f8aa8c235db101b55466cfcdc4274e3812ab576
     answer: A
     value: null
-    method: Use integration by parts with u = x and v = −cos(3x)/3. The remaining
-      integral contributes sin(3x)/9.
-    seconds: 65
+    method: Integrate by parts with u=x and v=-cos(3x)/3. The remaining integral of
+      cos(3x)/3 gives sin(3x)/9.
+    seconds: 4
     agrees: true
   machine:
     kind: structural
@@ -1321,8 +1305,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 65 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q18
@@ -1334,29 +1318,28 @@ rows:
   key: B
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
     answer: B
     value: null
-    method: 'Ratio test: |2x+1|/3 < 1 gives -2 < x < 1. At x = 1 the series is the
-      harmonic series (diverges); at x = -2 it is the alternating harmonic series
-      (converges). Interval [-2, 1).'
-    seconds: 150
+    method: 'Ratio: |2x+1|<3 gives (-2,1); x=-2 alternating harmonic converges, x=1
+      harmonic diverges.'
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: aee912bb998314dc427ec9134c59314139e5050c41579baef6556d24c4d09f7d
     answer: B
-    value: null
-    method: The ratio test gives |2x + 1| < 3. At −2 the alternating harmonic series
-      converges, and at 1 the harmonic series diverges.
-    seconds: 85
+    value: '[-2,1)'
+    method: The ratio test gives |2x+1|<3 or -2<x<1. At -2 the alternating harmonic
+      series converges. At 1 the harmonic series diverges.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1389,8 +1372,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 85 s; within 255 s (1.5 x
-        the planned 170 s).
+      detail: 'Opus recorded 3 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q19
@@ -1403,27 +1386,26 @@ rows:
   key_value: '-0.65'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
     answer: A
     value: '-0.65'
-    method: 'Implicit differentiation: 2x + 10y y'' + 7 = 0, so y'' = -(2x+7)/(10y)
-      = -13/20 at (3,2).'
-    seconds: 80
+    method: 2x+10y y'+7=0; y'=-(13)/20.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 60d04450f424a9e9b9b0f0cae35aa82cbbb37db98784effdfbad7d62adbc2924
     answer: A
     value: '-0.65'
-    method: Implicit differentiation gives 2x + 10yy′ + 7 = 0, so y′ = −13/20 at (3,2).
-    seconds: 45
+    method: Implicit differentiation gives 2x+10y y'+7=0. At (3,2), y'=-13/20.
+    seconds: 3
     agrees: true
   machine:
     kind: exact
@@ -1453,8 +1435,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 80 s, gpt-astra 45 s; within 112.5 s (1.5
-        x the planned 75 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q20
@@ -1466,29 +1448,27 @@ rows:
   key: B
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
     answer: B
-    value: '1.5'
-    method: 'Mean Value Theorem on [2,6]: (16-10)/(6-2) = 3/2, so some c in (2,6)
-      has f''(c) = 3/2. The other statements are not forced (average slope on [0,9]
-      is 3).'
-    seconds: 90
+    value: null
+    method: 'MVT on [2,6]: (16-10)/4=3/2.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 18fd68104ad785c1d15f611932369ace3c47edce822ae68e937056c364e781b5
     answer: B
-    value: '1.5'
-    method: On [2,6] the mean value theorem gives a derivative equal to (16 − 10)/(6
-      − 2) = 3/2.
-    seconds: 50
+    value: null
+    method: Differentiability gives continuity, so the mean value theorem on [2,6]
+      guarantees a derivative equal to (16-10)/(6-2)=3/2 inside.
+    seconds: 3
     agrees: true
   machine:
     kind: none
@@ -1521,8 +1501,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 50 s; within 255 s (1.5 x
-        the planned 170 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q21
@@ -1535,28 +1515,27 @@ rows:
   key_value: '4.0'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
     answer: D
-    value: '4.0'
-    method: 'Improper integral: antiderivative -500(x+5)^(-3); limit at infinity is
-      0, so the value is 500/125 = 4.'
-    seconds: 100
+    value: '4'
+    method: 'Limit of -500/(x+5)^3 from 0 to b: 500/125.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 9d7b0f38bdaf1785da70aa108bdbe21823b8a22802432cfa9712aa1c89271544
     answer: D
     value: '4'
-    method: Use the antiderivative −500/(x + 5)³. Its limit at infinity is 0, so the
-      integral equals 500/125.
-    seconds: 60
+    method: The antiderivative -500/(x+5)^3 tends to zero at infinity. Subtract its
+      value -500/125 at zero.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -1586,8 +1565,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 60 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q22
@@ -1599,28 +1578,27 @@ rows:
   key: A
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
     answer: A
     value: null
-    method: 'Separate variables: dP/P = cos 2t dt, ln P = (1/2) sin 2t + C, and P(0)
-      = 3 gives P = 3e^((1/2) sin 2t).'
-    seconds: 100
+    method: 'Separate: ln P = (1/2) sin 2t + ln 3.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 9878b90ca0071db7ceb70b266336084cdf81c4bf9bb90ae4065d8ea69fcce8ef
     answer: A
     value: null
-    method: Separate variables and integrate from 0 to t to obtain ln(P/3) = sin(2t)/2.
-      Exponentiate.
-    seconds: 60
+    method: Separate variables and integrate from 0 to t to get ln(P/3)=sin(2t)/2,
+      then exponentiate.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -1653,8 +1631,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 60 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q23
@@ -1667,29 +1645,27 @@ rows:
   key_value: '2.2'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
     answer: A
     value: '2.2'
-    method: 'Related rates with two right triangles. Cable: L^2 = 16^2 + h^2, L =
-      20, so 20(-1.5) = 12 h'', h'' = -2.5. Dolly to spotlight: D^2 = x^2 + h^2, D
-      = 15, so 15 D'' = 9(7) + 12(-2.5) = 33, D'' = 2.2.'
-    seconds: 210
+    method: 'Cable 20: 20(-1.5)=12y'', y''=-2.5. Distance 15: (9*7+12*(-2.5))/15=33/15.'
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 67da24f987a081f6686b9e9069dea949d1aa5cf908fb54cee028a14390291e0a
     answer: A
-    value: '2.2'
-    method: For cable length c = 20 and height h = 12, hh′ = cc′ = −30. The dolly
-      distance d = 15 satisfies dd′ = 9·7 + hh′, so d′ = 33/15 ft/s.
-    seconds: 140
+    value: 2.2 ft/s
+    method: Cable length L=20 and dolly distance s=15 by Pythagoras. For height h,
+      hh'=LL'=20(-1.5)=-30. Then ss'=9·7+hh'=33, so s'=33/15.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -1722,9 +1698,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 210 s, gpt-astra 140 s; within 255 s (1.5
-        x the planned 170 s). Fable's length notes (bc-1-F009, bc-1-F016) are within
-        the limit.
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q24
@@ -1736,28 +1711,27 @@ rows:
   key: C
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
     answer: C
     value: null
-    method: 'Substitute -3t^2 into the series for e^u and integrate term by term from
-      0 to x: sum of (-3)^n x^(2n+1)/(n!(2n+1)).'
-    seconds: 110
+    method: Integrate e^{-3t^2}=sum (-3)^n t^{2n}/n! termwise.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 4d2fdd262841748c69be0b8482b2183f60b5478d0e7126dd17ff8eea8d26c831
     answer: C
     value: null
-    method: Substitute −3t² in the exponential series, then integrate each term from
-      0 to x to introduce x^(2n+1)/(2n+1).
-    seconds: 65
+    method: Substitute -3t^2 in the exponential series and integrate each term (-3)^n
+      t^(2n)/n! from 0 to x, gaining the divisor 2n+1.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -1791,8 +1765,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 110 s, gpt-astra 65 s; within 255 s (1.5 x
-        the planned 170 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q25
@@ -1804,28 +1778,27 @@ rows:
   key: A
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
     answer: A
     value: null
-    method: 'Integrate with respect to y: right boundary is the line x = 3y, left
-      boundary is x = y^2, for 0 <= y <= 3, giving the integral of (3y - y^2) dy.'
-    seconds: 90
+    method: 'Horizontal slices: right x=3y, left x=y^2, y from 0 to 3.'
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: ed33b105c8bf4414159ded8bd98cdbd9fd6504891e7aa1f09eac20509d1cb6e4
     answer: A
     value: null
-    method: A horizontal slice for 0 ≤ y ≤ 3 runs from x = y² to x = 3y. Integrate
-      its width.
-    seconds: 55
+    method: Horizontal strips run from x=y^2 to x=3y over 0≤y≤3. Integrate their width
+      3y-y^2 with respect to y.
+    seconds: 6
     agrees: true
   machine:
     kind: structural
@@ -1862,8 +1835,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 55 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 4 s and Astra recorded 6 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A003
@@ -1888,29 +1861,27 @@ rows:
   key: C
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
     answer: C
     value: null
-    method: 'Limit comparison with 1/n^2: the ratio n^3/(n^3-2) tends to 1 and the
-      p-series with p = 2 converges. The direct comparison in B has the inequality
-      backwards, since n/(n^3-2) > 1/n^2.'
-    seconds: 120
+    method: LCT ratio n^3/(n^3-2)->1; B's inequality is reversed since n^3-2<n^3.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: a5513cc6fcaa3c1a636e8e0dc7e8420886a321fad0c62a16e364564e95ee8317
     answer: C
-    value: '1'
-    method: The limit of the ratio to 1/n² is lim n³/(n³ − 2) = 1. Limit comparison
-      with the convergent p-series establishes convergence.
-    seconds: 60
+    value: null
+    method: Dividing the positive terms by 1/n^2 gives n^3/(n^3-2) approaching 1.
+      The p-series with p=2 converges, so limit comparison proves convergence.
+    seconds: 4
     agrees: true
   machine:
     kind: none
@@ -1942,8 +1913,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 60 s; within 255 s (1.5 x
-        the planned 170 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q27
@@ -1956,28 +1927,27 @@ rows:
   key_value: '-26'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
     answer: A
     value: '-26'
-    method: 'Areas from the graph: integral of f from -3 to 8 is 10 - 6 = 4; adding
-      2 over a width of 11 gives 4 + 22 = 26; reversing the limits gives -26.'
-    seconds: 130
+    method: 'Triangles: 10-6=4; plus 2*11=22 gives 26; reversed limits negate.'
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: fa856411714f0a7e22c46821e7b919d6efadc1dae84494e74834070fbab71db4
     answer: A
     value: '-26'
-    method: The signed triangles from −3 to 8 contribute 10 − 6 = 4. Add 2·11 and
-      reverse the sign for the stated limits.
-    seconds: 80
+    method: From -3 to 8, the signed triangle areas are 10 and -6. The constant adds
+      2·11=22. Reverse the bounds to get -(10-6+22).
+    seconds: 7
     agrees: true
   machine:
     kind: exact
@@ -2008,8 +1978,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 130 s, gpt-astra 80 s; within 180 s (1.5 x
-        the planned 120 s).
+      detail: 'Opus recorded 4 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q28
@@ -2021,28 +1991,26 @@ rows:
   key: D
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
     answer: D
     value: null
-    method: Taylor coefficient is f^(n)(2)/n! = (-1)^n (n+1)!/(3^n n!) = (-1)^n (n+1)/3^n,
-      multiplying (x-2)^n.
-    seconds: 75
+    method: Coefficient f^(n)(2)/n! = (-1)^n (n+1)/3^n on (x-2)^n.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 43ba67ee455bdb011670e55a1c4fe4f0b5052c593723fee84687d2a5bbcc8af3
     answer: D
     value: null
-    method: Multiply the nth derivative at 2 by (x − 2)^n/n! and cancel (n+1)!/n!
-      to n+1.
-    seconds: 45
+    method: The coefficient of (x-2)^n is f^(n)(2)/n!=(-1)^n(n+1)/3^n.
+    seconds: 3
     agrees: true
   machine:
     kind: structural
@@ -2076,8 +2044,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 45 s; within 255 s (1.5 x
-        the planned 170 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-a-q29
@@ -2090,29 +2058,27 @@ rows:
   key_value: '-1.600'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
     answer: A
     value: '-1.6'
-    method: 'dy/dx = (r'' sin t + r cos t)/(r'' cos t - r sin t) with r = 13/sqrt(2),
-      r'' = 8cos t - 5 sin t = 3/sqrt(2) at t = pi/4: numerator 8, denominator -5,
-      slope -1.6.'
-    seconds: 170
+    method: r=13/√2, r'=3/√2; sin=cos so slope (r'+r)/(r'-r)=16/(-10).
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: dc26efafbca302f8c6b3684832e6b0dd64c6b881ec24fd8e52d7f2d64ea767a8
     answer: A
     value: '-1.6'
-    method: Differentiate x = r cos θ and y = r sin θ. At π/4, r = 13/√2 and r′ =
-      3/√2, so dy/dx = (3+13)/(3−13).
-    seconds: 100
+    method: At pi/4, r=13/sqrt(2) and r'=3/sqrt(2). Differentiating x=r cosθ and y=r
+      sinθ gives x'=(3-13)/2=-5 and y'=(3+13)/2=8. Divide y' by x'.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -2142,8 +2108,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 170 s, gpt-astra 100 s; within 255 s (1.5
-        x the planned 170 s).
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q01
@@ -2156,27 +2122,26 @@ rows:
   key_value: '3.705'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
     answer: A
     value: '3.705'
-    method: f'(x) = e^(x/4)(1 + x/4); f'(3) = 1.75 e^0.75 = 3.705 (or numerical derivative
-      on the calculator).
-    seconds: 75
+    method: 'f''=e^{x/4}(1+x/4); at 3: 1.75e^{.75}.'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: ae5d1907a4acb4f88cd30711129b601aa46135a59862dca9a5e51ce63f25b75e
     answer: A
     value: '3.705'
-    method: The product rule gives f′(3) = (1 + 3/4)e^(3/4). Evaluate numerically.
-    seconds: 45
+    method: Product rule gives f'(x)=(1+x/4)e^(x/4). At 3 this equals 1.75e^0.75.
+    seconds: 9
     agrees: true
   machine:
     kind: numeric
@@ -2210,8 +2175,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 75 s, gpt-astra 45 s; within 165 s (1.5 x
-        the planned 110 s).
+      detail: 'Opus recorded 2 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q02
@@ -2224,28 +2189,26 @@ rows:
   key_value: '111.5'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
     answer: D
     value: '111.5'
-    method: 'Trapezoidal sum with unequal widths: 4(18+13)/2 + 2(13+11)/2 + 3(11+6)/2
-      = 62 + 24 + 25.5 = 111.5 liters.'
-    seconds: 100
+    method: 4(15.5)+2(12)+3(8.5)=62+24+25.5.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 674a30a6378e28d9f96472ff5fce2090fbd655d19e2dac4beb6956b8c724d5b0
     answer: D
-    value: '111.5'
-    method: Weight each endpoint mean by its time width to obtain [4(18+13) + 2(13+11)
-      + 3(11+6)]/2 liters.
-    seconds: 70
+    value: 111.5 L
+    method: Multiply each time width by the mean endpoint flow. The sum is 4(18+13)/2+2(13+11)/2+3(11+6)/2.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -2275,8 +2238,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 70 s; within 165 s (1.5 x
-        the planned 110 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q03
@@ -2289,29 +2252,28 @@ rows:
   key_value: '9'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
     answer: D
     value: '9'
-    method: 'Graph f'' on (0,19) and count the zeros where f'' changes from negative
-      to positive: x = 1.03, 3.10, 5.16, 7.23, 9.29, 11.35, 13.42, 15.47, 17.53, nine
-      in all (there are eight sign changes from positive to negative).'
-    seconds: 150
+    method: 'f'' goes - to + where sin3x falls through x/24 (<1): once per period
+      2pi/3, x≈1.03,...,≈17.5; next ≈19.6>19. Nine.'
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 6f4d4ecff7b598de3f5d9f73150466874e1ff3f9b7c6e56a38cecea071ccac53
     answer: D
     value: '9'
-    method: Scan the graph of x/6 − 4 sin(3x) on (0,19) and count only upward zero
-      crossings. There are nine, from about 1.033 to 17.529.
-    seconds: 115
+    method: Count negative-to-positive crossings of f' on (0,19). Numerically they
+      occur near 1.033, 3.098, 5.164, 7.228, 9.292, 11.355, 13.416, 15.474, 17.529.
+    seconds: 9
     agrees: true
   machine:
     kind: numeric
@@ -2345,8 +2307,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 115 s; within 240 s (1.5
-        x the planned 160 s).
+      detail: 'Opus recorded 4 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q04
@@ -2358,29 +2320,28 @@ rows:
   key: A
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
     answer: A
     value: null
-    method: 'Intermediate Value Theorem: f changes sign on (0,2), (4,6) and (6,8),
-      so there are at least three solutions; more are possible, so ''exactly'' and
-      ''at most'' are not forced and four are not forced.'
-    seconds: 90
+    method: 'IVT: sign changes on (0,2),(4,6),(6,8).'
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: e5a08438e3f209d7b4d468a09ecccad60c83665b4f0459c36ddaf35b352060c4
     answer: A
-    value: '3'
-    method: Apply the intermediate value theorem on (0,2), (4,6) and (6,8). Joining
-      the data by segments shows three roots suffice.
-    seconds: 55
+    value: null
+    method: By the intermediate value theorem, opposite endpoint signs guarantee roots
+      in (0,2), (4,6), and (6,8). Straight segments give exactly three, but extra
+      roots are possible.
+    seconds: 3
     agrees: true
   machine:
     kind: none
@@ -2412,8 +2373,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 55 s; within 240 s (1.5 x
-        the planned 160 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q05
@@ -2426,27 +2387,27 @@ rows:
   key_value: '14.052'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
     answer: B
     value: '14.052'
-    method: 'Arc length: integral from 0 to 3 of sqrt((2t)^2 + (5cos t)^2) dt = 14.052
-      by numerical integration.'
-    seconds: 100
+    method: Numerical arc length integral of sqrt(4t^2+25cos^2 t) on [0,3].
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: bb789b5f28655d33e98c74db50e3d32ce305ea3eae2dbb912ce6070098e10cfe
     answer: B
     value: '14.052'
-    method: Integrate speed √(4t² + 25 cos² t) numerically from 0 to 3.
-    seconds: 80
+    method: Velocity is (2t,5cos t). Numerically integrate speed sqrt(4t^2+25cos^2
+      t) from 0 to 3.
+    seconds: 6
     agrees: true
   machine:
     kind: numeric
@@ -2479,8 +2440,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 100 s, gpt-astra 80 s; within 240 s (1.5 x
-        the planned 160 s).
+      detail: 'Opus recorded 5 s and Astra recorded 6 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q06
@@ -2492,28 +2453,27 @@ rows:
   key: D
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
     answer: D
     value: null
-    method: R'(3) is the rate of change of the draining rate at t = 3; it is negative,
-      so the rate is decreasing by 2.4 thousand gallons per hour per hour.
-    seconds: 60
+    method: R' is rate of change of the drain rate; negative means decreasing.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: a0dcd79fce19eaa9cf50eb6de6ddfe7fb67c56fe65ccb1684f9254632dcbd9a7
     answer: D
     value: null
-    method: The negative derivative measures a decrease in the drainage rate at hour
-      3, in thousands of gallons per hour per hour.
-    seconds: 35
+    method: R' measures change in the drain rate in thousands of gallons per hour
+      per hour. Its negative sign indicates a decrease at hour 3.
+    seconds: 3
     agrees: true
   machine:
     kind: none
@@ -2546,8 +2506,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 60 s, gpt-astra 35 s; within 165 s (1.5 x
-        the planned 110 s).
+      detail: 'Opus recorded 2 s and Astra recorded 3 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q07
@@ -2560,29 +2520,28 @@ rows:
   key_value: '6.452'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
     answer: C
     value: '6.452'
-    method: F'(x) = 4cos x - x/2 = 0 at x = 1.395, 5.464, 6.831. Compare F(0) = 3,
-      F(1.395) = 6.452, F(5.464) = -7.386, F(6.831) = -6.582, F(10) = -24.176; the
-      maximum is 6.452.
-    seconds: 170
+    method: F=3+4sin x-x^2/4; F'=0 at x≈1.395 gives 6.452; other critical points/endpoints
+      are lower.
+    seconds: 4
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 2bbabd3dedf7b9023df612743adc21dfe0f22a7e21d097fdf92042e912601fb1
     answer: C
     value: '6.452'
-    method: Solve 4 cos x − x/2 = 0 near 1.395, 5.464 and 6.831. Compare 3 + 4 sin
-      x − x²/4 there and at 0 and 10. The first critical point wins.
-    seconds: 135
+    method: Compare F=3+4sin x-x^2/4 at both endpoints and the zeros of 4cos x-x/2
+      near 1.39547, 5.46430 and 6.83067. The largest value is at the first zero.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -2616,8 +2575,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 170 s, gpt-astra 135 s; within 330 s (1.5
-        x the planned 220 s).
+      detail: 'Opus recorded 4 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q08
@@ -2630,28 +2589,27 @@ rows:
   key_value: '18'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
     answer: A
     value: '18'
-    method: Logistic growth is fastest at half the carrying capacity, A = 130/2 =
-      65; the increase from the initial 47 is 65 - 47 = 18.
-    seconds: 90
+    method: Logistic grows fastest at A=65; 65-47.
+    seconds: 2
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 3e24aa1ea1b81553727c696066cc66b737b0bcf530e24c42c5fc5cfb16821661
     answer: A
-    value: '18'
-    method: The logistic rate peaks at half the carrying capacity. Subtract the initial
-      area to get 130/2 − 47 square millimeters.
-    seconds: 55
+    value: 18 mm^2
+    method: The growth rate is a downward-opening quadratic in A with vertex at 130/2=65.
+      The increase is 65-47.
+    seconds: 4
     agrees: true
   machine:
     kind: exact
@@ -2681,8 +2639,8 @@ rows:
       detail: Multiple-choice item.
     time:
       result: clear
-      detail: Blind solves claude-fable 90 s, gpt-astra 55 s; within 240 s (1.5 x
-        the planned 160 s).
+      detail: 'Opus recorded 2 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q09
@@ -2695,28 +2653,27 @@ rows:
   key_value: '232.802'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
     answer: C
     value: '232.802'
-    method: Washer method about y = -2. Curves meet at x = 2.5035. V = pi * integral
-      from 0 to 2.5035 of [(8 - x)^2 - (e^(x/2) + 2)^2] dx = 232.802.
-    seconds: 200
+    method: 'Washers: pi∫_0^2.5035 [(8-x)^2-(e^{x/2}+2)^2]dx numerically.'
+    seconds: 6
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 2af05eae5a9f80951bd62b7bbbd9dceb1838d3e42ebe03280286b60603351d9b
     answer: C
-    value: '232.802'
-    method: Solve e^(x/2) = 6 − x for b ≈ 2.504. Integrate π[(8 − x)² − (e^(x/2) +
-      2)²] from 0 to the unrounded b using washers.
-    seconds: 130
+    value: 232.802 cubic units
+    method: Solve 6-x=e^(x/2) to get b≈2.503516. Integrate the washer area π[(8-x)^2-(2+e^(x/2))^2]
+      from 0 to b.
+    seconds: 9
     agrees: true
   machine:
     kind: numeric
@@ -2751,8 +2708,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 200 s, gpt-astra 130 s; within 330 s (1.5
-        x the planned 220 s).
+      detail: 'Opus recorded 6 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A004
@@ -2778,28 +2735,27 @@ rows:
   key_value: '6.733'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
     answer: B
     value: '6.733'
-    method: f'(x) = 2x - 4 ln x - 4 = 0 at x = 5.357 in [3,8]; compare f(3) = 9.817,
-      f(5.357) = 6.733, f(8) = 11.458. Minimum value 6.733.
-    seconds: 150
+    method: f'=2x-4ln x-4=0 at x≈5.357, f≈6.733; f(3)≈9.8, f(8)≈11.5 larger.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: a2e074e7be83848df8e09449089d51689225b594f7463559d0ace07d53eff2dd
     answer: B
     value: '6.733'
-    method: Solve 2x − 4 ln x − 4 = 0 at x ≈ 5.357. The function there is below its
-      endpoint values 9.817 and 11.458.
-    seconds: 105
+    method: f'=2x-4ln x-4 is increasing on [3,8] and changes sign from negative to
+      positive at 5.356694. Evaluate f there.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -2833,8 +2789,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 105 s; within 240 s (1.5
-        x the planned 160 s).
+      detail: 'Opus recorded 3 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q11
@@ -2847,29 +2803,28 @@ rows:
   key_value: '26.263'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
     answer: C
     value: '26.263'
-    method: Outer loop is traced while r >= 0, for -a <= theta <= a with a = arccos(-2/3)
-      = 2.3005. Area = (1/2) * integral from -a to a of (2 + 3cos theta)^2 d theta
-      = 26.263. (Inner loop alone is 0.441.)
-    seconds: 200
+    method: 'By symmetry area = ∫_0^a (2+3cosθ)^2 dθ, cos a=-2/3, a=2.3005: 8.5a+12sin
+      a+2.25sin2a.'
+    seconds: 5
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: d18cf0075e7ad4f841d847e52cbd8d12a87439d805e621d30779a6bfac104d01
     answer: C
     value: '26.263'
-    method: The outer loop has r ≥ 0 for −α ≤ θ ≤ α with α = arccos(−2/3). By symmetry
-      its area is the integral of r² from 0 to α.
-    seconds: 115
+    method: Let a=arccos(-2/3). The outer loop is traced once over [-a,a] where r≥0.
+      By symmetry, its area is the integral of (2+3cos θ)^2 from 0 to a.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -2904,8 +2859,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 200 s, gpt-astra 115 s; within 240 s (1.5
-        x the planned 160 s).
+      detail: 'Opus recorded 5 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A005
@@ -2929,28 +2884,27 @@ rows:
   key_value: '0.235'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
     answer: C
     value: '0.235'
-    method: 'Solve 3x + e^(x/2) = 8 numerically: x = 1.8331. Then g''(8) = 1/f''(1.8331)
-      = 1/(3 + 0.5 e^(0.9166)) = 0.235.'
-    seconds: 150
+    method: f(a)=8 at a≈1.833; g'(8)=1/(3+.5e^{a/2})=1/4.250.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 21abdca80a4399f551c2d57f48bba7ec32bac4b6452ee258cd6822632745b444
     answer: C
     value: '0.235'
-    method: Solve 3u + e^(u/2) = 8 to get u ≈ 1.833. Evaluate 1/(3 + e^(u/2)/2) at
-      the unrounded root.
-    seconds: 90
+    method: Solve f(x)=8 for x≈1.833112. The inverse derivative is 1/f'(x)=1/(3+0.5e^(x/2))
+      there.
+    seconds: 7
     agrees: true
   machine:
     kind: numeric
@@ -2984,8 +2938,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 90 s; within 330 s (1.5 x
-        the planned 220 s).
+      detail: 'Opus recorded 3 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-mcq-b-q13
@@ -2998,27 +2952,26 @@ rows:
   key_value: '0.383'
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
     answer: B
     value: '0.383'
-    method: P(x) = 2x - (2x)^3/6 = 2x - (4/3)x^3; P(1.1) = 0.42533, sin(2.2) = 0.80850,
-      so the error is 0.383.
-    seconds: 130
+    method: P=2x-(2x)^3/6; P(1.1)=.4253, sin2.2=.8085.
+    seconds: 3
     agrees: true
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 33813422e0f68ade6cf6f9be930cd591a5d50148839ade6bbbba185ceb339d44
     answer: B
     value: '0.383'
-    method: Use P(x) = 2x − (2x)³/6. Evaluate |sin(2.2) − (2.2 − 2.2³/6)| in radians.
-    seconds: 70
+    method: Use P(x)=2x-(2x)^3/6. Evaluate |sin(2.2)-(2.2-2.2^3/6)| in radians.
+    seconds: 11
     agrees: true
   machine:
     kind: numeric
@@ -3052,8 +3005,8 @@ rows:
       detail: multiple-choice item
     time:
       result: clear
-      detail: Blind solves claude-fable 130 s, gpt-astra 70 s; within 240 s (1.5 x
-        the planned 160 s).
+      detail: 'Opus recorded 3 s and Astra recorded 11 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3077,33 +3030,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
-    answer: 106.472 tons (a net increase of about 106.472 tons)
+    answer: 106.472 tons (increase)
     value: null
     method: Written solution in sealed answer table
-    seconds: 150
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 03f1dbe8cac77c03845cb9ccf579d269e0085d571c8fe6393ca17d1cfbd64fd7
-    answer: 106.472 tons
+    answer: The silo gains 106.472 tons of grain.
     value: null
     method: Written solution in sealed answer table
-    seconds: 105
+    seconds: 8
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '106.4719291735'
@@ -3137,8 +3090,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 105 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 5 s and Astra recorded 8 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3163,33 +3116,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
-    answer: Increasing, because L(7.7) - S(7.7) = 0.688 > 0
+    answer: Increasing, because L(7.7) ≈ 33.788 > S(7.7) = 33.1
     value: null
     method: Written solution in sealed answer table
-    seconds: 120
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 91c53596e89a4a647f760ee1671616b591f85bcfc417c4d2e53876378739a7da
-    answer: Increasing
+    answer: Increasing at about 0.688 tons per hour.
     value: null
     method: Written solution in sealed answer table
-    seconds: 65
+    seconds: 9
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '0.6879082038157'
@@ -3227,8 +3180,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 65 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 4 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3257,33 +3210,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-    answer: 268.213 tons, attained at t = 7.785 hours
+    answer: 268.213 tons (at t ≈ 7.785)
     value: null
     method: Written solution in sealed answer table
-    seconds: 300
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 20656eceb0abda98a3925e16c061d4101ba230396c28e617f3fb07f186c9330b
-    answer: 268.213 tons
+    answer: 268.213 tons at t ≈ 7.785 hours.
     value: null
     method: Written solution in sealed answer table
-    seconds: 230
+    seconds: 11
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '268.2128920578'
@@ -3317,8 +3270,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 230 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 4 s and Astra recorded 11 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q01
@@ -3342,33 +3295,34 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
-    answer: 2.728 tons per hour per hour
+    answer: 2.728 tons per hour per hour; on average the loading rate rises 2.728
+      tons/hr each hour from t=0 to t=6
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: a8ad0f62a9b5b94ee678a2d8da43a1517b6eee9bf8535fc2061de2bfeb0ca9e1
-    answer: 2.728 tons per hour per hour
+    answer: 2.728 tons per hour per hour.
     value: null
     method: Written solution in sealed answer table
-    seconds: 85
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '2.727892280477'
@@ -3402,8 +3356,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 85 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 3 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -3427,33 +3381,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
-    answer: dy/dx = 5.210 at t = 4
+    answer: dy/dx ≈ 5.210
     value: null
     method: Written solution in sealed answer table
-    seconds: 120
+    seconds: 7
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: d8f752f259b29fedd42ff47cdb5ccc8e7fbaf6c93c1c5b6ac6d7e3ba9677a528
-    answer: '5.210'
+    answer: dy/dx ≈ 5.210.
     value: null
     method: Written solution in sealed answer table
-    seconds: 75
+    seconds: 9
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '5.21025115686'
@@ -3484,8 +3438,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 75 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 7 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -3510,33 +3464,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
-    answer: Decreasing, because the derivative of the speed at t = 2 is -0.505 < 0
+    answer: Decreasing; speed'(2) ≈ -0.505 < 0
     value: null
     method: Written solution in sealed answer table
-    seconds: 240
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 35b6a6d5430f3230e92dd8004aafcc0bad7d1b63b55306d489ffa621105e295f
-    answer: Decreasing
+    answer: Decreasing at t=2.
     value: null
     method: Written solution in sealed answer table
-    seconds: 155
+    seconds: 8
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '-0.5045472059641'
@@ -3571,8 +3525,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 240 s, gpt-astra 155 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 5 s and Astra recorded 8 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -3596,33 +3550,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
     answer: 22.367 meters
     value: null
     method: Written solution in sealed answer table
-    seconds: 150
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 584bf84d427396f5902c7e3f634221666698f34a05ab95b23490a6f54eb30149
-    answer: 22.367 meters
+    answer: 22.367 meters.
     value: null
     method: Written solution in sealed answer table
-    seconds: 105
+    seconds: 7
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '22.36728821307'
@@ -3654,8 +3608,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 105 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 5 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-a-q02
@@ -3684,33 +3638,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-    answer: y(6) = 28.745 meters; the robot is above the guard rail
+    answer: y(6) ≈ 28.745 m; above the rail
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: b7188dc145d59e2469289e21227a657841338910354d27836d9cb23828080deb
-    answer: 28.745 meters, above the guard rail
+    answer: y(6) ≈ 28.745 meters, above the guard rail.
     value: null
     method: Written solution in sealed answer table
-    seconds: 95
+    seconds: 7
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: numeric
     reference: '28.74532152892'
@@ -3743,8 +3697,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 95 s; within 405 s (1.5 x
-        the planned 270 s).
+      detail: 'Opus recorded 3 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -3768,33 +3722,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
-    answer: g(-3) = -2 and g(4) = -4
+    answer: g(-3) = -2, g(4) = -4
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 6a2ff45f42d37cc0bdfd1ba93cba331df211e8f9ebca06ea8076ffb64a1ae9a9
-    answer: g(−3) = −2 and g(4) = −4
+    answer: g(-3)=-2 and g(4)=-4.
     value: null
     method: Written solution in sealed answer table
-    seconds: 100
+    seconds: 7
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: g(-3) = -2; g(4) = -4
@@ -3833,8 +3787,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 100 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 6 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -3859,33 +3813,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
     answer: x = 3
     value: null
     method: Written solution in sealed answer table
-    seconds: 150
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 58a7116628718da9044aabd7e4a734daa913e67f9fe00453c39ab5abaa2e7827
-    answer: x = 3
+    answer: x=3.
     value: null
     method: Written solution in sealed answer table
-    seconds: 55
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: '3'
@@ -3924,8 +3878,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 150 s, gpt-astra 55 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -3950,33 +3904,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
     answer: (-2, 0)
     value: null
     method: Written solution in sealed answer table
-    seconds: 120
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: e8a23845a848a81d95376c6eea2f57e7610d6aeff809a63aa868dc8f94df8b21
-    answer: (−2, 0)
+    answer: (-2,0).
     value: null
     method: Written solution in sealed answer table
-    seconds: 40
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: (-2, 0)
@@ -4015,8 +3969,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 40 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q01
@@ -4045,33 +3999,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-    answer: The absolute minimum value is -2 (at x = 3)
+    answer: -2 (at x = 3)
     value: null
     method: Written solution in sealed answer table
-    seconds: 300
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: c398d6ed06ea37965a843b415a5c1f95ddddd1b0bf4f072a54ed13d69325b6f8
-    answer: −2 at x = 3
+    answer: The absolute minimum is -2 at x=3.
     value: null
     method: Written solution in sealed answer table
-    seconds: 145
+    seconds: 7
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: '-2'
@@ -4109,8 +4063,8 @@ rows:
         with no series, parametric, polar or vector idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 145 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 4 s and Astra recorded 7 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4134,33 +4088,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
-    answer: dy/dx = (x - y)/(x - 3y), equivalently (y - x)/(3y - x)
+    answer: dy/dx = (y - x)/(3y - x)
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: dfc57ba2270dbab9bc948e7cb065936378d595c8f017fd1d3945337aa087e1d2
-    answer: dy/dx = (x − y)/(x − 3y)
+    answer: dy/dx=(x-y)/(x-3y), where x≠3y.
     value: null
     method: Written solution in sealed answer table
-    seconds: 85
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: structural
     reference: \(\frac{dy}{dx} = \frac{y - x}{3y - x}\)
@@ -4193,8 +4147,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 85 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4218,34 +4172,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-    answer: 'Tangent line: y - 2 = 2(x - 10), i.e. y = 2x - 18; the approximation
-      is y = 1.8 at x = 9.9'
+    answer: y - 2 = 2(x - 10); y(9.9) ≈ 1.8
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 1d670864e35064eef18b31036715bbdafe374122c47414e7359efbdcfbec3a90
-    answer: y − 2 = 2(x − 10), with y(9.9) ≈ 1.800
+    answer: y-2=2(x-10), giving y(9.9)≈1.8.
     value: null
     method: Written solution in sealed answer table
-    seconds: 80
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: 9/5
@@ -4279,8 +4232,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 80 s; within 270 s (1.5 x
-        the planned 180 s).
+      detail: 'Opus recorded 3 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4309,33 +4262,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
-    answer: x = 6 (the point (6, 6))
+    answer: x = 6 (point (6, 6))
     value: null
     method: Written solution in sealed answer table
-    seconds: 240
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 76a3aff95bbb5a637722454f9e0d0f40d493eac41b11f1c61e25294e35cd82d2
-    answer: x = 6
+    answer: x=6.
     value: null
     method: Written solution in sealed answer table
-    seconds: 100
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: '6'
@@ -4369,8 +4322,8 @@ rows:
         idea.'
     time:
       result: clear
-      detail: Blind solves claude-fable 240 s, gpt-astra 100 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 3 s and Astra recorded 4 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q02
@@ -4394,33 +4347,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
-    answer: Concave up, because d^2y/dx^2 = 9/4 > 0 at (10, 2)
+    answer: Concave up; d²y/dx² = 9/4 > 0 at (10, 2)
     value: null
     method: Written solution in sealed answer table
-    seconds: 300
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: fac290756c77fba40834ecc2f4eef42d29f4e1e2d991f9cc754fd65a31306435
-    answer: Concave up
+    answer: Concave up, with y''=9/4.
     value: null
     method: Written solution in sealed answer table
-    seconds: 140
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -4452,8 +4405,9 @@ rows:
         idea.'
     time:
       result: adjudicated
-      detail: 'bc-1-F002 adjudicated (bc-1-A007): claude-fable 300 s, gpt-astra 140
-        s in the third re-solve (Fable 300 s in every round); limit 270 s.'
+      detail: 'Opus recorded 5 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit. See the earlier adjudication for the prior timing
+        finding.'
   status: adjudicated
   adjudication:
     id: bc-1-A007
@@ -4488,33 +4442,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-    answer: f(1) is approximately 255/64 = 3.984375 (about 3.984)
+    answer: f(1) ≈ 255/64 = 3.984375
     value: null
     method: Written solution in sealed answer table
-    seconds: 180
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: 7d6d7e03d1322130f56593431a5e485b0bf39b0aa694bc0994041e674e32074f
-    answer: f(1) ≈ 255/64
+    answer: f(1)≈255/64.
     value: null
     method: Written solution in sealed answer table
-    seconds: 105
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
     reference: 255/64
@@ -4546,8 +4500,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 180 s, gpt-astra 105 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 4 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q03
@@ -4574,33 +4528,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-    answer: Greater than f(1) (the Euler approximation is an overestimate)
+    answer: 'Greater than f(1): solutions with 2<y<4 are concave down'
     value: null
     method: Written solution in sealed answer table
-    seconds: 240
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: c61af4d011e1e06423d3633bbb2a37f97c6832ba51e8b098302705a5d4171d70
-    answer: Greater than f(1)
+    answer: The approximation is greater than f(1).
     value: null
     method: Written solution in sealed answer table
-    seconds: 200
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -4630,8 +4584,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 240 s, gpt-astra 200 s; within 270 s (1.5
-        x the planned 180 s).
+      detail: 'Opus recorded 6 s and Astra recorded 6 s in the #516 sitting. Both
+        are within the time limit.'
   status: adjudicated
   adjudication:
     id: bc-1-A008
@@ -4677,33 +4631,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
-    answer: y = 12e^(2x)/(1 + 3e^(2x)), equivalently y = 12/(3 + e^(-2x))
+    answer: y = 12e^{2x}/(1 + 3e^{2x}) = 12/(3 + e^{-2x})
     value: null
     method: Written solution in sealed answer table
-    seconds: 360
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
     item_hash: f409f2bd069071089ccb98b22c371acb5d0e29f4367cda2c0da2df0e475cbed1
-    answer: f(x) = 12/(3 + e^(−2x))
+    answer: f(x)=12e^(2x)/(1+3e^(2x)).
     value: null
     method: Written solution in sealed answer table
-    seconds: 185
+    seconds: 5
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: structural
     reference: \(y = \frac{12e^{2x}}{1 + 3e^{2x}}\)
@@ -4734,8 +4688,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 360 s, gpt-astra 185 s; within 540 s (1.5
-        x the planned 360 s).
+      detail: 'Opus recorded 4 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q03
@@ -4755,33 +4709,33 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
-    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
-    answer: The limit is 4
-    value: null
-    method: Written solution in sealed answer table
-    seconds: 120
-    agrees: true
-    scorer:
-      model: claude-opus-5-5
-      family: claude
-  - solver:
-      model: gpt-6.3-astra
-      family: openai
-    blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
     item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
     answer: '4'
     value: null
     method: Written solution in sealed answer table
-    seconds: 40
+    seconds: 3
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
+  - solver:
+      model: gpt-6.3-astra
+      family: openai
+    blind: true
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
+    item_hash: cb86a5b061880fe168aacdc64e03e4146d481ea4439860e7e5ccb8bd4aa9100d
+    answer: The limit is 4.
+    value: null
+    method: Written solution in sealed answer table
+    seconds: 5
+    agrees: true
+    scorer:
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: none
     reference: null
@@ -4811,19 +4765,18 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 120 s, gpt-astra 40 s; within 135 s (1.5 x
-        the planned 90 s).
+      detail: 'Opus recorded 3 s and Astra recorded 5 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q04
   part: a
   response_format: paper
-  item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
+  item_hash: 6e7a4655439dd028608902a010aa70f1ec3f24c6a72f74030cae452766ea465a
   author:
-    model: claude-sonnet-5-5
-    family: claude
-  reference_answer: \(f(x) = x - 3x^3 + \frac{81}{5}x^5 - \frac{729}{7}x^7 + \cdots
-    = \sum_{n=0}^{\infty} \frac{(-9)^n x^{2n+1}}{2n+1}\)
+    model: gpt-6.2-sol
+    family: openai
+  reference_answer: \(f(x) = \sum_{n=0}^{\infty}\frac{(-9)^n x^{2n+1}}{2n+1}\)
   points:
   - id: a1
     reference: true
@@ -4842,39 +4795,36 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
-    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
-    answer: x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; general term (-1)^n 9^n x^(2n+1)/(2n+1)
-      for n >= 0
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
+    item_hash: 6e7a4655439dd028608902a010aa70f1ec3f24c6a72f74030cae452766ea465a
+    answer: (-1)^n 9^n x^{2n+1}/(2n+1) = (-9)^n x^{2n+1}/(2n+1)
     value: null
     method: Written solution in sealed answer table
-    seconds: 300
+    seconds: 4
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
-    item_hash: 75eb14945cc6fe7258bef7c8a50ff14c958dcc02d5c6b779cecacdda126f03c3
-    answer: x − 3x³ + 81x⁵/5 − 729x⁷/7 + …, with term (−9)^n x^(2n+1)/(2n+1) for n
-      ≥ 0
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
+    item_hash: 6e7a4655439dd028608902a010aa70f1ec3f24c6a72f74030cae452766ea465a
+    answer: The general term is (-9)^n x^(2n+1)/(2n+1) for n≥0.
     value: null
     method: Written solution in sealed answer table
-    seconds: 140
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: structural
-    reference: f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1)
-      / (2n+1)
+    reference: term (-9)^n x^(2n+1) / (2n+1), n >= 0
     methods:
     - coefficients-from-the-geometric-series
     - series-sums-against-the-integral
@@ -4887,15 +4837,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
-        of form 1: no pair at or above 0.50; leak candidates are generic series notation
-        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
-        is in any other stem, option or figure text.'
+      detail: The five-form scan found no pair above the reporting threshold. MCQ
+        A24 option D has similar integrated powers but a different coefficient sequence
+        from an exponential series.
     clues:
       result: clear
-      detail: The stem gives f(0) and f' only as a rational function; the series and
-        its general term are stated nowhere. The coefficients 81 and 729 appear in
-        no other stem or option.
+      detail: The proposed term gives the power but omits the required divisor. Students
+        must identify the error and justify the corrected coefficient and constant.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -4904,18 +4852,19 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 140 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 4 s and Astra recorded 6 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q04
   part: b
   response_format: paper
-  item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
+  item_hash: de6043376ea8211a367bbf6523decb438a4ad57d635bd67bf1338b7b854ff64d
   author:
-    model: claude-sonnet-5-5
-    family: claude
-  reference_answer: The interval of convergence is \(\left[-\frac{1}{3}, \frac{1}{3}\right]\)
+    model: gpt-6.2-sol
+    family: openai
+  reference_answer: The interval of absolute convergence is \((1,3)\). Both endpoints
+    converge conditionally.
   points:
   - id: b1
     reference: true
@@ -4934,39 +4883,40 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
-    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
-    answer: '[-1/3, 1/3], that is -1/3 <= x <= 1/3'
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
+    item_hash: de6043376ea8211a367bbf6523decb438a4ad57d635bd67bf1338b7b854ff64d
+    answer: Absolute convergence on 1 < t < 3; conditional convergence at both t =
+      1 and t = 3
     value: null
     method: Written solution in sealed answer table
-    seconds: 360
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
-    item_hash: 83080286fd0b60387a93db261f68cea6c5aeaaf6099188bf6fd3d1387357b71f
-    answer: '[−1/3, 1/3]'
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
+    item_hash: de6043376ea8211a367bbf6523decb438a4ad57d635bd67bf1338b7b854ff64d
+    answer: Absolute convergence on (1,3), conditional convergence at t=1 and t=3.
     value: null
     method: Written solution in sealed answer table
-    seconds: 145
+    seconds: 8
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
-    reference: '[-1/3, 1/3]'
+    reference: (1,3); both endpoints conditional
     methods:
-    - ratio-of-coefficients-and-end-point-terms
-    - radius-from-the-terms-and-end-point-sums
+    - ratio-test-and-limit-comparison
+    - geometric-radius-and-direct-comparison
     agreement: '0'
     rounded: null
     truncated: null
@@ -4976,15 +4926,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
-        of form 1: no pair at or above 0.50; leak candidates are generic series notation
-        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
-        is in any other stem, option or figure text.'
+      detail: The five-form scan found no pair above the reporting threshold. MCQ
+        A24 option D has similar integrated powers but a different coefficient sequence
+        from an exponential series.
     clues:
       result: clear
-      detail: The stem does not state the radius or the end points. The interval [-1/3,
-        1/3] is not given elsewhere; the point x = 1/6 in part c is inside the interval
-        and shows only that the radius exceeds 1/6.
+      detail: The substitution supplies the new center and scale. Neither the absolute
+        interval nor the endpoint classifications are given.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -4993,19 +4941,19 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 360 s, gpt-astra 145 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 6 s and Astra recorded 8 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 - item: bc-1-frq-b-q04
   part: c
   response_format: paper
-  item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
+  item_hash: e8dd987ea63df0a58414c9bc9840713b33d1f7bbf143fdf920e203f9eaa861ac
   author:
-    model: claude-sonnet-5-5
-    family: claude
-  reference_answer: The error is at most \(\frac{1}{2688}\), the magnitude of the
-    first omitted term
+    model: gpt-6.2-sol
+    family: openai
+  reference_answer: Three terms. The next-term bounds for three and two terms are
+    \(\frac{1}{2688}<\frac{1}{1000}<\frac{1}{480}\).
   points:
   - id: c1
     reference: true
@@ -5024,36 +4972,37 @@ rows:
     - true
   solves:
   - solver:
-      model: claude-fable-5-2
+      model: claude-opus-5-6
       family: claude
     blind: true
-    sealed_sha256: 02e1efabd620c50794bef38ba28ee3eeab995c46899f07f32036047669af80ee
-    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
-    answer: 'Error bound 1/2688 (about 0.000372): |f(1/6) - S_3| <= 1/2688'
+    sealed_sha256: 6f0df95d6d2f35f5411a5baa63bce46f4a19238bf31a8828c73df2512ee7779a
+    item_hash: e8dd987ea63df0a58414c9bc9840713b33d1f7bbf143fdf920e203f9eaa861ac
+    answer: 'Three terms: f(1/6) ≈ 1/6 - 1/72 + 1/480 = 223/1440; next term 1/2688
+      < 1/1000'
     value: null
     method: Written solution in sealed answer table
-    seconds: 300
+    seconds: 6
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   - solver:
       model: gpt-6.3-astra
       family: openai
     blind: true
-    sealed_sha256: 494db2b483479cb40efbf5ce10f646f42a0b54ab4b4df5ed5e3f61aebceffdcc
-    item_hash: 53afa1ff0d6fae716b9a5bb5e65e0e3db3c3f3e4cb4a26f4e3be3b4b7faca8d1
-    answer: Absolute error ≤ 1/2688
+    sealed_sha256: 147287e134c8e80b36b79d884576d9b3a57ee9c1c70db216db7cd67f9883a256
+    item_hash: e8dd987ea63df0a58414c9bc9840713b33d1f7bbf143fdf920e203f9eaa861ac
+    answer: Three terms give f(1/6)≈223/1440, with absolute error at most 1/2688<1/1000.
     value: null
     method: Written solution in sealed answer table
-    seconds: 130
+    seconds: 9
     agrees: true
     scorer:
-      model: claude-opus-5-5
-      family: claude
+      model: gpt-6.1-terra
+      family: openai
   machine:
     kind: exact
-    reference: 1/2688
+    reference: '3'
     methods:
     - first-omitted-term-exact
     - arctangent-series-term
@@ -5066,14 +5015,13 @@ rows:
   screens:
     duplicate:
       result: clear
-      detail: 'apcy dupes over the 42 multiple-choice items and 23 free-response parts
-        of form 1: no pair at or above 0.50; leak candidates are generic series notation
-        in bc-1-mcq-a-q24 and q28, pinned in tests/test_dupes_math.py. No answer number
-        is in any other stem, option or figure text.'
+      detail: The five-form scan found no pair above the reporting threshold. MCQ
+        A24 option D has similar integrated powers but a different coefficient sequence
+        from an exponential series.
     clues:
       result: clear
-      detail: The stem names the partial sum and the point x = 1/6; the bound 1/2688
-        is stated nowhere. The number 2688 appears in no other stem or option.
+      detail: The specified argument and tolerance do not reveal the term count. The
+        solution compares consecutive remainder bounds and establishes monotonicity.
     figure:
       result: n/a
       detail: no figure in the plan for this question
@@ -5082,8 +5030,8 @@ rows:
       detail: a BC-only question
     time:
       result: clear
-      detail: Blind solves claude-fable 300 s, gpt-astra 130 s; within 405 s (1.5
-        x the planned 270 s).
+      detail: 'Opus recorded 6 s and Astra recorded 9 s in the #516 sitting. Both
+        are within the time limit.'
   status: agree
   adjudication: null
 findings:

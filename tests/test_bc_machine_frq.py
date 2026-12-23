@@ -79,7 +79,10 @@ def test_the_ledger_rows_hold_the_reference_and_every_point(
             assert len(point["solvers"]) == len(row["solves"])
             assert all(type(earned) is bool for earned in point["solvers"])
         assert row["item_hash"] == hashes[f"{row['item']}/{row['part']}"]
-        assert row["author"]["family"] == "claude"
+        if row["item"] == "bc-1-frq-b-q04":
+            assert row["author"] == {"family": "openai", "model": "gpt-6.2-sol"}
+        else:
+            assert row["author"]["family"] == "claude"
 
 
 def test_the_recorded_kind_follows_the_plan_check(recomputed: dict[str, dict[str, dict]]) -> None:
