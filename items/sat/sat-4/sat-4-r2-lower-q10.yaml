@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: test-historical-hypothesis
   concept: archival-records
@@ -30,47 +30,48 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A city archive recently digitized thousands of handwritten ferry schedules, allowing historians to
-    compare entries across several decades without handling each fragile page. The schedules list
-    departure times, and clerks marked cancellations by drawing a narrow line through a time and adding a
-    short note in the margin. The notes include references to fog and mechanical inspection. Some cite
-    fog, while others mention a mechanical inspection. The digitized images preserve the handwriting and surrounding entries, including marks
-    that are faint on the paper. Historian Mara Lee proposes that clerks recorded a mechanical inspection
-    in the margin only when that inspection caused a scheduled ferry trip to be canceled. She is reviewing
-    the original schedule entries alongside their scans to see whether the wording and cancellation marks
-    support that interpretation.
+  - A city archive recently digitized thousands of handwritten ferry schedules, allowing historians
+    to compare entries across several decades without handling each fragile page. Clerks recorded each
+    trip on a separate line and crossed out the departure time of every canceled trip. In the margin
+    beside some times, clerks added notes about fog or mechanical inspections. One historian proposes
+    that clerks recorded a mechanical inspection in the margin only when that inspection caused a scheduled
+    ferry trip to be canceled.
 stem:
 - type: paragraph
-  text: Which new observation from the records would most directly undermine Lee's hypothesis?
+  text: Which observation from the records would most directly undermine the historian’s hypothesis?
 options:
-  A: One schedule has a mechanical-inspection note beside a departure time that has no cancellation line.
+  A: A clerk noted an inspection beside an uncrossed departure time for a ferry that sailed as scheduled.
   B: Several schedules have fog notes beside departure times crossed out with narrow lines.
-  C: The scanned pages show that the clerks used different handwriting styles in different decades.
-  D: A few inspection notes appear in the margin close to the date written at the top of a schedule.
+  C: Several canceled trips have no notes in the margin explaining why they were canceled.
+  D: Two clerks used different abbreviations for mechanical inspections beside crossed-out departure
+    times.
 key: A
 support:
   quotes:
+  - crossed out the departure time of every canceled trip
   - only when that inspection caused a scheduled ferry trip to be canceled
 rationale:
 - type: paragraph
-  text: Choice A is correct. An inspection note beside an uncanceled departure is a record instance in
-    which the note does not accompany a canceled trip, directly contradicting Lee's proposed rule.
+  text: Choice A is correct. The trip took place despite the inspection note. This contradicts the proposed
+    rule that clerks made such notes only for cancellations caused by an inspection.
 - type: paragraph
   text: Choice B is incorrect. Fog notes on canceled trips do not test whether inspection notes occur
     only with cancellations.
 - type: paragraph
-  text: Choice C is incorrect. Changes in handwriting across decades do not bear on the relationship
-    between inspection notes and cancellations.
+  text: Choice C is incorrect. The hypothesis limits when inspection notes appear. It does not require
+    an explanation for every cancellation.
 - type: paragraph
-  text: Choice D is incorrect. The position of an inspection note relative to a date does not show whether
-    the associated trip was canceled.
+  text: Choice D is incorrect. Both clerks noted inspections beside canceled trips. Different abbreviations
+    give no evidence that either trip went ahead or was canceled for a different reason.
 distractors:
 - option: B
   error: irrelevant-cause
   note: Fog notes do not test the proposed link between inspection notes and cancellations.
 - option: C
-  error: irrelevant-handwriting
-  note: Handwriting variation does not bear on whether inspection notes accompany cancellations.
+  error: reversed-condition
+  note: The hypothesis limits when inspection notes appear. It does not require an explanation for every
+    cancellation.
 - option: D
-  error: irrelevant-position
-  note: Note position relative to a date does not indicate the trip's cancellation status.
+  error: notation-for-meaning
+  note: Both clerks noted inspections beside canceled trips. Different abbreviations give no evidence
+    that either trip went ahead or was canceled for a different reason.

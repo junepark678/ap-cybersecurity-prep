@@ -20,8 +20,8 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: The passage, prompt, four choices and explanations were composed by the author for this form;
-    no published, practice or public-domain material was consulted, quoted or adapted.
+  statement: The passage, prompt, four choices and explanations were composed by the author for this
+    form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evaluate-hypothetical-study
   concept: mineral-treatment-leaf-count
@@ -30,46 +30,49 @@ fingerprint:
 passage:
   kind: text
   paragraphs:
-  - A botanist claims that a moderate amount of mineral X in soil increases the average number of leaves
-    produced by seedlings of a particular species. The claim concerns leaf production, not every measure
-    of plant health. To examine the claim, the botanist proposes comparing seedlings grown with mineral X
-    against seedlings grown without it, while keeping conditions such as light, water, soil volume, and
-    growing time the same. A difference between the groups would be informative only if the mineral
-    treatment, rather than another changed condition or a different outcome, could account for it.
+  - A botanist randomly divided 80 seedlings of one species into two equal groups. The groups grew under
+    identical conditions except that the botanist added a moderate amount of mineral X to the soil of
+    one group. The botanist predicted that over three weeks, seedlings given mineral X would produce
+    more new leaves per plant, on average, than the other seedlings would.
 stem:
 - type: paragraph
-  text: Which hypothetical finding would most directly support the botanist's claim?
+  text: Which finding, if true, would most directly support the botanist’s prediction?
 options:
-  A: In matched trials, seedlings given mineral X produced more leaves on average, with light, water,
-    soil volume, and growing time held constant.
-  B: Seedlings given mineral X produced more leaves, but they also received more water and longer growing time than the other group.
-  C: Seedlings given mineral X survived transplanting more often, while both groups produced the same
-    average number of leaves and had matched light, water, soil volume, and growing time.
-  D: Seedlings given mineral X produced more leaves, but the comparison group was a different species grown with less water and in smaller soil volume.
-key: A
+  A: Over three weeks, the seedlings given mineral X grew taller on average than those in the other
+    group.
+  B: Over three weeks, the seedlings given mineral X averaged six new leaves each and the others averaged
+    four.
+  C: After three weeks, the six tallest seedlings in each group had produced an average of five new
+    leaves each.
+  D: After three weeks, the number of new leaves per seedling ranged from two to eight in both groups.
+key: B
 support:
   quotes:
-  - increases the average number of leaves produced by seedlings
+  - seedlings given mineral X would produce more new leaves per plant, on average
+  - over three weeks
 rationale:
 - type: paragraph
-  text: Choice A is correct. It reports the claimed outcome, more leaves on average, in the treated group
-    under matched conditions, so mineral X is the changed factor.
+  text: Choice B is correct. The average of six new leaves per treated seedling exceeds the comparison
+    group’s average of four over the same three weeks, just as predicted.
 - type: paragraph
-  text: Choice B is incorrect. More water changed along with mineral X, so the study cannot isolate which
-    difference accounts for the leaf count.
+  text: Choice A is incorrect. The prediction concerns the number of new leaves. A difference in height
+    does not establish a difference in leaf production.
 - type: paragraph
-  text: Choice C is incorrect. Survival after transplanting is a different outcome; the claim concerns
-    average leaf production.
+  text: Choice C is incorrect. The comparison covers only the tallest seedlings. Their equal averages
+    do not show how the two groups as a whole compared.
 - type: paragraph
-  text: Choice D is incorrect. A species difference confounds the comparison, so the leaf-count difference
-    cannot be attributed to mineral X.
+  text: Choice D is incorrect. The same minimum and maximum can occur with many different averages.
+    The ranges do not tell which group had the higher mean.
 distractors:
-- option: B
-  error: uncontrolled-water
-  note: More water changed along with mineral X, so the comparison cannot isolate mineral X.
-- option: C
+- option: A
   error: different-outcome
-  note: Survival is not the claimed outcome of average leaf production.
+  note: The prediction concerns the number of new leaves. A difference in height does not establish
+    a difference in leaf production.
+- option: C
+  error: selected-subset
+  note: The comparison covers only the tallest seedlings. Their equal averages do not show how the two
+    groups as a whole compared.
 - option: D
-  error: species-confound
-  note: The groups are different species, so the study cannot isolate the mineral treatment.
+  error: range-for-average
+  note: The same minimum and maximum can occur with many different averages. The ranges do not tell
+    which group had the higher mean.
