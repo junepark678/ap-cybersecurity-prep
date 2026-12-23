@@ -23,10 +23,10 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sequence-of-investigation
-  concept: fictional-greenhouse-door-investigation
-  evidence_kind: checks-observation-proposed-test
-  direction: compare-and-test-airflow
+  task_shape: central-idea-from-investigation-details
+  concept: greenhouse-seedling-door-observation
+  evidence_kind: matched-watering-airflow-observation-and-follow-up
+  direction: report-checks-observed-pattern-and-planned-test
 passage:
   kind: text
   paragraphs:
@@ -40,13 +40,13 @@ passage:
     deliveries for a week and record whether the morning curling changed.'
 stem:
 - type: paragraph
-  text: What is the strongest inference from Inez’s checks and proposed weeklong test?
+  text: Which choice best states the central idea of the passage?
 options:
-  A: The ribbon proves airflow caused the curling, since it lifted toward the seedlings whenever the door was open.
-  B: Closing the door for a week will show whether airflow matters, but cannot separate leaf cooling from soil drying.
-  C: Because the soil felt moist, airflow is ruled out as a cause of the curled seedlings.
-  D: Watering is less likely; door airflow may explain curling, which her weeklong test could assess.
-key: D
+  A: Since the soil was moist and both rows had the same watering schedule, Inez proved that airflow caused the curling.
+  B: Inez found similar watering and airflow toward the seedlings, then planned to track morning curling with the door shut during deliveries.
+  C: The ribbon kept lifting after the door was closed, so Inez asked the staff to leave the door shut for a week.
+  D: Inez plans to change the watering schedule and keep the door open to see whether the inner row begins curling.
+key: B
 support:
   quotes:
   - both rows received the same schedule
@@ -54,26 +54,24 @@ support:
   - keep the door shut during deliveries for a week
 rationale:
 - type: paragraph
-  text: Choice D is correct. Matching schedules and moist soil weaken a watering explanation. The
-    ribbon's movement toward the curled seedlings links the open door with airflow there, and the
-    proposed weeklong closed-door observation could test whether curling changes.
+  text: Choice B is correct. It brings together the similar watering, the ribbon’s movement toward
+    the curled seedlings when the door was open, and Inez’s plan to close the door during deliveries
+    and record morning curling.
 - type: paragraph
-  text: Choice A is incorrect. The ribbon’s direction is consistent with airflow reaching the seedlings,
-    but the observation does not prove airflow caused the curling.
+  text: Choice A is incorrect. The checks do not prove airflow caused the curling; they show a pattern
+    Inez plans to examine further.
 - type: paragraph
-  text: Choice B is incorrect. It is true that the trial cannot separate cooling from drying, since
-    neither is measured. But closing the door changes exposure to several conditions, and curling is
-    the only outcome recorded, so the trial will not establish whether airflow itself matters.
+  text: Choice C is incorrect. The ribbon hung still after the door closed; it did not keep lifting.
 - type: paragraph
-  text: Choice C is incorrect. Moist soil weakens a watering explanation, but does not rule out airflow;
-    the ribbon moved toward the curled seedlings when the door was open.
+  text: Choice D is incorrect. Inez proposed keeping the door shut during deliveries and recording
+    the morning curling; she did not propose changing the watering schedule.
 distractors:
 - option: A
-  error: treats-correlation-as-proof
-  note: Ribbon movement is consistent with airflow reaching the seedlings, but does not prove airflow caused the curling.
-- option: B
-  error: overstates-what-door-test-can-isolate
-  note: The test records curling after changing door exposure, which also changes cooling and drying conditions; it cannot isolate airflow's role.
+  error: overstates-causal-evidence
+  note: The observations associate open-door airflow with the seedlings but do not prove it caused their curling.
 - option: C
-  error: overreads-moisture-check
-  note: Moist soil weakens a watering explanation but does not rule out airflow; the ribbon moved toward the curled seedlings.
+  error: reverses-observed-pattern
+  note: The ribbon hung still after the door closed rather than continuing to lift.
+- option: D
+  error: substitutes-unproposed-procedure
+  note: Inez proposed a door-closed observation while recording curling, not a watering change with the door open.
