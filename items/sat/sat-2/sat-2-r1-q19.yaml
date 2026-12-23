@@ -23,53 +23,51 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: coordinate-independent-field-measures
-  evidence_kind: local-sentence-structure
-  direction: coordinate-parallel-findings
+  task_shape: sentence-conventions
+  concept: simple-past-with-closed-time-marker
+  evidence_kind: time-reference-and-verb-form
+  direction: match-completed-event-to-past-time
 passage:
   kind: text
   paragraphs:
-  - A field ecologist surveyed two marsh plots after spring flooding. Native sedges were planted
-    in one plot; the other was left undisturbed. By midsummer, the planted plot had fewer bare patches,
-    while dragonfly counts were similar in both. The team recorded vegetation cover at each visit
-    ______
+  - A field ecologist surveys two marsh plots after spring flooding. Native sedges are planted
+    in one plot; the other is left undisturbed. The ecologist records vegetation cover at each visit
+    and compares bare patches in midsummer. In 2021, the team ______ dragonfly counts at both plots
+    during the final visit.
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ', the assistant logged dragonfly counts separately.'
-  B: ' the assistant logged dragonfly counts separately.'
-  C: ', and the assistant logged dragonfly counts separately.'
-  D: ', which the assistant logged dragonfly counts separately.'
+  A: records
+  B: has recorded
+  C: recorded
+  D: will record
 key: C
 support:
   quotes:
-  - The team recorded vegetation cover at each visit
-  convention: comma-coordinating-conjunction
+  - In 2021, the team
+  - during the final visit
+  convention: verb-tense-closed-time-period
 rationale:
 - type: paragraph
-  text: 'Choice C is correct. The comma and coordinating conjunction join two independent clauses:
-    the team recorded vegetation cover, and the assistant logged the counts. The period supplies
-    the sentence’s terminal punctuation.'
+  text: Choice C is correct. “In 2021” identifies a completed, closed time, so the simple past
+    “recorded” correctly places the event in that period.
 - type: paragraph
-  text: Choice A is incorrect. The comma alone cannot join the two independent clauses.
+  text: Choice A is incorrect. The simple present “records” describes a habitual or current action,
+    not the completed event in 2021.
 - type: paragraph
-  text: Choice B is incorrect. The two independent clauses run together without punctuation or a
-    conjunction.
+  text: Choice B is incorrect. The present perfect “has recorded” does not pair with the specified
+    finished time “In 2021.”
 - type: paragraph
-  text: Choice D is incorrect. “Which” is already the object of “logged,” which also has “dragonfly
-    counts” as its object. The clause therefore assigns the verb two direct objects without a grammatical
-    construction linking them.
+  text: Choice D is incorrect. “Will record” places the event in the future, contrary to the passage’s
+    statement that it occurred in 2021.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone cannot join the two independent clauses.
+  error: present-for-completed-past
+  note: The simple present does not locate the completed event in 2021.
 - option: B
-  error: fused-sentence
-  note: The two independent clauses run together without punctuation or a conjunction.
+  error: present-perfect-with-closed-time
+  note: The present perfect does not pair with the finished time marker “In 2021.”
 - option: D
-  error: relative-clause-structure
-  note: “Which” is already the object of “logged,” which also has “dragonfly counts” as its object.
-    The clause therefore assigns the verb two direct objects without a grammatical construction
-    linking them.
+  error: future-for-past
+  note: “Will record” places the event in the future, contrary to the specified year 2021.

@@ -23,51 +23,50 @@ provenance:
   statement: The passage, prompt, four choices and explanations were composed by the author for
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
-  task_shape: sentence-completion
-  concept: introductory-dependent-clause-comma
-  evidence_kind: syntax-and-clause-structure
-  direction: dependent-introductory-clause-to-main-clause
+  task_shape: sentence-conventions
+  concept: introductory-modifier-must-modify-subject
+  evidence_kind: modifier-attachment
+  direction: attach-participial-phrase-to-doer
 passage:
   kind: text
   paragraphs:
-  - A municipal archive is cataloging a collection of neighborhood maps. Although volunteers have
-    scanned every map from the eastern district______ staff have not yet entered those scans into
-    the public database.
+  - A municipal archive is cataloging a collection of neighborhood maps. The curator compares each
+    new map with an earlier inventory and notes any changes in its condition. While checking the
+    inventory against the latest map, ______
 stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: ','
-  B: ;
-  C: ':'
-  D: ', and'
+  A: the curator noticed a newly recorded footpath along the river.
+  B: a newly recorded footpath along the river was noticed by the curator.
+  C: noticing a newly recorded footpath along the river.
+  D: the curator noticed the footpath, it appeared on the inventory.
 key: A
 support:
   quotes:
-  - Although volunteers have scanned every map from the eastern district
-  - staff have not yet entered those scans into the public database
-  convention: introductory-dependent-clause
+  - While checking the inventory against the latest map
+  - the curator noticed
+  convention: dangling-modifier
 rationale:
 - type: paragraph
-  text: Choice A is correct. “Although volunteers have scanned every map from the eastern district”
-    is a dependent clause, so a comma correctly separates it from the main clause.
+  text: Choice A is correct. The curator is the understood subject of “checking,” and “the curator”
+    is also the subject of the main clause, so the introductory phrase is properly attached.
 - type: paragraph
-  text: Choice B is incorrect. A semicolon cannot separate an introductory dependent clause from
-    its main clause.
+  text: Choice B is incorrect. The main clause’s subject is “a newly recorded footpath,” which could
+    not check the inventory; the introductory phrase dangles.
 - type: paragraph
-  text: Choice C is incorrect. A colon cannot separate an introductory dependent clause from its
-    main clause.
+  text: Choice C is incorrect. The choice supplies no independent main clause, leaving the sentence
+    fragmentary after “While checking.”
 - type: paragraph
-  text: Choice D is incorrect. The dependent clause already joins to the main clause; adding “and”
-    creates an unnecessary coordinator in this construction.
+  text: Choice D is incorrect. The comma joins two independent clauses without a coordinating conjunction
+    or semicolon.
 distractors:
 - option: B
-  error: semicolon-after-dependent-clause
-  note: A semicolon cannot separate an introductory dependent clause from its main clause.
+  error: dangling-modifier
+  note: The footpath is the grammatical subject and cannot be the one checking the inventory.
 - option: C
-  error: colon-after-dependent-clause
-  note: A colon cannot separate an introductory dependent clause from its main clause.
+  error: sentence-fragment
+  note: The choice supplies no independent main clause after the introductory phrase.
 - option: D
-  error: unneeded-coordinator
-  note: The dependent clause already joins to the main clause; adding “and” creates an unnecessary
-    coordinator in this construction.
+  error: comma-splice
+  note: The comma joins “the curator noticed the footpath” and “it appeared on the inventory” without a conjunction or semicolon.
