@@ -252,6 +252,8 @@ def check_ledger(
     blueprint_sha256: str,
     item_hashes: dict[str, str] | None = None,
     complete: bool = False,
+    *,
+    evidence: Path = bc_recheck.EVIDENCE,
 ) -> list[Violation]:
     """Every ledger rule. `ledger` has passed the schema; `form` is the blueprint it belongs to.
 
@@ -269,7 +271,7 @@ def check_ledger(
         found.append(problem)
     if protocol == bc_recheck.PROTOCOL:
         found.extend(bc_recheck.check_replacement(ledger))
-        found.extend(bc_recheck.check_returns(ledger))
+        found.extend(bc_recheck.check_returns(ledger, evidence))
     if ledger["revision"] != K.REVISION:
         found.append(Violation("ledger form", f"{name} revision", ledger["revision"], K.REVISION))
     if ledger["blueprint_sha256"] != blueprint_sha256:
@@ -1071,5 +1073,13 @@ def run_ledger_check(
     problems = [*errors, *strand_errors]
     if form is None or strands is None:
         return sorted({str(p) for p in problems}), 0
-    problems += check_ledger(ledger, form, strands, file_sha256(form_path), item_hashes, complete)
+    problems += check_ledger(
+        ledger,
+        form,
+        strands,
+        file_sha256(form_path),
+        item_hashes,
+        complete,
+        evidence=ledger_path.parent,
+    )
     return sorted({str(p) for p in problems}), len(ledger["rows"])

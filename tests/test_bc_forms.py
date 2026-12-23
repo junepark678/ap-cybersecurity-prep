@@ -317,7 +317,13 @@ def test_a_committed_ledger_without_its_events_does_not_pass(name: str, tmp_path
         ledger = load_yaml(ledger_path(name))
         ledger["events"] = events
         found, _ = bc_ledger.run_ledger_check(write_ledger(tmp_path / "checks.yaml", ledger), BC)
-        assert found and all("no editorial plan event" in problem for problem in found)
+        if ledger["protocol"] == "bc-checks/4":
+            # The replacement pins the complete original event list at load time.
+            assert found and all(
+                "ledger replacement" in problem and "history" in problem for problem in found
+            )
+        else:
+            assert found and all("no editorial plan event" in problem for problem in found)
 
 
 @pytest.mark.parametrize("name", FORMS)

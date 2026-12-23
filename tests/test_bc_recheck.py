@@ -167,3 +167,43 @@ def test_each_response_is_bound_to_the_signed_table_and_point_judgments(current)
                 assert signed["method"] == solve["method"]
                 assert signed["value"] == solve["value"]
     assert not scores and not any(tables.values())
+
+
+@pytest.mark.parametrize("field", ["seconds", "answer", "method", "point", "model"])
+def test_same_seal_cannot_cover_a_changed_response(current, field):
+    data = deepcopy(current)
+    row = data["rows"][-1]
+    solve = row["solves"][0]
+    if field == "seconds":
+        solve["seconds"] += 1
+    elif field == "point":
+        row["points"][0]["solvers"][0] = False
+    elif field == "model":
+        solve["solver"]["model"] = "gpt-6.2-astra"
+    else:
+        solve[field] = "changed"
+    assert bc_recheck.check_returns(data)
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["seals.yaml", "solves/gpt-terra.yaml", "solves/gpt-astra.yaml", "scores/gpt-luna.yaml"],
+)
+def test_completion_requires_the_actual_sealed_files(tmp_path, name):
+    folder = bc_recheck.EVIDENCE
+    for path in [folder / "checks.yaml", folder / "seals.yaml", *folder.glob("*/*.yaml")]:
+        target = tmp_path / path.relative_to(folder)
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes(path.read_bytes())
+
+    def check():
+        return bc_ledger.run_ledger_check(
+            tmp_path / "checks.yaml", Path("blueprints/calculus-bc"), complete=True
+        )[0]
+
+    assert not check()
+    record = tmp_path / name
+    record.write_bytes(record.read_bytes() + b"\n")
+    assert any("changed evidence" in problem for problem in check())
+    record.unlink()
+    assert any("original sealed evidence" in problem for problem in check())

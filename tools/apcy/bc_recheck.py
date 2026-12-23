@@ -8,10 +8,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+from pathlib import Path
 from typing import Any
 
 from apcy.review_policy import actor_line
 from apcy.rulelib import Violation
+from apcy.yamlio import load_yaml_text
 
 PROTOCOL = "bc-checks/4"
 SERIES = "bc-1-frq-b-q04"
@@ -139,43 +141,86 @@ def check_replacement(ledger: dict[str, Any]) -> list[Violation]:
     return problems
 
 
-def check_returns(ledger: dict[str, Any]) -> list[Violation]:
-    """A form-wide seal identifies one whole student table, including the new parts."""
+# The rejected and accepted sittings share 63 response hashes. Check the
+# actual returned values and scores, even when their seal labels are intact.
+EVIDENCE = Path("reviews/calculus-bc/bc-1")
+SEALS_SHA256 = "6dbbab01030c520ce75a6bc6ad7191452080a89d1712616543398c4656e38ee6"
+SCORES_SHA256 = "b75959483f3f05af0529005bb945736cc8dc0dd59acd532ba4731ef297e6aad7"
+
+
+def _pinned(path: Path, expected: str) -> Any:
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError(f"changed evidence: {path}")
+    return load_yaml_text(raw.decode("utf-8"), path)
+
+
+def check_returns(ledger: dict[str, Any], directory: Path = EVIDENCE) -> list[Violation]:
+    """Reconcile each imported field with the sealed answers and independent scoring."""
+    try:
+        seals = _pinned(directory / "seals.yaml", SEALS_SHA256)
+        scores = _pinned(directory / "scores/gpt-luna.yaml", SCORES_SHA256)
+        tables = {
+            line: _pinned(directory / "solves" / f"{line}.yaml", digest)
+            for line, digest in SOLVER_SEALS.items()
+        }
+    except (OSError, ValueError) as error:
+        return [Violation("ledger replacement", "bc-1", str(error), "original sealed evidence")]
+
+    def key(row: dict[str, Any]) -> tuple[str, str | None]:
+        return row["item"], row.get("part")
+
+    answers = {(line, key(row)): row for line, table in tables.items() for row in table["answers"]}
+    grades = {(r["solver"], key(r)): r for r in scores["scores"]}
+    models = {s["line"]: s["model"] for s in seals}
     problems = []
     for row in ledger["rows"]:
-        solves = row["solves"]
-        lines = {actor_line(solve["solver"]) for solve in solves}
-        if lines != SOLVER_SEALS.keys() or len(lines) != len(solves):
-            problems.append(
-                Violation(
-                    "ledger replacement",
-                    row["item"],
-                    "incomplete pair",
-                    "fresh Astra and Terra returns",
-                )
-            )
-        for solve in solves:
+        where = "/".join(filter(None, key(row)))
+        for index, solve in enumerate(row["solves"]):
             line = actor_line(solve["solver"])
-            if line is not None:
-                digest = solve["sealed_sha256"]
-                if SOLVER_SEALS.get(line) != digest:
-                    problems.append(
-                        Violation(
-                            "ledger replacement",
-                            row["item"],
-                            line,
-                            "one new whole-form seal per line",
-                        )
-                    )
-            if "part" in row and (
-                not solve.get("scorer") or actor_line(solve["scorer"]) != "gpt-luna"
-            ):
+            signed = answers.pop((line, key(row)), None)
+            if signed is None:
                 problems.append(
                     Violation(
                         "ledger replacement",
-                        row["item"],
-                        "invalid scorer",
-                        "independent Luna scoring",
+                        where,
+                        "unknown or duplicate solve",
+                        "one return per line",
                     )
                 )
+                continue
+            expected = {
+                "solver": {"model": models[line], "family": "openai"},
+                "blind": True,
+                "sealed_sha256": SOLVER_SEALS[line],
+                "item_hash": signed["item_hash"],
+                "answer": signed["answer"],
+                "value": signed.get("value"),
+                "method": signed.get("method", "Written solution in sealed answer table"),
+                "seconds": signed["seconds"],
+                "agrees": signed["answer"] == row.get("key"),
+            }
+            if "part" in row:
+                grade = grades.pop((line, key(row)))
+                expected["scorer"] = {"model": scores["model"], "family": "openai"}
+                expected["agrees"] = grade["agrees"]
+                points = {
+                    p["id"]: p["solvers"][index]
+                    for p in row.get("points", [])
+                    if index < len(p["solvers"])
+                }
+                if points != grade["points"]:
+                    problems.append(
+                        Violation("ledger replacement", where, line, "signed point judgments")
+                    )
+            if signed["item_hash"] != row["item_hash"] or solve != expected:
+                problems.append(
+                    Violation("ledger replacement", where, line, "exact sealed response and score")
+                )
+    if answers or grades:
+        problems.append(
+            Violation(
+                "ledger replacement", "bc-1", "incomplete pair", "fresh Astra and Terra returns"
+            )
+        )
     return problems

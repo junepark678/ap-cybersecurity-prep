@@ -101,6 +101,7 @@ def test_seal_score_import_smoke(
     ledger.pop("predecessor_sha256", None)
     ledger["findings"] = []
     for row in ledger["rows"]:
+        row.pop("prior_adjudication", None)
         row.update(solves=[], status="agree", adjudication=None)
         for point in row.get("points", []):
             point["solvers"] = []
