@@ -24,57 +24,51 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evidence-synthesis
-  concept: ledger-and-diary-convergent-evidence-with-sample-limit
-  evidence_kind: convergent-records-and-limited-sample
-  direction: integrate-evidence-and-qualify-scope
+  concept: signal-convergence-of-independent-market-records
+  evidence_kind: fee-ledger-and-crowd-diaries-with-limited-surviving-sample
+  direction: synthesize-agreement-then-qualify-scope
 passage:
   kind: text
   paragraphs:
-  - 'A historian compared two records of a town’s market day: a council ledger listing stall fees
-    and a set of merchants’ diaries describing which streets drew the largest crowds. The ledger
-    shows that fees were highest on the east road, while several diaries describe the busiest activity
-    there. Both records cover the same market season, though only a few diaries survive. ______'
+  - 'A historian compared a council ledger of market stall fees with merchants’ diaries about crowds.
+    Fees were highest on the east road, where several diaries describe the busiest activity. Both
+    records cover one market season, but few diaries survive. ______ The records together suggest
+    the east road was a market hub, though the small diary sample limits the inference to that season.'
 stem:
 - type: paragraph
-  text: Which choice most logically completes the text?
+  text: Which choice completes the text with the most logical transition?
 options:
-  A: Because the diaries describe crowds on the east road, the ledger’s fee totals can be set aside
-    as unrelated to market activity.
-  B: The merchants’ diaries establish that the east road was always the town’s busiest street in
-    every market season.
-  C: The matching records point to the east road as a market hub, though the few surviving diaries
-    leave the pattern beyond that season uncertain.
-  D: The higher fees on the east road prove that merchants deliberately moved their stalls there
-    to attract the crowds.
+  A: By contrast,
+  B: For instance,
+  C: Taken together,
+  D: Instead,
 key: C
 support:
   quotes:
-  - fees were highest on the east road
-  - several diaries describe the busiest activity there
-  - only a few diaries survive
+  - Fees were highest on the east road
+  - diaries about crowds
+  - few diaries survive
 rationale:
 - type: paragraph
-  text: Choice C is correct. This combines the higher fees and crowd reports, while the few surviving diaries limit how far
-    the pattern can be generalized.
+  text: Choice C is correct. Taken together signals that the ledger and diaries jointly support the
+    market-hub inference, which the sentence then limits to the documented season.
 - type: paragraph
-  text: Choice A is incorrect. The two records point to the same road, so the passage does not support
-    dismissing the ledger as unrelated.
+  text: Choice A is incorrect. By contrast signals disagreement, but the ledger and diaries converge
+    on the east road.
 - type: paragraph
-  text: Choice B is incorrect. Only a few diaries from one market season are described; they cannot
-    establish an all-season pattern.
+  text: Choice B is incorrect. For instance introduces an example, but the sentence combines two
+    sources into a shared inference.
 - type: paragraph
-  text: Choice D is incorrect. The records show higher fees and crowd reports but do not explain
-    why the fees were higher or whether merchants moved stalls.
+  text: Choice D is incorrect. Instead signals replacement or correction, whereas the sentence
+    synthesizes agreeing records.
 distractors:
 - option: A
-  error: discards-convergent-evidence
-  note: The two records point to the same road, so the passage does not support dismissing the ledger
-    as unrelated.
+  error: signals-contrast
+  note: By contrast signals disagreement, but the ledger and diaries converge on the east road.
 - option: B
-  error: overgeneralizes-sample-and-time
-  note: Only a few diaries from one market season are described; they cannot establish an all-season
-    pattern.
+  error: signals-example
+  note: For instance introduces an example, but the sentence combines two sources into a shared
+    inference.
 - option: D
-  error: unsupported-causal-mechanism
-  note: The records show higher fees and crowd reports but do not explain why the fees were higher
-    or whether merchants moved stalls.
+  error: signals-replacement
+  note: Instead signals replacement or correction, whereas the sentence synthesizes agreeing records.
