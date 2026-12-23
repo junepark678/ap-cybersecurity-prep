@@ -159,10 +159,11 @@ for (const form of FORMS) {
         }
         if (n < module.count) await page.getByRole('button', { name: 'Next', exact: true }).click();
       }
-      // Check the full pre-submission boundary, including the last module, using the observed count.
-      earlyAnswerRequestCount = answerRequests.length;
-      expect(earlyAnswerRequestCount).toBe(0);
-      await endSection(page);
+      // Include review and the acknowledgment dialog for all four sections.
+      await endSection(page, () => {
+        earlyAnswerRequestCount = answerRequests.length;
+        expect(earlyAnswerRequestCount).toBe(0);
+      });
     }
     expect(visited).toHaveLength(48);
     await expect(page.getByRole('heading', { name: 'Practice exam complete' })).toBeVisible();

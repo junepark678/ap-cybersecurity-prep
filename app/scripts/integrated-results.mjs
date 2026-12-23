@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { formPlan, verifyBuild } from '../e2e/sweep/plan.ts';
+import { pilotRoutes } from '../e2e/support/sat-pilot-ledger.ts';
 
 const LEGACY_PROJECTS = ['chromium-http', 'webkit-http'];
 const BC_PROJECTS = ['chromium-bc-pilot', 'webkit-bc-pilot'];
@@ -81,7 +83,7 @@ export function verifyIdentity(report, run, identity) {
   }
 }
 
-export function verifyLegacy(plan, run, legacy) {
+export function verifyLegacy(plan, run, legacy, packages) {
   assert.equal(plan.development, false);
   assert(!plan.qualification, 'qualification-only sweep');
   assert.equal(plan.runId, run.runId);
@@ -89,7 +91,10 @@ export function verifyLegacy(plan, run, legacy) {
   const expected = readJson(join(import.meta.dirname, '../../tests/fixtures/legacy-package-hashes.json'));
   assert.deepEqual(legacy, Object.entries(expected).map(([id, exam_hash]) => ({ id, exam_hash })));
   assert.deepEqual(plan.candidates, expected);
-  assert.deepEqual(plan.forms.map(f => [f.exam, f.hash]), Object.entries(expected));
+  assert.deepEqual(packages.map(pack => [pack.exam, pack.exam_hash]), Object.entries(expected));
+  const forms = packages.map((pack, index) => formPlan(index + 1, pack));
+  assert.deepEqual(forms.map(form => form.expected), [18, 18, 16, 14, 12]);
+  assert.deepEqual(plan.forms, forms, 'legacy form inventory, break path or expected tally differs from pinned packages');
 }
 
 function attachment(directory, attachments, name) {
@@ -106,6 +111,39 @@ function attachment(directory, attachments, name) {
 function items(form, modules) {
   return modules.flatMap(([id, count]) => Array.from({ length: count }, (_, i) =>
     `${form}-${id}-q${String(i + 1).padStart(2, '0')}`));
+}
+
+const satRoutes = new Map();
+
+export function verifySatSnapshot(proof, id) {
+  if (!satRoutes.has(proof.form)) satRoutes.set(proof.form, pilotRoutes(proof.form));
+  const expected = satRoutes.get(proof.form).find(route => route.name === proof.route);
+  assert(expected, 'unknown SAT route');
+  assert.deepEqual(proof.modules, expected.modules);
+  assert.deepEqual(proof.domains, expected.domains);
+  assert.equal(proof.correct, expected.correct);
+  const { snapshot, format, version } = proof.exported;
+  assert.equal(format, 'apcy-attempt');
+  assert.equal(version, 2);
+  assert.equal(snapshot.examId, id);
+  assert.equal(snapshot.examHash, proof.planHash);
+  const state = snapshot.state;
+  assert.deepEqual(state.phase, { kind: 'finished' });
+  const modules = expected.modules.map(m => m.id);
+  assert.deepEqual(state.visited, modules);
+  assert.deepEqual(state.locked, modules);
+  assert.deepEqual(state.times, Object.fromEntries(expected.modules.map(m =>
+    [m.id, { used: m.minutes * 60_000, endedBy: 'timeUp' }])));
+  const [reading, math] = expected.name.split('-');
+  assert.deepEqual(state.routes, {
+    r1: { branch: reading, rule: { kind: 'min-correct', v: 1, threshold: 15 },
+      counts: { correct: expected.modules[0].correct, scorable: 25 } },
+    m1: { branch: math, rule: { kind: 'min-correct', v: 1, threshold: 12 },
+      counts: { correct: expected.modules[2].correct, scorable: 20 } },
+  });
+  const responses = Object.entries(state.items).map(([item, value]) => [item, value.response]);
+  assert.deepEqual(Object.fromEntries(responses),
+    Object.fromEntries(expected.modules.flatMap(m => m.items.map(item => [item.id, item.entry]))));
 }
 
 export function verifyPlanCase(directory, title, attachments, run, plans, project) {
@@ -134,6 +172,7 @@ export function verifyPlanCase(directory, title, attachments, run, plans, projec
     assert.deepEqual(proof.reviewed, expected);
     assert.equal(proof.exported.examId, id);
     assert.equal(proof.exported.examHash, proof.planHash);
+    verifySatSnapshot(proof, id);
     return;
   }
   assert.equal(proof.mode, mode);
@@ -165,6 +204,15 @@ export function main(args) {
   const revision = readFileSync(join(root, 'index'), 'utf8').trim();
   assert.match(revision, /^[0-9a-f]{40}$/);
   const identity = { revision, manifestSha256: digest(bytes) };
+  const dist = join(root, 'dist');
+  const observed = {};
+  for (const entry of readdirSync(dist, { recursive: true, withFileTypes: true })) {
+    if (entry.isDirectory()) continue;
+    assert(entry.isFile(), 'unexpected candidate asset type');
+    const path = join(entry.parentPath, entry.name);
+    observed[path.slice(dist.length + 1)] = digest(readFileSync(path));
+  }
+  assert.deepEqual(observed, manifest.files, 'dist differs from candidate inventory');
   const inputs = {};
   for (const [label, folder] of Object.entries({ legacy: 'sweep', bc: 'bc-pilot', sat: 'sat-pilot' })) {
     const directory = join(root, folder);
@@ -174,7 +222,12 @@ export function main(args) {
     verifyIdentity(report, run, identity);
     if (label === 'legacy') {
       const plan = readJson(join(directory, 'sweep/plan.json'));
-      verifyLegacy(plan, run, manifest.legacy);
+      const packages = manifest.legacy.map(({ id }) => {
+        assert.match(id, /^exam-[1-5]$/);
+        return readJson(join(root, 'packages', id, 'package.json'));
+      });
+      verifyLegacy(plan, run, manifest.legacy, packages);
+      verifyBuild(packages, dist);
       // Reconcile actual screenshots, scores, break paths and assertion coverage with the plan.
       execFileSync(process.execPath, [join(import.meta.dirname, '../e2e/sweep/report.ts')], {
         env: { ...process.env, APCY_E2E_OUT: directory, APCY_SWEEP_CANDIDATES: JSON.stringify(plan.candidates) },

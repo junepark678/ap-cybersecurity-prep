@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { expectations, verifyReport, verifyIdentity, verifyPlanCase, verifyLegacy } from './integrated-results.mjs';
+import { readFileSync } from 'node:fs';
+import { answer, formPlan } from '../e2e/sweep/plan.ts';
+import { pilotRoutes } from '../e2e/support/sat-pilot-ledger.ts';
+import { expectations, verifyReport, verifyIdentity, verifyPlanCase, verifyLegacy, verifySatSnapshot } from './integrated-results.mjs';
 
 function fixture(expected) {
   return { errors: [], suites: [{ specs: expected.map(([title, projects]) => ({ title,
@@ -94,4 +97,54 @@ test('a SAT result with the correct plan hash still needs the actual route inven
   const file = { name: 'sat-1-lower-lower-pilot-evidence', contentType: 'application/json',
     body: Buffer.from(JSON.stringify(proof)).toString('base64') };
   assert.throws(() => verifyPlanCase('.', expectations.sat[0][0], [file], run, [plan], project), /deep-equal/);
+});
+
+test('a legacy plan must reproduce each target and tally independently from the packages', () => {
+  const candidates = JSON.parse(readFileSync(new URL('../../tests/fixtures/legacy-package-hashes.json', import.meta.url)));
+  const legacy = Object.entries(candidates).map(([id, exam_hash]) => ({ id, exam_hash }));
+  const packages = legacy.map(({ id, exam_hash }, index) => {
+    const questions = Array.from({ length: 60 }, (_, i) => ({ id: `${id}-q${i + 1}` }));
+    const keys = questions.map((_, i) => ({ number: i + 1,
+      key: answer(index + 1, i + 1 + (i < [18, 18, 16, 14, 12][index] ? 0 : 1)) }));
+    return { exam: id, exam_hash, break_minutes: 10, answers: { keys }, section1: { questions },
+      section2: { sources: [{ id: 'example' }], parts: [...'ABCDE'].map(part => ({ part })) } };
+  });
+  const plan = { runId: run.runId, development: false, commit: run.revision, candidates,
+    forms: packages.map((pack, i) => formPlan(i + 1, pack)) };
+  verifyLegacy(plan, run, legacy, packages);
+  for (const patch of [{ items: [] }, { expected: 999 }, { path: 'resume' }]) {
+    const bad = structuredClone(plan);
+    Object.assign(bad.forms[0], patch);
+    assert.throws(() => verifyLegacy(bad, run, legacy, packages), /legacy form inventory/);
+  }
+});
+
+test('the SAT export must prove completion, timed locks, routing and responses for the selected form', () => {
+  const form = 'sat-1';
+  const id = 'sat/1/sat-1';
+  const planHash = '5'.repeat(64);
+  const { name, correct, modules, domains } = pilotRoutes(form)[0];
+  const moduleIds = modules.map(m => m.id);
+  const state = {
+    phase: { kind: 'finished' }, locked: [...moduleIds], visited: [...moduleIds],
+    items: Object.fromEntries(modules.flatMap(m => m.items.map(item => [item.id, { response: item.entry }]))),
+    times: Object.fromEntries(modules.map(m => [m.id, { used: m.minutes * 60_000, endedBy: 'timeUp' }])),
+    routes: {
+      r1: { branch: 'lower', rule: { kind: 'min-correct', threshold: 15, v: 1 }, counts: { correct: 14, scorable: 25 } },
+      m1: { branch: 'lower', rule: { kind: 'min-correct', threshold: 12, v: 1 }, counts: { correct: 11, scorable: 20 } },
+    },
+  };
+  const proof = { form, route: name, planHash, correct, modules, domains,
+    exported: { format: 'apcy-attempt', version: 2, snapshot: { examId: id, examHash: planHash, state } } };
+  verifySatSnapshot(proof, id);
+  for (const mutate of [
+    s => { s.examId = 'fx-full'; }, s => { s.examHash = '0'.repeat(64); },
+    s => { s.state.visited = []; }, s => { s.state.locked.pop(); },
+    s => { s.state.routes.r1.branch = 'upper'; }, s => { s.state.phase.kind = 'active'; },
+    s => { s.state.times.m1.used = 1; }, s => { delete s.state.items['sat-1-r1-q01']; },
+  ]) {
+    const bad = structuredClone(proof);
+    mutate(bad.exported.snapshot);
+    assert.throws(() => verifySatSnapshot(bad, id));
+  }
 });
