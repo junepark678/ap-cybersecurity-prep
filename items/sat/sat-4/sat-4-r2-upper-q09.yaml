@@ -24,54 +24,44 @@ provenance:
     this form; no published, practice or public-domain material was consulted, quoted or adapted.
 fingerprint:
   task_shape: evaluate-repeated-trial
-  concept: seedling-salt-association
+  concept: seedling-salt-response-by-soil
   evidence_kind: controlled-comparison
-  direction: association-not-cause
+  direction: pattern-across-trials
 passage:
   kind: text
   paragraphs:
-  - Under identical lamps, researchers watered one tray with salt solution and one unsalted. After
-    ten days, salted plants had shorter roots but more drought-response compound in their leaves.
-    Repeating in fresh soil showed the same pattern. The comparison cannot
-    show whether the compound slowed root growth or accumulated as plants responded to salt. Field
-    soils differ in drainage, so greenhouse results cannot predict every crop's performance.
+  - Researchers grew seedlings in sandy and clay soil, randomly splitting each soil group between saline and fresh water. In sand, salt-treated seedlings accumulated a leaf compound and had shorter roots than controls. In clay, treated seedlings again accumulated more compound, but root lengths were similar between groups. A new batch repeated the sand trial; both differences recurred. Root lengths were compared within soils, not across them.
 stem:
 - type: paragraph
-  text: Which conclusion is best supported by the passage?
+  text: Which choice best summarizes the pattern reported across the study's trials?
 options:
-  A: Salt exposure accompanied shorter roots and more drought-response compound; the compound’s
-    role remains unknown.
-  B: The compound caused the roots to grow less, since its level rose as root length fell.
-  C: Salt will reduce crop yields in every field because greenhouse seedlings had shorter roots.
-  D: Unsalted plants lacked drought-response compounds, so salt was necessary for the compound to
-    appear.
+  A: Salt-treated seedlings accumulated more of the leaf compound in both soils, while shorter roots appeared only in sand; a new sand batch reproduced both sand differences.
+  B: Salt-treated seedlings accumulated more of the leaf compound in both soils, and their roots were shorter in sand than in clay; the sand repeat confirmed this soil gap.
+  C: Salt-treated seedlings accumulated more of the leaf compound only in sand, where their roots were also shorter; the new batch reproduced both sand responses.
+  D: Salt-treated seedlings accumulated more of the leaf compound in both soils, while shorter roots appeared only in sand; the new batch showed the compound response alone.
 key: A
 support:
   quotes:
-  - salted plants had shorter roots but more drought-response compound in their leaves
-  - Repeating in fresh soil showed the same pattern
-  - cannot show whether the compound slowed root growth or accumulated as plants responded to salt
+  - randomly splitting each soil group between saline and fresh water
+  - In sand, salt-treated seedlings accumulated a leaf compound and had shorter roots than controls.
+  - In clay, treated seedlings again accumulated more compound, but root lengths were similar between groups.
+  - A new batch repeated the sand trial; both differences recurred.
 rationale:
 - type: paragraph
-  text: Choice A is correct. Across repeated trials, salted seedlings had shorter roots and more
-    drought-response compound in their leaves, while the compound's role remains unknown.
+  text: Choice A is correct. The within-soil comparisons show the compound response in both soils but shorter roots only in sand; the new sand batch reproduced both sand differences.
 - type: paragraph
-  text: Choice B is incorrect. The comparison cannot determine whether the compound caused slower
-    root growth.
+  text: Choice B is incorrect. Root lengths were compared within each soil, so the study does not establish that salt-treated seedlings in sand had shorter roots than seedlings in clay.
 - type: paragraph
-  text: Choice C is incorrect. The result concerns greenhouse seedlings, and field drainage varies;
-    it does not establish crop yields in every field.
+  text: Choice C is incorrect. The compound response to salt also recurred in clay, where root lengths were similar between treated seedlings and controls.
 - type: paragraph
-  text: Choice D is incorrect. More compound in salted plants does not establish that unsalted
-    plants lacked it.
+  text: Choice D is incorrect. The new sand batch reproduced both earlier sand differences, including the shorter roots in salt-treated seedlings and their greater compound accumulation.
 distractors:
 - option: B
-  error: correlation-as-causation
-  note: The comparison cannot determine whether the compound caused slower root growth.
+  error: confuses-within-and-between-group-comparison
+  note: Root lengths were compared within each soil; the study does not establish that salt-treated seedlings in sand had shorter roots than seedlings in clay.
 - option: C
-  error: overgeneralizes-setting
-  note: The result concerns greenhouse seedlings, and field drainage varies; it does not establish
-    crop yields in every field.
+  error: overlooks-repeated-response-across-soils
+  note: The compound response to salt also recurred in clay, where root lengths were similar between treated seedlings and controls.
 - option: D
-  error: claims-absence
-  note: More compound in salted plants does not establish that unsalted plants lacked it.
+  error: misreads-replication
+  note: The new sand batch reproduced both earlier sand differences, including the shorter roots in salt-treated seedlings and their greater compound accumulation.
