@@ -25,49 +25,45 @@ provenance:
     GPT-6 Luna wrote shared directions (#517).
 fingerprint:
   task_shape: transition-choice
-  concept: museum-sign-use-inference
-  evidence_kind: evidence-to-conclusion
-  direction: result
+  concept: museum-sign-use-unexpected-success
+  evidence_kind: counterevidence-to-prediction
+  direction: contrast
 passage:
   kind: text
   paragraphs:
-  - A science museum tested color-coded signs that directed visitors to exhibits by age range. During
-    a busy weekend, most families selected a suitable activity within a minute, and few asked staff
-    to interpret the labels. ______, the observations suggest that visitors could use the signs
-    efficiently during the trial.
+  - A science museum tested color-coded signs that directed visitors to exhibits by age range. Because
+    the colors looked alike in the low light of the exhibit hall, staff expected families to have
+    trouble using the signs. ______, most families found a suitable activity within a minute during
+    the busy-weekend trial.
 stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: For example
-  B: Instead
-  C: Meanwhile
-  D: Taken together
+  A: Meanwhile
+  B: For example
+  C: Similarly
+  D: Nevertheless
 key: D
 support:
   quotes:
-  - most families selected a suitable activity within a minute
-  - few asked staff to interpret the labels
+  - staff expected families to have trouble using the signs
+  - most families found a suitable activity within a minute
 rationale:
 - type: paragraph
-  text: Choice D is correct. Taken together signals an inference drawn from both the quick selections
-    and the few requests for help.
+  text: "Choice D is correct. Nevertheless signals that the trial result ran counter to staff’s expectation: despite the similar-looking colors in low light, most families found an activity within a minute."
 - type: paragraph
-  text: Choice A is incorrect. The sentence draws a conclusion from two observations rather than
-    giving an example.
+  text: Choice A is incorrect. Meanwhile would place the finding alongside the staff’s expectation without showing that the result ran counter to it.
 - type: paragraph
-  text: Choice B is incorrect. The sentence summarizes the observations; it does not replace one
-    outcome with another.
+  text: Choice B is incorrect. For example would present the finding as an illustration of the expectation, but the result contradicts that expectation.
 - type: paragraph
-  text: Choice C is incorrect. The sentence states an inference from the earlier observations, not
-    a simultaneous event.
+  text: Choice C is incorrect. Similarly would suggest a matching case, but the families’ success contrasts with the difficulty staff expected.
 distractors:
 - option: A
-  error: example-transition
-  note: The sentence draws a conclusion from two observations rather than giving an example.
-- option: B
-  error: replacement-transition
-  note: The sentence summarizes the observations; it does not replace one outcome with another.
-- option: C
   error: simultaneous-transition
-  note: The sentence states an inference from the earlier observations, not a simultaneous event.
+  note: The result contrasts with the difficulty staff expected rather than occurring alongside it.
+- option: B
+  error: example-transition
+  note: The result contradicts the expectation rather than illustrating it.
+- option: C
+  error: similarity-transition
+  note: The result contrasts with the expectation rather than matching it.

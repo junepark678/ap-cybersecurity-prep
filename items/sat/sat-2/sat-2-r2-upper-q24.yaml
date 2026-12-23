@@ -27,7 +27,7 @@ fingerprint:
   task_shape: transition
   concept: evidence-to-operational-definition
   evidence_kind: dispersal-observation-and-distance-threshold
-  direction: specify-how-distance-claim-is-counted
+  direction: illustrate-operational-threshold-with-observation
 passage:
   kind: text
   paragraphs:
@@ -42,7 +42,7 @@ stem:
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
   A: For example,
-  B: Thus,
+  B: Instead,
   C: Even so,
   D: By comparison,
 key: A
@@ -50,20 +50,25 @@ support:
   quotes:
   - Most appeared near release plots, though wind carried some farther
   - classified a seed as beyond its plot only if it was recovered more than 30 meters away
+  - small mammals may also have moved seeds, but that route was not tested
   - a wind-carried seed recovered 34 meters away met that operational threshold
 rationale:
 - type: paragraph
   text: 'Choice A is correct. “For example” introduces a particular wind-carried recovery that meets the stated operational threshold: 34 meters exceeds the required 30. The sentence applies that rule to one observation, then limits the inference by noting that it provides no evidence about mammal transport.'
 - type: paragraph
-  text: Choice B is incorrect. The observation follows from applying the threshold, but “Thus” would present it as a consequence of the classification rule. Instead, it is one observed case among possible recoveries and illustrates how the rule works; the rule does not cause that recovery.
+  text: Choice B is incorrect. “Instead” signals a replacement or contrast with the preceding account
+    of seed dispersal. The 34-meter recovery does neither; it is an observed case that meets the
+    operational threshold. That classification describes how distance is counted, while the possibility
+    that mammals moved seeds remains an untested causal hypothesis.
 - type: paragraph
   text: Choice C is incorrect. “Even so” would concede against an expectation set up by the preceding claim. The threshold and the 34-meter recovery are consistent, and the mammal limitation narrows the evidence rather than countering the wind observation.
 - type: paragraph
   text: Choice D is incorrect. “By comparison” requires a second case to set against a first. The passage gives no measured mammal-carried recovery to compare with the wind-carried seed; the 34-meter result instead supplies a concrete instance of the threshold.
 distractors:
 - option: B
-  error: consequence-for-instance
-  note: The 34-meter recovery illustrates the threshold but is not an outcome caused by stating the classification rule.
+  error: contrast-without-replacement
+  note: The 34-meter recovery does not replace or contradict the preceding account; it is an instance
+    meeting the operational threshold, which remains distinct from the untested hypothesis about mammal transport.
 - option: C
   error: concession-without-opposition
   note: No expectation is contradicted because the 34-meter recovery meets the threshold. The mammal caveat limits what the evidence establishes without reversing the wind finding.

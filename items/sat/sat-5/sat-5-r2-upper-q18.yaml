@@ -20,55 +20,50 @@ provenance:
     model: gpt-6-luna
     family: openai
   original: true
-  statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
+  statement: "Revised for issue #517 by GPT-6 Luna; the marsh-station context and choices are original to this item."
   registered:
     settings: [North inlet, East cut]
 fingerprint:
-  task_shape: clause-boundary-with-conjunctive-adverb
-  concept: independent-clause-boundary
-  evidence_kind: clause-boundary-with-interrupter
-  direction: punctuate-independent-clauses
+  task_shape: question-ending-punctuation
+  concept: question-mark-on-direct-question
+  evidence_kind: sentence-syntax
+  direction: punctuate-direct-question-ending
 passage:
   kind: text
   paragraphs:
-  - 'To compare readings from three marsh stations, a survey crew entered each station’s location
-    and exposure in a field log. At North inlet, readings rose after dusk______ showed little change.
-    In later visits, crews used the same fixed stakes to relocate all
-    three stations.'
+  - After a storm, marsh crews recorded water levels at fixed stakes so they could compare the readings
+    with field notes from nearby stations. The crews do not know how far the water rose during the storm.
+    Can the marks on the stakes at East cut, when compared with the field notes from North inlet, tell
+    them whether the tide reached the foot of the ______
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: ', the East cut station, however,'
-  B: '; the East cut station however,'
-  C: '; the East cut station, however'
-  D: '; the East cut station, however,'
+  A: dune.
+  B: 'dune,'
+  C: 'dune;'
+  D: 'dune?'
 key: D
 support:
   quotes:
-  - 'At North inlet, readings rose after dusk; the East cut station, however, showed little change.'
-  convention: semicolon-between-independent-clauses
+  - Can the marks on the stakes at East cut, when compared with the field notes from North inlet, tell them whether the tide reached the foot of the dune?
+  convention: question-mark-at-end-of-direct-question
 rationale:
 - type: paragraph
-  text: Choice D is correct. The text before the blank is an independent clause, and “the East cut
-    station showed little change” is another independent clause. A semicolon joins them, and the
-    medial however is set off by commas.
+  text: Choice D is correct. The sentence asks a direct yes/no question, so it ends with a question mark. The subordinate clause beginning “whether” remains part of that question and does not change the final punctuation.
 - type: paragraph
-  text: Choice A is incorrect. The comma before “the East cut station” creates a comma splice between
-    the independent clauses, even though however has its paired commas.
+  text: Choice A is incorrect. A period would mark the direct question as a statement.
 - type: paragraph
-  text: Choice B is incorrect. The semicolon joins the independent clauses, but the medial however
-    needs a comma before it as well as after it.
+  text: Choice B is incorrect. A comma cannot close the direct question.
 - type: paragraph
-  text: Choice C is incorrect. The semicolon joins the independent clauses, but the medial however
-    needs a comma after it as well as before it.
+  text: Choice C is incorrect. A semicolon cannot close the direct question and has no clause to join after it.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma before “the East cut station” creates a comma splice between the independent clauses.
+  error: period-after-direct-question
+  note: A period would mark the direct question as a statement.
 - option: B
-  error: missing-opening-interrupter-comma
-  note: The medial however needs a comma before it as well as after it.
+  error: comma-after-direct-question
+  note: A comma cannot close the direct question.
 - option: C
-  error: missing-closing-interrupter-comma
-  note: The medial however needs a comma after it as well as before it.
+  error: semicolon-after-direct-question
+  note: A semicolon cannot close the direct question and has no clause to join after it.

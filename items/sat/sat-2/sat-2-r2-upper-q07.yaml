@@ -66,8 +66,10 @@ rationale:
   text: Choice A is incorrect. The non-target declines call for monitoring; Text 2 says habitat changes
     should be compared before fish become standard, not only after adoption.
 - type: paragraph
-  text: Choice B is incorrect. Text 1 allows releases where both insect groups can be monitored and
-    reports mosquito reductions in some ponds; neither text rules out all releases.
+  text: Choice B is incorrect. Text 1 makes monitoring both insect groups a condition for release,
+    while Text 2 calls for comparing fish with habitat changes before fish become standard practice.
+    B rejects fish even where monitoring is possible and does not account for the recommendation to
+    compare approaches.
 - type: paragraph
   text: Choice D is incorrect. Text 2 reports an association between dense vegetation and smaller
     declines, but explicitly says no direct fish-versus-habitat comparison was made.
@@ -78,8 +80,8 @@ distractors:
     support monitoring rather than deferring that comparison until after adoption.
 - option: B
   error: overgeneralized-rejection
-  note: Text 1 reports reductions in some ponds and allows releases where both insect groups can be
-    monitored; neither text rules out all releases.
+  note: B treats fish as unsuitable even when both insect groups can be monitored, and omits Text 2's
+    call to compare fish with habitat changes before routine adoption.
 - option: D
   error: infers-untested-superiority
   note: Smaller declines where vegetation was dense do not establish that habitat changes outperform

@@ -22,48 +22,46 @@ provenance:
   original: true
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
-  task_shape: complement-form
-  concept: subjunctive-after-recommend
-  evidence_kind: mandative-that-clause
-  direction: select-required-complement
+  task_shape: gerund-after-preposition
+  concept: gerund-as-object-of-by
+  evidence_kind: preposition-followed-by-gerund
+  direction: select-verb-form
 passage:
   kind: text
   paragraphs:
-  - A materials lab tests paper labels intended for outdoor equipment. Researchers coat half the
-    labels with a clear sealant and leave the others untreated. They place both groups outside for
-    a month, recording how much of each printed instruction remains legible after rain and sun.
-    At the end of the trial, the treated labels retain more ink, while the untreated labels fade.
-    The team recommends that technicians ______ a clear coating before the labels are installed.
+  - Technicians at a print lab apply a protective coating to some labels and leave matched labels
+    untreated. They expose both groups to the same conditions to see how much ink remains. The
+    technicians measure the coating’s effectiveness by ______ the proportion of ink remaining on
+    each treated label with the proportion remaining on its untreated counterpart.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: apply
-  B: applies
-  C: applied
-  D: to apply
+  A: comparing
+  B: compare
+  C: compared
+  D: to compare
 key: A
 support:
   quotes:
-  - The team recommends that technicians
-  - a clear coating before the labels are installed
-  convention: mandative-that-clause-subjunctive
+  - by comparing the proportion of ink remaining on each treated label with the proportion remaining on its untreated counterpart
+  convention: gerund-as-object-of-preposition
 rationale:
 - type: paragraph
-  text: Choice A is correct. The recommendation introduces a that-clause; its plural subject 'technicians' takes the base-form verb 'apply' in this mandative construction.
+  text: Choice A is correct. Comparing is a gerund, the verb form required as the object of the preposition “by.”
 - type: paragraph
-  text: Choice B is incorrect. The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+  text: Choice B is incorrect. Compare is a base-form verb and cannot serve as the object of the preposition “by.”
 - type: paragraph
-  text: Choice C is incorrect. 'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause.
+  text: Choice C is incorrect. Compared is a past-tense or past-participial form, not the gerund needed as the object of “by.”
 - type: paragraph
-  text: Choice D is incorrect. 'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause.
+  text: Choice D is incorrect. To compare is an infinitive phrase, which cannot serve as the object of “by” in this construction.
 distractors:
 - option: B
-  error: singular-agreement-in-that-clause
-  note: The that-clause has the plural subject 'technicians'; 'applies' is a singular present-tense form and does not agree.
+  error: base-form-after-preposition
+  note: Compare is a base-form verb and cannot serve as the object of “by.”
 - option: C
-  error: past-form-in-mandative-clause
-  note: "'Applied' is a past-tense or participial form, not the base-form verb required in the recommendation's that-clause."
+  error: past-form-after-preposition
+  note: Compared is not the gerund required as the object of “by.”
 - option: D
-  error: infinitive-instead-of-finite-clause-verb
-  note: "'To apply' is an infinitive, but the clause already has its subject 'technicians'; the recommendation calls for a base-form verb in the that-clause."
+  error: infinitive-after-preposition
+  note: To compare is an infinitive, not the gerund required as the object of “by.”

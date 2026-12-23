@@ -26,7 +26,7 @@ provenance:
 fingerprint:
   task_shape: contextual-completion
   concept: evidence-based-theater-restoration
-  evidence_kind: documented-design-evidence
+  evidence_kind: documented-earlier-form-and-distinct-building-phase
   direction: historical-fidelity
 passage:
   kind: text
@@ -40,8 +40,8 @@ stem:
 - type: paragraph
   text: Choose wording for the blank that completes the text in a way supported by its context.
 options:
-  A: contextual
-  B: reconstructive
+  A: decorative
+  B: speculative
   C: adaptive
   D: restorative
 key: D
@@ -49,31 +49,30 @@ support:
   quotes:
   - reconstruct the lost balcony from surviving blueprints and fragments
   - recover that feature's documented earlier form
+  - not to make the whole building look uniformly old
 rationale:
 - type: paragraph
   text: Choice D is correct. “Restorative” describes work intended to recover a documented earlier form.
     Here the commission is restoring the balcony's earlier design, while retaining a later wing from
     another phase; it is not imposing a uniform period appearance on the building.
 - type: paragraph
-  text: Choice A is incorrect. “Contextual” could describe respecting the building's distinct phases,
-    as the commission does with the later wing, but it does not specifically name the stated aim of
-    recovering the balcony's documented earlier form.
+  text: Choice A is incorrect. “Decorative” would describe work intended to embellish the theater.
+    The passage instead identifies recovery of the balcony's documented earlier form as the aim.
 - type: paragraph
-  text: Choice B is incorrect. “Reconstructive” describes the method of building the missing balcony
-    from records, but the sentence asks what the work aims to do; it aims to recover its earlier form. The distinction
-    is between means and purpose.
+  text: Choice B is incorrect. “Speculative” suggests that the balcony's proposed form rests on conjecture.
+    The passage instead says the commission would use surviving blueprints and fragments to recover the
+    feature's documented earlier form, so “restorative” is the only choice that fits the stated purpose.
 - type: paragraph
   text: Choice C is incorrect. “Adaptive” would fit altering a feature to serve a new use; no such change
     is proposed for the balcony.
 distractors:
   - option: A
-    error: broadens-historical-context
-    note: Respect for distinct phases is contextual, but the specific aim described is recovery of the
-      balcony's earlier form.
+    error: purpose-mismatch
+    note: The passage states a historical-recovery aim, not an aim to embellish the theater.
   - option: B
-    error: substitutes-means-for-purpose
-    note: “Reconstructive” names the method of building from records; the commission's stated purpose
-      is to recover the documented earlier form.
+    error: unsupported-characterization
+    note: “Speculative” implies conjecture, while the proposed earlier form is supported by surviving
+      blueprints and fragments.
   - option: C
     error: criterion-substitution
     note: The balcony is rebuilt to its documented earlier design, not changed to suit a new use.
