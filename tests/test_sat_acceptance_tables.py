@@ -1,0 +1,38 @@
+"""Focused tests for reproducible SAT acceptance table generation."""
+
+from pathlib import Path
+
+import pytest
+import sat_acceptance_tables as tables
+
+
+def test_sat2_tables_have_complete_live_evidence() -> None:
+    slots = tables.slots_markdown("sat-2")
+    blind = tables.blind_results_markdown("sat-2")
+    pilot = tables.pilot_markdown("sat-2")
+    assert slots.count("| sat-2-") == 147
+    assert "Route and demand summary" in slots
+    assert "gpt-astra" in blind and "150%" in blind
+    assert "Panel presented mean" in pilot
+
+
+def test_missing_return_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
+    tables._context.cache_clear()
+    original = tables.checked_drafts
+
+    def incomplete(form: str):
+        value = original(form)
+        value["rows"][0]["solves"] = []
+        return value
+
+    monkeypatch.setattr(tables, "checked_drafts", incomplete)
+    with pytest.raises(ValueError, match="missing verified blind returns"):
+        tables.slots_markdown("sat-2")
+
+
+def test_cli_writer_requires_new_output_path(tmp_path: Path) -> None:
+    output = tmp_path / "new"
+    tables.write_tables("sat-2", output)
+    assert {path.name for path in output.iterdir()} == {"slots.md", "blind-results.md", "pilot.md"}
+    with pytest.raises(FileExistsError):
+        tables.write_tables("sat-2", output)
