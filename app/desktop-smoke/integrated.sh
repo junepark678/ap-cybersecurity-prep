@@ -34,10 +34,12 @@ appimage="$build/out/Practice_Exam-release-x86_64.AppImage"
 [[ -f "$appimage" ]] || { echo "Missing release AppImage: $appimage" >&2; exit 2; }
 [[ -x "$appimage" ]] || { echo "Release AppImage is not executable: $appimage" >&2; exit 2; }
 build_report="$build/out/work-release/report/appimage-build.json"
+embedded_check="$build/out/work-release/report/embedded-check.json"
+release_data="$build/web/release-data.json"
 build_index="$plan/../index"
 candidate_manifest="$plan/candidate.json"
 revision_file="$build/src/REVISION"
-for file in "$build_report" "$build_index" "$candidate_manifest" "$revision_file" "$build/web/dist-release/app.js"; do
+for file in "$build_report" "$embedded_check" "$release_data" "$build_index" "$candidate_manifest" "$revision_file"; do
   [[ -s "$file" ]] || { echo "Missing release identity input: $file" >&2; exit 2; }
 done
 reported_appimage=$(jq -er '.appimage | select(type == "string" and test("^[0-9a-f]{64}$"))' "$build_report") || { echo 'Invalid appimage digest in release build report' >&2; exit 2; }
@@ -50,9 +52,38 @@ revision=$(tr -d '\r\n' < "$revision_file")
 [[ "$reported_commit" == "$index_commit" && "$reported_commit" == "$revision" ]] || { echo 'Release commit does not match test-plan index and source REVISION' >&2; exit 2; }
 expected_appimage=$(sha256sum "$appimage" | cut -d ' ' -f 1)
 [[ "$expected_appimage" == "$reported_appimage" ]] || { echo 'Release AppImage SHA-256 does not match build report' >&2; exit 2; }
-expected_appjs=$(jq -er '.files["app.js"] | select(type == "string" and test("^[0-9a-f]{64}$"))' "$candidate_manifest") || { echo 'Invalid app.js digest in candidate manifest' >&2; exit 2; }
+node - "$candidate_manifest" "$release_data" "$embedded_check" "$build/web/dist-release" <<'NODE'
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { resolve, sep } = require('node:path');
+const { createHash } = require('node:crypto');
+const [candidatePath, releasePath, embeddedPath, distPath] = process.argv.slice(2);
+const bytes = path => readFileSync(path);
+const digest = data => createHash('sha256').update(data).digest('hex');
+const candidate = JSON.parse(bytes(candidatePath));
+const releaseBytes = bytes(releasePath);
+const release = JSON.parse(releaseBytes);
+const embedded = JSON.parse(bytes(embeddedPath));
+assert.equal(embedded.releaseData, digest(releaseBytes), 'release-data.json differs from sealed embedded-check.json');
+assert.ok(candidate.files && typeof candidate.files === 'object', 'candidate manifest has no file inventory');
+assert.ok(release.hashes && typeof release.hashes === 'object', 'release-data.json has no asset inventory');
+const dist = resolve(distPath);
+for (const [name, expected] of Object.entries(candidate.files)) {
+  assert.match(name, /^(?!\/)(?!.*(?:^|\/)\.\.(?:\/|$))[A-Za-z0-9_.@/-]+$/, `unsafe candidate path: ${name}`);
+  assert.match(expected, /^[0-9a-f]{64}$/, `invalid candidate digest: ${name}`);
+  const sealed = release.hashes[name];
+  if (sealed !== undefined) assert.equal(expected, sealed, `candidate and release-data inventory disagree: ${name}`);
+  const path = resolve(dist, name);
+  assert.ok(path.startsWith(dist + sep), `candidate path escapes cached dist: ${name}`);
+  assert.equal(digest(bytes(path)), expected, `cached dist differs from candidate inventory: ${name}`);
+}
+for (const [name, expected] of Object.entries(release.hashes)) {
+  assert.match(expected, /^[0-9a-f]{64}$/, `invalid release-data digest: ${name}`);
+  assert.equal(candidate.files[name], expected, `release-data file is absent or differs in candidate inventory: ${name}`);
+}
+console.log(`verified ${Object.keys(candidate.files).length} candidate files against release metadata and cached dist`);
+NODE
 actual_appjs=$(sha256sum "$build/web/dist-release/app.js" | cut -d ' ' -f 1)
-[[ "$actual_appjs" == "$expected_appjs" ]] || { echo 'Release app.js SHA-256 does not match candidate manifest' >&2; exit 2; }
 mkdir -p "$evidence_root"
 evidence_root=$(realpath "$evidence_root")
 run=$(mktemp -d "$evidence_root/native-$PROFILE-$ROUTE-XXXXXXXX")
