@@ -39,8 +39,8 @@ stem:
   text: Which choice accurately combines the change in combined session attendance with the change in the gap
     between sessions, without claiming what caused either change?
 options:
-  A: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts became 12 farther
-    apart.
+  A: Combined attendance across the two sessions was 80 in Year 1 and 100 in Year 2; their counts went from 16 apart
+    to 4 apart.
   B: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 16 apart
     to 4 apart.
   C: Combined attendance across the two sessions was 80 in Year 1 and 104 in Year 2; their counts went from 22 apart
@@ -59,8 +59,9 @@ rationale:
     unique residents; the counts show both changes, but do not
     establish a cause.
 - type: paragraph
-  text: 'Choice A is incorrect. It gets the totals right but reverses the gap: it is 16 in Year 1
-    and 4 in Year 2.'
+  text: Choice A is incorrect. The Year 1 total and both gaps are right, but the Year 2 total is
+    54 + 50 = 104, not 100; 100 results from counting the evening-session value twice and omitting
+    the daytime-session value.
 - type: paragraph
   text: Choice C is incorrect. It gets the totals and direction right, but the Year 1 gap is
     48 - 32 = 16, not 22; the Year 2 gap is 54 - 50 = 4.
@@ -69,8 +70,8 @@ rationale:
     that the later hour caused the increase.
 distractors:
 - option: A
-  error: gap-direction-reversed
-  note: 'It gets the totals right but reverses the gap: it is 16 in Year 1 and 4 in Year 2.'
+  error: double-counts-evening-session
+  note: The Year 2 total is 54 + 50 = 104. Counting the evening-session value twice and omitting the daytime value gives 100; both gaps are otherwise correct.
 - option: C
   error: wrong-year-one-gap
   note: It gets the totals and direction right, but the Year 1 gap is 48 - 32 = 16, not 22; the

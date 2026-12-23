@@ -31,10 +31,10 @@ passage:
   kind: text
   paragraphs:
   - A city archive received a reel that a retired council clerk identified as the mayor’s address
-    after the 1968 river flood. The reel’s box carries a station label dated October 3, but its
+    after the 1968 river flood. The reel’s box carries a station label dated October 3 at 8 p.m., but its
     handwritten “mayor” note has no date or named writer. The station’s broadcast log for October 3
-    lists a river warning at that hour and places the mayor’s address two days later. The archivist
-    catalogs the reel by its dated station label, keeps the clerk’s attribution with the intake
+    lists a river warning at 8 p.m. and places the mayor’s address two days later. The archivist
+    catalogs the reel by its dated station label and keeps the clerk’s attribution with the intake
     notes. The archivist makes a digital copy, records the two-day discrepancy in the catalog, and
     requests the station’s transcript before revising the entry.
 stem:
@@ -45,23 +45,21 @@ options:
     the clerk’s recollection.
   B: She identifies it as the mayor’s address because the clerk’s familiarity with council records
     makes the undated note reliable.
-  C: She leaves the speaker unassigned while comparing the audio with the transcript and retaining
-    both the dated log and the clerk’s account.
+  C: She keeps the attribution provisional, notes the two-day conflict, and requests the transcript before revising the entry.
   D: She concludes that the station mislabeled the reel because the clerk names the mayor but the
     log places the address later.
 key: C
 support:
   quotes:
   - its handwritten “mayor” note has no date or named writer
-  - The station’s broadcast log for October 3 lists a river warning at that hour and places the
-    mayor’s address two days later
+  - lists a river warning at 8 p.m.
   - records the two-day discrepancy in the catalog
   - requests the station’s transcript before revising the entry
 rationale:
 - type: paragraph
-  text: Choice C is correct. The undated note does not resolve the conflict between the clerk’s
-    attribution and the dated log. By recording the discrepancy and requesting the station transcript
-    before changing the entry, the archivist treats both accounts as evidence to reconcile.
+  text: Choice C is correct. The archivist records the two-day discrepancy and the clerk’s account,
+    then requests the station transcript before revising the entry. This keeps the attribution
+    provisional while the conflict is unresolved.
 - type: paragraph
   text: Choice A is incorrect. The dated label and log support the warning’s broadcast time, but the
     archivist records the conflict and requests the station transcript before revising the entry.
