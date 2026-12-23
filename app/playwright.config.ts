@@ -21,7 +21,7 @@ export default defineConfig<{ serving: Serving }>({
   projects: [
     // The full suite over the static server.
     { name: 'chromium-http', use: { ...devices['Desktop Chrome'], serving: 'http' } },
-    // `file://` from a path with a space and a non-ASCII character: only the eight tests tagged @file (ADR 0002 section 7).
+    // `file://` from a path with a space and a non-ASCII character: the offline subset, BC path replays and calculator worksheet cases tagged @file (ADR 0002 section 7).
     { name: 'chromium-file', grep: process.env.APCY_SWEEP_QUALIFICATION ? /@(?:qualification-)?file/ : /@file/, use: { ...devices['Desktop Chrome'], serving: 'file' } },
     // The full suite over the static server; Playwright's WebKit is never desktop evidence.
     // Match Chromium's default for paired screenshots. Zoom tests still set their own device scale.
