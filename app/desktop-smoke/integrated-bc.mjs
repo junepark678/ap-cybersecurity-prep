@@ -124,7 +124,8 @@ try {
   await css('.PlanResults');
   await click('#plan-results-tab-mark');
   await css('.PlanMark');
-  const questions = await js(() => [...document.querySelectorAll('[data-question]')].map(e => e.getAttribute('data-question')));
+  const questions = await js(() => [...document.querySelectorAll('[role=tab][id^="plan-mark-tab-"]')]
+    .map(tab => tab.id.slice('plan-mark-tab-'.length)));
   assert.equal(questions.length, 6);
   let criterionCount = 0;
   for (let q = 0; q < questions.length; q++) {
@@ -146,7 +147,7 @@ try {
   await click('#plan-results-tab-summary');
   const figures = await js(() => [...document.querySelectorAll('[data-figure]')].map(e => [e.dataset.figure, e.textContent.trim()]));
   const figure = name => figures.find(([key]) => key === name)?.[1];
-  assert.equal(figure('keyed-correct'), '11/42');
+  assert.equal(figure('keyed-correct'), '11/42 correct');
   assert.equal(figure('rubric-points'), '27/54 points');
   assert.equal(figure('composite'), '38.1%');
   const saved = await snapshot();
