@@ -38,48 +38,43 @@ stem:
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
   A: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses are seeing patients
+    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, is reviewing patient files
   B: its organizers would be presenting the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses is seeing patients
+    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, are reviewing patient files
   C: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses are seeing patients
+    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, is reviewing patient files
   D: its organizers would have presented the season’s opening lecture right now, midway through the scheduled
-    talk; meanwhile, at today’s staff meeting, neither the director nor the two nurses is seeing patients
+    talk; meanwhile, at today’s staff meeting, the director, along with two nurses, are reviewing patient files
 key: A
 support:
   quotes:
   - If the hall were still a lecture venue today
   - right now, midway through the scheduled talk
-  - neither the director nor the two nurses
+  - the director, along with two nurses, is reviewing patient files
   - meanwhile, at today’s staff meeting
-  convention: counterfactual-and-neither-nor-agreement
+  convention: counterfactual-and-subject-verb-agreement
 rationale:
 - type: paragraph
   text: 'Choice A is correct. In the first clause, the hall’s present use as a clinic makes the lecture
     venue a contrary-to-fact present condition, and “right now, midway through the scheduled talk” calls
     for an ongoing hypothetical result: “would be presenting.” In the staff-meeting clause,
-    the subject joined by “neither ... nor” is closest to the verb as the plural “two nurses,” so the
-    verb is “are seeing patients.”'
+    “the director” is the singular subject; “along with two nurses” does not change the verb, so “is reviewing” is correct.'
 - type: paragraph
   text: Choice B is incorrect. “Would be presenting” correctly describes the ongoing hypothetical lecture,
-    but “is seeing patients” agrees with the more distant singular director instead of the nearer plural subject,
-    “two nurses.”
+    but “are reviewing” incorrectly treats “two nurses” in the modifying phrase as part of the subject.
 - type: paragraph
-  text: Choice C is incorrect. “Are seeing patients” agrees with the nearer plural subject “two nurses,” but
+  text: Choice C is incorrect. “Is reviewing” agrees with the singular subject, but
     “would have presented” describes a completed hypothetical event rather than one in progress now.
 - type: paragraph
-  text: Choice D is incorrect. “Would have presented” puts the hypothetical lecture in the past, and “is seeing patients” agrees with the more distant singular director instead of the nearer plural subject, “two
-    nurses.”
+  text: Choice D is incorrect. “Would have presented” puts the hypothetical lecture in the past, and “are reviewing” incorrectly treats the modifying phrase as part of the subject.
 distractors:
 - option: B
-  error: singular-agreement-for-nearer-plural
-  note: The conditional progressive is appropriate, but “is seeing patients” incorrectly agrees with the more distant
-    director rather than the nearer plural “two nurses.”
+  error: plural-agreement-with-modifier
+  note: The conditional progressive is appropriate, but “are reviewing” incorrectly treats “two nurses” in the modifying phrase as part of the subject.
 - option: C
   error: past-counterfactual-for-present-counterfactual
-  note: “Are seeing patients” agrees with the nearer subject, but “would have presented” describes a completed
+  note: “Is reviewing” agrees with the singular subject, but “would have presented” describes a completed
     hypothetical result rather than an event ongoing now.
 - option: D
-  error: past-counterfactual-and-singular-agreement
-  note: The first verb describes a completed past hypothetical, and “is seeing patients” agrees with the more distant
-    singular noun rather than the nearer plural subject.
+  error: past-counterfactual-and-plural-agreement-with-modifier
+  note: The first verb describes a completed past hypothetical, and “are reviewing” incorrectly treats the modifying phrase as part of the subject.

@@ -40,7 +40,7 @@ stem:
   text: Which choice completes the text with the most logical and precise word or phrase?
 options:
   A: decisive
-  B: ambiguous
+  B: inconclusive
   C: irrelevant
   D: uniform
 key: B
@@ -50,24 +50,23 @@ support:
 rationale:
 - type: paragraph
   text: Choice B is correct. Because the amount may have been classified by paying office rather than
-    purpose, its placement supports more than one interpretation of policy priorities.
+    purpose, its placement does not settle what the officials prioritized.
 - type: paragraph
   text: Choice A is incorrect. The disputed accounting convention prevents the category from decisively
-    establishing officials' priorities.
+    revealing officials' priorities.
 - type: paragraph
-  text: Choice C is incorrect. The entry still concerns a funded service; its meaning is uncertain, not
-    wholly unrelated to policy.
+  text: Choice C is incorrect. The entry still concerns a funded service; its placement bears on policy without settling officials’ priorities.
 - type: paragraph
   text: Choice D is incorrect. The two ledgers place the cost in different categories, so the evidence
     is not uniform in that respect.
 distractors:
 - option: A
   error: overstates-inference
-  note: The disputed accounting convention prevents the category from decisively establishing officials'
+  note: The disputed accounting convention means the category does not decisively reveal officials’
     priorities.
 - option: C
   error: too-strong-dismissal
-  note: The entry still concerns a funded service; its meaning is uncertain, not wholly unrelated to policy.
+  note: The entry still concerns a funded service; its placement still bears on policy, though it does not settle officials’ priorities.
 - option: D
   error: wrong-comparison
   note: The two ledgers place the cost in different categories, so the evidence is not uniform in that
