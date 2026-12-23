@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-lower-q07",
+    "item_hash": "117d4be15a075065a5fd9d63eaae01549804557a2915fd5798eb09dd4213e7de",
+    "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "e38247734b4ac5227ebaf0971c69199b479e6bc7",
+    "verdict": "pass",
+    "note": "231 = 11 × 21. The SVG and long description agree on both ordinates. All three modeled errors reproduce their values (32, 11, 36). Two direct lookups and one multiplication fit the easy SPR slot without a calculator.",
+    "findings": []
+  }
+]

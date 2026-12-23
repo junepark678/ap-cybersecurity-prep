@@ -1,0 +1,89 @@
+[
+  {
+    "item": "sat-3-r2-upper-q02",
+    "item_hash": "92a1972784d14e4f9a1789a282cb1646dc2ee509a9d118f76c58a1ec9df5a6b8",
+    "slot_hash": "1af153cc1dd41684e769c96ba288a10eb906b10b2c095516cd1f35994a9f611d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "C fits the quiet, recurring assistance and the keeper’s dismissal of it as habit. The contrast reveals concern through action and keeps the characterization understated.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q05",
+    "item_hash": "3cc7f1e2d68fd77956e22cb5700e1b10ad1eee4af30771d9390cae3ec7b19318",
+    "slot_hash": "655a97c264225fb516a00baf8b66c62f33fa83c03419c87da8185fb1560a31ea",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "C tracks the inherited key from the opening to its use opening the star-chart cabinet after the flood. The alternative accounts of repairs, chart production, and sibling conflict lack textual evidence.",
+    "findings": []
+  },
+  {
+    "item": "sat-3-r2-upper-q06",
+    "item_hash": "dc92879dd48611c0cdf85f009f3ec1058f8a9e44b333d372d1eddd96aa304040",
+    "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "revise",
+    "note": "A describes the conclusion, and B also describes its function. The final sentence explicitly explains why boosting every band is a poor alternative to separate adjustment.",
+    "findings": [
+      "Replace B with a distractor that assigns the earlier sentence’s role to the ending, such as “It introduces the engineer’s first attempt and reports what happened when she raised the whole track.” Update B’s rationale and distractor record to locate that introduction and report in the second sentence.",
+      "Revise C’s explanation to say the final sentence endorses selective adjustment without naming the higher band as the sole band to adjust. The lower range’s relevance alone does not establish that the engineer should adjust it."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q07",
+    "item_hash": "e14e1af52d0016aedee3ed63e34998cc680c1ae04bb95a3e2f2d2bdebf54a443",
+    "slot_hash": "8fac03aedf9f2c837c4f4a47a639fdcf686da6d7a141b5d7b83b4d885f06a26e",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "revise",
+    "note": "D correctly maps handwriting to originals and handling to facsimiles. The A explanation overlooks its unsupported handling of originals, and the C explanation generalizes handling permissions beyond the texts.",
+    "findings": [
+      "Keep D. Rewrite A’s rationale and distractor note to say Text 1 proposes supervised viewing of original handwriting and gives no support for offering original records to handle. Text 2 expressly gives visitors handling and comparison with facsimiles.",
+      "Rewrite C’s rationale around its directly contradicted claim about facsimiles. Text 2 expressly permits handling the copies. Leave original handling permissions unspecified."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "31884323761b328b4940b065f79c52fc142b1424caa3d187ec40d31bac363a9c",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "revise",
+    "note": "A and C are both supported by the shared date, leader labels, and name-indexed routes. A’s rejection addresses a claim about who selected pages that A never makes.",
+    "findings": [
+      "Replace A with “It aligns pages from one date and uses the labels to show which pages the leaders originally chose.” Explain that the labels name leaders and the curator picked a shared date. The labels provide no information about whether an expedition leader originally chose that page.",
+      "Keep C and include the sentence describing the curator’s choice in its support. It supplies the link from the survey to the shared date and from the named labels to the route index."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q11",
+    "item_hash": "dce79c86ca30e7217cdeda9bcd93a3d2e544caf797f55a22a28ab3e3a0181a9b",
+    "slot_hash": "ae4b54714151ab5bc4603d692cd3bfe103e1da1932a640a7b9ab3428a4858c64",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "a9ea2559947433bb7cb34e2743a38ddd73b5a6e1",
+    "verdict": "pass",
+    "note": "B matches the SVG and text alternative. Attendance changes by +13, −5, and +4, leaving the final count of 54 one below the earlier peak of 55. The net increase is 12.",
+    "findings": []
+  }
+]

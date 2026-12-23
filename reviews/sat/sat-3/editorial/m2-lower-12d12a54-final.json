@@ -1,0 +1,28 @@
+[
+ {
+  "item": "sat-3-m2-lower-q01",
+  "item_hash": "7e0dd5db4f261ce3330931f09a3d8075b9d7a0a012c4adb5012fcf866d890ec9",
+  "slot_hash": "1dc0663bc93c2627e440e89628511d3a6345bb486eeb25d786d9093bc69b5498",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "12d12a54864a4e6768f08807a0a3dc53accc476e",
+  "verdict": "pass",
+  "note": "A. Plots meet at (5,4); substitution in y gives 4 and the inadmissible −5. B reports x=5, C the radicand offset 11, and D is 9−(−4)=13. Closest radical/line peer has different data and asks for x.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-lower-q06",
+  "item_hash": "5090b5a23d067bfcdea03f3f4fc3f270a0f85cfa3e822a439a1ac57284d52724",
+  "slot_hash": "d882c5d385dd0a5574b9baabd69c4fa15126ccb58de0e412dc867a53b3bd6ebc",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "12d12a54864a4e6768f08807a0a3dc53accc476e",
+  "verdict": "pass",
+  "note": "6. The supplied equations give y=22−2(8)=6. The modeled errors yield 2, −6 and 3. The ticket peer uses the same count/revenue model with different data and requires setting up the equations.",
+  "findings": []
+ }
+]

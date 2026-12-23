@@ -1,0 +1,97 @@
+[
+ {
+  "item": "sat-3-r1-q24",
+  "item_hash": "5acffac579b6fafa4faeb44db64f13e6e0b9068bbde7788e228940fa2f93948c",
+  "slot_hash": "91dbe53fc9803632b0940e9b328ed0a00eedecd6da88cdbf79e459513dfb83cc",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C links the possible acidity explanation to a test that controls acidity. The outcome of the follow-up is unstated. Other follow-up and contrast items require a different inference.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q16",
+  "item_hash": "654c72ed82f70471dc6078cca9f3065c786f97df7de2c82578792854baddb921",
+  "slot_hash": "cd4d380bd3a584f873907d13c3d1854670cd940a0280350edee71041f5a26fa6",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "revise",
+  "note": "D works, but B can also be read with a supplementary temporal “while” clause. The keyed explanation treats a defensible comma as a firm error.",
+  "findings": [
+   "B places a comma after the full main clause, where it can mark a supplementary clause describing concurrent visitor activity. Replace B with “ that stage manager Mara Venn, drew” and explain that the comma separates the subject Mara Venn from its verb drew."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q17",
+  "item_hash": "16a06ef94f7e0066a9ffd1ade7c521076f9d66abd92830a2845c853b80178634",
+  "slot_hash": "24d7618260aa6712e3123cf95082d0b79f072cf98047121f2c765c85101fa11c",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "revise",
+  "note": "C correctly sets off the singular appositive. The rationale is right, but the structured distractor entries reverse the errors for A and B.",
+  "findings": [
+   "A contains only the closing comma and B contains only the opening comma. Swap the A/B distractor option labels or move the error labels and notes so A reads missing-opening-comma and B missing-closing-comma. Keep the existing rationale and key C."
+  ]
+ },
+ {
+  "item": "sat-3-r2-upper-q19",
+  "item_hash": "ffb5e403abc1de77a38538e40699c37405c382c46e5549be85a8d089fd4ecdf5",
+  "slot_hash": "d1c3633ae216b7a23498e1ff882957b31a8e14b885caedb3fdd398324f63f0f4",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "B supplies singular “prevents” and the complement “from collecting.” A fails agreement, C fails complementation, and D fails both. The print studio peer uses parallel infinitives.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q20",
+  "item_hash": "f11d71d85650d54b3c41292f7e5398fb17977c21a3d5b6b72a1df4245e8932bc",
+  "slot_hash": "63bec9b2bed96d29e3ee18e475ff39ec374d112cc289c44613443d533acf7e16",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "D anchors the decline to the reported final week in the past. A projects forward, B takes the present as its reference, and C has no finite verb. Other past-perfect items require their own chronology.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q23",
+  "item_hash": "d73275d13198cec0aab22a3c39e3b78fbbee18374ab0bf21abcb8026d1f8ebdd",
+  "slot_hash": "a1937acba8dde035dfd10077904c59239fd8a4ac28b5c764090aada8f2df7e77",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "C contrasts the measured edge advantage with the clearing advantage predicted from temperature. The intervening caveat weakens adjacency but supplies no competing transition of equal fit.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-r2-upper-q26",
+  "item_hash": "ea7fa56f96d0558db31377045faf821a7b758ab729adc6ad7b0f245aef3603a7",
+  "slot_hash": "728aa220c79417d2d0595789f95a22775ce76da4c8ed4034538a021482058e30",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "7c7e04b59642a530417de7c4dc192db5c8b123fc",
+  "verdict": "pass",
+  "note": "B ties matched sampling to a temporary divergence and limits the causal inference. A and C overstate causation, and D conflicts with the day-five return. The pattern is distinct from the nearest design peers.",
+  "findings": []
+ }
+]

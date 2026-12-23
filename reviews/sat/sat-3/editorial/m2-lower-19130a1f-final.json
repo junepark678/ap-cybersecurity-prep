@@ -1,0 +1,15 @@
+[
+  {
+    "item": "sat-3-m2-lower-q07",
+    "item_hash": "3cc67d6a0ab1a707e720b26456a0d3a69897bab7d052b5f534faac97261fd59d",
+    "slot_hash": "434231d51811ea16cc32897b4de7f7b5dc1b4a93be873bf7accf043dffe6590d",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "19130a1fa9c8e96c300f0c61f8f371a40d33ee5b",
+    "verdict": "pass",
+    "note": "The SVG and long description agree on f(0)=11 and f(5)=21, giving 231. The 32, 11 and 36 error calculations check out. Peers vary the values or operation and supply no shortcut.",
+    "findings": []
+  }
+]

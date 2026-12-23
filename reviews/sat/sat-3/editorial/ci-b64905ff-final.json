@@ -1,0 +1,18 @@
+[
+ {
+  "item": "sat-3-r2-upper-q06",
+  "item_hash": "681626e1e9b5af6ab99f2aae61eb0f9312b5cd8bda5e44db8c9a13b08d258e2b",
+  "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+  "reviewer_model": "claude-sonnet-5-6",
+  "provider": "claude",
+  "line": "claude-sonnet",
+  "date": "2026-12-23",
+  "revision": "b64905ff5b8f51ea4a0215969ec27fdcf0553418",
+  "verdict": "revise",
+  "note": "Key A is the only survivor, but the passage never says listeners heard the whole-track-raised version, so the session cannot show the harshness A says it was caused by. B-D each fail on one plain sentence, weak for hard.",
+  "findings": [
+   "The baseline session's playback version is unstated: 'turned down playback during loud passages' is tied by A and the rationale to harshness from raising the whole track. Remedy: say which mix was played (e.g. the whole-track-raised one), or make A 'harsh or uncomfortable loud passages' without naming the cause.",
+   "B, C and D are each contradicted outright by one sentence (D says listeners heard woodwinds, the reverse of the text). Remedy: use near-miss functions, e.g. evidence for choosing which band to boost, or a test that the separation alone had partly worked."
+  ]
+ }
+]

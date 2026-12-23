@@ -1,0 +1,156 @@
+[
+ {
+  "item": "sat-3-m2-upper-q08",
+  "item_hash": "592e77927501fbf67315e5c851e81265d65ece3e8045474f57791e7611f10671",
+  "slot_hash": "b2bd64dc5cf70849c5bb2ef50b5f7e9c67caaf2b5d2c2fb1bd9b607878baac81",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "revise",
+  "note": "C. Dividing −10x≤4 by −10 gives x≥−2/5. A's worked error yields x≥−1 by correctly reversing after an incorrect distribution, but both explanations call the reversal incorrect.",
+  "findings": [
+   "In both the rationale and the distractor note for A, describe the wrong distribution −6x−3, then the correct reversal on division by −10 from −10x≤10 to x≥−1."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q09",
+  "item_hash": "82227f504923523eecbddf8b4ef59965fbc909ee2c47d28e5f215fdc575c1805",
+  "slot_hash": "302e08c1203b2b4e219c1fc7a06f25c735fa848e1880f2fc4bf18ebf7cd3a33d",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "revise",
+  "note": "C, 25π. The displacements 3 and 4 give r=5, and all distractor calculations work. Form 3 lower q09 directly supplies r=5 and asks for the same area with 25π also at C.",
+  "findings": [
+   "Use coordinate differences that give a radius other than 5 and recalculate the key and all three distance-error options. The paired lower-branch item directly supplies the solution of 25π at C."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q10",
+  "item_hash": "6edc542c6a2d837772b812470cd7ad79440365d3e0327fbe04b63ad06813c338",
+  "slot_hash": "025df273e82a635566fa21a28b0214bced77042cf63f72278c31905c393d9090",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "D. In u=x−5 the factor roots are 9 and 17, so the x-roots are 14 and 22. Options A, B and C are the lesser x-root, the unshifted greater root and the midpoint. Similar shifted-root items require new calculations.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q13",
+  "item_hash": "cf2f2826f6b03cc01410ac59e4c7061631c1ce5d1068c37915417b8caff3101e",
+  "slot_hash": "0aaff20954f82464bac7f8f2314a7391c91e85a61f0750dc126973faf2a8edd7",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "revise",
+  "note": "C. The full derivation gives p=q=2, but all options have slope 8 and the target constant is −(2p−q)=−2. Evaluating the given identity at x=0 determines the answer without solving for p or q.",
+  "findings": [
+   "Change the target or alternatives so the identity's constant term alone cannot select the answer. Recheck that the intended hard item requires independent information from the identity and recompute the key and distractors."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q15",
+  "item_hash": "2eada0b7b9f39d2b945adaed7709903830272582df6109329886b0b5b0213cbc",
+  "slot_hash": "a113fb76ebd540583b4fb24933d46d2e97a9337ff7a13e5de25c0151155a41a9",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "revise",
+  "note": "C if f extends beyond the stroke. The display and alt can imply a domain ending at 0, but the solution uses f(2) and f(3.5). B uses k=6, an overestimate of 4, despite being described as an underestimate.",
+  "findings": [
+   "Say in the stem that f is defined for all real numbers and the graph shows only part of its line. Identify the displayed interval as such in the text alternative.",
+   "Correct B in the rationale, distractor note and error label. k=6 exceeds 4. A concrete error yielding 6 is dividing the calibration difference 12 by 2 instead of subtracting f(2)−f(0)=8."
+  ]
+ },
+ {
+  "item": "sat-3-m2-upper-q16",
+  "item_hash": "d1cbd894bdb4454e0b9066b35f41deaad8f2c8d13e711c4e71f390bed9433212",
+  "slot_hash": "e810f5730205de33f96264962f67922d21ddcf801734ea05bf36fc925f16d29f",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "B. Each given output independently gives k=12. Completing the square gives (x+3)²+7. A, C and D follow from 43−72, f(3), and 43+36. The closest peers use different data and objectives.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q17",
+  "item_hash": "8d309ae45200276407e61f202cb62afcb139ddc18aa1c8422114bf86e388f961",
+  "slot_hash": "d00a6d052c71e2adcef526b9ed93824505444401c2d3137371d126d4e9f65a78",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "−5/16 (decimal −0.3125). The system gives (4,−3), so 16k=−5. Dropping the sign, inverting the division and omitting v yield −1/8, −16/5 and −5/28. No peer supplies the signed scale.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q18",
+  "item_hash": "42c92e164115ed2a49078298ab46f9d6346041dcf1adb679d56eb241bff9ab39",
+  "slot_hash": "9726fce3c39ebfc4e10663b6cc283ae0337885a1af66aa8af79695057cf7ca10",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "3. Branches u=±4 give x=±3 or ±1, and both inequalities are needed. 1 fails x+u>0, −3 fails x>0, and 9 is the valid branch's x². The branch and sign checks are specific to this item.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q19",
+  "item_hash": "16f7efc5f21503688ac0540b1d71501d25cc52e6e37a8131d784aa11b21679c7",
+  "slot_hash": "434e6124d117628c5c7abb4b89d00eecb6a75f45cf632c5141b0a524c812bd56",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "1. Both figure formats agree on (2:2, 5:3, 8:1). The corrected value is 5 and weighted deviations total 6 for six units. The calculator values 4.5, 5 and 1 and all three error calculations check out.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q20",
+  "item_hash": "a238d68a1ee371268420238019b00be508350d15847e6e29ae53ce9e14ab2010",
+  "slot_hash": "37d6e3cb5359e2c2bf5b8b465ac608b7a5a3611d79a2f6eec5abacbb2f45dc16",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "pass",
+  "note": "C. Equal base angles give 48° at R, vertical angles transfer 48°, and the sum/difference gives Q=80°. The alternatives 52°, 66° and 94° match the stated errors. Peers do not supply this angle chain.",
+  "findings": []
+ },
+ {
+  "item": "sat-3-m2-upper-q21",
+  "item_hash": "a34be587f5f68a9efccca256fc27aa984717000867a4e3880b0a7da97c774188",
+  "slot_hash": "7a66b23e03514d7a9eb5183a1fdeab2e93bd13914ad342d71954e93235a53707",
+  "reviewer_model": "gpt-6.2-sol",
+  "provider": "openai",
+  "line": "gpt-sol",
+  "date": "2026-12-22",
+  "revision": "55ed2a4ab03d03012c6c4164f85808be2e4e7a7b",
+  "verdict": "revise",
+  "note": "D. With r=4 the result is −57 and all error calculations agree. The separately requested no-solution result r=10/3 is unused and unscored, leaving only routine substitution and equation solving.",
+  "findings": [
+   "Tie the two stages together by asking for 4x+9 when r is 2/3 greater than the no-solution value. That makes the initial coefficient comparison necessary and retains r=4 as the evaluation case."
+  ]
+ }
+]

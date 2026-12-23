@@ -1,0 +1,30 @@
+[
+  {
+    "item": "sat-3-r2-upper-q06",
+    "item_hash": "603a51d3068d44a81f314700fc0eae563fa242000e589a15d982a9589a1675c5",
+    "slot_hash": "049ff079f7f9df988b72e05d6c28c8e5c66063a697898e6ee58cd5c1344fcdc1",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4087ae04f59a46a869f47443fed3a76329f67c71",
+    "verdict": "revise",
+    "note": "A is correct and the support is exact. A directly restates the outcome, B and D fall on absolutes, and C changes result into motive. For this hard slot, replace B and D with plausible misreadings of the outcome and its relation to the earlier whole-track attempt.",
+    "findings": [
+      "The hard item can be answered by matching the final sentence to A and rejecting B’s ‘only’ and D’s ‘every instrument equally’ and ‘without changing any loud passage.’ Replace B and D with parallel outcome descriptions that misattribute the improvement or retain the earlier harshness trade-off."
+    ]
+  },
+  {
+    "item": "sat-3-r2-upper-q09",
+    "item_hash": "3a14645c419290d8e9891a4e5d6584a464650a45f0612ee0e3d881442b411bdb",
+    "slot_hash": "ec3923ccd902b847026fe27d121d572f1242876e7bdcfe8b2d2ca7f435574678",
+    "reviewer_model": "gpt-6.2-sol",
+    "provider": "openai",
+    "line": "gpt-sol",
+    "date": "2026-12-22",
+    "revision": "4087ae04f59a46a869f47443fed3a76329f67c71",
+    "verdict": "pass",
+    "note": "D links the visitor survey to the shared calendar date and uses the distinct departures to infer different elapsed times. A, B and C misstate the labels’ purpose. The two linked inferences and parallel options fit the hard slot.",
+    "findings": []
+  }
+]
