@@ -234,6 +234,18 @@ try {
                 await css('.Home');
                 await sleep(3000);
                 if (integrated) {
+                    const programSelector = await wait(() => js(() => {
+                        const fieldset = [...document.querySelectorAll('fieldset')].find((set) =>
+                            /program/i.test(set.querySelector('legend')?.textContent ?? '') &&
+                            [...set.querySelectorAll('label')].some((label) => /Reading, Writing and Math/i.test(label.textContent)));
+                        const label = [...(fieldset?.querySelectorAll('label') ?? [])].find((item) => /Reading, Writing and Math/i.test(item.textContent));
+                        const radio = label?.querySelector('input[type=radio]');
+                        if (!radio) return null;
+                        radio.dataset.smokeTarget = 'yes';
+                        return 'input[data-smoke-target=yes]';
+                    }), 'Reading, Writing and Math program after refresh');
+                    await click(programSelector);
+                    await js((s) => document.querySelector(s)?.removeAttribute('data-smoke-target'), programSelector);
                     await click(`.ExamCard[data-exam="${id}"] [data-plan-attempt] button`);
                 } else {
                     await click('label:has(input[type=radio][value="sat"])');
