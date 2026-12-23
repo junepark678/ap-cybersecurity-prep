@@ -1,0 +1,107 @@
+# ME2.5 #414 · Independent comparison of Calculus BC and SAT materials
+
+**HOLD for revision.** I found two release blockers under the project's originality rules. They concern recurring SAT Reading and Writing prompts and the instructions in one BC free-response question. I found no comparable concern in the underlying SAT passages, study collections, illustrations or worked answers. I found no complete exam item duplicated across the comparison boundary.
+
+- **Reviewer** — OpenAI GPT-6.3 Astra (`gpt-6.3-astra`), independent dirty-room session, 2026-12-24 KST.
+- **Frozen revision** — `537e86a3f0a34cf63b7951b6316930980da56437` per the supplied archive index. Review followed `docs/clean-room/protocol.md:11–17` after product staging. No other ME2 audit informed this decision.
+- **Standard** — The project calls for original instructional prose and questions, including prompts (`docs/drafting/sat-blueprint-rules.md:492–496`, `docs/drafting/sat-authoring.md:9–13`, `docs/drafting/calculus-bc-authoring.md:10–13`). I distinguished required terminology, standard operations and short routine directions from sustained matches in discretionary phrasing. Counts guided inspection. There is no automatic pass or fail length.
+- **Limits of the decision** — Similarity cannot establish how the authors worked. This is an editorial decision. It makes no legal determination and gives no solve, timing, scoring or pilot credit.
+
+## Findings for separate clean-room issues
+
+### 1 · Blocking · Repeated SAT prompt wording across all five forms
+
+Three families of prompts recur with the same extended wording as public sample questions. Across 405 Reading and Writing items, **181** have this pattern, including **12 pretests**. Of these, 162 contain a complete matching 14- or 15-word question sentence with punctuation intact. The remaining 19 retain a long common sequence while shortening, extending or changing the end. The repeated phrasing serves the same task in each family. The combination of length, repetition and close variants goes beyond the skill names or a short request to select an answer.
+
+| Family | Items and longest consecutive match in each | Example source lines | SAT Framework, PDF pages |
+| --- | --- | --- | --- |
+| English conventions | 102 complete, one extended, all 15 tokens | `items/sat/sat-1/sat-1-r1-q16.yaml:32–34` and `items/sat/sat-1/sat-1-r2-upper-q17.yaml:38–41` | 76–77 |
+| Vocabulary in context | 48 at 14, seven at 12, one at 11 | `items/sat/sat-1/sat-1-r1-q01.yaml:33–35` and `items/sat/sat-3/sat-3-r2-lower-q04.yaml:37–39` | 67, 69 |
+| Synthesis from notes | 12 at 14, five at 12, five at 11 | `items/sat/sat-1/sat-1-r1-q25.yaml:31–40`, `items/sat/sat-4/sat-4-r1-q25.yaml:39–42` and `items/sat/sat-5/sat-5-r1-q25.yaml:39–42` | 74 |
+
+The strongest combined case, `sat-1-r1-q25`, also has an exact 11-word introductory line. The lead and closing question surround an independently distinguishable library scenario with different notes, purpose, choices and reasoning. Its full task shares 24 distinct trigrams with PDF page 74 (Dice 0.108), the highest Reading and Writing task result. I found no corresponding match to its underlying story.
+
+**Affected slots.** Read each number as `qNN` within `items/sat/sat-F/sat-F-M-qNN.yaml`, where F is the form and M is the column. The affected `stem` fields fall within lines 32–47. Include the lead at line 31 of the example above. Each module's booklet contains its flagged sequences in both paper sizes.
+
+| Form | r1 | r2-lower | r2-upper | Total |
+| --- | --- | --- | --- | ---: |
+| 1 | 1–3, 5, 16–22, 25–27 | 1–4, 15–21, 25–27 | 1–4, 15–21, 27 | 40 |
+| 2 | 18–22 | 1–4, 15–21, 27 | 1–4, 15–21 | 28 |
+| 3 | 1–4, 16–22 | 1–4, 15–21 | 1–4, 15–21 | 33 |
+| 4 | 1–5, 16–22, 25–27 | 1–4, 15–21, 26–27 | 1–4, 15–21, 25–27 | 42 |
+| 5 | 1–5, 16–22, 25, 27 | 1–3, 15–21, 26–27 | 1–3, 15–21, 26–27 | 38 |
+
+**Counting check.** A separate case- and punctuation-sensitive search after whitespace collapse found seven matching question sentences. Exactly 207 entire stems occurred in the Framework, plus 11 stems with a preceding goal sentence. All 218 occurrences were present in the app question data and in each size of the paper booklets. Of these, 162 are included above. The other 56 are short, conventional requests about a transition, completion, main idea or purpose (31, 15, seven and three respectively). Examples are `items/sat/sat-1/sat-1-r1-q23.yaml:35`, `sat-1-r1-q14.yaml:35`, `sat-1-r1-q09.yaml:38` and `sat-1-r1-q06.yaml:38` in the same directory, against Framework PDF pages 75, 65, 61 and 70. I classify those shorter matches as routine. The 19 variants above fall outside the 218 literal sentence matches. They preserve the longer families’ distinctive sequence of instructions, including cases in which only the requested term or goal changes.
+
+**Required action.** Independently draft the instructions for the affected families from the clean skill and task requirements. Include the notes introduction identified above. Review the entire family for recurring wording and ensure the revised prompts remain consistent with the stimuli, keys and explanations. The finding does not call for replacing the underlying passages.
+
+### 2 · Blocking · BC form 1, Section II Part B, local question 4
+
+`items/calculus-bc/bc-1/bc-1-frq-b-q04.yaml:15–19,42–46,176–180,318–325` compared with Calculus CED PDF page 220, Section II question 4, and its repeat and scoring material on PDF pages 228–229. The overlap survives in `exams/bc-1/questions/frq-b.js:1` in the distribution and page 5 of each `bc-1` Part B free-response booklet.
+
+| Local part | Longest run / prompt tokens | Positions covered by shared four-token sequences on PDF page 220 |
+| --- | ---: | ---: |
+| a | 11 / 16 | 12 |
+| b | 18 / 19 | 18 |
+| c | 8 / 60 | 18 |
+
+The inputs, series construction, order of tasks, numerical choices and worked arguments differ. The blueprint specifies the skill combination (`blueprints/calculus-bc/bc-1.yaml:1076–1080`). The concern is that **all three parts** share runs with one example, including nearly the entirety of part b across a sentence boundary. With the common stem included, 48 of 118 positions match four-token sequences on that page. The next highest BC free-response question against the same page has 16. This task also ranks first among BC tasks by trigram Dice, 0.272 against PDF page 228. The distinct mathematical setup and worked arguments limit this finding to the prompt language.
+
+**Required action.** Have a clean author independently draft all three instructions from their learning objectives and the given mathematical setup. Recheck the requested work against the rubric and solution and renew the evidence for the affected parts.
+
+## Other close cases reviewed
+
+- **Related calculus tasks, no separate blocker.** `items/calculus-bc/bc-1/bc-1-frq-b-q01.yaml:15–28,275,362–363` and CED PDF pages 218, 224–225, Section II question 2, share a derivative-graph task and consecutive concavity and minimum requests. The two longest local runs are eight and nine tokens. Four-token coverage is 35/101, task Dice 0.173 against page 224. The local line segments, known value, interval, initial two tasks and calculation of areas differ. I attribute the short runs to technical language and routine justification directions. This is the closest remaining BC judgment.
+- **Single instructions and tables.** `items/calculus-bc/bc-1/bc-1-frq-b-q02.yaml:141–146` shares a 13-token tangent instruction with CED PDF page 219, Section II question 3. The local implicit curve and linear approximation differ from a motion task. `items/calculus-bc/bc-1/bc-1-mcq-b-q05.yaml:26–32` shares 12 tokens of coordinate notation with that page. `items/calculus-bc/bc-1/bc-1-mcq-a-q06.yaml:28–44` shares ten tokens of table setup with CED PDF page 214, question 16. Composition, entries and required operations differ. No identical ordered numerical table appeared in 275 comparisons of 55 authored tables against five sample tables.
+- **SAT math and explanations.** `items/sat/sat-1/sat-1-m1-q15.yaml:25–38` and Framework PDF page 95 share eight tokens identifying a common vertex error. Coefficients, calculation and alternatives differ. `items/sat/sat-2/sat-2-m2-lower-q09.yaml:31–36` uses the same theorem vocabulary as Framework PDF page 108, but the givens and target lengths differ. At `items/sat/sat-4/sat-4-m2-lower-q13.yaml:31–34` all six trigrams behind the highest SAT Math task Dice (0.126 against CED PDF page 215) are symbol or digit sequences. The highest SAT answer Dice (0.080 at `items/sat/sat-4/sat-4-r2-upper-q10.yaml:55` against Framework PDF page 102) comes from option verdicts in unrelated subjects.
+- **Stimuli and answer text.** Excluding notes leads, the maximum passage-field run was six tokens (`items/sat/sat-3/sat-3-r1-q04.yaml:35` against Framework PDF page 169), four against the Framework's Reading and Writing and Math sample ranges. All 405 passage bodies were distinct after normalization. Maximum runs in the BC/SAT source fields were 6/6 for options, 7/6 for distractor notes and 8/8 for solution-related fields including method summaries. BC rubric maximum was seven. App answers and paper reviews both peaked at 7/8 for BC/SAT. The paper SAT booklet maximum of 16 includes a following option marker.
+- **Study material.** BC guide, practice, answer and reference maxima were 8, 7, 8 and 7 tokens. See `study-bc/guides/unit-10.md:138–140`, `study-bc/practice/unit-8.md:52`, `study-bc/answers/unit-10.md:31` and `study-bc/guides/unit-6.md:13` against CED PDF pages 198, 164, 195 and 124. These are topic names, a test name and a formula. One guide match crosses a heading boundary. SAT guide, practice, answer and sets maxima were 10, 6, 9 and 5. `study-sat/guides/m-pda.md:40` and `study-sat/practice/m-am.md:15` match skill labels on Framework PDF page 84 and the public domain listing. `study-sat/answers/reference.md:11` matches theorem notation on PDF page 108. `study-sat/sets/mixed-two.md:32` shares a short question opening with PDF page 64. No sustained match in lessons, drills, worked examples or tool instructions.
+- **Figures.** All 134 source SVGs were byte-distinct, with no linked external assets, scripts or embedded image elements. All 129 referenced exam SVGs matched both staging copies and had source specifications. One additional source pair, `items/sat/sat-2/figures/sat-2-m1-q09.fig.yaml:1–12` and its sibling `.svg:1`, describes an unused chart absent from the distributed package. The current question at `items/sat/sat-2/sat-2-m1-q09.yaml:30–54` uses a different, inline table. I checked both. This is an inventory observation.
+- **Visual similarity.** The largest of 3,350 image correlations was 0.461, a polar plot (`items/calculus-bc/bc-2/figures/bc-2-mcq-a-q28.svg:1`) versus the table on CED PDF page 217. Its correlation with the polar sample on page 216 was 0.114. The closest non-table pair (0.393) compares a marked diameter in `items/sat/sat-4/figures/sat-4-m2-lower-q03.svg:1` with a solid in the Framework reference panel, PDF page 215. Different content explains why these scores require inspection. I also compared the slope fields (`study-bc/assets/unit-7-slope-field.svg:1–10` and `items/calculus-bc/bc-1/figures/bc-1-mcq-a-q07.svg:1` against CED question 9, PDF page 211), the well measurements (`items/sat/sat-2/figures/sat-2-m2-lower-q04.svg:1` against Framework PDF page 102) and `study-sat/assets/prism.svg:1–11` against Framework PDF page 215. The grid densities, field equations, plotted data, labels or dimension conventions differ. No transferred artwork identified.
+
+## Coverage and provenance
+
+| Frozen sources | Included |
+| --- | --- |
+| `items/calculus-bc/bc-{1..5}` | 240 IDs, 29 + 13 multiple choice and 2 + 4 free response per form. All 210 MCQs, 30 FRQs, 112 lettered parts and 270 rubric points. |
+| `items/sat/sat-{1..5}` | 735 IDs. Per form, 27 each in r1, r2-lower, r2-upper and 22 each in m1, m2-lower, m2-upper. All 405 Reading and Writing and 330 Math items, 655 choice and 80 numeric. Two pretests per module, 60 total. All 345 single, 17 paired and 43 notes stimuli. |
+| `study-bc` | All 43 Markdown files and three SVGs. Ten each of guides, worksheets, keys and references, plus the readme, plan and checklist. Includes 74 worked-example headings, 74 worksheet sections, their keys and ten embedded calculator labs. |
+| `study-sat` | All 36 Markdown files and one SVG. Eight domain guides, eight worksheets and eight keys covering 30 skills. Plan, sets index, two four-question mixed sets, graphing, regression and reference/numeric-entry drills and all five keys. |
+
+- Candidate manifest SHA-256 `ce005509f26c43e86c4b7f1bf1bbf91c36f1fb5f9405a5a3f032677c6ac350f6`. Verified all 320 file hashes. The 249 BC/SAT package files match the staged paper inputs byte for byte. Parsed 10 plans, 50 question and 50 answer modules and 10 routing keys as data. Question IDs reconcile 975/975. The 915 distributed answers omit exactly the 60 SAT pretests. Their rationales and distractors were checked in source.
+- Paper manifest SHA-256 `072564b87b53a722b1d037871c36fedf4683afe5bcd4e0812ae26682be74cfe7`. Verified all 1,034 BC/SAT entries. Screened the 60 plan/key JSON exports and all 524 PDFs, 2,111 pages with text. A4 and Letter each include 75 BC exam, 110 SAT exam, 42 BC study and 35 SAT study PDFs. Includes booklets, sheets, response space, reviews, routing, reference and tally outputs.
+- Independently recomputed 322/322 BC item or part and 735/735 SAT content digests against each form's `checks.yaml` under `reviews/calculus-bc` or `reviews/sat`. Used the field definitions at `tools/apcy/bc_items.py:1268`, `bc_frq.py:791` and `sat_items.py:1158`, the project's decimal-string convention and sorted compact NFC UTF-8 JSON (`tools/apcy/package.py:48–61`). All 735 SAT declarations were affirmative with nonempty statements and author names consistent with the records. BC identifies authors in its ledgers. The 115 BC and 172 SAT declared scenario entries all resolved in their own form namespaces in `registry/scenarios.yaml`. Study provenance is collection-level (`study-bc/README.md:13–23` and `study-sat/plan.md:3–6`). These checks establish traceability only.
+
+## Comparison inputs and method
+
+Page citations here are one-based **PDF** positions, including covers. Local copies of the two full-length PDFs and the public originals of the remaining named documents were read in memory. Only official document URLs were requested. No product content was transmitted.
+
+| Reference | Pages and sample coverage | SHA-256 |
+| --- | --- | --- |
+| [Calculus AB and BC CED](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-and-bc-course-and-exam-description.pdf), 2026 revision | All 230. PDF 208–229 includes 22 MCQs, four FRQs, key, alignment, models and scoring. | `fd571cdc252c24d33a75ed556ee20d9261ef1ad3dbb718d0caf78acecc8253ca` |
+| [Fall 2026 clarifications](https://apcentral.collegeboard.org/media/pdf/ap-calculus-ab-bc-course-and-exam-description-clarifications.pdf) | Both pages | `915d8bdfd3234810715848588e71197324addbc5e048c2a66a23a33be90124af` |
+| [Digital SAT Suite Assessment Framework](https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf), v4, September 2026 | All 245. PDF 61–77 and 90–110 include 15 Reading and Writing and 20 Math examples and explanations. Includes directions and reference pages 213–215 and essay sample 244–245. | `e1238b7840eb4c9af93a20e1bc415eafbf316b6a8adc6c131df5345ddca9549b` |
+
+All 12 distinct HTML sources returned HTTP 200. URL order and 12-hex SHA-256 prefixes of the extracted text on the review date follow. The BC technology source list overlaps the first list.
+
+- `specs/calculus/bc-draft.md:152–158` and `specs/calculus/bc-tech.md:84–87` — AB exam, BC exam, AB course, BC course, calculator policy. Respectively `0f98e776c1d1`, `a289e3a01e05`, `80ca2d245d40`, `d93ea26e97a3`, `aebc3b531cf0`.
+- `specs/sat/sources.md:9–16` — structure, domains, Reading and Writing, Math, student-produced responses, calculator policy, score meaning. Respectively `609305219ebb`, `7d418b8b7318`, `6410e25875b9`, `cbe2fd104ac9`, `bcb611eeba32`, `7406d0374f89`, `bfc15e2861ec`.
+
+### Reproduction notes
+
+1. Use Python 3.14 with bytecode writes disabled, PyYAML 6.0.4 safe decoding, static JSON decoding of the nested strings in the package wrappers and XML parsing without network resolution. Traverse all scalar values, including author annotations, alternatives, support, descriptions, answer instructions, criteria and scoring examples. Treat each source Markdown file, SVG text stream and paper PDF page as a unit. Use Poppler 26.09 `pdftotext` on stdin/stdout in default mode, also `-layout` for reference pages. Supplement the 477 reference pages with Tesseract 5.5.5 English OCR on 200 dpi grayscale renders of the 65 sample, scoring, directions and essay pages identified above. This includes image-based directions on Framework page 214. For HTML, remove script, style, noscript and template trees with lxml, collapse whitespace in space-joined text nodes, append one space and space-joined image alt values.
+2. Remove soft hyphens and zero-width spaces, normalize NFKC, case-fold and split into maximal ASCII letter or digit runs. Index every four-token window of each reference page or HTML text. Extend equal windows to both ends, retaining maximal consecutive matches and their positions. Coverage counts each product position once per reference page. Scan both subjects against all references. The main scan covered 94,219 units and 1,317,314 tokens, plus 19,268 export scalars and 238,563 tokens. Counts include repeat representations. Recheck literal sentences separately by collapsing whitespace only. Also repeat the sample search with numbers and single letters each replaced by a class marker to surface changed parameters.
+3. For reordered or fragmented matches, compute Sørensen–Dice as twice the size of the intersection of distinct token trigram sets divided by their combined sizes. Use each default-text reference page and each HTML document separately. Compare 975 tasks (passage, stem, part stems and options), 975 answer groups (solutions, rationales, distractors and part rubrics), 405 passage bodies without notes leads, 129 figure descriptions and 481 study segments. Join values in source order, omitting type, kind, ID and asset-path fields. Split study Markdown before level-two headings and numbered lettered level-three tasks. Two heading-only segments lack trigrams and remain covered by the whole-file scan. Also used overlapping 70-token windows at stride 35 with term-frequency/inverse-document-frequency cosine to select additional cases for inspection. Compare tasks in context, including data, reasoning, option construction and scoring. Compare tables by ordered digit runs in headers and rows, then inspect close multisets.
+4. Render source SVGs on white at width 600 with librsvg 2.62.4. For the sample comparisons use 72 dpi grayscale reference pages. Crop diagrams including axes and labels, excluding captions and formulas. Invert grayscale, trim to the bounds of ink at least 40/255, box-resample to 32 × 32 and correlate mean-centered pixels. For reproducibility the crop boxes below are left, top, right, bottom in page pixels from the top left.
+
+| PDF | Page and crop |
+| --- | --- |
+| CED | 209 (192,70,420,121), 210 (207,252,405,382), 211 (215,76,397,260), 212 (192,100,420,319), 213 (205,70,407,106), 214 (255,99,356,151), 216 (220,100,389,268), 217 (139,169,491,205), 218 (217,120,398,291) |
+| Framework | 64 (96,148,366,282), 91 (108,158,315,353), 102 (119,174,301,327), 103 (163,113,255,185), 110 (125,110,294,295) |
+| Framework 215 | (56,138,104,190), (121,138,183,191), (196,138,255,191), (268,138,333,191), (342,138,417,192), (425,128,493,193), (54,234,133,285), (149,230,215,286), (251,230,310,286), (334,226,392,285), (415,228,496,284) |
+
+## Remaining uncertainty and disposition
+
+No requested item ID, study source, staged BC/SAT question or answer module, or paper PDF was omitted from automated screening. Manual comparison was targeted. PDF reading order, mathematical glyphs, OCR, token boundaries and image crops can obscure matches or create accidental ones. Pixel comparison covered 25 selected sample and reference-panel regions. I did not exhaustively compare other reference illustrations, logos, dynamic web content or external media. I did not inspect every rendered page by eye, audit UI or engine code, compare the legacy subject, consult unlisted practice banks, reconstruct author sessions or independently validate answers. A different source edition or a paraphrase with little common vocabulary could change the result.
+
+Only this report was written. A second SHA-256 inventory of the 2,162 item, study, distribution and BC/SAT PDF files matched the initial inventory. Product files were unchanged. No builds, installations, repository operations, publication or fixes were performed. Route each blocker as a separate sanitized issue to independent clean sessions without reference content. Preserve prior evidence, renew affected content hashes, provenance, independent solves and editorial checks, restage and requalify affected app and paper outputs, and repeat the independent dirty-room comparison on the new frozen revision before closing the hold.
