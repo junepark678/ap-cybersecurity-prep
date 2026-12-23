@@ -32,45 +32,48 @@ passage:
   paragraphs:
   - A materials lab tests a thin coating meant to limit heat entering small greenhouses. Researchers
     apply the coating to half of a set of identical panels and leave the other half untreated. They
-    place all panels under the same lamp for twenty minutes. The coated panels warm more slowly
-    than the untreated panels. After the lamp is switched off, both groups cool at similar rates.
+    place all panels under the same lamp for twenty minutes. The groups start at the same temperature.
+    When the lamp is switched off, untreated panels are at 31°C and coated panels are at 26°C. Ten
+    minutes later, both groups have lost about 3°C.
 stem:
 - type: paragraph
   text: Which conclusion is best supported by the experiment?
 options:
-  A: The coating prevented any temperature change in the panels.
-  B: The coating slowed warming, with no clear cooling-rate difference.
-  C: Untreated panels cooled more slowly after the lamp was switched off.
-  D: The coating kept greenhouse crops warm on every night.
+  A: The lower temperature at shutoff may reflect a lower final level, with warming-rate differences still unclear.
+  B: The coated panels warmed more slowly, while their similar losses show no clear difference in cooling rate.
+  C: The coated panels may have cooled faster after shutoff, despite the similar temperature losses.
+  D: The groups appear to have warmed at similar rates, although the coated panels ended at a lower temperature.
 key: B
 support:
   quotes:
   - Researchers apply the coating to half of a set of identical panels and leave the other half
     untreated
-  - The coated panels warm more slowly than the untreated panels
-  - both groups cool at similar rates
+  - The groups start at the same temperature
+  - untreated panels are at 31°C and coated panels are at 26°C
+  - both groups have lost about 3°C
 rationale:
 - type: paragraph
   text: Choice B is correct. Identical panels were split into coated and untreated groups under
-    the same lamp. The coated panels warmed more slowly, while the groups' similar cooling rates
-    show no clear cooling difference. Similar rates do not prove identical rates or rule out a
-    small effect.
+    the same lamp and began at the same temperature. After the same heating period, untreated panels
+    reached 31°C while coated panels reached 26°C, supporting slower warming in the coated group.
+    Both groups then lost about 3°C over ten minutes, so the observations show no clear difference
+    in cooling rate; the similar losses do not prove the rates were identical.
 - type: paragraph
-  text: Choice A is incorrect. The coated panels warmed under the lamp and cooled after it was switched
-    off.
+  text: Choice A is incorrect. The equal starting temperatures, shared heating interval, and different
+    shutoff temperatures support a difference in warming; the readings do more than compare final levels.
 - type: paragraph
-  text: Choice C is incorrect. It claims untreated panels cooled more slowly, but the passage gives
-    no cooling-rate ordering; it reports only similar rates.
+  text: Choice C is incorrect. Both groups lost about 3°C in the same ten-minute interval, so the
+    observations do not support faster cooling by the coated panels.
 - type: paragraph
-  text: Choice D is incorrect. The experiment compared panels under a lamp, not nighttime temperatures
-    for crops.
+  text: Choice D is incorrect. With equal starting temperatures and the same heating interval, the
+    different shutoff readings support slower warming in the coated group.
 distractors:
 - option: A
-  error: overstates-effect
-  note: The coated panels warmed under the lamp and cooled after it was switched off.
+  error: confuses-final-level-with-rate
+  note: Equal starting temperatures and a shared heating interval mean the lower coated reading supports slower warming, not merely a lower final level.
 - option: C
   error: unsupported-comparison
-  note: The passage gives no cooling-rate ordering. Similar rates do not show that untreated panels cooled more slowly.
+  note: Both groups lost about 3°C during the same interval, which does not support faster cooling by the coated panels.
 - option: D
-  error: unsupported-generalization
-  note: The experiment compared panels under a lamp, not nighttime temperatures for crops.
+  error: misreads-warming-rate
+  note: Equal starting temperatures and different shutoff readings indicate different warming over the shared interval.

@@ -36,9 +36,9 @@ stem:
 - type: paragraph
   text: Which choice completes the text so that it conforms to the conventions of Standard English?
 options:
-  A: The survey map records the arches, the notebook lists later repairs.
-  B: The survey map records the arches; while the notebook lists later repairs.
-  C: The survey map records the arches while lists later repairs.
+  A: The survey map, records the arches, and the notebook lists later repairs.
+  B: The survey map records the arches the notebook lists later repairs.
+  C: Although the survey map records the arches and the notebook lists later repairs.
   D: The survey map records the arches, and the notebook lists later repairs.
 key: D
 support:
@@ -51,19 +51,18 @@ rationale:
   text: Choice D is correct. The two independent clauses are correctly joined by a comma and the
     coordinating conjunction and.
 - type: paragraph
-  text: Choice A is incorrect. The comma alone joins two independent clauses.
+  text: Choice A is incorrect. A comma separates the subject “The survey map” from its verb “records.”
 - type: paragraph
-  text: Choice B is incorrect. The semicolon is followed by a dependent while-clause, leaving no
-    main clause after it.
+  text: Choice B is incorrect. It places two independent clauses together without punctuation or a conjunction.
 - type: paragraph
-  text: Choice C is incorrect. The while-clause has no subject before lists.
+  text: Choice C is incorrect. Although introduces a dependent clause, so the choice has no independent main clause.
 distractors:
 - option: A
-  error: comma-splice
-  note: The comma alone joins two independent clauses.
+  error: comma-between-subject-and-verb
+  note: The comma incorrectly separates “The survey map” from its verb “records.”
 - option: B
-  error: semicolon-before-dependent-clause
-  note: The semicolon is followed by a dependent while-clause, leaving no main clause after it.
+  error: fused-sentence
+  note: Two independent clauses are joined without punctuation or a conjunction.
 - option: C
-  error: missing-subject
-  note: The while-clause has no subject before lists.
+  error: fragment
+  note: Although introduces a dependent clause, with no independent main clause to complete the sentence.
