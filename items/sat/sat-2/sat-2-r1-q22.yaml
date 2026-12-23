@@ -23,58 +23,55 @@ provenance:
   statement: "The passage and choices retain the authorship and edits recorded for this item; this shared direction was written for the bank by GPT-6 Luna for #517."
 fingerprint:
   task_shape: sentence-completion
-  concept: verb-form-from-sequence-and-subject-number
-  evidence_kind: event-timing-plus-subject-agreement
-  direction: select-form-fitting-both-cues
+  concept: present-passive-form-and-subject-number
+  evidence_kind: standing-policy-plus-nearest-subject-agreement
+  direction: select-present-passive-form
 passage:
   kind: text
   paragraphs:
-  - Marine biologists mapped eelgrass in two shallow coves, where loose sediment often covered
-    the bottom after storms and seedlings were scarce, while adult plants persisted where the seafloor
-    stayed firm. Before a second survey, technicians recalibrated every sensor. The comparison software
-    accepted only batches fully converted to a common scale, and analysis could begin only after
-    acceptance. By the time analysts began comparing the records, the measurements from the two coves
-    ______, allowing the team to separate changes in the readings from changes in the eelgrass.
+  - Marine biologists map eelgrass in two shallow coves, where loose sediment often covers the bottom
+    after storms and seedlings are scarce, while adult plants persist where the seafloor stays firm.
+    As a standing policy, technicians verify the units before the software includes the survey numbers
+    in its summary. Neither the corrected depths from the first survey nor the final measurement from
+    each of the two coves ______ in the software’s summary unless a technician has verified the units.
 stem:
 - type: paragraph
   text: "Select the option that completes the text in edited Standard English."
 options:
-  A: had been converted
-  B: was converted
-  C: have been converted
-  D: were being converted
+  A: is included
+  B: are included
+  C: including
+  D: have been included
 key: A
 support:
   quotes:
-  - Before a second survey, technicians recalibrated every sensor.
-  - accepted only batches fully converted to a common scale, and analysis could begin only after
-    acceptance
-  - By the time analysts began comparing the records
-  - the measurements from the two coves
-  convention: past-perfect-tense-and-subject-verb-agreement
+  - technicians verify the units before the software includes the survey numbers in its summary
+  - Neither the corrected depths from the first survey nor the final measurement from each of the two coves
+  convention: present-passive-and-nearest-subject-agreement
 rationale:
 - type: paragraph
-  text: Choice A is correct. The plural subject “measurements” takes “had been converted,” and the conversion
-    happened before analysts began comparing records, because the software accepted only fully converted
-    batches and analysis could start only after acceptance. The past perfect marks that earlier completed action. Both
-    the subject number and the event sequence matter.
+  text: Choice A is correct. The sentence states a standing present-day policy in which a technician verifies
+    the units before the software includes the numbers in its summary. In the compound subject joined
+    by “neither … nor,” the subject nearest the blank is the singular noun “measurement,” so the
+    singular present passive “is included” agrees. “Corrected depths” is farther from the verb and
+    does not control agreement.
 - type: paragraph
-  text: Choice B is incorrect. “Was” is singular and does not agree with the plural subject “measurements,”
-    even though its simple past tense could describe the earlier conversion.
+  text: Choice B is incorrect. “Are included” is plural, but the nearest subject, “measurement,” is
+    singular; the singular noun phrase “each … cove” confirms that number.
 - type: paragraph
-  text: Choice C is incorrect. “Have been converted” is plural, but the present perfect does not fit an action
-    completed before the past comparison.
+  text: Choice C is incorrect. “Including” is a participle and cannot serve as the finite verb needed
+    to state what the software does under this policy.
 - type: paragraph
-  text: Choice D is incorrect. “Were being converted” agrees with “measurements” but is past progressive,
-    describing conversion still under way. The software's acceptance rule establishes that conversion had
-    to be complete before analysis began, so the past perfect is required.
+  text: Choice D is incorrect. “Have been included” is plural and present perfect; the singular nearest
+    subject requires “is,” and the sentence describes a standing present-day policy rather than a
+    completed action tied to a past time.
 distractors:
 - option: B
-  error: singular-verb-with-plural-subject
-  note: “Was” is singular, while the subject “measurements” is plural.
+  error: plural-verb-with-singular-nearest-subject
+  note: In a “neither … nor” compound subject, “measurement” is nearest the verb and is singular, so “are included” does not agree.
 - option: C
-  error: present-perfect-breaks-sequence
-  note: The comparison is in the past, so the earlier conversion requires past perfect rather than present perfect.
+  error: nonfinite-participle
+  note: “Including” is not a finite verb and cannot complete the clause.
 - option: D
-  error: past-progressive-misses-prior-completion
-  note: “Were being converted” has plural agreement but describes conversion under way; the software accepted a batch only after conversion was complete, before analysis began.
+  error: plural-present-perfect-with-singular-subject
+  note: “Have been included” is plural and present perfect; the nearest subject “measurement” is singular and the policy is stated in the present.
