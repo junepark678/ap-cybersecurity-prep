@@ -1,4 +1,48 @@
-# Static development app
+# Practice Exam app guide
+
+The production desktop app is a Linux x86-64 AppImage. It contains 15
+selectable forms in this order: five legacy cybersecurity forms, five
+Calculus BC forms, then five SAT forms. Calculus AB is not included. This is
+an integrated production release guide. Release and packaging approval are
+maintained separately from this user guide.
+
+On Home, choose a form and select **Choose**. Enter a name or alias, select
+standard time, time and a half, or untimed, and press **Begin**. Practice mode
+starts on and permits an early finish during a timed sitting. Turn it off to
+require timed sections to run to expiry. Untimed always allows an early
+finish. Read the directions and select **Start** to begin. The clock continues
+while the app is closed. Return with **Resume**.
+
+At Results, review multiple-choice answers and self-score written responses
+against the supplied criteria. Written responses are not scored automatically.
+All scoring and timing are practice aids. They do not provide official scores,
+cut scores, or predictions.
+
+Attempts are saved on this device. Use **Export** on Home before moving
+devices or changing installations, and keep the JSON file private. Import an
+export to restore it with the same form version. Malformed or unsupported
+exports cannot be restored. Readable attempts for a changed or unavailable
+form can be exported as recovery files, but cannot be resumed unless that
+exact version is available. An export is not a general backup of app settings.
+
+The built-in graph is a local aid for practice. Its sampler may not show every
+feature at every zoom level, and some expressions are unsupported. Verify
+important results independently.
+
+To print, use the [legacy pilot instructions](../#print-the-pilot), the
+[Calculus BC study plan](../study-bc/plan.md), or the
+[SAT study plan](../study-sat/plan.md). The older draft and study print files
+are not print versions of the five new Calculus BC or SAT app forms.
+For project and third-party notices, see [NOTICE.md](../NOTICE.md) and the
+bundled notices under **Help** in the app.
+
+## Legacy app testing and development
+
+The sections below retain the established instructions for the legacy five
+form app and its development fixtures. They describe repository checks and
+qualification evidence, not user steps for the integrated 15-form release.
+The older generated question-count blocks elsewhere in the repository also
+describe the legacy material only.
 
 This folder builds a static browser app from the committed fixture packages. Run `pnpm install --frozen-lockfile`, `pnpm gen`, `pnpm build`, then open `dist/index.html` directly in Chromium. Home lists the 8 and 60 question development fixtures; Choose and Setup start a sitting of Section I in the exam frame.
 
