@@ -86,12 +86,16 @@ def test_current_draft_and_review_history(form: str) -> None:
     _review_history(ledger, base / "editorial")
 
 
-def test_sat2_checked_form_is_complete_and_current() -> None:
+@pytest.mark.parametrize("form", ["sat-2", "sat-3", "sat-4", "sat-5"])
+def test_checked_form_is_complete_and_current(form: str) -> None:
     from sat_checked_forms import checked_drafts
 
-    ledger = checked_drafts("sat-2")
-    items, errors = sat_items.load_form_items(checks.ITEMS_ROOT, "sat-2")
+    ledger = checked_drafts(form)
+    items, errors = sat_items.load_form_items(checks.ITEMS_ROOT, form)
     assert not errors
     assert {row["item"] for row in ledger["rows"]} == set(items)
     assert {row["status"] for row in ledger["rows"]} == {"checked"}
-    assert all(len(row["solves"]) == 2 for row in ledger["rows"])
+    for row in ledger["rows"]:
+        assert len(row["solves"]) == 2
+        assert len({solve["solver"]["line"] for solve in row["solves"]}) == 2
+        assert all(solve["blind"] and solve["sealed_sha256"] for solve in row["solves"])
