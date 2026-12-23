@@ -21,7 +21,7 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for #517.
 fingerprint:
   task_shape: historical-evidence-account
   concept: limits-of-port-queue-evidence
@@ -39,7 +39,7 @@ passage:
     how much trade the strike stopped.'
 stem:
 - type: paragraph
-  text: Which choice best states the central idea of the passage?
+  text: What conclusion about the ship lists does the passage support?
 options:
   A: The port office designed its lists to conceal the strike’s effect from newspaper readers.
   B: The newspaper’s account was accurate because every queued ship had been stopped by strikers.

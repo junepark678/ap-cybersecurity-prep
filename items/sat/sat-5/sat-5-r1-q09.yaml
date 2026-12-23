@@ -21,7 +21,7 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for #517.
 fingerprint:
   task_shape: rehearsal-narrative
   concept: interpreting-performance-note
@@ -38,7 +38,7 @@ passage:
     run, though it made the scene longer.'
 stem:
 - type: paragraph
-  text: Which choice best states the central idea of the passage?
+  text: What central idea emerges from the actor’s response to the rehearsal?
 options:
   A: The grandfather wrote the play to criticize the town’s theater.
   B: The actor removes the innkeeper scene because its humor depends on a longer performance.
