@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -63,6 +63,56 @@ test('allows a non-release profile id used only in a string comparison', async t
   t.after(() => rm(root, { recursive: true, force: true }));
   await writeFile(path.join(root, 'index.html'), '<script src="./app.js"></script>');
   await writeFile(path.join(root, 'app.js'), 'if (profile === "sat/1") useSatRouting();');
+  const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('derives newly registered profiles from source and rejects a directly imported profile JSON', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'release profile source-'));
+  const registered = fileURLToPath(new URL('../../profiles/lab', import.meta.url));
+  // Registration follows profiles/<id>.json; use the slash ID path expected by the generator.
+  const profilePath = path.join(registered, '1.json');
+  const existing = fileURLToPath(new URL('../../profiles/fixture-branch/1.json', import.meta.url));
+  const profile = JSON.parse(await readFile(existing, 'utf8'));
+  profile.id = 'lab/1';
+  await mkdir(registered, { recursive: true });
+  await writeFile(profilePath, JSON.stringify(profile));
+  t.after(async () => {
+    await rm(profilePath, { force: true });
+    await rm(registered, { recursive: true, force: true });
+  });
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'index.html'), '<script src="./app.js"></script>');
+  const entry = path.join(root, 'entry.js');
+  await writeFile(entry, `import profile from ${JSON.stringify(profilePath)} with { type: 'json' };\nconsole.log(profile);\n`);
+  await build({ entryPoints: [entry], outfile: path.join(root, 'app.js'), bundle: true, format: 'iife', target: 'es2020', minify: true });
+  const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /development profile in release: lab\/1/);
+});
+
+test('rejects a profile-shaped object whose development ID comes from a variable', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'release profile variable-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'index.html'), '<script src="./app.js"></script>');
+  await writeFile(path.join(root, 'app.js'), [
+    `const profileId = 'sat/1';`,
+    `const profile = {id: profileId, subjects: [], scoring: 'test', policies: {}};`
+  ].join('\n'));
+  const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
+  assert.equal(result.status, 1, result.stdout);
+  assert.match(result.stderr, /development profile in release: sat\/1/);
+});
+
+test('ignores unrelated IDs and ternary values that mention a development profile', async t => {
+  const root = await mkdtemp(path.join(os.tmpdir(), 'release profile unrelated-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(path.join(root, 'index.html'), '<script src="./app.js"></script>');
+  await writeFile(path.join(root, 'app.js'), [
+    `const label = {id: 'sat/1', label: 'SAT'};`,
+    `const id = active ? 'lab/1' : 'cyber/1';`,
+    `const choice = {id: active ? 'lab/1' : 'cyber/1', label: 'profile'};`
+  ].join('\n'));
   const result = spawnSync(process.execPath, [script, root], { encoding: 'utf8' });
   assert.equal(result.status, 0, result.stderr);
 });
