@@ -81,7 +81,7 @@ export_source() {
   git -C "$ROOT" ls-files -z -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures \
     | tar -C "$ROOT" --null -T - -cf - | tar -C "$CACHE/src" -xf -
   git -C "$ROOT" rev-parse HEAD > "$CACHE/src/REVISION"
-  git -C "$ROOT" diff --name-only HEAD -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures > "$CACHE/src/CHANGED"
+  git -C "$ROOT" status --porcelain=v1 --untracked-files=all > "$CACHE/src/CHANGED"
 }
 
 step_web() {
@@ -327,7 +327,7 @@ step_evidence() {
   matrix=${APCY_DESKTOP_MATRIX:-$(cat "$CACHE/matrix/latest")}
   commit=$(git -C "$ROOT" rev-parse HEAD)
   lock=$(git -C "$ROOT" show "$commit:app/scripts/desktop-alpine/apk.lock" | sha256sum | cut -d' ' -f1)
-  git -C "$ROOT" diff --quiet HEAD -- app schemas profiles blueprints/calculus-bc/strands.yaml NOTICE.md exams/released.yaml exams/fixtures || {
+  [ -z "$(git -C "$ROOT" status --porcelain=v1 --untracked-files=all)" ] || {
     echo "release evidence requires the clean reviewed checkout" >&2; return 1;
   }
   "${NODE_BIN:-node}" "$HERE/release-evidence.mjs" "$CACHE" "$matrix/fedora45-release" "$destination" "$commit" "$lock" "$INPUTS_SHA"

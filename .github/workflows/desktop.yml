@@ -4,7 +4,17 @@ on:
   pull_request:
     paths:
       - 'app/**'
+      - 'items/**'
+      - 'schemas/**'
+      - 'profiles/**'
+      - 'reviews/**'
+      - 'tools/apcy/**'
       - 'tools/desktop-linux.sh'
+      - 'blueprints/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'exams/**'
+      - 'registry/**'
       - 'NOTICE.md'
       - '.github/workflows/desktop.yml'
   push:
