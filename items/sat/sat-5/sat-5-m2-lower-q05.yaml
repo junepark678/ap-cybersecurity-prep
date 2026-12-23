@@ -24,44 +24,44 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: contextual-rational-equation
-  concept: rate-equation
+  task_shape: contextual-quadratic-equation
+  concept: quadratic-area-equation
   evidence_kind: contextual-equation
   direction: find-variable
 stem:
 - type: paragraph
-  text: A car travels 154 miles at a constant speed of x miles per hour and takes 14 hours. What is the value of x?
+  text: A rectangular banner is x feet wide and 2 feet longer than it is wide. Its area is 63 square feet, so x(x+2)=63. What is the banner's width, x, in feet?
 rationale:
 - type: paragraph
-  text: Choice A is correct. Distance equals rate times time, so 154 = 14x. Dividing by 14 gives x = 11 miles per hour; equivalently, 154/x = 14.
+  text: Choice A is correct. The banner's length is x+2 feet, so its area is x(x+2)=63. Factoring gives (x−7)(x+9)=0; since a width must be positive, x=7 feet.
 - type: paragraph
-  text: 'Choice B is incorrect. Uses the 14-hour travel time as the speed, without solving the rate equation.'
+  text: 'Choice B is incorrect. Gives 9 feet, the banner length, instead of its width.'
 - type: paragraph
-  text: 'Choice C is incorrect. Rounds the 14-hour time down to 10 hours, then rounds 154 ÷ 10 = 15.4 to 15 mph.'
+  text: 'Choice C is incorrect. Treats the area as 2x=63, giving x=31.5, and does not use the rectangular dimensions.'
 - type: paragraph
-  text: Choice D is incorrect. Reports the distance traveled, 154 miles, as the speed in miles per hour.
+  text: Choice D is incorrect. Subtracts 2 from 63 as if x+2=63, without using area as a product.
 distractors:
 - option: C
-  error: rounds-time-to-ten
-  note: Rounds the 14-hour time down to 10 hours, then rounds 154 ÷ 10 = 15.4 to 15 mph.
+  error: treats-area-as-twice-width
+  note: Treats the area as 2x=63, giving x=31.5, and does not use the rectangular dimensions.
 - option: D
-  error: reports-distance-as-speed
-  note: Reports the distance traveled, 154 miles, as the speed in miles per hour.
+  error: subtracts-length-difference-from-area
+  note: Subtracts 2 from 63 as if x+2=63, without using area as a product.
 - option: B
-  error: uses-time-as-speed
-  note: Uses the 14-hour travel time as the speed, without solving the rate equation.
-skeleton: Solve a contextual rate equation for the unknown speed.
+  error: reports-length-instead-of-width
+  note: Gives 9 feet, the banner length, instead of its width.
+skeleton: Model the area of a rectangle with a nonlinear equation and find its positive width.
 params:
-  distance: 154
-  time: 14
-task: What is the value of x?
+  difference: 2
+  area: 63
+task: What is the banner's width, x, in feet?
 bindings:
 - in: stem
   at: '0'
-  text: A car travels <<distance>> miles at a constant speed of x miles per hour and takes <<time>> hours. What is the value of x?
+  text: A rectangular banner is x feet wide and <<difference>> feet longer than it is wide. Its area is <<area>> square feet, so x(x+<<difference>>)=<<area>>. What is the banner's width, x, in feet?
 options:
-  A: '11'
-  B: '14'
-  C: '15'
-  D: '154'
+  A: '7.0'
+  B: '9.0'
+  C: '31.5'
+  D: '61.0'
 key: A
