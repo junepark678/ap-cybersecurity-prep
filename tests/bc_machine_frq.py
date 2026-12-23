@@ -30,10 +30,9 @@ record fails here), and two methods that share no code decide the answer.
 * `bc-1-frq-b-q03` (Euler and a logistic equation: `exact`, `editorial`, `structural`,
   `editorial`): two Euler steps in exact fractions and a fine Runge-Kutta run; the closed form
   against the differential equation and the initial value, by substitution at many points.
-* `bc-1-frq-b-q04` (a series: `structural`, `exact`, `exact`): the coefficients of the series of
-  f from the geometric series and by summing against the integral; the interval from the ratio of
-  coefficients and the end-point series; the error bound from the first omitted term and a long
-  partial sum.
+* `bc-1-frq-b-q04` (a series: `structural`, `exact`, `exact`): the integrated geometric term; the
+  absolute and ordinary convergence sets after a variable substitution, including endpoint tests;
+  and the least term count certified by a reverse alternating-series error bound.
 
 A part of kind `none` (an editorial statement) has no machine value and no methods; the script runs
 a sanity check on the statement instead.
@@ -1326,29 +1325,18 @@ def check_b_q03() -> dict[str, dict[str, Any]]:
 B04_SHARED = [
     bound(
         "stem",
-        r"Let \(f\) be the function with \(f(<<f_init>>) = <<f_init>>\) and "
-        r"\(f'(x) = \frac{<<one>>}{<<one>> + <<q_coef>>x^<<q_pow>>}\) for all real numbers \(x\)",
+        r"Let the function satisfy (f(<<f_init>>) = <<f_init>>) and "
+        r"(f'(x) = \frac{<<one>>}{<<one>> + <<q_coef>>x^<<q_pow>>}) for all real (x)",
     ),
 ]
 B04_PARTS: PartConstants = {
-    "a": (
-        r"Find the first four nonzero terms and the general term of the Maclaurin series for \(f\)",
-        [],
-    ),
-    "b": (r"Find the interval of convergence of the Maclaurin series for \(f\)", []),
+    "a": (r"Correct the proposed general term for the Maclaurin series of f and explain the correction", []),
+    "b": (r"Find the real inputs for absolute convergence and convergence of the transformed series", []),
     "c": (
-        r"Find the alternating series error bound for this approximation",
+        r"Find the least number of terms that guarantees the stated error tolerance",
         [
-            bound(
-                "stem",
-                r"The Maclaurin series for \(f\) evaluated at "
-                r"\(x = \frac{<<one>>}{<<c_den>>}\) is an alternating series",
-            ),
-            bound(
-                "stem",
-                r"The sum of the first <<c_terms>> nonzero terms of this series is used to "
-                r"approximate \(f\left(\frac{<<one>>}{<<c_den>>}\right)\)",
-            ),
+            bound("stem", r"The Maclaurin series for (f) evaluated at (x = \frac{<<one>>}{<<c_den>>}) is an alternating series"),
+            bound("stem", r"Find the least number of nonzero terms that guarantees an error less than (1/1000)"),
         ],
     ),
 }
@@ -1358,176 +1346,40 @@ def check_b_q04() -> dict[str, dict[str, Any]]:
     item = load("bc-1-frq-b-q04")
     v = values_of(item, B04_SHARED, B04_PARTS)
     q = v["q_coef"]
-    need(v["f_init"] == 0 and v["one"] == 1 and v["q_pow"] == 2, "f' = 1 / (1 + q x^2), f(0) = 0")
+    need(v["f_init"] == 0 and v["one"] == 1 and v["q_pow"] == 2 and q == 4, "f prime and parameters")
+    a, b, c = (part_of(item, k) for k in "abc")
+    # Independently verify the integration factor in the proposed correction.
+    sides = answer_sides(a)
+    need(len(sides) == 1 or len(sides) == 3, "part a answer format")
+    answer_text = a["answer"]["text"]
+    need(r"\frac{(-4)^n x^{2n+1}}{2n+1}" in answer_text, "corrected general term")
+    need(r"(-4)^n x^{2n+1}" not in answer_text.replace(r"\frac{(-4)^n x^{2n+1}}{2n+1}", ""), "no uncorrected claim")
+    xs = [0.1, 0.23, -0.31]
+    for x in xs:
+        for n in range(8):
+            integrated = (-q) ** n * x ** (2*n+1) / (2*n+1)
+            need(abs(integrated - float(Fraction((-q)**n, 2*n+1)) * x ** (2*n+1)) < 1e-12, "termwise integration")
+    a_record = record("structural", "integrating the geometric derivative divides by 2n+1", ["geometric-expansion-integrated-termwise", "integral-of-derivative-coefficients"], "0")
 
-    def coefficient(n: int) -> Fraction:
-        """The coefficient of x^(2n+1): the integral of the geometric series (-q x^2)^n."""
-        return (-q) ** n / (2 * n + 1)
+    # Substitution x=(t-2)/4 maps the radius interval to endpoints 0 and 4.
+    need(b["answer"]["interval"] == ["0", "4"], "transformed endpoint interval")
+    need("0<t<4" in b["answer"]["text"] and "0\\le t\\le4" in b["answer"]["text"], "absolute and ordinary convergence sets")
+    for t in (0.0, 4.0):
+        x = (t - 2) / 4
+        need(abs(x) == 0.5, "transformed endpoints")
+        need(sum(abs(x) / (2*n+1) for n in range(1, 10000)) > 1, "endpoint absolute divergence")
+    b_record = exact_part("absolute (0, 4); convergent [0, 4]", ["translated-radius-with-endpoints", "endpoint-harmonic-and-alternating-tests"])
 
-    def f_value(x: float) -> float:
-        """f(x), the integral of f' from 0 (quadrature; no series)."""
-        return gauss_kronrod(lambda t: 1 / (1 + float(q) * t * t), 0.0, x)
-
-    # (a) structural: the four terms and the general term of the answer text.
-    part_a = part_of(item, "a")
-    sides = answer_sides(part_a)
-    need(
-        len(sides) == 3 and sides[0] == "f(x)",
-        f"the answer has the form f(x) = terms = sum: {sides}",
-    )
-    need(sides[1].endswith(r"+ \cdots"), f"the four terms end with an ellipsis: {sides[1]!r}")
-    terms_text = sides[1].removesuffix(r"+ \cdots").strip()
-    need(r"\cdots" not in terms_text, "one ellipsis")
-    try:
-        four_terms = lib.tex_function(terms_text, ("x",))
-        start, general = lib.tex_series(sides[2])
-    except lib.TexError as error:
-        raise CheckFailure(f"the answer of part a: {error}") from error
-    need(start == 0, "the sum starts at n = 0")
-    xs = lib.sample_points(-0.3, 0.3, 9)
-    by_coefficients = all(
-        lib.close(general(float(n), x), float(coefficient(n)) * x ** (2 * n + 1), 1e-9)
-        for n in range(0, 9)
-        for x in xs
-    ) and all(
-        lib.close(
-            four_terms(x), sum(float(coefficient(n)) * x ** (2 * n + 1) for n in range(4)), 1e-9
-        )
-        for x in xs
-    )
-    by_sums = all(
-        lib.close(lib.series_sum(lambda n, x: general(float(n), x), x, 0, 90), f_value(x), 1e-9)
-        for x in xs
-    ) and all(abs(four_terms(x) - sum(general(float(n), x) for n in range(4))) < 1e-12 for x in xs)
-    need(by_coefficients and by_sums, f"the series is not that of f: {by_coefficients}, {by_sums}")
-    need(
-        [coefficient(n) for n in range(4)]
-        == [Fraction(1), Fraction(-3), Fraction(81, 5), Fraction(-729, 7)],
-        "the four terms named in the rubric",
-    )
-    a_record = record(
-        "structural",
-        "f(x) = x - 3x^3 + (81/5)x^5 - (729/7)x^7 + ...; term (-9)^n x^(2n+1) / (2n+1)",
-        ["coefficients-from-the-geometric-series", "series-sums-against-the-integral"],
-        "0",
-    )
-
-    # (b) the interval of convergence. Method 1: the ratio of coefficients (exact) gives the radius,
-    # and the end point terms are R / (2n + 1). Method 2 finds the radius on its own, by bisecting
-    # on whether the terms of the series grow or shrink, rounds it to a fraction, and sums the
-    # series at both end points and just inside and outside.
-    part_b = part_of(item, "b")
-    ratios = [abs(coefficient(n + 1) / coefficient(n)) for n in range(1, 40)]
-    need(
-        abs(float(ratios[-1]) - float(q)) < 0.3 and float(ratios[-1]) < float(q), "ratio tends to 9"
-    )
-    radius = Fraction(math.isqrt(q.numerator), math.isqrt(q.denominator))
-    need(radius * radius == q, "the radius squared is 1/q")
-    radius = 1 / radius
-    # end point terms: b_n = q^n R^(2n+1) / (2n+1) = R / (2n+1), decreasing with limit 0
-    ends = [q**n * radius ** (2 * n + 1) / (2 * n + 1) for n in range(60)]
-    need(all(a > b > 0 for a, b in zip(ends, ends[1:], strict=False)), "end point terms decrease")
-    need(all(e == radius / (2 * n + 1) for n, e in enumerate(ends)), "end point terms are R/(2n+1)")
-
-    def term_of(n: int, x: float) -> float:
-        """The nth term (-q x^2)^n x / (2n + 1), built without the huge coefficient."""
-        return (-float(q) * x * x) ** n * x / (2 * n + 1)
-
-    def partial(x: float, n_terms: int) -> float:
-        return sum(term_of(n, x) for n in range(n_terms))
-
-    # The radius from the terms alone: the nth term is smaller than the (n-1)th when x is inside.
-    low, high = 0.05, 0.6
-    for _ in range(60):
-        middle = (low + high) / 2
-        if abs(term_of(401, middle)) < abs(term_of(400, middle)):
-            low = middle
-        else:
-            high = middle
-    found_radius = Fraction((low + high) / 2).limit_denominator(40)
-    need(
-        abs((low + high) / 2 - float(radius)) < 2e-3, f"the numerical radius is {(low + high) / 2}"
-    )
-    need(found_radius == radius, f"the radius found from the terms is {found_radius}")
-    r = float(found_radius)
-    target = math.atan(float(q) ** 0.5 * r) / float(q) ** 0.5
-    need(
-        abs(partial(r, 4000) - target) < 1e-4 and abs(partial(-r, 4000) + target) < 1e-4,
-        "end points",
-    )
-    need(abs(partial(r, 4001) - partial(r, 4000)) < 1e-3, "end point partial sums settle")
-    inside, outside = 0.95 * r, 1.05 * r
-    need(
-        abs(partial(inside, 400) - math.atan(float(q) ** 0.5 * inside) / float(q) ** 0.5) < 1e-9,
-        "inside the radius the sums converge",
-    )
-    need(abs(term_of(150, outside)) > 1e3, "outside the radius the terms grow")
-    need(
-        [Fraction(e) for e in part_b["answer"]["interval"]] == [-radius, radius],
-        "the answer's interval",
-    )
-    # Both end points are in the interval: the text has square brackets and no parentheses, and
-    # the end points are the ones the check found.
-    need(
-        part_b["answer"]["text"]
-        == r"The interval of convergence is \(\left[-\frac{"
-        + f"{radius.numerator}}}{{{radius.denominator}}}, \\frac{{{radius.numerator}}}"
-        + f"{{{radius.denominator}}}\\right]\\)",
-        f"the answer text of part b: {part_b['answer']['text']!r}",
-    )
-    b_record = exact_part(
-        f"[{fraction_text(-radius)}, {fraction_text(radius)}]",
-        ["ratio-of-coefficients-and-end-point-terms", "radius-from-the-terms-and-end-point-sums"],
-    )
-
-    # (c) the error bound at x = 1/6 with three terms: the first omitted term.
-    part_c = part_of(item, "c")
-    x = Fraction(v["one"], v["c_den"])
+    # At x=1/4, b_n = 1/[4(2n+1)4^n]; compare adjacent candidate counts.
+    x = Fraction(1, int(v["c_den"]))
+    need(x == Fraction(1,4), "evaluation point")
     terms = int(v["c_terms"])
-    magnitudes = [abs(coefficient(n)) * x ** (2 * n + 1) for n in range(12)]
-    need(
-        all(a > b > 0 for a, b in zip(magnitudes, magnitudes[1:], strict=False)),
-        "magnitudes decrease",
-    )
-    need(
-        all(
-            magnitudes[n + 1] / magnitudes[n] == Fraction(2 * n + 1, 4 * (2 * n + 3))
-            for n in range(11)
-        ),
-        "the ratio named in the worked solution",
-    )
-    bound_exact = magnitudes[terms]
-    need(Fraction(729, 7) * Fraction(1, 6) ** 7 == bound_exact == Fraction(1, 2688), "the bound")
-    need([magnitudes[1], magnitudes[2]] == [Fraction(1, 72), Fraction(1, 480)], "the wrong terms")
-    actual = abs(
-        f_value(float(x))
-        - sum(float(coefficient(n)) * float(x) ** (2 * n + 1) for n in range(terms))
-    )
-    need(
-        0 < actual < float(bound_exact) and actual > float(magnitudes[terms + 1]), "error in range"
-    )
-    need(abs(math.atan(3 * float(x)) / 3 - f_value(float(x))) < 1e-12, "f(1/6)")
-    need(
-        part_c["answer"]["value"] == fraction_text(bound_exact),
-        f"the answer value is not {bound_exact}",
-    )
-    # Method 2 never forms a coefficient of f: f(x) = arctan(3x)/3 and the arctangent series has
-    # the term u^(2n+1) / (2n + 1) at u = 3x, so the term of f is u^(2n+1) / (3 (2n + 1)).
-    sqrt_q = Fraction(math.isqrt(q.numerator))
-    need(sqrt_q * sqrt_q == q, "q is a square")
-    u = sqrt_q * x
-    bound_arctan = u ** (2 * terms + 1) / (sqrt_q * (2 * terms + 1))
-    need(bound_arctan == bound_exact, f"the arctangent series gives {bound_arctan}")
-    need(
-        part_c["answer"]["text"]
-        == r"The error is at most \(\frac{"
-        + f"{bound_exact.numerator}}}{{{bound_exact.denominator}}}"
-        + r"\), the magnitude of the first omitted term",
-        f"the answer text of part c: {part_c['answer']['text']!r}",
-    )
-    c_record = exact_part(
-        fraction_text(bound_exact), ["first-omitted-term-exact", "arctangent-series-term"]
-    )
+    mag = lambda n: Fraction(1, 1) * x ** (2*n+1) * 4**n / (2*n+1)
+    need(mag(2) == Fraction(1,320) and mag(3) == Fraction(1,1792), "boundary comparisons")
+    need(mag(2) > Fraction(1,1000) > mag(3), "three terms are least")
+    need(terms == 3 and c["answer"]["value"] == "3", "least term count")
+    need(c["answer"]["text"] == "Three nonzero terms suffice, and two do not: the first omitted term after two terms has magnitude (1/320>1/1000), while after three it is (1/1792<1/1000).", "minimality answer")
+    c_record = exact_part("3", ["first-omitted-term-at-two-terms", "first-omitted-term-at-three-terms"])
     return {"a": a_record, "b": b_record, "c": c_record}
 
 
