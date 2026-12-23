@@ -24,46 +24,44 @@ provenance:
     from general mathematical knowledge; no published, practice or public-domain item was consulted, quoted
     or adapted.
 fingerprint:
-  task_shape: isolate-linear-inequality
+  task_shape: solve-linear-inequality-fractional-boundary
   concept: inverse-operations
   evidence_kind: symbolic-inequality
   direction: solve-for-variable
 stem:
 - type: paragraph
-  text: Solve the inequality 3x + 6 ≤ 21. What is the solution?
+  text: Solve the inequality 4x − 3 > 3. What is the solution?
 rationale:
 - type: paragraph
-  text: 'Choice D is correct. Subtract 6 from both sides to get 3x ≤ 15. Divide by positive 3, so the
-    direction stays the same: x ≤ 5.'
+  text: Choice D is correct. Add 3 to both sides to get 4x > 6, then divide by positive 4 to obtain x > 3/2. The endpoint is excluded because the original inequality is strict. For example, x = 2 satisfies it and x = 1 does not.
 - type: paragraph
-  text: Choice A is incorrect. After subtracting 6, reports the coefficient 3 as the bound for x instead of dividing 15 by 3.
+  text: Choice A is incorrect. Reverses the inequality even though division is by positive 4.
 - type: paragraph
-  text: Choice B is incorrect. Reverses the inequality despite dividing by a positive number.
+  text: Choice B is incorrect. Divides 6 by 2 rather than by the coefficient 4, giving the integer endpoint 3.
 - type: paragraph
-  text: Choice C is incorrect. Subtracts 6 to obtain 3x ≤ 15, then treats the right side as the bound
-    for x.
+  text: Choice C is incorrect. Uses the correct fractional boundary but includes equality despite the strict inequality.
 distractors:
 - option: A
-  error: reports-coefficient-as-bound
-  note: After subtracting 6, reports the coefficient 3 as the bound for x instead of dividing 15 by 3.
-- option: B
   error: reverses-direction
-  note: Reverses the inequality despite dividing by a positive number.
+  note: Reverses the inequality even though division is by positive 4.
+- option: B
+  error: divides-by-wrong-coefficient
+  note: Divides 6 by 2 rather than by the coefficient 4, giving the integer endpoint 3.
 - option: C
-  error: omits-division
-  note: Subtracts 6 to obtain 3x ≤ 15, then treats the right side as the bound for x.
+  error: includes-excluded-endpoint
+  note: Uses the correct fractional boundary but includes equality despite the strict inequality.
 skeleton: Isolate the variable in a linear inequality and preserve the inequality direction.
 params:
-  a: 3
-  b: 6
-  c: 21
+  a: 4
+  b: 3
+  c: 3
 task: What is the solution?
 bindings:
 - in: stem
-  text: Solve the inequality <<a>>x + <<b>> ≤ <<c>>. What is the solution?
+  text: Solve the inequality <<a>>x − <<b>> > <<c>>. What is the solution?
 options:
-  A: x ≤ 3
-  B: x ≥ 5
-  C: x ≤ 15
-  D: x ≤ 5
+  A: x < 3/2
+  B: x > 3
+  C: x ≥ 3/2
+  D: x > 3/2
 key: D
