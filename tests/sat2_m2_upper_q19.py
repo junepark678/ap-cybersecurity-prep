@@ -72,7 +72,7 @@ def q19():
         f"(1−{drained}/{denominator}) ÷ {lpg}={answer}",
         ["solve the time and weighted-volume relations",
          "apply drain and conversion in either order"],
-        [answer],
+        [],
     )
 
 
@@ -136,7 +136,7 @@ def q20():
             "infer dimensions and radius from the vertical clearance",
             "check the radius independently with the horizontal clearance",
         ],
-        [answer],
+        [],
     )
 
 
@@ -199,7 +199,7 @@ def q21():
         "exact",
         f"{lower}≤x<{upper}; integers={integers}; count={answer}",
         ["solve both bounds then count", "test the inclusive and strict endpoints"],
-        [answer],
+        [],
     )
 
 
@@ -258,7 +258,7 @@ def q22():
             "infer positive shift then translate both roots",
             "expand then use the negative linear-to-leading ratio",
         ],
-        [answer],
+        [],
     )
 
 

@@ -262,7 +262,7 @@ def q13(item: dict[str, Any] | None = None) -> dict[str, Any]:
         "exact",
         f"y-product = m²(x₁x₂)+mb(x₁+x₂)+b²={answer}",
         ["solve intersection quadratic", "apply Vieta to transformed y-values"],
-        [answer],
+        [],
     )
 
 
@@ -328,6 +328,10 @@ def records() -> dict[str, dict[str, Any]]:
 
 def test_real_items():
     assert set(records()) == {f"sat-2-m2-upper-q{i}" for i in range(10, 15)}
+
+
+def test_q13_choice_record_has_no_entry_accepted_forms():
+    assert q13()["accepted_forms"] == []
 
 
 def test_q13_changed_key_fails():
