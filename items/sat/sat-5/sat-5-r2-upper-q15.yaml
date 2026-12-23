@@ -57,8 +57,10 @@ rationale:
 - type: paragraph
   text: Choice B is incorrect. A comma alone cannot join the two independent clauses.
 - type: paragraph
-  text: Choice C is incorrect. Which would introduce a dependent relative clause, but the words
-    after the blank form an independent clause.
+  text: Choice C is incorrect. “Which plants under the longest exposure had produced the most
+    new leaves” is an interrogative clause asking which plants produced the most new leaves.
+    Without a boundary or a construction that licenses a question, this clause cannot attach
+    to the preceding complete clause, and it does not explain “a clear pattern.”
 - type: paragraph
   text: Choice D is incorrect. A period would end the sentence before the lowercase word plants,
     which cannot begin the next sentence as printed.
@@ -67,9 +69,10 @@ distractors:
   error: comma-splice
   note: A comma alone cannot join the two independent clauses.
 - option: C
-  error: relative-clause-fragment
-  note: Which would introduce a dependent relative clause, but the words after the blank form an
-    independent clause.
+  error: interrogative-clause-boundary
+  note: “Which plants under the longest exposure had produced the most new leaves” asks which
+    plants produced the most new leaves; it is an interrogative clause, not a relative clause,
+    and cannot attach to the preceding complete clause or explain “a clear pattern” as printed.
 - option: D
   error: lowercase-after-period
   note: A period would end the sentence before the lowercase word plants, which cannot begin the
