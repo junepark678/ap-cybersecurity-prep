@@ -30,13 +30,14 @@ fingerprint:
   direction: identify-causal-design
 stem:
 - type: paragraph
-  text: A district plans to study a new reading app for 6 weeks and determine whether it improves
-    students' reading scores. Which change to its study design would best support a causal conclusion
-    about the app?
+  text: For 6 weeks, students may choose either a new reading app or the district's usual reading program.
+    The district will compare their reading scores afterward. Which change to its study design would
+    best support a causal conclusion about the app?
 rationale:
 - type: paragraph
-  text: Choice D is correct. Randomly assigning students to use the app or a comparison condition helps
-    make the groups comparable, so a later score difference can be attributed to the app more credibly.
+  text: Choice D is correct. Randomly assigning students to the app or the usual reading program makes
+    the groups more comparable before the district compares their later scores, supporting a causal
+    conclusion about the app.
 - type: paragraph
   text: Choice A is incorrect. A larger self-selected sample may improve precision but does not remove
     confounding between students who choose different conditions.
@@ -44,8 +45,9 @@ rationale:
   text: Choice B is incorrect. Measuring scores for longer does not prevent preexisting differences
     between students from explaining a score gap.
 - type: paragraph
-  text: Choice C is incorrect. A longer, more detailed reading test may measure outcomes more precisely,
-    but it does not prevent students who choose different conditions from differing in other ways.
+  text: Choice C is incorrect. A longer, more detailed reading test may improve test quality, but it
+    does not change the fact that students chose their programs, so other differences may explain a
+    score gap.
 distractors:
 - option: A
   error: larger-self-selected-sample
@@ -55,19 +57,20 @@ distractors:
   note: Longer observation does not prevent preexisting differences from explaining a score gap.
 - option: C
   error: improves-measurement-only
-  note: A more detailed test can improve measurement but leaves self-selection and its confounding unresolved.
+  note: A longer, more detailed test may improve measurement quality, but it leaves students' choice of
+    program and the resulting confounding unresolved.
 skeleton: Select an experimental design change that supports a causal conclusion about an intervention.
 params:
   weeks: 6
 task: Which change to its study design would best support a causal conclusion about the app?
 bindings:
 - in: stem
-  text: A district plans to study a new reading app for <<weeks>> weeks and determine whether it improves
-    students' reading scores. Which change to its study design would best support a causal conclusion
-    about the app?
+  text: For <<weeks>> weeks, students may choose either a new reading app or the district's usual reading
+    program. The district will compare their reading scores afterward. Which change to its study design
+    would best support a causal conclusion about the app?
 options:
   A: Recruit more students and let each student choose whether to use the app.
   B: Keep the groups as they are and measure their scores for a longer period.
   C: Use a longer, more detailed reading test for both groups.
-  D: Randomly assign students to the app or comparison group, then compare scores.
+  D: Randomly assign students to the app or usual reading program, then compare scores.
 key: D
