@@ -21,7 +21,7 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for #517.
   registered:
     people: [Etta]
 fingerprint:
@@ -42,7 +42,7 @@ passage:
     deliveries for a week and record whether the morning curling changed.'
 stem:
 - type: paragraph
-  text: Which choice best states the central idea of the passage?
+  text: What main idea about Etta’s investigation does the passage develop?
 options:
   A: Since the soil was moist and both rows had the same watering schedule, Etta proved that airflow caused the curling.
   B: Etta found similar watering and airflow toward the seedlings, then planned to track morning curling with the door shut during deliveries.

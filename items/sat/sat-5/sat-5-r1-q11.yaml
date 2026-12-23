@@ -21,7 +21,7 @@ provenance:
     family: openai
   original: true
   statement: The passage, prompt, four choices and explanations were composed by the author for
-    this form; no published, practice or public-domain material was consulted, quoted or adapted.
+    this form; no published, practice or public-domain material was consulted, quoted or adapted. Revised direction by GPT-6 Luna for #517.
 fingerprint:
   task_shape: civic-records-review
   concept: coastal-records-and-recollections
@@ -39,7 +39,7 @@ passage:
     to the available records.
 stem:
 - type: paragraph
-  text: Which choice best states the central idea of the passage?
+  text: What overall account of the seawall records does the passage present?
 options:
   A: Some recollections establish storm dates and routes that the maps leave uncertain.
   B: The maps and interviews together provide a complete account of each storm.
