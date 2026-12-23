@@ -3,6 +3,7 @@ id: sat-5-m1-q19
 kind: geometry
 title: Panel with two cutouts
 scale: 18
+to_scale: false
 points:
 - id: A
   x: 0
@@ -38,11 +39,11 @@ points:
   label: H
 - id: I
   x: 9
-  y: 9
+  y: 11
   label: I
 - id: J
   x: 3
-  y: 9
+  y: 11
   label: J
 - id: K
   x: 3

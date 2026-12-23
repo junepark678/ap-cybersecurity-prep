@@ -125,20 +125,30 @@ def q18(item: dict[str, Any] | None = None) -> dict[str, Any]:
 
 def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     item = checks.load("sat-5-m1-q19") if item is None else item
-    w, h, tw, bottom, sw, sh, sample_area, sample_ml = checks.inputs(
-        item, "w", "h", "tw", "bottom", "sw", "sh", "area", "ml",
-        task="How many milliliters coat the remaining area of one face?",
+    w, h, tw, sw, sh, sample_area, sample_ml, coated = checks.inputs(
+        item,
+        "w",
+        "h",
+        "tw",
+        "sw",
+        "sh",
+        "area",
+        "ml",
+        "coated",
+        task="How far does the top cutout extend down into the panel, in centimeters?",
         bindings=[
             checks.bound(
                 "stem",
                 "A rectangular panel is <<w>> cm wide and <<h>> cm high. Two separate rectangular "
                 "cutouts extend inward from its edges.",
             ),
-            checks.bound(
-                "stem", "The top cutout is <<tw>> cm wide and ends <<bottom>> cm above the bottom."
-            ),
+            checks.bound("stem", "The top cutout is <<tw>> cm wide."),
             checks.bound("stem", "The right cutout is <<sw>> cm wide and <<sh>> cm high."),
-            checks.bound("stem", "Coating <<area>> cm² takes <<ml>> mL."),
+            checks.bound(
+                "stem",
+                "Coating <<area>> cm² takes <<ml>> mL. Coating the remaining area of one face "
+                "takes <<coated>> mL.",
+            ),
             checks.bound("figure", "Panel with two cutouts", "title"),
             checks.bound("figure", "<<w>>", "segments.ab.label"),
             checks.bound("figure", "<<sw>>", "segments.cd.label"),
@@ -149,38 +159,51 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     spec = checks.load_yaml(base / item["figure"]["spec"])
     svg = (base / item["figure"]["svg"]).read_text(encoding="utf-8")
     checks.need(sat_figures.check_svg(spec, svg) == [], "SVG differs from figure specification")
-    pts = {p["id"]: (p["x"], p["y"]) for p in spec["points"]}
-    checks.need(
-        pts["B"][0] - pts["A"][0] == w and pts["G"][1] - pts["A"][1] == h,
-        "panel dimensions disagree",
-    )
-    depth = h - bottom
-    area = w * h - tw * depth - sw * sh
+    checks.need(spec.get("to_scale") is False, "diagram must be marked not to scale")
+    panel_area = w * h
+    side_area = sw * sh
     rate = Fraction(sample_ml, sample_area)
-    answer = area * rate
+    remaining_area = Fraction(coated, 1) / rate
+    top_area = panel_area - remaining_area - side_area
+    depth = top_area / tw
     checks.need(
-        (sample_area, sample_ml, depth, area, rate, answer) == (7, 35, 5, 210, 5, 1050),
-        "opening-area or inferred coating calculation disagrees",
+        (panel_area, side_area, rate, remaining_area, top_area, depth)
+        == (252, 12, 5, 210, 30, 5),
+        "inverse area and coating calculation disagrees",
     )
     opts = {
         k: Fraction(checks.bc_items.plain_option(v).replace(",", ""))
         for k, v in item["options"].items()
     }
-    checks.keyed(item, [k for k, v in opts.items() if v == answer])
+    checks.keyed(item, [k for k, v in opts.items() if v == depth])
     wrong = {
-        "omits-side-opening": (w * h - tw * depth) * rate,
-        "uses-alignment-as-depth": (w * h - tw * bottom - sw * sh) * rate,
-        "coats-full-panel": w * h * rate,
+        "omits-side-opening": (panel_area - remaining_area) / tw,
+        "uses-wrong-width": top_area / sw,
+        "returns-bottom-clearance": h - depth,
     }
     for d in item["distractors"]:
         checks.need(opts[d["option"]] == wrong[d["error"]], f"unreproduced {d['error']}")
+    checks.need(
+        set(wrong.values()) == {Fraction(7), Fraction(15, 2), Fraction(9)},
+        "distractors are not unique",
+    )
     stem_text = item["stem"][0]["text"]
     checks.need(
         all(
             value in stem_text
-            for value in ("rectangular panel", "separate rectangular cutouts", "7 cm²", "35 mL")
+            for value in (
+                "rectangular panel",
+                "separate rectangular cutouts",
+                "7 cm²",
+                "35 mL",
+                "1050 mL",
+            )
         ),
-        "stem omits shape, rate evidence, or coated face",
+        "stem omits geometry or rate evidence",
+    )
+    checks.need(
+        "ends 9 cm above" not in stem_text and "bottom clearance" not in stem_text,
+        "stem gives away a depth-related distance",
     )
     checks.need(
         len(spec["title"]) == 22 and spec["title"] in svg,
@@ -188,10 +211,10 @@ def q19(item: dict[str, Any] | None = None) -> dict[str, Any]:
     )
     return checks.record(
         "exact",
-        f"area={area} cm2; inferred rate={rate} ml/cm2; coating={answer} ml",
+        f"remaining area={remaining_area} cm2; top opening area={top_area} cm2; depth={depth} cm",
         [
-            "infer opening depth then subtract both openings",
-            "infer rate from sample then apply to remaining area",
+            "infer remaining area from coating volume and rate",
+            "subtract panel and side-opening areas, then divide by top width",
         ],
     )
 
@@ -400,7 +423,7 @@ def test_q18_changed_param_is_rejected() -> None:
 
 def test_changed_q19_parameter_is_rejected() -> None:
     item = deepcopy(checks.load("sat-5-m1-q19"))
-    item["params"]["bottom"] = 8
+    item["params"]["coated"] = 1045
     with pytest.raises(checks.CheckFailure):
         q19(item)
 
